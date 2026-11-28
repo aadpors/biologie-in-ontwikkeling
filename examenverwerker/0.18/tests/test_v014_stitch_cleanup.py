@@ -40,6 +40,45 @@ class StitchedPageCleanupTests(unittest.TestCase):
             with Image.open(output) as stitched:
                 self.assertEqual(stitched.height, metadata["height"])
 
+    def test_repeated_term_at_different_margin_positions_is_not_masked(self):
+        """Dezelfde vakterm op verschillende posities is inhoud, geen herhaalde paginakop."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "repeated-content-term.pdf"
+            output = root / "repeated-content-term-long.png"
+
+            pdf = fitz.open()
+            first = pdf.new_page(width=600, height=800)
+            first.insert_text((50, 35), "E. coli", fontsize=9)
+            first.insert_text((50, 150), "De eerste pagina bevat inhoudelijke tekst.", fontsize=12)
+            second = pdf.new_page(width=600, height=800)
+            # Exact dezelfde term staat ook in de bovenste marge, maar op een
+            # andere horizontale positie. Dit is geen herhaalde paginakop.
+            second.insert_text((300, 35), "E. coli", fontsize=9)
+            second.insert_text((50, 150), "De tweede pagina bevat inhoudelijke tekst.", fontsize=12)
+            pdf.save(source)
+            pdf.close()
+
+            metadata = build_stitched_exam(
+                source, output, start_page=0, render_scale=1.0
+            )
+            self.assertEqual(len(metadata["pages"]), 2)
+            with Image.open(output) as stitched:
+                for page_meta, x_position in zip(metadata["pages"], (50, 300)):
+                    crop_top = int(page_meta["crop_pixels"][1])
+                    term_y = int(page_meta["top"] + 35 - crop_top)
+                    term_area = stitched.crop(
+                        (x_position - 3, max(0, term_y - 15),
+                         x_position + 45, term_y + 5)
+                    )
+                    dark_pixels = sum(
+                        1 for pixel in term_area.convert("L").getdata() if pixel < 180
+                    )
+                    self.assertGreater(
+                        dark_pixels, 0,
+                        "De inhoudelijke term E. coli is ten onrechte uit de stitch gemaskeerd.",
+                    )
+
     def test_cv_stitch_starts_at_real_assessment_model_heading(self):
         """Pagina's vóór hoofdstuk 4 en de ruimte boven de kop vallen buiten stap 8."""
         with tempfile.TemporaryDirectory() as folder:
