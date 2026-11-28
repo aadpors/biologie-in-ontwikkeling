@@ -1530,11 +1530,15 @@ def generate_question_fragments(
                 # De tekstlaag is uitsluitend een hulpmiddel voor voorstellen.
                 # De reviewinterface toont altijd de bijbehorende PDF-afbeelding;
                 # tekstherkenning alleen is nooit voldoende om goed te keuren.
-                # Gebruik de tekstspans uit de goedgekeurde vraagclip. Naast
-                # de gewone tekst nemen we ook de typografische positie van
-                # kleine formuletekens mee, zodat antwoordopties als CO₂ of
-                # ¹⁴C niet veranderen in CO2 of 14C.
-                page_text = _scripted_pdf_text(page, clip)
+                # Alleen bij de opgaven gebruiken we de aanvullende
+                # herkenning van subscript en superscript voor antwoordopties.
+                # Stap 8 (CV-fragmenten) blijft exact de bestaande, gewone
+                # PDF-tekstextractie gebruiken; de CV-verwerking wordt hiermee
+                # dus niet gewijzigd.
+                if document_type == "opgaven":
+                    page_text = _scripted_pdf_text(page, clip)
+                else:
+                    page_text = page.get_text("text", clip=clip).strip()
                 if page_text:
                     extracted_text_parts.append(page_text)
                 pixmap = page.get_pixmap(matrix=fitz.Matrix(render_scale, render_scale),
