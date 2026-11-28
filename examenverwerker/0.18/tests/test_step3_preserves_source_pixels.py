@@ -48,6 +48,7 @@ class Step3PreservesSourcePixelsTests(unittest.TestCase):
                 start_page=0,
             )
 
+            expected_page_heights = []
             with fitz.open(source_pdf) as source:
                 with Image.open(stitched_png) as stitched:
                     stitched = stitched.convert("RGB")
@@ -57,6 +58,7 @@ class Step3PreservesSourcePixelsTests(unittest.TestCase):
                             alpha=False,
                             annots=True,
                         )
+                        expected_page_heights.append(pixmap.height)
                         original_page = Image.frombytes(
                             "RGB", (pixmap.width, pixmap.height), pixmap.samples
                         )
@@ -75,10 +77,9 @@ class Step3PreservesSourcePixelsTests(unittest.TestCase):
 
             # De volledige hoogte moet behouden blijven; alleen de expliciete
             # tussenruimte tussen de twee pagina's wordt toegevoegd.
-            expected_page_height = round(842 * scale)
             self.assertEqual(
                 result["height"],
-                expected_page_height * 2 + gap,
+                sum(expected_page_heights) + gap,
             )
             self.assertEqual(len(result["pages"]), 2)
 
