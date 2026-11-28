@@ -282,3 +282,97 @@ def learned_boundary_overrides(
             "end_y": end_y,
         }
     return result
+
+
+def apply_stitched_boundary_learning(
+    selections: list[dict[str, Any]],
+    profile: dict[str, Any],
+    white_row_ranges: list[list[int]],
+    image_height: int,
+    *,
+    minimum_fragment_height: int = 12,
+) -> list[dict[str, Any]]:
+    """Pas geleerde pixelcorrecties veilig toe op nieuwe stitchvoorstellen.
+
+    De moderne fragmentreview werkt uitsluitend met pixelrijen van de lange
+    examenafbeelding. Deze functie gebruikt daarom dezelfde eenheid voor de
+    feedback en de nieuwe voorstellen; er vindt geen impliciete omzetting van
+    PDF-punten naar pixels plaats.
+
+    Een bovenrand wordt op de onderste rij van een witte strook geplaatst en
+    een onderrand op de bovenste rij. Na het toepassen van de mediaan blijven
+    de grenzen dus geldige witte rijen en kunnen opeenvolgende vragen niet
+    overlappen. Bestaande, handmatig opgeslagen selecties worden door de
+    aanroepende API niet aan deze functie aangeboden.
+    """
+    if not profile.get("active") or not selections or not white_row_ranges:
+        return [dict(item) for item in selections]
+
+    # De witte strookranden zijn de enige toegestane grensposities.
+    top_rows = sorted({int(end) for _start, end in white_row_ranges})
+    bottom_rows = sorted({int(start) for start, _end in white_row_ranges})
+    start_offset = float(profile.get("median_start_offset") or 0)
+    end_offset = float(profile.get("median_end_offset") or 0)
+
+    questions = sorted(
+        (dict(item) for item in selections if item.get("type") == "vraag"),
+        key=lambda item: (float(item.get("top", 0)), float(item.get("bottom", 0))),
+    )
+    adjusted_questions: list[dict[str, Any]] = []
+
+    for index, original in enumerate(questions):
+        next_top = (
+            float(questions[index + 1].get("top", image_height))
+            if index + 1 < len(questions) else float(image_height)
+        )
+        original_top = float(original.get("top", 0))
+        original_bottom = float(original.get("bottom", image_height))
+        target_top = original_top + start_offset
+        target_bottom = original_bottom + end_offset
+
+        # Zoek alleen grensrijen binnen het beschikbare fragmentgebied.
+        valid_tops = [
+            row for row in top_rows
+            if 0 <= row <= min(image_height - 1, original_bottom - minimum_fragment_height)
+        ]
+        if valid_tops:
+            new_top = min(valid_tops, key=lambda row: abs(row - target_top))
+        else:
+            new_top = int(round(original_top))
+
+        valid_bottoms = [
+            row for row in bottom_rows
+            if new_top + minimum_fragment_height <= row < min(image_height, next_top)
+        ]
+        if valid_bottoms:
+            new_bottom = min(valid_bottoms, key=lambda row: abs(row - target_bottom))
+        else:
+            # Als een historische correctie in deze layout geen veilige
+            # combinatie oplevert, behoud dan het oorspronkelijke voorstel.
+            new_top = int(round(original_top))
+            new_bottom = int(round(original_bottom))
+
+        if new_bottom - new_top < minimum_fragment_height:
+            new_top = int(round(original_top))
+            new_bottom = int(round(original_bottom))
+
+        original.update({
+            "top": int(new_top),
+            "bottom": int(new_bottom),
+            "learning_adjusted": bool(
+                new_top != round(original_top) or new_bottom != round(original_bottom)
+            ),
+            "learning_offsets_pixels": {
+                "start": round(start_offset, 2),
+                "end": round(end_offset, 2),
+            },
+            "learning_examples": int(profile.get("examples", 0)),
+        })
+        adjusted_questions.append(original)
+
+    # Houd contexten ongewijzigd en geef alle selecties terug in leesvolgorde.
+    non_questions = [dict(item) for item in selections if item.get("type") != "vraag"]
+    return sorted(
+        [*non_questions, *adjusted_questions],
+        key=lambda item: (float(item.get("top", 0)), 0 if item.get("type") == "context" else 1),
+    )
