@@ -290,7 +290,7 @@ class LearningTests(unittest.TestCase):
         ]
         profile = {
             "active": True, "examples": 8,
-            "median_start_offset": -50, "median_end_offset": 50,
+            "median_start_offset": 20, "median_end_offset": -20,
         }
         white_rows = [
             [90, 100], [290, 300], [300, 310], [380, 390],
