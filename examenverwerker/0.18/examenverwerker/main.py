@@ -24,7 +24,8 @@ from PIL import Image
 from .domain import WORKFLOW, STEP_BY_KEY, unmet_requirements, invalidate_dependents
 from .metadata import suggest_metadata
 from .question_detection import detect_question_starts, validate_review
-from .question_fragments import (generate_question_fragments, build_stitched_exam,\n                                  clean_cv_stitched_selection,
+from .question_fragments import (generate_question_fragments, build_stitched_exam,
+                                  clean_cv_stitched_selection,
                                   propose_stitched_question_selections, normalise_stitched_selections,
                                   cv_content_end_page, cv_model_start)
 from .question_analysis import analyse_questions, validate_question_analysis
