@@ -35,7 +35,7 @@ from .storage import Store, resolve_shared_data_root
 from .learning import (question_start_features, build_learning_profile, learned_adjustment,
                        build_boundary_learning_profile, build_context_learning_profile,
                        apply_context_range_learning, learned_boundary_overrides,
-                       apply_stitched_boundary_learning)
+                       apply_stitched_boundary_learning,\n                       apply_stitched_context_learning)
 
 ROOT = Path(__file__).resolve().parent.parent
 # De opslag staat buiten de versie-map. Bij de eerste start van 0.17 wordt
@@ -1317,6 +1317,23 @@ def get_stitched_opgaven(exam_id: str):
             white_rows,
             int(metadata["height"]),
         )
+        # Contexten hebben een eigen leerprofiel. Hun grenzen worden alleen
+        # aangepast binnen de ruimte tussen de vorige vraag en de eerste
+        # gekoppelde vraag; de vraagfragmenten zelf blijven onaangetast.
+        context_profile = build_boundary_learning_profile(
+            STORE.list_fragment_feedback()
+        ).get("opgaven_stitched_context_pixels", {})
+        proposed = apply_stitched_context_learning(
+            proposed,
+            context_profile,
+            white_rows,
+            int(metadata["height"]),
+            [item for item in proposed if item.get("type") == "vraag"],
+            leading_top=int(round(min(
+                (float(page["top"]) for page in metadata.get("pages", [])),
+                default=0.0,
+            ))),
+        )
 
     # De titel van ieder contextdeel wordt uit de oorspronkelijke PDF gelezen.
     # De afbeelding blijft leidend voor de grenzen; de tekstlaag levert alleen
@@ -1645,7 +1662,12 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
             for item in automatic if item.get("type") == "vraag"
             for number in item.get("question_numbers", [])
         }
+        automatic_context_by_group = {
+            tuple(sorted(int(number) for number in item.get("question_numbers", []))): item
+            for item in automatic if item.get("type") == "context"
+        }
         boundary_examples = []
+        context_boundary_examples = []
         for accepted_item in clean:
             if accepted_item.get("type") != "vraag":
                 continue
@@ -1658,7 +1680,20 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
                     "start_offset": round(float(accepted_item["top"]) - float(proposal["top"]), 2),
                     "end_offset": round(float(accepted_item["bottom"]) - float(proposal["bottom"]), 2),
                 })
-        if boundary_examples:
+        for accepted_item in clean:
+            if accepted_item.get("type") != "context":
+                continue
+            group = tuple(sorted(int(number) for number in accepted_item.get("question_numbers", [])))
+            proposal = automatic_context_by_group.get(group)
+            if not proposal:
+                continue
+            context_boundary_examples.append({
+                "question_numbers": list(group),
+                "start_offset": round(float(accepted_item["top"]) - float(proposal["top"]), 2),
+                "end_offset": round(float(accepted_item["bottom"]) - float(proposal["bottom"]), 2),
+            })
+
+        if boundary_examples or context_boundary_examples:
             feedback_key = hashlib.sha256(json.dumps(
                 {"image": _stitched_image_fingerprint(stitched_path), "selections": clean},
                 sort_keys=True, ensure_ascii=False, separators=(",", ":"),
@@ -1680,6 +1715,27 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
                      "reviewed_boundary_count": len(boundary_examples),
                      "coordinate_system": "stitched_image_pixels"},
                 )
+                if context_boundary_examples:
+                    STORE.record_fragment_feedback(
+                        exam_id,
+                        "fragment_boundaries:opgaven_stitched_context_pixels",
+                        document["sha256"],
+                        {"examples": [
+                            {"question_numbers": group,
+                             "top": round(float(item["top"]), 2),
+                             "bottom": round(float(item["bottom"]), 2)}
+                            for group, item in automatic_context_by_group.items()
+                            if group in {
+                                tuple(example["question_numbers"])
+                                for example in context_boundary_examples
+                            }
+                        ]},
+                        {"examples": context_boundary_examples},
+                        {"reviewed_by_user": True,
+                         "reviewed_boundary_count": len(context_boundary_examples),
+                         "coordinate_system": "stitched_image_pixels",
+                         "fragment_type": "context"},
+                    )
                 evidence["stitched_learning_feedback_key"] = feedback_key
 
     # Ook voor de fragmentreview kan een autosave vanaf pagehide of
