@@ -2356,9 +2356,26 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
         </section>`;
       }).join("") : '<p class="muted">Selecteer op de examenstrook een fragment van het type Context en koppel het aan de bijbehorende vraagnummers. Contextdelen met overlappende vraagnummers vormen automatisch één groep.</p>';
 
-      // De inhoudelijke naam is voldoende; een los fragmentnummer voegt
-      // voor de docent niets toe en verandert bovendien bij hersorteren.
-      list.innerHTML = selections.map((item, index) => {
+      /*
+       * Bouw het fragmentenoverzicht per inhoudelijke contextgroep op.
+       *
+       * De contextgroepkaart staat nu vóór de bijbehorende fragmenten.
+       * Daarna volgen context- en vraagfragmenten in de fysieke volgorde
+       * van het document. Zo ziet de docent bijvoorbeeld:
+       *
+       *   Contextgroep 1 (vragen 1–3)
+       *   Context 1–3
+       *   Vraag 1
+       *   Context 2–3
+       *   Vraag 2
+       *   Vraag 3
+       *
+       * De fragmenten blijven gewone, afzonderlijk bewerkbare selecties.
+       * We wijzigen dus alleen de presentatievolgorde, niet de opgeslagen
+       * fragmenten, hun pixelgrenzen of hun koppelingen.
+       */
+      const renderedQuestionIds = new Set();
+      const renderFragmentEntry = (item, index) => {
         const selectedEditor = index === activeIndex ? `
           <div class="stitched-editor" id="stitchedEditor">
             <h3>Geselecteerd fragment</h3>
@@ -2388,7 +2405,78 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
             </button>
             ${selectedEditor}
           </div>`;
-      }).join('') || '<p class="muted">Nog geen fragmenten geselecteerd.</p>';
+      };
+
+      const orderedGroupSections = orderedContextGroups.map((group, groupIndex) => {
+        const numbers = [...group.questionNumbers].sort((a, b) => a - b);
+        const title = group.parts[0]?.item.context_title || "Titel niet beschikbaar in de PDF-tekstlaag";
+        const missingNumbers = numbers.filter(number =>
+          !questionSelections.some(item => (item.question_numbers || []).map(Number).includes(number))
+        );
+
+        // Verzamel alle fysieke fragmenten die bij deze contextgroep horen.
+        // Vraagfragmenten worden op basis van hun gekoppelde vraagnummers
+        // aan de groep toegevoegd, ook als het fragment op een andere plek
+        // op de doorlopende afbeelding staat dan het contextfragment.
+        const groupItems = [
+          ...group.parts.map(entry => ({item:entry.item,index:entry.index})),
+          ...questionSelections
+            .map(item => ({item,index:selections.indexOf(item)}))
+            .filter(entry => entry.index >= 0 &&
+              (entry.item.question_numbers || []).some(number => group.questionNumbers.has(Number(number))))
+        ].filter(entry => {
+          // Een vraagfragment met koppelingen aan meerdere groepen wordt
+          // maar één keer getoond. De eerste groep in documentvolgorde
+          // krijgt het fragment; zo blijft de bewerkbare lijst eenduidig.
+          if (entry.item.type !== "vraag") return true;
+          if (renderedQuestionIds.has(entry.item.id)) return false;
+          renderedQuestionIds.add(entry.item.id);
+          return true;
+        }).sort((left,right) =>
+          Number(left.item.top) - Number(right.item.top) ||
+          Number(left.item.bottom) - Number(right.item.bottom)
+        );
+
+        const groupHeader = `
+          <section class="context-group-card context-group-inline-card">
+            <div class="context-group-meta">
+              <span class="context-group-index">CONTEXTGROEP ${String(groupIndex + 1).padStart(2, "0")}</span>
+              <span class="context-group-count">${group.parts.length} contextfragment${group.parts.length === 1 ? "" : "en"}</span>
+            </div>
+            <h4 class="context-group-title">${escapeHtml(title)}</h4>
+            <p class="context-group-range">${numbers.length ? `Vragen ${escapeHtml(formatNumbers(numbers))}` : "Nog geen vragen gekoppeld"}</p>
+            ${missingNumbers.length ? `<p class="context-group-warning">Vraagfragment ontbreekt bij ${escapeHtml(formatNumbers(missingNumbers))}</p>` : ""}
+          </section>`;
+
+        return `
+          <section class="stitched-context-group">
+            ${groupHeader}
+            <div class="stitched-context-group-fragments">
+              ${groupItems.map(entry => renderFragmentEntry(entry.item, entry.index)).join("")}
+            </div>
+          </section>`;
+      });
+
+      // Fragmenten zonder contextgroep blijven zichtbaar onder een eigen
+      // kop. Dit voorkomt dat losse vragen verdwijnen uit de controle.
+      const ungroupedQuestions = questionSelections
+        .map(item => ({item,index:selections.indexOf(item)}))
+        .filter(entry => entry.index >= 0 && !renderedQuestionIds.has(entry.item.id))
+        .sort((left,right) => Number(left.item.top)-Number(right.item.top));
+      const ungroupedSection = ungroupedQuestions.length ? `
+        <section class="stitched-context-group stitched-ungrouped-questions">
+          <h3 class="stitched-ungrouped-heading">Vragen zonder contextgroep</h3>
+          <div class="stitched-context-group-fragments">
+            ${ungroupedQuestions.map(entry => renderFragmentEntry(entry.item, entry.index)).join("")}
+          </div>
+        </section>` : "";
+
+      // De contextgroepen zelf vormen nu het hoofdstructuur van het
+      // overzicht. De aparte samenvatting wordt leeggemaakt om dubbele
+      // contextkaarten in de inspector te voorkomen.
+      summary.innerHTML = "";
+      list.innerHTML = orderedGroupSections.join("") + ungroupedSection ||
+        '<p class="muted">Nog geen fragmenten geselecteerd.</p>';
 
       overlay.innerHTML = selections.map((item,index) =>
         `<div class="stitched-selection ${index===activeIndex?'active':''}" style="top:${item.top/result.height*100}%;height:${(item.bottom-item.top)/result.height*100}%;z-index:${index===activeIndex?4:2}" data-overlay-select="${index}">
