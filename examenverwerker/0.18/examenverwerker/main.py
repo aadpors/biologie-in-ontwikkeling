@@ -25,7 +25,7 @@ from .domain import WORKFLOW, STEP_BY_KEY, unmet_requirements, invalidate_depend
 from .metadata import suggest_metadata
 from .question_detection import detect_question_starts, validate_review
 from .question_fragments import (generate_question_fragments, build_stitched_exam,
-                                  clean_cv_stitched_selection,
+                                  clean_cv_stitched_selection, _map_cv_cleaned_row_to_source,
                                   propose_stitched_question_selections, normalise_stitched_selections,
                                   cv_content_end_page, cv_model_start)
 from .question_analysis import analyse_questions, validate_question_analysis
@@ -57,6 +57,7 @@ def _load_or_build_stitched_exam(
     start_page: int = 1,
     end_page: int | None = None,
     start_y: float = 0.0,
+    clean_cv: bool = False,
 ) -> dict[str, Any]:
     """Herbruik de lange examenafbeelding met de juiste paginaselectie.
 
@@ -80,7 +81,8 @@ def _load_or_build_stitched_exam(
         try:
             cached = json.loads(cache_path.read_text(encoding="utf-8"))
             if (cached.get("source_sha256") == source_sha256
-                    and cached.get("cache_version") == 12
+                    and cached.get("cache_version") == (13 if clean_cv else 12)
+                    and cached.get("clean_cv", False) == bool(clean_cv)
                     and cached.get("start_page") == start_page
                     and cached.get("end_page") == end_page
                     and cached.get("start_y") == start_y
@@ -97,11 +99,12 @@ def _load_or_build_stitched_exam(
     # zou ook een uitwerkbijlage standaard de eerste pagina overslaan.
     metadata = build_stitched_exam(
         source_path, output_path, start_page=start_page, end_page=end_page,
-        start_y=start_y,
+        start_y=start_y, clean_cv=clean_cv,
     )
     white_rows = _white_row_ranges(output_path)
     cache_payload = {
-        "cache_version": 12,
+        "cache_version": 13 if clean_cv else 12,
+        "clean_cv": bool(clean_cv),
         "source_sha256": source_sha256,
         "start_page": start_page,
         "end_page": end_page,
@@ -809,8 +812,22 @@ def _extract_stitched_selection_text(
             source_width = max(1.0, float(page_info.get("source_width", 1)))
             resize_factor = stitched_width / rendered_width
 
-            render_y0 = (overlap_top - page_top) / resize_factor + crop_top
-            render_y1 = (overlap_bottom - page_top) / resize_factor + crop_top
+            local_output_y0 = (overlap_top - page_top) / resize_factor
+            local_output_y1 = (overlap_bottom - page_top) / resize_factor
+            if page_info.get("cv_cleaned"):
+                # De CV-werkafbeelding is vóór het stitchen ingekort. Zet de
+                # geselecteerde pixels eerst terug via de segmentkaart naar
+                # de oorspronkelijke render; pas daarna naar PDF-punten.
+                local_source_y0 = _map_cv_cleaned_row_to_source(
+                    page_info.get("row_map", []), local_output_y0
+                )
+                local_source_y1 = _map_cv_cleaned_row_to_source(
+                    page_info.get("row_map", []), local_output_y1
+                )
+            else:
+                local_source_y0, local_source_y1 = local_output_y0, local_output_y1
+            render_y0 = local_source_y0 + crop_top
+            render_y1 = local_source_y1 + crop_top
 
             # Gebruik de feitelijke renderfactor uit de paginametadata, in
             # plaats van een vaste 1.25. Dat is belangrijk bij PDF's met
@@ -967,6 +984,7 @@ def _load_document_fragments(exam_id: str, document_type: str):
             start_page=1 if document_type == "opgaven" else _stitched_page_selection(source_path, document_type)[0],
             end_page=_stitched_page_selection(source_path, document_type)[1],
             start_y=_stitched_page_selection(source_path, document_type)[2],
+            clean_cv=document_type == "correctievoorschrift",
         )
         if not _stitched_selection_matches_image(previous, stitched_path):
             step_label = {
@@ -1420,6 +1438,7 @@ def get_stitched_document(exam_id: str, document_type: str):
         metadata = _load_or_build_stitched_exam(
             source, target, document["sha256"], start_page=start_page,
             end_page=end_page, start_y=start_y,
+            clean_cv=document_type == "correctievoorschrift",
         )
     except (ValueError, RuntimeError) as exc:
         raise HTTPException(422, str(exc)) from exc
@@ -1523,6 +1542,7 @@ def save_stitched_document_review(exam_id: str, document_type: str, payload: dic
         _load_or_build_stitched_exam(
             source_path, stitched_path, document["sha256"],
             start_page=start_page, end_page=end_page, start_y=start_y,
+            clean_cv=document_type == "correctievoorschrift",
         )
     with Image.open(stitched_path) as image:
         stitched_height = image.height
