@@ -223,5 +223,42 @@ class LearningTests(unittest.TestCase):
         self.assertEqual(adjusted[0]["bottom"], 300)
 
 
+    def test_stitched_learning_cannot_move_a_question_across_previous_fragment(self):
+        """Een grote geleerde offset mag nooit twee vraagfragmenten laten overlappen."""
+        selections = [
+            {"id": "q1", "type": "vraag", "top": 100, "bottom": 300,
+             "question_numbers": [1]},
+            {"id": "q2", "type": "vraag", "top": 400, "bottom": 600,
+             "question_numbers": [2]},
+            {"id": "ctx", "type": "context", "top": 310, "bottom": 390,
+             "question_numbers": [2]},
+        ]
+        profile = {
+            "active": True, "examples": 12,
+            # Deze correctie zou de tweede vraag zonder een ondergrens
+            # terugschuiven tot vóór de eerste vraag.
+            "median_start_offset": -250,
+            "median_end_offset": 0,
+        }
+        white_rows = [
+            [90, 100], [290, 300], [390, 400],
+            [590, 600], [690, 700],
+        ]
+        adjusted = apply_stitched_boundary_learning(
+            selections, profile, white_rows, 800
+        )
+        questions = sorted(
+            [item for item in adjusted if item["type"] == "vraag"],
+            key=lambda item: item["top"],
+        )
+        self.assertEqual(len(questions), 2)
+        self.assertLessEqual(questions[0]["bottom"], questions[1]["top"])
+        self.assertGreaterEqual(questions[1]["top"], 300)
+        self.assertEqual(
+            next(item for item in adjusted if item["id"] == "ctx"),
+            selections[2],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
