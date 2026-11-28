@@ -505,6 +505,148 @@ def _mask_marginal_boxes(image_path: Path, boxes: list[list[float]], clip: fitz.
         image.save(image_path, format="PNG", optimize=True)
 
 
+def _cv_header_bands(page: fitz.Page, clip: fitz.Rect) -> list[tuple[float, float]]:
+    """Herken de vaste tabelkop 'Vraag / Antwoord / Scores' op een CV-pagina.
+
+    De drie kolomlabels moeten op dezelfde horizontale regel staan. Daarmee
+    voorkomen we dat een inhoudelijke vermelding van bijvoorbeeld het woord
+    'antwoord' zelfstandig wordt verwijderd. De gevonden regel wordt over de
+    volledige paginabreedte weggehaald, inclusief de omliggende kaderlijnen.
+    """
+    labels: dict[str, list[fitz.Rect]] = {
+        "vraag": [], "antwoord": [], "scores": [],
+    }
+    for block in page.get_text("dict").get("blocks", []):
+        if block.get("type") != 0:
+            continue
+        for line in block.get("lines", []):
+            for span in line.get("spans", []):
+                text = " ".join(str(span.get("text", "")).casefold().split())
+                if text in labels:
+                    rect = fitz.Rect(span.get("bbox", (0, 0, 0, 0)))
+                    if rect.intersects(clip):
+                        labels[text].append(rect)
+
+    # De labels horen bij één tabelkop als hun verticale middenposities dicht
+    # bij elkaar liggen. Een tolerantie van 12 PDF-punten laat kleine
+    # verschillen in letterhoogte toe, maar koppelt geen losse tekstregels.
+    candidates: list[tuple[float, float]] = []
+    for vraag in labels["vraag"]:
+        for antwoord in labels["antwoord"]:
+            for scores in labels["scores"]:
+                centers = [
+                    (vraag.y0 + vraag.y1) / 2,
+                    (antwoord.y0 + antwoord.y1) / 2,
+                    (scores.y0 + scores.y1) / 2,
+                ]
+                if max(centers) - min(centers) <= 12:
+                    top = min(vraag.y0, antwoord.y0, scores.y0) - 9
+                    bottom = max(vraag.y1, antwoord.y1, scores.y1) + 9
+                    top = max(clip.y0, top)
+                    bottom = min(clip.y1, bottom)
+                    if bottom > top:
+                        candidates.append((top, bottom))
+
+    # Meerdere detecties van dezelfde kopregel worden samengevoegd.
+    merged: list[tuple[float, float]] = []
+    for top, bottom in sorted(candidates):
+        if merged and top <= merged[-1][1] + 2:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], bottom))
+        else:
+            merged.append((top, bottom))
+    return merged
+
+
+def _remove_cv_header_and_compress_whitespace(
+    image_path: Path,
+    page: fitz.Page,
+    clip: fitz.Rect,
+    *,
+    scale_x: float,
+    scale_y: float,
+    minimum_gap: int = 18,
+    blank_band: int = 36,
+) -> tuple[int, int]:
+    """Verwijder CV-tabelkoppen en comprimeer grote lege verticale stroken.
+
+    Dit wordt uitsluitend aangeroepen voor correctievoorschriften, vóórdat de
+    afzonderlijke paginadelen worden gestitcht. De afbeelding blijft volledig
+    paginabreed. Een witte strook wordt alleen ingekort als er over de volle
+    breedte gedurende minimaal blank_band pixels vrijwel geen inhoud staat.
+    """
+    with Image.open(image_path) as source:
+        image = source.convert("RGB")
+
+    # Verwijder eerst herkenbare beoordelingskaderkoppen. De cropband wordt
+    # vanuit PDF-tekstcoördinaten naar de lokale afbeelding teruggerekend.
+    draw = ImageDraw.Draw(image)
+    for top, bottom in _cv_header_bands(page, clip):
+        y0 = max(0, int((top - clip.y0) * scale_y) - 2)
+        y1 = min(image.height, int((bottom - clip.y0) * scale_y) + 2)
+        if y1 > y0:
+            draw.rectangle((0, y0, image.width, y1), fill="white")
+    del draw
+
+    # Bepaal per beeldrij hoeveel pixels duidelijk donkerder zijn dan wit.
+    # Een kleine hoeveelheid ruis/anti-aliasing mag een lege regel niet
+    # onterecht als inhoud laten tellen.
+    gray = image.convert("L")
+    row_counts = []
+    for y in range(gray.height):
+        row = gray.crop((0, y, gray.width, y + 1))
+        histogram = row.histogram()
+        row.close()
+        row_counts.append(sum(histogram[:246]))
+
+    # Maak intervallen van lange, vrijwel volledig witte stroken. Houd tussen
+    # inhoudsblokken minimum_gap pixels over zodat alinea's niet tegen elkaar
+    # worden gedrukt. Korte witregels en normale regelafstand blijven intact.
+    blank_runs: list[tuple[int, int]] = []
+    run_start: int | None = None
+    # Een rij geldt als leeg als minder dan 0,15% van de pixels inhoud bevat.
+    row_limit = max(2, int(image.width * 0.0015))
+    for y, count in enumerate(row_counts + [row_limit + 1]):
+        is_blank = count <= row_limit
+        if is_blank and run_start is None:
+            run_start = y
+        elif not is_blank and run_start is not None:
+            if y - run_start >= blank_band:
+                blank_runs.append((run_start, y))
+            run_start = None
+
+    # Bouw de afbeelding opnieuw op, waarbij uitsluitend het deel van iedere
+    # lange lege strook boven minimum_gap wordt overgeslagen.
+    if blank_runs:
+        pieces: list[Image.Image] = []
+        cursor = 0
+        for top, bottom in blank_runs:
+            keep_bottom = min(bottom, top + minimum_gap)
+            if top > cursor:
+                pieces.append(image.crop((0, cursor, image.width, top)))
+            if keep_bottom > top:
+                pieces.append(image.crop((0, top, image.width, keep_bottom)))
+            cursor = bottom
+        if cursor < image.height:
+            pieces.append(image.crop((0, cursor, image.width, image.height)))
+
+        new_height = sum(piece.height for piece in pieces)
+        compacted = Image.new("RGB", (image.width, new_height), "white")
+        y = 0
+        for piece in pieces:
+            compacted.paste(piece, (0, y))
+            y += piece.height
+            piece.close()
+        image.close()
+        image = compacted
+
+    # Schrijf de opgeschoonde CV-paginauitsnede terug voordat de stitcher
+    # wordt aangeroepen. Andere documenttypen komen niet in deze functie.
+    image.save(image_path, format="PNG", optimize=True)
+    image.close()
+    gray.close()
+    return 0, 0
+
+
 def _stitch_vertical(segment_paths: list[Path], output_path: Path, *, gap: int = 24) -> None:
     """Stitch CV-paginadelen verticaal tot één doorlopend vraagfragment."""
     images: list[Image.Image] = []
@@ -1561,27 +1703,20 @@ def generate_question_fragments(
                     _mask_marginal_boxes(target, marginal_boxes[page_index], clip,
                                          pixmap.width / clip.width, pixmap.height / clip.height)
 
-                    # Stap 8 is de enige workflowstap waarin deze extra
-                    # pixelcrop wordt toegepast. Eerst zijn de herhaalde
-                    # marge-elementen wit gemaakt; daarna verwijderen we
-                    # uitsluitend de resterende witte boven- en onderstroken
-                    # van dit afzonderlijke CV-paginadeel.
-                    trim_top, trim_bottom = _trim_whitespace(target)
-
-                    # De visuele crop verandert ook de relatie met de PDF.
-                    # Werk daarom de clipcoördinaten bij met dezelfde
-                    # renderverhouding. De interface kan zo sleepbewegingen
-                    # op het samengestelde fragment nog steeds terugrekenen
-                    # naar de juiste plek in de oorspronkelijke PDF.
-                    if trim_top or trim_bottom:
-                        scale_y = pixmap.height / clip.height
-                        clip = fitz.Rect(
-                            clip.x0,
-                            clip.y0 + trim_top / scale_y,
-                            clip.x1,
-                            clip.y1 - trim_bottom / scale_y,
-                        )
-                        rendered_height -= trim_top + trim_bottom
+                    # Stap 8: haal de vaste beoordelingskaderkoppen en
+                    # grote lege verticale stroken weg uit ieder afzonderlijk
+                    # CV-paginadeel. Dit gebeurt nadrukkelijk vóór het
+                    # samenvoegen, zodat de witruimte niet in de gestitchte
+                    # afbeelding terechtkomt.
+                    _remove_cv_header_and_compress_whitespace(
+                        target,
+                        page,
+                        clip,
+                        scale_x=pixmap.width / clip.width,
+                        scale_y=pixmap.height / clip.height,
+                    )
+                    with Image.open(target) as cleaned:
+                        rendered_height = cleaned.height
 
                 segments.append({
                     "page_index": page_index,
