@@ -262,6 +262,46 @@ def _repeated_marginal_boxes(pdf: fitz.Document) -> list[list[list[float]]]:
         result.append(page_boxes)
     return result
 
+
+def _repeated_footer_top(
+    page: fitz.Page,
+    repeated_boxes: list[list[float]],
+    *,
+    margin_fraction: float = 0.75,
+    safety_padding: float = 8.0,
+) -> float | None:
+    """Bepaal een veilige ondergrens vóór aantoonbaar herhaalde footers.
+
+    Alleen tekstvakken die op meerdere bronpagina's op vrijwel dezelfde
+    relatieve positie zijn aangetroffen, komen in repeated_boxes terecht.
+    Deze functie beperkt die selectie verder tot de onderste 25 procent van
+    de pagina. De bovenkant van het hoogste herkende footerelement vormt de
+    cropgrens. Een kleine veiligheidsmarge houdt de ruimte direct boven de
+    footer intact.
+
+    Belangrijk: er wordt niet gezocht naar 'witruimte' of naar een willekeurige
+    horizontale lijn. Daardoor kan een inhoudelijke tekstregel onderaan een
+    pagina niet zelfstandig als footer worden aangemerkt.
+    """
+    footer_boxes = [
+        box for box in repeated_boxes
+        if len(box) == 4 and float(box[1]) >= page.rect.height * margin_fraction
+    ]
+    if not footer_boxes:
+        return None
+
+    # De bovenste positie van alle herkende footerelementen is bepalend.
+    # Door de veiligheidsmarge blijft ook een eventuele dunne scheidingslijn
+    # boven de footer behouden.
+    footer_top = min(float(box[1]) for box in footer_boxes)
+    crop_bottom = max(0.0, footer_top - safety_padding)
+
+    # Een crop die vrijwel de hele pagina zou verwijderen is nooit veilig.
+    if crop_bottom < page.rect.height * 0.50:
+        return None
+    return crop_bottom
+
+
 def _mask_marginal_boxes(image_path: Path, boxes: list[list[float]], clip: fitz.Rect,
                          scale_x: float, scale_y: float) -> None:
     """Bedek uitsluitend herhaalde kop-/voettekst buiten de vraaginhoud."""
@@ -311,13 +351,13 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                         start_y: float = 0.0) -> dict[str, Any]:
     """Rasteriseer de bronpagina's en voeg ze samen zonder inhoud weg te poetsen.
 
-    Dit werkvlak wordt gebruikt vóór de visuele fragmentcontrole. Daarom geldt
-    hier een strikte regel: de PDF-pagina is de bron van waarheid en de pixels
-    worden niet inhoudelijk aangepast. We verwijderen dus geen kopteksten,
-    paginanummers, documentcodes of tekst die toevallig op een herhaalde plek
-    staat. Ook automatisch trimmen op basis van 'niet-witte' pixels is hier
-    uitgeschakeld; zulke heuristieken kunnen lichte tekst, dunne lijnen of
-    delen van een regel onbedoeld afsnijden.
+    Dit werkvlak wordt gebruikt vóór de visuele fragmentcontrole. Daarom
+    blijft de PDF-pagina de bron van waarheid. Alleen aantoonbaar herhaalde
+    footertekst in de onderste paginamarge wordt als geheel afgesneden. De
+    herkenning vereist dezelfde tekst op dezelfde relatieve positie op
+    meerdere pagina's; gewone inhoud en vraagregels blijven daardoor staan.
+    Er wordt niet op niet-witte pixels getrimd en er worden geen willekeurige
+    horizontale stroken verwijderd.
 
     Alleen start_y vormt een expliciete uitsnede voor documenten zoals het
     correctievoorschrift, waar de gebruiker/workflow bewust pas bij het
@@ -345,11 +385,19 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                     "De gekozen paginagrens bevat geen renderbare inhoudspagina's."
                 )
 
+            # Herhaalde kop- en voetteksten worden één keer op de originele
+            # PDF-tekstlaag vastgesteld. De helper vereist herhaling op
+            # dezelfde relatieve positie; een losse inhoudsregel onderaan
+            # een pagina is dus geen reden om te croppen.
+            repeated_margins = _repeated_marginal_boxes(pdf)
+
             for page_index in range(start_page, last_page + 1):
                 page = pdf[page_index]
 
-                # Rasteriseer de volledige originele pagina. Geen maskers,
-                # tekstherkenning, footerfilters of automatische crops.
+                # Rasteriseer eerst de volledige originele pagina. Pas daarna
+                # passen we uitsluitend een aantoonbaar herhaalde footer-crop
+                # toe. Zo blijven de bronpixels boven de footergrens exact
+                # behouden en worden vraagstartankers niet verplaatst.
                 pixmap = page.get_pixmap(
                     matrix=fitz.Matrix(render_scale, render_scale),
                     alpha=False,
@@ -361,33 +409,64 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                     pixmap.samples,
                 )
 
-                # Alleen de expliciet ingestelde start_y op de eerste pagina
-                # mag inhoud boven een vooraf bepaalde documentgrens uitsluiten.
+                # De eerste pagina kan bij CV's bewust midden op de pagina
+                # beginnen. Die expliciete startgrens wordt eerst toegepast.
                 crop_origin_y = 0
                 if page_index == start_page and start_y > 0:
                     crop_origin_y = max(
                         0,
                         min(rendered.height, round(float(start_y) * render_scale)),
                     )
-                    rendered = rendered.crop(
+                    cropped = rendered.crop(
                         (0, crop_origin_y, rendered.width, rendered.height)
                     )
+                    rendered.close()
+                    rendered = cropped
+
+                # Snijd de onderste paginamarge alleen weg wanneer meerdere
+                # pagina's hetzelfde footer-element op dezelfde plek hebben.
+                # De grens ligt boven het eerste herkende footerelement; alle
+                # inhoud daarboven blijft onaangeroerd.
+                footer_top = _repeated_footer_top(
+                    page, repeated_margins[page_index]
+                )
+                crop_bottom = pixmap.height
+                if footer_top is not None:
+                    crop_bottom = min(
+                        crop_bottom,
+                        max(0, round(footer_top * render_scale)),
+                    )
+                    # crop_bottom is een absolute rendercoördinaat; corrigeer
+                    # die voor een eventuele start_y-crop op de eerste pagina.
+                    local_bottom = max(0, crop_bottom - crop_origin_y)
+                    if local_bottom >= rendered.height:
+                        local_bottom = rendered.height
+                    if 0 < local_bottom < rendered.height:
+                        cropped = rendered.crop(
+                            (0, 0, rendered.width, local_bottom)
+                        )
+                        rendered.close()
+                        rendered = cropped
+                    else:
+                        crop_bottom = pixmap.height
 
                 page_images.append(rendered)
                 page_meta.append({
                     "page_number": page_index + 1,
                     "source_width": float(page.rect.width),
                     "source_height": float(page.rect.height),
-                    # crop_pixels beschrijft de exacte bronuitsnede in
-                    # gerenderde pixels. Er is geen verborgen trim-offset.
+                    # Leg zowel de expliciete startgrens als de veilige
+                    # footergrens vast. De bovengrens is inclusief de
+                    # behouden pixels en maakt coördinaten reproduceerbaar.
                     "crop_pixels": [
                         0,
                         crop_origin_y,
                         pixmap.width,
-                        pixmap.height,
+                        crop_origin_y + rendered.height,
                     ],
                     "render_width": pixmap.width,
-                    "render_height": pixmap.height - crop_origin_y,
+                    "render_height": rendered.height,
+                    "footer_cropped": footer_top is not None,
                 })
 
         if not page_images:
