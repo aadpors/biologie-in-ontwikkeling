@@ -521,11 +521,15 @@ def _cv_header_bands(page: fitz.Page, clip: fitz.Rect) -> list[tuple[float, floa
             continue
         for line in block.get("lines", []):
             for span in line.get("spans", []):
-                text = " ".join(str(span.get("text", "")).casefold().split())
-                if text in labels:
-                    rect = fitz.Rect(span.get("bbox", (0, 0, 0, 0)))
-                    if rect.intersects(clip):
-                        labels[text].append(rect)
+                # PDF's slaan de drie kolomkoppen soms als één tekstspan op
+                # en soms als drie afzonderlijke spans. Splits daarom de
+                # spaninhoud in woorden, maar behoud de bijbehorende bbox.
+                words = re.findall(r"[a-z]+", str(span.get("text", "")).casefold())
+                rect = fitz.Rect(span.get("bbox", (0, 0, 0, 0)))
+                if rect.intersects(clip):
+                    for word in set(words):
+                        if word in labels:
+                            labels[word].append(rect)
 
     # De labels horen bij één tabelkop als hun verticale middenposities dicht
     # bij elkaar liggen. Een tolerantie van 12 PDF-punten laat kleine
@@ -602,17 +606,33 @@ def _remove_cv_header_and_compress_whitespace(
     # inhoudsblokken minimum_gap pixels over zodat alinea's niet tegen elkaar
     # worden gedrukt. Korte witregels en normale regelafstand blijven intact.
     blank_runs: list[tuple[int, int]] = []
-    run_start: int | None = None
     # Een rij geldt als leeg als minder dan 0,15% van de pixels inhoud bevat.
     row_limit = max(2, int(image.width * 0.0015))
-    for y, count in enumerate(row_counts + [row_limit + 1]):
-        is_blank = count <= row_limit
-        if is_blank and run_start is None:
-            run_start = y
-        elif not is_blank and run_start is not None:
-            if y - run_start >= blank_band:
-                blank_runs.append((run_start, y))
-            run_start = None
+    # Dunne horizontale kaderlijnen of een enkel los teken mogen een verder
+    # lege strook niet in twee onbruikbare delen knippen. Sta daarom maximaal
+    # twee bezette rijen binnen een lege strook toe.
+    y = 0
+    while y < len(row_counts):
+        if row_counts[y] > row_limit:
+            y += 1
+            continue
+        run_start = y
+        last_blank = y
+        occupied_rows = 0
+        y += 1
+        while y < len(row_counts):
+            if row_counts[y] <= row_limit:
+                last_blank = y
+                y += 1
+                continue
+            occupied_rows += 1
+            if occupied_rows > 2:
+                break
+            y += 1
+        run_end = last_blank + 1
+        if run_end - run_start >= blank_band:
+            blank_runs.append((run_start, run_end))
+        y = max(y, run_end)
 
     # Bouw de afbeelding opnieuw op, waarbij uitsluitend het deel van iedere
     # lange lege strook boven minimum_gap wordt overgeslagen.
