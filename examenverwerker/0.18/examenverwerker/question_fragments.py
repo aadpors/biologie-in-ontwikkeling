@@ -1234,12 +1234,13 @@ def generate_question_fragments(
                 if document_type == "correctievoorschrift":
                     _mask_marginal_boxes(target, marginal_boxes[page_index], clip,
                                          pixmap.width / clip.width, pixmap.height / clip.height)
-                _trim_whitespace(target)
-                # De daadwerkelijke hoogte na trimmen is de maat die in de
-                # gestitchte afbeelding wordt gebruikt; gebruik dus niet de
-                # oorspronkelijke pixmaphoogte voor de sleepberekening.
-                with Image.open(target) as rendered_image:
-                    rendered_height = rendered_image.height
+                # Behoud de volledige expliciete PDF-clip. Automatisch
+                # trimmen op basis van witte pixels is hier niet nodig: de
+                # vraagstartankers en fragmentgrenzen bepalen al de uitsnede.
+                # Een tweede pixelheuristiek kan lichte tekst, dunne lijnen of
+                # delen van tekens aan de boven-/onderrand alsnog afsnijden.
+                # De pixmaphoogte is daarom exact de hoogte van het fragment.
+                rendered_height = pixmap.height
                 segments.append({
                     "page_index": page_index,
                     "page_number": page_index + 1,
