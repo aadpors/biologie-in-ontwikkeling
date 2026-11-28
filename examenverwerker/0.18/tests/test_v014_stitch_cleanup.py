@@ -252,17 +252,15 @@ class StitchedPageCleanupTests(unittest.TestCase):
             )
             self.assertEqual(len(metadata["pages"]), 3)
 
-            # Ook een herkenbaar oplopend paginanummer blijft staan. Stap 3
-            # is een controlewerkvlak en mag geen tekst of cijfers wegpoetsen.
+            # De echte paginanummers op pagina 1 en 3 worden als herhaalde
+            # footer herkend en afgesneden. Het afwijkende nummer 28 op
+            # pagina 2 is een vraagnummer en moet volledig behouden blijven.
+            self.assertTrue(metadata["pages"][0]["footer_cropped"])
+            self.assertFalse(metadata["pages"][1]["footer_cropped"])
+            self.assertTrue(metadata["pages"][2]["footer_cropped"])
             for page_meta in metadata["pages"]:
                 self.assertEqual(page_meta["crop_pixels"][1], 0)
-                self.assertEqual(
-                    page_meta["crop_pixels"][3], page_meta["render_height"],
-                    "Een bronpagina is vóór de visuele controle ingekort.",
-                )
 
-            # Het afwijkende nummer 28 is een vraagnummer. Het moet zowel in
-            # de cropmetadata als in de uiteindelijke gestitchte pixels staan.
             question_page = metadata["pages"][1]
             self.assertGreater(
                 question_page["crop_pixels"][3], 760,
@@ -305,9 +303,53 @@ class StitchedPageCleanupTests(unittest.TestCase):
             self.assertEqual(len(metadata["pages"]), 2)
             for page_meta in metadata["pages"]:
                 self.assertEqual(page_meta["crop_pixels"][1], 0)
-                self.assertEqual(
-                    page_meta["crop_pixels"][3], page_meta["render_height"],
-                    "Een herhaald paginanummer heeft de bronpagina ingekort.",
+                self.assertTrue(
+                    page_meta["footer_cropped"],
+                    "Een aantoonbaar herhaald paginanummer is niet als footer afgesneden.",
+                )
+                self.assertLess(
+                    page_meta["render_height"],
+                    round(page_meta["source_height"]),
+                )
+
+    def test_repeated_text_footer_is_cropped_but_content_above_is_preserved(self):
+        """Een herhaalde documentfooter verdwijnt zonder inhoud erboven te wijzigen."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "repeated-footer.pdf"
+            output = root / "repeated-footer-long.png"
+
+            pdf = fitz.open()
+            for page_number in range(2):
+                page = pdf.new_page(width=600, height=800)
+                page.insert_text(
+                    (55, 150),
+                    f"Volledige inhoudelijke vraagtekst op pagina {page_number + 1}.",
+                    fontsize=12,
+                )
+                page.insert_text(
+                    (55, 780),
+                    "VW-1018-a-26-2-o  |  Calvijn College",
+                    fontsize=9,
+                )
+            pdf.save(source)
+            pdf.close()
+
+            metadata = build_stitched_exam(
+                source, output, start_page=0, render_scale=1.0
+            )
+            self.assertEqual(len(metadata["pages"]), 2)
+            self.assertTrue(all(item["footer_cropped"] for item in metadata["pages"]))
+            for item in metadata["pages"]:
+                self.assertLess(item["crop_pixels"][3], 780)
+                self.assertGreater(item["crop_pixels"][3], 700)
+
+            # De inhoudelijke regel op pagina 1 moet nog steeds zichtbaar zijn.
+            with Image.open(output) as stitched:
+                content_area = stitched.crop((45, 130, 450, 170))
+                self.assertGreater(
+                    sum(1 for pixel in content_area.convert("L").getdata() if pixel < 180),
+                    0,
                 )
 
     def test_standalone_exam_code_in_footer_is_preserved(self):
