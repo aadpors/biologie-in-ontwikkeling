@@ -349,8 +349,11 @@ class StitchedPageCleanupTests(unittest.TestCase):
             self.assertEqual(len(metadata["pages"]), 2)
             self.assertTrue(all(item["footer_cropped"] for item in metadata["pages"]))
             for item in metadata["pages"]:
-                self.assertLess(item["crop_pixels"][3], 780)
-                self.assertGreater(item["crop_pixels"][3], 700)
+                # De footergrens wordt eerst toegepast; daarna wordt ook de
+                # grote lege ruimte tussen de vraagtekst en footer weggesneden.
+                self.assertTrue(item["footer_cropped"])
+                self.assertGreater(item["whitespace_trim_bottom"], 500)
+                self.assertLess(item["crop_pixels"][3], 220)
 
             # De inhoudelijke regel op pagina 1 moet nog steeds zichtbaar zijn.
             with Image.open(output) as stitched:
