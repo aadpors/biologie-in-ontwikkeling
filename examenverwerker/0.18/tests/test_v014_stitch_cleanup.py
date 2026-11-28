@@ -33,18 +33,16 @@ class StitchedPageCleanupTests(unittest.TestCase):
             crop = metadata["pages"][0]["crop_pixels"]
             full_render_height = metadata["pages"][0]["source_height"] * 1.25
 
-            # De bovenmarge mag worden verkleind, maar de volledige
-            # inhoudelijke tekst én de footer/paginateller blijven zichtbaar.
-            # De cropmetadata beschrijft nu de exacte bronuitsnede na het
-            # veilig verwijderen van uitsluitend buitenste witte marges.
-            self.assertGreaterEqual(crop[1], 0)
-            self.assertLess(crop[3], full_render_height)
-            self.assertGreater(crop[3], 700)
+            # Het werkbeeld behoudt de volledige bronpagina. Witruimte wordt
+            # pas bij de automatische fragmentselectie als scheidingsruimte
+            # gebruikt; de bronafbeelding zelf wordt niet bijgesneden.
+            self.assertEqual(crop[1], 0)
+            self.assertEqual(crop[3], full_render_height)
             self.assertTrue(output.is_file())
             with Image.open(output) as stitched:
                 self.assertEqual(stitched.height, metadata["height"])
-                # Controleer dat de footerregel nog aanwezig is, ook al is
-                # de grote lege ondermarge erbuiten weggehaald.
+                # Controleer dat de footerregel op de oorspronkelijke
+                # ondermarge behouden blijft.
                 footer_area = stitched.crop((35, stitched.height - 60, 580, stitched.height))
                 self.assertGreater(
                     sum(1 for pixel in footer_area.convert("L").getdata() if pixel < 180),
