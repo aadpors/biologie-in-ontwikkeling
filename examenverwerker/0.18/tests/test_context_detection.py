@@ -30,6 +30,63 @@ class ContextDetectionTests(unittest.TestCase):
             self.assertEqual(context["to_question"], 2)
             self.assertTrue((root / "derived" / context["filename"]).is_file())
 
+    def test_continuation_without_heading_on_next_page_does_not_split_context(self):
+        """Doorlopende tekst op pagina 2 hoort niet automatisch een nieuwe contextgroep."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc = fitz.open()
+            page1 = doc.new_page()
+            page1.insert_text((60, 70), "Nieuwe context", fontsize=16)
+            page1.insert_textbox((60, 100, 520, 260),
+                "Dit is een uitgebreide introductie over een biologisch onderwerp. "
+                "De tekst beschrijft de achtergrond en de belangrijkste gegevens. "
+                "De context loopt door naar de volgende pagina.", fontsize=10)
+            page1.insert_text((60, 360), "Vraag 1", fontsize=10)
+            page2 = doc.new_page()
+            page2.insert_textbox((60, 80, 520, 250),
+                "Deze alinea is het vervolg van de context op de vorige pagina. "
+                "Er staat geen nieuwe kop en de tekst hoort inhoudelijk bij hetzelfde onderwerp. "
+                "Dit moet geen afzonderlijke contextgroep opleveren.", fontsize=10)
+            page2.insert_text((60, 360), "Vraag 2", fontsize=10)
+            path = root / "continued.pdf"
+            doc.save(path)
+            doc.close()
+            result = generate_context_candidates(path,
+                [{"question_number":1,"page_index":0,"pdf_bbox":[60,350,90,365]},
+                 {"question_number":2,"page_index":1,"pdf_bbox":[60,350,90,365]}],
+                root / "derived")
+            self.assertEqual(result["context_count"], 1)
+            self.assertEqual(result["contexts"][0]["from_question"], 1)
+            self.assertEqual(result["contexts"][0]["to_question"], 2)
+
+    def test_new_large_heading_on_following_page_starts_new_context(self):
+        """Een duidelijke grotere kop op pagina 2 blijft een nieuw contextvoorstel."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc = fitz.open()
+            page1 = doc.new_page()
+            page1.insert_text((60, 70), "Context één", fontsize=16)
+            page1.insert_textbox((60, 100, 520, 260),
+                "Een langere introductie met voldoende woorden om als context te worden herkend. "
+                "Deze tekst hoort bij de eerste vraag.", fontsize=10)
+            page1.insert_text((60, 360), "Vraag 1", fontsize=10)
+            page2 = doc.new_page()
+            page2.insert_text((60, 70), "Context twee", fontsize=18)
+            page2.insert_textbox((60, 100, 520, 260),
+                "Een tweede onderwerp met eigen achtergrondinformatie. "
+                "Deze tekst is een zelfstandige context en hoort bij een andere vraag.", fontsize=10)
+            page2.insert_text((60, 360), "Vraag 2", fontsize=10)
+            path = root / "new-topic.pdf"
+            doc.save(path)
+            doc.close()
+            result = generate_context_candidates(path,
+                [{"question_number":1,"page_index":0,"pdf_bbox":[60,350,90,365]},
+                 {"question_number":2,"page_index":1,"pdf_bbox":[60,350,90,365]}],
+                root / "derived")
+            self.assertEqual(result["context_count"], 2)
+            self.assertEqual(result["contexts"][0]["to_question"], 1)
+            self.assertEqual(result["contexts"][1]["from_question"], 2)
+
     def test_context_review_requires_all_contexts_and_valid_question_range(self):
         payload = {"contexts":[{"id":"context-p1","from_question":1,"to_question":3,"reviewed":True}]}
         result = validate_context_review(payload, {"context-p1"}, {1,2,3,4})
