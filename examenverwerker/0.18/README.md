@@ -42,6 +42,18 @@ De leerkring omvat vraagstarts, fragmentgrenzen en contextgroepen. Vraagstartken
 - `test-data/` is uitgesloten van Git.
 
 
+## Testpakket downloaden
+
+Na een volledig geslaagde GitHub Actions-test bouwt de ontwikkelbranch automatisch
+een Windows-testpakket. Open de geslaagde workflowrun bij pull request #42,
+download het artifact **examenverwerker-0.18.8-test** en pak de zip uit in een
+eigen testmap. Start daarna `start-test.bat`.
+
+De testlauncher gebruikt een afzonderlijke gegevensmap. Importeer voor de test
+een kopie van een examen; de bestaande examenbibliotheek wordt niet gewijzigd.
+Gebruik het pakket niet als productieversie zolang pull request #42 niet is
+beoordeeld en samengevoegd.
+
 ## Lokale start en versies herkennen
 
 - Start de applicatie vanuit deze map met `start.bat` of `start.ps1`. De scripts tonen bij het starten de versie en de lokale URL.
