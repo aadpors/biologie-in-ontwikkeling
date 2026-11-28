@@ -7,7 +7,7 @@ from pathlib import Path
 import fitz
 from PIL import Image, ImageDraw
 
-from examenverwerker.question_fragments import build_stitched_exam, propose_stitched_question_selections, cv_model_start, normalise_stitched_selections, generate_question_fragments
+from examenverwerker.question_fragments import build_stitched_exam, propose_stitched_question_selections, cv_model_start, normalise_stitched_selections, generate_question_fragments, _remove_cv_header_and_compress_whitespace
 from examenverwerker.context_detection import generate_context_candidates
 
 
@@ -514,6 +514,54 @@ class StitchedPageCleanupTests(unittest.TestCase):
             with Image.open(output / segment["filename"]) as image:
                 self.assertLess(image.height, 1050)
                 self.assertGreater(image.width, 800)
+
+
+    def test_cv_header_and_large_white_gap_are_removed_before_stitching(self):
+        """CV-kaderkoppen en grote witstroken verdwijnen vóór de stitch."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "cv-header.pdf"
+            image_path = root / "cv-page.png"
+
+            pdf = fitz.open()
+            page = pdf.new_page(width=600, height=800)
+
+            # Teken het herkenbare beoordelingskader met de drie kolomkoppen.
+            page.draw_rect(fitz.Rect(30, 55, 570, 100), color=(0, 0, 0), width=0.8)
+            page.insert_text((45, 83), "Vraag", fontsize=11)
+            page.insert_text((220, 83), "Antwoord", fontsize=11)
+            page.insert_text((470, 83), "Scores", fontsize=11)
+
+            # De echte beoordelingsinhoud staat ruim onder de kaderkop.
+            page.insert_text((45, 180), "Noem twee kenmerken van het organisme.", fontsize=12)
+            page.insert_text((45, 650), "Het juiste antwoord bevat beide kenmerken.", fontsize=12)
+            pdf.save(source)
+            pdf.close()
+
+            with fitz.open(source) as source_pdf:
+                source_page = source_pdf[0]
+                clip = source_page.rect
+                pixmap = source_page.get_pixmap(matrix=fitz.Matrix(1.5, 1.5), clip=clip)
+                pixmap.save(image_path)
+
+                with Image.open(image_path) as before:
+                    original_height = before.height
+
+                _remove_cv_header_and_compress_whitespace(
+                    image_path,
+                    source_page,
+                    clip,
+                    scale_x=1.5,
+                    scale_y=1.5,
+                )
+
+                with Image.open(image_path) as after:
+                    # De grote lege strook tussen de twee inhoudsblokken is
+                    # ingekort; de afbeelding behoudt de oorspronkelijke breedte.
+                    self.assertLess(after.height, original_height - 300)
+                    self.assertEqual(after.width, pixmap.width)
+                    # De oorspronkelijke koppositie is wit gemaakt.
+                    self.assertEqual(after.getpixel((70, 90)), (255, 255, 255))
 
 
 class ContextProposalTests(unittest.TestCase):
