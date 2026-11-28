@@ -1,3 +1,12 @@
+# Versie 0.18.8 — veilig toepassen van geleerde fragmentgrenzen
+
+- De zelflerende fragmentcorrectie begrenst een nieuwe vraagstart nu expliciet tot ná de oorspronkelijke onderrand van de voorgaande vraag.
+- De onderrand van ieder vraagfragment wordt bepaald ten opzichte van de aangepaste start van de volgende vraag. Een grote historische correctie kan daardoor geen overlap veroorzaken.
+- Wanneer een geleerde correctie geen veilige combinatie van witte grensrijen oplevert, blijft het oorspronkelijke automatische voorstel behouden.
+- De visuele contextfragmenten worden door de leerlaag niet gewijzigd.
+- Een regressietest dekt nu ook uitzonderlijk grote geleerde offsets af.
+- De interface- en documentatieversie is bijgewerkt naar 0.18.8.
+
 # Versie 0.18.7 — daadwerkelijke adaptieve fragmentgrenzen
 
 - Grenscorrecties bij vraagfragmenten worden nu actief vanaf drie expliciet gecontroleerde fragmenten per documenttype (in plaats van vijf).
