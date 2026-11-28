@@ -1699,22 +1699,24 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
                 sort_keys=True, ensure_ascii=False, separators=(",", ":"),
             ).encode("utf-8")).hexdigest()
             if evidence.get("stitched_learning_feedback_key") != feedback_key:
-                STORE.record_fragment_feedback(
-                    exam_id,
-                    "fragment_boundaries:opgaven_stitched_pixels",
-                    document["sha256"],
-                    {"examples": [
-                        {"question_number": number,
-                         "top": round(float(item["top"]), 2),
-                         "bottom": round(float(item["bottom"]), 2)}
-                        for number, item in automatic_by_number.items()
-                        if number in {example["question_number"] for example in boundary_examples}
-                    ]},
-                    {"examples": boundary_examples},
-                    {"reviewed_by_user": True,
-                     "reviewed_boundary_count": len(boundary_examples),
-                     "coordinate_system": "stitched_image_pixels"},
-                )
+                if boundary_examples:
+                    STORE.record_fragment_feedback(
+                        exam_id,
+                        "fragment_boundaries:opgaven_stitched_pixels",
+                        document["sha256"],
+                        {"examples": [
+                            {"question_number": number,
+                             "top": round(float(item["top"]), 2),
+                             "bottom": round(float(item["bottom"]), 2)}
+                            for number, item in automatic_by_number.items()
+                            if number in {example["question_number"] for example in boundary_examples}
+                        ]},
+                        {"examples": boundary_examples},
+                        {"reviewed_by_user": True,
+                         "reviewed_boundary_count": len(boundary_examples),
+                         "coordinate_system": "stitched_image_pixels"},
+                    )
+    
                 if context_boundary_examples:
                     STORE.record_fragment_feedback(
                         exam_id,
