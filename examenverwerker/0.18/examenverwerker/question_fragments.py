@@ -529,9 +529,10 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
     footertekst in de onderste paginamarge wordt als geheel afgesneden. De
     herkenning vereist dezelfde tekst op dezelfde relatieve positie op
     meerdere pagina's; gewone inhoud en vraagregels blijven daardoor staan.
-    Grote witte boven- en ondermarges worden na het renderen veilig
-    weggesneden: alleen de ruimte buiten de eerste en laatste zichtbare pixel,
-    met ruime veiligheidsmarge. Witruimte midden in de pagina blijft staan.
+    Ook grote witte buitenmarges blijven in dit werkbeeld behouden. De
+    automatische fragmentindeling gebruikt volledig witte rijen als veilige
+    grensposities en kan lege vlakken overslaan zonder de bronpagina zelf
+    bij te snijden. Zo blijft de volledige pagina beschikbaar voor controle.
 
     Alleen start_y vormt een expliciete uitsnede voor documenten zoals het
     correctievoorschrift, waar de gebruiker/workflow bewust pas bij het
