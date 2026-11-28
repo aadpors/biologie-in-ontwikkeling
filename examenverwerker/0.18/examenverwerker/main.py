@@ -2362,8 +2362,17 @@ def skip_optional_supplement(exam_id: str):
     if missing:
         raise HTTPException(409, {"message": "Eerdere stappen zijn nog niet afgerond.", "missing": missing})
     changed = []
-    for key in ("supplement_starts", "supplement_fragments"):
-        if STORE.complete_step(exam_id, key, {"not_applicable": True, "reviewed": True}):
+    # Zonder aanvullings-PDF zijn niet alleen de twee documentstappen
+    # overbodig, maar ook de inhoudelijke samenvoegstap. Rond alle drie
+    # expliciet af als 'niet van toepassing'. Daardoor kan de workflow direct
+    # doorgaan naar antwoordherkenning en hoeft de docent geen lege stap te
+    # openen of handmatig te bevestigen.
+    for key in ("supplement_starts", "supplement_fragments", "cv_aanvulling"):
+        if STORE.complete_step(
+            exam_id,
+            key,
+            {"not_applicable": True, "reviewed": True, "not_required": True},
+        ):
             changed.append(key)
     return {"ok": True, "not_applicable": True, "completed": changed}
 
