@@ -408,3 +408,116 @@ def apply_stitched_boundary_learning(
             0 if item.get("type") == "context" else 1,
         ),
     )
+
+
+def apply_stitched_context_learning(
+    selections: list[dict[str, Any]],
+    profile: dict[str, Any],
+    white_row_ranges: list[list[int]],
+    image_height: int,
+    question_selections: list[dict[str, Any]],
+    *,
+    leading_top: int = 0,
+    minimum_fragment_height: int = 12,
+) -> list[dict[str, Any]]:
+    """Pas geleerde pixelcorrecties toe op contextfragmenten.
+
+    Contexten liggen in de visuele ruimte vóór de eerste bijbehorende vraag.
+    Daarom worden hun grenzen begrensd door de onderrand van de voorgaande
+    vraag en de bovenrand van de eerste gekoppelde vraag. De correctie kan
+    nooit tekst van een vraag in de context opnemen of context over een
+    vraagfragment heen schuiven.
+
+    Alleen contextvoorstellen met een bestaand, exact vraagbereik worden
+    aangepast. Bij een onveilige of te kleine uitsnede blijft de oorspronkelijke
+    contextgrens behouden.
+    """
+    if not profile.get("active") or not selections or not white_row_ranges:
+        return [dict(item) for item in selections]
+
+    top_rows = sorted({int(end) for _start, end in white_row_ranges})
+    bottom_rows = sorted({int(start) for start, _end in white_row_ranges})
+    start_offset = float(profile.get("median_start_offset") or 0)
+    end_offset = float(profile.get("median_end_offset") or 0)
+
+    ordered_questions = sorted(
+        (item for item in question_selections if item.get("type") == "vraag"),
+        key=lambda item: float(item.get("top", 0)),
+    )
+    by_number = {
+        int(number): item
+        for item in ordered_questions
+        for number in item.get("question_numbers", [])
+    }
+    adjusted: list[dict[str, Any]] = []
+
+    for original in selections:
+        item = dict(original)
+        if item.get("type") != "context":
+            adjusted.append(item)
+            continue
+
+        numbers = sorted({
+            int(number) for number in item.get("question_numbers", [])
+            if isinstance(number, int)
+        })
+        first_number = numbers[0] if numbers else None
+        first_question = by_number.get(first_number) if first_number is not None else None
+        if first_question is None:
+            adjusted.append(item)
+            continue
+
+        first_top = int(round(float(first_question["top"])))
+        previous_questions = [
+            question for question in ordered_questions
+            if float(question.get("top", 0)) < first_top
+        ]
+        lower_limit = (
+            int(round(float(previous_questions[-1]["bottom"])))
+            if previous_questions else int(leading_top)
+        )
+        upper_limit = first_top
+        original_top = int(round(float(item.get("top", 0))))
+        original_bottom = int(round(float(item.get("bottom", image_height))))
+        target_top = original_top + start_offset
+        target_bottom = original_bottom + end_offset
+
+        valid_tops = [
+            row for row in top_rows
+            if lower_limit <= row <= upper_limit - minimum_fragment_height
+        ]
+        valid_bottoms = [
+            row for row in bottom_rows
+            if lower_limit + minimum_fragment_height <= row <= upper_limit
+        ]
+        if not valid_tops or not valid_bottoms:
+            adjusted.append(item)
+            continue
+
+        new_top = min(valid_tops, key=lambda row: abs(row - target_top))
+        new_bottom = min(valid_bottoms, key=lambda row: abs(row - target_bottom))
+        if new_bottom - new_top < minimum_fragment_height:
+            adjusted.append(item)
+            continue
+
+        item.update({
+            "top": int(new_top),
+            "bottom": int(new_bottom),
+            "learning_adjusted": bool(
+                new_top != original_top or new_bottom != original_bottom
+            ),
+            "learning_offsets_pixels": {
+                "start": round(start_offset, 2),
+                "end": round(end_offset, 2),
+            },
+            "learning_examples": int(profile.get("examples", 0)),
+        })
+        adjusted.append(item)
+
+    return sorted(
+        adjusted,
+        key=lambda item: (
+            float(item.get("top", 0)),
+            0 if item.get("type") == "context" else 1,
+        ),
+    )
