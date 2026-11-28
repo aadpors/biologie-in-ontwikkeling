@@ -140,6 +140,35 @@ class StitchedPageCleanupTests(unittest.TestCase):
             question = next(item for item in result if item["type"] == "vraag")
             self.assertEqual(question["bottom"], 83)
 
+    def test_automatic_fragment_skips_large_white_area_before_first_content(self):
+        """Een groot leeg vlak na de vraagstart wordt niet in het fragment opgenomen."""
+        with tempfile.TemporaryDirectory() as folder:
+            image_path = Path(folder) / "stitched.png"
+            image = Image.new("RGB", (120, 520), "white")
+            draw = ImageDraw.Draw(image)
+            draw.rectangle((10, 250, 110, 280), fill="black")
+            image.save(image_path)
+            image.close()
+
+            result = normalise_stitched_selections(
+                [{"id": "q1", "type": "vraag", "top": 50, "bottom": 400,
+                  "question_numbers": [1], "label": "Vraag 1"}],
+                [[0, 20], [230, 234], [300, 304], [490, 494]],
+                image_path,
+                image_height=520,
+                leading_top=0,
+            )
+            question = next(item for item in result if item["type"] == "vraag")
+            self.assertEqual(question["top"], 234)
+            self.assertEqual(question["bottom"], 300)
+            with Image.open(image_path) as source:
+                visible = source.crop((0, question["top"], source.width, question["bottom"]))
+                self.assertGreater(
+                    sum(1 for pixel in visible.convert("L").getdata() if pixel < 180),
+                    0,
+                    "De zichtbare vraagtekst mag niet worden afgesneden.",
+                )
+
     def test_question_number_survives_when_footer_marker_shares_its_text_line(self):
         """Een vraagnummer op dezelfde regel als een paginateller mag niet verdwijnen."""
         with tempfile.TemporaryDirectory() as folder:
