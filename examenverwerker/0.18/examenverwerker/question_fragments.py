@@ -247,10 +247,14 @@ def _repeated_marginal_boxes(pdf: fitz.Document) -> list[list[list[float]]]:
     for page_index, page_spans in enumerate(spans_by_page):
         page_boxes = []
         for key, coordinates, position in page_spans:
-            is_repeated_page_number = (
-                position is not None
-                and (page_index, position, int(key)) in repeated_numeric_entries if page_number_pattern.fullmatch(key) else False
-            )
+            # Converteer alleen spans die daadwerkelijk een los getal zijn.
+            # Een inline conditional in de samengestelde expressie kan anders
+            # int(key) alsnog uitvoeren voor tekst zoals "E. coli".
+            is_repeated_page_number = False
+            if position is not None and page_number_pattern.fullmatch(key):
+                is_repeated_page_number = (
+                    (page_index, position, int(key)) in repeated_numeric_entries
+                )
             if is_repeated_page_number or (
                 position is not None and (key, position) in repeated_text
             ):
