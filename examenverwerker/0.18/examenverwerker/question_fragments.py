@@ -249,7 +249,7 @@ def _repeated_marginal_boxes(pdf: fitz.Document) -> list[list[list[float]]]:
         for key, coordinates, position in page_spans:
             is_repeated_page_number = (
                 position is not None
-                and (page_index, position, int(key)) in repeated_numeric_entries
+                and (page_index, position, int(key)) in repeated_numeric_entries if page_number_pattern.fullmatch(key) else False
             )
             if is_repeated_page_number or (
                 position is not None and (key, position) in repeated_text
