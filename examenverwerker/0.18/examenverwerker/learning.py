@@ -295,20 +295,24 @@ def apply_stitched_boundary_learning(
     """Pas geleerde pixelcorrecties veilig toe op nieuwe stitchvoorstellen.
 
     De moderne fragmentreview werkt uitsluitend met pixelrijen van de lange
-    examenafbeelding. Deze functie gebruikt daarom dezelfde eenheid voor de
-    feedback en de nieuwe voorstellen; er vindt geen impliciete omzetting van
-    PDF-punten naar pixels plaats.
+    examenafbeelding. De feedback gebruikt daarom exact dezelfde eenheid.
+    Er vindt geen impliciete omzetting van PDF-punten naar pixels plaats.
 
-    Een bovenrand wordt op de onderste rij van een witte strook geplaatst en
-    een onderrand op de bovenste rij. Na het toepassen van de mediaan blijven
-    de grenzen dus geldige witte rijen en kunnen opeenvolgende vragen niet
-    overlappen. Bestaande, handmatig opgeslagen selecties worden door de
-    aanroepende API niet aan deze functie aangeboden.
+    De functie werkt in twee fasen:
+    1. Bepaal de nieuwe bovenranden, maar laat die nooit over de oorspronkelijke
+       onderrand van de vorige vraag schuiven.
+    2. Bepaal de onderranden binnen de ruimte tot de nieuwe bovenrand van de
+       volgende vraag.
+
+    Iedere grens wordt op een volledige witte strook geplaatst. Als een
+    correctie geen veilige fragmenthoogte oplevert, blijft het oorspronkelijke
+    voorstel voor die vraag behouden. Contextfragmenten veranderen niet.
     """
     if not profile.get("active") or not selections or not white_row_ranges:
         return [dict(item) for item in selections]
 
-    # De witte strookranden zijn de enige toegestane grensposities.
+    # Bovenranden van vraagfragmenten vallen op de onderste rij van een witte
+    # strook; onderranden vallen op de bovenste rij van een witte strook.
     top_rows = sorted({int(end) for _start, end in white_row_ranges})
     bottom_rows = sorted({int(start) for start, _end in white_row_ranges})
     start_offset = float(profile.get("median_start_offset") or 0)
@@ -318,49 +322,72 @@ def apply_stitched_boundary_learning(
         (dict(item) for item in selections if item.get("type") == "vraag"),
         key=lambda item: (float(item.get("top", 0)), float(item.get("bottom", 0))),
     )
-    adjusted_questions: list[dict[str, Any]] = []
+    if not questions:
+        return [dict(item) for item in selections]
 
-    for index, original in enumerate(questions):
-        next_top = (
-            float(questions[index + 1].get("top", image_height))
-            if index + 1 < len(questions) else float(image_height)
-        )
-        original_top = float(original.get("top", 0))
-        original_bottom = float(original.get("bottom", image_height))
+    # Fase 1: bovenranden bepalen. Een nieuwe vraag mag niet terugschuiven
+    # over de oorspronkelijke onderrand van de voorgaande vraag.
+    adjusted_tops: list[int] = []
+    previous_original_bottom = 0
+    for original in questions:
+        original_top = int(round(float(original.get("top", 0))))
+        original_bottom = int(round(float(original.get("bottom", image_height))))
         target_top = original_top + start_offset
-        target_bottom = original_bottom + end_offset
-
-        # Zoek alleen grensrijen binnen het beschikbare fragmentgebied.
+        lower_limit = max(0, previous_original_bottom)
+        upper_limit = min(image_height - 1, original_bottom - minimum_fragment_height)
         valid_tops = [
-            row for row in top_rows
-            if 0 <= row <= min(image_height - 1, original_bottom - minimum_fragment_height)
+            row for row in top_rows if lower_limit <= row <= upper_limit
         ]
         if valid_tops:
             new_top = min(valid_tops, key=lambda row: abs(row - target_top))
         else:
-            new_top = int(round(original_top))
+            # De bronselectie is al gevalideerd. Als de leerregel hier geen
+            # veilige witte grens kan vinden, gebruik dan de originele grens.
+            new_top = original_top
+        adjusted_tops.append(int(new_top))
+        previous_original_bottom = original_bottom
 
+    # Fase 2: onderranden bepalen. De bovengrens is de aangepaste start van
+    # de volgende vraag, niet de oude start. Zo kan een startcorrectie nooit
+    # een overlap met het voorgaande vraagfragment veroorzaken.
+    adjusted_questions: list[dict[str, Any]] = []
+    for index, original in enumerate(questions):
+        original_top = int(round(float(original.get("top", 0))))
+        original_bottom = int(round(float(original.get("bottom", image_height))))
+        new_top = adjusted_tops[index]
+        next_top = (
+            adjusted_tops[index + 1]
+            if index + 1 < len(adjusted_tops) else image_height
+        )
+        target_bottom = original_bottom + end_offset
         valid_bottoms = [
             row for row in bottom_rows
-            if new_top + minimum_fragment_height <= row < min(image_height, next_top)
+            if new_top + minimum_fragment_height <= row <= next_top
         ]
         if valid_bottoms:
-            new_bottom = min(valid_bottoms, key=lambda row: abs(row - target_bottom))
+            new_bottom = min(
+                valid_bottoms, key=lambda row: abs(row - target_bottom)
+            )
         else:
-            # Als een historische correctie in deze layout geen veilige
-            # combinatie oplevert, behoud dan het oorspronkelijke voorstel.
-            new_top = int(round(original_top))
-            new_bottom = int(round(original_bottom))
+            # Geen veilige combinatie: behoud beide originele grenzen.
+            new_top = original_top
+            new_bottom = original_bottom
 
-        if new_bottom - new_top < minimum_fragment_height:
-            new_top = int(round(original_top))
-            new_bottom = int(round(original_bottom))
+        # Extra defensieve controle op ongeldige hoogten en overlap. Dit vangt
+        # ook afwijkende of oude feedbackrecords af die buiten de normale
+        # bandbreedte van nieuwe examens vallen.
+        if (
+            new_bottom - new_top < minimum_fragment_height
+            or (index + 1 < len(adjusted_tops) and new_bottom > adjusted_tops[index + 1])
+        ):
+            new_top = original_top
+            new_bottom = original_bottom
 
         original.update({
             "top": int(new_top),
             "bottom": int(new_bottom),
             "learning_adjusted": bool(
-                new_top != round(original_top) or new_bottom != round(original_bottom)
+                new_top != original_top or new_bottom != original_bottom
             ),
             "learning_offsets_pixels": {
                 "start": round(start_offset, 2),
@@ -370,9 +397,14 @@ def apply_stitched_boundary_learning(
         })
         adjusted_questions.append(original)
 
-    # Houd contexten ongewijzigd en geef alle selecties terug in leesvolgorde.
-    non_questions = [dict(item) for item in selections if item.get("type") != "vraag"]
+    # Contexten blijven exact gelijk; alleen vraaggrenzen worden geleerd.
+    non_questions = [
+        dict(item) for item in selections if item.get("type") != "vraag"
+    ]
     return sorted(
         [*non_questions, *adjusted_questions],
-        key=lambda item: (float(item.get("top", 0)), 0 if item.get("type") == "context" else 1),
+        key=lambda item: (
+            float(item.get("top", 0)),
+            0 if item.get("type") == "context" else 1,
+        ),
     )
