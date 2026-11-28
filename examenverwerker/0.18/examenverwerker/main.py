@@ -35,7 +35,8 @@ from .storage import Store, resolve_shared_data_root
 from .learning import (question_start_features, build_learning_profile, learned_adjustment,
                        build_boundary_learning_profile, build_context_learning_profile,
                        apply_context_range_learning, learned_boundary_overrides,
-                       apply_stitched_boundary_learning,\n                       apply_stitched_context_learning)
+                       apply_stitched_boundary_learning,
+                       apply_stitched_context_learning)
 
 ROOT = Path(__file__).resolve().parent.parent
 # De opslag staat buiten de versie-map. Bij de eerste start van 0.17 wordt
