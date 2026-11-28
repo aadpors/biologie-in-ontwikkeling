@@ -347,11 +347,13 @@ class StitchedPageCleanupTests(unittest.TestCase):
             self.assertEqual(len(metadata["pages"]), 2)
             self.assertTrue(all(item["footer_cropped"] for item in metadata["pages"]))
             for item in metadata["pages"]:
-                # De footergrens wordt eerst toegepast; daarna wordt ook de
-                # grote lege ruimte tussen de vraagtekst en footer weggesneden.
+                # Alleen de aantoonbaar herhaalde footer wordt afgesneden.
+                # De grote witte ruimte boven de footer blijft behouden in
+                # het bronwerkbeeld en wordt later bij de fragmentgrenzen
+                # gebruikt, niet door een destructieve paginacrop verwijderd.
                 self.assertTrue(item["footer_cropped"])
-                self.assertGreater(item["whitespace_trim_bottom"], 500)
-                self.assertLess(item["crop_pixels"][3], 220)
+                self.assertEqual(item["whitespace_trim_bottom"], 0)
+                self.assertGreater(item["crop_pixels"][3], 700)
 
             # De inhoudelijke regel op pagina 1 moet nog steeds zichtbaar zijn.
             with Image.open(output) as stitched:
@@ -377,12 +379,11 @@ class StitchedPageCleanupTests(unittest.TestCase):
 
             metadata = build_stitched_exam(source, output, start_page=0, render_scale=1.0)
             crop = metadata["pages"][0]["crop_pixels"]
-            self.assertGreaterEqual(crop[1], 0)
-            self.assertGreater(crop[3], 700)
-            self.assertLess(crop[3], 800)
+            self.assertEqual(crop[1], 0)
+            self.assertEqual(crop[3], 800)
 
-    def test_large_outer_white_margins_are_trimmed_without_cutting_text_or_internal_gaps(self):
-        """Buitenmarges verdwijnen; alle tekst en witruimte binnen de inhoud blijven staan."""
+    def test_large_outer_white_margins_are_preserved_for_visual_fragment_review(self):
+        """Ook grote lege vlakken blijven zichtbaar in de volledige bronpagina."""
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             source = root / "large-white-margins.pdf"
@@ -403,15 +404,15 @@ class StitchedPageCleanupTests(unittest.TestCase):
                 source, output, start_page=0, render_scale=1.0
             )
             page_meta = metadata["pages"][0]
-            self.assertGreater(page_meta["whitespace_trim_top"], 100)
-            self.assertGreater(page_meta["whitespace_trim_bottom"], 100)
-            self.assertLess(page_meta["render_height"], 600)
+            self.assertEqual(page_meta["whitespace_trim_top"], 0)
+            self.assertEqual(page_meta["whitespace_trim_bottom"], 0)
+            self.assertEqual(page_meta["render_height"], 1000)
 
             # Alle drie regels moeten in de uiteindelijke afbeelding staan.
             # De interne lege ruimte tussen regel 2 en 3 moet eveneens
             # behouden blijven; er wordt dus niet op interne witregels getrimd.
             with Image.open(output) as stitched:
-                self.assertGreater(stitched.height, 400)
+                self.assertEqual(stitched.height, 1000)
                 for y in (250, 300, 650):
                     area = stitched.crop((45, max(0, y - page_meta["crop_pixels"][1] - 15),
                                           450, y - page_meta["crop_pixels"][1] + 8))
