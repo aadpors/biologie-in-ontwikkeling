@@ -309,183 +309,121 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                         start_page: int = 1,
                         end_page: int | None = None,
                         start_y: float = 0.0) -> dict[str, Any]:
-    """Maak één lange, opgeschoonde werkafbeelding van het examen.
+    """Rasteriseer de bronpagina's en voeg ze samen zonder inhoud weg te poetsen.
 
-    Pagina 1 wordt standaard overgeslagen omdat dit bij opgaven vaak de
-    omslag/instructiepagina is. Voor documenten die op pagina 1 beginnen,
-    wordt start_page=0 meegegeven. end_page is optioneel en inclusief; hiermee
-    kan een CV-strook eindigen vóór de administratieve slotsectie.
-    Elke pagina wordt gerenderd en de herhaalde kop-/voettekst wordt gemaskeerd.
-    Alleen verticale witmarges worden verkleind: de volledige paginabreedte
-    blijft behouden. De pagina's worden daarna verticaal gestitcht. De oorspronkelijke PDF blijft
-    volledig onaangeraakt; deze PNG is uitsluitend een selectiewerkvlak.
+    Dit werkvlak wordt gebruikt vóór de visuele fragmentcontrole. Daarom geldt
+    hier een strikte regel: de PDF-pagina is de bron van waarheid en de pixels
+    worden niet inhoudelijk aangepast. We verwijderen dus geen kopteksten,
+    paginanummers, documentcodes of tekst die toevallig op een herhaalde plek
+    staat. Ook automatisch trimmen op basis van 'niet-witte' pixels is hier
+    uitgeschakeld; zulke heuristieken kunnen lichte tekst, dunne lijnen of
+    delen van een regel onbedoeld afsnijden.
 
-    De metadata bevat per bronpagina de positie in de lange afbeelding.
-    Daardoor kunnen geselecteerde fragmenten later altijd naar de bronpagina
-    worden terugvertaald en blijven de uitsneden herleidbaar.
+    Alleen start_y vormt een expliciete uitsnede voor documenten zoals het
+    correctievoorschrift, waar de gebruiker/workflow bewust pas bij het
+    beoordelingsmodel wil beginnen. De offset wordt in crop_pixels bewaard.
+    Alle overige pagina's worden op dezelfde render-schaal volledig behouden.
+    Pagina's met verschillende breedtes worden rechts met wit aangevuld; ze
+    worden niet geschaald, zodat tekst nooit kleiner of vervormd wordt.
     """
     destination = Path(output_path)
     destination.parent.mkdir(parents=True, exist_ok=True)
     page_images: list[Image.Image] = []
     page_meta: list[dict[str, Any]] = []
+
     try:
         with fitz.open(pdf_path) as pdf:
-            last_page = len(pdf) - 1 if end_page is None else min(int(end_page), len(pdf) - 1)
+            # end_page is inclusief; standaard wordt doorgerenderd tot de
+            # laatste bronpagina. start_page blijft nulgebaseerd.
+            last_page = (
+                len(pdf) - 1
+                if end_page is None
+                else min(int(end_page), len(pdf) - 1)
+            )
             if start_page < 0 or start_page > last_page:
-                raise ValueError("De gekozen paginagrens bevat geen renderbare inhoudspagina's.")
-            marginal_boxes = _repeated_marginal_boxes(pdf)
+                raise ValueError(
+                    "De gekozen paginagrens bevat geen renderbare inhoudspagina's."
+                )
+
             for page_index in range(start_page, last_page + 1):
                 page = pdf[page_index]
-                pix = page.get_pixmap(matrix=fitz.Matrix(render_scale, render_scale), alpha=False)
-                page_path = destination.parent / f"_stitch-page-{page_index + 1:03d}.png"
-                pix.save(page_path)
-                clip = fitz.Rect(0, 0, page.rect.width, page.rect.height)
-                _mask_marginal_boxes(page_path, marginal_boxes[page_index], clip,
-                                     pix.width / clip.width, pix.height / clip.height)
-                # Gebruik de individuele glyph-coördinaten uit rawdict.
-                # Een PDF-export kan "Vraag 28  2 / 19  lees verder" als één
-                # tekstspan opslaan. De span-box omvat dan óók het vraagnummer.
-                # Door de tekst op tekenposities te mappen, maskeren we alleen
-                # de herkenbare footer-substrings en blijft de vraagtekst staan.
-                footer_boxes: list[list[float]] = []
-                footer_patterns = [
-                    re.compile(r"\b\d{1,3}\s*/\s*\d{1,3}\b"),
-                    re.compile(r"(?i)\blees\s+verder\b"),
-                    re.compile(r"(?:►|·){1,3}"),  # PyMuPDF kan de pijl als middot extraheren.
-                    re.compile(r"(?i)\b(?:VW|VMBO|HAVO|VWO)[- ]?\d{3,}(?:[- ][\w-]+)*\b"),
-                ]
-                raw_page = page.get_text("rawdict")
-                for block in raw_page.get("blocks", []):
-                    if block.get("type") != 0:
-                        continue
-                    for line in block.get("lines", []):
-                        chars: list[dict[str, Any]] = []
-                        line_text_parts: list[str] = []
-                        for span in line.get("spans", []):
-                            for char in span.get("chars", []):
-                                value = str(char.get("c", ""))
-                                if value:
-                                    chars.append(char)
-                                    line_text_parts.append(value)
-                        line_text = "".join(line_text_parts)
-                        line_bbox = line.get("bbox", [])
-                        if len(line_bbox) != 4 or float(line_bbox[1]) < page.rect.height * 0.85:
-                            continue
-                        # Markeer alleen de exacte tekens die bij een footerpatroon horen.
-                        for pattern in footer_patterns:
-                            for match in pattern.finditer(line_text):
-                                matched_chars = chars[match.start():match.end()]
-                                if matched_chars:
-                                    x0 = min(float(char["bbox"][0]) for char in matched_chars)
-                                    y0 = min(float(char["bbox"][1]) for char in matched_chars)
-                                    x1 = max(float(char["bbox"][2]) for char in matched_chars)
-                                    y1 = max(float(char["bbox"][3]) for char in matched_chars)
-                                    footer_boxes.append([x0, y0, x1, y1])
-                        # Een zelfstandige documentcode mag worden verwijderd.
-                        # Een los getal wordt hier nadrukkelijk niet gemaskeerd:
-                        # het kan het vraagnummer 28/30 zijn. Echte losse
-                        # paginanummers worden herkend via herhaalde positie in
-                        # _repeated_marginal_boxes; samengestelde tellers zoals
-                        # '2 / 19' worden hierboven teken voor teken verwijderd.
-                        stripped = line_text.strip()
-                        if re.fullmatch(
-                            r"(?:VW|VMBO|HAVO|VWO)[- ]?\d{3,}(?:[- ][\w-]+)*",
-                            stripped,
-                            re.IGNORECASE,
-                        ):
-                            footer_boxes.extend([
-                                [float(value) for value in char["bbox"]]
-                                for char in chars if str(char.get("c", "")).strip()
-                            ])
-                if footer_boxes:
-                    with Image.open(page_path) as rendered:
-                        cleaned = rendered.convert("RGB")
-                        draw = ImageDraw.Draw(cleaned)
-                        scale_x = cleaned.width / page.rect.width
-                        scale_y = cleaned.height / page.rect.height
-                        for x0, y0, x1, y1 in footer_boxes:
-                            draw.rectangle((
-                                max(0, int(x0 * scale_x) - 2),
-                                max(0, int(y0 * scale_y) - 2),
-                                min(cleaned.width, int(x1 * scale_x) + 2),
-                                min(cleaned.height, int(y1 * scale_y) + 2),
-                            ), fill="white")
-                        cleaned.save(page_path, format="PNG", optimize=True)
-                with Image.open(page_path) as source:
-                    image = source.convert("RGB")
-                    # Bij het CV begint de werkstrook midden in het document:
-                    # snij op de eerste pagina alles boven de echte kop
-                    # '4 Beoordelingsmodel' weg. De offset blijft bewaard in
-                    # crop_pixels zodat latere fragmenten exact naar de
-                    # oorspronkelijke PDF-coördinaten terug te rekenen zijn.
-                    crop_origin_y = (
-                        max(0, min(image.height, round(float(start_y) * render_scale)))
-                        if page_index == start_page else 0
-                    )
-                    if crop_origin_y:
-                        image = image.crop((0, crop_origin_y, image.width, image.height))
 
-                    # Verwijder daarna alleen de lege verticale marges. De
-                    # volledige paginabreedte blijft bewust behouden.
-                    mask = Image.eval(image.convert("L"), lambda value: 255 if value < 246 else 0)
-                    bbox = mask.getbbox()
-                    if bbox:
-                        _, top, _, bottom = bbox
-                        pad = max(12, int(render_scale * 8))
-                        bbox = (0, max(0, top-pad), image.width,
-                                min(image.height, bottom+pad))
-                        image = image.crop(bbox)
-                    else:
-                        bbox = (0, 0, image.width, image.height)
-                    page_images.append(image.copy())
-                    page_meta.append({
-                        "page_number": page_index + 1,
-                        "source_width": page.rect.width,
-                        "source_height": page.rect.height,
-                        "crop_pixels": [
-                            0, crop_origin_y + bbox[1],
-                            image.width, crop_origin_y + bbox[3]
-                        ],
-                        "render_width": image.width,
-                        "render_height": image.height,
-                    })
-                page_path.unlink(missing_ok=True)
+                # Rasteriseer de volledige originele pagina. Geen maskers,
+                # tekstherkenning, footerfilters of automatische crops.
+                pixmap = page.get_pixmap(
+                    matrix=fitz.Matrix(render_scale, render_scale),
+                    alpha=False,
+                    annots=True,
+                )
+                rendered = Image.frombytes(
+                    "RGB",
+                    (pixmap.width, pixmap.height),
+                    pixmap.samples,
+                )
+
+                # Alleen de expliciet ingestelde start_y op de eerste pagina
+                # mag inhoud boven een vooraf bepaalde documentgrens uitsluiten.
+                crop_origin_y = 0
+                if page_index == start_page and start_y > 0:
+                    crop_origin_y = max(
+                        0,
+                        min(rendered.height, round(float(start_y) * render_scale)),
+                    )
+                    rendered = rendered.crop(
+                        (0, crop_origin_y, rendered.width, rendered.height)
+                    )
+
+                page_images.append(rendered)
+                page_meta.append({
+                    "page_number": page_index + 1,
+                    "source_width": float(page.rect.width),
+                    "source_height": float(page.rect.height),
+                    # crop_pixels beschrijft de exacte bronuitsnede in
+                    # gerenderde pixels. Er is geen verborgen trim-offset.
+                    "crop_pixels": [
+                        0,
+                        crop_origin_y,
+                        pixmap.width,
+                        pixmap.height,
+                    ],
+                    "render_width": pixmap.width,
+                    "render_height": pixmap.height - crop_origin_y,
+                })
+
         if not page_images:
             raise ValueError("Er konden geen inhoudspagina's worden gerenderd.")
-        # De breedte van de langste pagina is de gemeenschappelijke maat.
-        # Afwijkende paginaformaten worden proportioneel aangepast, nooit
-        # uitgerekt, zodat tekst en figuren hun oorspronkelijke verhoudingen houden.
+
+        # Alle pagina's zijn op dezelfde render_scale gemaakt. Een eventueel
+        # afwijkende paginabreedte wordt daarom niet opgelost door de pagina
+        # te verkleinen: we vullen alleen rechts aan met wit.
         target_width = max(image.width for image in page_images)
-        normalized: list[Image.Image] = []
-        for image, meta in zip(page_images, page_meta):
-            if image.width != target_width:
-                target_height = max(1, round(image.height * target_width / image.width))
-                resized = image.resize((target_width, target_height), Image.Resampling.LANCZOS)
-                normalized.append(resized)
-                meta["stitched_height"] = target_height
-                meta["stitched_width"] = target_width
-            else:
-                normalized.append(image.copy())
-                meta["stitched_height"] = image.height
-                meta["stitched_width"] = image.width
-        total_height = sum(image.height for image in normalized) + page_gap * (len(normalized)-1)
+        total_height = sum(image.height for image in page_images)
+        total_height += page_gap * (len(page_images) - 1)
         stitched = Image.new("RGB", (target_width, total_height), "white")
+
         y = 0
-        for image, meta in zip(normalized, page_meta):
+        for image, meta in zip(page_images, page_meta):
             stitched.paste(image, (0, y))
             meta["top"] = y
             meta["bottom"] = y + image.height
+            meta["stitched_width"] = image.width
+            meta["stitched_height"] = image.height
             y += image.height + page_gap
-            image.close()
+
         stitched.save(destination, format="PNG", optimize=True)
         stitched.close()
-        return {"filename": destination.name, "width": target_width,
-                "height": total_height, "page_gap": page_gap,
-                "pages": page_meta}
+
+        return {
+            "filename": destination.name,
+            "width": target_width,
+            "height": total_height,
+            "page_gap": page_gap,
+            "pages": page_meta,
+        }
     finally:
+        # Sluit ook bij een fout alle tussenliggende PIL-afbeeldingen.
         for image in page_images:
             image.close()
-
 
 
 def _looks_like_context_region(
