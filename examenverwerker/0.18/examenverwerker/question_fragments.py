@@ -591,6 +591,30 @@ def _remove_cv_header_and_compress_whitespace(
             draw.rectangle((0, y0, image.width, y1), fill="white")
     del draw
 
+    # Snijd eerst de lege boven- en ondermarge van dit paginadeel weg.
+    # Deze twee offsets kunnen exact naar de oorspronkelijke PDF-coördinaten
+    # worden teruggerekend; interne witruimtes worden pas daarna gecomprimeerd.
+    grayscale = image.convert("L")
+    outer_mask = Image.eval(
+        grayscale,
+        lambda value: 255 if value < 252 else 0,
+    )
+    outer_bbox = outer_mask.getbbox()
+    outer_mask.close()
+    grayscale.close()
+    trim_top = 0
+    trim_bottom = 0
+    if outer_bbox is not None:
+        _, first_row, _, last_row = outer_bbox
+        crop_top = max(0, first_row - 18)
+        crop_bottom = min(image.height, last_row + 18)
+        trim_top = crop_top
+        trim_bottom = image.height - crop_bottom
+        if trim_top or trim_bottom:
+            cropped = image.crop((0, crop_top, image.width, crop_bottom))
+            image.close()
+            image = cropped
+
     # Bepaal per beeldrij hoeveel pixels duidelijk donkerder zijn dan wit.
     # Een kleine hoeveelheid ruis/anti-aliasing mag een lege regel niet
     # onterecht als inhoud laten tellen.
@@ -664,7 +688,7 @@ def _remove_cv_header_and_compress_whitespace(
     image.save(image_path, format="PNG", optimize=True)
     image.close()
     gray.close()
-    return 0, 0
+    return trim_top, trim_bottom
 
 
 def _stitch_vertical(segment_paths: list[Path], output_path: Path, *, gap: int = 24) -> None:
@@ -1728,13 +1752,25 @@ def generate_question_fragments(
                     # CV-paginadeel. Dit gebeurt nadrukkelijk vóór het
                     # samenvoegen, zodat de witruimte niet in de gestitchte
                     # afbeelding terechtkomt.
-                    _remove_cv_header_and_compress_whitespace(
+                    trim_top, trim_bottom = _remove_cv_header_and_compress_whitespace(
                         target,
                         page,
                         clip,
                         scale_x=pixmap.width / clip.width,
                         scale_y=pixmap.height / clip.height,
                     )
+
+                    # Alleen de buitenste witmarges hebben een eenduidige
+                    # relatie met de PDF-coördinaten. Interne lege stroken
+                    # zijn samengedrukt en worden niet als PDF-grens bewaard.
+                    if trim_top or trim_bottom:
+                        scale_y = pixmap.height / clip.height
+                        clip = fitz.Rect(
+                            clip.x0,
+                            clip.y0 + trim_top / scale_y,
+                            clip.x1,
+                            clip.y1 - trim_bottom / scale_y,
+                        )
                     with Image.open(target) as cleaned:
                         rendered_height = cleaned.height
 
