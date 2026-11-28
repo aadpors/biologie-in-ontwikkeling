@@ -1011,46 +1011,47 @@ def _load_document_fragments(exam_id: str, document_type: str):
                     filename = f"selected-question-{selection_index:02d}.png"
                     crop.save(output_dir / filename, format="PNG", optimize=True)
                     crop.close()
-                url = f"/api/question-fragment-images/{exam_id}/{document_type}/{filename}"
-                # Een selectie kan alleen een definitief vraagfragment opleveren
-                # wanneer het nummer ook voorkomt in de goedgekeurde vraagstarts.
-                # Sla een ontbrekende koppeling niet stilzwijgend over: dan lijkt
-                # de CV-verwerking compleet terwijl bijvoorbeeld vraag 28 of 30
-                # volledig uit de fragmenten verdwenen is.
-                for number in selection.get("question_numbers", []):
-                    normalised_number = int(number)
-                    start = question_map.get(normalised_number)
-                    if not start:
-                        raise HTTPException(
-                            409,
-                            f"CV-fragment gekoppeld aan vraag {normalised_number}, "
-                            "maar voor dit nummer bestaat geen goedgekeurde vraagstart. "
-                            "Heropen stap 7 (Vraagstarts correctievoorschrift), "
-                            "controleer de detectie en sla de goedgekeurde vraagstarts opnieuw op."
-                        )
-                    rebuilt_questions.append({
-                        "question_number": int(number), "start_id": start["id"],
-                        "first_page": next(
-                            (page["page_number"] for page in stitched_metadata["pages"]
-                             if float(page["top"]) <= top < float(page["bottom"])),
-                            start["page_index"] + 1,
-                        ),
-                        "last_page": next(
-                            (page["page_number"] for page in reversed(stitched_metadata["pages"])
-                             if float(page["top"]) < bottom and float(page["bottom"]) > top),
-                            start["page_index"] + 1,
-                        ),
-                        "segments": [{"page_number": start["page_index"] + 1, "filename": filename, "url": url}],
-                        "source_segments": None, "stitched": True,
-                        # Analyseer uitsluitend de tekst binnen de goedgekeurde
-                        # visuele selectie. Het label is alleen een omschrijving
-                        # en mag nooit als vervanging voor vraagtekst dienen.
-                        "extracted_text": _extract_stitched_selection_text(
-                            source_path, stitched_metadata["pages"], top, bottom
-                        ),
-                        "reviewed": True,
-                        "selection_id": selection.get("id"),
-                    })
+                    url = f"/api/question-fragment-images/{exam_id}/{document_type}/{filename}"
+                    # Een selectie kan alleen een definitief vraagfragment opleveren
+                    # wanneer het nummer ook voorkomt in de goedgekeurde vraagstarts.
+                    # Sla een ontbrekende koppeling niet stilzwijgend over: dan lijkt
+                    # de CV-verwerking compleet terwijl bijvoorbeeld vraag 28 of 30
+                    # volledig uit de fragmenten verdwenen is.
+                    for number in selection.get("question_numbers", []):
+                        normalised_number = int(number)
+                        start = question_map.get(normalised_number)
+                        if not start:
+                            raise HTTPException(
+                                409,
+                                f"CV-fragment gekoppeld aan vraag {normalised_number}, "
+                                "maar voor dit nummer bestaat geen goedgekeurde vraagstart. "
+                                "Heropen stap 7 (Vraagstarts correctievoorschrift), "
+                                "controleer de detectie en sla de goedgekeurde vraagstarts opnieuw op."
+                            )
+                        rebuilt_questions.append({
+                            "question_number": int(number), "start_id": start["id"],
+                            "first_page": next(
+                                (page["page_number"] for page in stitched_metadata["pages"]
+                                 if float(page["top"]) <= top < float(page["bottom"])),
+                                start["page_index"] + 1,
+                            ),
+                            "last_page": next(
+                                (page["page_number"] for page in reversed(stitched_metadata["pages"])
+                                 if float(page["top"]) < bottom and float(page["bottom"]) > top),
+                                start["page_index"] + 1,
+                            ),
+                            "segments": [{"page_number": start["page_index"] + 1, "filename": filename, "url": url}],
+                            "source_segments": None, "stitched": True,
+                            # Analyseer uitsluitend de tekst binnen de goedgekeurde
+                            # visuele selectie. Het label is alleen een omschrijving
+                            # en mag nooit als vervanging voor vraagtekst dienen.
+                            "extracted_text": _extract_stitched_selection_text(
+                                source_path, stitched_metadata["pages"], top, bottom
+                            ),
+                            "reviewed": True,
+                            "selection_id": selection.get("id"),
+                        })
+
             finally:
                 if source_pdf_context is not None:
                     source_pdf_context.close()
