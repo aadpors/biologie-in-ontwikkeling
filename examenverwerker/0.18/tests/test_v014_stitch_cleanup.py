@@ -7,7 +7,7 @@ from pathlib import Path
 import fitz
 from PIL import Image, ImageDraw
 
-from examenverwerker.question_fragments import build_stitched_exam, propose_stitched_question_selections, cv_model_start, normalise_stitched_selections
+from examenverwerker.question_fragments import build_stitched_exam, propose_stitched_question_selections, cv_model_start, normalise_stitched_selections, generate_question_fragments
 from examenverwerker.context_detection import generate_context_candidates
 
 
@@ -472,6 +472,48 @@ class StitchedPageCleanupTests(unittest.TestCase):
             expected += metadata["page_gap"] * (len(metadata["pages"]) - 1)
             self.assertEqual(metadata["height"], expected)
             self.assertEqual(metadata["page_gap"], 32)
+
+
+    def test_cv_question_fragment_trims_only_outer_white_bands(self):
+        """Stap 8 snijdt wit boven en onder een CV-vraag weg, niet de paginabreedte."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "cv.pdf"
+            output = root / "fragments"
+
+            pdf = fitz.open()
+            page = pdf.new_page(width=600, height=800)
+            page.insert_text((60, 400), "Beoordelingsregel bij vraag 1", fontsize=14)
+            page.insert_text((60, 435), "Een tweede inhoudelijke regel.", fontsize=12)
+            pdf.save(source)
+            pdf.close()
+
+            result = generate_question_fragments(
+                source,
+                [{
+                    "id": "cv-start-1",
+                    "question_number": 1,
+                    "page_index": 0,
+                    "pdf_bbox": [50, 100, 100, 120],
+                }],
+                output,
+                document_type="correctievoorschrift",
+                render_scale=1.5,
+            )
+
+            segment = result["questions"][0]["segments"][0]
+            clip = segment["boundary_info"]["start_clip"]
+            self.assertGreater(clip[1], 100)
+            self.assertLess(clip[3], 800)
+            self.assertLess(segment["boundary_info"]["first_height"], 1050)
+
+            # De crop is alleen verticaal: beide horizontale PDF-randen
+            # blijven gelijk aan de oorspronkelijke paginabreedte.
+            self.assertEqual(clip[0], 0)
+            self.assertEqual(clip[2], 600)
+            with Image.open(output / segment["filename"]) as image:
+                self.assertLess(image.height, 1050)
+                self.assertGreater(image.width, 800)
 
 
 class ContextProposalTests(unittest.TestCase):
