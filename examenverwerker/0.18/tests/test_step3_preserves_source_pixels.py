@@ -11,7 +11,7 @@ from pathlib import Path
 import fitz
 from PIL import Image, ImageChops
 
-from examenverwerker.question_fragments import build_stitched_exam
+from examenverwerker.question_fragments import build_stitched_exam, generate_question_fragments
 
 
 class Step3PreservesSourcePixelsTests(unittest.TestCase):
@@ -82,6 +82,59 @@ class Step3PreservesSourcePixelsTests(unittest.TestCase):
                 sum(expected_page_heights) + gap,
             )
             self.assertEqual(len(result["pages"]), 2)
+
+
+    def test_question_fragment_keeps_the_entire_explicit_pdf_clip(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            source_pdf = root / "questions.pdf"
+            output_directory = root / "fragments"
+            document = fitz.open()
+            page = document.new_page(width=595, height=842)
+            page.insert_text((55, 250), "Vraag 14 met volledige tekstregel", fontsize=12)
+            page.insert_text((55, 500), "Vraag 15", fontsize=12)
+            document.save(source_pdf)
+            document.close()
+
+            starts = [
+                {
+                    "id": "q14",
+                    "question_number": 14,
+                    "page_index": 0,
+                    "pdf_bbox": [55, 240, 110, 255],
+                },
+                {
+                    "id": "q15",
+                    "question_number": 15,
+                    "page_index": 0,
+                    "pdf_bbox": [55, 490, 105, 505],
+                },
+            ]
+            scale = 1.5
+            result = generate_question_fragments(
+                source_pdf,
+                starts,
+                output_directory,
+                document_type="opgaven",
+                render_scale=scale,
+                margin_points=10,
+            )
+
+            # De eerste uitsnede loopt van y=230 tot y=480 PDF-punten.
+            # De PNG moet exact de hoogte van die PDF-clip hebben; een
+            # automatische pixeltrim mag geen pixels extra verwijderen.
+            with fitz.open(source_pdf) as source:
+                clip = fitz.Rect(0, 230, source[0].rect.width, 480)
+                expected = source[0].get_pixmap(
+                    matrix=fitz.Matrix(scale, scale),
+                    clip=clip,
+                    alpha=False,
+                    annots=True,
+                )
+            first_fragment = output_directory / result["questions"][0]["segments"][0]["filename"]
+            with Image.open(first_fragment) as fragment:
+                self.assertEqual(fragment.size, (expected.width, expected.height))
+
 
 
 if __name__ == "__main__":
