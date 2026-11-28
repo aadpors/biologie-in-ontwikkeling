@@ -691,6 +691,179 @@ def _remove_cv_header_and_compress_whitespace(
     return trim_top, trim_bottom
 
 
+
+def clean_cv_stitched_selection(
+    stitched_image: Image.Image,
+    pdf: fitz.Document,
+    page_metadata: list[dict[str, Any]],
+    selection_top: int,
+    selection_bottom: int,
+    *,
+    minimum_gap: int = 18,
+    blank_band: int = 36,
+) -> Image.Image:
+    """Maak één opgeslagen CV-selectie schoon zonder de selectiecoördinaten te wijzigen.
+
+    Stap 8 bewaart vraaggrenzen als pixels op de lange, oorspronkelijke
+    CV-afbeelding. Die grenzen mogen niet worden verschoven door de afbeelding
+    vooraf opnieuw op te bouwen. Daarom knippen we eerst exact de reeds
+    goedgekeurde selectie uit. Daarna verwerken we de overlappende bronpagina's
+    afzonderlijk: vaste koppen worden met de PDF-tekstlaag gevonden en grote
+    witte stroken worden binnen de definitieve selectie ingekort.
+
+    De functie wordt uitsluitend aangeroepen voor correctievoorschriften.
+    De oorspronkelijke lange afbeelding en de opgeslagen selecties blijven
+    ongewijzigd; alleen de nieuwe afgeleide vraag-PNG wordt opgeschoond.
+    """
+    pieces: list[Image.Image] = []
+    try:
+        for info in page_metadata:
+            page_top = int(info.get("top", 0))
+            page_bottom = int(info.get("bottom", 0))
+            overlap_top = max(int(selection_top), page_top)
+            overlap_bottom = min(int(selection_bottom), page_bottom)
+            if overlap_bottom <= overlap_top:
+                continue
+
+            page_number = int(info["page_number"])
+            if not 1 <= page_number <= pdf.page_count:
+                continue
+            page = pdf[page_number - 1]
+
+            # De lange afbeelding kan pagina's met verschillende breedtes
+            # rechts met wit aanvullen. De schaalfactor houdt rekening met
+            # eventueel schalen naar de breedte van de volledige stitch.
+            rendered_width = max(1.0, float(info.get("render_width", 1)))
+            source_width = max(1.0, float(info.get("source_width", 1)))
+            stitched_width = max(1.0, float(info.get("stitched_width", rendered_width)))
+            resize_factor = stitched_width / rendered_width
+            render_scale = rendered_width / source_width
+            crop_origin_y = float(info.get("crop_pixels", [0, 0, 0, 0])[1])
+
+            # Zet de exacte selectie-overlap terug naar de PDF-y-coördinaten.
+            local_top = (overlap_top - page_top) / resize_factor + crop_origin_y
+            local_bottom = (overlap_bottom - page_top) / resize_factor + crop_origin_y
+            pdf_top = max(0.0, local_top / render_scale)
+            pdf_bottom = min(page.rect.height, local_bottom / render_scale)
+            if pdf_bottom <= pdf_top:
+                continue
+            clip = fitz.Rect(0, pdf_top, page.rect.width, pdf_bottom)
+
+            # Neem uitsluitend het deel van deze bronpagina dat binnen de
+            # goedgekeurde selectie valt. De volledige stitchbreedte blijft
+            # behouden, inclusief eventueel rechts aangevulde witte ruimte.
+            piece = stitched_image.crop(
+                (0, overlap_top, stitched_image.width, overlap_bottom)
+            )
+            draw = ImageDraw.Draw(piece)
+
+            # Verwijder de vaste kolomkop alleen wanneer alle drie de labels
+            # op dezelfde PDF-regel voorkomen. De helper levert PDF-posities.
+            for header_top, header_bottom in _cv_header_bands(page, clip):
+                y0 = max(0, int((header_top - clip.y0) * render_scale * resize_factor) - 2)
+                y1 = min(piece.height, int((header_bottom - clip.y0) * render_scale * resize_factor) + 2)
+                if y1 > y0:
+                    draw.rectangle((0, y0, piece.width, y1), fill="white")
+            del draw
+
+            # Verwijder alleen grote vrijwel lege verticale stroken. Een
+            # beperkte hoeveelheid anti-aliasing of dunne kaderlijnen telt
+            # niet als inhoud; korte witregels blijven behouden.
+            gray = piece.convert("L")
+            row_counts = []
+            for y in range(gray.height):
+                row = gray.crop((0, y, gray.width, y + 1))
+                histogram = row.histogram()
+                row.close()
+                row_counts.append(sum(histogram[:246]))
+            gray.close()
+
+            row_limit = max(2, int(piece.width * 0.0015))
+            blank_runs: list[tuple[int, int]] = []
+            y = 0
+            while y < len(row_counts):
+                if row_counts[y] > row_limit:
+                    y += 1
+                    continue
+                run_start = y
+                last_blank = y
+                occupied_rows = 0
+                y += 1
+                while y < len(row_counts):
+                    if row_counts[y] <= row_limit:
+                        last_blank = y
+                        y += 1
+                        continue
+                    occupied_rows += 1
+                    if occupied_rows > 2:
+                        break
+                    y += 1
+                run_end = last_blank + 1
+                if run_end - run_start >= blank_band:
+                    blank_runs.append((run_start, run_end))
+                y = max(y, run_end)
+
+            if blank_runs:
+                compacted_parts: list[Image.Image] = []
+                cursor = 0
+                for run_top, run_bottom in blank_runs:
+                    keep_bottom = min(run_bottom, run_top + minimum_gap)
+                    if run_top > cursor:
+                        compacted_parts.append(piece.crop((0, cursor, piece.width, run_top)))
+                    if keep_bottom > run_top:
+                        compacted_parts.append(piece.crop((0, run_top, piece.width, keep_bottom)))
+                    cursor = run_bottom
+                if cursor < piece.height:
+                    compacted_parts.append(piece.crop((0, cursor, piece.width, piece.height)))
+                compacted = Image.new(
+                    "RGB", (piece.width, sum(part.height for part in compacted_parts)), "white"
+                )
+                offset = 0
+                for part in compacted_parts:
+                    compacted.paste(part, (0, offset))
+                    offset += part.height
+                    part.close()
+                piece.close()
+                piece = compacted
+
+            # Buitenmarges van het afzonderlijke paginadeel worden eveneens
+            # verwijderd. Dit verandert alleen de uiteindelijke PNG, niet de
+            # opgeslagen selectiegrenzen op de lange bronafbeelding.
+            mask_source = piece.convert("L")
+            mask = Image.eval(mask_source, lambda value: 255 if value < 252 else 0)
+            bbox = mask.getbbox()
+            mask.close()
+            mask_source.close()
+            if bbox is not None:
+                _, first_row, _, last_row = bbox
+                crop_top = max(0, first_row - 18)
+                crop_bottom = min(piece.height, last_row + 18)
+                if crop_top or crop_bottom < piece.height:
+                    trimmed = piece.crop((0, crop_top, piece.width, crop_bottom))
+                    piece.close()
+                    piece = trimmed
+
+            pieces.append(piece)
+
+        if not pieces:
+            return stitched_image.crop(
+                (0, max(0, selection_top), stitched_image.width,
+                 max(max(0, selection_top) + 1, min(stitched_image.height, selection_bottom)))
+            )
+
+        # Paginaovergangen blijven herkenbaar met een bescheiden tussenruimte.
+        result_height = sum(piece.height for piece in pieces) + 24 * (len(pieces) - 1)
+        result = Image.new("RGB", (stitched_image.width, result_height), "white")
+        offset = 0
+        for piece in pieces:
+            result.paste(piece, (0, offset))
+            offset += piece.height + 24
+        return result
+    finally:
+        for piece in pieces:
+            piece.close()
+
+
 def _stitch_vertical(segment_paths: list[Path], output_path: Path, *, gap: int = 24) -> None:
     """Stitch CV-paginadelen verticaal tot één doorlopend vraagfragment."""
     images: list[Image.Image] = []
