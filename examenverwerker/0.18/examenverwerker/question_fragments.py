@@ -546,6 +546,32 @@ def _cv_header_bands(page: fitz.Page, clip: fitz.Rect) -> list[tuple[float, floa
                 if max(centers) - min(centers) <= 12:
                     top = min(vraag.y0, antwoord.y0, scores.y0) - 9
                     bottom = max(vraag.y1, antwoord.y1, scores.y1) + 9
+
+                    # Wanneer de kolomkop in een getekend beoordelingskader
+                    # staat, verwijder dan het volledige kader en niet alleen
+                    # de tekstregel. Kies het kleinste brede rechthoek dat alle
+                    # drie labels omsluit; zo blijven omliggende beoordelings-
+                    # tabellen en de inhoudelijke antwoordregels behouden.
+                    label_left = min(vraag.x0, antwoord.x0, scores.x0)
+                    label_right = max(vraag.x1, antwoord.x1, scores.x1)
+                    enclosing_frames = []
+                    for drawing in page.get_drawings():
+                        rect = drawing.get("rect")
+                        if not rect:
+                            continue
+                        if (rect.width >= page.rect.width * 0.50
+                                and 18 <= rect.height <= 120
+                                and rect.x0 <= label_left - 2
+                                and rect.x1 >= label_right + 2
+                                and rect.y0 <= top + 9
+                                and rect.y1 >= bottom - 9
+                                and rect.y0 >= clip.y0 - 2
+                                and rect.y1 <= clip.y1 + 2):
+                            enclosing_frames.append(rect)
+                    if enclosing_frames:
+                        frame = min(enclosing_frames, key=lambda item: item.height)
+                        top, bottom = float(frame.y0), float(frame.y1)
+
                     top = max(clip.y0, top)
                     bottom = min(clip.y1, bottom)
                     if bottom > top:
