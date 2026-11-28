@@ -6,7 +6,7 @@ Versie 0.18 bouwt voort op de stabiele documentverwerking van 0.17 en introducee
 
 De applicatie bewaart expliciet gecontroleerde docentbeslissingen als leervoorbeelden. Voor vraagstarts worden kenmerken zoals kandidaatvorm, relatieve nummerkolom, verticale paginazone, lettergrootte en detectiewaarschuwingen vastgelegd. Absolute pixelcoördinaten worden niet als algemene leerregel gebruikt.
 
-Een kenmerk wordt pas actief nadat er minimaal vijf gecontroleerde voorbeelden beschikbaar zijn. De geleerde informatie levert uitsluitend een beperkte rangschikkingshint op. De detector blijft conservatief: geen automatische goedkeuring, geen stilzwijgende verwijdering en geen overschrijving van eerder opgeslagen docentbeslissingen.
+Een vraagstartkenmerk wordt pas actief nadat er minimaal vijf gecontroleerde voorbeelden beschikbaar zijn. De geleerde informatie levert uitsluitend een beperkte rangschikkingshint op. De detector blijft conservatief: geen automatische goedkeuring, geen stilzwijgende verwijdering en geen overschrijving van eerder opgeslagen docentbeslissingen.
 
 De leerprofielen zijn per documenttype gescheiden. Zo worden opgaven, uitwerkbijlagen en correctievoorschriften niet zonder bewijs als dezelfde lay-out behandeld.
 
@@ -31,7 +31,7 @@ De afbeelding wordt niet door OCR geïnterpreteerd. De docent controleert de vis
 
 ## Uitbreiding
 
-De leerkring omvat vraagstarts, fragmentgrenzen en contextgroepen. Vraagstartkenmerken worden gebruikt als uitlegbare rangschikkingshint. Handmatig aangepaste fragmentgrenzen worden als offsets ten opzichte van de automatische referentie bewaard en per documenttype samengevat. Correcties op contextgroepen leveren mediane verschuivingen van het vraagbereik op; vanaf vijf voorbeelden worden die toegepast op nieuwe tekstgebaseerde contextvoorstellen. Handmatig geselecteerde contexten en eerder opgeslagen docentbeslissingen blijven onaangetast.
+De leerkring omvat vraagstarts, vraagfragmenten en contextfragmenten. Vraagstartkenmerken worden gebruikt als uitlegbare rangschikkingshint en worden pas actief vanaf vijf voorbeelden per kenmerk. Bij de moderne visuele review van opgaven worden handmatig aangepaste boven- en ondergrenzen als pixeloffsets ten opzichte van het automatische voorstel bewaard. Vraaggrenzen en contextgrenzen hebben afzonderlijke profielen en worden vanaf drie expliciet goedgekeurde correcties met de mediaan toegepast. De correctie blijft binnen de beschikbare witte grensrijen; vraagfragmenten kunnen niet over elkaar heen schuiven en contextcorrecties blijven binnen de ruimte tussen gekoppelde vragen. Wanneer een veilige grens ontbreekt, blijft het oorspronkelijke voorstel staan. De oudere tekstgebaseerde contextreview behoudt daarnaast haar eigen vraagbereikprofiel, dat vanaf vijf voorbeelden actief wordt. Handmatig opgeslagen contexten en eerdere docentbeslissingen blijven onaangetast.
 
  
 ## Veilige testomgeving
