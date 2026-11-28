@@ -12,6 +12,7 @@ from examenverwerker.learning import (
     build_context_learning_profile,
     apply_context_range_learning,
     learned_boundary_overrides,
+    apply_stitched_boundary_learning,
 )
 from examenverwerker.storage import Store
 
@@ -165,6 +166,61 @@ class LearningTests(unittest.TestCase):
             self.assertEqual(len(records), 2)
             self.assertEqual(records[0]["accepted"]["examples"], examples)
             self.assertEqual(store.fragment_feedback_count("question_starts:opgaven"), 2)
+
+
+    def test_modern_stitched_review_pixel_offsets_activate_profile(self):
+        records = [{
+            "stage": "fragment_boundaries:opgaven_stitched_pixels",
+            "accepted": {"examples": [
+                {"question_number": 1, "start_offset": -4, "end_offset": 8},
+                {"question_number": 2, "start_offset": -2, "end_offset": 6},
+                {"question_number": 3, "start_offset": -3, "end_offset": 7},
+            ]},
+        }]
+        profile = build_boundary_learning_profile(records)["opgaven_stitched_pixels"]
+        self.assertTrue(profile["active"])
+        self.assertEqual(profile["median_start_offset"], -3)
+        self.assertEqual(profile["median_end_offset"], 7)
+
+    def test_stitched_learning_snaps_to_white_rows_and_prevents_overlap(self):
+        selections = [
+            {"id": "q1", "type": "vraag", "top": 100, "bottom": 300,
+             "question_numbers": [1]},
+            {"id": "q2", "type": "vraag", "top": 300, "bottom": 520,
+             "question_numbers": [2]},
+            {"id": "ctx", "type": "context", "top": 80, "bottom": 98,
+             "question_numbers": [1]},
+        ]
+        profile = {
+            "active": True, "examples": 6,
+            "median_start_offset": -5, "median_end_offset": 10,
+        }
+        white_rows = [[90, 100], [290, 300], [510, 520], [600, 610]]
+        adjusted = apply_stitched_boundary_learning(
+            selections, profile, white_rows, 700
+        )
+        questions = [item for item in adjusted if item["type"] == "vraag"]
+        self.assertEqual(questions[0]["top"], 100)
+        self.assertEqual(questions[0]["bottom"], 290)
+        self.assertLessEqual(questions[0]["bottom"], questions[1]["top"])
+        self.assertEqual(questions[1]["top"], 300)
+        self.assertEqual(questions[1]["bottom"], 510)
+        self.assertTrue(all(
+            item["top"] in {90, 100, 290, 300, 510, 520, 600, 610}
+            and item["bottom"] in {90, 100, 290, 300, 510, 520, 600, 610}
+            for item in questions
+        ))
+
+    def test_stitched_learning_is_inactive_without_enough_examples(self):
+        selections = [{"id": "q1", "type": "vraag", "top": 100, "bottom": 300,
+                       "question_numbers": [1]}]
+        profile = {"active": False, "examples": 2,
+                   "median_start_offset": -20, "median_end_offset": 20}
+        adjusted = apply_stitched_boundary_learning(
+            selections, profile, [[90, 100], [290, 300]], 400
+        )
+        self.assertEqual(adjusted[0]["top"], 100)
+        self.assertEqual(adjusted[0]["bottom"], 300)
 
 
 if __name__ == "__main__":
