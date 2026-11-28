@@ -7,6 +7,7 @@ workflowstappen uitbreiden zonder de examenbibliotheek of opslag te vervangen.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
@@ -33,7 +34,8 @@ from .context_detection import generate_context_candidates, validate_context_rev
 from .storage import Store, resolve_shared_data_root
 from .learning import (question_start_features, build_learning_profile, learned_adjustment,
                        build_boundary_learning_profile, build_context_learning_profile,
-                       apply_context_range_learning, learned_boundary_overrides)
+                       apply_context_range_learning, learned_boundary_overrides,
+                       apply_stitched_boundary_learning)
 
 ROOT = Path(__file__).resolve().parent.parent
 # De opslag staat buiten de versie-map. Bij de eerste start van 0.17 wordt
@@ -1302,49 +1304,19 @@ def get_stitched_opgaven(exam_id: str):
             context_candidates_only=True,
         )
 
-    # Pas het leerprofiel voor fragmentgrenzen direct toe op de voorstellen
-    # in stap 3. De eerder opgeslagen feedback is in PDF-punten uitgedrukt;
-    # de lange afbeelding gebruikt render_scale (1,25) en dus pixels.
-    # Dit gebeurt uitsluitend bij nieuwe voorstellen: opgeslagen docentselecties
-    # worden nooit verschoven. De mediaan beperkt de invloed van uitschieters.
+    # Leerfeedback uit de moderne visuele review is opgeslagen in pixelrijen.
+    # Pas die correcties alleen toe op nieuwe automatische voorstellen. De
+    # handmatig opgeslagen selecties hierboven blijven altijd onaangeroerd.
     if proposed:
         boundary_profile = build_boundary_learning_profile(
             STORE.list_fragment_feedback()
-        ).get("opgaven", {})
-        if boundary_profile.get("active"):
-            learned_start_px = float(boundary_profile.get("median_start_offset") or 0) * 1.25
-            learned_end_px = float(boundary_profile.get("median_end_offset") or 0) * 1.25
-            question_proposals = sorted(
-                (item for item in proposed if item.get("type") == "vraag"),
-                key=lambda item: float(item.get("top", 0)),
-            )
-            for index, selection in enumerate(question_proposals):
-                # De ondergrens mag nooit door de bovenkant van het volgende
-                # fragment heen schuiven. De vraagstrook blijft minimaal 12 px.
-                next_top = (
-                    float(question_proposals[index + 1]["top"])
-                    if index + 1 < len(question_proposals)
-                    else float(metadata["height"])
-                )
-                original_top = float(selection["top"])
-                original_bottom = float(selection["bottom"])
-                shifted_top = max(0.0, original_top + learned_start_px)
-                shifted_bottom = min(
-                    next_top - 1.0,
-                    float(metadata["height"]),
-                    original_bottom + learned_end_px,
-                )
-                if shifted_bottom - shifted_top >= 12.0:
-                    selection["top"] = round(shifted_top, 2)
-                    selection["bottom"] = round(shifted_bottom, 2)
-                    selection["learning_adjusted"] = bool(
-                        learned_start_px or learned_end_px
-                    )
-                    selection["learning_offsets_pixels"] = {
-                        "start": round(learned_start_px, 2),
-                        "end": round(learned_end_px, 2),
-                    }
-                    selection["learning_examples"] = boundary_profile.get("examples", 0)
+        ).get("opgaven_stitched_pixels", {})
+        proposed = apply_stitched_boundary_learning(
+            proposed,
+            boundary_profile,
+            white_rows,
+            int(metadata["height"]),
+        )
 
     # De titel van ieder contextdeel wordt uit de oorspronkelijke PDF gelezen.
     # De afbeelding blijft leidend voor de grenzen; de tekstlaag levert alleen
@@ -1638,6 +1610,77 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
                      "stitched_reviewed": bool(payload.get("reviewed")),
                      "document_sha256": starts.get("evidence", {}).get("document_sha256"),
                      "stitched_image_sha256": _stitched_image_fingerprint(stitched_path)})
+
+    # Vergelijk de definitieve docentselecties met de oorspronkelijke
+    # automatische voorstellen. Alleen een expliciet goedgekeurde review
+    # levert leervoorbeelden op; tussentijdse autosaves tellen nooit mee.
+    # Een fingerprint voorkomt dat dezelfde goedkeuring bij herhaald openen
+    # of opslaan meerdere keren als nieuw voorbeeld wordt geregistreerd.
+    if payload.get("reviewed"):
+        accepted_starts = [
+            item for item in starts.get("evidence", {}).get("candidates", [])
+            if item.get("accepted") and not item.get("removed")
+        ]
+        automatic = propose_stitched_question_selections(
+            stitched_metadata.get("pages", []),
+            accepted_starts,
+            render_scale=1.25,
+            image_height=stitched_height,
+            pdf_path=source_path,
+        )
+        if automatic:
+            automatic = normalise_stitched_selections(
+                automatic,
+                white_rows,
+                stitched_path,
+                image_height=stitched_height,
+                leading_top=min(
+                    (float(page["top"]) for page in stitched_metadata.get("pages", [])),
+                    default=0.0,
+                ),
+                context_candidates_only=True,
+            )
+        automatic_by_number = {
+            int(number): item
+            for item in automatic if item.get("type") == "vraag"
+            for number in item.get("question_numbers", [])
+        }
+        boundary_examples = []
+        for accepted_item in clean:
+            if accepted_item.get("type") != "vraag":
+                continue
+            for number in accepted_item.get("question_numbers", []):
+                proposal = automatic_by_number.get(int(number))
+                if not proposal:
+                    continue
+                boundary_examples.append({
+                    "question_number": int(number),
+                    "start_offset": round(float(accepted_item["top"]) - float(proposal["top"]), 2),
+                    "end_offset": round(float(accepted_item["bottom"]) - float(proposal["bottom"]), 2),
+                })
+        if boundary_examples:
+            feedback_key = hashlib.sha256(json.dumps(
+                {"image": _stitched_image_fingerprint(stitched_path), "selections": clean},
+                sort_keys=True, ensure_ascii=False, separators=(",", ":"),
+            ).encode("utf-8")).hexdigest()
+            if evidence.get("stitched_learning_feedback_key") != feedback_key:
+                STORE.record_fragment_feedback(
+                    exam_id,
+                    "fragment_boundaries:opgaven_stitched_pixels",
+                    document["sha256"],
+                    {"examples": [
+                        {"question_number": number,
+                         "top": round(float(item["top"]), 2),
+                         "bottom": round(float(item["bottom"]), 2)}
+                        for number, item in automatic_by_number.items()
+                        if number in {example["question_number"] for example in boundary_examples}
+                    ]},
+                    {"examples": boundary_examples},
+                    {"reviewed_by_user": True,
+                     "reviewed_boundary_count": len(boundary_examples),
+                     "coordinate_system": "stitched_image_pixels"},
+                )
+                evidence["stitched_learning_feedback_key"] = feedback_key
 
     # Ook voor de fragmentreview kan een autosave vanaf pagehide of
     # visibilitychange pas na de afrondactie aankomen. Een identieke
