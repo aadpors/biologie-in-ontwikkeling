@@ -2164,10 +2164,16 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
     const stopBoundaryDrag = () => {
       if (!boundaryDrag) return;
       boundaryDrag = null;
-      // Render behoudt de positie van het lange beeld; vermijd smooth scroll.
-      render();
-      // Een grens wordt direct bij het loslaten opgeslagen, niet pas wanneer
-      // de docent op ‘Nu opslaan’ of ‘Doorgaan’ klikt.
+      // Tijdens het slepen zijn de grenslijn en het gekleurde fragmentvlak
+      // al rechtstreeks in de bestaande DOM bijgewerkt. Een volledige render
+      // is hier niet nodig: die kan ondanks het terugzetten van scrollTop een
+      // kleine layoutverschuiving veroorzaken op het moment dat de muisknop
+      // wordt losgelaten. Laat de afbeelding en scrollcontainer daarom staan
+      // waar ze zijn en sla alleen de gewijzigde coördinaten op.
+      //
+      // De volgorde van fragmenten kan door deze begrensde sleepactie niet
+      // veranderen: een boven- of onderrand kan niet voorbij de andere rand
+      // van hetzelfde fragment worden verplaatst.
       persistSelections().catch(() => {});
     };
     overlay.addEventListener('pointerup', stopBoundaryDrag);
