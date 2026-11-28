@@ -12,8 +12,8 @@ from examenverwerker.context_detection import generate_context_candidates
 
 
 class StitchedPageCleanupTests(unittest.TestCase):
-    def test_footer_page_number_is_masked_before_page_crop(self):
-        """Een los paginanummer mag de ondergrens van de crop niet bepalen."""
+    def test_footer_page_number_is_preserved_in_full_page_work_image(self):
+        """Een los paginanummer blijft zichtbaar in het onbewerkte werkbeeld."""
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             source = root / "exam.pdf"
@@ -33,9 +33,12 @@ class StitchedPageCleanupTests(unittest.TestCase):
             crop = metadata["pages"][0]["crop_pixels"]
             full_render_height = metadata["pages"][0]["source_height"] * 1.25
 
-            # De crop eindigt bij de echte inhoud en niet bij het paginanummer
-            # onderaan de oorspronkelijke pagina.
-            self.assertLess(crop[3], full_render_height * 0.50)
+            # Stap 3 bewaart de volledige bronpagina. Het paginanummer wordt
+            # niet gemaskeerd en bepaalt dus ook niet dat de pagina wordt
+            # ingekort: de cropmetadata beschrijft de volledige render.
+            self.assertEqual(crop[1], 0)
+            self.assertEqual(crop[3], metadata["pages"][0]["render_height"])
+            self.assertGreater(crop[3], full_render_height * 0.95)
             self.assertTrue(output.is_file())
             with Image.open(output) as stitched:
                 self.assertEqual(stitched.height, metadata["height"])
@@ -225,8 +228,8 @@ class StitchedPageCleanupTests(unittest.TestCase):
                         "Een zelfstandig vraagnummer in de onderste marge is verwijderd.",
                     )
 
-    def test_question_number_is_not_removed_between_sequential_page_numbers(self):
-        """Een vraagnummer op de paginanummerpositie overrulet geen paginatellerreeks."""
+    def test_page_numbers_and_question_numbers_are_all_preserved(self):
+        """Paginanummers en vraagcijfers blijven allemaal in het werkbeeld staan."""
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             source = root / "question-between-page-numbers.pdf"
@@ -249,12 +252,13 @@ class StitchedPageCleanupTests(unittest.TestCase):
             )
             self.assertEqual(len(metadata["pages"]), 3)
 
-            # De eerste en derde pagina bevatten echte paginanummers. Die
-            # mogen de verticale paginacrop niet langer maken.
-            for page_meta in (metadata["pages"][0], metadata["pages"][2]):
-                self.assertLess(
-                    page_meta["crop_pixels"][3], 400,
-                    "Een echt paginanummer is ten onrechte als inhoud behouden.",
+            # Ook een herkenbaar oplopend paginanummer blijft staan. Stap 3
+            # is een controlewerkvlak en mag geen tekst of cijfers wegpoetsen.
+            for page_meta in metadata["pages"]:
+                self.assertEqual(page_meta["crop_pixels"][1], 0)
+                self.assertEqual(
+                    page_meta["crop_pixels"][3], page_meta["render_height"],
+                    "Een bronpagina is vóór de visuele controle ingekort.",
                 )
 
             # Het afwijkende nummer 28 is een vraagnummer. Het moet zowel in
@@ -281,8 +285,8 @@ class StitchedPageCleanupTests(unittest.TestCase):
                     "Vraagnummer 28 ontbreekt nog steeds in de uiteindelijke stitch.",
                 )
 
-    def test_repeated_standalone_page_numbers_are_still_removed(self):
-        """Echte losse paginanummers worden herkend aan hun herhaalde positie."""
+    def test_repeated_standalone_page_numbers_are_preserved(self):
+        """Ook herhaalde losse paginanummers blijven in de bronafbeelding staan."""
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             source = root / "repeated-page-numbers.pdf"
@@ -300,13 +304,14 @@ class StitchedPageCleanupTests(unittest.TestCase):
             metadata = build_stitched_exam(source, output, render_scale=1.0)
             self.assertEqual(len(metadata["pages"]), 2)
             for page_meta in metadata["pages"]:
-                self.assertLess(
-                    page_meta["crop_pixels"][3], 400,
-                    "Een herhaald paginanummer is ten onrechte als inhoud behouden.",
+                self.assertEqual(page_meta["crop_pixels"][1], 0)
+                self.assertEqual(
+                    page_meta["crop_pixels"][3], page_meta["render_height"],
+                    "Een herhaald paginanummer heeft de bronpagina ingekort.",
                 )
 
-    def test_standalone_exam_code_in_footer_is_removed(self):
-        """Ook een losse Cito-documentcode in de onderste marge wordt gemaskeerd."""
+    def test_standalone_exam_code_in_footer_is_preserved(self):
+        """Een losse Cito-documentcode blijft in het onbewerkte werkbeeld staan."""
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             source = root / "footer-code.pdf"
@@ -321,7 +326,8 @@ class StitchedPageCleanupTests(unittest.TestCase):
 
             metadata = build_stitched_exam(source, output, start_page=0, render_scale=1.0)
             crop = metadata["pages"][0]["crop_pixels"]
-            self.assertLess(crop[3], 300)
+            self.assertEqual(crop[1], 0)
+            self.assertEqual(crop[3], metadata["pages"][0]["render_height"])
 
     def test_page_crops_are_stitched_with_clear_white_separator(self):
         """De totale hoogte is de som van de crops plus een duidelijk zichtbare witte scheidingsstrook."""
