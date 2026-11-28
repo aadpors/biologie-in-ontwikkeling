@@ -1,3 +1,10 @@
+# Versie 0.18.9 — behoud van herhaalde vaktermen in de gestitchte afbeelding
+
+- Herhaalde tekst in kop- en voetteksten wordt voortaan alleen gemaskeerd wanneer dezelfde tekst op meerdere pagina's op vrijwel dezelfde relatieve positie staat.
+- Voorkomt dat herhaalde vaktermen of soortnamen in de bovenste paginamarge uit de gestitchte examenafbeelding verdwijnen.
+- Verhoogt de cacheversie van de gestitchte afbeelding, zodat bestaande afbeeldingen met de oude opschoningsregel automatisch opnieuw worden opgebouwd.
+- Voegt een regressietest toe voor de term E. coli op verschillende posities in de bovenmarge.
+
 # Versie 0.18.8 — veilig toepassen van geleerde fragmentgrenzen
 
 - De zelflerende fragmentcorrectie begrenst een nieuwe vraagstart nu expliciet tot ná de oorspronkelijke onderrand van de voorgaande vraag.
