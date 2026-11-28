@@ -33,15 +33,23 @@ class StitchedPageCleanupTests(unittest.TestCase):
             crop = metadata["pages"][0]["crop_pixels"]
             full_render_height = metadata["pages"][0]["source_height"] * 1.25
 
-            # Stap 3 bewaart de volledige bronpagina. Het paginanummer wordt
-            # niet gemaskeerd en bepaalt dus ook niet dat de pagina wordt
-            # ingekort: de cropmetadata beschrijft de volledige render.
-            self.assertEqual(crop[1], 0)
-            self.assertEqual(crop[3], metadata["pages"][0]["render_height"])
-            self.assertGreater(crop[3], full_render_height * 0.95)
+            # De bovenmarge mag worden verkleind, maar de volledige
+            # inhoudelijke tekst én de footer/paginateller blijven zichtbaar.
+            # De cropmetadata beschrijft nu de exacte bronuitsnede na het
+            # veilig verwijderen van uitsluitend buitenste witte marges.
+            self.assertGreaterEqual(crop[1], 0)
+            self.assertLess(crop[3], full_render_height)
+            self.assertGreater(crop[3], 700)
             self.assertTrue(output.is_file())
             with Image.open(output) as stitched:
                 self.assertEqual(stitched.height, metadata["height"])
+                # Controleer dat de footerregel nog aanwezig is, ook al is
+                # de grote lege ondermarge erbuiten weggehaald.
+                footer_area = stitched.crop((35, stitched.height - 60, 580, stitched.height))
+                self.assertGreater(
+                    sum(1 for pixel in footer_area.convert("L").getdata() if pixel < 180),
+                    0,
+                )
 
     def test_repeated_term_at_different_margin_positions_is_not_masked(self):
         """Dezelfde vakterm op verschillende posities is inhoud, geen herhaalde paginakop."""
@@ -368,8 +376,49 @@ class StitchedPageCleanupTests(unittest.TestCase):
 
             metadata = build_stitched_exam(source, output, start_page=0, render_scale=1.0)
             crop = metadata["pages"][0]["crop_pixels"]
-            self.assertEqual(crop[1], 0)
-            self.assertEqual(crop[3], metadata["pages"][0]["render_height"])
+            self.assertGreaterEqual(crop[1], 0)
+            self.assertGreater(crop[3], 700)
+            self.assertLess(crop[3], 800)
+
+    def test_large_outer_white_margins_are_trimmed_without_cutting_text_or_internal_gaps(self):
+        """Buitenmarges verdwijnen; alle tekst en witruimte binnen de inhoud blijven staan."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "large-white-margins.pdf"
+            output = root / "large-white-margins.png"
+
+            pdf = fitz.open()
+            page = pdf.new_page(width=600, height=1000)
+            # Inhoud staat bewust ver van de boven- en onderrand.
+            page.insert_text((55, 250), "Eerste volledige inhoudelijke regel.", fontsize=14)
+            page.insert_text((55, 300), "Tweede volledige inhoudelijke regel.", fontsize=14)
+            # Een groot intern wit vlak tussen twee inhoudelijke blokken moet
+            # blijven bestaan; het is geen buitenmarge en kan betekenisvol zijn.
+            page.insert_text((55, 650), "Derde volledige inhoudelijke regel.", fontsize=14)
+            pdf.save(source)
+            pdf.close()
+
+            metadata = build_stitched_exam(
+                source, output, start_page=0, render_scale=1.0
+            )
+            page_meta = metadata["pages"][0]
+            self.assertGreater(page_meta["whitespace_trim_top"], 100)
+            self.assertGreater(page_meta["whitespace_trim_bottom"], 100)
+            self.assertLess(page_meta["render_height"], 600)
+
+            # Alle drie regels moeten in de uiteindelijke afbeelding staan.
+            # De interne lege ruimte tussen regel 2 en 3 moet eveneens
+            # behouden blijven; er wordt dus niet op interne witregels getrimd.
+            with Image.open(output) as stitched:
+                self.assertGreater(stitched.height, 400)
+                for y in (250, 300, 650):
+                    area = stitched.crop((45, max(0, y - page_meta["crop_pixels"][1] - 15),
+                                          450, y - page_meta["crop_pixels"][1] + 8))
+                    self.assertGreater(
+                        sum(1 for pixel in area.convert("L").getdata() if pixel < 180),
+                        0,
+                        f"Inhoudelijke tekst op bronpositie {y} is afgesneden.",
+                    )
 
     def test_page_crops_are_stitched_with_clear_white_separator(self):
         """De totale hoogte is de som van de crops plus een duidelijk zichtbare witte scheidingsstrook."""
