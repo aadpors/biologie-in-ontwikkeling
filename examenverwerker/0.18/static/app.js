@@ -1911,10 +1911,10 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
         </section>
         <aside class="stitched-inspector">
             <div class="stitched-inspector-heading">
-              <h3>Contextoverzicht</h3>
-              <p class="field-help">Contextdelen worden op basis van overlappende vraagnummers gegroepeerd. De titel komt uit de eerste tekstregel van het eerste contextdeel.</p>
+              <h3>Fragmenten per contextgroep</h3>
+              <p class="field-help">Elke contextgroep begint met een kaart met de titel en gekoppelde vragen. Daaronder staan de context- en vraagfragmenten in de volgorde waarin ze in het document voorkomen. Selecteer een fragment om de grenzen of vraagkoppeling te wijzigen.</p>
             </div>
-            <div id="contextGroupSummary" class="context-group-summary"></div>
+            <div id="contextGroupSummary" class="context-group-summary" hidden></div>
             <details class="stitched-fragments-panel" ${activeIndex >= 0 ? "open" : ""}>
               <summary>Fragmenten bewerken <span>${selections.length}</span></summary>
               <div id="stitchedSelectionList"></div>
