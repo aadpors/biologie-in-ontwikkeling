@@ -95,6 +95,29 @@ def _load_or_build_stitched_exam(
             # Een beschadigde of verouderde cache wordt veilig opnieuw opgebouwd.
             pass
 
+    # Bewaar bij de eenmalige overgang van de oude CV-renderer de vorige
+    # paginametadata. Daarmee kunnen eerder opgeslagen docentgrenzen via de
+    # bron-PDF naar de nieuwe, opgeschoonde coördinaten worden omgerekend.
+    if clean_cv and cache_path.is_file():
+        legacy_path = output_path.with_suffix(".legacy-metadata.json")
+        if not legacy_path.is_file():
+            try:
+                legacy = json.loads(cache_path.read_text(encoding="utf-8"))
+                if (legacy.get("source_sha256") == source_sha256
+                        and legacy.get("start_page") == start_page
+                        and legacy.get("end_page") == end_page
+                        and legacy.get("start_y") == start_y
+                        and isinstance(legacy.get("metadata"), dict)
+                        and isinstance(legacy["metadata"].get("pages"), list)):
+                    legacy_path.write_text(
+                        json.dumps(legacy["metadata"], ensure_ascii=False),
+                        encoding="utf-8",
+                    )
+            except (OSError, ValueError, TypeError):
+                # Zonder geldige oude metadata blijven de opgeslagen grenzen
+                # beschikbaar als herstelvoorstel; er wordt niets verwijderd.
+                pass
+
     # Geef de paginakeuze expliciet door aan de renderer. Zonder dit argument
     # zou ook een uitwerkbijlage standaard de eerste pagina overslaan.
     metadata = build_stitched_exam(
@@ -173,6 +196,96 @@ def _stitched_selection_matches_image(evidence: dict, image_path: Path) -> bool:
     """
     saved_fingerprint = evidence.get("stitched_image_sha256")
     return bool(saved_fingerprint) and saved_fingerprint == _stitched_image_fingerprint(image_path)
+
+
+def _remap_cv_selection_y(
+    old_y: float,
+    old_pages: list[dict[str, Any]],
+    new_pages: list[dict[str, Any]],
+) -> float:
+    """Zet een oude CV-selectiegrens om naar de opgeschoonde werkafbeelding.
+
+    Oude docentselecties zijn pixels in de vorige lange afbeelding. Door het
+    verwijderen van kopkaders en grote witstroken verandert de y-positie.
+    Met de oude en nieuwe paginametadata rekenen we de grens via de PDF-
+    coördinaten om, zodat bestaand werk behouden blijft.
+    """
+    new_by_number = {int(item["page_number"]): item for item in new_pages}
+    old_page = next(
+        (item for item in old_pages
+         if float(item["top"]) <= float(old_y) <= float(item["bottom"])),
+        None,
+    )
+    if old_page is None:
+        # Een grens in de scheidingsstrook tussen twee pagina's blijft in de
+        # overeenkomstige nieuwe scheidingsstrook op dezelfde relatieve plek.
+        before = [item for item in old_pages if float(item["bottom"]) < float(old_y)]
+        after = [item for item in old_pages if float(item["top"]) > float(old_y)]
+        if before and after:
+            old_before = before[-1]
+            old_after = after[0]
+            new_before = new_by_number.get(int(old_before["page_number"]))
+            new_after = new_by_number.get(int(old_after["page_number"]))
+            if new_before and new_after:
+                old_gap = max(1.0, float(old_after["top"]) - float(old_before["bottom"]))
+                new_gap = max(1.0, float(new_after["top"]) - float(new_before["bottom"]))
+                ratio = (float(old_y) - float(old_before["bottom"])) / old_gap
+                return float(new_before["bottom"]) + ratio * new_gap
+        if before:
+            page = new_by_number.get(int(before[-1]["page_number"]))
+            if page:
+                return float(page["bottom"])
+        if after:
+            page = new_by_number.get(int(after[0]["page_number"]))
+            if page:
+                return float(page["top"])
+        return float(old_y)
+
+    new_page = new_by_number.get(int(old_page["page_number"]))
+    if not new_page:
+        return float(old_y)
+
+    old_crop = old_page.get("crop_pixels", [0, 0, 0, 0])
+    old_render_width = max(1.0, float(old_page.get("render_width", 1)))
+    old_source_width = max(1.0, float(old_page.get("source_width", 1)))
+    old_resize = float(old_page.get("stitched_width", old_render_width)) / old_render_width
+    old_local = (float(old_y) - float(old_page["top"])) / max(0.0001, old_resize)
+    pdf_y = (old_local + float(old_crop[1])) / (old_render_width / old_source_width)
+
+    new_crop = new_page.get("crop_pixels", [0, 0, 0, 0])
+    new_render_width = max(1.0, float(new_page.get("render_width", 1)))
+    new_source_width = max(1.0, float(new_page.get("source_width", 1)))
+    new_resize = float(new_page.get("stitched_width", new_render_width)) / new_render_width
+    new_source_local = pdf_y * (new_render_width / new_source_width) - float(new_crop[1])
+    new_local = (
+        _map_cv_source_row_to_cleaned(new_page.get("row_map", []), new_source_local)
+        if new_page.get("cv_cleaned") else new_source_local
+    )
+    mapped = float(new_page["top"]) + new_local * new_resize
+    return max(float(new_page["top"]), min(float(new_page["bottom"]), mapped))
+
+
+def _remap_cv_stitched_selections(
+    selections: list[dict[str, Any]],
+    old_metadata: dict[str, Any],
+    new_metadata: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Behoud bestaande vraagselecties na het opschonen van de CV-werkafbeelding."""
+    old_pages = old_metadata.get("pages", [])
+    new_pages = new_metadata.get("pages", [])
+    if not old_pages or not new_pages:
+        return [dict(item) for item in selections]
+    remapped = []
+    for item in selections:
+        updated = dict(item)
+        old_top = float(item.get("top", 0))
+        old_bottom = float(item.get("bottom", old_top + 1))
+        new_top = _remap_cv_selection_y(old_top, old_pages, new_pages)
+        new_bottom = _remap_cv_selection_y(old_bottom, old_pages, new_pages)
+        updated["top"] = int(round(new_top))
+        updated["bottom"] = max(updated["top"] + 1, int(round(new_bottom)))
+        remapped.append(updated)
+    return remapped
 
 
 def _safe_filename(filename: str) -> str:
@@ -986,6 +1099,23 @@ def _load_document_fragments(exam_id: str, document_type: str):
             start_y=_stitched_page_selection(source_path, document_type)[2],
             clean_cv=document_type == "correctievoorschrift",
         )
+        if (document_type == "correctievoorschrift"
+                and not _stitched_selection_matches_image(previous, stitched_path)):
+            legacy_path = stitched_path.with_suffix(".legacy-metadata.json")
+            if legacy_path.is_file():
+                try:
+                    legacy_metadata = json.loads(legacy_path.read_text(encoding="utf-8"))
+                    previous = dict(previous)
+                    previous["stitched_selections"] = _remap_cv_stitched_selections(
+                        previous.get("stitched_selections", []),
+                        legacy_metadata,
+                        stitched_metadata,
+                    )
+                    previous["stitched_image_sha256"] = _stitched_image_fingerprint(stitched_path)
+                except (OSError, ValueError, TypeError, KeyError):
+                    # Bij onvolledige oude metadata volgt de bestaande veilige
+                    # herstelmelding; nooit stilzwijgend grenzen weggooien.
+                    pass
         if not _stitched_selection_matches_image(previous, stitched_path):
             step_label = {
                 "opgaven": "stap 3 (Vraagfragmenten opgaven)",
@@ -1448,7 +1578,20 @@ def get_stitched_document(exam_id: str, document_type: str):
     saved = previous.get("stitched_selections", [])
     current_image_fingerprint = _stitched_image_fingerprint(target)
     selection_warning = None
-    if saved and not _stitched_selection_matches_image(previous, target):
+    if (document_type == "correctievoorschrift" and saved
+            and not _stitched_selection_matches_image(previous, target)):
+        legacy_path = target.with_suffix(".legacy-metadata.json")
+        if legacy_path.is_file():
+            try:
+                legacy_metadata = json.loads(legacy_path.read_text(encoding="utf-8"))
+                saved = _remap_cv_stitched_selections(saved, legacy_metadata, metadata)
+                selection_warning = (
+                    "De eerder opgeslagen CV-fragmentgrenzen zijn automatisch "
+                    "omgerekend naar de opgeschoonde afbeelding. Controleer ze visueel."
+                )
+            except (OSError, ValueError, TypeError, KeyError):
+                pass
+    if saved and not _stitched_selection_matches_image(previous, target) and not selection_warning:
         # Bewaar oude docentgrenzen als herstelvoorstel. De nieuwe renderer
         # kan verticale witmarges per pagina anders afsnijden; pixelcoördinaten
         # kunnen daardoor verschoven zijn. De waarschuwing vraagt om visuele
