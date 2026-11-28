@@ -95,7 +95,7 @@ def _load_or_build_stitched_exam(
     )
     white_rows = _white_row_ranges(output_path)
     cache_payload = {
-        "cache_version": 7,
+        "cache_version": 8,
         "source_sha256": source_sha256,
         "start_page": start_page,
         "end_page": end_page,
