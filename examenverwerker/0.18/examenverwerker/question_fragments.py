@@ -103,6 +103,120 @@ def cv_model_start(pdf: fitz.Document) -> tuple[int, float]:
     return 0, 0.0
 
 
+
+# Veel biologische antwoordopties bevatten formules met verhoogde of verlaagde
+# tekens (bijvoorbeeld CO₂, H₂O, ¹⁴C of x²). De gewone PDF-tekstextractie
+# verliest die typografische positie. Zet de meest voorkomende tekens daarom
+# om naar hun Unicode-subscript-/superscriptvorm voordat de tekst aan de
+# antwoordoptieherkenning wordt aangeboden. Unicode blijft ook in een gewoon
+# invoerveld bewerkbaar en vraagt geen HTML-opmaak in de gebruikersinterface.
+_SUPERSCRIPT_TRANSLATION = str.maketrans({
+    "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴",
+    "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹",
+    "+": "⁺", "-": "⁻", "−": "⁻", "=": "⁼",
+    "(": "⁽", ")": "⁾", "n": "ⁿ", "i": "ⁱ",
+})
+_SUBSCRIPT_TRANSLATION = str.maketrans({
+    "0": "₀", "1": "₁", "2": "₂", "3": "₃", "4": "₄",
+    "5": "₅", "6": "₆", "7": "₇", "8": "₈", "9": "₉",
+    "+": "₊", "-": "₋", "−": "₋", "=": "₌",
+    "(": "₍", ")": "₎", "a": "ₐ", "e": "ₑ", "h": "ₕ",
+    "i": "ᵢ", "j": "ⱼ", "k": "ₖ", "l": "ₗ", "m": "ₘ",
+    "n": "ₙ", "o": "ₒ", "p": "ₚ", "r": "ᵣ", "s": "ₛ",
+    "t": "ₜ", "u": "ᵤ", "v": "ᵥ", "x": "ₓ",
+})
+
+
+def _scripted_pdf_text(page: fitz.Page, clip: fitz.Rect) -> str:
+    """Haal PDF-tekst op met behoud van herkenbare sub-/superscriptnotatie.
+
+    De PDF-tekstlaag levert de tekstspans en hun typografische kenmerken.
+    Superscript wordt primair herkend via de expliciete PyMuPDF-fontflag.
+    Subscript (en superscript dat geen flag heeft) wordt aanvullend herkend
+    aan een kleinere lettergrootte en de verticale positie ten opzichte van
+    de gewone tekst op dezelfde regel. Alleen tekens met een bestaande
+    Unicode-scriptvorm worden omgezet; alle overige tekens blijven intact.
+    """
+    text_dict = page.get_text("dict", clip=clip)
+    output_lines: list[str] = []
+
+    for block in text_dict.get("blocks", []):
+        if block.get("type") != 0:
+            continue
+        for line in block.get("lines", []):
+            spans = [
+                span for span in line.get("spans", [])
+                if str(span.get("text", ""))
+            ]
+            if not spans:
+                continue
+
+            # Bepaal de normale lettergrootte en basislijn van deze regel.
+            # Door alleen niet-kleine spans te gebruiken, beïnvloedt een
+            # reeds verhoogd/verlaagd teken de referentie niet.
+            sizes = sorted(float(span.get("size", 0) or 0) for span in spans)
+            normal_size = sizes[len(sizes) // 2] if sizes else 0.0
+            normal_spans = [
+                span for span in spans
+                if float(span.get("size", 0) or 0) >= normal_size * 0.85
+            ]
+            baselines = sorted(
+                float(span.get("origin", [0, span.get("bbox", [0, 0, 0, 0])[3]])[1])
+                for span in normal_spans
+            )
+            normal_baseline = (
+                baselines[len(baselines) // 2] if baselines else None
+            )
+
+            parts: list[str] = []
+            previous_right: float | None = None
+            for span in spans:
+                value = str(span.get("text", ""))
+                bbox = span.get("bbox", [0, 0, 0, 0])
+                left = float(bbox[0]) if len(bbox) == 4 else None
+                right = float(bbox[2]) if len(bbox) == 4 else None
+                size = float(span.get("size", normal_size) or normal_size)
+                origin = span.get("origin", [0, bbox[3] if len(bbox) == 4 else 0])
+                baseline = float(origin[1]) if len(origin) > 1 else None
+                flags = int(span.get("flags", 0) or 0)
+
+                # Een echte horizontale afstand tussen twee tekstspans is
+                # een woordspatie. Een sub-/superscriptspan sluit meestal
+                # direct aan op de voorafgaande formule en krijgt dus geen
+                # kunstmatige spatie.
+                if (parts and previous_right is not None and left is not None
+                        and left - previous_right > max(1.0, size * 0.28)
+                        and not parts[-1].endswith((" ", "\t"))):
+                    parts.append(" ")
+
+                is_small = normal_size > 0 and size < normal_size * 0.82
+                vertical_delta = (
+                    baseline - normal_baseline
+                    if baseline is not None and normal_baseline is not None
+                    else 0.0
+                )
+                is_superscript = bool(flags & 1) or (
+                    is_small and vertical_delta < -max(0.5, normal_size * 0.04)
+                )
+                is_subscript = (
+                    not is_superscript and is_small
+                    and vertical_delta > max(0.5, normal_size * 0.04)
+                )
+                if is_superscript:
+                    value = value.translate(_SUPERSCRIPT_TRANSLATION)
+                elif is_subscript:
+                    value = value.translate(_SUBSCRIPT_TRANSLATION)
+
+                parts.append(value)
+                if right is not None:
+                    previous_right = right
+
+            output_lines.append("".join(parts).rstrip())
+
+    # Als de PDF geen tekstblokken met spans oplevert, behoud dan de
+    # standaardextractie als terugval in plaats van de vraagtekst te verliezen.
+    return "\n".join(output_lines).strip() or page.get_text("text", clip=clip).strip()
+
 def _trim_whitespace(image_path: Path, *, padding: int = 18) -> None:
     """Verklein alleen verticale witmarges en behoud de volledige paginabreedte.
 
@@ -510,15 +624,13 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                     else:
                         crop_bottom = pixmap.height
 
-                # Verwijder daarna alleen de grote witte buitenmarges boven en
-                # onder de zichtbare pagina-inhoud. De helper raakt geen enkele
-                # rij tussen de eerste en laatste inhoudspixel aan en houdt de
-                # volledige breedte. De offsets worden bij de broncoördinaten
-                # opgeteld zodat vraagankers exact op hun plek blijven.
-                rendered, trim_top, trim_bottom = _trim_vertical_whitespace(
-                    rendered, padding=max(24, round(18 * render_scale))
-                )
-                crop_origin_y += trim_top
+                # Bewaar de volledige bronpagina. Grote witte vlakken worden
+                # pas bij de automatische fragmentindeling als scheidingsruimte
+                # behandeld; ze mogen niet door het vooraf bijsnijden van de
+                # pagina uit de bronafbeelding verdwijnen. Zo kan de docent de
+                # originele pagina altijd volledig blijven controleren.
+                trim_top = 0
+                trim_bottom = 0
 
                 page_images.append(rendered)
                 page_meta.append({
@@ -1374,7 +1486,11 @@ def generate_question_fragments(
                 # De tekstlaag is uitsluitend een hulpmiddel voor voorstellen.
                 # De reviewinterface toont altijd de bijbehorende PDF-afbeelding;
                 # tekstherkenning alleen is nooit voldoende om goed te keuren.
-                page_text = page.get_text("text", clip=clip).strip()
+                # Gebruik de tekstspans uit de goedgekeurde vraagclip. Naast
+                # de gewone tekst nemen we ook de typografische positie van
+                # kleine formuletekens mee, zodat antwoordopties als CO₂ of
+                # ¹⁴C niet veranderen in CO2 of 14C.
+                page_text = _scripted_pdf_text(page, clip)
                 if page_text:
                     extracted_text_parts.append(page_text)
                 pixmap = page.get_pixmap(matrix=fitz.Matrix(render_scale, render_scale),
