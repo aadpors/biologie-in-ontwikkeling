@@ -13,6 +13,7 @@ from examenverwerker.learning import (
     apply_context_range_learning,
     learned_boundary_overrides,
     apply_stitched_boundary_learning,
+    apply_stitched_context_learning,
 )
 from examenverwerker.storage import Store
 
@@ -258,6 +259,68 @@ class LearningTests(unittest.TestCase):
             next(item for item in adjusted if item["id"] == "ctx"),
             selections[2],
         )
+
+
+    def test_modern_context_pixel_offsets_have_separate_learning_profile(self):
+        records = [{
+            "stage": "fragment_boundaries:opgaven_stitched_context_pixels",
+            "accepted": {"examples": [
+                {"question_numbers": [1, 2], "start_offset": 4, "end_offset": -6},
+                {"question_numbers": [3], "start_offset": 2, "end_offset": -8},
+                {"question_numbers": [4, 5], "start_offset": 3, "end_offset": -7},
+            ]},
+        }]
+        profile = build_boundary_learning_profile(records)[
+            "opgaven_stitched_context_pixels"
+        ]
+        self.assertTrue(profile["active"])
+        self.assertEqual(profile["median_start_offset"], 3)
+        self.assertEqual(profile["median_end_offset"], -7)
+
+    def test_stitched_context_learning_stays_between_linked_question_fragments(self):
+        contexts = [{
+            "id": "ctx-2", "type": "context", "top": 310, "bottom": 390,
+            "question_numbers": [2],
+        }]
+        questions = [
+            {"id": "q1", "type": "vraag", "top": 100, "bottom": 300,
+             "question_numbers": [1]},
+            {"id": "q2", "type": "vraag", "top": 400, "bottom": 600,
+             "question_numbers": [2]},
+        ]
+        profile = {
+            "active": True, "examples": 8,
+            "median_start_offset": -50, "median_end_offset": 50,
+        }
+        white_rows = [
+            [90, 100], [290, 300], [300, 310], [380, 390],
+            [390, 400], [590, 600], [690, 700],
+        ]
+        adjusted = apply_stitched_context_learning(
+            contexts, profile, white_rows, 800, questions
+        )
+        self.assertEqual(len(adjusted), 1)
+        self.assertGreaterEqual(adjusted[0]["top"], questions[0]["bottom"])
+        self.assertLessEqual(adjusted[0]["bottom"], questions[1]["top"])
+        self.assertGreaterEqual(adjusted[0]["bottom"] - adjusted[0]["top"], 12)
+        self.assertTrue(adjusted[0]["learning_adjusted"])
+
+    def test_stitched_context_learning_leaves_context_unchanged_without_profile(self):
+        context = {
+            "id": "ctx", "type": "context", "top": 310, "bottom": 390,
+            "question_numbers": [2],
+        }
+        questions = [
+            {"id": "q1", "type": "vraag", "top": 100, "bottom": 300,
+             "question_numbers": [1]},
+            {"id": "q2", "type": "vraag", "top": 400, "bottom": 600,
+             "question_numbers": [2]},
+        ]
+        result = apply_stitched_context_learning(
+            [context], {"active": False}, [[290, 300], [390, 400]],
+            800, questions
+        )
+        self.assertEqual(result[0], context)
 
 
 if __name__ == "__main__":
