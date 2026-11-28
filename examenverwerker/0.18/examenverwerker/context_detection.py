@@ -10,10 +10,46 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
+import statistics
 
 import fitz
 
 from .question_fragments import _trim_whitespace
+
+def _page_starts_new_context(page: fitz.Page, clip: fitz.Rect, extracted: str) -> bool:
+    """Bepaal of de tekst boven een vraagstart waarschijnlijk een nieuwe contextkop bevat.
+
+    Pagina's kunnen midden in een context beginnen. De oude aanpak maakte van
+    iedere pagina met tekst boven een vraag een nieuwe contextgroep, ook wanneer
+    de tekst gewoon doorliep. Hier gebruiken we een voorzichtig typografisch
+    signaal: een korte eerste regel die duidelijk groter is dan de lopende tekst.
+    Dit is uitsluitend een heuristiek; de docent blijft de contexten controleren.
+    """
+    lines = [line.strip() for line in extracted.splitlines() if line.strip()]
+    if not lines or len(lines[0]) > 100:
+        return False
+
+    # Verzamel lettergroottes in de geselecteerde zone; PyMuPDF levert de
+    # spans met fontinformatie. Niet alle PDF's hebben bruikbare tekstspans.
+    sizes: list[float] = []
+    first_line_size: float | None = None
+    data = page.get_text("dict", clip=clip)
+    for block in data.get("blocks", []):
+        for line in block.get("lines", []):
+            line_text = "".join(span.get("text", "") for span in line.get("spans", [])).strip()
+            line_sizes = [float(span.get("size", 0)) for span in line.get("spans", []) if span.get("text", "").strip()]
+            if not line_sizes:
+                continue
+            sizes.extend(line_sizes)
+            if first_line_size is None and line_text:
+                first_line_size = max(line_sizes)
+
+    if not sizes or first_line_size is None:
+        return False
+    # Mediaan voorkomt dat één opvallend grote kop de referentiegrootte
+    # kunstmatig verhoogt. Een kop moet minimaal 25% groter zijn.
+    body_size = statistics.median(sizes)
+    return first_line_size >= body_size * 1.25
 
 
 def generate_context_candidates(
@@ -41,6 +77,7 @@ def generate_context_candidates(
     for start in accepted_starts:
         starts_by_page.setdefault(int(start["page_index"]), []).append(start)
     candidates = []
+    previous_context_page: int | None = None
     with fitz.open(pdf_path) as pdf:
         for page_index, starts in sorted(starts_by_page.items()):
             page = pdf[page_index]
@@ -59,6 +96,17 @@ def generate_context_candidates(
             # goedkeuring. De docent controleert de uitsnede altijd visueel.
             if len(words) < 8:
                 continue
+
+            # Als een context op de vorige pagina al is voorgesteld en deze
+            # pagina direct aansluit, voorkom dan een tweede contextgroep voor
+            # gewone doorlopende tekst. Een duidelijke typografische kop mag
+            # wél een nieuwe context starten. Zo blijft de eerdere groep
+            # gekoppeld aan vragen die op deze vervolgpagina staan.
+            if (previous_context_page is not None
+                    and page_index == previous_context_page + 1
+                    and not _page_starts_new_context(page, clip, extracted)):
+                continue
+
             pixmap = page.get_pixmap(matrix=fitz.Matrix(render_scale, render_scale),
                                      clip=clip, alpha=False, annots=True)
             filename = f"context-page-{page_index + 1:03d}.png"
@@ -80,6 +128,7 @@ def generate_context_candidates(
                 "pdf_clip": [round(clip.x0, 2), round(clip.y0, 2), round(clip.x1, 2), round(clip.y1, 2)],
                 "reviewed": False,
             })
+            previous_context_page = page_index
 
     # Een context loopt als voorstel door tot de vraag vóór het volgende
     # contextbegin. Dit is een startpunt voor menselijke correctie, geen
