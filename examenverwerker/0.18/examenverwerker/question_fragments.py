@@ -217,39 +217,49 @@ def _scripted_pdf_text(page: fitz.Page, clip: fitz.Rect) -> str:
     # standaardextractie als terugval in plaats van de vraagtekst te verliezen.
     return "\n".join(output_lines).strip() or page.get_text("text", clip=clip).strip()
 
-def _trim_whitespace(image_path: Path, *, padding: int = 18) -> None:
-    """Verklein alleen verticale witmarges en behoud de volledige paginabreedte.
+def _trim_whitespace(image_path: Path, *, padding: int = 18) -> tuple[int, int]:
+    """Snijd verticale witte marges van één CV-paginauitsnede af.
 
-    De renderclip bepaalt al de inhoudelijke bovengrens en ondergrens. Deze
-    tweede stap verwijdert alleen extra witruimte boven en onder de fragment-
-    afbeelding. De linker- en rechterrand blijven altijd gelijk aan de
-    oorspronkelijke pagina, zodat geen kolommen, figuren of bijschriften
-    buiten beeld raken. Een lichte drempel voorkomt dat anti-aliasing of een
-    vrijwel witte achtergrond als harde inhoudsgrens wordt behandeld.
+    De bestaande PDF-clip bepaalt eerst welk deel van de vraag bij deze pagina
+    hoort. Deze aanvullende pixelcontrole verwijdert vervolgens uitsluitend
+    de witte stroken boven en onder de zichtbare inhoud van die uitsnede.
+    De volledige paginabreedte blijft behouden, zodat kolommen, figuren en
+    bijschriften niet kunnen verdwijnen.
+
+    De functie retourneert hoeveel pixels boven en onder zijn verwijderd.
+    Stap 8 gebruikt die offsets om ook de opgeslagen PDF-coördinaten en de
+    sleepgrenzen van het samengestelde CV-fragment correct te houden.
     """
     with Image.open(image_path) as source:
         image = source.convert("RGB")
-        # Een pixel telt als inhoud zodra één kanaal duidelijk afwijkt van wit.
-        # Het witte referentievlak en de drempel zijn bewust ruim: grijze
-        # tekst, dunne lijnen en lichte illustraties moeten behouden blijven.
-        # Een zuiver witte paginaachtergrond krijgt waarde 0; pixels die
-        # donkerder zijn dan 252 worden als inhoud gemarkeerd. Hierdoor wordt
-        # wit niet per ongeluk als een verschil met een bijna-witte referentie
-        # gezien, terwijl lichte grijstinten nog wel behouden blijven.
-        mask = Image.eval(image.convert("L"), lambda value: 255 if value < 252 else 0)
+        # Een pixel telt als inhoud zodra de grijswaarde duidelijk afwijkt
+        # van wit. De grens 252 behoudt ook lichte tekst, dunne lijnen en
+        # anti-aliasing, maar negeert de witte achtergrond.
+        grayscale = image.convert("L")
+        mask = Image.eval(grayscale, lambda value: 255 if value < 252 else 0)
         bbox = mask.getbbox()
-        if not bbox:
-            return
-        # Fragmenten blijven altijd paginabreed. Alleen de verticale
-        # witruimte binnen de al bepaalde fragmentclip wordt verkleind.
-        # Horizontaal bijsnijden kan anders kolommen, figuren, bijschriften of
-        # uitwerkingen aan de linker- of rechterzijde onzichtbaar maken.
+        mask.close()
+        grayscale.close()
+
+        # Een volledig witte uitsnede heeft geen betrouwbare inhoudsgrens.
+        # Laat die daarom ongewijzigd en rapporteer geen crop-offsets.
+        if bbox is None:
+            image.close()
+            return 0, 0
+
         _, top, _, bottom = bbox
         top = max(0, top - padding)
         bottom = min(image.height, bottom + padding)
-        image.crop((0, top, image.width, bottom)).save(
-            image_path, format="PNG", optimize=True
-        )
+        removed_bottom = image.height - bottom
+
+        # Alleen de verticale witmarges verdwijnen. De linker- en rechterrand
+        # blijven exact gelijk aan de oorspronkelijke PDF-paginabreedte.
+        if top or removed_bottom:
+            image.crop((0, top, image.width, bottom)).save(
+                image_path, format="PNG", optimize=True
+            )
+        image.close()
+        return top, removed_bottom
 
 
 
@@ -1546,16 +1556,33 @@ def generate_question_fragments(
                 filename = f"question-{index + 1:02d}-{start['question_number']:02d}-page-{page_index + 1:03d}.png"
                 target = destination / filename
                 pixmap.save(target)
+                rendered_height = pixmap.height
                 if document_type == "correctievoorschrift":
                     _mask_marginal_boxes(target, marginal_boxes[page_index], clip,
                                          pixmap.width / clip.width, pixmap.height / clip.height)
-                # Behoud de volledige expliciete PDF-clip. Automatisch
-                # trimmen op basis van witte pixels is hier niet nodig: de
-                # vraagstartankers en fragmentgrenzen bepalen al de uitsnede.
-                # Een tweede pixelheuristiek kan lichte tekst, dunne lijnen of
-                # delen van tekens aan de boven-/onderrand alsnog afsnijden.
-                # De pixmaphoogte is daarom exact de hoogte van het fragment.
-                rendered_height = pixmap.height
+
+                    # Stap 8 is de enige workflowstap waarin deze extra
+                    # pixelcrop wordt toegepast. Eerst zijn de herhaalde
+                    # marge-elementen wit gemaakt; daarna verwijderen we
+                    # uitsluitend de resterende witte boven- en onderstroken
+                    # van dit afzonderlijke CV-paginadeel.
+                    trim_top, trim_bottom = _trim_whitespace(target)
+
+                    # De visuele crop verandert ook de relatie met de PDF.
+                    # Werk daarom de clipcoördinaten bij met dezelfde
+                    # renderverhouding. De interface kan zo sleepbewegingen
+                    # op het samengestelde fragment nog steeds terugrekenen
+                    # naar de juiste plek in de oorspronkelijke PDF.
+                    if trim_top or trim_bottom:
+                        scale_y = pixmap.height / clip.height
+                        clip = fitz.Rect(
+                            clip.x0,
+                            clip.y0 + trim_top / scale_y,
+                            clip.x1,
+                            clip.y1 - trim_bottom / scale_y,
+                        )
+                        rendered_height -= trim_top + trim_bottom
+
                 segments.append({
                     "page_index": page_index,
                     "page_number": page_index + 1,
