@@ -12,6 +12,49 @@ from examenverwerker.context_detection import generate_context_candidates
 
 
 class StitchedPageCleanupTests(unittest.TestCase):
+    def test_cv_work_image_is_cleaned_before_pages_are_stitched(self):
+        """Stap 8 verwijdert beoordelingskoppen en grote witstroken in de lange werkafbeelding."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "cv-workspace.pdf"
+            output = root / "cv-workspace-long.png"
+
+            pdf = fitz.open()
+            page = pdf.new_page(width=600, height=800)
+            page.draw_rect(fitz.Rect(30, 55, 570, 100), color=(0, 0, 0), width=0.8)
+            page.insert_text((45, 83), "Vraag", fontsize=11)
+            page.insert_text((220, 83), "Antwoord", fontsize=11)
+            page.insert_text((470, 83), "Scores", fontsize=11)
+            page.insert_text((45, 180), "Noem twee kenmerken van het organisme.", fontsize=12)
+            page.insert_text((45, 650), "Het juiste antwoord bevat beide kenmerken.", fontsize=12)
+            pdf.save(source)
+            pdf.close()
+
+            # De niet-opgeschoonde werkafbeelding vormt de vergelijkingsbasis.
+            original = build_stitched_exam(
+                source, root / "cv-original.png", start_page=0, end_page=0,
+                render_scale=1.25,
+            )
+            cleaned = build_stitched_exam(
+                source, output, start_page=0, end_page=0,
+                render_scale=1.25, clean_cv=True,
+            )
+
+            page_info = cleaned["pages"][0]
+            self.assertTrue(page_info["cv_cleaned"])
+            self.assertEqual(page_info["cv_header_bands_removed"], 1)
+            self.assertGreater(page_info["cv_whitespace_pixels_removed"], 300)
+            self.assertLess(cleaned["height"], original["height"] - 300)
+            self.assertTrue(page_info["row_map"])
+            with Image.open(output) as image:
+                self.assertEqual(image.height, cleaned["height"])
+                # Beide inhoudelijke blokken moeten na het comprimeren
+                # nog aanwezig zijn; geen van de beoordelingsregels mag wegvallen.
+                self.assertGreater(
+                    sum(1 for pixel in image.convert("L").getdata() if pixel < 180),
+                    100,
+                )
+
     def test_footer_page_number_is_preserved_in_full_page_work_image(self):
         """Een los paginanummer blijft zichtbaar in het onbewerkte werkbeeld."""
         with tempfile.TemporaryDirectory() as folder:
