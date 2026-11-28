@@ -4,6 +4,7 @@ De stitch-afbeelding is uitsluitend een werkvlak. De originele pagina's
 moeten daarom pixel voor pixel herkenbaar blijven, ook in marges en bij
 tekst die op meerdere pagina's terugkomt.
 """
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -11,6 +12,7 @@ from pathlib import Path
 import fitz
 from PIL import Image, ImageChops
 
+from examenverwerker import main
 from examenverwerker.question_fragments import build_stitched_exam, generate_question_fragments
 
 
@@ -135,6 +137,52 @@ class Step3PreservesSourcePixelsTests(unittest.TestCase):
             with Image.open(first_fragment) as fragment:
                 self.assertEqual(fragment.size, (expected.width, expected.height))
 
+
+
+    def test_old_render_cache_is_rebuilt_after_cache_version_bump(self):
+        """Een oudere cache mag geen eerder gemaskeerde pagina blijven tonen."""
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            source_pdf = root / "source.pdf"
+            stitched_png = root / "stitched.png"
+
+            # Pagina 1 is de omslag; pagina 2 bevat zichtbare exameninhoud.
+            document = fitz.open()
+            document.new_page(width=595, height=842)
+            content_page = document.new_page(width=595, height=842)
+            content_page.insert_text((55, 250), "Volledige tekst van vraag 14", fontsize=12)
+            document.save(source_pdf)
+            document.close()
+
+            # Simuleer een bestaande versie-8-cache. De afbeelding is expres
+            # volledig wit: dit stelt een oude, foutief opgeschoonde render voor.
+            Image.new("RGB", (744, 1053), "white").save(stitched_png)
+            cache_path = stitched_png.with_suffix(".metadata.json")
+            cache_path.write_text(json.dumps({
+                "cache_version": 8,
+                "source_sha256": "source-hash",
+                "start_page": 1,
+                "end_page": None,
+                "start_y": 0.0,
+                "metadata": {"pages": []},
+                "white_row_ranges": [[0, 1052]],
+            }), encoding="utf-8")
+
+            # De helper moet de oude cache afwijzen en de huidige bronpagina
+            # opnieuw renderen, ook al is de PDF zelf niet gewijzigd.
+            result = main._load_or_build_stitched_exam(
+                source_pdf, stitched_png, "source-hash"
+            )
+
+            with Image.open(stitched_png) as rebuilt:
+                self.assertGreater(
+                    len(rebuilt.convert("RGB").getcolors(maxcolors=10_000_000) or []),
+                    1,
+                    "De oude witte cache is niet vervangen door de bronrender.",
+                )
+            saved_cache = json.loads(cache_path.read_text(encoding="utf-8"))
+            self.assertEqual(saved_cache["cache_version"], 9)
+            self.assertEqual(len(result["pages"]), 1)
 
 
 if __name__ == "__main__":
