@@ -24,7 +24,7 @@ from PIL import Image
 from .domain import WORKFLOW, STEP_BY_KEY, unmet_requirements, invalidate_dependents
 from .metadata import suggest_metadata
 from .question_detection import detect_question_starts, validate_review
-from .question_fragments import (generate_question_fragments, build_stitched_exam,
+from .question_fragments import (generate_question_fragments, build_stitched_exam,\n                                  clean_cv_stitched_selection,
                                   propose_stitched_question_selections, normalise_stitched_selections,
                                   cv_content_end_page, cv_model_start)
 from .question_analysis import analyse_questions, validate_question_analysis
@@ -985,13 +985,32 @@ def _load_document_fragments(exam_id: str, document_type: str):
         question_map = {int(item["question_number"]): item for item in accepted}
         rebuilt_questions = []
         with Image.open(stitched_path) as stitched_image:
-            for selection_index, selection in enumerate(stitched_questions, 1):
-                top = max(0, min(stitched_image.height, int(selection["top"])))
-                bottom = max(top + 1, min(stitched_image.height, int(selection["bottom"])))
-                crop = stitched_image.crop((0, top, stitched_image.width, bottom))
-                filename = f"selected-question-{selection_index:02d}.png"
-                crop.save(output_dir / filename, format="PNG", optimize=True)
-                crop.close()
+            # De opgeslagen CV-selecties zijn pixelgrenzen op de oorspronkelijke
+            # lange afbeelding. Houd die coördinaten exact intact en maak pas
+            # ná het uitsnijden de nieuwe vraagafbeelding schoon. Zo blijven
+            # hervatte werkruimtes bruikbaar en hoeft de docent niets opnieuw
+            # te selecteren.
+            if document_type == "correctievoorschrift":
+                source_pdf_context = fitz.open(source_path)
+            else:
+                source_pdf_context = None
+            try:
+                for selection_index, selection in enumerate(stitched_questions, 1):
+                    top = max(0, min(stitched_image.height, int(selection["top"])))
+                    bottom = max(top + 1, min(stitched_image.height, int(selection["bottom"])))
+                    if document_type == "correctievoorschrift":
+                        crop = clean_cv_stitched_selection(
+                            stitched_image,
+                            source_pdf_context,
+                            stitched_metadata.get("pages", []),
+                            top,
+                            bottom,
+                        )
+                    else:
+                        crop = stitched_image.crop((0, top, stitched_image.width, bottom))
+                    filename = f"selected-question-{selection_index:02d}.png"
+                    crop.save(output_dir / filename, format="PNG", optimize=True)
+                    crop.close()
                 url = f"/api/question-fragment-images/{exam_id}/{document_type}/{filename}"
                 # Een selectie kan alleen een definitief vraagfragment opleveren
                 # wanneer het nummer ook voorkomt in de goedgekeurde vraagstarts.
@@ -1032,6 +1051,9 @@ def _load_document_fragments(exam_id: str, document_type: str):
                         "reviewed": True,
                         "selection_id": selection.get("id"),
                     })
+            finally:
+                if source_pdf_context is not None:
+                    source_pdf_context.close()
         if rebuilt_questions:
             proposals["questions"] = sorted(rebuilt_questions, key=lambda item: item["question_number"])
             proposals["question_count"] = len(proposals["questions"])
