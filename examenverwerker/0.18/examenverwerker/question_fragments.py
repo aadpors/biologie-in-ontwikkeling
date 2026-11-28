@@ -1135,6 +1135,37 @@ def normalise_stitched_selections(
             rgb_crop.close()
             return has_content
 
+        def first_content_boundary(top: int, bottom: int) -> int:
+            """Sla een groot leeg vlak vóór de eerste zichtbare vraaginhoud over.
+
+            Een herkende vraagstart kan door de lay-out of een ruime witmarge
+            vóór de eerste zichtbare tekst/figuur liggen. Zoek daarom de eerste
+            niet-witte rij binnen het voorstel en plaats de bovengrens op de
+            laatste volledig witte rij ervoor. Een kleine afstand blijft
+            ongemoeid: die kan normale witruimte rond een vraagnummer zijn.
+            """
+            y0 = max(0, min(height, int(top)))
+            y1 = max(y0, min(height, int(bottom)))
+            if y1 <= y0:
+                return int(top)
+            gray = image.crop((0, y0, width, y1)).convert("L")
+            mask = Image.eval(gray, lambda value: 255 if value < 252 else 0)
+            bbox = mask.getbbox()
+            gray.close()
+            mask.close()
+            if not bbox:
+                return int(top)
+
+            first_content_y = y0 + bbox[1]
+            # Een marge kleiner dan 12 pixels is geen betekenisvol leeg vlak.
+            if first_content_y - y0 < 12:
+                return int(top)
+            previous_white = [
+                end for start, end in white_row_ranges
+                if y0 <= end < first_content_y
+            ]
+            return int(max(previous_white)) if previous_white else int(top)
+
         def last_content_boundary(top: int, bottom: int) -> int:
             """Plaats de ondergrens direct na de laatste niet-witte beeldrij.
 
@@ -1165,7 +1196,19 @@ def normalise_stitched_selections(
         # Vraagfragmenten zijn de ankers. Sorteer ze op hun visuele positie,
         # zodat ook meerdere vragen op dezelfde pagina in leesvolgorde staan.
         questions = [
-            {**item, "top": snap_before(item["top"]), "bottom": snap_after(item["bottom"])}
+            {
+                **item,
+                # Eerst op een veilige witte rij uitlijnen; daarna kan een
+                # grote lege bovenruimte tussen die grens en de eerste zichtbare
+                # vraaginhoud worden overgeslagen. De vraagtekst zelf blijft
+                # behouden doordat de grens vóór de eerste niet-witte beeldrij
+                # wordt gelegd.
+                "top": first_content_boundary(
+                    snap_before(item["top"]),
+                    snap_after(item["bottom"]),
+                ),
+                "bottom": snap_after(item["bottom"]),
+            }
             for item in selections if item.get("type") == "vraag"
         ]
         questions.sort(key=lambda item: (item["top"], item["bottom"]))
