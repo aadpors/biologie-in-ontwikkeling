@@ -139,6 +139,65 @@ def _trim_whitespace(image_path: Path, *, padding: int = 18) -> None:
 
 
 
+
+def _trim_vertical_whitespace(
+    image: Image.Image,
+    *,
+    padding: int = 24,
+    threshold: int = 250,
+) -> tuple[Image.Image, int, int]:
+    """Snijd uitsluitend grote witte boven- en ondermarges van een pagina af.
+
+    De horizontale paginabreedte blijft volledig intact. We zoeken in de
+    gerenderde afbeelding naar de eerste en laatste rij met zichtbare pixels.
+    De drempel ligt bewust dicht bij wit, zodat ook lichtgrijze letters,
+    dunne lijnen en anti-aliasing als inhoud tellen. Vervolgens bewaren we
+    rondom de gevonden inhoud een ruime pixelmarge.
+
+    Dit is nadrukkelijk géén inhoudelijke segmentatie: er wordt geen enkele
+    strook midden in de pagina verwijderd. Een grote witruimte tussen twee
+    tekstblokken blijft dus bestaan. Alleen de lege ruimte vóór de eerste
+    zichtbare pixel en ná de laatste zichtbare pixel wordt weggehaald.
+    De geretourneerde offsets maken de nieuwe uitsnede herleidbaar naar de
+    oorspronkelijke rendercoördinaten.
+    """
+    if image.width <= 0 or image.height <= 0:
+        return image, 0, 0
+
+    # Maak een tijdelijk zwart-witmasker. Een pixel die donkerder is dan
+    # threshold telt als zichtbaar; vrijwel witte achtergrondpixels niet.
+    # getbbox() levert vervolgens de kleinste rechthoek die alle zichtbare
+    # pixels omvat. Omdat we alleen de y-coördinaten gebruiken, blijven
+    # linker- en rechterkolommen en de volledige paginabreedte behouden.
+    grayscale = image.convert("L")
+    mask = Image.eval(
+        grayscale,
+        lambda value: 255 if value < threshold else 0,
+    )
+    bbox = mask.getbbox()
+    mask.close()
+    grayscale.close()
+
+    # Een volledig witte pagina heeft geen betrouwbare inhoudsgrens.
+    # Laat die daarom ongewijzigd staan in plaats van een lege afbeelding
+    # te produceren.
+    if bbox is None:
+        return image, 0, 0
+
+    _, first_content_row, _, last_content_row = bbox
+    top = max(0, first_content_row - padding)
+    bottom = min(image.height, last_content_row + padding)
+
+    # Croppen heeft alleen zin wanneer er daadwerkelijk witruimte verdwijnt.
+    # Bij inhoud tot aan beide paginaranden blijft de afbeelding identiek.
+    if top == 0 and bottom == image.height:
+        return image, 0, 0
+
+    trimmed = image.crop((0, top, image.width, bottom))
+    image.close()
+    return trimmed, top, image.height - bottom
+
+
 def _repeated_marginal_boxes(pdf: fitz.Document) -> list[list[list[float]]]:
     """Vind herhaalde marge-elementen zonder losse vraagnummers te wissen.
 
@@ -356,8 +415,9 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
     footertekst in de onderste paginamarge wordt als geheel afgesneden. De
     herkenning vereist dezelfde tekst op dezelfde relatieve positie op
     meerdere pagina's; gewone inhoud en vraagregels blijven daardoor staan.
-    Er wordt niet op niet-witte pixels getrimd en er worden geen willekeurige
-    horizontale stroken verwijderd.
+    Grote witte boven- en ondermarges worden na het renderen veilig
+    weggesneden: alleen de ruimte buiten de eerste en laatste zichtbare pixel,
+    met ruime veiligheidsmarge. Witruimte midden in de pagina blijft staan.
 
     Alleen start_y vormt een expliciete uitsnede voor documenten zoals het
     correctievoorschrift, waar de gebruiker/workflow bewust pas bij het
@@ -450,6 +510,16 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                     else:
                         crop_bottom = pixmap.height
 
+                # Verwijder daarna alleen de grote witte buitenmarges boven en
+                # onder de zichtbare pagina-inhoud. De helper raakt geen enkele
+                # rij tussen de eerste en laatste inhoudspixel aan en houdt de
+                # volledige breedte. De offsets worden bij de broncoördinaten
+                # opgeteld zodat vraagankers exact op hun plek blijven.
+                rendered, trim_top, trim_bottom = _trim_vertical_whitespace(
+                    rendered, padding=max(24, round(18 * render_scale))
+                )
+                crop_origin_y += trim_top
+
                 page_images.append(rendered)
                 page_meta.append({
                     "page_number": page_index + 1,
@@ -467,6 +537,8 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                     "render_width": pixmap.width,
                     "render_height": rendered.height,
                     "footer_cropped": footer_top is not None,
+                    "whitespace_trim_top": trim_top,
+                    "whitespace_trim_bottom": trim_bottom,
                 })
 
         if not page_images:
