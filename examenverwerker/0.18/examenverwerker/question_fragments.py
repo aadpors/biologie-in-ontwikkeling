@@ -864,6 +864,179 @@ def clean_cv_stitched_selection(
             piece.close()
 
 
+
+def _map_cv_source_row_to_cleaned(row_map: list[dict[str, float]], source_y: float) -> float:
+    """Vertaal een y-positie in de oorspronkelijke render naar de CV-werkafbeelding.
+
+    De CV-renderer verwijdert lange witte stroken. Daarom is de relatie tussen
+    bronpixels en de nieuwe afbeelding niet langer één vaste schaalfactor.
+    Deze expliciete segmentkaart voorkomt dat vraagstarts en fragmentgrenzen
+    na het opschonen op de verkeerde regel terechtkomen.
+    """
+    if not row_map:
+        return float(source_y)
+    y = float(source_y)
+    for segment in row_map:
+        source_top = float(segment["source_top"])
+        source_bottom = float(segment["source_bottom"])
+        if source_top <= y <= source_bottom:
+            return float(segment["output_top"]) + min(
+                source_bottom - source_top, max(0.0, y - source_top)
+            )
+    # Een positie in een verwijderde witstrook wordt naar de dichtstbijzijnde
+    # behouden rand verplaatst. De visuele review kan die grens daarna verfijnen.
+    before = [item for item in row_map if float(item["source_bottom"]) < y]
+    after = [item for item in row_map if float(item["source_top"]) > y]
+    if before:
+        last = before[-1]
+        return float(last["output_bottom"])
+    if after:
+        return float(after[0]["output_top"])
+    return 0.0
+
+
+def _map_cv_cleaned_row_to_source(row_map: list[dict[str, float]], output_y: float) -> float:
+    """Vertaal een y-positie in de opgeschoonde CV-afbeelding terug naar bronpixels."""
+    if not row_map:
+        return float(output_y)
+    y = float(output_y)
+    for segment in row_map:
+        output_top = float(segment["output_top"])
+        output_bottom = float(segment["output_bottom"])
+        if output_top <= y <= output_bottom:
+            return float(segment["source_top"]) + min(
+                output_bottom - output_top, max(0.0, y - output_top)
+            )
+    if y <= float(row_map[0]["output_top"]):
+        return float(row_map[0]["source_top"])
+    return float(row_map[-1]["source_bottom"])
+
+
+def _clean_cv_page_image(
+    source_image: Image.Image,
+    page: fitz.Page,
+    clip: fitz.Rect,
+    *,
+    scale_y: float,
+    minimum_gap: int = 18,
+    blank_band: int = 36,
+) -> tuple[Image.Image, list[dict[str, float]], int, int]:
+    """Verwijder CV-kopregels en lange witte stroken vóór de pagina's worden gestitcht.
+
+    De drie beoordelingskolomkoppen worden herkend op de PDF-tekstlaag. Daarna
+    wordt de buitenste witmarge beperkt en worden uitsluitend lange, vrijwel
+    lege horizontale stroken ingekort. De functie retourneert ook een
+    segmentkaart waarmee alle oorspronkelijke y-coördinaten exact naar de
+    opgeschoonde afbeelding kunnen worden vertaald.
+    """
+    image = source_image.convert("RGB")
+    draw = ImageDraw.Draw(image)
+    header_bands = _cv_header_bands(page, clip)
+    for top, bottom in header_bands:
+        y0 = max(0, int((top - clip.y0) * scale_y) - 2)
+        y1 = min(image.height, int((bottom - clip.y0) * scale_y) + 2)
+        if y1 > y0:
+            draw.rectangle((0, y0, image.width, y1), fill="white")
+    del draw
+
+    # Eerst de lege buitenmarges verwijderen. De bronposities worden bijgehouden
+    # zodat een later geselecteerde pixel nog naar de oorspronkelijke PDF kan.
+    gray = image.convert("L")
+    mask = Image.eval(gray, lambda value: 255 if value < 252 else 0)
+    bbox = mask.getbbox()
+    mask.close()
+    gray.close()
+    trim_top = 0
+    trim_bottom = image.height
+    if bbox is not None:
+        trim_top = max(0, int(bbox[1]) - 18)
+        trim_bottom = min(image.height, int(bbox[3]) + 18)
+    if trim_bottom <= trim_top:
+        trim_top, trim_bottom = 0, image.height
+
+    # Markeer lange lege stroken binnen de bijgesneden pagina. Een paar losse
+    # donkere pixels of een dunne kaderlijn mogen een wit vlak niet onderbreken.
+    cropped = image.crop((0, trim_top, image.width, trim_bottom))
+    image.close()
+    gray = cropped.convert("L")
+    row_counts: list[int] = []
+    for row_y in range(gray.height):
+        row = gray.crop((0, row_y, gray.width, row_y + 1))
+        histogram = row.histogram()
+        row.close()
+        row_counts.append(sum(histogram[:246]))
+    gray.close()
+
+    row_limit = max(2, int(cropped.width * 0.0015))
+    blank_runs: list[tuple[int, int]] = []
+    y = 0
+    while y < len(row_counts):
+        if row_counts[y] > row_limit:
+            y += 1
+            continue
+        run_start = y
+        last_blank = y
+        occupied_rows = 0
+        y += 1
+        while y < len(row_counts):
+            if row_counts[y] <= row_limit:
+                last_blank = y
+                y += 1
+                continue
+            occupied_rows += 1
+            if occupied_rows > 2:
+                break
+            y += 1
+        run_end = last_blank + 1
+        if run_end - run_start >= blank_band:
+            blank_runs.append((run_start, run_end))
+        y = max(y, run_end)
+
+    # Bewaar per witstrook een kleine leesbare tussenruimte. De rest wordt
+    # verwijderd. Iedere behouden strook wordt opgenomen in de coördinatenkaart.
+    kept_ranges: list[tuple[int, int]] = []
+    cursor = 0
+    for run_top, run_bottom in blank_runs:
+        keep_bottom = min(run_bottom, run_top + minimum_gap)
+        if run_top > cursor:
+            kept_ranges.append((cursor, run_top))
+        if keep_bottom > run_top:
+            kept_ranges.append((run_top, keep_bottom))
+        cursor = run_bottom
+    if cursor < cropped.height:
+        kept_ranges.append((cursor, cropped.height))
+    if not kept_ranges:
+        kept_ranges = [(0, cropped.height)]
+
+    pieces: list[Image.Image] = []
+    row_map: list[dict[str, float]] = []
+    output_y = 0
+    for local_top, local_bottom in kept_ranges:
+        if local_bottom <= local_top:
+            continue
+        pieces.append(cropped.crop((0, local_top, cropped.width, local_bottom)))
+        source_top = trim_top + local_top
+        source_bottom = trim_top + local_bottom
+        row_map.append({
+            "source_top": float(source_top),
+            "source_bottom": float(source_bottom),
+            "output_top": float(output_y),
+            "output_bottom": float(output_y + local_bottom - local_top),
+        })
+        output_y += local_bottom - local_top
+
+    cleaned = Image.new("RGB", (cropped.width, output_y), "white")
+    output_y = 0
+    for piece in pieces:
+        cleaned.paste(piece, (0, output_y))
+        output_y += piece.height
+        piece.close()
+    cropped.close()
+    return cleaned, row_map, len(header_bands), sum(
+        (bottom - top) - min(minimum_gap, bottom - top)
+        for top, bottom in blank_runs
+    )
+
 def _stitch_vertical(segment_paths: list[Path], output_path: Path, *, gap: int = 24) -> None:
     """Stitch CV-paginadelen verticaal tot één doorlopend vraagfragment."""
     images: list[Image.Image] = []
@@ -890,7 +1063,8 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                         render_scale: float = 1.25, page_gap: int = 32,
                         start_page: int = 1,
                         end_page: int | None = None,
-                        start_y: float = 0.0) -> dict[str, Any]:
+                        start_y: float = 0.0,
+                        clean_cv: bool = False) -> dict[str, Any]:
     """Rasteriseer de bronpagina's en voeg ze samen zonder inhoud weg te poetsen.
 
     Dit werkvlak wordt gebruikt vóór de visuele fragmentcontrole. Daarom
@@ -994,11 +1168,27 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                     else:
                         crop_bottom = pixmap.height
 
-                # Bewaar de volledige bronpagina. Grote witte vlakken worden
-                # pas bij de automatische fragmentindeling als scheidingsruimte
-                # behandeld; ze mogen niet door het vooraf bijsnijden van de
-                # pagina uit de bronafbeelding verdwijnen. Zo kan de docent de
-                # originele pagina altijd volledig blijven controleren.
+                # Alleen de CV-werkruimte krijgt deze extra opschoning.
+                # Opgaven en uitwerkbijlagen behouden hun bestaande weergave.
+                # De opschoning vindt hier plaats, dus vóórdat de pagina in de
+                # lange afbeelding wordt geplakt.
+                row_map: list[dict[str, float]] = []
+                removed_header_bands = 0
+                removed_whitespace_pixels = 0
+                if clean_cv:
+                    clip_top = crop_origin_y / render_scale
+                    page_clip = fitz.Rect(0, clip_top, page.rect.width, page.rect.height)
+                    cleaned, row_map, removed_header_bands, removed_whitespace_pixels = (
+                        _clean_cv_page_image(
+                            rendered, page, page_clip, scale_y=render_scale
+                        )
+                    )
+                    rendered.close()
+                    rendered = cleaned
+
+                # Bewaar de oorspronkelijke crop-offset én de niet-lineaire
+                # pixelkaart. Daarmee blijven vraagstarts en tekstextractie
+                # herleidbaar naar de originele PDF, ook na witruimtecompressie.
                 trim_top = 0
                 trim_bottom = 0
 
@@ -1021,6 +1211,10 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                     "footer_cropped": footer_top is not None,
                     "whitespace_trim_top": trim_top,
                     "whitespace_trim_bottom": trim_bottom,
+                    "row_map": row_map,
+                    "cv_cleaned": bool(clean_cv),
+                    "cv_header_bands_removed": removed_header_bands,
+                    "cv_whitespace_pixels_removed": removed_whitespace_pixels,
                 })
 
         if not page_images:
@@ -1172,7 +1366,11 @@ def propose_stitched_question_selections(
         # volledige paginahoogte. De renderfactor moet daarom de schaal zijn
         # waarmee de PDF-pagina werkelijk is gerenderd, niet crop_height /
         # source_height (dat laatste verkleint de coördinaten onterecht).
-        local_y = (float(bbox[1]) * render_scale - crop_top) * resize_factor
+        source_local_y = float(bbox[1]) * render_scale - crop_top
+        local_y = _map_cv_source_row_to_cleaned(
+            page.get("row_map", []), source_local_y
+        ) if page.get("cv_cleaned") else source_local_y
+        local_y *= resize_factor
         absolute_y = float(page["top"]) + local_y
         absolute_y = max(float(page["top"]), min(float(page["bottom"]) - 1, absolute_y))
         mapped.append((absolute_y, start))
@@ -1224,7 +1422,11 @@ def propose_stitched_question_selections(
                     # De PDF is vóór het croppen op render_scale gerenderd.
                     # Gebruik dezelfde schaal bij het terugrekenen van alle
                     # witregel- en kadergrenzen naar de lange afbeelding.
-                    return float(page_info["top"]) + (pdf_y * render_scale - crop_top) * resize_factor
+                    source_local_y = pdf_y * render_scale - crop_top
+                    local_y = _map_cv_source_row_to_cleaned(
+                        page_info.get("row_map", []), source_local_y
+                    ) if page_info.get("cv_cleaned") else source_local_y
+                    return float(page_info["top"]) + local_y * resize_factor
 
                 page_top = float(page_info["top"])
                 page_bottom = float(page_info["bottom"])
