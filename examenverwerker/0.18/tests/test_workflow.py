@@ -790,7 +790,9 @@ class WorkflowApplicationTests(unittest.TestCase):
         steps = self.client.get(f"/api/exams/{exam_id}").json()["steps"]
         self.assertEqual(steps["supplement_starts"]["status"], "complete")
         self.assertEqual(steps["supplement_fragments"]["status"], "complete")
+        self.assertEqual(steps["cv_aanvulling"]["status"], "complete")
         self.assertTrue(steps["supplement_starts"]["evidence"]["not_applicable"])
+        self.assertTrue(steps["cv_aanvulling"]["evidence"]["not_required"])
 
 
     def test_cv_supplement_detects_explicit_vraag_headings(self):
