@@ -1322,8 +1322,18 @@ def _looks_like_context_region(
             1.0, float(info.get("render_width", 1))
         )
         # Zet de strook uit de lange afbeelding terug naar PDF-coördinaten.
-        local_top = (overlap_top - page_top) / resize_factor + float(crop[1])
-        local_bottom = (overlap_bottom - page_top) / resize_factor + float(crop[1])
+        local_output_top = (overlap_top - page_top) / resize_factor
+        local_output_bottom = (overlap_bottom - page_top) / resize_factor
+        if info.get("cv_cleaned"):
+            local_top = _map_cv_cleaned_row_to_source(
+                info.get("row_map", []), local_output_top
+            ) + float(crop[1])
+            local_bottom = _map_cv_cleaned_row_to_source(
+                info.get("row_map", []), local_output_bottom
+            ) + float(crop[1])
+        else:
+            local_top = local_output_top + float(crop[1])
+            local_bottom = local_output_bottom + float(crop[1])
         pdf_top = max(0.0, local_top / render_scale)
         pdf_bottom = min(page.rect.height, local_bottom / render_scale)
         if pdf_bottom <= pdf_top:
