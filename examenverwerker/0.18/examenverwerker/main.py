@@ -25,7 +25,7 @@ from .domain import WORKFLOW, STEP_BY_KEY, unmet_requirements, invalidate_depend
 from .metadata import suggest_metadata
 from .question_detection import detect_question_starts, validate_review
 from .question_fragments import (generate_question_fragments, build_stitched_exam,
-                                  clean_cv_stitched_selection, _map_cv_cleaned_row_to_source,
+                                  _map_cv_cleaned_row_to_source,
                                   propose_stitched_question_selections, normalise_stitched_selections,
                                   cv_content_end_page, cv_model_start)
 from .question_analysis import analyse_questions, validate_question_analysis
@@ -1134,76 +1134,57 @@ def _load_document_fragments(exam_id: str, document_type: str):
         question_map = {int(item["question_number"]): item for item in accepted}
         rebuilt_questions = []
         with Image.open(stitched_path) as stitched_image:
-            # De opgeslagen CV-selecties zijn pixelgrenzen op de oorspronkelijke
-            # lange afbeelding. Houd die coördinaten exact intact en maak pas
-            # ná het uitsnijden de nieuwe vraagafbeelding schoon. Zo blijven
-            # hervatte werkruimtes bruikbaar en hoeft de docent niets opnieuw
-            # te selecteren.
-            if document_type == "correctievoorschrift":
-                source_pdf_context = fitz.open(source_path)
-            else:
-                source_pdf_context = None
-            try:
-                for selection_index, selection in enumerate(stitched_questions, 1):
-                    top = max(0, min(stitched_image.height, int(selection["top"])))
-                    bottom = max(top + 1, min(stitched_image.height, int(selection["bottom"])))
-                    if document_type == "correctievoorschrift":
-                        crop = clean_cv_stitched_selection(
-                            stitched_image,
-                            source_pdf_context,
-                            stitched_metadata.get("pages", []),
-                            top,
-                            bottom,
+            # De lange CV-werkafbeelding is inmiddels al vóór het stitchen
+            # opgeschoond. Gebruik daarom exact de goedgekeurde pixelgrenzen
+            # op die schone afbeelding; een tweede crop-/compressieronde zou
+            # de nieuwe coördinatenkaart juist weer ongeldig maken.
+            for selection_index, selection in enumerate(stitched_questions, 1):
+                top = max(0, min(stitched_image.height, int(selection["top"])))
+                bottom = max(top + 1, min(stitched_image.height, int(selection["bottom"])))
+                crop = stitched_image.crop((0, top, stitched_image.width, bottom))
+                filename = f"selected-question-{selection_index:02d}.png"
+                crop.save(output_dir / filename, format="PNG", optimize=True)
+                crop.close()
+                url = f"/api/question-fragment-images/{exam_id}/{document_type}/{filename}"
+                # Een selectie kan alleen een definitief vraagfragment opleveren
+                # wanneer het nummer ook voorkomt in de goedgekeurde vraagstarts.
+                # Sla een ontbrekende koppeling niet stilzwijgend over: dan lijkt
+                # de CV-verwerking compleet terwijl bijvoorbeeld vraag 28 of 30
+                # volledig uit de fragmenten verdwenen is.
+                for number in selection.get("question_numbers", []):
+                    normalised_number = int(number)
+                    start = question_map.get(normalised_number)
+                    if not start:
+                        raise HTTPException(
+                            409,
+                            f"CV-fragment gekoppeld aan vraag {normalised_number}, "
+                            "maar voor dit nummer bestaat geen goedgekeurde vraagstart. "
+                            "Heropen stap 7 (Vraagstarts correctievoorschrift), "
+                            "controleer de detectie en sla de goedgekeurde vraagstarts opnieuw op."
                         )
-                    else:
-                        crop = stitched_image.crop((0, top, stitched_image.width, bottom))
-                    filename = f"selected-question-{selection_index:02d}.png"
-                    crop.save(output_dir / filename, format="PNG", optimize=True)
-                    crop.close()
-                    url = f"/api/question-fragment-images/{exam_id}/{document_type}/{filename}"
-                    # Een selectie kan alleen een definitief vraagfragment opleveren
-                    # wanneer het nummer ook voorkomt in de goedgekeurde vraagstarts.
-                    # Sla een ontbrekende koppeling niet stilzwijgend over: dan lijkt
-                    # de CV-verwerking compleet terwijl bijvoorbeeld vraag 28 of 30
-                    # volledig uit de fragmenten verdwenen is.
-                    for number in selection.get("question_numbers", []):
-                        normalised_number = int(number)
-                        start = question_map.get(normalised_number)
-                        if not start:
-                            raise HTTPException(
-                                409,
-                                f"CV-fragment gekoppeld aan vraag {normalised_number}, "
-                                "maar voor dit nummer bestaat geen goedgekeurde vraagstart. "
-                                "Heropen stap 7 (Vraagstarts correctievoorschrift), "
-                                "controleer de detectie en sla de goedgekeurde vraagstarts opnieuw op."
-                            )
-                        rebuilt_questions.append({
-                            "question_number": int(number), "start_id": start["id"],
-                            "first_page": next(
-                                (page["page_number"] for page in stitched_metadata["pages"]
-                                 if float(page["top"]) <= top < float(page["bottom"])),
-                                start["page_index"] + 1,
-                            ),
-                            "last_page": next(
-                                (page["page_number"] for page in reversed(stitched_metadata["pages"])
-                                 if float(page["top"]) < bottom and float(page["bottom"]) > top),
-                                start["page_index"] + 1,
-                            ),
-                            "segments": [{"page_number": start["page_index"] + 1, "filename": filename, "url": url}],
-                            "source_segments": None, "stitched": True,
-                            # Analyseer uitsluitend de tekst binnen de goedgekeurde
-                            # visuele selectie. Het label is alleen een omschrijving
-                            # en mag nooit als vervanging voor vraagtekst dienen.
-                            "extracted_text": _extract_stitched_selection_text(
-                                source_path, stitched_metadata["pages"], top, bottom
-                            ),
-                            "reviewed": True,
-                            "selection_id": selection.get("id"),
-                        })
-
-            finally:
-                if source_pdf_context is not None:
-                    source_pdf_context.close()
+                    rebuilt_questions.append({
+                        "question_number": int(number), "start_id": start["id"],
+                        "first_page": next(
+                            (page["page_number"] for page in stitched_metadata["pages"]
+                             if float(page["top"]) <= top < float(page["bottom"])),
+                            start["page_index"] + 1,
+                        ),
+                        "last_page": next(
+                            (page["page_number"] for page in reversed(stitched_metadata["pages"])
+                             if float(page["top"]) < bottom and float(page["bottom"]) > top),
+                            start["page_index"] + 1,
+                        ),
+                        "segments": [{"page_number": start["page_index"] + 1, "filename": filename, "url": url}],
+                        "source_segments": None, "stitched": True,
+                        # Analyseer uitsluitend de tekst binnen de goedgekeurde
+                        # visuele selectie. De segmentkaart vertaalt deze
+                        # opgeschoonde pixels terug naar de juiste PDF-regels.
+                        "extracted_text": _extract_stitched_selection_text(
+                            source_path, stitched_metadata["pages"], top, bottom
+                        ),
+                        "reviewed": True,
+                        "selection_id": selection.get("id"),
+                    })
         if rebuilt_questions:
             proposals["questions"] = sorted(rebuilt_questions, key=lambda item: item["question_number"])
             proposals["question_count"] = len(proposals["questions"])
