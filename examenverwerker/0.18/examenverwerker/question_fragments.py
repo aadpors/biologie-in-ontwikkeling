@@ -150,7 +150,12 @@ def _repeated_marginal_boxes(pdf: fitz.Document) -> list[list[list[float]]]:
     korte kop- en voetteksten worden alleen verwijderd als dezelfde tekst op
     ten minste twee pagina's voorkomt.
     """
-    text_occurrences: dict[str, set[int]] = {}
+    # Een tekstspan is pas een herhaalde kop-/voettekst als hij op meerdere
+    # pagina's op vrijwel dezelfde horizontale én verticale positie staat.
+    # Alleen herhaling van de woorden is onvoldoende: inhoudelijke termen
+    # (zoals een soortnaam of onderwerp) kunnen op meerdere pagina's in de
+    # bovenste marge voorkomen zonder dat ze een paginakop vormen.
+    text_occurrences: dict[tuple[str, tuple[float, float]], set[int]] = {}
     # Bewaar bij losse getallen óók de waarde en de bronpaginapositie.
     # Alleen dezelfde plaats op meerdere pagina's is onvoldoende bewijs:
     # een vraagnummer kan toevallig op de plaats van een paginanummer staan.
@@ -207,11 +212,17 @@ def _repeated_marginal_boxes(pdf: fitz.Document) -> list[list[list[float]]]:
                         len(key) <= 48
                         and not re.search(r"\b(?:vraag|opgave|antwoord)\s*\d+", key)
                     ):
-                        spans_by_page[page_index].append((key, coordinates, None))
-                        text_occurrences.setdefault(key, set()).add(page_index)
+                        center_x = ((coordinates[0] + coordinates[2]) / 2) / page_width
+                        center_y = ((coordinates[1] + coordinates[3]) / 2) / page_height
+                        # Kleine relatieve afronding laat font-/renderafwijkingen
+                        # toe, maar houdt dezelfde term op verschillende plekken
+                        # uit elkaar.
+                        position = (round(center_x, 2), round(center_y, 2))
+                        spans_by_page[page_index].append((key, coordinates, position))
+                        text_occurrences.setdefault((key, position), set()).add(page_index)
 
     repeated_text = {
-        key for key, pages in text_occurrences.items() if len(pages) >= 2
+        signature for signature, pages in text_occurrences.items() if len(pages) >= 2
     }
 
     # Een echt paginanummer loopt mee met de bronpaginavolgorde: het verschil
@@ -240,7 +251,9 @@ def _repeated_marginal_boxes(pdf: fitz.Document) -> list[list[list[float]]]:
                 position is not None
                 and (page_index, position, int(key)) in repeated_numeric_entries
             )
-            if is_repeated_page_number or (position is None and key in repeated_text):
+            if is_repeated_page_number or (
+                position is not None and (key, position) in repeated_text
+            ):
                 page_boxes.append(coordinates)
         result.append(page_boxes)
     return result
