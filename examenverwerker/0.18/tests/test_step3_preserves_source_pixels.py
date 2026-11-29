@@ -164,7 +164,7 @@ class Step3PreservesSourcePixelsTests(unittest.TestCase):
                     "De oude witte cache is niet vervangen door de bronrender.",
                 )
             saved_cache = json.loads(cache_path.read_text(encoding="utf-8"))
-            self.assertEqual(saved_cache["cache_version"], 14)
+            self.assertEqual(saved_cache["cache_version"], 15)
             self.assertEqual(len(result["pages"]), 1)
 
 
