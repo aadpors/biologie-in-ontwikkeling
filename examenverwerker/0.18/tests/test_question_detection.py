@@ -1442,5 +1442,31 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(detect_cv_max_points(text, 2), 2)
 
+    def test_cv_fragments_also_trim_automatic_blank_tail(self):
+        # Het correctievoorschrift gebruikt dezelfde fragmentgenerator als
+        # de opgaven. Deze regressietest bewaakt dat de nieuwe ondertrim dus
+        # ook werkelijk geldt voor CV-fragmenten, niet alleen voor vragen.
+        document = fitz.open()
+        page = document.new_page(width=595, height=842)
+        page.insert_text((60, 100), "1", fontsize=12)
+        page.insert_text((60, 200), "Beoordelingsregel met antwoordinhoud.", fontsize=12)
+        page.insert_text((60, 650), "2", fontsize=12)
+        pdf_path = self.root / "cv-blank-tail-before-next-question.pdf"
+        document.save(pdf_path)
+        document.close()
+        starts = [
+            {"id":"cv1", "question_number":1, "page_index":0, "pdf_bbox":[60,90,90,105]},
+            {"id":"cv2", "question_number":2, "page_index":0, "pdf_bbox":[60,640,90,655]},
+        ]
+        result = generate_question_fragments(
+            pdf_path, starts, self.root / "cv-trimmed-derived",
+            document_type="correctievoorschrift",
+        )
+        first = result["questions"][0]["segments"][0]
+        # De automatische CV-uitsnede stopt kort na de zichtbare inhoud.
+        self.assertLess(first["pdf_clip"][3], 300)
+        with Image.open(self.root / "cv-trimmed-derived" / first["filename"]) as image:
+            self.assertLess(image.height, 400)
+
 if __name__ == "__main__":
     unittest.main()
