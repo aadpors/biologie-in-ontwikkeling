@@ -1899,6 +1899,7 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
     let recoveryNeedsExplicitSave = Boolean(result.selection_warning);
 
     panel.innerHTML = `
+      ${result.selections?.length ? '<div class="review-actions"><button class="quiet" id="resetStitchedSelections" type="button">Oude grenzen wissen en opnieuw detecteren</button></div>' : ''}
       <p class="eyebrow">${stageLabel}</p><h2>${escapeHtml(stageTitle)}</h2>
       <p class="lead">${isStitchedDocument
         ? `De volledige pagina’s van het ${documentLabel} zijn samengevoegd tot één doorlopende afbeelding. Controleer de vraagfragmenten, verplaats zo nodig de grenzen en koppel elk fragment aan de juiste vraag.`
@@ -1921,7 +1922,7 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
             </details>
           </aside>
       </div>
-      <div class="review-actions"><button class="quiet" id="resetStitchedSelections" type="button">Oude grenzen wissen en opnieuw detecteren</button><button class="primary" id="saveStitched">Nu opslaan</button><button class="primary" id="completeStitched">Fragmentcontrole goedkeuren en doorgaan</button></div><p id="stitchedMessage" class="form-error" role="status"></p>`;
+      <div class="review-actions"><button class="primary" id="saveStitched">Nu opslaan</button><button class="primary" id="completeStitched">Fragmentcontrole goedkeuren en doorgaan</button></div><p id="stitchedMessage" class="form-error" role="status"></p>`;
 
     // Toon de opgebouwde leerstatus zichtbaar in deze werkstap. De teller is
     // transparant: twee examens leveren voorbeelden op, maar activering van
@@ -2596,7 +2597,10 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
     // kan alle eerder opgeslagen vraag- en contextgrenzen wissen en daarna
     // nieuwe automatische voorstellen laten maken op basis van de huidige
     // vraagstarts. De bron-PDF en de goedgekeurde vraagstarts blijven intact.
-    $('#resetStitchedSelections').addEventListener('click', async event => {
+    // De resetactie bestaat alleen wanneer eerder opgeslagen grenzen zijn
+    // teruggegeven. Bij de eerste automatische detectie wordt geen knop getoond.
+    const resetButton = $('#resetStitchedSelections');
+    if (resetButton) resetButton.addEventListener('click', async event => {
       const button = event.currentTarget;
       const confirmed = window.confirm(
         'Alle opgeslagen fragmentgrenzen voor dit document wissen? Daarna worden nieuwe automatische voorstellen gemaakt. De vraagstarts en het bronbestand blijven behouden.'
