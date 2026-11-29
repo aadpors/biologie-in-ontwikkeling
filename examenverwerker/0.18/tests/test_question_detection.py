@@ -1446,12 +1446,12 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
         # Het correctievoorschrift gebruikt dezelfde fragmentgenerator als
         # de opgaven. Deze regressietest bewaakt dat de nieuwe ondertrim dus
         # ook werkelijk geldt voor CV-fragmenten, niet alleen voor vragen.
-        document = fitz.open()
+        temporary_directory = tempfile.TemporaryDirectory()\n        self.addCleanup(temporary_directory.cleanup)\n        root = Path(temporary_directory.name)\n        document = fitz.open()
         page = document.new_page(width=595, height=842)
         page.insert_text((60, 100), "1", fontsize=12)
         page.insert_text((60, 200), "Beoordelingsregel met antwoordinhoud.", fontsize=12)
         page.insert_text((60, 650), "2", fontsize=12)
-        pdf_path = self.root / "cv-blank-tail-before-next-question.pdf"
+        pdf_path = root / "cv-blank-tail-before-next-question.pdf"
         document.save(pdf_path)
         document.close()
         starts = [
