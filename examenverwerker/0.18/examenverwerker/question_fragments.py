@@ -135,6 +135,34 @@ def trim_bottom_whitespace(
 
     return image.crop((0, 0, image.width, new_bottom)).convert("RGB"), removed_rows
 
+def trim_top_whitespace(
+    image: Image.Image,
+    *,
+    padding: int = 8,
+    minimum_trim: int = 24,
+    background_tolerance: int = 18,
+) -> tuple[Image.Image, int]:
+    """Snijd alleen de lege bovenmarge van een vervolgpagina af.
+
+    De detectie gebruikt exact dezelfde achtergrondanalyse als de
+    ondermargefunctie. Door de afbeelding tijdelijk verticaal om te draaien,
+    voorkomen we twee verschillende algoritmen voor witte en lichtgekleurde
+    examenpagina's. Alleen vervolgpagina's gebruiken deze functie; de
+    bovenmarge van de eerste werkpagina blijft als documentbegin behouden.
+
+    Een kleine padding boven de eerste zichtbare inhoud voorkomt dat letters,
+    accenten of dunne lijnen door de uitsnede worden geraakt.
+    """
+    flipped = image.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+    trimmed_flipped, removed_rows = trim_bottom_whitespace(
+        flipped, padding=padding, minimum_trim=minimum_trim,
+        background_tolerance=background_tolerance,
+    )
+    result = trimmed_flipped.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+    flipped.close()
+    trimmed_flipped.close()
+    return result, removed_rows
+
 def cv_content_end_page(pdf: fitz.Document) -> int:
     """Bepaal de laatste inhoudspagina vóór de echte CV-slotsectie.
 
@@ -1094,7 +1122,7 @@ def _repeated_footer_tops(
 
 
 def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
-                        render_scale: float = 1.25, page_gap: int = 32,
+                        render_scale: float = 1.25, page_gap: int = 0,
                         start_page: int = 1,
                         end_page: int | None = None,
                         start_y: float = 0.0,
@@ -1220,20 +1248,34 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                         rendered = footer_image
                         footer_cropped = True
 
-                # Snijd daarna de resterende lege ondermarge af tot kort na
-                # de laatste inhoudelijke pixel. De bovenrand en interne
-                # witruimte blijven exact behouden.
-                trimmed, trim_bottom = trim_bottom_whitespace(rendered)
+                # Bij vervolgpagina's verwijderen we ook de lege bovenmarge.
+                # De eerste pagina behoudt haar oorspronkelijke bovenmarge,
+                # zodat het werkbeeld een herkenbaar beginpunt houdt. De
+                # crop-offset wordt bijgewerkt zodat stitchpixels later nog
+                # correct naar de oorspronkelijke PDF-coördinaten verwijzen.
+                trim_top = 0
+                if page_index > start_page:
+                    top_trimmed, trim_top = trim_top_whitespace(
+                        rendered, padding=8
+                    )
+                    if trim_top:
+                        rendered.close()
+                        rendered = top_trimmed
+                        crop_origin_y += trim_top
+                    else:
+                        top_trimmed.close()
+
+                # Snijd vervolgens de lege ondermarge af. Een kleine marge
+                # onder de laatste zichtbare pixel voorkomt dat letters,
+                # onderschriften of dunne lijnen worden geraakt.
+                trimmed, trim_bottom = trim_bottom_whitespace(
+                    rendered, padding=8
+                )
                 if trim_bottom:
                     rendered.close()
                     rendered = trimmed
                 else:
                     trimmed.close()
-
-                # Bewaar de oorspronkelijke crop-offset en de aangepaste
-                # ondergrens. Alleen de onderkant verschuift; de pixelkaart
-                # voor CV blijft daarom geldig en hoeft niet te worden vertaald.
-                trim_top = 0
 
                 page_images.append(rendered)
                 page_meta.append({
