@@ -13,7 +13,7 @@ import re
 from typing import Any
 
 import fitz
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 
 
 def trim_bottom_whitespace(
@@ -22,36 +22,58 @@ def trim_bottom_whitespace(
     padding: int = 24,
     threshold: int = 250,
     minimum_trim: int = 24,
+    background_tolerance: int = 18,
 ) -> tuple[Image.Image, int]:
-    """Snijd uitsluitend een grote lege ondermarge van een fragment af.
+    """Snijd uitsluitend de grote lege ondermarge na de laatste inhoud af.
 
-    De afbeelding wordt van onder naar boven onderzocht. De laatste rij met
-    zichtbare pixels bepaalt waar de inhoud eindigt; een kleine witte marge
-    blijft daaronder staan. De bovenrand wordt nooit aangepast en rijen midden
-    in de afbeelding worden nooit verwijderd. Daarmee blijven vraagkoppen,
-    kleine tekens, tabellen en betekenisvolle witruimte tussen onderdelen
-    exact op hun oorspronkelijke plaats staan.
+    Examen-PDF's hebben niet altijd een witte achtergrond. Sommige pagina's
+    zijn bijvoorbeeld lichtblauw of lichtgrijs. Een vaste helderheidsdrempel
+    zou zo'n volledige gekleurde pagina ten onrechte als inhoud beschouwen.
+    Daarom wordt de achtergrondkleur uit de vier hoeken afgeleid en tellen
+    alleen pixels die daar zichtbaar van afwijken als inhoud.
 
-    De drempel is bewust gevoelig: ook lichtgrijze letters, dunne lijnen en
-    anti-aliasing tellen als inhoud. Een heel kleine besparing wordt niet
-    uitgevoerd, omdat een minimale crop geen praktisch voordeel oplevert.
+    De afbeelding wordt van onder naar boven onderzocht. Een kleine marge
+    onder de laatste zichtbare pixel blijft staan. De bovenrand en alle
+    interne witruimte blijven exact behouden. Dunne lijnen, donkere tekst en
+    anti-aliased letters blijven inhoud. De parameter threshold blijft
+    beschikbaar voor compatibiliteit met bestaande aanroepen; de gevoeligheid
+    wordt nu bepaald door background_tolerance.
+
     De functie retourneert een nieuwe RGB-afbeelding en het aantal verwijderde
     pixelrijen. De aangeleverde afbeelding blijft eigendom van de aanroeper.
     """
     if image.width <= 0 or image.height <= 0:
         return image.copy(), 0
 
-    # Maak een tijdelijk masker; de originele afbeelding blijft onaangeroerd.
-    grayscale = image.convert("L")
+    # De vier hoeken bevatten bij een normale PDF de onbedrukte paginabodem.
+    # Kies de meest voorkomende hoekkleur als benadering van de achtergrond.
+    rgb_image = image.convert("RGB")
+    corner_points = (
+        (0, 0),
+        (image.width - 1, 0),
+        (0, image.height - 1),
+        (image.width - 1, image.height - 1),
+    )
+    corner_colours = [rgb_image.getpixel(point) for point in corner_points]
+    background = max(set(corner_colours), key=corner_colours.count)
+
+    # Vergelijk iedere pixel met de geschatte achtergrondkleur. Dit werkt
+    # zowel voor witte als voor egaal lichtgekleurde examenpagina's.
+    background_image = Image.new("RGB", image.size, background)
+    difference = ImageChops.difference(rgb_image, background_image)
+    grayscale = difference.convert("L")
     mask = Image.eval(
         grayscale,
-        lambda value: 255 if value < threshold else 0,
+        lambda value: 255 if value > background_tolerance else 0,
     )
     bounds = mask.getbbox()
     mask.close()
     grayscale.close()
+    difference.close()
+    background_image.close()
+    rgb_image.close()
 
-    # Een volledig witte uitsnede heeft geen aantoonbare inhoudsgrens.
+    # Een volledig egale pagina heeft geen aantoonbare inhoudsgrens.
     if bounds is None:
         return image.copy(), 0
 
@@ -65,8 +87,7 @@ def trim_bottom_whitespace(
     if removed_rows < minimum_trim:
         return image.copy(), 0
 
-    return image.crop((0, 0, image.width, new_bottom)), removed_rows
-
+    return image.crop((0, 0, image.width, new_bottom)).convert("RGB"), removed_rows
 
 def cv_content_end_page(pdf: fitz.Document) -> int:
     """Bepaal de laatste inhoudspagina vóór de echte CV-slotsectie.
