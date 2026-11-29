@@ -114,6 +114,30 @@ class ContextDetectionTests(unittest.TestCase):
             self.assertIn("trombocytopenie", context["extracted_text"])
             self.assertLess(context["pdf_clip"][1], 520)
 
+
+    def test_short_text_above_large_gap_is_preserved_without_footer_signal(self):
+        """Korte echte tekst boven een witruimtezone mag niet blind verdwijnen."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc = fitz.open()
+            page = doc.new_page()
+            page.insert_text((60, 65), "Korte relevante kop", fontsize=11)
+            page.insert_textbox((60, 520, 530, 700),
+                "De context beschrijft het biologisch onderzoek en de omstandigheden. "
+                "Deze gegevens zijn relevant voor de volgende vraag en moeten "
+                "zichtbaar blijven in de contextafbeelding.", fontsize=12)
+            page.insert_text((60, 760), "Vraag 3", fontsize=10)
+            path = root / "preserve.pdf"
+            doc.save(path)
+            doc.close()
+            result = generate_context_candidates(path,
+                [{"question_number":3,"page_index":0,"pdf_bbox":[60,750,90,765]}],
+                root / "derived")
+            self.assertEqual(result["context_count"], 1)
+            context = result["contexts"][0]
+            self.assertIn("Korte relevante kop", context["extracted_text"])
+            self.assertEqual(context["pdf_clip"][1], 38.0)
+
     def test_context_review_requires_all_contexts_and_valid_question_range(self):
         payload = {"contexts":[{"id":"context-p1","from_question":1,"to_question":3,"reviewed":True}]}
         result = validate_context_review(payload, {"context-p1"}, {1,2,3,4})
