@@ -46,7 +46,7 @@ De leerkring omvat vraagstarts, vraagfragmenten en contextfragmenten. Vraagstart
 
 Na een volledig geslaagde GitHub Actions-test bouwt de ontwikkelbranch automatisch
 een Windows-testpakket. Open de geslaagde workflowrun bij pull request #42,
-download het artifact **examenverwerker-0.18.9-test** en pak de zip uit in een
+download het artifact **examenverwerker-0.18.10-test** en pak de zip uit in een
 eigen testmap. Start daarna `start-test.bat`.
 
 De testlauncher gebruikt een afzonderlijke gegevensmap. Importeer voor de test
@@ -58,7 +58,7 @@ beoordeeld en samengevoegd.
 
 - Start de applicatie vanuit deze map met `start.bat` of `start.ps1`. De scripts tonen bij het starten de versie en de lokale URL.
 - De startprocedure zoekt een vrije poort vanaf 8000 tot en met 8010. Als bijvoorbeeld een oudere instantie nog op poort 8000 draait, wordt deze niet afgesloten; de nieuwe instantie start op 8001. De browser wordt naar de nieuwe instantie geleid.
-- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.18.9** staan.
+- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.18.10** staan.
 - Als geen vrije poort wordt gevonden, sluit dan een oude lokale examenverwerker en start opnieuw. Er worden nooit automatisch bestaande processen beëindigd.
 
 
