@@ -1899,13 +1899,12 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
     let recoveryNeedsExplicitSave = Boolean(result.selection_warning);
 
     panel.innerHTML = `
-      ${result.selections?.length ? '<div class="review-actions"><button class="quiet" id="resetStitchedSelections" type="button">Oude grenzen wissen en opnieuw detecteren</button></div>' : ''}
       <p class="eyebrow">${stageLabel}</p><h2>${escapeHtml(stageTitle)}</h2>
       <p class="lead">${isStitchedDocument
         ? `De volledige pagina’s van het ${documentLabel} zijn samengevoegd tot één doorlopende afbeelding. Controleer de vraagfragmenten, verplaats zo nodig de grenzen en koppel elk fragment aan de juiste vraag.`
         : 'De volledige pagina’s zijn samengevoegd tot één doorlopende afbeelding. Selecteer elk afzonderlijk contextdeel als fragment van het type Context en koppel het aan de vragen waarop het betrekking heeft. Contextdelen met overlappende vraagnummers worden automatisch samengevoegd tot één contextgroep. De titel wordt afgeleid van de eerste tekstregel van het eerste contextdeel. Selecteer daarnaast iedere opgave als fragment van het type Vraag en koppel die aan het eigen vraagnummer.'}</p>
       <div class="notice">${result.pages.length} pagina's verwerkt · alle zichtbare inhoud en voetteksten blijven behouden; alleen lege ondermarges worden ingekort. Fragmentgrenzen bepalen de uiteindelijke uitsnedes. Wijzigingen worden automatisch opgeslagen; de bron-PDF blijft ongewijzigd.</div><div id="fragmentLearningStatus" class="notice" style="margin-top:8px">Leerstatus ophalen…</div>
-      ${result.selection_warning ? `<p id="selectionRecoveryWarning" class="form-error">${escapeHtml(result.selection_warning)}</p>` : ''}
+      ${result.selection_warning ? `<div class="selection-recovery-block"><p id="selectionRecoveryWarning" class="form-error">${escapeHtml(result.selection_warning)}</p>${result.selections?.length ? '<div class="review-actions"><button class="quiet" id="resetStitchedSelections" type="button">Oude grenzen wissen en opnieuw detecteren</button></div>' : ''} </div>` : ''}
       <div class="stitched-workspace">
         <section class="stitched-view"><div class="stitched-toolbar"><button class="quiet" id="beginFragment">Nieuw fragment selecteren</button><span id="selectionHint" class="muted">Kies ‘Nieuw fragment selecteren’.</span><span id="stitchedSaveStatus" class="muted" role="status">Opgeslagen versie geladen</span></div>
           <div class="stitched-image-scroll" id="stitchedImageScroll"><div class="stitched-image-wrap" id="stitchedImageWrap"><img id="stitchedImage" src="${result.image_url}" alt="Samengevoegd examen"><div id="stitchedOverlay" class="stitched-overlay"></div></div></div>
