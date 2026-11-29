@@ -524,8 +524,46 @@ class StitchedPageCleanupTests(unittest.TestCase):
             self.assertEqual(metadata["page_gap"], 32)
 
 
-    def test_cv_question_fragment_trims_only_outer_white_bands(self):
-        """Stap 8 snijdt wit boven en onder een CV-vraag weg, niet de paginabreedte."""
+    def test_regular_question_fragment_trims_only_the_bottom_white_band(self):
+        """Opgavenfragmenten behouden de bovenkant en trimmen alleen onderaan."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "opgaven.pdf"
+            output = root / "fragments"
+
+            pdf = fitz.open()
+            page = pdf.new_page(width=600, height=800)
+            page.insert_text((60, 400), "Vraag 1: beschrijf het proces.", fontsize=14)
+            page.insert_text((60, 435), "Gebruik de gegevens uit de afbeelding.", fontsize=12)
+            pdf.save(source)
+            pdf.close()
+
+            result = generate_question_fragments(
+                source,
+                [{
+                    "id": "question-start-1",
+                    "question_number": 1,
+                    "page_index": 0,
+                    "pdf_bbox": [50, 100, 100, 120],
+                }],
+                output,
+                document_type="opgaven",
+                render_scale=1.5,
+            )
+
+            segment = result["questions"][0]["segments"][0]
+            clip = segment["pdf_clip"]
+            self.assertAlmostEqual(clip[1], 90.0, places=1)
+            self.assertLess(clip[3], 800)
+            self.assertEqual(clip[0], 0)
+            self.assertEqual(clip[2], 600)
+            with Image.open(output / segment["filename"]) as image:
+                self.assertGreater(image.width, 800)
+                self.assertLess(image.height, 1100)
+
+
+    def test_cv_question_fragment_trims_only_the_bottom_white_band(self):
+        """Stap 8 behoudt de bovenmarge en snijdt alleen de lege ondermarge af."""
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             source = root / "cv.pdf"
@@ -553,7 +591,10 @@ class StitchedPageCleanupTests(unittest.TestCase):
 
             segment = result["questions"][0]["segments"][0]
             clip = segment["boundary_info"]["start_clip"]
-            self.assertGreater(clip[1], 100)
+            # De bovenkant is de oorspronkelijke vraagstart minus de vaste
+            # veiligheidsmarge; deze wordt nadrukkelijk niet naar inhoud
+            # verschoven. Alleen de lege ruimte onder de laatste regel verdwijnt.
+            self.assertAlmostEqual(clip[1], 90.0, places=1)
             self.assertLess(clip[3], 800)
             self.assertLess(segment["boundary_info"]["first_height"], 1050)
 
@@ -564,6 +605,47 @@ class StitchedPageCleanupTests(unittest.TestCase):
             with Image.open(output / segment["filename"]) as image:
                 self.assertLess(image.height, 1050)
                 self.assertGreater(image.width, 800)
+
+
+    def test_bottom_trim_preserves_top_margin_and_internal_white_space(self):
+        """Alleen de ondermarge verdwijnt; bovenkant en interne witruimte blijven exact."""
+        from PIL import Image, ImageDraw
+        from examenverwerker.question_fragments import trim_bottom_whitespace
+
+        image = Image.new("RGB", (240, 520), "white")
+        draw = ImageDraw.Draw(image)
+        # De eerste inhoud staat bewust laag genoeg om een grote bovenmarge
+        # te hebben. Die bovenmarge moet na de crop exact blijven bestaan.
+        draw.rectangle((20, 180, 220, 205), fill="black")
+        # Een tweede blok staat veel lager. De grote ruimte ertussen is
+        # betekenisvol en mag niet worden samengedrukt.
+        draw.rectangle((20, 360, 220, 385), fill="black")
+
+        trimmed, removed = trim_bottom_whitespace(
+            image, padding=20, minimum_trim=24
+        )
+        self.assertGreater(removed, 100)
+        self.assertEqual(trimmed.width, image.width)
+        self.assertEqual(trimmed.height, 406)
+        # De eerste regel staat nog op exact dezelfde y-positie.
+        self.assertGreater(
+            sum(1 for pixel in trimmed.crop((15, 175, 225, 210)).convert("L").getdata()
+                if pixel < 180),
+            0,
+        )
+        # De witruimte tussen beide tekstblokken blijft bestaan.
+        self.assertTrue(
+            all(pixel == (255, 255, 255) for pixel in
+                trimmed.crop((15, 230, 225, 350)).getdata())
+        )
+        # De laatste zichtbare regel blijft behouden, inclusief de marge eronder.
+        self.assertGreater(
+            sum(1 for pixel in trimmed.crop((15, 355, 225, 390)).convert("L").getdata()
+                if pixel < 180),
+            0,
+        )
+        image.close()
+        trimmed.close()
 
 
     def test_cv_header_and_large_white_gap_are_removed_before_stitching(self):
