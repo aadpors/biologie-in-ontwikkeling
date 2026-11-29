@@ -978,12 +978,10 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                     "De gekozen paginagrens bevat geen renderbare inhoudspagina's."
                 )
 
-            # Herhaalde kop- en voetteksten worden één keer op de originele
-            # PDF-tekstlaag vastgesteld. De helper vereist herhaling op
-            # dezelfde relatieve positie; een losse inhoudsregel onderaan
-            # een pagina is dus geen reden om te croppen.
-            repeated_margins = _repeated_marginal_boxes(pdf)
-
+            # De volledige bronpagina blijft zichtbaar in de lange
+            # controleafbeelding. Ook herhaalde voetteksten en paginanummers
+            # kunnen voor de docent relevante informatie bevatten en worden
+            # daarom niet automatisch weggesneden of gemaskeerd.
             for page_index in range(start_page, last_page + 1):
                 page = pdf[page_index]
 
@@ -1015,33 +1013,6 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                     )
                     rendered.close()
                     rendered = cropped
-
-                # Snijd de onderste paginamarge alleen weg wanneer meerdere
-                # pagina's hetzelfde footer-element op dezelfde plek hebben.
-                # De grens ligt boven het eerste herkende footerelement; alle
-                # inhoud daarboven blijft onaangeroerd.
-                footer_top = _repeated_footer_top(
-                    page, repeated_margins[page_index]
-                )
-                crop_bottom = pixmap.height
-                if footer_top is not None:
-                    crop_bottom = min(
-                        crop_bottom,
-                        max(0, round(footer_top * render_scale)),
-                    )
-                    # crop_bottom is een absolute rendercoördinaat; corrigeer
-                    # die voor een eventuele start_y-crop op de eerste pagina.
-                    local_bottom = max(0, crop_bottom - crop_origin_y)
-                    if local_bottom >= rendered.height:
-                        local_bottom = rendered.height
-                    if 0 < local_bottom < rendered.height:
-                        cropped = rendered.crop(
-                            (0, 0, rendered.width, local_bottom)
-                        )
-                        rendered.close()
-                        rendered = cropped
-                    else:
-                        crop_bottom = pixmap.height
 
                 # Alleen de CV-werkruimte krijgt deze extra opschoning.
                 # Opgaven en uitwerkbijlagen behouden hun bestaande weergave.
@@ -1083,7 +1054,7 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                     ],
                     "render_width": pixmap.width,
                     "render_height": rendered.height,
-                    "footer_cropped": footer_top is not None,
+                    "footer_cropped": False,
                     "whitespace_trim_top": trim_top,
                     "whitespace_trim_bottom": trim_bottom,
                     "row_map": row_map,
