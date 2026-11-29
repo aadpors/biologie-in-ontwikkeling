@@ -16,6 +16,58 @@ import fitz
 from PIL import Image, ImageDraw
 
 
+def trim_bottom_whitespace(
+    image: Image.Image,
+    *,
+    padding: int = 24,
+    threshold: int = 250,
+    minimum_trim: int = 24,
+) -> tuple[Image.Image, int]:
+    """Snijd uitsluitend een grote lege ondermarge van een fragment af.
+
+    De afbeelding wordt van onder naar boven onderzocht. De laatste rij met
+    zichtbare pixels bepaalt waar de inhoud eindigt; een kleine witte marge
+    blijft daaronder staan. De bovenrand wordt nooit aangepast en rijen midden
+    in de afbeelding worden nooit verwijderd. Daarmee blijven vraagkoppen,
+    kleine tekens, tabellen en betekenisvolle witruimte tussen onderdelen
+    exact op hun oorspronkelijke plaats staan.
+
+    De drempel is bewust gevoelig: ook lichtgrijze letters, dunne lijnen en
+    anti-aliasing tellen als inhoud. Een heel kleine besparing wordt niet
+    uitgevoerd, omdat een minimale crop geen praktisch voordeel oplevert.
+    De functie retourneert een nieuwe RGB-afbeelding en het aantal verwijderde
+    pixelrijen. De aangeleverde afbeelding blijft eigendom van de aanroeper.
+    """
+    if image.width <= 0 or image.height <= 0:
+        return image.copy(), 0
+
+    # Maak een tijdelijk masker; de originele afbeelding blijft onaangeroerd.
+    grayscale = image.convert("L")
+    mask = Image.eval(
+        grayscale,
+        lambda value: 255 if value < threshold else 0,
+    )
+    bounds = mask.getbbox()
+    mask.close()
+    grayscale.close()
+
+    # Een volledig witte uitsnede heeft geen aantoonbare inhoudsgrens.
+    if bounds is None:
+        return image.copy(), 0
+
+    # Gebruik alleen de ondergrens. De bovenmarge en alle interne witruimte
+    # blijven daardoor exact behouden.
+    last_content_row = bounds[3]
+    new_bottom = min(image.height, last_content_row + padding)
+    removed_rows = image.height - new_bottom
+
+    # Een kleine afwijking kan door rasterafronding ontstaan; die laten we staan.
+    if removed_rows < minimum_trim:
+        return image.copy(), 0
+
+    return image.crop((0, 0, image.width, new_bottom)), removed_rows
+
+
 def cv_content_end_page(pdf: fitz.Document) -> int:
     """Bepaal de laatste inhoudspagina vóór de echte CV-slotsectie.
 
@@ -1865,9 +1917,9 @@ def generate_question_fragments(
     boundary_overrides = boundary_overrides or {}
 
     with fitz.open(pdf_path) as pdf:
-        # Bij CV's verwijderen we alleen aantoonbaar herhaalde kop-/voettekst.
-        # De opgaven en uitwerkbijlage blijven ongewijzigd gerenderd.
-        marginal_boxes = _repeated_marginal_boxes(pdf) if document_type == "correctievoorschrift" else [[] for _ in pdf]
+        # De bron-PDF blijft leidend. We maskeren geen herhaalde kop- of
+        # voetteksten, omdat daarin ook vraagcijfers, examencodes of
+        # inhoudelijke annotaties kunnen staan.
         # Correctievoorschriften bevatten na het beoordelingsmodel vaak nog
         # administratieve instructies en bronvermeldingen. Die horen niet bij
         # het antwoord van de laatste examenvraag. Als zo'n afsluitende sectie
@@ -1950,37 +2002,29 @@ def generate_question_fragments(
                 filename = f"question-{index + 1:02d}-{start['question_number']:02d}-page-{page_index + 1:03d}.png"
                 target = destination / filename
                 pixmap.save(target)
-                rendered_height = pixmap.height
-                if document_type == "correctievoorschrift":
-                    _mask_marginal_boxes(target, marginal_boxes[page_index], clip,
-                                         pixmap.width / clip.width, pixmap.height / clip.height)
-
-                    # Stap 8: haal de vaste beoordelingskaderkoppen en
-                    # grote lege verticale stroken weg uit ieder afzonderlijk
-                    # CV-paginadeel. Dit gebeurt nadrukkelijk vóór het
-                    # samenvoegen, zodat de witruimte niet in de gestitchte
-                    # afbeelding terechtkomt.
-                    trim_top, trim_bottom = _remove_cv_header_and_compress_whitespace(
-                        target,
-                        page,
-                        clip,
-                        scale_x=pixmap.width / clip.width,
-                        scale_y=pixmap.height / clip.height,
+                # Snijd bij alle documenttypen uitsluitend een grote lege
+                # ondermarge af. De bovenkant, interne witruimte en volledige
+                # paginabreedte blijven behouden. Ook herhaalde kop- en
+                # voetteksten worden hier niet gemaskeerd: ze kunnen zichtbare
+                # inhoud of annotaties bevatten die in het fragment moeten
+                # blijven staan.
+                with Image.open(target) as rendered_image:
+                    trimmed_image, removed_bottom = trim_bottom_whitespace(
+                        rendered_image
                     )
-
-                    # Alleen de buitenste witmarges hebben een eenduidige
-                    # relatie met de PDF-coördinaten. Interne lege stroken
-                    # zijn samengedrukt en worden niet als PDF-grens bewaard.
-                    if trim_top or trim_bottom:
-                        scale_y = pixmap.height / clip.height
-                        clip = fitz.Rect(
-                            clip.x0,
-                            clip.y0 + trim_top / scale_y,
-                            clip.x1,
-                            clip.y1 - trim_bottom / scale_y,
-                        )
-                    with Image.open(target) as cleaned:
-                        rendered_height = cleaned.height
+                if removed_bottom:
+                    trimmed_image.save(target, format="PNG", optimize=True)
+                    # Vertaal de verwijderde pixelrijen terug naar PDF-punten,
+                    # zodat de metadata dezelfde ondergrens beschrijft als PNG.
+                    scale_y = pixmap.height / clip.height
+                    clip = fitz.Rect(
+                        clip.x0,
+                        clip.y0,
+                        clip.x1,
+                        clip.y1 - removed_bottom / scale_y,
+                    )
+                rendered_height = trimmed_image.height
+                trimmed_image.close()
 
                 segments.append({
                     "page_index": page_index,
