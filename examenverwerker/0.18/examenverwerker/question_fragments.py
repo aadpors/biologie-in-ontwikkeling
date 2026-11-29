@@ -1050,7 +1050,7 @@ def _repeated_footer_tops(
                 # intact, zodat gewone terugkerende vraagzinnen niet snel
                 # met een paginanummer/footer worden verward.
                 signature = re.sub(r"[^a-z#]+", " ", re.sub(
-                    r"\\d+", "#", text.casefold()
+                    r"\d+", "#", text.casefold()
                 )).strip()
                 if len(signature.replace(" ", "")) < 8:
                     continue
