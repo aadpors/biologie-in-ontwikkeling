@@ -27,7 +27,8 @@ from .question_detection import detect_question_starts, validate_review
 from .question_fragments import (generate_question_fragments, build_stitched_exam,
                                   _map_cv_cleaned_row_to_source, _map_cv_source_row_to_cleaned,
                                   propose_stitched_question_selections, normalise_stitched_selections,
-                                  cv_content_end_page, cv_model_start)
+                                  cv_content_end_page, cv_model_start,
+                                  trim_bottom_whitespace)
 from .question_analysis import analyse_questions, validate_question_analysis
 from .answer_detection import analyse_answers, detect_cv_max_points, validate_answer_review
 from .cv_supplement import analyse_supplement, validate_supplement_review
@@ -1141,7 +1142,53 @@ def _load_document_fragments(exam_id: str, document_type: str):
             for selection_index, selection in enumerate(stitched_questions, 1):
                 top = max(0, min(stitched_image.height, int(selection["top"])))
                 bottom = max(top + 1, min(stitched_image.height, int(selection["bottom"])))
-                crop = stitched_image.crop((0, top, stitched_image.width, bottom))
+                # Bouw het definitieve fragment per bronpagina op. Daardoor
+                # kan de lege ruimte onderaan iedere pagina verdwijnen, ook
+                # wanneer één vraag over meerdere pagina's loopt. De pagina's
+                # blijven afzonderlijke stukken: interne witruimte binnen een
+                # pagina wordt nooit samengedrukt of verwijderd.
+                page_pieces: list[Image.Image] = []
+                for page_info in stitched_metadata.get("pages", []):
+                    page_top = int(page_info["top"])
+                    page_bottom = int(page_info["bottom"])
+                    overlap_top = max(top, page_top)
+                    overlap_bottom = min(bottom, page_bottom)
+                    if overlap_bottom <= overlap_top:
+                        continue
+
+                    source_piece = stitched_image.crop(
+                        (0, overlap_top, stitched_image.width, overlap_bottom)
+                    )
+                    trimmed_piece, _removed_bottom = trim_bottom_whitespace(
+                        source_piece
+                    )
+                    source_piece.close()
+                    page_pieces.append(trimmed_piece)
+
+                # Oudere examendossiers kunnen onvolledige paginametadata
+                # hebben. In dat uitzonderlijke geval blijft de oorspronkelijke
+                # selectie beschikbaar; we verzinnen dan geen paginagrenzen.
+                if not page_pieces:
+                    page_pieces.append(
+                        stitched_image.crop(
+                            (0, top, stitched_image.width, bottom)
+                        )
+                    )
+
+                page_gap = int(stitched_metadata.get("page_gap", 32))
+                fragment_height = sum(piece.height for piece in page_pieces)
+                fragment_height += page_gap * (len(page_pieces) - 1)
+                crop = Image.new(
+                    "RGB",
+                    (stitched_image.width, fragment_height),
+                    "white",
+                )
+                offset_y = 0
+                for piece in page_pieces:
+                    crop.paste(piece, (0, offset_y))
+                    offset_y += piece.height + page_gap
+                    piece.close()
+
                 filename = f"selected-question-{selection_index:02d}.png"
                 crop.save(output_dir / filename, format="PNG", optimize=True)
                 crop.close()
