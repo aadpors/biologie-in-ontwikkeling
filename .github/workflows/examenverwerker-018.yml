@@ -74,6 +74,6 @@ jobs:
       - name: Bewaar testpakket
         uses: actions/upload-artifact@v4
         with:
-          name: examenverwerker-0.18.10-test
+          name: examenverwerker-0.18.11-test
           path: ${{ runner.temp }}/Examenverwerker-0.18.10-test.zip
           retention-days: 14
