@@ -1014,10 +1014,10 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                     rendered.close()
                     rendered = cropped
 
-                # Alleen de CV-werkruimte krijgt deze extra opschoning.
-                # Opgaven en uitwerkbijlagen behouden hun bestaande weergave.
-                # De opschoning vindt hier plaats, dus vóórdat de pagina in de
-                # lange afbeelding wordt geplakt.
+                # De CV-werkruimte kan daarnaast specifieke koppen en grote
+                # interne witstroken opschonen. Die bewerking levert een
+                # pixelkaart op waarmee tekst- en PDF-coördinaten herleidbaar
+                # blijven. Voor opgaven en uitwerkbijlagen blijft die kaart leeg.
                 row_map: list[dict[str, float]] = []
                 removed_header_bands = 0
                 removed_whitespace_pixels = 0
@@ -1032,20 +1032,34 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                     rendered.close()
                     rendered = cleaned
 
-                # Bewaar de oorspronkelijke crop-offset én de niet-lineaire
-                # pixelkaart. Daarmee blijven vraagstarts en tekstextractie
-                # herleidbaar naar de originele PDF, ook na witruimtecompressie.
+                # Snijd nu bij ieder documenttype uitsluitend de grote lege
+                # ondermarge na de laatste zichtbare pixel af. Dit is precies
+                # de ruimte die in stap 3 anders tussen bijvoorbeeld antwoord-
+                # optie D en de volgende pagina blijft staan. De voettekst en
+                # het paginanummer tellen als zichtbare inhoud en blijven dus
+                # behouden; de witruimte bóven en tússen tekstblokken verandert
+                # niet. De bovenrand blijft op dezelfde pixel staan, zodat alle
+                # opgeslagen vraagstartcoördinaten geldig blijven.
+                trimmed, trim_bottom = trim_bottom_whitespace(rendered)
+                if trim_bottom:
+                    rendered.close()
+                    rendered = trimmed
+                else:
+                    trimmed.close()
+
+                # Bewaar de oorspronkelijke crop-offset en de aangepaste
+                # ondergrens. Alleen de onderkant verschuift; de pixelkaart
+                # voor CV blijft daarom geldig en hoeft niet te worden vertaald.
                 trim_top = 0
-                trim_bottom = 0
 
                 page_images.append(rendered)
                 page_meta.append({
                     "page_number": page_index + 1,
                     "source_width": float(page.rect.width),
                     "source_height": float(page.rect.height),
-                    # Leg zowel de expliciete startgrens als de veilige
-                    # footergrens vast. De bovengrens is inclusief de
-                    # behouden pixels en maakt coördinaten reproduceerbaar.
+                    # crop_pixels beschrijft het werkelijk behouden deel van de
+                    # bronpagina in gerenderde pixels. Een ondercrop verandert
+                    # alleen de laatste waarde, nooit de oorsprong.
                     "crop_pixels": [
                         0,
                         crop_origin_y,
