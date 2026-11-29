@@ -1159,9 +1159,17 @@ def _load_document_fragments(exam_id: str, document_type: str):
                     source_piece = stitched_image.crop(
                         (0, overlap_top, stitched_image.width, overlap_bottom)
                     )
-                    trimmed_piece, _removed_bottom = trim_bottom_whitespace(
-                        source_piece
-                    )
+                    if overlap_bottom >= page_bottom:
+                        # Alleen een selectie die tot de echte pagina-onderrand
+                        # doorloopt, kan overtollige paginawitruimte bevatten.
+                        trimmed_piece, _removed_bottom = trim_bottom_whitespace(
+                            source_piece
+                        )
+                    else:
+                        # Een selectie die vóór de pagina-onderrand stopt,
+                        # eindigt bij een vraaggrens. De ruimte tot die grens
+                        # kan betekenisvol zijn en blijft daarom onaangeroerd.
+                        trimmed_piece = source_piece.copy()
                     source_piece.close()
                     page_pieces.append(trimmed_piece)
 
