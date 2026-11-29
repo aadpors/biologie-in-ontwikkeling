@@ -1974,19 +1974,33 @@ def generate_question_fragments(
                 target = destination / filename
                 pixmap.save(target)
                 rendered_height = pixmap.height
-                # Crops op iedere segmentgrens de lege boven- en ondermarge.
-                # Dit geldt ook voor fragmenten die vóór de paginarand eindigen,
-                # zodat de eerdere beperking niet langer grote lege stukken laat.
-                # Interne witruimte en de volledige paginabreedte blijven intact.
-                with Image.open(target) as rendered_image:
-                    trimmed_image, removed_top, removed_bottom = _trim_vertical_whitespace(rendered_image, padding=24, threshold=250)
-                    trimmed_image.save(target, format="PNG", optimize=True)
-                scale_y = pixmap.height / clip.height
-                if removed_top or removed_bottom:
-                    clip = fitz.Rect(clip.x0, clip.y0 + removed_top / scale_y, clip.x1, clip.y1 - removed_bottom / scale_y)
-                rendered_height = trimmed_image.height
-                trimmed_image.close()
-
+                # Verwijder uitsluitend lege pixels aan de onderkant van een
+                # automatisch bepaald fragment. De bovenrand blijft exact op
+                # de goedgekeurde vraagstart staan: die kan bewust een kop,
+                # contextregel of andere betekenisvolle inhoud bevatten.
+                #
+                # Een handmatig ingestelde eindgrens is expliciet door de
+                # gebruiker gekozen en blijft daarom pixel-voor-pixel intact.
+                # Automatische fragmenten worden wél opgeschoond, ook wanneer
+                # de volgende vraag op dezelfde pagina begint. Zo verdwijnt
+                # de grote lege strook die anders in vraag- en CV-fragmenten
+                # terechtkomt, zonder interne witruimte aan te tasten.
+                if override.get("end_y") is None:
+                    with Image.open(target) as rendered_image:
+                        trimmed_image, removed_bottom = trim_bottom_whitespace(
+                            rendered_image
+                        )
+                    if removed_bottom:
+                        trimmed_image.save(target, format="PNG", optimize=True)
+                        # Vertaal alleen de verwijderde onderrijen terug naar
+                        # PDF-punten. De startcoördinaat blijft ongewijzigd.
+                        scale_y = pixmap.height / clip.height
+                        clip = fitz.Rect(
+                            clip.x0, clip.y0, clip.x1,
+                            clip.y1 - removed_bottom / scale_y,
+                        )
+                    rendered_height = trimmed_image.height
+                    trimmed_image.close()
                 segments.append({
                     "page_index": page_index,
                     "page_number": page_index + 1,
