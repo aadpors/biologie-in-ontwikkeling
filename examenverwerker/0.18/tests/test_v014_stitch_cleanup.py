@@ -322,9 +322,8 @@ class StitchedPageCleanupTests(unittest.TestCase):
 
             pdf = fitz.open()
             # De drie getallen staan op exact dezelfde relatieve positie.
-            # Op pagina 1 en 3 is het een paginanummer (1 en 3); op pagina 2
-            # is het een vraagnummer (28). Alleen de twee waarden die de
-            # oplopende paginatellerreeks ondersteunen mogen worden gewist.
+            # Of het paginanummers of vraagcijfers zijn, is voor het bewaren
+            # van bronpixels niet relevant: alle drie moeten zichtbaar blijven.
             for printed_number in (1, 28, 3):
                 page = pdf.new_page(width=600, height=800)
                 page.insert_text((55, 150), "De inhoudelijke tekst staat hierboven.", fontsize=12)
@@ -337,36 +336,28 @@ class StitchedPageCleanupTests(unittest.TestCase):
             )
             self.assertEqual(len(metadata["pages"]), 3)
 
-            # De echte paginanummers op pagina 1 en 3 worden als herhaalde
-            # footer herkend en afgesneden. Het afwijkende nummer 28 op
-            # pagina 2 is een vraagnummer en moet volledig behouden blijven.
-            self.assertTrue(metadata["pages"][0]["footer_cropped"])
-            self.assertFalse(metadata["pages"][1]["footer_cropped"])
-            self.assertTrue(metadata["pages"][2]["footer_cropped"])
             for page_meta in metadata["pages"]:
+                self.assertFalse(page_meta["footer_cropped"])
                 self.assertEqual(page_meta["crop_pixels"][1], 0)
+                self.assertEqual(page_meta["crop_pixels"][3], 800)
+                self.assertEqual(page_meta["render_height"], 800)
 
-            question_page = metadata["pages"][1]
-            self.assertGreater(
-                question_page["crop_pixels"][3], 760,
-                "Vraagnummer 28 is ten onrechte als paginanummer verwijderd.",
-            )
-            question_y = (
-                float(question_page["top"])
-                + 780
-                - float(question_page["crop_pixels"][1])
-            )
             with Image.open(output) as stitched:
-                number_area = stitched.crop(
-                    (45, max(0, int(question_y) - 18), 100, int(question_y) + 5)
-                )
-                dark_pixels = sum(
-                    1 for pixel in number_area.convert("L").getdata() if pixel < 180
-                )
-                self.assertGreater(
-                    dark_pixels, 0,
-                    "Vraagnummer 28 ontbreekt nog steeds in de uiteindelijke stitch.",
-                )
+                # Controleer alle drie de losse getallen op hun oorspronkelijke
+                # positie. Ook herhaalde paginanummers worden niet weggepoetst.
+                for page_meta in metadata["pages"]:
+                    number_y = int(page_meta["top"]) + 780
+                    number_area = stitched.crop(
+                        (45, number_y - 18, 100, number_y + 5)
+                    )
+                    dark_pixels = sum(
+                        1 for pixel in number_area.convert("L").getdata()
+                        if pixel < 180
+                    )
+                    self.assertGreater(
+                        dark_pixels, 0,
+                        "Een paginanummer of vraagnummer ontbreekt in de stitch.",
+                    )
 
     def test_repeated_standalone_page_numbers_are_preserved(self):
         """Ook herhaalde losse paginanummers blijven in de bronafbeelding staan."""
@@ -388,17 +379,17 @@ class StitchedPageCleanupTests(unittest.TestCase):
             self.assertEqual(len(metadata["pages"]), 2)
             for page_meta in metadata["pages"]:
                 self.assertEqual(page_meta["crop_pixels"][1], 0)
-                self.assertTrue(
+                self.assertFalse(
                     page_meta["footer_cropped"],
-                    "Een aantoonbaar herhaald paginanummer is niet als footer afgesneden.",
+                    "Een zichtbaar paginanummer mag niet automatisch worden afgesneden.",
                 )
-                self.assertLess(
+                self.assertEqual(
                     page_meta["render_height"],
                     round(page_meta["source_height"]),
                 )
 
-    def test_repeated_text_footer_is_cropped_but_content_above_is_preserved(self):
-        """Een herhaalde documentfooter verdwijnt zonder inhoud erboven te wijzigen."""
+    def test_repeated_text_footer_is_preserved_in_the_review_image(self):
+        """Ook een herhaalde documentfooter blijft volledig zichtbaar."""
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             source = root / "repeated-footer.pdf"
@@ -424,23 +415,32 @@ class StitchedPageCleanupTests(unittest.TestCase):
                 source, output, start_page=0, render_scale=1.0
             )
             self.assertEqual(len(metadata["pages"]), 2)
-            self.assertTrue(all(item["footer_cropped"] for item in metadata["pages"]))
+            self.assertTrue(all(not item["footer_cropped"] for item in metadata["pages"]))
             for item in metadata["pages"]:
-                # Alleen de aantoonbaar herhaalde footer wordt afgesneden.
-                # De grote witte ruimte boven de footer blijft behouden in
-                # het bronwerkbeeld en wordt later bij de fragmentgrenzen
-                # gebruikt, niet door een destructieve paginacrop verwijderd.
-                self.assertTrue(item["footer_cropped"])
+                # De volledige bronhoogte blijft staan; de footer wordt niet
+                # gemaskeerd of als automatische cropgrens gebruikt.
                 self.assertEqual(item["whitespace_trim_bottom"], 0)
-                self.assertGreater(item["crop_pixels"][3], 700)
+                self.assertEqual(item["crop_pixels"][3], 800)
+                self.assertEqual(item["render_height"], 800)
 
-            # De inhoudelijke regel op pagina 1 moet nog steeds zichtbaar zijn.
             with Image.open(output) as stitched:
-                content_area = stitched.crop((45, 130, 450, 170))
-                self.assertGreater(
-                    sum(1 for pixel in content_area.convert("L").getdata() if pixel < 180),
-                    0,
-                )
+                for item in metadata["pages"]:
+                    # Zowel de inhoudelijke regel als de documentfooter moet
+                    # in de gerenderde bronpagina terug te vinden zijn.
+                    content_area = stitched.crop(
+                        (45, item["top"] + 130, 450, item["top"] + 170)
+                    )
+                    footer_area = stitched.crop(
+                        (45, item["top"] + 765, 560, item["top"] + 800)
+                    )
+                    self.assertGreater(
+                        sum(1 for pixel in content_area.convert("L").getdata() if pixel < 180),
+                        0,
+                    )
+                    self.assertGreater(
+                        sum(1 for pixel in footer_area.convert("L").getdata() if pixel < 180),
+                        0,
+                    )
 
     def test_standalone_exam_code_in_footer_is_preserved(self):
         """Een losse Cito-documentcode blijft in het onbewerkte werkbeeld staan."""
