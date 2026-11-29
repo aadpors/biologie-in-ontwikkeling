@@ -101,8 +101,8 @@ def _trim_context_leading_noise(page: fitz.Page, clip: fitz.Rect, extracted: str
     # en "lees verder" kunnen samen meer woorden vormen. Herken de footer
     # expliciet, maar laat de totale woordtelling van het bovenblok los.
     footer_pattern = re.compile(
-        r"(?:lees\\s+verder|\\b\\d+\\s*/\\s*\\d+\\b|"
-        r"\\b(?:vw|vwo|havo)[-\\w]*\\b)", re.IGNORECASE
+        r"(?:lees\s+verder|\b\\d+\s*/\s*\\d+\b|"
+        r"\b(?:vw|vwo|havo)[-\w]*\b)", re.IGNORECASE
     )
     footer_signals = any(
         footer_pattern.search(block[2]) for block in blocks[:split_index + 1]
