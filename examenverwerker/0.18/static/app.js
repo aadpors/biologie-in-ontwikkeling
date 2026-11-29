@@ -1921,7 +1921,7 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
             </details>
           </aside>
       </div>
-      <div class="review-actions"><button class="primary" id="saveStitched">Nu opslaan</button><button class="primary" id="completeStitched">Fragmentcontrole goedkeuren en doorgaan</button></div><p id="stitchedMessage" class="form-error" role="status"></p>`;
+      <div class="review-actions"><button class="quiet" id="resetStitchedSelections" type="button">Oude grenzen wissen en opnieuw detecteren</button><button class="primary" id="saveStitched">Nu opslaan</button><button class="primary" id="completeStitched">Fragmentcontrole goedkeuren en doorgaan</button></div><p id="stitchedMessage" class="form-error" role="status"></p>`;
 
     // Toon de opgebouwde leerstatus zichtbaar in deze werkstap. De teller is
     // transparant: twee examens leveren voorbeelden op, maar activering van
@@ -2590,6 +2590,42 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
       activeIndex=selections.length-1;pendingTop=null;wrap.classList.remove('selecting');
       hint.textContent='Fragment toegevoegd. Vul rechts type en vraagnummers in.';
       render();scheduleSave();
+    });
+
+    // Bied een bewuste herstelactie voor bestaande werkruimtes. De docent
+    // kan alle eerder opgeslagen vraag- en contextgrenzen wissen en daarna
+    // nieuwe automatische voorstellen laten maken op basis van de huidige
+    // vraagstarts. De bron-PDF en de goedgekeurde vraagstarts blijven intact.
+    $('#resetStitchedSelections').addEventListener('click', async event => {
+      const button = event.currentTarget;
+      const confirmed = window.confirm(
+        'Alle opgeslagen fragmentgrenzen voor dit document wissen? Daarna worden nieuwe automatische voorstellen gemaakt. De vraagstarts en het bronbestand blijven behouden.'
+      );
+      if (!confirmed) return;
+
+      button.disabled = true;
+      const originalLabel = button.textContent;
+      button.textContent = 'Oude grenzen wissen…';
+      try {
+        // Wacht eerst op eventuele autosaves, zodat een oudere save de lege
+        // selectie niet direct daarna opnieuw kan overschrijven.
+        clearTimeout(saveTimer);
+        await saveChain;
+        await api(stitchedReviewUrl, {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({selections:[], reviewed:false})
+        });
+        // Het opnieuw openen van dezelfde stap ziet nu geen opgeslagen
+        // selecties meer en genereert daarom verse automatische voorstellen.
+        await renderStitchedOpgavenStage(
+          stepKey, startsStepKey, stageLabel, stageTitle, documentType
+        );
+      } catch (error) {
+        $('#stitchedMessage').textContent = error.message;
+        button.disabled = false;
+        button.textContent = originalLabel;
+      }
     });
 
     $('#saveStitched').addEventListener('click',async event=>{
