@@ -139,7 +139,7 @@ def trim_top_whitespace(
     image: Image.Image,
     *,
     padding: int = 8,
-    minimum_trim: int = 60,
+    minimum_trim: int = 160,
     background_tolerance: int = 18,
 ) -> tuple[Image.Image, int]:
     """Snijd alleen de lege bovenmarge van een vervolgpagina af.
