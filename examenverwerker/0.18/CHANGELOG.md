@@ -1,3 +1,11 @@
+# Versie 0.18.11 — betrouwbare herkenning van gekleurde paginabodems
+
+- De detectie van lege ondermarges schat de achtergrondkleur nu uit een steekproef van de onderste 20% van de pagina. Daardoor worden ook pagina's met witte buitenhoeken en een lichtblauwe of lichtgrijze achtergrond correct opgeschoond.
+- De regressietest simuleert expliciet een gekleurde achtergrond die net binnen de witte PDF-rand begint.
+- De bestaande herstelactie in stap 3 blijft beschikbaar om oude fragmentgrenzen bewust te wissen en opnieuw te detecteren.
+
+---
+
 # Versie 0.18.10 — behoud van bronpixels en bijsnijden van alleen de ondermarge
 
 - De visuele werkafbeeldingen behouden voortaan de volledige bronpagina, inclusief herhaalde voetteksten, paginanummers en annotaties. Automatische herkenning maskeert deze elementen niet meer.
