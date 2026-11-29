@@ -683,7 +683,7 @@ class QuestionDetectionTests(unittest.TestCase):
             {"id":"q2", "question_number":2, "page_index":0, "pdf_bbox":[60,640,90,655]},
         ]
         result = generate_question_fragments(pdf_path, starts, self.root / "trimmed-derived")
-        first = result["questions"][0]["source_segments"][0]
+        first = result["questions"][0]["segments"][0]
         # De opgeslagen grens moet bij de laatste zichtbare inhoud liggen,
         # niet bij de start van vraag 2; de PNG wordt dus aantoonbaar korter.
         self.assertLess(first["pdf_clip"][3], 300)
@@ -1465,7 +1465,7 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
             pdf_path, starts, root / "cv-trimmed-derived",
             document_type="correctievoorschrift",
         )
-        first = result["questions"][0]["segments"][0]
+        first = result["questions"][0]["source_segments"][0]
         # De automatische CV-uitsnede stopt kort na de zichtbare inhoud.
         self.assertLess(first["pdf_clip"][3], 300)
         with Image.open(root / "cv-trimmed-derived" / first["filename"]) as image:
