@@ -82,8 +82,21 @@ def trim_bottom_whitespace(
         grayscale,
         lambda value: 255 if value > background_tolerance else 0,
     )
-    bounds = mask.getbbox()
+    # Negeer een smalle buitenrand bij de bounding-box. Sommige PDF's
+    # hebben een witte rand rondom een gekleurd paginavlak. Die rand loopt
+    # helemaal door tot de onderkant, maar is geen inhoud en mag het inkorten
+    # dus niet blokkeren. De marge is bewust klein (1% van de paginabreedte),
+    # zodat normale tekst- en figuurmarges onaangetast blijven.
+    edge_margin = min(
+        max(2, round(image.width * 0.01)),
+        max(0, (image.width - 1) // 2),
+    )
+    inner_mask = mask.crop(
+        (edge_margin, 0, image.width - edge_margin, image.height)
+    )
+    bounds = inner_mask.getbbox()
 
+    inner_mask.close()
     mask.close()
     grayscale.close()
     difference.close()
