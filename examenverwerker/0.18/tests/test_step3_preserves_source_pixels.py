@@ -86,7 +86,7 @@ class Step3PreservesSourcePixelsTests(unittest.TestCase):
             self.assertEqual(len(result["pages"]), 2)
 
 
-    def test_question_fragment_keeps_the_entire_explicit_pdf_clip(self):
+    def test_question_fragment_trims_large_blank_tail_but_keeps_source_content(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
             source_pdf = root / "questions.pdf"
@@ -99,45 +99,28 @@ class Step3PreservesSourcePixelsTests(unittest.TestCase):
             document.close()
 
             starts = [
-                {
-                    "id": "q14",
-                    "question_number": 14,
-                    "page_index": 0,
-                    "pdf_bbox": [55, 240, 110, 255],
-                },
-                {
-                    "id": "q15",
-                    "question_number": 15,
-                    "page_index": 0,
-                    "pdf_bbox": [55, 490, 105, 505],
-                },
+                {"id": "q14", "question_number": 14, "page_index": 0, "pdf_bbox": [55, 240, 110, 255]},
+                {"id": "q15", "question_number": 15, "page_index": 0, "pdf_bbox": [55, 490, 105, 505]},
             ]
-            scale = 1.5
             result = generate_question_fragments(
-                source_pdf,
-                starts,
-                output_directory,
-                document_type="opgaven",
-                render_scale=scale,
-                margin_points=10,
+                source_pdf, starts, output_directory, document_type="opgaven",
+                render_scale=1.5, margin_points=10,
             )
 
-            # De eerste uitsnede loopt van y=230 tot y=480 PDF-punten.
-            # De PNG moet exact de hoogte van die PDF-clip hebben; een
-            # automatische pixeltrim mag geen pixels extra verwijderen.
-            with fitz.open(source_pdf) as source:
-                clip = fitz.Rect(0, 230, source[0].rect.width, 480)
-                expected = source[0].get_pixmap(
-                    matrix=fitz.Matrix(scale, scale),
-                    clip=clip,
-                    alpha=False,
-                    annots=True,
-                )
-            first_fragment = output_directory / result["questions"][0]["segments"][0]["filename"]
+            # De automatische bovengrens blijft exact op de goedgekeurde
+            # vraagstart staan. Alleen de grote lege ondermarge wordt verkleind.
+            first_segment = result["questions"][0]["segments"][0]
+            clip = first_segment["pdf_clip"]
+            self.assertAlmostEqual(clip[1], 230.0, places=1)
+            self.assertLess(clip[3], 480.0)
+            self.assertGreater(clip[3], 250.0)
+
+            first_fragment = output_directory / first_segment["filename"]
             with Image.open(first_fragment) as fragment:
-                self.assertEqual(fragment.size, (expected.width, expected.height))
-
-
+                # De volledige paginabreedte en zichtbare vraagregel blijven staan.
+                self.assertEqual(fragment.width, round(595 * 1.5))
+                self.assertLess(fragment.height, round(250 * 1.5))
+                self.assertGreater(fragment.height, 40)
 
     def test_old_render_cache_is_rebuilt_after_cache_version_bump(self):
         """Een oudere cache mag geen eerder gemaskeerde pagina blijven tonen."""
