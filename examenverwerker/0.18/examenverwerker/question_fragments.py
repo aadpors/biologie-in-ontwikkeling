@@ -21,7 +21,7 @@ def trim_bottom_whitespace(
     *,
     padding: int = 24,
     threshold: int = 250,
-    minimum_trim: int = 24,
+    minimum_trim: int = 60,
     background_tolerance: int = 18,
 ) -> tuple[Image.Image, int]:
     """Snijd alleen de lege ondermarge na de laatste zichtbare inhoud af.
