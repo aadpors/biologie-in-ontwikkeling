@@ -964,14 +964,13 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
     """Rasteriseer de bronpagina's en voeg ze samen zonder inhoud weg te poetsen.
 
     Dit werkvlak wordt gebruikt vóór de visuele fragmentcontrole. Daarom
-    blijft de PDF-pagina de bron van waarheid. Alleen aantoonbaar herhaalde
-    footertekst in de onderste paginamarge wordt als geheel afgesneden. De
-    herkenning vereist dezelfde tekst op dezelfde relatieve positie op
-    meerdere pagina's; gewone inhoud en vraagregels blijven daardoor staan.
-    Ook grote witte buitenmarges blijven in dit werkbeeld behouden. De
-    automatische fragmentindeling gebruikt volledig witte rijen als veilige
-    grensposities en kan lege vlakken overslaan zonder de bronpagina zelf
-    bij te snijden. Zo blijft de volledige pagina beschikbaar voor controle.
+    blijft de PDF-pagina de bron van waarheid. Alle zichtbare inhoud, inclusief
+    voetregels en paginanummers, blijft behouden. Alleen de lege ondermarge ná
+    de laatste zichtbare pixel wordt per pagina ingekort. De bovenmarge en alle
+    interne witruimte blijven intact; daardoor verdwijnen grote lege staarten
+    tussen pagina's zonder dat tekst, tabellen of vraagonderdelen verschuiven.
+    De automatische fragmentindeling gebruikt volledig egale rijen als veilige
+    grensposities en kan lege vlakken overslaan zonder broninhoud te wijzigen.
 
     Alleen start_y vormt een expliciete uitsnede voor documenten zoals het
     correctievoorschrift, waar de gebruiker/workflow bewust pas bij het
