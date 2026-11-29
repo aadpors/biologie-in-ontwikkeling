@@ -473,8 +473,11 @@ class StitchedPageCleanupTests(unittest.TestCase):
             page = pdf.new_page(width=600, height=800)
             # Bootst een lichtblauwe examenpagina na. Een vaste helderheids-
             # drempel zou de hele pagina als inhoud beschouwen en niets trimmen.
+            # Laat de uiterste PDF-hoeken bewust wit. De gekleurde
+            # achtergrond begint net binnen de paginarand, zoals bij een
+            # examenpagina die als achtergrondafbeelding is opgebouwd.
             page.draw_rect(
-                page.rect,
+                fitz.Rect(2, 2, 598, 798),
                 color=(0.88, 0.93, 0.97),
                 fill=(0.88, 0.93, 0.97),
                 overlay=False,
