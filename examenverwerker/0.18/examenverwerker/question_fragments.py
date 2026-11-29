@@ -1046,9 +1046,24 @@ def _repeated_footer_tops(
                 if not text:
                     continue
 
+                # Herhaling alleen is niet voldoende: een examen kan op
+                # meerdere pagina's dezelfde instructie of vraagzin bevatten.
+                # Eis daarom ook een herkenbaar footerkenmerk, zoals een
+                # documentcode, paginateller, schoolnaam of 'lees verder'.
+                # Zo blijft herhaalde inhoudelijke tekst in de ondermarge staan.
+                footer_marker = re.search(
+                    r"\\b(lees\\s+verder|calvijn|college|examen|pagina|tijdvak|havo|vwo)\\b"
+                    r"|\\b\\d+\\s*/\\s*\\d+\\b"
+                    r"|[A-Z]{1,3}[- ]\\d{3,}",
+                    text,
+                    re.IGNORECASE,
+                )
+                if not footer_marker:
+                    continue
+
                 # Normaliseer alleen cijfers en leestekens. Woorden blijven
-                # intact, zodat gewone terugkerende vraagzinnen niet snel
-                # met een paginanummer/footer worden verward.
+                # intact, zodat alleen gelijksoortige footerregels worden
+                # samengevoegd (bijvoorbeeld 2 / 19 en 3 / 19).
                 signature = re.sub(r"[^a-z#]+", " ", re.sub(
                     r"\d+", "#", text.casefold()
                 )).strip()
