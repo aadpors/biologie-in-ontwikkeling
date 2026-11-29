@@ -462,6 +462,44 @@ class StitchedPageCleanupTests(unittest.TestCase):
             self.assertLess(crop[3], 800)
             self.assertGreater(crop[3], 720)
 
+    def test_tinted_page_background_does_not_hide_the_empty_bottom_margin(self):
+        """Een lichtblauwe examenpagina wordt op inhoud getrimd, niet op witheid."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "tinted-page.pdf"
+            output = root / "tinted-page-long.png"
+
+            pdf = fitz.open()
+            page = pdf.new_page(width=600, height=800)
+            # Bootst een lichtblauwe examenpagina na. Een vaste helderheids-
+            # drempel zou de hele pagina als inhoud beschouwen en niets trimmen.
+            page.draw_rect(
+                page.rect,
+                color=(0.88, 0.93, 0.97),
+                fill=(0.88, 0.93, 0.97),
+                overlay=False,
+            )
+            page.insert_text((55, 150), "Antwoordopties A, B, C en D", fontsize=12)
+            page.insert_text((55, 400), "VW-1018-a-26-1-o   2 / 19   lees verder", fontsize=9)
+            pdf.save(source)
+            pdf.close()
+
+            metadata = build_stitched_exam(source, output, start_page=0, render_scale=1.0)
+            page_meta = metadata["pages"][0]
+
+            # De zichtbare footer blijft behouden, maar het lege blauwe vlak
+            # eronder wordt verwijderd. De bovenrand blijft ongewijzigd.
+            self.assertEqual(page_meta["crop_pixels"][1], 0)
+            self.assertGreater(page_meta["crop_pixels"][3], 400)
+            self.assertLess(page_meta["crop_pixels"][3], 800)
+            with Image.open(output) as stitched:
+                footer_area = stitched.crop((45, 385, 550, 420))
+                self.assertGreater(
+                    sum(1 for pixel in footer_area.convert("L").getdata() if pixel < 180),
+                    0,
+                    "De footer moet in de opgeschoonde werkafbeelding blijven staan.",
+                )
+
     def test_large_outer_white_margins_are_preserved_for_visual_fragment_review(self):
         """Interne witruimte blijft staan; alleen de lege ondermarge wordt ingekort."""
         with tempfile.TemporaryDirectory() as folder:
