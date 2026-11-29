@@ -118,7 +118,7 @@ class Step3PreservesSourcePixelsTests(unittest.TestCase):
             first_fragment = output_directory / first_segment["filename"]
             with Image.open(first_fragment) as fragment:
                 # De volledige paginabreedte en zichtbare vraagregel blijven staan.
-                self.assertEqual(fragment.width, round(595 * 1.5))
+                self.assertEqual(fragment.width, 893)  # PyMuPDF rondt de gerenderde paginabreedte naar boven af.
                 self.assertLess(fragment.height, round(250 * 1.5))
                 self.assertGreater(fragment.height, 40)
 
