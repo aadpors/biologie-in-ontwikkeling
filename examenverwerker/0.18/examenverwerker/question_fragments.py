@@ -91,8 +91,20 @@ def trim_bottom_whitespace(
         max(2, round(image.width * 0.01)),
         max(0, (image.width - 1) // 2),
     )
+    # Negeer ook een dunne horizontale buitenrand. Bij een gekleurde
+    # achtergrond kan de PDF anders een witte onderrand van slechts één of
+    # twee pixels achterlaten. Die rand loopt over de volle breedte en zou
+    # anders ten onrechte als laatste zichtbare inhoud worden gezien.
+    # Dezelfde kleine veiligheidsmarge wordt boven en onder toegepast; de
+    # gevonden inhoudsgrens wordt hieronder weer naar bronpixelcoördinaten
+    # teruggerekend. De marge is klein genoeg om normale tekst te behouden.
     inner_mask = mask.crop(
-        (edge_margin, 0, image.width - edge_margin, image.height)
+        (
+            edge_margin,
+            edge_margin,
+            image.width - edge_margin,
+            image.height - edge_margin,
+        )
     )
     bounds = inner_mask.getbbox()
 
@@ -109,7 +121,10 @@ def trim_bottom_whitespace(
 
     # Alleen de onderkant wordt ingekort. De bovenrand en alle witruimte
     # tussen tekstblokken blijven op hun oorspronkelijke pixelpositie staan.
-    last_content_row = bounds[3]
+    # bounds is relatief aan de binnenste maskercrop. Tel de bovenste
+    # veiligheidsmarge terug om de juiste rij in de oorspronkelijke pagina
+    # te bepalen; de ondermarge wordt alleen genegeerd als buitenrand.
+    last_content_row = bounds[3] + edge_margin
     new_bottom = min(image.height, last_content_row + padding)
     removed_rows = image.height - new_bottom
 
