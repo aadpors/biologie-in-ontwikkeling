@@ -535,7 +535,7 @@ class StitchedPageCleanupTests(unittest.TestCase):
                         f"Inhoudelijke tekst op bronpositie {y} is afgesneden.",
                     )
 
-    def test_page_crops_are_stitched_with_clear_white_separator(self):
+    def test_following_pages_trim_top_margin_and_stitch_without_added_gap(self):\n        """Vervolgpagina’s beginnen dicht bij de eerste inhoud; stitch voegt geen lege strook toe."""\n        with tempfile.TemporaryDirectory() as folder:\n            root = Path(folder)\n            source = root / "two-pages-with-margins.pdf"\n            output = root / "stitched.png"\n\n            pdf = fitz.open()\n            first = pdf.new_page(width=600, height=800)\n            first.insert_text((60, 120), "Eerste pagina blijft volledig herkenbaar.", fontsize=14)\n            second = pdf.new_page(width=600, height=800)\n            second.insert_text((60, 220), "Inhoud van de tweede pagina blijft behouden.", fontsize=14)\n            pdf.save(source)\n            pdf.close()\n\n            metadata = build_stitched_exam(source, output, render_scale=1.0)\n            first_page, second_page = metadata["pages"]\n\n            # De eerste pagina behoudt haar bovenmarge; op vervolgpagina’s\n            # wordt alleen de lege buitenmarge boven de inhoud verwijderd.\n            self.assertEqual(first_page["crop_pixels"][1], 0)\n            self.assertGreater(second_page["crop_pixels"][1], 150)\n            self.assertLess(second_page["crop_pixels"][1], 220)\n\n            # De pagina’s worden direct op elkaar aangesloten. De boven- en\n            # onderpadding rond de inhoud blijft klein en expliciet.\n            self.assertEqual(metadata["page_gap"], 0)\n            self.assertEqual(second_page["top"], first_page["bottom"])\n            self.assertEqual(metadata["height"], sum(item["stitched_height"] for item in metadata["pages"]))\n\n            with Image.open(output) as stitched:\n                # De tweede pagina is vanaf haar nieuwe crop-origin nog steeds\n                # visueel leesbaar; de crop heeft geen tekst weggesneden.\n                visible_y = second_page["top"] + 220 - second_page["crop_pixels"][1]\n                area = stitched.crop((45, visible_y - 20, 430, visible_y + 5))\n                self.assertGreater(\n                    sum(1 for pixel in area.convert("L").getdata() if pixel < 180),\n                    0,\n                )\n\n    def test_page_crops_are_stitched_with_clear_white_separator(self):
         """De totale hoogte is de som van de crops plus een duidelijk zichtbare witte scheidingsstrook."""
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -555,7 +555,7 @@ class StitchedPageCleanupTests(unittest.TestCase):
             expected = sum(item["stitched_height"] for item in metadata["pages"])
             expected += metadata["page_gap"] * (len(metadata["pages"]) - 1)
             self.assertEqual(metadata["height"], expected)
-            self.assertEqual(metadata["page_gap"], 32)
+            self.assertEqual(metadata["page_gap"], 0)
 
 
     def test_regular_question_fragment_trims_only_the_bottom_white_band(self):
