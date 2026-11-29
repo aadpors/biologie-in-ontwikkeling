@@ -1001,6 +1001,83 @@ def _stitch_vertical(segment_paths: list[Path], output_path: Path, *, gap: int =
             image.close()
 
 
+def _repeated_footer_tops(
+    pdf: fitz.Document,
+    start_page: int,
+    end_page: int,
+    *,
+    lower_fraction: float = 0.86,
+) -> dict[int, float]:
+    """Herken herhaalde documentvoetteksten en geef hun bovenrand per pagina.
+
+    Een gewone pixelanalyse kan een grote lege ondermarge niet inkorten als
+    onderaan de pagina nog een documentcode, paginateller of 'lees verder'
+    staat. Die footer is technisch gezien niet-wit, maar hoort niet bij de
+    vraaginhoud. Daarom zoeken we eerst naar tekstregels in de onderste 14%
+    van de pagina die op ten minste twee pagina's terugkomen.
+
+    Cijfers worden bij het vergelijken genormaliseerd. Daardoor tellen
+    bijvoorbeeld '2 / 19' en '3 / 19' als dezelfde terugkerende paginateller.
+    Alleen een herkende herhaling wordt verwijderd; unieke tekst onderaan een
+    pagina blijft staan. De bron-PDF wordt uiteraard nooit gewijzigd.
+    """
+    lines_by_page: dict[int, list[tuple[str, float]]] = {}
+    pages_by_signature: dict[str, set[int]] = {}
+
+    for page_index in range(start_page, min(end_page + 1, len(pdf))):
+        page = pdf[page_index]
+        page_lines: list[tuple[str, float]] = []
+        page_dict = page.get_text("dict")
+
+        for block in page_dict.get("blocks", []):
+            if block.get("type") != 0:
+                continue
+            for line in block.get("lines", []):
+                bbox = line.get("bbox", [])
+                if len(bbox) != 4 or float(bbox[1]) < page.rect.height * lower_fraction:
+                    continue
+
+                # Spans worden samengevoegd zodat een footer die door de
+                # PDF-maker in meerdere tekstobjecten is verdeeld, toch als
+                # één regel kan worden vergeleken.
+                text = " ".join(
+                    span.get("text", "") for span in line.get("spans", [])
+                ).strip()
+                if not text:
+                    continue
+
+                # Normaliseer alleen cijfers en leestekens. Woorden blijven
+                # intact, zodat gewone terugkerende vraagzinnen niet snel
+                # met een paginanummer/footer worden verward.
+                signature = re.sub(r"[^a-z#]+", " ", re.sub(
+                    r"\\d+", "#", text.casefold()
+                )).strip()
+                if len(signature.replace(" ", "")) < 8:
+                    continue
+
+                page_lines.append((signature, float(bbox[1])))
+                pages_by_signature.setdefault(signature, set()).add(page_index)
+
+        lines_by_page[page_index] = page_lines
+
+    repeated = {
+        signature for signature, page_indices in pages_by_signature.items()
+        if len(page_indices) >= 2
+    }
+    footer_tops: dict[int, float] = {}
+    for page_index, page_lines in lines_by_page.items():
+        positions = [
+            y for signature, y in page_lines if signature in repeated
+        ]
+        if positions:
+            # Als een footer uit meerdere regels bestaat, snijden we vanaf de
+            # eerste herkende footerregel. De daaropvolgende pixeltrim haalt
+            # vervolgens ook de lege ruimte tussen vraaginhoud en footer weg.
+            footer_tops[page_index] = min(positions)
+
+    return footer_tops
+
+
 def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                         render_scale: float = 1.25, page_gap: int = 32,
                         start_page: int = 1,
@@ -1044,10 +1121,14 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                     "De gekozen paginagrens bevat geen renderbare inhoudspagina's."
                 )
 
-            # De volledige bronpagina blijft zichtbaar in de lange
-            # controleafbeelding. Ook herhaalde voetteksten en paginanummers
-            # kunnen voor de docent relevante informatie bevatten en worden
-            # daarom niet automatisch weggesneden of gemaskeerd.
+            # Herken eerst terugkerende footerregels. Zulke regels staan
+            # op vrijwel dezelfde positie op meerdere pagina's en zijn geen
+            # onderdeel van de vraaginhoud. Door ze vóór de pixeltrim te
+            # verwijderen, verdwijnt ook de grote lege strook erboven.
+            repeated_footer_tops = _repeated_footer_tops(
+                pdf, start_page, last_page
+            )
+
             for page_index in range(start_page, last_page + 1):
                 page = pdf[page_index]
 
@@ -1098,14 +1179,32 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                     rendered.close()
                     rendered = cleaned
 
-                # Snijd nu bij ieder documenttype uitsluitend de grote lege
-                # ondermarge na de laatste zichtbare pixel af. Dit is precies
-                # de ruimte die in stap 3 anders tussen bijvoorbeeld antwoord-
-                # optie D en de volgende pagina blijft staan. De voettekst en
-                # het paginanummer tellen als zichtbare inhoud en blijven dus
-                # behouden; de witruimte bóven en tússen tekstblokken verandert
-                # niet. De bovenrand blijft op dezelfde pixel staan, zodat alle
-                # opgeslagen vraagstartcoördinaten geldig blijven.
+                # Verwijder een herkende terugkerende footer vóór de
+                # pixeltrim. Een footer onderaan de PDF telt weliswaar als
+                # niet-wit, maar is geen vraaginhoud; als we die laten staan,
+                # blijft de volledige lege ruimte tussen antwoordoptie D en
+                # de volgende pagina behouden.
+                footer_top = repeated_footer_tops.get(page_index)
+                footer_cropped = False
+                if footer_top is not None:
+                    footer_bottom = round(
+                        float(footer_top) * render_scale - crop_origin_y
+                    )
+                    # Laat een kleine veiligheidsmarge boven de footer staan,
+                    # zodat de laatste inhoudelijke regel nooit wordt geraakt.
+                    footer_bottom -= round(3 * render_scale)
+                    footer_bottom = max(1, min(rendered.height, footer_bottom))
+                    if footer_bottom < rendered.height:
+                        footer_image = rendered.crop(
+                            (0, 0, rendered.width, footer_bottom)
+                        )
+                        rendered.close()
+                        rendered = footer_image
+                        footer_cropped = True
+
+                # Snijd daarna de resterende lege ondermarge af tot kort na
+                # de laatste inhoudelijke pixel. De bovenrand en interne
+                # witruimte blijven exact behouden.
                 trimmed, trim_bottom = trim_bottom_whitespace(rendered)
                 if trim_bottom:
                     rendered.close()
@@ -1134,7 +1233,7 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                     ],
                     "render_width": pixmap.width,
                     "render_height": rendered.height,
-                    "footer_cropped": False,
+                    "footer_cropped": footer_cropped,
                     "whitespace_trim_top": trim_top,
                     "whitespace_trim_bottom": trim_bottom,
                     "row_map": row_map,
