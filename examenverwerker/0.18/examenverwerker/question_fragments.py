@@ -24,20 +24,21 @@ def trim_bottom_whitespace(
     minimum_trim: int = 24,
     background_tolerance: int = 18,
 ) -> tuple[Image.Image, int]:
-    """Snijd uitsluitend de grote lege ondermarge na de laatste inhoud af.
+    """Snijd alleen de lege ondermarge na de laatste zichtbare inhoud af.
 
-    Examen-PDF's hebben niet altijd een witte achtergrond. Sommige pagina's
-    zijn bijvoorbeeld lichtblauw of lichtgrijs. Een vaste helderheidsdrempel
-    zou zo'n volledige gekleurde pagina ten onrechte als inhoud beschouwen.
-    Daarom wordt de achtergrondkleur uit de vier hoeken afgeleid en tellen
-    alleen pixels die daar zichtbaar van afwijken als inhoud.
+    Examenpagina's kunnen een gekleurde achtergrond hebben die als grote
+    afbeelding of als vlak nét binnen de PDF-paginahoeken is geplaatst. De
+    vier uiterste hoekpixels zijn daardoor niet altijd representatief voor
+    de achtergrond. We bepalen de dominante kleur daarom uit een verkleinde
+    steekproef van de onderste 20 procent van de pagina. In dat gebied is de
+    onbedrukte achtergrond normaal gesproken veruit in de meerderheid; kleine
+    voetteksten en paginanummers veranderen die schatting niet.
 
-    De afbeelding wordt van onder naar boven onderzocht. Een kleine marge
-    onder de laatste zichtbare pixel blijft staan. De bovenrand en alle
-    interne witruimte blijven exact behouden. Dunne lijnen, donkere tekst en
-    anti-aliased letters blijven inhoud. De parameter threshold blijft
-    beschikbaar voor compatibiliteit met bestaande aanroepen; de gevoeligheid
-    wordt nu bepaald door background_tolerance.
+    Vervolgens zoeken we de laatste pixel die voldoende afwijkt van die
+    dominante achtergrondkleur. De bovenrand en alle interne witruimte
+    blijven exact behouden. De parameter threshold blijft beschikbaar voor
+    compatibiliteit met bestaande aanroepen; background_tolerance bepaalt
+    hoe sterk een pixel van de geschatte achtergrond moet afwijken.
 
     De functie retourneert een nieuwe RGB-afbeelding en het aantal verwijderde
     pixelrijen. De aangeleverde afbeelding blijft eigendom van de aanroeper.
@@ -45,20 +46,35 @@ def trim_bottom_whitespace(
     if image.width <= 0 or image.height <= 0:
         return image.copy(), 0
 
-    # De vier hoeken bevatten bij een normale PDF de onbedrukte paginabodem.
-    # Kies de meest voorkomende hoekkleur als benadering van de achtergrond.
     rgb_image = image.convert("RGB")
-    corner_points = (
-        (0, 0),
-        (image.width - 1, 0),
-        (0, image.height - 1),
-        (image.width - 1, image.height - 1),
-    )
-    corner_colours = [rgb_image.getpixel(point) for point in corner_points]
-    background = max(set(corner_colours), key=corner_colours.count)
 
-    # Vergelijk iedere pixel met de geschatte achtergrondkleur. Dit werkt
-    # zowel voor witte als voor egaal lichtgekleurde examenpagina's.
+    # Gebruik niet de vier hoekpixels: bij examen-PDF's kan het gekleurde
+    # paginavlak enkele pixels binnen de witte PDF-rand beginnen. Een steekproef
+    # uit de onderste 20% bevat vooral de achtergrond en doorgaans ook de
+    # voettekst. Verkleinen houdt de histogramanalyse licht en snel.
+    sample_height = max(1, round(image.height * 0.20))
+    sample = rgb_image.crop(
+        (0, image.height - sample_height, image.width, image.height)
+    )
+    sample.thumbnail((256, 128))
+    quantized = sample.quantize(colors=16, method=Image.Quantize.MEDIANCUT)
+    colour_counts = quantized.getcolors(maxcolors=16)
+    if not colour_counts:
+        sample.close()
+        quantized.close()
+        rgb_image.close()
+        return image.copy(), 0
+
+    # De meest voorkomende kleur in de onderste steekproef is de beste
+    # benadering van de onbedrukte paginabodem, ook bij lichtblauwe pagina's.
+    dominant_index = max(colour_counts, key=lambda item: item[0])[1]
+    palette = quantized.getpalette()
+    background = tuple(palette[dominant_index * 3:dominant_index * 3 + 3])
+    sample.close()
+    quantized.close()
+
+    # Vergelijk alle pixels met de geschatte achtergrondkleur. Kleine
+    # kleurverschillen door compressie en rastering tellen niet als inhoud.
     background_image = Image.new("RGB", image.size, background)
     difference = ImageChops.difference(rgb_image, background_image)
     grayscale = difference.convert("L")
@@ -67,6 +83,7 @@ def trim_bottom_whitespace(
         lambda value: 255 if value > background_tolerance else 0,
     )
     bounds = mask.getbbox()
+
     mask.close()
     grayscale.close()
     difference.close()
@@ -77,13 +94,14 @@ def trim_bottom_whitespace(
     if bounds is None:
         return image.copy(), 0
 
-    # Gebruik alleen de ondergrens. De bovenmarge en alle interne witruimte
-    # blijven daardoor exact behouden.
+    # Alleen de onderkant wordt ingekort. De bovenrand en alle witruimte
+    # tussen tekstblokken blijven op hun oorspronkelijke pixelpositie staan.
     last_content_row = bounds[3]
     new_bottom = min(image.height, last_content_row + padding)
     removed_rows = image.height - new_bottom
 
-    # Een kleine afwijking kan door rasterafronding ontstaan; die laten we staan.
+    # Een minieme besparing is niet zichtbaar nuttig en kan door afronding
+    # ontstaan. Laat de originele afbeelding dan ongewijzigd.
     if removed_rows < minimum_trim:
         return image.copy(), 0
 
