@@ -388,8 +388,8 @@ class StitchedPageCleanupTests(unittest.TestCase):
                     round(page_meta["source_height"]),
                 )
 
-    def test_repeated_text_footer_is_preserved_in_the_review_image(self):
-        """Ook een herhaalde documentfooter blijft volledig zichtbaar."""
+    def test_repeated_text_footer_is_removed_before_trimming_empty_tail(self):
+        """Terugkerende documentfooters blokkeren het inkorten van lege ondermarges niet."""
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             source = root / "repeated-footer.pdf"
@@ -403,9 +403,12 @@ class StitchedPageCleanupTests(unittest.TestCase):
                     f"Volledige inhoudelijke vraagtekst op pagina {page_number + 1}.",
                     fontsize=12,
                 )
+                # De paginateller verandert per pagina. De rest van de
+                # footer is gelijk en moet dus als herhaalde voettekst worden
+                # herkend, ook als niet iedere PDF-regel byte-identiek is.
                 page.insert_text(
                     (55, 780),
-                    "VW-1018-a-26-2-o  |  Calvijn College",
+                    f"VW-1018-a-26-2-o  |  {page_number + 2} / 19  |  Calvijn College",
                     fontsize=9,
                 )
             pdf.save(source)
@@ -415,33 +418,22 @@ class StitchedPageCleanupTests(unittest.TestCase):
                 source, output, start_page=0, render_scale=1.0
             )
             self.assertEqual(len(metadata["pages"]), 2)
-            self.assertTrue(all(not item["footer_cropped"] for item in metadata["pages"]))
             for item in metadata["pages"]:
-                # De volledige bronhoogte blijft staan; de footer wordt niet
-                # gemaskeerd of als automatische cropgrens gebruikt.
-                self.assertEqual(item["whitespace_trim_bottom"], 0)
-                self.assertEqual(item["crop_pixels"][3], 800)
-                self.assertEqual(item["render_height"], 800)
+                self.assertTrue(item["footer_cropped"])
+                self.assertLess(item["render_height"], 250)
+                self.assertEqual(item["crop_pixels"][3], item["render_height"])
 
             with Image.open(output) as stitched:
                 for item in metadata["pages"]:
-                    # Zowel de inhoudelijke regel als de documentfooter moet
-                    # in de gerenderde bronpagina terug te vinden zijn.
+                    # De inhoudelijke regel blijft behouden, maar de
+                    # herhaalde footer en de lege ruimte eronder zijn weg.
                     content_area = stitched.crop(
                         (45, item["top"] + 130, 450, item["top"] + 170)
-                    )
-                    footer_area = stitched.crop(
-                        (45, item["top"] + 765, 560, item["top"] + 800)
                     )
                     self.assertGreater(
                         sum(1 for pixel in content_area.convert("L").getdata() if pixel < 180),
                         0,
                     )
-                    self.assertGreater(
-                        sum(1 for pixel in footer_area.convert("L").getdata() if pixel < 180),
-                        0,
-                    )
-
     def test_standalone_exam_code_in_footer_is_preserved_and_tail_is_trimmed(self):
         """De losse documentcode blijft staan; de lege ruimte eronder verdwijnt."""
         with tempfile.TemporaryDirectory() as folder:
