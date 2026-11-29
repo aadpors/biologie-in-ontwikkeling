@@ -115,6 +115,33 @@ class ContextDetectionTests(unittest.TestCase):
             self.assertLess(context["pdf_clip"][1], 520)
 
 
+    def test_footer_gap_trim_is_not_blocked_by_many_words_in_upper_blocks(self):
+        """Los antwoordrest + footer wordt ook bij meer dan 12 woorden weggeknipt."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc = fitz.open()
+            page = doc.new_page()
+            page.insert_text((60, 65), "D neemt toe en het antwoord is positief", fontsize=11)
+            page.insert_text((60, 190), "VW-1018-a-26-1-o 2 / 19 lees verder", fontsize=8)
+            page.insert_textbox((60, 520, 530, 700),
+                "Om de trombocytopenie bij Rosie vast te stellen is het aantal "
+                "bloedplaatjes in het bloed bepaald. Door toevoeging van een "
+                "kleurstof aan een microscopisch preparaat van bloed worden "
+                "bloedplaatjes zichtbaar als donkere vlekken.", fontsize=12)
+            page.insert_text((60, 760), "Vraag 3", fontsize=10)
+            path = root / "footer-gap.pdf"
+            doc.save(path)
+            doc.close()
+            result = generate_context_candidates(path,
+                [{"question_number":3,"page_index":0,"pdf_bbox":[60,750,90,765]}],
+                root / "derived")
+            self.assertEqual(result["context_count"], 1)
+            context = result["contexts"][0]
+            self.assertNotIn("D neemt toe", context["extracted_text"])
+            self.assertNotIn("lees verder", context["extracted_text"])
+            self.assertIn("trombocytopenie", context["extracted_text"])
+            self.assertGreater(context["pdf_clip"][1], 450)
+
     def test_short_text_above_large_gap_is_preserved_without_footer_signal(self):
         """Korte echte tekst boven een witruimtezone mag niet blind verdwijnen."""
         with tempfile.TemporaryDirectory() as tmp:
