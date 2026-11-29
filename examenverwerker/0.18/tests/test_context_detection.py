@@ -87,6 +87,33 @@ class ContextDetectionTests(unittest.TestCase):
             self.assertEqual(result["contexts"][0]["to_question"], 1)
             self.assertEqual(result["contexts"][1]["from_question"], 2)
 
+
+    def test_large_gap_and_small_previous_question_remnant_are_trimmed(self):
+        """Een klein los restblok boven de context wordt niet meegeknipt."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc = fitz.open()
+            page = doc.new_page()
+            page.insert_text((60, 65), "D neemt toe positief", fontsize=11)
+            page.insert_text((60, 190), "VW-1018-a-26-1-o 2 / 19 lees verder", fontsize=8)
+            page.insert_textbox((60, 520, 530, 700),
+                "Om de trombocytopenie bij Rosie vast te stellen is het aantal "
+                "bloedplaatjes in het bloed bepaald. Door toevoeging van een "
+                "kleurstof aan een microscopisch preparaat van bloed worden "
+                "bloedplaatjes zichtbaar als donkere vlekken.", fontsize=12)
+            page.insert_text((60, 760), "Vraag 3", fontsize=10)
+            path = root / "gap.pdf"
+            doc.save(path)
+            doc.close()
+            result = generate_context_candidates(path,
+                [{"question_number":3,"page_index":0,"pdf_bbox":[60,750,90,765]}],
+                root / "derived")
+            self.assertEqual(result["context_count"], 1)
+            context = result["contexts"][0]
+            self.assertNotIn("D neemt toe positief", context["extracted_text"])
+            self.assertIn("trombocytopenie", context["extracted_text"])
+            self.assertLess(context["pdf_clip"][1], 520)
+
     def test_context_review_requires_all_contexts_and_valid_question_range(self):
         payload = {"contexts":[{"id":"context-p1","from_question":1,"to_question":3,"reviewed":True}]}
         result = validate_context_review(payload, {"context-p1"}, {1,2,3,4})
