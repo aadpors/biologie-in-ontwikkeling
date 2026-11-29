@@ -92,26 +92,26 @@ def _trim_context_leading_noise(page: fitz.Page, clip: fitz.Rect, extracted: str
 
     upper_text = " ".join(item[2] for item in blocks[:split_index + 1])
     lower_text = " ".join(item[2] for item in blocks[split_index + 1:])
-    upper_words = len(upper_text.split())
     lower_words = len(lower_text.split())
-    # De bovenkant moet aantoonbaar een klein restje zijn, niet een context
-    # die toevallig door een ruime opmaak wordt onderbroken.
-    if upper_words > 12 or lower_words < 8:
+    if lower_words < 8:
         return clip, extracted
 
-    # Een grote lege ruimte op zichzelf is geen bewijs dat bovenaan rommel
-    # staat: examencontexten bevatten soms korte relevante koppen/alinea's.
-    # Trim daarom alleen bij herkenbare paginavoet-signalen, zoals 'lees
-    # verder', een paginanummer of een examencode. Zo blijft echte context
-    # boven een lege zone behouden als de aanwijzingen onvoldoende zijn.
-    footer_signals = (
-        'lees verder' in upper_text.lower()
-        or bool(re.search(r'\b\d+\s*/\s*\d+\b', upper_text))
-        or bool(re.search(r'\b(vw|vwo|havo)[-\w]*\b', upper_text.lower()))
+    # Het oude maximum van 12 woorden voor alle tekst boven de grote gap
+    # bleek te streng: een losse antwoordregel plus examencode, paginanummer
+    # en "lees verder" kunnen samen meer woorden vormen. Herken de footer
+    # expliciet, maar laat de totale woordtelling van het bovenblok los.
+    footer_pattern = re.compile(
+        r"(?:lees\\s+verder|\\b\\d+\\s*/\\s*\\d+\\b|"
+        r"\\b(?:vw|vwo|havo)[-\\w]*\\b)", re.IGNORECASE
+    )
+    footer_signals = any(
+        footer_pattern.search(block[2]) for block in blocks[:split_index + 1]
     )
     if not footer_signals:
         return clip, extracted
 
+    # Bij een grote gap ná een footer start het contextfragment onder die
+    # footer. Dit blijft een voorstel dat later visueel wordt gecontroleerd.
     new_top = max(clip.y0, blocks[split_index + 1][0] - 8.0)
     if new_top >= clip.y1 - 1:
         return clip, extracted
