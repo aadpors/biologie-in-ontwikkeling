@@ -106,8 +106,8 @@ def _trim_context_leading_noise(page: fitz.Page, clip: fitz.Rect, extracted: str
     # boven een lege zone behouden als de aanwijzingen onvoldoende zijn.
     footer_signals = (
         'lees verder' in upper_text.lower()
-        or bool(re.search(r'\\b\\d+\\s*/\\s*\\d+\\b', upper_text))
-        or bool(re.search(r'\\b(vw|vwo|havo)[-\\w]*\\b', upper_text.lower()))
+        or bool(re.search(r'\b\d+\s*/\s*\d+\b', upper_text))
+        or bool(re.search(r'\b(vw|vwo|havo)[-\w]*\b', upper_text.lower()))
     )
     if not footer_signals:
         return clip, extracted
