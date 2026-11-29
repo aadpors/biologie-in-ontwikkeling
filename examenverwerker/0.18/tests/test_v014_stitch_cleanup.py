@@ -442,8 +442,8 @@ class StitchedPageCleanupTests(unittest.TestCase):
                         0,
                     )
 
-    def test_standalone_exam_code_in_footer_is_preserved(self):
-        """Een losse Cito-documentcode blijft in het onbewerkte werkbeeld staan."""
+    def test_standalone_exam_code_in_footer_is_preserved_and_tail_is_trimmed(self):
+        """De losse documentcode blijft staan; de lege ruimte eronder verdwijnt."""
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             source = root / "footer-code.pdf"
@@ -459,10 +459,11 @@ class StitchedPageCleanupTests(unittest.TestCase):
             metadata = build_stitched_exam(source, output, start_page=0, render_scale=1.0)
             crop = metadata["pages"][0]["crop_pixels"]
             self.assertEqual(crop[1], 0)
-            self.assertEqual(crop[3], 800)
+            self.assertLess(crop[3], 800)
+            self.assertGreater(crop[3], 720)
 
     def test_large_outer_white_margins_are_preserved_for_visual_fragment_review(self):
-        """Ook grote lege vlakken blijven zichtbaar in de volledige bronpagina."""
+        """Interne witruimte blijft staan; alleen de lege ondermarge wordt ingekort."""
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             source = root / "large-white-margins.pdf"
@@ -484,14 +485,14 @@ class StitchedPageCleanupTests(unittest.TestCase):
             )
             page_meta = metadata["pages"][0]
             self.assertEqual(page_meta["whitespace_trim_top"], 0)
-            self.assertEqual(page_meta["whitespace_trim_bottom"], 0)
-            self.assertEqual(page_meta["render_height"], 1000)
+            self.assertGreater(page_meta["whitespace_trim_bottom"], 250)
+            self.assertLess(page_meta["render_height"], 1000)
 
             # Alle drie regels moeten in de uiteindelijke afbeelding staan.
             # De interne lege ruimte tussen regel 2 en 3 moet eveneens
-            # behouden blijven; er wordt dus niet op interne witregels getrimd.
+            # behouden blijven; alleen de ruimte ná de laatste regel verdwijnt.
             with Image.open(output) as stitched:
-                self.assertEqual(stitched.height, 1000)
+                self.assertEqual(stitched.height, page_meta["render_height"])
                 for y in (250, 300, 650):
                     area = stitched.crop((45, max(0, y - page_meta["crop_pixels"][1] - 15),
                                           450, y - page_meta["crop_pixels"][1] + 8))
