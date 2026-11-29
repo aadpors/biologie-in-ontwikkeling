@@ -1446,7 +1446,10 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
         # Het correctievoorschrift gebruikt dezelfde fragmentgenerator als
         # de opgaven. Deze regressietest bewaakt dat de nieuwe ondertrim dus
         # ook werkelijk geldt voor CV-fragmenten, niet alleen voor vragen.
-        temporary_directory = tempfile.TemporaryDirectory()\n        self.addCleanup(temporary_directory.cleanup)\n        root = Path(temporary_directory.name)\n        document = fitz.open()
+        temporary_directory = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary_directory.cleanup)
+        root = Path(temporary_directory.name)
+        document = fitz.open()
         page = document.new_page(width=595, height=842)
         page.insert_text((60, 100), "1", fontsize=12)
         page.insert_text((60, 200), "Beoordelingsregel met antwoordinhoud.", fontsize=12)
@@ -1459,13 +1462,13 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
             {"id":"cv2", "question_number":2, "page_index":0, "pdf_bbox":[60,640,90,655]},
         ]
         result = generate_question_fragments(
-            pdf_path, starts, self.root / "cv-trimmed-derived",
+            pdf_path, starts, root / "cv-trimmed-derived",
             document_type="correctievoorschrift",
         )
         first = result["questions"][0]["segments"][0]
         # De automatische CV-uitsnede stopt kort na de zichtbare inhoud.
         self.assertLess(first["pdf_clip"][3], 300)
-        with Image.open(self.root / "cv-trimmed-derived" / first["filename"]) as image:
+        with Image.open(root / "cv-trimmed-derived" / first["filename"]) as image:
             self.assertLess(image.height, 400)
 
 if __name__ == "__main__":
