@@ -1193,8 +1193,11 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                     # Laat een kleine veiligheidsmarge boven de footer staan,
                     # zodat de laatste inhoudelijke regel nooit wordt geraakt.
                     footer_bottom -= round(3 * render_scale)
-                    footer_bottom = max(1, min(rendered.height, footer_bottom))
-                    if footer_bottom < rendered.height:
+                    footer_bottom = min(rendered.height, footer_bottom)
+                    # Als de expliciete startuitsnede al onder de footer
+                    # begint, is er niets meer te verwijderen. Laat de pagina
+                    # dan intact in plaats van haar tot één pixel te verkleinen.
+                    if 0 < footer_bottom < rendered.height:
                         footer_image = rendered.crop(
                             (0, 0, rendered.width, footer_bottom)
                         )
