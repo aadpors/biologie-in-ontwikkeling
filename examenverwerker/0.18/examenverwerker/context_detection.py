@@ -52,6 +52,62 @@ def _page_starts_new_context(page: fitz.Page, clip: fitz.Rect, extracted: str) -
     return first_line_size >= body_size * 1.25
 
 
+
+
+def _trim_context_leading_noise(page: fitz.Page, clip: fitz.Rect, extracted: str) -> tuple[fitz.Rect, str]:
+    """Verwijder alleen een aantoonbaar los bovenste restblok uit een contextvoorstel.
+
+    Op vervolgpagina's kan boven de echte context nog een klein restant van
+    de vorige vraag staan (bijvoorbeeld één antwoordoptie en een paginavoet).
+    De gewone buitenmarge-trim kan zo'n intern leeg gebied niet verwijderen.
+    Deze helper zoekt daarom tekstblokken met een grote verticale tussenruimte.
+
+    De ingreep is bewust streng: alleen wanneer het bovenste tekstdeel weinig
+    woorden bevat, het onderste deel voldoende tekst bevat en de lege ruimte
+    uitzonderlijk groot is, verschuift de clip naar het onderste deel. Bij
+    twijfel blijft de originele uitsnede volledig behouden. Dit is geen
+    inhoudelijke OCR-segmentatie; afbeeldingen/figuren blijven beschermd
+    doordat we alleen op expliciete tekstblokposities beslissen.
+    """
+    blocks = []
+    for block in page.get_text("dict", clip=clip).get("blocks", []):
+        if block.get("type") != 0:
+            continue
+        text = " ".join(span.get("text", "") for line in block.get("lines", [])
+                        for span in line.get("spans", [])).strip()
+        bbox = block.get("bbox")
+        if text and bbox and len(bbox) == 4:
+            blocks.append((float(bbox[1]), float(bbox[3]), text))
+    blocks.sort(key=lambda item: item[0])
+    if len(blocks) < 2:
+        return clip, extracted
+
+    # Alleen een duidelijk verticale scheiding tussen tekstblokken kan een
+    # kandidaat zijn; gewone regelafstand of een alinea-afstand is te klein.
+    gaps = [(blocks[i + 1][0] - blocks[i][1], i) for i in range(len(blocks) - 1)]
+    gap, split_index = max(gaps, default=(0.0, -1))
+    if gap < max(90.0, clip.height * 0.18):
+        return clip, extracted
+
+    upper_text = " ".join(item[2] for item in blocks[:split_index + 1])
+    lower_text = " ".join(item[2] for item in blocks[split_index + 1:])
+    upper_words = len(upper_text.split())
+    lower_words = len(lower_text.split())
+    # De bovenkant moet aantoonbaar een klein restje zijn, niet een context
+    # die toevallig door een ruime opmaak wordt onderbroken.
+    if upper_words > 12 or lower_words < 8:
+        return clip, extracted
+
+    new_top = max(clip.y0, blocks[split_index + 1][0] - 8.0)
+    if new_top >= clip.y1 - 1:
+        return clip, extracted
+    adjusted = fitz.Rect(clip.x0, new_top, clip.x1, clip.y1)
+    adjusted_text = page.get_text("text", clip=adjusted).strip()
+    if len(adjusted_text.split()) < 8:
+        return clip, extracted
+    return adjusted, adjusted_text
+
+
 def generate_context_candidates(
     pdf_path: str | Path,
     accepted_starts: list[dict[str, Any]],
@@ -89,6 +145,10 @@ def generate_context_candidates(
             y1 = max(y0 + 1, min(page.rect.height, float(first_start["pdf_bbox"][1]) - question_margin))
             clip = fitz.Rect(0, y0, page.rect.width, y1)
             extracted = page.get_text("text", clip=clip).strip()
+            # Op vervolgpagina's kan een los restje van een vorige vraag boven
+            # de echte context staan. Verwijder dat uitsluitend bij een zeer
+            # grote aantoonbare tekstblokafstand en een klein bovenblok.
+            clip, extracted = _trim_context_leading_noise(page, clip, extracted)
             words = [word for word in extracted.split() if word.strip()]
             # Een paar losse kopregels of een paginanummer zijn geen context.
             # Een context kan uit een korte introductie bestaan. Acht woorden
