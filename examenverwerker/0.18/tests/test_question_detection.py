@@ -665,6 +665,30 @@ class QuestionDetectionTests(unittest.TestCase):
         reloaded = self.client.get(f"/api/exams/{exam_id}/question-starts").json()
         self.assertNotIn(removed["id"], [item["id"] for page in reloaded["pages"] for item in page["candidates"]])
 
+    def test_fragment_generator_trims_large_blank_tail_before_next_question(self):
+        # Een fragment dat vóór de paginarand eindigt, moet ook de lege
+        # onderruimte na de vraaginhoud wegtrimmen. Dit was eerder uitgesloten
+        # door de voorwaarde dat alleen clips tot de fysieke paginarand werden
+        # opgeschoond; daardoor bleef juist dit type fragment onveranderd.
+        document = fitz.open()
+        page = document.new_page(width=595, height=842)
+        page.insert_text((60, 100), "1", fontsize=12)
+        page.insert_text((60, 200), "Vraaginhoud eindigt hier.", fontsize=12)
+        page.insert_text((60, 650), "2", fontsize=12)
+        pdf_path = self.root / "blank-tail-before-next-question.pdf"
+        document.save(pdf_path)
+        document.close()
+        starts = [
+            {"id":"q1", "question_number":1, "page_index":0, "pdf_bbox":[60,90,90,105]},
+            {"id":"q2", "question_number":2, "page_index":0, "pdf_bbox":[60,640,90,655]},
+        ]
+        result = generate_question_fragments(pdf_path, starts, self.root / "trimmed-derived")
+        first = result["questions"][0]["segments"][0]
+        # De opgeslagen grens moet bij de laatste zichtbare inhoud liggen,
+        # niet bij de start van vraag 2; de PNG wordt dus aantoonbaar korter.
+        self.assertLess(first["pdf_clip"][3], 300)
+        with Image.open(self.root / "trimmed-derived" / first["filename"]) as image:
+            self.assertLess(image.height, 400)
     def test_fragment_generator_splits_question_across_pages(self):
         document = fitz.open()
         first = document.new_page()
