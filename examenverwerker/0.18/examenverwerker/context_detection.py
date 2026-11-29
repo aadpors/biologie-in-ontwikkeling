@@ -11,6 +11,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 import statistics
+import re
 
 import fitz
 
@@ -96,6 +97,19 @@ def _trim_context_leading_noise(page: fitz.Page, clip: fitz.Rect, extracted: str
     # De bovenkant moet aantoonbaar een klein restje zijn, niet een context
     # die toevallig door een ruime opmaak wordt onderbroken.
     if upper_words > 12 or lower_words < 8:
+        return clip, extracted
+
+    # Een grote lege ruimte op zichzelf is geen bewijs dat bovenaan rommel
+    # staat: examencontexten bevatten soms korte relevante koppen/alinea's.
+    # Trim daarom alleen bij herkenbare paginavoet-signalen, zoals 'lees
+    # verder', een paginanummer of een examencode. Zo blijft echte context
+    # boven een lege zone behouden als de aanwijzingen onvoldoende zijn.
+    footer_signals = (
+        'lees verder' in upper_text.lower()
+        or bool(re.search(r'\\b\\d+\\s*/\\s*\\d+\\b', upper_text))
+        or bool(re.search(r'\\b(vw|vwo|havo)[-\\w]*\\b', upper_text.lower()))
+    )
+    if not footer_signals:
         return clip, extracted
 
     new_top = max(clip.y0, blocks[split_index + 1][0] - 8.0)
