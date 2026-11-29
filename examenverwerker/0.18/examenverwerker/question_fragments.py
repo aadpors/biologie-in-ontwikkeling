@@ -1974,33 +1974,18 @@ def generate_question_fragments(
                 target = destination / filename
                 pixmap.save(target)
                 rendered_height = pixmap.height
-                # Alleen een segment dat werkelijk tot de onderkant van de
-                # bronpagina doorloopt, heeft een overtollige paginabodem.
-                # Een fragment dat eindigt bij de volgende vraagstart bevat
-                # mogelijk betekenisvolle tussenruimte en wordt daarom niet
-                # bijgesneden. Dit geldt ook voor een handmatig gekozen eind_y.
-                if clip.y1 >= page_rect.height - 0.5:
-                    # Snijd bij alle documenttypen uitsluitend een grote lege
-                    # ondermarge af. De bovenkant, interne witruimte en volledige
-                    # paginabreedte blijven behouden. Kop- en voetteksten worden
-                    # niet gemaskeerd; ze kunnen inhoud of annotaties bevatten.
-                    with Image.open(target) as rendered_image:
-                        trimmed_image, removed_bottom = trim_bottom_whitespace(
-                            rendered_image
-                        )
-                    if removed_bottom:
-                        trimmed_image.save(target, format="PNG", optimize=True)
-                        # Vertaal de verwijderde pixelrijen terug naar PDF-punten,
-                        # zodat de metadata dezelfde ondergrens beschrijft als PNG.
-                        scale_y = pixmap.height / clip.height
-                        clip = fitz.Rect(
-                            clip.x0,
-                            clip.y0,
-                            clip.x1,
-                            clip.y1 - removed_bottom / scale_y,
-                        )
-                    rendered_height = trimmed_image.height
-                    trimmed_image.close()
+                # Crops op iedere segmentgrens de lege boven- en ondermarge.
+                # Dit geldt ook voor fragmenten die vóór de paginarand eindigen,
+                # zodat de eerdere beperking niet langer grote lege stukken laat.
+                # Interne witruimte en de volledige paginabreedte blijven intact.
+                with Image.open(target) as rendered_image:
+                    trimmed_image, removed_top, removed_bottom = _trim_vertical_whitespace(rendered_image, padding=24, threshold=250)
+                    trimmed_image.save(target, format="PNG", optimize=True)
+                scale_y = pixmap.height / clip.height
+                if removed_top or removed_bottom:
+                    clip = fitz.Rect(clip.x0, clip.y0 + removed_top / scale_y, clip.x1, clip.y1 - removed_bottom / scale_y)
+                rendered_height = trimmed_image.height
+                trimmed_image.close()
 
                 segments.append({
                     "page_index": page_index,
