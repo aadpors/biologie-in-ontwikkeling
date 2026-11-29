@@ -1052,9 +1052,9 @@ def _repeated_footer_tops(
                 # documentcode, paginateller, schoolnaam of 'lees verder'.
                 # Zo blijft herhaalde inhoudelijke tekst in de ondermarge staan.
                 footer_marker = re.search(
-                    r"\\b(lees\\s+verder|calvijn|college|examen|pagina|tijdvak|havo|vwo)\\b"
-                    r"|\\b\\d+\\s*/\\s*\\d+\\b"
-                    r"|[A-Z]{1,3}[- ]\\d{3,}",
+                    r"\b(lees\s+verder|calvijn|college|examen|pagina|tijdvak|havo|vwo)\b"
+                    r"|\b\d+\s*/\s*\d+\b"
+                    r"|[A-Z]{1,3}[- ]\d{3,}",
                     text,
                     re.IGNORECASE,
                 )
