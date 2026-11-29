@@ -1,3 +1,13 @@
+# Versie 0.18.10 — behoud van bronpixels en bijsnijden van alleen de ondermarge
+
+- De visuele werkafbeeldingen behouden voortaan de volledige bronpagina, inclusief herhaalde voetteksten, paginanummers en annotaties. Automatische herkenning maskeert deze elementen niet meer.
+- Definitieve opgaven- en CV-fragmenten snijden uitsluitend een aantoonbaar lege ondermarge weg wanneer het fragment tot de onderrand van de bronpagina doorloopt.
+- Bovenmarges, interne witruimte, volledige paginabreedte en zichtbare tekst blijven behouden. Een fragmentgrens die vóór de pagina-onderrand ligt, wordt niet bijgesneden.
+- De selectiecoördinaten worden na het bijsnijden terugvertaald naar PDF-coördinaten, zodat opgeslagen grenzen overeenkomen met de uiteindelijke afbeelding.
+- De cacheversie wordt verhoogd, zodat eerder opgebouwde werkafbeeldingen met ontbrekende voetregels opnieuw vanuit de originele PDF worden opgebouwd.
+- De Windows-startscripts, zichtbare applicatieversie, documentatie en testartifact zijn gelijkgetrokken op versie 0.18.10.
+- Regressietests controleren het behoud van bovenmarges, interne witruimte, paginanummers, voetregels en de werking voor zowel opgaven als correctievoorschriften.
+
 # Versie 0.18.9 — behoud van herhaalde vaktermen in de gestitchte afbeelding
 
 - Herhaalde tekst in kop- en voetteksten wordt voortaan alleen gemaskeerd wanneer dezelfde tekst op meerdere pagina's op vrijwel dezelfde relatieve positie staat.
