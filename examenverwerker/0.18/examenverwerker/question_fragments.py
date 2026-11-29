@@ -1254,7 +1254,7 @@ def build_stitched_exam(pdf_path: str | Path, output_path: str | Path, *,
                 # crop-offset wordt bijgewerkt zodat stitchpixels later nog
                 # correct naar de oorspronkelijke PDF-coördinaten verwijzen.
                 trim_top = 0
-                if page_index > start_page:
+                if page_index > start_page and not clean_cv:
                     top_trimmed, trim_top = trim_top_whitespace(
                         rendered, padding=8
                     )
