@@ -550,7 +550,7 @@ class StitchedPageCleanupTests(unittest.TestCase):
             pdf.save(source)
             pdf.close()
 
-            metadata = build_stitched_exam(source, output, render_scale=1.0)
+            metadata = build_stitched_exam(source, output, render_scale=1.0, start_page=0)
             first_page, second_page = metadata["pages"]
 
             # De eerste pagina behoudt haar bovenmarge; op vervolgpagina’s
