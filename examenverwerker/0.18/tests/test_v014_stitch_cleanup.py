@@ -42,17 +42,24 @@ class StitchedPageCleanupTests(unittest.TestCase):
 
             page_info = cleaned["pages"][0]
             self.assertTrue(page_info["cv_cleaned"])
-            self.assertEqual(page_info["cv_header_bands_removed"], 1)
-            self.assertGreater(page_info["cv_whitespace_pixels_removed"], 300)
-            self.assertLess(cleaned["height"], original["height"] - 300)
+            # CV-opschoning is nu bewust niet-destructief: geen koppen of
+            # interne witstroken worden verwijderd en de hoogte blijft gelijk.
+            self.assertEqual(page_info["cv_header_bands_removed"], 0)
+            self.assertEqual(page_info["cv_whitespace_pixels_removed"], 0)
+            self.assertEqual(cleaned["height"], original["height"])
             self.assertTrue(page_info["row_map"])
             with Image.open(output) as image:
                 self.assertEqual(image.height, cleaned["height"])
-                # Beide inhoudelijke blokken moeten na het comprimeren
-                # nog aanwezig zijn; geen van de beoordelingsregels mag wegvallen.
                 self.assertGreater(
                     sum(1 for pixel in image.convert("L").getdata() if pixel < 180),
                     100,
+                )
+                # Controleer dat de oorspronkelijke tabelkop Vraag/Antwoord/
+                # Scores niet is weggepoetst, en dat de inhoud eronder blijft.
+                header_area = image.crop((0, 60, image.width, 140))
+                self.assertGreater(
+                    sum(1 for pixel in header_area.convert("L").getdata() if pixel < 180),
+                    0,
                 )
 
     def test_footer_page_number_is_preserved_in_full_page_work_image(self):
@@ -599,15 +606,15 @@ class StitchedPageCleanupTests(unittest.TestCase):
                 )
 
                 with Image.open(image_path) as after:
-                    # De grote lege strook tussen de twee inhoudsblokken is
-                    # ingekort; de afbeelding behoudt de oorspronkelijke breedte.
-                    self.assertLess(after.height, original_height - 300)
+                    # De veiligheidsreparatie schrijft de pagina niet om:
+                    # geen kop, tekst of interne witstrook mag verdwijnen.
+                    self.assertEqual(after.height, original_height)
                     self.assertEqual(after.width, pixmap.width)
-                    # De kop ligt vóór het eerste inhoudelijke blok en is
-                    # daardoor samen met de buitenmarge weggesneden. De oude
-                    # vaste pixelpositie bestaat na deze crop bewust niet meer;
-                    # de aparte werkafbeeldingstest controleert de kopdetectie.
-                    self.assertGreater(after.height, 0)
+                    header_area = after.crop((0, 60, after.width, 140))
+                    self.assertGreater(
+                        sum(1 for pixel in header_area.convert("L").getdata() if pixel < 180),
+                        0,
+                    )
 
 
 class ContextProposalTests(unittest.TestCase):
