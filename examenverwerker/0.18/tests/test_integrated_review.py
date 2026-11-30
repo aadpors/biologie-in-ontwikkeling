@@ -60,6 +60,21 @@ class IntegratedReviewTests(unittest.TestCase):
         self.assertEqual(confirmed.status_code, 200, confirmed.text)
         return exam_id
 
+    def test_context_page_is_recalculated_from_edited_boundaries(self):
+        """Een oud paginanummer mag na grensslepen de koppeling niet blokkeren."""
+        pages = [
+            {"page_number": 1, "top": 0, "bottom": 999},
+            {"page_number": 2, "top": 1000, "bottom": 1999},
+        ]
+
+        # De browser kan nog het eerder opgeslagen paginanummer 1 meesturen.
+        # De actuele selectie ligt volledig op pagina 2; die pagina moet winnen.
+        self.assertEqual(main._page_containing_fragment(1100, 1500, pages), 2)
+
+        # Een selectie die na het verslepen over twee pagina's loopt, mag niet
+        # kunstmatig aan de oude pagina worden gekoppeld.
+        self.assertIsNone(main._page_containing_fragment(900, 1100, pages))
+
     def test_context_group_title_uses_first_nonempty_pdf_text_line(self):
         """Een contextgroeptitel is letterlijk de eerste niet-lege tekstregel."""
         self.assertEqual(
