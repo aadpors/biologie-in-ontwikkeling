@@ -203,8 +203,15 @@ function showImportDialog({title, message, actions}) {
 // bestandsnaam. Opgaven, CV, uitwerkbijlage en aanvulling met dezelfde basis
 // horen bij één examen; verschillende bases worden aparte examenimports.
 function importBundleKey(file) {
-  let stem = file.name.replace(/\\.pdf$/i, '').trim();
-  stem = stem.replace(/-c-a[\\w.-]*$/i, '');
+  // Verwijder eerst de PDF-extensie. Zonder deze stap eindigt de naam op
+  // ".pdf" en kan de documentcode (-o, -c, -u of -a) nooit worden herkend.
+  // Daardoor werden bijvoorbeeld "examen-o.pdf" en "examen-c.pdf"
+  // onterecht als twee verschillende examenbundels behandeld.
+  let stem = file.name.replace(/\.pdf$/i, '').trim();
+
+  // De aanvulling kan als "-a" of als onderdeel van "-c-a" zijn aangeleverd.
+  // Beide horen bij dezelfde examenbasis als het opgavenbestand.
+  stem = stem.replace(/-c-a[\w.-]*$/i, '');
   stem = stem.replace(/-(?:o|u|c|a)$/i, '');
   return stem.toLocaleLowerCase('nl');
 }
