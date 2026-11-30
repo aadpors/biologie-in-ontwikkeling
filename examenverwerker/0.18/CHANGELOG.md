@@ -1,3 +1,9 @@
+# Versie 0.18.12 — stap 12 niet blokkeren bij ontbrekende CV-aanvulling
+
+- De werkruimte markeert een ontbrekende CV-aanvulling ook als niet van toepassing wanneer de navigatie rechtstreeks bij antwoordherkenning (stap 12) uitkomt.
+- Dit vangnet herstelt de optionele workflowstappen vóór antwoordherkenning en voorkomt dat een niet-geïmporteerd aanvullingsdocument als verplichte voorganger blijft staan.
+- Een frontend-contracttest bewaakt deze directe route.
+
 # Versie 0.18.11 — betrouwbare herkenning van gekleurde paginabodems
 
 - Vraagfragmenten bewaren voortaan expliciet het nummer van de bronpagina waarop de goedgekeurde vraagstart staat.
