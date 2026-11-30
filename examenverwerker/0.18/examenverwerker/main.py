@@ -1863,12 +1863,83 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
             raise HTTPException(422, "Een fragmenttype of fragmentgrens is ongeldig. Gebruik gehele pixelrijen binnen de lange afbeelding.")
         if not _is_white_boundary(top, white_rows) or not _is_white_boundary(bottom, white_rows):
             raise HTTPException(422, "Plaats beide fragmentgrenzen op een volledig witte horizontale regel van links tot rechts.")
-        if not isinstance(numbers, list) or not numbers or any(not isinstance(n, int) or not 1 <= n <= 60 for n in numbers):
-            raise HTTPException(422, "Koppel ieder fragment aan minimaal één geldig vraagnummer.")
-        clean.append({"id": str(item.get("id") or f"fragment-{index+1}"), "type": kind,
-                      "top": round(float(top), 2), "bottom": round(float(bottom), 2),
-                      "question_numbers": sorted(set(numbers)),
-                      "label": str(item.get("label") or "")[:160]})
+        if (
+            not isinstance(numbers, list)
+            or any(not isinstance(n, int) or not 1 <= n <= 60 for n in numbers)
+            or (kind == "vraag" and not numbers)
+            or (kind == "context" and payload.get("reviewed") and not numbers)
+        ):
+            raise HTTPException(
+                422,
+                "Koppel ieder vraagfragment en iedere definitief goedgekeurde context aan minimaal één geldig vraagnummer.",
+            )
+
+        # Bewaar de PDF-pagina waarop het fragment thuishoort. De lange
+        # afbeelding heeft globale y-coördinaten, maar de contextrelatie moet
+        # altijd worden bepaald aan de hand van de oorspronkelijke pagina.
+        page_metadata = stitched_metadata.get("pages", [])
+        page_number = item.get("page_number")
+        if not isinstance(page_number, int) or not 1 <= page_number <= len(page_metadata):
+            page_number = None
+
+        if kind == "vraag" and page_number is None:
+            # Bij een vraagfragment kunnen de goedgekeurde vraagstarts de
+            # bronpagina vaststellen, ook wanneer de docent de uitsnede heeft
+            # versleept of de oude selectie nog geen paginametadata bevat.
+            candidate_pages = {
+                int(candidate.get("page_index", -1)) + 1
+                for candidate in starts.get("evidence", {}).get("candidates", [])
+                if candidate.get("accepted")
+                and not candidate.get("removed")
+                and int(candidate.get("question_number", -1)) in numbers
+                and int(candidate.get("page_index", -1)) >= 0
+            }
+            if len(candidate_pages) == 1:
+                page_number = candidate_pages.pop()
+
+        if page_number is None:
+            # Voor een handmatig toegevoegd contextfragment is alleen een
+            # pagina bekend wanneer de volledige uitsnede binnen één
+            # bronpagina valt. Een context die over de paginagrens loopt,
+            # krijgt bewust geen automatische paginakoppeling.
+            containing_pages = [
+                page for page in page_metadata
+                if float(top) >= float(page.get("top", 0))
+                and float(bottom) <= float(page.get("bottom", 0))
+            ]
+            if len(containing_pages) == 1:
+                page_number = int(containing_pages[0]["page_number"])
+
+        page_info = next(
+            (
+                page for page in page_metadata
+                if int(page.get("page_number", 0)) == page_number
+            ),
+            None,
+        )
+        if kind == "context" and page_info is not None:
+            if (
+                float(top) < float(page_info.get("top", 0))
+                or float(bottom) > float(page_info.get("bottom", 0))
+            ):
+                # Geen enkel contextfragment mag als paginagebonden worden
+                # opgeslagen wanneer het de fysieke paginagrens overschrijdt.
+                page_number = None
+                page_info = None
+
+        clean_item = {
+            "id": str(item.get("id") or f"fragment-{index+1}"),
+            "type": kind,
+            "top": round(float(top), 2),
+            "bottom": round(float(bottom), 2),
+            "question_numbers": sorted(set(numbers)),
+            "page_number": page_number,
+            "label": str(item.get("label") or "")[:160],
+        }
+        if kind == "vraag" and page_info is not None:
+            clean_item["page_top"] = round(float(page_info["top"]), 2)
+            clean_item["page_bottom"] = round(float(page_info["bottom"]), 2)
+        clean.append(clean_item)
     if payload.get("reviewed"):
         expected_numbers = {item["question_number"] for item in starts["evidence"].get("candidates", [])
                             if item.get("accepted") and not item.get("removed")}
