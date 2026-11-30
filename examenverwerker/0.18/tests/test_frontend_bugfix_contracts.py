@@ -103,10 +103,20 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("APP_PORT", batch)
         self.assertIn("TcpListener", batch)
         self.assertIn("CandidatePort", powershell)
-        self.assertIn("versie 0.18.13", html)
-        self.assertIn("app.js?v=0.18.13", html)
+        package_version = (root / "examenverwerker" / "__init__.py").read_text(encoding="utf-8")
+        self.assertIn('__version__ = "0.18.14"', package_version)
+        self.assertEqual(html.count("__APP_VERSION__"), 3)
+        self.assertIn('html.replace("__APP_VERSION__", __version__)', backend)
         self.assertIn("Cache-Control", backend)
 
+
+    def test_import_bundle_key_groups_document_suffixes_after_removing_pdf_extension(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        # De PDF-extensie moet vóór de documentcode verdwijnen. Anders worden
+        # -o en -c nooit gestript en ontstaan er dubbele examens in de bibliotheek.
+        self.assertIn(r"file.name.replace(/\.pdf$/i, '')", js)
+        self.assertIn(r"stem.replace(/-(?:o|u|c|a)$/i, '')", js)
+        self.assertIn("function importBundleKey(file)", js)
 
     def test_metadata_stage_offers_document_removal_and_refreshes_workspace(self):
         js = APP_JS.read_text(encoding="utf-8")
