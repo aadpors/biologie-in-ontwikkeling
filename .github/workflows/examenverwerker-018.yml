@@ -35,8 +35,11 @@ jobs:
         run: python -m compileall -q examenverwerker tests
       - name: Voer volledige test-suite uit
         run: python -m unittest discover -s tests -v
-      - name: Controleer JavaScript
-        run: node --check static/app.js
+      - name: Controleer JavaScript en echte importbundels
+        run: |
+          node --check static/import-bundles.js
+          node --check static/app.js
+          node tests/test_import_bundle_key.js
       - name: Analyseer echt vwo-examen voor fragmentdiagnose
         run: python tools/diagnose_real_exam.py
         env:
@@ -55,7 +58,7 @@ jobs:
       - name: Bewaar Windows-testpakket
         uses: actions/upload-artifact@v4
         with:
-          name: examenverwerker-0.18.14-test
+          name: examenverwerker-0.18.15-test
           path: |
             examenverwerker/0.18/
             !examenverwerker/0.18/test-data/
@@ -67,3 +70,24 @@ jobs:
             !examenverwerker/0.18/.pytest_cache/
           if-no-files-found: error
           retention-days: 14
+
+  # Deze tweede laag draait op een echte Windows-runner en start de
+  # meegeleverde start-test.bat. Zo testen we ook de Windows-launcher,
+  # Python 3.12-omgeving, pip en de geïsoleerde testopslag.
+  windows-smoke:
+    needs: test
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: examenverwerker/0.18
+    steps:
+      - name: Haal repository op
+        uses: actions/checkout@v4
+      - name: Stel Python 3.12 in
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Start en controleer de echte Windows-testlauncher
+        shell: pwsh
+        run: ./tools/windows_smoke_test.ps1
