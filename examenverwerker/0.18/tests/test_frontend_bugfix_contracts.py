@@ -137,10 +137,6 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn('"aanvulling_correctievoorschrift"} or filename != "exam-long.png"', backend)
         self.assertIn('/api/stitched-document-images/{exam_id}/{document_type}/{filename}', backend)
 
-
-if __name__ == "__main__":
-    unittest.main()
-
     def test_fragment_review_hides_question_cards_and_preserves_scroll(self):
         js = APP_JS.read_text(encoding="utf-8")
         self.assertNotIn('class="context-group-questions"', js)
@@ -153,3 +149,29 @@ if __name__ == "__main__":
         self.assertIn("/fragment-learning-status", js)
         self.assertIn("fragmentLearningStatus", js)
         self.assertIn("minimaal 5 voorbeelden per kenmerk", js)
+    def test_fragment_png_filename_is_content_addressed(self):
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        # Aangepaste crops krijgen een unieke URL, zodat de browser geen
+        # verouderde afbeelding hergebruikt bij de daaropvolgende analyse.
+        self.assertIn("crop_digest = hashlib.sha256(crop.tobytes()).hexdigest()[:12]", backend)
+        self.assertIn("selected-question-{selection_index:02d}-{crop_digest}.png", backend)
+
+    def test_recovery_reset_is_only_rendered_when_saved_selections_exist(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        # De resetactie is gekoppeld aan een herstelwaarschuwing en aan
+        # daadwerkelijk opgeslagen fragmenten; nieuwe examens krijgen haar niet.
+        self.assertIn("result.selection_warning ?", js)
+        self.assertIn("id=\\\"resetStitchedSelections\\\"", js)
+        self.assertIn("recoveryNeedsExplicitSave = Boolean(result.selection_warning);", js)
+        self.assertIn("Oude grenzen wissen en opnieuw detecteren", js)
+
+    def test_stitched_page_pieces_join_without_artificial_blank_gap(self):
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        self.assertIn("fragment_height = sum(piece.height for piece in page_pieces)", backend)
+        self.assertIn("offset_y += piece.height", backend)
+
+
+
+
+if __name__ == "__main__":
+    unittest.main()
