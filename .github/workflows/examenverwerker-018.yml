@@ -53,13 +53,13 @@ jobs:
       # Excludeer lokale gegevens, tijdelijke bestanden en virtuele omgevingen.
       - name: Maak testpakket voor Windows
         run: |
-          zip -r "${{ runner.temp }}/Examenverwerker-0.18.11-test.zip" . \
+          zip -r "${{ runner.temp }}/Examenverwerker-0.18.12-test.zip" . \
             -x "test-data/*" "data/*" "*.sqlite3" "*.db" \
                "__pycache__/*" "*/__pycache__/*" "*.pyc" \
                ".venv/*" "venv/*" ".pytest_cache/*"
       - name: Bewaar testpakket
         uses: actions/upload-artifact@v4
         with:
-          name: examenverwerker-0.18.11-test
-          path: ${{ runner.temp }}/Examenverwerker-0.18.11-test.zip
+          name: examenverwerker-0.18.12-test
+          path: ${{ runner.temp }}/Examenverwerker-0.18.12-test.zip
           retention-days: 14
