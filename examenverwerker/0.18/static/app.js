@@ -199,22 +199,9 @@ function showImportDialog({title, message, actions}) {
   });
 }
 
-// Bepaal de bundelsleutel op basis van de documentcode aan het einde van de
-// bestandsnaam. Opgaven, CV, uitwerkbijlage en aanvulling met dezelfde basis
-// horen bij één examen; verschillende bases worden aparte examenimports.
-function importBundleKey(file) {
-  // Verwijder eerst de PDF-extensie. Zonder deze stap eindigt de naam op
-  // ".pdf" en kan de documentcode (-o, -c, -u of -a) nooit worden herkend.
-  // Daardoor werden bijvoorbeeld "examen-o.pdf" en "examen-c.pdf"
-  // onterecht als twee verschillende examenbundels behandeld.
-  let stem = file.name.replace(/\.pdf$/i, '').trim();
-
-  // De aanvulling kan als "-a" of als onderdeel van "-c-a" zijn aangeleverd.
-  // Beide horen bij dezelfde examenbasis als het opgavenbestand.
-  stem = stem.replace(/-c-a[\w.-]*$/i, '');
-  stem = stem.replace(/-(?:o|u|c|a)$/i, '');
-  return stem.toLocaleLowerCase('nl');
-}
+// De documentbundeling staat in een afzonderlijk, ook met Node.js testbaar
+// bestand. De browser gebruikt exact dezelfde functie als de regressietests.
+const importBundleKey = filename => window.ExamenImportBundles.importBundleKey(filename);
 
 // Toon de selectie vóór importeren. Verwijderen raakt alleen de browserselectie;
 // er is nog niets naar de examenbibliotheek geüpload.
@@ -228,7 +215,7 @@ function renderImportSelection() {
   }
   const groups = new Map();
   selectedImportFiles.forEach((file, index) => {
-    const key = importBundleKey(file);
+    const key = importBundleKey(file.name);
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push({file, index});
   });
@@ -309,7 +296,7 @@ $('#importForm').addEventListener('submit', async event => {
   try {
     const groups = new Map();
     selectedImportFiles.forEach(file => {
-      const key = importBundleKey(file);
+      const key = importBundleKey(file.name);
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(file);
     });
