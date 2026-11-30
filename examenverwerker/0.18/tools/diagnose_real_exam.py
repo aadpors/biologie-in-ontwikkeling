@@ -494,7 +494,8 @@ if CV_SOURCE.is_file():
     )
 
 print(json.dumps({
-    "question_30_pixel_check": question_30_pixel_check,\n    "question_pixel_check_count": len(question_pixel_checks),
+    "question_30_pixel_check": question_30_pixel_check,
+    "question_pixel_check_count": len(question_pixel_checks),
     "cv_question_28_pixel_check": cv_question_28_pixel_check,
     "source": SOURCE.name,
     "pages": report["page_count"],
