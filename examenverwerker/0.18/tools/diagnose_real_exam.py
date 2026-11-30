@@ -189,7 +189,8 @@ report = {
     "page_count": len(metadata["pages"]),
     "stitched_width": metadata["width"],
     "stitched_height": metadata["height"],
-    "question_pixel_checks": question_pixel_checks,\n    "detected_question_starts": [
+    "question_pixel_checks": question_pixel_checks,
+    "detected_question_starts": [
         {
             "number": item["question_number"],
             "page": item["page_index"] + 1,
