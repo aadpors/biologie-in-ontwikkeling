@@ -48,8 +48,24 @@ ROOT = Path(__file__).resolve().parent.parent
 _data_override = __import__("os").environ.get("EXAMENVERWERKER_DATA")
 DATA = Path(_data_override).resolve() if _data_override else resolve_shared_data_root(ROOT)
 STORE = Store(DATA)
-app = FastAPI(title="Examenverwerker", version="0.18.14")
+app = FastAPI(title="Examenverwerker", version=__version__)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
+
+
+def _exam_title_from_filename(filename: str) -> str:
+    """Leid een stabiele examenaam af, ongeacht welk document eerst is gekozen.
+
+    De browser groepeert documenten met dezelfde bestandsbasis. De server
+    gebruikt dezelfde suffixregels voor de titel, zodat een correctievoorschrift
+    of CV-aanvulling als eerste upload nooit een afwijkende examenaam oplevert.
+    """
+    stem = Path(filename).stem.strip()
+    # Een combinatie als "-c-a-aanvulling" hoort bij dezelfde examenbasis
+    # als het opgavenbestand met "-o".
+    stem = re.sub(r"-c-a[\\w.-]*$", "", stem, flags=re.IGNORECASE)
+    # Verwijder daarna één van de vier documentcodes aan het einde.
+    stem = re.sub(r"-(?:o|u|c|a)$", "", stem, flags=re.IGNORECASE)
+    return stem.replace("_", " ").strip() or "Nieuw examen"
 
 
 def _has_document_type(exam: dict[str, Any], document_type: str) -> bool:
@@ -422,9 +438,11 @@ async def import_exam(files: list[UploadFile] = File(...),
                 "message": "De bestaande import is intussen gewijzigd. Herhaal de importcontrole."
             })
 
-        # De examennaam is voorlopig de gemeenschappelijke bestandsstambasis.
-        title = Path(docs[0]["filename"]).stem.rsplit("-", 1)[0].replace("_", " ")
-        STORE.create_exam(exam_id, title or "Nieuw examen", docs)
+        # De examenaam wordt afgeleid van de bestandsbasis, niet van het
+        # laatst gekozen documenttype. De gebruiker mag dus ook eerst het CV
+        # of de aanvulling selecteren zonder een afwijkende titel te krijgen.
+        title = _exam_title_from_filename(docs[0]["filename"])
+        STORE.create_exam(exam_id, title, docs)
 
         # Verwijder de oude import pas nadat de nieuwe database-import
         # succesvol is aangemaakt. Bij een fout blijft het bestaande examen
