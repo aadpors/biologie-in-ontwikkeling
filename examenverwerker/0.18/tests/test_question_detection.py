@@ -1428,7 +1428,8 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
         self.assertIn("padding: 7px 9px !important;", app_css)
         self.assertIn("question.question_type ===", app_js)
         self.assertIn("hidden", app_js)
-        self.assertIn("editor.hidden = input.value !== 'meerkeuze'", app_js)
+        self.assertIn("editor.hidden = !['meerkeuze', 'gesloten'].includes(input.value)", app_js)
+        self.assertIn("Gesloten antwoordalternatieven", app_js)
         self.assertIn("edgeZone = 48", app_js)
         self.assertIn("imageScroll.scrollTop += Math.max(2, 14 * intensity)", app_js)
         # De aanvullingreview gebruikte exam zonder het eerst op te halen.
