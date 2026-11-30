@@ -49,17 +49,21 @@ jobs:
           path: ${{ runner.temp }}/exam-diagnostic/
           if-no-files-found: ignore
           retention-days: 7
-      # Het pakket wordt alleen gemaakt als de tests en diagnose succesvol zijn.
-      # Excludeer lokale gegevens, tijdelijke bestanden en virtuele omgevingen.
-      - name: Maak testpakket voor Windows
-        run: |
-          zip -r "${{ runner.temp }}/Examenverwerker-0.18.12-test.zip" . \
-            -x "test-data/*" "data/*" "*.sqlite3" "*.db" \
-               "__pycache__/*" "*/__pycache__/*" "*.pyc" \
-               ".venv/*" "venv/*" ".pytest_cache/*"
-      - name: Bewaar testpakket
+      # Upload de applicatiemap rechtstreeks als artifact. GitHub maakt zelf
+      # één downloadbare ZIP; een extra ZIP in het artifact zou uitpakken
+      # onnodig ingewikkeld maken voor collega's die het testpakket gebruiken.
+      - name: Bewaar Windows-testpakket
         uses: actions/upload-artifact@v4
         with:
-          name: examenverwerker-0.18.12-test
-          path: ${{ runner.temp }}/Examenverwerker-0.18.12-test.zip
+          name: examenverwerker-0.18.13-test
+          path: examenverwerker/0.18/
+          if-no-files-found: error
           retention-days: 14
+          exclude: |
+            examenverwerker/0.18/test-data/**
+            examenverwerker/0.18/data/**
+            examenverwerker/0.18/.venv/**
+            examenverwerker/0.18/venv/**
+            examenverwerker/0.18/**/__pycache__/**
+            examenverwerker/0.18/**/*.pyc
+            examenverwerker/0.18/.pytest_cache/**
