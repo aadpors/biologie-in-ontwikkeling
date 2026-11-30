@@ -838,7 +838,12 @@ class QuestionDetectionTests(unittest.TestCase):
         # een paginaovergang heen laten lopen.
         stored_selections = current_exam["steps"]["opgaven_fragments"]["evidence"]["stitched_selections"]
         stored_questions = [item for item in stored_selections if item["type"] == "vraag"]
-        self.assertTrue(all(item.get("page_number") == 1 for item in stored_questions))
+        expected_pages = {
+            int(item["page_index"]) + 1
+            for item in candidates
+            if item.get("accepted") and not item.get("removed")
+        }
+        self.assertEqual({item.get("page_number") for item in stored_questions}, expected_pages)
         self.assertTrue(all("page_top" in item and "page_bottom" in item for item in stored_questions))
 
         analysis = self.client.get(f"/api/exams/{exam_id}/question-analysis")
