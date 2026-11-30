@@ -257,6 +257,25 @@ class IntegratedReviewTests(unittest.TestCase):
         self.assertEqual(persisted["stitched_selections"], reopened.json()["selections"])
         self.assertEqual(persisted["stitched_image_sha256"], "oude-afbeelding-hash")
 
+    def test_supplement_presence_uses_assignment_and_legacy_document_metadata(self):
+        """Beide ondersteunde opslagvormen herkennen een aanwezige aanvulling."""
+        exam = {
+            "metadata": {"document_types": {"aanvulling.pdf": "aanvulling_correctievoorschrift"}},
+            "documents": [{"filename": "aanvulling.pdf", "metadata": {}}],
+        }
+        self.assertTrue(main._has_document_type(exam, "aanvulling_correctievoorschrift"))
+
+        # Oudere examens kunnen het documenttype alleen op documentniveau bewaren.
+        legacy_exam = {
+            "metadata": {"document_types": {}},
+            "documents": [{
+                "filename": "aanvulling.pdf",
+                "metadata": {"document_type": "aanvulling_correctievoorschrift"},
+            }],
+        }
+        self.assertTrue(main._has_document_type(legacy_exam, "aanvulling_correctievoorschrift"))
+        self.assertFalse(main._has_document_type(legacy_exam, "uitwerkbijlage"))
+
     def test_no_supplement_requires_explicit_confirmation(self):
         exam_id = self.create_exam()
         result = self.client.get(f"/api/exams/{exam_id}/cv-supplement")
