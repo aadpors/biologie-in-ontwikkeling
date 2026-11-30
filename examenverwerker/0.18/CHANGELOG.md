@@ -1,3 +1,10 @@
+# Versie 0.18.16 — afzonderlijke verwijdering van examenwerkruimtes
+
+- In de examenbibliotheek staat bij ieder niet-gepubliceerd examen een afzonderlijke verwijderactie.
+- De actie vraagt expliciete bevestiging en noemt de gevolgen: bron-PDF's, afgeleide bestanden, correcties en workflowvoortgang worden verwijderd.
+- De API controleert het examen-ID, beschermt gepubliceerde examens en verwijdert de databasegegevens en uitsluitend de bijbehorende examenmap.
+- Regressietests controleren de databaseverwijdering, bestandsopruiming, bescherming van publicaties en de bediening in de bibliotheek.
+
 # Versie 0.18.15 — betrouwbare importbundels en Windows-teststart
 
 - De importbundelfunctie staat in een afzonderlijk bestand en wordt met echte bestandsnamen getest. Opgaven, correctievoorschrift, uitwerkbijlage en aanvulling met dezelfde examenbasis vormen één importbundel.
