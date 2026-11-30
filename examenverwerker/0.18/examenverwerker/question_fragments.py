@@ -2012,7 +2012,13 @@ def normalise_stitched_selections(
             # een context over een paginaovergang heen verkeerd toewijzen.
             previous_page = int(previous.get("page_number", 0) or 0)
             following_page = int(following.get("page_number", 0) or 0)
-            if not previous_page or previous_page != following_page:
+            if not previous_page or not following_page or previous_page != following_page:
+                # Zonder aantoonbare gelijke bronpagina is een contextkoppeling
+                # onveilig. Behoud de tussenliggende pixels daarom bij het
+                # voorafgaande vraagfragment; zo verdwijnt inhoud niet uit het
+                # examen en wordt ze niet aan een vraag op de volgende pagina
+                # gekoppeld.
+                previous["bottom"] = gap_bottom
                 continue
             if context_candidates_only:
                 has_candidate = any(
