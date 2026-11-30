@@ -24,6 +24,10 @@ Meerkeuzeopties worden als afzonderlijke records opgeslagen. Een optie kan tekst
 
 De afbeelding wordt niet door OCR geïnterpreteerd. De docent controleert de visuele inhoud en de koppeling met de antwoordletter.
 
+## Technische verankering van contextfragmenten
+
+Een contextfragment krijgt bij het opslaan een technisch anker bij een goedgekeurde vraagstart op dezelfde PDF-pagina. Dit anker dient uitsluitend om de positie en paginagrens van het fragment vast te leggen. Meerdere contextfragmenten op dezelfde pagina mogen hetzelfde technische anker gebruiken. De inhoudelijke koppeling (`question_numbers`) blijft een afzonderlijke relatie: die mag naar vragen op andere pagina's verwijzen en wordt nooit uit het technische anker afgeleid.
+
 ## API
 
 - `GET /api/exams/{exam_id}/learning-profile`: transparant overzicht van beschikbare leervoorbeelden en actieve kenmerken.
@@ -46,7 +50,7 @@ De leerkring omvat vraagstarts, vraagfragmenten en contextfragmenten. Vraagstart
 
 Na een volledig geslaagde GitHub Actions-test bouwt de ontwikkelbranch automatisch
 een Windows-testpakket. Open de geslaagde workflowrun bij pull request #42 en
-download het artifact **examenverwerker-0.18.13-test**. Pak het artifact één keer
+download het artifact **examenverwerker-0.18.14-test**. Pak het artifact één keer
 uit in een eigen testmap en start daarna `start-test.bat`.
 
 De testlauncher gebruikt een afzonderlijke gegevensmap. Importeer voor de test
@@ -58,7 +62,7 @@ beoordeeld en samengevoegd.
 
 - Start de applicatie vanuit deze map met `start.bat` of `start.ps1`. De scripts tonen bij het starten de versie en de lokale URL.
 - De startprocedure zoekt een vrije poort vanaf 8000 tot en met 8010. Als bijvoorbeeld een oudere instantie nog op poort 8000 draait, wordt deze niet afgesloten; de nieuwe instantie start op 8001. De browser wordt naar de nieuwe instantie geleid.
-- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.18.13** staan.
+- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.18.14** staan.
 - Als geen vrije poort wordt gevonden, sluit dan een oude lokale examenverwerker en start opnieuw. Er worden nooit automatisch bestaande processen beëindigd.
 
 
