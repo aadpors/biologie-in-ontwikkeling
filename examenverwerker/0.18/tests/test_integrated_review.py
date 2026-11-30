@@ -209,7 +209,7 @@ class IntegratedReviewTests(unittest.TestCase):
         self.assertEqual(invalid.status_code, 422)
 
     def test_context_can_be_linked_to_questions_starting_on_later_pages(self):
-        """Een context op pagina 1 mag ook bij een vraag op pagina 2 horen."""
+        """Technisch anker blijft op dezelfde pagina; inhoudelijke koppeling mag elders beginnen."""
         # De eerste PDF-pagina is de omslag en wordt bewust niet in de
         # opgavenstrook opgenomen. De twee vragen staan dus op bronpagina 2 en 3.
         exam_id = self.create_exam(opgaven_pages=[
@@ -275,8 +275,9 @@ class IntegratedReviewTests(unittest.TestCase):
         question_one_top, question_one_bottom = two_white_boundaries(page_one)
         question_two_top, question_two_bottom = two_white_boundaries(page_two)
 
-        # De context staat fysiek op pagina 1, maar hoort inhoudelijk bij
-        # vraag 2, waarvan de vraagstart pas op pagina 2 staat.
+        # Beide contextfragmenten staan fysiek op pagina 1. Ze mogen daarom
+        # hetzelfde technische anker (vraagstart 1) gebruiken, ook al is de
+        # inhoudelijke koppeling van het eerste fragment vraag 2 op pagina 2.
         selections = [
             {
                 "id": "context-for-question-two",
@@ -284,6 +285,13 @@ class IntegratedReviewTests(unittest.TestCase):
                 "top": context_top,
                 "bottom": context_bottom,
                 "question_numbers": [2],
+            },
+            {
+                "id": "another-context-fragment-same-page",
+                "type": "context",
+                "top": context_top,
+                "bottom": context_bottom,
+                "question_numbers": [1],
             },
             {
                 "id": "question-one",
@@ -305,7 +313,7 @@ class IntegratedReviewTests(unittest.TestCase):
             json={"selections": selections, "reviewed": True},
         )
         self.assertEqual(saved.status_code, 200, saved.text)
-        self.assertEqual(saved.json()["selection_count"], 3)
+        self.assertEqual(saved.json()["selection_count"], 4)
         persisted = main.STORE.get_exam(exam_id)["steps"]["opgaven_fragments"]["evidence"]
         saved_context = next(
             item for item in persisted["stitched_selections"]
@@ -313,6 +321,19 @@ class IntegratedReviewTests(unittest.TestCase):
         )
         self.assertEqual(saved_context["question_numbers"], [2])
         self.assertEqual(saved_context["page_number"], page_one["page_number"])
+        self.assertEqual(saved_context["page_anchor_question_number"], 1)
+
+        # Het tweede contextfragment op dezelfde pagina gebruikt exact
+        # hetzelfde technische anker, ondanks een andere inhoudelijke koppeling.
+        second_context = next(
+            item for item in persisted["stitched_selections"]
+            if item["id"] == "another-context-fragment-same-page"
+        )
+        self.assertEqual(second_context["question_numbers"], [1])
+        self.assertEqual(
+            second_context["page_anchor_question_number"],
+            saved_context["page_anchor_question_number"],
+        )
 
     def test_stitched_opgaven_preserves_saved_boundaries_when_image_fingerprint_is_stale(self):
         """Een nieuwe stitchversie mag eerder handmatig werk niet vervangen."""
