@@ -224,12 +224,20 @@ class IntegratedReviewTests(unittest.TestCase):
         self.assertEqual(reopened.status_code, 200, reopened.text)
         self.assertIn("herstelvoorstel", reopened.json()["selection_warning"].lower())
         self.assertEqual(reopened.json()["segmentation_mode"], "saved")
-        self.assertEqual(reopened.json()["selections"], [original_selection])
+        reopened_selection = reopened.json()["selections"][0]
+        # De oorspronkelijke handmatige grenzen en labels blijven exact
+        # behouden. De server vult nu daarnaast de bronpagina aan, zodat een
+        # latere contextnormalisatie niet meer globaal over pagina's koppelt.
+        for field in ("id", "type", "top", "bottom", "question_numbers", "label"):
+            self.assertEqual(reopened_selection[field], original_selection[field])
+        self.assertIsInstance(reopened_selection.get("page_number"), int)
+        self.assertIn("page_top", reopened_selection)
+        self.assertIn("page_bottom", reopened_selection)
 
         # Ook na het openen mag de server de oude grenzen niet stilzwijgend
         # vervangen door automatisch gegenereerde voorstellen.
         persisted = main.STORE.get_exam(exam_id)["steps"]["opgaven_fragments"]["evidence"]
-        self.assertEqual(persisted["stitched_selections"], [original_selection])
+        self.assertEqual(persisted["stitched_selections"], reopened.json()["selections"])
         self.assertEqual(persisted["stitched_image_sha256"], "oude-afbeelding-hash")
 
     def test_no_supplement_requires_explicit_confirmation(self):
