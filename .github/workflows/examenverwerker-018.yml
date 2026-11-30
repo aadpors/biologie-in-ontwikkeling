@@ -56,14 +56,14 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: examenverwerker-0.18.13-test
-          path: examenverwerker/0.18/
+          path: |
+            examenverwerker/0.18/
+            !examenverwerker/0.18/test-data/
+            !examenverwerker/0.18/data/
+            !examenverwerker/0.18/.venv/
+            !examenverwerker/0.18/venv/
+            !examenverwerker/0.18/**/__pycache__/
+            !examenverwerker/0.18/**/*.pyc
+            !examenverwerker/0.18/.pytest_cache/
           if-no-files-found: error
           retention-days: 14
-          exclude: |
-            examenverwerker/0.18/test-data/**
-            examenverwerker/0.18/data/**
-            examenverwerker/0.18/.venv/**
-            examenverwerker/0.18/venv/**
-            examenverwerker/0.18/**/__pycache__/**
-            examenverwerker/0.18/**/*.pyc
-            examenverwerker/0.18/.pytest_cache/**
