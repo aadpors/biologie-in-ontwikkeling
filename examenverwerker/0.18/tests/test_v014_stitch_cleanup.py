@@ -826,9 +826,11 @@ class StitchedSelectionNormalisationTests(unittest.TestCase):
             result = normalise_stitched_selections(
                 [
                     {"id":"q1","type":"vraag","top":55,"bottom":110,
-                     "question_numbers":[1],"label":"Vraag 1"},
+                     "question_numbers":[1],"page_number":1,
+                     "page_top":0,"page_bottom":180,"label":"Vraag 1"},
                     {"id":"q2","type":"vraag","top":95,"bottom":140,
-                     "question_numbers":[2],"label":"Vraag 2"},
+                     "question_numbers":[2],"page_number":1,
+                     "page_top":0,"page_bottom":180,"label":"Vraag 2"},
                     {"id":"empty-context","type":"context","top":83,"bottom":95,
                      "question_numbers":[2]},
                 ],
