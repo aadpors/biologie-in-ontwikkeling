@@ -1366,12 +1366,12 @@ def save_question_fragment_review(exam_id: str, payload: dict):
 def _repair_automatic_context_links(selections: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Herstel oude automatische contextkoppelingen bij het laden van stap 3.
 
-    Een eerdere versie koppelde een context tussen twee vragen aan alleen de
-    voorafgaande vraag; een nog oudere versie koppelde hem aan alleen de
-    eerstvolgende vraag. In werkelijkheid hoort de context als zelfstandig
-    fragment bij de daaropvolgende vragen, tot aan het volgende contextblok.
-    Herstel daarom alleen herkenbare oude automatische voorstellen. Bewuste
-    handmatige koppelingen en de nieuwe groepskoppelingen blijven ongemoeid.
+    Een eerdere versie koppelde contexten zonder rekening te houden met de
+    bronpagina aan de voorafgaande of eerstvolgende vraag. Herstel oude
+    automatische koppelingen daarom uitsluitend wanneer zowel de context als
+    de vraagfragmenten een expliciete, gelijke paginaverankering hebben.
+    Ontbreekt die metadata, maak de koppeling dan leeg zodat de docent haar
+    handmatig kan controleren. Handmatige koppelingen blijven ongemoeid.
     """
     repaired = [dict(item) for item in selections]
     question_items = sorted(
@@ -1424,26 +1424,50 @@ def _repair_automatic_context_links(selections: list[dict[str, Any]]) -> list[di
         if not legacy_link:
             continue
 
-        # De volgende automatische context markeert het einde van de huidige
-        # gedeelde contextgroep. Neem alle vraagfragmenten in het tussenliggende
-        # documentgebied op, in plaats van slechts één vraagnummer.
-        next_context_top = (
-            float(automatic_contexts[index + 1].get("top", float("inf")))
-            if index + 1 < len(automatic_contexts)
-            else float("inf")
+        context_page = int(context.get("page_number", 0) or 0)
+        if not context_page:
+            # Oude pixelcoördinaten bevatten geen betrouwbare bronpagina.
+            # Een globale volgende-vraagkoppeling kan daardoor precies de
+            # fout veroorzaken die bij contexten op een paginaovergang moet
+            # worden voorkomen. Laat deze koppeling daarom expliciet ter
+            # controle aan de docent over.
+            context["question_numbers"] = []
+            context["label"] = (
+                "Automatisch contextvoorstel — controleer de koppeling "
+                "(bronpagina ontbreekt in oude gegevens)"
+            )
+            continue
+
+        # De volgende automatische context op dezelfde pagina markeert het
+        # einde van deze contextgroep. Vraagstarts op andere pagina's tellen
+        # nooit mee, ook niet wanneer hun y-coördinaat later in de stitch staat.
+        next_context_top = min(
+            (
+                float(candidate.get("top", float("inf")))
+                for candidate in automatic_contexts[index + 1:]
+                if int(candidate.get("page_number", 0) or 0) == context_page
+            ),
+            default=float("inf"),
         )
         context_bottom = float(context.get("bottom", context.get("top", 0)))
         group_numbers = sorted({
             int(number)
             for question in question_items
-            if context_bottom <= float(question.get("top", 0)) < next_context_top
+            if int(question.get("page_number", 0) or 0) == context_page
+            and context_bottom <= float(question.get("top", 0)) < next_context_top
             for number in question.get("question_numbers", [])
         })
 
         if group_numbers:
             context["question_numbers"] = group_numbers
             context["label"] = (
-                "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen"
+                "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen op dezelfde pagina"
+            )
+        else:
+            context["question_numbers"] = []
+            context["label"] = (
+                "Automatisch contextvoorstel — controleer de koppeling "
+                "(geen vraagstart op dezelfde pagina gevonden)"
             )
 
     return repaired
