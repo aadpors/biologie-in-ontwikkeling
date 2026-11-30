@@ -62,7 +62,7 @@ def _exam_title_from_filename(filename: str) -> str:
     stem = Path(filename).stem.strip()
     # Een combinatie als "-c-a-aanvulling" hoort bij dezelfde examenbasis
     # als het opgavenbestand met "-o".
-    stem = re.sub(r"-c-a[\\w.-]*$", "", stem, flags=re.IGNORECASE)
+    stem = re.sub(r"-c-a[\w.-]*$", "", stem, flags=re.IGNORECASE)
     # Verwijder daarna één van de vier documentcodes aan het einde.
     stem = re.sub(r"-(?:o|u|c|a)$", "", stem, flags=re.IGNORECASE)
     return stem.replace("_", " ").strip() or "Nieuw examen"
