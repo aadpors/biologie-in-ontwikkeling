@@ -210,9 +210,12 @@ class IntegratedReviewTests(unittest.TestCase):
 
     def test_context_can_be_linked_to_questions_starting_on_later_pages(self):
         """Een context op pagina 1 mag ook bij een vraag op pagina 2 horen."""
+        # De eerste PDF-pagina is de omslag en wordt bewust niet in de
+        # opgavenstrook opgenomen. De twee vragen staan dus op bronpagina 2 en 3.
         exam_id = self.create_exam(opgaven_pages=[
-            ["1p 1 Vraag één op de eerste pagina."],
-            ["1p 2 Vraag twee op de tweede pagina."],
+            ["Biologie vwo 2026"],
+            ["1p 1 Vraag één op de eerste opgavenpagina."],
+            ["1p 2 Vraag twee op de tweede opgavenpagina."],
         ])
         starts = self.client.get(
             f"/api/exams/{exam_id}/document-question-starts/opgaven"
