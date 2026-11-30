@@ -1970,20 +1970,49 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
                 page_number = None
                 page_info = None
 
-        # Een context kan inhoudelijk bij vragen horen die pas op latere
-        # PDF-pagina's beginnen. Dat komt bijvoorbeeld voor wanneer een
-        # casusbeschrijving op de ene pagina staat en de bijbehorende vragen
-        # over meerdere volgende pagina's zijn verdeeld.
+        # De fysieke pagina en de vraagstart die als technisch anker dient,
+        # zijn uitsluitend bedoeld voor de plaatsing van fragmentgrenzen.
+        # Ze zeggen niets over de inhoudelijke relatie tussen een context en
+        # de vragen waarbij die context hoort.
         #
-        # De automatische contextvoorstellen blijven bewust per pagina
-        # opgebouwd: dat voorkomt dat de detector willekeurige tekst over
-        # paginaovergangen heen samenvoegt. Een handmatig gecontroleerd
-        # contextfragment is echter een inhoudelijke koppeling en hoeft niet
-        # op dezelfde fysieke pagina te staan als iedere gekoppelde vraag.
-        # Daarom blokkeren we de docent hier niet op basis van page_number.
-        # Als de uitsnede volledig op één pagina staat, bewaren we dat
-        # paginanummer als metadata; bij een fragment over pagina's is het
-        # paginanummer None en blijven de expliciete vraagnummers leidend.
+        # Daarom zoeken we bij ieder contextfragment de eerste goedgekeurde
+        # vraagstart op dezelfde PDF-pagina. Alle fragmenten op die pagina
+        # mogen hetzelfde anker gebruiken. De inhoudelijke vraagkoppeling
+        # blijft apart opgeslagen in question_numbers en mag dus ook vragen
+        # op andere pagina's bevatten.
+        page_anchor_question_number = None
+        if kind == "context":
+            if page_number is None or page_info is None:
+                raise HTTPException(
+                    422,
+                    "Dit contextfragment moet volledig op één PDF-pagina staan "
+                    "om de fragmentgrenzen technisch te kunnen verankeren.",
+                )
+            same_page_starts = sorted(
+                (
+                    candidate for candidate in starts.get("evidence", {}).get("candidates", [])
+                    if candidate.get("accepted")
+                    and not candidate.get("removed")
+                    and int(candidate.get("page_index", -1)) + 1 == page_number
+                ),
+                key=lambda candidate: (
+                    float(candidate.get("pdf_bbox", [0, 0])[1]),
+                    int(candidate.get("question_number", 0)),
+                ),
+            )
+            if not same_page_starts:
+                raise HTTPException(
+                    422,
+                    "Op PDF-pagina "
+                    f"{page_number} staat geen goedgekeurde vraagstart. "
+                    "Controleer eerst de vraagstartdetectie op deze pagina; "
+                    "de inhoudelijke vraagkoppeling van het contextfragment "
+                    "blijft hiervan onafhankelijk.",
+                )
+            # Eén technisch anker per pagina is voldoende. Dit anker wordt
+            # bewust niet afgeleid uit question_numbers: dat veld beschrijft
+            # uitsluitend de inhoudelijke relatie van de context.
+            page_anchor_question_number = int(same_page_starts[0]["question_number"])
 
         clean_item = {
             "id": str(item.get("id") or f"fragment-{index+1}"),
@@ -1992,6 +2021,7 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
             "bottom": round(float(bottom), 2),
             "question_numbers": sorted(set(numbers)),
             "page_number": page_number,
+            "page_anchor_question_number": page_anchor_question_number,
             "label": str(item.get("label") or "")[:160],
         }
         if kind == "vraag" and page_info is not None:
