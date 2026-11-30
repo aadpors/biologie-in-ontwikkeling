@@ -103,8 +103,8 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("APP_PORT", batch)
         self.assertIn("TcpListener", batch)
         self.assertIn("CandidatePort", powershell)
-        self.assertIn("versie 0.18.11", html)
-        self.assertIn("app.js?v=0.18.11", html)
+        self.assertIn("versie 0.18.12", html)
+        self.assertIn("app.js?v=0.18.12", html)
         self.assertIn("Cache-Control", backend)
 
 
