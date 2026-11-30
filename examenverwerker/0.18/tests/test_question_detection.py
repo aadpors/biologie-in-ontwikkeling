@@ -790,6 +790,14 @@ class QuestionDetectionTests(unittest.TestCase):
         current_exam = self.client.get(f"/api/exams/{exam_id}").json()
         self.assertEqual(current_exam["steps"]["opgaven_fragments"]["status"], "complete")
 
+        # De API moet de bronpagina en paginaboven-/ondergrens bewaren.
+        # Anders kan de volgende reviewronde de contextkoppeling alsnog over
+        # een paginaovergang heen laten lopen.
+        stored_selections = current_exam["steps"]["opgaven_fragments"]["evidence"]["stitched_selections"]
+        stored_questions = [item for item in stored_selections if item["type"] == "vraag"]
+        self.assertTrue(all(item.get("page_number") == 1 for item in stored_questions))
+        self.assertTrue(all("page_top" in item and "page_bottom" in item for item in stored_questions))
+
         analysis = self.client.get(f"/api/exams/{exam_id}/question-analysis")
         self.assertEqual(analysis.status_code, 200, analysis.text)
         questions_result = analysis.json()["questions"]
