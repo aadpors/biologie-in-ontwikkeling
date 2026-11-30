@@ -96,6 +96,18 @@ class IntegratedReviewTests(unittest.TestCase):
         answers = self.client.get(f"/api/exams/{exam_id}/answers")
         self.assertEqual(answers.status_code, 200, answers.text)
         self.assertEqual(answers.json()["questions"][0]["answer_text"], "B")
+
+        # Regressie: oudere opslag kan de optionele aanvullingsstap als
+        # afgerond markeren terwijl het examen geen -a PDF bevat. De
+        # antwoordenendpoint mag die stale status niet als bronbestand zien.
+        main.STORE.complete_step(exam_id, "supplement_fragments", {
+            "not_applicable": True, "reviewed": True, "not_required": True,
+        })
+        answers_after_stale_status = self.client.get(f"/api/exams/{exam_id}/answers")
+        self.assertEqual(answers_after_stale_status.status_code, 200,
+                        answers_after_stale_status.text)
+        self.assertEqual(answers_after_stale_status.json()["questions"][0]["answer_text"], "B")
+
         relations = self.client.get(f"/api/exams/{exam_id}/relations")
         self.assertEqual(relations.status_code, 200, relations.text)
         # De uitwerkbijlage bevat alleen 4 en 27; afwezigheid van vraag 1 is
