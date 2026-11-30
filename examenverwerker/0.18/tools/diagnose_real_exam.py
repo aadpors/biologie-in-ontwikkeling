@@ -64,7 +64,9 @@ def assert_question_number_visible(
     bbox = [float(value) for value in candidate["pdf_bbox"]]
     crop_pixels = page_info["crop_pixels"]
     render_scale_x = float(page_info["render_width"]) / float(page_info["source_width"])
-    render_scale_y = float(page_info["render_width"]) / float(page_info["source_width"])
+    # Gebruik de verticale verhouding expliciet. PDF-pagina’s zijn niet
+    # noodzakelijk exact evenredig na rasterisatie en afronding in pixels.
+    render_scale_y = float(page_info["render_height"]) / float(page_info["source_height"])
     resize_x = float(page_info["stitched_width"]) / float(page_info["render_width"])
     resize_y = float(page_info["stitched_height"]) / float(page_info["render_height"])
 
@@ -126,13 +128,20 @@ proposals = propose_stitched_question_selections(
 )
 white_rows = _white_row_ranges(stitched_path)
 
-# Controleer vraag 30 op de uiteindelijke afbeelding. Dit is het
-# vraagnnummer dat eerder bij de footeropschoning uit de examenstrook verdween.
-question_30_candidate = next(
-    item for item in accepted if int(item["question_number"]) == 30
-)
-question_30_pixel_check = assert_question_number_visible(
-    SOURCE, stitched_path, metadata["pages"], question_30_candidate, 30
+# Controleer ieder herkend hoofdvraagnummer in de uiteindelijke stitch.
+# Een correcte PDF-tekstherkenning is niet genoeg: het nummer moet ook echt
+# zichtbaar blijven nadat pagina's zijn gerenderd, bijgesneden en samengevoegd.
+# Zo signaleren we ook verschoven coördinaten op pagina's met afwijkende
+# afmetingen of afronding, in plaats van alleen één vaste regressievraag.
+question_pixel_checks = [
+    assert_question_number_visible(
+        SOURCE, stitched_path, metadata["pages"], candidate,
+        int(candidate["question_number"]),
+    )
+    for candidate in accepted
+]
+question_30_pixel_check = next(
+    item for item in question_pixel_checks if item["question_number"] == 30
 )
 
 # Dezelfde witregeluitlijning als de API toepassen en alle broncoördinaten
@@ -180,7 +189,7 @@ report = {
     "page_count": len(metadata["pages"]),
     "stitched_width": metadata["width"],
     "stitched_height": metadata["height"],
-    "detected_question_starts": [
+    "question_pixel_checks": question_pixel_checks,\n    "detected_question_starts": [
         {
             "number": item["question_number"],
             "page": item["page_index"] + 1,
@@ -484,7 +493,7 @@ if CV_SOURCE.is_file():
     )
 
 print(json.dumps({
-    "question_30_pixel_check": question_30_pixel_check,
+    "question_30_pixel_check": question_30_pixel_check,\n    "question_pixel_check_count": len(question_pixel_checks),
     "cv_question_28_pixel_check": cv_question_28_pixel_check,
     "source": SOURCE.name,
     "pages": report["page_count"],
