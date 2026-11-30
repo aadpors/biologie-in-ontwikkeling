@@ -392,6 +392,23 @@ class WorkflowApplicationTests(unittest.TestCase):
         self.assertEqual(context["question_numbers"], [])
         self.assertIn("bronpagina ontbreekt", context["label"])
 
+    def test_exam_title_uses_the_common_base_for_every_document_suffix(self):
+        # De titel mag niet afhangen van de volgorde waarin de gebruiker
+        # opgaven, CV, uitwerkbijlage of aanvulling selecteert.
+        for filename in (
+            "biologie-vwo-2026-tv2-o.pdf",
+            "biologie-vwo-2026-tv2-c.pdf",
+            "biologie-vwo-2026-tv2-u.pdf",
+            "biologie-vwo-2026-tv2-a.pdf",
+            "biologie-vwo-2026-tv2-c-a.pdf",
+            "biologie-vwo-2026-tv2-c-a-aanvulling.pdf",
+        ):
+            with self.subTest(filename=filename):
+                self.assertEqual(
+                    main._exam_title_from_filename(filename),
+                    "biologie-vwo-2026-tv2",
+                )
+
     def test_import_detects_document_suffix_and_persists_originals(self):
         result = self.import_sample()
         self.assertEqual(len(result["documents"]), 2)
