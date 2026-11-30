@@ -34,10 +34,10 @@ def _normalise_lines(text: str) -> list[str]:
 # heuristiek: alleen expliciete wel/geen, ja/nee en juist/onjuist-patronen met
 # hetzelfde kernbegrip worden voorgesteld; docentcontrole blijft verplicht.
 BINARY_PAIR_PATTERNS = (
-    re.compile(r"\\bwel\\s+(?P<yes>[^\\n;,.]{2,70}?)\\s+(?:of\\s+)?geen\\s+(?P<no>[^\\n;,.]{2,70})", re.IGNORECASE),
-    re.compile(r"\\bgeen\\s+(?P<no>[^\\n;,.]{2,70}?)\\s+(?:of\\s+)?wel\\s+(?P<yes>[^\\n;,.]{2,70})", re.IGNORECASE),
-    re.compile(r"\\bja\\s+(?:of\\s+)?nee\\b", re.IGNORECASE),
-    re.compile(r"\\b(?:juist\\s+(?:of\\s+)?onjuist|waar\\s+(?:of\\s+)?niet waar)\\b", re.IGNORECASE),
+    re.compile(r"\bwel\\s+(?P<yes>[^\\n;,.]{2,70}?)\\s+(?:of\\s+)?geen\\s+(?P<no>[^\\n;,.]{2,70})", re.IGNORECASE),
+    re.compile(r"\bgeen\\s+(?P<no>[^\\n;,.]{2,70}?)\\s+(?:of\\s+)?wel\\s+(?P<yes>[^\\n;,.]{2,70})", re.IGNORECASE),
+    re.compile(r"\bja\\s+(?:of\\s+)?nee\\b", re.IGNORECASE),
+    re.compile(r"\b(?:juist\\s+(?:of\\s+)?onjuist|waar\\s+(?:of\\s+)?niet waar)\\b", re.IGNORECASE),
 )
 
 
@@ -47,7 +47,7 @@ def detect_unlabelled_binary_options(text: str) -> list[dict[str, str]]:
     Het paar wordt als A/B gepresenteerd om het in de bestaande editor te
     kunnen corrigeren. Deze helper kent geen inhoudelijk juist antwoord toe.
     """
-    compact = re.sub(r"\\s+", " ", text).strip()
+    compact = re.sub(r"\s+", " ", text).strip()
     for pattern in BINARY_PAIR_PATTERNS[:2]:
         match = pattern.search(compact)
         if match:
