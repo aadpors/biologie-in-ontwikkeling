@@ -17,6 +17,9 @@ if (Test-Path $testData) { Remove-Item -Recurse -Force $testData }
 Remove-Item -Force $stdoutLog, $stderrLog -ErrorAction SilentlyContinue
 
 $launcher = $null
+# Voorkom dat de Windows-rooktest een browservenster opent. De gewone
+# start.bat blijft dit standaard wel doen voor de docent.
+$env:EXAMENVERWERKER_NO_BROWSER = '1'
 try {
     Write-Host 'Start de echte start-test.bat en wacht op de lokale webserver...'
     $launchArgs = @('/d', '/c', 'start-test.bat')
@@ -63,12 +66,20 @@ try {
 
     # Een schone testbibliotheek hoort leeg te zijn. Dit bewijst tegelijk dat
     # de launcher de EXAMENVERWERKER_DATA-override uit start-test.bat gebruikt.
-    $exams = @(Invoke-RestMethod -Uri "$baseUrl/api/exams" -TimeoutSec 10)
-    if ($exams.Count -ne 0) {
-        throw "De nieuwe testbibliotheek is niet leeg: $($exams.Count) examen(s) gevonden."
+    # Invoke-RestMethod kan een lege JSON-array in PowerShell als $null
+    # teruggeven. Een @($null).Count levert dan misleidend 1 op. Controleer
+    # daarom de ruwe JSON-representatie van de API in plaats van de
+    # PowerShell-arraylengte.
+    $examsJson = (Invoke-WebRequest -Uri "$baseUrl/api/exams" -UseBasicParsing -TimeoutSec 10).Content.Trim()
+    if ($examsJson -ne '[]') {
+        throw "De nieuwe testbibliotheek is niet leeg. API-antwoord: $examsJson"
     }
     if (-not (Test-Path $testData)) {
         throw 'De map test-data is niet aangemaakt; de geïsoleerde opslag is niet actief.'
+    }
+    $testDatabase = Join-Path $testData 'examenverwerker.sqlite3'
+    if (-not (Test-Path $testDatabase)) {
+        throw "De database is niet in de geïsoleerde testmap aangemaakt: $testDatabase"
     }
 
     Write-Host "Windows-starttest geslaagd: $baseUrl, versie 0.18.15, lege geïsoleerde bibliotheek."
