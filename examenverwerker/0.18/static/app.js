@@ -3046,10 +3046,10 @@ async function renderQuestionAnalysisStage() {
               <input type="number" min="0" max="20" step="1" value="${question.max_points ?? ''}" placeholder="Nog bepalen" data-analysis-points="${number}">
             </label>
           </div>
-          <section class="analysis-options-editor" aria-label="Antwoordopties van vraag ${number}" ${question.question_type === 'meerkeuze' ? '' : 'hidden'}>
+          <section class="analysis-options-editor" aria-label="Antwoordopties van vraag ${number}" ${['meerkeuze', 'gesloten'].includes(question.question_type) ? '' : 'hidden'}>
             <input type="hidden" data-option-revision="${number}" value="0">
             <div class="analysis-options-heading">
-              <div><h4>Antwoordopties</h4><p>Een optie kan tekst, een afbeelding of beide bevatten.</p></div>
+              <div><h4 data-option-heading="${number}">${question.question_type === 'gesloten' ? 'Gesloten antwoordalternatieven' : 'Antwoordopties'}</h4><p data-option-description="${number}">${question.question_type === 'gesloten' ? 'Automatisch herkende alternatieven zijn voorstellen. Controleer en corrigeer ze aan de hand van de vraagafbeelding.' : 'Een optie kan tekst, een afbeelding of beide bevatten.'}</p></div>
               <button type="button" class="quiet" data-option-add-text="${number}" ${(question.options || []).length >= 6 ? 'disabled' : ''}>Tekstantwoord toevoegen</button>
             </div>
             <div data-option-list>${optionRows || '<p class="muted">Nog geen antwoordopties vastgelegd. Voeg tekstopties toe of snijd de opties uit de afbeelding.</p>'}</div>
@@ -3305,7 +3305,10 @@ async function renderQuestionAnalysisStage() {
         const number = Number(card.dataset.analysisCard);
         const type = card.querySelector(`[data-analysis-type="${number}"]`).value;
         const options = optionState.get(number) || [];
-        if (type !== 'meerkeuze') continue;
+        if (type !== 'meerkeuze' && !(type === 'gesloten' && options.length > 0)) continue;
+        // Meerkeuze vereist altijd minimaal twee opties. Bij een gesloten
+        // vraag controleren we alleen opties wanneer de detector of docent
+        // daadwerkelijk alternatieven heeft vastgelegd.
         if (options.length < 2) {
           issues.push(`vraag ${number}: minder dan twee antwoordopties`);
           continue;
@@ -3335,7 +3338,15 @@ async function renderQuestionAnalysisStage() {
         if (reviewed) reviewed.checked = false;
         if (input.dataset.analysisType) {
           const editor = panel.querySelector(`[data-analysis-card="${number}"] .analysis-options-editor`);
-          if (editor) editor.hidden = input.value !== 'meerkeuze';
+          if (editor) editor.hidden = !['meerkeuze', 'gesloten'].includes(input.value);
+          // Dezelfde editor ondersteunt nu ook expliciete binaire alternatieven.
+          // Bestaande, eventueel handmatig aangepaste opties blijven in optionState.
+          const heading = editor?.querySelector('[data-option-heading]');
+          const description = editor?.querySelector('[data-option-description]');
+          if (heading) heading.textContent = input.value === 'gesloten' ? 'Gesloten antwoordalternatieven' : 'Antwoordopties';
+          if (description) description.textContent = input.value === 'gesloten'
+            ? 'Automatisch herkende alternatieven zijn voorstellen. Controleer en corrigeer ze aan de hand van de vraagafbeelding.'
+            : 'Een optie kan tekst, een afbeelding of beide bevatten.';
         }
         refreshComplete();
       });
