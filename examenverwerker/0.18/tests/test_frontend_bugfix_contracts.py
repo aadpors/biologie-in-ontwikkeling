@@ -161,7 +161,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         # De resetactie is gekoppeld aan een herstelwaarschuwing en aan
         # daadwerkelijk opgeslagen fragmenten; nieuwe examens krijgen haar niet.
         self.assertIn("result.selection_warning ?", js)
-        self.assertIn("id=\\\"resetStitchedSelections\\\"", js)
+        self.assertIn('id="resetStitchedSelections"', js)
         self.assertIn("recoveryNeedsExplicitSave = Boolean(result.selection_warning);", js)
         self.assertIn("Oude grenzen wissen en opnieuw detecteren", js)
 
