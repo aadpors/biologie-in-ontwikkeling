@@ -64,9 +64,12 @@ def assert_question_number_visible(
     bbox = [float(value) for value in candidate["pdf_bbox"]]
     crop_pixels = page_info["crop_pixels"]
     render_scale_x = float(page_info["render_width"]) / float(page_info["source_width"])
-    # Gebruik de verticale verhouding expliciet. PDF-pagina’s zijn niet
-    # noodzakelijk exact evenredig na rasterisatie en afronding in pixels.
-    render_scale_y = float(page_info["render_height"]) / float(page_info["source_height"])
+    # render_height is ná het bijsnijden van de boven- en ondermarge. Die
+    # waarde mag dus niet als schaalfactor worden gebruikt: dat zou de PDF-y-
+    # coördinaat afhankelijk van de resterende paginahoogte vervormen. De
+    # horizontale renderfactor komt uit de volledige bronbreedte en geldt ook
+    # verticaal, omdat PyMuPDF de pagina met één uniforme matrix rasteriseert.
+    render_scale_y = render_scale_x
     resize_x = float(page_info["stitched_width"]) / float(page_info["render_width"])
     resize_y = float(page_info["stitched_height"]) / float(page_info["render_height"])
 
