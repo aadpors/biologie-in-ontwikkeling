@@ -50,6 +50,25 @@ STORE = Store(DATA)
 app = FastAPI(title="Examenverwerker", version="0.18.11")
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 
+
+def _has_document_type(exam: dict[str, Any], document_type: str) -> bool:
+    """Controleer documentaanwezigheid op basis van beide opgeslagen bronnen.
+
+    De documenttoewijzing in exam.metadata.document_types is leidend voor
+    nieuw geïmporteerde examens. Oudere examens kunnen het type echter alleen
+    in document.metadata.document_type hebben opgeslagen. Door beide bronnen
+    op één plek te raadplegen voorkomen we dat optionele documenten in de ene
+    workflowroute wel en in een andere route niet worden herkend.
+    """
+    assigned_types = exam.get("metadata", {}).get("document_types", {})
+    for document in exam.get("documents", []):
+        filename = document.get("filename")
+        if (filename and assigned_types.get(filename) == document_type) or (
+            document.get("metadata", {}).get("document_type") == document_type
+        ):
+            return True
+    return False
+
 def _load_or_build_stitched_exam(
     source_path: Path,
     output_path: Path,
@@ -3236,10 +3255,7 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
     # Zonder aanvullingsdocument zijn de twee documentverwerkingsstappen
     # expliciet niet van toepassing. De overige afhankelijkheden blijven gelden.
     if step_key == "cv_aanvulling":
-        has_supplement_document = any(
-            exam["metadata"].get("document_types", {}).get(doc["filename"]) == "aanvulling_correctievoorschrift"
-            for doc in exam["documents"]
-        )
+        has_supplement_document = _has_document_type(exam, "aanvulling_correctievoorschrift")
         if not has_supplement_document:
             missing = [key for key in missing if key not in {"supplement_starts", "supplement_fragments"}]
     if step_key == "relaties":
@@ -3253,11 +3269,7 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
             any(doc.get("metadata", {}).get("document_type") == "uitwerkbijlage"
                 for doc in exam["documents"])
         )
-        has_supplement = (
-            any(value == "aanvulling_correctievoorschrift" for value in document_types.values()) or
-            any(doc.get("metadata", {}).get("document_type") == "aanvulling_correctievoorschrift"
-                for doc in exam["documents"])
-        )
+        has_supplement = _has_document_type(exam, "aanvulling_correctievoorschrift")
         if not has_workbook:
             missing = [key for key in missing if key != "uitwerk_fragments"]
         if not has_supplement:
@@ -3298,8 +3310,7 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
     if step_key == "cv_aanvulling":
         # Een ontbrekende aanvulling is een geldige, expliciete uitkomst; een
         # aanwezige aanvulling moet per pagina zijn beoordeeld.
-        has_supplement = any(exam["metadata"].get("document_types", {}).get(doc["filename"]) == "aanvulling_correctievoorschrift"
-                             for doc in exam["documents"])
+        has_supplement = _has_document_type(exam, "aanvulling_correctievoorschrift")
         if has_supplement and (not previous.get("reviewed_all_fragments") or
                                not previous.get("fragments")):
             raise HTTPException(422, "Beoordeel ieder fragment van de CV-aanvulling.")
