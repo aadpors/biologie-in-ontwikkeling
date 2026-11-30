@@ -69,6 +69,27 @@ def _has_document_type(exam: dict[str, Any], document_type: str) -> bool:
             return True
     return False
 
+def _page_containing_fragment(
+    top: float, bottom: float, page_metadata: list[dict[str, Any]]
+) -> int | None:
+    """Bepaal de bronpagina opnieuw aan de hand van de actuele fragmentgrenzen.
+
+    Een eerder meegestuurd page_number kan verouderd zijn nadat een docent
+    een fragmentgrens heeft versleept. Voor contextfragmenten is daarom de
+    geometrie van de huidige selectie leidend. Alleen wanneer de volledige
+    uitsnede binnen precies één PDF-pagina valt, geven we een paginanummer
+    terug. Bij een fragment over een paginagrens blijft de uitkomst None.
+    """
+    containing_pages = [
+        page for page in page_metadata
+        if float(top) >= float(page.get("top", 0))
+        and float(bottom) <= float(page.get("bottom", 0))
+    ]
+    if len(containing_pages) != 1:
+        return None
+    return int(containing_pages[0]["page_number"])
+
+
 def _load_or_build_stitched_exam(
     source_path: Path,
     output_path: Path,
@@ -1921,18 +1942,16 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
             if len(candidate_pages) == 1:
                 page_number = candidate_pages.pop()
 
-        if page_number is None:
-            # Voor een handmatig toegevoegd contextfragment is alleen een
-            # pagina bekend wanneer de volledige uitsnede binnen één
-            # bronpagina valt. Een context die over de paginagrens loopt,
-            # krijgt bewust geen automatische paginakoppeling.
-            containing_pages = [
-                page for page in page_metadata
-                if float(top) >= float(page.get("top", 0))
-                and float(bottom) <= float(page.get("bottom", 0))
-            ]
-            if len(containing_pages) == 1:
-                page_number = int(containing_pages[0]["page_number"])
+        if kind == "context":
+            # Contextgrenzen kunnen handmatig worden versleept. Negeer daarom
+            # een eventueel meegestuurd oud page_number en leid de pagina
+            # altijd opnieuw af uit de actuele boven- en ondergrens.
+            page_number = _page_containing_fragment(top, bottom, page_metadata)
+        elif page_number is None:
+            # Voor andere fragmenttypen blijft de bestaande terugval gelden:
+            # alleen een selectie die volledig binnen één pagina valt, kan
+            # zonder expliciete paginametadata automatisch worden geplaatst.
+            page_number = _page_containing_fragment(top, bottom, page_metadata)
 
         page_info = next(
             (
