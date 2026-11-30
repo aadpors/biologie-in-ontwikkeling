@@ -29,7 +29,8 @@ from .question_fragments import (generate_question_fragments, build_stitched_exa
                                   propose_stitched_question_selections, normalise_stitched_selections,
                                   cv_content_end_page, cv_model_start,
                                   trim_bottom_whitespace)
-from .question_analysis import (analyse_questions, detect_closed_answer_options,\n                                _ocr_image_text, validate_question_analysis)
+from .question_analysis import (analyse_questions, detect_closed_answer_options,
+                                _ocr_image_text, validate_question_analysis)
 from .answer_detection import analyse_answers, detect_cv_max_points, validate_answer_review
 from .cv_supplement import analyse_supplement, validate_supplement_review
 from .context_detection import generate_context_candidates, validate_context_review
