@@ -58,7 +58,7 @@ jobs:
       - name: Bewaar Windows-testpakket
         uses: actions/upload-artifact@v4
         with:
-          name: examenverwerker-0.18.15-test
+          name: examenverwerker-0.18.16-test
           path: |
             examenverwerker/0.18/
             !examenverwerker/0.18/test-data/
