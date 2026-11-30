@@ -1,3 +1,10 @@
+# Versie 0.18.15 — betrouwbare importbundels en Windows-teststart
+
+- De importbundelfunctie staat in een afzonderlijk bestand en wordt met echte bestandsnamen getest. Opgaven, correctievoorschrift, uitwerkbijlage en aanvulling met dezelfde examenbasis vormen één importbundel.
+- De titel van een examen wordt op dezelfde suffixregels gebaseerd en is niet langer afhankelijk van welk document als eerste is geselecteerd.
+- De FastAPI/OpenAPI-versie wordt rechtstreeks uit `__version__` gelezen; HTML, API, startbestanden, documentatie en Windows-testartifact gebruiken dezelfde releaseaanduiding.
+- De CI voert naast de regressietests een Windows-rooktest uit die de echte `start-test.bat` start, de webinterface en API-versie controleert en verifieert dat de testbibliotheek geïsoleerd en leeg begint.
+
 # Versie 0.18.14 — technische pagina-ankers los van inhoudelijke contextkoppelingen
 
 - Contextfragmenten worden technisch verankerd aan een goedgekeurde vraagstart op dezelfde PDF-pagina. Dit anker bepaalt uitsluitend de technische plaatsing en paginagrens.
