@@ -104,19 +104,24 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("TcpListener", batch)
         self.assertIn("CandidatePort", powershell)
         package_version = (root / "examenverwerker" / "__init__.py").read_text(encoding="utf-8")
-        self.assertIn('__version__ = "0.18.14"', package_version)
+        self.assertIn('__version__ = "0.18.15"', package_version)
         self.assertEqual(html.count("__APP_VERSION__"), 3)
         self.assertIn('html.replace("__APP_VERSION__", __version__)', backend)
+        self.assertIn("version=__version__", backend)
         self.assertIn("Cache-Control", backend)
 
 
     def test_import_bundle_key_groups_document_suffixes_after_removing_pdf_extension(self):
         js = APP_JS.read_text(encoding="utf-8")
-        # De PDF-extensie moet vóór de documentcode verdwijnen. Anders worden
-        # -o en -c nooit gestript en ontstaan er dubbele examens in de bibliotheek.
-        self.assertIn(r"file.name.replace(/\.pdf$/i, '')", js)
-        self.assertIn(r"stem.replace(/-(?:o|u|c|a)$/i, '')", js)
-        self.assertIn("function importBundleKey(file)", js)
+        html = (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
+        helper = (ROOT / "static" / "import-bundles.js").read_text(encoding="utf-8")
+        # De browser laadt de geïsoleerde bundelfunctie vóór app.js. Dezelfde
+        # functie wordt afzonderlijk met Node.js getest op echte bestandsnamen.
+        self.assertIn("window.ExamenImportBundles.importBundleKey(filename)", js)
+        self.assertIn('src="/static/import-bundles.js?v=__APP_VERSION__"', html)
+        self.assertIn("replace(/\\.pdf$/i, '')", helper)
+        self.assertIn("-(?:o|u|c|a)", helper)
+        self.assertIn("c-a", helper)
 
     def test_metadata_stage_offers_document_removal_and_refreshes_workspace(self):
         js = APP_JS.read_text(encoding="utf-8")
