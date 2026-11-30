@@ -5,6 +5,9 @@
 - De inhoudelijke koppeling via `question_numbers` blijft onafhankelijk en mag verwijzen naar vragen op andere pagina's. Deze koppeling wordt niet afgeleid uit of beperkt door het technische anker.
 - Een duidelijke validatiefout verschijnt alleen wanneer op de pagina van het contextfragment geen goedgekeurde vraagstart beschikbaar is.
 - Regressietest toegevoegd voor meerdere contextfragmenten op dezelfde pagina met verschillende inhoudelijke vraagkoppelingen en hetzelfde technische anker.
+- De zichtbare versieaanduiding en de cacheversies van CSS/JavaScript worden nu rechtstreeks uit `__version__` gelezen. Daardoor kan de interface niet achterblijven op een oudere versie.
+- De importbundeling verwijdert eerst de `.pdf`-extensie en herkent daarna de documentcodes `-o`, `-c`, `-u` en `-a`. Opgaven en bijbehorende documenten met dezelfde bestandsbasis worden zo als één examen geïmporteerd.
+- Regressietests toegevoegd voor de dynamische versieaanduiding en het groeperen van documentbestanden.
 
 # Versie 0.18.13 — context mag gekoppeld zijn aan vragen op vervolgpagina's
 - Handmatige contextkoppelingen zijn niet langer beperkt tot vraagstarts op dezelfde PDF-pagina. Een contextbeschrijving kan op een eerdere pagina staan en bij vragen op meerdere volgende pagina's horen.
