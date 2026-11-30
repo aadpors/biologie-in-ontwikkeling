@@ -290,8 +290,10 @@ class IntegratedReviewTests(unittest.TestCase):
             json={"selections": selections, "reviewed": True},
         )
         self.assertEqual(saved.status_code, 200, saved.text)
+        self.assertEqual(saved.json()["selection_count"], 3)
+        persisted = main.STORE.get_exam(exam_id)["steps"]["opgaven_fragments"]["evidence"]
         saved_context = next(
-            item for item in saved.json()["selections"]
+            item for item in persisted["stitched_selections"]
             if item["id"] == "context-for-question-two"
         )
         self.assertEqual(saved_context["question_numbers"], [2])
