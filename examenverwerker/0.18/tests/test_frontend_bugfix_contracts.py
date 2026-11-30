@@ -213,6 +213,19 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn('if exam.get("published")', backend)
         self.assertIn('shutil.rmtree(exam_dir', backend)
 
+
+    def test_closed_question_options_are_visible_and_reviewed(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        # Gesloten antwoordalternatieven gebruiken dezelfde bewerkbare
+        # optiegegevens als meerkeuze, maar hebben een eigen uitleg in de UI.
+        self.assertIn("['meerkeuze', 'gesloten'].includes(question.question_type)", js)
+        self.assertIn("!['meerkeuze', 'gesloten'].includes(input.value)", js)
+        self.assertIn("Gesloten antwoordalternatieven", js)
+        self.assertIn("type === 'gesloten' && options.length > 0", js)
+        # De wijziging van vraagtype verbergt of vervangt geen bestaande opties.
+        self.assertIn("optionState.get(number)", js)
+        self.assertIn("Bestaande, eventueel handmatig aangepaste opties blijven in optionState.", js)
+
 if __name__ == "__main__":
     unittest.main()
 
