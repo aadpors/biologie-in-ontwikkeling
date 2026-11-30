@@ -1,3 +1,12 @@
+# Ontwikkelwijziging — gesloten antwoordalternatieven in stap 4
+
+- De optie-editor blijft nu ook zichtbaar wanneer een vraag handmatig als gesloten antwoord wordt geclassificeerd.
+- De editor krijgt een eigen titel en toelichting voor binaire of andere gesloten antwoordalternatieven.
+- Bestaande antwoordopties en handmatige correcties blijven behouden bij het wisselen van vraagtype.
+- Gesloten vragen zonder gedetecteerde alternatieven blijven geldig; wanneer er wel alternatieven zijn vastgelegd, worden ze op volledigheid gecontroleerd.
+- Regressietests toegevoegd voor de zichtbaarheid van de editor, het behoud van correcties en de herkenning van ongemarkeerde binaire paren.
+- De volledige regressiesuite vond één verouderde frontend-contractassertie die nog de oude editorlogica verwachtte. Die test is bijgewerkt; een nieuwe volledige CI-uitvoering moet de reparatie nog bevestigen.
+
 # Versie 0.18.16 — afzonderlijke verwijdering van examenwerkruimtes
 
 - In de examenbibliotheek staat bij ieder niet-gepubliceerd examen een afzonderlijke verwijderactie.
