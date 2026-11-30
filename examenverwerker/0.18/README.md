@@ -24,6 +24,16 @@ Meerkeuzeopties worden als afzonderlijke records opgeslagen. Een optie kan tekst
 
 De afbeelding wordt niet door OCR geïnterpreteerd. De docent controleert de visuele inhoud en de koppeling met de antwoordletter.
 
+## Gesloten antwoordalternatieven in stap 4
+
+Bij een gesloten vraag kan stap 4 ook twee herkenbare antwoordalternatieven tonen, bijvoorbeeld *wel een conclusie* en *geen conclusie*. De herkenning is een voorstel op basis van de tekstlaag en is geen inhoudelijke beoordeling van het juiste antwoord.
+
+- Kies bij een vraag het type **Gesloten antwoord** om de editor voor antwoordalternatieven te openen.
+- Controleer de voorgestelde teksten aan de hand van de vraagafbeelding en pas ze zo nodig aan.
+- De opties blijven bewaard wanneer het vraagtype tijdelijk wordt gewijzigd.
+- Bestaande docentcorrecties blijven leidend; automatisch herkennen vervangt ze niet.
+- Bij een gesloten vraag zijn antwoordopties niet verplicht. Als er wel opties zijn voorgesteld, worden ze meegenomen in de review en gecontroleerd op lege inhoud.
+
 ## Technische verankering van contextfragmenten
 
 Een contextfragment krijgt bij het opslaan een technisch anker bij een goedgekeurde vraagstart op dezelfde PDF-pagina. Dit anker dient uitsluitend om de positie en paginagrens van het fragment vast te leggen. Meerdere contextfragmenten op dezelfde pagina mogen hetzelfde technische anker gebruiken. De inhoudelijke koppeling (`question_numbers`) blijft een afzonderlijke relatie: die mag naar vragen op andere pagina's verwijzen en wordt nooit uit het technische anker afgeleid.
