@@ -1489,6 +1489,10 @@ def propose_stitched_question_selections(
                     "id": f"auto-vraag-{number}-{index + 1}",
                     "type": "vraag", "top": round(top, 2), "bottom": round(bottom, 2),
                     "question_numbers": [number],
+                    # Bewaar de PDF-pagina waarop de vraagstart staat. Deze
+                    # metadata is essentieel: contexten mogen nooit aan een
+                    # vraagstart op een andere pagina worden gekoppeld.
+                    "page_number": int(start["page_index"]) + 1,
                     "label": "Automatisch voorstel — visueel controleren",
                     "source": "automatic",
                 })
@@ -1603,6 +1607,12 @@ def propose_stitched_question_selections(
             "top": round(top, 2),
             "bottom": round(bottom, 2),
             "question_numbers": [number],
+            # De vraagstart is het anker voor contextkoppelingen. Bewaar
+            # daarom de bronpagina, ook al staan de fragmentcoördinaten op
+            # één lange, verticaal gestitchte afbeelding.
+            "page_number": page_number,
+            "page_top": round(page_top, 2),
+            "page_bottom": round(page_bottom, 2),
             "label": "Automatisch voorstel — begrensd door witregel/kader",
             "source": "automatic_visual_boundaries",
         })
@@ -1660,6 +1670,14 @@ def propose_stitched_question_selections(
             gap_bottom = float(following["top"])
             if gap_bottom - gap_top < 24:
                 continue
+            # Een contextkoppeling mag uitsluitend binnen één bronpagina
+            # ontstaan. Een lege of inhoudelijke strook rond een paginaovergang
+            # is geen bewijs dat de context bij de eerstvolgende vraag op de
+            # volgende pagina hoort.
+            previous_page = int(question.get("page_number", 0) or 0)
+            following_page = int(following.get("page_number", 0) or 0)
+            if not previous_page or previous_page != following_page:
+                continue
             # Classificeer een tussenblok pas als context wanneer de oorspronkelijke
             # PDF concrete aanwijzingen voor gedeelde achtergrondinformatie bevat.
             # Anders blijft de inhoud bij de voorafgaande vraag horen.
@@ -1675,16 +1693,35 @@ def propose_stitched_question_selections(
                 "bottom": round(gap_bottom, 2),
                 "previous_number": int(question["question_numbers"][0]),
                 "following_number": int(following["question_numbers"][0]),
+                "page_number": previous_page,
             })
 
     for gap_index, gap in enumerate(context_gaps):
-        next_context_question_index = (
-            context_gaps[gap_index + 1]["question_index"]
-            if gap_index + 1 < len(context_gaps)
-            else len(ordered_questions) - 1
+        # Zoek alleen een volgende contextgrens op dezelfde PDF-pagina.
+        # Een contextgroep kan dus nooit ongemerkt doorlopen naar vragen op
+        # een volgende pagina.
+        next_same_page_gap = next(
+            (
+                candidate["question_index"]
+                for candidate in context_gaps[gap_index + 1:]
+                if candidate["page_number"] == gap["page_number"]
+            ),
+            None,
         )
-        group = ordered_questions[
-            gap["question_index"] + 1 : next_context_question_index + 1
+        group_end = (
+            next_same_page_gap + 1
+            if next_same_page_gap is not None
+            else next(
+                (
+                    index for index in range(gap["question_index"] + 1, len(ordered_questions))
+                    if int(ordered_questions[index].get("page_number", 0) or 0) != gap["page_number"]
+                ),
+                len(ordered_questions),
+            )
+        )
+        group = [
+            item for item in ordered_questions[gap["question_index"] + 1:group_end]
+            if int(item.get("page_number", 0) or 0) == gap["page_number"]
         ]
         numbers = [int(item["question_numbers"][0]) for item in group]
         context_selections.append({
@@ -1693,6 +1730,7 @@ def propose_stitched_question_selections(
             "top": gap["top"],
             "bottom": gap["bottom"],
             "question_numbers": numbers or [gap["following_number"]],
+            "page_number": gap["page_number"],
             "label": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
             "source": "automatic_inter_question_gap",
         })
@@ -1959,6 +1997,14 @@ def normalise_stitched_selections(
             gap_bottom = int(following["top"])
             if gap_bottom - gap_top < 12 or not has_visible_content(gap_top, gap_bottom):
                 continue
+            # Ook tijdens de normalisatie blijven vraagstarts de ankers.
+            # Ontbreekt de paginametadata (bijvoorbeeld bij een oud opgeslagen
+            # voorstel), dan koppelen we niet automatisch: dat is veiliger dan
+            # een context over een paginaovergang heen verkeerd toewijzen.
+            previous_page = int(previous.get("page_number", 0) or 0)
+            following_page = int(following.get("page_number", 0) or 0)
+            if not previous_page or previous_page != following_page:
+                continue
             if context_candidates_only:
                 has_candidate = any(
                     min(gap_bottom, float(candidate.get("bottom", 0)))
@@ -1982,6 +2028,7 @@ def normalise_stitched_selections(
                 "bottom": gap_bottom,
                 "previous_number": int(previous["question_numbers"][0]),
                 "following_number": int(following["question_numbers"][0]),
+                "page_number": previous_page,
             })
 
         # Context vóór de eerste vraag hoort bij de eerste reeks vragen tot
