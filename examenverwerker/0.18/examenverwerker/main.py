@@ -47,7 +47,7 @@ ROOT = Path(__file__).resolve().parent.parent
 _data_override = __import__("os").environ.get("EXAMENVERWERKER_DATA")
 DATA = Path(_data_override).resolve() if _data_override else resolve_shared_data_root(ROOT)
 STORE = Store(DATA)
-app = FastAPI(title="Examenverwerker", version="0.18.11")
+app = FastAPI(title="Examenverwerker", version="0.18.13")
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 
 
