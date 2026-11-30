@@ -1,5 +1,13 @@
 # Versie 0.18.11 — betrouwbare herkenning van gekleurde paginabodems
 
+- Vraagfragmenten bewaren voortaan expliciet het nummer van de bronpagina waarop de goedgekeurde vraagstart staat.
+- Contexten bovenaan een pagina worden gekoppeld aan de eerste vraagstart op diezelfde pagina. Contexten tussen vragen worden alleen gedeeld met vraagstarts op dezelfde pagina; een contextgroep loopt nooit automatisch door over een paginaovergang.
+- Oude automatische contextkoppelingen zonder betrouwbare paginametadata worden niet langer globaal hersteld. De koppeling wordt ter controle aan de docent voorgelegd.
+- Inhoud tussen pagina's die niet veilig als context kan worden gekoppeld, blijft behouden in het voorafgaande fragment in plaats van te verdwijnen.
+- Regressietests controleren contexten binnen één pagina, contexten over een paginaovergang en de migratie van oude selecties.
+- De echte-examendiagnose is hersteld na een onbedoeld letterlijk ingevoegde regeleindemarkering in het JSON-rapport.
+
+
 - De detectie van lege ondermarges schat de achtergrondkleur nu uit een steekproef van de onderste 20% van de pagina. Daardoor worden ook pagina's met witte buitenhoeken en een lichtblauwe of lichtgrijze achtergrond correct opgeschoond.
 - De regressietest simuleert expliciet een gekleurde achtergrond die net binnen de witte PDF-rand begint.
 - De bestaande herstelactie in stap 3 blijft beschikbaar om oude fragmentgrenzen bewust te wissen en opnieuw te detecteren.
