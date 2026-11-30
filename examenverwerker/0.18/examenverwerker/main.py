@@ -1878,8 +1878,13 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
         # afbeelding heeft globale y-coördinaten, maar de contextrelatie moet
         # altijd worden bepaald aan de hand van de oorspronkelijke pagina.
         page_metadata = stitched_metadata.get("pages", [])
+        valid_page_numbers = {
+            int(page.get("page_number", 0))
+            for page in page_metadata
+            if int(page.get("page_number", 0)) > 0
+        }
         page_number = item.get("page_number")
-        if not isinstance(page_number, int) or not 1 <= page_number <= len(page_metadata):
+        if not isinstance(page_number, int) or page_number not in valid_page_numbers:
             page_number = None
 
         if kind == "vraag" and page_number is None:
