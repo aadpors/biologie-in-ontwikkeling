@@ -2016,7 +2016,8 @@ def normalise_stitched_selections(
                 continue
             if context_candidates_only:
                 has_candidate = any(
-                    min(gap_bottom, float(candidate.get("bottom", 0)))
+                    int(candidate.get("page_number", 0) or 0) == previous_page
+                    and min(gap_bottom, float(candidate.get("bottom", 0)))
                     - max(gap_top, float(candidate.get("top", 0))) >= 12
                     for candidate in proposed_contexts
                 )
