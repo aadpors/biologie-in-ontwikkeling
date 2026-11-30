@@ -2414,9 +2414,23 @@ def get_answers(exam_id: str):
         item["selection_id"]: item
         for item in supplement_evidence.get("fragments", [])
     }
-    supplement_fragments = get_document_question_fragments(
-        exam_id, "aanvulling_correctievoorschrift"
-    )["questions"] if exam["steps"].get("supplement_fragments", {}).get("status") == "complete" else []
+    # Een oude database kan een aanvullingsstap als 'complete' bewaren,
+    # ook wanneer bij dit examen geen aanvullings-PDF aanwezig is (bijvoorbeeld
+    # na een upgrade of een eerdere foutieve documenttoewijzing). De status
+    # alleen is daarom nooit voldoende bewijs dat er een bronbestand bestaat.
+    # Controleer eerst de actuele documenttoewijzing; zonder bestand behandelen
+    # we de aanvulling als niet van toepassing en slaan we fragmentladen over.
+    has_supplement_document = any(
+        exam["metadata"].get("document_types", {}).get(doc["filename"]) == "aanvulling_correctievoorschrift"
+        or doc.get("metadata", {}).get("document_type") == "aanvulling_correctievoorschrift"
+        for doc in exam["documents"]
+    )
+    supplement_fragments = (
+        get_document_question_fragments(exam_id, "aanvulling_correctievoorschrift")["questions"]
+        if has_supplement_document
+        and exam["steps"].get("supplement_fragments", {}).get("status") == "complete"
+        else []
+    )
     for question in result["questions"]:
         matched_fragments = []
         for fragment in supplement_fragments:
