@@ -2954,7 +2954,8 @@ async function renderQuestionAnalysisStage() {
     // Zodra de docent de antwoordoptielijst zelf wijzigt, bewaren we die
     // lijst als expliciete keuze. Anders kan een verwijderde OCR-optie bij
     // het heropenen ongemerkt opnieuw verschijnen.
-    const closedDetectionRequest = new Map();\n    const optionReviewState = new Set(
+    const closedDetectionRequest = new Map();
+    const optionReviewState = new Set(
       result.questions.filter(question => question.options_reviewed).map(question => Number(question.question_number))
     );
     let activeCrop = null;
@@ -3335,6 +3336,7 @@ async function renderQuestionAnalysisStage() {
     panel.querySelectorAll('[data-analysis-type], [data-analysis-points]').forEach(input => {
       input.addEventListener('change', async () => {
         const number = Number(input.dataset.analysisType ?? input.dataset.analysisPoints);
+        const card = panel.querySelector(`[data-analysis-card="${number}"]`);
         const reviewed = panel.querySelector(`[data-analysis-reviewed="${number}"]`);
         if (reviewed) reviewed.checked = false;
         if (input.dataset.analysisType) {
