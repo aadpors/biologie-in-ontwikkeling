@@ -1593,6 +1593,7 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
         cases = {
             "Is de waarde hoger, gelijk of lager?": ["hoger", "gelijk", "lager"],
             "Is er sprake van meer, evenveel of minder?": ["meer", "evenveel", "minder"],
+            "Is er sprake van meer, gelijk of minder?": ["meer", "gelijk", "minder"],
             "De hoeveelheid is toegenomen, gelijk gebleven of afgenomen.": ["toegenomen", "gelijk gebleven", "afgenomen"],
             "Is de snelheid sneller, even snel of langzamer?": ["sneller", "even snel", "langzamer"],
         }
