@@ -55,6 +55,8 @@ jobs:
               - 'exam-snippets/**'
               - 'examens/**'
               - 'examenverwerker/**'
+              # De 0.18-app heeft eigen CI en wijzigt geen examendata/snippets.
+              - '!examenverwerker/0.18/**'
               - 'scripts/extract-binary-cv-text.py'
               - 'scripts/extract-mcq-questions.py'
               - 'scripts/fix-ha25t1-q34.py'
