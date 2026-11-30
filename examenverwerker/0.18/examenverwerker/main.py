@@ -1927,6 +1927,36 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
                 page_number = None
                 page_info = None
 
+        if kind == "context" and payload.get("reviewed"):
+            # Bij definitieve goedkeuring controleren we niet alleen of het
+            # contextfragment op één pagina staat, maar ook of iedere
+            # gekoppelde vraagstart daadwerkelijk op diezelfde PDF-pagina
+            # begint. Een docent kan een koppeling dus corrigeren, maar een
+            # context over een paginaovergang kan nooit stilzwijgend worden
+            # goedgekeurd bij een vraag die pas op de volgende pagina start.
+            question_page_by_number = {
+                int(candidate["question_number"]): int(candidate["page_index"]) + 1
+                for candidate in starts.get("evidence", {}).get("candidates", [])
+                if candidate.get("accepted")
+                and not candidate.get("removed")
+                and isinstance(candidate.get("page_index"), int)
+            }
+            if page_number is None:
+                raise HTTPException(
+                    422,
+                    "Deze context loopt over een paginagrens of heeft geen betrouwbare pagina. Splits de context of controleer de koppeling handmatig.",
+                )
+            mismatched_numbers = [
+                number for number in numbers
+                if question_page_by_number.get(number) != page_number
+            ]
+            if mismatched_numbers:
+                raise HTTPException(
+                    422,
+                    "Koppel deze context alleen aan vraagstarts op dezelfde PDF-pagina. Controleer vraagnummer(s): "
+                    + ", ".join(map(str, mismatched_numbers)),
+                )
+
         clean_item = {
             "id": str(item.get("id") or f"fragment-{index+1}"),
             "type": kind,
