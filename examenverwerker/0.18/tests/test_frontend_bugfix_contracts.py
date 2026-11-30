@@ -37,6 +37,14 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn(r"error.message.match(/heropen stap\s*(\d+)/i)", js)
         self.assertIn("6: {key: 'uitwerk_fragments', label: 'stap 6 · fragmenten uitwerkbijlage'}", js)
 
+    def test_open_workspace_auto_skips_missing_supplement_before_answers(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        # Ook wanneer de navigatie rechtstreeks op antwoorden uitkomt,
+        # moet de browser een ontbrekende aanvulling als niet van toepassing
+        # afronden, zodat stap 12 geen niet-bestaand document vereist.
+        self.assertIn("next?.key === 'antwoorden' && !examHasDocumentType('aanvulling_correctievoorschrift')", js)
+        self.assertIn("/api/exams/\u0024{examId}/skip-optional-supplement", js)
+
     def test_cv_supplement_stitched_page_has_a_tall_scrollable_viewport(self):
         js = APP_JS.read_text(encoding="utf-8")
         css = APP_CSS.read_text(encoding="utf-8")
