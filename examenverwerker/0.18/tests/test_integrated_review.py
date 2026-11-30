@@ -35,12 +35,16 @@ class IntegratedReviewTests(unittest.TestCase):
         doc.close()
         return data
 
-    def create_exam(self, opgaven_pages=None):
+    def create_exam(self, opgaven_pages=None, supplement_pages=None):
         uploads = [
             ("files", ("vw-1018-a-26-2-o.pdf", self.pdf(opgaven_pages or [["1p 1 Kies het juiste antwoord.", "A. optie een", "B. optie twee"]]), "application/pdf")),
             ("files", ("vw-1018-a-26-2-u.pdf", self.pdf([["4", "invulschema"], ["27", "invulschema"]]), "application/pdf")),
             ("files", ("vw-1018-a-26-2-c.pdf", self.pdf([["1 Regels voor beoordeling", "2 Algemene regels"], ["4 Beoordelingsmodel", "1 maximumscore 1", "B 1"]]), "application/pdf")),
         ]
+        # Alleen tests die expliciet een aanvulling simuleren voegen ook een -a PDF toe.
+        # Hiermee weerspiegelt de documenttoewijzing de daadwerkelijke bronbestanden.
+        if supplement_pages is not None:
+            uploads.append(("files", ("vw-1018-a-26-2-a.pdf", self.pdf(supplement_pages), "application/pdf")))
         imported = self.client.post("/api/exams/import", files=uploads)
         self.assertEqual(imported.status_code, 200, imported.text)
         exam_id = imported.json()["exam_id"]
@@ -50,6 +54,7 @@ class IntegratedReviewTests(unittest.TestCase):
                 "vw-1018-a-26-2-o.pdf":"opgaven",
                 "vw-1018-a-26-2-u.pdf":"uitwerkbijlage",
                 "vw-1018-a-26-2-c.pdf":"correctievoorschrift",
+                **({"vw-1018-a-26-2-a.pdf":"aanvulling_correctievoorschrift"} if supplement_pages is not None else {}),
             }
         })
         self.assertEqual(confirmed.status_code, 200, confirmed.text)
@@ -377,7 +382,7 @@ class IntegratedReviewTests(unittest.TestCase):
 
     def test_reviewed_supplement_replaces_answer_proposal_and_stays_visible(self):
         """Antwoordherkenning ontvangt alleen het gecontroleerde supplementfragment."""
-        exam_id = self.create_exam()
+        exam_id = self.create_exam(supplement_pages=[["Aanvulling op vraag 1."]])
         main.STORE.complete_step(exam_id, "supplement_starts", {"reviewed": True})
         main.STORE.complete_step(exam_id, "supplement_fragments", {"reviewed_all_questions": True})
         main.STORE.complete_step(exam_id, "cv_aanvulling", {
