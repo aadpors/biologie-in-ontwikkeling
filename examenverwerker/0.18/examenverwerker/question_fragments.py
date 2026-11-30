@@ -1624,42 +1624,51 @@ def propose_stitched_question_selections(
     ordered_questions = sorted(question_selections, key=lambda item: item["top"])
     context_gaps: list[dict[str, Any]] = []
 
-    if ordered_questions:
-        first_question = ordered_questions[0]
-        first_number = int(first_question["question_numbers"][0])
-        first_page_number = next(
-            (int(start["page_index"]) + 1 for _, start in mapped
-             if int(start["question_number"]) == first_number),
-            None,
-        )
-        if first_page_number in page_limits:
-            leading_top = page_limits[first_page_number][0]
+    # Onderzoek de bovenruimte van iedere PDF-pagina afzonderlijk.
+    # Een context bovenaan pagina 4 hoort bij de eerste vraagstart op pagina 4,
+    # niet automatisch bij de laatste vraag van pagina 3 of een latere vraag.
+    questions_by_page: dict[int, list[dict[str, Any]]] = {}
+    for question in ordered_questions:
+        page_number = int(question.get("page_number", 0) or 0)
+        if page_number:
+            questions_by_page.setdefault(page_number, []).append(question)
+
+    with fitz.open(pdf_path) as source_pdf:
+        for page_number, page_questions in sorted(questions_by_page.items()):
+            if page_number not in page_limits:
+                continue
+            first_question = page_questions[0]
+            first_number = int(first_question["question_numbers"][0])
+            leading_top = float(page_limits[page_number][0])
             first_start_y = next(
-                (position for position, start in mapped
-                 if int(start["question_number"]) == first_number),
+                (
+                    position for position, start in mapped
+                    if int(start["question_number"]) == first_number
+                    and int(start["page_index"]) + 1 == page_number
+                ),
                 float(first_question["top"]),
             )
-            # Een kaderlijn kan samenvallen met de bovenrand van de crop.
-            # Gebruik de herkende vraagstart als scheiding tussen de
-            # voorafgaande context en het eerste vraagfragment.
+            # De vraagstart op deze pagina is het vaste anker. De ruimte
+            # erboven kan alleen een context worden als de PDF zelf daarvoor
+            # voldoende inhoudelijke aanwijzingen bevat.
             leading_bottom = max(
                 float(first_question["top"]),
                 first_start_y - 8.0,
             )
-            with fitz.open(pdf_path) as source_pdf:
-                leading_is_context = _looks_like_context_region(
-                    source_pdf, page_metadata, leading_top, leading_bottom,
-                    render_scale=render_scale,
-                )
+            leading_is_context = _looks_like_context_region(
+                source_pdf, page_metadata, leading_top, leading_bottom,
+                render_scale=render_scale,
+            )
             if leading_bottom - leading_top >= 24 and leading_is_context:
                 first_question["top"] = round(leading_bottom, 2)
                 context_selections.append({
-                    "id": f"auto-context-before-{first_number}",
+                    "id": f"auto-context-before-p{page_number}-q{first_number}",
                     "type": "context",
                     "top": round(leading_top, 2),
                     "bottom": round(leading_bottom, 2),
                     "question_numbers": [first_number],
-                    "label": "Automatisch contextvoorstel — inhoud vóór de eerste vragen",
+                    "page_number": page_number,
+                    "label": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
                     "source": "automatic_leading_context",
                 })
 
@@ -2031,67 +2040,113 @@ def normalise_stitched_selections(
                 "page_number": previous_page,
             })
 
-        # Context vóór de eerste vraag hoort bij de eerste reeks vragen tot
-        # aan het eerstvolgende contextblok. Daardoor kan ook een voorblad-
-        # of inleidend contextfragment aan meerdere vragen gekoppeld worden.
-        first_question = cleaned_questions[0]
-        first_top = snap_before(leading_top)
-        first_bottom = first_question["top"]
-        leading_context_detected = (
-            not context_candidates_only or any(
-                min(first_bottom, float(candidate.get("bottom", 0)))
-                - max(first_top, float(candidate.get("top", 0))) >= 12
-                for candidate in proposed_contexts
-            )
-        )
-        if first_bottom - first_top >= 12 and has_visible_content(first_top, first_bottom) and leading_context_detected:
-            first_group_end = (
-                context_gaps[0]["question_index"] + 1
-                if context_gaps else len(cleaned_questions)
-            )
-            first_group_numbers = [
-                int(item["question_numbers"][0])
-                for item in cleaned_questions[:first_group_end]
-            ]
-            contexts.append({
-                "id": f"auto-context-before-{first_group_numbers[0]}",
-                "type": "context",
-                "top": first_top,
-                "bottom": first_bottom,
-                "question_numbers": first_group_numbers,
-                "label": "Automatisch contextvoorstel — zichtbare inhoud vóór de eerste vragen",
-                "source": "automatic_leading_context",
-            })
-        elif first_bottom - first_top >= 12 and has_visible_content(first_top, first_bottom):
-            # De ruimte vóór de eerste vraag bevat geen contextsignalen; houd
-            # deze inhoud daarom bij de eerste vraag in plaats van haar weg te laten.
-            first_question["top"] = first_top
+        # Controleer de bovenruimte van iedere pagina afzonderlijk. Een
+        # context op een nieuwe pagina wordt dus verankerd aan de eerste
+        # vraagstart op díé pagina; de koppeling loopt nooit over een
+        # paginagrens heen.
+        questions_by_page: dict[int, list[dict[str, Any]]] = {}
+        for question in cleaned_questions:
+            page_number = int(question.get("page_number", 0) or 0)
+            if page_number:
+                questions_by_page.setdefault(page_number, []).append(question)
 
-        # Een context tussen vraag A en vraag B hoort bij B en de vragen
-        # daarna, zolang er geen nieuw contextblok verschijnt. De volgende
-        # contextgrens bepaalt dus het einde van de gedeelde contextgroep.
-        for gap_index, gap in enumerate(context_gaps):
-            next_context_question_index = (
-                context_gaps[gap_index + 1]["question_index"]
-                if gap_index + 1 < len(context_gaps)
-                else len(cleaned_questions) - 1
+        for page_number, page_questions in sorted(questions_by_page.items()):
+            first_question = page_questions[0]
+            first_bottom = int(first_question["top"])
+            page_top = int(first_question.get("page_top", 0) or 0)
+            first_top = snap_before(page_top) if page_top else (
+                snap_before(leading_top) if page_number == min(questions_by_page) else first_bottom
             )
-            group = cleaned_questions[
-                gap["question_index"] + 1 : next_context_question_index + 1
+            matching_candidates = [
+                candidate for candidate in proposed_contexts
+                if int(candidate.get("page_number", 0) or 0) == page_number
+            ]
+            leading_context_detected = (
+                not context_candidates_only or any(
+                    min(first_bottom, float(candidate.get("bottom", 0)))
+                    - max(first_top, float(candidate.get("top", 0))) >= 12
+                    for candidate in matching_candidates
+                )
+            )
+            if (
+                first_bottom - first_top >= 12
+                and has_visible_content(first_top, first_bottom)
+                and leading_context_detected
+            ):
+                # Deel de context alleen met latere vraagstarts op dezelfde
+                # pagina en stop bij het eerstvolgende contextblok op die pagina.
+                page_indices = [
+                    index for index, item in enumerate(cleaned_questions)
+                    if int(item.get("page_number", 0) or 0) == page_number
+                ]
+                first_index = page_indices[0]
+                later_gaps = [
+                    gap["question_index"] for gap in context_gaps
+                    if gap["page_number"] == page_number
+                    and gap["question_index"] >= first_index
+                ]
+                group_end = min(later_gaps) + 1 if later_gaps else page_indices[-1] + 1
+                group_numbers = [
+                    int(item["question_numbers"][0])
+                    for item in cleaned_questions[first_index:group_end]
+                    if int(item.get("page_number", 0) or 0) == page_number
+                ]
+                contexts.append({
+                    "id": f"auto-context-before-p{page_number}-q{group_numbers[0]}",
+                    "type": "context",
+                    "top": first_top,
+                    "bottom": first_bottom,
+                    "question_numbers": group_numbers,
+                    "page_number": page_number,
+                    "label": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina",
+                    "source": "automatic_leading_context",
+                })
+            elif first_bottom - first_top >= 12 and has_visible_content(first_top, first_bottom):
+                # Geen betrouwbare contextkandidaat: behoud de inhoud bij de
+                # eerste vraag op deze pagina in plaats van haar te verliezen.
+                first_question["top"] = first_top
+
+        # Een context tussen twee vragen hoort bij de daaropvolgende
+        # vraagstarts op dezelfde pagina, tot aan een volgend contextblok op
+        # diezelfde pagina. Een contextgroep kan nooit naar een volgende
+        # pagina doorlopen.
+        for gap_index, gap in enumerate(context_gaps):
+            next_same_page_gap = next(
+                (
+                    candidate["question_index"]
+                    for candidate in context_gaps[gap_index + 1:]
+                    if candidate["page_number"] == gap["page_number"]
+                ),
+                None,
+            )
+            page_indices = [
+                index for index, item in enumerate(cleaned_questions)
+                if int(item.get("page_number", 0) or 0) == gap["page_number"]
+            ]
+            if not page_indices:
+                continue
+            page_end = page_indices[-1] + 1
+            group_end = min(next_same_page_gap + 1, page_end) if next_same_page_gap is not None else page_end
+            group = [
+                item for item in cleaned_questions[gap["question_index"] + 1:group_end]
+                if int(item.get("page_number", 0) or 0) == gap["page_number"]
             ]
             question_numbers = [
                 int(item["question_numbers"][0]) for item in group
             ]
             if not question_numbers:
-                question_numbers = [gap["following_number"]]
+                # Geen vraagstart op dezelfde pagina betekent: niet koppelen.
+                # De context blijft wel als zelfstandig fragment zichtbaar.
+                question_numbers = []
 
             contexts.append({
-                "id": f"auto-context-between-{gap['previous_number']}-{gap['following_number']}",
+                "id": f"auto-context-between-p{gap['page_number']}-{gap['previous_number']}-{gap['following_number']}",
                 "type": "context",
                 "top": gap["top"],
                 "bottom": gap["bottom"],
                 "question_numbers": question_numbers,
-                "label": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vragen",
+                "page_number": gap["page_number"],
+                "label": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina",
                 "source": "automatic_inter_question_gap",
             })
 
