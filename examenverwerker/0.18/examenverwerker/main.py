@@ -34,6 +34,7 @@ from .answer_detection import analyse_answers, detect_cv_max_points, validate_an
 from .cv_supplement import analyse_supplement, validate_supplement_review
 from .context_detection import generate_context_candidates, validate_context_review
 from .storage import Store, resolve_shared_data_root
+from . import __version__
 from .learning import (question_start_features, build_learning_profile, learned_adjustment,
                        build_boundary_learning_profile, build_context_learning_profile,
                        apply_context_range_learning, learned_boundary_overrides,
@@ -343,6 +344,10 @@ def home():
     # Geef de browser expliciet opdracht deze HTML niet uit een oude cache
     # te hergebruiken; zo hoort de zichtbare versie bij de gestarte server.
     html = (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
+    # De zichtbare versie en cache-busting van browserbestanden komen uit
+    # hetzelfde pakketversienummer als de Python-app. Zo kan een release
+    # niet ongemerkt een oude versieaanduiding in de interface achterlaten.
+    html = html.replace("__APP_VERSION__", __version__)
     return HTMLResponse(
         content=html,
         headers={
