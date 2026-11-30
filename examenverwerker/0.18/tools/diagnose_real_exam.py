@@ -91,7 +91,10 @@ def assert_question_number_visible(
     if visible_pixels < 2:
         raise SystemExit(
             f"Vraagnummer {question_number} is wel als PDF-tekst gevonden, "
-            "maar ontbreekt in de uiteindelijke lange afbeelding."
+            "maar ontbreekt in de uiteindelijke lange afbeelding. "
+            f"Diagnose: PDF-pagina={page_number}, bbox={bbox}, "
+            f"crop_pixels={crop_pixels}, stitchgebied={[left, top, right, bottom]}, "
+            f"pagina_metadata={page_info}."
         )
     return {
         "question_number": question_number,
@@ -127,6 +130,17 @@ proposals = propose_stitched_question_selections(
     pdf_path=SOURCE,
 )
 white_rows = _white_row_ranges(stitched_path)
+
+# Bewaar de ruwe detector- en paginametadata vóór de pixelcontroles.
+# Als één kandidaat later faalt, kan de CI-artifact dan alsnog aantonen op
+# welke bronpagina en met welke PDF-coördinaten die kandidaat is gevonden.
+(OUTPUT / "preliminary-question-starts.json").write_text(
+    json.dumps({
+        "page_metadata": metadata.get("pages", []),
+        "accepted_candidates": accepted,
+    }, ensure_ascii=False, indent=2),
+    encoding="utf-8",
+)
 
 # Controleer ieder herkend hoofdvraagnummer in de uiteindelijke stitch.
 # Een correcte PDF-tekstherkenning is niet genoeg: het nummer moet ook echt
