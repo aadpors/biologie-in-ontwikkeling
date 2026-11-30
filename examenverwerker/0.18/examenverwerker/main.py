@@ -3229,6 +3229,54 @@ def context_image(exam_id: str, filename: str):
 
 
 
+@app.delete("/api/exams/{exam_id}")
+def delete_exam_workspace(exam_id: str):
+    """Verwijder één volledige, niet-gepubliceerde examenwerkruimte.
+
+    De database verwijdert via foreign-key-cascades ook documenten,
+    workflowstappen, publicatiehistorie en opgeslagen leerfeedback.
+    Daarna wordt uitsluitend de map met exact hetzelfde gevalideerde
+    examen-ID opgeruimd. Gepubliceerde examens zijn bewust beschermd.
+    """
+    if not re.fullmatch(r"[a-f0-9]{12}", exam_id):
+        raise HTTPException(404, "Examen niet gevonden.")
+
+    exam = STORE.get_exam(exam_id)
+    if not exam:
+        raise HTTPException(404, "Examen niet gevonden.")
+    if exam.get("published"):
+        raise HTTPException(409, "Een gepubliceerd examen kan niet vanuit de bibliotheek worden verwijderd.")
+
+    # Bewaar het verwachte pad en controleer de canonieke locatie vóór
+    # verwijdering. Een ID uit een API-aanroep mag nooit buiten DATA/exams
+    # kunnen wijzen, ook niet wanneer de database onverwachte gegevens bevat.
+    exams_root = (DATA / "exams").resolve()
+    exam_dir = (exams_root / exam_id).resolve()
+    if exam_dir.parent != exams_root:
+        raise HTTPException(400, "Ongeldige examenwerkmap.")
+
+    # Eerst de relationele gegevens verwijderen. De Store gebruikt één
+    # SQLite-transactie en ON DELETE CASCADE voor alle afhankelijke records.
+    STORE.delete_exam(exam_id)
+
+    # De werkmap bevat zowel bron-PDF's als afgeleide afbeeldingen en caches.
+    # Bestaat de map niet (bijvoorbeeld bij een onvolledige oude import), dan
+    # is dat geen reden om de bibliotheekverwijdering ongedaan te maken.
+    try:
+        shutil.rmtree(exam_dir, ignore_errors=False)
+    except FileNotFoundError:
+        pass
+    except OSError as error:
+        # De databaseverwijzing is al weg; meld expliciet dat alleen de
+        # resterende bestanden handmatig moeten worden opgeruimd.
+        raise HTTPException(
+            500,
+            "Werkruimte uit de bibliotheek verwijderd, maar de bestandenmap kon niet volledig worden opgeruimd."
+        ) from error
+
+    return {"ok": True, "deleted_exam_id": exam_id}
+
+
 @app.delete("/api/exams/{exam_id}/documents/{document_id}")
 def remove_imported_document(exam_id: str, document_id: int):
     """Remove a source PDF from phase 1; never permit unsafe workflow mutation."""
