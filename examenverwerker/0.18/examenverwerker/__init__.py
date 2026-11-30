@@ -6,4 +6,4 @@ verwerkingsschermen dezelfde gegevens en dezelfde voortgangsadministratie
 gebruiken in plaats van eigen, losstaande projectbestanden te maken.
 """
 
-__version__ = "0.18.14"
+__version__ = "0.18.15"
