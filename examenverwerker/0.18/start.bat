@@ -184,7 +184,13 @@ echo Examenverwerker 0.18.15 wordt gestart op http://127.0.0.1:%APP_PORT%
 echo Laat dit venster open zolang de applicatie wordt gebruikt.
 echo Sluit de applicatie met Ctrl+C.
 echo.
-start "" "http://127.0.0.1:%APP_PORT%/"
+REM In CI-rooktests hoeft geen browservenster te worden geopend. De gewone
+REM docentstart behoudt het automatische openen van de lokale webinterface.
+if /I "%EXAMENVERWERKER_NO_BROWSER%"=="1" (
+    echo Browser automatisch openen overgeslagen.
+) else (
+    start "" "http://127.0.0.1:%APP_PORT%/"
+)
 "%PYTHON_EXE%" -m uvicorn examenverwerker.main:app --host 127.0.0.1 --port %APP_PORT%
 
 REM Als de server stopt door een fout, blijft de melding zichtbaar.
