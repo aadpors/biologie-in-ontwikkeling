@@ -1,3 +1,9 @@
+# Versie 0.18.13 — context mag gekoppeld zijn aan vragen op vervolgpagina's
+- Handmatige contextkoppelingen zijn niet langer beperkt tot vraagstarts op dezelfde PDF-pagina. Een contextbeschrijving kan op een eerdere pagina staan en bij vragen op meerdere volgende pagina's horen.
+- Automatische contextvoorstellen blijven per PDF-pagina opgebouwd; alleen de expliciete docentkoppeling mag over pagina's heen lopen.
+- De actuele fragmentgrenzen bepalen opnieuw het opgeslagen paginanummer. Een verouderd paginanummer uit de browser kan niet langer de actuele selectie overschrijven.
+- Regressietest toegevoegd voor een contextfragment op pagina 2 dat aan een vraagstart op pagina 3 wordt gekoppeld.
+
 # Versie 0.18.12 — stap 12 niet blokkeren bij ontbrekende CV-aanvulling
 
 - De werkruimte markeert een ontbrekende CV-aanvulling ook als niet van toepassing wanneer de navigatie rechtstreeks bij antwoordherkenning (stap 12) uitkomt.
