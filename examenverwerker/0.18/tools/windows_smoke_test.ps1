@@ -1,0 +1,82 @@
+# Rooktest voor de echte Windows-startprocedure van de examenverwerker.
+#
+# Deze test start start-test.bat, niet een handmatig aangeroepen uvicorn-
+# opdracht. Daarmee worden ook de Windows Python Launcher, de geïsoleerde
+# virtuele omgeving, pip-installatie, poortkeuze en EXAMENVERWERKER_DATA getest.
+# De test gebruikt uitsluitend test-data/ binnen deze versie-map.
+
+$ErrorActionPreference = 'Stop'
+$appRoot = Split-Path -Parent $PSScriptRoot
+$testData = Join-Path $appRoot 'test-data'
+$stdoutLog = Join-Path $env:RUNNER_TEMP 'examenverwerker-windows-smoke.stdout.log'
+$stderrLog = Join-Path $env:RUNNER_TEMP 'examenverwerker-windows-smoke.stderr.log'
+
+# Verwijder uitsluitend de wegwerp-testbibliotheek van deze CI-check.
+# De gedeelde productiegegevensmap wordt nergens aangeraakt.
+if (Test-Path $testData) { Remove-Item -Recurse -Force $testData }
+Remove-Item -Force $stdoutLog, $stderrLog -ErrorAction SilentlyContinue
+
+$launcher = $null
+try {
+    Write-Host 'Start de echte start-test.bat en wacht op de lokale webserver...'
+    $launchArgs = @('/d', '/c', 'start-test.bat')
+    $launcher = Start-Process -FilePath $env:ComSpec -ArgumentList $launchArgs -WorkingDirectory $appRoot -PassThru -RedirectStandardOutput $stdoutLog -RedirectStandardError $stderrLog
+
+    $deadline = (Get-Date).AddMinutes(12)
+    $baseUrl = $null
+    while ((Get-Date) -lt $deadline) {
+        if ($launcher.HasExited) {
+            throw "start-test.bat stopte voortijdig (exitcode $($launcher.ExitCode))."
+        }
+
+        # De launcher kiest de eerste vrije poort tussen 8000 en 8010.
+        # Controleer die reeks zodat een bezette standaardpoort geen valse
+        # fout veroorzaakt en we nooit een bestaand proces hoeven te stoppen.
+        foreach ($port in 8000..8010) {
+            try {
+                $response = Invoke-WebRequest -Uri "http://127.0.0.1:$port/" -UseBasicParsing -TimeoutSec 2
+                if ($response.StatusCode -eq 200 -and $response.Content -match 'versie 0\.18\.15') {
+                    $baseUrl = "http://127.0.0.1:$port"
+                    break
+                }
+            }
+            catch {
+                # Server nog niet gereed of deze poort is niet van deze app.
+            }
+        }
+        if ($baseUrl) { break }
+        Start-Sleep -Seconds 2
+    }
+
+    if (-not $baseUrl) {
+        $stdout = if (Test-Path $stdoutLog) { Get-Content $stdoutLog -Raw } else { '(geen stdout)' }
+        $stderr = if (Test-Path $stderrLog) { Get-Content $stderrLog -Raw } else { '(geen stderr)' }
+        throw "De Windows-startprocedure leverde binnen 12 minuten geen versie 0.18.15 op.`nSTDOUT:`n$stdout`nSTDERR:`n$stderr"
+    }
+
+    # De HTML-versie en FastAPI/OpenAPI-versie moeten uit dezelfde pakket-
+    # versie komen. Dit vangt het soort versieverschil op dat eerder optrad.
+    $openApi = Invoke-RestMethod -Uri "$baseUrl/openapi.json" -TimeoutSec 10
+    if ($openApi.info.version -ne '0.18.15') {
+        throw "OpenAPI meldt versie '$($openApi.info.version)' in plaats van 0.18.15."
+    }
+
+    # Een schone testbibliotheek hoort leeg te zijn. Dit bewijst tegelijk dat
+    # de launcher de EXAMENVERWERKER_DATA-override uit start-test.bat gebruikt.
+    $exams = @(Invoke-RestMethod -Uri "$baseUrl/api/exams" -TimeoutSec 10)
+    if ($exams.Count -ne 0) {
+        throw "De nieuwe testbibliotheek is niet leeg: $($exams.Count) examen(s) gevonden."
+    }
+    if (-not (Test-Path $testData)) {
+        throw 'De map test-data is niet aangemaakt; de geïsoleerde opslag is niet actief.'
+    }
+
+    Write-Host "Windows-starttest geslaagd: $baseUrl, versie 0.18.15, lege geïsoleerde bibliotheek."
+}
+finally {
+    # Stop alleen het proces dat deze rooktest zelf heeft gestart, inclusief
+    # de door de batchfile gestarte Python-server. Andere processen blijven staan.
+    if ($launcher -and -not $launcher.HasExited) {
+        & taskkill.exe /PID $launcher.Id /T /F | Out-Null
+    }
+}
