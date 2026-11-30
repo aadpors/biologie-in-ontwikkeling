@@ -875,5 +875,39 @@ class WorkflowApplicationTests(unittest.TestCase):
         )
 
 
+    def test_delete_unpublished_workspace_removes_database_and_all_exam_files(self):
+        """Een verwijderactie ruimt alleen de gekozen niet-gepubliceerde werkruimte op."""
+        imported = self.import_sample()
+        exam_id = imported["exam_id"]
+        exam_dir = main.DATA / "exams" / exam_id
+        self.assertTrue(exam_dir.is_dir())
+        self.assertIsNotNone(main.STORE.get_exam(exam_id))
+
+        response = self.client.delete(f"/api/exams/{exam_id}")
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json(), {"ok": True, "deleted_exam_id": exam_id})
+        self.assertIsNone(main.STORE.get_exam(exam_id))
+        self.assertFalse(exam_dir.exists())
+        self.assertEqual(self.client.get("/api/exams").json(), [])
+
+    def test_delete_workspace_refuses_published_exam_without_changing_it(self):
+        """Een gepubliceerde examenbibliotheekvermelding wordt beschermd."""
+        imported = self.import_sample()
+        exam_id = imported["exam_id"]
+        exam_dir = main.DATA / "exams" / exam_id
+        with main.STORE.connection() as db:
+            db.execute("UPDATE exams SET published=1 WHERE id=?", (exam_id,))
+
+        response = self.client.delete(f"/api/exams/{exam_id}")
+        self.assertEqual(response.status_code, 409)
+        self.assertIsNotNone(main.STORE.get_exam(exam_id))
+        self.assertTrue(exam_dir.is_dir())
+
+    def test_delete_workspace_rejects_unknown_or_malformed_id(self):
+        """Ongeldige of onbekende ID's mogen geen bestandspaden beïnvloeden."""
+        self.assertEqual(self.client.delete("/api/exams/../../outside").status_code, 404)
+        self.assertEqual(self.client.delete("/api/exams/aaaaaaaaaaaa").status_code, 404)
+
+
 if __name__ == "__main__":
     unittest.main()
