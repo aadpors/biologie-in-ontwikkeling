@@ -208,6 +208,95 @@ class IntegratedReviewTests(unittest.TestCase):
         )
         self.assertEqual(invalid.status_code, 422)
 
+    def test_context_can_be_linked_to_questions_starting_on_later_pages(self):
+        """Een context op pagina 1 mag ook bij een vraag op pagina 2 horen."""
+        exam_id = self.create_exam(opgaven_pages=[
+            ["1p 1 Vraag één op de eerste pagina."],
+            ["1p 2 Vraag twee op de tweede pagina."],
+        ])
+        starts = self.client.get(
+            f"/api/exams/{exam_id}/document-question-starts/opgaven"
+        )
+        self.assertEqual(starts.status_code, 200, starts.text)
+        candidates = starts.json()["candidates"]
+        accepted = [
+            item for item in candidates
+            if item.get("accepted") and not item.get("removed")
+        ]
+        self.assertEqual(
+            {item["question_number"] for item in accepted},
+            {1, 2},
+            "De test-PDF moet vraag 1 en 2 op afzonderlijke pagina's herkennen.",
+        )
+        saved_starts = self.client.post(
+            f"/api/exams/{exam_id}/document-question-starts/opgaven/review",
+            json={"candidates": candidates},
+        )
+        self.assertEqual(saved_starts.status_code, 200, saved_starts.text)
+        main.STORE.complete_step(exam_id, "opgaven_starts", {
+            "candidates": candidates,
+            "reviewed_all_pages": True,
+            "document_sha256": starts.json()["document"]["sha256"],
+        })
+
+        stitched = self.client.get(f"/api/exams/{exam_id}/stitched-opgaven")
+        self.assertEqual(stitched.status_code, 200, stitched.text)
+        metadata = stitched.json()
+        page_one, page_two = metadata["pages"][:2]
+
+        def two_white_boundaries(page):
+            """Kies twee geldige witte regels binnen één bronpagina."""
+            matches = [
+                start for start, end in metadata["white_row_ranges"]
+                if start >= page["top"] and end <= page["bottom"]
+            ]
+            self.assertGreaterEqual(
+                len(matches), 2,
+                f"Er zijn onvoldoende witte grensregels op pagina {page['page_number']}.",
+            )
+            return matches[0], matches[1]
+
+        context_top, context_bottom = two_white_boundaries(page_one)
+        question_one_top, question_one_bottom = two_white_boundaries(page_one)
+        question_two_top, question_two_bottom = two_white_boundaries(page_two)
+
+        # De context staat fysiek op pagina 1, maar hoort inhoudelijk bij
+        # vraag 2, waarvan de vraagstart pas op pagina 2 staat.
+        selections = [
+            {
+                "id": "context-for-question-two",
+                "type": "context",
+                "top": context_top,
+                "bottom": context_bottom,
+                "question_numbers": [2],
+            },
+            {
+                "id": "question-one",
+                "type": "vraag",
+                "top": question_one_top,
+                "bottom": question_one_bottom,
+                "question_numbers": [1],
+            },
+            {
+                "id": "question-two",
+                "type": "vraag",
+                "top": question_two_top,
+                "bottom": question_two_bottom,
+                "question_numbers": [2],
+            },
+        ]
+        saved = self.client.post(
+            f"/api/exams/{exam_id}/stitched-opgaven/review",
+            json={"selections": selections, "reviewed": True},
+        )
+        self.assertEqual(saved.status_code, 200, saved.text)
+        saved_context = next(
+            item for item in saved.json()["selections"]
+            if item["id"] == "context-for-question-two"
+        )
+        self.assertEqual(saved_context["question_numbers"], [2])
+        self.assertEqual(saved_context["page_number"], page_one["page_number"])
+
     def test_stitched_opgaven_preserves_saved_boundaries_when_image_fingerprint_is_stale(self):
         """Een nieuwe stitchversie mag eerder handmatig werk niet vervangen."""
         exam_id = self.create_exam(opgaven_pages=[
