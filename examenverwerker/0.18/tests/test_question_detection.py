@@ -1577,5 +1577,21 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
         self.assertEqual([o["text"] for o in detect_options("ja of nee")], ["ja", "nee"])
         self.assertEqual([o["text"] for o in detect_options("juist of onjuist")], ["juist", "onjuist"])
 
+
+    def test_detect_unlabelled_binary_options_with_whitespace_and_punctuation(self):
+        from examenverwerker.question_analysis import detect_options
+
+        # PDF-tekstextractie kan regeleinden en dubbele spaties invoegen.
+        options = detect_options("Kies de juiste uitspraak:\nwel een conclusie\n of geen conclusie")
+        self.assertEqual([item["text"] for item in options],
+                         ["wel een conclusie", "geen conclusie"])
+
+    def test_binary_detection_does_not_invent_options_for_unrelated_text(self):
+        from examenverwerker.question_analysis import detect_options
+
+        # Een losse vermelding van 'wel' of 'geen' in een open vraag is geen
+        # bewijs voor een antwoordpaar.
+        self.assertEqual(detect_options("Leg uit waarom er geen conclusie getrokken kan worden."), [])
+
 if __name__ == "__main__":
     unittest.main()
