@@ -1147,12 +1147,14 @@ class QuestionDetectionTests(unittest.TestCase):
 
         white_rows = main._white_row_ranges(image_path)
         selections = [
+            # Alle drie de vraagstarts staan aantoonbaar op dezelfde PDF-pagina.
+            # De context mag daarom aan vraag 2 en 3 worden gekoppeld.
             {"id":"q1", "type":"vraag", "top":28, "bottom":70,
-             "question_numbers":[1], "label":"Vraag 1"},
+             "question_numbers":[1], "page_number":1, "label":"Vraag 1"},
             {"id":"q2", "type":"vraag", "top":112, "bottom":150,
-             "question_numbers":[2], "label":"Vraag 2"},
+             "question_numbers":[2], "page_number":1, "label":"Vraag 2"},
             {"id":"q3", "type":"vraag", "top":160, "bottom":190,
-             "question_numbers":[3], "label":"Vraag 3"},
+             "question_numbers":[3], "page_number":1, "label":"Vraag 3"},
         ]
         normalised = normalise_stitched_selections(
             selections, white_rows, image_path, image_height=200
