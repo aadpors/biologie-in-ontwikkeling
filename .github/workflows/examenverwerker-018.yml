@@ -1,17 +1,13 @@
 name: Examenverwerker 0.18
-# Deze workflow valideert ook de documentstappen van de CV-aanvulling.
-# De 0.18-testset dekt fragmentselecties en verwerking per vraag.
-# Controle na reparatie van de regressietest.
-# Herhaal de volledige suite na het bijwerken van de testfixtures.
+# Geautomatiseerde regressiecontrole van de complete 0.18-app.
+# De volledige unittest-suite omvat ook de leerlaag; voer die niet meerdere
+# keren afzonderlijk uit, zodat CI korter en overzichtelijker blijft.
 on:
   push:
     paths:
       - "examenverwerker/0.18/**"
       - ".github/workflows/examenverwerker-018.yml"
       - "examens/vw-1018-a-26-2-o.pdf"
-  # Valideer ook iedere pull request die de 0.18-verwerker wijzigt.
-  # Zonder deze trigger konden regressies in de ontwikkelbranch onopgemerkt
-  # blijven totdat de branch rechtstreeks naar main werd gepusht.
   pull_request:
     paths:
       - "examenverwerker/0.18/**"
@@ -37,37 +33,27 @@ jobs:
         run: python -m pip install -r requirements.txt -r requirements-dev.txt
       - name: Controleer Python-syntaxis
         run: python -m compileall -q examenverwerker tests
-      - name: Voer tests uit
+      - name: Voer volledige test-suite uit
         run: python -m unittest discover -s tests -v
-      - name: Controleer Python-syntaxis opnieuw
-        run: python -m compileall -q examenverwerker tests
       - name: Controleer JavaScript
         run: node --check static/app.js
-      - name: Test expliciete correctieprofielen
-        run: python -m unittest tests.test_learning -v
-      - name: Controleer JavaScript-syntaxis opnieuw
-        run: node --check static/app.js
-      - name: Voer alle nieuwe leerlaagtests uit
-        run: python -m unittest tests.test_learning -v
-      - name: Test leerstatus voor alle detectietypen
-        run: python -m unittest tests.test_learning -v
       - name: Analyseer echt vwo-examen voor fragmentdiagnose
         run: python tools/diagnose_real_exam.py
         env:
           EXAM_DIAGNOSTIC_OUTPUT: ${{ runner.temp }}/exam-diagnostic
       - name: Bewaar diagnosebeeld en detectierapport
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: exam-fragment-diagnostics-018
           path: ${{ runner.temp }}/exam-diagnostic/
+          if-no-files-found: ignore
           retention-days: 7
-      # Maak na een volledig geslaagde test een zelfstandige testmap.
-      # De zip bevat de Windows-startscripts, applicatiecode, templates,
-      # statische bestanden, documentatie en requirements. Lokale databases,
-      # testdata, virtuele omgevingen en Python-cachebestanden worden uitgesloten.
+      # Het pakket wordt alleen gemaakt als de tests en diagnose succesvol zijn.
+      # Excludeer lokale gegevens, tijdelijke bestanden en virtuele omgevingen.
       - name: Maak testpakket voor Windows
         run: |
-          zip -r "${{ runner.temp }}/Examenverwerker-0.18.10-test.zip" . \
+          zip -r "${{ runner.temp }}/Examenverwerker-0.18.11-test.zip" . \
             -x "test-data/*" "data/*" "*.sqlite3" "*.db" \
                "__pycache__/*" "*/__pycache__/*" "*.pyc" \
                ".venv/*" "venv/*" ".pytest_cache/*"
@@ -75,5 +61,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: examenverwerker-0.18.11-test
-          path: ${{ runner.temp }}/Examenverwerker-0.18.10-test.zip
+          path: ${{ runner.temp }}/Examenverwerker-0.18.11-test.zip
           retention-days: 14
