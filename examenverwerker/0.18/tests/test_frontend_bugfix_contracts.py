@@ -142,7 +142,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertNotIn('class="context-group-questions"', js)
         self.assertIn("preservedImageScrollTop = imageScroll.scrollTop", js)
         self.assertIn("imageScroll.scrollTop = preservedImageScrollTop", js)
-        self.assertIn("saveTimer = setTimeout(() => persistSelections().catch(() => {}), 90);")
+        self.assertIn("saveTimer = setTimeout(() => persistSelections().catch(() => {}), 90);", js)
 
     def test_fragment_review_displays_learning_counts(self):
         js = APP_JS.read_text(encoding="utf-8")
