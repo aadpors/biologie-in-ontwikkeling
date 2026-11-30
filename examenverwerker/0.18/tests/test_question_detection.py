@@ -1564,5 +1564,18 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
         with Image.open(root / "cv-trimmed-derived" / first["filename"]) as image:
             self.assertLess(image.height, 400)
 
+
+    def test_detect_unlabelled_wel_geen_pair(self):
+        # Ongemarkeerde alternatieven zoals wel/geen conclusie moeten als
+        # controleerbare opties worden voorgesteld, zonder antwoordlabel in PDF.
+        from examenverwerker.question_analysis import detect_options
+        options = detect_options("Onderbouw of er sprake is van wel een conclusie of geen conclusie.")
+        self.assertEqual(options, [{"letter":"A", "text":"wel een conclusie"}, {"letter":"B", "text":"geen conclusie"}])
+
+    def test_detect_unlabelled_ja_nee_and_juist_onjuist(self):
+        from examenverwerker.question_analysis import detect_options
+        self.assertEqual([o["text"] for o in detect_options("ja of nee")], ["ja", "nee"])
+        self.assertEqual([o["text"] for o in detect_options("juist of onjuist")], ["juist", "onjuist"])
+
 if __name__ == "__main__":
     unittest.main()
