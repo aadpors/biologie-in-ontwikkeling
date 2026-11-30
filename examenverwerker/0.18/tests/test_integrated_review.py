@@ -248,16 +248,28 @@ class IntegratedReviewTests(unittest.TestCase):
         page_one, page_two = metadata["pages"][:2]
 
         def two_white_boundaries(page):
-            """Kies twee geldige witte regels binnen één bronpagina."""
+            """Kies de eerste en laatste geldige witte pixelrij van een pagina.
+
+            Sommige testpagina's bevatten maar één aaneengesloten witte band.
+            De boven- en onderrand van diezelfde band zijn dan allebei geldige
+            grenzen; er zijn niet per se twee afzonderlijke banden nodig.
+            """
             matches = [
-                start for start, end in metadata["white_row_ranges"]
-                if start >= page["top"] and end <= page["bottom"]
+                (max(int(start), int(page["top"])), min(int(end), int(page["bottom"])))
+                for start, end in metadata["white_row_ranges"]
+                if end >= page["top"] and start <= page["bottom"]
             ]
-            self.assertGreaterEqual(
-                len(matches), 2,
-                f"Er zijn onvoldoende witte grensregels op pagina {page['page_number']}.",
+            self.assertTrue(
+                matches,
+                f"Er zijn geen witte grensregels op pagina {page['page_number']}.",
             )
-            return matches[0], matches[1]
+            top = matches[0][0]
+            bottom = matches[-1][1]
+            self.assertGreater(
+                bottom, top,
+                f"Er is onvoldoende verticale ruimte op pagina {page['page_number']}.",
+            )
+            return top, bottom
 
         context_top, context_bottom = two_white_boundaries(page_one)
         question_one_top, question_one_bottom = two_white_boundaries(page_one)
