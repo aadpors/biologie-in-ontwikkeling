@@ -286,13 +286,31 @@ def detect_closed_answer_options(text: str) -> list[dict[str, str]]:
     De docent blijft verantwoordelijk voor de visuele controle.
     """
     compact = re.sub(r"\s+", " ", text.casefold()).strip()
+    # Bewaar het woord dat daadwerkelijk in de vraag staat. "Evenveel" en
+    # "gelijk" zijn inhoudelijk verwant, maar het zijn verschillende
+    # formuleringen; de docent moet het oorspronkelijke alternatief terugzien.
+    # De vraag kan de drie termen met komma's, schuine strepen of "of" scheiden.
+    more_middle_less = re.search(
+        r"\bmeer\s*(?:,|/)\s*(?P<middle>evenveel|gelijk)(?:\s+aan)?"
+        r"\s*(?:,|/|\s+of\s+)\s*minder"
+        r"|\bmeer\s+(?P<middle_alt>evenveel|gelijk)(?:\s+aan)?\s+of\s+minder",
+        compact,
+        re.IGNORECASE,
+    )
+    if more_middle_less:
+        middle = more_middle_less.group("middle") or more_middle_less.group("middle_alt")
+        return [
+            {"letter": "A", "text": "meer"},
+            {"letter": "B", "text": middle},
+            {"letter": "C", "text": "minder"},
+        ]
+
     known_forms = (
         (("juist", "onjuist"), r"juist\s*(?:/|,?\s+of\s+)\s*onjuist"),
         (("waar", "niet waar"), r"waar\s*(?:/|,?\s+of\s+)\s*niet waar"),
         (("ja", "nee"), r"ja\s*(?:/|,?\s+of\s+)\s*nee"),
         (("wel", "niet"), r"wel\s*(?:/|,?\s+of\s+)\s*niet"),
         (("wel", "geen"), r"wel\s*(?:/|,?\s+of\s+)\s*geen"),
-        (("meer", "gelijk", "minder"), r"meer\s*(?:,|/)\s*(?:evenveel|gelijk)(?:\s+aan)?\s*(?:,|/|\s+of\s+)\s*minder|meer\s*,?\s*(?:evenveel|gelijk)(?:\s+aan)?\s+of\s+minder"),
         (("hoger", "gelijk", "lager"), r"hoger\s*(?:,|/)\s*gelijk(?:\s+aan)?\s*(?:,|/|\s+of\s+)\s*lager|hoger\s*,?\s*gelijk(?:\s+aan)?,?\s+of\s+lager"),
         (("lager", "gelijk", "hoger"), r"lager\s*(?:,|/)\s*gelijk(?:\s+aan)?\s*(?:,|/|\s+of\s+)\s*hoger"),
         (("groter", "gelijk", "kleiner"), r"groter\s*(?:,|/)\s*gelijk(?:\s+aan)?\s*(?:,|/|\s+of\s+)\s*kleiner"),
