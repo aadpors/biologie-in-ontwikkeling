@@ -2954,7 +2954,7 @@ async function renderQuestionAnalysisStage() {
     // Zodra de docent de antwoordoptielijst zelf wijzigt, bewaren we die
     // lijst als expliciete keuze. Anders kan een verwijderde OCR-optie bij
     // het heropenen ongemerkt opnieuw verschijnen.
-    const optionReviewState = new Set(
+    const closedDetectionRequest = new Map();\n    const optionReviewState = new Set(
       result.questions.filter(question => question.options_reviewed).map(question => Number(question.question_number))
     );
     let activeCrop = null;
@@ -3048,6 +3048,7 @@ async function renderQuestionAnalysisStage() {
           </div>
           <section class="analysis-options-editor" aria-label="Antwoordopties van vraag ${number}" ${['meerkeuze', 'gesloten'].includes(question.question_type) ? '' : 'hidden'}>
             <input type="hidden" data-option-revision="${number}" value="0">
+            <p class="muted" data-closed-detection-status="${number}">${question.closed_answer_form ? 'Herkenningsvoorstel: ' + escapeHtml(question.closed_answer_form) : ''}</p>
             <div class="analysis-options-heading">
               <div><h4 data-option-heading="${number}">${question.question_type === 'gesloten' ? 'Gesloten antwoordalternatieven' : 'Antwoordopties'}</h4><p data-option-description="${number}">${question.question_type === 'gesloten' ? 'Automatisch herkende alternatieven zijn voorstellen. Controleer en corrigeer ze aan de hand van de vraagafbeelding.' : 'Een optie kan tekst, een afbeelding of beide bevatten.'}</p></div>
               <button type="button" class="quiet" data-option-add-text="${number}" ${(question.options || []).length >= 6 ? 'disabled' : ''}>Tekstantwoord toevoegen</button>
@@ -3332,7 +3333,7 @@ async function renderQuestionAnalysisStage() {
     // Elke inhoudelijke wijziging na een eerdere review maakt die review
     // ongeldig. De docent moet de aangepaste vraag opnieuw visueel afvinken.
     panel.querySelectorAll('[data-analysis-type], [data-analysis-points]').forEach(input => {
-      input.addEventListener('change', () => {
+      input.addEventListener('change', async () => {
         const number = Number(input.dataset.analysisType ?? input.dataset.analysisPoints);
         const reviewed = panel.querySelector(`[data-analysis-reviewed="${number}"]`);
         if (reviewed) reviewed.checked = false;
@@ -3345,8 +3346,39 @@ async function renderQuestionAnalysisStage() {
           const description = editor?.querySelector('[data-option-description]');
           if (heading) heading.textContent = input.value === 'gesloten' ? 'Gesloten antwoordalternatieven' : 'Antwoordopties';
           if (description) description.textContent = input.value === 'gesloten'
-            ? 'Automatisch herkende alternatieven zijn voorstellen. Controleer en corrigeer ze aan de hand van de vraagafbeelding.'
+            ? 'De antwoordvorm wordt opnieuw uit het vraagfragment herkend. Controleer en corrigeer de voorgestelde alternatieven.'
             : 'Een optie kan tekst, een afbeelding of beide bevatten.';
+
+          // Alleen bij een expliciete keuze voor 'gesloten' opnieuw analyseren.
+          // Een handmatig aangepaste antwoordlijst is leidend en wordt nooit
+          // door een nieuwe automatische herkenning vervangen.
+          if (input.value === 'gesloten' && !optionReviewState.has(number)) {
+            const requestId = (closedDetectionRequest.get(number) || 0) + 1;
+            closedDetectionRequest.set(number, requestId);
+            const status = card.querySelector('[data-closed-detection-status]');
+            if (status) status.textContent = 'Antwoordvorm herkennen…';
+            try {
+              const detected = await api(`/api/exams/${state.examId}/question-analysis/closed-options`, {
+                method:'POST', headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({question_number:number})
+              });
+              // Een latere typewijziging of handmatige bewerking maakt dit
+              // antwoord verouderd; negeer het dan zonder UI of data te wijzigen.
+              if (closedDetectionRequest.get(number) !== requestId
+                  || optionReviewState.has(number)
+                  || card.querySelector(`[data-analysis-type="${number}"]`)?.value !== 'gesloten') return;
+              if (detected.detected) {
+                optionState.set(number, detected.options);
+                renderOptionRows(card, number);
+                if (status) status.textContent = detected.message;
+              } else if (status) {
+                status.textContent = detected.message;
+              }
+              notifyOptionChange(card);
+            } catch (error) {
+              if (status) status.textContent = `Herkenning niet gelukt: ${error.message}`;
+            }
+          }
         }
         refreshComplete();
       });

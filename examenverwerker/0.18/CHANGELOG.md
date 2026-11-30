@@ -248,3 +248,15 @@ De eerste werkende leerkring betreft vraagstarts. De opslag en feedbackstructuur
 - Een afzonderlijke PDF kan in fase 1 uit een bestaande, nog niet bevestigde werkruimte worden verwijderd; herimport is niet nodig.
 - Na verwijderen wordt de werkruimte direct opnieuw geladen. Het laatste bestand en bestanden in bevestigde examens zijn beschermd.
 - Metadata-concepten worden bijgewerkt zodat verwijderde bestandsnamen niet blijven hangen.
+
+
+## Correctie gesloten antwoordvormen
+
+- Het wijzigen van het vraagtype naar **gesloten** start nu een nieuwe herkenning
+  van de concrete antwoordvorm op basis van het vraagfragment, met lokale OCR
+  als aanvullende bron wanneer de tekstlaag onvoldoende informatie bevat.
+- Antwoordvormen kunnen uit twee of meer alternatieven bestaan; herkenning is
+  dus niet langer beperkt tot binaire paren.
+- Handmatig aangepaste antwoordopties worden niet automatisch overschreven.
+- Nieuwe regressietests dekken drieledige antwoordschalen, wel/geen-vormen,
+  slashnotatie en de frontend-herkenningsaanroep.

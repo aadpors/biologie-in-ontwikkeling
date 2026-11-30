@@ -1587,6 +1587,30 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
         self.assertEqual([item["text"] for item in options],
                          ["wel een conclusie", "geen conclusie"])
 
+
+    def test_closed_answer_options_support_non_binary_scales(self):
+        from examenverwerker.question_analysis import detect_closed_answer_options
+        cases = {
+            "Is de waarde hoger, gelijk of lager?": ["hoger", "gelijk", "lager"],
+            "Is er sprake van meer, evenveel of minder?": ["meer", "evenveel", "minder"],
+            "De hoeveelheid is toegenomen, gelijk gebleven of afgenomen.": ["toegenomen", "gelijk gebleven", "afgenomen"],
+            "Is de snelheid sneller, even snel of langzamer?": ["sneller", "even snel", "langzamer"],
+        }
+        for text, expected in cases.items():
+            with self.subTest(text=text):
+                self.assertEqual([item["text"] for item in detect_closed_answer_options(text)], expected)
+
+    def test_closed_answer_options_support_contextual_wel_geen_pair(self):
+        from examenverwerker.question_analysis import detect_closed_answer_options
+        options = detect_closed_answer_options("Onderbouw of er sprake is van wel een conclusie of geen conclusie.")
+        self.assertEqual([item["text"] for item in options], ["wel een conclusie", "geen conclusie"])
+
+    def test_closed_answer_options_support_slash_pairs_and_do_not_guess_open_text(self):
+        from examenverwerker.question_analysis import detect_closed_answer_options
+        self.assertEqual([item["text"] for item in detect_closed_answer_options("juist/onjuist")],
+                         ["juist", "onjuist"])
+        self.assertEqual(detect_closed_answer_options("Leg uit waarom er geen conclusie getrokken kan worden."), [])
+
     def test_binary_detection_does_not_invent_options_for_unrelated_text(self):
         from examenverwerker.question_analysis import detect_options
 

@@ -1,3 +1,0 @@
-# Alleen nodig wanneer de ontwikkeltests worden uitgevoerd.
-# Starlette gebruikt httpx2 voor de FastAPI TestClient.
-httpx2

@@ -275,6 +275,62 @@ def detect_closed_answer_form(text: str) -> str | None:
     return None
 
 
+
+def detect_closed_answer_options(text: str) -> list[dict[str, str]]:
+    """Herken de antwoordalternatieven van een gesloten vraag.
+
+    De functie levert uitsluitend kandidaat-alternatieven op; zij bepaalt niet
+    welk alternatief juist is. De lijst is bewust niet beperkt tot twee opties.
+    Eerst worden veelvoorkomende antwoordschalen herkend. Daarna volgt een
+    generieke herkenning van paren in de vorm 'wel [begrip] / geen [begrip]'.
+    De docent blijft verantwoordelijk voor de visuele controle.
+    """
+    compact = re.sub(r"\\s+", " ", text.casefold()).strip()
+    known_forms = (
+        (("juist", "onjuist"), r"juist\\s*(?:/|,?\\s+of\\s+)\\s*onjuist"),
+        (("waar", "niet waar"), r"waar\\s*(?:/|,?\\s+of\\s+)\\s*niet waar"),
+        (("ja", "nee"), r"ja\\s*(?:/|,?\\s+of\\s+)\\s*nee"),
+        (("wel", "niet"), r"wel\\s*(?:/|,?\\s+of\\s+)\\s*niet"),
+        (("wel", "geen"), r"wel\\s*(?:/|,?\\s+of\\s+)\\s*geen"),
+        (("meer", "gelijk", "minder"), r"meer\\s*(?:,|/)\\s*(?:evenveel|gelijk)(?:\\s+aan)?\\s*(?:,|/|\\s+of\\s+)\\s*minder|meer\\s*,?\\s*(?:evenveel|gelijk)(?:\\s+aan)?\\s+of\\s+minder"),
+        (("hoger", "gelijk", "lager"), r"hoger\\s*(?:,|/)\\s*gelijk(?:\\s+aan)?\\s*(?:,|/|\\s+of\\s+)\\s*lager|hoger\\s*,?\\s*gelijk(?:\\s+aan)?,?\\s+of\\s+lager"),
+        (("lager", "gelijk", "hoger"), r"lager\\s*(?:,|/)\\s*gelijk(?:\\s+aan)?\\s*(?:,|/|\\s+of\\s+)\\s*hoger"),
+        (("groter", "gelijk", "kleiner"), r"groter\\s*(?:,|/)\\s*gelijk(?:\\s+aan)?\\s*(?:,|/|\\s+of\\s+)\\s*kleiner"),
+        (("toegenomen", "gelijk gebleven", "afgenomen"), r"toegenomen\\s*(?:,|/)\\s*gelijk gebleven\\s*(?:,|/|\\s+of\\s+)\\s*afgenomen"),
+        (("neemt toe", "blijft gelijk", "neemt af"), r"neemt toe\\s*(?:,|/)\\s*blijft gelijk\\s*(?:,|/|\\s+of\\s+)\\s*neemt af"),
+        (("sneller", "even snel", "langzamer"), r"sneller\\s*(?:,|/)\\s*even snel\\s*(?:,|/|\\s+of\\s+)\\s*langzamer"),
+        (("aanwezig", "afwezig"), r"aanwezig\\s*(?:/|,?\\s+of\\s+)\\s*afwezig"),
+        (("positief", "negatief"), r"positief\\s*(?:/|,?\\s+of\\s+)\\s*negatief"),
+    )
+    for labels, pattern in known_forms:
+        if re.search(pattern, compact, re.IGNORECASE):
+            return [{"letter": chr(65 + index), "text": label}
+                    for index, label in enumerate(labels)]
+
+    # Een veelgebruikte vorm heeft een gedeeld kernbegrip: 'wel een conclusie
+    # of geen conclusie'. Bewaar de volledige formulering van beide kanten.
+    pair_patterns = (
+        re.compile(r"\\bwel\\s+(?P<left>[^,;.!?]{2,60}?)\\s+(?:of\\s+)?geen\\s+(?P<right>[^,;.!?]{2,60})(?=[,;.!?]|$)", re.IGNORECASE),
+        re.compile(r"\\bgeen\\s+(?P<right>[^,;.!?]{2,60}?)\\s+(?:of\\s+)?wel\\s+(?P<left>[^,;.!?]{2,60})(?=[,;.!?]|$)", re.IGNORECASE),
+    )
+    for pattern in pair_patterns:
+        match = pattern.search(compact)
+        if match:
+            left = "wel " + match.group("left").strip()
+            right = "geen " + match.group("right").strip()
+            return [{"letter": "A", "text": left}, {"letter": "B", "text": right}]
+
+    # Ook een los geschreven paar of schaal met schuine strepen wordt herkend.
+    # De woordenlijst voorkomt dat willekeurige zinsdelen door een schuine
+    # streep als antwoordopties worden geïnterpreteerd.
+    terms = r"(?:juist|onjuist|waar|niet waar|ja|nee|wel|niet|geen|meer|minder|evenveel|gelijk|hoger|lager|groter|kleiner|aanwezig|afwezig|positief|negatief)"
+    slash = re.search(rf"(?<!\\w)({terms})(?:\\s*/\\s*({terms})){{1,4}}(?!\\w)", compact, re.IGNORECASE)
+    if slash:
+        labels = [part.strip() for part in slash.group(0).split("/")]
+        return [{"letter": chr(65 + index), "text": label}
+                for index, label in enumerate(labels[:6])]
+    return []
+
 def detect_question_type(text: str, options: list[dict[str, str]]) -> tuple[str, str]:
     """Bepaal een voorzichtig typevoorstel plus een leesbare reden."""
     lowered = text.casefold()

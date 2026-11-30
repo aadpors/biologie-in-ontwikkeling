@@ -29,7 +29,7 @@ from .question_fragments import (generate_question_fragments, build_stitched_exa
                                   propose_stitched_question_selections, normalise_stitched_selections,
                                   cv_content_end_page, cv_model_start,
                                   trim_bottom_whitespace)
-from .question_analysis import analyse_questions, validate_question_analysis
+from .question_analysis import (analyse_questions, detect_closed_answer_options,\n                                _ocr_image_text, validate_question_analysis)
 from .answer_detection import analyse_answers, detect_cv_max_points, validate_answer_review
 from .cv_supplement import analyse_supplement, validate_supplement_review
 from .context_detection import generate_context_candidates, validate_context_review
@@ -2331,6 +2331,51 @@ def get_question_analysis(exam_id: str):
         if saved:
             _merge_saved_question_analysis(question, saved)
     return result
+
+
+
+@app.post("/api/exams/{exam_id}/question-analysis/closed-options")
+def redetect_closed_question_options(exam_id: str, payload: dict):
+    """Herken gesloten antwoordalternatieven opnieuw na een typewijziging.
+
+    Deze route wordt alleen aangeroepen wanneer de docent het vraagtype
+    expliciet op 'gesloten' zet. De server gebruikt de goedgekeurde
+    vraagfragmenten en vult zo nodig de tekstlaag aan met lokale OCR.
+    """
+    exam = STORE.get_exam(exam_id)
+    if not exam:
+        raise HTTPException(404, "Examen niet gevonden.")
+    number = payload.get("question_number")
+    if not isinstance(number, int):
+        raise HTTPException(422, "Een geldig vraagnummer is vereist.")
+    fragments = get_question_fragments(exam_id)
+    question = next((item for item in fragments.get("questions", [])
+                     if item.get("question_number") == number), None)
+    if question is None:
+        raise HTTPException(404, "Vraagfragment niet gevonden.")
+    text = question.get("extracted_text", "")
+    options = detect_closed_answer_options(text)
+    ocr_used = False
+    if not options:
+        image_dir = DATA / "exams" / exam_id / "derived" / "opgaven_fragments"
+        image_paths = [
+            str(image_dir / segment["filename"])
+            for segment in question.get("segments", [])
+            if segment.get("filename") and (image_dir / segment["filename"]).is_file()
+        ]
+        if image_paths:
+            ocr_text = _ocr_image_text(image_paths)
+            options = detect_closed_answer_options(ocr_text)
+            ocr_used = bool(ocr_text)
+    return {
+        "question_number": number,
+        "options": options,
+        "detected": bool(options),
+        "source": "lokale OCR" if ocr_used else "PDF-tekst",
+        "message": ("Antwoordalternatieven voorgesteld; controleer ze aan de hand van de vraagafbeelding."
+                    if options else
+                    "Geen betrouwbare antwoordvorm herkend. Voeg de alternatieven zo nodig handmatig toe.")
+    }
 
 
 @app.post("/api/exams/{exam_id}/question-analysis/review")

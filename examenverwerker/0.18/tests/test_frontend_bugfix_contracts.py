@@ -214,6 +214,18 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn('shutil.rmtree(exam_dir', backend)
 
 
+
+    def test_closed_type_change_triggers_redetection_without_overwriting_manual_options(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        analysis = (ROOT / "examenverwerker" / "question_analysis.py").read_text(encoding="utf-8")
+        self.assertIn("/question-analysis/closed-options", js)
+        self.assertIn("optionReviewState.has(number)", js)
+        self.assertIn("closedDetectionRequest.get(number) !== requestId", js)
+        self.assertIn('@app.post("/api/exams/{exam_id}/question-analysis/closed-options")', backend)
+        self.assertIn("detect_closed_answer_options(text)", analysis)
+        self.assertIn("def detect_closed_answer_options", analysis)
+
     def test_closed_question_options_are_visible_and_reviewed(self):
         js = APP_JS.read_text(encoding="utf-8")
         # Gesloten antwoordalternatieven gebruiken dezelfde bewerkbare

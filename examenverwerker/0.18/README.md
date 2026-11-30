@@ -84,3 +84,18 @@ In een nog niet bevestigde werkruimte kan een bron-PDF met **Verwijderen** worde
 ## Bibliotheekbeheer
 
 Niet-gepubliceerde examenwerkruimtes kunnen vanuit de examenbibliotheek afzonderlijk worden verwijderd. De app vraagt expliciet om bevestiging en verwijdert daarna de bijbehorende bron-PDF's, afgeleide fragmenten, caches, workflowgegevens en leerfeedback. Gepubliceerde examens zijn vanuit deze lijst beschermd tegen verwijdering.
+
+
+### Gesloten antwoordvormen opnieuw herkennen
+
+Wanneer een vraag handmatig op **Gesloten antwoord** wordt gezet, vraagt de interface
+de server om de antwoordvorm opnieuw te herkennen op basis van het goedgekeurde
+vraagfragment. De herkenning ondersteunt zowel binaire vormen (zoals juist/onjuist
+en wel/geen) als antwoordschalen met drie of meer alternatieven (zoals
+hoger/gelijk/lager en meer/evenveel/minder). Als de PDF-tekstlaag onvoldoende
+informatie bevat, wordt lokale OCR op de vraagafbeelding geprobeerd.
+
+De voorgestelde alternatieven blijven gewone, bewerkbare antwoordopties. Een
+antwoordlijst die de docent al handmatig heeft aangepast, wordt niet door een
+nieuwe automatische herkenning vervangen. De herkenning bepaalt nooit welk
+alternatief inhoudelijk juist is.
