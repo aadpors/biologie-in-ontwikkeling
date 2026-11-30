@@ -1211,6 +1211,41 @@ class QuestionDetectionTests(unittest.TestCase):
         questions = [item for item in normalised if item["type"] == "vraag"]
         self.assertEqual(questions[0]["bottom"], questions[1]["top"])
 
+    def test_context_is_never_linked_across_a_pdf_page_boundary(self):
+        # De contextachtige strook ligt tussen een vraag op pagina 1 en een
+        # vraagstart op pagina 2. Zonder vraagstart op dezelfde pagina mag
+        # deze strook niet automatisch als gedeelde context worden gekoppeld.
+        image_path = self.root / "cross-page-context.png"
+        image = Image.new("RGB", (20, 120), (255, 255, 255))
+        for y in range(10, 25):
+            for x in range(2, 18):
+                image.putpixel((x, y), (0, 0, 0))
+        for y in range(45, 62):
+            for x in range(2, 18):
+                image.putpixel((x, y), (20, 20, 20))
+        for y in range(82, 100):
+            for x in range(2, 18):
+                image.putpixel((x, y), (0, 0, 0))
+        image.save(image_path)
+        image.close()
+
+        selections = [
+            {"id":"q1", "type":"vraag", "top":8, "bottom":28,
+             "question_numbers":[1], "page_number":1, "label":"Vraag 1"},
+            {"id":"q2", "type":"vraag", "top":80, "bottom":102,
+             "question_numbers":[2], "page_number":2, "label":"Vraag 2"},
+        ]
+        normalised = normalise_stitched_selections(
+            selections, main._white_row_ranges(image_path), image_path,
+            image_height=120,
+        )
+
+        self.assertFalse(any(item["type"] == "context" for item in normalised))
+        questions = [item for item in normalised if item["type"] == "vraag"]
+        # De zichtbare pixels blijven behouden, maar worden niet als context
+        # aan de vraagstart op de volgende pagina gekoppeld.
+        self.assertEqual(questions[0]["bottom"], questions[1]["top"])
+
     def test_selected_stitched_text_is_read_from_the_matching_source_page(self):
         # Pagina 1 is de omslag en wordt niet in het stitchwerkvlak opgenomen.
         # De tekstextractie moet de geselecteerde pixelstrook terugrekenen naar
