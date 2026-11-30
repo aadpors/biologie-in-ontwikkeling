@@ -12,7 +12,7 @@ let selectedImportFiles = [];
 const $ = (selector) => document.querySelector(selector);
 
 async function api(url, options = {}) {
-  const response = await fetch(url, options);
+  const response = await fetch(url, {cache:'no-store', ...options});
   // Lees de body als tekst, zodat ook een niet-JSON serverfout bruikbare
   // informatie oplevert. De vorige versie verving zulke fouten door alleen
   // "Er is iets misgegaan", waardoor de echte oorzaak onzichtbaar bleef.
