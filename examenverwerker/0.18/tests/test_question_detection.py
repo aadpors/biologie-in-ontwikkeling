@@ -689,6 +689,49 @@ class QuestionDetectionTests(unittest.TestCase):
         self.assertLess(first["pdf_clip"][3], 300)
         with Image.open(self.root / "trimmed-derived" / first["filename"]) as image:
             self.assertLess(image.height, 400)
+    def test_context_at_top_of_later_page_anchors_to_question_start_on_that_page(self):
+        # Een contextblok staat bovenaan pagina 3. Vraag 1 begon op pagina 2
+        # en loopt niet door als vraagstartanker op pagina 3. De context mag
+        # daarom uitsluitend worden gekoppeld aan vraag 2, die op pagina 3 start.
+        from examenverwerker.question_fragments import propose_stitched_question_selections
+
+        document = fitz.open()
+        document.new_page()  # omslag; de opgavenstitch begint op pagina 2
+        page_two = document.new_page(width=595, height=842)
+        page_two.insert_text((60, 100), "1", fontsize=12)
+        page_two.insert_text((60, 150), "Vraag 1 begint op de tweede PDF-pagina.", fontsize=11)
+        page_three = document.new_page(width=595, height=842)
+        page_three.insert_textbox(
+            fitz.Rect(60, 55, 535, 155),
+            "Gebruik de informatie hieronder bij de volgende vragen. "
+            "De onderzoekers hebben een uitgebreid experiment uitgevoerd. "
+            "De resultaten laten verschillende biologische processen zien.",
+            fontsize=11,
+        )
+        page_three.insert_text((60, 260), "2", fontsize=12)
+        page_three.insert_text((60, 310), "Vraag 2 begint onder de gedeelde context.", fontsize=11)
+        pdf_path = self.root / "context-on-later-page.pdf"
+        document.save(pdf_path)
+        document.close()
+
+        stitched_path = self.root / "context-on-later-page.png"
+        metadata = build_stitched_exam(pdf_path, stitched_path)
+        proposals = propose_stitched_question_selections(
+            metadata["pages"],
+            [
+                {"question_number":1, "page_index":1, "pdf_bbox":[60, 90, 68, 105]},
+                {"question_number":2, "page_index":2, "pdf_bbox":[60, 250, 68, 265]},
+            ],
+            render_scale=1.25,
+            image_height=metadata["height"],
+            pdf_path=pdf_path,
+        )
+
+        contexts = [item for item in proposals if item["type"] == "context"]
+        self.assertEqual(len(contexts), 1)
+        self.assertEqual(contexts[0]["page_number"], 3)
+        self.assertEqual(contexts[0]["question_numbers"], [2])
+
     def test_fragment_generator_splits_question_across_pages(self):
         document = fitz.open()
         first = document.new_page()
