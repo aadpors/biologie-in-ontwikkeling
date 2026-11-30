@@ -374,6 +374,16 @@ async function openWorkspace(examId) {
       });
       state.exam = await api(`/api/exams/${examId}`);
     }
+    // Extra vangnet: wanneer de werkruimte direct bij antwoordherkenning
+    // uitkomt (bijvoorbeeld na herstel, oude opslag of een afwijkende
+    // navigatieroute), wordt de ontbrekende CV-aanvulling alsnog expliciet
+    // als niet van toepassing afgerond. Zo kan stap 12 niet blokkeren op
+    // een document dat niet bestaat.
+    if (next?.key === 'antwoorden' && !examHasDocumentType('aanvulling_correctievoorschrift')) {
+      await api(`/api/exams/${examId}/skip-optional-supplement`, {method:'POST'});
+      state.exam = await api(`/api/exams/${examId}`);
+      next = state.workflow.find(step => state.exam.steps[step.key]?.status !== 'complete');
+    }
   }
 
   $('#libraryView').hidden = true;
