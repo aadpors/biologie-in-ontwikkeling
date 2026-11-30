@@ -1,3 +1,11 @@
+# Versie 0.18.14 — technische pagina-ankers los van inhoudelijke contextkoppelingen
+
+- Contextfragmenten worden technisch verankerd aan een goedgekeurde vraagstart op dezelfde PDF-pagina. Dit anker bepaalt uitsluitend de technische plaatsing en paginagrens.
+- Meerdere contextfragmenten op dezelfde pagina mogen hetzelfde technische anker delen.
+- De inhoudelijke koppeling via `question_numbers` blijft onafhankelijk en mag verwijzen naar vragen op andere pagina's. Deze koppeling wordt niet afgeleid uit of beperkt door het technische anker.
+- Een duidelijke validatiefout verschijnt alleen wanneer op de pagina van het contextfragment geen goedgekeurde vraagstart beschikbaar is.
+- Regressietest toegevoegd voor meerdere contextfragmenten op dezelfde pagina met verschillende inhoudelijke vraagkoppelingen en hetzelfde technische anker.
+
 # Versie 0.18.13 — context mag gekoppeld zijn aan vragen op vervolgpagina's
 - Handmatige contextkoppelingen zijn niet langer beperkt tot vraagstarts op dezelfde PDF-pagina. Een contextbeschrijving kan op een eerdere pagina staan en bij vragen op meerdere volgende pagina's horen.
 - Automatische contextvoorstellen blijven per PDF-pagina opgebouwd; alleen de expliciete docentkoppeling mag over pagina's heen lopen.
