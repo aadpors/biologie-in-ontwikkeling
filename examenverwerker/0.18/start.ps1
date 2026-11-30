@@ -112,7 +112,7 @@ if (-not $Port) {
 }
 
 Write-Host ''
-Write-Host "Examenverwerker 0.18.15 starten op http://127.0.0.1:$Port"
+Write-Host "Examenverwerker 0.18.16 starten op http://127.0.0.1:$Port"
 Write-Host 'Laat dit venster open zolang de applicatie wordt gebruikt.'
 Start-Process "http://127.0.0.1:$Port/"
 & $Python -m uvicorn examenverwerker.main:app --host 127.0.0.1 --port $Port
