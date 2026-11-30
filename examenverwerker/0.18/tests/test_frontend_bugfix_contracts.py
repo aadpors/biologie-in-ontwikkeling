@@ -223,7 +223,9 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("optionReviewState.has(number)", js)
         self.assertIn("closedDetectionRequest.get(number) !== requestId", js)
         self.assertIn('@app.post("/api/exams/{exam_id}/question-analysis/closed-options")', backend)
-        self.assertIn("detect_closed_answer_options(text)", analysis)
+        # De route in main.py roept de herkenner aan; de helper zelf staat
+        # in question_analysis.py. Controleer beide schakels op de juiste plek.
+        self.assertIn("detect_closed_answer_options(text)", backend)
         self.assertIn("def detect_closed_answer_options", analysis)
 
     def test_closed_question_options_are_visible_and_reviewed(self):
