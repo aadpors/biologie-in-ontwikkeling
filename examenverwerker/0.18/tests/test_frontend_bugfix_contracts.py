@@ -175,3 +175,27 @@ class FrontendBugfixContractTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_contexts_are_anchored_only_to_question_starts_on_the_same_pdf_page(self):
+        fragments = (
+            ROOT / "examenverwerker" / "question_fragments.py"
+        ).read_text(encoding="utf-8")
+
+        # Automatische vraagfragmenten bewaren de bronpagina van de
+        # goedgekeurde vraagstart, ook al staan de uitsneden op één lange
+        # gestitchte afbeelding.
+        self.assertIn('"page_number": page_number,', fragments)
+        self.assertIn('"page_top": round(page_top, 2),', fragments)
+
+        # Zowel de eerste context bovenaan een pagina als een context tussen
+        # vragen moet een expliciete paginakoppeling bewaren.
+        self.assertIn('"page_number": page_number,', fragments)
+        self.assertIn('if not previous_page or previous_page != following_page:', fragments)
+
+        # Contextgroepen mogen niet doorlopen naar een vraagstart op de
+        # volgende pagina. Ook opgeslagen voorstellen zonder paginametadata
+        # worden daarom niet stilzwijgend opnieuw gekoppeld.
+        self.assertIn('if not previous_page or previous_page != following_page:', fragments)
+        self.assertIn('if int(item.get("page_number", 0) or 0) == gap["page_number"]', fragments)
+        self.assertIn('"page_number": gap["page_number"],', fragments)
