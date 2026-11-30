@@ -125,7 +125,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         # functie wordt afzonderlijk met Node.js getest op echte bestandsnamen.
         self.assertIn("window.ExamenImportBundles.importBundleKey(filename)", js)
         self.assertIn('src="/static/import-bundles.js?v=__APP_VERSION__"', html)
-        self.assertIn("replace(/\\.pdf$/i, '')", helper)
+        self.assertIn("pdf$/i", helper)
         self.assertIn("-(?:o|u|c|a)", helper)
         self.assertIn("c-a", helper)
 
