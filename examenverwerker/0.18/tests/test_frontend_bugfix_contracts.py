@@ -202,6 +202,17 @@ class FrontendBugfixContractTests(unittest.TestCase):
 
 
 
+    def test_library_exposes_confirmed_delete_for_unpublished_workspaces(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        self.assertIn('data-delete-exam', js)
+        self.assertIn("{method:'DELETE'}", js)
+        self.assertIn('window.confirm(', js)
+        self.assertIn('Alle bron-PDF', js)
+        self.assertIn('@app.delete("/api/exams/{exam_id}")', backend)
+        self.assertIn('if exam.get("published")', backend)
+        self.assertIn('shutil.rmtree(exam_dir', backend)
+
 if __name__ == "__main__":
     unittest.main()
 
