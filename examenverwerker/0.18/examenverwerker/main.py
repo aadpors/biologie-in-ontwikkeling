@@ -1182,9 +1182,9 @@ def _load_document_fragments(exam_id: str, document_type: str):
                         )
                     )
 
-                page_gap = int(stitched_metadata.get("page_gap", 32))
+                # Paginastukken sluiten direct op elkaar aan; de lege ondermarges
+                # zijn al veilig verwijderd. Geen kunstmatige strook ertussen.
                 fragment_height = sum(piece.height for piece in page_pieces)
-                fragment_height += page_gap * (len(page_pieces) - 1)
                 crop = Image.new(
                     "RGB",
                     (stitched_image.width, fragment_height),
@@ -1193,10 +1193,13 @@ def _load_document_fragments(exam_id: str, document_type: str):
                 offset_y = 0
                 for piece in page_pieces:
                     crop.paste(piece, (0, offset_y))
-                    offset_y += piece.height + page_gap
+                    offset_y += piece.height
                     piece.close()
 
-                filename = f"selected-question-{selection_index:02d}.png"
+                # De inhoudshash maakt de PNG-url uniek bij elke gewijzigde
+                # uitsnede, zodat stap 4 niet een oude browsercache toont.
+                crop_digest = hashlib.sha256(crop.tobytes()).hexdigest()[:12]
+                filename = f"selected-question-{selection_index:02d}-{crop_digest}.png"
                 crop.save(output_dir / filename, format="PNG", optimize=True)
                 crop.close()
                 url = f"/api/question-fragment-images/{exam_id}/{document_type}/{filename}"
