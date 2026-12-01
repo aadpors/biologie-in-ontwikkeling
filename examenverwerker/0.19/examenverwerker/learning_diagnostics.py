@@ -115,17 +115,18 @@ def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, 
             safe_features: dict[str, Any] = {}
             raw_features = example.get("features")
             if isinstance(raw_features, dict):
-                for key, value in raw_features.items():
-                    normalized_key = str(key).lower()
-                    if any(part in normalized_key for part in (
-                        "text", "answer", "option", "question", "page", "bbox",
-                        "coordinate", "filename", "source", "id",
-                    )):
-                        continue
+                # Alleen de vijf bekende, discrete vraagstartkenmerken zijn
+                # toegestaan. Een blacklist zou een nieuw tekstveld kunnen
+                # doorlaten wanneer later een feature wordt toegevoegd.
+                allowed_features = {
+                    "form", "x_band", "y_zone", "font_band", "duplicate",
+                }
+                for key in sorted(allowed_features):
+                    value = raw_features.get(key)
                     if isinstance(value, (str, bool, int, float)) and not (
                         isinstance(value, float) and not math.isfinite(value)
                     ):
-                        safe_features[str(key)] = value
+                        safe_features[key] = value
 
             # Layout features are a separate, fixed vocabulary. Ignore any
             # unexpected keys rather than accidentally exporting source data.
