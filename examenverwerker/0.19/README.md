@@ -1,4 +1,7 @@
-# Examenverwerker 0.19.3
+# Examenverwerker 0.19.4
+
+Versie 0.19.4 voegt een dashboard in de examenbibliotheek toe voor de verzamelde feedback, met aantallen per feedbacktaak en een JSON-exportknop. De leerbank is transparant en verandert geen detector of goedgekeurde review.
+
 
 Versie 0.19.3 voegt een centrale, inspecteerbare leerfeedback-overview en een JSON-exportendpoint toe. Deze endpoints geven inzicht in de bestaande reviewdata en exporteren gestructureerde voorbeelden zonder bron-PDF-inhoud of exammetadata. De leerlaag blijft uitsluitend ondersteunend: docentbeslissingen zijn leidend en er vindt geen automatische goedkeuring plaats.
 
