@@ -139,18 +139,20 @@ class GitHubSyncValidationTests(unittest.TestCase):
                     _repo_name(invalid)
 
     def test_stale_running_status_is_recovered_after_restart(self):
-        status_file = self.root / ".github-sync-status.json"
-        status_file.write_text(json.dumps({
-            "running": True,
-            "last_status": "running",
-            "last_message": "Synchronisatie wordt uitgevoerd.",
-        }), encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            status_file = root / ".github-sync-status.json"
+            status_file.write_text(json.dumps({
+                "running": True,
+                "last_status": "running",
+                "last_message": "Synchronisatie wordt uitgevoerd.",
+            }), encoding="utf-8")
 
-        result = get_status(self.root)
+            result = get_status(root)
 
-        self.assertFalse(result["running"])
-        self.assertEqual(result["last_status"], "interrupted")
-        self.assertIn("Start opnieuw", result["last_message"])
+            self.assertFalse(result["running"])
+            self.assertEqual(result["last_status"], "interrupted")
+            self.assertIn("Start opnieuw", result["last_message"])
 
 
 if __name__ == "__main__":
