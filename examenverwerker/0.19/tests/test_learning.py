@@ -2,7 +2,7 @@
 import tempfile
 import unittest
 
-from examenverwerker.learning_diagnostics import changed_paths, summarize_records\nfrom examenverwerker.layout_learning import group_layout_examples, validate_exam_partitions
+from examenverwerker.learning_diagnostics import changed_paths, summarize_records, independent_exam_summary\nfrom examenverwerker.layout_learning import group_layout_examples, validate_exam_partitions
 from pathlib import Path
 
 from examenverwerker.learning import (
@@ -477,3 +477,24 @@ class LayoutLearningTests(unittest.TestCase):
         ])
         self.assertTrue(result["valid"])
         self.assertEqual(result["partition_counts"]["test"], 1)
+
+
+class IndependentEvidenceTests(unittest.TestCase):
+    def test_independent_exam_coverage_counts_exams_not_feedback_rows(self):
+        report = independent_exam_summary([
+            {"exam_id": "exam-a", "stage": "boundary", "accepted": {"examples": [{"x": 1}, {"x": 2}]}},
+            {"exam_id": "exam-a", "stage": "boundary", "accepted": {"examples": [{"x": 3}]}},
+            {"exam_id": "exam-b", "stage": "boundary", "accepted": {"examples": [{"x": 4}]}},
+            {"stage": "boundary", "accepted": {"examples": [{"x": 5}]}}
+        ])
+        result = report["stages"]["boundary"]
+        self.assertEqual(result["feedback_records"], 4)
+        self.assertEqual(result["observations"], 5)
+        self.assertEqual(result["independent_exams"], 2)
+        self.assertEqual(report["records_without_exam_id"], 1)
+        self.assertTrue(report["policy"]["teacher_review_required"])
+
+    def test_independent_exam_summary_handles_empty_feedback(self):
+        result = independent_exam_summary([])
+        self.assertEqual(result["stages"], {})
+        self.assertEqual(result["records_without_exam_id"], 0)
