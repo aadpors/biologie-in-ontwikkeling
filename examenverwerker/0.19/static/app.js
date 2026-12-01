@@ -3646,6 +3646,7 @@ async function showLearningDashboard() {
       diagnostics.independent_evidence?.stages || {}
     );
     const regressionCases = diagnostics.regression_cases?.cases || [];
+    const layoutFamilies = diagnostics.layout_families?.families || [];
 
     // Bouw kleine HTML-fragmenten vooraf op. Zo blijven de templates leesbaar
     // en worden alle uit de database afkomstige labels eerst ge-escaped.
@@ -3679,6 +3680,14 @@ async function showLearningDashboard() {
             <strong>${details.independent_exams} examens · ${details.observations} observaties</strong>
           </div>`).join('')
       : '<p>Nog geen onafhankelijke examendekking beschikbaar.</p>';
+
+    const layoutMarkup = layoutFamilies.length
+      ? layoutFamilies.slice(0, 8).map(family => `
+          <div class="learning-stage-row">
+            <span>${escapeHtml(family.signature)}</span>
+            <strong>${family.independent_exam_count} examens · ${family.example_count} voorbeelden</strong>
+          </div>`).join('')
+      : '<p>Nog geen complete layoutfamilies beschikbaar.</p>';
 
     // Toon alleen de eerste twaalf unieke casussen in het dashboard.
     // De volledige, inhoudsarme inventaris blijft via de API beschikbaar.
@@ -3722,6 +3731,10 @@ async function showLearningDashboard() {
         <h3>Onafhankelijke examendekking</h3>
         <div class="learning-stage-list">${independentMarkup}</div>
         <p class="muted">Meerdere correcties binnen één examen tellen als observaties, maar slechts als één onafhankelijk examen.</p>
+
+        <h3>Layoutfamilies</h3>
+        <div class="learning-stage-list">${layoutMarkup}</div>
+        <p class="muted">${layoutFamilies.length} complete families; onvolledige lay-outbeschrijvingen worden uitgesloten.</p>
 
         <h3>Reproduceerbare regressiecasussen</h3>
         <p class="muted">${regressionCases.length} unieke inhoudsarme casussen; maximaal 12 worden hier getoond.</p>
