@@ -1610,10 +1610,10 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
                  {"letter":"A", "text":"wel een conclusie"},
                  {"letter":"B", "text":"geen conclusie"},
              ]) as detector:
-            response = client.post(
-                f"/api/exams/{exam_id}/question-analysis/closed-options",
-                json={"question_number":15},
-            )
+                response = client.post(
+                    f"/api/exams/{exam_id}/question-analysis/closed-options",
+                    json={"question_number":15},
+                )
         self.assertEqual(response.status_code, 200, response.text)
         self.assertEqual(response.json()["options"], [
             {"letter":"A", "text":"wel een conclusie"},
