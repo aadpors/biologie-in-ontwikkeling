@@ -379,6 +379,21 @@ def detect_question_type(text: str, options: list[dict[str, str]]) -> tuple[str,
     for phrase, label in closed_signals:
         if phrase in lowered:
             return "gesloten", f"De tekst bevat de gesloten antwoordvorm {label}."
+
+    # Een gesloten antwoordpaar met een gedeeld kernbegrip (bijvoorbeeld
+    # "wel een conclusie of geen conclusie") wordt door detect_options ook
+    # als twee kandidaten A/B teruggegeven. Dat zijn geen meerkeuzeopties:
+    # herken deze semantische antwoordvorm vóór de algemene regel die twee
+    # opties als meerkeuze classificeert.
+    binary_closed_pair = re.search(
+        r"\\bwel\\s+(?:een\\s+)?(?P<term>[\\w-]+)\\s+of\\s+geen\\s+(?P=term)\\b"
+        r"|\\bgeen\\s+(?:een\\s+)?(?P<term_alt>[\\w-]+)\\s+of\\s+wel\\s+(?P=term_alt)\\b",
+        lowered,
+        re.IGNORECASE,
+    )
+    if binary_closed_pair:
+        return "gesloten", "De tekst bevat een expliciet wel/geen-paar met hetzelfde kernbegrip."
+
     # Een vraag kan expliciet meerkeuze zijn zonder dat de antwoordopties als
     # losse tekstregels zijn geëxtraheerd. De vraagformulering is dan genoeg
     # voor een voorstel; het ontbreken van opties verhindert de classificatie niet.
