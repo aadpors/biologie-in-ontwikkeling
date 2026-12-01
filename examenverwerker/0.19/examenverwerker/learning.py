@@ -18,16 +18,81 @@ from typing import Any
 
 
 MIN_EXAMPLES_PER_FEATURE = 5
-# Fragmentgrenzen leveren per examen meerdere concrete, handmatig gecorrigeerde
-# voorbeelden op. Voor offsets is daarom een kleinere, aparte drempel logisch:
-# drie vraagfragmenten zijn al drie observaties (geen drie examens). De offset
-# wordt bovendien beperkt tot een robuuste mediaan en blijft een voorstel.
-MIN_BOUNDARY_EXAMPLES = 3
+# Een groot aantal vragen uit één examen is geen bewijs dat een patroon ook
+# bij andere examens voorkomt. Vraagstartkenmerken moeten daarom naast het
+# minimumaantal voorbeelden ook in minimaal drie onafhankelijke examens zijn
+# beoordeeld.
+MIN_INDEPENDENT_EXAMS_PER_FEATURE = 3
+# Fragmentgrenzen worden per examen gegroepeerd. Een patroon krijgt pas invloed
+# wanneer er minstens vijf correcties uit drie onafhankelijke examens zijn.
+MIN_BOUNDARY_EXAMPLES = 5
+MIN_BOUNDARY_EXAMS = 3
+
+
+def latest_feedback_snapshots(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Kies per examen, taak en bronbestand de laatst opgeslagen review.
+
+    De feedbacktabel blijft append-only voor historische analyse. Voor het
+    actuele leerprofiel gebruiken we echter alleen de laatste momentopname:
+    meerdere tussentijdse opslagen van dezelfde review mogen één examen niet
+    kunstmatig zwaarder laten meetellen. De opslag levert de records op ID-
+    volgorde; feedback_id is daarom de doorslaggevende sorteersleutel.
+    """
+    latest: dict[tuple[str, str, str], tuple[tuple[str, int], dict[str, Any]]] = {}
+    ungrouped: list[dict[str, Any]] = []
+
+    for index, record in enumerate(records):
+        exam_id = record.get("exam_id")
+        if not exam_id:
+            # Zonder examenidentiteit kunnen we onafhankelijkheid niet bewijzen.
+            # Behoud de casus voor diagnostiek, maar groepeer hem niet met andere.
+            ungrouped.append(record)
+            continue
+
+        key = (
+            str(exam_id),
+            str(record.get("stage", "unknown")),
+            str(record.get("source_hash") or ""),
+        )
+        try:
+            feedback_id = int(record.get("feedback_id", record.get("id", index)) or index)
+        except (TypeError, ValueError):
+            feedback_id = index
+        rank = (str(record.get("created_at") or ""), feedback_id)
+        if key not in latest or rank >= latest[key][0]:
+            latest[key] = (rank, record)
+
+    selected = [item[1] for item in latest.values()] + ungrouped
+    return sorted(
+        selected,
+        key=lambda record: (
+            str(record.get("stage", "")),
+            str(record.get("exam_id", "")),
+            str(record.get("source_hash") or ""),
+            str(record.get("created_at") or ""),
+            int(record.get("feedback_id", record.get("id", 0)) or 0),
+        ),
+    )
 
 
 def _band(value: float, width: float = 0.05) -> str:
     """Maak een stabiele band voor een genormaliseerde positie."""
-    return str(round(float(value) / width) * width)
+    return _normalise_feature_value("x_band", round(float(value) / width) * width)
+
+
+def _normalise_feature_value(feature: str, value: Any) -> str:
+    """Normaliseer numerieke featurewaarden voor stabiele matches.
+
+    Oude exports kunnen bijvoorbeeld '0.15000000000000002' bevatten door
+    binaire drijvendekomma-afronding. De detector produceert voortaan dezelfde
+    leesbare waarde als '0.15', zonder bestaande feedback te verliezen.
+    """
+    if feature == "x_band":
+        try:
+            return f"{float(value):.2f}".rstrip("0").rstrip(".")
+        except (TypeError, ValueError):
+            pass
+    return str(value)
 
 
 def question_start_features(candidate: dict[str, Any], page: dict[str, Any] | None = None) -> dict[str, str]:
@@ -64,37 +129,52 @@ def question_start_features(candidate: dict[str, Any], page: dict[str, Any] | No
 
 
 def build_learning_profile(examples: list[dict[str, Any]]) -> dict[str, Any]:
-    """Bereken transparante acceptatiepercentages per kenmerk.
+    """Bereken uitlegbare acceptatiepercentages met spreiding over examens.
 
-    Alleen gelabelde, expliciet opgeslagen reviews tellen mee. Onbeoordeelde
-    kandidaten en automatisch gegenereerde voorstellen tellen niet mee.
+    Alleen expliciet gelabelde voorbeelden tellen mee. Een featurewaarde wordt
+    pas actief wanneer er voldoende voorbeelden én minimaal drie onafhankelijke
+    examens zijn. Zo kan één groot examen de leerlaag niet alleen activeren.
     """
-    totals: dict[tuple[str, str], list[int]] = defaultdict(lambda: [0, 0])
+    totals: dict[tuple[str, str], list[Any]] = defaultdict(lambda: [0, 0, set()])
+    independent_exam_ids: set[str] = set()
+
     for example in examples:
         label = example.get("accepted")
         features = example.get("features")
         if not isinstance(label, bool) or not isinstance(features, dict):
             continue
+        exam_id = example.get("exam_id")
+        if exam_id:
+            independent_exam_ids.add(str(exam_id))
         for feature, value in features.items():
-            bucket = totals[(str(feature), str(value))]
+            bucket = totals[(str(feature), _normalise_feature_value(str(feature), value))]
             bucket[0] += 1
             bucket[1] += int(label)
+            if exam_id:
+                bucket[2].add(str(exam_id))
 
     learned = []
-    for (feature, value), (count, accepted) in sorted(totals.items()):
+    for (feature, value), (count, accepted, exam_ids) in sorted(totals.items()):
         rate = accepted / count
+        independent_count = len(exam_ids)
         learned.append({
             "feature": feature,
             "value": value,
             "examples": count,
             "accepted": accepted,
             "rejected": count - accepted,
+            "independent_exams": independent_count,
             "acceptance_rate": round(rate, 3),
-            "eligible": count >= MIN_EXAMPLES_PER_FEATURE,
+            "eligible": (
+                count >= MIN_EXAMPLES_PER_FEATURE
+                and independent_count >= MIN_INDEPENDENT_EXAMS_PER_FEATURE
+            ),
         })
     return {
         "example_count": len(examples),
+        "independent_exam_count": len(independent_exam_ids),
         "minimum_examples": MIN_EXAMPLES_PER_FEATURE,
+        "minimum_independent_exams": MIN_INDEPENDENT_EXAMS_PER_FEATURE,
         "learned_features": learned,
         "active_feature_count": sum(item["eligible"] for item in learned),
     }
@@ -109,14 +189,14 @@ def learned_adjustment(features: dict[str, str], profile: dict[str, Any]) -> dic
     ongewijzigd.
     """
     index = {
-        (item["feature"], item["value"]): item
+        (item["feature"], _normalise_feature_value(item["feature"], item["value"])): item
         for item in profile.get("learned_features", [])
         if item.get("eligible")
     }
     evidence = []
     scores = []
     for feature, value in features.items():
-        item = index.get((feature, value))
+        item = index.get((feature, _normalise_feature_value(feature, value)))
         if item:
             evidence.append({
                 "feature": feature,
@@ -211,30 +291,47 @@ def stitched_boundary_layout_features(
 
 
 def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, Any]:
-    """Leer typische handmatige grenscorrecties per documenttype.
+    """Leer grenscorrecties uit de laatste review per examen en documenttype.
 
-    De offsets zijn uitgedrukt in PDF-punten ten opzichte van het automatische
-    voorstel. Een mediaan is robuuster dan een gemiddelde wanneer één
-    uitzonderlijk grote correctie wordt aangebracht.
+    De offsets zijn pixels voor stitched-reviews en PDF-punten voor de oudere
+    documentreviews. De stage houdt die coördinatenstelsels gescheiden. Een
+    profiel wordt pas actief bij voldoende voorbeelden uit meerdere examens.
     """
     by_type: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for record in records:
+    for record in latest_feedback_snapshots(records):
         if not record.get("stage", "").startswith("fragment_boundaries:"):
             continue
         document_type = record["stage"].split(":", 1)[1]
-        by_type[document_type].extend(record.get("accepted", {}).get("examples", []))
+        for example in record.get("accepted", {}).get("examples", []):
+            if isinstance(example, dict):
+                by_type[document_type].append({
+                    **example,
+                    "exam_id": record.get("exam_id"),
+                })
+
     result = {}
     for document_type, examples in by_type.items():
-        starts = [float(item["start_offset"]) for item in examples if isinstance(item.get("start_offset"), (int, float))]
-        ends = [float(item["end_offset"]) for item in examples if isinstance(item.get("end_offset"), (int, float))]
-        # Naast het algemene profiel bewaren we correcties per herkenbare
-        # bladspiegel. Een patroon krijgt pas invloed na minimaal drie
-        # voorbeelden met dezelfde combinatie van kenmerken.
+        starts = [
+            float(item["start_offset"]) for item in examples
+            if isinstance(item.get("start_offset"), (int, float))
+        ]
+        ends = [
+            float(item["end_offset"]) for item in examples
+            if isinstance(item.get("end_offset"), (int, float))
+        ]
+        exam_ids = {
+            str(item["exam_id"]) for item in examples if item.get("exam_id")
+        }
+
+        # Per-layoutprofielen vereisen dezelfde spreiding over examens als het
+        # algemene profiel. Meerdere vragen uit één examen vormen geen
+        # onafhankelijke bevestigingen van een layoutpatroon.
         by_layout: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for example in examples:
             features = example.get("layout_features")
             if isinstance(features, dict) and features:
                 by_layout[_boundary_layout_key(features)].append(example)
+
         layout_profiles = {}
         for layout_key, layout_examples in by_layout.items():
             layout_starts = [
@@ -245,15 +342,27 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
                 float(item["end_offset"]) for item in layout_examples
                 if isinstance(item.get("end_offset"), (int, float))
             ]
+            layout_exam_ids = {
+                str(item["exam_id"]) for item in layout_examples if item.get("exam_id")
+            }
             layout_profiles[layout_key] = {
                 "examples": len(layout_examples),
-                "active": len(layout_examples) >= MIN_BOUNDARY_EXAMPLES,
+                "independent_exams": len(layout_exam_ids),
+                "active": (
+                    len(layout_examples) >= MIN_BOUNDARY_EXAMPLES
+                    and len(layout_exam_ids) >= MIN_BOUNDARY_EXAMS
+                ),
                 "median_start_offset": _median(layout_starts),
                 "median_end_offset": _median(layout_ends),
             }
+
         result[document_type] = {
             "examples": len(examples),
-            "active": len(examples) >= MIN_BOUNDARY_EXAMPLES,
+            "independent_exams": len(exam_ids),
+            "active": (
+                len(examples) >= MIN_BOUNDARY_EXAMPLES
+                and len(exam_ids) >= MIN_BOUNDARY_EXAMS
+            ),
             "median_start_offset": _median(starts),
             "median_end_offset": _median(ends),
             "layout_profiles": layout_profiles,
@@ -262,11 +371,15 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
 
 
 def build_context_learning_profile(records: list[dict[str, Any]]) -> dict[str, Any]:
-    """Leer terugkerende correcties in de vraagbereiken van contextgroepen."""
+    """Leer contextbereikcorrecties uit onafhankelijke, laatste reviews."""
     changes = []
-    for record in records:
+    exam_ids: set[str] = set()
+    for record in latest_feedback_snapshots(records):
         if record.get("stage") != "fragment_review":
             continue
+        exam_id = record.get("exam_id")
+        if exam_id:
+            exam_ids.add(str(exam_id))
         for item in record.get("summary", {}).get("context_range_changes", []):
             if all(isinstance(item.get(key), int) for key in (
                 "suggested_from", "suggested_to", "accepted_from", "accepted_to"
@@ -277,11 +390,14 @@ def build_context_learning_profile(records: list[dict[str, Any]]) -> dict[str, A
                 })
     return {
         "examples": len(changes),
-        "active": len(changes) >= MIN_EXAMPLES_PER_FEATURE,
+        "independent_exams": len(exam_ids),
+        "active": (
+            len(changes) >= MIN_EXAMPLES_PER_FEATURE
+            and len(exam_ids) >= MIN_INDEPENDENT_EXAMS_PER_FEATURE
+        ),
         "median_start_shift": _median([item["start_shift"] for item in changes]),
         "median_end_shift": _median([item["end_shift"] for item in changes]),
     }
-
 
 
 def apply_context_range_learning(
