@@ -7,6 +7,7 @@
 - Identieke voorbeelden worden gegroepeerd met een stabiele hash; het aantal observaties en onafhankelijke examens blijft zichtbaar.
 - Onvolledige, niet-gelabelde of niet-reproduceerbare voorbeelden worden overgeslagen en geteld.
 - Regressiechecks toegevoegd voor stabiliteit, deduplicatie, exam-level spreiding en het uitsluiten van broninhoud.
+- Het dashboard toont complete layoutfamilies met onafhankelijke examendekking; onvolledige lay-outs worden uitgesloten.
 - Geen automatische detectorwijzigingen; docentcontrole blijft verplicht.
 
 # Versie 0.19.8 — spreiding van feedback over examens
