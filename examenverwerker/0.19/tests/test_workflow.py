@@ -88,6 +88,16 @@ class WorkflowApplicationTests(unittest.TestCase):
             "pending",
         )
 
+    def test_context_page_without_question_start_is_allowed_to_have_no_technical_anchor(self):
+        """Een contextpagina zonder vraagstart blijft geldig en heeft een leeg anker."""
+        candidates = [
+            {"question_number": 1, "page_index": 1, "accepted": True, "pdf_bbox": [70, 100, 100, 120]},
+            {"question_number": 2, "page_index": 3, "accepted": True, "pdf_bbox": [70, 100, 100, 120]},
+        ]
+        self.assertIsNone(main._context_page_anchor_question_number(candidates, 8))
+        self.assertEqual(main._context_page_anchor_question_number(candidates, 2), 1)
+        self.assertEqual(main._context_page_anchor_question_number(candidates, 4), 2)
+
     def test_stitched_exam_cache_avoids_rebuilding_unchanged_source(self):
         """Terugnavigeren naar stap 3 mag geen nieuwe render-/stitchronde starten."""
         document = fitz.open()
