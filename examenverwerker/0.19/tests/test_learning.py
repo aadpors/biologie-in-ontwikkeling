@@ -86,6 +86,32 @@ class LearningTests(unittest.TestCase):
             MIN_INDEPENDENT_EXAMS_PER_FEATURE,
         )
 
+    def test_latest_feedback_snapshot_wins_for_same_exam_stage_and_source(self):
+        records = [
+            {
+                "feedback_id": 12, "created_at": "2026-11-30 10:00:00",
+                "exam_id": "exam-a", "stage": "question_starts:opgaven",
+                "source_hash": "same-pdf",
+                "accepted": {"examples": [{"accepted": True}]},
+            },
+            {
+                "feedback_id": 13, "created_at": "2026-11-30 10:05:00",
+                "exam_id": "exam-a", "stage": "question_starts:opgaven",
+                "source_hash": "same-pdf",
+                "accepted": {"examples": [{"accepted": False}]},
+            },
+            {
+                "feedback_id": 14, "created_at": "2026-11-30 10:06:00",
+                "exam_id": "exam-b", "stage": "question_starts:opgaven",
+                "source_hash": "other-pdf",
+                "accepted": {"examples": [{"accepted": True}]},
+            },
+        ]
+        latest = latest_feedback_snapshots(records)
+        self.assertEqual(len(latest), 2)
+        exam_a = next(item for item in latest if item["exam_id"] == "exam-a")
+        self.assertFalse(exam_a["accepted"]["examples"][0]["accepted"])
+
     def test_many_examples_from_one_exam_do_not_activate_learning(self):
         examples = [
             {
