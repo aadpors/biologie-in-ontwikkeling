@@ -30,12 +30,13 @@ def _normalise_lines(text: str) -> list[str]:
 
 
 # Detecteer ook ongemarkeerde, semantisch gepaarde alternatieven (zoals "wel een
-# conclusie" versus "geen conclusie"). Dit is bewust een beperkte grammaticale
-# heuristiek: alleen expliciete wel/geen, ja/nee en juist/onjuist-patronen met
-# hetzelfde kernbegrip worden voorgesteld; docentcontrole blijft verplicht.
+# conclusie" versus "geen conclusie"). We zoeken in deze formulering naar het
+# gedeelde kernbegrip, niet naar de volledige tekst die na de tweede optie
+# toevallig nog in de vraagzin staat (bijvoorbeeld "kan zijn uit tabel 1").
+# Zo worden antwoordopties niet vervuild door het vervolg van de opdracht.
 BINARY_PAIR_PATTERNS = (
-    re.compile(r"\bwel\s+(?P<yes>[^\n;,.]{2,70}?)\s+(?:of\s+)?geen\s+(?P<no>[^\n;,.]{2,70})", re.IGNORECASE),
-    re.compile(r"\bgeen\s+(?P<no>[^\n;,.]{2,70}?)\s+(?:of\s+)?wel\s+(?P<yes>[^\n;,.]{2,70})", re.IGNORECASE),
+    re.compile(r"\bwel\s+(?:een\s+)?(?P<term>[\w-]+)\s+of\s+geen\s+(?P=term)\b", re.IGNORECASE),
+    re.compile(r"\bgeen\s+(?:een\s+)?(?P<term>[\w-]+)\s+of\s+wel\s+(?P=term)\b", re.IGNORECASE),
     re.compile(r"\bja\s+(?:of\s+)?nee\b", re.IGNORECASE),
     re.compile(r"\b(?:juist\s+(?:of\s+)?onjuist|waar\s+(?:of\s+)?niet waar)\b", re.IGNORECASE),
 )
@@ -51,9 +52,13 @@ def detect_unlabelled_binary_options(text: str) -> list[dict[str, str]]:
     for pattern in BINARY_PAIR_PATTERNS[:2]:
         match = pattern.search(compact)
         if match:
-            first, second = match.group("yes").strip(), match.group("no").strip()
-            if first and second:
-                return [{"letter":"A", "text":"wel " + first}, {"letter":"B", "text":"geen " + second}]
+            # Houd alleen het gemeenschappelijke kernbegrip over. Tekst die
+            # na het tweede begrip volgt (zoals "kan zijn uit de resultaten")
+            # hoort bij de opdracht, niet bij het antwoordalternatief.
+            term = match.group("term").strip()
+            if term:
+                article = "een " if re.search(r"\bwel\s+een\s+" + re.escape(term), compact, re.IGNORECASE) else ""
+                return [{"letter":"A", "text":"wel " + article + term}, {"letter":"B", "text":"geen " + term}]
     if BINARY_PAIR_PATTERNS[2].search(compact):
         return [{"letter":"A", "text":"ja"}, {"letter":"B", "text":"nee"}]
     if BINARY_PAIR_PATTERNS[3].search(compact):
@@ -328,15 +333,16 @@ def detect_closed_answer_options(text: str) -> list[dict[str, str]]:
     # Een veelgebruikte vorm heeft een gedeeld kernbegrip: 'wel een conclusie
     # of geen conclusie'. Bewaar de volledige formulering van beide kanten.
     pair_patterns = (
-        re.compile(r"\bwel\s+(?P<left>[^,;.!?]{2,60}?)\s+(?:of\s+)?geen\s+(?P<right>[^,;.!?]{2,60})(?=[,;.!?]|$)", re.IGNORECASE),
-        re.compile(r"\bgeen\s+(?P<right>[^,;.!?]{2,60}?)\s+(?:of\s+)?wel\s+(?P<left>[^,;.!?]{2,60})(?=[,;.!?]|$)", re.IGNORECASE),
+        re.compile(r"\bwel\s+(?:een\s+)?(?P<term>[\w-]+)\s+of\s+geen\s+(?P=term)\b", re.IGNORECASE),
+        re.compile(r"\bgeen\s+(?:een\s+)?(?P<term>[\w-]+)\s+of\s+wel\s+(?P=term)\b", re.IGNORECASE),
     )
     for pattern in pair_patterns:
         match = pattern.search(compact)
         if match:
-            left = "wel " + match.group("left").strip()
-            right = "geen " + match.group("right").strip()
-            return [{"letter": "A", "text": left}, {"letter": "B", "text": right}]
+            term = match.group("term").strip()
+            article = "een " if re.search(r"\bwel\s+een\s+" + re.escape(term), compact, re.IGNORECASE) else ""
+            return [{"letter": "A", "text": "wel " + article + term},
+                    {"letter": "B", "text": "geen " + term}]
 
     # Ook een los geschreven paar of schaal met schuine strepen wordt herkend.
     # De woordenlijst voorkomt dat willekeurige zinsdelen door een schuine
