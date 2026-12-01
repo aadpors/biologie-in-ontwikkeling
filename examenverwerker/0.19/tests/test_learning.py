@@ -268,13 +268,15 @@ class LearningTests(unittest.TestCase):
         records = [
             {"exam_id": "exam-a", "stage": "fragment_boundaries:opgaven_stitched_pixels",
              "source_hash": "a", "accepted": {"examples": [
-                {"start_offset": -4, "end_offset": 8, "layout_features": features}]}},
+                {"start_offset": -4, "end_offset": 8, "layout_features": features},
+                {"start_offset": -2, "end_offset": 6, "layout_features": features}]}},
             {"exam_id": "exam-b", "stage": "fragment_boundaries:opgaven_stitched_pixels",
              "source_hash": "b", "accepted": {"examples": [
-                {"start_offset": -2, "end_offset": 6, "layout_features": features}]}},
+                {"start_offset": -3, "end_offset": 7, "layout_features": features},
+                {"start_offset": -3, "end_offset": 7, "layout_features": features}]}},
             {"exam_id": "exam-c", "stage": "fragment_boundaries:opgaven_stitched_pixels",
              "source_hash": "c", "accepted": {"examples": [
-                {"start_offset": -3, "end_offset": 7, "layout_features": features}]}},
+                {"start_offset": -5, "end_offset": 9, "layout_features": features}]}},
         ]
         profile = build_boundary_learning_profile(records)["opgaven_stitched_pixels"]
         key = "vertical_zone=upper|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=normal|bottom_whitespace_band=normal"
