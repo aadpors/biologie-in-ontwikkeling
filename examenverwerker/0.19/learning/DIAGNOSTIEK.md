@@ -40,5 +40,18 @@ Onbekende sleutels en waarden worden overgeslagen. Dit voorkomt dat een later
 toegevoegd vrijetekstveld ongemerkt in een regressiecasus terechtkomt.
 
 
-## Exportidentiteit (schema 1.1)
-De leerdata-export bevat nu per record een deterministische pseudonieme `exam_key` en `record_key`, plus de bron-PDF-hash. Dit maakt groepering en deduplicatie mogelijk zonder de lokale examen-ID of bestandspaden te exporteren. De export bevat geen bron-PDF-bestanden. Exporteer praktijkgegevens uitsluitend naar een private opslaglocatie; de openbare website-repository is daarvoor niet geschikt.
+## Volledige leerdata-export (schema 2.0)
+
+De export bevat niet langer alleen de append-only feedbacktabel. Per examen worden alle afgeronde workflowstappen meegenomen. Daarmee zijn ook de oorspronkelijke automatische voorstellen en de geaccepteerde docentbeslissingen beschikbaar voor vraagstarts, fragmenten, vraagtypen, punten, antwoordopties en documentkoppelingen.
+
+De export bevat:
+- een pseudonieme `exam_key`, afgeleid van de verzameling bron-PDF-hashes en daardoor stabiel bij herimport;
+- documentbestandsnamen, SHA-256-hashes en paginatellingen;
+- de status en evidence van iedere afgeronde stap;
+- bestaande feedbackrecords met een deterministische `record_key`;
+- `training_eligible` voor examens met ten minste één afgeronde inhoudelijke stap;
+- `holdout_candidate` voor examens zonder afgeronde inhoudelijke stap.
+
+Conceptgegevens uit niet-afgeronde stappen worden niet als leervoorbeeld opgenomen. Lokale examen- en document-ID's, bestandspaden en tijdelijke afbeeldings-/API-URL's worden verwijderd. De bron-PDF's worden niet in de JSON gekopieerd; de bestandsnaam en hash verwijzen naar de bron in de examenbibliotheek.
+
+De repository is openbaar. Een export die hier wordt toegevoegd, is dus openbare praktijkdata en kan inhoud uit examens bevatten. Laat leerlinggegevens, persoonsgegevens, lokale databases en geheimen buiten de export. Gebruik een private repository wanneer de praktijkdata niet openbaar mag zijn. De export verandert geen detectoren; menselijke goedkeuring blijft leidend.
