@@ -48,3 +48,32 @@ De knop **Volledige leerdata exporteren** in de leerbank maakt een JSON-bestand 
 Niet-afgeronde stappen worden niet als trainingsvoorbeeld geëxporteerd. De negen nog niet verwerkte examens blijven daardoor herkenbaar als mogelijke validatie- of testset. De lokale SQLite-ID's, document-ID's, bestandspaden en tijdelijke afbeeldings- of API-URL's worden verwijderd. De PDF-bestanden zelf zitten niet in de JSON; de bestandsnaam en hash koppelen de gegevens aan de bron-PDF's in de map `examens/`.
 
 **Opslag:** de repository is openbaar. De export bevat examenmetadata en de inhoud van afgeronde workflow-evidence; behandel het bestand dus als openbare praktijkdata wanneer je het hier toevoegt. Zet er geen leerlinggegevens, persoonsgegevens, lokale databasebestanden of wachtwoorden in. Als je de praktijkdata niet openbaar wilt delen, gebruik dan een afzonderlijke private repository. Bewaar iedere export als een nieuwe versie en overschrijf eerdere exports niet.
+
+
+## Eerste analyse van de praktijkexport (1 december 2026)
+
+De export in `examenverwerker/examenverwerker-leerdataset.json` bevat 16 examens:
+- 7 examens met afgeronde, bruikbare workflowstappen;
+- 9 examens zonder afgeronde inhoudelijke stap, voorlopig geschikt als holdout-kandidaten.
+
+De bron-PDF's die in de export worden genoemd, zijn teruggevonden in de repositorymap `examens/`. De bestandsnamen en SHA-256-hashes maken controle op de juiste bron mogelijk.
+
+De 38 feedbackrecords zijn historische momentopnamen, geen 38 onafhankelijke beoordelingen. Eén examen bevat bijvoorbeeld vier momentopnamen voor elk van de twee stitched-fragmenttaken. Daarom geldt vanaf deze wijziging:
+- gebruik per examen, taak en bron-PDF alleen de laatst opgeslagen beoordeling voor het actuele leerprofiel;
+- bewaar de volledige append-only historie;
+- tel onafhankelijke examens afzonderlijk;
+- activeer een vraagstartkenmerk pas bij minimaal vijf labels uit minimaal drie examens;
+- activeer een fragmentgrensprofiel pas bij minimaal vijf correcties uit minimaal drie examens;
+- pas dezelfde spreidingseis toe op layoutgebonden fragmentprofielen.
+
+De huidige export bevat nog geen tijdstempels of revisienummers. Daardoor kan uit die oude export niet worden vastgesteld welke momentopname van een herhaald beoordeeld examen de laatste was. De aangepaste export neemt voortaan `reviewed_at` en een oplopend `revision`-nummer op. Maak na installatie van de bijgewerkte versie een nieuwe export om de historische volgorde te herstellen.
+
+### Waar de huidige gegevens wel en niet voor geschikt zijn
+
+- **Vraagstarts opgaven en correctievoorschrift:** bruikbare positieve en negatieve labels met layoutkenmerken; dit is de best gevulde leerbron.
+- **Aanvulling correctievoorschrift:** slechts twee gelabelde voorbeelden uit twee examens; nog niet gebruiken om detectiegedrag te beïnvloeden.
+- **Uitwerkbijlage:** twee voorbeelden uit één examen; onvoldoende onafhankelijke dekking.
+- **Stitched-vraag- en contextgrenzen:** bruikbare correctie-offsets uit vijf examens. Oudere records missen nog layoutkenmerken, waardoor ze alleen een algemeen profiel kunnen ondersteunen.
+- **Vraagtype, punten en antwoordopties:** de export bevat de definitief beoordeelde uitkomsten, maar bewaart niet consequent het oorspronkelijke automatische voorstel naast de docentbeslissing. Deze gegevens zijn daardoor referentielabels, maar nog geen betrouwbare voor/na-foutvoorbeelden voor het leren van die herkenning.
+
+De negen onbewerkte examens blijven buiten de leerprofielen. Gebruik ze later als onafhankelijke validatie- en testset; verwerk ze niet alvast als trainingsdata.
