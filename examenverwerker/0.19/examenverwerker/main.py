@@ -2923,13 +2923,62 @@ def get_snippets(exam_id: str):
     if STORE.sha256(source) != opgaven_doc["sha256"]:
         raise HTTPException(409, "Het opgavendocument is gewijzigd sinds import.")
     output = DATA / "exams" / exam_id / "derived" / "contexts"
-    contexts = generate_context_candidates(source, accepted, output)
-    # Als de docent contexten op de lange examenstrook heeft geselecteerd,
-    # vervangt die selectie de tekstgebaseerde contextvoorstellen. De context-
-    # en vraagfragmenten komen dan aantoonbaar uit hetzelfde coördinatenstelsel.
+    # Wanneer de docent de contexten al op de lange examenstrook heeft
+    # geselecteerd, zijn de tekstgebaseerde voorstellen niet nodig. Sla de
+    # kostbare PDF-rendering dan volledig over.
     fragment_evidence = exam["steps"].get("opgaven_fragments", {}).get("evidence", {})
-    selected_contexts = fragment_evidence.get("stitched_selections", [])
-    selected_contexts = [item for item in selected_contexts if item.get("type") == "context"]
+    selected_contexts = [
+        item for item in fragment_evidence.get("stitched_selections", [])
+        if item.get("type") == "context"
+    ]
+    if selected_contexts:
+        contexts = {"context_count": 0, "contexts": []}
+    else:
+        # Eindcontrole kan meerdere keren worden geopend of ververst. De
+        # automatische contextbeelden zijn bij dezelfde bron-PDF en dezelfde
+        # goedgekeurde vraagstarts identiek. Cache daarom de voorstellen én
+        # de bijbehorende PNG's; dit voorkomt onnodige PDF-renders en voorkomt
+        # dat een tweede GET de afbeeldingen verwijdert terwijl de browser ze
+        # nog aan het laden is.
+        cache_identity = {
+            "document_sha256": opgaven_doc["sha256"],
+            "accepted_starts": [
+                {
+                    "question_number": int(item["question_number"]),
+                    "page_index": int(item["page_index"]),
+                    "pdf_bbox": [round(float(value), 3) for value in item.get("pdf_bbox", [])],
+                }
+                for item in accepted
+            ],
+        }
+        cache_fingerprint = hashlib.sha256(json.dumps(
+            cache_identity, sort_keys=True, separators=(",", ":")
+        ).encode("utf-8")).hexdigest()
+        cache_path = output / "context-candidates-cache.json"
+        contexts = None
+        try:
+            cached = json.loads(cache_path.read_text(encoding="utf-8"))
+            cached_result = cached.get("result", {})
+            cached_items = cached_result.get("contexts", [])
+            images_exist = all(
+                (output / str(item.get("filename", ""))).is_file()
+                for item in cached_items
+            )
+            if cached.get("fingerprint") == cache_fingerprint and images_exist:
+                contexts = cached_result
+        except (OSError, ValueError, TypeError, AttributeError):
+            # Een ontbrekende of onleesbare cache is geen fout in de workflow;
+            # de voorstellen worden dan opnieuw uit de ongewijzigde PDF gemaakt.
+            contexts = None
+        if contexts is None:
+            contexts = generate_context_candidates(source, accepted, output)
+            output.mkdir(parents=True, exist_ok=True)
+            temporary_cache = cache_path.with_suffix(".tmp")
+            temporary_cache.write_text(json.dumps({
+                "fingerprint": cache_fingerprint,
+                "result": contexts,
+            }, ensure_ascii=False), encoding="utf-8")
+            temporary_cache.replace(cache_path)
     if selected_contexts:
         stitched_path = DATA / "exams" / exam_id / "derived" / "opgaven_stitched" / "exam-long.png"
         stitched_metadata = _load_or_build_stitched_exam(
