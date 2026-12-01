@@ -243,3 +243,52 @@ def layout_family_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
             "no_detector_changes": True,
         },
     }
+
+
+
+def build_learning_export(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Maak een reproduceerbare export met pseudonieme examen- en record-ID's.
+
+    De lokale SQLite-ID's worden nooit geëxporteerd. Een vaste hash maakt het
+    wel mogelijk om correcties van hetzelfde examen bij elkaar te houden en
+    om examens als geheel in train-, validatie- of testsets in te delen.
+    Bron-PDF's en lokale bestandspaden worden niet opgenomen.
+    """
+    exported_records = []
+    for record in records:
+        exam_id = str(record.get("exam_id") or "")
+        exam_key = (
+            hashlib.sha256(
+                ("examenverwerker-learning-v1:" + exam_id).encode("utf-8")
+            ).hexdigest()[:20]
+            if exam_id else None
+        )
+        item = {
+            "exam_key": exam_key,
+            "stage": str(record.get("stage", "unknown")),
+            "source_sha256": record.get("source_hash"),
+            "automatic": record.get("automatic", {}),
+            "accepted": record.get("accepted", {}),
+            "summary": record.get("summary", {}),
+        }
+        canonical = json.dumps(
+            item, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+        )
+        item["record_key"] = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:20]
+        exported_records.append(item)
+
+    return {
+        "schema_version": "1.1",
+        "export_type": "review_feedback",
+        "records": exported_records,
+        "exam_count": len({item["exam_key"] for item in exported_records if item["exam_key"]}),
+        "policy": {
+            "local_exam_ids_excluded": True,
+            "stable_pseudonymous_exam_keys": True,
+            "source_pdfs_excluded": True,
+            "local_file_paths_excluded": True,
+            "record_keys_deterministic": True,
+            "review_only": True,
+            "no_automatic_approval": True,
+        },
+    }
