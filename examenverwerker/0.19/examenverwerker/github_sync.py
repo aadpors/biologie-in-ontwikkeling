@@ -210,7 +210,7 @@ def _attribution(path: Path, document: dict) -> dict:
         "pdf_title": None,
         "pdf_creator": None,
         "pdf_producer": None,
-        "source_url": (document.get("metadata") or {}).get("source_url"),
+        "source_url": None,
         "attribution_status": "controle_nodig",
     }
     try:
@@ -222,8 +222,13 @@ def _attribution(path: Path, document: dict) -> dict:
             author = str(info.get("author") or "").strip()
             first_pages = "\n".join(pdf[i].get_text("text") for i in range(min(3, pdf.page_count)))
     except Exception as exc:
-        result["attribution_error"] = str(exc)
+        # Bewaar alleen het fouttype; een foutmelding kan een lokaal
+        # absoluut bestandspad bevatten en hoort niet in GitHub thuis.
+        result["attribution_error"] = type(exc).__name__
         return result
+    candidate_url = (document.get("metadata") or {}).get("source_url")
+    if isinstance(candidate_url, str) and candidate_url.startswith(("https://", "http://")):
+        result["source_url"] = candidate_url
     if author:
         result["author"] = author
         result["author_source"] = "PDF-metadata (author)"
