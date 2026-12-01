@@ -3913,9 +3913,10 @@ def learning_diagnostics():
     reduced to counts before the response is returned; no identifiers leave
     the local application through this diagnostics endpoint.
     """
-    from .learning_diagnostics import independent_exam_summary, summarize_records
+    from .learning_diagnostics import (\n        build_regression_case_inventory,\n        independent_exam_summary,\n        summarize_records,\n    )
 
     records = STORE.list_fragment_feedback()
     report = summarize_records(records)
     report["independent_evidence"] = independent_exam_summary(records)
+    report["regression_cases"] = build_regression_case_inventory(records)
     return report
