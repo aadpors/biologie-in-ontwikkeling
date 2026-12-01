@@ -46,12 +46,20 @@
     // Verwijder de hele aanvullingcode in één keer, niet alleen de laatste -a.
     stem = stem.replace(/-c-a[\w.-]*$/i, "");
 
-    // De code staat niet altijd direct vóór de extensie. Sommige officiële
-    // opgavenbestanden eindigen bijvoorbeeld op "-o-spr". Alles ná de
-    // documentcode is een distributie-/bronvariant en hoort niet bij de
-    // examenidentiteit. Door de code plus eventuele staart te verwijderen,
-    // vallen "...-o-spr.pdf" en "...-c.pdf" in dezelfde examenbundel.
-    stem = stem.replace(/-(?:o|u|c|a)(?:-[\\w.-]*)?$/i, "");
+    // Bij officiële examenbestanden staat de documentcode direct na het
+    // jaartal en tijdvak. Er kan daarna nog een broncode volgen, zoals "-spr".
+    // Veranker de herkenning daarom aan jaar + tijdvak. Dat is essentieel:
+    // de losse "-a-" vóór het jaartal is géén documentcode en mag niet worden
+    // aangezien voor de aanvulling op het correctievoorschrift.
+    const officialExamSuffix = stem.match(
+      /^(.*-(?:20\d{2}|\d{2})-(?:[123]|tv[123]))-(o|u|c|a)(?:-[\w.-]*)?$/i
+    );
+    if (officialExamSuffix) {
+      stem = officialExamSuffix[1];
+    } else {
+      // Eenvoudige, niet-officiële namen behouden hun eerdere ondersteuning.
+      stem = stem.replace(/-(?:o|u|c|a)$/i, "");
+    }
 
     // Bestandsnamen uit Windows kunnen hoofdletters bevatten. Normaliseer
     // de sleutel zodat dezelfde examenbestanden altijd in één bundel vallen.
