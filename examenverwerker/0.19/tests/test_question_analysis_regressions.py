@@ -7,10 +7,60 @@ from examenverwerker.question_analysis import (
     detect_closed_answer_options,
     detect_options,
     detect_question_type,
+    build_question_analysis_feedback,
 )
 
 
 class QuestionAnalysisRegressionTests(unittest.TestCase):
+    def test_question_analysis_feedback_keeps_automatic_and_accepted_values_separate(self):
+        payload = {
+            "questions": [{
+                "question_number": 1,
+                "automatic_analysis": {
+                    "question_type": "open",
+                    "max_points": 2,
+                    "options": [{"letter": "A", "text": "automatisch"}],
+                },
+            }],
+        }
+        review = {
+            "questions": [{
+                "question_number": 1,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [{
+                    "letter": "A", "text": "docentcorrectie",
+                    "option_type": "combinatie",
+                    "image_data": "data:image/png;base64,AAAA",
+                }],
+                "reviewed": True,
+            }],
+            "reviewed_all_questions": True,
+        }
+        feedback = build_question_analysis_feedback(payload, review)
+        self.assertEqual(
+            feedback["automatic"]["questions"]["1"]["question_type"], "open"
+        )
+        self.assertEqual(
+            feedback["accepted"]["questions"]["1"]["question_type"], "meerkeuze"
+        )
+        self.assertTrue(feedback["accepted"]["questions"]["1"]["options"][0]["has_image"])
+        self.assertEqual(feedback["summary"]["question_type_corrections"], 1)
+        self.assertEqual(feedback["summary"]["point_corrections"], 1)
+        self.assertEqual(feedback["summary"]["option_corrections"], 1)
+        self.assertNotIn("image_data", str(feedback))
+
+    def test_question_analysis_feedback_is_not_created_without_automatic_baseline(self):
+        payload = {"questions": [{"question_number": 1}]}
+        review = {
+            "questions": [{
+                "question_number": 1, "question_type": "open",
+                "max_points": 1, "options": [], "reviewed": True,
+            }],
+            "reviewed_all_questions": True,
+        }
+        self.assertIsNone(build_question_analysis_feedback(payload, review))
+
     def test_numbered_juist_onjuist_statements_are_not_fake_multiple_choice(self):
         text = (
             "Schrijf de nummers 1, 2 en 3 onder elkaar en noteer erachter "
