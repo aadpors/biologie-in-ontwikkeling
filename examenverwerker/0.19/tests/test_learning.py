@@ -4,7 +4,7 @@ import unittest
 
 from examenverwerker.learning_diagnostics import (
     changed_paths, summarize_records, independent_exam_summary,
-    build_regression_case_inventory,
+    build_regression_case_inventory, layout_family_summary,
 )
 from examenverwerker.layout_learning import group_layout_examples, validate_exam_partitions
 from pathlib import Path
@@ -583,3 +583,33 @@ class RegressionCaseInventoryTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+
+class LayoutFamilySummaryTests(unittest.TestCase):
+    def test_layout_family_summary_counts_independent_exams_without_ids(self):
+        layout = {
+            "vertical_zone": "upper",
+            "fragment_height_band": "medium",
+            "page_shape": "portrait",
+            "top_whitespace_band": "normal",
+            "bottom_whitespace_band": "thin",
+        }
+        report = layout_family_summary([
+            {"exam_id": "private-exam-a", "accepted": {"examples": [
+                {"layout_features": layout},
+                {"layout_features": layout},
+            ]}},
+            {"exam_id": "private-exam-b", "accepted": {"examples": [
+                {"layout_features": layout},
+            ]}},
+            {"exam_id": "private-exam-c", "accepted": {"examples": [
+                {"layout_features": {"page_shape": "landscape"}},
+            ]}},
+        ])
+        self.assertEqual(report["family_count"], 1)
+        self.assertEqual(report["families"][0]["independent_exam_count"], 2)
+        self.assertEqual(report["families"][0]["example_count"], 3)
+        self.assertEqual(report["skipped_examples"], 1)
+        self.assertNotIn("exam_ids", report)
+        self.assertNotIn("private-exam-a", str(report))
