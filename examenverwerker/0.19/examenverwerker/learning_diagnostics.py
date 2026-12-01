@@ -1,4 +1,7 @@
 """Pure helper functions for explainable feedback diagnostics."""
+import hashlib
+import json
+import math
 from typing import Any
 
 
@@ -70,4 +73,127 @@ def independent_exam_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
         "records_without_exam_id": missing_exam_id,
         "interpretation": "Aantal examens is een indicatie van spreiding, geen bewijs voor generaliseerbaarheid.",
         "policy": {"no_detector_changes": True, "teacher_review_required": True},
+    }
+
+
+
+def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Build content-free, reproducible cases from reviewed feature examples.
+
+    Only discrete detector features and manually adjusted boundary offsets are
+    retained. Question text, answer text, page numbers, question numbers,
+    filenames, PDF coordinates and exam IDs are deliberately excluded.
+
+    A stable digest groups identical cases. Exam identities are used only in
+    memory to count independent coverage; they are never returned to the UI.
+    """
+    grouped: dict[str, dict[str, Any]] = {}
+    skipped = 0
+    missing_exam_id = 0
+
+    # These are the only numeric values that describe a relative correction.
+    # Absolute question/page positions are intentionally not part of a case.
+    offset_keys = ("start_offset", "end_offset")
+
+    for record in records:
+        exam_id = record.get("exam_id")
+        if not exam_id:
+            missing_exam_id += 1
+
+        stage = str(record.get("stage", "unknown"))
+        accepted_data = record.get("accepted", {})
+        examples = accepted_data.get("examples", []) if isinstance(accepted_data, dict) else []
+        if not isinstance(examples, list):
+            skipped += 1
+            continue
+
+        for example in examples:
+            if not isinstance(example, dict) or not isinstance(example.get("accepted"), bool):
+                skipped += 1
+                continue
+
+            safe_features: dict[str, Any] = {}
+            raw_features = example.get("features")
+            if isinstance(raw_features, dict):
+                for key, value in raw_features.items():
+                    normalized_key = str(key).lower()
+                    if any(part in normalized_key for part in (
+                        "text", "answer", "option", "question", "page", "bbox",
+                        "coordinate", "filename", "source", "id",
+                    )):
+                        continue
+                    if isinstance(value, (str, bool, int, float)) and not (
+                        isinstance(value, float) and not math.isfinite(value)
+                    ):
+                        safe_features[str(key)] = value
+
+            # Layout features are a separate, fixed vocabulary. Ignore any
+            # unexpected keys rather than accidentally exporting source data.
+            layout = example.get("layout_features")
+            if isinstance(layout, dict):
+                allowed_layout = {
+                    "vertical_zone", "fragment_height_band", "page_shape",
+                    "top_whitespace_band", "bottom_whitespace_band",
+                }
+                safe_layout = {
+                    key: layout[key] for key in sorted(allowed_layout)
+                    if key in layout and isinstance(layout[key], (str, bool, int, float))
+                }
+                if safe_layout:
+                    safe_features["layout"] = safe_layout
+
+            safe_offsets = {}
+            for key in offset_keys:
+                value = example.get(key)
+                if isinstance(value, (int, float)) and not (
+                    isinstance(value, float) and not math.isfinite(value)
+                ):
+                    safe_offsets[key] = value
+
+            if not safe_features and not safe_offsets:
+                skipped += 1
+                continue
+
+            case = {
+                "stage": stage,
+                "accepted": example["accepted"],
+                "features": safe_features,
+                "offsets": safe_offsets,
+            }
+            canonical = json.dumps(case, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+            case_id = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
+            bucket = grouped.setdefault(case_id, {
+                **case,
+                "observation_count": 0,
+                "exam_ids": set(),
+            })
+            bucket["observation_count"] += 1
+            if exam_id:
+                bucket["exam_ids"].add(str(exam_id))
+
+    cases = []
+    for case_id, bucket in grouped.items():
+        cases.append({
+            "case_id": f"case-{case_id}",
+            "stage": bucket["stage"],
+            "accepted": bucket["accepted"],
+            "features": bucket["features"],
+            "offsets": bucket["offsets"],
+            "observation_count": bucket["observation_count"],
+            "independent_exam_count": len(bucket["exam_ids"]),
+        })
+    cases.sort(key=lambda item: (item["stage"], item["case_id"]))
+
+    return {
+        "schema_version": "1.0",
+        "cases": cases,
+        "case_count": len(cases),
+        "skipped_examples": skipped,
+        "records_without_exam_id": missing_exam_id,
+        "policy": {
+            "content_free": True,
+            "exam_ids_excluded": True,
+            "human_review_required": True,
+            "automatic_detector_changes": False,
+        },
     }
