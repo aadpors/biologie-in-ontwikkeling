@@ -69,6 +69,20 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         self.assertIn("[500, 502, 503, 504]", app_js)
         self.assertIn("await new Promise(resolve => setTimeout(resolve, 300))", app_js)
 
+
+    def test_final_review_reuses_context_images_for_unchanged_source(self):
+        main_py = Path(__file__).parents[1].joinpath("examenverwerker", "main.py").read_text(encoding="utf-8")
+        self.assertIn("context-candidates-cache.json", main_py)
+        self.assertIn('"document_sha256": opgaven_doc["sha256"]', main_py)
+        self.assertIn("cached.get(\"fingerprint\") == cache_fingerprint", main_py)
+        self.assertIn("if selected_contexts:", main_py)
+
+    def test_backend_logs_slow_api_calls_and_unhandled_exceptions(self):
+        main_py = Path(__file__).parents[1].joinpath("examenverwerker", "main.py").read_text(encoding="utf-8")
+        self.assertIn("log_api_request_duration", main_py)
+        self.assertIn("time.perf_counter()", main_py)
+        self.assertIn("_performance_logger.exception", main_py)
+
     def test_option_editor_styles_allow_multiline_content(self):
         app_css = Path(__file__).parents[1].joinpath("static", "app.css").read_text(encoding="utf-8")
         self.assertIn(".analysis-option-content textarea", app_css)
