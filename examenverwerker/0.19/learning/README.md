@@ -36,7 +36,7 @@ Een feedbackrecord bevat:
 
 
 
-## Volledige leerdata-export via GitHub (schema 2.0)
+## Volledige leerdata-export via GitHub (schema 2.1)
 
 De knop **Volledige leerdata exporteren** in de leerbank maakt een JSON-bestand met:
 - alle afgeronde workflowstappen per examen, inclusief de bewaarde automatische voorstellen en de definitief goedgekeurde docentbeslissingen;
