@@ -959,8 +959,10 @@ def _load_document_question_starts(exam_id: str, document_type: str):
 
     result["learning_profile"] = {
         "examples": learning_profile["example_count"],
+        "independent_exams": learning_profile["independent_exam_count"],
         "active_features": learning_profile["active_feature_count"],
         "minimum_examples_per_feature": learning_profile["minimum_examples"],
+        "minimum_independent_exams_per_feature": learning_profile["minimum_independent_exams"],
     }
     result["document_type"] = document_type
     result["step_key"] = step_key
@@ -3262,11 +3264,13 @@ def get_learning_profile(exam_id: str):
         "learning_policy": {
             "automatic_approval": False,
             "minimum_examples_per_feature": profile["minimum_examples"],
+            "minimum_independent_exams_per_feature": profile["minimum_independent_exams"],
             "description": (
                 "Vraagstartfeedback beïnvloedt uitsluitend de rangschikking van "
-                "detectievoorstellen. Fragmentgrensfeedback kan voorlopige grenzen "
-                "aanpassen wanneer minimaal drie vergelijkbare layoutvoorbeelden "
-                "beschikbaar zijn. Geen enkele vraagstart of fragmentgrens wordt "
+                "detectievoorstellen en vereist minimaal vijf voorbeelden uit drie "
+                "onafhankelijke examens per kenmerk. Fragmentgrensfeedback kan "
+                "voorlopige grenzen aanpassen na minimaal vijf correcties uit drie "
+                "onafhankelijke examens. Geen enkele vraagstart of fragmentgrens wordt "
                 "automatisch definitief goedgekeurd; opgeslagen docentbeslissingen "
                 "blijven altijd leidend."
             ),
