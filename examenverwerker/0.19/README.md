@@ -67,7 +67,7 @@ Versies 0.18 en 0.19 gebruiken bewust dezelfde gegevensmap `examenverwerker/data
 ## Veilige testomgeving
 
 - `start.bat` gebruikt de gedeelde gegevensmap van de examenverwerker. Bestaande examens blijven daarin beschikbaar.
-- `start-test.bat` start dezelfde applicatie met een **afzonderlijke** gegevensmap (`test-data/` in deze versie-map). Daarmee kunnen nieuwe imports en bugtests worden uitgevoerd zonder de bestaande examendatabase te wijzigen. Stop een eventueel draaiende server eerst met `Ctrl+C`; de testlauncher gebruikt eveneens poort 8000.
+- `start-test.bat` start dezelfde applicatie met een **afzonderlijke** gegevensmap (`test-data/` in deze versie-map). Daarmee kunnen nieuwe imports en bugtests worden uitgevoerd zonder de bestaande examendatabase te wijzigen. De launcher zoekt zelfstandig een vrije lokale poort vanaf 8000 (tot en met 8010) en sluit geen andere draaiende server af.
 - De testbibliotheek is bewust leeg. Importeer er een kopie of nieuw testexamen; de bestaande tweede examenimport staat niet in deze testbibliotheek.
 - `test-data/` is uitgesloten van Git.
 
