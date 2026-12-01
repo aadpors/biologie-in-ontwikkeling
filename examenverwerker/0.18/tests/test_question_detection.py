@@ -1588,6 +1588,34 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
                          ["wel een conclusie", "geen conclusie"])
 
 
+    def test_closed_options_endpoint_reanalyses_question_after_manual_type_change(self):
+        # De browserroute voor een handmatige omschakeling naar 'gesloten'
+        # moet dezelfde herkenning aanspreken en de opties teruggeven.
+        exam_id = "closed-option-route-test"
+        with patch.object(main.STORE, "get_exam", return_value={"id": exam_id}), \
+             patch("examenverwerker.main.get_question_fragments", return_value={
+                 "questions": [{
+                     "question_number": 15,
+                     "extracted_text": "Noteer of er wel een conclusie of geen conclusie kan zijn.",
+                     "segments": [],
+                 }]
+             }), \
+             patch("examenverwerker.main.detect_closed_answer_options", return_value=[
+                 {"letter":"A", "text":"wel een conclusie"},
+                 {"letter":"B", "text":"geen conclusie"},
+             ]) as detector:
+            response = self.client.post(
+                f"/api/exams/{exam_id}/question-analysis/closed-options",
+                json={"question_number":15},
+            )
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["options"], [
+            {"letter":"A", "text":"wel een conclusie"},
+            {"letter":"B", "text":"geen conclusie"},
+        ])
+        self.assertTrue(response.json()["detected"])
+        detector.assert_called_once()
+
     def test_closed_answer_options_support_non_binary_scales(self):
         from examenverwerker.question_analysis import detect_closed_answer_options
         cases = {
