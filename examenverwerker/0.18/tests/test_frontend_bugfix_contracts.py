@@ -144,6 +144,8 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("0.18.17", powershell)
         self.assertIn("0.18.17", readme)
         self.assertIn("examenverwerker-0.18.17-test", workflow)
+        smoke_test = (root / "tools" / "windows_smoke_test.ps1").read_text(encoding="utf-8")
+        self.assertIn("0.18.17", smoke_test)
         self.assertEqual(html.count("__APP_VERSION__"), 4)
         self.assertIn('html.replace("__APP_VERSION__", __version__)', backend)
         self.assertIn("version=__version__", backend)
