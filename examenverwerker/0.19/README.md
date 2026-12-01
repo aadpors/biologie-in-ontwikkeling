@@ -1,9 +1,10 @@
-# Examenverwerker 0.19.11
+# Examenverwerker 0.19.12
 
-Versie 0.19.11 breidt de leerexport uit van alleen losse feedbackrecords naar de volledige, afgeronde workflow-evidence per examen. Daardoor zijn ook correcties op vraagstarts, fragmenten, vraagtypen, punten, antwoordopties en documentkoppelingen beschikbaar voor analyse. Niet-afgeronde stappen worden niet als trainingsvoorbeeld gebruikt; onbewerkte examens worden herkenbaar gemarkeerd als mogelijke holdout. Lokale database-ID's en bestandspaden worden verwijderd, terwijl bronbestandsnamen en SHA-256-hashes behouden blijven om PDF's uit de examenbibliotheek betrouwbaar te koppelen. De detectoren worden niet automatisch aangepast.
+Versie 0.19.12 maakt de leerprofielen onafhankelijker: per examen, taak en bron-PDF telt alleen de laatst opgeslagen beoordeling mee. Een vraagstartkenmerk vereist minimaal vijf labels uit drie examens; fragmentgrensleren vereist minimaal vijf correcties uit drie examens. De append-only historie blijft bewaard. De volledige leerdata-export is uitgebreid met tijdstempels en revisienummers, en ontbrekende documentmetadata wordt aangevuld vanuit de bevestigde examenmetadata. De detectoren blijven hulpmiddelen voor rangschikking en voorstellen; de docent blijft beslisser.
 
 ## Recente ontwikkelstappen
 
+- **0.19.12:** leerprofielen tellen alleen de laatste review per examen/taak/bron-PDF, vereisen spreiding over onafhankelijke examens, en de export bewaart feedbackrevisies en normaliseert documentmetadata.
 - **0.19.11:** volledige examenleerexport met afgeronde workflowstappen, bronbestandskoppeling en afzonderlijke markering van onbewerkte holdout-examens.
 
 ## Recente ontwikkelstappen
@@ -82,7 +83,7 @@ Versies 0.18 en 0.19 gebruiken bewust dezelfde gegevensmap `examenverwerker/data
 
 Na een volledig geslaagde GitHub Actions-test bouwt de ontwikkelbranch automatisch
 een Windows-testpakket. Open de geslaagde workflowrun bij pull request #44 en
-download het artifact **examenverwerker-0.19.11-test**. Pak het artifact één keer
+download het artifact **examenverwerker-0.19.12-test**. Pak het artifact één keer
 uit in een eigen testmap en start daarna `start-test.bat`.
 
 De testlauncher gebruikt een afzonderlijke gegevensmap. Importeer voor de test
@@ -94,7 +95,7 @@ beoordeeld en samengevoegd.
 
 - Start de applicatie vanuit deze map met `start.bat` of `start.ps1`. De scripts tonen bij het starten de versie en de lokale URL.
 - De startprocedure zoekt een vrije poort vanaf 8000 tot en met 8010. Als bijvoorbeeld een oudere instantie nog op poort 8000 draait, wordt deze niet afgesloten; de nieuwe instantie start op 8001. De browser wordt naar de nieuwe instantie geleid.
-- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.11** staan.
+- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.12** staan.
 - Als geen vrije poort wordt gevonden, sluit dan een oude lokale examenverwerker en start opnieuw. Er worden nooit automatisch bestaande processen beëindigd.
 
 
