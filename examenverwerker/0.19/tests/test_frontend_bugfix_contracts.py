@@ -295,7 +295,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
     def test_stitched_boundary_drag_is_coalesced_to_animation_frames(self):
         js = APP_JS.read_text(encoding="utf-8")
         start = js.index("let boundaryDragFrame = 0;")
-        end = js.index("const stopBoundaryDrag = () =>", start)
+        end = js.index("const stopBoundaryDrag = event =>", start)
         drag = js[start:end]
         stop = js[end:js.index("overlay.addEventListener('pointerup', stopBoundaryDrag)", end)]
 
