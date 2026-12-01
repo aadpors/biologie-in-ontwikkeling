@@ -1,6 +1,6 @@
 """Regressietests voor de uitlegbare zelflerende detectielaag."""
 import tempfile
-import unittest
+import unittest\n\nfrom examenverwerker.learning_diagnostics import changed_paths, summarize_records
 from pathlib import Path
 
 from examenverwerker.learning import (
@@ -386,6 +386,33 @@ class LearningTests(unittest.TestCase):
             800, questions
         )
         self.assertEqual(result[0], context)
+
+
+class LearningDiagnosticsTests(unittest.TestCase):
+    def test_changed_paths_identifies_only_structural_fields(self):
+        automatic = {"type": "context", "bounds": {"top": 10, "bottom": 50}, "items": [1, 2]}
+        accepted = {"type": "vraag", "bounds": {"top": 10, "bottom": 60}, "items": [1, 3]}
+        self.assertEqual(changed_paths(automatic, accepted), ["bounds.bottom", "items", "type"])
+
+    def test_missing_keys_are_reported(self):
+        self.assertEqual(changed_paths({"a": 1}, {"a": 1, "b": 2}), ["b"])
+
+    def test_summary_groups_records_and_orders_paths_by_frequency(self):
+        records = [
+            {"stage": "fragment", "automatic": {"a": 1, "b": 2}, "accepted": {"a": 2, "b": 2}},
+            {"stage": "fragment", "automatic": {"a": 1, "b": 1}, "accepted": {"a": 2, "b": 3}},
+            {"stage": "question", "automatic": {}, "accepted": {}},
+        ]
+        result = summarize_records(records)
+        fragment = result["stages"]["fragment"]
+        self.assertEqual(fragment["records"], 2)
+        self.assertEqual(fragment["records_with_changes"], 2)
+        self.assertEqual(fragment["changed_paths"], {"a": 2, "b": 1})
+        self.assertEqual(result["records_analyzed"], 3)
+        self.assertTrue(result["policy"]["no_detector_changes"])
+
+    def test_list_content_is_not_recursively_inspected(self):
+        self.assertEqual(changed_paths([{"text": "sensitive"}], [{"text": "different"}]), ["value"])
 
 
 if __name__ == "__main__":
