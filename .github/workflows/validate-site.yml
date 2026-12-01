@@ -61,7 +61,6 @@ jobs:
               - 'examenverwerker/0.14/**'
               - 'examenverwerker/0.15/**'
               - 'examenverwerker/0.16/**'
-              - 'examenverwerker/0.17/**'
               - 'examenverwerker/examenverwerker/**'
               - 'examenverwerker/static/**'
               - 'examenverwerker/templates/**'
