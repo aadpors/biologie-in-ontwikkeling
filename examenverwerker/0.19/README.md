@@ -59,13 +59,13 @@ De leerkring omvat vraagstarts, vraagfragmenten en contextfragmenten. Vraagstart
 ## Testpakket downloaden
 
 Na een volledig geslaagde GitHub Actions-test bouwt de ontwikkelbranch automatisch
-een Windows-testpakket. Open de geslaagde workflowrun bij pull request #43 en
+een Windows-testpakket. Open de geslaagde workflowrun bij pull request #44 en
 download het artifact **examenverwerker-0.19.0-test**. Pak het artifact één keer
 uit in een eigen testmap en start daarna `start-test.bat`.
 
 De testlauncher gebruikt een afzonderlijke gegevensmap. Importeer voor de test
 een kopie van een examen; de bestaande examenbibliotheek wordt niet gewijzigd.
-Gebruik het pakket niet als productieversie zolang pull request #43 niet is
+Gebruik het pakket niet als productieversie zolang pull request #44 niet is
 beoordeeld en samengevoegd.
 
 ## Lokale start en versies herkennen
