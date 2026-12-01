@@ -39,8 +39,8 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
 
     def test_real_multiple_choice_still_has_lettered_options(self):
         text = (
-            "Welke uitspraak is juist?\\n"
-            "A. De eerste mogelijkheid.\\n"
+            "Welke uitspraak is juist?\n"
+            "A. De eerste mogelijkheid.\n"
             "B. De tweede mogelijkheid."
         )
         options = detect_options(text)
@@ -48,8 +48,8 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
 
     def test_wrapped_option_text_keeps_all_lines(self):
         text = (
-            "A. De eerste regel van een lang antwoord\\n"
-            "   loopt door op de tweede regel en bevat extra uitleg.\\n"
+            "A. De eerste regel van een lang antwoord\n"
+            "   loopt door op de tweede regel en bevat extra uitleg.\n"
             "B. Een ander antwoord."
         )
         options = detect_options(text)
