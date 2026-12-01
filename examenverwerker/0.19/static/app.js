@@ -3161,7 +3161,7 @@ async function renderQuestionAnalysisStage() {
         <div class="analysis-option-row" data-option-row="${questionNumber}" data-option-letter="${option.letter}">
           <strong class="analysis-option-letter">${option.letter}</strong>
           <div class="analysis-option-content">
-            <textarea rows="3" data-option-text="${n}" data-option-letter="${option.letter}"
+            <textarea rows="3" data-option-text="${questionNumber}" data-option-letter="${option.letter}"
               placeholder="Tekst (optioneel bij een afbeelding)"
               aria-label="Tekst van antwoordoptie ${option.letter}">${escapeHtml(option.text || '')}</textarea>
             ${option.image_data ? `<img class="analysis-option-preview" src="${option.image_data}" alt="Afbeelding bij antwoordoptie ${option.letter}">` : '<span class="analysis-option-no-image">Geen afbeelding toegevoegd</span>'}
@@ -3185,7 +3185,7 @@ async function renderQuestionAnalysisStage() {
         <div class="analysis-option-row" data-option-row="${number}" data-option-letter="${option.letter}">
           <strong class="analysis-option-letter">${option.letter}</strong>
           <div class="analysis-option-content">
-            <textarea rows="3" data-option-text="${n}" data-option-letter="${option.letter}"
+            <textarea rows="3" data-option-text="${number}" data-option-letter="${option.letter}"
               placeholder="Tekst (optioneel bij een afbeelding)"
               aria-label="Tekst van antwoordoptie ${option.letter}">${escapeHtml(option.text || '')}</textarea>
             ${option.image_data ? `<img class="analysis-option-preview" src="${option.image_data}" alt="Afbeelding bij antwoordoptie ${option.letter}">` : '<span class="analysis-option-no-image">Geen afbeelding toegevoegd</span>'}
