@@ -1,3 +1,10 @@
+# Versie 0.19.1 — meerregelige antwoordopties en juiste gesloten antwoordvorm
+
+- Antwoordopties in stap 4 worden in meerregelige tekstvelden getoond en bewerkt. Regeleinden blijven bij automatisch opslaan en eindcontrole behouden.
+- Genummerde opdrachten waarbij achter iedere uitspraak juist/onjuist moet worden genoteerd, krijgen de gesloten antwoordvorm zonder fictieve A/B-meerkeuzeopties.
+- Regressietests toegevoegd voor meerregelige opties en juist/onjuist-beoordeling per genummerde uitspraak.
+- Versieaanduidingen, Windows-rooktest en testartifact bijgewerkt naar 0.19.1.
+
 # Versie 0.19.0 — stabiele fragmentbediening en documentgerichte synchronisatie
 
 - Behoudt de volledige verwerkingslogica van 0.18.19; deze release bevat uitsluitend gerichte verbeteringen aan de bediening van de gestitchte fragmentreview.
