@@ -59,6 +59,39 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn(".stage-panel.supplement-fragments-stage .stitched-image-wrap img", css)
         self.assertIn("height: auto !important;", css)
 
+    def test_manual_closed_answer_selection_calls_server_redetection(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        # Een docent kan een gemiste gesloten antwoordvorm handmatig kiezen.
+        # Die keuze moet de serverherkenning starten en de voorgestelde opties
+        # direct in dezelfde editor tonen.
+        start = js.index("if (input.value === 'gesloten' && !optionReviewState.has(number))")
+        end = js.index("        refreshComplete();", start)
+        block = js[start:end]
+        self.assertIn("/question-analysis/closed-options", block)
+        self.assertIn("optionState.set(number, detected.options)", block)
+        self.assertIn("renderOptionRows(card, number)", block)
+        self.assertIn("notifyOptionChange(card)", block)
+
+    def test_closed_answer_redetection_cannot_overwrite_manual_options(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("if (input.value === 'gesloten' && !optionReviewState.has(number))")
+        end = js.index("        refreshComplete();", start)
+        block = js[start:end]
+        # Handmatige wijzigingen en verouderde async-antwoorden zijn leidend.
+        self.assertIn("optionReviewState.has(number)", block)
+        self.assertIn("closedDetectionRequest.get(number) !== requestId", block)
+        self.assertIn("?.value !== 'gesloten'", block)
+        self.assertIn("optionReviewState.add(number)", js)
+
+    def test_closed_answer_redetection_failure_keeps_manual_editor_available(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("if (input.value === 'gesloten' && !optionReviewState.has(number))")
+        end = js.index("        refreshComplete();", start)
+        block = js[start:end]
+        self.assertIn("catch (error)", block)
+        self.assertIn("Herkenning niet gelukt:", block)
+        self.assertIn("Voeg de alternatieven zo nodig handmatig toe.", block)
+
     def test_answer_review_restore_tolerates_older_saved_records_without_supplement_field(self):
         backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
         # Oude reviews kunnen het supplementveld missen; herstel moet .get() gebruiken.
