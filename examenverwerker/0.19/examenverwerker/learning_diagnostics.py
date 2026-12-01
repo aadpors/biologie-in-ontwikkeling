@@ -116,7 +116,10 @@ def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, 
         # automatische kenmerken, de definitieve structuur en gewijzigde
         # velden blijven over. Vraag- en antwoordteksten worden nooit gelezen.
         if stage.startswith("question_analysis:"):
-            automatic_questions = record.get("automatic", {}).get("questions", {})
+            automatic_data = record.get("automatic", {})
+            automatic_questions = (
+                automatic_data.get("questions", {}) if isinstance(automatic_data, dict) else {}
+            )
             accepted_questions = accepted_data.get("questions", {})
             if not isinstance(automatic_questions, dict) or not isinstance(accepted_questions, dict):
                 skipped += 1
@@ -132,15 +135,21 @@ def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, 
                 allowed_types = {"meerkeuze", "gesloten", "open", "onbekend"}
                 automatic_type = automatic.get("question_type")
                 accepted_type = accepted.get("question_type")
-                automatic_type = automatic_type if automatic_type in allowed_types else "onbekend"
-                accepted_type = accepted_type if accepted_type in allowed_types else "onbekend"
+                automatic_type = (
+                    automatic_type if isinstance(automatic_type, str) and automatic_type in allowed_types
+                    else "onbekend"
+                )
+                accepted_type = (
+                    accepted_type if isinstance(accepted_type, str) and accepted_type in allowed_types
+                    else "onbekend"
+                )
 
                 def option_signature(value: Any) -> tuple[int, str, int]:
                     options = value if isinstance(value, list) else []
                     valid = [item for item in options if isinstance(item, dict)]
                     letters = "".join(sorted(
-                        str(item.get("letter")) for item in valid
-                        if item.get("letter") in set("ABCDEF")
+                        item["letter"] for item in valid
+                        if isinstance(item.get("letter"), str) and item["letter"] in "ABCDEF"
                     ))
                     image_count = sum(bool(item.get("has_image")) for item in valid)
                     return len(valid), letters, image_count
@@ -277,7 +286,7 @@ def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, 
         cases.append({
             "case_id": f"case-{case_id}",
             "stage": bucket["stage"],
-            "accepted": bucket["accepted"],
+            **({"accepted": bucket["accepted"]} if "accepted" in bucket else {}),
             "features": bucket.get("features", {}),
             "offsets": bucket.get("offsets", {}),
             **({"outcome": bucket["outcome"], "changed_fields": bucket["changed_fields"]}
