@@ -154,8 +154,7 @@ async function loadLibrary() {
     <article class="exam-row"><div class="doc-icon">PDF</div><div class="exam-row-details"><strong>${escapeHtml(exam.title)}</strong><p>${exam.published ? 'Gepubliceerd in examenbibliotheek' : (exam.confirmed ? 'Metadata bevestigd · nog niet gepubliceerd' : 'Metadata nog te bevestigen')} · geïmporteerd ${new Date(exam.created_at + 'Z').toLocaleDateString('nl-NL')}</p></div><button class="quiet" data-open="${exam.id}">Open werkruimte →</button>${exam.published ? `<button class="quiet" data-reopen-published="${exam.id}">Publicatie bewerken</button>` : `<button class="quiet danger-outline" data-delete-exam="${exam.id}" aria-label="Verwijder werkruimte ${escapeHtml(exam.title)}">Verwijderen</button>`}</article>
   `).join('') : '<p class="muted">Er zijn nog geen examens geïmporteerd.</p>';
   document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => openWorkspace(button.dataset.open)));
-  const learningButton = $('#openLearningDashboard');
-  if (learningButton) learningButton.addEventListener('click', showLearningDashboard);
+  setupGithubSync();
 
   // Verwijderen is alleen beschikbaar voor niet-gepubliceerde examens.
   // De tweede bevestiging noemt de examenaam en maakt duidelijk dat ook alle
@@ -3633,150 +3632,83 @@ async function renderQuestionAnalysisStage() {
   }
 }
 
-// Leerbankdashboard: samenvatting van feedback die daadwerkelijk in de
-// lokale database is opgeslagen. Dit dashboard wijzigt geen detectieregels.
-async function showLearningDashboard() {
-  const target = $('#learningDashboard');
-  if (!target) return;
 
-  // Laat direct zien dat de lokale leerbank wordt opgehaald.
-  target.hidden = false;
-  target.innerHTML = '<p class="muted">Leerdata laden…</p>';
-
+/* GitHub-synchronisatie: de gebruiker configureert de verbinding één keer.
+   Daarna worden alleen bevestigde workflowmomenten automatisch geüpload. */
+async function refreshGithubSyncStatus() {
+  const statusTarget = $('#githubSyncStatus');
+  if (!statusTarget) return;
   try {
-    const overview = await api('/api/learning/overview');
-    const diagnostics = await api('/api/learning/diagnostics');
-    const stages = Object.entries(overview.stages || {});
-    const totalExamples = stages.reduce((sum, item) => sum + item[1].examples, 0);
-    const independentStages = Object.entries(
-      diagnostics.independent_evidence?.stages || {}
-    );
-    const regressionCases = diagnostics.regression_cases?.cases || [];
-    const layoutFamilies = diagnostics.layout_families?.families || [];
-
-    // Bouw kleine HTML-fragmenten vooraf op. Zo blijven de templates leesbaar
-    // en worden alle uit de database afkomstige labels eerst ge-escaped.
-    const stageMarkup = stages.length
-      ? stages.map(([stage, value]) => `
-          <div class="learning-stage-row">
-            <span>${escapeHtml(stage)}</span>
-            <strong>${value.examples} voorbeelden · ${value.records} records</strong>
-          </div>`).join('')
-      : '<p>Nog geen feedbackrecords gevonden.</p>';
-
-    const correctionMarkup = Object.entries(diagnostics.stages || {}).map(
-      ([stage, details]) => `
-        <section class="learning-stage-diagnostic">
-          <strong>${escapeHtml(stage)}</strong>
-          <p>${details.records_with_changes} records met afwijkingen van ${details.records}</p>
-          ${Object.entries(details.changed_paths || {}).slice(0, 8).map(
-            ([field, count]) => `
-              <div class="learning-stage-row">
-                <span>${escapeHtml(field)}</span>
-                <strong>${count}</strong>
-              </div>`
-          ).join('')}
-        </section>`
-    ).join('');
-
-    const independentMarkup = independentStages.length
-      ? independentStages.map(([stage, details]) => `
-          <div class="learning-stage-row">
-            <span>${escapeHtml(stage)}</span>
-            <strong>${details.independent_exams} examens · ${details.observations} observaties</strong>
-          </div>`).join('')
-      : '<p>Nog geen onafhankelijke examendekking beschikbaar.</p>';
-
-    const layoutMarkup = layoutFamilies.length
-      ? layoutFamilies.slice(0, 8).map(family => `
-          <div class="learning-stage-row">
-            <span>${escapeHtml(family.signature)}</span>
-            <strong>${family.independent_exam_count} examens · ${family.example_count} voorbeelden</strong>
-          </div>`).join('')
-      : '<p>Nog geen complete layoutfamilies beschikbaar.</p>';
-
-    // Toon alleen de eerste twaalf unieke casussen in het dashboard.
-    // De volledige, inhoudsarme inventaris blijft via de API beschikbaar.
-    const caseMarkup = regressionCases.slice(0, 12).map(item => {
-      const isQuestionAnalysis = Boolean(item.outcome);
-      const caseLabel = isQuestionAnalysis
-        ? `vraaganalyse · ${item.changed_fields?.length ? 'gecorrigeerd: ' + item.changed_fields.join(', ') : 'geen veldcorrectie'}`
-        : (item.accepted ? 'geaccepteerd' : 'afgewezen');
-      const featureText = JSON.stringify({
-        features: item.features,
-        offsets: item.offsets,
-        outcome: item.outcome,
-        changed_fields: item.changed_fields
-      });
-      return `
-        <details class="learning-regression-case">
-          <summary>
-            <span>${escapeHtml(item.stage)} · ${escapeHtml(caseLabel)}</span>
-            <strong>${item.independent_exam_count} examens / ${item.observation_count} observaties</strong>
-          </summary>
-          <code>${escapeHtml(featureText)}</code>
-          <small>${escapeHtml(item.case_id)}</small>
-        </details>`;
-    }).join('');
-
-    target.innerHTML = `
-      <div class="learning-dashboard">
-        <div class="learning-metric">
-          <strong>${overview.feedback_records}</strong>
-          <span>feedbackrecords</span>
-        </div>
-        <div class="learning-metric">
-          <strong>${totalExamples}</strong>
-          <span>beoordeelde voorbeelden</span>
-        </div>
-        <p class="muted">Docentbeslissingen blijven leidend. Deze diagnostiek past geen detectieregels aan.</p>
-
-        <h3>Feedback per taak</h3>
-        <div class="learning-stage-list">${stageMarkup}</div>
-
-        <h3>Terugkerende correctiegebieden</h3>
-        <div class="learning-diagnostics">
-          ${correctionMarkup || '<p>Nog geen vergelijkbare correcties.</p>'}
-        </div>
-        <p class="muted">Frequenties van afwijkende structuurvelden, geen foutscore.</p>
-
-        <h3>Onafhankelijke examendekking</h3>
-        <div class="learning-stage-list">${independentMarkup}</div>
-        <p class="muted">Meerdere correcties binnen één examen tellen als observaties, maar slechts als één onafhankelijk examen.</p>
-
-        <h3>Layoutfamilies</h3>
-        <div class="learning-stage-list">${layoutMarkup}</div>
-        <p class="muted">${layoutFamilies.length} complete families; onvolledige lay-outbeschrijvingen worden uitgesloten.</p>
-
-        <h3>Reproduceerbare regressiecasussen</h3>
-        <p class="muted">${regressionCases.length} unieke inhoudsarme casussen; maximaal 12 worden hier getoond.</p>
-        <div class="learning-regression-cases">
-          ${caseMarkup || '<p>Er zijn nog onvoldoende expliciet gelabelde voorbeelden voor regressiecasussen.</p>'}
-        </div>
-
-        <button id="downloadLearningExport" class="quiet">Volledige leerdata exporteren</button>
-        <p id="learningExportStatus" class="muted" role="status"></p>
-      </div>`;
-
-    // De export bevat afgeronde workflow-evidence, maar geen lokale database-ID's, bestandspaden of PDF-bestanden.
-    $('#downloadLearningExport').addEventListener('click', async () => {
-      try {
-        const exported = await api('/api/learning/export');
-        const blob = new Blob([JSON.stringify(exported, null, 2)], {
-          type: 'application/json'
-        });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'examenverwerker-leerdataset.json';
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        $('#learningExportStatus').textContent = 'Exportbestand aangemaakt.';
-      } catch (error) {
-        $('#learningExportStatus').textContent = error.message;
-      }
-    });
+    const status = await api('/api/sync/status');
+    const badge = $('#githubSyncBadge');
+    const nowButton = $('#githubSyncNow');
+    const repoInput = $('#githubSyncRepository');
+    const branchInput = $('#githubSyncBranch');
+    if (repoInput && status.repository && !repoInput.value) repoInput.value = status.repository;
+    if (branchInput && status.branch) branchInput.value = status.branch;
+    if (badge) {
+      badge.textContent = status.running ? 'Bezig' : (status.configured ? 'Verbonden' : 'Niet ingesteld');
+      badge.classList.toggle('status-pill-success', Boolean(status.configured && !status.running));
+    }
+    if (nowButton) nowButton.disabled = !status.configured || status.running;
+    const details = [];
+    if (status.repository) details.push(status.repository + '/' + status.branch);
+    if (status.running) details.push('Synchronisatie loopt op de achtergrond.');
+    else if (status.last_message) details.push(status.last_message);
+    if (status.last_sync_at) details.push('Laatste synchronisatie: ' + new Date(status.last_sync_at).toLocaleString('nl-NL'));
+    if (status.warnings?.length) details.push(status.warnings.length + ' aandachtspunt(en); zie hieronder.');
+    statusTarget.textContent = details.join(' · ') || 'Nog niet ingesteld.';
+    const message = $('#githubSyncMessage');
+    if (message && status.last_status === 'error') message.textContent = status.last_message;
+    if (status.warnings?.length && message) message.textContent = status.warnings.join(' ');
   } catch (error) {
-    target.innerHTML = `<p class="form-error">Leerbank niet beschikbaar: ${escapeHtml(error.message)}</p>`;
+    statusTarget.textContent = 'Synchronisatiestatus niet beschikbaar: ' + error.message;
   }
+}
+
+function setupGithubSync() {
+  const form = $('#githubSyncForm');
+  if (!form) return;
+  form.onsubmit = async event => {
+    event.preventDefault();
+    const button = $('#githubSyncSave');
+    const message = $('#githubSyncMessage');
+    button.disabled = true;
+    message.textContent = 'Verbinding met GitHub testen…';
+    try {
+      await api('/api/sync/config', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          repository: $('#githubSyncRepository').value.trim(),
+          branch: $('#githubSyncBranch').value.trim() || 'main',
+          token: $('#githubSyncToken').value
+        })
+      });
+      // Wis het veld direct; de token blijft uitsluitend in de OS-sleutelkluis.
+      $('#githubSyncToken').value = '';
+      message.textContent = 'GitHub-verbinding opgeslagen. De eerste synchronisatie wordt gestart.';
+      await api('/api/sync/run', {method:'POST'});
+      await refreshGithubSyncStatus();
+    } catch (error) {
+      message.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  };
+  $('#githubSyncNow').onclick = async () => {
+    const button = $('#githubSyncNow');
+    button.disabled = true;
+    $('#githubSyncMessage').textContent = 'Synchronisatie gestart…';
+    try {
+      await api('/api/sync/run', {method:'POST'});
+      await refreshGithubSyncStatus();
+    } catch (error) {
+      $('#githubSyncMessage').textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  };
+  $('#githubSyncRefresh').onclick = refreshGithubSyncStatus;
+  refreshGithubSyncStatus();
 }
