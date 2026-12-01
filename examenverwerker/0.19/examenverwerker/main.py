@@ -39,6 +39,7 @@ from .context_detection import generate_context_candidates, validate_context_rev
 from .storage import Store, resolve_shared_data_root
 from . import __version__
 from .learning import (question_start_features, build_learning_profile, learned_adjustment,
+                       latest_feedback_snapshots,
                        build_boundary_learning_profile, build_context_learning_profile,
                        apply_context_range_learning, learned_boundary_overrides,
                        apply_stitched_boundary_learning,
@@ -935,8 +936,18 @@ def _load_document_question_starts(exam_id: str, document_type: str):
     # blijven volledig intact; leren kan dus geen kandidaat stilzwijgend
     # goedkeuren of verwijderen.
     training_examples = []
-    for record in STORE.list_fragment_feedback(f"question_starts:{document_type}"):
-        training_examples.extend(record["accepted"].get("examples", []))
+    # Gebruik per examen en bron-PDF alleen de laatste review. De append-only
+    # historie blijft behouden, maar tussentijdse opslagen mogen het profiel
+    # niet zwaarder laten leunen op één examen.
+    training_records = latest_feedback_snapshots(
+        STORE.list_fragment_feedback(f"question_starts:{document_type}")
+    )
+    for record in training_records:
+        for example in record["accepted"].get("examples", []):
+            training_examples.append({
+                **example,
+                "exam_id": record.get("exam_id"),
+            })
     learning_profile = build_learning_profile(training_examples)
     for candidate in result["candidates"]:
         page = result["pages"][candidate["page_index"]]
@@ -3231,13 +3242,17 @@ def get_learning_profile(exam_id: str):
     """Toon transparant wat de detectie uit eerdere reviews heeft geleerd."""
     if not STORE.get_exam(exam_id):
         raise HTTPException(404, "Examen niet gevonden.")
+    all_feedback = latest_feedback_snapshots(STORE.list_fragment_feedback())
     examples = []
-    for record in STORE.list_fragment_feedback():
+    for record in all_feedback:
         if not record["stage"].startswith("question_starts:"):
             continue
-        examples.extend(record["accepted"].get("examples", []))
+        for example in record["accepted"].get("examples", []):
+            examples.append({
+                **example,
+                "exam_id": record.get("exam_id"),
+            })
     profile = build_learning_profile(examples)
-    all_feedback = STORE.list_fragment_feedback()
     boundary_profile = build_boundary_learning_profile(all_feedback)
     context_profile = build_context_learning_profile(all_feedback)
     return {
