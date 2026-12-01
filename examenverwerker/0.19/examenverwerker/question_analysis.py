@@ -401,7 +401,12 @@ def detect_closed_answer_options(text: str) -> list[dict[str, str]]:
 
 def detect_question_type(text: str, options: list[dict[str, str]]) -> tuple[str, str]:
     """Bepaal een voorzichtig typevoorstel plus een leesbare reden."""
-    lowered = text.casefold()
+    # Normaliseer spaties rond schuine strepen. PDF-tekstextractie zet
+    # bijvoorbeeld "juist / onjuist" vaak met spaties uiteen; zonder deze
+    # normalisatie kan de optieherkenning A/B het vraagtype naar meerkeuze
+    # trekken, terwijl de inhoud een gesloten juist/onjuist-vraag is.
+    lowered = re.sub(r"\\s*/\\s*", "/", text.casefold())
+    lowered = re.sub(r"\\s+", " ", lowered)
     closed_signals = (
         ("juist of onjuist", "juist/onjuist"),
         ("juist/onjuist", "juist/onjuist"),
