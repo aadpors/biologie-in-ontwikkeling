@@ -1,6 +1,10 @@
-# Examenverwerker 0.19.10
+# Examenverwerker 0.19.11
 
-Versie 0.19.10 breidt de lokale leerdiagnostiek uit met een reproduceerbare export die feedbackrecords pseudoniem per examen groepeert. Expliciete docentcorrecties worden samengevat naar terugkerende correctievelden, onafhankelijke examendekking, complete layoutfamilies en reproduceerbare regressiecasussen. De casusuitvoer bevat uitsluitend toegestane discrete kenmerken en relatieve grensoffsets; examen-ID's, vraag-/paginanummers, bronbestanden en tekstinhoud worden uitgesloten. Detectoren worden niet automatisch aangepast.
+Versie 0.19.11 breidt de leerexport uit van alleen losse feedbackrecords naar de volledige, afgeronde workflow-evidence per examen. Daardoor zijn ook correcties op vraagstarts, fragmenten, vraagtypen, punten, antwoordopties en documentkoppelingen beschikbaar voor analyse. Niet-afgeronde stappen worden niet als trainingsvoorbeeld gebruikt; onbewerkte examens worden herkenbaar gemarkeerd als mogelijke holdout. Lokale database-ID's en bestandspaden worden verwijderd, terwijl bronbestandsnamen en SHA-256-hashes behouden blijven om PDF's uit de examenbibliotheek betrouwbaar te koppelen. De detectoren worden niet automatisch aangepast.
+
+## Recente ontwikkelstappen
+
+- **0.19.11:** volledige examenleerexport met afgeronde workflowstappen, bronbestandskoppeling en afzonderlijke markering van onbewerkte holdout-examens.
 
 ## Recente ontwikkelstappen
 
@@ -78,7 +82,7 @@ Versies 0.18 en 0.19 gebruiken bewust dezelfde gegevensmap `examenverwerker/data
 
 Na een volledig geslaagde GitHub Actions-test bouwt de ontwikkelbranch automatisch
 een Windows-testpakket. Open de geslaagde workflowrun bij pull request #44 en
-download het artifact **examenverwerker-0.19.10-test**. Pak het artifact één keer
+download het artifact **examenverwerker-0.19.11-test**. Pak het artifact één keer
 uit in een eigen testmap en start daarna `start-test.bat`.
 
 De testlauncher gebruikt een afzonderlijke gegevensmap. Importeer voor de test
