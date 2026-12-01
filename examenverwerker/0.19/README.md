@@ -1,6 +1,6 @@
-# Examenverwerker 0.19
+# Examenverwerker 0.19.1
 
-Versie 0.19.1 is een zelfstandige voortzetting van de werkende versie 0.18.19. De PDF-verwerking, herkenning, leerlaag, opslaglogica en workflowstappen zijn ongewijzigd overgenomen. Deze release beperkt zich tot stabieler slepen van fragmentgrenzen en synchronisatie van de examenafbeelding en de fragmentinspecteur op basis van de positie in het brondocument.
+Versie 0.19.1 is een zelfstandige voortzetting van de werkende versie 0.18.19. Naast de documentgerichte synchronisatie bevat deze onderhoudsrelease gerichte verbeteringen aan grensbediening, meerregelige antwoordopties, gesloten antwoordvormen, hergebruik van contextbeelden en diagnose van trage of mislukte API-verzoeken.
 
 ## Zelflerende detectie
 
