@@ -2016,24 +2016,29 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
       return snapBoundary(raw);
     };
 
-    // Synchroniseer de twee onafhankelijke scrollvakken op basis van hun
-    // relatieve voortgang. Zo blijft de rechter fragmentlijst meelopen met de
-    // lange examenstrook, en andersom. De guard voorkomt een scroll-lus.
+    // Koppel de twee scrollvakken aan de inhoud van het brondocument, niet
+    // aan hun relatieve scrollpercentage. De examenstrook bevat duizenden
+    // beeldpixels; de inspector bevat compacte, gegroepeerde fragmentkaarten.
+    // Een procentuele koppeling laat die twee verschillende structuren daarom
+    // onvermijdelijk uit de pas lopen.
     const stitchedView = imageScroll;
     const inspector = panel.querySelector('.stitched-inspector');
     let syncingScroll = false;
     let suppressScrollSync = false;
     let scrollSyncReleaseTimer = null;
+    let scrollSyncFrame = 0;
+
+    // Programmatic scroll-events worden door de browser asynchroon verstuurd.
+    // Bewaar de verwachte doelpositie per scrollvak, zodat het terugkerende
+    // event niet als een nieuwe handmatige scroll wordt geïnterpreteerd.
+    const programmaticScrollTargets = new WeakMap();
 
     // Bij een klik op een fragment moet alleen het andere paneel naar de
-    // bijbehorende regel springen. De automatische tweerichtingssynchronisatie
-    // mag die programmatische sprong niet terugkaatsen naar het paneel waarop
-    // de gebruiker zojuist heeft geklikt.
+    // bijbehorende regel springen. De automatische synchronisatie mag die
+    // expliciete sprong niet terugkaatsen naar het paneel waarop is geklikt.
     const pauseScrollSync = () => {
       suppressScrollSync = true;
       clearTimeout(scrollSyncReleaseTimer);
-      // scrollend wordt in moderne browsers gebruikt; de timer is de
-      // terugval voor browsers die dat event niet ondersteunen.
       scrollSyncReleaseTimer = setTimeout(() => {
         suppressScrollSync = false;
       }, 1200);
@@ -2045,13 +2050,116 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
     imageScroll.addEventListener('scrollend', resumeScrollSync, {passive:true});
     inspector.addEventListener('scrollend', resumeScrollSync, {passive:true});
 
+    // De verticale positie van het midden van het afbeeldingsvenster,
+    // teruggerekend naar de oorspronkelijke pixelhoogte van de stitch-PNG.
+    const getDocumentYAtImageCenter = () => {
+      const renderedHeight = img.getBoundingClientRect().height;
+      if (!renderedHeight) return null;
+      const viewportCenter = imageScroll.scrollTop + imageScroll.clientHeight / 2;
+      return Math.max(0, Math.min(
+        result.height,
+        viewportCenter * result.height / renderedHeight
+      ));
+    };
+
+    // Zoek het fragment dat de zichtbare documentpositie bevat. Tussen twee
+    // fragmenten kiezen we het dichtstbijzijnde fragment. Zo blijft de
+    // inspector bij hetzelfde inhoudelijke documentdeel, ook wanneer de
+    // fysieke fragmenten rechts in contextgroepen zijn gerangschikt.
+    const closestEntryForDocumentY = documentY => {
+      let closest = null;
+      let closestDistance = Infinity;
+      for (const entry of list.querySelectorAll('.stitched-list-entry[data-document-top]')) {
+        const top = Number(entry.dataset.documentTop);
+        const bottom = Number(entry.dataset.documentBottom);
+        if (!Number.isFinite(top) || !Number.isFinite(bottom)) continue;
+        const distance = documentY < top ? top - documentY
+          : documentY > bottom ? documentY - bottom : 0;
+        if (distance < closestDistance) {
+          closest = entry;
+          closestDistance = distance;
+        }
+        if (distance === 0) break;
+      }
+      return closest;
+    };
+
+    // Omgekeerde richting: bepaal welke fragmentkaart het dichtst bij het
+    // midden van de inspector staat. De afbeelding springt dan naar precies
+    // dat fragment, in plaats van met een kunstmatig scrollpercentage mee te
+    // bewegen.
+    const closestEntryForInspectorCenter = () => {
+      const entries = list.querySelectorAll('.stitched-list-entry[data-document-top]');
+      const centerY = inspector.getBoundingClientRect().top + inspector.clientHeight / 2;
+      let closest = null;
+      let closestDistance = Infinity;
+      for (const entry of entries) {
+        const rect = entry.getBoundingClientRect();
+        if (!rect.height) continue;
+        const distance = Math.abs((rect.top + rect.bottom) / 2 - centerY);
+        if (distance < closestDistance) {
+          closest = entry;
+          closestDistance = distance;
+        }
+      }
+      return closest;
+    };
+
+    // Bereken de scrollpositie waarmee een fragmentkaart bovenaan de
+    // inspector zichtbaar wordt. Gebruik geen scrollIntoView(): dat kan ook
+    // de hele pagina buiten de werkruimte laten bewegen.
+    const inspectorPositionForEntry = entry => {
+      const target = entry.querySelector('.stitched-list-item') || entry;
+      const inspectorRect = inspector.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      return inspector.scrollTop + targetRect.top - inspectorRect.top - 12;
+    };
+
+    // Bereken de scrollpositie waarmee het midden van hetzelfde fragment in
+    // het midden van de examenstrook komt te staan.
+    const imagePositionForEntry = entry => {
+      const button = entry.querySelector('[data-select-fragment]');
+      const index = Number(button?.dataset.selectFragment);
+      const item = selections[index];
+      const renderedHeight = img.getBoundingClientRect().height;
+      if (!item || !renderedHeight || !result.height) return null;
+      const documentCenter = (Number(item.top) + Number(item.bottom)) / 2;
+      return documentCenter / result.height * renderedHeight - imageScroll.clientHeight / 2;
+    };
+
+    // Verwerk snelle scroll-events maximaal eenmaal per beeldframe. Een
+    // terugkerend programmatic scroll-event wordt herkend en niet opnieuw
+    // naar het eerste paneel vertaald; daarmee verdwijnt de kleine
+    // heen-en-weerbeweging die tijdens grensslepen kon ontstaan.
     const syncScroll = (source, target) => {
       if (syncingScroll || suppressScrollSync) return;
-      syncingScroll = true;
-      const sourceRange = Math.max(1, source.scrollHeight - source.clientHeight);
-      const targetRange = Math.max(0, target.scrollHeight - target.clientHeight);
-      target.scrollTop = source.scrollTop / sourceRange * targetRange;
-      requestAnimationFrame(() => { syncingScroll = false; });
+      const expected = programmaticScrollTargets.get(source);
+      if (expected !== undefined) {
+        programmaticScrollTargets.delete(source);
+        if (Math.abs(source.scrollTop - expected) < 1.5) return;
+      }
+      if (scrollSyncFrame) cancelAnimationFrame(scrollSyncFrame);
+      scrollSyncFrame = requestAnimationFrame(() => {
+        scrollSyncFrame = 0;
+        if (suppressScrollSync) return;
+        let nextPosition = null;
+        if (source === imageScroll) {
+          const documentY = getDocumentYAtImageCenter();
+          const entry = documentY === null ? null : closestEntryForDocumentY(documentY);
+          if (entry) nextPosition = inspectorPositionForEntry(entry);
+        } else {
+          const entry = closestEntryForInspectorCenter();
+          if (entry) nextPosition = imagePositionForEntry(entry);
+        }
+        if (!Number.isFinite(nextPosition)) return;
+        const maximum = Math.max(0, target.scrollHeight - target.clientHeight);
+        nextPosition = Math.max(0, Math.min(maximum, nextPosition));
+        if (Math.abs(target.scrollTop - nextPosition) < 1.5) return;
+        syncingScroll = true;
+        programmaticScrollTargets.set(target, nextPosition);
+        target.scrollTop = nextPosition;
+        requestAnimationFrame(() => { syncingScroll = false; });
+      });
     };
     imageScroll.addEventListener('scroll', () => syncScroll(imageScroll, inspector), {passive:true});
     inspector.addEventListener('scroll', () => syncScroll(inspector, stitchedView), {passive:true});
@@ -2148,25 +2256,31 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
         button.classList.toggle('active', buttonIndex === index);
       });
     });
-    overlay.addEventListener('pointermove', event => {
-      if (!boundaryDrag) return;
+    // Pointer-events kunnen vaker dan het scherm worden afgevuurd. Verwerk
+    // de laatst bekende muispositie daarom maximaal één keer per frame. Dat
+    // voorkomt onnodige herberekeningen en kleine visuele schokjes bij slepen.
+    let boundaryDragFrame = 0;
+    let latestBoundaryPointerY = null;
+    const applyBoundaryPointer = () => {
+      boundaryDragFrame = 0;
+      if (!boundaryDrag || latestBoundaryPointerY === null) return;
       const item = selections[boundaryDrag.index];
       if (!item) return;
+
       // Wanneer de cursor tijdens het grensslepen de rand van het
       // leesvenster nadert, scrollen we het lange document geleidelijk mee.
-      // Omdat de scrollcontainer en afbeelding verschuiven, berekenen we de
-      // beeldcoördinaat pas na de scrollbeweging opnieuw.
+      // De beeldcoördinaat wordt pas na die scrollbeweging opnieuw berekend.
       const scrollRect = imageScroll.getBoundingClientRect();
       const edgeZone = 48;
-      if (event.clientY < scrollRect.top + edgeZone && imageScroll.scrollTop > 0) {
-        const intensity = Math.min(1, (scrollRect.top + edgeZone - event.clientY) / edgeZone);
+      if (latestBoundaryPointerY < scrollRect.top + edgeZone && imageScroll.scrollTop > 0) {
+        const intensity = Math.min(1, (scrollRect.top + edgeZone - latestBoundaryPointerY) / edgeZone);
         imageScroll.scrollTop -= Math.max(2, 14 * intensity);
-      } else if (event.clientY > scrollRect.bottom - edgeZone
+      } else if (latestBoundaryPointerY > scrollRect.bottom - edgeZone
           && imageScroll.scrollTop < imageScroll.scrollHeight - imageScroll.clientHeight) {
-        const intensity = Math.min(1, (event.clientY - (scrollRect.bottom - edgeZone)) / edgeZone);
+        const intensity = Math.min(1, (latestBoundaryPointerY - (scrollRect.bottom - edgeZone)) / edgeZone);
         imageScroll.scrollTop += Math.max(2, 14 * intensity);
       }
-      const y = imageY(event);
+      const y = imageY({clientY:latestBoundaryPointerY});
       if (y === null) return;
       if (boundaryDrag.edge === 'top') {
         const snappedTop = snapBoundary(y, 0, item.bottom - 12, 'top');
@@ -2182,14 +2296,34 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
         element.style.top = `${item.top / result.height * 100}%`;
         element.style.height = `${(item.bottom - item.top) / result.height * 100}%`;
       }
+      // Houd de documentankers rechts actueel terwijl de docent een grens
+      // versleept. De fragmentkaart blijft zo aan hetzelfde documentdeel
+      // gekoppeld, ook wanneer de grens zelf onderweg verandert.
+      const entry = list.querySelector(`[data-select-fragment="${boundaryDrag.index}"]`)?.closest('.stitched-list-entry');
+      if (entry) {
+        entry.dataset.documentTop = String(item.top);
+        entry.dataset.documentBottom = String(item.bottom);
+      }
       const topInput = $('#fragmentTop');
       const bottomInput = $('#fragmentBottom');
       if (topInput) topInput.value = Math.round(item.top);
       if (bottomInput) bottomInput.value = Math.round(item.bottom);
       saveStatus.textContent = 'Grens verplaatst — opslaan na loslaten';
+    };
+    overlay.addEventListener('pointermove', event => {
+      if (!boundaryDrag) return;
+      latestBoundaryPointerY = event.clientY;
+      if (!boundaryDragFrame) boundaryDragFrame = requestAnimationFrame(applyBoundaryPointer);
     });
     const stopBoundaryDrag = () => {
       if (!boundaryDrag) return;
+      // Verwerk de allerlaatste pointerpositie nog voordat de dragstatus wordt
+      // afgesloten; anders kan een snelle pointerup de laatste pixel missen.
+      if (boundaryDragFrame) {
+        cancelAnimationFrame(boundaryDragFrame);
+        applyBoundaryPointer();
+      }
+      latestBoundaryPointerY = null;
       boundaryDrag = null;
       // Tijdens het slepen zijn de grenslijn en het gekleurde fragmentvlak
       // al rechtstreeks in de bestaande DOM bijgewerkt. Een volledige render
@@ -2431,7 +2565,7 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
             <div class="review-actions"><button type="button" class="quiet" id="deleteFragment">Fragment verwijderen</button></div>
           </div>` : '';
         return `
-          <div class="stitched-list-entry">
+          <div class="stitched-list-entry" data-document-top="${Number(item.top)}" data-document-bottom="${Number(item.bottom)}">
             <button type="button" class="stitched-list-item ${index===activeIndex?'active':''}" data-select-fragment="${index}">
               <strong>${escapeHtml(questionLabel(item))}</strong>
               <small>${Math.round(item.bottom-item.top)} px</small>
