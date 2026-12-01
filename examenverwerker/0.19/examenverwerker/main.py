@@ -42,7 +42,7 @@ from .learning import (question_start_features, build_learning_profile, learned_
                        build_boundary_learning_profile, build_context_learning_profile,
                        apply_context_range_learning, learned_boundary_overrides,
                        apply_stitched_boundary_learning,
-                       apply_stitched_context_learning)
+                       apply_stitched_context_learning, stitched_boundary_layout_features)
 
 ROOT = Path(__file__).resolve().parent.parent
 # De opslag staat buiten de versie-map. Bij de eerste start van 0.17 wordt
@@ -1654,6 +1654,14 @@ def get_stitched_opgaven(exam_id: str):
     # Pas die correcties alleen toe op nieuwe automatische voorstellen. De
     # handmatig opgeslagen selecties hierboven blijven altijd onaangeroerd.
     if proposed:
+        # Koppel elk automatisch voorstel aan kenmerken van de bladspiegel.
+        # De leerlaag kan daardoor correcties uit vergelijkbare pagina-indelingen
+        # gebruiken in plaats van één globale verschuiving voor het hele examen.
+        for item in proposed:
+            if item.get("type") == "vraag":
+                item["layout_features"] = stitched_boundary_layout_features(
+                    item, metadata.get("pages", []), white_rows
+                )
         boundary_profile = build_boundary_learning_profile(
             STORE.list_fragment_feedback()
         ).get("opgaven_stitched_pixels", {})
@@ -2159,6 +2167,9 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
                     "question_number": int(number),
                     "start_offset": round(float(accepted_item["top"]) - float(proposal["top"]), 2),
                     "end_offset": round(float(accepted_item["bottom"]) - float(proposal["bottom"]), 2),
+                    "layout_features": stitched_boundary_layout_features(
+                        accepted_item, stitched_metadata.get("pages", []), white_rows
+                    ),
                 })
         for accepted_item in clean:
             if accepted_item.get("type") != "context":
