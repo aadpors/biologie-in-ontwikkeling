@@ -1,9 +1,10 @@
-# Examenverwerker 0.19.12
+# Examenverwerker 0.19.13
 
-Versie 0.19.12 maakt de leerprofielen onafhankelijker: per examen, taak en bron-PDF telt alleen de laatst opgeslagen beoordeling mee. Een vraagstartkenmerk vereist minimaal vijf labels uit drie examens; fragmentgrensleren vereist minimaal vijf correcties uit drie examens. De append-only historie blijft bewaard. De volledige leerdata-export is uitgebreid met tijdstempels en revisienummers, en ontbrekende documentmetadata wordt aangevuld vanuit de bevestigde examenmetadata. Nieuwe vraaganalyses bewaren bovendien het oorspronkelijke automatische voorstel apart van de definitieve docentbeslissing, zodat verschillen in vraagtype, punten en antwoordopties later op veldniveau kunnen worden onderzocht. De detectoren blijven hulpmiddelen voor rangschikking en voorstellen; de docent blijft beslisser.
+Versie 0.19.13 voegt automatische GitHub-synchronisatie toe. Na bevestiging van metadata en na iedere afgeronde workflowstap worden bronbestanden, stitched afbeeldingen, snippets en gecontroleerde leerdata op de achtergrond gesynchroniseerd. De synchronisatie bewaart het GitHub-token in Windows Credential Manager en voegt bronvermeldingen toe. De eerdere leerprofielen blijven onafhankelijker: per examen, taak en bron-PDF telt alleen de laatst opgeslagen beoordeling mee. Een vraagstartkenmerk vereist minimaal vijf labels uit drie examens; fragmentgrensleren vereist minimaal vijf correcties uit drie examens. De append-only historie blijft bewaard. De volledige leerdata-export is uitgebreid met tijdstempels en revisienummers, en ontbrekende documentmetadata wordt aangevuld vanuit de bevestigde examenmetadata. Nieuwe vraaganalyses bewaren bovendien het oorspronkelijke automatische voorstel apart van de definitieve docentbeslissing, zodat verschillen in vraagtype, punten en antwoordopties later op veldniveau kunnen worden onderzocht. De detectoren blijven hulpmiddelen voor rangschikking en voorstellen; de docent blijft beslisser.
 
 ## Recente ontwikkelstappen
 
+- **0.19.13:** automatische GitHub-synchronisatie van bron-PDF's, stitched afbeeldingen, snippets en gecontroleerde leerdata; bronregister per examen; token uitsluitend in Windows Credential Manager; handmatige leerdata-exportknop verwijderd.
 - **0.19.12:** leerprofielen tellen alleen de laatste review per examen/taak/bron-PDF, vereisen spreiding over onafhankelijke examens, en de export bewaart feedbackrevisies en normaliseert documentmetadata.
 - **0.19.11:** volledige examenleerexport met afgeronde workflowstappen, bronbestandskoppeling en afzonderlijke markering van onbewerkte holdout-examens.
 
@@ -20,6 +21,38 @@ Versie 0.19.12 maakt de leerprofielen onafhankelijker: per examen, taak en bron-
 - **0.19.1:** verbeteringen aan grensbediening, meerregelige antwoordopties en gesloten antwoordvormen.
 
 De 0.19-applicatie is een zelfstandige voortzetting van de geïntegreerde examenverwerker. Historische versies blijven ongewijzigd. De bestaande gedeelde examendatabase en bron-PDF's worden behouden.
+
+## Automatische GitHub-synchronisatie
+
+De examenverwerker blijft lokaal draaien en gebruikt de lokale SQLite-database als primaire opslag. Na het bevestigen van documentmetadata, het afronden van een workflowstap of het publiceren van een examen start automatisch een achtergrondtaak.
+
+### Eenmalig instellen
+
+1. Maak op GitHub een afzonderlijke repository voor de examenbestanden en leerdata. Een private repository is praktisch; bij een publieke repository zijn de examenbestanden voor iedereen zichtbaar.
+2. Maak een fine-grained Personal Access Token aan met toegang tot uitsluitend deze repository en de Contents-rechten Read and write.
+3. Open de examenbibliotheek en vul bij GitHub-synchronisatie de repository in als eigenaar/repository, de branch (meestal main) en het token.
+4. Kies Verbinding testen en opslaan. De app controleert eerst de repository en schrijfrechten en start daarna de eerste synchronisatie.
+
+Het token wordt uitsluitend opgeslagen in Windows Credential Manager via de keyring-bibliotheek. Het token wordt niet in SQLite, configuratiebestanden, logbestanden of GitHub opgeslagen. De configuratie bevat alleen de repositorynaam en branch.
+
+### Wat wordt gesynchroniseerd?
+
+- De originele PDF-bestanden uit de map sources.
+- De stitched afbeeldingen uit de documentverwerking.
+- De definitieve context-, vraag-, uitwerkbijlage- en correctievoorschriftsnippets.
+- De JSON-bestanden met fragmentgrenzen, documentmetadata en workflow-evidence.
+- De gecontroleerde leerdata in learning/examenverwerker-leerdataset.json.
+- Een centraal bronnenregister en een afzonderlijke bronvermelding per examen.
+
+De bronvermelding wordt samengesteld uit het auteursveld van de PDF en vermeldingen op de eerste drie pagina's. Als CvTE of Cito wordt genoemd, wordt dat als instantie-vermelding opgenomen. De applicatie beweert niet dat die instantie daarmee automatisch de juridische auteur is. Wanneer een expliciete auteur ontbreekt, wordt dat zichtbaar als controlepunt geregistreerd.
+
+Het SQLite-bestand, lokale database-ID's, absolute bestandspaden en het GitHub-token worden niet gesynchroniseerd. Lokale bron-PDF's blijven ongewijzigd.
+
+De synchronisatie gebruikt een inhoudshash per bestand. Alleen nieuwe of gewijzigde bestanden worden als blobs geüpload; daarna wordt één atomische Git-commit gemaakt. Bij een netwerkstoring blijft de lokale database leidend en kan de synchronisatie later opnieuw worden gestart via Nu synchroniseren. Een bestand dat lokaal wordt verwijderd, wordt niet automatisch uit de GitHub-historie verwijderd.
+
+GitHub accepteert geen onbeperkt grote bestanden via de gebruikte API. Een stitched bestand exam-long.png groter dan 45 MB wordt daarom als JPEG-kopie met dezelfde pixelafmetingen opgeslagen. Andere bestanden groter dan 45 MB worden overgeslagen en als aandachtspunt in de synchronisatiestatus vermeld.
+
+De aparte leerbank-/exportknop is verwijderd. De synchronisatie verzorgt de overdracht automatisch; de onderliggende lokale leerdata en diagnostiek blijven bestaan.
 
 ## Zelflerende detectie
 
@@ -83,7 +116,7 @@ Versies 0.18 en 0.19 gebruiken bewust dezelfde gegevensmap `examenverwerker/data
 
 Na een volledig geslaagde GitHub Actions-test bouwt de ontwikkelbranch automatisch
 een Windows-testpakket. Open de geslaagde workflowrun bij pull request #44 en
-download het artifact **examenverwerker-0.19.12-test**. Pak het artifact één keer
+download het artifact **examenverwerker-0.19.13-test**. Pak het artifact één keer
 uit in een eigen testmap en start daarna `start-test.bat`.
 
 De testlauncher gebruikt een afzonderlijke gegevensmap. Importeer voor de test
@@ -95,7 +128,7 @@ beoordeeld en samengevoegd.
 
 - Start de applicatie vanuit deze map met `start.bat` of `start.ps1`. De scripts tonen bij het starten de versie en de lokale URL.
 - De startprocedure zoekt een vrije poort vanaf 8000 tot en met 8010. Als bijvoorbeeld een oudere instantie nog op poort 8000 draait, wordt deze niet afgesloten; de nieuwe instantie start op 8001. De browser wordt naar de nieuwe instantie geleid.
-- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.12** staan.
+- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.13** staan.
 - Als geen vrije poort wordt gevonden, sluit dan een oude lokale examenverwerker en start opnieuw. Er worden nooit automatisch bestaande processen beëindigd.
 
 
