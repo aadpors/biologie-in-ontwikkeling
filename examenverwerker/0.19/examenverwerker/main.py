@@ -3842,3 +3842,64 @@ def reopen_published_exam(exam_id: str):
 @app.get("/api/workflow")
 def workflow():
     return [{"key": s.key, "title": s.title, "description": s.description, "requires": list(s.requires)} for s in WORKFLOW]
+
+
+# ---------------------------------------------------------------------------
+# Centrale leerbank: inspecteerbare samenvatting en export van reviewvoorbeelden
+# ---------------------------------------------------------------------------
+@app.get("/api/learning/overview")
+def learning_overview():
+    """Geef een overzicht van leerdata, zonder PDF-inhoud of persoonsgegevens.
+
+    Dit endpoint ondersteunt de toekomstige leerbank-interface en helpt de
+    docent te controleren welke feedback werkelijk is verzameld. Het bouwt
+    geen nieuwe detectorregels en verandert geen opgeslagen review.
+    """
+    records = STORE.list_fragment_feedback()
+    stages: dict[str, dict[str, int]] = {}
+    for record in records:
+        stage = str(record.get("stage", "unknown"))
+        bucket = stages.setdefault(stage, {"records": 0, "examples": 0})
+        bucket["records"] += 1
+        examples = record.get("accepted", {}).get("examples", [])
+        if isinstance(examples, list):
+            bucket["examples"] += len(examples)
+    return {
+        "schema_version": "1.0",
+        "feedback_records": len(records),
+        "stages": stages,
+        "policy": {
+            "teacher_decisions_remain_authoritative": True,
+            "automatic_approval": False,
+            "training_from_unreviewed_data": False,
+        },
+    }
+
+
+@app.get("/api/learning/export")
+def export_learning_data():
+    """Exporteer de gestructureerde feedback voor analyse en back-up.
+
+    De export bevat de taaklabels en afgeleide kenmerken, maar niet de PDF's,
+    originele tekstblokken, bestandslocaties of exammetadata. De export is
+    bedoeld als transparante inspectie/backup, niet als automatische training.
+    """
+    records = STORE.list_fragment_feedback()
+    safe_records = []
+    for record in records:
+        safe_records.append({
+            "stage": record.get("stage"),
+            "automatic": record.get("automatic", {}),
+            "accepted": record.get("accepted", {}),
+            "summary": record.get("summary", {}),
+        })
+    return {
+        "schema_version": "1.0",
+        "export_type": "review_feedback",
+        "records": safe_records,
+        "policy": {
+            "review_only": True,
+            "no_automatic_approval": True,
+            "source_pdf_content_excluded": True,
+        },
+    }
