@@ -1,3 +1,9 @@
+# Versie 0.19.6 — geteste diagnostiek-helper
+
+- Diagnostiek uit de API verplaatst naar een afzonderlijke, pure helper.
+- Regressietests toegevoegd voor veldverschillen, ontbrekende keys, frequenties en afscherming van lijstinhoud.
+- Validatieprotocol vastgelegd.
+
 # Versie 0.19.5 — diagnostiek leerbank
 
 - Diagnose-endpoint en dashboardoverzicht van terugkerende afwijkingen tussen automatische voorstellen en docentacceptatie.
