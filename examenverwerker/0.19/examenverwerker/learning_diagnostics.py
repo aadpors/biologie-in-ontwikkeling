@@ -84,9 +84,10 @@ def independent_exam_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
 def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, Any]:
     """Build content-free, reproducible cases from reviewed feature examples.
 
-    Only discrete detector features and manually adjusted boundary offsets are
-    retained. Question text, answer text, page numbers, question numbers,
-    filenames, PDF coordinates and exam IDs are deliberately excluded.
+    Only discrete detector features, manually adjusted boundary offsets and
+    structured question-analysis outcomes are retained. Question text, answer
+    text, option text, page numbers, question numbers, filenames, PDF
+    coordinates and exam IDs are deliberately excluded.
 
     A stable digest groups identical cases. Exam identities are used only in
     memory to count independent coverage; they are never returned to the UI.
@@ -106,7 +107,98 @@ def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, 
 
         stage = str(record.get("stage", "unknown"))
         accepted_data = record.get("accepted", {})
-        examples = accepted_data.get("examples", []) if isinstance(accepted_data, dict) else []
+        if not isinstance(accepted_data, dict):
+            skipped += 1
+            continue
+
+        # Vraagtype-/punten-/optiefeedback heeft geen binaire accepted-vlag.
+        # Bouw hiervoor een apart, inhoudsvrij geval per vraag: alleen de
+        # automatische kenmerken, de definitieve structuur en gewijzigde
+        # velden blijven over. Vraag- en antwoordteksten worden nooit gelezen.
+        if stage.startswith("question_analysis:"):
+            automatic_questions = record.get("automatic", {}).get("questions", {})
+            accepted_questions = accepted_data.get("questions", {})
+            if not isinstance(automatic_questions, dict) or not isinstance(accepted_questions, dict):
+                skipped += 1
+                continue
+
+            for number in sorted(set(automatic_questions) & set(accepted_questions), key=str):
+                automatic = automatic_questions[number]
+                accepted = accepted_questions[number]
+                if not isinstance(automatic, dict) or not isinstance(accepted, dict):
+                    skipped += 1
+                    continue
+
+                allowed_types = {"meerkeuze", "gesloten", "open", "onbekend"}
+                automatic_type = automatic.get("question_type")
+                accepted_type = accepted.get("question_type")
+                automatic_type = automatic_type if automatic_type in allowed_types else "onbekend"
+                accepted_type = accepted_type if accepted_type in allowed_types else "onbekend"
+
+                def option_signature(value: Any) -> tuple[int, str, int]:
+                    options = value if isinstance(value, list) else []
+                    valid = [item for item in options if isinstance(item, dict)]
+                    letters = "".join(sorted(
+                        str(item.get("letter")) for item in valid
+                        if item.get("letter") in set("ABCDEF")
+                    ))
+                    image_count = sum(bool(item.get("has_image")) for item in valid)
+                    return len(valid), letters, image_count
+
+                auto_option_count, auto_letters, auto_images = option_signature(automatic.get("options"))
+                accepted_option_count, accepted_letters, accepted_images = option_signature(accepted.get("options"))
+                auto_points = automatic.get("max_points")
+                accepted_points = accepted.get("max_points")
+                if not isinstance(auto_points, int) or isinstance(auto_points, bool):
+                    auto_points = None
+                if not isinstance(accepted_points, int) or isinstance(accepted_points, bool):
+                    accepted_points = None
+
+                features = {
+                    "automatic_question_type": automatic_type,
+                    "automatic_max_points": auto_points,
+                    "automatic_option_count": auto_option_count,
+                    "automatic_option_letters": auto_letters,
+                    "automatic_image_option_count": auto_images,
+                }
+                outcome = {
+                    "question_type": accepted_type,
+                    "max_points": accepted_points,
+                    "option_count": accepted_option_count,
+                    "option_letters": accepted_letters,
+                    "image_option_count": accepted_images,
+                }
+                changed_fields = []
+                if automatic_type != accepted_type:
+                    changed_fields.append("question_type")
+                if auto_points != accepted_points:
+                    changed_fields.append("max_points")
+                if (auto_option_count, auto_letters, auto_images) != (
+                    accepted_option_count, accepted_letters, accepted_images
+                ):
+                    changed_fields.append("options")
+
+                case = {
+                    "stage": stage,
+                    "features": features,
+                    "outcome": outcome,
+                    "changed_fields": changed_fields,
+                }
+                canonical = json.dumps(
+                    case, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+                )
+                case_id = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
+                bucket = grouped.setdefault(case_id, {
+                    **case,
+                    "observation_count": 0,
+                    "exam_ids": set(),
+                })
+                bucket["observation_count"] += 1
+                if exam_id:
+                    bucket["exam_ids"].add(str(exam_id))
+            continue
+
+        examples = accepted_data.get("examples", [])
         if not isinstance(examples, list):
             skipped += 1
             continue
@@ -186,8 +278,10 @@ def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, 
             "case_id": f"case-{case_id}",
             "stage": bucket["stage"],
             "accepted": bucket["accepted"],
-            "features": bucket["features"],
-            "offsets": bucket["offsets"],
+            "features": bucket.get("features", {}),
+            "offsets": bucket.get("offsets", {}),
+            **({"outcome": bucket["outcome"], "changed_fields": bucket["changed_fields"]}
+               if "outcome" in bucket else {}),
             "observation_count": bucket["observation_count"],
             "independent_exam_count": len(bucket["exam_ids"]),
         })
