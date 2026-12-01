@@ -3378,7 +3378,7 @@ async function renderQuestionAnalysisStage() {
               }
               notifyOptionChange(card);
             } catch (error) {
-              if (status) status.textContent = `Herkenning niet gelukt: ${error.message}`;
+              if (status) status.textContent = `Herkenning niet gelukt: ${error.message}. Voeg de alternatieven zo nodig handmatig toe.`;
             }
           }
         }
