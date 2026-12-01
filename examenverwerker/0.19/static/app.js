@@ -3698,14 +3698,20 @@ async function showLearningDashboard() {
     // Toon alleen de eerste twaalf unieke casussen in het dashboard.
     // De volledige, inhoudsarme inventaris blijft via de API beschikbaar.
     const caseMarkup = regressionCases.slice(0, 12).map(item => {
+      const isQuestionAnalysis = Boolean(item.outcome);
+      const caseLabel = isQuestionAnalysis
+        ? `vraaganalyse · ${item.changed_fields?.length ? 'gecorrigeerd: ' + item.changed_fields.join(', ') : 'geen veldcorrectie'}`
+        : (item.accepted ? 'geaccepteerd' : 'afgewezen');
       const featureText = JSON.stringify({
         features: item.features,
-        offsets: item.offsets
+        offsets: item.offsets,
+        outcome: item.outcome,
+        changed_fields: item.changed_fields
       });
       return `
         <details class="learning-regression-case">
           <summary>
-            <span>${escapeHtml(item.stage)} · ${item.accepted ? 'geaccepteerd' : 'afgewezen'}</span>
+            <span>${escapeHtml(item.stage)} · ${escapeHtml(caseLabel)}</span>
             <strong>${item.independent_exam_count} examens / ${item.observation_count} observaties</strong>
           </summary>
           <code>${escapeHtml(featureText)}</code>
