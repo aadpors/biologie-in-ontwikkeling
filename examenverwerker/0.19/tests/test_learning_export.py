@@ -45,3 +45,82 @@ class LearningExportTests(unittest.TestCase):
         self.assertNotIn("exam_id", first["records"][0])
         self.assertIn("record_key", first["records"][0])
         self.assertTrue(first["policy"]["source_pdfs_excluded"])
+
+
+    def test_complete_dataset_includes_reviewed_steps_and_keeps_unreviewed_exams_as_holdout(self):
+        from examenverwerker.learning_diagnostics import build_exam_learning_dataset
+        import json
+
+        exams = [
+            {
+                "id": "local-reviewed-exam",
+                "title": "Biologie vwo 2025 tijdvak 1",
+                "metadata": {"niveau": "vwo", "jaar": 2025},
+                "documents": [{
+                    "filename": "vw-25-1-o.pdf",
+                    "relative_path": "exams/local/source.pdf",
+                    "sha256": "source-hash-1",
+                    "page_count": 24,
+                    "metadata": {"document_type": "opgaven"},
+                }],
+                "steps": {
+                    "metadata": {"status": "complete", "evidence": {"confirmed": True}},
+                    "opgaven_starts": {
+                        "status": "complete",
+                        "evidence": {
+                            "candidates": [{"question_number": 1, "accepted": True}],
+                            "exam_id": "local-reviewed-exam",
+                            "relative_path": "C:/private/exam.pdf",
+                        },
+                    },
+                    "antwoorden": {
+                        "status": "pending",
+                        "evidence": {"draft_answer": "niet definitief"},
+                    },
+                },
+            },
+            {
+                "id": "local-unreviewed-exam",
+                "title": "Biologie havo 2026 tijdvak 1",
+                "metadata": {"niveau": "havo", "jaar": 2026},
+                "documents": [],
+                "steps": {},
+            },
+        ]
+        feedback = [{
+            "exam_id": "local-reviewed-exam",
+            "stage": "question_starts:opgaven",
+            "source_hash": "source-hash-1",
+            "automatic": {"candidate_count": 2},
+            "accepted": {"examples": [{"accepted": True}]},
+            "summary": {"reviewed_by_user": True},
+        }]
+
+        result = build_exam_learning_dataset(exams, feedback)
+        reviewed = next(item for item in result["exams"] if item["title"].startswith("Biologie vwo"))
+        holdout = next(item for item in result["exams"] if item["title"].startswith("Biologie havo"))
+
+        self.assertEqual(result["schema_version"], "2.0")
+        self.assertEqual(result["exam_count"], 2)
+        self.assertEqual(result["reviewed_exam_count"], 1)
+        self.assertEqual(result["holdout_candidate_count"], 1)
+        self.assertTrue(reviewed["training_eligible"])
+        self.assertFalse(reviewed["holdout_candidate"])
+        self.assertEqual(reviewed["reviewed_steps"], ["opgaven_starts"])
+        self.assertEqual(reviewed["documents"][0]["filename"], "vw-25-1-o.pdf")
+        self.assertEqual(reviewed["documents"][0]["source_sha256"], "source-hash-1")
+        self.assertEqual(reviewed["steps"]["opgaven_starts"]["evidence"]["candidates"][0]["question_number"], 1)
+        self.assertNotIn("evidence", reviewed["steps"]["antwoorden"])
+        self.assertTrue(holdout["holdout_candidate"])
+        self.assertFalse(holdout["training_eligible"])
+        self.assertEqual(result["feedback_record_count"], 1)
+        self.assertEqual(result["feedback_records"][0]["exam_key"], reviewed["exam_key"])
+
+        # Lokale database-ID's en absolute/relatieve opslagpaden mogen nergens
+        # in de overdraagbare dataset terechtkomen.
+        serialised = json.dumps(result, ensure_ascii=False)
+        self.assertNotIn("local-reviewed-exam", serialised)
+        self.assertNotIn("local-unreviewed-exam", serialised)
+        self.assertNotIn("C:/private", serialised)
+        self.assertNotIn("exams/local/source.pdf", serialised)
+        self.assertIn("vw-25-1-o.pdf", serialised)
