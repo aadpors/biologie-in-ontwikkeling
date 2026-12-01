@@ -23,6 +23,28 @@ def changed_paths(automatic: Any, accepted: Any, prefix: str = "") -> list[str]:
     return [] if automatic == accepted else [prefix or "value"]
 
 
+def question_analysis_changed_paths(
+    automatic: dict[str, Any],
+    accepted: dict[str, Any],
+) -> list[str]:
+    """Vergelijk vraaganalyse per veld, zonder vraagnummer in de uitkomst."""
+    automatic_questions = automatic.get("questions", {})
+    accepted_questions = accepted.get("questions", {})
+    if not isinstance(automatic_questions, dict) or not isinstance(accepted_questions, dict):
+        return []
+    changed = set()
+    for number in set(automatic_questions) | set(accepted_questions):
+        before = automatic_questions.get(number, {})
+        after = accepted_questions.get(number, {})
+        if not isinstance(before, dict) or not isinstance(after, dict):
+            changed.add("questions.*")
+            continue
+        for field in ("question_type", "max_points", "options"):
+            if before.get(field) != after.get(field):
+                changed.add(f"questions.*.{field}")
+    return sorted(changed)
+
+
 def summarize_records(records: list[dict[str, Any]]) -> dict[str, Any]:
     """Summarize correction patterns by workflow stage; no training actions."""
     by_stage: dict[str, dict[str, Any]] = {}
@@ -30,7 +52,12 @@ def summarize_records(records: list[dict[str, Any]]) -> dict[str, Any]:
         stage = str(record.get("stage", "unknown"))
         bucket = by_stage.setdefault(stage, {"records": 0, "records_with_changes": 0, "changed_paths": {}})
         bucket["records"] += 1
-        paths = changed_paths(record.get("automatic", {}), record.get("accepted", {}))
+        if stage.startswith("question_analysis:"):
+            paths = question_analysis_changed_paths(
+                record.get("automatic", {}), record.get("accepted", {})
+            )
+        else:
+            paths = changed_paths(record.get("automatic", {}), record.get("accepted", {}))
         if paths: bucket["records_with_changes"] += 1
         for path in paths: bucket["changed_paths"][path] = bucket["changed_paths"].get(path, 0) + 1
     for bucket in by_stage.values():
