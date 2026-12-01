@@ -38,7 +38,7 @@ Bij een gesloten vraag kan stap 4 ook twee herkenbare antwoordalternatieven tone
 
 ## Technische verankering van contextfragmenten
 
-Een contextfragment krijgt bij het opslaan een technisch anker bij een goedgekeurde vraagstart op dezelfde PDF-pagina. Dit anker dient uitsluitend om de positie en paginagrens van het fragment vast te leggen. Meerdere contextfragmenten op dezelfde pagina mogen hetzelfde technische anker gebruiken. De inhoudelijke koppeling (`question_numbers`) blijft een afzonderlijke relatie: die mag naar vragen op andere pagina's verwijzen en wordt nooit uit het technische anker afgeleid.
+Een contextfragment wordt technisch verankerd aan de fysieke PDF-pagina waarop de uitsnede staat. Een goedgekeurde vraagstart op diezelfde pagina is niet vereist: context kan immers op een aparte pagina staan. Als er wel een vraagstart op dezelfde pagina staat, wordt die als optioneel technisch anker opgeslagen. De inhoudelijke koppeling (`question_numbers`) blijft een afzonderlijke relatie en mag naar vragen op andere pagina's verwijzen; zij wordt nooit uit het technische anker afgeleid.
 
 ## API
 
