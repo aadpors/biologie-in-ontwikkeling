@@ -62,6 +62,13 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         self.assertEqual(app_js.count('<textarea rows="3" data-option-text='), 2)
         self.assertNotIn('<input type="text" data-option-text=', app_js)
 
+
+    def test_api_retries_only_idempotent_get_requests_after_transient_server_errors(self):
+        app_js = Path(__file__).parents[1].joinpath("static", "app.js").read_text(encoding="utf-8")
+        self.assertIn("method === 'GET' ? 2 : 1", app_js)
+        self.assertIn("[500, 502, 503, 504]", app_js)
+        self.assertIn("await new Promise(resolve => setTimeout(resolve, 300))", app_js)
+
     def test_option_editor_styles_allow_multiline_content(self):
         app_css = Path(__file__).parents[1].joinpath("static", "app.css").read_text(encoding="utf-8")
         self.assertIn(".analysis-option-content textarea", app_css)
