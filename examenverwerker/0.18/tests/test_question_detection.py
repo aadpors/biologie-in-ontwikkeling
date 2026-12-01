@@ -1621,6 +1621,7 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
         question_type, reason = detect_question_type(text, options)
         self.assertEqual(question_type, "gesloten")
         self.assertIn("wel/geen-paar", reason)
+        self.assertEqual(detect_closed_answer_form(text), "wel een conclusie / geen conclusie")
 
     def test_closed_answer_options_support_contextual_wel_geen_pair(self):
         from examenverwerker.question_analysis import detect_closed_answer_options
