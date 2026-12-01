@@ -447,6 +447,28 @@ class LayoutLearningTests(unittest.TestCase):
         self.assertFalse(result["valid"])
         self.assertIn("duplicate_exam:exam-a", result["errors"])
 
+    def test_exam_partition_validator_rejects_missing_or_invalid_partition(self):
+        result = validate_exam_partitions([
+            {"exam_id": "exam-a", "partition": "train"},
+            {"exam_id": "exam-b", "partition": "holdout"},
+            {"partition": "test"},
+        ])
+        self.assertFalse(result["valid"])
+        self.assertIn("invalid_partition:exam-b", result["errors"])
+        self.assertIn("missing_exam_id", result["errors"])
+
+    def test_layout_family_signature_is_stable_when_feature_order_changes(self):
+        first = {"vertical_zone": "upper", "fragment_height_band": "medium",
+                 "page_shape": "portrait", "top_whitespace_band": "normal",
+                 "bottom_whitespace_band": "thin"}
+        second = dict(reversed(list(first.items())))
+        grouped = group_layout_examples([
+            {"exam_id": "exam-a", "layout_features": first},
+            {"exam_id": "exam-b", "layout_features": second},
+        ])
+        self.assertEqual(len(grouped["families"]), 1)
+        self.assertEqual(grouped["families"][0]["exam_count"], 2)
+
     def test_exam_partition_validator_accepts_unique_exam_ids(self):
         result = validate_exam_partitions([
             {"exam_id": "exam-a", "partition": "train"},
