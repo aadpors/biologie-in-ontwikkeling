@@ -60,6 +60,35 @@ class IntegratedReviewTests(unittest.TestCase):
         self.assertEqual(confirmed.status_code, 200, confirmed.text)
         return exam_id
 
+    def test_original_workbook_pdf_can_be_opened_from_its_document_id(self):
+        """De eindcontrole kan de volledige, originele uitwerkbijlage openen."""
+        exam_id = self.create_exam()
+        exam = self.client.get(f"/api/exams/{exam_id}").json()
+        workbook = next(
+            item for item in exam["documents"]
+            if item["filename"].endswith("-u.pdf")
+        )
+
+        response = self.client.get(
+            f"/api/exams/{exam_id}/documents/{workbook['id']}/file"
+        )
+
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertTrue(response.headers["content-type"].startswith("application/pdf"))
+        self.assertTrue(response.content.startswith(b"%PDF-"))
+
+    def test_supplement_snippets_are_matched_to_the_correct_question(self):
+        """Eindcontrole koppelt de definitieve aanvulling aan de juiste vraag."""
+        snippets = [
+            {"selection_id":"s12","action":"toevoegen","question_numbers":[12],"urls":["/12.png"]},
+            {"selection_id":"s13","action":"vervangen","question_numbers":[13],"urls":["/13.png"]},
+        ]
+        self.assertEqual(
+            main._supplement_snippets_for_question(snippets, 13),
+            [{"selection_id":"s13","action":"vervangen","urls":["/13.png"]}],
+        )
+        self.assertEqual(main._supplement_snippets_for_question(snippets, 14), [])
+
     def test_context_page_is_recalculated_from_edited_boundaries(self):
         """Een oud paginanummer mag na grensslepen de koppeling niet blokkeren."""
         pages = [
