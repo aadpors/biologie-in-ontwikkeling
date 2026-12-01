@@ -718,6 +718,49 @@ class RegressionCaseInventoryTests(unittest.TestCase):
         })
         self.assertNotIn("question_text", str(report))
 
+    def test_question_analysis_cases_keep_only_structure_and_group_across_exams(self):
+        def record(exam_id, question_number, automatic_text, accepted_text):
+            return {
+                "exam_id": exam_id,
+                "stage": "question_analysis:opgaven",
+                "automatic": {"questions": {
+                    str(question_number): {
+                        "question_type": "open",
+                        "max_points": 2,
+                        "options": [
+                            {"letter": "A", "text": automatic_text, "has_image": False},
+                            {"letter": "B", "text": "automatisch B", "has_image": False},
+                        ],
+                    },
+                }},
+                "accepted": {"questions": {
+                    str(question_number): {
+                        "question_type": "meerkeuze",
+                        "max_points": 1,
+                        "options": [
+                            {"letter": "A", "text": accepted_text, "has_image": False},
+                            {"letter": "B", "text": "docent B", "has_image": False},
+                        ],
+                        "reviewed": True,
+                    },
+                }},
+            }
+
+        report = build_regression_case_inventory([
+            record("exam-a", 1, "GEHEIME AUTOMATISCHE TEKST", "GEHEIME DOCENTTEKST"),
+            record("exam-b", 19, "ANDERE AUTOMATISCHE TEKST", "ANDERE DOCENTTEKST"),
+        ])
+        self.assertEqual(report["case_count"], 1)
+        case = report["cases"][0]
+        self.assertEqual(case["observation_count"], 2)
+        self.assertEqual(case["independent_exam_count"], 2)
+        self.assertEqual(case["changed_fields"], ["question_type", "max_points"])
+        self.assertEqual(case["features"]["automatic_option_count"], 2)
+        self.assertEqual(case["outcome"]["option_letters"], "AB")
+        self.assertNotIn("GEHEIME", str(report))
+        self.assertNotIn("question_number", str(report))
+        self.assertNotIn("exam-a", str(report))
+
     def test_unreproducible_or_unlabelled_examples_are_skipped(self):
         report = build_regression_case_inventory([{
             "stage": "unknown",
