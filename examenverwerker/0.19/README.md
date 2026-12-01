@@ -1,8 +1,10 @@
-# Examenverwerker 0.19.9
+# Examenverwerker 0.19.10
 
-Versie 0.19.9 breidt de lokale leerdiagnostiek uit. Expliciete docentcorrecties worden samengevat naar terugkerende correctievelden, onafhankelijke examendekking, complete layoutfamilies en reproduceerbare regressiecasussen. De casusuitvoer bevat uitsluitend toegestane discrete kenmerken en relatieve grensoffsets; examen-ID's, vraag-/paginanummers, bronbestanden en tekstinhoud worden uitgesloten. Detectoren worden niet automatisch aangepast.
+Versie 0.19.10 breidt de lokale leerdiagnostiek uit met een reproduceerbare export die feedbackrecords pseudoniem per examen groepeert. Expliciete docentcorrecties worden samengevat naar terugkerende correctievelden, onafhankelijke examendekking, complete layoutfamilies en reproduceerbare regressiecasussen. De casusuitvoer bevat uitsluitend toegestane discrete kenmerken en relatieve grensoffsets; examen-ID's, vraag-/paginanummers, bronbestanden en tekstinhoud worden uitgesloten. Detectoren worden niet automatisch aangepast.
 
 ## Recente ontwikkelstappen
+
+- **0.19.10:** pseudonieme, deterministische leerdata-export met examen- en recordidentiteit en bronhash.
 
 - **0.19.9:** correcte telling van onafhankelijke examens, privacyveilige regressiecasussen en layoutfamilies in het leerbankdashboard.
 - **0.19.8:** inventarisatie van onafhankelijke examens en spreiding van feedback per verwerkingstaak.
@@ -76,7 +78,7 @@ Versies 0.18 en 0.19 gebruiken bewust dezelfde gegevensmap `examenverwerker/data
 
 Na een volledig geslaagde GitHub Actions-test bouwt de ontwikkelbranch automatisch
 een Windows-testpakket. Open de geslaagde workflowrun bij pull request #44 en
-download het artifact **examenverwerker-0.19.9-test**. Pak het artifact één keer
+download het artifact **examenverwerker-0.19.10-test**. Pak het artifact één keer
 uit in een eigen testmap en start daarna `start-test.bat`.
 
 De testlauncher gebruikt een afzonderlijke gegevensmap. Importeer voor de test
@@ -88,7 +90,7 @@ beoordeeld en samengevoegd.
 
 - Start de applicatie vanuit deze map met `start.bat` of `start.ps1`. De scripts tonen bij het starten de versie en de lokale URL.
 - De startprocedure zoekt een vrije poort vanaf 8000 tot en met 8010. Als bijvoorbeeld een oudere instantie nog op poort 8000 draait, wordt deze niet afgesloten; de nieuwe instantie start op 8001. De browser wordt naar de nieuwe instantie geleid.
-- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.9** staan.
+- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.10** staan.
 - Als geen vrije poort wordt gevonden, sluit dan een oude lokale examenverwerker en start opnieuw. Er worden nooit automatisch bestaande processen beëindigd.
 
 
