@@ -9,14 +9,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import re
 import shutil
+import time
 import uuid
 from pathlib import Path
 from typing import Any
 
 import fitz
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from PIL import Image
@@ -50,6 +52,34 @@ _data_override = __import__("os").environ.get("EXAMENVERWERKER_DATA")
 DATA = Path(_data_override).resolve() if _data_override else resolve_shared_data_root(ROOT)
 STORE = Store(DATA)
 app = FastAPI(title="Examenverwerker", version=__version__)
+
+# Houd langlopende workflowverzoeken zichtbaar in het lokale serverlog.
+# Dit meet geen inhoud en verandert de verwerking niet; het maakt wel duidelijk
+# of stap 4, een CV-stap of de eindcontrole de wachttijd veroorzaakt.
+_performance_logger = logging.getLogger("examenverwerker.performance")
+
+
+@app.middleware("http")
+async def log_api_request_duration(request: Request, call_next):
+    """Registreer duur en uitzonderingen van API-verzoeken voor diagnose."""
+    started = time.perf_counter()
+    try:
+        response = await call_next(request)
+    except Exception:
+        elapsed = time.perf_counter() - started
+        _performance_logger.exception(
+            "API-verzoek mislukte: %s %s na %.3f seconden",
+            request.method, request.url.path, elapsed,
+        )
+        raise
+    elapsed = time.perf_counter() - started
+    if request.url.path.startswith("/api/") and elapsed >= 0.15:
+        _performance_logger.info(
+            "Lang API-verzoek: %s %s duur=%.3fs status=%s",
+            request.method, request.url.path, elapsed, response.status_code,
+        )
+    return response
+
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 
 
