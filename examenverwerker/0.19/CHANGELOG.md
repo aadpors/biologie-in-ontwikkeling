@@ -3,6 +3,10 @@
 - Antwoordopties in stap 4 worden in meerregelige tekstvelden getoond en bewerkt. Regeleinden blijven bij automatisch opslaan en eindcontrole behouden.
 - Genummerde opdrachten waarbij achter iedere uitspraak juist/onjuist moet worden genoteerd, krijgen de gesloten antwoordvorm zonder fictieve A/B-meerkeuzeopties.
 - Regressietests toegevoegd voor meerregelige opties en juist/onjuist-beoordeling per genummerde uitspraak.
+- Grensslepen springt niet meer naar een verafgelegen witte strook; de cursor moet de bedoelde witruimte eerst naderen. Scrollsynchronisatie wordt tijdens slepen onderdrukt en pointer-events worden op het volledige overlay vastgehouden.
+- Automatische contextvoorstellen en hun afbeeldingen worden op basis van de documenthash en goedgekeurde vraagstarts hergebruikt. Bij handmatig geselecteerde contexten wordt de onnodige PDF-rendering overgeslagen.
+- De browser herhaalt een idempotent GET-verzoek één keer bij een tijdelijke HTTP 500/502/503/504-fout. Wijzigende verzoeken worden nooit automatisch herhaald.
+- De backend registreert langlopende API-verzoeken en volledige uitzonderingen in het lokale serverlog, zodat vertragingen en interne fouten gericht te onderzoeken zijn.
 - Versieaanduidingen, Windows-rooktest en testartifact bijgewerkt naar 0.19.1.
 
 # Versie 0.19.0 — stabiele fragmentbediening en documentgerichte synchronisatie
