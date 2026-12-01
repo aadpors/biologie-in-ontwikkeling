@@ -142,7 +142,7 @@ def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, 
                 safe_layout = {
                     key: layout[key]
                     for key, allowed_values in allowed_layout.items()
-                    if key in layout and layout[key] in allowed_values
+                    if key in layout and isinstance(layout[key], str) and layout[key] in allowed_values
                 }
                 if safe_layout:
                     safe_features["layout"] = safe_layout
