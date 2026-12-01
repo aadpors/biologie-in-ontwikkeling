@@ -112,11 +112,19 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         self.assertIn("automatic_analysis:automatic || null", app_js)
         self.assertIn("result.questions.find(question => question.question_number === number)?.automatic_analysis", app_js)
 
-    def test_learning_dashboard_labels_question_analysis_cases_without_false_rejection(self):
-        app_js = Path(__file__).parents[1].joinpath("static", "app.js").read_text(encoding="utf-8")
-        self.assertIn("const isQuestionAnalysis = Boolean(item.outcome)", app_js)
-        self.assertIn("item.changed_fields.join(', ')", app_js)
-        self.assertIn("outcome: item.outcome", app_js)
+    def test_learning_dashboard_and_manual_export_controls_are_replaced_by_sync_settings(self):
+        root = Path(__file__).parents[1]
+        app_js = root.joinpath("static", "app.js").read_text(encoding="utf-8")
+        html = root.joinpath("templates", "index.html").read_text(encoding="utf-8")
+        # De leerdata wordt automatisch gesynchroniseerd; er hoort geen
+        # handmatige dashboard- of exportknop meer in de bibliotheek te staan.
+        self.assertNotIn("openLearningDashboard", app_js + html)
+        self.assertNotIn("downloadLearningExport", app_js + html)
+        self.assertNotIn("learning-panel", html)
+        self.assertIn("function setupGithubSync()", app_js)
+        self.assertIn("/api/sync/config", app_js)
+        self.assertIn("/api/sync/status", app_js)
+        self.assertIn('id="githubSyncForm"', html)
 
     def test_step_four_editor_uses_multiline_textareas_for_both_render_paths(self):
         app_js = Path(__file__).parents[1].joinpath("static", "app.js").read_text(encoding="utf-8")
