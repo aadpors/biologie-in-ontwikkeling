@@ -42,12 +42,38 @@ BINARY_PAIR_PATTERNS = (
 )
 
 
+def _is_repeated_binary_judgement(text: str) -> bool:
+    """Herken opdrachten waarbij meerdere uitspraken apart beoordeeld worden.
+
+    'Juist/onjuist' is hier de antwoordvorm per uitspraak, niet een keuze
+    tussen twee antwoordopties voor de hele vraag. Nummering, een instructie
+    om achter iedere uitspraak een oordeel te noteren en de binaire
+    antwoordvorm moeten samen voorkomen.
+    """
+    compact = re.sub(r"\s+", " ", str(text).casefold()).strip()
+    has_numbered_statements = bool(re.search(
+        r"\b(?:nummers?|uitspraken?)\b.{0,100}\b(?:onder elkaar|genummerd|afzonderlijk|ieder|elke)\b",
+        compact,
+    ))
+    has_per_statement_instruction = bool(re.search(
+        r"\b(?:erachter|achter iedere uitspraak|per uitspraak|bij iedere uitspraak|achter elk nummer)\b",
+        compact,
+    ))
+    has_binary_judgement = bool(re.search(
+        r"\b(?:juist\s+(?:of|/)\s+onjuist|waar\s+(?:of|/)\s+niet waar)\b",
+        compact,
+    ))
+    return has_numbered_statements and has_per_statement_instruction and has_binary_judgement
+
+
 def detect_unlabelled_binary_options(text: str) -> list[dict[str, str]]:
     """Voorstel voor twee niet-lettergemarkeerde antwoordalternatieven.
 
     Het paar wordt als A/B gepresenteerd om het in de bestaande editor te
     kunnen corrigeren. Deze helper kent geen inhoudelijk juist antwoord toe.
     """
+    if _is_repeated_binary_judgement(text):
+        return []
     compact = re.sub(r"\s+", " ", text).strip()
     for pattern in BINARY_PAIR_PATTERNS[:2]:
         match = pattern.search(compact)
@@ -76,6 +102,8 @@ def detect_options(text: str) -> list[dict[str, str]]:
     voorstel wordt alleen geaccepteerd bij minimaal twee opeenvolgende opties
     vanaf A.
     """
+    if _is_repeated_binary_judgement(text):
+        return []
     normalised_text = text.replace("\r", "\n")
     lines = _normalise_lines(normalised_text)
     found: dict[str, str] = {}
@@ -339,6 +367,8 @@ def detect_closed_answer_options(text: str) -> list[dict[str, str]]:
     generieke herkenning van paren in de vorm 'wel [begrip] / geen [begrip]'.
     De docent blijft verantwoordelijk voor de visuele controle.
     """
+    if _is_repeated_binary_judgement(text):
+        return []
     compact = re.sub(r"\s+", " ", text.casefold()).strip()
     # Bewaar het woord dat daadwerkelijk in de vraag staat. "Evenveel" en
     # "gelijk" zijn inhoudelijk verwant, maar het zijn verschillende
