@@ -2013,7 +2013,13 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
     const imageY = event => {
       const rect = img.getBoundingClientRect();
       const raw = Math.max(0, Math.min(result.height - 1, (event.clientY - rect.top) * result.height / rect.height));
-      return snapBoundary(raw);
+      const snapped = snapBoundary(raw);
+      // Niet naar een verafgelegen witte strook springen wanneer de cursor
+      // nog boven tekst of een afbeelding staat. De grens blijft dan staan
+      // totdat de cursor de bedoelde witruimte daadwerkelijk nadert.
+      // De tolerantie is uitgedrukt in bronbeeldpixels en dus onafhankelijk
+      // van het zoomniveau in de browser.
+      return snapped !== null && Math.abs(snapped - raw) <= 24 ? snapped : null;
     };
 
     // Koppel de twee scrollvakken aan de inhoud van het brondocument, niet
@@ -2135,7 +2141,10 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
     // naar het eerste paneel vertaald; daarmee verdwijnt de kleine
     // heen-en-weerbeweging die tijdens grensslepen kon ontstaan.
     const syncScroll = (source, target) => {
-      if (suppressScrollSync) return;
+      // Automatisch scrollen tijdens het slepen mag de andere paneelpositie
+      // niet telkens terugkoppelen. Dat veroorzaakt een visuele schok en
+      // verandert bovendien de relatie tussen cursor en documentpositie.
+      if (suppressScrollSync || boundaryDrag) return;
       const expected = programmaticScrollTargets.get(source);
       if (expected !== undefined) {
         programmaticScrollTargets.delete(source);
@@ -2246,7 +2255,9 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
       if (!selections[index]) return;
       activeIndex = index;
       boundaryDrag = {index, edge:handle.dataset.boundary};
-      handle.setPointerCapture?.(event.pointerId);
+      // Capture op het volledige overlay-element houdt pointer-events vast,
+      // ook wanneer de cursor buiten de smalle grensgreep terechtkomt.
+      overlay.setPointerCapture?.(event.pointerId);
       overlay.querySelectorAll('[data-overlay-select]').forEach((element, elementIndex) => {
         element.classList.toggle('active', elementIndex === index);
         // De actieve oranje selectie blijft als eigen laag herkenbaar, maar
