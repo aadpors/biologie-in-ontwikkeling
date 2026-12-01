@@ -1101,7 +1101,8 @@ def _extract_stitched_selection_text(
             if extracted:
                 text_parts.append(extracted)
 
-    return "\n".join(text_parts)
+    return "
+".join(text_parts)
 
 
 def _first_nonempty_text_line(text: str) -> str:
@@ -2637,7 +2638,10 @@ def get_answers(exam_id: str):
                 question["confidence"] = "laag"
                 question["reason"] = "De aanvulling is als vervanging gemarkeerd; controleer de vervangende tekst."
             elif action in {"toevoegen", "handmatig"}:
-                question["answer_text"] = (question["answer_text"] + "\n\nAanvulling: \n" + fragment_text).strip()
+                question["answer_text"] = (question["answer_text"] + "
+
+Aanvulling: 
+" + fragment_text).strip()
                 if action == "handmatig":
                     question["answer_kind"] = "handmatig"
                     question["confidence"] = "laag"
@@ -3913,7 +3917,11 @@ def learning_diagnostics():
     reduced to counts before the response is returned; no identifiers leave
     the local application through this diagnostics endpoint.
     """
-    from .learning_diagnostics import (\n        build_regression_case_inventory,\n        independent_exam_summary,\n        summarize_records,\n    )
+    from .learning_diagnostics import (
+        build_regression_case_inventory,
+        independent_exam_summary,
+        summarize_records,
+    )
 
     records = STORE.list_fragment_feedback()
     report = summarize_records(records)
