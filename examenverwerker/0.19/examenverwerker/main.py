@@ -2637,10 +2637,7 @@ def get_answers(exam_id: str):
                 question["confidence"] = "laag"
                 question["reason"] = "De aanvulling is als vervanging gemarkeerd; controleer de vervangende tekst."
             elif action in {"toevoegen", "handmatig"}:
-                question["answer_text"] = (question["answer_text"] + "
-
-Aanvulling: 
-" + fragment_text).strip()
+                question["answer_text"] = (question["answer_text"] + "\n\nAanvulling: " + fragment_text).strip()
                 if action == "handmatig":
                     question["answer_kind"] = "handmatig"
                     question["confidence"] = "laag"
