@@ -277,6 +277,36 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("optionState.get(number)", js)
         self.assertIn("Bestaande, eventueel handmatig aangepaste opties blijven in optionState.", js)
 
+    def test_stitched_scroll_sync_uses_document_fragment_anchors_not_percentages(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        css = APP_CSS.read_text(encoding="utf-8")
+
+        # De lange afbeelding en de gegroepeerde fragmentlijst hebben geen
+        # vergelijkbare scrollhoogte. Synchronisatie moet daarom de actuele
+        # documentpositie koppelen aan de bijbehorende fragmentkaart.
+        self.assertIn('data-document-top="${Number(item.top)}"', js)
+        self.assertIn("getDocumentYAtImageCenter", js)
+        self.assertIn("closestEntryForDocumentY", js)
+        self.assertIn("closestEntryForInspectorCenter", js)
+        self.assertIn("programmaticScrollTargets", js)
+        self.assertNotIn("source.scrollTop / sourceRange * targetRange", js)
+        self.assertIn("overflow-anchor: none", css)
+
+    def test_stitched_boundary_drag_is_coalesced_to_animation_frames(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("let boundaryDragFrame = 0;")
+        end = js.index("const stopBoundaryDrag = () =>", start)
+        drag = js[start:end]
+        stop = js[end:js.index("overlay.addEventListener('pointerup', stopBoundaryDrag)", end)]
+
+        # Een reeks snelle pointer-events mag maximaal één update per frame
+        # uitvoeren. De laatste positie wordt bij pointerup nog verwerkt.
+        self.assertIn("requestAnimationFrame(applyBoundaryPointer)", drag)
+        self.assertIn("latestBoundaryPointerY", drag)
+        self.assertNotIn("render()", drag)
+        self.assertIn("cancelAnimationFrame(boundaryDragFrame)", stop)
+        self.assertIn("applyBoundaryPointer()", stop)
+
 if __name__ == "__main__":
     unittest.main()
 
