@@ -234,6 +234,7 @@ class LearningTests(unittest.TestCase):
             records = store.list_fragment_feedback("question_starts:opgaven")
             self.assertEqual(len(records), 2)
             self.assertEqual(records[0]["accepted"]["examples"], examples)
+            self.assertEqual(records[0]["exam_id"], "exam-1")
             self.assertEqual(store.fragment_feedback_count("question_starts:opgaven"), 2)
 
 
