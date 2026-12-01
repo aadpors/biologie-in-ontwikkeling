@@ -7,7 +7,7 @@ Deze map is de centrale, versie-onafhankelijke (binnen 0.19) leerbank voor gecon
 - Leerregels zijn voorstellen/rangschikkingssignalen; ze wijzigen nooit automatisch een bevestigde beslissing.
 - Splits voorbeelden per documentsoort (opgaven, uitwerkbijlage, correctievoorschrift, aanvulling) en per detectietaak.
 - Gebruik layout-/stijlkenmerken in plaats van absolute pixelcoördinaten.
-- Bewaar de ruwe casus en de geanonimiseerde, afgeleide kenmerken waar mogelijk; geen PDF-inhoud dupliceren in deze JSON.
+- De regressiecasussen bevatten alleen afgeleide kenmerken. De volledige leerdata-export kan daarnaast geëxtraheerde vraag-/antwoordteksten en antwoordopties uit afgeronde workflowstappen bevatten; de PDF-bestanden en beeldpixels zelf worden niet opgenomen.
 - Bij twijfel: label de casus als onzeker en gebruik hem niet als positieve of negatieve training.
 - Test op examens die niet in de leerdata voorkomen. Houd per examen een vaste partitionering (train/validatie/test) bij, niet per losse vraag.
 
@@ -45,7 +45,7 @@ De knop **Volledige leerdata exporteren** in de leerbank maakt een JSON-bestand 
 - een vaste pseudonieme `exam_key` die is afgeleid van de bronbestanden, zodat hetzelfde examen ook na een herimport herkenbaar blijft;
 - een overzicht van onbewerkte examens als `holdout_candidate`.
 
-Niet-afgeronde stappen worden niet als trainingsvoorbeeld geëxporteerd. De negen nog niet verwerkte examens blijven daardoor herkenbaar als mogelijke validatie- of testset. De lokale SQLite-ID's, document-ID's, bestandspaden en tijdelijke afbeeldings- of API-URL's worden verwijderd. De PDF-bestanden zelf zitten niet in de JSON; de bestandsnaam en hash koppelen de gegevens aan de bron-PDF's in de map `examens/`.
+Niet-afgeronde stappen worden niet als trainingsvoorbeeld geëxporteerd. De negen nog niet verwerkte examens blijven daardoor herkenbaar als mogelijke validatie- of testset. De lokale SQLite-ID's, document-ID's, bestandspaden en tijdelijke afbeeldings- of API-URL's worden verwijderd. De PDF-bestanden en beeldpixels zitten niet in de JSON; de bestandsnaam en hash koppelen de gegevens aan de bron-PDF's in de map `examens/`. Afgeronde workflow-evidence kan wel geëxtraheerde tekst bevatten, zoals antwoordteksten en antwoordopties. Omdat de repository openbaar is, moet de export als openbare inhoud worden behandeld.
 
 **Opslag:** de repository is openbaar. De export bevat examenmetadata en de inhoud van afgeronde workflow-evidence; behandel het bestand dus als openbare praktijkdata wanneer je het hier toevoegt. Zet er geen leerlinggegevens, persoonsgegevens, lokale databasebestanden of wachtwoorden in. Als je de praktijkdata niet openbaar wilt delen, gebruik dan een afzonderlijke private repository. Bewaar iedere export als een nieuwe versie en overschrijf eerdere exports niet.
 
