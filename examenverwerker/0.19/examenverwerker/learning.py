@@ -422,7 +422,8 @@ def apply_stitched_boundary_learning(
         layout_profile = profile.get("layout_profiles", {}).get(layout_key, {})
         if not layout_profile.get("active"):
             layout_profile = profile
-        start_offset = float(layout_profile.get("median_start_offset") or global_start_offset)
+        layout_start = layout_profile.get("median_start_offset")
+        start_offset = float(global_start_offset if layout_start is None else layout_start)
         target_top = original_top + start_offset
         lower_limit = max(0, previous_original_bottom)
         upper_limit = min(image_height - 1, original_bottom - minimum_fragment_height)
@@ -455,7 +456,10 @@ def apply_stitched_boundary_learning(
         layout_profile = profile.get("layout_profiles", {}).get(layout_key, {})
         if not layout_profile.get("active"):
             layout_profile = profile
-        end_offset = float(layout_profile.get("median_end_offset") or global_end_offset)
+        layout_start = layout_profile.get("median_start_offset")
+        layout_end = layout_profile.get("median_end_offset")
+        start_offset = float(global_start_offset if layout_start is None else layout_start)
+        end_offset = float(global_end_offset if layout_end is None else layout_end)
         target_bottom = original_bottom + end_offset
         valid_bottoms = [
             row for row in bottom_rows
