@@ -1,0 +1,72 @@
+"""Regressietests voor gesloten antwoordvormen en meerregelige opties."""
+import unittest
+from pathlib import Path
+
+from examenverwerker.question_analysis import (
+    analyse_questions,
+    detect_closed_answer_options,
+    detect_options,
+    detect_question_type,
+)
+
+
+class QuestionAnalysisRegressionTests(unittest.TestCase):
+    def test_numbered_juist_onjuist_statements_are_not_fake_multiple_choice(self):
+        text = (
+            "Schrijf de nummers 1, 2 en 3 onder elkaar en noteer erachter "
+            "of de betreffende uitspraak juist of onjuist is."
+        )
+        self.assertEqual(detect_closed_answer_options(text), [])
+        self.assertEqual(detect_options(text), [])
+        question_type, _reason = detect_question_type(text, [])
+        self.assertEqual(question_type, "gesloten")
+
+    def test_numbered_juist_onjuist_instruction_keeps_closed_answer_form(self):
+        text = (
+            "Schrijf de nummers 1, 2 en 3 onder elkaar en noteer erachter "
+            "of de betreffende uitspraak juist of onjuist is."
+        )
+        result = analyse_questions({"questions": [{
+            "question_number": 4,
+            "extracted_text": text,
+            "segments": [],
+            "image_paths": [],
+        }]})
+        question = result["questions"][0]
+        self.assertEqual(question["question_type"], "gesloten")
+        self.assertEqual(question["closed_answer_form"], "juist/onjuist")
+        self.assertEqual(question["options"], [])
+
+    def test_real_multiple_choice_still_has_lettered_options(self):
+        text = (
+            "Welke uitspraak is juist?\\n"
+            "A. De eerste mogelijkheid.\\n"
+            "B. De tweede mogelijkheid."
+        )
+        options = detect_options(text)
+        self.assertEqual([item["letter"] for item in options], ["A", "B"])
+
+    def test_wrapped_option_text_keeps_all_lines(self):
+        text = (
+            "A. De eerste regel van een lang antwoord\\n"
+            "   loopt door op de tweede regel en bevat extra uitleg.\\n"
+            "B. Een ander antwoord."
+        )
+        options = detect_options(text)
+        self.assertEqual([item["letter"] for item in options], ["A", "B"])
+        self.assertIn("loopt door op de tweede regel", options[0]["text"])
+        self.assertIn("extra uitleg", options[0]["text"])
+
+    def test_step_four_editor_uses_multiline_textareas_for_both_render_paths(self):
+        app_js = Path(__file__).parents[1].joinpath("static", "app.js").read_text(encoding="utf-8")
+        self.assertEqual(app_js.count('<textarea rows="3" data-option-text='), 2)
+        self.assertNotIn('<input type="text" data-option-text=', app_js)
+
+    def test_option_editor_styles_allow_multiline_content(self):
+        app_css = Path(__file__).parents[1].joinpath("static", "app.css").read_text(encoding="utf-8")
+        self.assertIn(".analysis-option-content textarea", app_css)
+        self.assertIn("resize: vertical;", app_css)
+
+
+if __name__ == "__main__":
+    unittest.main()
