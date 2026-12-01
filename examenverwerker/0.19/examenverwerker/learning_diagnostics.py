@@ -496,7 +496,7 @@ def build_exam_learning_dataset(
     reviewed_count = sum(item["training_eligible"] for item in exported_exams)
     holdout_count = sum(item["holdout_candidate"] for item in exported_exams)
     return {
-        "schema_version": "2.0",
+        "schema_version": "2.1",
         "export_type": "exam_learning_dataset",
         "exam_count": len(exported_exams),
         "reviewed_exam_count": reviewed_count,
@@ -513,5 +513,7 @@ def build_exam_learning_dataset(
             "only_completed_steps_used_as_reviewed_examples": True,
             "unreviewed_exams_marked_as_holdout_candidates": True,
             "no_automatic_detector_changes": True,
+            "feedback_revision_order_preserved": True,
+            "feedback_review_timestamps_included": True,
         },
     }
