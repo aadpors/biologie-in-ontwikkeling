@@ -677,9 +677,6 @@ def apply_stitched_context_learning(
 
     top_rows = sorted({int(end) for _start, end in white_row_ranges})
     bottom_rows = sorted({int(start) for start, _end in white_row_ranges})
-    start_offset = float(profile.get("median_start_offset") or 0)
-    end_offset = float(profile.get("median_end_offset") or 0)
-
     ordered_questions = sorted(
         (item for item in question_selections if item.get("type") == "vraag"),
         key=lambda item: float(item.get("top", 0)),
@@ -696,6 +693,26 @@ def apply_stitched_context_learning(
         if item.get("type") != "context":
             adjusted.append(item)
             continue
+
+        # Moderne contextselecties dragen dezelfde layoutkenmerken als
+        # vraagfragmenten. Gebruik alleen een profiel dat voor deze exacte
+        # bladspiegel uit meerdere onafhankelijke examens is bevestigd.
+        # Een globale pixelcorrectie is voor een onbekende contextlayout
+        # onveilig, omdat contexten sterk in hoogte en positie verschillen.
+        layout_features = item.get("layout_features", {})
+        layout_profile = (
+            profile.get("layout_profiles", {}).get(_boundary_layout_key(layout_features), {})
+            if isinstance(layout_features, dict) and layout_features else {}
+        )
+        if layout_features and not layout_profile.get("active"):
+            adjusted.append(item)
+            continue
+        if not layout_features:
+            # Alleen oudere feedback zonder layoutkenmerken mag het algemene
+            # profiel gebruiken; nieuwe feedback wordt layout-specifiek.
+            layout_profile = profile
+        start_offset = float(layout_profile.get("median_start_offset") or 0)
+        end_offset = float(layout_profile.get("median_end_offset") or 0)
 
         numbers = sorted({
             int(number) for number in item.get("question_numbers", [])
