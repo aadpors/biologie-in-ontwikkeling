@@ -132,7 +132,12 @@ def detect_options(text: str) -> list[dict[str, str]]:
     ordered = [letter for letter in "ABCDEF" if letter in found]
     if len(ordered) >= 2 and ordered == list("ABCDEF")[:len(ordered)]:
         return [{"letter": letter, "text": found[letter]} for letter in ordered]
-    # Als er geen letterreeks gevonden is, probeer een expliciet binair paar.
+    # Als er geen letterreeks gevonden is, herken bekende binaire vormen ook
+    # wanneer PDF-extractie spaties rond de slash heeft geplaatst.
+    binary_slash = re.search(r"\\b(juist|waar|ja)\\s*/\\s*(onjuist|niet\\s+waar|nee)\\b", text, re.IGNORECASE)
+    if binary_slash:
+        return [{"letter": "A", "text": binary_slash.group(1).casefold()},
+                {"letter": "B", "text": re.sub(r"\\s+", " ", binary_slash.group(2).casefold())}]
     return detect_unlabelled_binary_options(text)
 
 
