@@ -3207,9 +3207,12 @@ def get_learning_profile(exam_id: str):
             "automatic_approval": False,
             "minimum_examples_per_feature": profile["minimum_examples"],
             "description": (
-                "Feedback beïnvloedt alleen de rangschikking van detectievoorstellen. "
-                "Er worden geen vraagstarts automatisch goedgekeurd en bestaande "
-                "docentbeslissingen worden nooit overschreven."
+                "Vraagstartfeedback beïnvloedt uitsluitend de rangschikking van "
+                "detectievoorstellen. Fragmentgrensfeedback kan voorlopige grenzen "
+                "aanpassen wanneer minimaal drie vergelijkbare layoutvoorbeelden "
+                "beschikbaar zijn. Geen enkele vraagstart of fragmentgrens wordt "
+                "automatisch definitief goedgekeurd; opgeslagen docentbeslissingen "
+                "blijven altijd leidend."
             ),
         },
     }
