@@ -1,4 +1,4 @@
-# Versie 0.19.6 — geteste diagnostiek-helper
+# Versie 0.19.7 — layoutfamilies en onafhankelijke partitionering\n\n- Inhoudsarme layoutfamilies op discrete kenmerken.\n- Validatie van exam-ID's en train/validation/test-indeling; geen automatische datasetindeling.\n- Tests voor familieaggregatie en partition-integriteit.\n\n# Versie 0.19.6 — geteste diagnostiek-helper
 
 - Diagnostiek uit de API verplaatst naar een afzonderlijke, pure helper.
 - Regressietests toegevoegd voor veldverschillen, ontbrekende keys, frequenties en afscherming van lijstinhoud.
