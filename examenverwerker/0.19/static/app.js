@@ -3577,11 +3577,16 @@ async function renderQuestionAnalysisStage() {
         text:String(card.querySelector(`[data-option-text="${number}"][data-option-letter="${option.letter}"]`)?.value ?? option.text ?? '').trim(),
         ...(option.image_data ? {image_data:option.image_data} : {})
       }));
+      // Stuur ook de oorspronkelijke automatische herkenning mee. De server
+      // kan zo het voorstel dat de docent werkelijk zag vergelijken met de
+      // definitieve correctie, zonder de analyse achteraf opnieuw uit te voeren.
+      const automatic = result.questions.find(question => question.question_number === number)?.automatic_analysis;
       return {
         question_number:number,
         question_type:card.querySelector(`[data-analysis-type="${number}"]`).value,
         max_points:rawPoints === '' ? null : Number(rawPoints),
         options,
+        automatic_analysis:automatic || null,
         options_reviewed:optionReviewState.has(number),
         reviewed:card.querySelector(`[data-analysis-reviewed="${number}"]`).checked
       };
