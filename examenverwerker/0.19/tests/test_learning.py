@@ -2,7 +2,8 @@
 import tempfile
 import unittest
 
-from examenverwerker.learning_diagnostics import changed_paths, summarize_records, independent_exam_summary\nfrom examenverwerker.layout_learning import group_layout_examples, validate_exam_partitions
+from examenverwerker.learning_diagnostics import changed_paths, summarize_records, independent_exam_summary
+from examenverwerker.layout_learning import group_layout_examples, validate_exam_partitions
 from pathlib import Path
 
 from examenverwerker.learning import (
