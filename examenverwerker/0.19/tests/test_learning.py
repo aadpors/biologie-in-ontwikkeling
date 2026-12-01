@@ -1,6 +1,6 @@
 """Regressietests voor de uitlegbare zelflerende detectielaag."""
 import tempfile
-import unittest\n\nfrom examenverwerker.learning_diagnostics import changed_paths, summarize_records
+import unittest\n\nfrom examenverwerker.learning_diagnostics import changed_paths, summarize_records\nfrom examenverwerker.layout_learning import group_layout_examples, validate_exam_partitions
 from pathlib import Path
 
 from examenverwerker.learning import (
@@ -417,3 +417,39 @@ class LearningDiagnosticsTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LayoutLearningTests(unittest.TestCase):
+    def test_layout_groups_are_stable_and_content_free(self):
+        features = {"vertical_zone": "upper", "fragment_height_band": "medium",
+                    "page_shape": "portrait", "top_whitespace_band": "normal",
+                    "bottom_whitespace_band": "thin"}
+        result = group_layout_examples([
+            {"exam_id": "exam-a", "layout_features": features},
+            {"exam_id": "exam-a", "layout_features": features},
+            {"exam_id": "exam-b", "layout_features": features},
+            {"exam_id": "exam-c", "layout_features": {"page_shape": "landscape"}},
+            {"layout_features": features},
+        ])
+        self.assertEqual(result["families"][0]["exam_count"], 2)
+        self.assertEqual(result["families"][0]["example_count"], 3)
+        self.assertEqual(result["skipped_examples"], 2)
+        self.assertNotIn("text", result["families"][0])
+
+    def test_exam_partition_validator_rejects_duplicate_identity(self):
+        result = validate_exam_partitions([
+            {"exam_id": "exam-a", "partition": "train"},
+            {"exam_id": "exam-b", "partition": "test"},
+            {"exam_id": "exam-a", "partition": "validation"},
+        ])
+        self.assertFalse(result["valid"])
+        self.assertIn("duplicate_exam:exam-a", result["errors"])
+
+    def test_exam_partition_validator_accepts_unique_exam_ids(self):
+        result = validate_exam_partitions([
+            {"exam_id": "exam-a", "partition": "train"},
+            {"exam_id": "exam-b", "partition": "validation"},
+            {"exam_id": "exam-c", "partition": "test"},
+        ])
+        self.assertTrue(result["valid"])
+        self.assertEqual(result["partition_counts"]["test"], 1)
