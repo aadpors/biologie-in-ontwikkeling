@@ -1739,7 +1739,10 @@ def get_stitched_opgaven(exam_id: str):
         # De leerlaag kan daardoor correcties uit vergelijkbare pagina-indelingen
         # gebruiken in plaats van één globale verschuiving voor het hele examen.
         for item in proposed:
-            if item.get("type") == "vraag":
+            if item.get("type") in {"vraag", "context"}:
+                # Zowel vraag- als contextgrenzen hangen samen met de
+                # bladspiegel. Sla beide layoutprofielen op, zodat pixels uit
+                # een andere documentindeling niet als correctie worden hergebruikt.
                 item["layout_features"] = stitched_boundary_layout_features(
                     item, metadata.get("pages", []), white_rows
                 )
@@ -2236,6 +2239,9 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
                 "question_numbers": list(group),
                 "start_offset": round(float(accepted_item["top"]) - float(proposal["top"]), 2),
                 "end_offset": round(float(accepted_item["bottom"]) - float(proposal["bottom"]), 2),
+                "layout_features": stitched_boundary_layout_features(
+                    accepted_item, stitched_metadata.get("pages", []), white_rows
+                ),
             })
 
         if boundary_examples or context_boundary_examples:
