@@ -1,3 +1,14 @@
+# Versie 0.19.9 — privacyveilige regressiecasussen uit feedback
+
+- Herstel de telling van onafhankelijke examens: de opslagquery levert het interne examen-ID mee aan de lokale diagnostiek.
+- De API retourneert uitsluitend aantallen; interne examen-ID's worden niet naar de browser teruggestuurd.
+- Bouw stabiele regressiecasussen uit expliciet beoordeelde detectorfeatures en relatieve grenscorrecties.
+- Casussen sluiten vraagtekst, antwoordtekst, bestandsnamen, absolute coördinaten, vraag-/paginanummers en examen-ID's uit.
+- Identieke voorbeelden worden gegroepeerd met een stabiele hash; het aantal observaties en onafhankelijke examens blijft zichtbaar.
+- Onvolledige, niet-gelabelde of niet-reproduceerbare voorbeelden worden overgeslagen en geteld.
+- Regressiechecks toegevoegd voor stabiliteit, deduplicatie, exam-level spreiding en het uitsluiten van broninhoud.
+- Geen automatische detectorwijzigingen; docentcontrole blijft verplicht.
+
 # Versie 0.19.8 — spreiding van feedback over examens
 
 - Feedbackobservaties en unieke examens worden afzonderlijk geteld.
