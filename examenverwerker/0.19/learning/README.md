@@ -74,6 +74,6 @@ De huidige export bevat nog geen tijdstempels of revisienummers. Daardoor kan ui
 - **Aanvulling correctievoorschrift:** slechts twee gelabelde voorbeelden uit twee examens; nog niet gebruiken om detectiegedrag te beïnvloeden.
 - **Uitwerkbijlage:** twee voorbeelden uit één examen; onvoldoende onafhankelijke dekking.
 - **Stitched-vraag- en contextgrenzen:** bruikbare correctie-offsets uit vijf examens. Oudere records missen nog layoutkenmerken, waardoor ze alleen een algemeen profiel kunnen ondersteunen.
-- **Vraagtype, punten en antwoordopties:** de export bevat de definitief beoordeelde uitkomsten, maar bewaart niet consequent het oorspronkelijke automatische voorstel naast de docentbeslissing. Deze gegevens zijn daardoor referentielabels, maar nog geen betrouwbare voor/na-foutvoorbeelden voor het leren van die herkenning.
+- **Vraagtype, punten en antwoordopties:** de bestaande export bevat alleen definitief beoordeelde uitkomsten. Vanaf 0.19.12 bewaart een nieuwe review ook het oorspronkelijke automatische voorstel apart, zodat correcties op veldniveau kunnen worden geanalyseerd. De bestaande zeven verwerkte examens krijgen hun oorspronkelijke voorstel niet achteraf terug; daarvoor zou een herbeoordeling nodig zijn.
 
 De negen onbewerkte examens blijven buiten de leerprofielen. Gebruik ze later als onafhankelijke validatie- en testset; verwerk ze niet alvast als trainingsdata.
