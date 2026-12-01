@@ -329,7 +329,7 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
         ).encode("utf-8")
 
     register_data = {
-        "schema_version": "1.0", "generated_at": _now(),
+        "schema_version": "1.0",
         "exam_count": len(register), "exams": register,
         "policy": {
             "pdf_author_metadata_is_primary": True,
@@ -355,7 +355,7 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
         "bestandspaden worden niet gesynchroniseerd.\n"
     ).encode("utf-8")
     manifest = {
-        "schema_version": "1.0", "generated_at": _now(),
+        "schema_version": "1.0",
         "file_count": len(files),
         "files": [
             {"path": path, "sha256": _sha(data), "size_bytes": len(data)}
