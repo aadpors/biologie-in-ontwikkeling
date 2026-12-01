@@ -133,12 +133,16 @@ def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, 
             layout = example.get("layout_features")
             if isinstance(layout, dict):
                 allowed_layout = {
-                    "vertical_zone", "fragment_height_band", "page_shape",
-                    "top_whitespace_band", "bottom_whitespace_band",
+                    "vertical_zone": {"upper", "middle", "lower", "unknown"},
+                    "fragment_height_band": {"short", "medium", "long", "unknown"},
+                    "page_shape": {"portrait", "landscape", "square", "unknown"},
+                    "top_whitespace_band": {"thin", "normal", "broad", "unknown"},
+                    "bottom_whitespace_band": {"thin", "normal", "broad", "unknown"},
                 }
                 safe_layout = {
-                    key: layout[key] for key in sorted(allowed_layout)
-                    if key in layout and isinstance(layout[key], (str, bool, int, float))
+                    key: layout[key]
+                    for key, allowed_values in allowed_layout.items()
+                    if key in layout and layout[key] in allowed_values
                 }
                 if safe_layout:
                     safe_features["layout"] = safe_layout
