@@ -3907,6 +3907,15 @@ def export_learning_data():
 
 @app.get("/api/learning/diagnostics")
 def learning_diagnostics():
-    """Read-only endpoint exposing anonymized correction-pattern counts."""
-    from .learning_diagnostics import summarize_records
-    return summarize_records(STORE.list_fragment_feedback())
+    """Read-only endpoint exposing correction patterns and exam coverage.
+
+    Exam IDs are used only internally to count independent exams. They are
+    reduced to counts before the response is returned; no identifiers leave
+    the local application through this diagnostics endpoint.
+    """
+    from .learning_diagnostics import independent_exam_summary, summarize_records
+
+    records = STORE.list_fragment_feedback()
+    report = summarize_records(records)
+    report["independent_evidence"] = independent_exam_summary(records)
+    return report
