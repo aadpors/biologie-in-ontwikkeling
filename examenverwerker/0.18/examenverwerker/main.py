@@ -69,7 +69,7 @@ def _exam_title_from_filename(filename: str) -> str:
     # Veranker de herkenning aan jaar + tijdvak, zodat de losse "-a-" vóór
     # het jaartal niet wordt aangezien voor de documentcode.
     official_suffix = re.match(
-        r"^(.*-(?:20\\d{2}|\\d{2})-(?:[123]|tv[123]))-(?:o|u|c|a)(?:-[\\w.-]*)?$",
+        r"^(.*-(?:20\d{2}|\d{2})-(?:[123]|tv[123]))-(?:o|u|c|a)(?:-[\w.-]*)?$",
         stem,
         flags=re.IGNORECASE,
     )
