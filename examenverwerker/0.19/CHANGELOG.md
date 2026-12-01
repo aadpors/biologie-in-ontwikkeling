@@ -1,3 +1,13 @@
+## 0.19.12 — leren van onafhankelijke, laatste beoordelingen
+
+- Gebruik per examen, taak en bron-PDF alleen de laatst opgeslagen feedbackmomentopname voor actieve leerprofielen; append-only historie blijft behouden.
+- Vraagstartkenmerken vereisen minimaal vijf labels uit drie onafhankelijke examens.
+- Fragmentgrens- en layoutprofielen vereisen minimaal vijf correcties uit drie onafhankelijke examens.
+- Exporteer `reviewed_at` en een oplopend revisienummer zodat historische momentopnamen reproduceerbaar blijven.
+- Vul ontbrekend documenttype, niveau, jaar en tijdvak aan vanuit de bevestigde examenmetadata.
+- Normaliseer numerieke x-bands zodat oude en nieuwe featurewaarden betrouwbaar overeenkomen.
+- Voeg regressietests toe voor revisieselectie, onafhankelijke dekking en metadataherstel.
+
 ## 0.19.11 — volledige examenleerexport
 
 - De export bevat nu alle afgeronde workflowstappen per examen, niet alleen de append-only feedbacktabel.
