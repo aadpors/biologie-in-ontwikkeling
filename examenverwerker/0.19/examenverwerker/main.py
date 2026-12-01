@@ -44,6 +44,10 @@ from .learning import (question_start_features, build_learning_profile, learned_
                        apply_context_range_learning, learned_boundary_overrides,
                        apply_stitched_boundary_learning,
                        apply_stitched_context_learning, stitched_boundary_layout_features)
+from .github_sync import (GitHubSyncError, get_status as get_github_sync_status,
+                          save_configuration as save_github_sync_configuration,
+                          run_now as run_github_sync_now,
+                          start_background_sync)
 
 ROOT = Path(__file__).resolve().parent.parent
 # De opslag staat buiten de versie-map. Bij de eerste start van 0.17 wordt
@@ -82,6 +86,23 @@ async def log_api_request_duration(request: Request, call_next):
             "Lang API-verzoek: %s %s duur=%.3fs status=%s",
             request.method, request.url.path, elapsed, response.status_code,
         )
+
+    # Synchroniseer uitsluitend na een expliciet bevestigde wijziging.
+    # Concept-autosaves worden dus niet bij iedere toetsaanslag geüpload.
+    if request.method == "POST" and response.status_code < 400:
+        path = request.url.path
+        approved_change = (
+            re.fullmatch(r"/api/exams/[^/]+/metadata/confirm", path)
+            or re.fullmatch(r"/api/exams/[^/]+/steps/[^/]+/complete", path)
+            or re.fullmatch(r"/api/exams/[^/]+/publish", path)
+        )
+        if approved_change:
+            try:
+                start_background_sync(DATA, STORE)
+            except Exception:
+                # Een synchronisatieprobleem mag een lokale examenhandeling
+                # nooit terugdraaien of de lokale applicatie onbruikbaar maken.
+                _performance_logger.exception("Automatische GitHub-synchronisatie kon niet starten.")
     return response
 
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
@@ -4006,58 +4027,33 @@ def workflow():
 # ---------------------------------------------------------------------------
 # Centrale leerbank: inspecteerbare samenvatting en export van reviewvoorbeelden
 # ---------------------------------------------------------------------------
-@app.get("/api/learning/overview")
-def learning_overview():
-    """Geef een overzicht van leerdata, zonder PDF-inhoud of persoonsgegevens.
-
-    Dit endpoint ondersteunt de toekomstige leerbank-interface en helpt de
-    docent te controleren welke feedback werkelijk is verzameld. Het bouwt
-    geen nieuwe detectorregels en verandert geen opgeslagen review.
-    """
-    records = STORE.list_fragment_feedback()
-    stages: dict[str, dict[str, int]] = {}
-    for record in records:
-        stage = str(record.get("stage", "unknown"))
-        bucket = stages.setdefault(stage, {"records": 0, "examples": 0})
-        bucket["records"] += 1
-        examples = record.get("accepted", {}).get("examples", [])
-        if isinstance(examples, list):
-            bucket["examples"] += len(examples)
-    return {
-        "schema_version": "1.0",
-        "feedback_records": len(records),
-        "stages": stages,
-        "policy": {
-            "teacher_decisions_remain_authoritative": True,
-            "automatic_approval": False,
-            "training_from_unreviewed_data": False,
-        },
-    }
+@app.get("/api/sync/status")
+def github_sync_status():
+    """Toon de synchronisatie-instellingen en de laatste uitvoer, nooit het token."""
+    return get_github_sync_status(DATA)
 
 
-@app.get("/api/learning/export")
-def export_learning_data():
-    """Exporteer de complete, gecontroleerde examenleerdata als JSON.
+@app.post("/api/sync/config")
+def configure_github_sync(payload: dict):
+    """Test de repository en sla het PAT uitsluitend in Windows Credential Manager op."""
+    try:
+        return save_github_sync_configuration(
+            DATA,
+            payload.get("repository", ""),
+            payload.get("token", ""),
+            payload.get("branch", "main"),
+        )
+    except GitHubSyncError as exc:
+        raise HTTPException(422, str(exc)) from exc
 
-    Naast de append-only feedbackrecords bevat de export alle afgeronde
-    workflowstappen. Daardoor blijven docentcorrecties aan vraagstarts,
-    fragmenten, vraagtypen, punten, antwoordopties en documentkoppelingen
-    beschikbaar voor analyse. Niet-afgeronde stappen worden niet als
-    trainingsvoorbeeld gebruikt; onbewerkte examens worden als mogelijke
-    holdout gemarkeerd. Lokale database-ID's en bestandspaden blijven lokaal.
-    """
-    from .learning_diagnostics import build_exam_learning_dataset
 
-    # Haal eerst de bibliotheek-ID's op en lees daarna de volledige
-    # workflow-evidence per examen. De exporthelper verwijdert lokale
-    # opslagverwijzingen en pseudonimiseert de examenidentiteit.
-    exams = [
-        exam
-        for row in STORE.list_exams()
-        if (exam := STORE.get_exam(row["id"])) is not None
-    ]
-    feedback_records = STORE.list_fragment_feedback()
-    return build_exam_learning_dataset(exams, feedback_records)
+@app.post("/api/sync/run")
+def start_github_sync():
+    """Vraag direct een synchronisatie aan; het uploadproces loopt op de achtergrond."""
+    try:
+        return run_github_sync_now(DATA, STORE)
+    except GitHubSyncError as exc:
+        raise HTTPException(409, str(exc)) from exc
 
 
 @app.get("/api/learning/diagnostics")
