@@ -38,7 +38,7 @@ try {
         foreach ($port in 8000..8010) {
             try {
                 $response = Invoke-WebRequest -Uri "http://127.0.0.1:$port/" -UseBasicParsing -TimeoutSec 2
-                if ($response.StatusCode -eq 200 -and $response.Content -match 'versie 0\.18\.16') {
+                if ($response.StatusCode -eq 200 -and $response.Content -match 'versie 0\.18\.17') {
                     $baseUrl = "http://127.0.0.1:$port"
                     break
                 }
