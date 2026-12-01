@@ -3965,25 +3965,10 @@ def export_learning_data():
     originele tekstblokken, bestandslocaties of exammetadata. De export is
     bedoeld als transparante inspectie/backup, niet als automatische training.
     """
+    from .learning_diagnostics import build_learning_export
+
     records = STORE.list_fragment_feedback()
-    safe_records = []
-    for record in records:
-        safe_records.append({
-            "stage": record.get("stage"),
-            "automatic": record.get("automatic", {}),
-            "accepted": record.get("accepted", {}),
-            "summary": record.get("summary", {}),
-        })
-    return {
-        "schema_version": "1.0",
-        "export_type": "review_feedback",
-        "records": safe_records,
-        "policy": {
-            "review_only": True,
-            "no_automatic_approval": True,
-            "source_pdf_content_excluded": True,
-        },
-    }
+    return build_learning_export(records)
 
 
 @app.get("/api/learning/diagnostics")
