@@ -1,29 +1,18 @@
 # Examenverwerker 0.19.9
 
-Versie 0.19.9 herstelt de herkomsttelling in de leerdiagnostiek: feedbackrecords bevatten nu intern het examen-ID zodat onafhankelijke examens correct worden geteld. De diagnostiek bouwt daarnaast reproduceerbare, inhoudsarme regressiegevallen uit expliciet beoordeelde kenmerken. Examen-ID's, vraag-/paginanummers, bronbestanden en tekstinhoud worden niet in de casusuitvoer opgenomen. Het dashboard toont daarnaast complete layoutfamilies, met aantallen voorbeelden en onafhankelijke examens. Detectoren worden niet automatisch aangepast.
+Versie 0.19.9 breidt de lokale leerdiagnostiek uit. Expliciete docentcorrecties worden samengevat naar terugkerende correctievelden, onafhankelijke examendekking, complete layoutfamilies en reproduceerbare regressiecasussen. De casusuitvoer bevat uitsluitend toegestane discrete kenmerken en relatieve grensoffsets; examen-ID's, vraag-/paginanummers, bronbestanden en tekstinhoud worden uitgesloten. Detectoren worden niet automatisch aangepast.
 
-# Examenverwerker 0.19.8
+## Recente ontwikkelstappen
 
-Versie 0.19.8 breidt het leerdiagnostiekdashboard/API uit met een overzicht van het aantal onafhankelijke examens per feedbackfase, naast het aantal feedbackrecords en observaties. Dit is uitsluitend een spreidingsinventaris; detectoren worden niet aangepast.
+- **0.19.9:** correcte telling van onafhankelijke examens, privacyveilige regressiecasussen en layoutfamilies in het leerbankdashboard.
+- **0.19.8:** inventarisatie van onafhankelijke examens en spreiding van feedback per verwerkingstaak.
+- **0.19.7:** groepering van feedback op discrete layoutkenmerken en controle van exam-level train/validation/test-partitionering.
+- **0.19.6:** afzonderlijke, geteste diagnostiek-helper voor terugkerende correctievelden.
+- **0.19.5–0.19.3:** leerbankdashboard, diagnostische API, feedbackoverzicht en JSON-export.
+- **0.19.2:** contextfragmenten op pagina's zonder vraagstart en stabielere bediening van fragmentgrenzen.
+- **0.19.1:** verbeteringen aan grensbediening, meerregelige antwoordopties en gesloten antwoordvormen.
 
-# Examenverwerker 0.19.8
-
-Versie 0.19.8 voegt inhoudsarme layoutfamilie-analyse en controles op exam-level partitionering toe. Dit is inventarisatie; detectoren worden niet aangepast.
-
-
-Versie 0.19.5 breidt de leerbank uit met diagnostische tellingen van afwijkingen tussen automatische voorstellen en docentacceptatie, zonder detectoren automatisch te wijzigen.
-
-
-Versie 0.19.4 voegt een dashboard in de examenbibliotheek toe voor de verzamelde feedback, met aantallen per feedbacktaak en een JSON-exportknop. De leerbank is transparant en verandert geen detector of goedgekeurde review.
-
-
-Versie 0.19.3 voegt een centrale, inspecteerbare leerfeedback-overview en een JSON-exportendpoint toe. Deze endpoints geven inzicht in de bestaande reviewdata en exporteren gestructureerde voorbeelden zonder bron-PDF-inhoud of exammetadata. De leerlaag blijft uitsluitend ondersteunend: docentbeslissingen zijn leidend en er vindt geen automatische goedkeuring plaats.
-
-
-
-Versie 0.19.8 is een zelfstandige voortzetting van de werkende versie 0.18.19. Naast de documentgerichte synchronisatie bevat deze onderhoudsrelease gerichte verbeteringen aan grensbediening, meerregelige antwoordopties, gesloten antwoordvormen, hergebruik van contextbeelden en diagnose van trage of mislukte API-verzoeken.
-
-Deze onderhoudsrelease corrigeert twee problemen die tijdens praktijkgebruik naar voren kwamen: contextfragmenten kunnen worden opgeslagen op pagina's zonder vraagstart, en de afbeelding blijft na het loslaten van een fragmentgrens op dezelfde scrollpositie staan.
+De 0.19-applicatie is een zelfstandige voortzetting van de geïntegreerde examenverwerker. Historische versies blijven ongewijzigd. De bestaande gedeelde examendatabase en bron-PDF's worden behouden.
 
 ## Zelflerende detectie
 
