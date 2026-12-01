@@ -1601,6 +1601,18 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual([item["text"] for item in detect_closed_answer_options(text)], expected)
 
+    def test_detect_conclusion_pair_with_instruction_tail(self):
+        # Het antwoordpaar moet stoppen bij het gedeelde begrip. De rest van
+        # de opdrachtzin mag niet in het alternatief "geen conclusie" belanden.
+        text = ("Schrijf de nummers 1, 2 en 3 onder elkaar. Noteer erachter of de "
+                "bijbehorende uitspraak wel een conclusie of geen conclusie kan "
+                "zijn uit de resultaten in tabel 1.")
+        expected = [{"letter":"A", "text":"wel een conclusie"},
+                    {"letter":"B", "text":"geen conclusie"}]
+        self.assertEqual(detect_options(text), expected)
+        from examenverwerker.question_analysis import detect_closed_answer_options
+        self.assertEqual(detect_closed_answer_options(text), expected)
+
     def test_closed_answer_options_support_contextual_wel_geen_pair(self):
         from examenverwerker.question_analysis import detect_closed_answer_options
         options = detect_closed_answer_options("Onderbouw of er sprake is van wel een conclusie of geen conclusie.")
