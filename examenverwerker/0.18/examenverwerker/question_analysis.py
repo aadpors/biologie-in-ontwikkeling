@@ -386,8 +386,8 @@ def detect_question_type(text: str, options: list[dict[str, str]]) -> tuple[str,
     # herken deze semantische antwoordvorm vóór de algemene regel die twee
     # opties als meerkeuze classificeert.
     binary_closed_pair = re.search(
-        r"\\bwel\\s+(?:een\\s+)?(?P<term>[\\w-]+)\\s+of\\s+geen\\s+(?P=term)\\b"
-        r"|\\bgeen\\s+(?:een\\s+)?(?P<term_alt>[\\w-]+)\\s+of\\s+wel\\s+(?P=term_alt)\\b",
+        r"\bwel\s+(?:een\s+)?(?P<term>[\w-]+)\s+of\s+geen\s+(?P=term)\b"
+        r"|\bgeen\s+(?:een\s+)?(?P<term_alt>[\w-]+)\s+of\s+wel\s+(?P=term_alt)\b",
         lowered,
         re.IGNORECASE,
     )
