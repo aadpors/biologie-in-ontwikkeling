@@ -1259,3 +1259,4 @@
   scroll-behavior: auto !important;
   overflow-anchor: none;
 }
+\n\n/* Leerbankdashboard: eenvoudige, responsieve overzichtsstijl. */\n.learning-panel { margin-top: 20px; }\n.learning-dashboard { padding: 12px 0; }\n.learning-metric { display:inline-flex; flex-direction:column; padding:14px 18px; margin:4px 10px 12px 0; border:1px solid var(--border); border-radius:12px; min-width:110px; }\n.learning-metric strong { font-size:1.6rem; }\n.learning-metric span { color:var(--muted); font-size:.9rem; }\n.learning-stage-row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding:10px 0; border-bottom:1px solid var(--border); }\n
