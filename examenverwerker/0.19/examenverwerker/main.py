@@ -57,6 +57,9 @@ app = FastAPI(title="Examenverwerker", version=__version__)
 # Dit meet geen inhoud en verandert de verwerking niet; het maakt wel duidelijk
 # of stap 4, een CV-stap of de eindcontrole de wachttijd veroorzaakt.
 _performance_logger = logging.getLogger("examenverwerker.performance")
+# Uvicorn gebruikt standaard geen INFO-niveau voor applicatieloggers; stel het
+# expliciet in zodat de gemeten doorlooptijden ook in de lokale console staan.
+_performance_logger.setLevel(logging.INFO)
 
 
 @app.middleware("http")
