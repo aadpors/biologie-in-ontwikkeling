@@ -40,7 +40,7 @@ Onbekende sleutels en waarden worden overgeslagen. Dit voorkomt dat een later
 toegevoegd vrijetekstveld ongemerkt in een regressiecasus terechtkomt.
 
 
-## Volledige leerdata-export (schema 2.0)
+## Volledige leerdata-export (schema 2.1)
 
 De export bevat niet langer alleen de append-only feedbacktabel. Per examen worden alle afgeronde workflowstappen meegenomen. Daarmee zijn ook de oorspronkelijke automatische voorstellen en de geaccepteerde docentbeslissingen beschikbaar voor vraagstarts, fragmenten, vraagtypen, punten, antwoordopties en documentkoppelingen.
 
