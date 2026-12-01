@@ -137,7 +137,7 @@ De layoutgegevens laten echter iets anders zien:
 - Die 40 voorbeelden komen uit één onafhankelijk examen.
 - Geen enkele afzonderlijke layoutfamilie voldoet aan de eis van minimaal vijf voorbeelden uit minimaal drie examens.
 
-De bestaande code viel bij een moderne selectie met layoutkenmerken zonder actief passend layoutprofiel terug op de algemene pixelmedianen. Dat is niet verantwoord: een pixelcorrectie uit een andere bladspiegel kan een fragment te ver verschuiven. De implementatie is daarom aangescherpt. Moderne selecties met layoutkenmerken worden alleen aangepast wanneer hun eigen layoutfamilie voldoende onafhankelijk bewijs heeft. De algemene fallback blijft uitsluitend beschikbaar voor oudere feedback zonder layoutkenmerken.
+De bestaande code viel bij een moderne selectie met layoutkenmerken zonder actief passend layoutprofiel terug op de algemene pixelmedianen. Dat is niet verantwoord: een pixelcorrectie uit een andere bladspiegel kan een fragment te ver verschuiven. De implementatie is daarom aangescherpt voor zowel vraag- als contextfragmenten. Moderne selecties met layoutkenmerken worden alleen aangepast wanneer hun eigen layoutfamilie voldoende onafhankelijk bewijs heeft. De algemene fallback blijft uitsluitend beschikbaar voor oudere feedback zonder layoutkenmerken. De applicatie legt voortaan ook de layoutkenmerken van contextfragmenten vast in nieuwe reviews, zodat contextgrenzen op dezelfde veilige manier kunnen leren.
 
 Een regressietest dekt dit scenario af. De grensleerlaag kan voor moderne layouts voorlopig dus nog geen automatische verschuiving voorstellen; de docent blijft de grenzen visueel controleren.
 
