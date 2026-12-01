@@ -1589,27 +1589,28 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
 
 
     def test_closed_options_endpoint_reanalyses_question_after_manual_type_change(self):
-        # De browserroute voor een handmatige omschakeling naar 'gesloten'
-        # moet dezelfde herkenning aanspreken en de opties teruggeven.
+        # Test de volledige API-route met de echte antwoordherkenner. Alleen
+        # de examenopslag en de bronfragmenten worden geïsoleerd, zodat deze
+        # test controleert dat de handmatige omschakeling de echte detector
+        # bereikt en de twee alternatieven via de API teruggeeft.
         exam_id = "closed-option-route-test"
-        # Deze test staat bij de CV-OCR-tests, die geen gedeelde TestClient
-        # opzetten. Maak daarom hier expliciet een geïsoleerde API-client.
+        example_text = (
+            "Schrijf de nummers 1, 2 en 3 onder elkaar. Noteer erachter of de "
+            "bijbehorende uitspraak wel een conclusie of geen conclusie kan "
+            "zijn uit de resultaten in tabel 1."
+        )
         with tempfile.TemporaryDirectory() as tmp:
             main.DATA = Path(tmp)
             main.STORE = Store(Path(tmp))
             client = TestClient(main.app)
             with patch.object(main.STORE, "get_exam", return_value={"id": exam_id}), \
-             patch("examenverwerker.main.get_question_fragments", return_value={
-                 "questions": [{
-                     "question_number": 15,
-                     "extracted_text": "Noteer of er wel een conclusie of geen conclusie kan zijn.",
-                     "segments": [],
-                 }]
-             }), \
-             patch("examenverwerker.main.detect_closed_answer_options", return_value=[
-                 {"letter":"A", "text":"wel een conclusie"},
-                 {"letter":"B", "text":"geen conclusie"},
-             ]) as detector:
+                 patch("examenverwerker.main.get_question_fragments", return_value={
+                     "questions": [{
+                         "question_number": 15,
+                         "extracted_text": example_text,
+                         "segments": [],
+                     }]
+                 }):
                 response = client.post(
                     f"/api/exams/{exam_id}/question-analysis/closed-options",
                     json={"question_number":15},
@@ -1620,7 +1621,7 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
             {"letter":"B", "text":"geen conclusie"},
         ])
         self.assertTrue(response.json()["detected"])
-        detector.assert_called_once()
+        self.assertEqual(response.json()["source"], "PDF-tekst")
 
     def test_closed_answer_options_support_non_binary_scales(self):
         from examenverwerker.question_analysis import detect_closed_answer_options
