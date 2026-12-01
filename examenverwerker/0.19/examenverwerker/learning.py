@@ -400,8 +400,8 @@ def apply_stitched_boundary_learning(
     # strook; onderranden vallen op de bovenste rij van een witte strook.
     top_rows = sorted({int(end) for _start, end in white_row_ranges})
     bottom_rows = sorted({int(start) for start, _end in white_row_ranges})
-    start_offset = float(profile.get("median_start_offset") or 0)
-    end_offset = float(profile.get("median_end_offset") or 0)
+    global_start_offset = float(profile.get("median_start_offset") or 0)
+    global_end_offset = float(profile.get("median_end_offset") or 0)
 
     questions = sorted(
         (dict(item) for item in selections if item.get("type") == "vraag"),
@@ -417,6 +417,12 @@ def apply_stitched_boundary_learning(
     for original in questions:
         original_top = int(round(float(original.get("top", 0))))
         original_bottom = int(round(float(original.get("bottom", image_height))))
+        layout_features = original.get("layout_features", {})
+        layout_key = _boundary_layout_key(layout_features) if isinstance(layout_features, dict) else ""
+        layout_profile = profile.get("layout_profiles", {}).get(layout_key, {})
+        if not layout_profile.get("active"):
+            layout_profile = profile
+        start_offset = float(layout_profile.get("median_start_offset") or global_start_offset)
         target_top = original_top + start_offset
         lower_limit = max(0, previous_original_bottom)
         upper_limit = min(image_height - 1, original_bottom - minimum_fragment_height)
@@ -444,6 +450,12 @@ def apply_stitched_boundary_learning(
             adjusted_tops[index + 1]
             if index + 1 < len(adjusted_tops) else image_height
         )
+        layout_features = original.get("layout_features", {})
+        layout_key = _boundary_layout_key(layout_features) if isinstance(layout_features, dict) else ""
+        layout_profile = profile.get("layout_profiles", {}).get(layout_key, {})
+        if not layout_profile.get("active"):
+            layout_profile = profile
+        end_offset = float(layout_profile.get("median_end_offset") or global_end_offset)
         target_bottom = original_bottom + end_offset
         valid_bottoms = [
             row for row in bottom_rows
@@ -478,6 +490,7 @@ def apply_stitched_boundary_learning(
                 "start": round(start_offset, 2),
                 "end": round(end_offset, 2),
             },
+            "learning_layout_features": dict(original.get("layout_features", {})),
             "learning_examples": int(profile.get("examples", 0)),
         })
         adjusted_questions.append(original)
