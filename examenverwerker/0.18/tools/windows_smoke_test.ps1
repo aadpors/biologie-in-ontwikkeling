@@ -7,6 +7,9 @@
 
 $ErrorActionPreference = 'Stop'
 $appRoot = Split-Path -Parent $PSScriptRoot
+# Houd de verwachte pakketversie op één plek, zodat een versie-update niet
+# ongemerkt een verouderde controle achterlaat.
+$expectedVersion = '0.18.18'
 $testData = Join-Path $appRoot 'test-data'
 $stdoutLog = Join-Path $env:RUNNER_TEMP 'examenverwerker-windows-smoke.stdout.log'
 $stderrLog = Join-Path $env:RUNNER_TEMP 'examenverwerker-windows-smoke.stderr.log'
@@ -38,7 +41,7 @@ try {
         foreach ($port in 8000..8010) {
             try {
                 $response = Invoke-WebRequest -Uri "http://127.0.0.1:$port/" -UseBasicParsing -TimeoutSec 2
-                if ($response.StatusCode -eq 200 -and $response.Content -match 'versie 0\.18\.17') {
+                if ($response.StatusCode -eq 200 -and $response.Content -match "versie $([regex]::Escape($expectedVersion))") {
                     $baseUrl = "http://127.0.0.1:$port"
                     break
                 }
@@ -54,14 +57,14 @@ try {
     if (-not $baseUrl) {
         $stdout = if (Test-Path $stdoutLog) { Get-Content $stdoutLog -Raw } else { '(geen stdout)' }
         $stderr = if (Test-Path $stderrLog) { Get-Content $stderrLog -Raw } else { '(geen stderr)' }
-        throw "De Windows-startprocedure leverde binnen 12 minuten geen versie 0.18.18 op.`nSTDOUT:`n$stdout`nSTDERR:`n$stderr"
+        throw "De Windows-startprocedure leverde binnen 12 minuten geen versie $expectedVersion op.`nSTDOUT:`n$stdout`nSTDERR:`n$stderr"
     }
 
     # De HTML-versie en FastAPI/OpenAPI-versie moeten uit dezelfde pakket-
     # versie komen. Dit vangt het soort versieverschil op dat eerder optrad.
     $openApi = Invoke-RestMethod -Uri "$baseUrl/openapi.json" -TimeoutSec 10
-    if ($openApi.info.version -ne '0.18.18') {
-        throw "OpenAPI meldt versie '$($openApi.info.version)' in plaats van 0.18.18."
+    if ($openApi.info.version -ne $expectedVersion) {
+        throw "OpenAPI meldt versie '$($openApi.info.version)' in plaats van $expectedVersion."
     }
 
     # Een schone testbibliotheek hoort leeg te zijn. Dit bewijst tegelijk dat
@@ -82,7 +85,7 @@ try {
         throw "De database is niet in de geïsoleerde testmap aangemaakt: $testDatabase"
     }
 
-    Write-Host "Windows-starttest geslaagd: $baseUrl, versie 0.18.18, lege geïsoleerde bibliotheek."
+    Write-Host "Windows-starttest geslaagd: $baseUrl, versie $expectedVersion, lege geïsoleerde bibliotheek."
 }
 finally {
     # Stop alleen het proces dat deze rooktest zelf heeft gestart, inclusief
