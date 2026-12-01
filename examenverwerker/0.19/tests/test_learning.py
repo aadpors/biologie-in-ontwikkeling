@@ -624,6 +624,30 @@ class IndependentEvidenceTests(unittest.TestCase):
         self.assertEqual(report["records_without_exam_id"], 1)
         self.assertTrue(report["policy"]["teacher_review_required"])
 
+    def test_question_analysis_feedback_is_counted_and_compared_per_field(self):
+        records = [{
+            "exam_id": "exam-a",
+            "stage": "question_analysis:opgaven",
+            "automatic": {"questions": {
+                "1": {"question_type": "open", "max_points": 2, "options": []},
+            }},
+            "accepted": {"questions": {
+                "1": {"question_type": "meerkeuze", "max_points": 2, "options": []},
+            }},
+        }]
+        summary = summarize_records(records)
+        self.assertEqual(
+            summary["stages"]["question_analysis:opgaven"]["changed_paths"],
+            {"questions.1.question_type": 1},
+        )
+        coverage = independent_exam_summary(records)
+        self.assertEqual(
+            coverage["stages"]["question_analysis:opgaven"]["observations"], 1
+        )
+        self.assertEqual(
+            coverage["stages"]["question_analysis:opgaven"]["independent_exams"], 1
+        )
+
     def test_independent_exam_summary_handles_empty_feedback(self):
         result = independent_exam_summary([])
         self.assertEqual(result["stages"], {})
