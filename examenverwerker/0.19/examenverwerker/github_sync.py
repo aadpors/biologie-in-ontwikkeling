@@ -486,6 +486,12 @@ def _background(root: Path, store: Any) -> None:
         with _lock:
             if _sync_requested_again:
                 _sync_requested_again = False
+                _status(
+                    root,
+                    running=True,
+                    last_status="running",
+                    last_message="De nieuwste wijzigingen worden in een vervolgronde gesynchroniseerd.",
+                )
                 _thread = threading.Thread(
                     target=_background,
                     args=(root, store),
