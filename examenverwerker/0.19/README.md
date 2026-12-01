@@ -1,4 +1,8 @@
-# Examenverwerker 0.19.2
+# Examenverwerker 0.19.3
+
+Versie 0.19.3 voegt een centrale, inspecteerbare leerfeedback-overview en een JSON-exportendpoint toe. Deze endpoints geven inzicht in de bestaande reviewdata en exporteren gestructureerde voorbeelden zonder bron-PDF-inhoud of exammetadata. De leerlaag blijft uitsluitend ondersteunend: docentbeslissingen zijn leidend en er vindt geen automatische goedkeuring plaats.
+
+
 
 Versie 0.19.2 is een zelfstandige voortzetting van de werkende versie 0.18.19. Naast de documentgerichte synchronisatie bevat deze onderhoudsrelease gerichte verbeteringen aan grensbediening, meerregelige antwoordopties, gesloten antwoordvormen, hergebruik van contextbeelden en diagnose van trage of mislukte API-verzoeken.
 
