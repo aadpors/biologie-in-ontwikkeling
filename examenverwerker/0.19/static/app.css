@@ -1306,3 +1306,16 @@
   margin-top: 7px;
   color: var(--muted);
 }
+
+
+/* Instellingenpaneel voor de automatische GitHub-synchronisatie. */
+.sync-panel { margin-top: 20px; padding: 22px 26px; }
+.sync-panel .section-heading { align-items: flex-start; gap: 16px; }
+.sync-settings-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin-top: 14px; }
+.sync-settings-form label { display: grid; gap: 6px; color: #66747d; font-size: 12px; }
+.sync-settings-form input { width: 100%; min-width: 0; border: 1px solid #d9e0e4; border-radius: 8px; padding: 10px; font: inherit; font-size: 13px; background: white; }
+.sync-settings-form > p { grid-column: 1 / -1; margin: 0; }
+.sync-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sync-actions .primary { margin-top: 0; }
+.status-pill-success { background: #e5f2eb; color: #26744b; }
+@media(max-width:800px) { .sync-settings-form { grid-template-columns: 1fr; } .sync-panel { padding: 18px; } }
