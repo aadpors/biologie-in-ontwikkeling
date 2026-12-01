@@ -13,7 +13,7 @@ Versie 0.19.3 voegt een centrale, inspecteerbare leerfeedback-overview en een JS
 
 
 
-Versie 0.19.2 is een zelfstandige voortzetting van de werkende versie 0.18.19. Naast de documentgerichte synchronisatie bevat deze onderhoudsrelease gerichte verbeteringen aan grensbediening, meerregelige antwoordopties, gesloten antwoordvormen, hergebruik van contextbeelden en diagnose van trage of mislukte API-verzoeken.
+Versie 0.19.7 is een zelfstandige voortzetting van de werkende versie 0.18.19. Naast de documentgerichte synchronisatie bevat deze onderhoudsrelease gerichte verbeteringen aan grensbediening, meerregelige antwoordopties, gesloten antwoordvormen, hergebruik van contextbeelden en diagnose van trage of mislukte API-verzoeken.
 
 Deze onderhoudsrelease corrigeert twee problemen die tijdens praktijkgebruik naar voren kwamen: contextfragmenten kunnen worden opgeslagen op pagina's zonder vraagstart, en de afbeelding blijft na het loslaten van een fragmentgrens op dezelfde scrollpositie staan.
 
@@ -79,7 +79,7 @@ Versies 0.18 en 0.19 gebruiken bewust dezelfde gegevensmap `examenverwerker/data
 
 Na een volledig geslaagde GitHub Actions-test bouwt de ontwikkelbranch automatisch
 een Windows-testpakket. Open de geslaagde workflowrun bij pull request #44 en
-download het artifact **examenverwerker-0.19.2-test**. Pak het artifact één keer
+download het artifact **examenverwerker-0.19.7-test**. Pak het artifact één keer
 uit in een eigen testmap en start daarna `start-test.bat`.
 
 De testlauncher gebruikt een afzonderlijke gegevensmap. Importeer voor de test
@@ -91,7 +91,7 @@ beoordeeld en samengevoegd.
 
 - Start de applicatie vanuit deze map met `start.bat` of `start.ps1`. De scripts tonen bij het starten de versie en de lokale URL.
 - De startprocedure zoekt een vrije poort vanaf 8000 tot en met 8010. Als bijvoorbeeld een oudere instantie nog op poort 8000 draait, wordt deze niet afgesloten; de nieuwe instantie start op 8001. De browser wordt naar de nieuwe instantie geleid.
-- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.2** staan.
+- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.7** staan.
 - Als geen vrije poort wordt gevonden, sluit dan een oude lokale examenverwerker en start opnieuw. Er worden nooit automatisch bestaande processen beëindigd.
 
 
