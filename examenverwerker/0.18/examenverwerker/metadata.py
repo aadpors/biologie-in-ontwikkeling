@@ -87,7 +87,7 @@ def _filename_metadata(stem: str) -> dict:
 
     # Niveau staat bij deze conventie vooraan. Ook volledig uitgeschreven
     # niveauaanduidingen blijven toegestaan voor handmatig benoemde bestanden.
-    result["level"] = LEVEL_CODES.get(tokens[0], "")
+    result["level"] = next(\n        (LEVEL_CODES[token] for token in tokens if token in LEVEL_CODES), ""\n    )
 
     # Zoek eerst een plausibel jaartal als afzonderlijk token. Een vakcode
     # zoals 1018 is vier cijfers lang maar begint niet met 20 en wordt dus
