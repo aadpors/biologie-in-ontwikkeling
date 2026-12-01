@@ -38,7 +38,7 @@ def latest_feedback_snapshots(records: list[dict[str, Any]]) -> list[dict[str, A
     kunstmatig zwaarder laten meetellen. De opslag levert de records op ID-
     volgorde; feedback_id is daarom de doorslaggevende sorteersleutel.
     """
-    latest: dict[tuple[str, str, str], tuple[tuple[str, int], dict[str, Any]]] = {}
+    latest: dict[tuple[str, str, str], tuple[tuple[int, str], dict[str, Any]]] = {}
     ungrouped: list[dict[str, Any]] = []
 
     for index, record in enumerate(records):
@@ -58,7 +58,7 @@ def latest_feedback_snapshots(records: list[dict[str, Any]]) -> list[dict[str, A
             feedback_id = int(record.get("feedback_id", record.get("id", index)) or index)
         except (TypeError, ValueError):
             feedback_id = index
-        rank = (str(record.get("created_at") or ""), feedback_id)
+        rank = (feedback_id, str(record.get("created_at") or ""))
         if key not in latest or rank >= latest[key][0]:
             latest[key] = (rank, record)
 
@@ -69,8 +69,8 @@ def latest_feedback_snapshots(records: list[dict[str, Any]]) -> list[dict[str, A
             str(record.get("stage", "")),
             str(record.get("exam_id", "")),
             str(record.get("source_hash") or ""),
-            str(record.get("created_at") or ""),
             int(record.get("feedback_id", record.get("id", 0)) or 0),
+            str(record.get("created_at") or ""),
         ),
     )
 
