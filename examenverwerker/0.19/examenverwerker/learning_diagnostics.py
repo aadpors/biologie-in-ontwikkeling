@@ -292,3 +292,174 @@ def build_learning_export(records: list[dict[str, Any]]) -> dict[str, Any]:
             "no_automatic_approval": True,
         },
     }
+
+
+
+# Velden die verwijzen naar de lokale computer of naar tijdelijke browserbeelden.
+# De export bewaart de inhoudelijke beslissingen, maar mag geen paden naar de
+# OneDrive-map, SQLite-database of tijdelijke afbeeldingsbestanden bevatten.
+_LOCAL_ONLY_EXPORT_FIELDS = {
+    "exam_id",
+    "document_id",
+    "relative_path",
+    "absolute_path",
+    "local_path",
+    "file_path",
+    "source_path",
+    "storage_path",
+    "working_directory",
+    "original_filename",
+    "image_base64",
+    "image_data",
+    "data_url",
+    "preview_image",
+    "thumbnail",
+}
+
+
+def _remove_local_storage_details(value: Any) -> Any:
+    """Verwijder lokale opslagverwijzingen uit geneste exportgegevens.
+
+    De helper loopt recursief door dictionaries en lijsten. Alle inhoudelijke
+    waarden, waaronder detectiekandidaten, coördinaten, vraagtypen, punten en
+    docentcorrecties, blijven behouden. Alleen technische verwijzingen naar
+    de lokale installatie en tijdelijke afbeeldingspayloads worden weggelaten.
+    """
+    if isinstance(value, dict):
+        cleaned = {}
+        for key, child in value.items():
+            if str(key).lower() in _LOCAL_ONLY_EXPORT_FIELDS:
+                continue
+            cleaned[str(key)] = _remove_local_storage_details(child)
+        return cleaned
+    if isinstance(value, list):
+        return [_remove_local_storage_details(item) for item in value]
+    if isinstance(value, tuple):
+        return [_remove_local_storage_details(item) for item in value]
+    return value
+
+
+def _pseudonymous_exam_key(exam_id: Any) -> str | None:
+    """Maak een vaste, niet direct leesbare sleutel voor één lokaal examen."""
+    if not exam_id:
+        return None
+    return hashlib.sha256(
+        ("examenverwerker-learning-v1:" + str(exam_id)).encode("utf-8")
+    ).hexdigest()[:20]
+
+
+def build_exam_learning_dataset(
+    exams: list[dict[str, Any]],
+    feedback_records: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Bouw een complete, pseudonieme leerexport uit examen- en stapgegevens.
+
+    De oudere export bevatte alleen de append-only feedbacktabel. Daardoor
+    ontbraken stappen waarin vraagtypen, punten, antwoordopties, document-
+    koppelingen en andere docentbeslissingen in de workflow-evidence staan.
+    Deze dataset neemt daarom ook alle afgeronde stappen mee.
+
+    Niet-afgeronde stappen worden bewust niet als leervoorbeeld geëxporteerd:
+    hun conceptgegevens kunnen nog onvolledig zijn. De examenvermelding blijft
+    wel bestaan, zodat onbewerkte examens als onafhankelijke validatiekandidaten
+    herkenbaar blijven en niet ongemerkt bij de trainingsvoorbeelden belanden.
+    """
+    exported_exams = []
+    exam_keys: dict[str, str] = {}
+
+    for exam in exams:
+        local_exam_id = exam.get("id")
+        exam_key = _pseudonymous_exam_key(local_exam_id)
+        if not exam_key:
+            # Zonder stabiele lokale sleutel kunnen we feedback en documenten
+            # niet betrouwbaar aan hetzelfde examen koppelen.
+            continue
+        exam_keys[str(local_exam_id)] = exam_key
+
+        # Bestandsnamen blijven staan zodat bron-PDF's in de GitHub-map
+        # 'examens' aan de juiste verwerkingsresultaten gekoppeld kunnen worden.
+        # Absolute en relatieve lokale paden worden nadrukkelijk niet opgenomen.
+        documents = []
+        for document in exam.get("documents", []):
+            document_metadata = document.get("metadata", {})
+            documents.append({
+                "filename": str(document.get("filename") or ""),
+                "source_sha256": document.get("sha256"),
+                "page_count": document.get("page_count"),
+                "metadata": _remove_local_storage_details(document_metadata),
+            })
+        documents.sort(key=lambda item: (item["filename"].lower(), item["source_sha256"] or ""))
+
+        # Alleen expliciet afgeronde stappen leveren geaccepteerde labels op.
+        # De metadata-bevestiging telt niet als inhoudelijke examenreview.
+        exported_steps = {}
+        reviewed_step_keys = []
+        for step_key, step in sorted(exam.get("steps", {}).items()):
+            status = str(step.get("status", "pending"))
+            exported_step = {"status": status}
+            if status == "complete":
+                evidence = _remove_local_storage_details(step.get("evidence", {}))
+                exported_step["evidence"] = evidence
+                if step_key not in {"metadata", "metadata_draft"}:
+                    reviewed_step_keys.append(step_key)
+            exported_steps[str(step_key)] = exported_step
+
+        exported_exams.append({
+            "exam_key": exam_key,
+            "title": str(exam.get("title") or ""),
+            "metadata": _remove_local_storage_details(exam.get("metadata", {})),
+            "documents": documents,
+            "steps": exported_steps,
+            "reviewed_step_count": len(reviewed_step_keys),
+            "reviewed_steps": reviewed_step_keys,
+            "training_eligible": bool(reviewed_step_keys),
+            "holdout_candidate": not bool(reviewed_step_keys),
+        })
+
+    # Bewaar ook de append-only correcties als afzonderlijke records. Deze
+    # tabel bevat bijvoorbeeld expliciete grenscorrecties en gelabelde
+    # vraagstartvoorbeelden die niet altijd volledig in stap-evidence staan.
+    exported_feedback = []
+    for record in feedback_records:
+        exam_key = exam_keys.get(str(record.get("exam_id") or ""))
+        if not exam_key:
+            continue
+        item = {
+            "exam_key": exam_key,
+            "stage": str(record.get("stage", "unknown")),
+            "source_sha256": record.get("source_hash"),
+            "automatic": _remove_local_storage_details(record.get("automatic", {})),
+            "accepted": _remove_local_storage_details(record.get("accepted", {})),
+            "summary": _remove_local_storage_details(record.get("summary", {})),
+        }
+        canonical = json.dumps(
+            item, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+        )
+        item["record_key"] = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:20]
+        exported_feedback.append(item)
+
+    exported_exams.sort(key=lambda item: item["exam_key"])
+    exported_feedback.sort(key=lambda item: (item["exam_key"], item["stage"], item["record_key"]))
+
+    reviewed_count = sum(item["training_eligible"] for item in exported_exams)
+    holdout_count = sum(item["holdout_candidate"] for item in exported_exams)
+    return {
+        "schema_version": "2.0",
+        "export_type": "exam_learning_dataset",
+        "exam_count": len(exported_exams),
+        "reviewed_exam_count": reviewed_count,
+        "holdout_candidate_count": holdout_count,
+        "feedback_record_count": len(exported_feedback),
+        "exams": exported_exams,
+        "feedback_records": exported_feedback,
+        "policy": {
+            "local_exam_ids_excluded": True,
+            "local_document_ids_excluded": True,
+            "local_file_paths_excluded": True,
+            "source_filenames_retained_for_pdf_matching": True,
+            "source_sha256_retained_for_integrity_checks": True,
+            "only_completed_steps_used_as_reviewed_examples": True,
+            "unreviewed_exams_marked_as_holdout_candidates": True,
+            "no_automatic_detector_changes": True,
+        },
+    }
