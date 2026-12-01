@@ -1,4 +1,7 @@
-# Examenverwerker 0.19.4
+# Examenverwerker 0.19.5
+
+Versie 0.19.5 breidt de leerbank uit met diagnostische tellingen van afwijkingen tussen automatische voorstellen en docentacceptatie, zonder detectoren automatisch te wijzigen.
+
 
 Versie 0.19.4 voegt een dashboard in de examenbibliotheek toe voor de verzamelde feedback, met aantallen per feedbacktaak en een JSON-exportknop. De leerbank is transparant en verandert geen detector of goedgekeurde review.
 
