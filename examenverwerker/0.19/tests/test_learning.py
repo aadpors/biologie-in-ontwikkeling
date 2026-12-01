@@ -95,7 +95,7 @@ class LearningTests(unittest.TestCase):
                 "accepted": {"examples": [{"accepted": True}]},
             },
             {
-                "feedback_id": 13, "created_at": "2026-11-30 10:05:00",
+                "feedback_id": 13, "created_at": "2026-11-30 09:59:00",
                 "exam_id": "exam-a", "stage": "question_starts:opgaven",
                 "source_hash": "same-pdf",
                 "accepted": {"examples": [{"accepted": False}]},
