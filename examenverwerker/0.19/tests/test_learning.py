@@ -638,7 +638,7 @@ class IndependentEvidenceTests(unittest.TestCase):
         summary = summarize_records(records)
         self.assertEqual(
             summary["stages"]["question_analysis:opgaven"]["changed_paths"],
-            {"questions.1.question_type": 1},
+            {"questions.*.question_type": 1},
         )
         coverage = independent_exam_summary(records)
         self.assertEqual(
