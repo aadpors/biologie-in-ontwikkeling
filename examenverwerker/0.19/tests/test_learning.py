@@ -581,9 +581,6 @@ class RegressionCaseInventoryTests(unittest.TestCase):
         self.assertTrue(report["policy"]["human_review_required"])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 
 class LayoutFamilySummaryTests(unittest.TestCase):
@@ -613,3 +610,7 @@ class LayoutFamilySummaryTests(unittest.TestCase):
         self.assertEqual(report["skipped_examples"], 1)
         self.assertNotIn("exam_ids", report)
         self.assertNotIn("private-exam-a", str(report))
+
+
+if __name__ == "__main__":
+    unittest.main()
