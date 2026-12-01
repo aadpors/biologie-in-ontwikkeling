@@ -31,3 +31,10 @@ De diagnostiek bouwt een inventaris van feedbackvoorbeelden die expliciet door d
 De uitvoer bevat nadrukkelijk geen examen-ID's, bestandsnamen, vraag- of paginanummers, absolute PDF-coördinaten, vraagtekst of antwoordtekst. Examenidentiteiten worden uitsluitend lokaal gebruikt om onafhankelijke dekking te tellen. Voorbeelden zonder bruikbare kenmerken of expliciet label worden overgeslagen.
 
 Deze casusinventaris is nog geen automatisch trainingsproces. Een toekomstige detectorwijziging moet de casussen eerst omzetten naar expliciete positieve en negatieve regressietests en vervolgens worden gevalideerd op examens die niet bij de ontwikkeling zijn gebruikt.
+
+
+De feature-export gebruikt een gesloten allowlist: voor vraagstarts alleen `form`,
+`x_band`, `y_zone`, `font_band` en `duplicate`; voor fragmentlayout alleen
+de vijf bekende geometrische categorieën met vooraf vastgelegde waarden.
+Onbekende sleutels en waarden worden overgeslagen. Dit voorkomt dat een later
+toegevoegd vrijetekstveld ongemerkt in een regressiecasus terechtkomt.
