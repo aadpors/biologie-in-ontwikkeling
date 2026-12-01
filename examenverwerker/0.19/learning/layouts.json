@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0",
+  "description": "Layoutfamilies en expliciete koppeling aan leer- en testpartities. Dit bestand bevat nog geen automatisch afgeleide patronen.",
+  "layouts": [],
+  "exam_partitions": []
+}
