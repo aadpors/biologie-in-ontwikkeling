@@ -770,6 +770,7 @@ def build_question_analysis_feedback(
             "question_type": accepted_type,
             "max_points": accepted_points,
             "options": accepted_options,
+            "options_reviewed": bool(accepted.get("options_reviewed")),
             "reviewed": bool(accepted.get("reviewed")),
         }
 
