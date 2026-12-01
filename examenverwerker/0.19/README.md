@@ -1,3 +1,7 @@
+# Examenverwerker 0.19.9
+
+Versie 0.19.9 herstelt de herkomsttelling in de leerdiagnostiek: feedbackrecords bevatten nu intern het examen-ID zodat onafhankelijke examens correct worden geteld. De diagnostiek bouwt daarnaast reproduceerbare, inhoudsarme regressiegevallen uit expliciet beoordeelde kenmerken. Examen-ID's, vraag-/paginanummers, bronbestanden en tekstinhoud worden niet in de casusuitvoer opgenomen. Detectoren worden niet automatisch aangepast.
+
 # Examenverwerker 0.19.8
 
 Versie 0.19.8 breidt het leerdiagnostiekdashboard/API uit met een overzicht van het aantal onafhankelijke examens per feedbackfase, naast het aantal feedbackrecords en observaties. Dit is uitsluitend een spreidingsinventaris; detectoren worden niet aangepast.
