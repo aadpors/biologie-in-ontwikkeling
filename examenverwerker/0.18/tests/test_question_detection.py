@@ -1592,7 +1592,13 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
         # De browserroute voor een handmatige omschakeling naar 'gesloten'
         # moet dezelfde herkenning aanspreken en de opties teruggeven.
         exam_id = "closed-option-route-test"
-        with patch.object(main.STORE, "get_exam", return_value={"id": exam_id}), \
+        # Deze test staat bij de CV-OCR-tests, die geen gedeelde TestClient
+        # opzetten. Maak daarom hier expliciet een geïsoleerde API-client.
+        with tempfile.TemporaryDirectory() as tmp:
+            main.DATA = Path(tmp)
+            main.STORE = Store(Path(tmp))
+            client = TestClient(main.app)
+            with patch.object(main.STORE, "get_exam", return_value={"id": exam_id}), \
              patch("examenverwerker.main.get_question_fragments", return_value={
                  "questions": [{
                      "question_number": 15,
@@ -1604,7 +1610,7 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
                  {"letter":"A", "text":"wel een conclusie"},
                  {"letter":"B", "text":"geen conclusie"},
              ]) as detector:
-            response = self.client.post(
+            response = client.post(
                 f"/api/exams/{exam_id}/question-analysis/closed-options",
                 json={"question_number":15},
             )
