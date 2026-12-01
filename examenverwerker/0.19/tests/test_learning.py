@@ -339,6 +339,34 @@ class LearningTests(unittest.TestCase):
         self.assertEqual(adjusted[0]["learning_offsets_pixels"]["start"], -5)
         self.assertEqual(adjusted[0]["learning_offsets_pixels"]["end"], 10)
 
+    def test_unconfirmed_modern_layout_does_not_use_global_pixel_offsets(self):
+        """Een globale mediaan mag geen moderne, onbekende bladspiegel verschuiven."""
+        features = {
+            "vertical_zone": "upper",
+            "fragment_height_band": "short",
+            "page_shape": "portrait",
+            "top_whitespace_band": "broad",
+            "bottom_whitespace_band": "broad",
+        }
+        selections = [{
+            "id": "q1", "type": "vraag", "top": 200, "bottom": 400,
+            "question_numbers": [1], "layout_features": features,
+        }]
+        # Het algemene profiel is actief, maar deze layoutfamilie is niet
+        # bevestigd. De grote globale offsets mogen dus niet worden gebruikt.
+        profile = {
+            "active": True, "examples": 210,
+            "median_start_offset": -38, "median_end_offset": -142.5,
+            "layout_profiles": {},
+        }
+        original = [dict(item) for item in selections]
+        adjusted = apply_stitched_boundary_learning(
+            selections, profile, [[160, 170], [190, 210], [250, 260], [390, 410]], 800
+        )
+        self.assertEqual(adjusted[0]["top"], original[0]["top"])
+        self.assertEqual(adjusted[0]["bottom"], original[0]["bottom"])
+        self.assertNotIn("learning_adjusted", adjusted[0])
+
     def test_feedback_is_append_only_and_can_be_reloaded(self):
         with tempfile.TemporaryDirectory() as folder:
             store = Store(Path(folder))
