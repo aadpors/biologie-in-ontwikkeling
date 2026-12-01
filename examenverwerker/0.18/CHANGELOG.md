@@ -1,3 +1,10 @@
+# Versie 0.18.17 — lege OCR-resultaten veilig afhandelen
+
+- De OCR-verwerking behandelt een RapidOCR-resultaat zonder herkende tekst (waarbij `boxes` en `txts` None zijn) als een normale lege uitkomst.
+- Een lege of afwijkende OCR-uitkomst bij één afbeelding onderbreekt de verwerking van volgende afbeeldingen en examenvragen niet meer.
+- Zowel het huidige RapidOCR-resultaatobject als het oudere tupleformaat worden veilig afgehandeld.
+- Regressietests toegevoegd voor een None-resultaat, lege resultaatarrays, een leeg resultaat vóór een volgende afbeelding en het oudere tupleformaat.
+
 # Ontwikkelwijziging — gesloten antwoordalternatieven in stap 4
 
 - De optie-editor blijft nu ook zichtbaar wanneer een vraag handmatig als gesloten antwoord wordt geclassificeerd.
