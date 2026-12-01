@@ -203,6 +203,7 @@ def learned_adjustment(features: dict[str, str], profile: dict[str, Any]) -> dic
                 "value": value,
                 "acceptance_rate": item["acceptance_rate"],
                 "examples": item["examples"],
+                "independent_exams": item.get("independent_exams", 0),
             })
             scores.append(float(item["acceptance_rate"]))
     if not scores:
