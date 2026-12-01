@@ -2152,7 +2152,7 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
       // Automatisch scrollen tijdens het slepen mag de andere paneelpositie
       // niet telkens terugkoppelen. Dat veroorzaakt een visuele schok en
       // verandert bovendien de relatie tussen cursor en documentpositie.
-      if (suppressScrollSync || boundaryDrag) return;
+      if (suppressScrollSync || boundaryDrag || boundaryScrollSyncGuard) return;
       const expected = programmaticScrollTargets.get(source);
       if (expected !== undefined) {
         programmaticScrollTargets.delete(source);
@@ -2161,7 +2161,7 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
       if (scrollSyncFrame) cancelAnimationFrame(scrollSyncFrame);
       scrollSyncFrame = requestAnimationFrame(() => {
         scrollSyncFrame = 0;
-        if (suppressScrollSync) return;
+        if (suppressScrollSync || boundaryDrag || boundaryScrollSyncGuard) return;
         let nextPosition = null;
         if (source === imageScroll) {
           const documentY = getDocumentYAtImageCenter();
@@ -2254,6 +2254,11 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
     // selecties. Bij samenvallende grenslijnen wordt daardoor altijd de
     // geselecteerde grens geraakt in plaats van een achterliggende grens.
     let boundaryDrag = null;
+    // Scroll-events kunnen nog in de browserwachtrij staan wanneer pointerup
+    // binnenkomt. Blokkeer daarom ook na het loslaten kort de synchronisatie:
+    // een laat event mag de afbeelding niet naar een andere fragmentkaart sturen.
+    let boundaryScrollSyncGuard = false;
+    let boundaryScrollSyncGuardTimer = null;
     overlay.addEventListener('pointerdown', event => {
       const handle = event.target.closest('[data-boundary]');
       if (!handle) return;
@@ -2263,6 +2268,12 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
       if (!selections[index]) return;
       activeIndex = index;
       boundaryDrag = {index, edge:handle.dataset.boundary};
+      boundaryScrollSyncGuard = true;
+      clearTimeout(boundaryScrollSyncGuardTimer);
+      if (scrollSyncFrame) {
+        cancelAnimationFrame(scrollSyncFrame);
+        scrollSyncFrame = 0;
+      }
       // Capture op het volledige overlay-element houdt pointer-events vast,
       // ook wanneer de cursor buiten de smalle grensgreep terechtkomt.
       overlay.setPointerCapture?.(event.pointerId);
@@ -2281,7 +2292,7 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
     // voorkomt onnodige herberekeningen en kleine visuele schokjes bij slepen.
     let boundaryDragFrame = 0;
     let latestBoundaryPointerY = null;
-    const applyBoundaryPointer = () => {
+    const applyBoundaryPointer = (allowEdgeScroll = true) => {
       boundaryDragFrame = 0;
       if (!boundaryDrag || latestBoundaryPointerY === null) return;
       const item = selections[boundaryDrag.index];
@@ -2292,10 +2303,12 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
       // De beeldcoördinaat wordt pas na die scrollbeweging opnieuw berekend.
       const scrollRect = imageScroll.getBoundingClientRect();
       const edgeZone = 48;
-      if (latestBoundaryPointerY < scrollRect.top + edgeZone && imageScroll.scrollTop > 0) {
+      // Automatisch scrollen hoort bij pointermove, niet bij pointerup. Anders
+      // kan het loslaten vlak bij de vensterrand nog één extra scrollstap geven.
+      if (allowEdgeScroll && latestBoundaryPointerY < scrollRect.top + edgeZone && imageScroll.scrollTop > 0) {
         const intensity = Math.min(1, (scrollRect.top + edgeZone - latestBoundaryPointerY) / edgeZone);
         imageScroll.scrollTop -= Math.max(2, 14 * intensity);
-      } else if (latestBoundaryPointerY > scrollRect.bottom - edgeZone
+      } else if (allowEdgeScroll && latestBoundaryPointerY > scrollRect.bottom - edgeZone
           && imageScroll.scrollTop < imageScroll.scrollHeight - imageScroll.clientHeight) {
         const intensity = Math.min(1, (latestBoundaryPointerY - (scrollRect.bottom - edgeZone)) / edgeZone);
         imageScroll.scrollTop += Math.max(2, 14 * intensity);
@@ -2346,9 +2359,17 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
       if (boundaryDragFrame) cancelAnimationFrame(boundaryDragFrame);
       // Ook als er geen RAF meer klaarstaat, kan pointerup een laatste
       // positie bevatten die nog niet in een pointermove is verwerkt.
-      if (latestBoundaryPointerY !== null) applyBoundaryPointer();
+      if (latestBoundaryPointerY !== null) applyBoundaryPointer(false);
       latestBoundaryPointerY = null;
       boundaryDrag = null;
+      // Laat de lopende browser-scroll-events eerst uitdoven. De timeout is
+      // bewust onafhankelijk van scrollend: dat event kan al tijdens het
+      // slepen zijn afgevuurd en mag de bescherming na pointerup niet opheffen.
+      boundaryScrollSyncGuard = true;
+      clearTimeout(boundaryScrollSyncGuardTimer);
+      boundaryScrollSyncGuardTimer = setTimeout(() => {
+        boundaryScrollSyncGuard = false;
+      }, 450);
       // Tijdens het slepen zijn de grenslijn en het gekleurde fragmentvlak
       // al rechtstreeks in de bestaande DOM bijgewerkt. Een volledige render
       // is hier niet nodig: die kan ondanks het terugzetten van scrollTop een
