@@ -13,7 +13,6 @@ Geanalyseerd bestand: `examenverwerker/examenverwerker-leerdataset.json` op de h
 De zeven verwerkte examens zijn:
 - `vw-1018-a-26-1`
 - `ha-1018-a-26-2`
-- `vw-1018-a-26-1` (deze staat hierboven eenmaal; zie de export voor de volledige unieke set)
 - `vw-1018-a-24-2`
 - `vw-1018-a-25-1`
 - `vw-1018-a-24-1`
