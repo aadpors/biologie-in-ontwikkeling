@@ -149,6 +149,66 @@ def _median(values: list[float]) -> float | None:
     return round((ordered[middle - 1] + ordered[middle]) / 2, 2)
 
 
+def _boundary_layout_key(features: dict[str, Any]) -> str:
+    """Maak een stabiele sleutel van de lokale pagina-/fragmentindeling."""
+    keys = (
+        "vertical_zone", "fragment_height_band", "page_shape",
+        "top_whitespace_band", "bottom_whitespace_band",
+    )
+    return "|".join(f"{key}={features.get(key, 'unknown')}" for key in keys)
+
+
+def stitched_boundary_layout_features(
+    selection: dict[str, Any],
+    page_metadata: list[dict[str, Any]],
+    white_row_ranges: list[list[int]],
+) -> dict[str, str]:
+    """Beschrijf de bladspiegel rond een fragmentgrens zonder pixelafmetingen vast te leggen.
+
+    De kenmerken zijn relatief aan de bronpagina: verticale zone,
+    fragmenthoogte, paginavorm en de breedte van de witte stroken bij beide
+    grenzen. Daardoor kunnen correcties op vergelijkbare pagina-indelingen
+    worden hergebruikt, ook wanneer een PDF op een andere resolutie wordt
+    gerenderd.
+    """
+    top = float(selection.get("top", 0))
+    bottom = float(selection.get("bottom", top))
+    page = next((
+        item for item in page_metadata
+        if float(item.get("top", 0)) <= top <= float(item.get("bottom", 0))
+    ), None)
+    if page is None:
+        return {}
+    page_top = float(page.get("top", 0))
+    page_height = max(1.0, float(page.get("bottom", page_top + 1)) - page_top)
+    relative_top = max(0.0, min(1.0, (top - page_top) / page_height))
+    relative_height = max(0.0, min(1.0, (bottom - top) / page_height))
+    width = float(page.get("source_width") or page.get("stitched_width") or 1)
+    source_height = float(page.get("source_height") or page_height)
+    aspect = width / max(1.0, source_height)
+
+    def whitespace_band(position: float) -> str:
+        # De grens is op een witte rij gesnapt. De omvang van die strook is
+        # een bruikbaar signaal voor de hoeveelheid witruimte in de bladspiegel.
+        interval = min(
+            white_row_ranges,
+            key=lambda item: min(abs(position - float(item[0])), abs(position - float(item[1]))),
+            default=None,
+        )
+        if interval is None:
+            return "unknown"
+        height = max(0.0, float(interval[1]) - float(interval[0]) + 1)
+        return "thin" if height <= 3 else "normal" if height <= 10 else "broad"
+
+    return {
+        "vertical_zone": "upper" if relative_top < 0.33 else "middle" if relative_top < 0.67 else "lower",
+        "fragment_height_band": "short" if relative_height < 0.18 else "medium" if relative_height < 0.42 else "long",
+        "page_shape": "landscape" if aspect > 1.15 else "portrait" if aspect < 0.85 else "square",
+        "top_whitespace_band": whitespace_band(top),
+        "bottom_whitespace_band": whitespace_band(bottom),
+    }
+
+
 def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, Any]:
     """Leer typische handmatige grenscorrecties per documenttype.
 
@@ -166,11 +226,36 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
     for document_type, examples in by_type.items():
         starts = [float(item["start_offset"]) for item in examples if isinstance(item.get("start_offset"), (int, float))]
         ends = [float(item["end_offset"]) for item in examples if isinstance(item.get("end_offset"), (int, float))]
+        # Naast het algemene profiel bewaren we correcties per herkenbare
+        # bladspiegel. Een patroon krijgt pas invloed na minimaal drie
+        # voorbeelden met dezelfde combinatie van kenmerken.
+        by_layout: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for example in examples:
+            features = example.get("layout_features")
+            if isinstance(features, dict) and features:
+                by_layout[_boundary_layout_key(features)].append(example)
+        layout_profiles = {}
+        for layout_key, layout_examples in by_layout.items():
+            layout_starts = [
+                float(item["start_offset"]) for item in layout_examples
+                if isinstance(item.get("start_offset"), (int, float))
+            ]
+            layout_ends = [
+                float(item["end_offset"]) for item in layout_examples
+                if isinstance(item.get("end_offset"), (int, float))
+            ]
+            layout_profiles[layout_key] = {
+                "examples": len(layout_examples),
+                "active": len(layout_examples) >= MIN_BOUNDARY_EXAMPLES,
+                "median_start_offset": _median(layout_starts),
+                "median_end_offset": _median(layout_ends),
+            }
         result[document_type] = {
             "examples": len(examples),
             "active": len(examples) >= MIN_BOUNDARY_EXAMPLES,
             "median_start_offset": _median(starts),
             "median_end_offset": _median(ends),
+            "layout_profiles": layout_profiles,
         }
     return result
 
