@@ -34,3 +34,9 @@ Een feedbackrecord bevat:
 5. Test op hold-out examens.
 6. Pas pas na geslaagde regressietests de hint toe; behoud de docent als beslisser.
 
+
+
+## Export voor externe analyse via GitHub
+De JSON-export gebruikt schema 1.1. Elk feedbackrecord bevat een stabiele pseudonieme `exam_key`, een deterministische `record_key` en de SHA-256-bronhash. Daardoor blijven records van hetzelfde examen bij elkaar en kunnen volledige examens als train-, validatie- of testgroep worden toegewezen, zonder de lokale SQLite-examen-ID of bestandslocaties te delen. De bron-PDF's zelf worden niet in de export opgenomen.
+
+**Let op:** de bestaande Bioscope-repository is openbaar. Plaats daar geen examen-PDF's, lokale databanken of exports met examengegevens. Gebruik voor praktijkdata een afzonderlijke private GitHub-repository. De export blijft eerst lokaal; controleer hem voordat je hem naar die private repository kopieert.
