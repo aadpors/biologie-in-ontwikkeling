@@ -338,7 +338,8 @@ def _remove_local_storage_details(value: Any) -> Any:
                 or normalised_key == "filename"
                 or normalised_key.endswith("_path")
                 or normalised_key.endswith("_file_path")
-                or normalised_key in {"file_url", "image_url"}
+                or normalised_key in {"file_url", "image_url", "url", "src"}
+                or normalised_key.endswith("_url")
             ):
                 continue
             cleaned[str(key)] = _remove_local_storage_details(child)
