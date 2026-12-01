@@ -22,3 +22,12 @@ De huidige diagnostiek is alleen een eerste, uitlegbare inventarisatie. Ze class
 ## Layoutfamilies (prototype in 0.19.7)
 
 Een helper groepeert feedbackvoorbeelden op vijf discrete geometrische kenmerken (zone, fragmenthoogte, paginavorm en witruimtebanden). De helper gebruikt geen PDF-tekst of pixelwaarden. Groepering is uitsluitend inventarisatie: zij verandert geen detectie. Een aparte controle valideert dat elk examen-ID slechts één partition-label krijgt (train, validation of test). Er worden nog geen exam-ID's ingedeeld; deze stap vereist een bewuste datasetkeuze. Houd examens als geheel apart om leakage tussen pagina's/vraagfragmenten te voorkomen.
+
+
+## Reproduceerbare regressiecasussen (0.19.9)
+
+De diagnostiek bouwt een inventaris van feedbackvoorbeelden die expliciet door de docent zijn beoordeeld. Een casus bestaat alleen uit de taak, het label, discrete detectorfeatures en eventuele relatieve boven-/ondergrensoffsets. Identieke casussen krijgen een deterministische hash en worden samengevoegd. Per casus worden het aantal waarnemingen en het aantal onafhankelijke examens geteld.
+
+De uitvoer bevat nadrukkelijk geen examen-ID's, bestandsnamen, vraag- of paginanummers, absolute PDF-coördinaten, vraagtekst of antwoordtekst. Examenidentiteiten worden uitsluitend lokaal gebruikt om onafhankelijke dekking te tellen. Voorbeelden zonder bruikbare kenmerken of expliciet label worden overgeslagen.
+
+Deze casusinventaris is nog geen automatisch trainingsproces. Een toekomstige detectorwijziging moet de casussen eerst omzetten naar expliciete positieve en negatieve regressietests en vervolgens worden gevalideerd op examens die niet bij de ontwikkeling zijn gebruikt.
