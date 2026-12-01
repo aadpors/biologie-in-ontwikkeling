@@ -55,7 +55,12 @@ def independent_exam_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
         bucket["record_count"] += 1
         accepted = record.get("accepted", {})
         examples = accepted.get("examples", []) if isinstance(accepted, dict) else []
-        bucket["example_count"] += len(examples) if isinstance(examples, list) else 0
+        if isinstance(examples, list):
+            bucket["example_count"] += len(examples)
+        elif isinstance(accepted, dict) and isinstance(accepted.get("questions"), dict):
+            # Vraaganalysefeedback gebruikt een dictionary per vraagnummer,
+            # zodat changed_paths verschillen op veldniveau kan rapporteren.
+            bucket["example_count"] += len(accepted["questions"])
         exam_id = record.get("exam_id")
         if exam_id:
             bucket["exam_ids"].add(str(exam_id))
