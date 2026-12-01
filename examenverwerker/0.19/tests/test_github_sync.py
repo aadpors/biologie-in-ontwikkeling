@@ -10,6 +10,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import fitz
 from PIL import Image
@@ -19,6 +20,7 @@ from examenverwerker.github_sync import (
     _snapshot,
     _source_markdown,
     get_status,
+    synchronise,
 )
 from examenverwerker.storage import Store
 
@@ -153,6 +155,46 @@ class GitHubSyncValidationTests(unittest.TestCase):
             self.assertFalse(result["running"])
             self.assertEqual(result["last_status"], "interrupted")
             self.assertIn("Start opnieuw", result["last_message"])
+
+    def test_sync_commits_only_changed_files_and_skips_unchanged_snapshot(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / ".github-sync-config.json").write_text(json.dumps({
+                "repository": "aadpors/examen-data",
+                "branch": "main",
+            }), encoding="utf-8")
+            calls = []
+
+            def fake_request(token, method, endpoint, payload=None):
+                calls.append((method, endpoint, payload))
+                if method == "GET" and endpoint.endswith("/git/ref/heads/main"):
+                    return {"object": {"sha": "base-commit"}}
+                if method == "GET" and endpoint.endswith("/git/commits/base-commit"):
+                    return {"tree": {"sha": "base-tree"}}
+                if method == "POST" and endpoint.endswith("/git/blobs"):
+                    return {"sha": "new-blob"}
+                if method == "POST" and endpoint.endswith("/git/trees"):
+                    return {"sha": "new-tree"}
+                if method == "POST" and endpoint.endswith("/git/commits"):
+                    return {"sha": "new-commit"}
+                if method == "PATCH" and endpoint.endswith("/git/refs/heads/main"):
+                    return {}
+                self.fail(f"Onverwachte GitHub API-aanroep: {method} {endpoint}")
+
+            with patch("examenverwerker.github_sync._token", return_value="test-token"), \
+                 patch("examenverwerker.github_sync._snapshot", return_value=({"sample.txt": b"inhoud"}, [])), \
+                 patch("examenverwerker.github_sync._request", side_effect=fake_request):
+                first = synchronise(root, self.store)
+                first_call_count = len(calls)
+                second = synchronise(root, self.store)
+
+            self.assertEqual(first["last_status"], "success")
+            self.assertEqual(first["files_uploaded"], 1)
+            self.assertEqual(first["last_commit"], "new-commit")
+            self.assertGreater(first_call_count, 0)
+            self.assertEqual(second["last_status"], "up_to_date")
+            self.assertEqual(second["files_uploaded"], 0)
+            self.assertEqual(len(calls), first_call_count)
 
 
 if __name__ == "__main__":
