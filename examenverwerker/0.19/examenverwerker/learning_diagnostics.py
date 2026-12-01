@@ -54,9 +54,8 @@ def independent_exam_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
         bucket = stages.setdefault(stage, {"record_count": 0, "example_count": 0, "exam_ids": set()})
         bucket["record_count"] += 1
         accepted = record.get("accepted", {})
-        examples = accepted.get("examples", []) if isinstance(accepted, dict) else []
-        if isinstance(examples, list):
-            bucket["example_count"] += len(examples)
+        if isinstance(accepted, dict) and isinstance(accepted.get("examples"), list):
+            bucket["example_count"] += len(accepted["examples"])
         elif isinstance(accepted, dict) and isinstance(accepted.get("questions"), dict):
             # Vraaganalysefeedback gebruikt een dictionary per vraagnummer,
             # zodat changed_paths verschillen op veldniveau kan rapporteren.
