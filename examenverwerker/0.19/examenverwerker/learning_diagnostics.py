@@ -404,10 +404,25 @@ def build_exam_learning_dataset(
         # 'examens' aan de juiste verwerkingsresultaten gekoppeld kunnen worden.
         # Absolute en relatieve lokale paden worden nadrukkelijk niet opgenomen.
         documents = []
+        exam_metadata = exam.get("metadata", {}) or {}
+        # De examenmetadata bevat de definitieve documenttoewijzing. Sommige
+        # oudere imports hebben het documenttype alleen daar vastgelegd en
+        # lieten document.metadata.document_type leeg. Normaliseer dat hier,
+        # zodat de leerdata per documentsoort betrouwbaar te filteren is.
+        document_types = exam_metadata.get("document_types", {}) or {}
         for document in exam.get("documents", []):
-            document_metadata = document.get("metadata", {})
+            filename = str(document.get("filename") or "")
+            document_metadata = dict(document.get("metadata", {}) or {})
+            if not document_metadata.get("document_type") and document_types.get(filename):
+                document_metadata["document_type"] = document_types[filename]
+            # Niveau, jaar en tijdvak zijn examenbrede eigenschappen. Vul
+            # ontbrekende documentvelden aan, maar overschrijf nooit een
+            # expliciete documentwaarde.
+            for field in ("subject", "level", "year", "period"):
+                if document_metadata.get(field) in (None, "") and exam_metadata.get(field) is not None:
+                    document_metadata[field] = exam_metadata[field]
             documents.append({
-                "filename": str(document.get("filename") or ""),
+                "filename": filename,
                 "source_sha256": document.get("sha256"),
                 "page_count": document.get("page_count"),
                 "metadata": _remove_local_storage_details(document_metadata),
@@ -444,26 +459,39 @@ def build_exam_learning_dataset(
     # tabel bevat bijvoorbeeld expliciete grenscorrecties en gelabelde
     # vraagstartvoorbeelden die niet altijd volledig in stap-evidence staan.
     exported_feedback = []
+    revisions: dict[tuple[str, str, str], int] = {}
     for record in feedback_records:
         exam_key = exam_keys.get(str(record.get("exam_id") or ""))
         if not exam_key:
             continue
+        stage = str(record.get("stage", "unknown"))
+        source_sha256 = record.get("source_hash")
+        revision_key = (exam_key, stage, str(source_sha256 or ""))
+        revisions[revision_key] = revisions.get(revision_key, 0) + 1
+
         item = {
             "exam_key": exam_key,
-            "stage": str(record.get("stage", "unknown")),
-            "source_sha256": record.get("source_hash"),
+            "stage": stage,
+            "source_sha256": source_sha256,
             "automatic": _remove_local_storage_details(record.get("automatic", {})),
             "accepted": _remove_local_storage_details(record.get("accepted", {})),
             "summary": _remove_local_storage_details(record.get("summary", {})),
         }
+        # De recordhash blijft inhoudelijk bepaald. Tijd en revisienummer zijn
+        # aanvullende historievelden en veranderen de casusidentiteit niet.
         canonical = json.dumps(
             item, sort_keys=True, ensure_ascii=False, separators=(",", ":")
         )
         item["record_key"] = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:20]
+        item["reviewed_at"] = record.get("created_at")
+        item["revision"] = revisions[revision_key]
         exported_feedback.append(item)
 
     exported_exams.sort(key=lambda item: item["exam_key"])
-    exported_feedback.sort(key=lambda item: (item["exam_key"], item["stage"], item["record_key"]))
+    exported_feedback.sort(key=lambda item: (
+        item["exam_key"], item["stage"], item.get("source_sha256") or "",
+        item["revision"], item["record_key"],
+    ))
 
     reviewed_count = sum(item["training_eligible"] for item in exported_exams)
     holdout_count = sum(item["holdout_candidate"] for item in exported_exams)
