@@ -32,6 +32,7 @@ De examenverwerker blijft lokaal draaien en gebruikt de lokale SQLite-database a
 2. Maak een fine-grained Personal Access Token aan met toegang tot uitsluitend deze repository en de Contents-rechten Read and write.
 3. Open de examenbibliotheek en vul bij GitHub-synchronisatie de repository in als eigenaar/repository, de branch (meestal main) en het token.
 4. Kies Verbinding testen en opslaan. De app controleert eerst de repository en schrijfrechten en start daarna de eerste synchronisatie.
+5. Als de repository privé is, moet deze ook toegankelijk zijn gemaakt voor de GitHub-koppeling in ChatGPT. Het lokale token geeft alleen de lokale examenverwerker toegang; het geeft ChatGPT niet automatisch leesrechten.
 
 Het token wordt uitsluitend opgeslagen in Windows Credential Manager via de keyring-bibliotheek. Het token wordt niet in SQLite, configuratiebestanden, logbestanden of GitHub opgeslagen. De configuratie bevat alleen de repositorynaam en branch.
 
