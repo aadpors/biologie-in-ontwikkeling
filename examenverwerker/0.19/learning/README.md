@@ -36,7 +36,15 @@ Een feedbackrecord bevat:
 
 
 
-## Export voor externe analyse via GitHub
-De JSON-export gebruikt schema 1.1. Elk feedbackrecord bevat een stabiele pseudonieme `exam_key`, een deterministische `record_key` en de SHA-256-bronhash. Daardoor blijven records van hetzelfde examen bij elkaar en kunnen volledige examens als train-, validatie- of testgroep worden toegewezen, zonder de lokale SQLite-examen-ID of bestandslocaties te delen. De bron-PDF's zelf worden niet in de export opgenomen.
+## Volledige leerdata-export via GitHub (schema 2.0)
 
-**Let op:** de bestaande Bioscope-repository is openbaar. Plaats daar geen examen-PDF's, lokale databanken of exports met examengegevens. Gebruik voor praktijkdata een afzonderlijke private GitHub-repository. De export blijft eerst lokaal; controleer hem voordat je hem naar die private repository kopieert.
+De knop **Volledige leerdata exporteren** in de leerbank maakt een JSON-bestand met:
+- alle afgeronde workflowstappen per examen, inclusief de bewaarde automatische voorstellen en de definitief goedgekeurde docentbeslissingen;
+- de documentnamen, documenttypen in de documentmetadata en SHA-256-bronhashes om de juiste PDF's terug te vinden;
+- de bestaande append-only feedbackrecords voor expliciete vraagstart- en fragmentcorrecties;
+- een vaste pseudonieme `exam_key` die is afgeleid van de bronbestanden, zodat hetzelfde examen ook na een herimport herkenbaar blijft;
+- een overzicht van onbewerkte examens als `holdout_candidate`.
+
+Niet-afgeronde stappen worden niet als trainingsvoorbeeld geëxporteerd. De negen nog niet verwerkte examens blijven daardoor herkenbaar als mogelijke validatie- of testset. De lokale SQLite-ID's, document-ID's, bestandspaden en tijdelijke afbeeldings- of API-URL's worden verwijderd. De PDF-bestanden zelf zitten niet in de JSON; de bestandsnaam en hash koppelen de gegevens aan de bron-PDF's in de map `examens/`.
+
+**Opslag:** de repository is openbaar. De export bevat examenmetadata en de inhoud van afgeronde workflow-evidence; behandel het bestand dus als openbare praktijkdata wanneer je het hier toevoegt. Zet er geen leerlinggegevens, persoonsgegevens, lokale databasebestanden of wachtwoorden in. Als je de praktijkdata niet openbaar wilt delen, gebruik dan een afzonderlijke private repository. Bewaar iedere export als een nieuwe versie en overschrijf eerdere exports niet.
