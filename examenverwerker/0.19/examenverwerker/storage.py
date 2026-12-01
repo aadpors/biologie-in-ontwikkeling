@@ -408,7 +408,7 @@ class Store:
         De feedbacktabel is append-only. Daardoor blijven eerdere correcties
         beschikbaar en kan een later algoritme de ontwikkeling reproduceren.
         """
-        query = "SELECT exam_id,stage,automatic_json,accepted_json,correction_summary_json FROM fragment_learning_feedback"
+        query = "SELECT exam_id,stage,source_hash,automatic_json,accepted_json,correction_summary_json FROM fragment_learning_feedback"
         parameters: tuple[Any, ...] = ()
         if stage:
             query += " WHERE stage=?"
@@ -419,6 +419,7 @@ class Store:
         return [{
             "exam_id": row["exam_id"],
             "stage": row["stage"],
+            "source_hash": row["source_hash"],
             "automatic": json.loads(row["automatic_json"]),
             "accepted": json.loads(row["accepted_json"]),
             "summary": json.loads(row["correction_summary_json"]),
