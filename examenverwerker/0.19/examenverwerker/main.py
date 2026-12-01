@@ -561,6 +561,43 @@ def preview_page(exam_id: str, document_id: int, page_number: int):
         return Response(pix.tobytes("png"), media_type="image/png", headers={"Cache-Control": "no-store"})
 
 
+@app.get("/api/exams/{exam_id}/documents/{document_id}/file")
+def original_document_file(exam_id: str, document_id: int):
+    """Serveer het ongewijzigde bron-PDF uit de juiste examenwerkruimte.
+
+    De volledige uitwerkbijlage moet vanuit de eindcontrole te openen en te
+    printen zijn. De route gebruikt uitsluitend een document-ID dat werkelijk
+    bij het opgegeven examen hoort; een pad uit de browser wordt nooit vertrouwd.
+    """
+    exam = STORE.get_exam(exam_id)
+    if not exam:
+        raise HTTPException(404, "Examen niet gevonden.")
+    document = next(
+        (item for item in exam.get("documents", [])
+         if int(item.get("id", -1)) == int(document_id)),
+        None,
+    )
+    if not document:
+        raise HTTPException(404, "Document niet gevonden bij dit examen.")
+
+    source_path = (DATA / document["relative_path"]).resolve()
+    exams_root = (DATA / "exams").resolve()
+    if exams_root not in source_path.parents:
+        raise HTTPException(400, "Bronbestand valt buiten de examenopslag.")
+    if not source_path.is_file():
+        raise HTTPException(404, "Bron-PDF niet gevonden.")
+    if STORE.sha256(source_path) != document["sha256"]:
+        raise HTTPException(409, "Het bronbestand is gewijzigd sinds import.")
+
+    return FileResponse(
+        source_path,
+        media_type="application/pdf",
+        filename=document["filename"],
+        content_disposition_type="inline",
+        headers={"Cache-Control": "no-store"},
+    )
+
+
 def _document_for_type(exam: dict, document_type: str):
     """Vind precies één bevestigd document van het gevraagde type."""
     if document_type not in {"opgaven", "uitwerkbijlage", "correctievoorschrift", "aanvulling_correctievoorschrift"}:
@@ -3253,6 +3290,27 @@ def fragment_learning_status(exam_id: str):
         ),
     }
 
+def _supplement_snippets_for_question(snippets: list[dict[str, Any]], question_number: int) -> list[dict[str, Any]]:
+    """Koppel uitsluitend goedgekeurde CV-aanvullingssnippets aan één vraag.
+
+    De snippetset uit stap 12 is de bron van waarheid voor de definitieve
+    uitsneden. Antwoordherkenning bewaart daarnaast tekstuele fragmentgegevens,
+    maar die hebben een andere datastructuur en mogen niet als afbeeldingen
+    in de integrale eindcontrole worden verondersteld.
+    """
+    matched = []
+    for snippet in snippets:
+        numbers = snippet.get("question_numbers", [])
+        if question_number not in numbers:
+            continue
+        matched.append({
+            "selection_id": snippet.get("selection_id"),
+            "action": snippet.get("action", "handmatig"),
+            "urls": list(snippet.get("urls", [])),
+        })
+    return matched
+
+
 @app.get("/api/exams/{exam_id}/final-review")
 def get_final_review(exam_id: str):
     """Toon per vraag de volledige set gekoppelde bronnen en controlepunten."""
@@ -3290,12 +3348,35 @@ def get_final_review(exam_id: str):
             "points_match": (points == cv_points) if points is not None and cv_points is not None else None,
             "answer_kind": answer.get("answer_kind", "handmatig"),
             "answer_text": answer.get("answer_text", ""),
-            "supplement_pages": answer.get("supplement_pages", []),
+            # De definitieve afbeeldingen komen uit de beoordeelde snippetset.
+            # Zo sluiten eindcontrole en publicatie exact aan op stap 12.
+            "cv_aanvulling": _supplement_snippets_for_question(
+                snippets.get("cv_aanvulling", {}).get("snippets", []), number
+            ),
             "relation_note": relation.get("note", ""),
             "reviewed": previous_by.get(number, {}).get("reviewed", False),
             "resolution_note": previous_by.get(number, {}).get("resolution_note", ""),
         })
-    return {"question_count": len(questions), "questions": questions}
+    workbook_documents = [
+        document for document in exam.get("documents", [])
+        if (
+            exam.get("metadata", {}).get("document_types", {}).get(document["filename"]) == "uitwerkbijlage"
+            or document.get("metadata", {}).get("document_type") == "uitwerkbijlage"
+        )
+    ]
+    workbook_document = None
+    if len(workbook_documents) == 1:
+        document = workbook_documents[0]
+        workbook_document = {
+            "filename": document["filename"],
+            "url": f"/api/exams/{exam_id}/documents/{document['id']}/file",
+        }
+
+    return {
+        "question_count": len(questions),
+        "questions": questions,
+        "uitwerkbijlage_document": workbook_document,
+    }
 
 
 @app.post("/api/exams/{exam_id}/final-review/review")
