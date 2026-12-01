@@ -107,6 +107,11 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         self.assertIn("loopt door op de tweede regel", options[0]["text"])
         self.assertIn("extra uitleg", options[0]["text"])
 
+    def test_step_four_sends_original_automatic_analysis_with_the_review(self):
+        app_js = Path(__file__).parents[1].joinpath("static", "app.js").read_text(encoding="utf-8")
+        self.assertIn("automatic_analysis:automatic || null", app_js)
+        self.assertIn("result.questions.find(question => question.question_number === number)?.automatic_analysis", app_js)
+
     def test_step_four_editor_uses_multiline_textareas_for_both_render_paths(self):
         app_js = Path(__file__).parents[1].joinpath("static", "app.js").read_text(encoding="utf-8")
         self.assertEqual(app_js.count('<textarea rows="3" data-option-text='), 2)
