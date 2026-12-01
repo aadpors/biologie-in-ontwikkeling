@@ -55,3 +55,23 @@ De export bevat:
 Conceptgegevens uit niet-afgeronde stappen worden niet als leervoorbeeld opgenomen. Lokale examen- en document-ID's, bestandspaden en tijdelijke afbeeldings-/API-URL's worden verwijderd. De bron-PDF's worden niet in de JSON gekopieerd; de bestandsnaam en hash verwijzen naar de bron in de examenbibliotheek.
 
 De repository is openbaar. Een export die hier wordt toegevoegd, is dus openbare praktijkdata en kan inhoud uit examens bevatten. Laat leerlinggegevens, persoonsgegevens, lokale databases en geheimen buiten de export. Gebruik een private repository wanneer de praktijkdata niet openbaar mag zijn. De export verandert geen detectoren; menselijke goedkeuring blijft leidend.
+
+
+## Onafhankelijke examens als minimale leereis
+
+De praktijkexport bevat meerdere historische momentopnamen van dezelfde beoordeling. Daarom mag het aantal losse kandidaatlabels niet worden verward met het aantal onafhankelijke examens.
+
+De actuele leerprofielen gebruiken per combinatie van examen, workflowtaak en bron-PDF uitsluitend de laatst opgeslagen review. De historie blijft append-only beschikbaar voor analyse. Een kenmerk voor vraagstartdetectie wordt pas actief bij minimaal vijf gelabelde voorbeelden uit minimaal drie onafhankelijke examens. Een fragmentgrensprofiel vereist minimaal vijf correcties uit minimaal drie onafhankelijke examens. Een layoutprofiel moet aan dezelfde eis voldoen.
+
+De export bevat vanaf deze versie een `reviewed_at`-tijdstempel en een oplopend `revision`-nummer per examen/taak/bron-PDF. Zonder deze velden kan een eerdere export met meerdere momentopnamen niet betrouwbaar worden teruggebracht tot de laatste beoordeling.
+
+## Geconstateerde dekking in de eerste praktijkexport
+
+- 7 van de 16 examens bevatten afgeronde inhoudelijke workflowstappen.
+- 9 examens zijn nog niet verwerkt en blijven holdout-kandidaten.
+- Vraagstartfeedback voor opgaven komt uit 6 onafhankelijke examens; voor correctievoorschriften uit 7.
+- Aanvullingen zijn slechts in 2 examens beoordeeld; uitwerkbijlagen in 1.
+- Stitched-fragmentgrenzen zijn beoordeeld in 5 examens.
+- Vraagtype-, punten- en optiegegevens bevatten definitieve docentbeoordelingen, maar niet consequent het oorspronkelijke automatische voorstel. Daarmee kunnen ze nog niet als automatische fout/goed-labels worden geëvalueerd.
+
+Deze aantallen zijn een inventarisatie van de export, geen prestatiemeting. De negen holdout-examens mogen pas na het bevriezen van een detectorwijziging worden gebruikt voor onafhankelijke validatie.
