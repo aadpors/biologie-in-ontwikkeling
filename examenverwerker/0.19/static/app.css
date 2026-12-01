@@ -1242,3 +1242,13 @@
 
 /* Align the preview and removal controls in phase 1. */
 .document-actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:.5rem}.document-actions button{margin:0}.document-actions button:disabled{opacity:.45;cursor:not-allowed}
+
+/* Versie 0.19 — voorkom dat browser-scroll-anchoring of een globale
+   smooth-scroll-instelling de twee werkpanelen tijdens fragmentbewerking
+   zelfstandig verplaatst. Expliciete smooth-scrollacties vanuit JavaScript
+   blijven mogelijk; gewone scrollTop-updates blijven direct en voorspelbaar. */
+.stitched-image-scroll,
+.stitched-inspector {
+  scroll-behavior: auto !important;
+  overflow-anchor: none;
+}
