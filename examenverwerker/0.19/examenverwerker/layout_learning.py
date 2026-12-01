@@ -27,7 +27,15 @@ def group_layout_examples(examples: list[dict[str, Any]]) -> dict[str, Any]:
     for example in examples:
         exam_id = example.get("exam_id")
         features = example.get("layout_features")
-        if not exam_id or not isinstance(features, dict) or not features:
+        # Een gedeeltelijke layoutbeschrijving is geen betrouwbare familie:
+        # vul ontbrekende kenmerken niet stilzwijgend aan met "unknown".
+        # Sla de observatie over totdat alle vijf kenmerken beschikbaar zijn.
+        if (
+            not exam_id
+            or not isinstance(features, dict)
+            or any(key not in features for key in LAYOUT_KEYS)
+            or any(not isinstance(features.get(key), str) for key in LAYOUT_KEYS)
+        ):
             skipped += 1
             continue
         signature = layout_signature(features)
