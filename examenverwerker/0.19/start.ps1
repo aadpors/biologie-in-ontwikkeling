@@ -1,3 +1,4 @@
+# Examenverwerker 0.19.1 — zelfstandige Windows-startprocedure.
 # Start de geïntegreerde Examenverwerker op Windows.
 # Python 3.12 wordt bewust gekozen omdat de lokale OCR-engine ONNX Runtime
 # nodig heeft en daarvoor op Windows stabiele Python 3.12-wheels beschikbaar
