@@ -32,7 +32,7 @@ from .question_fragments import (generate_question_fragments, build_stitched_exa
                                   cv_content_end_page, cv_model_start,
                                   trim_bottom_whitespace)
 from .question_analysis import (analyse_questions, detect_closed_answer_options,
-                                _ocr_image_text, validate_question_analysis)
+                                _ocr_image_text, validate_question_analysis, build_question_analysis_feedback)
 from .answer_detection import analyse_answers, detect_cv_max_points, validate_answer_review
 from .cv_supplement import analyse_supplement, validate_supplement_review
 from .context_detection import generate_context_candidates, validate_context_review
@@ -2434,8 +2434,33 @@ def get_question_analysis(exam_id: str):
     result["document"] = fragments["document"]
     previous = exam["steps"].get("opgaven_analyse", {}).get("evidence", {})
     saved_questions = {item["question_number"]: item for item in previous.get("questions", [])}
+    saved_automatic = {
+        item["question_number"]: item
+        for item in previous.get("automatic_questions", [])
+        if isinstance(item, dict) and isinstance(item.get("question_number"), int)
+    }
     for question in result["questions"]:
-        saved = saved_questions.get(question["question_number"])
+        number = question["question_number"]
+        # Leg de automatische herkenning vast zoals die bij het openen van de
+        # review aan de docent werd getoond. Bewaar een eerdere baseline als
+        # de review al als concept is opgeslagen; zo verandert de vergelijking
+        # niet ongemerkt wanneer de detector later wordt aangepast.
+        current_automatic = {
+            "question_number": number,
+            "question_type": question.get("question_type"),
+            "max_points": question.get("max_points"),
+            "options": [
+                {
+                    "letter": option.get("letter"),
+                    "text": option.get("text", ""),
+                    "option_type": option.get("option_type"),
+                }
+                for option in question.get("options", [])
+                if isinstance(option, dict)
+            ],
+        }
+        question["automatic_analysis"] = saved_automatic.get(number, current_automatic)
+        saved = saved_questions.get(number)
         if saved:
             _merge_saved_question_analysis(question, saved)
     return result
@@ -2499,11 +2524,36 @@ def save_question_analysis_review(exam_id: str, payload: dict):
     except (ValueError, TypeError) as exc:
         raise HTTPException(422, str(exc)) from exc
     review["document_sha256"] = fragments["document"]["sha256"]
+
+    # De automatische baseline wordt apart bewaard van de docentuitkomst.
+    # Alleen als voor alle vragen een baseline uit de getoonde review aanwezig
+    # is, ontstaat een vergelijkbaar leerrecord. Onvolledige oude clients blijven
+    # gewoon bruikbaar, maar leveren geen onbetrouwbare trainingslabels.
+    feedback = build_question_analysis_feedback(payload, review)
+    if feedback:
+        review["automatic_questions"] = feedback["automatic"]["examples"]
+
     # Bewaar conceptwijzigingen, maar laat een identieke late autosave een
-    # reeds afgeronde stap niet onbedoeld terugzetten naar 'pending'.
+    # reeds afgeronde stap niet onbedoeld terugzetten naar 'pending'. De
+    # automatische baseline is geen docentbeslissing en maakt een verder
+    # identieke review dus niet opnieuw onvolledig.
     STORE.save_step_draft_preserving_identical_complete(
-        exam_id, "opgaven_analyse", review, identity_fields=tuple(review.keys())
+        exam_id,
+        "opgaven_analyse",
+        review,
+        identity_fields=(
+            "questions", "document_sha256", "reviewed_count", "reviewed_all_questions"
+        ),
     )
+    if feedback and review["reviewed_all_questions"]:
+        STORE.record_fragment_feedback(
+            exam_id,
+            "question_analysis:opgaven",
+            fragments["document"]["sha256"],
+            feedback["automatic"],
+            feedback["accepted"],
+            feedback["summary"],
+        )
     return {"ok": True, **review, "complete": review["reviewed_all_questions"]}
 
 
