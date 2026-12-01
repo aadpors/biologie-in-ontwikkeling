@@ -153,7 +153,8 @@ async function loadLibrary() {
   $('#examList').innerHTML = exams.length ? exams.map(exam => `
     <article class="exam-row"><div class="doc-icon">PDF</div><div class="exam-row-details"><strong>${escapeHtml(exam.title)}</strong><p>${exam.published ? 'Gepubliceerd in examenbibliotheek' : (exam.confirmed ? 'Metadata bevestigd · nog niet gepubliceerd' : 'Metadata nog te bevestigen')} · geïmporteerd ${new Date(exam.created_at + 'Z').toLocaleDateString('nl-NL')}</p></div><button class="quiet" data-open="${exam.id}">Open werkruimte →</button>${exam.published ? `<button class="quiet" data-reopen-published="${exam.id}">Publicatie bewerken</button>` : `<button class="quiet danger-outline" data-delete-exam="${exam.id}" aria-label="Verwijder werkruimte ${escapeHtml(exam.title)}">Verwijderen</button>`}</article>
   `).join('') : '<p class="muted">Er zijn nog geen examens geïmporteerd.</p>';
-  document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => openWorkspace(button.dataset.open)));\n  const learningButton = $('#openLearningDashboard');\n  if (learningButton) learningButton.addEventListener('click', showLearningDashboard);
+  document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => openWorkspace(button.dataset.open)));
+  const learningButton = $('#openLearningDashboard');\n  if (learningButton) learningButton.addEventListener('click', showLearningDashboard);
 
   // Verwijderen is alleen beschikbaar voor niet-gepubliceerde examens.
   // De tweede bevestiging noemt de examenaam en maakt duidelijk dat ook alle
