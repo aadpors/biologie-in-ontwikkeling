@@ -376,11 +376,30 @@ def _branch_head(token: str, repository: str, branch: str) -> str:
         if "niet gevonden" not in str(exc):
             raise
     info = _request(token, "GET", f"/repos/{repository}")
-    default = str(info.get("default_branch") or "main")
-    ref = _request(token, "GET", f"/repos/{repository}/git/ref/heads/{urllib.parse.quote(default, safe='')}")
-    sha = str(ref["object"]["sha"])
-    _request(token, "POST", f"/repos/{repository}/git/refs", {"ref": "refs/heads/" + branch, "sha": sha})
-    return sha
+    default = str(info.get("default_branch") or "")
+    if default:
+        try:
+            ref = _request(token, "GET", f"/repos/{repository}/git/ref/heads/{urllib.parse.quote(default, safe='')}")
+            sha = str(ref["object"]["sha"])
+            _request(token, "POST", f"/repos/{repository}/git/refs", {"ref": "refs/heads/" + branch, "sha": sha})
+            return sha
+        except GitHubSyncError:
+            # Een nieuw aangemaakte repository kan nog leeg zijn en dus
+            # nog geen branchref hebben. Initialiseer die hieronder.
+            pass
+
+    # Ondersteun ook een lege repository zonder README of eerste commit.
+    empty_tree = _request(token, "POST", f"/repos/{repository}/git/trees", {"tree": []})
+    initial_commit = _request(token, "POST", f"/repos/{repository}/git/commits", {
+        "message": "Initialiseer examenverwerker-synchronisatie",
+        "tree": empty_tree["sha"],
+        "parents": [],
+    })
+    _request(token, "POST", f"/repos/{repository}/git/refs", {
+        "ref": "refs/heads/" + branch,
+        "sha": initial_commit["sha"],
+    })
+    return str(initial_commit["sha"])
 
 
 def synchronise(root: Path, store: Any) -> dict:
