@@ -1,3 +1,11 @@
+# Versie 0.19.2 — contextpagina's zonder vraagstart en stabiele grensbediening
+
+- Een contextfragment mag nu op een PDF-pagina staan waarop geen vraagstart voorkomt. De fysieke pagina verankert de uitsnede; het technische vraagstartanker is optioneel en staat los van de inhoudelijke koppeling aan vragen.
+- Bij het loslaten van een fragmentgrens wordt de laatste positie verwerkt zonder een extra automatische scrollstap.
+- Scrollsynchronisatie wordt tijdens het slepen en kort na pointerup geblokkeerd, zodat een laat browser-scroll-event de afbeelding niet alsnog verplaatst.
+- Regressietests toegevoegd voor context-only pagina's en de scrollbeveiliging rond pointerup.
+- Versieaanduidingen, Windows-rooktest en GitHub Actions-testartifact bijgewerkt naar 0.19.2.
+
 # Versie 0.19.1 — meerregelige antwoordopties en juiste gesloten antwoordvorm
 
 - Antwoordopties in stap 4 worden in meerregelige tekstvelden getoond en bewerkt. Regeleinden blijven bij automatisch opslaan en eindcontrole behouden.
