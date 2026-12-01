@@ -2531,7 +2531,10 @@ def save_question_analysis_review(exam_id: str, payload: dict):
     # gewoon bruikbaar, maar leveren geen onbetrouwbare trainingslabels.
     feedback = build_question_analysis_feedback(payload, review)
     if feedback:
-        review["automatic_questions"] = feedback["automatic"]["examples"]
+        review["automatic_questions"] = [
+            {"question_number": int(number), **values}
+            for number, values in feedback["automatic"]["questions"].items()
+        ]
 
     # Bewaar conceptwijzigingen, maar laat een identieke late autosave een
     # reeds afgeronde stap niet onbedoeld terugzetten naar 'pending'. De
