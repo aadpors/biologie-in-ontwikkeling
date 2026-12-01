@@ -7,8 +7,9 @@ Pas na voldoende voorbeelden krijgt een kenmerk invloed op de rangschikking;
 een menselijke correctie wordt dus niet op basis van één examen tot algemene
 regel verheven.
 
-De eerste leerlaag richt zich op vraagstarts. Dezelfde opslagstructuur kan
-worden gebruikt voor fragmentgrenzen en contextgroepen.
+De leerlaag ondersteunt zowel vraagstarts als fragmentgrenzen en contextgroepen.
+Vraagstartfeedback rangschikt kandidaten; fragmentgrensfeedback kan voorlopige
+posities aanpassen wanneer meerdere vergelijkbare bladspiegels zijn beoordeeld.
 """
 from __future__ import annotations
 
