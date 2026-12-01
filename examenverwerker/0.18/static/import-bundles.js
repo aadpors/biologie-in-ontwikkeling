@@ -46,8 +46,12 @@
     // Verwijder de hele aanvullingcode in één keer, niet alleen de laatste -a.
     stem = stem.replace(/-c-a[\w.-]*$/i, "");
 
-    // Verwijder vervolgens een enkelvoudige documentcode.
-    stem = stem.replace(/-(?:o|u|c|a)$/i, "");
+    // De code staat niet altijd direct vóór de extensie. Sommige officiële
+    // opgavenbestanden eindigen bijvoorbeeld op "-o-spr". Alles ná de
+    // documentcode is een distributie-/bronvariant en hoort niet bij de
+    // examenidentiteit. Door de code plus eventuele staart te verwijderen,
+    // vallen "...-o-spr.pdf" en "...-c.pdf" in dezelfde examenbundel.
+    stem = stem.replace(/-(?:o|u|c|a)(?:-[\\w.-]*)?$/i, "");
 
     // Bestandsnamen uit Windows kunnen hoofdletters bevatten. Normaliseer
     // de sleutel zodat dezelfde examenbestanden altijd in één bundel vallen.
