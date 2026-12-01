@@ -70,6 +70,13 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         self.assertIn("await new Promise(resolve => setTimeout(resolve, 300))", app_js)
 
 
+
+    def test_fragment_drag_uses_pointer_capture_and_does_not_jump_to_distant_white_rows(self):
+        app_js = Path(__file__).parents[1].joinpath("static", "app.js").read_text(encoding="utf-8")
+        self.assertIn("overlay.setPointerCapture?.(event.pointerId)", app_js)
+        self.assertIn("Math.abs(snapped - raw) <= 24", app_js)
+        self.assertIn("suppressScrollSync || boundaryDrag", app_js)
+
     def test_final_review_reuses_context_images_for_unchanged_source(self):
         main_py = Path(__file__).parents[1].joinpath("examenverwerker", "main.py").read_text(encoding="utf-8")
         self.assertIn("context-candidates-cache.json", main_py)
