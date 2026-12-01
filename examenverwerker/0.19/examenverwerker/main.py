@@ -3959,16 +3959,27 @@ def learning_overview():
 
 @app.get("/api/learning/export")
 def export_learning_data():
-    """Exporteer de gestructureerde feedback voor analyse en back-up.
+    """Exporteer de complete, gecontroleerde examenleerdata als JSON.
 
-    De export bevat de taaklabels en afgeleide kenmerken, maar niet de PDF's,
-    originele tekstblokken, bestandslocaties of exammetadata. De export is
-    bedoeld als transparante inspectie/backup, niet als automatische training.
+    Naast de append-only feedbackrecords bevat de export alle afgeronde
+    workflowstappen. Daardoor blijven docentcorrecties aan vraagstarts,
+    fragmenten, vraagtypen, punten, antwoordopties en documentkoppelingen
+    beschikbaar voor analyse. Niet-afgeronde stappen worden niet als
+    trainingsvoorbeeld gebruikt; onbewerkte examens worden als mogelijke
+    holdout gemarkeerd. Lokale database-ID's en bestandspaden blijven lokaal.
     """
-    from .learning_diagnostics import build_learning_export
+    from .learning_diagnostics import build_exam_learning_dataset
 
-    records = STORE.list_fragment_feedback()
-    return build_learning_export(records)
+    # Haal eerst de bibliotheek-ID's op en lees daarna de volledige
+    # workflow-evidence per examen. De exporthelper verwijdert lokale
+    # opslagverwijzingen en pseudonimiseert de examenidentiteit.
+    exams = [
+        exam
+        for row in STORE.list_exams()
+        if (exam := STORE.get_exam(row["id"])) is not None
+    ]
+    feedback_records = STORE.list_fragment_feedback()
+    return build_exam_learning_dataset(exams, feedback_records)
 
 
 @app.get("/api/learning/diagnostics")
