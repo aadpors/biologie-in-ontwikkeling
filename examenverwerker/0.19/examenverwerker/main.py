@@ -132,6 +132,34 @@ def _has_document_type(exam: dict[str, Any], document_type: str) -> bool:
             return True
     return False
 
+def _context_page_anchor_question_number(
+    candidates: list[dict[str, Any]], page_number: int
+) -> int | None:
+    """Geef een optioneel technisch anker voor een contextfragment terug.
+
+    Een contextpagina kan geen eigen vraagstart bevatten. Dat is normaal bij
+    examenboekjes waarin een afbeelding, tekst of casus op een aparte pagina
+    staat. De fysieke PDF-pagina verankert dan de uitsnede; de inhoudelijke
+    koppeling met één of meer vragen blijft apart in question_numbers staan.
+    """
+    same_page_starts = sorted(
+        (
+            candidate for candidate in candidates
+            if candidate.get("accepted")
+            and not candidate.get("removed")
+            and int(candidate.get("page_index", -1)) + 1 == int(page_number)
+        ),
+        key=lambda candidate: (
+            float(candidate.get("pdf_bbox", [0, 0])[1]),
+            int(candidate.get("question_number", 0)),
+        ),
+    )
+    return (
+        int(same_page_starts[0]["question_number"])
+        if same_page_starts else None
+    )
+
+
 def _page_containing_fragment(
     top: float, bottom: float, page_metadata: list[dict[str, Any]]
 ) -> int | None:
@@ -2047,16 +2075,11 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
                 page_number = None
                 page_info = None
 
-        # De fysieke pagina en de vraagstart die als technisch anker dient,
-        # zijn uitsluitend bedoeld voor de plaatsing van fragmentgrenzen.
-        # Ze zeggen niets over de inhoudelijke relatie tussen een context en
-        # de vragen waarbij die context hoort.
-        #
-        # Daarom zoeken we bij ieder contextfragment de eerste goedgekeurde
-        # vraagstart op dezelfde PDF-pagina. Alle fragmenten op die pagina
-        # mogen hetzelfde anker gebruiken. De inhoudelijke vraagkoppeling
-        # blijft apart opgeslagen in question_numbers en mag dus ook vragen
-        # op andere pagina's bevatten.
+        # De fysieke pagina is voldoende om de contextgrenzen technisch
+        # te plaatsen. Een vraagstart op diezelfde pagina is niet vereist:
+        # een pagina kan uitsluitend context bevatten die bij een vraag op
+        # een andere pagina hoort. Het technische anker is daarom optioneel.
+        # De inhoudelijke relatie blijft uitsluitend in question_numbers staan.
         page_anchor_question_number = None
         if kind == "context":
             if page_number is None or page_info is None:
@@ -2065,31 +2088,9 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
                     "Dit contextfragment moet volledig op één PDF-pagina staan "
                     "om de fragmentgrenzen technisch te kunnen verankeren.",
                 )
-            same_page_starts = sorted(
-                (
-                    candidate for candidate in starts.get("evidence", {}).get("candidates", [])
-                    if candidate.get("accepted")
-                    and not candidate.get("removed")
-                    and int(candidate.get("page_index", -1)) + 1 == page_number
-                ),
-                key=lambda candidate: (
-                    float(candidate.get("pdf_bbox", [0, 0])[1]),
-                    int(candidate.get("question_number", 0)),
-                ),
+            page_anchor_question_number = _context_page_anchor_question_number(
+                starts.get("evidence", {}).get("candidates", []), page_number
             )
-            if not same_page_starts:
-                raise HTTPException(
-                    422,
-                    "Op PDF-pagina "
-                    f"{page_number} staat geen goedgekeurde vraagstart. "
-                    "Controleer eerst de vraagstartdetectie op deze pagina; "
-                    "de inhoudelijke vraagkoppeling van het contextfragment "
-                    "blijft hiervan onafhankelijk.",
-                )
-            # Eén technisch anker per pagina is voldoende. Dit anker wordt
-            # bewust niet afgeleid uit question_numbers: dat veld beschrijft
-            # uitsluitend de inhoudelijke relatie van de context.
-            page_anchor_question_number = int(same_page_starts[0]["question_number"])
 
         clean_item = {
             "id": str(item.get("id") or f"fragment-{index+1}"),
