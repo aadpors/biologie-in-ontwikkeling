@@ -419,9 +419,6 @@ class LearningDiagnosticsTests(unittest.TestCase):
         self.assertEqual(changed_paths([{"text": "sensitive"}], [{"text": "different"}]), ["value"])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class LayoutLearningTests(unittest.TestCase):
     def test_layout_groups_are_stable_and_content_free(self):
@@ -579,3 +576,7 @@ class RegressionCaseInventoryTests(unittest.TestCase):
         self.assertEqual(report["skipped_examples"], 3)
         self.assertEqual(report["records_without_exam_id"], 1)
         self.assertTrue(report["policy"]["human_review_required"])
+
+
+if __name__ == "__main__":
+    unittest.main()
