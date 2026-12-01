@@ -6,3 +6,5 @@ Pillow>=10
 # Lokale OCR voor antwoordopties die alleen visueel in het vraagfragment staan.
 rapidocr>=3.10,<4
 onnxruntime>=1.18
+# Beveiligde opslag van GitHub-tokens via Windows Credential Manager.
+keyring>=25,<27
