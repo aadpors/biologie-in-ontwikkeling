@@ -64,8 +64,10 @@ def _exam_title_from_filename(filename: str) -> str:
     # Een combinatie als "-c-a-aanvulling" hoort bij dezelfde examenbasis
     # als het opgavenbestand met "-o".
     stem = re.sub(r"-c-a[\w.-]*$", "", stem, flags=re.IGNORECASE)
-    # Verwijder daarna één van de vier documentcodes aan het einde.
-    stem = re.sub(r"-(?:o|u|c|a)$", "", stem, flags=re.IGNORECASE)
+    # De documentcode kan gevolgd worden door een bron-/distributiesuffix,
+    # bijvoorbeeld "-o-spr". Dat suffix hoort niet bij de examenidentiteit:
+    # opgaven en correctievoorschrift moeten dezelfde titelbasis krijgen.
+    stem = re.sub(r"-(?:o|u|c|a)(?:-[\\w.-]*)?$", "", stem, flags=re.IGNORECASE)
     return stem.replace("_", " ").strip() or "Nieuw examen"
 
 
