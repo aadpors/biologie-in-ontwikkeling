@@ -2,7 +2,7 @@
 import tempfile
 import unittest
 
-from examenverwerker.learning_diagnostics import changed_paths, summarize_records, independent_exam_summary
+from examenverwerker.learning_diagnostics import (\n    changed_paths, summarize_records, independent_exam_summary,\n    build_regression_case_inventory,\n)
 from examenverwerker.layout_learning import group_layout_examples, validate_exam_partitions
 from pathlib import Path
 
@@ -500,3 +500,82 @@ class IndependentEvidenceTests(unittest.TestCase):
         result = independent_exam_summary([])
         self.assertEqual(result["stages"], {})
         self.assertEqual(result["records_without_exam_id"], 0)
+
+
+
+class RegressionCaseInventoryTests(unittest.TestCase):
+    def test_cases_are_stable_grouped_and_exam_ids_are_not_exported(self):
+        records = [
+            {
+                "exam_id": "private-exam-a",
+                "stage": "question_starts:opgaven",
+                "accepted": {"examples": [{
+                    "accepted": True,
+                    "features": {
+                        "form": "standalone_number",
+                        "x_band": "left",
+                        "question_text": "VERBODEN BRONTEKST",
+                        "page_index": 12,
+                    },
+                }]},
+            },
+            {
+                "exam_id": "private-exam-b",
+                "stage": "question_starts:opgaven",
+                "accepted": {"examples": [{
+                    "accepted": True,
+                    "features": {
+                        "x_band": "left",
+                        "form": "standalone_number",
+                    },
+                }]},
+            },
+        ]
+        first = build_regression_case_inventory(records)
+        second = build_regression_case_inventory(list(reversed(records)))
+        self.assertEqual(first["cases"], second["cases"])
+        self.assertEqual(first["case_count"], 1)
+        case = first["cases"][0]
+        self.assertEqual(case["observation_count"], 2)
+        self.assertEqual(case["independent_exam_count"], 2)
+        self.assertNotIn("exam_ids", case)
+        self.assertNotIn("question_text", case["features"])
+        self.assertNotIn("page_index", case["features"])
+        self.assertNotIn("VERBODEN BRONTEKST", str(first))
+
+    def test_boundary_offsets_and_layout_features_are_preserved(self):
+        report = build_regression_case_inventory([{
+            "exam_id": "exam-a",
+            "stage": "fragment_boundaries:opgaven",
+            "accepted": {"examples": [{
+                "accepted": False,
+                "start_offset": -4,
+                "end_offset": 8,
+                "layout_features": {
+                    "vertical_zone": "upper",
+                    "page_shape": "portrait",
+                    "question_text": "must not appear",
+                },
+            }]},
+        }])
+        case = report["cases"][0]
+        self.assertEqual(case["offsets"], {"start_offset": -4, "end_offset": 8})
+        self.assertEqual(case["features"]["layout"], {
+            "page_shape": "portrait",
+            "vertical_zone": "upper",
+        })
+        self.assertNotIn("question_text", str(report))
+
+    def test_unreproducible_or_unlabelled_examples_are_skipped(self):
+        report = build_regression_case_inventory([{
+            "stage": "unknown",
+            "accepted": {"examples": [
+                {"features": {"form": "x"}},
+                {"accepted": True, "features": {"question_text": "private"}},
+                "not-an-object",
+            ]},
+        }])
+        self.assertEqual(report["case_count"], 0)
+        self.assertEqual(report["skipped_examples"], 3)
+        self.assertEqual(report["records_without_exam_id"], 1)
+        self.assertTrue(report["policy"]["human_review_required"])
