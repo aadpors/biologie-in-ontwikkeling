@@ -3915,7 +3915,8 @@ def learning_diagnostics():
     """
     from .learning_diagnostics import (
         build_regression_case_inventory,
-        independent_exam_summary,\n        layout_family_summary,
+        independent_exam_summary,
+        layout_family_summary,
         summarize_records,
     )
 
