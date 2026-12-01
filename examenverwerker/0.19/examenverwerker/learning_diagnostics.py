@@ -35,3 +35,39 @@ def summarize_records(records: list[dict[str, Any]]) -> dict[str, Any]:
     return {"schema_version":"1.0", "records_analyzed":len(records), "stages":by_stage,
             "interpretation":"frequentie van afwijkende structuurvelden; geen kwaliteits- of foutscore",
             "policy":{"no_detector_changes":True,"teacher_review_required":True}}
+
+
+def independent_exam_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Report feedback volume and independent-exam coverage by stage.
+
+    This is a conservative evidence inventory, not a training split or
+    statistical validation. Multiple corrections from one exam are counted as
+    observations, but only once toward the independent-exam count.
+    """
+    stages: dict[str, dict[str, Any]] = {}
+    missing_exam_id = 0
+    for record in records:
+        stage = str(record.get("stage", "unknown"))
+        bucket = stages.setdefault(stage, {"record_count": 0, "example_count": 0, "exam_ids": set()})
+        bucket["record_count"] += 1
+        accepted = record.get("accepted", {})
+        examples = accepted.get("examples", []) if isinstance(accepted, dict) else []
+        bucket["example_count"] += len(examples) if isinstance(examples, list) else 0
+        exam_id = record.get("exam_id")
+        if exam_id:
+            bucket["exam_ids"].add(str(exam_id))
+        else:
+            missing_exam_id += 1
+    result = {}
+    for stage, bucket in stages.items():
+        result[stage] = {
+            "feedback_records": bucket["record_count"],
+            "observations": bucket["example_count"],
+            "independent_exams": len(bucket["exam_ids"]),
+        }
+    return {
+        "stages": dict(sorted(result.items())),
+        "records_without_exam_id": missing_exam_id,
+        "interpretation": "Aantal examens is een indicatie van spreiding, geen bewijs voor generaliseerbaarheid.",
+        "policy": {"no_detector_changes": True, "teacher_review_required": True},
+    }
