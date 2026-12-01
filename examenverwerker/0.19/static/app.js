@@ -2327,10 +2327,10 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
       if (event && Number.isFinite(event.clientY)) latestBoundaryPointerY = event.clientY;
       // Verwerk de allerlaatste pointerpositie nog voordat de dragstatus wordt
       // afgesloten; anders kan een snelle pointerup de laatste pixel missen.
-      if (boundaryDragFrame) {
-        cancelAnimationFrame(boundaryDragFrame);
-        applyBoundaryPointer();
-      }
+      if (boundaryDragFrame) cancelAnimationFrame(boundaryDragFrame);
+      // Ook als er geen RAF meer klaarstaat, kan pointerup een laatste
+      // positie bevatten die nog niet in een pointermove is verwerkt.
+      if (latestBoundaryPointerY !== null) applyBoundaryPointer();
       latestBoundaryPointerY = null;
       boundaryDrag = null;
       // Tijdens het slepen zijn de grenslijn en het gekleurde fragmentvlak
