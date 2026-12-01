@@ -42,7 +42,7 @@ toegevoegd vrijetekstveld ongemerkt in een regressiecasus terechtkomt.
 
 ## Volledige leerdata-export (schema 2.1)
 
-De export bevat niet langer alleen de append-only feedbacktabel. Per examen worden alle afgeronde workflowstappen meegenomen. Daarmee zijn ook de oorspronkelijke automatische voorstellen en de geaccepteerde docentbeslissingen beschikbaar voor vraagstarts, fragmenten, vraagtypen, punten, antwoordopties en documentkoppelingen.
+De export bevat niet langer alleen de append-only feedbacktabel. Per examen worden alle afgeronde workflowstappen meegenomen. De huidige praktijkdata bevat automatische voorstellen en docentbeslissingen voor vraagstarts en fragmenten. Voor vraagtypen, punten en antwoordopties bevat de oude export alleen de definitieve docentbeslissingen. Vanaf 0.19.12 bewaart een nieuwe review ook het oorspronkelijke voorstel apart.
 
 De export bevat:
 - een pseudonieme `exam_key`, afgeleid van de verzameling bron-PDF-hashes en daardoor stabiel bij herimport;
@@ -72,6 +72,6 @@ De export bevat vanaf deze versie een `reviewed_at`-tijdstempel en een oplopend 
 - Vraagstartfeedback voor opgaven komt uit 6 onafhankelijke examens; voor correctievoorschriften uit 7.
 - Aanvullingen zijn slechts in 2 examens beoordeeld; uitwerkbijlagen in 1.
 - Stitched-fragmentgrenzen zijn beoordeeld in 5 examens.
-- Vraagtype-, punten- en optiegegevens bevatten definitieve docentbeoordelingen, maar niet consequent het oorspronkelijke automatische voorstel. Daarmee kunnen ze nog niet als automatische fout/goed-labels worden geëvalueerd.
+- De bestaande vraagtype-, punten- en optiegegevens bevatten definitieve docentbeoordelingen, maar geen oorspronkelijke automatische voorstellen. Vanaf 0.19.12 wordt het voorstel dat de docent bij het openen van een nieuwe review ziet apart opgeslagen naast de eindbeslissing. De bestaande records worden niet met een achteraf opnieuw berekende baseline aangevuld.
 
 Deze aantallen zijn een inventarisatie van de export, geen prestatiemeting. De negen holdout-examens mogen pas na het bevriezen van een detectorwijziging worden gebruikt voor onafhankelijke validatie.
