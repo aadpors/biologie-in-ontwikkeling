@@ -683,3 +683,102 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
     reviewed_count = sum(item["reviewed"] for item in cleaned)
     return {"questions": cleaned, "reviewed_count": reviewed_count,
             "reviewed_all_questions": reviewed_count == len(cleaned)}
+
+
+def build_question_analysis_feedback(
+    payload: dict[str, Any],
+    review: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Leg automatische voorstellen en docentuitkomsten naast elkaar vast.
+
+    De automatische baseline komt mee vanuit de vraaganalyse die de docent
+    daadwerkelijk zag. Daardoor hoeft de detector niet achteraf opnieuw te
+    worden uitgevoerd; een latere algoritmeversie kan de oorspronkelijke
+    voorstelwaarden niet stilzwijgend vervangen. Afbeeldingsdata zelf wordt
+    niet in deze feedbacktabel gekopieerd: alleen het bestaan van een
+    afbeeldingsoptie telt als kenmerk.
+    """
+    submitted_questions = payload.get("questions")
+    reviewed_questions = review.get("questions")
+    if not isinstance(submitted_questions, list) or not isinstance(reviewed_questions, list):
+        return None
+
+    accepted_by_number = {
+        item.get("question_number"): item
+        for item in reviewed_questions
+        if isinstance(item, dict)
+    }
+    automatic_examples = []
+    accepted_examples = []
+    question_type_corrections = 0
+    point_corrections = 0
+    option_corrections = 0
+
+    def compact_options(options: Any) -> list[dict[str, Any]]:
+        """Bewaar alleen tekstuele en structurele kenmerken van opties."""
+        if not isinstance(options, list):
+            return []
+        compact = []
+        for option in options:
+            if not isinstance(option, dict):
+                continue
+            text_value = option.get("text", "")
+            compact.append({
+                "letter": str(option.get("letter") or ""),
+                "text": text_value.strip() if isinstance(text_value, str) else "",
+                "has_image": bool(option.get("image_data"))
+                    or option.get("option_type") == "afbeelding",
+            })
+        return compact
+
+    for submitted in submitted_questions:
+        if not isinstance(submitted, dict):
+            return None
+        number = submitted.get("question_number")
+        automatic = submitted.get("automatic_analysis")
+        accepted = accepted_by_number.get(number)
+        if not isinstance(automatic, dict) or not isinstance(accepted, dict):
+            # Zonder een bij de getoonde review horend automatisch voorstel
+            # ontstaat geen betrouwbare voor/na-vergelijking.
+            return None
+
+        automatic_type = automatic.get("question_type")
+        automatic_points = automatic.get("max_points")
+        automatic_options = compact_options(automatic.get("options"))
+        accepted_type = accepted.get("question_type")
+        accepted_points = accepted.get("max_points")
+        accepted_options = compact_options(accepted.get("options"))
+
+        question_type_corrections += int(automatic_type != accepted_type)
+        point_corrections += int(automatic_points != accepted_points)
+        option_corrections += int(automatic_options != accepted_options)
+
+        automatic_examples.append({
+            "question_number": number,
+            "question_type": automatic_type,
+            "max_points": automatic_points,
+            "options": automatic_options,
+        })
+        accepted_examples.append({
+            "question_number": number,
+            "question_type": accepted_type,
+            "max_points": accepted_points,
+            "options": accepted_options,
+            "reviewed": bool(accepted.get("reviewed")),
+        })
+
+    if len(automatic_examples) != len(reviewed_questions):
+        return None
+
+    return {
+        "automatic": {"examples": automatic_examples},
+        "accepted": {"examples": accepted_examples},
+        "summary": {
+            "reviewed_by_user": bool(review.get("reviewed_all_questions")),
+            "reviewed_all_questions": bool(review.get("reviewed_all_questions")),
+            "question_count": len(accepted_examples),
+            "question_type_corrections": question_type_corrections,
+            "point_corrections": point_corrections,
+            "option_corrections": option_corrections,
+        },
+    }
