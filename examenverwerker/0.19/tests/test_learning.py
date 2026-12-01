@@ -11,6 +11,8 @@ from pathlib import Path
 
 from examenverwerker.learning import (
     MIN_EXAMPLES_PER_FEATURE,
+    MIN_INDEPENDENT_EXAMS_PER_FEATURE,
+    latest_feedback_snapshots,
     build_learning_profile,
     learned_adjustment,
     question_start_features,
@@ -26,6 +28,16 @@ from examenverwerker.storage import Store
 
 
 class LearningTests(unittest.TestCase):
+    def test_x_band_feature_value_uses_stable_decimal_format(self):
+        candidate = {
+            "text": "1",
+            "pdf_bbox": [90, 120, 100, 134],
+            "font_size": 11,
+            "source": "automatic",
+        }
+        features = question_start_features(candidate, {"width": 600, "height": 800})
+        self.assertEqual(features["x_band"], "0.15")
+
     def test_question_start_features_are_independent_of_render_resolution(self):
         candidate = {
             "text": "2p 17 Via welk bloedvat wordt zuurstof vervoerd?",
@@ -40,8 +52,12 @@ class LearningTests(unittest.TestCase):
 
     def test_profile_does_not_activate_from_too_few_examples(self):
         examples = [
-            {"accepted": True, "features": {"form": "standalone_number"}}
-            for _ in range(MIN_EXAMPLES_PER_FEATURE - 1)
+            {
+                "exam_id": f"exam-{index}",
+                "accepted": True,
+                "features": {"form": "standalone_number"},
+            }
+            for index in range(MIN_EXAMPLES_PER_FEATURE - 1)
         ]
         profile = build_learning_profile(examples)
         self.assertEqual(profile["active_feature_count"], 0)
@@ -49,17 +65,41 @@ class LearningTests(unittest.TestCase):
         self.assertFalse(adjustment["learning_active"])
         self.assertEqual(adjustment["score_adjustment"], 0.0)
 
-    def test_profile_activates_only_after_minimum_reviewed_examples(self):
+    def test_profile_activates_only_after_example_and_exam_thresholds(self):
         examples = [
-            {"accepted": index < 4, "features": {"form": "standalone_number"}}
+            {
+                "exam_id": f"exam-{index % MIN_INDEPENDENT_EXAMS_PER_FEATURE}",
+                "accepted": index < 4,
+                "features": {"form": "standalone_number"},
+            }
             for index in range(MIN_EXAMPLES_PER_FEATURE)
         ]
         profile = build_learning_profile(examples)
         self.assertEqual(profile["active_feature_count"], 1)
+        self.assertEqual(profile["independent_exam_count"], MIN_INDEPENDENT_EXAMS_PER_FEATURE)
         adjustment = learned_adjustment({"form": "standalone_number"}, profile)
         self.assertTrue(adjustment["learning_active"])
         self.assertGreater(adjustment["score_adjustment"], 0)
         self.assertEqual(adjustment["evidence"][0]["examples"], MIN_EXAMPLES_PER_FEATURE)
+        self.assertEqual(
+            adjustment["evidence"][0]["independent_exams"],
+            MIN_INDEPENDENT_EXAMS_PER_FEATURE,
+        )
+
+    def test_many_examples_from_one_exam_do_not_activate_learning(self):
+        examples = [
+            {
+                "exam_id": "one-exam-only",
+                "accepted": index % 2 == 0,
+                "features": {"form": "standalone_number"},
+            }
+            for index in range(50)
+        ]
+        profile = build_learning_profile(examples)
+        self.assertEqual(profile["learned_features"][0]["examples"], 50)
+        self.assertEqual(profile["learned_features"][0]["independent_exams"], 1)
+        self.assertFalse(profile["learned_features"][0]["eligible"])
+        self.assertEqual(profile["active_feature_count"], 0)
 
     def test_score_adjustment_is_bounded_and_never_sets_acceptance(self):
         examples = [
@@ -73,31 +113,66 @@ class LearningTests(unittest.TestCase):
         self.assertNotIn("accepted", adjustment)
 
     def test_boundary_profile_learns_median_manual_offsets_per_document_type(self):
-        records = [{
-            "stage": "fragment_boundaries:opgaven",
-            "accepted": {"examples": [
-                {"start_offset": -2, "end_offset": 4},
-                {"start_offset": -4, "end_offset": 6},
-                {"start_offset": -3, "end_offset": 5},
-                {"start_offset": -3, "end_offset": 5},
-                {"start_offset": -5, "end_offset": 7},
-            ]},
-        }]
+        records = [
+            {
+                "exam_id": "exam-a",
+                "stage": "fragment_boundaries:opgaven",
+                "source_hash": "pdf-a",
+                "accepted": {"examples": [
+                    {"start_offset": -2, "end_offset": 4},
+                    {"start_offset": -4, "end_offset": 6},
+                ]},
+            },
+            {
+                "exam_id": "exam-b",
+                "stage": "fragment_boundaries:opgaven",
+                "source_hash": "pdf-b",
+                "accepted": {"examples": [
+                    {"start_offset": -3, "end_offset": 5},
+                    {"start_offset": -3, "end_offset": 5},
+                ]},
+            },
+            {
+                "exam_id": "exam-c",
+                "stage": "fragment_boundaries:opgaven",
+                "source_hash": "pdf-c",
+                "accepted": {"examples": [
+                    {"start_offset": -5, "end_offset": 7},
+                ]},
+            },
+        ]
         profile = build_boundary_learning_profile(records)
         self.assertTrue(profile["opgaven"]["active"])
+        self.assertEqual(profile["opgaven"]["independent_exams"], 3)
         self.assertEqual(profile["opgaven"]["median_start_offset"], -3)
         self.assertEqual(profile["opgaven"]["median_end_offset"], 5)
 
     def test_context_profile_learns_corrected_question_ranges(self):
-        records = [{
-            "stage": "fragment_review",
-            "summary": {"context_range_changes": [
-                {"suggested_from": 2, "suggested_to": 4, "accepted_from": 1, "accepted_to": 5}
-                for _ in range(5)
-            ]},
-        }]
+        records = [
+            {
+                "exam_id": "exam-a", "stage": "fragment_review", "source_hash": "pdf-a",
+                "summary": {"context_range_changes": [
+                    {"suggested_from": 2, "suggested_to": 4, "accepted_from": 1, "accepted_to": 5}
+                    for _ in range(2)
+                ]},
+            },
+            {
+                "exam_id": "exam-b", "stage": "fragment_review", "source_hash": "pdf-b",
+                "summary": {"context_range_changes": [
+                    {"suggested_from": 2, "suggested_to": 4, "accepted_from": 1, "accepted_to": 5}
+                    for _ in range(2)
+                ]},
+            },
+            {
+                "exam_id": "exam-c", "stage": "fragment_review", "source_hash": "pdf-c",
+                "summary": {"context_range_changes": [
+                    {"suggested_from": 2, "suggested_to": 4, "accepted_from": 1, "accepted_to": 5}
+                ]},
+            },
+        ]
         profile = build_context_learning_profile(records)
         self.assertTrue(profile["active"])
+        self.assertEqual(profile["independent_exams"], 3)
         self.assertEqual(profile["median_start_shift"], -1)
         self.assertEqual(profile["median_end_shift"], 1)
 
@@ -147,14 +222,20 @@ class LearningTests(unittest.TestCase):
         self.assertEqual(overrides[3]["start_y"], 76)
         self.assertEqual(overrides[3]["end_y"], 806)
 
-    def test_boundary_learning_activates_from_three_reviewed_examples(self):
-        records = [{"stage": "fragment_boundaries:opgaven", "accepted": {"examples": [
-            {"start_offset": -4, "end_offset": 6},
-            {"start_offset": -2, "end_offset": 4},
-            {"start_offset": -3, "end_offset": 5},
-        ]}}]
+    def test_boundary_learning_activates_from_five_examples_across_three_exams(self):
+        records = [
+            {"exam_id": "exam-a", "stage": "fragment_boundaries:opgaven", "source_hash": "a",
+             "accepted": {"examples": [{"start_offset": -4, "end_offset": 6},
+                                       {"start_offset": -2, "end_offset": 4}]}},
+            {"exam_id": "exam-b", "stage": "fragment_boundaries:opgaven", "source_hash": "b",
+             "accepted": {"examples": [{"start_offset": -3, "end_offset": 5},
+                                       {"start_offset": -3, "end_offset": 5}]}},
+            {"exam_id": "exam-c", "stage": "fragment_boundaries:opgaven", "source_hash": "c",
+             "accepted": {"examples": [{"start_offset": -5, "end_offset": 7}]}},
+        ]
         profile = build_boundary_learning_profile(records)["opgaven"]
         self.assertTrue(profile["active"])
+        self.assertEqual(profile["independent_exams"], 3)
         self.assertEqual(profile["median_start_offset"], -3)
         self.assertEqual(profile["median_end_offset"], 5)
 
@@ -184,14 +265,17 @@ class LearningTests(unittest.TestCase):
             "top_whitespace_band": "normal",
             "bottom_whitespace_band": "normal",
         }
-        records = [{
-            "stage": "fragment_boundaries:opgaven_stitched_pixels",
-            "accepted": {"examples": [
-                {"start_offset": -4, "end_offset": 8, "layout_features": features},
-                {"start_offset": -2, "end_offset": 6, "layout_features": features},
-                {"start_offset": -3, "end_offset": 7, "layout_features": features},
-            ]},
-        }]
+        records = [
+            {"exam_id": "exam-a", "stage": "fragment_boundaries:opgaven_stitched_pixels",
+             "source_hash": "a", "accepted": {"examples": [
+                {"start_offset": -4, "end_offset": 8, "layout_features": features}]}},
+            {"exam_id": "exam-b", "stage": "fragment_boundaries:opgaven_stitched_pixels",
+             "source_hash": "b", "accepted": {"examples": [
+                {"start_offset": -2, "end_offset": 6, "layout_features": features}]}},
+            {"exam_id": "exam-c", "stage": "fragment_boundaries:opgaven_stitched_pixels",
+             "source_hash": "c", "accepted": {"examples": [
+                {"start_offset": -3, "end_offset": 7, "layout_features": features}]}},
+        ]
         profile = build_boundary_learning_profile(records)["opgaven_stitched_pixels"]
         key = "vertical_zone=upper|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=normal|bottom_whitespace_band=normal"
         self.assertTrue(profile["layout_profiles"][key]["active"])
@@ -238,18 +322,28 @@ class LearningTests(unittest.TestCase):
             self.assertEqual(len(records), 2)
             self.assertEqual(records[0]["accepted"]["examples"], examples)
             self.assertEqual(records[0]["exam_id"], "exam-1")
+            self.assertIsNotNone(records[0]["feedback_id"])
+            self.assertIsNotNone(records[0]["created_at"])
+            # De append-only historie blijft bestaan, maar het leerprofiel
+            # gebruikt slechts de meest recente momentopname per examen/stap/PDF.
+            self.assertEqual(len(latest_feedback_snapshots(records)), 1)
             self.assertEqual(store.fragment_feedback_count("question_starts:opgaven"), 2)
 
 
     def test_modern_stitched_review_pixel_offsets_activate_profile(self):
-        records = [{
-            "stage": "fragment_boundaries:opgaven_stitched_pixels",
-            "accepted": {"examples": [
+        records = [
+            {"exam_id": "exam-a", "stage": "fragment_boundaries:opgaven_stitched_pixels",
+             "source_hash": "a", "accepted": {"examples": [
                 {"question_number": 1, "start_offset": -4, "end_offset": 8},
-                {"question_number": 2, "start_offset": -2, "end_offset": 6},
-                {"question_number": 3, "start_offset": -3, "end_offset": 7},
-            ]},
-        }]
+                {"question_number": 2, "start_offset": -2, "end_offset": 6}]}},
+            {"exam_id": "exam-b", "stage": "fragment_boundaries:opgaven_stitched_pixels",
+             "source_hash": "b", "accepted": {"examples": [
+                {"question_number": 3, "start_offset": -3, "end_offset": 7}]}},
+            {"exam_id": "exam-c", "stage": "fragment_boundaries:opgaven_stitched_pixels",
+             "source_hash": "c", "accepted": {"examples": [
+                {"question_number": 4, "start_offset": -5, "end_offset": 9},
+                {"question_number": 5, "start_offset": -1, "end_offset": 5}]}},
+        ]
         profile = build_boundary_learning_profile(records)["opgaven_stitched_pixels"]
         self.assertTrue(profile["active"])
         self.assertEqual(profile["median_start_offset"], -3)
@@ -334,14 +428,20 @@ class LearningTests(unittest.TestCase):
 
 
     def test_modern_context_pixel_offsets_have_separate_learning_profile(self):
-        records = [{
-            "stage": "fragment_boundaries:opgaven_stitched_context_pixels",
-            "accepted": {"examples": [
-                {"question_numbers": [1, 2], "start_offset": 4, "end_offset": -6},
-                {"question_numbers": [3], "start_offset": 2, "end_offset": -8},
+        records = [
+            {"exam_id": "exam-a", "stage": "fragment_boundaries:opgaven_stitched_context_pixels",
+             "source_hash": "a", "accepted": {"examples": [
+                {"question_numbers": [1, 2], "start_offset": 4, "end_offset": -6}]}},
+            {"exam_id": "exam-b", "stage": "fragment_boundaries:opgaven_stitched_context_pixels",
+             "source_hash": "b", "accepted": {"examples": [
+                {"question_numbers": [3], "start_offset": 2, "end_offset": -8}]}},
+            {"exam_id": "exam-c", "stage": "fragment_boundaries:opgaven_stitched_context_pixels",
+             "source_hash": "c", "accepted": {"examples": [
                 {"question_numbers": [4, 5], "start_offset": 3, "end_offset": -7},
-            ]},
-        }]
+                {"question_numbers": [6], "start_offset": 5, "end_offset": -9},
+                {"question_numbers": [7], "start_offset": 1, "end_offset": -5},
+            ]}},
+        ]
         profile = build_boundary_learning_profile(records)[
             "opgaven_stitched_context_pixels"
         ]
