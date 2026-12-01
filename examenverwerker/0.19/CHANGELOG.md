@@ -1,3 +1,9 @@
+# Versie 0.19.4 — leerbankdashboard
+
+- Dashboard toegevoegd aan de examenbibliotheek voor overzicht van feedbackrecords en voorbeelden per detectietaak.
+- JSON-export van gestructureerde feedback vanuit de interface.
+- De dashboardweergave wijzigt geen detectie, review of goedkeuring.
+
 # Versie 0.19.3 — leerfeedback overzicht en export
 
 - API-endpoints toegevoegd voor een overzicht van geregistreerde reviewfeedback en een JSON-export voor inspectie/backup.
