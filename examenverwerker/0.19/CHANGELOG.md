@@ -6,6 +6,7 @@
 - Exporteer `reviewed_at` en een oplopend revisienummer zodat historische momentopnamen reproduceerbaar blijven.
 - Vul ontbrekend documenttype, niveau, jaar en tijdvak aan vanuit de bevestigde examenmetadata.
 - Normaliseer numerieke x-bands zodat oude en nieuwe featurewaarden betrouwbaar overeenkomen.
+- Bewaar bij nieuwe vraaganalyses het getoonde automatische voorstel apart van de docentbeslissing; diagnostiek kan verschillen in vraagtype, punten en antwoordopties op veldniveau tonen.
 - Voeg regressietests toe voor revisieselectie, onafhankelijke dekking en metadataherstel.
 
 ## 0.19.11 — volledige examenleerexport
