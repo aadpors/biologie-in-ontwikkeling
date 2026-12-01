@@ -17,3 +17,8 @@ De diagnostiek vergelijkt de opgeslagen automatische voorstellen en docentaccept
 ## Voorzichtigheid
 
 De huidige diagnostiek is alleen een eerste, uitlegbare inventarisatie. Ze classificeert geen fouttypen, voorspelt geen kwaliteit en past geen regels aan. De bestaande feedbackbank moet eerst voldoende voorbeelden en gecontroleerde splits bevatten voordat conclusies over prestaties worden getrokken.
+
+
+## Layoutfamilies (prototype in 0.19.7)
+
+Een helper groepeert feedbackvoorbeelden op vijf discrete geometrische kenmerken (zone, fragmenthoogte, paginavorm en witruimtebanden). De helper gebruikt geen PDF-tekst of pixelwaarden. Groepering is uitsluitend inventarisatie: zij verandert geen detectie. Een aparte controle valideert dat elk examen-ID slechts één partition-label krijgt (train, validation of test). Er worden nog geen exam-ID's ingedeeld; deze stap vereist een bewuste datasetkeuze. Houd examens als geheel apart om leakage tussen pagina's/vraagfragmenten te voorkomen.
