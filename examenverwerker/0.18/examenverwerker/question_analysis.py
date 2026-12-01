@@ -190,14 +190,47 @@ def _ocr_image_text(image_paths: list[str | Path]) -> str:
             # niet verhinderen; ga door met de volgende afbeelding.
             continue
 
+        # RapidOCR kan een resultaatobject teruggeven terwijl er geen
+        # tekst op de afbeelding is gevonden. In dat geval zijn zowel
+        # `boxes` als `txts` None. Dat is een geldige lege OCR-uitkomst,
+        # geen reden om de verwerking van het volledige examen af te breken.
+        if response is None:
+            continue
+
         # De actuele RapidOCR-versie retourneert een object met aparte
         # arrays voor bounding boxes en herkende tekst. Ondersteun daarnaast
-        # het oudere tupleformaat, zodat de helper ook met eerdere releases
-        # en eenvoudige testdubbels kan blijven werken.
+        # het oudere tupleformaat (resultaat, verwerkingstijd), zodat deze
+        # helper ook met eerdere releases en testdubbels blijft werken.
         if hasattr(response, "boxes") and hasattr(response, "txts"):
-            detections = list(zip(response.boxes, response.txts))
+            boxes = response.boxes
+            texts = response.txts
+
+            # RapidOCR gebruikt None wanneer er geen tekst is gedetecteerd.
+            # Controleer beide arrays vóór zip(), want zip(None, None) geeft
+            # een TypeError en zou anders de volledige API-aanvraag laten falen.
+            if boxes is None or texts is None:
+                continue
+
+            try:
+                detections = list(zip(boxes, texts))
+            except TypeError:
+                # Een onverwacht resultaat van de OCR-engine mag niet
+                # verhinderen dat de overige afbeeldingen worden verwerkt.
+                continue
         else:
-            detections = response[0] if isinstance(response, tuple) else response
+            # Oudere versies geven een tuple terug waarvan het eerste
+            # element de detecties bevat. Een lege of None-uitkomst betekent
+            # simpelweg dat op deze afbeelding geen tekst is gevonden.
+            detections = response[0] if isinstance(response, tuple) and response else response
+            if detections is None:
+                continue
+            try:
+                detections = list(detections)
+            except TypeError:
+                # Negeer een afwijkend OCR-resultaat en ga door met de
+                # volgende afbeelding in plaats van een serverfout te geven.
+                continue
+
         if not detections:
             continue
 
