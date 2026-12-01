@@ -7,6 +7,7 @@
 - Automatische contextvoorstellen en hun afbeeldingen worden op basis van de documenthash en goedgekeurde vraagstarts hergebruikt. Bij handmatig geselecteerde contexten wordt de onnodige PDF-rendering overgeslagen.
 - De browser herhaalt een idempotent GET-verzoek één keer bij een tijdelijke HTTP 500/502/503/504-fout. Wijzigende verzoeken worden nooit automatisch herhaald.
 - De backend registreert langlopende API-verzoeken en volledige uitzonderingen in het lokale serverlog, zodat vertragingen en interne fouten gericht te onderzoeken zijn.
+- Fragmentgrenzen leren niet langer uitsluitend één globale verschuiving per documenttype: goedgekeurde correcties worden ook gegroepeerd naar relatieve paginazone, fragmenthoogte, paginavorm en witruimteband. Een layoutprofiel wordt pas toegepast na minimaal drie vergelijkbare voorbeelden; bestaande handmatige grenzen blijven leidend.
 - Versieaanduidingen, Windows-rooktest en testartifact bijgewerkt naar 0.19.1.
 
 # Versie 0.19.0 — stabiele fragmentbediening en documentgerichte synchronisatie
