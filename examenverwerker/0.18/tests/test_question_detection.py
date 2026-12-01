@@ -1613,6 +1613,15 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
         from examenverwerker.question_analysis import detect_closed_answer_options
         self.assertEqual(detect_closed_answer_options(text), expected)
 
+    def test_shared_term_wel_geen_pair_is_closed_not_multiple_choice(self):
+        text = ("Noteer of de uitspraak wel een conclusie of geen conclusie "
+                "kan zijn uit de resultaten in tabel 1.")
+        options = detect_options(text)
+        self.assertEqual(len(options), 2)
+        question_type, reason = detect_question_type(text, options)
+        self.assertEqual(question_type, "gesloten")
+        self.assertIn("wel/geen-paar", reason)
+
     def test_closed_answer_options_support_contextual_wel_geen_pair(self):
         from examenverwerker.question_analysis import detect_closed_answer_options
         options = detect_closed_answer_options("Onderbouw of er sprake is van wel een conclusie of geen conclusie.")
