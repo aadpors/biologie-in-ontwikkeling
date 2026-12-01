@@ -38,3 +38,7 @@ De feature-export gebruikt een gesloten allowlist: voor vraagstarts alleen `form
 de vijf bekende geometrische categorieën met vooraf vastgelegde waarden.
 Onbekende sleutels en waarden worden overgeslagen. Dit voorkomt dat een later
 toegevoegd vrijetekstveld ongemerkt in een regressiecasus terechtkomt.
+
+
+## Exportidentiteit (schema 1.1)
+De leerdata-export bevat nu per record een deterministische pseudonieme `exam_key` en `record_key`, plus de bron-PDF-hash. Dit maakt groepering en deduplicatie mogelijk zonder de lokale examen-ID of bestandspaden te exporteren. De export bevat geen bron-PDF-bestanden. Exporteer praktijkgegevens uitsluitend naar een private opslaglocatie; de openbare website-repository is daarvoor niet geschikt.
