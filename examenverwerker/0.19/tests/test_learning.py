@@ -533,6 +533,37 @@ class LearningTests(unittest.TestCase):
         self.assertGreaterEqual(adjusted[0]["bottom"] - adjusted[0]["top"], 12)
         self.assertTrue(adjusted[0]["learning_adjusted"])
 
+    def test_unconfirmed_modern_context_layout_does_not_use_global_offsets(self):
+        features = {
+            "vertical_zone": "middle",
+            "fragment_height_band": "medium",
+            "page_shape": "portrait",
+            "top_whitespace_band": "broad",
+            "bottom_whitespace_band": "broad",
+        }
+        context = {
+            "id": "ctx", "type": "context", "top": 310, "bottom": 390,
+            "question_numbers": [2], "layout_features": features,
+        }
+        questions = [
+            {"id": "q1", "type": "vraag", "top": 100, "bottom": 300,
+             "question_numbers": [1]},
+            {"id": "q2", "type": "vraag", "top": 400, "bottom": 600,
+             "question_numbers": [2]},
+        ]
+        # Het algemene profiel is actief, maar de contextlayout is nog niet
+        # onafhankelijk bevestigd. De context moet daarom exact gelijk blijven.
+        profile = {
+            "active": True, "examples": 35,
+            "median_start_offset": 0, "median_end_offset": -49,
+            "layout_profiles": {},
+        }
+        result = apply_stitched_context_learning(
+            [context], profile, [[290, 300], [300, 310], [380, 390], [390, 400]],
+            800, questions
+        )
+        self.assertEqual(result[0], context)
+
     def test_stitched_context_learning_leaves_context_unchanged_without_profile(self):
         context = {
             "id": "ctx", "type": "context", "top": 310, "bottom": 390,
