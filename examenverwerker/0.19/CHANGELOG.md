@@ -1,3 +1,13 @@
+## 0.19.13 — automatische GitHub-synchronisatie
+
+- Synchroniseer bron-PDF's, stitched afbeeldingen, snippets en JSON-evidence automatisch na metadata-bevestiging en afgeronde workflowstappen.
+- Voeg per examen een bronvermelding toe op basis van PDF-auteursmetadata en instantievermeldingen op de eerste pagina's; onbekend auteurschap wordt niet geraden.
+- Bewaar GitHub-tokens uitsluitend in Windows Credential Manager.
+- Gebruik inhoudshashes, incrementele blobuploads en één atomische Git-commit per synchronisatieronde.
+- Voeg een synchronisatie-instellingenpaneel toe aan de examenbibliotheek.
+- Verwijder de handmatige leerdata-dashboard- en exportknop; de interne API blijft voor compatibiliteit beschikbaar.
+- Sluit SQLite, lokale database-ID's en absolute paden uit van synchronisatie.
+
 ## 0.19.12 — leren van onafhankelijke, laatste beoordelingen
 
 - Gebruik per examen, taak en bron-PDF alleen de laatst opgeslagen feedbackmomentopname voor actieve leerprofielen; append-only historie blijft behouden.
