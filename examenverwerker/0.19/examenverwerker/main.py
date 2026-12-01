@@ -3907,43 +3907,6 @@ def export_learning_data():
 
 @app.get("/api/learning/diagnostics")
 def learning_diagnostics():
-    """Analyseer verschillen tussen detectorvoorstellen en docentacceptatie.
-
-    De analyse telt verschillen op basis van de JSON-structuur en toont geen
-    examens, bronbestanden of ruwe PDF-tekst. Dit is een hulpmiddel voor
-    prioritering, geen automatische aanpassing van detectoren.
-    """
-    records = STORE.list_fragment_feedback()
-    by_stage: dict[str, dict[str, Any]] = {}
-    def compare_paths(automatic: Any, accepted: Any, prefix: str = "") -> list[str]:
-        """Zoek afwijkende paden in geneste dictionaries/lijsten.
-
-        Lijsten worden als geheel beschouwd om te voorkomen dat vraag- of
-        fragmentinhoud onbedoeld in deze diagnostische endpoint terechtkomt.
-        """
-        if isinstance(automatic, dict) and isinstance(accepted, dict):
-            paths: list[str] = []
-            for key in sorted(set(automatic) | set(accepted)):
-                child = f"{prefix}.{key}" if prefix else str(key)
-                if key not in automatic or key not in accepted:
-                    paths.append(child)
-                else:
-                    paths.extend(compare_paths(automatic[key], accepted[key], child))
-            return paths
-        return [] if automatic == accepted else [prefix or "value"]
-    for record in records:
-        stage = str(record.get("stage", "unknown"))
-        bucket = by_stage.setdefault(stage, {"records": 0, "records_with_changes": 0, "changed_paths": {}})
-        bucket["records"] += 1
-        paths = compare_paths(record.get("automatic", {}), record.get("accepted", {}))
-        if paths:
-            bucket["records_with_changes"] += 1
-        for path in paths:
-            bucket["changed_paths"][path] = bucket["changed_paths"].get(path, 0) + 1
-    # Sorteer paden op aantal afwijkingen, zodat de meest terugkerende
-    # correctiegebieden bovenaan staan. De ruwe voorbeelddata blijft afgeschermd.
-    for bucket in by_stage.values():
-        bucket["changed_paths"] = dict(sorted(bucket["changed_paths"].items(), key=lambda item: (-item[1], item[0])))
-    return {"schema_version": "1.0", "records_analyzed": len(records), "stages": by_stage,
-            "interpretation": "frequentie van afwijkende structuurvelden; geen kwaliteits- of foutscore",
-            "policy": {"no_detector_changes": True, "teacher_review_required": True}}
+    """Read-only endpoint exposing anonymized correction-pattern counts."""
+    from .learning_diagnostics import summarize_records
+    return summarize_records(STORE.list_fragment_feedback())
