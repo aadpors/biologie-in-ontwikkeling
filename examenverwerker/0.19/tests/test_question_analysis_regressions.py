@@ -34,7 +34,7 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         }]})
         question = result["questions"][0]
         self.assertEqual(question["question_type"], "gesloten")
-        self.assertEqual(question["closed_answer_form"], "juist/onjuist")
+        self.assertEqual(question["closed_answer_form"], "juist / onjuist")
         self.assertEqual(question["options"], [])
 
     def test_real_multiple_choice_still_has_lettered_options(self):
