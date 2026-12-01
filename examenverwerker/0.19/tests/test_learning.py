@@ -14,6 +14,7 @@ from examenverwerker.learning import (
     learned_boundary_overrides,
     apply_stitched_boundary_learning,
     apply_stitched_context_learning,
+    stitched_boundary_layout_features,
 )
 from examenverwerker.storage import Store
 
@@ -155,6 +156,70 @@ class LearningTests(unittest.TestCase):
         starts = [{"question_number": 1, "page_index": 0, "pdf_bbox": [50, 100, 60, 112]}]
         profile = {"active": False, "examples": 4, "median_start_offset": -4, "median_end_offset": 6}
         self.assertEqual(learned_boundary_overrides(starts, [800], profile), {})
+
+
+    def test_fragment_layout_features_describe_relative_page_geometry(self):
+        features = stitched_boundary_layout_features(
+            {"top": 100, "bottom": 300},
+            [{"top": 0, "bottom": 1000, "source_width": 600, "source_height": 1000}],
+            [[90, 100], [280, 300]],
+        )
+        self.assertEqual(features["vertical_zone"], "upper")
+        self.assertEqual(features["fragment_height_band"], "medium")
+        self.assertEqual(features["page_shape"], "portrait")
+        self.assertEqual(features["top_whitespace_band"], "broad")
+        self.assertEqual(features["bottom_whitespace_band"], "broad")
+
+    def test_boundary_profile_learns_separate_offsets_for_matching_layouts(self):
+        features = {
+            "vertical_zone": "upper",
+            "fragment_height_band": "medium",
+            "page_shape": "portrait",
+            "top_whitespace_band": "normal",
+            "bottom_whitespace_band": "normal",
+        }
+        records = [{
+            "stage": "fragment_boundaries:opgaven_stitched_pixels",
+            "accepted": {"examples": [
+                {"start_offset": -4, "end_offset": 8, "layout_features": features},
+                {"start_offset": -2, "end_offset": 6, "layout_features": features},
+                {"start_offset": -3, "end_offset": 7, "layout_features": features},
+            ]},
+        }]
+        profile = build_boundary_learning_profile(records)["opgaven_stitched_pixels"]
+        key = "vertical_zone=upper|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=normal|bottom_whitespace_band=normal"
+        self.assertTrue(profile["layout_profiles"][key]["active"])
+        self.assertEqual(profile["layout_profiles"][key]["median_start_offset"], -3)
+        self.assertEqual(profile["layout_profiles"][key]["median_end_offset"], 7)
+
+    def test_stitched_boundary_learning_uses_matching_layout_profile(self):
+        features = {
+            "vertical_zone": "upper",
+            "fragment_height_band": "medium",
+            "page_shape": "portrait",
+            "top_whitespace_band": "normal",
+            "bottom_whitespace_band": "normal",
+        }
+        key = "vertical_zone=upper|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=normal|bottom_whitespace_band=normal"
+        selections = [{
+            "id": "q1", "type": "vraag", "top": 200, "bottom": 400,
+            "question_numbers": [1], "layout_features": features,
+        }]
+        profile = {
+            "active": True, "examples": 3,
+            "median_start_offset": 0, "median_end_offset": 0,
+            "layout_profiles": {key: {
+                "active": True, "examples": 3,
+                "median_start_offset": -5, "median_end_offset": 10,
+            }},
+        }
+        adjusted = apply_stitched_boundary_learning(
+            selections, profile, [[180, 190], [390, 400], [410, 420], [700, 710]], 800
+        )
+        self.assertEqual(adjusted[0]["top"], 190)
+        self.assertEqual(adjusted[0]["bottom"], 410)
+        self.assertEqual(adjusted[0]["learning_offsets_pixels"]["start"], -5)
+        self.assertEqual(adjusted[0]["learning_offsets_pixels"]["end"], 10)
 
     def test_feedback_is_append_only_and_can_be_reloaded(self):
         with tempfile.TemporaryDirectory() as folder:
