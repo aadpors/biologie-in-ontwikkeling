@@ -3635,6 +3635,14 @@ async function renderQuestionAnalysisStage() {
 
 /* GitHub-synchronisatie: de gebruiker configureert de verbinding één keer.
    Daarna worden alleen bevestigde workflowmomenten automatisch geüpload. */
+function setGithubSyncMessage(text, isError = false) {
+  const target = $('#githubSyncMessage');
+  if (!target) return;
+  target.textContent = text;
+  target.classList.toggle('form-error', isError);
+  target.classList.toggle('muted', !isError);
+}
+
 async function refreshGithubSyncStatus() {
   const statusTarget = $('#githubSyncStatus');
   if (!statusTarget) return;
@@ -3659,8 +3667,8 @@ async function refreshGithubSyncStatus() {
     if (status.warnings?.length) details.push(status.warnings.length + ' aandachtspunt(en); zie hieronder.');
     statusTarget.textContent = details.join(' · ') || 'Nog niet ingesteld.';
     const message = $('#githubSyncMessage');
-    if (message && status.last_status === 'error') message.textContent = status.last_message;
-    if (status.warnings?.length && message) message.textContent = status.warnings.join(' ');
+    if (status.last_status === 'error') setGithubSyncMessage(status.last_message, true);
+    else if (status.warnings?.length) setGithubSyncMessage(status.warnings.join(' '));
   } catch (error) {
     statusTarget.textContent = 'Synchronisatiestatus niet beschikbaar: ' + error.message;
   }
@@ -3674,7 +3682,7 @@ function setupGithubSync() {
     const button = $('#githubSyncSave');
     const message = $('#githubSyncMessage');
     button.disabled = true;
-    message.textContent = 'Verbinding met GitHub testen…';
+    setGithubSyncMessage('Verbinding met GitHub testen…');
     try {
       await api('/api/sync/config', {
         method: 'POST',
@@ -3687,11 +3695,11 @@ function setupGithubSync() {
       });
       // Wis het veld direct; de token blijft uitsluitend in de OS-sleutelkluis.
       $('#githubSyncToken').value = '';
-      message.textContent = 'GitHub-verbinding opgeslagen. De eerste synchronisatie wordt gestart.';
+      setGithubSyncMessage('GitHub-verbinding opgeslagen. De eerste synchronisatie wordt gestart.');
       await api('/api/sync/run', {method:'POST'});
       await refreshGithubSyncStatus();
     } catch (error) {
-      message.textContent = error.message;
+      setGithubSyncMessage(error.message, true);
     } finally {
       button.disabled = false;
     }
@@ -3699,12 +3707,12 @@ function setupGithubSync() {
   $('#githubSyncNow').onclick = async () => {
     const button = $('#githubSyncNow');
     button.disabled = true;
-    $('#githubSyncMessage').textContent = 'Synchronisatie gestart…';
+    setGithubSyncMessage('Synchronisatie gestart…');
     try {
       await api('/api/sync/run', {method:'POST'});
       await refreshGithubSyncStatus();
     } catch (error) {
-      $('#githubSyncMessage').textContent = error.message;
+      setGithubSyncMessage(error.message, true);
     } finally {
       button.disabled = false;
     }
