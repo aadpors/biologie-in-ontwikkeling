@@ -3743,11 +3743,11 @@ async function showLearningDashboard() {
           ${caseMarkup || '<p>Er zijn nog onvoldoende expliciet gelabelde voorbeelden voor regressiecasussen.</p>'}
         </div>
 
-        <button id="downloadLearningExport" class="quiet">JSON-leerdata exporteren</button>
+        <button id="downloadLearningExport" class="quiet">Volledige leerdata exporteren</button>
         <p id="learningExportStatus" class="muted" role="status"></p>
       </div>`;
 
-    // De export bevat geen examen-ID's of bron-PDF-inhoud.
+    // De export bevat afgeronde workflow-evidence, maar geen lokale database-ID's, bestandspaden of PDF-bestanden.
     $('#downloadLearningExport').addEventListener('click', async () => {
       try {
         const exported = await api('/api/learning/export');
@@ -3757,7 +3757,7 @@ async function showLearningDashboard() {
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = 'examenverwerker-leerdata.json';
+        link.download = 'examenverwerker-leerdataset.json';
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         $('#learningExportStatus').textContent = 'Exportbestand aangemaakt.';
