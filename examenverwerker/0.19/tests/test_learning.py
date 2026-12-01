@@ -757,6 +757,7 @@ class RegressionCaseInventoryTests(unittest.TestCase):
         self.assertEqual(case["changed_fields"], ["question_type", "max_points"])
         self.assertEqual(case["features"]["automatic_option_count"], 2)
         self.assertEqual(case["outcome"]["option_letters"], "AB")
+        self.assertNotIn("accepted", case)
         self.assertNotIn("GEHEIME", str(report))
         self.assertNotIn("question_number", str(report))
         self.assertNotIn("exam-a", str(report))
