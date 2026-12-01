@@ -697,6 +697,10 @@ def build_question_analysis_feedback(
     voorstelwaarden niet stilzwijgend vervangen. Afbeeldingsdata zelf wordt
     niet in deze feedbacktabel gekopieerd: alleen het bestaan van een
     afbeeldingsoptie telt als kenmerk.
+
+    Vraagnummering wordt als dictionarysleutel bewaard. Daardoor kan de
+    diagnostiek verschillen op veldniveau tonen zonder vraagtekst of
+    antwoordteksten te hoeven uitlezen.
     """
     submitted_questions = payload.get("questions")
     reviewed_questions = review.get("questions")
@@ -708,8 +712,8 @@ def build_question_analysis_feedback(
         for item in reviewed_questions
         if isinstance(item, dict)
     }
-    automatic_examples = []
-    accepted_examples = []
+    automatic_questions: dict[str, dict[str, Any]] = {}
+    accepted_questions: dict[str, dict[str, Any]] = {}
     question_type_corrections = 0
     point_corrections = 0
     option_corrections = 0
@@ -726,8 +730,11 @@ def build_question_analysis_feedback(
             compact.append({
                 "letter": str(option.get("letter") or ""),
                 "text": text_value.strip() if isinstance(text_value, str) else "",
-                "has_image": bool(option.get("image_data"))
-                    or option.get("option_type") == "afbeelding",
+                "has_image": (
+                    bool(option.get("image_data"))
+                    or bool(option.get("has_image"))
+                    or option.get("option_type") in {"afbeelding", "combinatie"}
+                ),
             })
         return compact
 
@@ -753,30 +760,29 @@ def build_question_analysis_feedback(
         point_corrections += int(automatic_points != accepted_points)
         option_corrections += int(automatic_options != accepted_options)
 
-        automatic_examples.append({
-            "question_number": number,
+        key = str(number)
+        automatic_questions[key] = {
             "question_type": automatic_type,
             "max_points": automatic_points,
             "options": automatic_options,
-        })
-        accepted_examples.append({
-            "question_number": number,
+        }
+        accepted_questions[key] = {
             "question_type": accepted_type,
             "max_points": accepted_points,
             "options": accepted_options,
             "reviewed": bool(accepted.get("reviewed")),
-        })
+        }
 
-    if len(automatic_examples) != len(reviewed_questions):
+    if len(automatic_questions) != len(reviewed_questions):
         return None
 
     return {
-        "automatic": {"examples": automatic_examples},
-        "accepted": {"examples": accepted_examples},
+        "automatic": {"questions": automatic_questions},
+        "accepted": {"questions": accepted_questions},
         "summary": {
             "reviewed_by_user": bool(review.get("reviewed_all_questions")),
             "reviewed_all_questions": bool(review.get("reviewed_all_questions")),
-            "question_count": len(accepted_examples),
+            "question_count": len(accepted_questions),
             "question_type_corrections": question_type_corrections,
             "point_corrections": point_corrections,
             "option_corrections": option_corrections,
