@@ -1101,8 +1101,7 @@ def _extract_stitched_selection_text(
             if extracted:
                 text_parts.append(extracted)
 
-    return "
-".join(text_parts)
+    return "\n".join(text_parts)
 
 
 def _first_nonempty_text_line(text: str) -> str:
