@@ -2096,7 +2096,11 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
       for (const entry of entries) {
         const rect = entry.getBoundingClientRect();
         if (!rect.height) continue;
-        const distance = Math.abs((rect.top + rect.bottom) / 2 - centerY);
+        // Een fragmentkaart die het midden van de inspector daadwerkelijk
+        // bedekt, blijft leidend. Alleen wanneer het midden tussen kaarten
+        // valt, kiezen we de kaart met de dichtstbijzijnde rand.
+        const distance = centerY < rect.top ? rect.top - centerY
+          : centerY > rect.bottom ? centerY - rect.bottom : 0;
         if (distance < closestDistance) {
           closest = entry;
           closestDistance = distance;
@@ -2315,8 +2319,12 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
       latestBoundaryPointerY = event.clientY;
       if (!boundaryDragFrame) boundaryDragFrame = requestAnimationFrame(applyBoundaryPointer);
     });
-    const stopBoundaryDrag = () => {
+    const stopBoundaryDrag = event => {
       if (!boundaryDrag) return;
+      // Pointerup kan nog een fractie verder liggen dan de laatste pointermove.
+      // Gebruik die eindpositie zodat de opgeslagen grens exact aansluit op
+      // waar de docent de muisknop heeft losgelaten.
+      if (event && Number.isFinite(event.clientY)) latestBoundaryPointerY = event.clientY;
       // Verwerk de allerlaatste pointerpositie nog voordat de dragstatus wordt
       // afgesloten; anders kan een snelle pointerup de laatste pixel missen.
       if (boundaryDragFrame) {
