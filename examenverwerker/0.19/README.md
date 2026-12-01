@@ -1,6 +1,6 @@
 # Examenverwerker 0.19
 
-Versie 0.18 bouwt voort op de stabiele documentverwerking van 0.17 en introduceert een uitlegbare, feedbackgestuurde detectielaag.
+Versie 0.19 is een zelfstandige voortzetting van de werkende versie 0.18.19. De PDF-verwerking, herkenning, leerlaag, opslaglogica en workflowstappen zijn ongewijzigd overgenomen. Deze release beperkt zich tot stabieler slepen van fragmentgrenzen en synchronisatie van de examenafbeelding en de fragmentinspecteur op basis van de positie in het brondocument.
 
 ## Zelflerende detectie
 
@@ -48,6 +48,10 @@ Een contextfragment krijgt bij het opslaan een technisch anker bij een goedgekeu
 De leerkring omvat vraagstarts, vraagfragmenten en contextfragmenten. Vraagstartkenmerken worden gebruikt als uitlegbare rangschikkingshint en worden pas actief vanaf vijf voorbeelden per kenmerk. Bij de moderne visuele review van opgaven worden handmatig aangepaste boven- en ondergrenzen als pixeloffsets ten opzichte van het automatische voorstel bewaard. Vraaggrenzen en contextgrenzen hebben afzonderlijke profielen en worden vanaf drie expliciet goedgekeurde correcties met de mediaan toegepast. De correctie blijft binnen de beschikbare witte grensrijen; vraagfragmenten kunnen niet over elkaar heen schuiven en contextcorrecties blijven binnen de ruimte tussen gekoppelde vragen. Wanneer een veilige grens ontbreekt, blijft het oorspronkelijke voorstel staan. De oudere tekstgebaseerde contextreview behoudt daarnaast haar eigen vraagbereikprofiel, dat vanaf vijf voorbeelden actief wordt. Handmatig opgeslagen contexten en eerdere docentbeslissingen blijven onaangetast.
 
  
+## Gegevensopslag bij versie-overstap
+
+Versies 0.18 en 0.19 gebruiken bewust dezelfde gegevensmap `examenverwerker/data` via `resolve_shared_data_root`. De bestaande examendatabase en bron-PDF's blijven daardoor in beide versies beschikbaar; examens hoeven niet opnieuw geïmporteerd te worden. Start 0.18 en 0.19 niet gelijktijdig, omdat beide versies dezelfde SQLite-database gebruiken. De aparte `start-test.bat` gebruikt wel een geïsoleerde testmap.
+
 ## Veilige testomgeving
 
 - `start.bat` gebruikt de gedeelde gegevensmap van de examenverwerker. Bestaande examens blijven daarin beschikbaar.
