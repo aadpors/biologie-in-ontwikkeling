@@ -4056,6 +4056,42 @@ def start_github_sync():
         raise HTTPException(409, str(exc)) from exc
 
 
+# De oude export-API blijft beschikbaar voor compatibiliteit en regressietests.
+# De gebruikersknop is verwijderd: de synchronisatie gebruikt deze helper
+# rechtstreeks en draait automatisch na een bevestigde workflowstap.
+@app.get("/api/learning/overview")
+def learning_overview():
+    records = STORE.list_fragment_feedback()
+    stages: dict[str, dict[str, int]] = {}
+    for record in records:
+        stage = str(record.get("stage", "unknown"))
+        bucket = stages.setdefault(stage, {"records": 0, "examples": 0})
+        bucket["records"] += 1
+        examples = record.get("accepted", {}).get("examples", [])
+        if isinstance(examples, list):
+            bucket["examples"] += len(examples)
+    return {
+        "schema_version": "1.0",
+        "feedback_records": len(records),
+        "stages": stages,
+        "policy": {
+            "teacher_decisions_remain_authoritative": True,
+            "automatic_approval": False,
+            "training_from_unreviewed_data": False,
+        },
+    }
+
+
+@app.get("/api/learning/export")
+def export_learning_data():
+    from .learning_diagnostics import build_exam_learning_dataset
+    exams = [
+        exam for row in STORE.list_exams()
+        if (exam := STORE.get_exam(row["id"])) is not None
+    ]
+    return build_exam_learning_dataset(exams, STORE.list_fragment_feedback())
+
+
 @app.get("/api/learning/diagnostics")
 def learning_diagnostics():
     """Read-only endpoint exposing correction patterns and exam coverage.
