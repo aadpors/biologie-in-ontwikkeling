@@ -18,6 +18,7 @@ from examenverwerker.github_sync import (
     _repo_name,
     _snapshot,
     _source_markdown,
+    get_status,
 )
 from examenverwerker.storage import Store
 
@@ -136,6 +137,20 @@ class GitHubSyncValidationTests(unittest.TestCase):
             with self.subTest(invalid=invalid):
                 with self.assertRaises(Exception):
                     _repo_name(invalid)
+
+    def test_stale_running_status_is_recovered_after_restart(self):
+        status_file = self.root / ".github-sync-status.json"
+        status_file.write_text(json.dumps({
+            "running": True,
+            "last_status": "running",
+            "last_message": "Synchronisatie wordt uitgevoerd.",
+        }), encoding="utf-8")
+
+        result = get_status(self.root)
+
+        self.assertFalse(result["running"])
+        self.assertEqual(result["last_status"], "interrupted")
+        self.assertIn("Start opnieuw", result["last_message"])
 
 
 if __name__ == "__main__":
