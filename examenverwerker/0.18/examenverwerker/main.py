@@ -64,10 +64,20 @@ def _exam_title_from_filename(filename: str) -> str:
     # Een combinatie als "-c-a-aanvulling" hoort bij dezelfde examenbasis
     # als het opgavenbestand met "-o".
     stem = re.sub(r"-c-a[\w.-]*$", "", stem, flags=re.IGNORECASE)
-    # De documentcode kan gevolgd worden door een bron-/distributiesuffix,
-    # bijvoorbeeld "-o-spr". Dat suffix hoort niet bij de examenidentiteit:
-    # opgaven en correctievoorschrift moeten dezelfde titelbasis krijgen.
-    stem = re.sub(r"-(?:o|u|c|a)(?:-[\\w.-]*)?$", "", stem, flags=re.IGNORECASE)
+    # Bij officiële examenbestanden staat de documentcode direct na het
+    # jaartal en tijdvak. Een broncode zoals "-spr" mag daarna nog volgen.
+    # Veranker de herkenning aan jaar + tijdvak, zodat de losse "-a-" vóór
+    # het jaartal niet wordt aangezien voor de documentcode.
+    official_suffix = re.match(
+        r"^(.*-(?:20\\d{2}|\\d{2})-(?:[123]|tv[123]))-(?:o|u|c|a)(?:-[\\w.-]*)?$",
+        stem,
+        flags=re.IGNORECASE,
+    )
+    if official_suffix:
+        stem = official_suffix.group(1)
+    else:
+        # Eenvoudige bestandsnamen met een documentcode als laatste suffix.
+        stem = re.sub(r"-(?:o|u|c|a)$", "", stem, flags=re.IGNORECASE)
     return stem.replace("_", " ").strip() or "Nieuw examen"
 
 
