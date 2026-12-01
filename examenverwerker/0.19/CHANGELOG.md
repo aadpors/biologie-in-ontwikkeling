@@ -1,3 +1,8 @@
+# Versie 0.19.5 — diagnostiek leerbank
+
+- Diagnose-endpoint en dashboardoverzicht van terugkerende afwijkingen tussen automatische voorstellen en docentacceptatie.
+- Geen ruwe PDF-inhoud en geen automatische detectorwijzigingen.
+
 # Versie 0.19.4 — leerbankdashboard
 
 - Dashboard toegevoegd aan de examenbibliotheek voor overzicht van feedbackrecords en voorbeelden per detectietaak.
