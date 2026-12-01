@@ -1579,6 +1579,17 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
         self.assertEqual([o["text"] for o in detect_options("juist of onjuist")], ["juist", "onjuist"])
 
 
+    def test_juist_onjuist_with_spaces_around_slash_is_closed_not_multiple_choice(self):
+        # PDF-tekstextractie kan de slash met spaties weergeven. De gesloten
+        # antwoordvorm moet prioriteit houden boven de twee optievoorstellen.
+        text = "Is de uitspraak juist / onjuist?"
+        options = detect_options(text)
+        self.assertEqual([item["text"] for item in options], ["juist", "onjuist"])
+        question_type, reason = detect_question_type(text, options)
+        self.assertEqual(question_type, "gesloten")
+        self.assertIn("juist/onjuist", reason)
+        self.assertEqual(detect_closed_answer_form(text), "juist / onjuist")
+
     def test_detect_unlabelled_binary_options_with_whitespace_and_punctuation(self):
         from examenverwerker.question_analysis import detect_options
 
