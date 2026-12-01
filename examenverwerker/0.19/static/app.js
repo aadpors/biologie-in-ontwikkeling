@@ -12,10 +12,18 @@ let selectedImportFiles = [];
 const $ = (selector) => document.querySelector(selector);
 
 async function api(url, options = {}) {
-  const response = await fetch(url, {cache:'no-store', ...options});
-  // Lees de body als tekst, zodat ook een niet-JSON serverfout bruikbare
-  // informatie oplevert. De vorige versie verving zulke fouten door alleen
-  // "Er is iets misgegaan", waardoor de echte oorzaak onzichtbaar bleef.
+  // GET-verzoeken zijn idempotent. Herhaal een tijdelijke serverfout daarom
+  // één keer automatisch; dit vangt kortstondige worker-/opslagproblemen op
+  // zonder dat een POST of andere wijzigende actie dubbel wordt uitgevoerd.
+  const method = String(options.method || 'GET').toUpperCase();
+  let response;
+  for (let attempt = 0; attempt < (method === 'GET' ? 2 : 1); attempt += 1) {
+    response = await fetch(url, {cache:'no-store', ...options});
+    if (response.ok || ![500, 502, 503, 504].includes(response.status) || attempt > 0) break;
+    await new Promise(resolve => setTimeout(resolve, 300));
+  }
+  // Lees de body pas na de eventuele retry, zodat een response nooit twee
+  // keer wordt geconsumeerd en de oorspronkelijke foutmelding beschikbaar blijft.
   const rawBody = await response.text();
   let body = {};
   try { body = rawBody ? JSON.parse(rawBody) : {}; } catch (_) {
