@@ -261,6 +261,17 @@ def detect_closed_answer_form(text: str) -> str | None:
     zij benoemt uitsluitend de antwoordcategorieën die de vraag zelf noemt.
     """
     lowered = re.sub(r"\s+", " ", text.casefold())
+    # Benoem ook semantisch gepaarde alternatieven met een gedeeld begrip,
+    # zodat de interface niet alleen "gesloten" maar ook de vorm benoemt.
+    shared_term_pair = re.search(
+        r"\bwel\s+(?P<article>een\s+)?(?P<term>[\w-]+)\s+of\s+geen\s+(?P=term)\b"
+        r"|\bgeen\s+(?P<term_alt>[\w-]+)\s+of\s+wel\s+(?P=term_alt)\b",
+        lowered,
+    )
+    if shared_term_pair:
+        term = shared_term_pair.group("term") or shared_term_pair.group("term_alt")
+        article = shared_term_pair.group("article") or ""
+        return f"wel {article}{term} / geen {term}"
     forms = (
         (r"juist\s*(?:/|of)\s*onjuist|waar\s*(?:/|of)\s*niet waar", "juist / onjuist"),
         (r"wel\s*(?:/|of)\s*niet", "wel / niet"),
