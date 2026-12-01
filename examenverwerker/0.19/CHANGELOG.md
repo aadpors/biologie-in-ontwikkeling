@@ -1,4 +1,10 @@
-# Versie 0.19.7 — layoutfamilies en onafhankelijke partitionering
+# Versie 0.19.8 — spreiding van feedback over examens
+
+- Feedbackobservaties en unieke examens worden afzonderlijk geteld.
+- Diagnostiek meldt ontbrekende examenidentiteiten en vereist menselijke interpretatie.
+- Geen automatische wijzigingen aan detectoren.
+
+# Versie 0.19.8 — layoutfamilies en onafhankelijke partitionering
 
 - Inhoudsarme layoutfamilies op discrete kenmerken.
 - Validatie van exam-ID's en train/validation/test-indeling; geen automatische datasetindeling.
