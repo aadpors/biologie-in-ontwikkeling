@@ -115,7 +115,7 @@ class LearningExportTests(unittest.TestCase):
         reviewed = next(item for item in result["exams"] if item["title"].startswith("Biologie vwo"))
         holdout = next(item for item in result["exams"] if item["title"].startswith("Biologie havo"))
 
-        self.assertEqual(result["schema_version"], "2.0")
+        self.assertEqual(result["schema_version"], "2.1")
         self.assertEqual(result["exam_count"], 2)
         self.assertEqual(result["reviewed_exam_count"], 1)
         self.assertEqual(result["holdout_candidate_count"], 1)
