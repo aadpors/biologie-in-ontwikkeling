@@ -39,9 +39,9 @@ Een feedbackrecord bevat:
 ## Volledige leerdata-export via GitHub (schema 2.1)
 
 De knop **Volledige leerdata exporteren** in de leerbank maakt een JSON-bestand met:
-- alle afgeronde workflowstappen per examen, inclusief de bewaarde automatische voorstellen en de definitief goedgekeurde docentbeslissingen;
+- alle afgeronde workflowstappen per examen, met automatische voorstellen en definitieve docentbeslissingen waar beide zijn vastgelegd; nieuwe vraaganalyses bewaren die vergelijking expliciet;
 - de documentnamen, documenttypen in de documentmetadata en SHA-256-bronhashes om de juiste PDF's terug te vinden;
-- de bestaande append-only feedbackrecords voor expliciete vraagstart- en fragmentcorrecties;
+- de bestaande append-only feedbackrecords voor expliciete vraagstart-, fragment- en nieuwe vraaganalysecorrecties, inclusief revisievolgorde;
 - een vaste pseudonieme `exam_key` die is afgeleid van de bronbestanden, zodat hetzelfde examen ook na een herimport herkenbaar blijft;
 - een overzicht van onbewerkte examens als `holdout_candidate`.
 
