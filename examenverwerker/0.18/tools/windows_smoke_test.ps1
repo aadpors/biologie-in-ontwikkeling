@@ -54,14 +54,14 @@ try {
     if (-not $baseUrl) {
         $stdout = if (Test-Path $stdoutLog) { Get-Content $stdoutLog -Raw } else { '(geen stdout)' }
         $stderr = if (Test-Path $stderrLog) { Get-Content $stderrLog -Raw } else { '(geen stderr)' }
-        throw "De Windows-startprocedure leverde binnen 12 minuten geen versie 0.18.16 op.`nSTDOUT:`n$stdout`nSTDERR:`n$stderr"
+        throw "De Windows-startprocedure leverde binnen 12 minuten geen versie 0.18.17 op.`nSTDOUT:`n$stdout`nSTDERR:`n$stderr"
     }
 
     # De HTML-versie en FastAPI/OpenAPI-versie moeten uit dezelfde pakket-
     # versie komen. Dit vangt het soort versieverschil op dat eerder optrad.
     $openApi = Invoke-RestMethod -Uri "$baseUrl/openapi.json" -TimeoutSec 10
-    if ($openApi.info.version -ne '0.18.16') {
-        throw "OpenAPI meldt versie '$($openApi.info.version)' in plaats van 0.18.16."
+    if ($openApi.info.version -ne '0.18.17') {
+        throw "OpenAPI meldt versie '$($openApi.info.version)' in plaats van 0.18.17."
     }
 
     # Een schone testbibliotheek hoort leeg te zijn. Dit bewijst tegelijk dat
@@ -82,7 +82,7 @@ try {
         throw "De database is niet in de geïsoleerde testmap aangemaakt: $testDatabase"
     }
 
-    Write-Host "Windows-starttest geslaagd: $baseUrl, versie 0.18.16, lege geïsoleerde bibliotheek."
+    Write-Host "Windows-starttest geslaagd: $baseUrl, versie 0.18.17, lege geïsoleerde bibliotheek."
 }
 finally {
     # Stop alleen het proces dat deze rooktest zelf heeft gestart, inclusief
