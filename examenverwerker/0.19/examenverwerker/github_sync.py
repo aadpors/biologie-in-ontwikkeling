@@ -33,6 +33,7 @@ STATUS = ".github-sync-status.json"
 MAX_BLOB = 45 * 1024 * 1024
 _lock = threading.Lock()
 _thread: threading.Thread | None = None
+_sync_requested_again = False
 
 
 class GitHubSyncError(RuntimeError):
@@ -154,6 +155,18 @@ def save_configuration(root: Path, repository: str, token: str, branch: str = "m
 def get_status(root: Path) -> dict:
     config = _config(root)
     status = _read(root / STATUS, {})
+    # Een geforceerd afgesloten programma kan een oude status 'running'
+    # achterlaten. Bij een nieuwe start bestaat de vorige thread niet meer;
+    # markeer die synchronisatie dan als onderbroken en laat opnieuw starten.
+    if status.get("running"):
+        active_thread = _thread is not None and _thread.is_alive()
+        if not active_thread:
+            status.update({
+                "running": False,
+                "last_status": "interrupted",
+                "last_message": "De vorige synchronisatie is onderbroken. Start opnieuw om de laatste wijzigingen te verzenden.",
+            })
+            _write(root / STATUS, status)
     repository = str(config.get("repository") or "")
     available = False
     if repository:
@@ -460,27 +473,52 @@ def synchronise(root: Path, store: Any) -> dict:
 
 
 def _background(root: Path, store: Any) -> None:
-    global _thread
+    global _thread, _sync_requested_again
     try:
         synchronise(root, store)
     except Exception as exc:
         LOGGER.exception("Automatische GitHub-synchronisatie is mislukt.")
         _status(root, running=False, last_status="error", last_message=str(exc), warnings=[])
     finally:
+        # Als tijdens de upload nog een stap is afgerond, voer dan één
+        # vervolgronde uit. Zo kan een drukke werksessie geen nieuwe evidence
+        # missen doordat de vorige upload nog bezig was.
         with _lock:
-            _thread = None
+            if _sync_requested_again:
+                _sync_requested_again = False
+                _thread = threading.Thread(
+                    target=_background,
+                    args=(root, store),
+                    name="examenverwerker-github-sync",
+                    daemon=True,
+                )
+                _thread.start()
+            else:
+                _thread = None
 
 
 def start_background_sync(root: Path, store: Any) -> bool:
-    """Start maximaal één achtergrondtaak; zonder configuratie blijft alles lokaal."""
-    global _thread
+    """Start of plan maximaal één vervolgronde; zonder configuratie blijft alles lokaal."""
+    global _thread, _sync_requested_again
     if not _config(root).get("repository"):
         return False
     with _lock:
         if _thread and _thread.is_alive():
+            _sync_requested_again = True
+            _status(
+                root,
+                running=True,
+                last_status="running",
+                last_message="Er loopt een synchronisatie; de nieuwste wijzigingen zijn voor de volgende ronde ingepland.",
+            )
             return False
         _status(root, running=True, last_status="running", last_message="Synchronisatie wordt uitgevoerd.")
-        _thread = threading.Thread(target=_background, args=(root, store), daemon=True, name="examenverwerker-github-sync")
+        _thread = threading.Thread(
+            target=_background,
+            args=(root, store),
+            name="examenverwerker-github-sync",
+            daemon=True,
+        )
         _thread.start()
     return True
 
