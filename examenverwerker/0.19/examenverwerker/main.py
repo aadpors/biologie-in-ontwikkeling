@@ -94,6 +94,10 @@ async def log_api_request_duration(request: Request, call_next):
         approved_change = (
             re.fullmatch(r"/api/exams/[^/]+/metadata/confirm", path)
             or re.fullmatch(r"/api/exams/[^/]+/steps/[^/]+/complete", path)
+            # Deze twee acties ronden meerdere optionele stappen in één
+            # verzoek af en moeten daarom ook een synchronisatie starten.
+            or re.fullmatch(r"/api/exams/[^/]+/skip-optional-workbook", path)
+            or re.fullmatch(r"/api/exams/[^/]+/skip-optional-supplement", path)
             or re.fullmatch(r"/api/exams/[^/]+/publish", path)
         )
         if approved_change:
