@@ -1,4 +1,7 @@
-# Examenverwerker 0.19.5
+# Examenverwerker 0.19.6
+
+Versie 0.19.6 maakt de feedbackdiagnostiek testbaar via een pure helper en voegt structurele regressietests en een validatieprotocol toe.
+
 
 Versie 0.19.5 breidt de leerbank uit met diagnostische tellingen van afwijkingen tussen automatische voorstellen en docentacceptatie, zonder detectoren automatisch te wijzigen.
 
