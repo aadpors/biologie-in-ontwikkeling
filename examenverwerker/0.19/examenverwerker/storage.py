@@ -408,7 +408,7 @@ class Store:
         De feedbacktabel is append-only. Daardoor blijven eerdere correcties
         beschikbaar en kan een later algoritme de ontwikkeling reproduceren.
         """
-        query = "SELECT exam_id,stage,source_hash,automatic_json,accepted_json,correction_summary_json FROM fragment_learning_feedback"
+        query = "SELECT id,exam_id,stage,source_hash,created_at,automatic_json,accepted_json,correction_summary_json FROM fragment_learning_feedback"
         parameters: tuple[Any, ...] = ()
         if stage:
             query += " WHERE stage=?"
@@ -417,6 +417,11 @@ class Store:
         with self.connection() as db:
             rows = db.execute(query, parameters).fetchall()
         return [{
+            # De lokale rij-ID en tijdstempel bepalen welke momentopname het
+            # laatst is opgeslagen. De export gebruikt alleen een oplopend
+            # revisienummer en de tijdstempel; het SQLite-ID blijft lokaal.
+            "feedback_id": row["id"],
+            "created_at": row["created_at"],
             "exam_id": row["exam_id"],
             "stage": row["stage"],
             "source_hash": row["source_hash"],
