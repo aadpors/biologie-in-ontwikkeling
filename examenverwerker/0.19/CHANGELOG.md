@@ -1,3 +1,12 @@
+## 0.19.11 — volledige examenleerexport
+
+- De export bevat nu alle afgeronde workflowstappen per examen, niet alleen de append-only feedbacktabel.
+- Vraagstarts, fragmenten, vraagtypen, punten, antwoordopties en documentkoppelingen blijven daardoor beschikbaar als gecontroleerde leerevidence.
+- Niet-afgeronde stapconcepten worden niet als trainingsvoorbeeld geëxporteerd.
+- Examens zonder afgeronde inhoudelijke review worden expliciet gemarkeerd als holdout-kandidaten.
+- Bronbestandsnamen en SHA-256-hashes blijven behouden voor koppeling aan de oorspronkelijke PDF's; lokale database-ID's en bestandspaden worden verwijderd.
+- Regressietests toegevoegd voor pseudonimisering, behoud van afgeronde evidence en scheiding van onbewerkte examens.
+
 
 ## 0.19.10 — reproduceerbare leerdata-export
 
