@@ -1026,7 +1026,8 @@
   min-width: 0;
   gap: 5px;
 }
-.analysis-option-content input {
+.analysis-option-content input,
+.analysis-option-content textarea {
   width: 100%;
   min-width: 0;
   padding: 7px 8px;
@@ -1036,6 +1037,12 @@
   color: #202a35;
   font: inherit;
   font-size: 12px;
+}
+.analysis-option-content textarea {
+  min-height: 64px;
+  line-height: 1.45;
+  resize: vertical;
+  white-space: pre-wrap;
 }
 .analysis-option-preview {
   display: block;
