@@ -81,7 +81,7 @@ Nieuwe grensfeedback bevat inmiddels de vijf discrete layoutkenmerken. Een layou
 
 De zeven verwerkte examens bevatten definitief beoordeelde waarden voor vraagtype, maximumscore en antwoordopties. In de export staan bij `opgaven_analyse` echter alleen de opgeslagen eindwaarden, bijvoorbeeld `question_type`, `max_points`, `options` en `reviewed`. Het oorspronkelijke automatische voorstel is niet consequent apart bewaard.
 
-Deze gegevens zijn dus bruikbaar als referentielabels, maar nog niet om de fout van de automatische herkenning te meten. De volgende uitbreiding moet per vraag zowel het oorspronkelijke voorstel als de uiteindelijke docentbeslissing bewaren.
+Deze gegevens zijn bruikbaar als referentielabels, maar niet om de oorspronkelijke fout van de automatische herkenning te meten. Vanaf 0.19.12 wordt bij nieuwe reviews per vraag zowel het getoonde automatische voorstel als de uiteindelijke docentbeslissing apart opgeslagen. De bestaande zeven examens krijgen geen achteraf opnieuw berekende automatische baseline; die zou niet noodzakelijk overeenkomen met wat de docent destijds zag.
 
 ## Besluiten voor de leerlaag
 
