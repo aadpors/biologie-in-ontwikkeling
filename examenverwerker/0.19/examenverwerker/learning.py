@@ -538,7 +538,18 @@ def apply_stitched_boundary_learning(
         layout_features = original.get("layout_features", {})
         layout_key = _boundary_layout_key(layout_features) if isinstance(layout_features, dict) else ""
         layout_profile = profile.get("layout_profiles", {}).get(layout_key, {})
-        if not layout_profile.get("active"):
+        if layout_features and not layout_profile.get("active"):
+            # Moderne reviews bevatten expliciete kenmerken van de bladspiegel.
+            # Als die exacte layoutfamilie nog niet in meerdere examens is
+            # bevestigd, gebruiken we nadrukkelijk geen algemeen pixelgemiddelde.
+            # Een verschoven grens uit een andere layout kan anders een heel
+            # fragment verkeerd afsnijden. Laat deze vraag daarom ongewijzigd.
+            adjusted_tops.append(original_top)
+            previous_original_bottom = original_bottom
+            continue
+        if not layout_features:
+            # Alleen oudere feedback zonder layoutkenmerken mag terugvallen op
+            # het algemene profiel. Nieuwe feedback wordt per layout beoordeeld.
             layout_profile = profile
         layout_start = layout_profile.get("median_start_offset")
         start_offset = float(global_start_offset if layout_start is None else layout_start)
@@ -572,7 +583,16 @@ def apply_stitched_boundary_learning(
         layout_features = original.get("layout_features", {})
         layout_key = _boundary_layout_key(layout_features) if isinstance(layout_features, dict) else ""
         layout_profile = profile.get("layout_profiles", {}).get(layout_key, {})
-        if not layout_profile.get("active"):
+        if layout_features and not layout_profile.get("active"):
+            # Houd ook de onderrand ongemoeid wanneer de layoutfamilie nog
+            # onvoldoende onafhankelijk bewijs heeft. De startfase heeft de
+            # oorspronkelijke bovenrand al behouden; hier behouden we het
+            # volledige oorspronkelijke fragment.
+            adjusted_questions.append(original)
+            continue
+        if not layout_features:
+            # Legacy-feedback heeft geen layoutkenmerken; alleen daarvoor is
+            # het algemene profiel nog een bruikbare terugvaloptie.
             layout_profile = profile
         layout_start = layout_profile.get("median_start_offset")
         layout_end = layout_profile.get("median_end_offset")
