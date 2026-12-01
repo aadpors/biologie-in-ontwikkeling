@@ -3629,16 +3629,128 @@ async function renderQuestionAnalysisStage() {
 // Leerbankdashboard: samenvatting van feedback die daadwerkelijk in de
 // lokale database is opgeslagen. Dit dashboard wijzigt geen detectieregels.
 async function showLearningDashboard() {
-  const target = $('#learningDashboard'); if (!target) return;
-  target.hidden = false; target.innerHTML = '<p class="muted">Leerdata laden…</p>';
+  const target = $('#learningDashboard');
+  if (!target) return;
+
+  // Laat direct zien dat de lokale leerbank wordt opgehaald.
+  target.hidden = false;
+  target.innerHTML = '<p class="muted">Leerdata laden…</p>';
+
   try {
-    const data = await api('/api/learning/overview');
+    const overview = await api('/api/learning/overview');
     const diagnostics = await api('/api/learning/diagnostics');
-    const entries = Object.entries(data.stages || {});
-    const total = entries.reduce((sum, item) => sum + item[1].examples, 0);
-    target.innerHTML = \`<div class="learning-dashboard"><div class="learning-metric"><strong>\${data.feedback_records}</strong><span>feedbackrecords</span></div><div class="learning-metric"><strong>\${total}</strong><span>voorbeelden</span></div><p class="muted">Docentbeslissingen blijven leidend. Geen automatische goedkeuring.</p><div class="learning-stage-list">\${entries.length ? entries.map(([stage, value]) => \`<div class="learning-stage-row"><span>\${escapeHtml(stage)}</span><strong>\${value.examples} voorbeelden · \${value.records} records</strong></div>\`).join('') : '<p>Nog geen feedbackrecords gevonden.</p>'}</div><h3>Terugkerende correctiegebieden</h3><div class="learning-diagnostics">${Object.entries(diagnostics.stages || {}).map(([stage, details]) => `<section class="learning-stage-diagnostic"><strong>${escapeHtml(stage)}</strong><p>${details.records_with_changes} records met afwijkingen van ${details.records}</p>${Object.entries(details.changed_paths || {}).slice(0,8).map(([path,count]) => `<div class="learning-stage-row"><span>${escapeHtml(path)}</span><strong>${count}</strong></div>`).join("")}</section>`).join("") || "<p>Nog geen vergelijkbare correcties.</p>"}</div><p class="muted">Frequenties van afwijkende velden, geen foutscore.</p><button id="downloadLearningExport" class="quiet">JSON-leerdata exporteren</button><p id="learningExportStatus" class="muted" role="status"></p></div>\`;
+    const stages = Object.entries(overview.stages || {});
+    const totalExamples = stages.reduce((sum, item) => sum + item[1].examples, 0);
+    const independentStages = Object.entries(
+      diagnostics.independent_evidence?.stages || {}
+    );
+    const regressionCases = diagnostics.regression_cases?.cases || [];
+
+    // Bouw kleine HTML-fragmenten vooraf op. Zo blijven de templates leesbaar
+    // en worden alle uit de database afkomstige labels eerst ge-escaped.
+    const stageMarkup = stages.length
+      ? stages.map(([stage, value]) => `
+          <div class="learning-stage-row">
+            <span>${escapeHtml(stage)}</span>
+            <strong>${value.examples} voorbeelden · ${value.records} records</strong>
+          </div>`).join('')
+      : '<p>Nog geen feedbackrecords gevonden.</p>';
+
+    const correctionMarkup = Object.entries(diagnostics.stages || {}).map(
+      ([stage, details]) => `
+        <section class="learning-stage-diagnostic">
+          <strong>${escapeHtml(stage)}</strong>
+          <p>${details.records_with_changes} records met afwijkingen van ${details.records}</p>
+          ${Object.entries(details.changed_paths || {}).slice(0, 8).map(
+            ([field, count]) => `
+              <div class="learning-stage-row">
+                <span>${escapeHtml(field)}</span>
+                <strong>${count}</strong>
+              </div>`
+          ).join('')}
+        </section>`
+    ).join('');
+
+    const independentMarkup = independentStages.length
+      ? independentStages.map(([stage, details]) => `
+          <div class="learning-stage-row">
+            <span>${escapeHtml(stage)}</span>
+            <strong>${details.independent_exams} examens · ${details.observations} observaties</strong>
+          </div>`).join('')
+      : '<p>Nog geen onafhankelijke examendekking beschikbaar.</p>';
+
+    // Toon alleen de eerste twaalf unieke casussen in het dashboard.
+    // De volledige, inhoudsarme inventaris blijft via de API beschikbaar.
+    const caseMarkup = regressionCases.slice(0, 12).map(item => {
+      const featureText = JSON.stringify({
+        features: item.features,
+        offsets: item.offsets
+      });
+      return `
+        <details class="learning-regression-case">
+          <summary>
+            <span>${escapeHtml(item.stage)} · ${item.accepted ? 'geaccepteerd' : 'afgewezen'}</span>
+            <strong>${item.independent_exam_count} examens / ${item.observation_count} observaties</strong>
+          </summary>
+          <code>${escapeHtml(featureText)}</code>
+          <small>${escapeHtml(item.case_id)}</small>
+        </details>`;
+    }).join('');
+
+    target.innerHTML = `
+      <div class="learning-dashboard">
+        <div class="learning-metric">
+          <strong>${overview.feedback_records}</strong>
+          <span>feedbackrecords</span>
+        </div>
+        <div class="learning-metric">
+          <strong>${totalExamples}</strong>
+          <span>beoordeelde voorbeelden</span>
+        </div>
+        <p class="muted">Docentbeslissingen blijven leidend. Deze diagnostiek past geen detectieregels aan.</p>
+
+        <h3>Feedback per taak</h3>
+        <div class="learning-stage-list">${stageMarkup}</div>
+
+        <h3>Terugkerende correctiegebieden</h3>
+        <div class="learning-diagnostics">
+          ${correctionMarkup || '<p>Nog geen vergelijkbare correcties.</p>'}
+        </div>
+        <p class="muted">Frequenties van afwijkende structuurvelden, geen foutscore.</p>
+
+        <h3>Onafhankelijke examendekking</h3>
+        <div class="learning-stage-list">${independentMarkup}</div>
+        <p class="muted">Meerdere correcties binnen één examen tellen als observaties, maar slechts als één onafhankelijk examen.</p>
+
+        <h3>Reproduceerbare regressiecasussen</h3>
+        <p class="muted">${regressionCases.length} unieke inhoudsarme casussen; maximaal 12 worden hier getoond.</p>
+        <div class="learning-regression-cases">
+          ${caseMarkup || '<p>Er zijn nog onvoldoende expliciet gelabelde voorbeelden voor regressiecasussen.</p>'}
+        </div>
+
+        <button id="downloadLearningExport" class="quiet">JSON-leerdata exporteren</button>
+        <p id="learningExportStatus" class="muted" role="status"></p>
+      </div>`;
+
+    // De export bevat geen examen-ID's of bron-PDF-inhoud.
     $('#downloadLearningExport').addEventListener('click', async () => {
-      try { const exported = await api('/api/learning/export'); const blob = new Blob([JSON.stringify(exported,null,2)],{type:'application/json'}); const url = URL.createObjectURL(blob); const link=document.createElement('a'); link.href=url; link.download='examenverwerker-leerdata.json'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); $('#learningExportStatus').textContent='Exportbestand aangemaakt.'; } catch(error) { $('#learningExportStatus').textContent=error.message; }
+      try {
+        const exported = await api('/api/learning/export');
+        const blob = new Blob([JSON.stringify(exported, null, 2)], {
+          type: 'application/json'
+        });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'examenverwerker-leerdata.json';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        $('#learningExportStatus').textContent = 'Exportbestand aangemaakt.';
+      } catch (error) {
+        $('#learningExportStatus').textContent = error.message;
+      }
     });
-  } catch(error) { target.innerHTML = \`<p class="form-error">Leerbank niet beschikbaar: \${escapeHtml(error.message)}</p>\`; }
+  } catch (error) {
+    target.innerHTML = `<p class="form-error">Leerbank niet beschikbaar: ${escapeHtml(error.message)}</p>`;
+  }
 }
