@@ -1,3 +1,9 @@
+# Versie 0.19.3 — leerfeedback overzicht en export
+
+- API-endpoints toegevoegd voor een overzicht van geregistreerde reviewfeedback en een JSON-export voor inspectie/backup.
+- Export bevat feedbackrecords en taaklabels, maar geen bron-PDF's, inhoudelijke tekstblokken, bestandslocaties of exammetadata.
+- Docentbeslissingen blijven leidend; geen automatische goedkeuring.
+
 # Versie 0.19.2 — contextpagina's zonder vraagstart en stabiele grensbediening
 
 - Een contextfragment mag nu op een PDF-pagina staan waarop geen vraagstart voorkomt. De fysieke pagina verankert de uitsnede; het technische vraagstartanker is optioneel en staat los van de inhoudelijke koppeling aan vragen.
