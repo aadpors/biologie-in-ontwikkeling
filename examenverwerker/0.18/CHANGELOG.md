@@ -1,4 +1,11 @@
-# Versie 0.18.17 — lege OCR-resultaten veilig afhandelen
+# Versie 0.18.18 — officiële examenbestandsnamen herkennen
+
+- De importherkenning leest nu niveau-afkortingen zoals `vw` als `vwo` en zet tweecijferige jaartallen zoals `24` om naar `2024`.
+- Tijdvak en documenttype worden positioneel herkend. De documentcode hoeft niet langer het laatste onderdeel van de bestandsnaam te zijn; aanvullende codes zoals `spr` mogen erachter staan.
+- De losse letter `a` vóór het jaartal wordt niet verward met de code voor een aanvulling op het correctievoorschrift.
+- Regressietests toegevoegd voor `vw-1018-a-24-2-o-spr.pdf`, de vier documenttypen en de combinatie met metadata van de eerste PDF-pagina.
+
+# Versie 0.18.18 — lege OCR-resultaten veilig afhandelen
 
 - De OCR-verwerking behandelt een RapidOCR-resultaat zonder herkende tekst (waarbij `boxes` en `txts` None zijn) als een normale lege uitkomst.
 - Een lege of afwijkende OCR-uitkomst bij één afbeelding onderbreekt de verwerking van volgende afbeeldingen en examenvragen niet meer.
