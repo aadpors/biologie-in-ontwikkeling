@@ -77,7 +77,10 @@ def _token(repository: str) -> str:
         raise GitHubSyncError("De beveiligde Windows-sleutelkluis ontbreekt.") from exc
     if not _secure_keyring(keyring):
         raise GitHubSyncError("Windows Credential Manager is niet beschikbaar; token niet opgeslagen.")
-    value = keyring.get_password(SERVICE_NAME, repository)
+    try:
+        value = keyring.get_password(SERVICE_NAME, repository)
+    except Exception as exc:
+        raise GitHubSyncError("Het GitHub-token kon niet uit Windows Credential Manager worden gelezen.") from exc
     if not value:
         raise GitHubSyncError("Er is nog geen GitHub-token opgeslagen.")
     return value
@@ -144,7 +147,10 @@ def save_configuration(root: Path, repository: str, token: str, branch: str = "m
     info = _request(token, "GET", "/repos/" + repository)
     if not (info.get("permissions") or {}).get("push", False):
         raise GitHubSyncError("Het GitHub-account heeft geen schrijfrechten op deze repository.")
-    keyring.set_password(SERVICE_NAME, repository, token)
+    try:
+        keyring.set_password(SERVICE_NAME, repository, token)
+    except Exception as exc:
+        raise GitHubSyncError("Het GitHub-token kon niet veilig in Windows Credential Manager worden opgeslagen.") from exc
     _write(root / CONFIG, {
         "repository": repository, "branch": branch, "configured_at": _now(),
         "repository_visibility": info.get("visibility", "unknown"),
