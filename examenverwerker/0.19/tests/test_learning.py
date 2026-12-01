@@ -1,6 +1,8 @@
 """Regressietests voor de uitlegbare zelflerende detectielaag."""
 import tempfile
-import unittest\n\nfrom examenverwerker.learning_diagnostics import changed_paths, summarize_records\nfrom examenverwerker.layout_learning import group_layout_examples, validate_exam_partitions
+import unittest
+
+from examenverwerker.learning_diagnostics import changed_paths, summarize_records\nfrom examenverwerker.layout_learning import group_layout_examples, validate_exam_partitions
 from pathlib import Path
 
 from examenverwerker.learning import (
