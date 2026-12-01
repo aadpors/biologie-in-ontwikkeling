@@ -8,7 +8,7 @@ De applicatie bewaart expliciet gecontroleerde docentbeslissingen als leervoorbe
 
 Een vraagstartkenmerk wordt pas actief nadat er minimaal vijf gecontroleerde voorbeelden beschikbaar zijn. De geleerde informatie levert uitsluitend een beperkte rangschikkingshint op. De detector blijft conservatief: geen automatische goedkeuring, geen stilzwijgende verwijdering en geen overschrijving van eerder opgeslagen docentbeslissingen.
 
-De leerprofielen zijn per documenttype gescheiden. Zo worden opgaven, uitwerkbijlagen en correctievoorschriften niet zonder bewijs als dezelfde lay-out behandeld.
+De leerprofielen zijn per documenttype gescheiden. Zo worden opgaven, uitwerkbijlagen en correctievoorschriften niet zonder bewijs als dezelfde lay-out behandeld. Voor fragmentgrenzen worden docentcorrecties bovendien gegroepeerd naar relatieve verticale paginazone, fragmenthoogte, paginavorm en de breedte van de witte stroken bij de grenzen. Een layoutprofiel wordt pas gebruikt na minimaal drie overeenkomende voorbeelden; anders blijft het algemene profiel de terugvaloptie. De oorspronkelijke, handmatig opgeslagen grenzen blijven leidend.
 
 ## Visuele antwoordopties in stap 4
 
