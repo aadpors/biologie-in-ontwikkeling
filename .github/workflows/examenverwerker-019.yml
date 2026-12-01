@@ -123,6 +123,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: examenverwerker-0.19.8-test
-          path: ${{ runner.temp }}/examenverwerker-0.19.2-test.zip
+          path: ${{ runner.temp }}/examenverwerker-0.19.8-test.zip
           if-no-files-found: error
           retention-days: 14
