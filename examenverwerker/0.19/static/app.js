@@ -1257,13 +1257,14 @@ async function renderFinalReviewStage() {
 
         <h4>Uitwerkbijlage</h4>
         ${segmentHtml(question.uitwerkbijlage, `Uitwerkbijlage vraag ${question.question_number}`, 'Geen bijbehorend onderdeel in de uitwerkbijlage.')}
+        ${result.uitwerkbijlage_document ? `<p><a class="quiet" href="${escapeHtml(result.uitwerkbijlage_document.url)}" target="_blank" rel="noopener">Open volledige uitwerkbijlage (PDF) · ${escapeHtml(result.uitwerkbijlage_document.filename)}</a></p>` : ''}
 
         <h4>Correctievoorschrift</h4>
         ${segmentHtml(question.correctievoorschrift, `Correctievoorschrift vraag ${question.question_number}`, 'Geen CV-fragment gekoppeld.')}
 
-        ${(question.supplement_pages || []).map(page => `
-          <p class="analysis-reason">CV-aanvulling · pagina ${page.page_number} · ${escapeHtml(page.action)}${page.action === 'vervangen' ? ' (vervangt het oorspronkelijke antwoordvoorstel)' : ''}</p>
-          <img class="fragment-image" loading="lazy" src="${escapeHtml(page.url)}" alt="CV-aanvulling bij vraag ${question.question_number}">
+        ${(question.cv_aanvulling || []).map(fragment => `
+          <h4>CV-aanvulling · ${escapeHtml(fragment.action)}${fragment.action === 'vervangen' ? ' (vervangt het oorspronkelijke onderdeel)' : ''}</h4>
+          ${(fragment.urls || []).map(url => `<img class="fragment-image" loading="lazy" src="${escapeHtml(url)}" alt="CV-aanvulling bij vraag ${question.question_number}">`).join('')}
         `).join('')}
 
         ${question.options?.length ? `
