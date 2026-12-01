@@ -2023,7 +2023,6 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
     // onvermijdelijk uit de pas lopen.
     const stitchedView = imageScroll;
     const inspector = panel.querySelector('.stitched-inspector');
-    let syncingScroll = false;
     let suppressScrollSync = false;
     let scrollSyncReleaseTimer = null;
     let scrollSyncFrame = 0;
@@ -2136,7 +2135,7 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
     // naar het eerste paneel vertaald; daarmee verdwijnt de kleine
     // heen-en-weerbeweging die tijdens grensslepen kon ontstaan.
     const syncScroll = (source, target) => {
-      if (syncingScroll || suppressScrollSync) return;
+      if (suppressScrollSync) return;
       const expected = programmaticScrollTargets.get(source);
       if (expected !== undefined) {
         programmaticScrollTargets.delete(source);
@@ -2159,10 +2158,8 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
         const maximum = Math.max(0, target.scrollHeight - target.clientHeight);
         nextPosition = Math.max(0, Math.min(maximum, nextPosition));
         if (Math.abs(target.scrollTop - nextPosition) < 1.5) return;
-        syncingScroll = true;
         programmaticScrollTargets.set(target, nextPosition);
         target.scrollTop = nextPosition;
-        requestAnimationFrame(() => { syncingScroll = false; });
       });
     };
     imageScroll.addEventListener('scroll', () => syncScroll(imageScroll, inspector), {passive:true});
