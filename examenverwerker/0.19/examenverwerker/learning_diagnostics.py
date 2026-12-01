@@ -328,7 +328,18 @@ def _remove_local_storage_details(value: Any) -> Any:
     if isinstance(value, dict):
         cleaned = {}
         for key, child in value.items():
-            if str(key).lower() in _LOCAL_ONLY_EXPORT_FIELDS:
+            normalised_key = str(key).lower()
+            # Bestandspaden komen onder meerdere namen voor in verschillende
+            # workflowstappen. Verwijder ook varianten als stitched_image_path,
+            # temporary_path en image_file_path, niet alleen vaste veldnamen.
+            if (
+                normalised_key in _LOCAL_ONLY_EXPORT_FIELDS
+                or normalised_key == "path"
+                or normalised_key == "filename"
+                or normalised_key.endswith("_path")
+                or normalised_key.endswith("_file_path")
+                or normalised_key in {"file_url", "image_url"}
+            ):
                 continue
             cleaned[str(key)] = _remove_local_storage_details(child)
         return cleaned
@@ -339,12 +350,24 @@ def _remove_local_storage_details(value: Any) -> Any:
     return value
 
 
-def _pseudonymous_exam_key(exam_id: Any) -> str | None:
-    """Maak een vaste, niet direct leesbare sleutel voor één lokaal examen."""
-    if not exam_id:
+def _pseudonymous_exam_key(exam_id: Any, documents: list[dict[str, Any]] | None = None) -> str | None:
+    """Maak een vaste examensleutel op basis van de bronbestanden.
+
+    De combinatie van SHA-256-hashes blijft gelijk wanneer hetzelfde examen
+    opnieuw wordt geïmporteerd op een andere computer of in een nieuwe lokale
+    database. Alleen bij ontbrekende bronhashes valt de helper terug op de
+    lokale examenidentiteit.
+    """
+    source_hashes = sorted({
+        str(document.get("sha256"))
+        for document in (documents or [])
+        if document.get("sha256")
+    })
+    identity = "|".join(source_hashes) if source_hashes else str(exam_id or "")
+    if not identity:
         return None
     return hashlib.sha256(
-        ("examenverwerker-learning-v1:" + str(exam_id)).encode("utf-8")
+        ("examenverwerker-learning-v1:" + identity).encode("utf-8")
     ).hexdigest()[:20]
 
 
@@ -369,7 +392,7 @@ def build_exam_learning_dataset(
 
     for exam in exams:
         local_exam_id = exam.get("id")
-        exam_key = _pseudonymous_exam_key(local_exam_id)
+        exam_key = _pseudonymous_exam_key(local_exam_id, exam.get("documents", []))
         if not exam_key:
             # Zonder stabiele lokale sleutel kunnen we feedback en documenten
             # niet betrouwbaar aan hetzelfde examen koppelen.
