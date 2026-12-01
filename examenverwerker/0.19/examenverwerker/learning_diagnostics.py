@@ -202,3 +202,44 @@ def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, 
             "automatic_detector_changes": False,
         },
     }
+
+
+
+def layout_family_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Summarize layout families without returning exam identifiers.
+
+    The grouping helper internally uses exam IDs to prevent multiple examples
+    from one exam being mistaken for independent evidence. The public result
+    contains only family signatures and aggregate counts.
+    """
+    from .layout_learning import group_layout_examples
+
+    examples = []
+    for record in records:
+        accepted = record.get("accepted", {})
+        reviewed_examples = accepted.get("examples", []) if isinstance(accepted, dict) else []
+        if not isinstance(reviewed_examples, list):
+            continue
+        for example in reviewed_examples:
+            if isinstance(example, dict) and isinstance(example.get("layout_features"), dict):
+                examples.append({
+                    "exam_id": record.get("exam_id"),
+                    "layout_features": example["layout_features"],
+                })
+
+    grouped = group_layout_examples(examples)
+    families = [{
+        "signature": family["signature"],
+        "independent_exam_count": family["exam_count"],
+        "example_count": family["example_count"],
+    } for family in grouped["families"]]
+    return {
+        "families": families,
+        "family_count": len(families),
+        "skipped_examples": grouped["skipped_examples"],
+        "policy": {
+            "exam_ids_excluded": True,
+            "incomplete_layouts_excluded": True,
+            "no_detector_changes": True,
+        },
+    }
