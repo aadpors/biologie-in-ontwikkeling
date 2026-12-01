@@ -55,13 +55,16 @@ class LearningExportTests(unittest.TestCase):
             {
                 "id": "local-reviewed-exam",
                 "title": "Biologie vwo 2025 tijdvak 1",
-                "metadata": {"niveau": "vwo", "jaar": 2025},
+                "metadata": {
+                    "subject": "biologie", "level": "vwo", "year": 2025, "period": 1,
+                    "document_types": {"vw-25-1-o.pdf": "opgaven"},
+                },
                 "documents": [{
                     "filename": "vw-25-1-o.pdf",
                     "relative_path": "exams/local/source.pdf",
                     "sha256": "source-hash-1",
                     "page_count": 24,
-                    "metadata": {"document_type": "opgaven"},
+                    "metadata": {},
                 }],
                 "steps": {
                     "metadata": {"status": "complete", "evidence": {"confirmed": True}},
@@ -87,14 +90,26 @@ class LearningExportTests(unittest.TestCase):
                 "steps": {},
             },
         ]
-        feedback = [{
-            "exam_id": "local-reviewed-exam",
-            "stage": "question_starts:opgaven",
-            "source_hash": "source-hash-1",
-            "automatic": {"candidate_count": 2},
-            "accepted": {"examples": [{"accepted": True}]},
-            "summary": {"reviewed_by_user": True},
-        }]
+        feedback = [
+            {
+                "feedback_id": 10, "created_at": "2026-11-30 10:00:00",
+                "exam_id": "local-reviewed-exam",
+                "stage": "question_starts:opgaven",
+                "source_hash": "source-hash-1",
+                "automatic": {"candidate_count": 2},
+                "accepted": {"examples": [{"accepted": True}]},
+                "summary": {"reviewed_by_user": True},
+            },
+            {
+                "feedback_id": 11, "created_at": "2026-11-30 10:05:00",
+                "exam_id": "local-reviewed-exam",
+                "stage": "question_starts:opgaven",
+                "source_hash": "source-hash-1",
+                "automatic": {"candidate_count": 2},
+                "accepted": {"examples": [{"accepted": False}]},
+                "summary": {"reviewed_by_user": True},
+            },
+        ]
 
         result = build_exam_learning_dataset(exams, feedback)
         reviewed = next(item for item in result["exams"] if item["title"].startswith("Biologie vwo"))
@@ -109,12 +124,21 @@ class LearningExportTests(unittest.TestCase):
         self.assertEqual(reviewed["reviewed_steps"], ["opgaven_starts"])
         self.assertEqual(reviewed["documents"][0]["filename"], "vw-25-1-o.pdf")
         self.assertEqual(reviewed["documents"][0]["source_sha256"], "source-hash-1")
+        self.assertEqual(reviewed["documents"][0]["metadata"]["document_type"], "opgaven")
+        self.assertEqual(reviewed["documents"][0]["metadata"]["level"], "vwo")
+        self.assertEqual(reviewed["documents"][0]["metadata"]["year"], 2025)
+        self.assertEqual(reviewed["documents"][0]["metadata"]["period"], 1)
         self.assertEqual(reviewed["steps"]["opgaven_starts"]["evidence"]["candidates"][0]["question_number"], 1)
         self.assertNotIn("evidence", reviewed["steps"]["antwoorden"])
         self.assertTrue(holdout["holdout_candidate"])
         self.assertFalse(holdout["training_eligible"])
-        self.assertEqual(result["feedback_record_count"], 1)
+        self.assertEqual(result["feedback_record_count"], 2)
         self.assertEqual(result["feedback_records"][0]["exam_key"], reviewed["exam_key"])
+        self.assertEqual([item["revision"] for item in result["feedback_records"]], [1, 2])
+        self.assertEqual(
+            [item["reviewed_at"] for item in result["feedback_records"]],
+            ["2026-11-30 10:00:00", "2026-11-30 10:05:00"],
+        )
 
         # Lokale database-ID's en absolute/relatieve opslagpaden mogen nergens
         # in de overdraagbare dataset terechtkomen.
