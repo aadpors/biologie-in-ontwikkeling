@@ -1,3 +1,11 @@
+
+## 0.19.10 — reproduceerbare leerdata-export
+
+- De leerdata-export bevat een stabiele pseudonieme examenidentiteit, recordidentiteit en bronhash.
+- Hierdoor kunnen correcties per examen worden gegroepeerd en kunnen complete examens als onafhankelijke train-, validatie- en testeenheden worden behandeld.
+- De lokale examen-ID's en bestandspaden worden niet geëxporteerd; de bron-PDF's blijven buiten de JSON-export.
+- Tests toegevoegd voor determinisme, groepering en scheiding tussen examens.
+
 # Versie 0.19.9 — privacyveilige regressiecasussen uit feedback
 
 - Herstel de telling van onafhankelijke examens: de opslagquery levert het interne examen-ID mee aan de lokale diagnostiek.
