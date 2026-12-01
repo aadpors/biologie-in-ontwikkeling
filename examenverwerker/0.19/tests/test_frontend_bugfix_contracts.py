@@ -292,6 +292,16 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertNotIn("source.scrollTop / sourceRange * targetRange", js)
         self.assertIn("overflow-anchor: none", css)
 
+    def test_stitched_boundary_release_does_not_trigger_a_late_scroll_sync(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        # Pointerup verwerkt de laatste grenspositie zonder nogmaals automatisch
+        # te scrollen. Een korte guard voorkomt dat een laat scroll-event na
+        # pointerup de afbeelding alsnog verplaatst.
+        self.assertIn("applyBoundaryPointer(false)", js)
+        self.assertIn("boundaryScrollSyncGuard = true", js)
+        self.assertIn("suppressScrollSync || boundaryDrag || boundaryScrollSyncGuard", js)
+        self.assertIn("cancelAnimationFrame(scrollSyncFrame)", js)
+
     def test_stitched_boundary_drag_is_coalesced_to_animation_frames(self):
         js = APP_JS.read_text(encoding="utf-8")
         start = js.index("let boundaryDragFrame = 0;")
