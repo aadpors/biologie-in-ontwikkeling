@@ -184,9 +184,9 @@ class GitHubSyncValidationTests(unittest.TestCase):
             with patch("examenverwerker.github_sync._token", return_value="test-token"), \
                  patch("examenverwerker.github_sync._snapshot", return_value=({"sample.txt": b"inhoud"}, [])), \
                  patch("examenverwerker.github_sync._request", side_effect=fake_request):
-                first = synchronise(root, self.store)
+                first = synchronise(root, None)
                 first_call_count = len(calls)
-                second = synchronise(root, self.store)
+                second = synchronise(root, None)
 
             self.assertEqual(first["last_status"], "success")
             self.assertEqual(first["files_uploaded"], 1)
