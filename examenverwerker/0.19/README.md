@@ -166,6 +166,12 @@ nieuwe automatische herkenning vervangen. De herkenning bepaalt nooit welk
 alternatief inhoudelijk juist is.
 
 
+## Handmatige leeranalyse
+
+In de examenbibliotheek staat de actie **Analyseer handelingen en verbeter programma**. Deze maakt op verzoek een reproduceerbaar JSON-analysepakket met correctiepatronen, regressiegevallen, lay-outfamilies en de spreiding van afgeronde workflowstappen over onafhankelijke examens. Het pakket bevat geen vraag- of antwoordteksten, lokale database-ID's of absolute bestandspaden.
+
+De analyse is adviserend. Zij verandert geen detector, workflowregel of docentbeslissing automatisch. De laatste drie pakketten blijven lokaal beschikbaar en worden bij een werkende GitHub-verbinding meegenomen in de gegevensback-up. Het nieuwste pakket kan vanuit de interface worden gedownload en vervolgens door een beoordelaar worden onderzocht.
+
 ## Automatische programmaupdates
 
 De Windows-startbestanden controleren automatisch op een nieuwere programmaversie op de vaste branch `bouw/examenverwerker-0.19-voorzichtig`. Daarvoor zijn Git, fetch en pull niet nodig. De updater haalt alleen gewijzigde programmabestanden op en controleert ieder bestand met de Git-blobhash voordat het wordt geïnstalleerd.
