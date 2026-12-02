@@ -28,13 +28,13 @@ De 0.19-applicatie is een zelfstandige voortzetting van de geïntegreerde examen
 
 ## Automatische GitHub-synchronisatie
 
-De examenverwerker blijft lokaal draaien en gebruikt de lokale SQLite-database als primaire opslag. Na het bevestigen van documentmetadata, het afronden van een workflowstap of het publiceren van een examen start automatisch een achtergrondtaak.
+De examenverwerker blijft lokaal draaien en gebruikt de lokale SQLite-database als primaire opslag. Na een import, metadatawijziging, review-autosave, heropening, verwijdering, afronding of publicatie start automatisch een achtergrondtaak. De browser bundelt snelle invoerwijzigingen; de synchronisatie voert tijdens een lopende upload hoogstens één vervolgronde uit.
 
 ### Eenmalig instellen
 
-1. Maak op GitHub een afzonderlijke repository voor de examenbestanden en leerdata. Een private repository is praktisch; bij een publieke repository zijn de examenbestanden voor iedereen zichtbaar.
+1. Gebruik een repository waartoe de app schrijfrechten heeft. In deze installatie is de toegestane branch vast ingesteld op `bouw/examenverwerker-0.19-voorzichtig`; synchronisatie naar `main` is geblokkeerd. Een publieke repository maakt de gesynchroniseerde examenbestanden en databaseback-up voor iedereen zichtbaar.
 2. Maak een fine-grained Personal Access Token aan met toegang tot uitsluitend deze repository en de Contents-rechten Read and write.
-3. Open de examenbibliotheek en vul bij GitHub-synchronisatie de repository in als eigenaar/repository, de branch (meestal main) en het token.
+3. Open de examenbibliotheek en vul bij GitHub-synchronisatie de repository in als eigenaar/repository, de vaste ontwikkelbranch `bouw/examenverwerker-0.19-voorzichtig` en het token.
 4. Kies Verbinding testen en opslaan. De app controleert eerst de repository en schrijfrechten en start daarna de eerste synchronisatie.
 5. Als de repository privé is, moet deze ook toegankelijk zijn gemaakt voor de GitHub-koppeling in ChatGPT. Het lokale token geeft alleen de lokale examenverwerker toegang; het geeft ChatGPT niet automatisch leesrechten.
 
@@ -48,14 +48,17 @@ Het token wordt uitsluitend opgeslagen in Windows Credential Manager via de keyr
 - De JSON-bestanden met fragmentgrenzen, documentmetadata en workflow-evidence.
 - De gecontroleerde leerdata in learning/examenverwerker-leerdataset.json.
 - Een centraal bronnenregister en een afzonderlijke bronvermelding per examen.
+- Een gecomprimeerde, consistente SQLite-momentopname met imports, metadata, concepten, reviewcorrecties, workflowvoortgang, publicaties en leerfeedback. Ook nog niet bevestigde imports worden meegenomen.
 
 De bronvermelding wordt samengesteld uit het auteursveld van de PDF en vermeldingen op de eerste drie pagina's. Als CvTE of Cito wordt genoemd, wordt dat als instantie-vermelding opgenomen. De applicatie beweert niet dat die instantie daarmee automatisch de juridische auteur is. Wanneer een expliciete auteur ontbreekt, wordt dat zichtbaar als controlepunt geregistreerd.
 
-Het SQLite-bestand, lokale database-ID's, absolute bestandspaden en het GitHub-token worden niet gesynchroniseerd. Lokale bron-PDF's blijven ongewijzigd.
+Het actieve SQLite-bestand wordt nooit rechtstreeks gekopieerd. De overdracht gebruikt de SQLite-backup-API en een genormaliseerde momentopname: computergebonden examen-ID's worden vervangen door stabiele sleutels op basis van bronhashes en interne rij-ID's worden opnieuw genummerd. Relatieve documentpaden worden naar die stabiele sleutels omgezet. Tokens, synchronisatieconfiguratie, absolute lokale bestandspaden en apparaatinstellingen blijven lokaal. De originele bron-PDF's blijven ongewijzigd.
 
-De synchronisatie gebruikt een inhoudshash per bestand. Alleen nieuwe of gewijzigde bestanden worden als blobs geüpload. De upload verloopt in kleine batches met afzonderlijke commits; na iedere geslaagde batch wordt de lokale hashstaat bijgewerkt. Bij een netwerkstoring blijft de lokale database leidend en kan de synchronisatie later opnieuw worden gestart via Nu synchroniseren. Reeds afgeronde batches worden dan overgeslagen. Tijdelijke GitHub-fouten, waaronder HTTP 502, krijgen maximaal vijf pogingen met oplopende wachttijden. De interface toont aantallen, percentage, overgedragen MB en de actuele batch. Een bestand dat lokaal wordt verwijderd, wordt niet automatisch uit de GitHub-historie verwijderd.
+De synchronisatie gebruikt inhoudshashes en uploadt alleen gewijzigde gegevens. Grote bestanden worden verliesvrij in delen opgeslagen; na controle worden ze op een andere computer weer samengevoegd. Elke geslaagde batch krijgt een checkpoint, zodat na een netwerkstoring reeds afgeronde batches worden overgeslagen. Tijdelijke GitHub-fouten, waaronder HTTP 502, krijgen maximaal vijf pogingen met oplopende wachttijden. De interface toont voortgang en eventuele herstelblokkades. Een bestand dat lokaal wordt verwijderd, wordt niet automatisch uit de GitHub-historie verwijderd.
 
-GitHub accepteert geen onbeperkt grote bestanden via de gebruikte API. Een stitched bestand exam-long.png groter dan 45 MB wordt daarom als JPEG-kopie met dezelfde pixelafmetingen opgeslagen. Andere bestanden groter dan 45 MB worden overgeslagen en als aandachtspunt in de synchronisatiestatus vermeld.
+Bij het starten controleert de app de remote momentopname vóórdat de lokale database wordt geopend. Een lege tweede computer kan daardoor de database en bijbehorende examenbestanden ophalen. Een bestaande computer wordt alleen bijgewerkt wanneer de lokale database én bestanden aantoonbaar overeenkomen met de laatst bevestigde synchronisatiebasis. Bij afwijkingen of ontbrekende vergelijkingsgegevens blokkeert de app verdere uploads en overschrijft zij niets. De blokkade wordt zichtbaar getoond; de lokale app blijft beschikbaar.
+
+GitHub hanteert een limiet per blob. Bestanden boven 45 MB, inclusief grote PDF's en de SQLite-momentopname, worden daarom in verliesvrije delen van maximaal 40 MB opgeslagen. De herstelprocedure controleert de hash van ieder deel én van het samengestelde bestand voordat het bestand wordt geïnstalleerd.
 
 De aparte leerbank-/exportknop is verwijderd. De synchronisatie verzorgt de overdracht automatisch; de onderliggende lokale leerdata en diagnostiek blijven bestaan.
 
