@@ -14,6 +14,7 @@ import re
 import shutil
 import time
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -4180,6 +4181,82 @@ def export_learning_data():
         if (exam := STORE.get_exam(row["id"])) is not None
     ]
     return build_exam_learning_dataset(exams, STORE.list_fragment_feedback())
+
+
+@app.post("/api/learning/analyse")
+def create_manual_learning_analysis():
+    """Maak op expliciet verzoek een privacybewust analysepakket voor menselijke review."""
+    from .learning_diagnostics import build_manual_analysis_package
+
+    records = STORE.list_fragment_feedback()
+    generated_at = datetime.now(timezone.utc).isoformat()
+    package = build_manual_analysis_package(
+        records,
+        app_version=__version__,
+        generated_at=generated_at,
+    )
+
+    # Bewaar analyses apart van de actieve SQLite-database. Schrijf eerst een
+    # tijdelijk bestand en vervang daarna atomisch, zodat een afgebroken proces
+    # nooit een half JSON-bestand als geldige analyse achterlaat.
+    analysis_dir = DATA / "learning-analysis"
+    analysis_dir.mkdir(parents=True, exist_ok=True)
+    filename = "analysis-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + ".json"
+    destination = analysis_dir / filename
+    temporary = analysis_dir / (filename + ".tmp")
+    temporary.write_text(
+        json.dumps(package, ensure_ascii=False, indent=2) + "\\n",
+        encoding="utf-8",
+    )
+    temporary.replace(destination)
+
+    # Houd lokaal de drie meest recente analysepakketten. De remote Git-
+    # geschiedenis blijft daarnaast een extra terugvalmogelijkheid bieden.
+    analyses = sorted(
+        analysis_dir.glob("analysis-*.json"),
+        key=lambda item: item.name,
+        reverse=True,
+    )
+    for obsolete in analyses[3:]:
+        obsolete.unlink(missing_ok=True)
+
+    sync_started = False
+    if get_github_sync_status(DATA).get("configured"):
+        try:
+            start_background_sync(DATA, STORE)
+            sync_started = True
+        except Exception:
+            logging.getLogger("examenverwerker.learning").exception(
+                "Het analysepakket is lokaal opgeslagen, maar synchronisatie kon niet starten."
+            )
+
+    return {
+        "status": "created",
+        "filename": filename,
+        "download_url": "/api/learning/analysis/latest",
+        "feedback_records": len(records),
+        "regression_case_count": package["regression_cases"].get("case_count", 0),
+        "sync_started": sync_started,
+        "policy": package["policy"],
+    }
+
+
+@app.get("/api/learning/analysis/latest")
+def download_latest_learning_analysis():
+    """Download het meest recente handmatig gemaakte analysepakket."""
+    analysis_dir = DATA / "learning-analysis"
+    analyses = sorted(
+        analysis_dir.glob("analysis-*.json"),
+        key=lambda item: item.name,
+        reverse=True,
+    ) if analysis_dir.is_dir() else []
+    if not analyses:
+        raise HTTPException(404, "Er is nog geen analysepakket aangemaakt.")
+    return FileResponse(
+        analyses[0],
+        media_type="application/json",
+        filename=analyses[0].name,
+    )
 
 
 @app.get("/api/learning/diagnostics")
