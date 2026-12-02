@@ -673,6 +673,54 @@ class GitHubSyncValidationTests(unittest.TestCase):
             self.assertEqual(len(calls), first_call_count)
 
 
+class ManifestCommitOrderingTests(unittest.TestCase):
+    def test_manifest_is_committed_after_all_other_files(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            manifest_path = "examenverwerker/0.19/synced-data/sync-manifest.json"
+            manifest_bytes = json.dumps({
+                "database_snapshot": {"sha256": "database-hash"},
+                "files": [],
+                "chunked_files": [],
+            }).encode("utf-8")
+            files = {
+                manifest_path: manifest_bytes,
+                "examenverwerker/0.19/synced-data/exams/sample/source.pdf": b"pdf",
+            }
+            deliberately_wrong_order = [
+                {manifest_path: manifest_bytes},
+                {"examenverwerker/0.19/synced-data/exams/sample/source.pdf": b"pdf"},
+            ]
+            committed_batches = []
+
+            def fake_commit(_token, _repository, _branch, batch, number, _total):
+                committed_batches.append((number, list(batch)))
+                return f"commit-{number}"
+
+            with patch(
+                "examenverwerker.github_sync._token", return_value="token"
+            ), patch(
+                "examenverwerker.github_sync._snapshot", return_value=(files, [])
+            ), patch(
+                "examenverwerker.github_sync._make_batches",
+                return_value=deliberately_wrong_order,
+            ), patch(
+                "examenverwerker.github_sync._commit_batch",
+                side_effect=fake_commit,
+            ):
+                result = synchronise(root, None)
+
+            self.assertEqual(result["last_status"], "success")
+            self.assertEqual(committed_batches[0][1], [
+                "examenverwerker/0.19/synced-data/exams/sample/source.pdf"
+            ])
+            self.assertEqual(committed_batches[1][1], [manifest_path])
+            checkpoint = json.loads(
+                (root / STATE).read_text(encoding="utf-8")
+            )
+            self.assertEqual(checkpoint["database_sha256"], "database-hash")
+
+
 class GitHubSyncBatchTests(unittest.TestCase):
     def test_blob_upload_parallelism_is_bounded(self):
         self.assertGreaterEqual(MAX_PARALLEL_BLOBS, 2)
