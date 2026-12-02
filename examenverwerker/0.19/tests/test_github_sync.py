@@ -175,6 +175,15 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
         # zijn. De openbare leerexport blijft wel beperkt tot bevestigde examens.
         self.assertTrue(any(path.endswith("/sources/bio-vwo-2026-1-o.pdf") for path in files))
         self.assertIn(sync_root + "database-snapshot.sqlite3.gz", files)
+        portable_database = gzip.decompress(files[sync_root + "database-snapshot.sqlite3.gz"])
+        with tempfile.NamedTemporaryFile(suffix=".sqlite3") as database_file:
+            database_file.write(portable_database)
+            database_file.flush()
+            with sqlite3.connect(database_file.name) as connection:
+                imported = connection.execute(
+                    "SELECT confirmed FROM exams"
+                ).fetchone()
+        self.assertEqual(imported[0], 0)
         dataset = json.loads(files[sync_root + "learning/examenverwerker-leerdataset.json"].decode("utf-8"))
         self.assertEqual(dataset["exam_count"], 0)
 
