@@ -916,16 +916,44 @@ def _contains_absolute_local_path(value: Any) -> bool:
     )
 
 
-def _remap_embedded_exam_ids(value: Any, exam_ids: dict[str, str]) -> Any:
-    """Vervang lokale examen-ID's in opgeslagen JSON door stabiele sleutels."""
+def _remap_embedded_exam_ids(
+    value: Any,
+    exam_ids: dict[str, str],
+    document_ids: dict[int, int] | None = None,
+    feedback_ids: dict[int, int] | None = None,
+) -> Any:
+    """Vervang lokale examen- en rij-ID's in opgeslagen JSON door stabiele sleutels."""
+    document_ids = document_ids or {}
+    feedback_ids = feedback_ids or {}
     if isinstance(value, dict):
         remapped = {}
         for key, child in value.items():
             new_key = exam_ids.get(str(key), str(key))
-            remapped[new_key] = _remap_embedded_exam_ids(child, exam_ids)
+            if key in {"document_id", "documentId"}:
+                try:
+                    child = document_ids.get(int(child), child)
+                except (TypeError, ValueError):
+                    pass
+            elif key in {"document_ids", "documentIds"} and isinstance(child, list):
+                child = [
+                    document_ids.get(int(item), item)
+                    if str(item).isdigit() else item
+                    for item in child
+                ]
+            elif key in {"feedback_id", "feedbackId"}:
+                try:
+                    child = feedback_ids.get(int(child), child)
+                except (TypeError, ValueError):
+                    pass
+            remapped[new_key] = _remap_embedded_exam_ids(
+                child, exam_ids, document_ids, feedback_ids
+            )
         return remapped
     if isinstance(value, list):
-        return [_remap_embedded_exam_ids(item, exam_ids) for item in value]
+        return [
+            _remap_embedded_exam_ids(item, exam_ids, document_ids, feedback_ids)
+            for item in value
+        ]
     if isinstance(value, str):
         if value in exam_ids:
             return exam_ids[value]
@@ -1114,7 +1142,9 @@ def _normalise_database_file(database_path: Path) -> None:
                     )
                 for step in snapshot.get("steps", []):
                     step["exam_id"] = new_id
-            snapshot = _remap_embedded_exam_ids(snapshot, exam_ids)
+            snapshot = _remap_embedded_exam_ids(
+                snapshot, exam_ids, document_id_map, feedback_id_map
+            )
             if _contains_absolute_local_path(snapshot):
                 raise GitHubSyncError(
                     "Een publicatiemomentopname bevat een absoluut lokaal bestandspad; "
@@ -1150,7 +1180,9 @@ def _normalise_database_file(database_path: Path) -> None:
                     raise GitHubSyncError(
                         f"De database bevat ongeldige JSON in {table}.{column}."
                     ) from exc
-                value = _remap_embedded_exam_ids(value, exam_ids)
+                value = _remap_embedded_exam_ids(
+                    value, exam_ids, document_id_map, feedback_id_map
+                )
                 if _contains_absolute_local_path(value):
                     raise GitHubSyncError(
                         "De database bevat een absoluut lokaal bestandspad. "
