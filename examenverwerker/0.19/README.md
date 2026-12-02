@@ -1,6 +1,6 @@
 # Examenverwerker 0.19.15
 
-Versie 0.19.15 herkent ook de samengestelde bestandsnaamsuffixen `-c-a` en `-c-a1_0` als aanvulling op het correctievoorschrift. Deze correctie is gebaseerd op een fout die zichtbaar werd in de gesynchroniseerde examens. Versie 0.19.14 maakt de GitHub-synchronisatie batchgewijs, hervatbaar en voorzien van zichtbare voortgang. Versie 0.19.13 voegde automatische GitHub-synchronisatie toe. Na bevestiging van metadata en na iedere afgeronde workflowstap worden bronbestanden, stitched afbeeldingen, snippets en gecontroleerde leerdata op de achtergrond gesynchroniseerd. De synchronisatie bewaart het GitHub-token in Windows Credential Manager en voegt bronvermeldingen toe. De eerder ontwikkelde leerprofielen blijven intact: per examen, taak en bron-PDF telt alleen de laatst opgeslagen beoordeling mee. Een vraagstartkenmerk vereist minimaal vijf labels uit drie examens; fragmentgrensleren vereist minimaal vijf correcties uit drie examens. De append-only historie blijft bewaard. De volledige leerdata-export is uitgebreid met tijdstempels en revisienummers, en ontbrekende documentmetadata wordt aangevuld vanuit de bevestigde examenmetadata. Nieuwe vraaganalyses bewaren bovendien het oorspronkelijke automatische voorstel apart van de definitieve docentbeslissing, zodat verschillen in vraagtype, punten en antwoordopties later op veldniveau kunnen worden onderzocht. De detectoren blijven hulpmiddelen voor rangschikking en voorstellen; de docent blijft beslisser.
+Versie 0.19.15 herkent ook de samengestelde bestandsnaamsuffixen `-c-a` en `-c-a1_0` als aanvulling op het correctievoorschrift. Deze correctie is gebaseerd op een fout die zichtbaar werd in de gesynchroniseerde examens. De leerdata-export gebruikt voortaan de door de docent bevestigde documenttoewijzing als leidend en bewaart een afwijkende automatische suggestie afzonderlijk voor diagnostiek. Versie 0.19.14 maakt de GitHub-synchronisatie batchgewijs, hervatbaar en voorzien van zichtbare voortgang. Versie 0.19.13 voegde automatische GitHub-synchronisatie toe. Na bevestiging van metadata en na iedere afgeronde workflowstap worden bronbestanden, stitched afbeeldingen, snippets en gecontroleerde leerdata op de achtergrond gesynchroniseerd. De synchronisatie bewaart het GitHub-token in Windows Credential Manager en voegt bronvermeldingen toe. De eerder ontwikkelde leerprofielen blijven intact: per examen, taak en bron-PDF telt alleen de laatst opgeslagen beoordeling mee. Een vraagstartkenmerk vereist minimaal vijf labels uit drie examens; fragmentgrensleren vereist minimaal vijf correcties uit drie examens. De append-only historie blijft bewaard. De volledige leerdata-export is uitgebreid met tijdstempels en revisienummers, en ontbrekende documentmetadata wordt aangevuld vanuit de bevestigde examenmetadata. Nieuwe vraaganalyses bewaren bovendien het oorspronkelijke automatische voorstel apart van de definitieve docentbeslissing, zodat verschillen in vraagtype, punten en antwoordopties later op veldniveau kunnen worden onderzocht. De detectoren blijven hulpmiddelen voor rangschikking en voorstellen; de docent blijft beslisser.
 
 ## Recente ontwikkelstappen
 
@@ -119,7 +119,7 @@ Versies 0.18 en 0.19 gebruiken bewust dezelfde gegevensmap `examenverwerker/data
 
 Na een volledig geslaagde GitHub Actions-test bouwt de ontwikkelbranch automatisch
 een Windows-testpakket. Open de geslaagde workflowrun bij pull request #44 en
-download het artifact **examenverwerker-0.19.14-test**. Pak het artifact één keer
+download het artifact **examenverwerker-0.19.15-test**. Pak het artifact één keer
 uit in een eigen testmap en start daarna `start-test.bat`.
 
 De testlauncher gebruikt een afzonderlijke gegevensmap. Importeer voor de test
@@ -131,7 +131,7 @@ beoordeeld en samengevoegd.
 
 - Start de applicatie vanuit deze map met `start.bat` of `start.ps1`. De scripts tonen bij het starten de versie en de lokale URL.
 - De startprocedure zoekt een vrije poort vanaf 8000 tot en met 8010. Als bijvoorbeeld een oudere instantie nog op poort 8000 draait, wordt deze niet afgesloten; de nieuwe instantie start op 8001. De browser wordt naar de nieuwe instantie geleid.
-- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.14** staan.
+- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.15** staan.
 - Als geen vrije poort wordt gevonden, sluit dan een oude lokale examenverwerker en start opnieuw. Er worden nooit automatisch bestaande processen beëindigd.
 
 
