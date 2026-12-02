@@ -122,7 +122,7 @@ def _filename_metadata(stem: str) -> dict:
                 is_cv_supplement = (
                     document_code == "c"
                     and document_index + 1 < len(tokens)
-                    and re.fullmatch(r"a(?:\\d+)?", tokens[document_index + 1])
+                    and re.fullmatch(r"a(?:\d+)?", tokens[document_index + 1])
                     is not None
                 )
                 result["document_type"] = (
