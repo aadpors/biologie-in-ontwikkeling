@@ -170,3 +170,14 @@ De Windows-startbestanden controleren automatisch op een nieuwere programmaversi
 De updatecontrole wordt uitgevoerd voordat de lokale webserver start. De applicatie wordt dus niet tijdens een actieve examensessie overschreven. Als GitHub niet bereikbaar is, start de laatst geïnstalleerde versie gewoon door. De eerste keer wordt de kleine updater automatisch opgehaald vanuit de openbare repository.
 
 De updater werkt alleen programmabestanden bij. De gedeelde examendatabase, bron-PDF's, lokale synchronisatiebestanden, GitHub-token, instellingen en Python-omgeving blijven buiten de update. Voor vervangen programmabestanden wordt tijdelijk een herstelkopie bewaard; bij een fout wordt de wijziging teruggedraaid. De handmatige gegevenssynchronisatie naar GitHub blijft een afzonderlijke functie.
+
+
+### Eenmalige activering op een bestaande installatie
+
+Een bestaande installatie waarvan de startbestanden nog geen updater bevatten, moet één keer worden geactiveerd:
+
+1. Download [enable-auto-updates.ps1](https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.19-voorzichtig/examenverwerker/0.19/enable-auto-updates.ps1) naar dezelfde map als `start.bat`.
+2. Open PowerShell in die map en voer uit: `powershell -NoProfile -ExecutionPolicy Bypass -File .\enable-auto-updates.ps1`.
+3. Start de Examenverwerker daarna steeds met `start.bat`; controleren en bijwerken gebeurt voortaan automatisch.
+
+Deze eenmalige stap vervangt geen examendata en verwijdert geen instellingen.
