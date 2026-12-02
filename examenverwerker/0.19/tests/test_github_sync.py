@@ -87,10 +87,15 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
 
         self.assertFalse(warnings)
         remote_paths = list(files)
-        self.assertIn("bronnenregister.json", remote_paths)
-        self.assertIn("BRONVERMELDINGEN.md", remote_paths)
-        self.assertIn("learning/examenverwerker-leerdataset.json", remote_paths)
-        self.assertIn("learning/diagnostics.json", remote_paths)
+        sync_root = "examenverwerker/0.19/synced-data/"
+        self.assertIn(sync_root + "bronnenregister.json", remote_paths)
+        self.assertIn(sync_root + "BRONVERMELDINGEN.md", remote_paths)
+        self.assertIn(sync_root + "learning/examenverwerker-leerdataset.json", remote_paths)
+        self.assertIn(sync_root + "learning/diagnostics.json", remote_paths)
+        self.assertIn(sync_root + "README.md", remote_paths)
+        # Synchronisatiebestanden mogen de website-root of haar README niet raken.
+        self.assertNotIn("README.md", remote_paths)
+        self.assertNotIn("sync-manifest.json", remote_paths)
         diagnostics = json.loads(files["learning/diagnostics.json"].decode("utf-8"))
         self.assertFalse(diagnostics["policy"]["contains_question_or_answer_text"])
         self.assertTrue(diagnostics["policy"]["teacher_review_required"])
@@ -109,7 +114,7 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
 
         files, _warnings = _snapshot(self.root, self.store)
 
-        self.assertFalse(any(path.startswith("exams/") for path in files))
+        self.assertFalse(any(path.startswith("examenverwerker/0.19/synced-data/exams/") for path in files))
         dataset = json.loads(files["learning/examenverwerker-leerdataset.json"].decode("utf-8"))
         self.assertEqual(dataset["exam_count"], 0)
 
