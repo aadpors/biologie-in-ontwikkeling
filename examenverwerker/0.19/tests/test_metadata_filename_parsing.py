@@ -50,6 +50,30 @@ class FilenameMetadataTests(unittest.TestCase):
                 result = _filename_metadata(f"vw-1018-a-24-2-{code}-spr")
                 self.assertEqual(result["document_type"], document_type)
 
+    def test_official_cv_supplement_suffix_c_a_is_recognised(self):
+        result = _filename_metadata("vw-1018-a-24-1-c-a")
+
+        self.assertEqual(result["level"], "vwo")
+        self.assertEqual(result["year"], 2024)
+        self.assertEqual(result["period"], 1)
+        self.assertEqual(
+            result["document_type"],
+            "aanvulling_correctievoorschrift",
+        )
+
+    def test_numbered_cv_supplement_suffix_c_a1_0_is_recognised(self):
+        # De underscore in de versienaam wordt door de tokenizer gesplitst.
+        # De samengestelde documentcode moet desondanks herkenbaar blijven.
+        result = _filename_metadata("ha-1018-a-26-1-c-a1_0")
+
+        self.assertEqual(result["level"], "havo")
+        self.assertEqual(result["year"], 2026)
+        self.assertEqual(result["period"], 1)
+        self.assertEqual(
+            result["document_type"],
+            "aanvulling_correctievoorschrift",
+        )
+
     @patch("examenverwerker.metadata.extract_first_page_text")
     def test_suggest_metadata_combines_filename_and_first_page(self, extract_text):
         extract_text.return_value = "Biologie\nVWO\nCentraal examen 2024\nTijdvak 2"
