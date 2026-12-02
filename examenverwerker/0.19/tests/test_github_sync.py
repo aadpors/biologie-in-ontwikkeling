@@ -229,7 +229,11 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
         self.store.complete_step(
             "local-id-that-must-not-leak",
             "opgaven_starts",
-            {"accepted_questions": [1, 2]},
+            {
+                "accepted_questions": [1, 2],
+                "preview_url": "blob:http://localhost/temporary-preview",
+                "preview_base64": "data:image/png;base64,LOCAL-IMAGE-DATA",
+            },
         )
         self.store.record_fragment_feedback(
             "local-id-that-must-not-leak",
@@ -268,6 +272,13 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
                 ).fetchone()
                 self.assertEqual(feedback["exam_id"], exam["id"])
                 self.assertEqual(feedback["id"], 1)
+
+                evidence = json.loads(connection.execute(
+                    "SELECT evidence_json FROM steps WHERE step_key='opgaven_starts'"
+                ).fetchone()[0])
+                self.assertNotIn("preview_url", evidence)
+                self.assertNotIn("preview_base64", evidence)
+                self.assertEqual(evidence["accepted_questions"], [1, 2])
 
                 publication = json.loads(connection.execute(
                     "SELECT snapshot_json FROM publication_versions"
