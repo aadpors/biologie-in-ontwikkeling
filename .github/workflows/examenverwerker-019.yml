@@ -121,6 +121,16 @@ jobs:
           $packageDirectory = Join-Path $env:RUNNER_TEMP 'examenverwerker-0.19.16-test'
           New-Item -ItemType Directory -Force -Path $packageDirectory | Out-Null
           Copy-Item -Path (Join-Path (Get-Location) '*') -Destination $packageDirectory -Recurse -Force
+          # Examenbestanden en lokale runtime-informatie horen niet in het
+          # downloadbare programmaupdatepakket. De testgebruiker behoudt zijn
+          # eigen lokale bibliotheek; de package bevat uitsluitend programmatuur.
+          Remove-Item -Recurse -Force (Join-Path $packageDirectory 'synced-data') -ErrorAction SilentlyContinue
+          Remove-Item -Recurse -Force (Join-Path $packageDirectory 'data') -ErrorAction SilentlyContinue
+          Remove-Item -Force (Join-Path $packageDirectory '.github-sync-config.json') -ErrorAction SilentlyContinue
+          Remove-Item -Force (Join-Path $packageDirectory '.github-sync-state.json') -ErrorAction SilentlyContinue
+          Remove-Item -Force (Join-Path $packageDirectory '.github-sync-status.json') -ErrorAction SilentlyContinue
+          Remove-Item -Force (Join-Path $packageDirectory '.auto-update-state.json') -ErrorAction SilentlyContinue
+          Remove-Item -Recurse -Force (Join-Path $packageDirectory '.auto-update-backup') -ErrorAction SilentlyContinue
           Write-Host "Schone testmap gemaakt: $packageDirectory"
 
       # Dit is het artifact waarnaar de README verwijst. Het bevat de
