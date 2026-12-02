@@ -3699,7 +3699,8 @@ async function refreshGithubSyncStatus() {
 
     const details = [];
     if (status.repository) details.push(status.repository + '/' + status.branch);
-    if (status.running) details.push('Synchronisatie loopt op de achtergrond.');
+    if (status.running && status.last_status === 'retrying') details.push(status.last_message);
+    else if (status.running) details.push('Synchronisatie loopt op de achtergrond.');
     else if (status.restore_blocked && status.remote_data_message) details.push(status.remote_data_message);
     else if (status.last_message) details.push(status.last_message);
     if (status.remote_data_status === 'restored') details.push(status.remote_data_message);
@@ -3735,7 +3736,7 @@ async function refreshGithubSyncStatus() {
           `${remaining} resterend`,
           batch,
           current,
-          status.last_status === 'error' ? status.last_message : ''
+          (status.last_status === 'error' || status.last_status === 'retrying') ? status.last_message : ''
         ].filter(Boolean).join(' · ');
       }
     }
