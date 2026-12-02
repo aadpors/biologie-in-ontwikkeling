@@ -14,6 +14,8 @@ import hashlib
 import json
 import logging
 import re
+import shutil
+import sqlite3
 import threading
 import time
 import tempfile
@@ -22,7 +24,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from io import BytesIO
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 import fitz
@@ -674,6 +676,434 @@ def _branch_head(token: str, repository: str, branch: str) -> str:
             "en er is niets naar een andere branch geschreven."
         ) from exc
     return str(ref["object"]["sha"])
+
+
+
+
+def _remote_manifest(token: str, repository: str, branch: str):
+    """Lees de remote synchronisatiemanifestatie vanaf de actuele branch-head.
+
+    De Git Trees API levert alle paden in één request. Een afgekapt resultaat
+    wordt geweigerd: een onvolledige bestandslijst mag nooit als volledige
+    back-up worden behandeld.
+    """
+    head = _branch_head(token, repository, branch)
+    commit = _request(token, "GET", f"/repos/{repository}/git/commits/{head}")
+    tree_sha = str((commit.get("tree") or {}).get("sha") or "")
+    if not tree_sha:
+        raise GitHubSyncError("GitHub gaf geen geldige tree voor de actuele branch terug.")
+    tree = _request(
+        token, "GET", f"/repos/{repository}/git/trees/{tree_sha}?recursive=1"
+    )
+    if tree.get("truncated"):
+        raise GitHubSyncError(
+            "GitHub gaf een afgekapt gegevensoverzicht terug. "
+            "Herstel en synchronisatie zijn uit voorzorg geblokkeerd."
+        )
+    entries = {
+        str(item.get("path")): item
+        for item in tree.get("tree", [])
+        if isinstance(item, dict) and item.get("type") == "blob"
+    }
+    manifest_path = f"{SYNC_DATA_DIR}/sync-manifest.json"
+    manifest_entry = entries.get(manifest_path)
+    if not manifest_entry:
+        return head, None, entries, None
+
+    payload = _request(
+        token, "GET",
+        f"/repos/{repository}/git/blobs/{manifest_entry['sha']}",
+    )
+    if payload.get("encoding") != "base64" or not isinstance(payload.get("content"), str):
+        raise GitHubSyncError("De remote synchronisatiemanifestatie is niet leesbaar.")
+    try:
+        manifest_bytes = base64.b64decode(payload["content"], validate=False)
+        manifest = json.loads(manifest_bytes.decode("utf-8"))
+    except (ValueError, UnicodeDecodeError, TypeError) as exc:
+        raise GitHubSyncError("De remote synchronisatiemanifestatie is ongeldig.") from exc
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("files"), list):
+        raise GitHubSyncError("De remote synchronisatiemanifestatie mist de bestandenlijst.")
+    return head, manifest, entries, manifest_bytes
+
+
+def _download_blob(token: str, repository: str, entry: dict) -> bytes:
+    """Download één onveranderlijke Git-blob en controleer de verwachte grootte."""
+    sha = str(entry.get("sha") or "")
+    if not sha:
+        raise GitHubSyncError("Een remote bestand heeft geen Git-blobhash.")
+    payload = _request(token, "GET", f"/repos/{repository}/git/blobs/{sha}")
+    if payload.get("encoding") != "base64" or not isinstance(payload.get("content"), str):
+        raise GitHubSyncError("GitHub gaf geen bruikbare bestandsinhoud terug.")
+    try:
+        data = base64.b64decode(payload["content"], validate=False)
+    except (ValueError, TypeError) as exc:
+        raise GitHubSyncError("Een remote bestand kon niet worden gedecodeerd.") from exc
+    expected_size = entry.get("size")
+    if expected_size is not None and len(data) != int(expected_size):
+        raise GitHubSyncError("Een remote bestand heeft een onverwachte bestandsgrootte.")
+    return data
+
+
+def _sqlite_snapshot(path: Path) -> bytes:
+    """Maak via SQLite zelf een consistente momentopname voor hashvergelijking."""
+    with tempfile.TemporaryDirectory(prefix="examenverwerker-check-") as temporary:
+        destination = Path(temporary) / "database.sqlite3"
+        source = sqlite3.connect(path)
+        target = sqlite3.connect(destination)
+        try:
+            source.backup(target, pages=256, sleep=0.01)
+            check = target.execute("PRAGMA integrity_check").fetchone()
+            if not check or check[0] != "ok":
+                raise GitHubSyncError("De lokale database faalt voor de integriteitscontrole.")
+            target.commit()
+        finally:
+            target.close()
+            source.close()
+        return destination.read_bytes()
+
+
+def _database_exam_keys(database_path: Path) -> tuple[dict[str, str], list[dict]]:
+    """Koppel de privacyvriendelijke remote examensleutel aan het lokale examen-ID."""
+    connection = sqlite3.connect(database_path)
+    connection.row_factory = sqlite3.Row
+    try:
+        exams = connection.execute("SELECT id FROM exams ORDER BY id").fetchall()
+        documents = connection.execute(
+            "SELECT exam_id, filename, relative_path, sha256, metadata_json, page_count "
+            "FROM documents ORDER BY exam_id, id"
+        ).fetchall()
+    finally:
+        connection.close()
+
+    by_exam: dict[str, list[dict]] = {}
+    all_documents = []
+    for row in documents:
+        item = dict(row)
+        by_exam.setdefault(str(row["exam_id"]), []).append(item)
+        all_documents.append(item)
+
+    mapping: dict[str, str] = {}
+    for exam in exams:
+        local_id = str(exam["id"])
+        key = _pseudonymous_exam_key(local_id, by_exam.get(local_id, []))
+        if key:
+            mapping[key] = local_id
+    return mapping, all_documents
+
+
+def _check_local_files_against_baseline(
+    root: Path, database_path: Path, source_hashes: dict[str, str]
+) -> list[str]:
+    """Zoek lokale bestanden die sinds de laatst bevestigde sync zijn gewijzigd."""
+    exam_keys, _documents = _database_exam_keys(database_path)
+    conflicts: list[str] = []
+    allowed = {".pdf", ".png", ".jpg", ".jpeg", ".webp", ".json"}
+
+    for key, local_id in exam_keys.items():
+        exam_root = (root / "exams" / local_id).resolve()
+        exams_root = (root / "exams").resolve()
+        if exams_root not in exam_root.parents or not exam_root.is_dir():
+            continue
+        for local_file in exam_root.rglob("*"):
+            if not local_file.is_file() or local_file.suffix.lower() not in allowed:
+                continue
+            if any(part.startswith(".") or part == "__pycache__" for part in local_file.parts):
+                continue
+            relative = local_file.relative_to(exam_root).as_posix()
+            remote_relative = relative
+            # Grote stitched PNG's worden op GitHub als JPEG bewaard, maar de
+            # bronhash blijft die van de lokale PNG. Vergelijk daarom dezelfde
+            # bron met de JPEG-vermelding uit het manifest.
+            if local_file.name == "exam-long.png":
+                jpeg_path = (
+                    f"{SYNC_DATA_DIR}/exams/{key}/"
+                    + relative[:-4] + ".jpg"
+                )
+                if jpeg_path in source_hashes:
+                    remote_relative = relative[:-4] + ".jpg"
+            remote_path = f"{SYNC_DATA_DIR}/exams/{key}/{remote_relative}"
+            expected = source_hashes.get(remote_path)
+            try:
+                actual = _sha(local_file.read_bytes())
+            except OSError:
+                conflicts.append(relative)
+                continue
+            if not expected or actual != expected:
+                conflicts.append(relative)
+    return conflicts
+
+
+def restore_remote_data(root: Path) -> dict:
+    """Herstel de laatst bevestigde remote database en examenbestanden vóór Store-start.
+
+    Automatisch herstel is uitsluitend toegestaan wanneer er geen lokale
+    database bestaat of wanneer de lokale database aantoonbaar gelijk is aan
+    de laatst bevestigde synchronisatiebasis. Bij lokale wijzigingen, ontbrekende
+    vergelijkingsgegevens of twijfel wordt niets overschreven en wordt verdere
+    upload geblokkeerd totdat de situatie veilig kan worden beoordeeld.
+    """
+    root = Path(root)
+    root.mkdir(parents=True, exist_ok=True)
+    config = _config(root)
+    repository_value = str(config.get("repository") or "")
+    branch = str(config.get("branch") or DEFAULT_BRANCH)
+    if not repository_value or branch != DEFAULT_BRANCH:
+        _status(root, restore_checked=False, restore_blocked=False)
+        return {"status": "not_configured", "restored": False}
+
+    try:
+        repository = _repo_name(repository_value)
+        token = _token(repository)
+        head, manifest, tree_entries, manifest_bytes = _remote_manifest(
+            token, repository, branch
+        )
+        if manifest is None:
+            _status(
+                root, restore_checked=True, restore_blocked=False,
+                remote_data_status="no_remote_snapshot",
+                remote_data_message="Er is nog geen remote gegevensmomentopname; de eerste synchronisatie maakt die aan.",
+            )
+            return {"status": "no_remote_snapshot", "restored": False}
+
+        database_info = manifest.get("database_snapshot") or {}
+        database_path = str(database_info.get("path") or "")
+        if not database_path:
+            # Oudere synchronisaties hadden nog geen databaseback-up. Laat de
+            # huidige computer de eerste complete back-up publiceren, maar
+            # verzin geen restorebasis voor een tweede computer.
+            _status(
+                root, restore_checked=True, restore_blocked=False,
+                remote_data_status="legacy_remote_snapshot",
+                remote_data_message="De remote bestanden zijn ouder dan de databaseback-upfunctie. De volgende synchronisatie maakt een complete momentopname.",
+            )
+            return {"status": "legacy_remote_snapshot", "restored": False}
+
+        local_database = root / "examenverwerker.sqlite3"
+        state = _read(root / STATE, {})
+        baseline_hash = str(state.get("database_sha256") or "")
+        remote_hash = str(database_info.get("sha256") or "")
+        if not remote_hash or database_info.get("format") != "sqlite3+gzip":
+            raise GitHubSyncError("De remote databaseback-up mist een geldige hash of indeling.")
+
+        local_hash = None
+        if local_database.is_file():
+            if not baseline_hash:
+                raise GitHubSyncError(
+                    "Er staat al een lokale database, maar deze computer heeft geen "
+                    "bekende synchronisatiebasis. Automatisch herstellen is daarom "
+                    "geblokkeerd om lokale gegevens niet te overschrijven."
+                )
+            local_hash = _sha(_sqlite_snapshot(local_database))
+            if local_hash != baseline_hash:
+                raise GitHubSyncError(
+                    "De lokale database bevat wijzigingen sinds de laatste bevestigde "
+                    "synchronisatie. Remote herstel is geblokkeerd; er wordt niets overschreven."
+                )
+            if remote_hash != baseline_hash:
+                source_hashes = state.get("source_files") or {}
+                if not source_hashes:
+                    raise GitHubSyncError(
+                        "De database lijkt lokaal ongewijzigd, maar er ontbreekt een "
+                        "bestandsvergelijking. Herstel is uit voorzorg geblokkeerd."
+                    )
+                changed_files = _check_local_files_against_baseline(
+                    root, local_database, source_hashes
+                )
+                if changed_files:
+                    raise GitHubSyncError(
+                        "Lokale examenbestanden wijken af van de laatst bevestigde "
+                        "synchronisatie. Herstel is geblokkeerd; controleer eerst: "
+                        + ", ".join(changed_files[:5])
+                    )
+            elif local_hash == remote_hash:
+                _status(
+                    root, restore_checked=True, restore_blocked=False,
+                    remote_data_status="up_to_date",
+                    remote_data_message="De lokale database is gelijk aan de nieuwste remote momentopname.",
+                )
+                return {"status": "up_to_date", "restored": False}
+
+        database_entry = tree_entries.get(database_path)
+        if not database_entry:
+            raise GitHubSyncError("De databaseback-up staat niet in de remote Git-boom.")
+        compressed = _download_blob(token, repository, database_entry)
+        if _sha(compressed) != str(database_info.get("compressed_sha256") or ""):
+            raise GitHubSyncError("De hash van de gecomprimeerde databaseback-up klopt niet.")
+        try:
+            raw_database = gzip.decompress(compressed)
+        except (OSError, EOFError) as exc:
+            raise GitHubSyncError("De remote databaseback-up is geen geldige gzip-inhoud.") from exc
+        if _sha(raw_database) != remote_hash:
+            raise GitHubSyncError("De hash van de uitgepakte databaseback-up klopt niet.")
+
+        with tempfile.TemporaryDirectory(
+            prefix="examenverwerker-restore-", dir=root
+        ) as temporary:
+            staging = Path(temporary)
+            staged_database = staging / "database.sqlite3"
+            staged_database.write_bytes(raw_database)
+
+            connection = sqlite3.connect(staged_database)
+            try:
+                check = connection.execute("PRAGMA integrity_check").fetchone()
+                if not check or check[0] != "ok":
+                    raise GitHubSyncError("De remote database faalt voor de integriteitscontrole.")
+                required_tables = {
+                    "exams", "documents", "publication_versions",
+                    "fragment_learning_feedback", "steps", "step_reopen_baselines",
+                }
+                present_tables = {
+                    row[0] for row in connection.execute(
+                        "SELECT name FROM sqlite_master WHERE type='table'"
+                    ).fetchall()
+                }
+                if not required_tables.issubset(present_tables):
+                    raise GitHubSyncError("De remote database heeft een onbekend of onvolledig schema.")
+            finally:
+                connection.close()
+
+            exam_mapping, documents = _database_exam_keys(staged_database)
+            remote_file_entries = [
+                item for item in manifest.get("files", [])
+                if isinstance(item, dict)
+                and str(item.get("path", "")).startswith(f"{SYNC_DATA_DIR}/exams/")
+            ]
+            staged_files: list[tuple[Path, Path, str | None]] = []
+            for item in remote_file_entries:
+                remote_path = str(item.get("path") or "")
+                remote_parts = PurePosixPath(remote_path).parts
+                if len(remote_parts) < 7 or remote_parts[:4] != (
+                    *PurePosixPath(SYNC_DATA_DIR).parts, "exams"
+                ):
+                    continue
+                exam_key = remote_parts[4]
+                local_id = exam_mapping.get(exam_key)
+                if not local_id:
+                    raise GitHubSyncError(
+                        "Een remote examenbestand verwijst naar een onbekende examensleutel."
+                    )
+                relative_parts = remote_parts[5:]
+                relative = PurePosixPath(*relative_parts)
+                if relative.is_absolute() or ".." in relative.parts or "\\" in str(relative):
+                    raise GitHubSyncError("Een remote bestand bevat een onveilig relatief pad.")
+                if relative.suffix.lower() not in {".pdf", ".png", ".jpg", ".jpeg", ".webp", ".json"}:
+                    continue
+
+                target = root / "exams" / local_id / Path(*relative.parts)
+                source_hash = str(item.get("source_sha256") or item.get("sha256") or "")
+                if relative.name == "exam-long.jpg":
+                    # De upload kan een PNG naar JPEG hebben omgezet vanwege
+                    # GitHub's bloblimiet. Herstel de lokale bestandsnaam en
+                    # pixelafmetingen zodat bestaande workflowpaden blijven werken.
+                    target = target.with_suffix(".png")
+                if target.is_file():
+                    if source_hash and _sha(target.read_bytes()) == source_hash:
+                        continue
+                    raise GitHubSyncError(
+                        f"Het lokale bestand '{relative.as_posix()}' bestaat al met andere inhoud."
+                    )
+
+                blob_entry = tree_entries.get(remote_path)
+                if not blob_entry:
+                    raise GitHubSyncError(f"Het remote bestand '{relative.as_posix()}' ontbreekt in Git.")
+                data = _download_blob(token, repository, blob_entry)
+                if _sha(data) != str(item.get("sha256") or ""):
+                    raise GitHubSyncError(f"De inhoudshash van '{relative.as_posix()}' klopt niet.")
+                if relative.name == "exam-long.jpg":
+                    try:
+                        with Image.open(BytesIO(data)) as image:
+                            converted = BytesIO()
+                            image.convert("RGB").save(converted, format="PNG")
+                            data = converted.getvalue()
+                    except Exception as exc:
+                        raise GitHubSyncError("Een gesynchroniseerde stitched afbeelding kon niet worden hersteld.") from exc
+                staged_path = staging / "files" / local_id / Path(*relative.parts)
+                staged_path.parent.mkdir(parents=True, exist_ok=True)
+                staged_path.write_bytes(data)
+                staged_files.append((staged_path, target, source_hash))
+
+            # Controleer eerst of iedere in de database geregistreerde bron-PDF
+            # na herstel beschikbaar is en exact overeenkomt met de bronhash.
+            for document in documents:
+                relative = PurePosixPath(str(document.get("relative_path") or ""))
+                if relative.is_absolute() or ".." in relative.parts or "\\" in str(relative):
+                    raise GitHubSyncError("De database bevat een onveilig documentpad.")
+                local_target = root / Path(*relative.parts)
+                staged_match = next(
+                    (staged for staged, target, _hash_value in staged_files
+                     if target == local_target),
+                    None,
+                )
+                if staged_match and _sha(staged_match.read_bytes()) == str(document.get("sha256") or ""):
+                    continue
+                if local_target.is_file() and _sha(local_target.read_bytes()) == str(document.get("sha256") or ""):
+                    continue
+                raise GitHubSyncError(
+                    f"De bron-PDF '{document.get('filename')}' ontbreekt of heeft een afwijkende hash."
+                )
+
+            # Bewaar vóór vervanging een consistente lokale terugvalkopie.
+            if local_database.is_file():
+                backup_dir = root / ".sync-restore-backups"
+                backup_dir.mkdir(parents=True, exist_ok=True)
+                backup_path = backup_dir / (
+                    "examenverwerker-" + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S") + ".sqlite3"
+                )
+                backup_bytes = _sqlite_snapshot(local_database)
+                backup_path.write_bytes(backup_bytes)
+                backups = sorted(backup_dir.glob("examenverwerker-*.sqlite3"))
+                for obsolete in backups[:-3]:
+                    obsolete.unlink(missing_ok=True)
+
+            # Schrijf uitsluitend ontbrekende bestanden; bestaande bestanden
+            # zijn hierboven gecontroleerd en worden nooit stilzwijgend vervangen.
+            for staged_path, target, _source_hash in staged_files:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                staged_path.replace(target)
+            staged_database.replace(local_database)
+
+        remote_files = {
+            str(item["path"]): str(item["sha256"])
+            for item in manifest.get("files", [])
+            if isinstance(item, dict) and item.get("path") and item.get("sha256")
+        }
+        remote_files[f"{SYNC_DATA_DIR}/sync-manifest.json"] = _sha(manifest_bytes)
+        source_files = {
+            str(item["path"]): str(item.get("source_sha256") or item.get("sha256") or "")
+            for item in manifest.get("files", [])
+            if isinstance(item, dict)
+            and str(item.get("path", "")).startswith(f"{SYNC_DATA_DIR}/exams/")
+        }
+        _write(root / STATE, {
+            "repository": repository,
+            "branch": branch,
+            "last_commit": head,
+            "files": remote_files,
+            "source_files": source_files,
+            "database_sha256": remote_hash,
+            "database_snapshot_sha256": str(database_info.get("compressed_sha256") or ""),
+        })
+        _status(
+            root, restore_checked=True, restore_blocked=False,
+            remote_data_status="restored",
+            remote_data_message=(
+                "De nieuwste remote examenbibliotheek, database en tussentijdse "
+                "voortgang zijn veilig hersteld."
+            ),
+        )
+        return {"status": "restored", "restored": True, "exam_count": len(exam_mapping)}
+
+    except Exception as exc:
+        message = str(exc)
+        _status(
+            root, restore_checked=True, restore_blocked=True,
+            remote_data_status="blocked",
+            remote_data_message=message,
+            last_status="restore_blocked",
+            last_message=message,
+        )
+        LOGGER.exception("Remote gegevensherstel is uit voorzorg geblokkeerd.")
+        return {"status": "blocked", "restored": False, "message": message}
 
 
 def _make_batches(files: dict[str, bytes]) -> list[dict[str, bytes]]:
