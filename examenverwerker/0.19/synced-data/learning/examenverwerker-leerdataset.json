@@ -4,7 +4,7 @@
   "exam_count": 8,
   "reviewed_exam_count": 8,
   "holdout_candidate_count": 0,
-  "feedback_record_count": 46,
+  "feedback_record_count": 48,
   "exams": [
     {
       "exam_key": "564b6b3a936efeb7cc0b",
@@ -62589,6 +62589,1037 @@
             "confirmed": true
           }
         },
+        "opgaven_analyse": {
+          "status": "complete",
+          "evidence": {
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "open",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 2,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 3,
+                "question_type": "open",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 4,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 5,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 6,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 7,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 8,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 9,
+                "question_type": "open",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 10,
+                "question_type": "open",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 11,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "van co-evolutie",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "van convergentie",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "van het bottleneck effect",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 12,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "een hoge PA-productie    neemt af",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "een hoge PA-productie    neemt toe",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "een lage PA-productie     neemt af",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "een lage PA-productie     neemt toe",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 13,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 14,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 15,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "meiose   homologe delen worden uitgewisseld",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "meiose   niet-homologe delen worden uitgewisseld",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "mitose   homologe delen worden uitgewisseld",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "mitose    niet-homologe delen worden uitgewisseld",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 16,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 17,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "FSH",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "LH",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "progesteron",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 18,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 19,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "30",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "40",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "60",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "90",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "E",
+                    "text": "120",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 20,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 21,
+                "question_type": "open",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 22,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "Azra               Bernadien",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "Azra                  Claire",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "Bernadien          Azra",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "Bernadien            Claire",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "E",
+                    "text": "Claire              Azra",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "F",
+                    "text": "Claire              Bernadien",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 23,
+                "question_type": "open",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 24,
+                "question_type": "gesloten",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 25,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "remming replicatie",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "remming transcriptie",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "stimulering replicatie",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "stimulering transcriptie",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 26,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 27,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "endoplasmatisch reticulum       endoplasmatisch reticulum",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "endoplasmatisch reticulum       golgi-systeem",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "golgi-systeem                  endoplasmatisch reticulum",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "golgi-systeem                   golgi-systeem",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 28,
+                "question_type": "open",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 29,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 30,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 31,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 32,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 33,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 34,
+                "question_type": "open",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 35,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 36,
+                "question_type": "open",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 37,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 38,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 39,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 40,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "groot          dichtbij",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "groot         veraf",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "klein           dichtbij",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "klein          veraf",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 41,
+                "question_type": "open",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 42,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "0,0049 mm per generatie",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "0,0093 mm per generatie",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "0,15 mm per generatie",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "0,29 mm per generatie",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              }
+            ],
+            "reviewed_count": 42,
+            "reviewed_all_questions": true,
+            "document_sha256": "2082b058f3f64bac0e6347168b9f6b2608e25b5dfcd7a93e2dd519636414c191",
+            "automatic_questions": [
+              {
+                "question_number": 1,
+                "question_type": "open",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 2,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 3,
+                "question_type": "open",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 4,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 5,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 6,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 7,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 8,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 9,
+                "question_type": "open",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 10,
+                "question_type": "open",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 11,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "van co-evolutie",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "text": "van convergentie",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "text": "van het bottleneck effect",
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 12,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "een hoge PA-productie    neemt af",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "text": "een hoge PA-productie    neemt toe",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "text": "een lage PA-productie     neemt af",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "D",
+                    "text": "een lage PA-productie     neemt toe",
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 13,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 14,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 15,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "meiose   homologe delen worden uitgewisseld",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "text": "meiose   niet-homologe delen worden uitgewisseld",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "text": "mitose   homologe delen worden uitgewisseld",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "D",
+                    "text": "mitose    niet-homologe delen worden uitgewisseld",
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 16,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 17,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "FSH",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "text": "LH",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "text": "progesteron",
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 18,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 19,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "30",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "text": "40",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "text": "60",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "D",
+                    "text": "90",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "E",
+                    "text": "120",
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 20,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 21,
+                "question_type": "open",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 22,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "Azra               Bernadien",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "text": "Azra                  Claire",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "text": "Bernadien          Azra",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "D",
+                    "text": "Bernadien            Claire",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "E",
+                    "text": "Claire              Azra",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "F",
+                    "text": "Claire              Bernadien",
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 23,
+                "question_type": "open",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 24,
+                "question_type": "gesloten",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 25,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "remming replicatie",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "text": "remming transcriptie",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "text": "stimulering replicatie",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "D",
+                    "text": "stimulering transcriptie",
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 26,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 27,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "endoplasmatisch reticulum       endoplasmatisch reticulum",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "text": "endoplasmatisch reticulum       golgi-systeem",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "text": "golgi-systeem                  endoplasmatisch reticulum",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "D",
+                    "text": "golgi-systeem                   golgi-systeem",
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 28,
+                "question_type": "open",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 29,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 30,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 31,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 32,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 33,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 34,
+                "question_type": "open",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 35,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 36,
+                "question_type": "open",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 37,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 38,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 39,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 40,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "groot          dichtbij",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "text": "groot         veraf",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "text": "klein           dichtbij",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "D",
+                    "text": "klein          veraf",
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 41,
+                "question_type": "open",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 42,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "0,0049 mm per generatie",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "text": "0,0093 mm per generatie",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "text": "0,15 mm per generatie",
+                    "has_image": false
+                  },
+                  {
+                    "letter": "D",
+                    "text": "0,29 mm per generatie",
+                    "has_image": false
+                  }
+                ]
+              }
+            ],
+            "reviewed": true
+          }
+        },
         "opgaven_fragments": {
           "status": "complete",
           "evidence": {
@@ -67558,8 +68589,9 @@
           }
         }
       },
-      "reviewed_step_count": 2,
+      "reviewed_step_count": 3,
       "reviewed_steps": [
+        "opgaven_analyse",
         "opgaven_fragments",
         "opgaven_starts"
       ],
@@ -89245,6 +90277,1922 @@
       "record_key": "91f94a0db59de7498520",
       "reviewed_at": "2026-12-02 19:57:25",
       "revision": 1
+    },
+    {
+      "exam_key": "f525a72f519f8e8d725a",
+      "stage": "question_analysis:opgaven",
+      "source_sha256": "2082b058f3f64bac0e6347168b9f6b2608e25b5dfcd7a93e2dd519636414c191",
+      "automatic": {
+        "questions": {
+          "1": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "2": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "3": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "4": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "5": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "6": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "7": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "8": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "9": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "10": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "11": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "van co-evolutie",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "van convergentie",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "van het bottleneck effect",
+                "has_image": false
+              }
+            ]
+          },
+          "12": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "een hoge PA-productie    neemt af",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "een hoge PA-productie    neemt toe",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "een lage PA-productie     neemt af",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "een lage PA-productie     neemt toe",
+                "has_image": false
+              }
+            ]
+          },
+          "13": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "14": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "15": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "meiose   homologe delen worden uitgewisseld",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "meiose   niet-homologe delen worden uitgewisseld",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "mitose   homologe delen worden uitgewisseld",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "mitose    niet-homologe delen worden uitgewisseld",
+                "has_image": false
+              }
+            ]
+          },
+          "16": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "17": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "FSH",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "LH",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "progesteron",
+                "has_image": false
+              }
+            ]
+          },
+          "18": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "19": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "30",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "40",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "60",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "90",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "120",
+                "has_image": false
+              }
+            ]
+          },
+          "20": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "21": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "22": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "Azra               Bernadien",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "Azra                  Claire",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "Bernadien          Azra",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "Bernadien            Claire",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "Claire              Azra",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "Claire              Bernadien",
+                "has_image": false
+              }
+            ]
+          },
+          "23": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "24": {
+            "question_type": "gesloten",
+            "max_points": 1,
+            "options": []
+          },
+          "25": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "remming replicatie",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "remming transcriptie",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "stimulering replicatie",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "stimulering transcriptie",
+                "has_image": false
+              }
+            ]
+          },
+          "26": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "27": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "endoplasmatisch reticulum       endoplasmatisch reticulum",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "endoplasmatisch reticulum       golgi-systeem",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "golgi-systeem                  endoplasmatisch reticulum",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "golgi-systeem                   golgi-systeem",
+                "has_image": false
+              }
+            ]
+          },
+          "28": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "29": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "30": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "31": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "32": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "33": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "34": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "35": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "36": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "37": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "38": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "39": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "40": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "groot          dichtbij",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "groot         veraf",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "klein           dichtbij",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "klein          veraf",
+                "has_image": false
+              }
+            ]
+          },
+          "41": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "42": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "0,0049 mm per generatie",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "0,0093 mm per generatie",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "0,15 mm per generatie",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "0,29 mm per generatie",
+                "has_image": false
+              }
+            ]
+          }
+        }
+      },
+      "accepted": {
+        "questions": {
+          "1": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "2": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "3": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "4": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "5": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "6": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "7": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "8": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "9": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "10": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "11": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "van co-evolutie",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "van convergentie",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "van het bottleneck effect",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "12": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "een hoge PA-productie    neemt af",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "een hoge PA-productie    neemt toe",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "een lage PA-productie     neemt af",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "een lage PA-productie     neemt toe",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "13": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "14": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "15": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "meiose   homologe delen worden uitgewisseld",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "meiose   niet-homologe delen worden uitgewisseld",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "mitose   homologe delen worden uitgewisseld",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "mitose    niet-homologe delen worden uitgewisseld",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "16": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "17": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "FSH",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "LH",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "progesteron",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "18": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "19": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "30",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "40",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "60",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "90",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "120",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "20": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "21": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "22": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "Azra               Bernadien",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "Azra                  Claire",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "Bernadien          Azra",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "Bernadien            Claire",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "Claire              Azra",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "Claire              Bernadien",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "23": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "24": {
+            "question_type": "gesloten",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": true,
+            "reviewed": true
+          },
+          "25": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "remming replicatie",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "remming transcriptie",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "stimulering replicatie",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "stimulering transcriptie",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "26": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "27": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "endoplasmatisch reticulum       endoplasmatisch reticulum",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "endoplasmatisch reticulum       golgi-systeem",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "golgi-systeem                  endoplasmatisch reticulum",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "golgi-systeem                   golgi-systeem",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "28": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "29": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "30": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "31": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "32": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "33": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "34": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "35": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "36": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "37": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "38": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "39": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "40": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "groot          dichtbij",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "groot         veraf",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "klein           dichtbij",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "klein          veraf",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "41": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "42": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "0,0049 mm per generatie",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "0,0093 mm per generatie",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "0,15 mm per generatie",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "0,29 mm per generatie",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          }
+        }
+      },
+      "summary": {
+        "reviewed_by_user": true,
+        "reviewed_all_questions": true,
+        "question_count": 42,
+        "question_type_corrections": 0,
+        "point_corrections": 0,
+        "option_corrections": 0
+      },
+      "record_key": "471c14f38e6922996b54",
+      "reviewed_at": "2026-12-02 20:09:54",
+      "revision": 1
+    },
+    {
+      "exam_key": "f525a72f519f8e8d725a",
+      "stage": "question_analysis:opgaven",
+      "source_sha256": "2082b058f3f64bac0e6347168b9f6b2608e25b5dfcd7a93e2dd519636414c191",
+      "automatic": {
+        "questions": {
+          "1": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "2": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "3": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "4": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "5": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "6": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "7": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "8": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "9": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "10": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "11": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "van co-evolutie",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "van convergentie",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "van het bottleneck effect",
+                "has_image": false
+              }
+            ]
+          },
+          "12": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "een hoge PA-productie    neemt af",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "een hoge PA-productie    neemt toe",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "een lage PA-productie     neemt af",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "een lage PA-productie     neemt toe",
+                "has_image": false
+              }
+            ]
+          },
+          "13": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "14": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "15": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "meiose   homologe delen worden uitgewisseld",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "meiose   niet-homologe delen worden uitgewisseld",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "mitose   homologe delen worden uitgewisseld",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "mitose    niet-homologe delen worden uitgewisseld",
+                "has_image": false
+              }
+            ]
+          },
+          "16": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "17": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "FSH",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "LH",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "progesteron",
+                "has_image": false
+              }
+            ]
+          },
+          "18": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "19": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "30",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "40",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "60",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "90",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "120",
+                "has_image": false
+              }
+            ]
+          },
+          "20": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "21": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "22": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "Azra               Bernadien",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "Azra                  Claire",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "Bernadien          Azra",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "Bernadien            Claire",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "Claire              Azra",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "Claire              Bernadien",
+                "has_image": false
+              }
+            ]
+          },
+          "23": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "24": {
+            "question_type": "gesloten",
+            "max_points": 1,
+            "options": []
+          },
+          "25": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "remming replicatie",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "remming transcriptie",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "stimulering replicatie",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "stimulering transcriptie",
+                "has_image": false
+              }
+            ]
+          },
+          "26": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "27": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "endoplasmatisch reticulum       endoplasmatisch reticulum",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "endoplasmatisch reticulum       golgi-systeem",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "golgi-systeem                  endoplasmatisch reticulum",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "golgi-systeem                   golgi-systeem",
+                "has_image": false
+              }
+            ]
+          },
+          "28": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "29": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "30": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "31": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "32": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "33": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "34": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "35": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "36": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "37": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "38": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "39": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "40": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "groot          dichtbij",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "groot         veraf",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "klein           dichtbij",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "klein          veraf",
+                "has_image": false
+              }
+            ]
+          },
+          "41": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "42": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "0,0049 mm per generatie",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "0,0093 mm per generatie",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "0,15 mm per generatie",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "0,29 mm per generatie",
+                "has_image": false
+              }
+            ]
+          }
+        }
+      },
+      "accepted": {
+        "questions": {
+          "1": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "2": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "3": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "4": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "5": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "6": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "7": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "8": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "9": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "10": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "11": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "van co-evolutie",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "van convergentie",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "van het bottleneck effect",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "12": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "een hoge PA-productie    neemt af",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "een hoge PA-productie    neemt toe",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "een lage PA-productie     neemt af",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "een lage PA-productie     neemt toe",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "13": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "14": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "15": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "meiose   homologe delen worden uitgewisseld",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "meiose   niet-homologe delen worden uitgewisseld",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "mitose   homologe delen worden uitgewisseld",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "mitose    niet-homologe delen worden uitgewisseld",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "16": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "17": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "FSH",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "LH",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "progesteron",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "18": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "19": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "30",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "40",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "60",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "90",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "120",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "20": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "21": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "22": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "Azra               Bernadien",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "Azra                  Claire",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "Bernadien          Azra",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "Bernadien            Claire",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "Claire              Azra",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "Claire              Bernadien",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "23": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "24": {
+            "question_type": "gesloten",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": true,
+            "reviewed": true
+          },
+          "25": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "remming replicatie",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "remming transcriptie",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "stimulering replicatie",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "stimulering transcriptie",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "26": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "27": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "endoplasmatisch reticulum       endoplasmatisch reticulum",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "endoplasmatisch reticulum       golgi-systeem",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "golgi-systeem                  endoplasmatisch reticulum",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "golgi-systeem                   golgi-systeem",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "28": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "29": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "30": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "31": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "32": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "33": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "34": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "35": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "36": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "37": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "38": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "39": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "40": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "groot          dichtbij",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "groot         veraf",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "klein           dichtbij",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "klein          veraf",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "41": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "42": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "0,0049 mm per generatie",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "0,0093 mm per generatie",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "0,15 mm per generatie",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "0,29 mm per generatie",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          }
+        }
+      },
+      "summary": {
+        "reviewed_by_user": true,
+        "reviewed_all_questions": true,
+        "question_count": 42,
+        "question_type_corrections": 0,
+        "point_corrections": 0,
+        "option_corrections": 0
+      },
+      "record_key": "471c14f38e6922996b54",
+      "reviewed_at": "2026-12-02 20:10:03",
+      "revision": 2
     },
     {
       "exam_key": "f525a72f519f8e8d725a",
