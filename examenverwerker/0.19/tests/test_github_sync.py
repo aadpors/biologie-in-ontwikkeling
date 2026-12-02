@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import tempfile
+import urllib.error
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -16,11 +17,14 @@ import fitz
 from PIL import Image
 
 from examenverwerker.github_sync import (
+    _make_batches,
     _repo_name,
+    _request,
     _snapshot,
     _source_markdown,
     get_status,
     synchronise,
+    GitHubSyncError,
 )
 from examenverwerker.storage import Store
 
@@ -195,6 +199,118 @@ class GitHubSyncValidationTests(unittest.TestCase):
             self.assertEqual(second["last_status"], "up_to_date")
             self.assertEqual(second["files_uploaded"], 0)
             self.assertEqual(len(calls), first_call_count)
+
+
+class GitHubSyncBatchTests(unittest.TestCase):
+    def test_batches_obey_file_and_byte_limits(self):
+        files = {
+            "a.bin": b"1234",
+            "b.bin": b"5678",
+            "c.bin": b"90ab",
+            "d.bin": b"cdef",
+            "e.bin": b"ghij",
+        }
+        with patch("examenverwerker.github_sync.MAX_BATCH_FILES", 2), \
+             patch("examenverwerker.github_sync.MAX_BATCH_BYTES", 8):
+            batches = _make_batches(files)
+
+        self.assertEqual([len(batch) for batch in batches], [2, 2, 1])
+        self.assertTrue(all(
+            sum(len(data) for data in batch.values()) <= 8
+            for batch in batches
+        ))
+        self.assertEqual(
+            [path for batch in batches for path in batch],
+            sorted(files),
+        )
+
+    def test_http_502_is_retried_before_returning_success(self):
+        class FakeResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+            def read(self):
+                return b'{"ok": true}'
+
+        temporary_error = urllib.error.HTTPError(
+            "https://api.github.com/test", 502, "Bad Gateway",
+            {"Retry-After": "0"}, None,
+        )
+        with patch(
+            "examenverwerker.github_sync.urllib.request.urlopen",
+            side_effect=[temporary_error, FakeResponse()],
+        ) as urlopen, patch("examenverwerker.github_sync.time.sleep"):
+            result = _request("test-token", "GET", "/test")
+
+        self.assertEqual(result, {"ok": True})
+        self.assertEqual(urlopen.call_count, 2)
+
+    def test_successful_batches_are_checkpointed_and_skipped_on_retry(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / ".github-sync-config.json").write_text(json.dumps({
+                "repository": "aadpors/examen-data",
+                "branch": "main",
+            }), encoding="utf-8")
+
+            files = {f"file-{number:02}.txt": f"inhoud-{number}".encode()
+                     for number in range(4)}
+            branch_head = {"sha": "base-commit"}
+            commit_number = {"value": 0}
+            fail_second_batch_once = {"value": True}
+            successful_blob_paths = []
+
+            def fake_request(_token, method, endpoint, payload=None):
+                if method == "GET" and endpoint.endswith("/git/ref/heads/main"):
+                    return {"object": {"sha": branch_head["sha"]}}
+                if method == "GET" and "/git/commits/" in endpoint:
+                    return {"tree": {"sha": "tree-" + branch_head["sha"]}}
+                if method == "POST" and endpoint.endswith("/git/blobs"):
+                    if (branch_head["sha"] != "base-commit"
+                            and fail_second_batch_once["value"]):
+                        fail_second_batch_once["value"] = False
+                        raise GitHubSyncError("Simulated HTTP 502")
+                    successful_blob_paths.append(payload["content"])
+                    return {"sha": "blob-" + str(len(successful_blob_paths))}
+                if method == "POST" and endpoint.endswith("/git/trees"):
+                    return {"sha": "tree-new-" + str(commit_number["value"])}
+                if method == "POST" and endpoint.endswith("/git/commits"):
+                    commit_number["value"] += 1
+                    return {"sha": f"commit-{commit_number['value']}"}
+                if method == "PATCH" and endpoint.endswith("/git/refs/heads/main"):
+                    branch_head["sha"] = payload["sha"]
+                    return {}
+                raise AssertionError(f"Onverwachte API-aanroep: {method} {endpoint}")
+
+            patches = (
+                patch("examenverwerker.github_sync._token", return_value="test-token"),
+                patch("examenverwerker.github_sync._snapshot", return_value=(files, [])),
+                patch("examenverwerker.github_sync._request", side_effect=fake_request),
+                patch("examenverwerker.github_sync.MAX_BATCH_FILES", 2),
+                patch("examenverwerker.github_sync.MAX_BATCH_BYTES", 1024),
+            )
+            with patches[0], patches[1], patches[2], patches[3], patches[4]:
+                with self.assertRaises(GitHubSyncError):
+                    synchronise(root, None)
+
+                checkpoint = json.loads(
+                    (root / ".github-sync-state.json").read_text(encoding="utf-8")
+                )
+                self.assertEqual(len(checkpoint["files"]), 2)
+                self.assertEqual(branch_head["sha"], "commit-1")
+
+                result = synchronise(root, None)
+
+            self.assertEqual(result["last_status"], "success")
+            self.assertEqual(result["files_uploaded"], 2)
+            self.assertEqual(result["completed_files"], 2)
+            self.assertEqual(result["remaining_files"], 0)
+            self.assertEqual(len(successful_blob_paths), 4)
+            self.assertEqual(commit_number["value"], 2)
+
 
 
 if __name__ == "__main__":

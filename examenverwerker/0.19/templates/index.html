@@ -35,6 +35,11 @@
           <span id="githubSyncBadge" class="status-pill">Niet ingesteld</span>
         </div>
         <p id="githubSyncStatus" class="muted" role="status">Synchronisatie is nog niet ingesteld. Kies een GitHub-repository en geef een token met Contents read/write-rechten.</p>
+        <div id="githubSyncProgress" class="sync-progress" hidden aria-live="polite">
+          <div class="sync-progress-heading"><strong id="githubSyncProgressLabel">0 van 0 bestanden</strong><span>Uploadvoortgang</span></div>
+          <progress id="githubSyncProgressBar" max="100" value="0">0%</progress>
+          <p id="githubSyncProgressDetail" class="muted"></p>
+        </div>
         <form id="githubSyncForm" class="sync-settings-form">
           <label>GitHub-repository
             <input id="githubSyncRepository" type="text" placeholder="eigenaar/examenverwerker-data" autocomplete="off" required>

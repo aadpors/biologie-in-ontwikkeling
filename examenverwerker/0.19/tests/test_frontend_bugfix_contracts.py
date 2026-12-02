@@ -137,15 +137,15 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("TcpListener", batch)
         self.assertIn("CandidatePort", powershell)
         package_version = (root / "examenverwerker" / "__init__.py").read_text(encoding="utf-8")
-        self.assertIn('__version__ = "0.19.13"', package_version)
+        self.assertIn('__version__ = "0.19.14"', package_version)
         readme = (root / "README.md").read_text(encoding="utf-8")
         workflow = (root.parent.parent / ".github" / "workflows" / "examenverwerker-019.yml").read_text(encoding="utf-8")
-        self.assertIn("0.19.13", batch)
-        self.assertIn("0.19.13", powershell)
-        self.assertIn("# Examenverwerker 0.19.13", readme)
-        self.assertIn("examenverwerker-0.19.13-test", workflow)
+        self.assertIn("0.19.14", batch)
+        self.assertIn("0.19.14", powershell)
+        self.assertIn("# Examenverwerker 0.19.14", readme)
+        self.assertIn("examenverwerker-0.19.14-test", workflow)
         smoke_test = (root / "tools" / "windows_smoke_test.ps1").read_text(encoding="utf-8")
-        self.assertIn("$expectedVersion = '0.19.13'", smoke_test)
+        self.assertIn("$expectedVersion = '0.19.14'", smoke_test)
         self.assertIn("[regex]::Escape($expectedVersion)", smoke_test)
         self.assertNotIn("0.18.17", smoke_test)
         self.assertEqual(html.count("__APP_VERSION__"), 4)
@@ -316,6 +316,25 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertNotIn("render()", drag)
         self.assertIn("cancelAnimationFrame(boundaryDragFrame)", stop)
         self.assertIn("applyBoundaryPointer(false)", stop)
+
+
+    def test_github_sync_exposes_batch_progress_and_automatic_refresh(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        html = (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
+        css = APP_CSS.read_text(encoding="utf-8")
+        # Voortgang moet zonder handmatig verversen zichtbaar blijven en
+        # na een fout de checkpointinformatie behouden.
+        for element_id in [
+            "githubSyncProgress", "githubSyncProgressBar",
+            "githubSyncProgressLabel", "githubSyncProgressDetail",
+        ]:
+            self.assertIn(f'id="{element_id}"', html)
+        self.assertIn("window.setInterval(refreshGithubSyncStatus, 2500)", js)
+        self.assertIn("status.completed_files", js)
+        self.assertIn("status.remaining_files", js)
+        self.assertIn("status.progress_percent", js)
+        self.assertIn("status.uploaded_bytes", js)
+        self.assertIn(".sync-progress progress", css)
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,3 +1,15 @@
+# Wijzigingen Examenverwerker 0.19.14
+
+## 0.19.14 — robuuste, hervatbare GitHub-synchronisatie
+
+- Upload gewijzigde bestanden in kleine, deterministische batches (maximaal 10 bestanden en 8 MiB brondata per batch; een groter afzonderlijk bestand blijft een eigen batch).
+- Maak per batch een afzonderlijke Git-commit. De lokale hashstaat wordt na iedere geslaagde commit atomisch bijgewerkt.
+- Bij een fout of herstart worden eerder afgeronde batches overgeslagen; alleen nog ontbrekende of gewijzigde bestanden worden opnieuw aangeboden.
+- Tijdelijke HTTP-fouten (waaronder 408, 429, 500, 502, 503 en 504) en netwerk-time-outs krijgen maximaal vijf pogingen met oplopende wachttijden. Rate-limitheaders worden waar mogelijk gevolgd.
+- Verhoog de HTTP-time-out naar 180 seconden en log tijdelijke retries zonder tokens of documentinhoud te registreren.
+- Toon live voortgang: aantal bestanden, percentage, MB, batchnummer en huidig bestand. De status blijft na een fout beschikbaar.
+- Voeg regressietests toe voor batchgrenzen, HTTP 502-retry en hervatten na een mislukte batch.
+
 ## 0.19.13 — automatische GitHub-synchronisatie
 
 - Synchroniseer bron-PDF's, stitched afbeeldingen, snippets en JSON-evidence automatisch na metadata-bevestiging en afgeronde workflowstappen.

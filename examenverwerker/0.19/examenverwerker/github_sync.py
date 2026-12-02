@@ -12,6 +12,7 @@ import json
 import logging
 import re
 import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -30,7 +31,14 @@ SERVICE_NAME = "Examenverwerker GitHub Sync"
 CONFIG = ".github-sync-config.json"
 STATE = ".github-sync-state.json"
 STATUS = ".github-sync-status.json"
+# GitHub accepteert de blob-inhoud als Base64 in een JSON-verzoek.
+# De bestandsgrootte blijft daarom begrensd; batches beperken daarnaast de
+# omvang van iedere Git-tree/commit en maken hervatten na fouten mogelijk.
 MAX_BLOB = 45 * 1024 * 1024
+MAX_BATCH_FILES = 10
+MAX_BATCH_BYTES = 8 * 1024 * 1024
+MAX_REQUEST_ATTEMPTS = 5
+REQUEST_TIMEOUT_SECONDS = 180
 _lock = threading.Lock()
 _thread: threading.Thread | None = None
 _sync_requested_again = False
@@ -87,6 +95,14 @@ def _token(repository: str) -> str:
 
 
 def _request(token: str, method: str, endpoint: str, payload: dict | None = None) -> dict:
+    """Voer één GitHub API-verzoek uit met begrensde retries bij tijdelijke fouten.
+
+    Een 502/503/504 is vaak tijdelijk. In plaats van de hele synchronisatie
+    direct af te breken, proberen we hetzelfde verzoek opnieuw met oplopende
+    wachttijden. Een PATCH naar dezelfde commit is veilig opnieuw uit te voeren.
+    Definitieve fouten (bijvoorbeeld 401, 403 zonder rate-limit, 404 en 409)
+    worden direct als begrijpelijke fout teruggegeven.
+    """
     body = None if payload is None else json.dumps(payload).encode("utf-8")
     request = urllib.request.Request(
         "https://api.github.com" + endpoint, data=body, method=method,
@@ -98,28 +114,80 @@ def _request(token: str, method: str, endpoint: str, payload: dict | None = None
             **({"Content-Type": "application/json"} if body is not None else {}),
         },
     )
-    try:
-        with urllib.request.urlopen(request, timeout=90) as response:
-            raw = response.read()
-            return json.loads(raw.decode("utf-8")) if raw else {}
-    except urllib.error.HTTPError as exc:
+
+    for attempt in range(1, MAX_REQUEST_ATTEMPTS + 1):
         try:
-            detail = json.loads(exc.read().decode("utf-8")).get("message", "")
-        except Exception:
-            detail = ""
-        if exc.code in (401, 403):
-            message = "GitHub weigert toegang. Controleer het token en de Contents-rechten (read/write)."
-        elif exc.code == 404:
-            message = "Repository of branch niet gevonden. Controleer naam en toegangsrechten."
-        elif exc.code == 409:
-            message = "De GitHub-branch is ondertussen gewijzigd. Probeer opnieuw."
-        else:
-            message = f"GitHub gaf HTTP {exc.code} terug."
-        raise GitHubSyncError(message + ((" " + detail) if detail else "")) from exc
-    except (urllib.error.URLError, TimeoutError) as exc:
-        raise GitHubSyncError("GitHub is niet bereikbaar. De gegevens blijven lokaal bewaard.") from exc
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise GitHubSyncError("GitHub stuurde een ongeldig API-antwoord terug.") from exc
+            with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+                raw = response.read()
+                return json.loads(raw.decode("utf-8")) if raw else {}
+        except urllib.error.HTTPError as exc:
+            try:
+                raw_error = exc.read().decode("utf-8")
+                detail = json.loads(raw_error).get("message", "")
+            except Exception:
+                detail = ""
+
+            # GitHub gebruikt 403 ook voor rate limiting. Alleen in dat
+            # herkenbare geval behandelen we de fout als tijdelijk.
+            headers = exc.headers or {}
+            rate_limited = (
+                exc.code == 403
+                and (
+                    headers.get("X-RateLimit-Remaining") == "0"
+                    or headers.get("Retry-After") is not None
+                )
+            )
+            retryable = exc.code in (408, 429, 500, 502, 503, 504) or rate_limited
+            if retryable and attempt < MAX_REQUEST_ATTEMPTS:
+                wait_seconds = None
+                retry_after = headers.get("Retry-After")
+                reset_at = headers.get("X-RateLimit-Reset")
+                try:
+                    if retry_after is not None:
+                        wait_seconds = float(retry_after)
+                    elif rate_limited and reset_at is not None:
+                        wait_seconds = float(reset_at) - time.time()
+                except (TypeError, ValueError):
+                    wait_seconds = None
+                if wait_seconds is None:
+                    wait_seconds = min(2 ** attempt, 30)
+                wait_seconds = max(1.0, min(float(wait_seconds), 60.0))
+                LOGGER.warning(
+                    "Tijdelijke GitHub-fout HTTP %s bij %s %s; poging %s/%s over %.1f seconden.",
+                    exc.code, method, endpoint, attempt, MAX_REQUEST_ATTEMPTS, wait_seconds,
+                )
+                time.sleep(wait_seconds)
+                continue
+
+            if exc.code in (401, 403):
+                message = "GitHub weigert toegang. Controleer het token en de Contents-rechten (read/write)."
+            elif exc.code == 404:
+                message = "Repository of branch niet gevonden. Controleer naam en toegangsrechten."
+            elif exc.code == 409:
+                message = "De GitHub-branch is ondertussen gewijzigd. Probeer opnieuw."
+            else:
+                message = f"GitHub gaf HTTP {exc.code} terug."
+            retry_note = (
+                f" Na {attempt} pogingen."
+                if retryable and attempt >= MAX_REQUEST_ATTEMPTS else ""
+            )
+            raise GitHubSyncError(message + retry_note + ((" " + detail) if detail else "")) from exc
+        except (urllib.error.URLError, TimeoutError) as exc:
+            if attempt < MAX_REQUEST_ATTEMPTS:
+                wait_seconds = min(2 ** attempt, 30)
+                LOGGER.warning(
+                    "GitHub-netwerkverzoek %s %s mislukte; poging %s/%s over %s seconden: %s",
+                    method, endpoint, attempt, MAX_REQUEST_ATTEMPTS, wait_seconds, exc,
+                )
+                time.sleep(wait_seconds)
+                continue
+            raise GitHubSyncError(
+                f"GitHub is na {attempt} pogingen niet bereikbaar. De gegevens blijven lokaal bewaard."
+            ) from exc
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise GitHubSyncError("GitHub stuurde een ongeldig API-antwoord terug.") from exc
+
+    raise GitHubSyncError("Het GitHub-verzoek is onverwacht afgebroken.")
 
 
 def _repo_name(value: str) -> str:
@@ -159,18 +227,23 @@ def save_configuration(root: Path, repository: str, token: str, branch: str = "m
 
 
 def get_status(root: Path) -> dict:
+    """Lees de synchronisatiestatus, inclusief herstelbare voortgangsgegevens."""
     config = _config(root)
     status = _read(root / STATUS, {})
     # Een geforceerd afgesloten programma kan een oude status 'running'
     # achterlaten. Bij een nieuwe start bestaat de vorige thread niet meer;
-    # markeer die synchronisatie dan als onderbroken en laat opnieuw starten.
+    # markeer die synchronisatie dan als onderbroken. De reeds gecommitte
+    # batches zijn in STATE vastgelegd en worden bij hervatten overgeslagen.
     if status.get("running"):
         active_thread = _thread is not None and _thread.is_alive()
         if not active_thread:
             status.update({
                 "running": False,
                 "last_status": "interrupted",
-                "last_message": "De vorige synchronisatie is onderbroken. Start opnieuw om de laatste wijzigingen te verzenden.",
+                "last_message": (
+                    "De synchronisatie is onderbroken. Start opnieuw; reeds "
+                    "gesynchroniseerde batches worden overgeslagen."
+                ),
             })
             _write(root / STATUS, status)
     repository = str(config.get("repository") or "")
@@ -194,6 +267,15 @@ def get_status(root: Path) -> dict:
         "files_uploaded": int(status.get("files_uploaded", 0) or 0),
         "bytes_uploaded": int(status.get("bytes_uploaded", 0) or 0),
         "warnings": status.get("warnings", []),
+        "total_files": int(status.get("total_files", 0) or 0),
+        "completed_files": int(status.get("completed_files", 0) or 0),
+        "remaining_files": int(status.get("remaining_files", 0) or 0),
+        "total_bytes": int(status.get("total_bytes", 0) or 0),
+        "uploaded_bytes": int(status.get("uploaded_bytes", 0) or 0),
+        "progress_percent": int(status.get("progress_percent", 0) or 0),
+        "current_file": str(status.get("current_file") or ""),
+        "batch_number": int(status.get("batch_number", 0) or 0),
+        "total_batches": int(status.get("total_batches", 0) or 0),
     }
 
 
@@ -426,8 +508,84 @@ def _branch_head(token: str, repository: str, branch: str) -> str:
     return str(initial_commit["sha"])
 
 
+def _make_batches(files: dict[str, bytes]) -> list[dict[str, bytes]]:
+    """Verdeel gewijzigde bestanden in kleine, deterministische uploadbatches.
+
+    De bytegrens geldt voor de onbewerkte inhoud. Een individueel bestand dat
+    groter is dan de batchgrens krijgt een eigen batch; het wordt nooit samen
+    met andere blobs in één grote commit geplaatst.
+    """
+    batches: list[dict[str, bytes]] = []
+    current: dict[str, bytes] = {}
+    current_bytes = 0
+    for path, data in sorted(files.items()):
+        size = len(data)
+        if current and (
+            len(current) >= MAX_BATCH_FILES
+            or current_bytes + size > MAX_BATCH_BYTES
+        ):
+            batches.append(current)
+            current = {}
+            current_bytes = 0
+        current[path] = data
+        current_bytes += size
+    if current:
+        batches.append(current)
+    return batches
+
+
+def _commit_batch(
+    token: str,
+    repository: str,
+    branch: str,
+    batch: dict[str, bytes],
+    batch_number: int,
+    total_batches: int,
+) -> str:
+    """Maak één kleine commit voor een batch en geef de commit-hash terug.
+
+    De actuele branch-head wordt per batch opnieuw opgehaald. Daardoor bouwen
+    vervolgbatches op de laatst aangemaakte commit en worden externe updates
+    niet bewust overschreven.
+    """
+    head = _branch_head(token, repository, branch)
+    commit_info = _request(token, "GET", f"/repos/{repository}/git/commits/{head}")
+    entries = []
+    for path, data in sorted(batch.items()):
+        blob = _request(token, "POST", f"/repos/{repository}/git/blobs", {
+            "content": base64.b64encode(data).decode("ascii"),
+            "encoding": "base64",
+        })
+        entries.append({
+            "path": path, "mode": "100644", "type": "blob", "sha": blob["sha"],
+        })
+
+    tree = _request(token, "POST", f"/repos/{repository}/git/trees", {
+        "base_tree": commit_info["tree"]["sha"],
+        "tree": entries,
+    })
+    commit = _request(token, "POST", f"/repos/{repository}/git/commits", {
+        "message": (
+            f"Synchroniseer examenbestanden (batch {batch_number}/{total_batches}) "
+            + _now()
+        ),
+        "tree": tree["sha"],
+        "parents": [head],
+    })
+    _request(token, "PATCH", f"/repos/{repository}/git/refs/heads/{urllib.parse.quote(branch, safe='')}", {
+        "sha": commit["sha"], "force": False,
+    })
+    return str(commit["sha"])
+
+
 def synchronise(root: Path, store: Any) -> dict:
-    """Upload wijzigingen als één commit en bewaar pas daarna de lokale hashstaat."""
+    """Upload wijzigingen in kleine commits en leg elke geslaagde batch vast.
+
+    De lokale SQLite-database blijft de bron van waarheid. Na iedere batch
+    wordt de hashstaat atomisch opgeslagen. Als de app of verbinding daarna
+    uitvalt, bevat STATE dus al de bestanden van de afgeronde batches en
+    worden die bij de volgende synchronisatie niet opnieuw geüpload.
+    """
     config = _config(root)
     repository = _repo_name(config.get("repository", ""))
     branch = str(config.get("branch") or "main")
@@ -437,47 +595,150 @@ def synchronise(root: Path, store: Any) -> dict:
     if not isinstance(state, dict) or state.get("repository") != repository or state.get("branch") != branch:
         state = {"repository": repository, "branch": branch, "files": {}}
     previous = state.get("files") or {}
-    changed = {path: data for path, data in files.items() if previous.get(path) != _sha(data)}
+    changed = {
+        path: data for path, data in files.items()
+        if previous.get(path) != _sha(data)
+    }
+
     if not changed:
         result = {
-            "running": False, "last_status": "up_to_date",
+            "running": False,
+            "last_status": "up_to_date",
             "last_message": "GitHub bevat al de meest recente bevestigde gegevens.",
-            "last_sync_at": _now(), "files_uploaded": 0, "bytes_uploaded": 0,
+            "last_sync_at": _now(),
+            "files_uploaded": 0,
+            "bytes_uploaded": 0,
             "warnings": warnings,
+            "total_files": 0,
+            "completed_files": 0,
+            "remaining_files": 0,
+            "total_bytes": 0,
+            "uploaded_bytes": 0,
+            "progress_percent": 100,
+            "current_file": "",
+            "batch_number": 0,
+            "total_batches": 0,
         }
         _status(root, **result)
         return result
 
-    head = _branch_head(token, repository, branch)
-    commit_info = _request(token, "GET", f"/repos/{repository}/git/commits/{head}")
-    entries = []
-    bytes_uploaded = 0
-    for path, data in sorted(changed.items()):
-        blob = _request(token, "POST", f"/repos/{repository}/git/blobs", {
-            "content": base64.b64encode(data).decode("ascii"), "encoding": "base64",
-        })
-        entries.append({"path": path, "mode": "100644", "type": "blob", "sha": blob["sha"]})
-        bytes_uploaded += len(data)
-    tree = _request(token, "POST", f"/repos/{repository}/git/trees", {
-        "base_tree": commit_info["tree"]["sha"], "tree": entries,
-    })
-    commit = _request(token, "POST", f"/repos/{repository}/git/commits", {
-        "message": "Synchroniseer examenbestanden en leerdata " + _now(),
-        "tree": tree["sha"], "parents": [head],
-    })
-    _request(token, "PATCH", f"/repos/{repository}/git/refs/heads/{urllib.parse.quote(branch, safe='')}", {
-        "sha": commit["sha"], "force": False,
-    })
+    batches = _make_batches(changed)
+    total_files = len(changed)
+    total_bytes = sum(len(data) for data in changed.values())
+    uploaded_files = 0
+    uploaded_bytes = 0
+    committed_hashes = dict(previous)
+
+    # De voortgang wordt vóór de eerste netwerkactie opgeslagen. Ook wanneer
+    # de eerste blob mislukt, ziet de gebruiker daardoor aantallen en status.
+    _status(
+        root,
+        running=True,
+        last_status="running",
+        last_message=f"{total_files} gewijzigde bestanden verdeeld over {len(batches)} batches.",
+        files_uploaded=0,
+        bytes_uploaded=0,
+        total_files=total_files,
+        completed_files=0,
+        remaining_files=total_files,
+        total_bytes=total_bytes,
+        uploaded_bytes=0,
+        progress_percent=0,
+        current_file=next(iter(sorted(changed))),
+        batch_number=0,
+        total_batches=len(batches),
+        warnings=warnings,
+    )
+
+    last_commit = state.get("last_commit")
+    for batch_number, batch in enumerate(batches, start=1):
+        first_path = next(iter(sorted(batch)))
+        _status(
+            root,
+            running=True,
+            last_status="running",
+            last_message=(
+                f"Batch {batch_number} van {len(batches)}: "
+                f"{len(batch)} bestanden worden geüpload."
+            ),
+            completed_files=uploaded_files,
+            remaining_files=total_files - uploaded_files,
+            uploaded_bytes=uploaded_bytes,
+            progress_percent=round(100 * uploaded_bytes / max(1, total_bytes)),
+            current_file=first_path,
+            batch_number=batch_number,
+            total_batches=len(batches),
+        )
+
+        last_commit = _commit_batch(
+            token, repository, branch, batch, batch_number, len(batches)
+        )
+
+        # Schrijf na iedere geslaagde commit een atomische checkpoint. Een
+        # crash vóór deze write kan hoogstens één batch opnieuw laten uploaden.
+        for path, data in batch.items():
+            committed_hashes[path] = _sha(data)
+        state = {
+            "repository": repository,
+            "branch": branch,
+            "last_commit": last_commit,
+            "files": committed_hashes,
+        }
+        _write(root / STATE, state)
+
+        batch_bytes = sum(len(data) for data in batch.values())
+        uploaded_files += len(batch)
+        uploaded_bytes += batch_bytes
+        _status(
+            root,
+            running=True,
+            last_status="running",
+            last_message=(
+                f"Batch {batch_number} van {len(batches)} afgerond; "
+                f"{uploaded_files} van {total_files} bestanden gesynchroniseerd."
+            ),
+            last_commit=last_commit,
+            files_uploaded=uploaded_files,
+            bytes_uploaded=uploaded_bytes,
+            completed_files=uploaded_files,
+            remaining_files=total_files - uploaded_files,
+            uploaded_bytes=uploaded_bytes,
+            progress_percent=round(100 * uploaded_bytes / max(1, total_bytes)),
+            current_file="",
+            batch_number=batch_number,
+            total_batches=len(batches),
+        )
+
+    # De complete snapshot is nu bevestigd. Bewaar ook hashes van bestanden
+    # die al vóór deze implementatie op GitHub stonden, zodat de lokale
+    # checkpoint na de migratie weer een volledige inventaris bevat.
     _write(root / STATE, {
-        "repository": repository, "branch": branch, "last_commit": commit["sha"],
+        "repository": repository,
+        "branch": branch,
+        "last_commit": last_commit,
         "files": {path: _sha(data) for path, data in files.items()},
     })
     result = {
-        "running": False, "last_status": "success",
-        "last_message": f"{len(changed)} bestanden gesynchroniseerd naar {repository}/{branch}.",
-        "last_sync_at": _now(), "last_commit": commit["sha"],
-        "files_uploaded": len(changed), "bytes_uploaded": bytes_uploaded,
+        "running": False,
+        "last_status": "success",
+        "last_message": (
+            f"{uploaded_files} bestanden in {len(batches)} batches gesynchroniseerd "
+            f"naar {repository}/{branch}."
+        ),
+        "last_sync_at": _now(),
+        "last_commit": last_commit,
+        "files_uploaded": uploaded_files,
+        "bytes_uploaded": uploaded_bytes,
         "warnings": warnings,
+        "total_files": total_files,
+        "completed_files": total_files,
+        "remaining_files": 0,
+        "total_bytes": total_bytes,
+        "uploaded_bytes": total_bytes,
+        "progress_percent": 100,
+        "current_file": "",
+        "batch_number": len(batches),
+        "total_batches": len(batches),
     }
     _status(root, **result)
     return result
@@ -529,7 +790,13 @@ def start_background_sync(root: Path, store: Any) -> bool:
                 last_message="Er loopt een synchronisatie; de nieuwste wijzigingen zijn voor de volgende ronde ingepland.",
             )
             return False
-        _status(root, running=True, last_status="running", last_message="Synchronisatie wordt uitgevoerd.")
+        _status(
+            root, running=True, last_status="running",
+            last_message="Synchronisatie wordt voorbereid.",
+            total_files=0, completed_files=0, remaining_files=0,
+            total_bytes=0, uploaded_bytes=0, progress_percent=0,
+            current_file="", batch_number=0, total_batches=0,
+        )
         _thread = threading.Thread(
             target=_background,
             args=(root, store),

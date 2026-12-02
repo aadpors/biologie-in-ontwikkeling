@@ -3655,20 +3655,60 @@ async function refreshGithubSyncStatus() {
     if (repoInput && status.repository && !repoInput.value) repoInput.value = status.repository;
     if (branchInput && status.branch) branchInput.value = status.branch;
     if (badge) {
-      badge.textContent = status.running ? 'Bezig' : (status.configured ? 'Verbonden' : 'Niet ingesteld');
-      badge.classList.toggle('status-pill-success', Boolean(status.configured && !status.running));
+      badge.textContent = status.running
+        ? 'Bezig'
+        : (status.last_status === 'error' ? 'Fout' : (status.configured ? 'Verbonden' : 'Niet ingesteld'));
+      badge.classList.toggle('status-pill-success', Boolean(status.configured && !status.running && status.last_status !== 'error'));
     }
     if (nowButton) nowButton.disabled = !status.configured || status.running;
+
     const details = [];
     if (status.repository) details.push(status.repository + '/' + status.branch);
     if (status.running) details.push('Synchronisatie loopt op de achtergrond.');
     else if (status.last_message) details.push(status.last_message);
-    if (status.last_sync_at) details.push('Laatste synchronisatie: ' + new Date(status.last_sync_at).toLocaleString('nl-NL'));
+    if (status.last_sync_at) details.push('Laatste geslaagde synchronisatie: ' + new Date(status.last_sync_at).toLocaleString('nl-NL'));
     if (status.warnings?.length) details.push(status.warnings.length + ' aandachtspunt(en); zie hieronder.');
     statusTarget.textContent = details.join(' · ') || 'Nog niet ingesteld.';
+
+    // Toon de voortgang ook bij een fout of onderbreking. De aantallen komen
+    // uit de lokaal opgeslagen checkpoint en blijven na herstart beschikbaar.
+    const progressBox = $('#githubSyncProgress');
+    const progressBar = $('#githubSyncProgressBar');
+    const progressLabel = $('#githubSyncProgressLabel');
+    const progressDetail = $('#githubSyncProgressDetail');
+    const total = Number(status.total_files || 0);
+    if (progressBox) {
+      progressBox.hidden = total <= 0;
+      if (progressBar) progressBar.value = Number(status.progress_percent || 0);
+      if (progressLabel) {
+        progressLabel.textContent = `${Number(status.completed_files || 0)} van ${total} bestanden (${Number(status.progress_percent || 0)}%)`;
+      }
+      if (progressDetail) {
+        const uploadedMb = (Number(status.uploaded_bytes || 0) / 1048576).toFixed(1);
+        const totalMb = (Number(status.total_bytes || 0) / 1048576).toFixed(1);
+        const remaining = Number(status.remaining_files || 0);
+        const batch = status.total_batches
+          ? `Batch ${status.batch_number || 0} van ${status.total_batches}`
+          : '';
+        const current = status.current_file
+          ? `Bezig met: ${String(status.current_file).split('/').pop()}`
+          : '';
+        progressDetail.textContent = [
+          `${uploadedMb} van ${totalMb} MB`,
+          `${remaining} resterend`,
+          batch,
+          current,
+          status.last_status === 'error' ? status.last_message : ''
+        ].filter(Boolean).join(' · ');
+      }
+    }
+
     const message = $('#githubSyncMessage');
     if (status.last_status === 'error') setGithubSyncMessage(status.last_message, true);
     else if (status.warnings?.length) setGithubSyncMessage(status.warnings.join(' '));
+    else if (status.last_status === 'success' || status.last_status === 'up_to_date') {
+      setGithubSyncMessage(status.last_message);
+    }
   } catch (error) {
     statusTarget.textContent = 'Synchronisatiestatus niet beschikbaar: ' + error.message;
   }
@@ -3719,4 +3759,9 @@ function setupGithubSync() {
   };
   $('#githubSyncRefresh').onclick = refreshGithubSyncStatus;
   refreshGithubSyncStatus();
+  // Werk de status automatisch bij zolang de examenbibliotheek open is.
+  // Zo is de uploadvoortgang zichtbaar zonder handmatig vernieuwen.
+  if (!window.githubSyncPollingHandle) {
+    window.githubSyncPollingHandle = window.setInterval(refreshGithubSyncStatus, 2500);
+  }
 }

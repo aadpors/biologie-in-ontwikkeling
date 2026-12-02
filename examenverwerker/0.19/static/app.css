@@ -1319,3 +1319,12 @@
 .sync-actions .primary { margin-top: 0; }
 .status-pill-success { background: #e5f2eb; color: #26744b; }
 @media(max-width:800px) { .sync-settings-form { grid-template-columns: 1fr; } .sync-panel { padding: 18px; } }
+
+
+/* Voortgang van de incrementele GitHub-upload. */
+.sync-progress { margin: 14px 0 4px; padding: 12px 14px; border: 1px solid #dfe6e9; border-radius: 10px; background: #f8fafb; }
+.sync-progress[hidden] { display: none; }
+.sync-progress-heading { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 8px; color: #33434c; font-size: 13px; }
+.sync-progress-heading span { color: #71808a; font-size: 11px; }
+.sync-progress progress { display: block; width: 100%; height: 10px; overflow: hidden; border: 0; border-radius: 999px; accent-color: #287c58; }
+.sync-progress p { margin: 7px 0 0; font-size: 12px; overflow-wrap: anywhere; }
