@@ -676,11 +676,28 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
         files[attribution_path] = attribution_json
         source_hashes[attribution_path] = _sha(attribution_json)
 
-    # Bewaar ook de drie meest recente, handmatig gemaakte leeranalyses.
-    # Het pakket is inhoudsvrij en bevat geen leerling- of examenvraagteksten.
+    # Bewaar de drie meest recente handmatige analysepakketten en alle
+    # bijbehorende visuele grensoverlays. De JSON-rapporten en afbeeldingen
+    # vormen samen één reproduceerbare reviewset; oudere sets blijven in de
+    # Git-geschiedenis beschikbaar als aanvullende rollbackmogelijkheid.
     analysis_root = root / "learning-analysis"
     if analysis_root.is_dir():
-        for analysis_file in sorted(analysis_root.glob("analysis-*.json")):
+        recent_reports = sorted(
+            analysis_root.glob("analysis-*.json"),
+            key=lambda item: item.name,
+            reverse=True,
+        )[:3]
+        retained_prefixes = {
+            f"{report.stem}-boundary-"
+            for report in recent_reports
+        }
+        analysis_assets = list(recent_reports)
+        analysis_assets.extend(
+            overlay
+            for overlay in sorted(analysis_root.glob("analysis-*-boundary-*.png"))
+            if any(overlay.name.startswith(prefix) for prefix in retained_prefixes)
+        )
+        for analysis_file in sorted(analysis_assets, key=lambda item: item.name):
             if not analysis_file.is_file():
                 continue
             remote_path = f"{SYNC_DATA_DIR}/learning-analysis/{analysis_file.name}"
@@ -1741,7 +1758,17 @@ def restore_remote_data(root: Path) -> dict:
                 if len(parts) != len(expected_prefix) + 1 or parts[:-1] != expected_prefix:
                     raise GitHubSyncError("Een analysebestand bevat een onveilig remote pad.")
                 filename = parts[-1]
-                if not re.fullmatch(r"analysis-[0-9]{8}T[0-9]{12}Z\.json", filename):
+                valid_report_name = bool(
+                    re.fullmatch(r"analysis-[0-9]{8}T[0-9]{12}Z\.json", filename)
+                )
+                valid_overlay_name = bool(
+                    re.fullmatch(
+                        r"analysis-[0-9]{8}T[0-9]{12}Z-boundary-[a-f0-9]{20}-"
+                        r"(?:opgaven|uitwerkbijlage|correctievoorschrift|aanvulling_correctievoorschrift)\.png",
+                        filename,
+                    )
+                )
+                if not (valid_report_name or valid_overlay_name):
                     raise GitHubSyncError("Een analysebestand heeft een onverwachte bestandsnaam.")
                 target = root / "learning-analysis" / filename
                 source_hash = str(item.get("source_sha256") or item.get("sha256") or "")
