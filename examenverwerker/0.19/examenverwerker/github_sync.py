@@ -1244,6 +1244,8 @@ def _check_local_files_against_baseline(
             # inhoudelijke docentbeslissingen staan in SQLite. Een cache mag
             # daarom geen conflict blokkeren en wordt nooit over een bestaande
             # lokale cache heen geschreven.
+            if local_file.suffix.lower() == ".json":
+                continue
             if any(part.startswith(".") or part == "__pycache__" for part in local_file.parts):
                 continue
             relative = local_file.relative_to(exam_root).as_posix()
