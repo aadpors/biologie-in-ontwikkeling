@@ -547,7 +547,6 @@ def build_exam_learning_dataset(
     exam_keys: dict[str, str] = {}
 
     for exam in exams:
-        local_exam_id = exam.get("id")
         exam_key = _stable_learning_exam_key(exam)
         if not exam_key:
             # Zonder stabiele lokale sleutel kunnen we feedback en documenten
