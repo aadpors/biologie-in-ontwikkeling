@@ -935,7 +935,7 @@ async function renderRelationsStage() {
         } catch(error) { $('#relationsMessage').textContent=error.message; }
       });
     });
-    $('#repairUncertainAnswers, #repairUnverifiedScores').forEach(button=>button?.addEventListener('click',async()=>{
+    document.querySelectorAll('#repairUncertainAnswers, #repairUnverifiedScores').forEach(button=>button.addEventListener('click',async()=>{
       try {
         await api(`/api/exams/${state.examId}/steps/antwoorden/reopen`,{method:'POST'});
         await openWorkspace(state.examId);
