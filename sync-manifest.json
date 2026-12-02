@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "file_count": 2046,
+  "file_count": 2048,
   "files": [
     {
       "path": "BRONVERMELDINGEN.md",
@@ -3337,6 +3337,18 @@
       "sha256": "9fa9603c84384181bc3985a7724db5902ac5596e861359bc4844a946c2b4f244",
       "source_sha256": "9fa9603c84384181bc3985a7724db5902ac5596e861359bc4844a946c2b4f244",
       "size_bytes": 186908
+    },
+    {
+      "path": "exams/6ff10e6da5b33b42cac2/derived/opgaven_fragments/question-12-12-page-006.png",
+      "sha256": "56ea6cd324de4296dcd68bf765de6ad809f364f4f0e064e090142bdcec9af5d6",
+      "source_sha256": "56ea6cd324de4296dcd68bf765de6ad809f364f4f0e064e090142bdcec9af5d6",
+      "size_bytes": 20028
+    },
+    {
+      "path": "exams/6ff10e6da5b33b42cac2/derived/opgaven_fragments/question-13-13-page-006.png",
+      "sha256": "23bdb34399d9d056bcae86024c8c23349f5b937f0ca037777562ed01bec4b2a0",
+      "source_sha256": "23bdb34399d9d056bcae86024c8c23349f5b937f0ca037777562ed01bec4b2a0",
+      "size_bytes": 34183
     },
     {
       "path": "exams/6ff10e6da5b33b42cac2/derived/opgaven_fragments/selected-question-01-69dd683347c2.png",
@@ -12274,9 +12286,9 @@
     },
     {
       "path": "learning/examenverwerker-leerdataset.json",
-      "sha256": "423ff8a8eb6bb40e60c265440a49534868f928f6074dcbfe73f4d07adb77d610",
-      "source_sha256": "423ff8a8eb6bb40e60c265440a49534868f928f6074dcbfe73f4d07adb77d610",
-      "size_bytes": 2638282
+      "sha256": "242151c08d93fda2673ecc00b8d08a54be5ba76dbe896fae3102a0d33526742c",
+      "source_sha256": "242151c08d93fda2673ecc00b8d08a54be5ba76dbe896fae3102a0d33526742c",
+      "size_bytes": 2647497
     }
   ],
   "learning_dataset_schema": "2.1"
