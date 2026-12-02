@@ -217,6 +217,29 @@ class GitHubSyncValidationTests(unittest.TestCase):
     def test_sync_default_is_the_explicit_development_branch(self):
         self.assertEqual(DEFAULT_BRANCH, "bouw/examenverwerker-0.19-voorzichtig")
 
+    def test_old_main_configuration_is_not_reported_as_sync_ready(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / ".github-sync-config.json").write_text(json.dumps({
+                "repository": "aadpors/examen-data",
+                "branch": "main",
+            }), encoding="utf-8")
+            result = get_status(root)
+            self.assertEqual(result["branch"], DEFAULT_BRANCH)
+            self.assertFalse(result["configured"])
+
+    def test_sync_refuses_main_before_reading_token_or_snapshot(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / ".github-sync-config.json").write_text(json.dumps({
+                "repository": "aadpors/examen-data",
+                "branch": "main",
+            }), encoding="utf-8")
+            with patch("examenverwerker.github_sync._token") as token:
+                with self.assertRaisesRegex(GitHubSyncError, "alleen branch"):
+                    synchronise(root, None)
+            token.assert_not_called()
+
     def test_missing_configured_branch_never_falls_back_to_main(self):
         with patch(
             "examenverwerker.github_sync._request",
@@ -264,13 +287,13 @@ class GitHubSyncValidationTests(unittest.TestCase):
             root = Path(temporary)
             (root / ".github-sync-config.json").write_text(json.dumps({
                 "repository": "aadpors/examen-data",
-                "branch": "main",
+                "branch": DEFAULT_BRANCH,
             }), encoding="utf-8")
             calls = []
 
             def fake_request(token, method, endpoint, payload=None):
                 calls.append((method, endpoint, payload))
-                if method == "GET" and endpoint.endswith("/git/ref/heads/main"):
+                if method == "GET" and endpoint.endswith("/git/ref/heads/bouw%2Fexamenverwerker-0.19-voorzichtig"):
                     return {"object": {"sha": "base-commit"}}
                 if method == "GET" and endpoint.endswith("/git/commits/base-commit"):
                     return {"tree": {"sha": "base-tree"}}
@@ -280,7 +303,7 @@ class GitHubSyncValidationTests(unittest.TestCase):
                     return {"sha": "new-tree"}
                 if method == "POST" and endpoint.endswith("/git/commits"):
                     return {"sha": "new-commit"}
-                if method == "PATCH" and endpoint.endswith("/git/refs/heads/main"):
+                if method == "PATCH" and endpoint.endswith("/git/refs/heads/bouw%2Fexamenverwerker-0.19-voorzichtig"):
                     return {}
                 self.fail(f"Onverwachte GitHub API-aanroep: {method} {endpoint}")
 
@@ -434,7 +457,7 @@ class GitHubSyncBatchTests(unittest.TestCase):
             side_effect=fake_request,
         ):
             result = _commit_batch(
-                "test-token", "aadpors/examen-data", "main",
+                "test-token", "aadpors/examen-data", DEFAULT_BRANCH,
                 {"sample.txt": b"inhoud"}, 1, 1,
             )
 
