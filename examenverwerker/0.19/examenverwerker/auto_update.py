@@ -306,12 +306,8 @@ def check_and_apply(project_root: Path) -> dict[str, Any]:
             "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "managed_files": sorted(remote),
         }
-        temporary_state = root / (STATE_FILE + ".tmp")
-        temporary_state.write_text(
-            json.dumps(state, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-        )
-        os.replace(temporary_state, root / STATE_FILE)
+        # Leg eerst de rollbackinformatie vast. De nieuwe statefile wordt
+        # als laatste atomisch vervangen; bij een fout blijft de oude state actief.
         rollback_manifest = {
             "schema_version": 1,
             "from_commit": previous.get("commit"),
@@ -326,6 +322,12 @@ def check_and_apply(project_root: Path) -> dict[str, Any]:
             json.dumps(rollback_manifest, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
+        temporary_state = root / (STATE_FILE + ".tmp")
+        temporary_state.write_text(
+            json.dumps(state, ensure_ascii=False, indent=2) + "\\n",
+            encoding="utf-8",
+        )
+        os.replace(temporary_state, root / STATE_FILE)
     except Exception as exc:
         # Rollback van alle reeds vervangen bestanden; nieuwe bestanden worden
         # verwijderd en oude versies worden uit de back-up teruggezet.
@@ -355,6 +357,141 @@ def check_and_apply(project_root: Path) -> dict[str, Any]:
         "changed_files": len(changed),
         "deleted_files": len(deleted),
     }
+
+
+
+
+def rollback_latest(project_root: Path) -> dict[str, Any]:
+    """Zet de vorige programmaversie terug en pauzeert updates tot vrijgave."""
+    root = project_root.resolve()
+    current_state = _read_state(root)
+    current_commit = str(current_state.get("commit") or "")
+    backup_parent = root / BACKUP_DIR
+    candidates = sorted(
+        (path for path in backup_parent.iterdir() if path.is_dir()),
+        reverse=True,
+    ) if backup_parent.is_dir() else []
+
+    selected = None
+    manifest = None
+    for backup_root in candidates:
+        manifest_path = backup_root / "rollback-manifest.json"
+        if not manifest_path.is_file():
+            continue
+        try:
+            candidate = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if str(candidate.get("to_commit") or "") == current_commit:
+            selected = backup_root
+            manifest = candidate
+            break
+
+    if selected is None or manifest is None:
+        raise UpdateError(
+            "Er is geen bewaarde herstelset voor de huidige versie. "
+            "De updater heeft niets gewijzigd."
+        )
+    previous_state = manifest.get("previous_state") or {}
+    previous_commit = str(manifest.get("from_commit") or "")
+    if not previous_commit or str(previous_state.get("commit") or "") != previous_commit:
+        raise UpdateError(
+            "De herstelset bevat geen geldige vorige programmaversie; rollback is afgebroken."
+        )
+
+    overwritten = list(manifest.get("overwritten_files") or [])
+    added = list(manifest.get("added_files") or [])
+    deleted = list(manifest.get("deleted_files") or [])
+    restore_paths = sorted(set(overwritten + deleted))
+    remove_paths = sorted(set(added))
+
+    # Controleer alle paden en back-ups voordat de eerste wijziging plaatsvindt.
+    for relative in restore_paths:
+        backup = _safe_destination(selected, relative)
+        if not backup.is_file():
+            raise UpdateError(f"De rollbackkopie voor '{relative}' ontbreekt.")
+        _safe_destination(root, relative)
+    for relative in remove_paths:
+        _safe_destination(root, relative)
+
+    # Bewaar de huidige versie tijdelijk zodat ook een mislukte rollback
+    # volledig kan worden teruggedraaid.
+    with tempfile.TemporaryDirectory(prefix="examenverwerker-rollback-", dir=root) as temporary:
+        current_backup_root = Path(temporary)
+        existing_now: set[str] = set()
+        for relative in sorted(set(restore_paths + remove_paths)):
+            destination = _safe_destination(root, relative)
+            if destination.is_file():
+                staged = _safe_destination(current_backup_root, relative)
+                staged.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(destination, staged)
+                existing_now.add(relative)
+
+        try:
+            for relative in restore_paths:
+                source = _safe_destination(selected, relative)
+                destination = _safe_destination(root, relative)
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                staged = destination.with_name(destination.name + ".rollback-tmp")
+                shutil.copy2(source, staged)
+                os.replace(staged, destination)
+
+            for relative in remove_paths:
+                destination = _safe_destination(root, relative)
+                if destination.is_file():
+                    destination.unlink()
+
+            restored_state = dict(previous_state)
+            restored_state["rollback_pin"] = previous_commit
+            restored_state["rollback_from_commit"] = current_commit
+            restored_state["rollback_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            temporary_state = root / (STATE_FILE + ".rollback-tmp")
+            temporary_state.write_text(
+                json.dumps(restored_state, ensure_ascii=False, indent=2) + "\\n",
+                encoding="utf-8",
+            )
+            os.replace(temporary_state, root / STATE_FILE)
+        except Exception as exc:
+            # Herstel de huidige programmaversie wanneer de rollback zelf
+            # ergens halverwege faalt.
+            for relative in sorted(set(restore_paths + remove_paths)):
+                destination = _safe_destination(root, relative)
+                staged = _safe_destination(current_backup_root, relative)
+                if relative in existing_now and staged.is_file():
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(staged, destination)
+                elif destination.exists():
+                    destination.unlink()
+            temporary_state = root / (STATE_FILE + ".rollback-tmp")
+            temporary_state.unlink(missing_ok=True)
+            raise UpdateError(f"Rollback afgebroken; de huidige versie is hersteld: {exc}") from exc
+
+    return {
+        "rolled_back": True,
+        "from_commit": current_commit,
+        "to_commit": previous_commit,
+        "restored_files": len(restore_paths),
+        "removed_added_files": len(remove_paths),
+        "updates_paused": True,
+    }
+
+
+def resume_auto_updates(project_root: Path) -> dict[str, Any]:
+    """Hervat branch-updates nadat een rollback bewust is beoordeeld."""
+    root = project_root.resolve()
+    state = _read_state(root)
+    if not state.get("rollback_pin"):
+        return {"resumed": False, "message": "Er is geen rollbackpauze actief."}
+    state.pop("rollback_pin", None)
+    state.pop("rollback_from_commit", None)
+    state.pop("rollback_at", None)
+    temporary_state = root / (STATE_FILE + ".resume-tmp")
+    temporary_state.write_text(
+        json.dumps(state, ensure_ascii=False, indent=2) + "\\n",
+        encoding="utf-8",
+    )
+    os.replace(temporary_state, root / STATE_FILE)
+    return {"resumed": True, "commit": state.get("commit")}
 
 
 def main() -> int:
