@@ -211,6 +211,17 @@ def _safe_destination(root: Path, relative: str) -> Path:
 def check_and_apply(project_root: Path) -> dict[str, Any]:
     """Controleer de branch-head en pas alle codewijzigingen als één transactie toe."""
     root = project_root.resolve()
+    previous = _read_state(root)
+    # Een handmatige rollback zet een tijdelijke updatepauze. De volgende
+    # start mag de zojuist teruggezette versie niet direct weer overschrijven.
+    if previous.get("rollback_pin"):
+        return {
+            "updated": False,
+            "rollback_active": True,
+            "commit": str(previous.get("commit") or ""),
+            "changed_files": 0,
+            "message": "Handmatige rollback actief; automatische updates zijn gepauzeerd.",
+        }
     commit = _api_json(
         f"/repos/{OWNER}/{REPOSITORY}/commits/{urllib.parse.quote(BRANCH, safe='')}"
     )
@@ -223,10 +234,9 @@ def check_and_apply(project_root: Path) -> dict[str, Any]:
         f"/repos/{OWNER}/{REPOSITORY}/git/trees/{tree_sha}?recursive=1"
     )
     remote = _remote_files(tree)
-    previous = _read_state(root)
     previous_managed = set(previous.get("managed_files", []))
     staging = root / STAGING_DIR
-    backup_root = root / BACKUP_DIR / datetime.now().strftime("%Y%m%d-%H%M%S")
+    backup_root = root / BACKUP_DIR / datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-%f")
     shutil.rmtree(staging, ignore_errors=True)
     staging.mkdir(parents=True, exist_ok=True)
 
@@ -256,6 +266,13 @@ def check_and_apply(project_root: Path) -> dict[str, Any]:
     # Alle downloads zijn nu compleet en op hun Git-blobhash gecontroleerd.
     # Bewaar bestaande bestanden voordat één enkele programmamap wordt aangepast.
     applied: list[str] = []
+    overwritten_files: list[str] = []
+    added_files: list[str] = []
+    deleted_files: list[str] = []
+    backup_root.mkdir(parents=True, exist_ok=True)
+    (backup_root / "previous-state.json").write_text(
+        json.dumps(previous, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     try:
         for relative in sorted(changed):
             destination = _safe_destination(root, relative)
@@ -264,6 +281,9 @@ def check_and_apply(project_root: Path) -> dict[str, Any]:
                 backup = _safe_destination(backup_root, relative)
                 backup.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(destination, backup)
+                overwritten_files.append(relative)
+            else:
+                added_files.append(relative)
             os.replace(_safe_destination(staging, relative), destination)
             applied.append(relative)
 
@@ -277,6 +297,7 @@ def check_and_apply(project_root: Path) -> dict[str, Any]:
                 shutil.copy2(destination, backup)
                 destination.unlink()
                 applied.append(relative)
+                deleted_files.append(relative)
 
         state = {
             "repository": f"{OWNER}/{REPOSITORY}",
@@ -291,6 +312,20 @@ def check_and_apply(project_root: Path) -> dict[str, Any]:
             encoding="utf-8",
         )
         os.replace(temporary_state, root / STATE_FILE)
+        rollback_manifest = {
+            "schema_version": 1,
+            "from_commit": previous.get("commit"),
+            "to_commit": commit_sha,
+            "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "previous_state": previous,
+            "overwritten_files": sorted(overwritten_files),
+            "added_files": sorted(added_files),
+            "deleted_files": sorted(deleted_files),
+        }
+        (backup_root / "rollback-manifest.json").write_text(
+            json.dumps(rollback_manifest, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
     except Exception as exc:
         # Rollback van alle reeds vervangen bestanden; nieuwe bestanden worden
         # verwijderd en oude versies worden uit de back-up teruggezet.
@@ -306,11 +341,12 @@ def check_and_apply(project_root: Path) -> dict[str, Any]:
     finally:
         shutil.rmtree(staging, ignore_errors=True)
 
-    # Bewaar maximaal twee recente herstelsets om onnodige schijfgroei te voorkomen.
+    # Bewaar vijf recente volledige herstelsets; oudere sets worden pas
+    # verwijderd nadat de nieuwe versie en het rollbackmanifest zijn bevestigd.
     backup_parent = root / BACKUP_DIR
     if backup_parent.exists():
         backups = sorted(p for p in backup_parent.iterdir() if p.is_dir())
-        for old_backup in backups[:-2]:
+        for old_backup in backups[:-5]:
             shutil.rmtree(old_backup, ignore_errors=True)
 
     return {
