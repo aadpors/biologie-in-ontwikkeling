@@ -20021,7 +20021,11 @@
           }
         },
         "publicatie": {
-          "status": "pending"
+          "status": "complete",
+          "evidence": {
+            "published": true,
+            "version": 2
+          }
         },
         "relaties": {
           "status": "complete",
@@ -20633,7 +20637,7 @@
           }
         }
       },
-      "reviewed_step_count": 14,
+      "reviewed_step_count": 15,
       "reviewed_steps": [
         "antwoorden",
         "cv_aanvulling",
@@ -20643,6 +20647,7 @@
         "opgaven_analyse",
         "opgaven_fragments",
         "opgaven_starts",
+        "publicatie",
         "relaties",
         "snippets",
         "supplement_fragments",
