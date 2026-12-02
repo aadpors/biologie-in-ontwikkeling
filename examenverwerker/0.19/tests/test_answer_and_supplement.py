@@ -24,15 +24,15 @@ class AnswerAndSupplementTests(unittest.TestCase):
         # De detector moet daarom de volledige antwoordreeks A-F accepteren.
         for question_number in (4, 32):
             with self.subTest(question_number=question_number):
-                line_result = detect_cv_answer("F 2\\n", question_number)
+                line_result = detect_cv_answer("F 2\n", question_number)
                 self.assertEqual(line_result["answer_kind"], "meerkeuze")
                 self.assertEqual(line_result["answer_text"], "F")
-                self.assertEqual(detect_cv_max_points("F 2\\n", question_number), 2)
+                self.assertEqual(detect_cv_max_points("F 2\n", question_number), 2)
 
-                table_result = detect_cv_answer(f"{question_number} F 2\\n", question_number)
+                table_result = detect_cv_answer(f"{question_number} F 2\n", question_number)
                 self.assertEqual(table_result["answer_kind"], "meerkeuze")
                 self.assertEqual(table_result["answer_text"], "F")
-                self.assertEqual(detect_cv_max_points(f"{question_number} F 2\\n", question_number), 2)
+                self.assertEqual(detect_cv_max_points(f"{question_number} F 2\n", question_number), 2)
 
     def test_cv_maximum_score_is_recognised_when_label_and_value_are_split(self):
         self.assertEqual(detect_cv_max_points("Maximumscore 2", 1), 2)
@@ -41,8 +41,8 @@ class AnswerAndSupplementTests(unittest.TestCase):
         self.assertEqual(detect_cv_max_points("maximum score: 4", 1), 4)
         self.assertEqual(detect_cv_max_points("max. score 5", 1), 5)
         self.assertEqual(detect_cv_max_points("maxscore 6", 1), 6)
-        self.assertEqual(detect_cv_max_points("Maximum\\nscore\\n7", 1), 7)
-        self.assertEqual(detect_cv_max_points("Max.\\nscore\\n8", 1), 8)
+        self.assertEqual(detect_cv_max_points("Maximum\nscore\n7", 1), 7)
+        self.assertEqual(detect_cv_max_points("Max.\nscore\n8", 1), 8)
 
     def test_closed_answer_list_is_recognised_in_order(self):
         result = detect_cv_answer("9 maximumscore 2\n1 onjuist\n2 juist\n3 juist\n")
