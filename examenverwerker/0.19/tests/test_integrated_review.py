@@ -597,6 +597,14 @@ class IntegratedReviewTests(unittest.TestCase):
         """Regressiecasus: twee ontbrekende CV-scores moeten beide stap 12 heropenen."""
         exam_id = self.create_exam()
         self.complete_starts(exam_id)
+        # Laat de synthetische startdetectie exact dezelfde twee vraagnummers
+        # aanbieden als de reële HAVO 2026-tijdvak-2-regressiecasus.
+        reviewed_starts = [
+            {"question_number":4,"accepted":True},
+            {"question_number":32,"accepted":True},
+        ]
+        main.STORE.complete_step(exam_id, "opgaven_starts", {"candidates":reviewed_starts})
+        main.STORE.complete_step(exam_id, "cv_starts", {"candidates":reviewed_starts})
         main.STORE.complete_step(exam_id, "opgaven_analyse", {"questions":[
             {"question_number":4,"question_type":"open","max_points":2},
             {"question_number":32,"question_type":"open","max_points":2},
