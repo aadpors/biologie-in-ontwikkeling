@@ -4,7 +4,7 @@
   "exam_count": 8,
   "reviewed_exam_count": 8,
   "holdout_candidate_count": 0,
-  "feedback_record_count": 48,
+  "feedback_record_count": 49,
   "exams": [
     {
       "exam_key": "564b6b3a936efeb7cc0b",
@@ -62583,6 +62583,2575 @@
         }
       ],
       "steps": {
+        "cv_starts": {
+          "status": "complete",
+          "evidence": {
+            "candidates": [
+              {
+                "id": "p5-q1-25",
+                "question_number": 1,
+                "page_index": 4,
+                "text": "1",
+                "pdf_bbox": [
+                  82.08,
+                  222.5,
+                  91.01,
+                  234.76
+                ],
+                "preview_bbox": [
+                  110.87,
+                  300.45,
+                  122.93,
+                  317.01
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p5-q2-26",
+                "question_number": 2,
+                "page_index": 4,
+                "text": "2",
+                "pdf_bbox": [
+                  82.08,
+                  425.48,
+                  91.01,
+                  437.74
+                ],
+                "preview_bbox": [
+                  110.87,
+                  574.55,
+                  122.93,
+                  591.1
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p5-q3-27",
+                "question_number": 3,
+                "page_index": 4,
+                "text": "3",
+                "pdf_bbox": [
+                  82.08,
+                  483.5,
+                  91.01,
+                  495.76
+                ],
+                "preview_bbox": [
+                  110.87,
+                  652.9,
+                  122.93,
+                  669.45
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p5-q4-28",
+                "question_number": 4,
+                "page_index": 4,
+                "text": "4",
+                "pdf_bbox": [
+                  82.08,
+                  584.96,
+                  91.01,
+                  597.22
+                ],
+                "preview_bbox": [
+                  110.87,
+                  789.9,
+                  122.93,
+                  806.46
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p5-q5-29",
+                "question_number": 5,
+                "page_index": 4,
+                "text": "5",
+                "pdf_bbox": [
+                  82.08,
+                  657.5,
+                  91.01,
+                  669.76
+                ],
+                "preview_bbox": [
+                  110.87,
+                  887.86,
+                  122.93,
+                  904.41
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p6-q6-30",
+                "question_number": 6,
+                "page_index": 5,
+                "text": "6",
+                "pdf_bbox": [
+                  82.08,
+                  117.2,
+                  91.01,
+                  129.46
+                ],
+                "preview_bbox": [
+                  110.87,
+                  158.26,
+                  122.93,
+                  174.82
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p6-q7-31",
+                "question_number": 7,
+                "page_index": 5,
+                "text": "7",
+                "pdf_bbox": [
+                  82.08,
+                  189.68,
+                  91.01,
+                  201.94
+                ],
+                "preview_bbox": [
+                  110.87,
+                  256.14,
+                  122.93,
+                  272.69
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p6-q8-32",
+                "question_number": 8,
+                "page_index": 5,
+                "text": "8",
+                "pdf_bbox": [
+                  82.08,
+                  276.68,
+                  91.01,
+                  288.94
+                ],
+                "preview_bbox": [
+                  110.87,
+                  373.62,
+                  122.93,
+                  390.17
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p6-q9-36",
+                "question_number": 9,
+                "page_index": 5,
+                "text": "9",
+                "pdf_bbox": [
+                  82.08,
+                  407.18,
+                  91.01,
+                  419.44
+                ],
+                "preview_bbox": [
+                  110.87,
+                  549.84,
+                  122.93,
+                  566.39
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p6-q10-37",
+                "question_number": 10,
+                "page_index": 5,
+                "text": "10",
+                "pdf_bbox": [
+                  79.2,
+                  508.7,
+                  93.95,
+                  520.96
+                ],
+                "preview_bbox": [
+                  106.98,
+                  686.93,
+                  126.9,
+                  703.48
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p7-q11-40",
+                "question_number": 11,
+                "page_index": 6,
+                "text": "11",
+                "pdf_bbox": [
+                  79.2,
+                  79.1,
+                  93.95,
+                  91.36
+                ],
+                "preview_bbox": [
+                  106.98,
+                  106.81,
+                  126.9,
+                  123.37
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.147,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "top",
+                    "acceptance_rate": 1,
+                    "examples": 34,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p7-q12-41",
+                "question_number": 12,
+                "page_index": 6,
+                "text": "12",
+                "pdf_bbox": [
+                  79.2,
+                  108.08,
+                  93.95,
+                  120.34
+                ],
+                "preview_bbox": [
+                  106.98,
+                  145.95,
+                  126.9,
+                  162.5
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p7-q13-42",
+                "question_number": 13,
+                "page_index": 6,
+                "text": "13",
+                "pdf_bbox": [
+                  79.2,
+                  137.06,
+                  93.95,
+                  149.32
+                ],
+                "preview_bbox": [
+                  106.98,
+                  185.08,
+                  126.9,
+                  201.64
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p7-q14-43",
+                "question_number": 14,
+                "page_index": 6,
+                "text": "14",
+                "pdf_bbox": [
+                  79.2,
+                  349.22,
+                  93.95,
+                  361.48
+                ],
+                "preview_bbox": [
+                  106.98,
+                  471.57,
+                  126.9,
+                  488.13
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p7-q15-44",
+                "question_number": 15,
+                "page_index": 6,
+                "text": "15",
+                "pdf_bbox": [
+                  79.2,
+                  392.72,
+                  93.95,
+                  404.98
+                ],
+                "preview_bbox": [
+                  106.98,
+                  530.31,
+                  126.9,
+                  546.87
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p7-q16-45",
+                "question_number": 16,
+                "page_index": 6,
+                "text": "16",
+                "pdf_bbox": [
+                  79.2,
+                  421.7,
+                  93.95,
+                  433.96
+                ],
+                "preview_bbox": [
+                  106.98,
+                  569.45,
+                  126.9,
+                  586
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p7-q17-46",
+                "question_number": 17,
+                "page_index": 6,
+                "text": "17",
+                "pdf_bbox": [
+                  79.2,
+                  479.72,
+                  93.95,
+                  491.98
+                ],
+                "preview_bbox": [
+                  106.98,
+                  647.79,
+                  126.9,
+                  664.35
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p7-q18-47",
+                "question_number": 18,
+                "page_index": 6,
+                "text": "18",
+                "pdf_bbox": [
+                  79.2,
+                  508.7,
+                  93.95,
+                  520.96
+                ],
+                "preview_bbox": [
+                  106.98,
+                  686.93,
+                  126.9,
+                  703.48
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p7-q19-51",
+                "question_number": 19,
+                "page_index": 6,
+                "text": "19",
+                "pdf_bbox": [
+                  79.2,
+                  639.2,
+                  93.95,
+                  651.46
+                ],
+                "preview_bbox": [
+                  106.98,
+                  863.15,
+                  126.9,
+                  879.7
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p7-q20-52",
+                "question_number": 20,
+                "page_index": 6,
+                "text": "20",
+                "pdf_bbox": [
+                  79.2,
+                  668.18,
+                  93.95,
+                  680.44
+                ],
+                "preview_bbox": [
+                  106.98,
+                  902.28,
+                  126.9,
+                  918.84
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p8-q21-53",
+                "question_number": 21,
+                "page_index": 7,
+                "text": "21",
+                "pdf_bbox": [
+                  79.2,
+                  79.1,
+                  93.95,
+                  91.36
+                ],
+                "preview_bbox": [
+                  106.98,
+                  106.81,
+                  126.9,
+                  123.37
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.147,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "top",
+                    "acceptance_rate": 1,
+                    "examples": 34,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p8-q22-54",
+                "question_number": 22,
+                "page_index": 7,
+                "text": "22",
+                "pdf_bbox": [
+                  79.2,
+                  267.56,
+                  93.95,
+                  279.82
+                ],
+                "preview_bbox": [
+                  106.98,
+                  361.3,
+                  126.9,
+                  377.86
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p8-q23-55",
+                "question_number": 23,
+                "page_index": 7,
+                "text": "23",
+                "pdf_bbox": [
+                  79.2,
+                  349.22,
+                  93.95,
+                  361.48
+                ],
+                "preview_bbox": [
+                  106.98,
+                  471.57,
+                  126.9,
+                  488.13
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p8-q24-56",
+                "question_number": 24,
+                "page_index": 7,
+                "text": "24",
+                "pdf_bbox": [
+                  79.2,
+                  508.7,
+                  93.95,
+                  520.96
+                ],
+                "preview_bbox": [
+                  106.98,
+                  686.93,
+                  126.9,
+                  703.48
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p8-q25-57",
+                "question_number": 25,
+                "page_index": 7,
+                "text": "25",
+                "pdf_bbox": [
+                  79.2,
+                  581.18,
+                  93.95,
+                  593.44
+                ],
+                "preview_bbox": [
+                  106.98,
+                  784.8,
+                  126.9,
+                  801.36
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p8-q26-58",
+                "question_number": 26,
+                "page_index": 7,
+                "text": "26",
+                "pdf_bbox": [
+                  79.2,
+                  610.22,
+                  93.95,
+                  622.48
+                ],
+                "preview_bbox": [
+                  106.98,
+                  824.01,
+                  126.9,
+                  840.57
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p8-q27-62",
+                "question_number": 27,
+                "page_index": 7,
+                "text": "27",
+                "pdf_bbox": [
+                  79.2,
+                  740.72,
+                  93.95,
+                  752.98
+                ],
+                "preview_bbox": [
+                  106.98,
+                  1000.24,
+                  126.9,
+                  1016.79
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p9-q28-63",
+                "question_number": 28,
+                "page_index": 8,
+                "text": "28",
+                "pdf_bbox": [
+                  79.2,
+                  79.1,
+                  93.95,
+                  91.36
+                ],
+                "preview_bbox": [
+                  106.98,
+                  106.81,
+                  126.9,
+                  123.37
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.147,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "top",
+                    "acceptance_rate": 1,
+                    "examples": 34,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p9-q29-64",
+                "question_number": 29,
+                "page_index": 8,
+                "text": "29",
+                "pdf_bbox": [
+                  79.2,
+                  180.56,
+                  93.95,
+                  192.82
+                ],
+                "preview_bbox": [
+                  106.98,
+                  243.82,
+                  126.9,
+                  260.38
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p9-q30-65",
+                "question_number": 30,
+                "page_index": 8,
+                "text": "30",
+                "pdf_bbox": [
+                  79.2,
+                  253.1,
+                  93.95,
+                  265.36
+                ],
+                "preview_bbox": [
+                  106.98,
+                  341.78,
+                  126.9,
+                  358.33
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p9-q31-69",
+                "question_number": 31,
+                "page_index": 8,
+                "text": "31",
+                "pdf_bbox": [
+                  79.2,
+                  436.22,
+                  93.95,
+                  448.48
+                ],
+                "preview_bbox": [
+                  106.98,
+                  589.05,
+                  126.9,
+                  605.61
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p9-q32-73",
+                "question_number": 32,
+                "page_index": 8,
+                "text": "32",
+                "pdf_bbox": [
+                  79.2,
+                  566.72,
+                  93.95,
+                  578.98
+                ],
+                "preview_bbox": [
+                  106.98,
+                  765.27,
+                  126.9,
+                  781.83
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p10-q33-77",
+                "question_number": 33,
+                "page_index": 9,
+                "text": "33",
+                "pdf_bbox": [
+                  79.2,
+                  79.1,
+                  93.95,
+                  91.36
+                ],
+                "preview_bbox": [
+                  106.98,
+                  106.81,
+                  126.9,
+                  123.37
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.147,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "top",
+                    "acceptance_rate": 1,
+                    "examples": 34,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p10-q34-78",
+                "question_number": 34,
+                "page_index": 9,
+                "text": "34",
+                "pdf_bbox": [
+                  79.2,
+                  195.08,
+                  93.95,
+                  207.34
+                ],
+                "preview_bbox": [
+                  106.98,
+                  263.43,
+                  126.9,
+                  279.98
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p10-q35-79",
+                "question_number": 35,
+                "page_index": 9,
+                "text": "35",
+                "pdf_bbox": [
+                  79.2,
+                  340.1,
+                  93.95,
+                  352.36
+                ],
+                "preview_bbox": [
+                  106.98,
+                  459.26,
+                  126.9,
+                  475.81
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p10-q36-80",
+                "question_number": 36,
+                "page_index": 9,
+                "text": "36",
+                "pdf_bbox": [
+                  79.2,
+                  383.6,
+                  93.95,
+                  395.86
+                ],
+                "preview_bbox": [
+                  106.98,
+                  518,
+                  126.9,
+                  534.55
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p10-q37-85",
+                "question_number": 37,
+                "page_index": 9,
+                "text": "37",
+                "pdf_bbox": [
+                  79.2,
+                  528.56,
+                  93.95,
+                  540.82
+                ],
+                "preview_bbox": [
+                  106.98,
+                  713.74,
+                  126.9,
+                  730.3
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p11-q38-86",
+                "question_number": 38,
+                "page_index": 10,
+                "text": "38",
+                "pdf_bbox": [
+                  79.2,
+                  117.2,
+                  93.95,
+                  129.46
+                ],
+                "preview_bbox": [
+                  106.98,
+                  158.26,
+                  126.9,
+                  174.82
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p11-q39-90",
+                "question_number": 39,
+                "page_index": 10,
+                "text": "39",
+                "pdf_bbox": [
+                  79.2,
+                  247.7,
+                  93.95,
+                  259.96
+                ],
+                "preview_bbox": [
+                  106.98,
+                  334.48,
+                  126.9,
+                  351.04
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p11-q40-91",
+                "question_number": 40,
+                "page_index": 10,
+                "text": "40",
+                "pdf_bbox": [
+                  79.2,
+                  320.18,
+                  93.95,
+                  332.44
+                ],
+                "preview_bbox": [
+                  106.98,
+                  432.36,
+                  126.9,
+                  448.91
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p11-q41-92",
+                "question_number": 41,
+                "page_index": 10,
+                "text": "41",
+                "pdf_bbox": [
+                  79.2,
+                  349.22,
+                  93.95,
+                  361.48
+                ],
+                "preview_bbox": [
+                  106.98,
+                  471.57,
+                  126.9,
+                  488.13
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              },
+              {
+                "id": "p11-q42-93",
+                "question_number": 42,
+                "page_index": 10,
+                "text": "42",
+                "pdf_bbox": [
+                  79.2,
+                  407.18,
+                  93.95,
+                  419.44
+                ],
+                "preview_bbox": [
+                  106.98,
+                  549.84,
+                  126.9,
+                  566.39
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 292,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.981,
+                    "examples": 259,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.983,
+                    "examples": 287,
+                    "independent_exams": 7
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.983,
+                    "examples": 297,
+                    "independent_exams": 7
+                  }
+                ],
+                "learning_active": true
+              }
+            ],
+            "accepted_count": 42,
+            "rejected_count": 0,
+            "duplicate_question_numbers": [],
+            "reviewed": true,
+            "document_sha256": "bb40c09d27698d5c33df675e5da5de0a4293210a97355f90fbe4a422ea31e76b",
+            "detector_version": "0.18",
+            "reviewed_all_pages": true
+          }
+        },
         "metadata": {
           "status": "complete",
           "evidence": {
@@ -68587,13 +71156,30 @@
             "detector_version": "0.18",
             "reviewed_all_pages": true
           }
+        },
+        "uitwerk_fragments": {
+          "status": "complete",
+          "evidence": {
+            "not_applicable": true,
+            "reviewed": true
+          }
+        },
+        "uitwerk_starts": {
+          "status": "complete",
+          "evidence": {
+            "not_applicable": true,
+            "reviewed": true
+          }
         }
       },
-      "reviewed_step_count": 3,
+      "reviewed_step_count": 6,
       "reviewed_steps": [
+        "cv_starts",
         "opgaven_analyse",
         "opgaven_fragments",
-        "opgaven_starts"
+        "opgaven_starts",
+        "uitwerk_fragments",
+        "uitwerk_starts"
       ],
       "training_eligible": true,
       "holdout_candidate": false
@@ -92193,6 +94779,529 @@
       "record_key": "471c14f38e6922996b54",
       "reviewed_at": "2026-12-02 20:10:03",
       "revision": 2
+    },
+    {
+      "exam_key": "f525a72f519f8e8d725a",
+      "stage": "question_starts:correctievoorschrift",
+      "source_sha256": "bb40c09d27698d5c33df675e5da5de0a4293210a97355f90fbe4a422ea31e76b",
+      "automatic": {
+        "candidate_count": 42
+      },
+      "accepted": {
+        "examples": [
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 1,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 2,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 3,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 4,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 5,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 6,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 7,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 8,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 9,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 10,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "top",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 11,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 12,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 13,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 14,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 15,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 16,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 17,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 18,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 19,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 20,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "top",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 21,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 22,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 23,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 24,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 25,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 26,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "bottom",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 27,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "top",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 28,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 29,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 30,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 31,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 32,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "top",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 33,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 34,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 35,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 36,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 37,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 38,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 39,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 40,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 41,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 42,
+            "source": "automatic"
+          }
+        ]
+      },
+      "summary": {
+        "labelled_examples": 42,
+        "reviewed_by_user": true
+      },
+      "record_key": "bf3b0fef566d6d4e2541",
+      "reviewed_at": "2026-12-02 20:11:22",
+      "revision": 1
     },
     {
       "exam_key": "f525a72f519f8e8d725a",
