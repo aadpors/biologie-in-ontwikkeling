@@ -4186,14 +4186,36 @@ def export_learning_data():
 @app.post("/api/learning/analyse")
 def create_manual_learning_analysis():
     """Maak op expliciet verzoek een privacybewust analysepakket voor menselijke review."""
-    from .learning_diagnostics import build_manual_analysis_package
+    from .learning_diagnostics import (
+        build_exam_learning_dataset,
+        build_manual_analysis_package,
+    )
 
     records = STORE.list_fragment_feedback()
+    exams = [
+        exam for row in STORE.list_exams()
+        if (exam := STORE.get_exam(row["id"])) is not None
+    ]
+    dataset = build_exam_learning_dataset(exams, records)
+    completed_step_counts: dict[str, int] = {}
+    for exam in dataset.get("exams", []):
+        for step_key, step in (exam.get("steps") or {}).items():
+            if step.get("status") == "complete":
+                completed_step_counts[step_key] = (
+                    completed_step_counts.get(step_key, 0) + 1
+                )
+    workflow_step_coverage = {
+        "exam_count": dataset.get("exam_count", 0),
+        "reviewed_exam_count": dataset.get("reviewed_exam_count", 0),
+        "holdout_candidate_count": dataset.get("holdout_candidate_count", 0),
+        "completed_step_exam_counts": dict(sorted(completed_step_counts.items())),
+    }
     generated_at = datetime.now(timezone.utc).isoformat()
     package = build_manual_analysis_package(
         records,
         app_version=__version__,
         generated_at=generated_at,
+        workflow_step_coverage=workflow_step_coverage,
     )
 
     # Bewaar analyses apart van de actieve SQLite-database. Schrijf eerst een
