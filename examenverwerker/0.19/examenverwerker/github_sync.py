@@ -1310,10 +1310,9 @@ def restore_remote_data(root: Path) -> dict:
                 )
                 return {"status": "up_to_date", "restored": False}
 
-        database_entry = tree_entries.get(database_path)
-        if not database_entry:
-            raise GitHubSyncError("De databaseback-up staat niet in de remote Git-boom.")
-        compressed = _download_blob(token, repository, database_entry)
+        compressed = _download_manifest_file(
+            token, repository, database_path, tree_entries, manifest
+        )
         if _sha(compressed) != str(database_info.get("compressed_sha256") or ""):
             raise GitHubSyncError("De hash van de gecomprimeerde databaseback-up klopt niet.")
         try:
@@ -1405,6 +1404,53 @@ def restore_remote_data(root: Path) -> dict:
                             data = converted.getvalue()
                     except Exception as exc:
                         raise GitHubSyncError("Een gesynchroniseerde stitched afbeelding kon niet worden hersteld.") from exc
+                staged_path = staging / "files" / local_id / Path(*relative.parts)
+                staged_path.parent.mkdir(parents=True, exist_ok=True)
+                staged_path.write_bytes(data)
+                staged_files.append((staged_path, target, source_hash))
+
+            # Reconstructeer ook de oorspronkelijke bestanden die tijdens
+            # upload in delen zijn opgeslagen. Elk deel en het samengestelde
+            # bestand worden vóór installatie op hash en grootte gecontroleerd.
+            for item in manifest.get("chunked_files", []):
+                if not isinstance(item, dict):
+                    continue
+                remote_path = str(item.get("path") or "")
+                if not remote_path.startswith(f"{SYNC_DATA_DIR}/exams/"):
+                    continue
+                remote_parts = PurePosixPath(remote_path).parts
+                if len(remote_parts) < 6 or remote_parts[:4] != (
+                    *PurePosixPath(SYNC_DATA_DIR).parts, "exams"
+                ):
+                    raise GitHubSyncError("Een opgesplitst examenbestand heeft een onveilig pad.")
+                exam_key = remote_parts[4]
+                local_id = exam_mapping.get(exam_key)
+                if not local_id:
+                    raise GitHubSyncError(
+                        "Een opgesplitst bestand verwijst naar een onbekende examensleutel."
+                    )
+                relative = PurePosixPath(*remote_parts[5:])
+                if (
+                    relative.is_absolute() or ".." in relative.parts
+                    or "\\" in str(relative) or ":" in str(relative)
+                    or relative.suffix.lower() not in {".pdf", ".png", ".jpg", ".jpeg", ".webp", ".json"}
+                ):
+                    raise GitHubSyncError("Een opgesplitst examenbestand bevat een onveilig relatief pad.")
+                target = root / "exams" / local_id / Path(*relative.parts)
+                source_hash = str(item.get("source_sha256") or item.get("sha256") or "")
+                if target.is_file():
+                    if source_hash and _sha(target.read_bytes()) == source_hash:
+                        continue
+                    raise GitHubSyncError(
+                        f"Het lokale bestand '{relative.as_posix()}' bestaat al met andere inhoud."
+                    )
+                data = _download_manifest_file(
+                    token, repository, remote_path, tree_entries, manifest
+                )
+                if _sha(data) != str(item.get("sha256") or ""):
+                    raise GitHubSyncError(
+                        f"De samengestelde hash van '{relative.as_posix()}' klopt niet."
+                    )
                 staged_path = staging / "files" / local_id / Path(*relative.parts)
                 staged_path.parent.mkdir(parents=True, exist_ok=True)
                 staged_path.write_bytes(data)
