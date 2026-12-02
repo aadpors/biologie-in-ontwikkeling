@@ -113,9 +113,10 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           Remove-Item -Recurse -Force .venv, test-data -ErrorAction SilentlyContinue
-          $package = Join-Path $env:RUNNER_TEMP 'examenverwerker-0.19.15-test.zip'
-          Compress-Archive -Path (Join-Path (Get-Location) '*') -DestinationPath $package -Force
-          Write-Host "Testpakket gemaakt: $package"
+          $packageDirectory = Join-Path $env:RUNNER_TEMP 'examenverwerker-0.19.15-test'
+          New-Item -ItemType Directory -Force -Path $packageDirectory | Out-Null
+          Copy-Item -Path (Join-Path (Get-Location) '*') -Destination $packageDirectory -Recurse -Force
+          Write-Host "Schone testmap gemaakt: $packageDirectory"
 
       # Dit is het artifact waarnaar de README verwijst. Het bevat de
       # portable app en start-test.bat, maar geen productie- of testdata.
@@ -123,6 +124,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: examenverwerker-0.19.15-test
-          path: ${{ runner.temp }}/examenverwerker-0.19.15-test.zip
+          path: ${{ runner.temp }}/examenverwerker-0.19.15-test/
           if-no-files-found: error
           retention-days: 14
