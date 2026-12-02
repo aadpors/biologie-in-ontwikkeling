@@ -16,6 +16,7 @@ on:
   push:
     branches:
       - main
+      - bouw/examenverwerker-0.19-voorzichtig
     paths:
       - 'examenverwerker/0.19/**'
       - '.github/workflows/examenverwerker-019.yml'
