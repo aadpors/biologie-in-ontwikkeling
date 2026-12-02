@@ -672,7 +672,9 @@ class WorkflowApplicationTests(unittest.TestCase):
         # als afgerond te zijn vastgelegd.
         # Dit examen heeft geen uitwerkbijlage en geen CV-aanvulling. Alleen
         # de werkelijk aanwezige antwoordstap is daarom een vereiste voorganger.
-        main.STORE.complete_step(exam_id, "antwoorden", {})
+        main.STORE.complete_step(exam_id, "antwoorden", {
+            "questions":[{"question_number":1,"cv_max_points":2}]
+        })
         completed = self.client.post(
             f"/api/exams/{exam_id}/steps/relaties/complete",
             json={"reviewed":True,"reviewed_all_questions":True},
@@ -706,7 +708,9 @@ class WorkflowApplicationTests(unittest.TestCase):
         )
         self.assertTrue(saved.json()["complete"])
         self.assertEqual(saved.json()["unresolved_score_mismatches"], [])
-        main.STORE.complete_step(exam_id, "antwoorden", {})
+        main.STORE.complete_step(exam_id, "antwoorden", {
+            "questions":[{"question_number":1,"cv_max_points":3}]
+        })
         completed = self.client.post(
             f"/api/exams/{exam_id}/steps/relaties/complete",
             json={"reviewed":True,"reviewed_all_questions":True},
