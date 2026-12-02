@@ -44,7 +44,8 @@ from .learning import (question_start_features, build_learning_profile, learned_
                        apply_context_range_learning, learned_boundary_overrides,
                        apply_stitched_boundary_learning,
                        apply_stitched_context_learning, stitched_boundary_layout_features)
-from .github_sync import (GitHubSyncError, get_status as get_github_sync_status,
+from .github_sync import (DEFAULT_BRANCH, GitHubSyncError,
+                          get_status as get_github_sync_status,
                           save_configuration as save_github_sync_configuration,
                           run_now as run_github_sync_now,
                           start_background_sync)
@@ -4101,7 +4102,7 @@ def configure_github_sync(payload: dict):
             DATA,
             payload.get("repository", ""),
             payload.get("token", ""),
-            payload.get("branch", "main"),
+            payload.get("branch", DEFAULT_BRANCH),
         )
     except GitHubSyncError as exc:
         raise HTTPException(422, str(exc)) from exc
