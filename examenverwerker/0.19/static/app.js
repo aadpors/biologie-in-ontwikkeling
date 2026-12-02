@@ -1565,7 +1565,14 @@ async function renderFinalReviewStage() {
         8: {key: 'cv_fragments', label: 'stap 8 · CV-fragmenten'},
         10: {key: 'supplement_fragments', label: 'stap 10 · fragmenten CV-aanvulling'}
       };
-      const target = recoveryMap[recoveryStep] || recoveryMap[3];
+      const target = recoveryMap[recoveryStep];
+      if (!target) {
+        // Een onbekende herstelstap mag nooit stilzwijgend naar stap 3
+        // terugvallen: daarmee zou de gebruiker de verkeerde grenzen openen.
+        panel.insertAdjacentHTML('beforeend',
+          `<p class="form-error">De herstelroute voor stap ${escapeHtml(String(recoveryStep))} is niet gekoppeld. Open de bijbehorende fragmentcontrole handmatig.</p>`);
+        return;
+      }
       panel.insertAdjacentHTML('beforeend',
         `<button class="primary" id="reopenStaleFragments" type="button">Terug naar ${escapeHtml(target.label)} · opnieuw controleren</button>`);
       $('#reopenStaleFragments')?.addEventListener('click', async () => {
