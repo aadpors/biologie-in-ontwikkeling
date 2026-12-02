@@ -29800,6 +29800,14 @@
         }
       ],
       "steps": {
+        "cv_aanvulling": {
+          "status": "complete",
+          "evidence": {
+            "not_applicable": true,
+            "reviewed": true,
+            "not_required": true
+          }
+        },
         "cv_fragments": {
           "status": "complete",
           "evidence": {
@@ -39503,6 +39511,22 @@
             "reviewed_all_pages": true
           }
         },
+        "supplement_fragments": {
+          "status": "complete",
+          "evidence": {
+            "not_applicable": true,
+            "reviewed": true,
+            "not_required": true
+          }
+        },
+        "supplement_starts": {
+          "status": "complete",
+          "evidence": {
+            "not_applicable": true,
+            "reviewed": true,
+            "not_required": true
+          }
+        },
         "uitwerk_fragments": {
           "status": "complete",
           "evidence": {
@@ -39518,13 +39542,16 @@
           }
         }
       },
-      "reviewed_step_count": 7,
+      "reviewed_step_count": 10,
       "reviewed_steps": [
+        "cv_aanvulling",
         "cv_fragments",
         "cv_starts",
         "opgaven_analyse",
         "opgaven_fragments",
         "opgaven_starts",
+        "supplement_fragments",
+        "supplement_starts",
         "uitwerk_fragments",
         "uitwerk_starts"
       ],
