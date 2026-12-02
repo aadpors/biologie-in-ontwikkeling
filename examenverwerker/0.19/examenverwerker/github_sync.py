@@ -1240,6 +1240,10 @@ def _check_local_files_against_baseline(
         for local_file in exam_root.rglob("*"):
             if not local_file.is_file() or local_file.suffix.lower() not in allowed:
                 continue
+            # JSON-bestanden zijn opgeschoonde, afleidbare caches. De
+            # inhoudelijke docentbeslissingen staan in SQLite. Een cache mag
+            # daarom geen conflict blokkeren en wordt nooit over een bestaande
+            # lokale cache heen geschreven.
             if any(part.startswith(".") or part == "__pycache__" for part in local_file.parts):
                 continue
             relative = local_file.relative_to(exam_root).as_posix()
@@ -1441,6 +1445,11 @@ def restore_remote_data(root: Path) -> dict:
                 if target.is_file():
                     if source_hash and _sha(target.read_bytes()) == source_hash:
                         continue
+                    if target.suffix.lower() == ".json":
+                        # JSON-caches worden bij export opgeschoond. Bewaar een
+                        # bestaande lokale cache als die lokaal afwijkt; de
+                        # database blijft de gezaghebbende workflowopslag.
+                        continue
                     raise GitHubSyncError(
                         f"Het lokale bestand '{relative.as_posix()}' bestaat al met andere inhoud."
                     )
@@ -1495,6 +1504,8 @@ def restore_remote_data(root: Path) -> dict:
                 source_hash = str(item.get("source_sha256") or item.get("sha256") or "")
                 if target.is_file():
                     if source_hash and _sha(target.read_bytes()) == source_hash:
+                        continue
+                    if target.suffix.lower() == ".json":
                         continue
                     raise GitHubSyncError(
                         f"Het lokale bestand '{relative.as_posix()}' bestaat al met andere inhoud."
