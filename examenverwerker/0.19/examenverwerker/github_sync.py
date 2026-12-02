@@ -234,6 +234,8 @@ def save_configuration(root: Path, repository: str, token: str, branch: str = DE
     try:
         _request(token, "GET", f"/repos/{repository}/git/ref/heads/{encoded_branch}")
     except GitHubSyncError as exc:
+        if "niet gevonden" not in str(exc):
+            raise
         raise GitHubSyncError(
             f"De branch '{branch}' bestaat niet in {repository}. "
             "Controleer de branchnaam; er wordt geen branch vanaf main aangemaakt."
@@ -576,9 +578,12 @@ def _branch_head(token: str, repository: str, branch: str) -> str:
     try:
         ref = _request(token, "GET", f"/repos/{repository}/git/ref/heads/{encoded}")
     except GitHubSyncError as exc:
+        if "niet gevonden" not in str(exc):
+            raise
         raise GitHubSyncError(
             f"De ingestelde branch '{branch}' bestaat niet in {repository}. "
-            "De synchronisatie is afgebroken; er is niets naar een andere branch geschreven."
+            "De synchronisatie is afgebroken; er wordt geen branch vanaf main aangemaakt "
+            "en er is niets naar een andere branch geschreven."
         ) from exc
     return str(ref["object"]["sha"])
 
