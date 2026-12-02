@@ -1,12 +1,14 @@
-"""Automatische synchronisatie van gecontroleerde examenbestanden naar GitHub.
+"""Automatische synchronisatie van examenbestanden en databaseback-ups naar GitHub.
 
 De app blijft lokaal werken. Na bevestiging van metadata of afronding van een
-workflowstap worden gewijzigde bestanden op de achtergrond in kleine GitHub-commits gesynchroniseerd.
-Het SQLite-bestand, tokens en lokale bestandspaden worden nooit geüpload.
+workflowstap worden gewijzigde bestanden en een consistente SQLite-back-up op
+de achtergrond in kleine GitHub-commits gesynchroniseerd. Het actieve SQLite-
+bestand, tokens en absolute lokale bestandspaden worden nooit rechtstreeks geüpload.
 """
 from __future__ import annotations
 
 import base64
+import gzip
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
@@ -14,6 +16,7 @@ import logging
 import re
 import threading
 import time
+import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -413,10 +416,15 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
     GitHub-limiet als JPEG is geüpload nog steeds met de lokale workflow-
     evidence worden vergeleken.
     """
-    exams = [
+    # Neem alle imports mee in de gegevensback-up, ook wanneer metadata of
+    # fragmentreview nog niet is bevestigd. Juist onafgerond werk moet op een
+    # tweede computer hervatbaar blijven. De leerexport en bronregisters blijven
+    # daarentegen beperkt tot bevestigde examens.
+    all_exams = [
         exam for row in store.list_exams()
-        if (exam := store.get_exam(row["id"])) is not None and bool(exam.get("confirmed"))
+        if (exam := store.get_exam(row["id"])) is not None
     ]
+    exams = [exam for exam in all_exams if bool(exam.get("confirmed"))]
     # De volledige dataset bevat de afgeronde workflow-evidence. De aanvullende
     # diagnostiek is bewust inhoudsvrij: aantallen, discrete detectorfeatures,
     # onafhankelijke examendekking en layoutfamilies. Daardoor kan een reviewer
@@ -455,7 +463,7 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
     source_hashes: dict[str, str] = {}
     register = []
     warnings: list[str] = []
-    for exam in exams:
+    for exam in all_exams:
         local_id = str(exam.get("id") or "")
         key = _pseudonymous_exam_key(local_id, exam.get("documents", []))
         if not key:
@@ -479,7 +487,8 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
             "exam_key": key, "title": str(exam.get("title") or ""),
             "metadata": exam.get("metadata") or {}, "sources": sources,
         }
-        register.append(entry)
+        if exam.get("confirmed"):
+            register.append(entry)
 
         for local_file in sorted(exam_root.rglob("*")):
             if not local_file.is_file():
@@ -554,6 +563,35 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
         files[attribution_path] = attribution_json
         source_hashes[attribution_path] = _sha(attribution_json)
 
+    # Maak een consistente, volledige momentopname van SQLite via de
+    # officiële backup-API. De actieve database zelf wordt nooit gekopieerd:
+    # WAL-pagina's kunnen anders ontbreken. Gzip houdt de overdracht compact.
+    # Het tijdelijke bestand staat buiten de gegevensmap en wordt na gebruik
+    # verwijderd; er blijft dus geen tweede lokale database achter.
+    with tempfile.TemporaryDirectory(prefix="examenverwerker-sync-") as temporary:
+        database_file = Path(temporary) / "database-snapshot.sqlite3"
+        store.backup_to(database_file)
+        database_bytes = database_file.read_bytes()
+
+    compressed_database = gzip.compress(database_bytes, compresslevel=6, mtime=0)
+    if len(compressed_database) > MAX_BLOB:
+        raise GitHubSyncError(
+            "De gecomprimeerde databaseback-up is groter dan 45 MB. "
+            "Er is niets als volledig gesynchroniseerd gemarkeerd; "
+            "de database moet eerst veilig in kleinere delen worden opgeslagen."
+        )
+    database_path = f"{SYNC_DATA_DIR}/database-snapshot.sqlite3.gz"
+    files[database_path] = compressed_database
+    database_snapshot = {
+        "format": "sqlite3+gzip",
+        "schema_version": 1,
+        "path": database_path,
+        "sha256": _sha(database_bytes),
+        "compressed_sha256": _sha(compressed_database),
+        "size_bytes": len(database_bytes),
+        "compressed_size_bytes": len(compressed_database),
+    }
+
     register_data = {
         "schema_version": "1.0",
         "exam_count": len(register), "exams": register,
@@ -581,9 +619,13 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
         "Deze repository bevat bevestigde bron-PDF's, stitched afbeeldingen, snippets, "
         "workflow-evidence en gecontroleerde leerdata. De compacte, inhoudsvrije "
         "diagnostiek staat in learning/diagnostics.json. De bronvermeldingen staan in "
-        "bronnenregister.json en BRONVERMELDINGEN.md. De SQLite-database, tokens en "
-        "lokale bestandspaden worden niet gesynchroniseerd. JSON-caches worden "
-        "vóór upload opgeschoond; losse TXT-bestanden worden uitgesloten.\n\n"
+        "bronnenregister.json en BRONVERMELDINGEN.md. Daarnaast bevat deze map "
+        "een gecomprimeerde, consistente SQLite-momentopname met examenmetadata, "
+        "workflowvoortgang, tussentijdse correcties, publicaties en leerfeedback. "
+        "Ook nog niet bevestigde imports worden voor herstel meegenomen. Tokens, "
+        "configuratie en absolute lokale bestandspaden worden niet opgenomen. "
+        "JSON-caches worden vóór upload opgeschoond; losse TXT-bestanden worden "
+        "uitgesloten.\n\n"
         "LET OP: deze repository kan openbaar zijn en bevat examenmateriaal en "
         "mogelijk geëxtraheerde exameninhoud. Synchroniseer dit alleen als delen "
         "van het materiaal is toegestaan; voeg nooit leerlinggegevens of "
@@ -605,6 +647,9 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
             for path, data in sorted(files.items())
         ],
         "learning_dataset_schema": dataset.get("schema_version"),
+        # Deze metadata maakt de databaseback-up controleerbaar en later
+        # herstelbaar zonder ooit het actieve SQLite-bestand te uploaden.
+        "database_snapshot": database_snapshot,
     }
     files[f"{SYNC_DATA_DIR}/sync-manifest.json"] = json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8")
     return files, warnings
