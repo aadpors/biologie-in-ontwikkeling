@@ -1098,6 +1098,7 @@ def _normalise_database_file(database_path: Path) -> None:
                     )
                 for step in snapshot.get("steps", []):
                     step["exam_id"] = new_id
+            snapshot = _remap_embedded_exam_ids(snapshot, exam_ids)
             if _contains_absolute_local_path(snapshot):
                 raise GitHubSyncError(
                     "Een publicatiemomentopname bevat een absoluut lokaal bestandspad; "
