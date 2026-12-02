@@ -547,8 +547,21 @@ def build_exam_learning_dataset(
         for document in exam.get("documents", []):
             filename = str(document.get("filename") or "")
             document_metadata = dict(document.get("metadata", {}) or {})
-            if not document_metadata.get("document_type") and document_types.get(filename):
-                document_metadata["document_type"] = document_types[filename]
+            confirmed_document_type = document_types.get(filename)
+            if confirmed_document_type:
+                # De importmetadata bevat de automatische bestandsnaamsuggestie;
+                # exam.metadata.document_types bevat de expliciet bevestigde
+                # keuze van de docent en is daarom altijd leidend voor de export.
+                # Bewaar een afwijkende suggestie apart, zodat de foutbron
+                # diagnostisch zichtbaar blijft zonder de bevestigde classificatie
+                # als onjuist te exporteren.
+                suggested_document_type = document_metadata.get("document_type")
+                if (
+                    suggested_document_type
+                    and suggested_document_type != confirmed_document_type
+                ):
+                    document_metadata["suggested_document_type"] = suggested_document_type
+                document_metadata["document_type"] = confirmed_document_type
             # Niveau, jaar en tijdvak zijn examenbrede eigenschappen. Vul
             # ontbrekende documentvelden aan, maar overschrijf nooit een
             # expliciete documentwaarde.
