@@ -77,3 +77,14 @@ De huidige export bevat nog geen tijdstempels of revisienummers. Daardoor kan ui
 - **Vraagtype, punten en antwoordopties:** de bestaande export bevat alleen definitief beoordeelde uitkomsten. Vanaf 0.19.12 bewaart een nieuwe review ook het oorspronkelijke automatische voorstel apart, zodat correcties op veldniveau kunnen worden geanalyseerd. De bestaande zeven verwerkte examens krijgen hun oorspronkelijke voorstel niet achteraf terug; daarvoor zou een herbeoordeling nodig zijn.
 
 De negen onbewerkte examens blijven buiten de leerprofielen. Gebruik ze later als onafhankelijke validatie- en testset; verwerk ze niet alvast als trainingsdata.
+
+
+## Automatische GitHub-diagnostiekexport
+
+Bij iedere synchronisatie wordt naast `learning/examenverwerker-leerdataset.json` ook `learning/diagnostics.json` opgebouwd. Dit compacte bestand bevat:
+- aantallen examens en afgeronde workflowstappen;
+- aantallen feedbackrecords en onafhankelijke examens per taak;
+- inhoudsvrije regressiecasussen met alleen toegestane detectorfeatures en uitkomsten;
+- layoutfamilies en hun onafhankelijke dekking.
+
+De diagnostiek bevat geen vraag- of antwoordtekst, lokale paden of lokale database-ID's. De volledige leerdata-export kan wél geëxtraheerde exameninhoud bevatten; de synchronisatie kan bovendien originele PDF's en afgeleide afbeeldingen bevatten. De repository is openbaar. Controleer daarom vóór synchronisatie of het delen van dit examenmateriaal is toegestaan. Gebruik geen leerlinggegevens of persoonsgegevens.
