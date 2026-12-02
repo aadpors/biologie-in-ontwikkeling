@@ -69,7 +69,7 @@ REM Bij oudere installaties wordt de kleine updater eenmalig opgehaald.
 REM Dit gebruikt alleen de openbare, vast ingestelde ontwikkelbranch.
 if not exist "examenverwerker\auto_update.py" (
     echo Automatische updatevoorziening initialiseren...
-    powershell -NoProfile -ExecutionPolicy Bypass -Command "$b='bouw/examenverwerker-0.19-voorzichtig'; $u='https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/contents/examenverwerker/0.19/examenverwerker/auto_update.py?ref='+[uri]::EscapeDataString($b); try { $r=Invoke-RestMethod -Uri $u -Headers @{'Accept'='application/vnd.github+json';'User-Agent'='Examenverwerker-Automatische-Update'} -TimeoutSec 20; if($r.encoding -ne 'base64'){throw 'Ongeldige GitHub-inhoud'}; [IO.File]::WriteAllBytes('examenverwerker\auto_update.py',[Convert]::FromBase64String(($r.content -replace '\s',''))) } catch { Write-Host 'Eerste updatecontrole overgeslagen: geen verbinding.' }"
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "$u='https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.19-voorzichtig/examenverwerker/0.19/examenverwerker/auto_update.py?cache='+[guid]::NewGuid().ToString('N'); try { Invoke-WebRequest -Uri $u -OutFile 'examenverwerker\auto_update.py' -TimeoutSec 20 -UseBasicParsing } catch { Write-Host 'Eerste updatecontrole overgeslagen: geen verbinding.' }"
 )
 if exist "examenverwerker\auto_update.py" (
     echo Controleren op programmaupdates...
