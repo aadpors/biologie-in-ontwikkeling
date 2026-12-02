@@ -896,10 +896,29 @@ def _contains_absolute_local_path(value: Any) -> bool:
     return bool(
         candidate.startswith(("file://", "\\\\"))
         or re.match(r"^[A-Za-z]:[\\/]", candidate)
-        or candidate.startswith("/Users/")
-        or candidate.startswith("/home/")
-        or candidate.startswith("/mnt/")
+        or candidate.startswith("/")
     )
+
+
+def _remap_embedded_exam_ids(value: Any, exam_ids: dict[str, str]) -> Any:
+    """Vervang lokale examen-ID's in opgeslagen JSON door stabiele sleutels."""
+    if isinstance(value, dict):
+        remapped = {}
+        for key, child in value.items():
+            new_key = exam_ids.get(str(key), str(key))
+            remapped[new_key] = _remap_embedded_exam_ids(child, exam_ids)
+        return remapped
+    if isinstance(value, list):
+        return [_remap_embedded_exam_ids(item, exam_ids) for item in value]
+    if isinstance(value, str):
+        if value in exam_ids:
+            return exam_ids[value]
+        result = value
+        for old_id, new_id in exam_ids.items():
+            result = result.replace(f"exams/{old_id}/", f"exams/{new_id}/")
+            result = result.replace(f"exams\\{old_id}\\", f"exams\\{new_id}\\")
+        return result
+    return value
 
 
 def _normalise_database_file(database_path: Path) -> None:
@@ -1110,11 +1129,16 @@ def _normalise_database_file(database_path: Path) -> None:
                     raise GitHubSyncError(
                         f"De database bevat ongeldige JSON in {table}.{column}."
                     ) from exc
+                value = _remap_embedded_exam_ids(value, exam_ids)
                 if _contains_absolute_local_path(value):
                     raise GitHubSyncError(
                         "De database bevat een absoluut lokaal bestandspad. "
                         "De back-up is niet gepubliceerd om computergegevens te beschermen."
                     )
+                connection.execute(
+                    f"UPDATE {table} SET {column}=? WHERE rowid=?",
+                    (json.dumps(value, ensure_ascii=False), row["rowid"]),
+                )
 
         # AUTOINCREMENT mag na het hernummeren niet terugvallen op oude IDs.
         for table in ("documents", "fragment_learning_feedback"):
