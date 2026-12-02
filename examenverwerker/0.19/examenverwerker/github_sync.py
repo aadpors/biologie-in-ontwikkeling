@@ -827,19 +827,18 @@ def _download_manifest_file(
     manifest: dict,
 ) -> bytes:
     """Download één bestand, zo nodig door gecontroleerde delen samen te voegen."""
-    direct_entry = tree_entries.get(remote_path)
-    if direct_entry:
-        data = _download_blob(token, repository, direct_entry)
-    else:
-        chunked = next(
-            (
-                item for item in manifest.get("chunked_files", [])
-                if isinstance(item, dict) and item.get("path") == remote_path
-            ),
-            None,
-        )
-        if not chunked or not isinstance(chunked.get("chunks"), list):
-            raise GitHubSyncError(f"Het remote bestand '{remote_path}' ontbreekt.")
+    # De manifestatie is leidend. Een oude, niet meer gebruikte blob kan nog
+    # in de Git-boom staan wanneer een bestand later in chunks is gesplitst.
+    chunked = next(
+        (
+            item for item in manifest.get("chunked_files", [])
+            if isinstance(item, dict) and item.get("path") == remote_path
+        ),
+        None,
+    )
+    if chunked:
+        if not isinstance(chunked.get("chunks"), list):
+            raise GitHubSyncError(f"De chunklijst van '{remote_path}' is ongeldig.")
         parts = []
         for chunk in chunked["chunks"]:
             chunk_path = str(chunk.get("path") or "")
@@ -860,7 +859,12 @@ def _download_manifest_file(
             raise GitHubSyncError(f"De samengestelde grootte van '{remote_path}' klopt niet.")
         if _sha(data) != str(chunked.get("sha256") or ""):
             raise GitHubSyncError(f"De samengestelde hash van '{remote_path}' klopt niet.")
-    return data
+        return data
+
+    direct_entry = tree_entries.get(remote_path)
+    if not direct_entry:
+        raise GitHubSyncError(f"Het remote bestand '{remote_path}' ontbreekt.")
+    return _download_blob(token, repository, direct_entry)
 
 
 def _sqlite_snapshot(path: Path) -> bytes:
