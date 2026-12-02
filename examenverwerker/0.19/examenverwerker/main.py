@@ -4227,7 +4227,7 @@ def create_manual_learning_analysis():
     destination = analysis_dir / filename
     temporary = analysis_dir / (filename + ".tmp")
     temporary.write_text(
-        json.dumps(package, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(package, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     temporary.replace(destination)
