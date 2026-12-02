@@ -6,8 +6,10 @@ nodig om de bestandsinventaris of bronvermelding te controleren.
 """
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
+import sqlite3
 import tempfile
 import urllib.error
 import unittest
@@ -115,7 +117,22 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
         self.assertTrue(diagnostics["policy"]["teacher_review_required"])
         self.assertTrue(any(path.endswith("/sources/bio-vwo-2026-1-o.pdf") for path in remote_paths))
         self.assertTrue(any(path.endswith("/derived/opgaven_stitched/exam-long.png") for path in remote_paths))
-        self.assertFalse(any("examenverwerker.sqlite3" in path for path in remote_paths))
+        database_path = sync_root + "database-snapshot.sqlite3.gz"
+        self.assertIn(database_path, remote_paths)
+        # De actieve database is niet rechtstreeks gekopieerd. De gecomprimeerde
+        # back-up moet wel als een integere SQLite-database te openen zijn.
+        with tempfile.TemporaryDirectory() as temporary:
+            restored_db = Path(temporary) / "restored.sqlite3"
+            restored_db.write_bytes(gzip.decompress(files[database_path]))
+            connection = sqlite3.connect(restored_db)
+            try:
+                self.assertEqual(connection.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+                self.assertEqual(connection.execute("SELECT title FROM exams WHERE id='local-exam-123'").fetchone()[0], "Biologie vwo 2026 tijdvak 1")
+            finally:
+                connection.close()
+        manifest = json.loads(files[sync_root + "sync-manifest.json"].decode("utf-8"))
+        self.assertEqual(manifest["database_snapshot"]["path"], database_path)
+        self.assertEqual(manifest["database_snapshot"]["compressed_sha256"], hashlib.sha256(files[database_path]).hexdigest())
         self.assertFalse(any(path.endswith(".txt") for path in remote_paths))
         cache_path = next(path for path in remote_paths if path.endswith("/diagnostics/cache.json"))
         cache = json.loads(files[cache_path].decode("utf-8"))
@@ -135,7 +152,10 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
         files, _warnings = _snapshot(self.root, self.store)
 
         sync_root = "examenverwerker/0.19/synced-data/"
-        self.assertFalse(any(path.startswith(sync_root + "exams/") for path in files))
+        # Ook een onafgeronde import moet op een tweede computer hervatbaar
+        # zijn. De openbare leerexport blijft wel beperkt tot bevestigde examens.
+        self.assertTrue(any(path.endswith("/sources/bio-vwo-2026-1-o.pdf") for path in files))
+        self.assertIn(sync_root + "database-snapshot.sqlite3.gz", files)
         dataset = json.loads(files[sync_root + "learning/examenverwerker-leerdataset.json"].decode("utf-8"))
         self.assertEqual(dataset["exam_count"], 0)
 
