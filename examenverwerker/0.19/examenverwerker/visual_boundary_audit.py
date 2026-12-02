@@ -290,6 +290,9 @@ def build_visual_boundary_audit(
             drawing: list[tuple[int, str, tuple[int, int, int]]] = []
             image_width = 0
             image_height = 0
+            metadata_dimensions_match = False
+            pages_for_review: list[dict[str, Any]] = []
+            white_rows_for_review: list[Any] = []
             try:
                 with Image.open(image_path) as source:
                     image_width, image_height = source.size
