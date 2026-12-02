@@ -224,6 +224,43 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
         self.assertEqual(restored, original)
         self.assertTrue(all(len(files[chunk["path"]]) <= 100_000 for chunk in entry["chunks"]))
 
+    def test_latest_three_visual_analysis_overlays_are_included_in_snapshot(self):
+        analysis_root = self.root / "learning-analysis"
+        analysis_root.mkdir(parents=True)
+        exam_key = "0123456789abcdef0123"
+        stamps = [
+            "20261202T000000000001Z",
+            "20261202T000000000002Z",
+            "20261202T000000000003Z",
+            "20261202T000000000004Z",
+        ]
+        for stamp in stamps:
+            (analysis_root / f"analysis-{stamp}.json").write_text(
+                json.dumps({"stamp": stamp}), encoding="utf-8"
+            )
+            (analysis_root / (
+                f"analysis-{stamp}-boundary-{exam_key}-opgaven.png"
+            )).write_bytes(f"overlay-{stamp}".encode("ascii"))
+
+        files, warnings = _snapshot(self.root, self.store)
+
+        self.assertFalse(warnings)
+        prefix = "examenverwerker/0.19/synced-data/learning-analysis/"
+        report_paths = [
+            path for path in files
+            if path.startswith(prefix) and path.endswith(".json")
+        ]
+        overlay_paths = [
+            path for path in files
+            if path.startswith(prefix) and path.endswith(".png")
+        ]
+        self.assertEqual(len(report_paths), 3)
+        self.assertEqual(len(overlay_paths), 3)
+        for stamp in stamps[1:]:
+            self.assertTrue(any(stamp in path for path in report_paths))
+            self.assertTrue(any(stamp in path for path in overlay_paths))
+        self.assertFalse(any(stamps[0] in path for path in report_paths + overlay_paths))
+
     def test_portable_database_remaps_ids_and_preserves_publication_history(self):
         """De remote database behoudt alle relaties zonder lokale exam-ID's."""
         # Geef de lokale rij-ID's bewust hoge waarden, zodat de test
@@ -598,6 +635,21 @@ class RemoteRestoreRoundTripTests(unittest.TestCase):
                 {"reviewed_by_user": True},
             )
 
+            # Het analysepakket en de bijbehorende overlay moeten samen naar
+            # een tweede computer kunnen worden hersteld.
+            analysis_root = source_root / "learning-analysis"
+            analysis_root.mkdir(parents=True)
+            analysis_stamp = "20261202T000000000001Z"
+            analysis_report = analysis_root / f"analysis-{analysis_stamp}.json"
+            analysis_report.write_text(json.dumps({
+                "visual_boundary_audit": {"image_count": 1}
+            }), encoding="utf-8")
+            overlay_name = (
+                f"analysis-{analysis_stamp}-boundary-0123456789abcdef0123-opgaven.png"
+            )
+            overlay_bytes = b"synthetic-png-overlay"
+            (analysis_root / overlay_name).write_bytes(overlay_bytes)
+
             files, warnings = _snapshot(source_root, source_store)
             self.assertFalse(warnings)
             manifest_path = "examenverwerker/0.19/synced-data/sync-manifest.json"
@@ -662,6 +714,15 @@ class RemoteRestoreRoundTripTests(unittest.TestCase):
             self.assertTrue(restored_pdf.is_file())
             self.assertEqual(Store.sha256(restored_pdf), restored_document["sha256"])
             self.assertEqual(restored_store.fragment_feedback_count(), 1)
+            restored_analysis = target_root / "learning-analysis"
+            self.assertEqual(
+                (restored_analysis / analysis_report.name).read_text(encoding="utf-8"),
+                analysis_report.read_text(encoding="utf-8"),
+            )
+            self.assertEqual(
+                (restored_analysis / overlay_name).read_bytes(),
+                overlay_bytes,
+            )
 
 
 class BackgroundRetryTests(unittest.TestCase):
