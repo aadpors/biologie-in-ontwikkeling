@@ -473,7 +473,10 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
     warnings: list[str] = []
     for exam in all_exams:
         local_id = str(exam.get("id") or "")
-        key = _pseudonymous_exam_key(local_id, exam.get("documents", []))
+        key = _stable_exam_key(
+            local_id, exam.get("documents", []),
+            str(exam.get("title") or ""), str(exam.get("created_at") or ""),
+        )
         if not key:
             warnings.append(f"{exam.get('title')}: geen stabiele examenidentiteit; overgeslagen.")
             continue
