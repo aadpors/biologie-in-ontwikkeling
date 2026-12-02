@@ -8,6 +8,44 @@ from examenverwerker.storage import Store, resolve_shared_data_root
 
 
 class StorageTests(unittest.TestCase):
+    def test_backup_to_uses_a_consistent_sqlite_snapshot(self):
+        """De backup-API bewaart ook recent bevestigde wijzigingen integraal."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            store = Store(root)
+            store.create_exam("backup-exam", "Biologie havo 2026", [])
+            store.complete_step("backup-exam", "opgaven_starts", {
+                "accepted_questions": [1, 2, 3],
+            })
+            snapshot = root / "staging" / "snapshot.sqlite3"
+
+            store.backup_to(snapshot)
+
+            connection = sqlite3.connect(snapshot)
+            try:
+                self.assertEqual(
+                    connection.execute("PRAGMA integrity_check").fetchone()[0],
+                    "ok",
+                )
+                self.assertEqual(
+                    connection.execute(
+                        "SELECT title FROM exams WHERE id=?",
+                        ("backup-exam",),
+                    ).fetchone()[0],
+                    "Biologie havo 2026",
+                )
+                evidence = connection.execute(
+                    "SELECT evidence_json FROM steps "
+                    "WHERE exam_id=? AND step_key=?",
+                    ("backup-exam", "opgaven_starts"),
+                ).fetchone()[0]
+                self.assertIn('"accepted_questions": [1, 2, 3]', evidence)
+            finally:
+                connection.close()
+
+            # Het maken van een back-up wijzigt of sluit de actieve Store niet.
+            self.assertEqual(store.get_exam("backup-exam")["title"], "Biologie havo 2026")
+
     def test_existing_database_gets_publication_columns_without_data_loss(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
