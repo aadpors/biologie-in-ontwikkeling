@@ -63,6 +63,40 @@ class Store:
         finally:
             db.close()
 
+    def backup_to(self, destination: Path) -> None:
+        """Maak een consistente SQLite-momentopname zonder de actieve database te kopiëren.
+
+        Een gewone kopie van het .sqlite3-bestand kan onvolledig zijn wanneer
+        SQLite nog WAL-pagina's gebruikt. De officiële backup-API leest daarom
+        een transactioneel consistente toestand, ook terwijl de applicatie
+        actief is. De aanroeper schrijft het resultaat eerst naar een tijdelijk
+        bestand en publiceert het pas nadat de integriteitscontrole slaagt.
+        """
+        destination = Path(destination)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+
+        source = self.connect()
+        target = sqlite3.connect(destination)
+        try:
+            # Kleine pagina-batches beperken de lockduur voor normale
+            # schrijftransacties; SQLite herneemt de kopie zolang dat nodig is.
+            source.backup(target, pages=256, sleep=0.01)
+            check = target.execute("PRAGMA integrity_check").fetchone()
+            if not check or check[0] != "ok":
+                raise sqlite3.DatabaseError(
+                    "De SQLite-momentopname is niet consistent: "
+                    + str(check[0] if check else "geen integriteitsresultaat")
+                )
+            target.commit()
+        except Exception:
+            target.close()
+            source.close()
+            destination.unlink(missing_ok=True)
+            raise
+        else:
+            target.close()
+            source.close()
+
     def _initialise(self):
         with self.connection() as db:
             db.executescript("""
