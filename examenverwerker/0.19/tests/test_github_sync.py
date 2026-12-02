@@ -114,7 +114,8 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
 
         files, _warnings = _snapshot(self.root, self.store)
 
-        self.assertFalse(any(path.startswith("examenverwerker/0.19/synced-data/exams/") for path in files))
+        sync_root = "examenverwerker/0.19/synced-data/"
+        self.assertFalse(any(path.startswith(sync_root + "exams/") for path in files))
         dataset = json.loads(files[sync_root + "learning/examenverwerker-leerdataset.json"].decode("utf-8"))
         self.assertEqual(dataset["exam_count"], 0)
 
@@ -222,7 +223,7 @@ class GitHubSyncValidationTests(unittest.TestCase):
             root = Path(temporary)
             (root / ".github-sync-config.json").write_text(json.dumps({
                 "repository": "aadpors/examen-data",
-                "branch": DEFAULT_BRANCH,
+                "branch": "main",
             }), encoding="utf-8")
             result = get_status(root)
             self.assertEqual(result["branch"], DEFAULT_BRANCH)
@@ -233,7 +234,7 @@ class GitHubSyncValidationTests(unittest.TestCase):
             root = Path(temporary)
             (root / ".github-sync-config.json").write_text(json.dumps({
                 "repository": "aadpors/examen-data",
-                "branch": DEFAULT_BRANCH,
+                "branch": "main",
             }), encoding="utf-8")
             with patch("examenverwerker.github_sync._token") as token:
                 with self.assertRaisesRegex(GitHubSyncError, "alleen branch"):
