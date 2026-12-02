@@ -671,6 +671,7 @@ def build_manual_analysis_package(
     *,
     app_version: str,
     generated_at: str,
+    workflow_step_coverage: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Maak een privacybewust, reproduceerbaar pakket voor menselijke programma-analyse.
 
@@ -685,6 +686,10 @@ def build_manual_analysis_package(
         "generated_at": generated_at,
         "app_version": app_version,
         "reviewed_feedback_record_count": len(records),
+        "workflow_step_coverage": workflow_step_coverage or {
+            "exam_count": 0,
+            "completed_step_exam_counts": {},
+        },
         "correction_patterns": summarize_records(records),
         "independent_evidence": independent_exam_summary(records),
         "regression_cases": build_regression_case_inventory(records),
