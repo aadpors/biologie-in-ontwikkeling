@@ -21,8 +21,15 @@ if ($LASTEXITCODE -ne 0) {
 $UpdaterDirectory = Join-Path $PSScriptRoot 'examenverwerker'
 New-Item -ItemType Directory -Force -Path $UpdaterDirectory | Out-Null
 $Updater = Join-Path $UpdaterDirectory 'auto_update.py'
-$UpdaterUrl = 'https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.19-voorzichtig/examenverwerker/0.19/examenverwerker/auto_update.py'
-Invoke-WebRequest -Uri $UpdaterUrl -OutFile $Updater -TimeoutSec 35 -UseBasicParsing
+$Branch = 'bouw/examenverwerker-0.19-voorzichtig'
+$ApiUrl = 'https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/contents/examenverwerker/0.19/examenverwerker/auto_update.py?ref=' + [uri]::EscapeDataString($Branch)
+$Headers = @{ 'Accept' = 'application/vnd.github+json'; 'User-Agent' = 'Examenverwerker-Automatische-Update' }
+$RemoteFile = Invoke-RestMethod -Uri $ApiUrl -Headers $Headers -TimeoutSec 35
+if ($RemoteFile.encoding -ne 'base64' -or -not $RemoteFile.content) {
+    throw 'GitHub gaf geen geldige updater-inhoud terug.'
+}
+$UpdaterBytes = [Convert]::FromBase64String(($RemoteFile.content -replace '\\s', ''))
+[System.IO.File]::WriteAllBytes($Updater, $UpdaterBytes)
 
 Write-Host 'Automatische programmaupdates activeren...'
 & py -3.12 $Updater
