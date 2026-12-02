@@ -3855,8 +3855,14 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
             and answers_by[number].get("cv_max_points") is not None
             and analysis_by[number].get("max_points") != answers_by[number].get("cv_max_points")
         }
+        # De vraaglijst komt hier uit de opgeslagen eindcontrole; de lokale
+        # variabele 'expected' wordt alleen in de snippetstap gebruikt.
+        expected_question_numbers = {
+            item["question_number"] for item in questions
+            if isinstance(item, dict) and isinstance(item.get("question_number"), int)
+        }
         unverified = sorted(
-            number for number in expected
+            number for number in expected_question_numbers
             if analysis_by.get(number, {}).get("max_points") is None
             or answers_by.get(number, {}).get("cv_max_points") is None
         )
