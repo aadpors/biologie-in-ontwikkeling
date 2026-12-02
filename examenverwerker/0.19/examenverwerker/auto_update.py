@@ -22,6 +22,7 @@ import os
 from pathlib import Path, PurePosixPath
 import shutil
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -495,16 +496,42 @@ def resume_auto_updates(project_root: Path) -> dict[str, Any]:
 
 
 def main() -> int:
-    """CLI voor de Windows-startscripts; netwerkproblemen blokkeren lokaal starten niet."""
+    """CLI voor automatische updates en expliciete herstelhandelingen."""
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     root = Path(__file__).resolve().parent.parent
+
+    # Rollback en hervatten zijn expliciete beheeracties. Fouten hierbij
+    # krijgen een niet-nul exitcode zodat een beheerder weet dat herstel niet lukte.
+    if "--rollback-latest" in sys.argv:
+        try:
+            result = rollback_latest(root)
+        except Exception as exc:
+            LOGGER.error("Rollback niet uitgevoerd: %s", exc)
+            return 1
+        print(
+            f"Rollback uitgevoerd: {result['from_commit'][:10]} → "
+            f"{result['to_commit'][:10]}. Automatische updates zijn gepauzeerd."
+        )
+        return 0
+
+    if "--resume-auto-updates" in sys.argv:
+        try:
+            result = resume_auto_updates(root)
+        except Exception as exc:
+            LOGGER.error("Automatische updates konden niet worden hervat: %s", exc)
+            return 1
+        print(result.get("message") or "Automatische updates worden hervat.")
+        return 0
+
     try:
         result = check_and_apply(root)
     except Exception as exc:
         LOGGER.warning("Automatische update niet uitgevoerd: %s", exc)
         LOGGER.warning("De lokaal geïnstalleerde versie wordt gewoon gestart.")
         return 0
-    if result["updated"]:
+    if result.get("rollback_active"):
+        print(result.get("message") or "Handmatige rollback actief; automatische updates zijn gepauzeerd.")
+    elif result["updated"]:
         print(
             f"Automatische update toegepast: {result['changed_files']} "
             f"bestanden bijgewerkt; commit {result['commit'][:10]}."
