@@ -418,6 +418,24 @@ def _sha(data: bytes) -> str:
 
 
 
+def _manifest_source_files(manifest: dict) -> dict[str, str]:
+    """Maak de bronhashindex, inclusief logische bestanden die uit chunks bestaan."""
+    result = {}
+    for item in manifest.get("files", []):
+        if not isinstance(item, dict):
+            continue
+        path = str(item.get("path") or "")
+        if path.startswith(f"{SYNC_DATA_DIR}/exams/"):
+            result[path] = str(item.get("source_sha256") or item.get("sha256") or "")
+    for item in manifest.get("chunked_files", []):
+        if not isinstance(item, dict):
+            continue
+        path = str(item.get("path") or "")
+        if path.startswith(f"{SYNC_DATA_DIR}/exams/"):
+            result[path] = str(item.get("source_sha256") or item.get("sha256") or "")
+    return result
+
+
 def _store_snapshot_file(
     files: dict[str, bytes],
     source_hashes: dict[str, str],
@@ -1502,12 +1520,7 @@ def restore_remote_data(root: Path) -> dict:
             if isinstance(item, dict) and item.get("path") and item.get("sha256")
         }
         remote_files[f"{SYNC_DATA_DIR}/sync-manifest.json"] = _sha(manifest_bytes)
-        source_files = {
-            str(item["path"]): str(item.get("source_sha256") or item.get("sha256") or "")
-            for item in manifest.get("files", [])
-            if isinstance(item, dict)
-            and str(item.get("path", "")).startswith(f"{SYNC_DATA_DIR}/exams/")
-        }
+        source_files = _manifest_source_files(manifest)
         _write(root / STATE, {
             "repository": repository,
             "branch": branch,
@@ -1761,12 +1774,7 @@ def synchronise(root: Path, store: Any) -> dict:
                 if database_metadata.get("sha256"):
                     state["database_sha256"] = database_metadata["sha256"]
                     state["database_snapshot_sha256"] = database_metadata.get("compressed_sha256")
-                    state["source_files"] = {
-                        str(item["path"]): str(item.get("source_sha256") or item.get("sha256") or "")
-                        for item in committed_manifest.get("files", [])
-                        if isinstance(item, dict)
-                        and str(item.get("path", "")).startswith(f"{SYNC_DATA_DIR}/exams/")
-                    }
+                    state["source_files"] = _manifest_source_files(committed_manifest)
             except (UnicodeDecodeError, ValueError, TypeError):
                 # De volledige eindcontrole hieronder weigert een ongeldige
                 # manifestatie; een ongeldige tussenstand wordt niet vertrouwd.
@@ -1824,12 +1832,7 @@ def synchronise(root: Path, store: Any) -> dict:
         state_payload["database_snapshot_sha256"] = database_metadata.get(
             "compressed_sha256"
         )
-        state_payload["source_files"] = {
-            str(item["path"]): str(item.get("source_sha256") or item.get("sha256") or "")
-            for item in sync_manifest.get("files", [])
-            if isinstance(item, dict)
-            and str(item.get("path", "")).startswith(f"{SYNC_DATA_DIR}/exams/")
-        }
+        state_payload["source_files"] = _manifest_source_files(sync_manifest)
     _write(root / STATE, state_payload)
     result = {
         "running": False,
