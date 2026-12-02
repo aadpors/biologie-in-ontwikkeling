@@ -41,6 +41,16 @@ De examenverwerker blijft lokaal draaien en gebruikt de lokale SQLite-database a
 
 Het token wordt uitsluitend opgeslagen in Windows Credential Manager via de keyring-bibliotheek. Het token wordt niet in SQLite, configuratiebestanden, logbestanden of GitHub opgeslagen. De configuratie bevat alleen de repositorynaam en branch.
 
+### Een tweede computer koppelen
+
+1. Installeer/start dezelfde Examenverwerker-versie op de tweede Windows-computer.
+2. Maak op die computer een eigen fine-grained token met dezelfde repository- en Contents-rechten. Tokens en instellingen worden bewust niet gedeeld.
+3. Open de synchronisatie-instellingen en sla dezelfde repository en vaste branch op.
+4. Sluit de app volledig en start opnieuw. Vóór de lokale database wordt geopend, haalt de app de nieuwste remote database en bijbehorende bestanden op.
+5. Wacht tot de status aangeeft dat het remote herstel is afgerond en de synchronisatie actueel is. Voer vóór dat moment geen nieuwe import of bewerking uit.
+
+Bij de eerste koppeling van een repository die nog geen SQLite-momentopname bevat, moet de oorspronkelijke computer eerst één keer synchroniseren. Een lege tweede computer wordt bij een legacy-back-up bewust geblokkeerd om te voorkomen dat een lege database de bestaande voortgang vervangt.
+
 ### Wat wordt gesynchroniseerd?
 
 - De originele PDF-bestanden uit de map sources.
@@ -57,11 +67,11 @@ Het actieve SQLite-bestand wordt nooit rechtstreeks gekopieerd. De overdracht ge
 
 De synchronisatie gebruikt inhoudshashes en uploadt alleen gewijzigde gegevens. Grote bestanden worden verliesvrij in delen opgeslagen; na controle worden ze op een andere computer weer samengevoegd. Elke geslaagde batch krijgt een checkpoint, zodat na een netwerkstoring reeds afgeronde batches worden overgeslagen. Bij een tijdelijke netwerkfout probeert de achtergrondtaak automatisch opnieuw: na 30, 60, 120, 240 en 480 seconden, daarna maximaal elke 15 minuten. Sluit de app tijdens een storing, dan wordt de synchronisatie bij de volgende start opnieuw uitgevoerd. De interface toont voortgang, wachttijd en eventuele herstelblokkades. Een bestand dat lokaal wordt verwijderd, wordt niet automatisch uit de GitHub-historie verwijderd.
 
-Bij het starten controleert de app de remote momentopname vóórdat de lokale database wordt geopend. Een lege tweede computer kan daardoor de database en bijbehorende examenbestanden ophalen. Als GitHub alleen nog een oudere bestandsback-up zonder SQLite-momentopname bevat, mag een lege tweede computer die niet vervangen: de oorspronkelijke computer moet eerst één keer starten en de eerste volledige databaseback-up publiceren. Een bestaande computer wordt alleen bijgewerkt wanneer de lokale database én bestanden aantoonbaar overeenkomen met de laatst bevestigde synchronisatiebasis. Bij afwijkingen of ontbrekende vergelijkingsgegevens blokkeert de app verdere uploads en overschrijft zij niets. De blokkade wordt zichtbaar getoond; de lokale app blijft beschikbaar.
+Bij het starten controleert de app de remote momentopname vóórdat de lokale database wordt geopend. Een lege tweede computer kan daardoor de database en bijbehorende examenbestanden ophalen. Als GitHub alleen nog een oudere bestandsback-up zonder SQLite-momentopname bevat, mag een lege tweede computer die niet vervangen: de oorspronkelijke computer moet eerst één keer starten en de eerste volledige databaseback-up publiceren. Lokale wijzigingen worden automatisch geüpload wanneer de remote basis sinds de laatste bevestigde synchronisatie ongewijzigd is. Remote wijzigingen worden alleen lokaal hersteld wanneer de lokale database en bijbehorende bestanden aantoonbaar niet zijn gewijzigd. Als beide computers wijzigingen hebben of de vergelijkingsbasis ontbreekt, blokkeert de app verdere uploads en overschrijft zij niets. De blokkade wordt zichtbaar getoond; de lokale app blijft beschikbaar.
 
 GitHub hanteert een limiet per blob. Bestanden boven 45 MB, inclusief grote PDF's en de SQLite-momentopname, worden daarom in verliesvrije delen van maximaal 40 MB opgeslagen. De herstelprocedure controleert de hash van ieder deel én van het samengestelde bestand voordat het bestand wordt geïnstalleerd.
 
-De aparte leerbank-/exportknop is verwijderd. De synchronisatie verzorgt de overdracht automatisch; de onderliggende lokale leerdata en diagnostiek blijven bestaan.
+De afzonderlijke knop voor een volledige leerdata-export is verwijderd; de synchronisatie verzorgt die overdracht automatisch. De nieuwe handmatige analyseactie is daarvan gescheiden en maakt alleen een privacybewust analysepakket voor menselijke beoordeling.
 
 ## Zelflerende detectie
 
