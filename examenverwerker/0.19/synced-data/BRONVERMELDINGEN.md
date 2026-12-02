@@ -1,0 +1,11 @@
+# Bronvermeldingen
+
+Per examen staat een afzonderlijk bestand BRONVERMELDING.md. Het centrale register vermeldt de auteur volgens de PDF-metadata en instanties die op de eerste pagina's zijn aangetroffen.
+
+- 9ef3ccfcdb1a06722ecb — vw-1018-a-25-1
+- 7bb76280054b93554797 — vw-1018-a-24-2
+- aabc9d111d7b4b5ba4fc — vw-1018-a-24-1
+- 6ff10e6da5b33b42cac2 — ha-1018-a-26-2
+- 564b6b3a936efeb7cc0b — vw-1018-a-26-1
+- b2fdee7aa9f3e3a51f34 — ha-1018-a-26-1
+- dec33635fcfd2ac1562f — vw-1018-a-26-2
