@@ -965,6 +965,35 @@ def _remap_embedded_exam_ids(
     return value
 
 
+def _strip_nonportable_payloads(value: Any) -> Any:
+    """Verwijder tijdelijke browser-URL's en base64-previewdata uit de remote kopie."""
+    if isinstance(value, dict):
+        cleaned = {}
+        for key, child in value.items():
+            lowered = str(key).lower()
+            if (
+                lowered.endswith("_base64")
+                or lowered in {
+                    "image_data", "preview_data", "image_base64",
+                    "preview_base64", "data_url", "blob_url", "object_url",
+                }
+            ):
+                continue
+            if (
+                lowered in {"image_url", "preview_url", "file_url"}
+                and isinstance(child, str)
+                and child.startswith(("blob:", "file://", "data:"))
+            ):
+                continue
+            cleaned[key] = _strip_nonportable_payloads(child)
+        return cleaned
+    if isinstance(value, list):
+        return [_strip_nonportable_payloads(item) for item in value]
+    if isinstance(value, str) and value.startswith(("blob:", "file://", "data:image/")):
+        return None
+    return value
+
+
 def _normalise_database_file(database_path: Path) -> None:
     """Maak een overdraagbare SQLite-kopie zonder lokale database- of exam-ID's.
 
@@ -1145,6 +1174,7 @@ def _normalise_database_file(database_path: Path) -> None:
             snapshot = _remap_embedded_exam_ids(
                 snapshot, exam_ids, document_id_map, feedback_id_map
             )
+            snapshot = _strip_nonportable_payloads(snapshot)
             if _contains_absolute_local_path(snapshot):
                 raise GitHubSyncError(
                     "Een publicatiemomentopname bevat een absoluut lokaal bestandspad; "
@@ -1183,6 +1213,7 @@ def _normalise_database_file(database_path: Path) -> None:
                 value = _remap_embedded_exam_ids(
                     value, exam_ids, document_id_map, feedback_id_map
                 )
+                value = _strip_nonportable_payloads(value)
                 if _contains_absolute_local_path(value):
                     raise GitHubSyncError(
                         "De database bevat een absoluut lokaal bestandspad. "
