@@ -173,6 +173,29 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
         self.assertIn("niet automatisch", rendered)
 
 
+class FragmentRecoveryMappingTests(unittest.TestCase):
+    def test_backend_recovery_steps_match_the_browser_buttons(self):
+        """De herstelknop moet dezelfde documentstap openen als de foutmelding."""
+        project_root = Path(__file__).resolve().parents[1]
+        backend = (project_root / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        frontend = (project_root / "static" / "app.js").read_text(encoding="utf-8")
+
+        expected = [
+            ('"opgaven": "stap 3 (Vraagfragmenten opgaven)"',
+             "3: {key: 'opgaven_fragments'"),
+            ('"uitwerkbijlage": "stap 6 (Fragmenten uitwerkbijlage)"',
+             "6: {key: 'uitwerk_fragments'"),
+            ('"correctievoorschrift": "stap 8 (Correctievoorschrift verwerken)"',
+             "8: {key: 'cv_fragments'"),
+            ('"aanvulling_correctievoorschrift": "stap 10 (Fragmenten CV-aanvulling)"',
+             "10: {key: 'supplement_fragments'"),
+        ]
+        for backend_label, browser_target in expected:
+            with self.subTest(step=backend_label):
+                self.assertIn(backend_label, backend)
+                self.assertIn(browser_target, frontend)
+
+
 class GitHubSyncValidationTests(unittest.TestCase):
     def test_repository_name_requires_owner_and_repository(self):
         self.assertEqual(_repo_name("aadpors/examen-data"), "aadpors/examen-data")
