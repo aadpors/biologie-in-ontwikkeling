@@ -1,6 +1,7 @@
 # Wijzigingen Examenverwerker 0.19.15
 
 ## GitHub-synchronisatie: branchbewaking en diagnostiekexport
+- Sanitizeer JSON-caches recursief vóór upload: lokale paden, tijdelijke afbeeldings-URL's en base64-previewdata worden verwijderd; ongeldige JSON wordt overgeslagen. Losse TXT-bestanden worden niet geüpload.
 - Plaats alle gesynchroniseerde examens, bronregisters, leerdata, diagnostiek en het synchronisatiemanifest onder `examenverwerker/0.19/synced-data/`; de hoofdmap en README van de Bioscope-site blijven onaangeroerd.
 
 - Stel de standaardbranch in op `bouw/examenverwerker-0.19-voorzichtig`; de API en interface gebruiken dezelfde standaard.
