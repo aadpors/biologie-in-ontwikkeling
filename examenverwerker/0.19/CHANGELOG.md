@@ -4,7 +4,8 @@
 
 - Herken de samengestelde officiële bestandsnaamsuffixen `-c-a` en `-c-a1_0` als aanvulling op het correctievoorschrift.
 - Geef de specifiekere aanvullingcode voorrang op de algemene correctievoorschriftcode `-c`.
-- Gebruik bij de leerdata-export altijd het door de docent bevestigde documenttype; bewaar een afwijkende automatische suggestie apart voor diagnose.\n- Voeg regressietests toe op basis van twee daadwerkelijk gesynchroniseerde examenbestanden en de gevonden exportinconsistentie.
+- Gebruik bij de leerdata-export altijd het door de docent bevestigde documenttype; bewaar een afwijkende automatische suggestie apart voor diagnose.
+- Markeer ontbrekende maximumscorevergelijkingen expliciet en blokkeer de integriteits- en eindcontrole totdat de puntenscores opnieuw zijn gecontroleerd.\n- Voeg regressietests toe op basis van twee daadwerkelijk gesynchroniseerde examenbestanden en de gevonden exportinconsistentie.
 
 ## 0.19.14 — robuuste, hervatbare GitHub-synchronisatie
 
