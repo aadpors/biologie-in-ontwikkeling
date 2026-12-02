@@ -18,6 +18,8 @@ import fitz
 from PIL import Image
 
 from examenverwerker.github_sync import (
+    DEFAULT_BRANCH,
+    _branch_head,
     _commit_batch,
     _make_batches,
     _repo_name,
@@ -88,6 +90,10 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
         self.assertIn("bronnenregister.json", remote_paths)
         self.assertIn("BRONVERMELDINGEN.md", remote_paths)
         self.assertIn("learning/examenverwerker-leerdataset.json", remote_paths)
+        self.assertIn("learning/diagnostics.json", remote_paths)
+        diagnostics = json.loads(files["learning/diagnostics.json"].decode("utf-8"))
+        self.assertFalse(diagnostics["policy"]["contains_question_or_answer_text"])
+        self.assertTrue(diagnostics["policy"]["teacher_review_required"])
         self.assertTrue(any(path.endswith("/sources/bio-vwo-2026-1-o.pdf") for path in remote_paths))
         self.assertTrue(any(path.endswith("/derived/opgaven_stitched/exam-long.png") for path in remote_paths))
         self.assertFalse(any("examenverwerker.sqlite3" in path for path in remote_paths))
@@ -203,6 +209,28 @@ class FragmentRecoveryMappingTests(unittest.TestCase):
 
 
 class GitHubSyncValidationTests(unittest.TestCase):
+    def test_sync_default_is_the_explicit_development_branch(self):
+        self.assertEqual(DEFAULT_BRANCH, "bouw/examenverwerker-0.19-voorzichtig")
+
+    def test_missing_configured_branch_never_falls_back_to_main(self):
+        with patch(
+            "examenverwerker.github_sync._request",
+            side_effect=GitHubSyncError("Repository of branch niet gevonden."),
+        ) as request:
+            with self.assertRaisesRegex(GitHubSyncError, "geen branch vanaf main"):
+                # The exact branch is requested once. No repository-default
+                # lookup and no POST that could create a branch are permitted.
+                _branch_head(
+                    "test-token",
+                    "aadpors/examen-data",
+                    DEFAULT_BRANCH,
+                )
+        request.assert_called_once_with(
+            "test-token",
+            "GET",
+            "/repos/aadpors/examen-data/git/ref/heads/bouw%2Fexamenverwerker-0.19-voorzichtig",
+        )
+
     def test_repository_name_requires_owner_and_repository(self):
         self.assertEqual(_repo_name("aadpors/examen-data"), "aadpors/examen-data")
         for invalid in ("", "examen-data", "https://github.com/a/b", "a/b/c"):
