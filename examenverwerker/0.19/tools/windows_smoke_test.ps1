@@ -19,6 +19,23 @@ $stderrLog = Join-Path $env:RUNNER_TEMP 'examenverwerker-windows-smoke.stderr.lo
 if (Test-Path $testData) { Remove-Item -Recurse -Force $testData }
 Remove-Item -Force $stdoutLog, $stderrLog -ErrorAction SilentlyContinue
 
+# Parse ook de handmatige rollback-/hervatscripts zonder ze uit te voeren.
+# Zo wordt syntaxfoutencontrole onderdeel van de Windows-CI.
+foreach ($scriptName in @('rollback-latest.ps1', 'resume-auto-updates.ps1')) {
+    $scriptPath = Join-Path $appRoot $scriptName
+    if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) {
+        throw "Beheerscript ontbreekt: $scriptPath"
+    }
+    $tokens = $null
+    $parseErrors = $null
+    [System.Management.Automation.Language.Parser]::ParseFile(
+        $scriptPath, [ref]$tokens, [ref]$parseErrors
+    ) | Out-Null
+    if ($parseErrors.Count -gt 0) {
+        throw "PowerShell-syntaxfout in $scriptName - $($parseErrors[0].Message)"
+    }
+}
+
 $launcher = $null
 # Voorkom dat de Windows-rooktest een browservenster opent. De gewone
 # start.bat blijft dit standaard wel doen voor de docent.
