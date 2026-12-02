@@ -506,6 +506,27 @@ def _pseudonymous_exam_key(exam_id: Any, documents: list[dict[str, Any]] | None 
     ).hexdigest()[:20]
 
 
+def _stable_learning_exam_key(exam: dict[str, Any]) -> str | None:
+    """Gebruik dezelfde stabiele identiteit voor imports zonder bron-PDF."""
+    exam_id = str(exam.get("id") or "")
+    documents = exam.get("documents", []) or []
+    source_hashes = sorted({
+        str(document.get("sha256"))
+        for document in documents
+        if document.get("sha256")
+    })
+    if source_hashes:
+        return _pseudonymous_exam_key(exam_id, documents)
+    identity = f"{exam.get('title') or ''}\\x1f{exam.get('created_at') or ''}"
+    if identity == "\\x1f":
+        identity = exam_id
+    if not identity:
+        return None
+    return hashlib.sha256(
+        ("examenverwerker-learning-v1:" + identity).encode("utf-8")
+    ).hexdigest()[:20]
+
+
 def build_exam_learning_dataset(
     exams: list[dict[str, Any]],
     feedback_records: list[dict[str, Any]],
@@ -527,7 +548,7 @@ def build_exam_learning_dataset(
 
     for exam in exams:
         local_exam_id = exam.get("id")
-        exam_key = _pseudonymous_exam_key(local_exam_id, exam.get("documents", []))
+        exam_key = _stable_learning_exam_key(exam)
         if not exam_key:
             # Zonder stabiele lokale sleutel kunnen we feedback en documenten
             # niet betrouwbaar aan hetzelfde examen koppelen.
