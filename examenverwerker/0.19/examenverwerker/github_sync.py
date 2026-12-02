@@ -477,7 +477,7 @@ def _store_snapshot_file(
 
 
 def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
-    """Verzamel bevestigde examens, originele PDF's, stitched beelden, snippets en leerdata.
+    """Verzamel alle examens, originele PDF's, stitched beelden, snippets en leerdata.
 
     De synchronisatiemanifestatie bewaart twee hashes wanneer een bestand
     tijdens het uploaden wordt omgezet. De sha256 controleert dan de bytes
@@ -692,10 +692,11 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
     ).encode("utf-8")
     files[f"{SYNC_DATA_DIR}/README.md"] = (
         "# Examenverwerker — gesynchroniseerde data\n\n"
-        "Deze repository bevat bevestigde bron-PDF's, stitched afbeeldingen, snippets, "
-        "workflow-evidence en gecontroleerde leerdata. De compacte, inhoudsvrije "
-        "diagnostiek staat in learning/diagnostics.json. De bronvermeldingen staan in "
-        "bronnenregister.json en BRONVERMELDINGEN.md. Daarnaast bevat deze map "
+        "Deze repository bevat bron-PDF's, stitched afbeeldingen, snippets en "
+        "workflow-evidence van alle imports, ook wanneer metadata of review nog "
+        "niet is bevestigd. De gecontroleerde leerdataset en het centrale "
+        "bronnenregister bevatten alleen bevestigde examens. De compacte, inhoudsvrije "
+        "diagnostiek staat in learning/diagnostics.json. Daarnaast bevat deze map "
         "een gecomprimeerde, consistente SQLite-momentopname met examenmetadata, "
         "workflowvoortgang, tussentijdse correcties, publicaties en leerfeedback. "
         "Ook nog niet bevestigde imports worden voor herstel meegenomen. Tokens, "
