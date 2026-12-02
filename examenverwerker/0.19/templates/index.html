@@ -31,7 +31,7 @@
 
       <section class="panel sync-panel">
         <div class="section-heading">
-          <div><h2>GitHub-synchronisatie</h2><p class="muted">Bron-PDF's, stitched afbeeldingen, snippets en gecontroleerde leerdata worden na bevestiging automatisch gesynchroniseerd.</p></div>
+          <div><h2>GitHub-synchronisatie</h2><p class="muted">Bron-PDF's, fragmenten, tussentijdse voortgang en een consistente databaseback-up worden automatisch gesynchroniseerd. Ook onafgerond werk wordt meegenomen.</p></div>
           <span id="githubSyncBadge" class="status-pill">Niet ingesteld</span>
         </div>
         <p id="githubSyncStatus" class="muted" role="status">Synchronisatie is nog niet ingesteld. Kies een GitHub-repository en geef een token met Contents read/write-rechten.</p>
@@ -45,7 +45,7 @@
             <input id="githubSyncRepository" type="text" placeholder="eigenaar/examenverwerker-data" autocomplete="off" required>
           </label>
           <label>Branch
-            <input id="githubSyncBranch" type="text" value="main" autocomplete="off" required>
+            <input id="githubSyncBranch" type="text" value="bouw/examenverwerker-0.19-voorzichtig" autocomplete="off" required>
           </label>
           <label>GitHub-token
             <input id="githubSyncToken" type="password" placeholder="ghp_… of github_pat_…" autocomplete="new-password">
@@ -59,6 +59,20 @@
           </div>
           <p id="githubSyncMessage" class="muted" role="status"></p>
         </form>
+      </section>
+      <section class="panel learning-analysis-panel">
+        <div class="section-heading">
+          <div>
+            <h2>Analyseer handelingen en verbeter programma</h2>
+            <p class="muted">Maak op verzoek een reproduceerbaar analysepakket van docentcorrecties, terugkerende foutpatronen en onafhankelijke examendekking.</p>
+          </div>
+        </div>
+        <p class="muted">Het pakket bevat geen vraag- of antwoordteksten en geen lokale database-ID's of bestandspaden. Het stelt verbeteringen voor, maar wijzigt detectoren of docentbeslissingen nooit automatisch. De laatste drie pakketten blijven lokaal beschikbaar en worden bij een werkende verbinding meegenomen in de back-up.</p>
+        <div class="sync-actions">
+          <button class="primary" type="button" id="runLearningAnalysis">Analyseer handelingen en verbeter programma</button>
+          <a class="quiet" id="downloadLearningAnalysis" href="/api/learning/analysis/latest" hidden>Download analysepakket (JSON)</a>
+        </div>
+        <p id="learningAnalysisMessage" class="muted" role="status"></p>
       </section>
       <section class="library-list"><div class="section-heading"><h2>Geïmporteerde examens</h2><span id="examCount" class="muted"></span></div><div id="examList" class="exam-list"><p class="muted">Laden…</p></div></section>
     </section>
