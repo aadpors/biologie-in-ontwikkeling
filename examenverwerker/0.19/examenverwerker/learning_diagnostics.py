@@ -741,11 +741,11 @@ def summarize_workflow_decisions(dataset: dict[str, Any]) -> dict[str, Any]:
             evidence = question_step.get("evidence") or {}
             automatic = {
                 item.get("question_number"): item
-                for item in evidence.get("automatic_questions", [])
+                for item in (evidence.get("automatic_questions") or [])
                 if isinstance(item, dict)
             }
             accepted = [
-                item for item in evidence.get("questions", [])
+                item for item in (evidence.get("questions") or [])
                 if isinstance(item, dict)
             ]
             if accepted:
@@ -769,7 +769,7 @@ def summarize_workflow_decisions(dataset: dict[str, Any]) -> dict[str, Any]:
                 continue
             evidence = step.get("evidence") or {}
             candidates = [
-                item for item in evidence.get("candidates", [])
+                item for item in (evidence.get("candidates") or [])
                 if isinstance(item, dict)
             ]
             summary = result["question_start_review"][label]
@@ -818,7 +818,7 @@ def summarize_workflow_decisions(dataset: dict[str, Any]) -> dict[str, Any]:
         if snippet_step.get("status") == "complete":
             evidence = snippet_step.get("evidence") or {}
             contexts = [
-                item for item in evidence.get("contexts", [])
+                item for item in (evidence.get("contexts") or [])
                 if isinstance(item, dict)
             ]
             summary = result["context_review"]
