@@ -148,3 +148,42 @@ class LearningExportTests(unittest.TestCase):
         self.assertNotIn("C:/private", serialised)
         self.assertNotIn("exams/local/source.pdf", serialised)
         self.assertIn("vw-25-1-o.pdf", serialised)
+
+    def test_confirmed_document_type_overrides_stale_filename_suggestion(self):
+        from examenverwerker.learning_diagnostics import build_exam_learning_dataset
+
+        exam = {
+            "id": "local-exam-with-supplement",
+            "title": "Biologie vwo 2024 tijdvak 1",
+            "metadata": {
+                "subject": "biologie",
+                "level": "vwo",
+                "year": 2024,
+                "period": 1,
+                "document_types": {
+                    "vw-1018-a-24-1-c-a.pdf": "aanvulling_correctievoorschrift",
+                },
+            },
+            "documents": [{
+                "filename": "vw-1018-a-24-1-c-a.pdf",
+                "sha256": "supplement-source-hash",
+                "page_count": 1,
+                # Dit is de oorspronkelijke, onjuiste automatische suggestie.
+                "metadata": {"document_type": "correctievoorschrift"},
+            }],
+            "steps": {},
+        }
+
+        result = build_exam_learning_dataset([exam], [])
+        document = result["exams"][0]["documents"][0]
+
+        # De docentbevestiging moet de geëxporteerde documentclassificatie bepalen.
+        self.assertEqual(
+            document["metadata"]["document_type"],
+            "aanvulling_correctievoorschrift",
+        )
+        # De oorspronkelijke suggestie blijft beschikbaar voor diagnostiek.
+        self.assertEqual(
+            document["metadata"]["suggested_document_type"],
+            "correctievoorschrift",
+        )
