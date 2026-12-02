@@ -6,6 +6,7 @@
 - Maak per batch een afzonderlijke Git-commit. De lokale hashstaat wordt na iedere geslaagde commit atomisch bijgewerkt.
 - Bij een fout of herstart worden eerder afgeronde batches overgeslagen; alleen nog ontbrekende of gewijzigde bestanden worden opnieuw aangeboden.
 - Tijdelijke HTTP-fouten (waaronder 408, 429, 500, 502, 503 en 504) en netwerk-time-outs krijgen maximaal vijf pogingen met oplopende wachttijden. Rate-limitheaders worden waar mogelijk gevolgd.
+- Na een onduidelijke fout bij het bijwerken van de branch wordt de actuele GitHub-branch gecontroleerd; een commit die al is verwerkt, wordt niet onnodig opnieuw aangemaakt.
 - Verhoog de HTTP-time-out naar 180 seconden en log tijdelijke retries zonder tokens of documentinhoud te registreren.
 - Toon live voortgang: aantal bestanden, percentage, MB, batchnummer en huidig bestand. De status blijft na een fout beschikbaar.
 - Voeg regressietests toe voor batchgrenzen, HTTP 502-retry en hervatten na een mislukte batch.

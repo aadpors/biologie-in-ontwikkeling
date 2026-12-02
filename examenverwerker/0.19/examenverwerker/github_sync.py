@@ -1,7 +1,7 @@
 """Automatische synchronisatie van gecontroleerde examenbestanden naar GitHub.
 
 De app blijft lokaal werken. Na bevestiging van metadata of afronding van een
-workflowstap wordt op de achtergrond een atomische GitHub-commit gemaakt.
+workflowstap worden gewijzigde bestanden op de achtergrond in kleine GitHub-commits gesynchroniseerd.
 Het SQLite-bestand, tokens en lokale bestandspaden worden nooit geüpload.
 """
 from __future__ import annotations
@@ -572,9 +572,20 @@ def _commit_batch(
         "tree": tree["sha"],
         "parents": [head],
     })
-    _request(token, "PATCH", f"/repos/{repository}/git/refs/heads/{urllib.parse.quote(branch, safe='')}", {
-        "sha": commit["sha"], "force": False,
-    })
+    try:
+        _request(token, "PATCH", f"/repos/{repository}/git/refs/heads/{urllib.parse.quote(branch, safe='')}", {
+            "sha": commit["sha"], "force": False,
+        })
+    except GitHubSyncError:
+        # Een gateway kan een 502 teruggeven nadat GitHub de branch-update
+        # al heeft uitgevoerd. Controleer de actuele head voordat we de batch
+        # als mislukt markeren; zo voorkomen we een onnodige dubbele commit.
+        try:
+            actual_head = _branch_head(token, repository, branch)
+        except Exception:
+            raise
+        if actual_head != str(commit["sha"]):
+            raise
     return str(commit["sha"])
 
 

@@ -17,6 +17,7 @@ import fitz
 from PIL import Image
 
 from examenverwerker.github_sync import (
+    _commit_batch,
     _make_batches,
     _repo_name,
     _request,
@@ -310,6 +311,37 @@ class GitHubSyncBatchTests(unittest.TestCase):
             self.assertEqual(result["remaining_files"], 0)
             self.assertEqual(len(successful_blob_paths), 4)
             self.assertEqual(commit_number["value"], 2)
+
+    def test_ambiguous_patch_error_is_reconciled_against_remote_branch_head(self):
+        def fake_request(_token, method, endpoint, payload=None):
+            if method == "GET" and "/git/commits/base-commit" in endpoint:
+                return {"tree": {"sha": "base-tree"}}
+            if method == "POST" and endpoint.endswith("/git/blobs"):
+                return {"sha": "blob-sha"}
+            if method == "POST" and endpoint.endswith("/git/trees"):
+                return {"sha": "tree-sha"}
+            if method == "POST" and endpoint.endswith("/git/commits"):
+                return {"sha": "new-commit"}
+            if method == "PATCH" and endpoint.endswith("/git/refs/heads/main"):
+                # Simuleer een gatewayfout nadat GitHub de branch-update al
+                # heeft verwerkt. De daaropvolgende head-controle moet dit zien.
+                raise GitHubSyncError("GitHub gaf HTTP 502 terug.")
+            raise AssertionError(f"Onverwachte API-aanroep: {method} {endpoint}")
+
+        with patch(
+            "examenverwerker.github_sync._branch_head",
+            side_effect=["base-commit", "new-commit"],
+        ) as branch_head, patch(
+            "examenverwerker.github_sync._request",
+            side_effect=fake_request,
+        ):
+            result = _commit_batch(
+                "test-token", "aadpors/examen-data", "main",
+                {"sample.txt": b"inhoud"}, 1, 1,
+            )
+
+        self.assertEqual(result, "new-commit")
+        self.assertEqual(branch_head.call_count, 2)
 
 
 
