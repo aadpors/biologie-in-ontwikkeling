@@ -6,6 +6,7 @@ nodig om de bestandsinventaris of bronvermelding te controleren.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import tempfile
 import urllib.error
@@ -105,6 +106,41 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
         self.assertFalse(any(path.startswith("exams/") for path in files))
         dataset = json.loads(files["learning/examenverwerker-leerdataset.json"].decode("utf-8"))
         self.assertEqual(dataset["exam_count"], 0)
+
+    def test_converted_stitched_png_keeps_original_hash_in_manifest(self):
+        """Een JPEG-upload moet herleidbaar blijven naar de lokale PNG-bron."""
+        self._create_exam("converted-image-exam", confirmed=True)
+        stitched_path = (
+            self.root / "exams" / "converted-image-exam" / "derived"
+            / "opgaven_stitched" / "exam-long.png"
+        )
+
+        # Ruis voorkomt dat PNG-compressie het bestand zo klein maakt dat de
+        # test de conversieroute niet raakt. Het beeld is uitsluitend testdata.
+        Image.effect_noise((256, 256), 100).convert("RGB").save(
+            stitched_path, format="PNG"
+        )
+        original_hash = Store.sha256(stitched_path)
+
+        # Een verlaagde limiet activeert dezelfde conversieroute als de echte
+        # GitHub-bestandslimiet, zonder een groot testbestand te hoeven bewaren.
+        with patch("examenverwerker.github_sync.MAX_BLOB", 150_000):
+            files, warnings = _snapshot(self.root, self.store)
+
+        uploaded_path = next(
+            path for path in files
+            if path.endswith("/derived/opgaven_stitched/exam-long.jpg")
+        )
+        manifest = json.loads(files["sync-manifest.json"].decode("utf-8"))
+        entry = next(item for item in manifest["files"] if item["path"] == uploaded_path)
+
+        self.assertTrue(any("JPEG-kopie" in warning for warning in warnings))
+        self.assertEqual(entry["source_sha256"], original_hash)
+        self.assertEqual(
+            entry["sha256"],
+            hashlib.sha256(files[uploaded_path]).hexdigest(),
+        )
+        self.assertNotEqual(entry["source_sha256"], entry["sha256"])
 
     def test_snapshot_is_reproducible_when_local_data_did_not_change(self):
         self._create_exam("stable-exam", confirmed=True)
