@@ -22,6 +22,7 @@ import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 from datetime import datetime, timezone
 from io import BytesIO
 from pathlib import Path, PurePosixPath
@@ -1316,7 +1317,11 @@ def restore_remote_data(root: Path) -> dict:
         state = _read(root / STATE, {})
         baseline_hash = str(state.get("database_sha256") or "")
         remote_hash = str(database_info.get("sha256") or "")
-        if not remote_hash or database_info.get("format") != "sqlite3+gzip":
+        if (
+            not remote_hash
+            or database_info.get("format") != "sqlite3+gzip"
+            or int(database_info.get("schema_version") or 0) != 1
+        ):
             raise GitHubSyncError("De remote databaseback-up mist een geldige hash of indeling.")
 
         local_hash = None
@@ -1364,7 +1369,7 @@ def restore_remote_data(root: Path) -> dict:
             raise GitHubSyncError("De hash van de gecomprimeerde databaseback-up klopt niet.")
         try:
             raw_database = gzip.decompress(compressed)
-        except (OSError, EOFError) as exc:
+        except (OSError, EOFError, zlib.error) as exc:
             raise GitHubSyncError("De remote databaseback-up is geen geldige gzip-inhoud.") from exc
         if _sha(raw_database) != remote_hash:
             raise GitHubSyncError("De hash van de uitgepakte databaseback-up klopt niet.")
@@ -1379,6 +1384,9 @@ def restore_remote_data(root: Path) -> dict:
             connection = sqlite3.connect(staged_database)
             try:
                 check = connection.execute("PRAGMA integrity_check").fetchone()
+                schema_version = connection.execute("PRAGMA user_version").fetchone()[0]
+                if schema_version != 1:
+                    raise GitHubSyncError("De remote database heeft een niet-ondersteunde schema-versie.")
                 if not check or check[0] != "ok":
                     raise GitHubSyncError("De remote database faalt voor de integriteitscontrole.")
                 required_tables = {
