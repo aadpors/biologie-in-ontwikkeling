@@ -3761,7 +3761,7 @@ function setupGithubSync() {
         headers: {'Content-Type':'application/json'},
         body: JSON.stringify({
           repository: $('#githubSyncRepository').value.trim(),
-          branch: $('#githubSyncBranch').value.trim() || 'main',
+          branch: $('#githubSyncBranch').value.trim() || 'bouw/examenverwerker-0.19-voorzichtig',
           token: $('#githubSyncToken').value
         })
       });
