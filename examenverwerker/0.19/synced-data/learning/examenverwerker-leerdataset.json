@@ -62583,6 +62583,527 @@
         }
       ],
       "steps": {
+        "cv_fragments": {
+          "status": "complete",
+          "evidence": {
+            "stitched_selections": [
+              {
+                "id": "auto-vraag-1-1",
+                "type": "vraag",
+                "top": 226,
+                "bottom": 457,
+                "question_numbers": [
+                  1
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-2-2",
+                "type": "vraag",
+                "top": 479,
+                "bottom": 529,
+                "question_numbers": [
+                  2
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-3-3",
+                "type": "vraag",
+                "top": 552,
+                "bottom": 656,
+                "question_numbers": [
+                  3
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-4-4",
+                "type": "vraag",
+                "top": 679,
+                "bottom": 747,
+                "question_numbers": [
+                  4
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-5-5",
+                "type": "vraag",
+                "top": 769,
+                "bottom": 838,
+                "question_numbers": [
+                  5
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-6-6",
+                "type": "vraag",
+                "top": 994,
+                "bottom": 1062,
+                "question_numbers": [
+                  6
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-7-7",
+                "type": "vraag",
+                "top": 1085,
+                "bottom": 1171,
+                "question_numbers": [
+                  7
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-8-8",
+                "type": "vraag",
+                "top": 1193,
+                "bottom": 1332,
+                "question_numbers": [
+                  8
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-9-9",
+                "type": "vraag",
+                "top": 1356,
+                "bottom": 1461,
+                "question_numbers": [
+                  9
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-10-10",
+                "type": "vraag",
+                "top": 1483,
+                "bottom": 1769,
+                "question_numbers": [
+                  10
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-11-11",
+                "type": "vraag",
+                "top": 1876,
+                "bottom": 1888,
+                "question_numbers": [
+                  11
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-12-12",
+                "type": "vraag",
+                "top": 1914,
+                "bottom": 1925,
+                "question_numbers": [
+                  12
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-13-13",
+                "type": "vraag",
+                "top": 1950,
+                "bottom": 2127,
+                "question_numbers": [
+                  13
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-14-14",
+                "type": "vraag",
+                "top": 2215,
+                "bottom": 2247,
+                "question_numbers": [
+                  14
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-15-15",
+                "type": "vraag",
+                "top": 2269,
+                "bottom": 2281,
+                "question_numbers": [
+                  15
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-16-16",
+                "type": "vraag",
+                "top": 2306,
+                "bottom": 2356,
+                "question_numbers": [
+                  16
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-17-17",
+                "type": "vraag",
+                "top": 2378,
+                "bottom": 2390,
+                "question_numbers": [
+                  17
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-18-18",
+                "type": "vraag",
+                "top": 2414,
+                "bottom": 2553,
+                "question_numbers": [
+                  18
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-19-19",
+                "type": "vraag",
+                "top": 2577,
+                "bottom": 2589,
+                "question_numbers": [
+                  19
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-20-20",
+                "type": "vraag",
+                "top": 2614,
+                "bottom": 2664,
+                "question_numbers": [
+                  20
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-21-21",
+                "type": "vraag",
+                "top": 2772,
+                "bottom": 2986,
+                "question_numbers": [
+                  21
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-22-22",
+                "type": "vraag",
+                "top": 3008,
+                "bottom": 3020,
+                "question_numbers": [
+                  22
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-23-23",
+                "type": "vraag",
+                "top": 3110,
+                "bottom": 3286,
+                "question_numbers": [
+                  23
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-24-24",
+                "type": "vraag",
+                "top": 3309,
+                "bottom": 3378,
+                "question_numbers": [
+                  24
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-25-25",
+                "type": "vraag",
+                "top": 3400,
+                "bottom": 3412,
+                "question_numbers": [
+                  25
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-26-26",
+                "type": "vraag",
+                "top": 3436,
+                "bottom": 3575,
+                "question_numbers": [
+                  26
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-27-27",
+                "type": "vraag",
+                "top": 3599,
+                "bottom": 3611,
+                "question_numbers": [
+                  27
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-28-28",
+                "type": "vraag",
+                "top": 3718,
+                "bottom": 3823,
+                "question_numbers": [
+                  28
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-29-29",
+                "type": "vraag",
+                "top": 3845,
+                "bottom": 3913,
+                "question_numbers": [
+                  29
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-30-30",
+                "type": "vraag",
+                "top": 3936,
+                "bottom": 4075,
+                "question_numbers": [
+                  30
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-31-31",
+                "type": "vraag",
+                "top": 4165,
+                "bottom": 4304,
+                "question_numbers": [
+                  31
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-32-32",
+                "type": "vraag",
+                "top": 4328,
+                "bottom": 4467,
+                "question_numbers": [
+                  32
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-33-33",
+                "type": "vraag",
+                "top": 4575,
+                "bottom": 4698,
+                "question_numbers": [
+                  33
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-34-34",
+                "type": "vraag",
+                "top": 4720,
+                "bottom": 4877,
+                "question_numbers": [
+                  34
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-35-35",
+                "type": "vraag",
+                "top": 4902,
+                "bottom": 4934,
+                "question_numbers": [
+                  35
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-36-36",
+                "type": "vraag",
+                "top": 4956,
+                "bottom": 5113,
+                "question_numbers": [
+                  36
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-37-37",
+                "type": "vraag",
+                "top": 5137,
+                "bottom": 5242,
+                "question_numbers": [
+                  37
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-38-38",
+                "type": "vraag",
+                "top": 5398,
+                "bottom": 5537,
+                "question_numbers": [
+                  38
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-39-39",
+                "type": "vraag",
+                "top": 5561,
+                "bottom": 5629,
+                "question_numbers": [
+                  39
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-40-40",
+                "type": "vraag",
+                "top": 5652,
+                "bottom": 5664,
+                "question_numbers": [
+                  40
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-41-41",
+                "type": "vraag",
+                "top": 5688,
+                "bottom": 5738,
+                "question_numbers": [
+                  41
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-42-42",
+                "type": "vraag",
+                "top": 5760,
+                "bottom": 5829,
+                "question_numbers": [
+                  42
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              }
+            ],
+            "stitched_reviewed": true,
+            "boundary_overrides": [],
+            "document_sha256": "bb40c09d27698d5c33df675e5da5de0a4293210a97355f90fbe4a422ea31e76b",
+            "stitched_image_sha256": "e82c89eac8d7096c885e31ab4bdc9d1762ad2219dff5e3841fec538be91e4009",
+            "reviewed_question_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42
+            ],
+            "expected_question_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42
+            ],
+            "reviewed_all_questions": true,
+            "reviewed": true
+          }
+        },
         "cv_starts": {
           "status": "complete",
           "evidence": {
@@ -71172,8 +71693,9 @@
           }
         }
       },
-      "reviewed_step_count": 6,
+      "reviewed_step_count": 7,
       "reviewed_steps": [
+        "cv_fragments",
         "cv_starts",
         "opgaven_analyse",
         "opgaven_fragments",
