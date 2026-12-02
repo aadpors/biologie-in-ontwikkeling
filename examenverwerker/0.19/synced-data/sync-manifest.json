@@ -14188,15 +14188,15 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/learning/diagnostics.json",
-      "sha256": "1524046e19696fc021279409761b90e1f4f1446c45d84a5bd9c97a9506c1ebb6",
-      "source_sha256": "1524046e19696fc021279409761b90e1f4f1446c45d84a5bd9c97a9506c1ebb6",
-      "size_bytes": 31662
+      "sha256": "79afad9f2b85b145252a22cc1c3fedc55b5e3c9f8f1718a785078505cde172e9",
+      "source_sha256": "79afad9f2b85b145252a22cc1c3fedc55b5e3c9f8f1718a785078505cde172e9",
+      "size_bytes": 32904
     },
     {
       "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
-      "sha256": "748de76d657bc969ce52a835f1573b346ea88a1fda972691f98382a0fc4d5088",
-      "source_sha256": "748de76d657bc969ce52a835f1573b346ea88a1fda972691f98382a0fc4d5088",
-      "size_bytes": 3124943
+      "sha256": "11472900fed1f202f6f1fb9c5a4169430f90d9a0954af36e9201e20ef55c48c3",
+      "source_sha256": "11472900fed1f202f6f1fb9c5a4169430f90d9a0954af36e9201e20ef55c48c3",
+      "size_bytes": 3314923
     }
   ],
   "learning_dataset_schema": "2.1"
