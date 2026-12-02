@@ -1558,19 +1558,21 @@ async function renderFinalReviewStage() {
        * in plaats van altijd terug te sturen naar de opgaven (stap 3).
        */
       const recoveryMatch = error.message.match(/heropen stap\s*(\d+)/i);
-      const recoveryStep = recoveryMatch ? Number(recoveryMatch[1]) : 3;
+      // Zonder expliciet stapnummer is er geen veilige herstelbestemming.
+      const recoveryStep = recoveryMatch ? Number(recoveryMatch[1]) : null;
       const recoveryMap = {
         3: {key: 'opgaven_fragments', label: 'stap 3 · opgavenfragmenten'},
         6: {key: 'uitwerk_fragments', label: 'stap 6 · fragmenten uitwerkbijlage'},
         8: {key: 'cv_fragments', label: 'stap 8 · CV-fragmenten'},
         10: {key: 'supplement_fragments', label: 'stap 10 · fragmenten CV-aanvulling'}
       };
-      const target = recoveryMap[recoveryStep];
+      const target = recoveryStep == null ? null : recoveryMap[recoveryStep];
       if (!target) {
-        // Een onbekende herstelstap mag nooit stilzwijgend naar stap 3
-        // terugvallen: daarmee zou de gebruiker de verkeerde grenzen openen.
+        // Een ontbrekend of onbekend stapnummer mag nooit stilzwijgend naar
+        // stap 3 terugvallen: daarmee zou de gebruiker de verkeerde grenzen openen.
+        const stepLabel = recoveryStep == null ? 'onbekend' : String(recoveryStep);
         panel.insertAdjacentHTML('beforeend',
-          `<p class="form-error">De herstelroute voor stap ${escapeHtml(String(recoveryStep))} is niet gekoppeld. Open de bijbehorende fragmentcontrole handmatig.</p>`);
+          `<p class="form-error">De herstelroute voor stap ${escapeHtml(stepLabel)} is niet gekoppeld. Open de bijbehorende fragmentcontrole handmatig.</p>`);
         return;
       }
       panel.insertAdjacentHTML('beforeend',
