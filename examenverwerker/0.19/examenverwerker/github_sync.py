@@ -1537,6 +1537,42 @@ def restore_remote_data(root: Path) -> dict:
                 staged_path.write_bytes(data)
                 staged_files.append((staged_path, target, source_hash))
 
+            # Herstel daarnaast handmatige analysepakketten. Deze bestanden
+            # hebben een unieke tijdstempelnaam en worden nooit stilzwijgend
+            # door een ander rapport met dezelfde naam vervangen.
+            for item in manifest.get("files", []):
+                if not isinstance(item, dict):
+                    continue
+                remote_path = str(item.get("path") or "")
+                prefix = f"{SYNC_DATA_DIR}/learning-analysis/"
+                if not remote_path.startswith(prefix):
+                    continue
+                parts = PurePosixPath(remote_path).parts
+                expected_prefix = (*PurePosixPath(SYNC_DATA_DIR).parts, "learning-analysis")
+                if len(parts) != len(expected_prefix) + 1 or parts[:-1] != expected_prefix:
+                    raise GitHubSyncError("Een analysebestand bevat een onveilig remote pad.")
+                filename = parts[-1]
+                if not re.fullmatch(r"analysis-[0-9]{8}T[0-9]{6}Z\\.json", filename):
+                    raise GitHubSyncError("Een analysebestand heeft een onverwachte bestandsnaam.")
+                target = root / "learning-analysis" / filename
+                source_hash = str(item.get("source_sha256") or item.get("sha256") or "")
+                if target.is_file():
+                    if _sha(target.read_bytes()) == source_hash:
+                        continue
+                    raise GitHubSyncError(
+                        f"Het lokale analysebestand '{filename}' bestaat al met andere inhoud."
+                    )
+                blob_entry = tree_entries.get(remote_path)
+                if not blob_entry:
+                    raise GitHubSyncError(f"Het analysebestand '{filename}' ontbreekt in Git.")
+                data = _download_blob(token, repository, blob_entry)
+                if _sha(data) != str(item.get("sha256") or ""):
+                    raise GitHubSyncError(f"De inhoudshash van '{filename}' klopt niet.")
+                staged_path = staging / "learning-analysis" / filename
+                staged_path.parent.mkdir(parents=True, exist_ok=True)
+                staged_path.write_bytes(data)
+                staged_files.append((staged_path, target, source_hash))
+
             # Controleer eerst of iedere in de database geregistreerde bron-PDF
             # na herstel beschikbaar is en exact overeenkomt met de bronhash.
             for document in documents:
