@@ -45,19 +45,52 @@ class UpdateError(RuntimeError):
     """Een fout bij het veilig controleren, downloaden of toepassen van updates."""
 
 
+def _github_token() -> str | None:
+    """Lees zo mogelijk het bestaande token uit Windows Credential Manager.
+
+    De synchronisatie slaat dit token al veilig op via keyring. Hergebruik
+    dezelfde beveiligde opslag voor updatecontroles, zodat die niet afhankelijk
+    zijn van GitHubs veel kleinere anonieme API-limiet. Het token wordt nooit
+    naar bestanden, logs of foutmeldingen geschreven.
+    """
+    try:
+        import keyring
+
+        value = keyring.get_password("Examenverwerker GitHub Sync", f"{OWNER}/{REPOSITORY}")
+        return value if value else None
+    except Exception:
+        # Een installatie zonder geconfigureerde sleutelkluis kan nog steeds
+        # proberen anoniem te controleren; een API-limietfout blijft niet fataal.
+        return None
+
+
 def _api_json(endpoint: str) -> dict[str, Any]:
-    """Vraag openbare GitHub-metadata op; hiervoor is geen token nodig."""
+    """Vraag GitHub-metadata op; gebruik het bestaande beveiligde token indien beschikbaar."""
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "Examenverwerker-Automatische-Update",
+    }
+    token = _github_token()
+    if token:
+        headers["Authorization"] = "Bearer " + token
     request = urllib.request.Request(
         "https://api.github.com" + endpoint,
-        headers={
-            "Accept": "application/vnd.github+json",
-            "X-GitHub-Api-Version": "2022-11-28",
-            "User-Agent": "Examenverwerker-Automatische-Update",
-        },
+        headers=headers,
     )
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
             payload = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        if exc.code == 403:
+            remaining = exc.headers.get("X-RateLimit-Remaining", "")
+            if remaining == "0":
+                raise UpdateError(
+                    "GitHub heeft de API-limiet bereikt. De updater gebruikt het "
+                    "opgeslagen beveiligde token als dat beschikbaar is; controleer "
+                    "of GitHub-synchronisatie eerder is ingesteld."
+                ) from exc
+        raise UpdateError(f"GitHub weigert de updatecontrole: HTTP {exc.code}.") from exc
     except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
         raise UpdateError(f"GitHub is tijdelijk niet bereikbaar: {exc}") from exc
     if not isinstance(payload, dict):
