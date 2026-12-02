@@ -664,3 +664,47 @@ def build_exam_learning_dataset(
             "feedback_review_timestamps_included": True,
         },
     }
+
+
+def build_manual_analysis_package(
+    records: list[dict[str, Any]],
+    *,
+    app_version: str,
+    generated_at: str,
+) -> dict[str, Any]:
+    """Maak een privacybewust, reproduceerbaar pakket voor menselijke programma-analyse.
+
+    Het pakket bevat alleen geaggregeerde patronen en inhoudsvrije regressie-
+    kenmerken. Lokale IDs, bestandsnamen, absolute paden, vraagteksten en
+    antwoordteksten worden niet geëxporteerd. De uitkomst is bewijsmateriaal
+    voor beoordeling, geen opdracht om detectoren automatisch aan te passen.
+    """
+    return {
+        "schema_version": "1.0",
+        "export_type": "manual_program_improvement_analysis",
+        "generated_at": generated_at,
+        "app_version": app_version,
+        "reviewed_feedback_record_count": len(records),
+        "correction_patterns": summarize_records(records),
+        "independent_evidence": independent_exam_summary(records),
+        "regression_cases": build_regression_case_inventory(records),
+        "layout_families": layout_family_summary(records),
+        "review_questions": [
+            "Welke automatische voorstellen worden het vaakst door docenten aangepast?",
+            "Welke correctiepatronen komen terug in meerdere onafhankelijke examens?",
+            "Welke lay-outfamilies leveren relatief veel foutieve detecties op?",
+            "Welke regressietests ontbreken om deze fouten reproduceerbaar af te vangen?",
+            "Is de dekking per verwerkingsstap groot genoeg om een wijziging te onderbouwen?",
+        ],
+        "policy": {
+            "local_exam_ids_excluded": True,
+            "local_database_row_ids_excluded": True,
+            "absolute_local_paths_excluded": True,
+            "source_filenames_excluded": True,
+            "question_and_answer_text_excluded": True,
+            "teacher_decisions_remain_authoritative": True,
+            "automatic_code_changes": False,
+            "automatic_detector_changes": False,
+            "human_review_required": True,
+        },
+    }
