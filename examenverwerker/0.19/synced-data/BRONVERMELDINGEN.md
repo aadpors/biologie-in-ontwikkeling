@@ -2,6 +2,7 @@
 
 Per examen staat een afzonderlijk bestand BRONVERMELDING.md. Het centrale register vermeldt de auteur volgens de PDF-metadata en instanties die op de eerste pagina's zijn aangetroffen.
 
+- 7f26bfa4f9c0d327c232 — VW-1018-a-23-2
 - f525a72f519f8e8d725a — vw-1018-a-25-2
 - 9ef3ccfcdb1a06722ecb — vw-1018-a-25-1
 - 7bb76280054b93554797 — vw-1018-a-24-2
