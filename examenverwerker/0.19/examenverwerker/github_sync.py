@@ -31,6 +31,7 @@ from .learning_diagnostics import (
     independent_exam_summary,
     build_regression_case_inventory,
     layout_family_summary,
+    _remove_local_storage_details,
 )
 
 LOGGER = logging.getLogger("examenverwerker.github_sync")
@@ -482,15 +483,35 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
                 continue
             if any(part.startswith(".") or part == "__pycache__" for part in local_file.parts):
                 continue
-            if local_file.suffix.lower() not in {".pdf", ".png", ".jpg", ".jpeg", ".webp", ".json", ".txt"}:
+            # Synchroniseer alleen reproduceerbare bron-/beeldbestanden en
+            # gestructureerde JSON-evidence. Losse TXT-bestanden kunnen
+            # willekeurige lokale notities of logs bevatten en zijn niet nodig:
+            # tekstuele review-evidence staat al in de gecontroleerde dataset.
+            if local_file.suffix.lower() not in {".pdf", ".png", ".jpg", ".jpeg", ".webp", ".json"}:
                 continue
             try:
                 raw = local_file.read_bytes()
                 relative = local_file.relative_to(exam_root).as_posix()
-                # Leg de bronhash vast voordat een groot PNG-bestand eventueel
-                # naar JPEG wordt omgezet. De bron-PDF of -afbeelding zelf
-                # wordt hierdoor nooit gewijzigd.
+                # Leg de bronhash vast vóór eventuele normalisatie. De lokale
+                # bron wordt nooit aangepast; het manifest bewaart zowel de
+                # hash van het origineel als die van de gesynchroniseerde bytes.
                 source_sha256 = _sha(raw)
+                if local_file.suffix.lower() == ".json":
+                    # JSON-caches kunnen lokale paden, tijdelijke afbeeldings-
+                    # URL's of base64-previewdata bevatten. Verwijder die velden
+                    # recursief voordat het bestand naar de openbare repository
+                    # gaat. Ongeldige JSON wordt uit voorzorg niet geüpload.
+                    try:
+                        parsed = json.loads(raw.decode("utf-8"))
+                        sanitised = _remove_local_storage_details(parsed)
+                        raw = json.dumps(
+                            sanitised, ensure_ascii=False, indent=2
+                        ).encode("utf-8")
+                    except (UnicodeDecodeError, ValueError, TypeError):
+                        warnings.append(
+                            f"{local_file.name}: JSON kon niet veilig worden gelezen en is overgeslagen."
+                        )
+                        continue
             except OSError as exc:
                 # OSError-teksten kunnen een absoluut lokaal pad bevatten.
                 # Bewaar daarom alleen de bestandsnaam en foutklasse in GitHub.
