@@ -19,6 +19,21 @@ class AnswerAndSupplementTests(unittest.TestCase):
         self.assertEqual(table_result["answer_kind"], "meerkeuze")
         self.assertEqual(table_result["answer_text"], "B")
 
+    def test_f_answer_is_recognised_in_both_cv_layouts(self):
+        # HAVO 2026 tijdvak 2, vragen 4 en 32 hebben antwoord F.
+        # De detector moet daarom de volledige antwoordreeks A-F accepteren.
+        for question_number in (4, 32):
+            with self.subTest(question_number=question_number):
+                line_result = detect_cv_answer("F 2\\n", question_number)
+                self.assertEqual(line_result["answer_kind"], "meerkeuze")
+                self.assertEqual(line_result["answer_text"], "F")
+                self.assertEqual(detect_cv_max_points("F 2\\n", question_number), 2)
+
+                table_result = detect_cv_answer(f"{question_number} F 2\\n", question_number)
+                self.assertEqual(table_result["answer_kind"], "meerkeuze")
+                self.assertEqual(table_result["answer_text"], "F")
+                self.assertEqual(detect_cv_max_points(f"{question_number} F 2\\n", question_number), 2)
+
     def test_cv_maximum_score_is_recognised_when_label_and_value_are_split(self):
         self.assertEqual(detect_cv_max_points("Maximumscore 2", 1), 2)
         self.assertEqual(detect_cv_max_points("Maximumscore\n2", 1), 2)
