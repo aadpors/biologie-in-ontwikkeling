@@ -41,6 +41,8 @@ STATUS = ".github-sync-status.json"
 # De standaardbestemming is de door de gebruiker aangewezen ontwikkelbranch.
 # Een ontbrekende branch wordt nooit stilzwijgend vervangen door main.
 DEFAULT_BRANCH = "bouw/examenverwerker-0.19-voorzichtig"
+# Alle door de runtime gemaakte bestanden blijven buiten de Bioscope-site-root.
+SYNC_DATA_DIR = "examenverwerker/0.19/synced-data"
 # GitHub accepteert de blob-inhoud als Base64 in een JSON-verzoek.
 # De bestandsgrootte blijft daarom begrensd; batches beperken daarnaast de
 # omvang van iedere Git-tree/commit en maken hervatten na fouten mogelijk.
@@ -486,7 +488,7 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
                     f"({type(exc).__name__})."
                 )
                 continue
-            remote = f"exams/{key}/{relative}"
+            remote = f"{SYNC_DATA_DIR}/exams/{key}/{relative}"
             # Zeer grote stitched PNG's krijgen een JPEG-kopie met dezelfde pixelafmetingen.
             if len(raw) > MAX_BLOB and local_file.name == "exam-long.png":
                 try:
@@ -505,14 +507,14 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
             files[remote] = raw
             source_hashes[remote] = source_sha256
 
-        source_markdown_path = f"exams/{key}/BRONVERMELDING.md"
+        source_markdown_path = f"{SYNC_DATA_DIR}/exams/{key}/BRONVERMELDING.md"
         source_markdown = _source_markdown(
             str(exam.get("title") or "Examen"), key, sources
         ).encode("utf-8")
         files[source_markdown_path] = source_markdown
         source_hashes[source_markdown_path] = _sha(source_markdown)
 
-        attribution_path = f"exams/{key}/bronvermelding.json"
+        attribution_path = f"{SYNC_DATA_DIR}/exams/{key}/bronvermelding.json"
         attribution_json = json.dumps(entry, ensure_ascii=False, indent=2).encode("utf-8")
         files[attribution_path] = attribution_json
         source_hashes[attribution_path] = _sha(attribution_json)
@@ -526,20 +528,20 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
             "unknown_authors_are_flagged": True,
         },
     }
-    files["bronnenregister.json"] = json.dumps(register_data, ensure_ascii=False, indent=2).encode("utf-8")
-    files["BRONVERMELDINGEN.md"] = (
+    files[f"{SYNC_DATA_DIR}/bronnenregister.json"] = json.dumps(register_data, ensure_ascii=False, indent=2).encode("utf-8")
+    files[f"{SYNC_DATA_DIR}/BRONVERMELDINGEN.md"] = (
         "# Bronvermeldingen\n\nPer examen staat een afzonderlijk bestand BRONVERMELDING.md. "
         "Het centrale register vermeldt de auteur volgens de PDF-metadata en instanties "
         "die op de eerste pagina's zijn aangetroffen.\n\n"
         + "\n".join(f"- {item['exam_key']} — {item['title']}" for item in register) + "\n"
     ).encode("utf-8")
-    files["learning/examenverwerker-leerdataset.json"] = json.dumps(
+    files[f"{SYNC_DATA_DIR}/learning/examenverwerker-leerdataset.json"] = json.dumps(
         dataset, ensure_ascii=False, indent=2
     ).encode("utf-8")
-    files["learning/diagnostics.json"] = json.dumps(
+    files[f"{SYNC_DATA_DIR}/learning/diagnostics.json"] = json.dumps(
         diagnostics, ensure_ascii=False, indent=2
     ).encode("utf-8")
-    files["README.md"] = (
+    files[f"{SYNC_DATA_DIR}/README.md"] = (
         "# Examenverwerker — gesynchroniseerde data\n\n"
         "Deze repository bevat bevestigde bron-PDF's, stitched afbeeldingen, snippets, "
         "workflow-evidence en gecontroleerde leerdata. De compacte, inhoudsvrije "
@@ -568,7 +570,7 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
         ],
         "learning_dataset_schema": dataset.get("schema_version"),
     }
-    files["sync-manifest.json"] = json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8")
+    files[f"{SYNC_DATA_DIR}/sync-manifest.json"] = json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8")
     return files, warnings
 
 
