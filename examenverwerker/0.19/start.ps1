@@ -49,7 +49,13 @@ if (-not (Test-Path $Updater)) {
 }
 if (Test-Path $Updater) {
     Write-Host 'Controleren op programmaupdates…'
-    & py -3.12 $Updater
+    $ExistingAppPython = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
+    if (Test-Path $ExistingAppPython) {
+        & $ExistingAppPython $Updater
+    }
+    else {
+        & py -3.12 $Updater
+    }
 }
 
 $Python = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
