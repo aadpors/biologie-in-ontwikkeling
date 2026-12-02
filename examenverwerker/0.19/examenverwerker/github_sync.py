@@ -905,12 +905,32 @@ def synchronise(root: Path, store: Any) -> dict:
     # De complete snapshot is nu bevestigd. Bewaar ook hashes van bestanden
     # die al vóór deze implementatie op GitHub stonden, zodat de lokale
     # checkpoint na de migratie weer een volledige inventaris bevat.
-    _write(root / STATE, {
+    # Leg de hash van de database-inhoud apart vast. Een latere computer kan
+    # daarmee vaststellen of de lokale database nog gelijk is aan de laatst
+    # bevestigde remote basis voordat een herstelactie wordt toegestaan.
+    database_metadata = {}
+    try:
+        sync_manifest = json.loads(
+            files[f"{SYNC_DATA_DIR}/sync-manifest.json"].decode("utf-8")
+        )
+        database_metadata = sync_manifest.get("database_snapshot") or {}
+    except (KeyError, UnicodeDecodeError, ValueError, TypeError):
+        # Testdoubles en oudere snapshots kunnen nog geen database-manifest
+        # bevatten. In dat geval wordt geen herstelbasis verzonnen.
+        database_metadata = {}
+
+    state_payload = {
         "repository": repository,
         "branch": branch,
         "last_commit": last_commit,
         "files": {path: _sha(data) for path, data in files.items()},
-    })
+    }
+    if database_metadata.get("sha256"):
+        state_payload["database_sha256"] = database_metadata["sha256"]
+        state_payload["database_snapshot_sha256"] = database_metadata.get(
+            "compressed_sha256"
+        )
+    _write(root / STATE, state_payload)
     result = {
         "running": False,
         "last_status": "success",
