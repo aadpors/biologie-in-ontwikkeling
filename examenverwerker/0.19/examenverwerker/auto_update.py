@@ -14,6 +14,7 @@ bestanden vanuit een lokale back-up hersteld.
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import logging
@@ -74,6 +75,24 @@ def _download(url: str) -> bytes:
             data = response.read(MAX_FILE_BYTES + 1)
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         raise UpdateError(f"Een updatebestand kon niet worden opgehaald: {exc}") from exc
+    if len(data) > MAX_FILE_BYTES:
+        raise UpdateError("Een updatebestand is groter dan de toegestane 60 MB.")
+    return data
+
+
+def _download_git_blob(blob_sha: str) -> bytes:
+    """Download een bestand via de Git Data API en controleer de base64-inhoud.
+
+    De Git-blob-API gebruikt een onveranderlijke blob-SHA. Daarmee vermijden we
+    verouderde raw-GitHub-CDN-kopieën bij updates van een branch met schuine strepen.
+    """
+    payload = _api_json(f"/repos/{OWNER}/{REPOSITORY}/git/blobs/{blob_sha}")
+    if payload.get("encoding") != "base64" or not isinstance(payload.get("content"), str):
+        raise UpdateError("GitHub gaf geen bruikbare base64-bestandsinhoud terug.")
+    try:
+        data = base64.b64decode(payload["content"], validate=False)
+    except (ValueError, TypeError) as exc:
+        raise UpdateError("Een updatebestand kon niet worden gedecodeerd.") from exc
     if len(data) > MAX_FILE_BYTES:
         raise UpdateError("Een updatebestand is groter dan de toegestane 60 MB.")
     return data
@@ -187,13 +206,8 @@ def check_and_apply(project_root: Path) -> dict[str, Any]:
             local_data = None
         if local_data is not None and _git_blob_sha(local_data) == remote_sha:
             continue
-        # Encodeer ook de slash in de branchnaam als onderdeel van één ref.
-        encoded_branch = urllib.parse.quote(BRANCH, safe="")
-        encoded_path = urllib.parse.quote(REMOTE_PREFIX + relative, safe="/")
-        data = _download(
-            f"https://raw.githubusercontent.com/{OWNER}/{REPOSITORY}/"
-            f"{encoded_branch}/{encoded_path}"
-        )
+        # Haal de onveranderlijke Git-blob op; dit voorkomt CDN-cacheproblemen.
+        data = _download_git_blob(remote_sha)
         if _git_blob_sha(data) != remote_sha:
             raise UpdateError(f"Integriteitscontrole mislukt voor {relative}.")
         staged_path = _safe_destination(staging, relative)
