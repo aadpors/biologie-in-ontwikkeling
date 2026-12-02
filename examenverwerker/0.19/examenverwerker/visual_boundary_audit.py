@@ -252,7 +252,15 @@ def build_visual_boundary_audit(
             nested_metadata = stitched_metadata.get("metadata") or {}
             pages = nested_metadata.get("pages") or []
             white_rows = stitched_metadata.get("white_row_ranges") or []
-            image_hash = _sha256_file(image_path)
+            try:
+                image_hash = _sha256_file(image_path)
+            except OSError:
+                missing_images.append({
+                    "exam_key": exam_key,
+                    "document_type": document_type,
+                    "status": "image_unreadable",
+                })
+                continue
 
             step_key = _DOCUMENT_STEP_KEYS[document_type]
             step = (exam.get("steps") or {}).get(step_key) or {}
@@ -278,9 +286,6 @@ def build_visual_boundary_audit(
                 step.get("status") == "complete"
                 and evidence.get("stitched_reviewed") is True
             )
-            if review_complete:
-                reviewed_image_count += 1
-
             boundaries: list[dict[str, Any]] = []
             drawing: list[tuple[int, str, tuple[int, int, int]]] = []
             image_width = 0
@@ -289,6 +294,20 @@ def build_visual_boundary_audit(
                 with Image.open(image_path) as source:
                     image_width, image_height = source.size
                     image = source.convert("RGB")
+                try:
+                    metadata_dimensions_match = (
+                        int(nested_metadata.get("width")) == image_width
+                        and int(nested_metadata.get("height")) == image_height
+                    )
+                except (TypeError, ValueError):
+                    metadata_dimensions_match = False
+                # Paginageometrie en witte rijen zijn alleen betrouwbaar als
+                # de metadata aantoonbaar bij exact deze afbeeldingsafmetingen hoort.
+                pages_for_review = pages if metadata_dimensions_match else []
+                white_rows_for_review = white_rows if metadata_dimensions_match else []
+                if review_complete and coordinate_match is True and metadata_dimensions_match:
+                    reviewed_image_count += 1
+
                 for selection in selections:
                     try:
                         top = int(selection["top"])
@@ -299,14 +318,14 @@ def build_visual_boundary_audit(
                         continue
                     try:
                         layout_features = stitched_boundary_layout_features(
-                            selection, pages, white_rows
+                            selection, pages_for_review, white_rows_for_review
                         )
                     except (TypeError, ValueError, KeyError, IndexError):
                         layout_features = {}
                     records, lines = _selection_boundaries(
                         selection,
-                        pages=pages,
-                        white_rows=white_rows,
+                        pages=pages_for_review,
+                        white_rows=white_rows_for_review,
                         layout_features=layout_features,
                         coordinate_match=coordinate_match,
                     )
@@ -354,6 +373,8 @@ def build_visual_boundary_audit(
                 review_status = "coordinates_unverified"
             elif not metadata_available:
                 review_status = "metadata_unavailable"
+            elif not metadata_dimensions_match:
+                review_status = "metadata_image_mismatch"
             elif not selections:
                 review_status = "no_saved_boundaries"
             elif review_complete:
@@ -374,7 +395,8 @@ def build_visual_boundary_audit(
                 "image_width": image_width,
                 "image_height": image_height,
                 "metadata_available": metadata_available,
-                "page_count": len(pages),
+                "metadata_dimensions_match": metadata_dimensions_match,
+                "page_count": len(pages_for_review),
                 "review_status": review_status,
                 "coordinate_match": coordinate_match,
                 "overlay_filename": overlay_filename,
