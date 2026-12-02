@@ -172,7 +172,16 @@ De Windows-startbestanden controleren automatisch op een nieuwere programmaversi
 
 De updatecontrole wordt uitgevoerd voordat de lokale webserver start. De applicatie wordt dus niet tijdens een actieve examensessie overschreven. Als GitHub niet bereikbaar is, start de laatst geïnstalleerde versie gewoon door. De eerste keer wordt de kleine updater automatisch opgehaald vanuit de openbare repository.
 
-De updater werkt alleen programmabestanden bij. De gedeelde examendatabase, bron-PDF's, lokale synchronisatiebestanden, GitHub-token, instellingen en Python-omgeving blijven buiten de update. Voor vervangen programmabestanden wordt tijdelijk een herstelkopie bewaard; bij een fout wordt de wijziging teruggedraaid. De handmatige gegevenssynchronisatie naar GitHub blijft een afzonderlijke functie.
+De updater werkt alleen programmabestanden bij. De gedeelde examendatabase, bron-PDF's, lokale synchronisatiebestanden, GitHub-token, instellingen en Python-omgeving blijven buiten de update. Van de laatste vijf programmaupdates worden rollbacksets bewaard. Een rollbackset bevat precies de vervangen, toegevoegde en verwijderde programmabestanden plus de vorige updaterstatus; examendata wordt nooit teruggezet of overschreven.
+
+### Een vorige programmaversie terugzetten
+
+1. Sluit de Examenverwerker volledig af.
+2. Voer in de programmamap `rollback-latest.ps1` uit via PowerShell: `powershell -NoProfile -ExecutionPolicy Bypass -File .\\rollback-latest.ps1`.
+3. Start de Examenverwerker opnieuw. De teruggezette versie blijft actief; automatische updates zijn bewust gepauzeerd.
+4. Hervat updates pas na beoordeling met `resume-auto-updates.ps1`: `powershell -NoProfile -ExecutionPolicy Bypass -File .\\resume-auto-updates.ps1`.
+
+Een rollback wordt geweigerd wanneer geen passende herstelset bestaat of wanneer een vereist bestand ontbreekt. De huidige programmaversie blijft dan behouden. De handmatige gegevenssynchronisatie naar GitHub blijft een afzonderlijke functie.
 
 
 ### Eenmalige activering op een bestaande installatie
