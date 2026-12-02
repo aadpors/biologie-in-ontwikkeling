@@ -326,7 +326,7 @@ def check_and_apply(project_root: Path) -> dict[str, Any]:
         )
         temporary_state = root / (STATE_FILE + ".tmp")
         temporary_state.write_text(
-            json.dumps(state, ensure_ascii=False, indent=2) + "\\n",
+            json.dumps(state, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
         os.replace(temporary_state, root / STATE_FILE)
@@ -455,7 +455,7 @@ def rollback_latest(project_root: Path) -> dict[str, Any]:
             restored_state["rollback_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
             temporary_state = root / (STATE_FILE + ".rollback-tmp")
             temporary_state.write_text(
-                json.dumps(restored_state, ensure_ascii=False, indent=2) + "\\n",
+                json.dumps(restored_state, ensure_ascii=False, indent=2) + "\n",
                 encoding="utf-8",
             )
             os.replace(temporary_state, root / STATE_FILE)
@@ -495,7 +495,7 @@ def resume_auto_updates(project_root: Path) -> dict[str, Any]:
     state.pop("rollback_at", None)
     temporary_state = root / (STATE_FILE + ".resume-tmp")
     temporary_state.write_text(
-        json.dumps(state, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(state, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     os.replace(temporary_state, root / STATE_FILE)
