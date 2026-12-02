@@ -1,9 +1,9 @@
 {
   "schema_version": "2.1",
   "export_type": "exam_learning_dataset",
-  "exam_count": 7,
+  "exam_count": 8,
   "reviewed_exam_count": 7,
-  "holdout_candidate_count": 0,
+  "holdout_candidate_count": 1,
   "feedback_record_count": 43,
   "exams": [
     {
@@ -62540,6 +62540,60 @@
       ],
       "training_eligible": true,
       "holdout_candidate": false
+    },
+    {
+      "exam_key": "f525a72f519f8e8d725a",
+      "title": "vw-1018-a-25-2",
+      "metadata": {
+        "subject": "biologie",
+        "level": "vwo",
+        "year": 2025,
+        "period": 2,
+        "document_types": {
+          "vw-1018-a-25-2-o.pdf": "opgaven",
+          "vw-1018-a-25-2-c.pdf": "correctievoorschrift"
+        }
+      },
+      "documents": [
+        {
+          "filename": "vw-1018-a-25-2-c.pdf",
+          "source_sha256": "bb40c09d27698d5c33df675e5da5de0a4293210a97355f90fbe4a422ea31e76b",
+          "page_count": 12,
+          "metadata": {
+            "subject": "biologie",
+            "level": "vwo",
+            "year": 2025,
+            "period": 2,
+            "document_type": "correctievoorschrift",
+            "needs_confirmation": true
+          }
+        },
+        {
+          "filename": "vw-1018-a-25-2-o.pdf",
+          "source_sha256": "2082b058f3f64bac0e6347168b9f6b2608e25b5dfcd7a93e2dd519636414c191",
+          "page_count": 20,
+          "metadata": {
+            "subject": "biologie",
+            "level": "vwo",
+            "year": 2025,
+            "period": 2,
+            "document_type": "opgaven",
+            "needs_confirmation": true
+          }
+        }
+      ],
+      "steps": {
+        "metadata": {
+          "status": "complete",
+          "evidence": {
+            "confirmed": true
+          }
+        }
+      },
+      "reviewed_step_count": 0,
+      "reviewed_steps": [],
+      "training_eligible": false,
+      "holdout_candidate": true
     }
   ],
   "feedback_records": [
