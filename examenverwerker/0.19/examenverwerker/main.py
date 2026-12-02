@@ -102,26 +102,25 @@ async def log_api_request_duration(request: Request, call_next):
             request.method, request.url.path, elapsed, response.status_code,
         )
 
-    # Synchroniseer uitsluitend na een expliciet bevestigde wijziging.
-    # Concept-autosaves worden dus niet bij iedere toetsaanslag geüpload.
-    if request.method == "POST" and response.status_code < 400:
-        path = request.url.path
-        approved_change = (
-            re.fullmatch(r"/api/exams/[^/]+/metadata/confirm", path)
-            or re.fullmatch(r"/api/exams/[^/]+/steps/[^/]+/complete", path)
-            # Deze twee acties ronden meerdere optionele stappen in één
-            # verzoek af en moeten daarom ook een synchronisatie starten.
-            or re.fullmatch(r"/api/exams/[^/]+/skip-optional-workbook", path)
-            or re.fullmatch(r"/api/exams/[^/]+/skip-optional-supplement", path)
-            or re.fullmatch(r"/api/exams/[^/]+/publish", path)
-        )
-        if approved_change:
-            try:
-                start_background_sync(DATA, STORE)
-            except Exception:
-                # Een synchronisatieprobleem mag een lokale examenhandeling
-                # nooit terugdraaien of de lokale applicatie onbruikbaar maken.
-                _performance_logger.exception("Automatische GitHub-synchronisatie kon niet starten.")
+    # Iedere geslaagde wijziging aan een examenwerkruimte moet uiteindelijk
+    # naar de remote back-up, niet alleen de formele afronding. Dit omvat ook
+    # imports, metadata-concepten, review-autosaves, heropeningen en verwijderingen.
+    # De browser debounce't autosaves; de synchronisatiethread voegt aanvragen
+    # tijdens een lopende upload samen tot één vervolgronde.
+    path = request.url.path
+    persisted_exam_change = (
+        request.method in {"POST", "PUT", "PATCH", "DELETE"}
+        and path.startswith("/api/exams/")
+    )
+    if persisted_exam_change and response.status_code < 400:
+        try:
+            start_background_sync(DATA, STORE)
+        except Exception:
+            # Een synchronisatieprobleem mag een lokale examenhandeling
+            # nooit terugdraaien of de lokale applicatie onbruikbaar maken.
+            _performance_logger.exception(
+                "Automatische GitHub-synchronisatie kon niet starten."
+            )
     return response
 
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
