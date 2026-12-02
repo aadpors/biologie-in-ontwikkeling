@@ -77,7 +77,9 @@ def _filename_metadata(stem: str) -> dict:
 
     We zoeken de documentcode direct ná de tijdvakcode. Daardoor wordt de
     losse letter 'a' vóór het jaartal niet ten onrechte gezien als een
-    aanvulling op het correctievoorschrift.
+    aanvulling op het correctievoorschrift. De samengestelde suffix '-c-a'
+    (eventueel met versienummer, zoals '-c-a1_0') wordt wel als aanvulling
+    herkend en krijgt voorrang op de algemene code 'c'.
     """
     tokens = [part for part in re.split(r"[-_\s]+", stem.lower()) if part]
     result = {"level": "", "year": None, "period": None, "document_type": ""}
@@ -108,8 +110,25 @@ def _filename_metadata(stem: str) -> dict:
             result["period"] = int(period_token)
 
             if year_index + 2 < len(tokens):
-                result["document_type"] = TYPE_CODES.get(
-                    tokens[year_index + 2], ""
+                document_index = year_index + 2
+                document_code = tokens[document_index]
+
+                # Een aanvulling op het correctievoorschrift gebruikt in
+                # officiële examenbestanden de samengestelde code '-c-a'.
+                # Soms staat achter die 'a' nog een versienummer, bijvoorbeeld
+                # '-c-a1_0'. De tokenizer splitst underscores in losse tokens;
+                # daarom controleren we hier alleen het eerste suffix-token.
+                # Deze specifiekere code gaat vóór de algemene code 'c'.
+                is_cv_supplement = (
+                    document_code == "c"
+                    and document_index + 1 < len(tokens)
+                    and re.fullmatch(r"a(?:\\d+)?", tokens[document_index + 1])
+                    is not None
+                )
+                result["document_type"] = (
+                    "aanvulling_correctievoorschrift"
+                    if is_cv_supplement
+                    else TYPE_CODES.get(document_code, "")
                 )
 
     # Alternatieve, eenvoudigere namen zoals biologie-vwo-2024-2-o.pdf
