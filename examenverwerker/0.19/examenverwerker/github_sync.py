@@ -791,6 +791,8 @@ def _database_exam_keys(database_path: Path) -> tuple[dict[str, str], list[dict]
     mapping: dict[str, str] = {}
     for exam in exams:
         local_id = str(exam["id"])
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", local_id):
+            raise GitHubSyncError("De remote database bevat een onveilige lokale examensleutel.")
         key = _pseudonymous_exam_key(local_id, by_exam.get(local_id, []))
         if key:
             mapping[key] = local_id
@@ -873,6 +875,8 @@ def restore_remote_data(root: Path) -> dict:
 
         database_info = manifest.get("database_snapshot") or {}
         database_path = str(database_info.get("path") or "")
+        if database_path != f"{SYNC_DATA_DIR}/database-snapshot.sqlite3.gz":
+            raise GitHubSyncError("De remote databaseback-up verwijst naar een onverwacht pad.")
         if not database_path:
             # Oudere synchronisaties hadden nog geen databaseback-up. Laat de
             # huidige computer de eerste complete back-up publiceren, maar
@@ -990,7 +994,8 @@ def restore_remote_data(root: Path) -> dict:
                     )
                 relative_parts = remote_parts[5:]
                 relative = PurePosixPath(*relative_parts)
-                if relative.is_absolute() or ".." in relative.parts or "\\" in str(relative):
+                if (relative.is_absolute() or ".." in relative.parts
+                        or "\\" in str(relative) or ":" in str(relative)):
                     raise GitHubSyncError("Een remote bestand bevat een onveilig relatief pad.")
                 if relative.suffix.lower() not in {".pdf", ".png", ".jpg", ".jpeg", ".webp", ".json"}:
                     continue
@@ -1321,6 +1326,28 @@ def synchronise(root: Path, store: Any) -> dict:
             "last_commit": last_commit,
             "files": committed_hashes,
         }
+        # De database-revisie wordt pas als herstelbasis vastgelegd wanneer
+        # ook de manifestatie met de hashes van alle bijbehorende bestanden
+        # remote is bevestigd. Zo kan een crash halverwege geen vals 'compleet'
+        # synchronisatiecheckpoint achterlaten.
+        manifest_path = f"{SYNC_DATA_DIR}/sync-manifest.json"
+        if manifest_path in batch:
+            try:
+                committed_manifest = json.loads(files[manifest_path].decode("utf-8"))
+                database_metadata = committed_manifest.get("database_snapshot") or {}
+                if database_metadata.get("sha256"):
+                    state["database_sha256"] = database_metadata["sha256"]
+                    state["database_snapshot_sha256"] = database_metadata.get("compressed_sha256")
+                    state["source_files"] = {
+                        str(item["path"]): str(item.get("source_sha256") or item.get("sha256") or "")
+                        for item in committed_manifest.get("files", [])
+                        if isinstance(item, dict)
+                        and str(item.get("path", "")).startswith(f"{SYNC_DATA_DIR}/exams/")
+                    }
+            except (UnicodeDecodeError, ValueError, TypeError):
+                # De volledige eindcontrole hieronder weigert een ongeldige
+                # manifestatie; een ongeldige tussenstand wordt niet vertrouwd.
+                pass
         _write(root / STATE, state)
 
         batch_bytes = sum(len(data) for data in batch.values())
