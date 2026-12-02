@@ -358,7 +358,7 @@ def check_and_apply(project_root: Path) -> dict[str, Any]:
         "commit": commit_sha,
         "changed_files": len(changed),
         "deleted_files": len(deleted),
-        "rollback_available": bool(previous.get("commit")),
+        "rollback_available": bool(previous.get("commit") and previous.get("commit") != commit_sha),
         "retained_rollback_sets": 5,
     }
 
@@ -398,7 +398,11 @@ def rollback_latest(project_root: Path) -> dict[str, Any]:
         )
     previous_state = manifest.get("previous_state") or {}
     previous_commit = str(manifest.get("from_commit") or "")
-    if not previous_commit or str(previous_state.get("commit") or "") != previous_commit:
+    if (
+        not previous_commit
+        or previous_commit == current_commit
+        or str(previous_state.get("commit") or "") != previous_commit
+    ):
         raise UpdateError(
             "De herstelset bevat geen geldige vorige programmaversie; rollback is afgebroken."
         )
