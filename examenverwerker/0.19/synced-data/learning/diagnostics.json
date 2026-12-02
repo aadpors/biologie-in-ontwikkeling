@@ -6,8 +6,8 @@
     "holdout_candidate_count": 0,
     "feedback_record_count": 49,
     "completed_step_exam_counts": {
-      "antwoorden": 7,
-      "cv_aanvulling": 7,
+      "antwoorden": 8,
+      "cv_aanvulling": 8,
       "cv_fragments": 8,
       "cv_starts": 8,
       "eindcontrole": 7,
@@ -16,10 +16,10 @@
       "opgaven_fragments": 8,
       "opgaven_starts": 8,
       "publicatie": 7,
-      "relaties": 7,
-      "snippets": 7,
-      "supplement_fragments": 7,
-      "supplement_starts": 7,
+      "relaties": 8,
+      "snippets": 8,
+      "supplement_fragments": 8,
+      "supplement_starts": 8,
       "uitwerk_fragments": 8,
       "uitwerk_starts": 8
     }
