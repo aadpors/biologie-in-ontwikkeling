@@ -78,6 +78,19 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
         stitched_dir = self.root / "exams" / exam_id / "derived" / "opgaven_stitched"
         stitched_dir.mkdir(parents=True)
         Image.new("RGB", (32, 48), "white").save(stitched_dir / "exam-long.png")
+
+        # JSON-caches worden bij synchronisatie ontdaan van lokale paden en
+        # tijdelijke browser-URL's. Losse tekstbestanden worden niet gedeeld.
+        cache_dir = self.root / "exams" / exam_id / "derived" / "diagnostics"
+        cache_dir.mkdir(parents=True)
+        (cache_dir / "cache.json").write_text(json.dumps({
+            "kept": "reproduceerbare detectorinformatie",
+            "absolute_path": str(self.root / "private" / "local.db"),
+            "nested": {"image_url": "file:///C:/Users/Example/temp.png"},
+        }), encoding="utf-8")
+        (cache_dir / "local-notes.txt").write_text(
+            str(self.root / "private" / "local-notes.txt"), encoding="utf-8"
+        )
         return pdf_path
 
     def test_confirmed_exam_uploads_source_stitched_image_and_attribution(self):
@@ -102,6 +115,12 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
         self.assertTrue(any(path.endswith("/sources/bio-vwo-2026-1-o.pdf") for path in remote_paths))
         self.assertTrue(any(path.endswith("/derived/opgaven_stitched/exam-long.png") for path in remote_paths))
         self.assertFalse(any("examenverwerker.sqlite3" in path for path in remote_paths))
+        self.assertFalse(any(path.endswith(".txt") for path in remote_paths))
+        cache_path = next(path for path in remote_paths if path.endswith("/diagnostics/cache.json"))
+        cache = json.loads(files[cache_path].decode("utf-8"))
+        self.assertEqual(cache["kept"], "reproduceerbare detectorinformatie")
+        self.assertNotIn("absolute_path", cache)
+        self.assertNotIn("image_url", cache["nested"])
 
         register = json.loads(files[sync_root + "bronnenregister.json"].decode("utf-8"))
         source = register["exams"][0]["sources"][0]
