@@ -173,8 +173,8 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
         dataset = json.loads(files[sync_root + "learning/examenverwerker-leerdataset.json"].decode("utf-8"))
         self.assertEqual(dataset["exam_count"], 0)
 
-    def test_converted_stitched_png_keeps_original_hash_in_manifest(self):
-        """Een JPEG-upload moet herleidbaar blijven naar de lokale PNG-bron."""
+    def test_large_stitched_png_is_chunked_losslessly(self):
+        """Grote afbeeldingen worden in delen geüpload en byte-identiek hersteld."""
         self._create_exam("converted-image-exam", confirmed=True)
         stitched_path = (
             self.root / "exams" / "converted-image-exam" / "derived"
@@ -182,31 +182,32 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
         )
 
         # Ruis voorkomt dat PNG-compressie het bestand zo klein maakt dat de
-        # test de conversieroute niet raakt. Het beeld is uitsluitend testdata.
+        # test de chunkroute niet raakt. Het beeld is uitsluitend testdata.
         Image.effect_noise((256, 256), 100).convert("RGB").save(
             stitched_path, format="PNG"
         )
+        original = stitched_path.read_bytes()
         original_hash = Store.sha256(stitched_path)
 
-        # Een verlaagde limiet activeert dezelfde conversieroute als de echte
-        # GitHub-bestandslimiet, zonder een groot testbestand te hoeven bewaren.
+        # Verlaag de bloblimiet om de echte chunkroute met een klein bestand
+        # te testen. Elk deel moet onder dezelfde ingestelde limiet blijven.
         with patch("examenverwerker.github_sync.MAX_BLOB", 100_000):
             files, warnings = _snapshot(self.root, self.store)
 
-        uploaded_path = next(
-            path for path in files
-            if path.endswith("/derived/opgaven_stitched/exam-long.jpg")
+        self.assertFalse(warnings)
+        manifest = json.loads(
+            files["examenverwerker/0.19/synced-data/sync-manifest.json"].decode("utf-8")
         )
-        manifest = json.loads(files["examenverwerker/0.19/synced-data/sync-manifest.json"].decode("utf-8"))
-        entry = next(item for item in manifest["files"] if item["path"] == uploaded_path)
+        entry = next(
+            item for item in manifest["chunked_files"]
+            if item["path"].endswith("/derived/opgaven_stitched/exam-long.png")
+        )
+        restored = b"".join(files[chunk["path"]] for chunk in entry["chunks"])
 
-        self.assertTrue(any("JPEG-kopie" in warning for warning in warnings))
         self.assertEqual(entry["source_sha256"], original_hash)
-        self.assertEqual(
-            entry["sha256"],
-            hashlib.sha256(files[uploaded_path]).hexdigest(),
-        )
-        self.assertNotEqual(entry["source_sha256"], entry["sha256"])
+        self.assertEqual(entry["sha256"], original_hash)
+        self.assertEqual(restored, original)
+        self.assertTrue(all(len(files[chunk["path"]]) <= 100_000 for chunk in entry["chunks"]))
 
     def test_snapshot_is_reproducible_when_local_data_did_not_change(self):
         self._create_exam("stable-exam", confirmed=True)
