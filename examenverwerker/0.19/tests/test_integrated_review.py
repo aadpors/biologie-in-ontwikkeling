@@ -593,6 +593,32 @@ class IntegratedReviewTests(unittest.TestCase):
         self.assertIn("maximumscorevergelijking ontbreekt", completed.text.lower())
 
 
+    def test_multiple_missing_cv_scores_reopen_answer_review(self):
+        """Regressiecasus: twee ontbrekende CV-scores moeten beide stap 12 heropenen."""
+        exam_id = self.create_exam()
+        self.complete_starts(exam_id)
+        main.STORE.complete_step(exam_id, "opgaven_analyse", {"questions":[
+            {"question_number":4,"question_type":"open","max_points":2},
+            {"question_number":32,"question_type":"open","max_points":2},
+        ]})
+        main.STORE.complete_step(exam_id, "antwoorden", {"questions":[
+            {"question_number":4,"answer_kind":"open","cv_max_points":None,"opgaven_max_points":2},
+            {"question_number":32,"answer_kind":"open","cv_max_points":None,"opgaven_max_points":2},
+        ]})
+
+        relations = self.client.get(f"/api/exams/{exam_id}/relations")
+        self.assertEqual(relations.status_code, 200, relations.text)
+        self.assertEqual(
+            [item["question_number"] for item in relations.json()["unverified_scores"]],
+            [4, 32],
+        )
+
+        reopened = self.client.post(f"/api/exams/{exam_id}/steps/antwoorden/reopen")
+        self.assertEqual(reopened.status_code, 200, reopened.text)
+        self.assertEqual(reopened.json()["reopened"], "antwoorden")
+        self.assertTrue(reopened.json()["deferred_invalidation"])
+
+
     def test_final_review_autosave_does_not_rebuild_snippet_images(self):
         """POST autosaves validate from stored evidence, not expensive snippet generation."""
         exam_id = self.create_exam()
