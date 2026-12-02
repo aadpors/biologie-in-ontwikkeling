@@ -1,0 +1,292 @@
+"""Veilige, automatische code-updates voor de Windows Examenverwerker.
+
+De updater gebruikt uitsluitend de openbare GitHub-ontwikkelbranch die in
+deze module is vastgelegd. Er is geen Git-installatie of GitHub-token nodig.
+Alleen programmabestanden binnen deze versie-map worden bijgewerkt. Lokale
+examendata, synchronisatiebestanden, tokens, databases en virtuele omgevingen
+worden expliciet uitgesloten.
+
+De updater wordt vanuit start.bat/start.ps1 uitgevoerd voordat de webserver
+start. Daardoor worden bestanden nooit vervangen terwijl de applicatie ze
+gebruikt. Een volledige update wordt eerst gedownload en gecontroleerd; pas
+daarna worden de bestanden vervangen. Bij een fout worden reeds vervangen
+bestanden vanuit een lokale back-up hersteld.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import logging
+import os
+from pathlib import Path, PurePosixPath
+import shutil
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from typing import Any
+
+OWNER = "aadpors"
+REPOSITORY = "biologie-in-ontwikkeling"
+BRANCH = "bouw/examenverwerker-0.19-voorzichtig"
+REMOTE_PREFIX = "examenverwerker/0.19/"
+STATE_FILE = ".auto-update-state.json"
+STAGING_DIR = ".auto-update-staging"
+BACKUP_DIR = ".auto-update-backup"
+TIMEOUT_SECONDS = 35
+MAX_FILE_BYTES = 60 * 1024 * 1024
+LOGGER = logging.getLogger("examenverwerker.auto_update")
+
+
+class UpdateError(RuntimeError):
+    """Een fout bij het veilig controleren, downloaden of toepassen van updates."""
+
+
+def _api_json(endpoint: str) -> dict[str, Any]:
+    """Vraag openbare GitHub-metadata op; hiervoor is geen token nodig."""
+    request = urllib.request.Request(
+        "https://api.github.com" + endpoint,
+        headers={
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "Examenverwerker-Automatische-Update",
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+        raise UpdateError(f"GitHub is tijdelijk niet bereikbaar: {exc}") from exc
+    if not isinstance(payload, dict):
+        raise UpdateError("GitHub gaf een onverwacht antwoord terug.")
+    return payload
+
+
+def _download(url: str) -> bytes:
+    """Download één bestand via HTTPS en begrens de maximale bestandsgrootte."""
+    request = urllib.request.Request(
+        url, headers={"User-Agent": "Examenverwerker-Automatische-Update"}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+            data = response.read(MAX_FILE_BYTES + 1)
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise UpdateError(f"Een updatebestand kon niet worden opgehaald: {exc}") from exc
+    if len(data) > MAX_FILE_BYTES:
+        raise UpdateError("Een updatebestand is groter dan de toegestane 60 MB.")
+    return data
+
+
+def _git_blob_sha(data: bytes) -> str:
+    """Bereken dezelfde SHA-1 als Git voor een blob, zodat inhoud lokaal vergelijkbaar is."""
+    header = f"blob {len(data)}\0".encode("ascii")
+    return hashlib.sha1(header + data).hexdigest()
+
+
+def _is_managed_program_file(relative_path: str) -> bool:
+    """Sta alleen programmabestanden toe en bescherm alle lokale gegevens."""
+    path = PurePosixPath(relative_path)
+    if path.is_absolute() or ".." in path.parts or not path.parts:
+        return False
+    if path.parts[0] != "examenverwerker" and path.parts[0] not in {
+        "static", "tools", "tests", "README.md", "CHANGELOG.md",
+        "requirements.txt", "requirements-dev.txt", "start.bat",
+        "start.ps1", "start-test.bat", "start-test.ps1",
+    }:
+        return False
+    protected_parts = {
+        ".venv", "data", "test-data", "synced-data", "__pycache__",
+        ".pytest_cache", ".auto-update-staging", ".auto-update-backup",
+    }
+    if any(part in protected_parts for part in path.parts):
+        return False
+    filename = path.name.lower()
+    if filename in {
+        ".github-sync-config.json", ".github-sync-state.json",
+        ".github-sync-status.json", STATE_FILE,
+    }:
+        return False
+    if filename.endswith((".sqlite", ".sqlite3", ".db", ".pyc", ".log")):
+        return False
+    return True
+
+
+def _remote_files(tree: dict[str, Any]) -> dict[str, str]:
+    """Selecteer reguliere bestanden uit alleen de versie-map."""
+    entries = tree.get("tree", [])
+    if not isinstance(entries, list):
+        raise UpdateError("De GitHub-bestandslijst is ongeldig.")
+    result: dict[str, str] = {}
+    for entry in entries:
+        if not isinstance(entry, dict) or entry.get("type") != "blob":
+            continue
+        full_path = str(entry.get("path", ""))
+        if not full_path.startswith(REMOTE_PREFIX):
+            continue
+        relative = full_path[len(REMOTE_PREFIX):]
+        if not relative or not _is_managed_program_file(relative):
+            continue
+        if entry.get("size", 0) > MAX_FILE_BYTES:
+            raise UpdateError(f"Updatebestand te groot: {relative}")
+        result[relative] = str(entry["sha"])
+    return result
+
+
+def _read_state(project_root: Path) -> dict[str, Any]:
+    """Lees de vorige update-inventaris; een ontbrekend bestand is een eerste start."""
+    try:
+        value = json.loads((project_root / STATE_FILE).read_text(encoding="utf-8"))
+        return value if isinstance(value, dict) else {}
+    except (OSError, ValueError, TypeError):
+        return {}
+
+
+def _safe_destination(root: Path, relative: str) -> Path:
+    """Zet een gevalideerd GitHub-pad om naar een pad binnen de applicatiemap."""
+    destination = (root / Path(*PurePosixPath(relative).parts)).resolve()
+    if root.resolve() not in destination.parents:
+        raise UpdateError("GitHub bevat een ongeldig bestandspad; update afgebroken.")
+    return destination
+
+
+def check_and_apply(project_root: Path) -> dict[str, Any]:
+    """Controleer de branch-head en pas alle codewijzigingen als één transactie toe."""
+    root = project_root.resolve()
+    commit = _api_json(
+        f"/repos/{OWNER}/{REPOSITORY}/commits/{urllib.parse.quote(BRANCH, safe='')}"
+    )
+    commit_sha = str(commit.get("sha", ""))
+    tree_sha = str(commit.get("commit", {}).get("tree", {}).get("sha", ""))
+    if not commit_sha or not tree_sha:
+        raise UpdateError("GitHub gaf geen geldige commit- en tree-identiteit terug.")
+
+    tree = _api_json(
+        f"/repos/{OWNER}/{REPOSITORY}/git/trees/{tree_sha}?recursive=1"
+    )
+    remote = _remote_files(tree)
+    previous = _read_state(root)
+    previous_managed = set(previous.get("managed_files", []))
+    staging = root / STAGING_DIR
+    backup_root = root / BACKUP_DIR / datetime.now().strftime("%Y%m%d-%H%M%S")
+    shutil.rmtree(staging, ignore_errors=True)
+    staging.mkdir(parents=True, exist_ok=True)
+
+    changed: dict[str, bytes] = {}
+    for relative, remote_sha in remote.items():
+        local_path = _safe_destination(root, relative)
+        try:
+            local_data = local_path.read_bytes()
+        except OSError:
+            local_data = None
+        if local_data is not None and _git_blob_sha(local_data) == remote_sha:
+            continue
+        encoded_branch = urllib.parse.quote(BRANCH, safe="/")
+        encoded_path = urllib.parse.quote(REMOTE_PREFIX + relative, safe="/")
+        data = _download(
+            f"https://raw.githubusercontent.com/{OWNER}/{REPOSITORY}/"
+            f"{encoded_branch}/{encoded_path}"
+        )
+        if _git_blob_sha(data) != remote_sha:
+            raise UpdateError(f"Integriteitscontrole mislukt voor {relative}.")
+        staged_path = _safe_destination(staging, relative)
+        staged_path.parent.mkdir(parents=True, exist_ok=True)
+        staged_path.write_bytes(data)
+        changed[relative] = data
+
+    deleted = sorted(previous_managed - set(remote))
+    if not changed and not deleted and previous.get("commit") == commit_sha:
+        shutil.rmtree(staging, ignore_errors=True)
+        return {"updated": False, "commit": commit_sha, "changed_files": 0}
+
+    # Alle downloads zijn nu compleet en op hun Git-blobhash gecontroleerd.
+    # Bewaar bestaande bestanden voordat één enkele programmamap wordt aangepast.
+    applied: list[str] = []
+    try:
+        for relative in sorted(changed):
+            destination = _safe_destination(root, relative)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            if destination.exists():
+                backup = _safe_destination(backup_root, relative)
+                backup.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(destination, backup)
+            os.replace(_safe_destination(staging, relative), destination)
+            applied.append(relative)
+
+        # Verwijder uitsluitend bestanden die deze updater in een eerdere
+        # versie zelf heeft beheerd. Onbekende lokale bestanden blijven staan.
+        for relative in deleted:
+            destination = _safe_destination(root, relative)
+            if destination.is_file():
+                backup = _safe_destination(backup_root, relative)
+                backup.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(destination, backup)
+                destination.unlink()
+                applied.append(relative)
+
+        state = {
+            "repository": f"{OWNER}/{REPOSITORY}",
+            "branch": BRANCH,
+            "commit": commit_sha,
+            "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "managed_files": sorted(remote),
+        }
+        temporary_state = root / (STATE_FILE + ".tmp")
+        temporary_state.write_text(
+            json.dumps(state, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        os.replace(temporary_state, root / STATE_FILE)
+    except Exception as exc:
+        # Rollback van alle reeds vervangen bestanden; nieuwe bestanden worden
+        # verwijderd en oude versies worden uit de back-up teruggezet.
+        for relative in reversed(applied):
+            destination = _safe_destination(root, relative)
+            backup = _safe_destination(backup_root, relative)
+            if backup.is_file():
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(backup, destination)
+            elif destination.exists():
+                destination.unlink()
+        raise UpdateError(f"Update niet volledig toegepast; herstel uitgevoerd: {exc}") from exc
+    finally:
+        shutil.rmtree(staging, ignore_errors=True)
+
+    # Bewaar maximaal twee recente herstelsets om onnodige schijfgroei te voorkomen.
+    backup_parent = root / BACKUP_DIR
+    if backup_parent.exists():
+        backups = sorted(p for p in backup_parent.iterdir() if p.is_dir())
+        for old_backup in backups[:-2]:
+            shutil.rmtree(old_backup, ignore_errors=True)
+
+    return {
+        "updated": bool(changed or deleted),
+        "commit": commit_sha,
+        "changed_files": len(changed),
+        "deleted_files": len(deleted),
+    }
+
+
+def main() -> int:
+    """CLI voor de Windows-startscripts; netwerkproblemen blokkeren lokaal starten niet."""
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    root = Path(__file__).resolve().parent.parent
+    try:
+        result = check_and_apply(root)
+    except Exception as exc:
+        LOGGER.warning("Automatische update niet uitgevoerd: %s", exc)
+        LOGGER.warning("De lokaal geïnstalleerde versie wordt gewoon gestart.")
+        return 0
+    if result["updated"]:
+        print(
+            f"Automatische update toegepast: {result['changed_files']} "
+            f"bestanden bijgewerkt; commit {result['commit'][:10]}."
+        )
+    else:
+        print("De Examenverwerker is al bijgewerkt.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
