@@ -19,6 +19,7 @@ from PIL import Image
 
 from examenverwerker.github_sync import (
     DEFAULT_BRANCH,
+    MAX_PARALLEL_BLOBS,
     _branch_head,
     _commit_batch,
     _make_batches,
@@ -344,6 +345,10 @@ class GitHubSyncValidationTests(unittest.TestCase):
 
 
 class GitHubSyncBatchTests(unittest.TestCase):
+    def test_blob_upload_parallelism_is_bounded(self):
+        self.assertGreaterEqual(MAX_PARALLEL_BLOBS, 2)
+        self.assertLessEqual(MAX_PARALLEL_BLOBS, 4)
+
     def test_batches_obey_file_and_byte_limits(self):
         files = {
             "a.bin": b"1234",

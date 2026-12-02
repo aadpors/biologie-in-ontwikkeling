@@ -436,3 +436,10 @@ De eerste werkende leerkring betreft vraagstarts. De opslag en feedbackstructuur
 - Handmatig aangepaste antwoordopties worden niet automatisch overschreven.
 - Nieuwe regressietests dekken drieledige antwoordschalen, wel/geen-vormen,
   slashnotatie en de frontend-herkenningsaanroep.
+
+
+## 0.19 — automatische en snellere GitHub-synchronisatie
+
+- Bij het opstarten controleert de applicatie automatisch of een geldige GitHub-verbinding bestaat en start zij zo nodig een achtergrond-synchronisatie. De lokale applicatie blijft beschikbaar als GitHub niet bereikbaar is.
+- Onafhankelijke GitHub-blobuploads binnen een batch verlopen met maximaal vier gelijktijdige verzoeken. De uiteindelijke Git-tree blijft deterministisch; geslaagde batches en hervatbaarheid blijven behouden.
+- De handmatige synchronisatieknop blijft beschikbaar als herstel- en controlemogelijkheid.

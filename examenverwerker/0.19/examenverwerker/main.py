@@ -68,6 +68,20 @@ _performance_logger = logging.getLogger("examenverwerker.performance")
 _performance_logger.setLevel(logging.INFO)
 
 
+@app.on_event("startup")
+def synchronise_pending_changes_on_startup():
+    """Controleer bij iedere start automatisch op nog niet gesynchroniseerde wijzigingen."""
+    try:
+        # Alleen een bestaande, geldige configuratie start de achtergrondtaak.
+        # Een ontbrekende verbinding of GitHub-storing blokkeert lokaal gebruik niet.
+        if get_github_sync_status(DATA).get("configured"):
+            start_background_sync(DATA, STORE)
+    except Exception:
+        _performance_logger.exception(
+            "Automatische synchronisatie bij opstarten kon niet worden gestart."
+        )
+
+
 @app.middleware("http")
 async def log_api_request_duration(request: Request, call_next):
     """Registreer duur en uitzonderingen van API-verzoeken voor diagnose."""

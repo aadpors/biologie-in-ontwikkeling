@@ -7,6 +7,7 @@ Het SQLite-bestand, tokens en lokale bestandspaden worden nooit geüpload.
 from __future__ import annotations
 
 import base64
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import logging
@@ -49,6 +50,8 @@ SYNC_DATA_DIR = "examenverwerker/0.19/synced-data"
 # omvang van iedere Git-tree/commit en maken hervatten na fouten mogelijk.
 MAX_BLOB = 45 * 1024 * 1024
 MAX_BATCH_FILES = 10
+# GitHub-blobverzoeken zijn onafhankelijk; begrensde paralleliteit versnelt uploads.
+MAX_PARALLEL_BLOBS = 4
 MAX_BATCH_BYTES = 8 * 1024 * 1024
 MAX_REQUEST_ATTEMPTS = 5
 REQUEST_TIMEOUT_SECONDS = 180
@@ -670,15 +673,24 @@ def _commit_batch(
     """
     head = _branch_head(token, repository, branch)
     commit_info = _request(token, "GET", f"/repos/{repository}/git/commits/{head}")
-    entries = []
-    for path, data in sorted(batch.items()):
+    # Iedere blob kan onafhankelijk worden aangemaakt. Upload daarom met
+    # een begrensde threadpool; executor.map bewaart de invoervolgorde zodat
+    # de uiteindelijke Git-tree reproduceerbaar blijft. Bij een fout wordt
+    # de batch niet gecommit en kan de volgende synchronisatie veilig hervatten.
+    def upload_blob(item: tuple[str, bytes]) -> tuple[str, str]:
+        path, data = item
         blob = _request(token, "POST", f"/repos/{repository}/git/blobs", {
             "content": base64.b64encode(data).decode("ascii"),
             "encoding": "base64",
         })
-        entries.append({
-            "path": path, "mode": "100644", "type": "blob", "sha": blob["sha"],
-        })
+        return path, str(blob["sha"])
+
+    entries = []
+    with ThreadPoolExecutor(max_workers=MAX_PARALLEL_BLOBS) as executor:
+        for path, blob_sha in executor.map(upload_blob, sorted(batch.items())):
+            entries.append({
+                "path": path, "mode": "100644", "type": "blob", "sha": blob_sha,
+            })
 
     tree = _request(token, "POST", f"/repos/{repository}/git/trees", {
         "base_tree": commit_info["tree"]["sha"],
