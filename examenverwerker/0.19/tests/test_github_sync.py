@@ -127,7 +127,20 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
             connection = sqlite3.connect(restored_db)
             try:
                 self.assertEqual(connection.execute("PRAGMA integrity_check").fetchone()[0], "ok")
-                self.assertEqual(connection.execute("SELECT title FROM exams WHERE id='local-exam-123'").fetchone()[0], "Biologie vwo 2026 tijdvak 1")
+                restored_exam = connection.execute(
+                    "SELECT id, title FROM exams"
+                ).fetchone()
+                self.assertEqual(restored_exam["title"], "Biologie vwo 2026 tijdvak 1")
+                # De remote back-up bevat geen lokaal gegenereerd examen-ID.
+                self.assertRegex(restored_exam["id"], r"^[a-f0-9]{20}$")
+                restored_document = connection.execute(
+                    "SELECT relative_path FROM documents"
+                ).fetchone()
+                self.assertTrue(
+                    restored_document["relative_path"].startswith(
+                        "exams/" + restored_exam["id"] + "/sources/"
+                    )
+                )
             finally:
                 connection.close()
         manifest = json.loads(files[sync_root + "sync-manifest.json"].decode("utf-8"))
