@@ -895,6 +895,8 @@ def _stable_exam_key(
     # Een nog lege examenwerkruimte heeft geen bronhash. Titel en aanmaaktijd
     # zijn dan stabieler dan het computergebonden UUID dat lokaal is aangemaakt.
     identity = f"{title}\x1f{created_at}"
+    if identity == "\x1f":
+        identity = str(exam_id or "")
     return hashlib.sha256(
         ("examenverwerker-learning-v1:" + identity).encode("utf-8")
     ).hexdigest()[:20]
