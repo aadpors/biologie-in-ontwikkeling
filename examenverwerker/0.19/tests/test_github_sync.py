@@ -125,6 +125,7 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
             restored_db = Path(temporary) / "restored.sqlite3"
             restored_db.write_bytes(gzip.decompress(files[database_path]))
             connection = sqlite3.connect(restored_db)
+            connection.row_factory = sqlite3.Row
             try:
                 self.assertEqual(connection.execute("PRAGMA integrity_check").fetchone()[0], "ok")
                 restored_exam = connection.execute(
