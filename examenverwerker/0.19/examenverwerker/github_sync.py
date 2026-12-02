@@ -751,7 +751,7 @@ def _download_blob(token: str, repository: str, entry: dict) -> bytes:
 
 
 def _sqlite_snapshot(path: Path) -> bytes:
-    """Maak via SQLite zelf een consistente momentopname voor hashvergelijking."""
+    """Maak een ruwe, consistente SQLite-kopie voor een lokale herstelbackup."""
     with tempfile.TemporaryDirectory(prefix="examenverwerker-check-") as temporary:
         destination = Path(temporary) / "database.sqlite3"
         source = sqlite3.connect(path)
@@ -768,12 +768,308 @@ def _sqlite_snapshot(path: Path) -> bytes:
         return destination.read_bytes()
 
 
-def _database_exam_keys(database_path: Path) -> tuple[dict[str, str], list[dict]]:
-    """Koppel de privacyvriendelijke remote examensleutel aan het lokale examen-ID."""
+def _stable_exam_key(
+    exam_id: str, documents: list[dict], title: str = "", created_at: str = ""
+) -> str:
+    """Bepaal een stabiele, niet-lokale examensleutel voor overdracht tussen pc's."""
+    source_hashes = sorted({
+        str(document.get("sha256"))
+        for document in documents
+        if document.get("sha256")
+    })
+    if source_hashes:
+        return _pseudonymous_exam_key(exam_id, documents)
+    # Een nog lege examenwerkruimte heeft geen bronhash. Titel en aanmaaktijd
+    # zijn dan stabieler dan het computergebonden UUID dat lokaal is aangemaakt.
+    identity = f"{title}\x1f{created_at}"
+    return hashlib.sha256(
+        ("examenverwerker-learning-v1:" + identity).encode("utf-8")
+    ).hexdigest()[:20]
+
+
+def _contains_absolute_local_path(value: Any) -> bool:
+    """Detecteer absolute Windows-/Unix-paden voordat databasegegevens openbaar worden."""
+    if isinstance(value, dict):
+        return any(_contains_absolute_local_path(child) for child in value.values())
+    if isinstance(value, (list, tuple)):
+        return any(_contains_absolute_local_path(child) for child in value)
+    if not isinstance(value, str):
+        return False
+    candidate = value.strip()
+    return bool(
+        candidate.startswith(("file://", "\\\\"))
+        or re.match(r"^[A-Za-z]:[\\/]", candidate)
+        or candidate.startswith("/Users/")
+        or candidate.startswith("/home/")
+        or candidate.startswith("/mnt/")
+    )
+
+
+def _normalise_database_file(database_path: Path) -> None:
+    """Maak een overdraagbare SQLite-kopie zonder lokale database- of exam-ID's.
+
+    Examen-ID's worden vervangen door een stabiele hash van de bronbestanden.
+    Document- en feedbackrij-ID's worden opnieuw genummerd. Relatieve
+    bestandspaden worden naar de stabiele examensleutel omgezet. De actieve
+    lokale database wordt nooit door deze functie geopend of gewijzigd.
+    """
     connection = sqlite3.connect(database_path)
     connection.row_factory = sqlite3.Row
     try:
-        exams = connection.execute("SELECT id FROM exams ORDER BY id").fetchall()
+        # De foreign keys worden tijdelijk uitgeschakeld omdat dezelfde
+        # primaire sleutel in meerdere gerelateerde tabellen wordt vervangen.
+        # Na de transactie controleren we alle relaties expliciet.
+        connection.execute("PRAGMA foreign_keys = OFF")
+        connection.execute("BEGIN IMMEDIATE")
+
+        exams = connection.execute(
+            "SELECT id, title, created_at, metadata_json FROM exams ORDER BY id"
+        ).fetchall()
+        document_rows = connection.execute(
+            "SELECT id, exam_id, filename, relative_path, sha256, metadata_json, page_count "
+            "FROM documents ORDER BY id"
+        ).fetchall()
+        documents_by_exam: dict[str, list[dict]] = {}
+        for row in document_rows:
+            documents_by_exam.setdefault(str(row["exam_id"]), []).append(dict(row))
+
+        exam_ids: dict[str, str] = {}
+        for exam in exams:
+            old_id = str(exam["id"])
+            new_id = _stable_exam_key(
+                old_id, documents_by_exam.get(old_id, []),
+                str(exam["title"] or ""), str(exam["created_at"] or ""),
+            )
+            if new_id in exam_ids.values():
+                raise GitHubSyncError(
+                    "Twee examenwerkruimtes hebben dezelfde stabiele bronidentiteit."
+                )
+            exam_ids[old_id] = new_id
+
+        def remap_document_path(value: str, old_id: str, new_id: str) -> str:
+            relative = PurePosixPath(str(value))
+            if (
+                relative.is_absolute() or ".." in relative.parts
+                or "\\" in str(relative) or ":" in str(relative)
+                or len(relative.parts) < 3
+                or relative.parts[0] != "exams"
+                or relative.parts[1] != old_id
+            ):
+                raise GitHubSyncError(
+                    "Een databasebestand bevat een onveilig of onverwacht relatief pad."
+                )
+            return PurePosixPath("exams", new_id, *relative.parts[2:]).as_posix()
+
+        # Voorkom dat een nieuwe stabiele sleutel tijdelijk botst met een
+        # bestaande lokale sleutel: eerst alle oude sleutels naar tijdelijke IDs.
+        temporary_ids = {
+            old_id: f"__portable_exam_{index:08d}__"
+            for index, old_id in enumerate(sorted(exam_ids), start=1)
+        }
+        related_tables = (
+            "documents", "publication_versions", "fragment_learning_feedback",
+            "steps", "step_reopen_baselines",
+        )
+        for old_id, temporary_id in temporary_ids.items():
+            connection.execute("UPDATE exams SET id=? WHERE id=?", (temporary_id, old_id))
+            for table in related_tables:
+                connection.execute(
+                    f"UPDATE {table} SET exam_id=? WHERE exam_id=?",
+                    (temporary_id, old_id),
+                )
+            for row in documents_by_exam.get(old_id, []):
+                new_path = remap_document_path(
+                    str(row["relative_path"]), old_id, temporary_id
+                )
+                connection.execute(
+                    "UPDATE documents SET relative_path=? WHERE id=?",
+                    (new_path, row["id"]),
+                )
+
+        for old_id, temporary_id in temporary_ids.items():
+            new_id = exam_ids[old_id]
+            connection.execute("UPDATE exams SET id=? WHERE id=?", (new_id, temporary_id))
+            for table in related_tables:
+                connection.execute(
+                    f"UPDATE {table} SET exam_id=? WHERE exam_id=?",
+                    (new_id, temporary_id),
+                )
+            for row in documents_by_exam.get(old_id, []):
+                temporary_path = remap_document_path(
+                    str(row["relative_path"]), old_id, temporary_id
+                )
+                new_path = remap_document_path(
+                    temporary_path, temporary_id, new_id
+                )
+                connection.execute(
+                    "UPDATE documents SET relative_path=? WHERE id=?",
+                    (new_path, row["id"]),
+                )
+
+        # Rij-ID's zijn uitsluitend lokaal betekenisvol. Ken ze daarom
+        # reproduceerbaar toe op basis van de stabiele examenidentiteit en inhoud.
+        sorted_documents = sorted(
+            document_rows,
+            key=lambda row: (
+                exam_ids[str(row["exam_id"])],
+                str(row["relative_path"]),
+                str(row["sha256"]),
+                str(row["filename"]),
+            ),
+        )
+        document_id_map = {
+            int(row["id"]): index
+            for index, row in enumerate(sorted_documents, start=1)
+        }
+        connection.execute("UPDATE documents SET id=-id")
+        for old_id, new_id in document_id_map.items():
+            connection.execute(
+                "UPDATE documents SET id=? WHERE id=?",
+                (new_id, -old_id),
+            )
+
+        feedback_rows = connection.execute(
+            "SELECT id, exam_id, created_at, stage, source_hash, automatic_json, "
+            "accepted_json, correction_summary_json "
+            "FROM fragment_learning_feedback ORDER BY id"
+        ).fetchall()
+        sorted_feedback = sorted(
+            feedback_rows,
+            key=lambda row: (
+                exam_ids[str(row["exam_id"])],
+                str(row["created_at"]),
+                str(row["stage"]),
+                str(row["source_hash"] or ""),
+                str(row["automatic_json"]),
+                str(row["accepted_json"]),
+                str(row["correction_summary_json"]),
+            ),
+        )
+        feedback_id_map = {
+            int(row["id"]): index
+            for index, row in enumerate(sorted_feedback, start=1)
+        }
+        connection.execute("UPDATE fragment_learning_feedback SET id=-id")
+        for old_id, new_id in feedback_id_map.items():
+            connection.execute(
+                "UPDATE fragment_learning_feedback SET id=? WHERE id=?",
+                (new_id, -old_id),
+            )
+
+        # Publicaties bevatten een tweede JSON-momentopname van examen-, document-
+        # en workflowgegevens. Werk ook daarin de sleutels en document-ID's bij.
+        publication_rows = connection.execute(
+            "SELECT exam_id, version, snapshot_json FROM publication_versions"
+        ).fetchall()
+        for row in publication_rows:
+            try:
+                snapshot = json.loads(row["snapshot_json"])
+            except (TypeError, ValueError) as exc:
+                raise GitHubSyncError("Een opgeslagen publicatiemomentopname is ongeldig.") from exc
+            exam_snapshot = snapshot.get("exam") or {}
+            old_id = str(exam_snapshot.get("id") or "")
+            if old_id in exam_ids:
+                new_id = exam_ids[old_id]
+                exam_snapshot["id"] = new_id
+                for document in snapshot.get("documents", []):
+                    document["exam_id"] = new_id
+                    if document.get("id") is not None:
+                        document["id"] = document_id_map.get(
+                            int(document["id"]), document["id"]
+                        )
+                    document["relative_path"] = remap_document_path(
+                        str(document.get("relative_path") or ""), old_id, new_id
+                    )
+                for step in snapshot.get("steps", []):
+                    step["exam_id"] = new_id
+            if _contains_absolute_local_path(snapshot):
+                raise GitHubSyncError(
+                    "Een publicatiemomentopname bevat een absoluut lokaal bestandspad; "
+                    "deze gegevens worden uit voorzorg niet geüpload."
+                )
+            connection.execute(
+                "UPDATE publication_versions SET snapshot_json=? WHERE exam_id=? AND version=?",
+                (json.dumps(snapshot, ensure_ascii=False), row["exam_id"], row["version"]),
+            )
+
+        # Controleer alle JSON-velden die naar GitHub gaan. Relatieve document-
+        # paden zijn hierboven genormaliseerd; absolute computerpaden worden
+        # nooit stilzwijgend meegestuurd.
+        json_columns = (
+            ("exams", "metadata_json"),
+            ("documents", "metadata_json"),
+            ("fragment_learning_feedback", "automatic_json"),
+            ("fragment_learning_feedback", "accepted_json"),
+            ("fragment_learning_feedback", "correction_summary_json"),
+            ("steps", "evidence_json"),
+            ("step_reopen_baselines", "evidence_json"),
+        )
+        for table, column in json_columns:
+            rows = connection.execute(f"SELECT rowid, {column} FROM {table}").fetchall()
+            for row in rows:
+                try:
+                    value = json.loads(row[column])
+                except (TypeError, ValueError) as exc:
+                    raise GitHubSyncError(
+                        f"De database bevat ongeldige JSON in {table}.{column}."
+                    ) from exc
+                if _contains_absolute_local_path(value):
+                    raise GitHubSyncError(
+                        "De database bevat een absoluut lokaal bestandspad. "
+                        "De back-up is niet gepubliceerd om computergegevens te beschermen."
+                    )
+
+        # AUTOINCREMENT mag na het hernummeren niet terugvallen op oude IDs.
+        for table in ("documents", "fragment_learning_feedback"):
+            maximum = connection.execute(
+                f"SELECT COALESCE(MAX(id), 0) FROM {table}"
+            ).fetchone()[0]
+            connection.execute("DELETE FROM sqlite_sequence WHERE name=?", (table,))
+            connection.execute(
+                "INSERT INTO sqlite_sequence(name, seq) VALUES (?, ?)",
+                (table, int(maximum)),
+            )
+
+        connection.execute("PRAGMA user_version = 1")
+        connection.commit()
+        connection.execute("PRAGMA foreign_keys = ON")
+        violations = connection.execute("PRAGMA foreign_key_check").fetchall()
+        check = connection.execute("PRAGMA integrity_check").fetchone()
+        if violations or not check or check[0] != "ok":
+            raise GitHubSyncError(
+                "De overdraagbare database faalt voor de foreign-key- of integriteitscontrole."
+            )
+    except Exception:
+        connection.rollback()
+        raise
+    finally:
+        connection.close()
+
+
+def _portable_sqlite_snapshot(path: Path) -> bytes:
+    """Maak een genormaliseerde back-up zonder lokale database-ID's of paden."""
+    with tempfile.TemporaryDirectory(prefix="examenverwerker-portable-") as temporary:
+        destination = Path(temporary) / "database.sqlite3"
+        source = sqlite3.connect(path)
+        target = sqlite3.connect(destination)
+        try:
+            source.backup(target, pages=256, sleep=0.01)
+            target.commit()
+        finally:
+            target.close()
+            source.close()
+        _normalise_database_file(destination)
+        return destination.read_bytes()
+
+
+def _database_exam_keys(database_path: Path) -> tuple[dict[str, str], list[dict]]:
+    """Koppel stabiele remote examensleutels aan de IDs in de back-updatabase."""
+    connection = sqlite3.connect(database_path)
+    connection.row_factory = sqlite3.Row
+    try:
+        exams = connection.execute(
+            "SELECT id, title, created_at FROM exams ORDER BY id"
+        ).fetchall()
         documents = connection.execute(
             "SELECT exam_id, filename, relative_path, sha256, metadata_json, page_count "
             "FROM documents ORDER BY exam_id, id"
@@ -792,10 +1088,12 @@ def _database_exam_keys(database_path: Path) -> tuple[dict[str, str], list[dict]
     for exam in exams:
         local_id = str(exam["id"])
         if not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", local_id):
-            raise GitHubSyncError("De remote database bevat een onveilige lokale examensleutel.")
-        key = _pseudonymous_exam_key(local_id, by_exam.get(local_id, []))
-        if key:
-            mapping[key] = local_id
+            raise GitHubSyncError("De database bevat een onveilige examensleutel.")
+        key = _stable_exam_key(
+            local_id, by_exam.get(local_id, []),
+            str(exam["title"] or ""), str(exam["created_at"] or ""),
+        )
+        mapping[key] = local_id
     return mapping, all_documents
 
 
