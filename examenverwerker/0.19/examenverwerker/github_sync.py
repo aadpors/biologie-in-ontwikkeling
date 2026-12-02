@@ -361,13 +361,24 @@ def _sha(data: bytes) -> str:
 
 
 def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
-    """Verzamel bevestigde examens, originele PDF's, stitched beelden, snippets en leerdata."""
+    """Verzamel bevestigde examens, originele PDF's, stitched beelden, snippets en leerdata.
+
+    De synchronisatiemanifestatie bewaart twee hashes wanneer een bestand
+    tijdens het uploaden wordt omgezet. De sha256 controleert dan de bytes
+    die werkelijk op GitHub staan; source_sha256 blijft verwijzen naar
+    het oorspronkelijke lokale bestand. Daardoor kan een PNG die wegens de
+    GitHub-limiet als JPEG is geüpload nog steeds met de lokale workflow-
+    evidence worden vergeleken.
+    """
     exams = [
         exam for row in store.list_exams()
         if (exam := store.get_exam(row["id"])) is not None and bool(exam.get("confirmed"))
     ]
     dataset = build_exam_learning_dataset(exams, store.list_fragment_feedback())
     files: dict[str, bytes] = {}
+    # Houd de hash van de lokale bron apart van de hash van het uploadbestand.
+    # Meestal zijn ze gelijk; bij een PNG-naar-JPEG-conversie verschillen ze.
+    source_hashes: dict[str, str] = {}
     register = []
     warnings: list[str] = []
     for exam in exams:
@@ -406,6 +417,10 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
             try:
                 raw = local_file.read_bytes()
                 relative = local_file.relative_to(exam_root).as_posix()
+                # Leg de bronhash vast voordat een groot PNG-bestand eventueel
+                # naar JPEG wordt omgezet. De bron-PDF of -afbeelding zelf
+                # wordt hierdoor nooit gewijzigd.
+                source_sha256 = _sha(raw)
             except OSError as exc:
                 warnings.append(f"{local_file.name}: bestand kon niet worden gelezen ({exc}).")
                 continue
@@ -426,13 +441,19 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
                 warnings.append(f"{relative}: groter dan 45 MB en niet gesynchroniseerd.")
                 continue
             files[remote] = raw
+            source_hashes[remote] = source_sha256
 
-        files[f"exams/{key}/BRONVERMELDING.md"] = _source_markdown(
+        source_markdown_path = f"exams/{key}/BRONVERMELDING.md"
+        source_markdown = _source_markdown(
             str(exam.get("title") or "Examen"), key, sources
         ).encode("utf-8")
-        files[f"exams/{key}/bronvermelding.json"] = json.dumps(
-            entry, ensure_ascii=False, indent=2
-        ).encode("utf-8")
+        files[source_markdown_path] = source_markdown
+        source_hashes[source_markdown_path] = _sha(source_markdown)
+
+        attribution_path = f"exams/{key}/bronvermelding.json"
+        attribution_json = json.dumps(entry, ensure_ascii=False, indent=2).encode("utf-8")
+        files[attribution_path] = attribution_json
+        source_hashes[attribution_path] = _sha(attribution_json)
 
     register_data = {
         "schema_version": "1.0",
@@ -464,7 +485,15 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
         "schema_version": "1.0",
         "file_count": len(files),
         "files": [
-            {"path": path, "sha256": _sha(data), "size_bytes": len(data)}
+            {
+                "path": path,
+                # Hash van de bytes die GitHub daadwerkelijk ontvangt.
+                "sha256": _sha(data),
+                # Hash van het lokale origineel; bij gewone bestanden gelijk
+                # aan sha256, bij geconverteerde PNG's de oorspronkelijke PNG-hash.
+                "source_sha256": source_hashes.get(path, _sha(data)),
+                "size_bytes": len(data),
+            }
             for path, data in sorted(files.items())
         ],
         "learning_dataset_schema": dataset.get("schema_version"),
