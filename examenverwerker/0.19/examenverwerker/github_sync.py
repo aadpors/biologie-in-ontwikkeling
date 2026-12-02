@@ -1384,19 +1384,34 @@ def restore_remote_data(root: Path) -> dict:
 
         local_hash = None
         if local_database.is_file():
-            if not baseline_hash:
+            local_hash = _sha(_portable_sqlite_snapshot(local_database))
+            remote_source_hashes = _manifest_source_files(manifest)
+
+            if local_hash == remote_hash:
+                # Herstel kan bij een stroomstoring al de database hebben
+                # vervangen maar nog niet de lokale statefile hebben bijgewerkt.
+                # Herken die toestand en voltooi het herstel idempotent.
+                changed_files = _check_local_files_against_baseline(
+                    root, local_database, remote_source_hashes
+                )
+                if changed_files:
+                    raise GitHubSyncError(
+                        "De lokale database is al gelijk aan GitHub, maar enkele "
+                        "bestanden wijken af. Herstel is geblokkeerd; controleer eerst: "
+                        + ", ".join(changed_files[:5])
+                    )
+            elif not baseline_hash:
                 raise GitHubSyncError(
                     "Er staat al een lokale database, maar deze computer heeft geen "
-                    "bekende synchronisatiebasis. Automatisch herstellen is daarom "
-                    "geblokkeerd om lokale gegevens niet te overschrijven."
+                    "bekende synchronisatiebasis en de inhoud wijkt af van GitHub. "
+                    "Automatisch herstellen is daarom geblokkeerd."
                 )
-            local_hash = _sha(_portable_sqlite_snapshot(local_database))
-            if local_hash != baseline_hash:
+            elif local_hash != baseline_hash:
                 raise GitHubSyncError(
                     "De lokale database bevat wijzigingen sinds de laatste bevestigde "
                     "synchronisatie. Remote herstel is geblokkeerd; er wordt niets overschreven."
                 )
-            if remote_hash != baseline_hash:
+            elif remote_hash != baseline_hash:
                 source_hashes = state.get("source_files") or {}
                 if not source_hashes:
                     raise GitHubSyncError(
@@ -1412,7 +1427,7 @@ def restore_remote_data(root: Path) -> dict:
                         "synchronisatie. Herstel is geblokkeerd; controleer eerst: "
                         + ", ".join(changed_files[:5])
                     )
-            elif local_hash == remote_hash:
+            else:
                 _status(
                     root, restore_checked=True, restore_blocked=False,
                     remote_data_status="up_to_date",
