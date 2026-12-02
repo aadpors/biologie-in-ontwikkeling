@@ -1,4 +1,4 @@
-# Examenverwerker 0.19.15 — zelfstandige Windows-startprocedure.
+# Examenverwerker 0.19.16 — zelfstandige Windows-startprocedure.
 # Start de geïntegreerde Examenverwerker op Windows.
 # Python 3.12 wordt bewust gekozen omdat de lokale OCR-engine ONNX Runtime
 # nodig heeft en daarvoor op Windows stabiele Python 3.12-wheels beschikbaar
@@ -30,6 +30,26 @@ if ($LASTEXITCODE -ne 0) {
 & py -3.12 --version
 if ($LASTEXITCODE -ne 0) {
     throw 'Python 3.12 is na installatie niet beschikbaar via de launcher. Voer "py install 3.12" handmatig uit en start opnieuw.'
+}
+
+# Controleer programmaupdates vóór de server start. De updater gebruikt
+# uitsluitend de openbare, vast ingestelde ontwikkelbranch en Python-stdlib.
+# Bij een oude installatie wordt de updater eerst eenmalig opgehaald.
+$Updater = Join-Path $PSScriptRoot 'examenverwerker\auto_update.py'
+if (-not (Test-Path $Updater)) {
+    try {
+        $UpdaterDirectory = Split-Path $Updater -Parent
+        New-Item -ItemType Directory -Force -Path $UpdaterDirectory | Out-Null
+        $UpdaterUrl = 'https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.19-voorzichtig/examenverwerker/0.19/examenverwerker/auto_update.py'
+        Invoke-WebRequest -Uri $UpdaterUrl -OutFile $Updater -TimeoutSec 20 -UseBasicParsing
+    }
+    catch {
+        Write-Host 'Eerste updatecontrole overgeslagen: geen verbinding.'
+    }
+}
+if (Test-Path $Updater) {
+    Write-Host 'Controleren op programmaupdates…'
+    & py -3.12 $Updater
 }
 
 $Python = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
@@ -113,7 +133,7 @@ if (-not $Port) {
 }
 
 Write-Host ''
-Write-Host "Examenverwerker 0.19.15 starten op http://127.0.0.1:$Port"
+Write-Host "Examenverwerker 0.19.16 starten op http://127.0.0.1:$Port"
 Write-Host 'Laat dit venster open zolang de applicatie wordt gebruikt.'
 Start-Process "http://127.0.0.1:$Port/"
 & $Python -m uvicorn examenverwerker.main:app --host 127.0.0.1 --port $Port
