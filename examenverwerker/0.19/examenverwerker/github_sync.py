@@ -2016,6 +2016,11 @@ def synchronise(root: Path, store: Any) -> dict:
             "branch": branch,
             "last_commit": last_commit,
             "files": committed_hashes,
+            # Bewaar de vorige volledig bevestigde basis tot de nieuwe
+            # manifestatie met alle bestanden remote is bevestigd.
+            "database_sha256": state.get("database_sha256"),
+            "database_snapshot_sha256": state.get("database_snapshot_sha256"),
+            "source_files": state.get("source_files", {}),
         }
         # De database-revisie wordt pas als herstelbasis vastgelegd wanneer
         # ook de manifestatie met de hashes van alle bijbehorende bestanden
