@@ -2,15 +2,20 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import tempfile
 import unittest
 from pathlib import Path
 
 from examenverwerker.auto_update import (
+    STATE_FILE,
     _git_blob_sha,
     _is_managed_program_file,
     _remote_files,
     _safe_destination,
+    check_and_apply,
+    rollback_latest,
+    resume_auto_updates,
 )
 
 
@@ -70,6 +75,91 @@ class AutomaticUpdateTests(unittest.TestCase):
         from examenverwerker.auto_update import UpdateError
         with self.assertRaises(UpdateError):
             _remote_files({"truncated": True, "tree": []})
+
+    def test_manual_rollback_restores_overwritten_deleted_and_added_files(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "examenverwerker").mkdir()
+            (root / "examenverwerker" / "main.py").write_text("oude versie", encoding="utf-8")
+            (root / "examenverwerker" / "old_module.py").write_text("oud bestand", encoding="utf-8")
+            previous_state = {
+                "repository": "aadpors/biologie-in-ontwikkeling",
+                "branch": "bouw/examenverwerker-0.19-voorzichtig",
+                "commit": "previous-commit",
+                "managed_files": [
+                    "examenverwerker/main.py",
+                    "examenverwerker/old_module.py",
+                ],
+            }
+            (root / STATE_FILE).write_text(
+                json.dumps(previous_state), encoding="utf-8"
+            )
+
+            new_main = b"nieuwe versie"
+            new_module = b"nieuw bestand"
+            commit_payload = {
+                "sha": "new-commit",
+                "commit": {"tree": {"sha": "new-tree"}},
+            }
+            tree_payload = {"tree": [
+                {
+                    "path": "examenverwerker/0.19/examenverwerker/main.py",
+                    "type": "blob",
+                    "sha": _git_blob_sha(new_main),
+                    "size": len(new_main),
+                },
+                {
+                    "path": "examenverwerker/0.19/examenverwerker/new_module.py",
+                    "type": "blob",
+                    "sha": _git_blob_sha(new_module),
+                    "size": len(new_module),
+                },
+            ]}
+
+            from unittest.mock import patch
+            with patch(
+                "examenverwerker.auto_update._api_json",
+                side_effect=[commit_payload, tree_payload],
+            ), patch(
+                "examenverwerker.auto_update._download_git_blob",
+                side_effect=[new_main, new_module],
+            ):
+                result = check_and_apply(root)
+
+            self.assertTrue(result["updated"])
+            self.assertEqual(
+                (root / "examenverwerker" / "main.py").read_text(encoding="utf-8"),
+                "nieuwe versie",
+            )
+            self.assertFalse((root / "examenverwerker" / "old_module.py").exists())
+            self.assertTrue((root / "examenverwerker" / "new_module.py").is_file())
+
+            rolled_back = rollback_latest(root)
+            self.assertTrue(rolled_back["rolled_back"])
+            self.assertTrue(rolled_back["updates_paused"])
+            self.assertEqual(
+                (root / "examenverwerker" / "main.py").read_text(encoding="utf-8"),
+                "oude versie",
+            )
+            self.assertEqual(
+                (root / "examenverwerker" / "old_module.py").read_text(encoding="utf-8"),
+                "oud bestand",
+            )
+            self.assertFalse((root / "examenverwerker" / "new_module.py").exists())
+
+            # De updater mag de teruggezette code niet meteen opnieuw vervangen.
+            with patch(
+                "examenverwerker.auto_update._api_json",
+                side_effect=AssertionError("Rollbackpauze had netwerkcontrole moeten overslaan"),
+            ):
+                paused = check_and_apply(root)
+            self.assertTrue(paused["rollback_active"])
+
+            resumed = resume_auto_updates(root)
+            self.assertTrue(resumed["resumed"])
+            self.assertNotIn("rollback_pin", json.loads(
+                (root / STATE_FILE).read_text(encoding="utf-8")
+            ))
 
     def test_destination_cannot_escape_installation_directory(self):
         with tempfile.TemporaryDirectory() as temporary:
