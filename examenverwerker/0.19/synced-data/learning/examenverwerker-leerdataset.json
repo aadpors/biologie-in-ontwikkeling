@@ -40117,6 +40117,13 @@
             "reviewed_all_pages": true
           }
         },
+        "publicatie": {
+          "status": "complete",
+          "evidence": {
+            "published": true,
+            "version": 1
+          }
+        },
         "relaties": {
           "status": "complete",
           "evidence": {
@@ -40685,7 +40692,7 @@
           }
         }
       },
-      "reviewed_step_count": 14,
+      "reviewed_step_count": 15,
       "reviewed_steps": [
         "antwoorden",
         "cv_aanvulling",
@@ -40695,6 +40702,7 @@
         "opgaven_analyse",
         "opgaven_fragments",
         "opgaven_starts",
+        "publicatie",
         "relaties",
         "snippets",
         "supplement_fragments",
