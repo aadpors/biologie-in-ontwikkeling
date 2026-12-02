@@ -83,6 +83,7 @@ class AutomaticUpdateTests(unittest.TestCase):
             root = Path(temporary)
             (root / "examenverwerker").mkdir()
             (root / "examenverwerker" / "main.py").write_text("oude versie", encoding="utf-8")
+            (root / "examenverwerker" / "auto_update.py").write_text("oude updater", encoding="utf-8")
             (root / "examenverwerker" / "old_module.py").write_text("oud bestand", encoding="utf-8")
             backup_parent = root / ".auto-update-backup"
             for index in range(7):
@@ -96,6 +97,7 @@ class AutomaticUpdateTests(unittest.TestCase):
                 "commit": "previous-commit",
                 "managed_files": [
                     "examenverwerker/main.py",
+                    "examenverwerker/auto_update.py",
                     "examenverwerker/old_module.py",
                 ],
             }
@@ -104,12 +106,19 @@ class AutomaticUpdateTests(unittest.TestCase):
             )
 
             new_main = b"nieuwe versie"
+            new_updater = b"nieuwe updater met rollbackpauze"
             new_module = b"nieuw bestand"
             commit_payload = {
                 "sha": "new-commit",
                 "commit": {"tree": {"sha": "new-tree"}},
             }
             tree_payload = {"tree": [
+                {
+                    "path": "examenverwerker/0.19/examenverwerker/auto_update.py",
+                    "type": "blob",
+                    "sha": _git_blob_sha(new_updater),
+                    "size": len(new_updater),
+                },
                 {
                     "path": "examenverwerker/0.19/examenverwerker/main.py",
                     "type": "blob",
@@ -130,7 +139,7 @@ class AutomaticUpdateTests(unittest.TestCase):
                 side_effect=[commit_payload, tree_payload],
             ), patch(
                 "examenverwerker.auto_update._download_git_blob",
-                side_effect=[new_main, new_module],
+                side_effect=[new_updater, new_main, new_module],
             ):
                 result = check_and_apply(root)
 
@@ -145,6 +154,10 @@ class AutomaticUpdateTests(unittest.TestCase):
             )
             self.assertFalse((root / "examenverwerker" / "old_module.py").exists())
             self.assertTrue((root / "examenverwerker" / "new_module.py").is_file())
+            self.assertEqual(
+                (root / "examenverwerker" / "auto_update.py").read_text(encoding="utf-8"),
+                "nieuwe updater met rollbackpauze",
+            )
 
             rolled_back = rollback_latest(root)
             self.assertTrue(rolled_back["rolled_back"])
@@ -158,6 +171,11 @@ class AutomaticUpdateTests(unittest.TestCase):
                 "oud bestand",
             )
             self.assertFalse((root / "examenverwerker" / "new_module.py").exists())
+            # De rollback-aware updater blijft actueel als bootstrapcomponent.
+            self.assertEqual(
+                (root / "examenverwerker" / "auto_update.py").read_text(encoding="utf-8"),
+                "nieuwe updater met rollbackpauze",
+            )
 
             # De updater mag de teruggezette code niet meteen opnieuw vervangen.
             with patch(
