@@ -30,6 +30,7 @@ from examenverwerker.github_sync import (
     _snapshot,
     _portable_sqlite_snapshot,
     _source_markdown,
+    _background,
     get_status,
     synchronise,
     GitHubSyncError,
@@ -298,6 +299,38 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
         self.assertIn("Niet expliciet vermeld", rendered)
         self.assertIn("Cito", rendered)
         self.assertIn("niet automatisch", rendered)
+
+
+class BackgroundRetryTests(unittest.TestCase):
+    def test_offline_sync_is_retried_without_losing_local_state(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            attempts = {"count": 0}
+
+            def fail_once_then_succeed(_root, _store):
+                attempts["count"] += 1
+                if attempts["count"] == 1:
+                    raise OSError("offline")
+                from examenverwerker.github_sync import _status
+                _status(
+                    root,
+                    running=False,
+                    last_status="success",
+                    last_message="De gegevens zijn gesynchroniseerd.",
+                )
+
+            import examenverwerker.github_sync as sync_module
+            with patch.object(sync_module, "_sync_requested_again", False), \
+                 patch.object(sync_module, "_thread", None), \
+                 patch("examenverwerker.github_sync.synchronise", side_effect=fail_once_then_succeed), \
+                 patch("examenverwerker.github_sync.time.sleep") as sleep:
+                _background(root, object())
+
+            self.assertEqual(attempts["count"], 2)
+            sleep.assert_called_once_with(30)
+            status = sync_module.get_status(root)
+            self.assertEqual(status["last_status"], "success")
+            self.assertFalse(status["running"])
 
 
 class FragmentRecoveryMappingTests(unittest.TestCase):
