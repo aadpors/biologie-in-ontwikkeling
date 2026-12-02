@@ -4,7 +4,7 @@
     "exam_count": 8,
     "reviewed_exam_count": 8,
     "holdout_candidate_count": 0,
-    "feedback_record_count": 44,
+    "feedback_record_count": 46,
     "completed_step_exam_counts": {
       "antwoorden": 7,
       "cv_aanvulling": 7,
@@ -13,7 +13,7 @@
       "eindcontrole": 7,
       "metadata": 8,
       "opgaven_analyse": 7,
-      "opgaven_fragments": 7,
+      "opgaven_fragments": 8,
       "opgaven_starts": 8,
       "publicatie": 7,
       "relaties": 7,
@@ -26,7 +26,7 @@
   },
   "feedback_summary": {
     "schema_version": "1.0",
-    "records_analyzed": 44,
+    "records_analyzed": 46,
     "stages": {
       "question_starts:correctievoorschrift": {
         "records": 12,
@@ -61,17 +61,17 @@
         }
       },
       "fragment_boundaries:opgaven_stitched_pixels": {
-        "records": 9,
-        "records_with_changes": 9,
+        "records": 10,
+        "records_with_changes": 10,
         "changed_paths": {
-          "examples": 9
+          "examples": 10
         }
       },
       "fragment_boundaries:opgaven_stitched_context_pixels": {
-        "records": 9,
-        "records_with_changes": 9,
+        "records": 10,
+        "records_with_changes": 10,
         "changed_paths": {
-          "examples": 9
+          "examples": 10
         }
       },
       "question_analysis:opgaven": {
@@ -89,14 +89,14 @@
   "independent_exam_summary": {
     "stages": {
       "fragment_boundaries:opgaven_stitched_context_pixels": {
-        "feedback_records": 9,
-        "observations": 85,
-        "independent_exams": 6
+        "feedback_records": 10,
+        "observations": 95,
+        "independent_exams": 7
       },
       "fragment_boundaries:opgaven_stitched_pixels": {
-        "feedback_records": 9,
-        "observations": 372,
-        "independent_exams": 6
+        "feedback_records": 10,
+        "observations": 414,
+        "independent_exams": 7
       },
       "question_analysis:opgaven": {
         "feedback_records": 2,
@@ -919,7 +919,7 @@
       }
     ],
     "case_count": 48,
-    "skipped_examples": 457,
+    "skipped_examples": 509,
     "records_without_exam_id": 0,
     "policy": {
       "content_free": true,
@@ -932,13 +932,48 @@
     "families": [
       {
         "signature": "vertical_zone=lower|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
-        "independent_exam_count": 2,
-        "example_count": 10
+        "independent_exam_count": 3,
+        "example_count": 12
       },
       {
         "signature": "vertical_zone=lower|fragment_height_band=short|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
-        "independent_exam_count": 2,
-        "example_count": 24
+        "independent_exam_count": 3,
+        "example_count": 42
+      },
+      {
+        "signature": "vertical_zone=middle|fragment_height_band=long|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
+        "independent_exam_count": 3,
+        "example_count": 4
+      },
+      {
+        "signature": "vertical_zone=middle|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
+        "independent_exam_count": 3,
+        "example_count": 9
+      },
+      {
+        "signature": "vertical_zone=middle|fragment_height_band=short|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
+        "independent_exam_count": 3,
+        "example_count": 18
+      },
+      {
+        "signature": "vertical_zone=upper|fragment_height_band=long|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
+        "independent_exam_count": 3,
+        "example_count": 12
+      },
+      {
+        "signature": "vertical_zone=upper|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
+        "independent_exam_count": 3,
+        "example_count": 11
+      },
+      {
+        "signature": "vertical_zone=upper|fragment_height_band=short|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
+        "independent_exam_count": 3,
+        "example_count": 8
+      },
+      {
+        "signature": "vertical_zone=upper|fragment_height_band=short|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=normal",
+        "independent_exam_count": 3,
+        "example_count": 4
       },
       {
         "signature": "vertical_zone=lower|fragment_height_band=short|page_shape=portrait|top_whitespace_band=normal|bottom_whitespace_band=broad",
@@ -946,47 +981,22 @@
         "example_count": 5
       },
       {
-        "signature": "vertical_zone=middle|fragment_height_band=long|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
-        "independent_exam_count": 2,
-        "example_count": 3
-      },
-      {
-        "signature": "vertical_zone=middle|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
-        "independent_exam_count": 2,
-        "example_count": 6
-      },
-      {
         "signature": "vertical_zone=middle|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=normal",
         "independent_exam_count": 2,
         "example_count": 2
       },
       {
-        "signature": "vertical_zone=middle|fragment_height_band=short|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
-        "independent_exam_count": 2,
-        "example_count": 12
-      },
-      {
-        "signature": "vertical_zone=upper|fragment_height_band=long|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
-        "independent_exam_count": 2,
-        "example_count": 6
-      },
-      {
-        "signature": "vertical_zone=upper|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
-        "independent_exam_count": 2,
-        "example_count": 7
-      },
-      {
-        "signature": "vertical_zone=upper|fragment_height_band=short|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
-        "independent_exam_count": 2,
-        "example_count": 5
-      },
-      {
-        "signature": "vertical_zone=upper|fragment_height_band=short|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=normal",
-        "independent_exam_count": 2,
-        "example_count": 2
-      },
-      {
         "signature": "vertical_zone=middle|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=normal|bottom_whitespace_band=broad",
+        "independent_exam_count": 2,
+        "example_count": 3
+      },
+      {
+        "signature": "vertical_zone=middle|fragment_height_band=short|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=normal",
+        "independent_exam_count": 1,
+        "example_count": 4
+      },
+      {
+        "signature": "vertical_zone=middle|fragment_height_band=short|page_shape=portrait|top_whitespace_band=normal|bottom_whitespace_band=broad",
         "independent_exam_count": 1,
         "example_count": 2
       },
@@ -1011,7 +1021,7 @@
         "example_count": 1
       }
     ],
-    "family_count": 16,
+    "family_count": 18,
     "skipped_examples": 0,
     "policy": {
       "exam_ids_excluded": true,
