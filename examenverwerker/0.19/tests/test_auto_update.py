@@ -25,6 +25,8 @@ class AutomaticUpdateTests(unittest.TestCase):
             "examenverwerker/main.py",
             "static/app.js",
             "tools/auto_update.py",
+            "learning/README.md",
+            "docs/update-guide.md",
             "start.bat",
             "README.md",
         ):
