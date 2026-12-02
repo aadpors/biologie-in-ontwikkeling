@@ -4,7 +4,7 @@ Versie 0.19.15 herkent ook de samengestelde bestandsnaamsuffixen `-c-a` en `-c-a
 
 ## Recente ontwikkelstappen
 
-- **Synchronisatie:** standaard naar `bouw/examenverwerker-0.19-voorzichtig`; de branch wordt vooraf gecontroleerd en een ontbrekende branch leidt tot een fout in plaats van een fallback naar `main`. Naast de volledige leerdata wordt `learning/diagnostics.json` aangemaakt met inhoudsvrije regressie- en dekkingsinformatie.
+- **Synchronisatie:** standaard naar `bouw/examenverwerker-0.19-voorzichtig`; de branch wordt vooraf gecontroleerd en een ontbrekende branch leidt tot een fout in plaats van een fallback naar `main`. Naast de volledige leerdata wordt `learning/diagnostics.json` aangemaakt met inhoudsvrije regressie- en dekkingsinformatie. Alle gesynchroniseerde bestanden worden onder `examenverwerker/0.19/synced-data/` geplaatst, zodat de Bioscope-site-root en haar README niet worden overschreven.
 
 - **0.19.15:** herkenning van `-c-a` en genummerde aanvullingen zoals `-c-a1_0`; bevestigde documenttypen leidend in de leerdata-export; ontbrekende maximumscorevergelijkingen blokkeren de eindcontrole.
 - **0.19.14:** batchgewijze, hervatbare GitHub-synchronisatie met zichtbare voortgang.
