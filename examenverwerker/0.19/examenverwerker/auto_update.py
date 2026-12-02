@@ -91,8 +91,9 @@ def _is_managed_program_file(relative_path: str) -> bool:
     if path.is_absolute() or ".." in path.parts or not path.parts:
         return False
     if path.parts[0] != "examenverwerker" and path.parts[0] not in {
-        "static", "tools", "tests", "README.md", "CHANGELOG.md",
-        "requirements.txt", "requirements-dev.txt", "start.bat",
+        "static", "tools", "tests", "learning", "docs", "assets",
+        "README.md", "CHANGELOG.md", "requirements.txt",
+        "requirements-dev.txt", "start.bat",
         "start.ps1", "start-test.bat", "start-test.ps1",
     }:
         return False
