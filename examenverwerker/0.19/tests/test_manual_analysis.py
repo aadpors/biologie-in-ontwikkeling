@@ -24,7 +24,19 @@ class ManualAnalysisPackageTests(unittest.TestCase):
                 "accepted": {
                     "examples": [{
                         "start_offset": 18,
-                        "layout_features": {"left_aligned": True, "has_border": False},
+                        "accepted": True,
+                        "features": {
+                            "form": "question",
+                            "x_band": "left",
+                            "y_zone": "upper",
+                            "font_band": "normal",
+                            "duplicate": False,
+                        },
+                        "layout_features": {
+                            "vertical_zone": "upper",
+                            "page_shape": "portrait",
+                            "top_whitespace_band": "broad",
+                        },
                         "question_text": "Vraagtekst die niet mag worden geëxporteerd",
                         "answer_text": "Antwoordtekst die niet mag worden geëxporteerd",
                     }],
