@@ -3796,6 +3796,42 @@ function setupGithubSync() {
     }
   };
   $('#githubSyncRefresh').onclick = refreshGithubSyncStatus;
+
+  // De analyse wordt alleen op een expliciete docentactie aangemaakt.
+  // Het resultaat is een inhoudsvrij JSON-pakket; de applicatie past zelf
+  // nooit detectorregels of eerder genomen docentbeslissingen aan.
+  const analysisButton = $('#runLearningAnalysis');
+  if (analysisButton) {
+    analysisButton.onclick = async () => {
+      const message = $('#learningAnalysisMessage');
+      const download = $('#downloadLearningAnalysis');
+      analysisButton.disabled = true;
+      analysisButton.textContent = 'Handelingen analyseren…';
+      if (message) message.textContent = 'Correctiepatronen en onafhankelijke examendekking worden verzameld.';
+      try {
+        const result = await api('/api/learning/analyse', {method:'POST'});
+        if (download) {
+          download.href = result.download_url || '/api/learning/analysis/latest';
+          download.hidden = false;
+        }
+        if (message) {
+          const syncText = result.sync_started
+            ? ' Het pakket wordt ook naar GitHub geback-upt.'
+            : ' Het pakket is lokaal opgeslagen; controleer de GitHub-synchronisatiestatus.';
+          message.textContent =
+            `Analysepakket aangemaakt: ${result.feedback_records} feedbackrecords en ${result.regression_case_count} regressiegevallen.`
+            + syncText;
+        }
+        await refreshGithubSyncStatus();
+      } catch (error) {
+        if (message) message.textContent = error.message;
+      } finally {
+        analysisButton.disabled = false;
+        analysisButton.textContent = 'Analyseer handelingen en verbeter programma';
+      }
+    };
+  }
+
   refreshGithubSyncStatus();
   // Werk de status automatisch bij zolang de examenbibliotheek open is.
   // Zo is de uploadvoortgang zichtbaar zonder handmatig vernieuwen.
