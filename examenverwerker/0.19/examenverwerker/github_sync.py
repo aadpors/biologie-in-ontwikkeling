@@ -1400,6 +1400,13 @@ def restore_remote_data(root: Path) -> dict:
                         "bestanden wijken af. Herstel is geblokkeerd; controleer eerst: "
                         + ", ".join(changed_files[:5])
                     )
+                if baseline_hash == remote_hash:
+                    _status(
+                        root, restore_checked=True, restore_blocked=False,
+                        remote_data_status="up_to_date",
+                        remote_data_message="De lokale database is gelijk aan de nieuwste remote momentopname.",
+                    )
+                    return {"status": "up_to_date", "restored": False}
             elif not baseline_hash:
                 raise GitHubSyncError(
                     "Er staat al een lokale database, maar deze computer heeft geen "
