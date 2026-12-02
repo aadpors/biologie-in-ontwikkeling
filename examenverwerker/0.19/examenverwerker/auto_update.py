@@ -89,7 +89,7 @@ def _is_managed_program_file(relative_path: str) -> bool:
     """Sta alleen programmabestanden toe en bescherm alle lokale gegevens."""
     path = PurePosixPath(relative_path)
     if (path.is_absolute() or ".." in path.parts or not path.parts
-            or "\\" in relative or ":" in relative):
+            or "\\" in relative_path or ":" in relative_path):
         return False
     if path.parts[0] != "examenverwerker" and path.parts[0] not in {
         "static", "tools", "tests", "learning", "docs", "assets",
