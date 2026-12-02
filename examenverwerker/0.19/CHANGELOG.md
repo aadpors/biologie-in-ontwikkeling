@@ -1,6 +1,7 @@
 # Wijzigingen Examenverwerker 0.19.15
 
 ## GitHub-synchronisatie: branchbewaking en diagnostiekexport
+- Plaats alle gesynchroniseerde examens, bronregisters, leerdata, diagnostiek en het synchronisatiemanifest onder `examenverwerker/0.19/synced-data/`; de hoofdmap en README van de Bioscope-site blijven onaangeroerd.
 
 - Stel de standaardbranch in op `bouw/examenverwerker-0.19-voorzichtig`; de API en interface gebruiken dezelfde standaard.
 - Controleer bij het opslaan van de verbinding of de opgegeven branch echt bestaat.
