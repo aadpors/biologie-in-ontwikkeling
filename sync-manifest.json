@@ -3862,9 +3862,9 @@
     },
     {
       "path": "exams/6ff10e6da5b33b42cac2/derived/opgaven_fragments/selected-question-39-bacd08982702.png",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "size_bytes": 0
+      "sha256": "22daaf6caea532bb4e905351d4767d795045a7383a61b8a5f5b2d53205015617",
+      "source_sha256": "22daaf6caea532bb4e905351d4767d795045a7383a61b8a5f5b2d53205015617",
+      "size_bytes": 21077
     },
     {
       "path": "exams/6ff10e6da5b33b42cac2/derived/opgaven_fragments/selected-question-40-c75c2c926fd3.png",
@@ -12568,9 +12568,9 @@
     },
     {
       "path": "learning/examenverwerker-leerdataset.json",
-      "sha256": "a92146471e74d0236a51d17ee0d6c3440fed8f65ba3293639a63aef89abf9043",
-      "source_sha256": "a92146471e74d0236a51d17ee0d6c3440fed8f65ba3293639a63aef89abf9043",
-      "size_bytes": 2610003
+      "sha256": "8e63f264e4f8b99bf42af4972bf9a54d79725bc7fe200832775ffd982ddde1d8",
+      "source_sha256": "8e63f264e4f8b99bf42af4972bf9a54d79725bc7fe200832775ffd982ddde1d8",
+      "size_bytes": 2631842
     }
   ],
   "learning_dataset_schema": "2.1"
