@@ -1668,10 +1668,48 @@ def synchronise(root: Path, store: Any) -> dict:
             "Open de synchronisatie-instellingen en sla de verbinding opnieuw op."
         )
     token = _token(repository)
-    files, warnings = _snapshot(root, store)
     state = _read(root / STATE, {})
     if not isinstance(state, dict) or state.get("repository") != repository or state.get("branch") != branch:
         state = {"repository": repository, "branch": branch, "files": {}}
+
+    # Controleer vlak vóór iedere upload of een andere computer sinds de
+    # laatst bevestigde basis nieuwe gegevens heeft gepubliceerd. De app kan
+    # immers open blijven staan terwijl elders wordt doorgewerkt.
+    baseline_hash = str(state.get("database_sha256") or "")
+    if baseline_hash:
+        remote_head, remote_manifest, _remote_tree, _manifest_bytes = _remote_manifest(
+            token, repository, branch
+        )
+        remote_database = (remote_manifest or {}).get("database_snapshot") or {}
+        remote_hash = str(remote_database.get("sha256") or "")
+        if not remote_hash or remote_hash != baseline_hash:
+            local_database = Path(getattr(store, "db_path", root / "examenverwerker.sqlite3"))
+            local_hash = (
+                _sha(_portable_sqlite_snapshot(local_database))
+                if local_database.is_file() else ""
+            )
+            if local_hash == baseline_hash:
+                message = (
+                    "GitHub bevat nieuwere examenvoortgang dan deze computer. "
+                    "De upload is gestopt; sluit de app volledig af en start opnieuw "
+                    "om de remote gegevens veilig op te halen."
+                )
+            else:
+                message = (
+                    "Deze computer en GitHub bevatten beide wijzigingen sinds de "
+                    "laatste gezamenlijke synchronisatie. Er is niets overschreven; "
+                    "de gegevens moeten eerst afzonderlijk worden veiliggesteld en vergeleken."
+                )
+            _status(
+                root, restore_checked=True, restore_blocked=True,
+                remote_data_status="conflict",
+                remote_data_message=message,
+                last_status="restore_blocked",
+                last_message=message,
+            )
+            raise GitHubSyncError(message)
+
+    files, warnings = _snapshot(root, store)
     previous = state.get("files") or {}
     changed = {
         path: data for path, data in files.items()
