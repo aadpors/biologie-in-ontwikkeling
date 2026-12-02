@@ -1,4 +1,16 @@
-# Wijzigingen Examenverwerker 0.19.15
+# Wijzigingen Examenverwerker 0.19.16
+
+## Automatische programmaupdates
+- Controleer bij iedere start de actuele commit van de vaste branch `bouw/examenverwerker-0.19-voorzichtig`.
+- Haal uitsluitend gewijzigde programmabestanden op; Git en handmatige fetch/pull-acties zijn niet nodig.
+- Download alle wijzigingen eerst en controleer de Git-blobhash voordat bestanden worden vervangen.
+- Bewaar een herstelkopie en voer bij een fout een rollback uit.
+- Bescherm de lokale examendatabase, bronbestanden, synchronisatiebestanden, GitHub-token, instellingen en virtuele omgeving.
+- Voer updates uit vóór de lokale webserver start, zodat actieve bestanden nooit tijdens gebruik worden vervangen.
+- Bij een ontbrekende internetverbinding start de bestaande lokale versie gewoon door.
+- Voeg regressietests toe voor padbeveiliging, Git-hashcontrole en uitsluiting van lokale gegevens.
+
+# Wijzigingen Examenverwerker 0.19.16
 
 ## GitHub-synchronisatie: branchbewaking en diagnostiekexport
 - Sanitizeer JSON-caches recursief vóór upload: lokale paden, tijdelijke afbeeldings-URL's en base64-previewdata worden verwijderd; ongeldige JSON wordt overgeslagen. Losse TXT-bestanden worden niet geüpload.
@@ -21,7 +33,7 @@
 - Voeg regressietests toe voor HAVO 2026 tijdvak 2, vragen 4 en 32: antwoord F met maximumscore 2 moet als meerkeuzeantwoord worden herkend en de score moet worden uitgelezen.
 
 
-## 0.19.15 — herkenning van aanvullingen op het correctievoorschrift
+## 0.19.16 — herkenning van aanvullingen op het correctievoorschrift
 
 - Herken de samengestelde officiële bestandsnaamsuffixen `-c-a` en `-c-a1_0` als aanvulling op het correctievoorschrift.
 - Geef de specifiekere aanvullingcode voorrang op de algemene correctievoorschriftcode `-c`.
