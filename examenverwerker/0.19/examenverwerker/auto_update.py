@@ -116,6 +116,8 @@ def _is_managed_program_file(relative_path: str) -> bool:
 
 def _remote_files(tree: dict[str, Any]) -> dict[str, str]:
     """Selecteer reguliere bestanden uit alleen de versie-map."""
+    if tree.get("truncated"):
+        raise UpdateError("GitHub heeft de volledige bestandslijst niet teruggegeven; update veilig afgebroken.")
     entries = tree.get("tree", [])
     if not isinstance(entries, list):
         raise UpdateError("De GitHub-bestandslijst is ongeldig.")
@@ -183,7 +185,8 @@ def check_and_apply(project_root: Path) -> dict[str, Any]:
             local_data = None
         if local_data is not None and _git_blob_sha(local_data) == remote_sha:
             continue
-        encoded_branch = urllib.parse.quote(BRANCH, safe="/")
+        # Encodeer ook de slash in de branchnaam als onderdeel van één ref.
+        encoded_branch = urllib.parse.quote(BRANCH, safe="")
         encoded_path = urllib.parse.quote(REMOTE_PREFIX + relative, safe="/")
         data = _download(
             f"https://raw.githubusercontent.com/{OWNER}/{REPOSITORY}/"
