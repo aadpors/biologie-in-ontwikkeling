@@ -350,7 +350,7 @@ if CV_SOURCE.is_file():
                 "reason": "geen passend vraagstartpatroon",
             }
             direct = re.match(r"^\d{1,2}\.?\s+maximumscore\b", candidate_text, re.IGNORECASE)
-            direct_mc = re.match(r"^\d{1,2}\.?\s+[A-E]\s+\d{1,2}\s*$", candidate_text, re.IGNORECASE)
+            direct_mc = re.match(r"^\d{1,2}\.?\s+[A-F]\s+\d{1,2}\s*$", candidate_text, re.IGNORECASE)
             if direct or direct_mc:
                 debug_item["accepted_by_filter"] = True
                 debug_item["reason"] = "directe CV-regel"
@@ -404,11 +404,11 @@ if CV_SOURCE.is_file():
                     for item in nearby
                 )
                 has_inline_mc_answer = any(
-                    re.fullmatch(r"[A-E][.)]?\s+[012]", item["text"], re.IGNORECASE)
+                    re.fullmatch(r"[A-F][.)]?\s+[012]", item["text"], re.IGNORECASE)
                     for item in nearby
                 )
                 has_split_mc_answer = any(
-                    re.fullmatch(r"[A-E][.)]?", item["text"], re.IGNORECASE)
+                    re.fullmatch(r"[A-F][.)]?", item["text"], re.IGNORECASE)
                     and any(
                         re.fullmatch(r"[012]", other["text"])
                         and abs(other["top"] - item["top"]) <= 24
