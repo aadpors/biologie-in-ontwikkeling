@@ -42,6 +42,8 @@ BACKUP_DIR = ".auto-update-backup"
 # Zo blijft de rollbackpauze werken en kan de gebruiker updates later hervatten.
 ROLLBACK_BOOTSTRAP_FILES = {
     "examenverwerker/auto_update.py",
+    "README.md",
+    "CHANGELOG.md",
     "start.bat",
     "start.ps1",
     "enable-auto-updates.ps1",
