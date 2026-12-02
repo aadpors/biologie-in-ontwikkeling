@@ -189,7 +189,7 @@ De Windows-startbestanden controleren automatisch op een nieuwere programmaversi
 
 De updatecontrole wordt uitgevoerd voordat de lokale webserver start. De applicatie wordt dus niet tijdens een actieve examensessie overschreven. Als GitHub niet bereikbaar is, start de laatst geïnstalleerde versie gewoon door. De eerste keer wordt de kleine updater automatisch opgehaald vanuit de openbare repository.
 
-De updater werkt alleen programmabestanden bij. De gedeelde examendatabase, bron-PDF's, lokale synchronisatiebestanden, GitHub-token, instellingen en Python-omgeving blijven buiten de update. Van de laatste vijf programmaupdates worden rollbacksets bewaard. Een rollbackset bevat precies de vervangen, toegevoegde en verwijderde programmabestanden plus de vorige updaterstatus; examendata wordt nooit teruggezet of overschreven.
+De updater werkt alleen programmabestanden bij. De gedeelde examendatabase, bron-PDF's, lokale synchronisatiebestanden, GitHub-token, instellingen en Python-omgeving blijven buiten de update. Van de laatste vijf programmaupdates worden rollbacksets bewaard. Een rollback herstelt de applicatiecode en de vorige updaterstatus; de kleine bootstraplaag (updater, start-/beheerbestanden en rollbackinstructies) blijft actueel zodat de rollbackpauze blijft werken. Examendata wordt nooit teruggezet of overschreven.
 
 ### Een vorige programmaversie terugzetten
 
