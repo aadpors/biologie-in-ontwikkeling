@@ -1562,7 +1562,8 @@ async function renderFinalReviewStage() {
       const recoveryMap = {
         3: {key: 'opgaven_fragments', label: 'stap 3 · opgavenfragmenten'},
         6: {key: 'uitwerk_fragments', label: 'stap 6 · fragmenten uitwerkbijlage'},
-        8: {key: 'cv_fragments', label: 'stap 8 · CV-fragmenten'}
+        8: {key: 'cv_fragments', label: 'stap 8 · CV-fragmenten'},
+        10: {key: 'supplement_fragments', label: 'stap 10 · fragmenten CV-aanvulling'}
       };
       const target = recoveryMap[recoveryStep] || recoveryMap[3];
       panel.insertAdjacentHTML('beforeend',
