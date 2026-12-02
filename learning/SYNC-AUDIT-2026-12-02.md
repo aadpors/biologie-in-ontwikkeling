@@ -15,16 +15,16 @@ De controle is uitgevoerd op de branch `examen-data` van `aadpors/biologie-in-on
 |---|---:|
 | Contexten | 217 |
 | Fragmenten correctievoorschrift | 970 |
-| Lange afbeeldingen correctievoorschrift | 15 |
+| Lange afbeeldingen correctievoorschrift | 7 |
 | Fragmenten opgaven | 748 |
-| Lange afbeeldingen opgaven | 14 |
+| Lange afbeeldingen opgaven | 7 |
 | Fragmenten CV-aanvulling | 4 |
-| Lange afbeeldingen CV-aanvulling | 4 |
+| Lange afbeeldingen CV-aanvulling | 2 |
 | Fragmenten uitwerkbijlage | 4 |
-| Lange afbeeldingen uitwerkbijlage | 2 |
+| Lange afbeeldingen uitwerkbijlage | 1 |
 | **Totaal** | **1.978** |
 
-De overige PNG-bestanden in het manifest zijn overige afgeleide afbeeldingen. De aantallen hierboven zijn bestandsaantallen, geen telling van unieke vragen: een meerpaginafragment kan uit meerdere PNG-bestanden bestaan.
+De aantallen zijn bestandsaantallen, geen telling van unieke vragen: een meerpaginafragment kan uit meerdere PNG-bestanden bestaan. De categorieën tellen samen op tot alle 1.960 PNG-bestanden in het manifest.
 
 ## Leerdata
 
