@@ -1453,9 +1453,22 @@ def restore_remote_data(root: Path) -> dict:
                     "Automatisch herstellen is daarom geblokkeerd."
                 )
             elif local_hash != baseline_hash:
+                if (
+                    remote_hash == baseline_hash
+                    and remote_manifest_hash == baseline_manifest_hash
+                ):
+                    # De lokale database is verder dan de laatste bevestigde
+                    # remote versie, maar GitHub is zelf niet veranderd. Dit is
+                    # een normale pending upload of een hervatting na een crash.
+                    _status(
+                        root, restore_checked=True, restore_blocked=False,
+                        remote_data_status="local_pending_upload",
+                        remote_data_message="Lokale wijzigingen wachten op synchronisatie. De remote basis is ongewijzigd; de upload wordt veilig hervat.",
+                    )
+                    return {"status": "local_pending_upload", "restored": False}
                 raise GitHubSyncError(
-                    "De lokale database bevat wijzigingen sinds de laatste bevestigde "
-                    "synchronisatie. Remote herstel is geblokkeerd; er wordt niets overschreven."
+                    "De lokale database bevat wijzigingen en de remote bestanden "
+                    "zijn ook veranderd. Herstel is geblokkeerd; er wordt niets overschreven."
                 )
             elif remote_hash != baseline_hash:
                 source_hashes = state.get("source_files") or {}
