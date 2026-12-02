@@ -358,6 +358,8 @@ def check_and_apply(project_root: Path) -> dict[str, Any]:
         "commit": commit_sha,
         "changed_files": len(changed),
         "deleted_files": len(deleted),
+        "rollback_available": bool(previous.get("commit")),
+        "retained_rollback_sets": 5,
     }
 
 
