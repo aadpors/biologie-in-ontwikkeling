@@ -12,12 +12,15 @@ Deze checklist voorkomt dat een geslaagde code-test wordt verward met een beweze
 - [x] Manifest wordt als laatste uploadbatch gepubliceerd; tussentijdse checkpoints behouden de laatst volledig bevestigde databasebasis.
 - [x] Automatisch hervatten na tijdelijke netwerkfouten en na herstart.
 - [x] Herstel op een tweede computer, met lokale back-up vóór vervanging en controles op database-, manifest- en bestandsconflicten.
+- [x] Herstel ook wanneer GitHub pas ná de eerste appstart wordt ingesteld: een lege Store wordt als nieuwe computer herkend; een database met lokale records zonder basis blijft geblokkeerd.
+- [x] Een tijdelijke netwerk- of rate-limitfout tijdens de eerste herstelcontrole wordt automatisch opnieuw geprobeerd; upload blijft geblokkeerd totdat herstel slaagt.
 - [x] Bescherming tegen een lege tweede computer wanneer GitHub alleen nog een legacy-bestandsback-up zonder database bevat.
 - [x] Handmatige analyseactie met geaggregeerde verschillen tussen automatische voorstellen en docentbeslissingen; geen automatische detectorwijzigingen.
 - [x] Vijf lokale rollbacksets en expliciete PowerShell-acties voor rollback en hervatten.
 - [x] Historische audits en blauwdrukken gearchiveerd; ongebruikte lege leerdata-placeholders verwijderd.
-- [x] Geautomatiseerde tests voor portable database, ID-hernummering, previewsanering, offline retry, pending uploads, manifestvolgorde, chunkherstel en rollback.
-- [x] Python-, JavaScript- en echte-examendiagnostiek geslaagd in CI (323 Python-tests op de laatst afgeronde run).
+- [x] Geautomatiseerde tests voor portable database, ID-hernummering, previewsanering, lege tweede computer, herstel van PDF/workflowbewijs/feedback, offline retry, pending uploads, manifestvolgorde, chunkherstel en rollback.
+- [x] Python-, JavaScript- en echte-examendiagnostiek geslaagd in CI: 328 Python-tests.
+- [x] Windows-starttest en pakketcontrole geslaagd in dezelfde CI-run (run 814, commit `38b536e`).
 
 ## Nog nodig voor 1.0
 
