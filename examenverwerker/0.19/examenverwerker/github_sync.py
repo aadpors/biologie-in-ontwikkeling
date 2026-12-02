@@ -1122,7 +1122,11 @@ def _normalise_database_file(database_path: Path) -> None:
             ("step_reopen_baselines", "evidence_json"),
         )
         for table, column in json_columns:
-            rows = connection.execute(f"SELECT rowid, {column} FROM {table}").fetchall()
+            # Geef rowid een expliciete alias. Bij INTEGER PRIMARY KEY kan
+            # SQLite de naam 'rowid' anders als de primaire sleutelkolom tonen.
+            rows = connection.execute(
+                f"SELECT rowid AS _portable_rowid, {column} FROM {table}"
+            ).fetchall()
             for row in rows:
                 try:
                     value = json.loads(row[column])
@@ -1138,7 +1142,7 @@ def _normalise_database_file(database_path: Path) -> None:
                     )
                 connection.execute(
                     f"UPDATE {table} SET {column}=? WHERE rowid=?",
-                    (json.dumps(value, ensure_ascii=False), row["rowid"]),
+                    (json.dumps(value, ensure_ascii=False), row["_portable_rowid"]),
                 )
 
         # AUTOINCREMENT mag na het hernummeren niet terugvallen op oude IDs.
