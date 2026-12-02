@@ -31,6 +31,7 @@ from examenverwerker.github_sync import (
     _portable_sqlite_snapshot,
     _source_markdown,
     _background,
+    _download_manifest_file,
     restore_remote_data,
     get_status,
     STATE,
@@ -325,6 +326,53 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
         self.assertIn("Niet expliciet vermeld", rendered)
         self.assertIn("Cito", rendered)
         self.assertIn("niet automatisch", rendered)
+
+
+class ChunkDownloadTests(unittest.TestCase):
+    def test_manifest_chunks_override_stale_direct_blob(self):
+        original_path = "examenverwerker/0.19/synced-data/exams/exam-key/sources/large.pdf"
+        chunk_paths = [
+            original_path + ".part0001",
+            original_path + ".part0002",
+        ]
+        parts = [b"first-", b"second"]
+        manifest = {
+            "chunked_files": [{
+                "path": original_path,
+                "sha256": hashlib.sha256(b"first-second").hexdigest(),
+                "size_bytes": len(b"first-second"),
+                "chunks": [
+                    {
+                        "path": chunk_paths[0],
+                        "sha256": hashlib.sha256(parts[0]).hexdigest(),
+                        "size_bytes": len(parts[0]),
+                    },
+                    {
+                        "path": chunk_paths[1],
+                        "sha256": hashlib.sha256(parts[1]).hexdigest(),
+                        "size_bytes": len(parts[1]),
+                    },
+                ],
+            }],
+        }
+        # De oude directe blob kan nog in de Git-boom staan, maar is niet
+        # langer de versie die de actuele manifestatie aanwijst.
+        tree_entries = {
+            original_path: {"sha": "stale-direct-blob"},
+            chunk_paths[0]: {"sha": "chunk-1"},
+            chunk_paths[1]: {"sha": "chunk-2"},
+        }
+
+        with patch(
+            "examenverwerker.github_sync._download_blob",
+            side_effect=parts,
+        ) as download:
+            result = _download_manifest_file(
+                "token", "owner/repository", original_path, tree_entries, manifest
+            )
+
+        self.assertEqual(result, b"first-second")
+        self.assertEqual(download.call_count, 2)
 
 
 class RemoteRestoreSafetyTests(unittest.TestCase):
