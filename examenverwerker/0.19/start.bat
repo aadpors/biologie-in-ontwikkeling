@@ -73,7 +73,14 @@ if not exist "examenverwerker\auto_update.py" (
 )
 if exist "examenverwerker\auto_update.py" (
     echo Controleren op programmaupdates...
-    py -3.12 "examenverwerker\auto_update.py"
+    REM Gebruik de bestaande applicatieomgeving als die al bestaat.
+    REM Daarin staat keyring, waarmee de updater het reeds opgeslagen
+    REM GitHub-token veilig uit Windows Credential Manager kan lezen.
+    if exist "%PYTHON_EXE%" (
+        "%PYTHON_EXE%" "examenverwerker\auto_update.py"
+    ) else (
+        py -3.12 "examenverwerker\auto_update.py"
+    )
 )
 
 REM Controleer een bestaande omgeving op de juiste Python-hoofd- en
