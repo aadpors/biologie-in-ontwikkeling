@@ -168,7 +168,7 @@ alternatief inhoudelijk juist is.
 
 ## Handmatige leeranalyse
 
-In de examenbibliotheek staat de actie **Analyseer handelingen en verbeter programma**. Deze maakt op verzoek een reproduceerbaar JSON-analysepakket met correctiepatronen, regressiegevallen, lay-outfamilies en de spreiding van afgeronde workflowstappen over onafhankelijke examens. Het pakket bevat geen vraag- of antwoordteksten, lokale database-ID's of absolute bestandspaden.
+In de examenbibliotheek staat de actie **Analyseer handelingen en verbeter programma**. Deze maakt op verzoek een reproduceerbaar JSON-analysepakket met verschillen tussen automatische voorstellen en docentbeslissingen per veld, correctiepatronen, regressiegevallen, lay-outfamilies en de spreiding van afgeronde workflowstappen over onafhankelijke examens. Het pakket bevat alleen geaggregeerde kenmerken en aantallen; vraag- en antwoordteksten, antwoordopties, lokale database-ID's, examennummers en absolute bestandspaden worden niet geëxporteerd.
 
 De analyse is adviserend. Zij verandert geen detector, workflowregel of docentbeslissing automatisch. De laatste drie pakketten blijven lokaal beschikbaar en worden bij een werkende GitHub-verbinding meegenomen in de gegevensback-up. Het nieuwste pakket kan vanuit de interface worden gedownload en vervolgens door een beoordelaar worden onderzocht.
 
