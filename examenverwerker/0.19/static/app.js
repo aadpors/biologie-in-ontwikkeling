@@ -789,6 +789,7 @@ async function renderRelationsStage() {
     const previous = state.exam.steps.relaties?.evidence?.questions || [];
     const previousNotes = Object.fromEntries(previous.map(item=>[item.question_number,item.note||'']));
     const mismatches = result.score_mismatches || [];
+    const unverifiedScores = result.unverified_scores || [];
     panel.innerHTML=`
       <p class="eyebrow">FASE 7 · AANVULLENDE CONTROLES</p>
       <h2>Automatische integriteitscontrole</h2>
@@ -801,7 +802,8 @@ async function renderRelationsStage() {
         <span>${result.extra_answers.length ? 'Antwoorden zonder opgave: '+result.extra_answers.join(', ') : 'Geen extra antwoordrecords'}</span>
         <span>${result.uncertain_analysis.length ? 'Onzekere vraaganalyse: '+result.uncertain_analysis.join(', ') : 'Vraagtypen en scores zijn bepaald'}</span>
         <span>${result.uncertain_answers.length ? 'Handmatige/onzekere antwoorden: '+result.uncertain_answers.join(', ') : 'Antwoorden zijn ingevuld'}</span>
-        <span>${mismatches.length ? mismatches.length+' afwijkende maximumscores' : 'Maximumscores komen overeen waar vergelijkbaar'}</span>
+        <span>${mismatches.length ? mismatches.length+' afwijkende maximumscores' : 'Geen afwijkende maximumscores'}</span>
+        <span>${unverifiedScores.length ? unverifiedScores.length+' puntenscores nog niet vergelijkbaar' : 'Alle maximumscores zijn vergelijkbaar'}</span>
         <span>${result.uitwerk_questions.length} vragen in de uitwerkbijlage · gedeeltelijke dekking is toegestaan</span>
       </div>
       ${result.missing_cv.length ? `
@@ -847,6 +849,13 @@ async function renderRelationsStage() {
           <div class="relation-grid"><span>Opgave: ${item.opgaven_max_points} punten</span><span>CV: ${item.cv_max_points} punten</span></div>
           <label>Toelichting bij de afwijking<textarea rows="2" data-relation-note="${item.question_number}">${escapeHtml(previousNotes[item.question_number]||'')}</textarea></label>
         </article>`).join('')}` : ''}
+      ${unverifiedScores.length ? `
+        <section class="analysis-card">
+          <h3>Maximumscorevergelijking ontbreekt</h3>
+          <p class="form-error">Bij vraag ${unverifiedScores.map(item=>item.question_number).join(', ')} ontbreekt een maximumscore in de opgave of het correctievoorschrift. Deze vragen mogen niet als gecontroleerd worden aangemerkt zolang de scores niet zijn vergeleken.</p>
+          <p>Heropen stap 12. De applicatie berekent de puntenscores dan opnieuw op basis van de actuele vraaganalyse en CV-fragmenten. Controleer de uitkomst en sla de antwoordcontrole opnieuw op.</p>
+          <button class="quiet" type="button" id="repairUnverifiedScores">Antwoorden en puntenscores opnieuw controleren</button>
+        </section>` : ''}
       <details class="analysis-text">
         <summary>Alle ${result.question_count} automatische vraagkoppelingen bekijken</summary>
         <div class="relation-audit-list">
@@ -855,7 +864,7 @@ async function renderRelationsStage() {
       </details>
       <div class="review-actions">
         <button class="primary" id="saveRelations" type="button">Toelichtingen opslaan</button>
-        <button class="primary" id="completeRelations" type="button" ${result.missing_cv.length||result.extra_cv.length||result.missing_answers.length||result.extra_answers.length||mismatches.some(item=>!(previousNotes[item.question_number]||'').trim())?'disabled':''}>Controles afronden en doorgaan</button>
+        <button class="primary" id="completeRelations" type="button" ${result.missing_cv.length||result.extra_cv.length||result.missing_answers.length||result.extra_answers.length||unverifiedScores.length||mismatches.some(item=>!(previousNotes[item.question_number]||'').trim())?'disabled':''}>Controles afronden en doorgaan</button>
       </div>
       <p id="relationsMessage" class="form-error" role="status"></p>`;
     const cards=[...document.querySelectorAll('[data-relation-issue]')];
@@ -870,7 +879,7 @@ async function renderRelationsStage() {
     bindStageAutoSave(panel,save,'#relationsMessage');
     const refresh=()=>{
       const unresolved=cards.some(card=>!card.querySelector('textarea').value.trim());
-      $('#completeRelations').disabled=result.missing_cv.length>0||result.extra_cv.length>0||result.missing_answers.length>0||result.extra_answers.length>0||unresolved;
+      $('#completeRelations').disabled=result.missing_cv.length>0||result.extra_cv.length>0||result.missing_answers.length>0||result.extra_answers.length>0||unverifiedScores.length>0||unresolved;
     };
     cards.forEach(card=>card.querySelector('textarea').addEventListener('input',refresh));
     $('#saveRelations').addEventListener('click',async()=>{
@@ -926,12 +935,12 @@ async function renderRelationsStage() {
         } catch(error) { $('#relationsMessage').textContent=error.message; }
       });
     });
-    $('#repairUncertainAnswers')?.addEventListener('click',async()=>{
+    $('#repairUncertainAnswers, #repairUnverifiedScores').forEach(button=>button?.addEventListener('click',async()=>{
       try {
         await api(`/api/exams/${state.examId}/steps/antwoorden/reopen`,{method:'POST'});
         await openWorkspace(state.examId);
       } catch(error) { $('#relationsMessage').textContent=error.message; }
-    });
+    }));
     $('#repairQuestionAnalysis')?.addEventListener('click',async()=>{
       try {
         await api(`/api/exams/${state.examId}/steps/opgaven_analyse/reopen`,{method:'POST'});
