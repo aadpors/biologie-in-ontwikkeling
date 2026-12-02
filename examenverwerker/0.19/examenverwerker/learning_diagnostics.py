@@ -517,8 +517,8 @@ def _stable_learning_exam_key(exam: dict[str, Any]) -> str | None:
     })
     if source_hashes:
         return _pseudonymous_exam_key(exam_id, documents)
-    identity = f"{exam.get('title') or ''}\\x1f{exam.get('created_at') or ''}"
-    if identity == "\\x1f":
+    identity = f"{exam.get('title') or ''}\x1f{exam.get('created_at') or ''}"
+    if identity == "\x1f":
         identity = exam_id
     if not identity:
         return None
