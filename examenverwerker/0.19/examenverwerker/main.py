@@ -1333,7 +1333,7 @@ def _load_document_fragments(exam_id: str, document_type: str):
                 "opgaven": "stap 3 (Vraagfragmenten opgaven)",
                 "uitwerkbijlage": "stap 6 (Fragmenten uitwerkbijlage)",
                 "correctievoorschrift": "stap 8 (Correctievoorschrift verwerken)",
-                "aanvulling_correctievoorschrift": "stap 9 (CV-aanvulling verwerken)",
+                "aanvulling_correctievoorschrift": "stap 10 (Fragmenten CV-aanvulling)",
             }[document_type]
             raise HTTPException(
                 409,
