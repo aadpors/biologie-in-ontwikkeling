@@ -541,10 +541,15 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
     ).encode("utf-8")
     files["README.md"] = (
         "# Examenverwerker — gesynchroniseerde data\n\n"
-        "Deze repository bevat de lokale bron-PDF's, stitched afbeeldingen, snippets, "
-        "workflow-evidence en gecontroleerde leerdata. De bronvermeldingen staan in "
-        "bronnenregister.json en BRONVERMELDINGEN.md. De SQLite-database en lokale "
-        "bestandspaden worden niet gesynchroniseerd.\n"
+        "Deze repository bevat bevestigde bron-PDF's, stitched afbeeldingen, snippets, "
+        "workflow-evidence en gecontroleerde leerdata. De compacte, inhoudsvrije "
+        "diagnostiek staat in learning/diagnostics.json. De bronvermeldingen staan in "
+        "bronnenregister.json en BRONVERMELDINGEN.md. De SQLite-database, tokens en "
+        "lokale bestandspaden worden niet gesynchroniseerd.\n\n"
+        "LET OP: deze repository kan openbaar zijn en bevat examenmateriaal en "
+        "mogelijk geëxtraheerde exameninhoud. Synchroniseer dit alleen als delen "
+        "van het materiaal is toegestaan; voeg nooit leerlinggegevens of "
+        "persoonsgegevens toe.\n"
     ).encode("utf-8")
     manifest = {
         "schema_version": "1.0",
