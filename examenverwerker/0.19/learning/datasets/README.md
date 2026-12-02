@@ -1,6 +1,6 @@
 # Leerdata-exporten
 
-Plaats hier de JSON-bestanden die met **Volledige leerdata exporteren** uit de leerbank zijn gemaakt.
+Deze map is bedoeld voor handmatig vastgelegde, gedateerde leerdata-exporten. De automatische GitHub-synchronisatie plaatst de actuele export onder `examenverwerker/0.19/synced-data/learning/`.
 
 ## Werkwijze
 
