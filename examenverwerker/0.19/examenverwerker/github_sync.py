@@ -1552,7 +1552,7 @@ def restore_remote_data(root: Path) -> dict:
                 if len(parts) != len(expected_prefix) + 1 or parts[:-1] != expected_prefix:
                     raise GitHubSyncError("Een analysebestand bevat een onveilig remote pad.")
                 filename = parts[-1]
-                if not re.fullmatch(r"analysis-[0-9]{8}T[0-9]{6}Z\\.json", filename):
+                if not re.fullmatch(r"analysis-[0-9]{8}T[0-9]{6}Z\.json", filename):
                     raise GitHubSyncError("Een analysebestand heeft een onverwachte bestandsnaam.")
                 target = root / "learning-analysis" / filename
                 source_hash = str(item.get("source_sha256") or item.get("sha256") or "")
