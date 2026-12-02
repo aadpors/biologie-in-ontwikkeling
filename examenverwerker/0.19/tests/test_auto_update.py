@@ -44,6 +44,8 @@ class AutomaticUpdateTests(unittest.TestCase):
             ".auto-update-state.json",
             "test-data/example.pdf",
             "../outside.py",
+            "C:/outside.py",
+            "examenverwerker\\..\\outside.py",
         ):
             with self.subTest(path=path):
                 self.assertFalse(_is_managed_program_file(path))
