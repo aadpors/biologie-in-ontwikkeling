@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "dataset": {
-    "exam_count": 7,
+    "exam_count": 8,
     "reviewed_exam_count": 7,
-    "holdout_candidate_count": 0,
+    "holdout_candidate_count": 1,
     "feedback_record_count": 43,
     "completed_step_exam_counts": {
       "antwoorden": 7,
@@ -11,7 +11,7 @@
       "cv_fragments": 7,
       "cv_starts": 7,
       "eindcontrole": 7,
-      "metadata": 7,
+      "metadata": 8,
       "opgaven_analyse": 7,
       "opgaven_fragments": 7,
       "opgaven_starts": 7,
