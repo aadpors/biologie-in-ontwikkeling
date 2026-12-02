@@ -334,6 +334,8 @@ def get_status(root: Path) -> dict:
         "restore_blocked": bool(status.get("restore_blocked", False)),
         "remote_data_status": str(status.get("remote_data_status") or "not_checked"),
         "remote_data_message": str(status.get("remote_data_message") or ""),
+        "retry_attempt": int(status.get("retry_attempt", 0) or 0),
+        "retry_in_seconds": int(status.get("retry_in_seconds", 0) or 0),
     }
 
 
