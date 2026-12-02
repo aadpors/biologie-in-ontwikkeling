@@ -3819,8 +3819,8 @@ function setupGithubSync() {
       const message = $('#learningAnalysisMessage');
       const download = $('#downloadLearningAnalysis');
       analysisButton.disabled = true;
-      analysisButton.textContent = 'Handelingen analyseren…';
-      if (message) message.textContent = 'Correctiepatronen en onafhankelijke examendekking worden verzameld.';
+      analysisButton.textContent = 'Analyse uitvoeren…';
+      if (message) message.textContent = 'Correctiepatronen, examendekking en opgeslagen fragmentgrenzen worden verzameld. Detectoren worden niet automatisch aangepast.';
       try {
         const result = await api('/api/learning/analyse', {method:'POST'});
         if (download) {
@@ -3829,11 +3829,17 @@ function setupGithubSync() {
         }
         if (message) {
           const syncText = result.sync_started
-            ? ' Het pakket wordt ook naar GitHub geback-upt.'
+            ? ' Het rapport en de overlay-afbeeldingen worden ook naar GitHub gesynchroniseerd.'
             : ' Het pakket is lokaal opgeslagen; controleer de GitHub-synchronisatiestatus.';
+          const staleText = result.visual_stale_image_count
+            ? ` ${result.visual_stale_image_count} afbeeldingen hebben verouderde grenscoördinaten en vragen om extra controle.`
+            : '';
+          const unverifiedText = result.visual_unverified_coordinate_image_count
+            ? ` Voor ${result.visual_unverified_coordinate_image_count} afbeeldingen kon de koppeling tussen opgeslagen grenzen en de huidige render niet worden geverifieerd.`
+            : '';
           message.textContent =
-            `Analysepakket aangemaakt: ${result.feedback_records} feedbackrecords en ${result.regression_case_count} regressiegevallen.`
-            + syncText;
+            `Analysepakket aangemaakt: ${result.feedback_records} feedbackrecords, ${result.regression_case_count} regressiegevallen, ${result.visual_image_count} lange afbeeldingen, ${result.visual_boundary_count} opgeslagen grenzen en ${result.visual_overlay_count} overlays.`
+            + staleText + unverifiedText + syncText;
         }
         await refreshGithubSyncStatus();
       } catch (error) {
