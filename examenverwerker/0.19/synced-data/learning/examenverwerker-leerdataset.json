@@ -29800,6 +29800,407 @@
         }
       ],
       "steps": {
+        "antwoorden": {
+          "status": "complete",
+          "evidence": {
+            "questions": [
+              {
+                "question_number": 1,
+                "answer_kind": "open",
+                "answer_text": "1   (allel) g\n2   (allel) At\n3   (allel) B\nindien drie nummers correct                                           2\nindien twee nummers correct                                          1\nindien minder dan twee nummers correct                                0\nOpmerking\nAls de kandidaat – in plaats van de allelen – de bij de fenotypen horende\ngenotypen juist noteert (1: gg 2: ATAt én AtAt 3: BB én Bb) in totaal 1\nscorepunt toekennen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 2,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 3,
+                "answer_kind": "gesloten",
+                "answer_text": "1. onjuist\n2. onjuist\n3. juist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 4,
+                "answer_kind": "meerkeuze",
+                "answer_text": "E",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 5,
+                "answer_kind": "open",
+                "answer_text": "crossing-over",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 6,
+                "answer_kind": "gesloten",
+                "answer_text": "1. niet\n2. wel\n3. niet\n4. niet",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 7,
+                "answer_kind": "gesloten",
+                "answer_text": "1. onjuist\n2. juist\n3. onjuist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 8,
+                "answer_kind": "meerkeuze",
+                "answer_text": "F",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 9,
+                "answer_kind": "open",
+                "answer_text": "•   neemt af: (alleen) fibrinogeen                                       1\n•   neemt toe: (alleen) stollingsfactor/tromboplastine                      1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 10,
+                "answer_kind": "open",
+                "answer_text": "adenine\nOpmerking\nAls de kandidaat de letter A noteert, het scorepunt toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 11,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat de gefuseerde cel zich kan (blijven)\ndelen / dat tumorcellen zich kunnen (blijven) delen / dat (volwassen)\nplasmacellen zich niet kunnen delen.\nOpmerking\nAan een antwoord als: “Plasmacellen hebben een beperkte levensduur”,\ngeen scorepunt toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 12,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 13,
+                "answer_kind": "open",
+                "answer_text": "1   (alleen) mAb’s\n2   (alleen) mAb’s en remdesivir\n3   (alleen) vaccin\nindien drie nummers correct                                           2\nindien twee nummers correct                                          1\nindien minder dan twee nummers correct                                0",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 14,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n   grote hoeveelheid zaden\n  lange kiemkracht zaden\n  De plant groeit op akkers.\n  Ze behoren niet tot de climaxsoorten, omdat ze parasiteren op\ngastheren die dat ook niet zijn.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 15,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   er genetische variatie was in vereiste omstandigheden voor kieming\n(van Striga)                                                      1\n•   zaden (van Striga) die (alleen) kiemen in aanwezigheid van\nstrigolactonen een gastheerplant treffen (voor hun ontwikkeling) / die\nkiemen in afwezigheid van strigolactonen geen gastheerplant hebben\n(en daardoor sterven / minder goed groeien)                          1\n•   planten die ontkiemd zijn in aanwezigheid van strigolactonen de\neigenschap doorgeven aan de volgende generatie / een hogere fitness\nhebben                                                         1",
+                "cv_max_points": 3,
+                "opgaven_max_points": 3,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 16,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 17,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat (in Striga) dissimilatie plaatsvindt.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 18,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   (door openblijven van huidmondjes van Striga) veel verdamping\nplaatsvindt / de zuigkracht van de bladeren hoog is / de waterpotentiaal\nlaag is                                                          1\n•   (waardoor) er voortdurend transport is van (water met) mineralen /\nanorganische stoffen (naar Striga)                                   1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 19,
+                "answer_kind": "open",
+                "answer_text": "houtvaten/xyleem\nOpmerking\nAan het antwoord “hout”, het scorepunt toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 20,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 21,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van juiste redenen:\n   Striga heeft al schadelijke effecten als hij nog onder de grond leeft.\n  De zaden van Striga blijven lange tijd kiemkrachtig.\n  De ondergrondse delen kunnen overleven op de wortel van de\ngastheer.\nper juiste reden                                                      1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 22,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat vlinderbloemigen stikstof(verbindingen)\nvastleggen die (nadat de planten zijn ondergeploegd en afgebroken door\nreducenten) door sorghum worden opgenomen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 23,
+                "answer_kind": "open",
+                "answer_text": "In de opzet van het veld-experiment worden de volgende aspecten\nomschreven:\n•   twee groepen van meerdere akkers / stukjes land / proefvlakken: een\ngroep waar (jaarlijks) vlinderbloemigen worden gezaaid (tussen\nsorghum); een groep waar dat niet gedaan wordt (de overige\nomstandigheden worden zoveel mogelijk gelijk gehouden)               1\n•   de hoeveelheid droge/organische stof / biomassa (per oppervlakte-\neenheid) van sorghum wordt bepaald / de geoogste sorghum wordt\ngedroogd en gewogen                                             1\nOpmerking\nDe kandidaat hoeft bij de beschreven meting geen rekening te houden met\nde ondergrondse biomassa of met de asfractie.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 24,
+                "answer_kind": "open",
+                "answer_text": "1   (strategie) P\n2   (strategie) Q\n3   (strategie) Q\nindien drie nummers correct                                           2\nindien twee nummers correct                                          1\nindien minder dan twee nummers correct                                0",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 25,
+                "answer_kind": "gesloten",
+                "answer_text": "1. onjuist\n2. onjuist\n3. juist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 26,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 27,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   (geen/minder gal in de twaalfvingerige darm terechtkomt waardoor)\nemulgatie (van vetten door gal) niet/minder plaatsvindt                  1\n•   (waardoor) minder afbraak van vetten plaatsvindt (door lipase) / minder\nvetvertering plaatsvindt                                            1\nOpmerking\nAls de kandidaat antwoordt dat de afvoer van alvleessap wordt verhinderd\nwaardoor de vertering van voedingsstoffen minder plaatsvindt, het tweede\nscorepunt toekennen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 28,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 29,
+                "answer_kind": "gesloten",
+                "answer_text": "1. juist\n2. juist\n3. juist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 30,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 31,
+                "answer_kind": "open",
+                "answer_text": "•   Tc-cel / cytotoxische T-cel                                         1\n•   voor een beschrijving waaruit blijkt dat binding plaatsvindt van de T-\ncel-receptor (van de T-cel) met een MHC(I)-molecuul/antigeen van de\nbeenmergcel                                                     1\n•   voor een beschrijving waaruit blijkt dat de beenmergcel lyseert / lek\nraakt / sterft / dat apoptose optreedt                                 1",
+                "cv_max_points": 3,
+                "opgaven_max_points": 3,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 32,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 33,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 34,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n   In het tweede weekend zijn de sporters weer naar huis, verder is dan\nalles ongeveer hetzelfde.\n  Hoewel er doordeweeks ook geen evenement is, zijn de\nomstandigheden anders dan in het weekend.\nUit het antwoord moet blijken dat:\n•   er in het tweede weekend geen (bodybuilding-)evenement is             1\n•   de overige omstandigheden dan (ongeveer) gelijk zijn / doordeweeks\nanders zijn                                                      1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 35,
+                "answer_kind": "gesloten",
+                "answer_text": "1. niet\n2. wel\n3. wel",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 36,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 37,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   H+-ionen (met DNP) weglekken (uit de intermembraanruimte) / de H+-\ngradiënt (van intermembraanruimte naar matrix) minder groot wordt /\nde H+-concentratie in de intermembraanruimte afneemt                 1\n•   (waardoor) er minder transport van H+-ionen via ATP-synth(et)ase\nplaatsvindt (en er dus minder ATP gevormd wordt)                     1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 38,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat (om de lagere ATP-opbrengst te\ncompenseren ) de (aerobe) dissimilatie / verbranding toeneemt (waarbij vet\nals brandstof dient).",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 39,
+                "answer_kind": "open",
+                "answer_text": "processen op molecuulniveau:\n   denaturatie / vervorming (structuur van) eiwitten\n  vorming van zuurstofradicalen\nvoorbeelden van een juiste verklaring:\n  Enzymen werken niet.\n   Eiwitten verliezen hun functie.\n  Reacties in de cel verlopen minder goed.\n•   voor een juist proces op molecuulniveau                              1\n•   voor een daarbij passende juiste verklaring                           1\nOpmerking\nAls de kandidaat antwoordt dat door de zuurstofradicalen het DNA\nbeschadigd raakt, het tweede scorepunt toekennen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              }
+            ],
+            "reviewed_count": 39,
+            "reviewed_all_questions": true,
+            "cv_sha256": "135a3674e99d65227a123c4b1a85f71fc2da9d62a9084474c63bc4a5caeaa768",
+            "reviewed": true
+          }
+        },
         "cv_aanvulling": {
           "status": "complete",
           "evidence": {
@@ -39542,8 +39943,9 @@
           }
         }
       },
-      "reviewed_step_count": 10,
+      "reviewed_step_count": 11,
       "reviewed_steps": [
+        "antwoorden",
         "cv_aanvulling",
         "cv_fragments",
         "cv_starts",
