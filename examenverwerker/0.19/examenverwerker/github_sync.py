@@ -579,6 +579,9 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
     with tempfile.TemporaryDirectory(prefix="examenverwerker-sync-") as temporary:
         database_file = Path(temporary) / "database-snapshot.sqlite3"
         store.backup_to(database_file)
+        # Verwijder computergebonden exam-ID's en SQLite-rij-ID's uit de
+        # remote kopie; de lokale database blijft volledig ongewijzigd.
+        _normalise_database_file(database_file)
         database_bytes = database_file.read_bytes()
 
     compressed_database = gzip.compress(database_bytes, compresslevel=6, mtime=0)
@@ -936,7 +939,7 @@ def _normalise_database_file(database_path: Path) -> None:
         sorted_feedback = sorted(
             feedback_rows,
             key=lambda row: (
-                exam_ids[str(row["exam_id"])],
+                str(row["exam_id"]),
                 str(row["created_at"]),
                 str(row["stage"]),
                 str(row["source_hash"] or ""),
@@ -1201,7 +1204,7 @@ def restore_remote_data(root: Path) -> dict:
                     "bekende synchronisatiebasis. Automatisch herstellen is daarom "
                     "geblokkeerd om lokale gegevens niet te overschrijven."
                 )
-            local_hash = _sha(_sqlite_snapshot(local_database))
+            local_hash = _sha(_portable_sqlite_snapshot(local_database))
             if local_hash != baseline_hash:
                 raise GitHubSyncError(
                     "De lokale database bevat wijzigingen sinds de laatste bevestigde "
