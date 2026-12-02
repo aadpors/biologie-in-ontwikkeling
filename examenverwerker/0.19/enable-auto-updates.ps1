@@ -29,4 +29,11 @@ Write-Host 'Automatische programmaupdates activeren...'
 if ($LASTEXITCODE -ne 0) {
     throw 'De automatische updater kon niet worden gestart.'
 }
+
+# Controleer dat de startprocedure daadwerkelijk is bijgewerkt. De updater
+# laat de bestaande installatie bewust ongemoeid wanneer GitHub niet bereikbaar is.
+$StartScript = Join-Path $PSScriptRoot 'start.bat'
+if (-not (Select-String -Path $StartScript -Pattern 'Automatische updatevoorziening initialiseren' -Quiet)) {
+    throw 'De updater kon start.bat niet bijwerken. Controleer de internetverbinding en voer dit script later opnieuw uit.'
+}
 Write-Host 'Activering voltooid. Start de Examenverwerker voortaan zoals gebruikelijk met start.bat.'
