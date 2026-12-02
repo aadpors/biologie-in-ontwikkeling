@@ -1998,34 +1998,77 @@ def synchronise(root: Path, store: Any) -> dict:
 
 
 def _background(root: Path, store: Any) -> None:
+    """Synchroniseer op de achtergrond en probeer netwerkfouten automatisch opnieuw.
+
+    De lokale database is duurzaam opgeslagen. Daarom hoeft een offline wijziging
+    niet in een aparte tijdelijke kopie te worden bijgehouden: iedere poging bouwt
+    opnieuw een complete, consistente snapshot. Bij afsluiten blijft de database
+    staan en wordt bij de volgende start opnieuw gecontroleerd.
+    """
     global _thread, _sync_requested_again
-    try:
-        synchronise(root, store)
-    except Exception as exc:
-        LOGGER.exception("Automatische GitHub-synchronisatie is mislukt.")
-        _status(root, running=False, last_status="error", last_message=str(exc), warnings=[])
-    finally:
-        # Als tijdens de upload nog een stap is afgerond, voer dan één
-        # vervolgronde uit. Zo kan een drukke werksessie geen nieuwe evidence
-        # missen doordat de vorige upload nog bezig was.
-        with _lock:
-            if _sync_requested_again:
-                _sync_requested_again = False
-                _status(
-                    root,
-                    running=True,
-                    last_status="running",
-                    last_message="De nieuwste wijzigingen worden in een vervolgronde gesynchroniseerd.",
-                )
-                _thread = threading.Thread(
-                    target=_background,
-                    args=(root, store),
-                    name="examenverwerker-github-sync",
-                    daemon=True,
-                )
-                _thread.start()
-            else:
+    attempt = 0
+    retry_delays = (30, 60, 120, 240, 480, 900)
+
+    while True:
+        try:
+            synchronise(root, store)
+            attempt = 0
+
+            # Als er tijdens de upload nieuwe wijzigingen zijn opgeslagen,
+            # voer dan meteen één extra ronde uit voordat de thread stopt.
+            with _lock:
+                if _sync_requested_again:
+                    _sync_requested_again = False
+                    _status(
+                        root,
+                        running=True,
+                        last_status="running",
+                        last_message="De nieuwste wijzigingen worden in een vervolgronde gesynchroniseerd.",
+                    )
+                    continue
                 _thread = None
+                return
+
+        except Exception as exc:
+            LOGGER.exception("Automatische GitHub-synchronisatie is mislukt.")
+            current_status = _read(root / STATUS, {})
+            if current_status.get("restore_blocked"):
+                # Een gegevensconflict is geen tijdelijke netwerkfout. Stop
+                # zodat een nieuwe poging niet steeds dezelfde blokkade herhaalt.
+                _status(
+                    root, running=False, last_status="error",
+                    last_message=str(exc),
+                )
+                with _lock:
+                    _thread = None
+                    _sync_requested_again = False
+                return
+
+            attempt += 1
+            delay = retry_delays[min(attempt - 1, len(retry_delays) - 1)]
+            _status(
+                root,
+                running=True,
+                last_status="retrying",
+                retry_attempt=attempt,
+                retry_in_seconds=delay,
+                last_message=(
+                    f"Synchronisatie is niet gelukt. Automatische nieuwe poging "
+                    f"over {delay} seconden. Lokale gegevens blijven bewaard. "
+                    f"Details: {exc}"
+                ),
+            )
+
+            # Een nieuwe gebruikershandeling tijdens de wachttijd maakt de
+            # geplande retry directer; de volledige snapshot bevat alle wijzigingen.
+            with _lock:
+                if _sync_requested_again:
+                    _sync_requested_again = False
+                    continue
+            time.sleep(delay)
+            with _lock:
+                if _sync_requested_again:
+                    _sync_requested_again = False
 
 
 def start_background_sync(root: Path, store: Any) -> bool:
