@@ -61376,7 +61376,213 @@
           "status": "pending"
         },
         "relaties": {
-          "status": "pending"
+          "status": "complete",
+          "evidence": {
+            "questions": [
+              {
+                "question_number": 1,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 2,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 3,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 4,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 5,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 6,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 7,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 8,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 9,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 10,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 11,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 12,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 13,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 14,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 15,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 16,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 17,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 18,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 19,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 20,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 21,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 22,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 23,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 24,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 25,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 26,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 27,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 28,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 29,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 30,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 31,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 32,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 33,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 34,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 35,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 36,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 37,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 38,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 39,
+                "reviewed": true,
+                "note": ""
+              }
+            ],
+            "reviewed_count": 39,
+            "reviewed_all_questions": true,
+            "missing_cv": [],
+            "extra_cv": [],
+            "score_mismatches": [],
+            "unverified_scores": [],
+            "reviewed": true
+          }
         },
         "snippets": {
           "status": "pending"
@@ -61398,45 +61604,7 @@
           }
         },
         "uitwerk_fragments": {
-          "status": "complete",
-          "evidence": {
-            "stitched_selections": [
-              {
-                "id": "auto-vraag-4-1",
-                "type": "vraag",
-                "top": 171,
-                "bottom": 404,
-                "question_numbers": [
-                  4
-                ],
-                "label": "Automatisch voorstel — begrensd door witregel/kader"
-              },
-              {
-                "id": "auto-vraag-27-2",
-                "type": "vraag",
-                "top": 447,
-                "bottom": 664,
-                "question_numbers": [
-                  27
-                ],
-                "label": "Automatisch voorstel — begrensd door witregel/kader"
-              }
-            ],
-            "stitched_reviewed": true,
-            "boundary_overrides": [],
-            "document_sha256": "975dc4fd0839f388c4b6a3f054140b50c29c8466d35980600e4f4e9ddabd76e7",
-            "stitched_image_sha256": "913d2b902f48a2758b032ed41e8519b7b12ff1a4b2b6144b2c6bc80bf9dabacc",
-            "reviewed_question_numbers": [
-              4,
-              27
-            ],
-            "expected_question_numbers": [
-              4,
-              27
-            ],
-            "reviewed_all_questions": true,
-            "reviewed": true
-          }
+          "status": "pending"
         },
         "uitwerk_starts": {
           "status": "complete",
@@ -61516,9 +61684,9 @@
         "opgaven_analyse",
         "opgaven_fragments",
         "opgaven_starts",
+        "relaties",
         "supplement_fragments",
         "supplement_starts",
-        "uitwerk_fragments",
         "uitwerk_starts"
       ],
       "training_eligible": true,
