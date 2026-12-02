@@ -7,6 +7,8 @@
 - Splits grote bestanden in gehashte chunks en publiceer het manifest pas nadat alle gegevensbatches zijn bevestigd.
 - Behoud de laatst bevestigde databasebasis in checkpoints; hervat uploads na offline storingen en herstart.
 - Herstel remote gegevens vóórdat de lokale database wordt geopend. Maak eerst een lokale herstelkopie en blokkeer conflicten zonder stilzwijgend te overschrijven.
+- Herstel remote gegevens ook wanneer GitHub pas na de eerste appstart wordt ingesteld; een lege lokale database kan geen bestaande remote bibliotheek overschrijven.
+- Herhaal een mislukte remote herstelcontrole automatisch na tijdelijke netwerk- en rate-limitfouten, maar sta geen upload toe voordat herstel is gelukt.
 - Voeg een handmatige workflowanalyse toe met veldniveauverschillen tussen automatische voorstellen en docentbeslissingen, plus regressie- en dekkingsinformatie. Het analysepakket bevat geen vraag-/antwoordteksten en wijzigt geen detector automatisch.
 - Bewaar vijf rollbacksets; voeg expliciete PowerShell-acties toe voor terugzetten en hervatten van automatische updates.
 - Archiveer verouderde audits en blauwdrukken; verwijder ongebruikte lege leerdata-placeholders.

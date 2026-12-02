@@ -3688,11 +3688,13 @@ async function refreshGithubSyncStatus() {
     if (repoInput && status.repository && !repoInput.value) repoInput.value = status.repository;
     if (branchInput && status.branch) branchInput.value = status.branch;
     if (badge) {
-      badge.textContent = status.restore_blocked
-        ? 'Herstel geblokkeerd'
-        : (status.running
-          ? 'Bezig'
-          : (status.last_status === 'error' ? 'Fout' : (status.configured ? 'Verbonden' : 'Niet ingesteld')));
+      badge.textContent = status.remote_data_status === 'unavailable'
+        ? 'Wacht op verbinding'
+        : (status.restore_blocked
+          ? 'Herstel geblokkeerd'
+          : (status.running
+            ? 'Bezig'
+            : (status.last_status === 'error' ? 'Fout' : (status.configured ? 'Verbonden' : 'Niet ingesteld'))));
       badge.classList.toggle('status-pill-success', Boolean(status.configured && !status.running && status.last_status !== 'error' && !status.restore_blocked));
     }
     if (nowButton) nowButton.disabled = !status.configured || status.running || status.restore_blocked;
@@ -3763,7 +3765,7 @@ function setupGithubSync() {
     button.disabled = true;
     setGithubSyncMessage('Verbinding met GitHub testen…');
     try {
-      await api('/api/sync/config', {
+      const syncStatus = await api('/api/sync/config', {
         method: 'POST',
         headers: {'Content-Type':'application/json'},
         body: JSON.stringify({
@@ -3774,6 +3776,16 @@ function setupGithubSync() {
       });
       // Wis het veld direct; de token blijft uitsluitend in de OS-sleutelkluis.
       $('#githubSyncToken').value = '';
+      if (syncStatus.restore_blocked) {
+        // Een tweede computer mag pas uploaden nadat de remote database is
+        // hersteld. Bij een netwerkstoring loopt de herstelretry op de server.
+        setGithubSyncMessage(
+          syncStatus.remote_data_message || 'Remote herstel moet eerst worden afgerond.',
+          true
+        );
+        await refreshGithubSyncStatus();
+        return;
+      }
       setGithubSyncMessage('GitHub-verbinding opgeslagen. De eerste synchronisatie wordt gestart.');
       await api('/api/sync/run', {method:'POST'});
       await refreshGithubSyncStatus();

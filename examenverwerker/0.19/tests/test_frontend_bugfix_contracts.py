@@ -127,6 +127,24 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("renderImportSelection();", loop)
         self.assertNotIn("selectedImportFiles = [];", loop)
 
+    def test_sync_configuration_restores_remote_before_first_upload(self):
+        project_root = Path(__file__).resolve().parents[1]
+        backend = (project_root / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        frontend = (project_root / "static" / "app.js").read_text(encoding="utf-8")
+
+        route = backend.split('@app.post("/api/sync/config")', 1)[1].split(
+            '@app.post("/api/sync/run")', 1
+        )[0]
+        self.assertIn("restore_remote_data(DATA)", route)
+        self.assertLess(route.index("restore_remote_data(DATA)"), route.index("return sync_status"))
+
+        form = frontend.split("form.onsubmit", 1)[1].split("$('#githubSyncNow')", 1)[0]
+        self.assertIn("syncStatus.restore_blocked", form)
+        self.assertLess(
+            form.index("syncStatus.restore_blocked"),
+            form.index("api('/api/sync/run'"),
+        )
+
     def test_launcher_avoids_an_already_running_old_server_and_marks_version(self):
         root = Path(__file__).parents[1]
         batch = (root / "start.bat").read_text(encoding="utf-8")

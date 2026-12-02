@@ -6,6 +6,7 @@ nodig om de bestandsinventaris of bronvermelding te controleren.
 """
 from __future__ import annotations
 
+import base64
 import gzip
 import hashlib
 import json
@@ -392,6 +393,25 @@ class RemoteRestoreSafetyTests(unittest.TestCase):
     def _legacy_manifest(self):
         return {"schema_version": "1.0", "files": []}
 
+    def test_temporary_network_failure_is_retryable_not_a_data_conflict(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            with patch(
+                "examenverwerker.github_sync._config",
+                return_value={"repository": "aadpors/biologie-in-ontwikkeling", "branch": DEFAULT_BRANCH},
+            ), patch(
+                "examenverwerker.github_sync._token", return_value="token"
+            ), patch(
+                "examenverwerker.github_sync._remote_manifest",
+                side_effect=GitHubSyncError("GitHub is na 5 pogingen niet bereikbaar."),
+            ):
+                result = restore_remote_data(root)
+
+            self.assertEqual(result["status"], "unavailable")
+            status = get_status(root)
+            self.assertTrue(status["restore_blocked"])
+            self.assertEqual(status["remote_data_status"], "unavailable")
+
     def test_empty_second_computer_does_not_replace_legacy_remote_snapshot(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -414,7 +434,10 @@ class RemoteRestoreSafetyTests(unittest.TestCase):
     def test_existing_computer_can_upgrade_legacy_snapshot(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            Store(root)
+            store = Store(root)
+            # Een bestaande computer heeft aantoonbaar eigen examenrecords;
+            # alleen zo mag zij een oude bestandsback-up naar SQLite upgraden.
+            store.create_exam("existing-local-exam", "Bestaand lokaal examen", [])
             with patch(
                 "examenverwerker.github_sync._config",
                 return_value={"repository": "aadpors/biologie-in-ontwikkeling", "branch": DEFAULT_BRANCH},
@@ -484,10 +507,29 @@ class RemoteRestoreSafetyTests(unittest.TestCase):
             self.assertEqual(result["status"], "local_pending_upload")
             self.assertFalse(get_status(root)["restore_blocked"])
 
+    def test_empty_store_created_before_configuration_cannot_upgrade_legacy_snapshot(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            Store(root)  # Simuleer een eerste appstart zonder GitHub-configuratie.
+            with patch(
+                "examenverwerker.github_sync._config",
+                return_value={"repository": "aadpors/biologie-in-ontwikkeling", "branch": DEFAULT_BRANCH},
+            ), patch(
+                "examenverwerker.github_sync._token", return_value="token"
+            ), patch(
+                "examenverwerker.github_sync._remote_manifest",
+                return_value=("remote-head", self._legacy_manifest(), {}, b"{}"),
+            ):
+                result = restore_remote_data(root)
+
+            self.assertEqual(result["status"], "blocked")
+            self.assertTrue(get_status(root)["restore_blocked"])
+
     def test_existing_database_without_baseline_is_not_overwritten(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            Store(root)
+            store = Store(root)
+            store.create_exam("local-existing-exam", "Bestaand lokaal examen", [])
             manifest = {
                 "schema_version": "1.0",
                 "files": [],
@@ -515,7 +557,163 @@ class RemoteRestoreSafetyTests(unittest.TestCase):
             self.assertTrue((root / "examenverwerker.sqlite3").is_file())
 
 
+class RemoteRestoreRoundTripTests(unittest.TestCase):
+    def test_empty_store_created_before_configuration_restores_remote_snapshot(self):
+        """Een reeds aangemaakte lege Store mag geen tweede-computerherstel blokkeren."""
+        with tempfile.TemporaryDirectory() as source_temporary, \
+             tempfile.TemporaryDirectory() as target_temporary:
+            source_root = Path(source_temporary)
+            target_root = Path(target_temporary)
+            source_store = Store(source_root)
+
+            source_dir = source_root / "exams" / "local-exam-id" / "sources"
+            source_dir.mkdir(parents=True)
+            pdf_path = source_dir / "bio-vwo-2026-1-o.pdf"
+            pdf = fitz.open()
+            page = pdf.new_page()
+            page.insert_text((50, 60), "Biologie vwo 2026")
+            pdf.save(pdf_path)
+            pdf.close()
+
+            relative_path = pdf_path.relative_to(source_root).as_posix()
+            source_store.create_exam("local-exam-id", "Biologie vwo 2026 tijdvak 1", [{
+                "filename": pdf_path.name,
+                "relative_path": relative_path,
+                "sha256": Store.sha256(pdf_path),
+                "metadata": {"document_type": "opgaven"},
+                "page_count": 1,
+            }])
+            source_store.confirm_metadata("local-exam-id", {
+                "subject": "biologie", "level": "vwo",
+                "year": 2026, "period": 1,
+                "document_types": {pdf_path.name: "opgaven"},
+            })
+            source_store.complete_step(
+                "local-exam-id", "opgaven_starts", {"accepted_questions": [1]}
+            )
+            source_store.record_fragment_feedback(
+                "local-exam-id", "opgaven_starts", "source-hash",
+                {"candidate_count": 1},
+                {"examples": [{"question": 1, "accepted": True}]},
+                {"reviewed_by_user": True},
+            )
+
+            files, warnings = _snapshot(source_root, source_store)
+            self.assertFalse(warnings)
+            manifest_path = "examenverwerker/0.19/synced-data/sync-manifest.json"
+            manifest_bytes = files[manifest_path]
+            manifest = json.loads(manifest_bytes.decode("utf-8"))
+
+            blob_contents = {}
+            tree_entries = {}
+            for index, item in enumerate(manifest["files"], start=1):
+                path = item["path"]
+                blob_sha = f"test-blob-{index}"
+                data = files[path]
+                blob_contents[blob_sha] = data
+                tree_entries[path] = {"sha": blob_sha, "size": len(data)}
+            tree_entries[manifest_path] = {
+                "sha": "test-manifest-blob", "size": len(manifest_bytes)
+            }
+            blob_contents["test-manifest-blob"] = manifest_bytes
+
+            def fake_request(_token, method, endpoint, _payload=None):
+                if method != "GET" or "/git/blobs/" not in endpoint:
+                    raise AssertionError(f"Onverwacht GitHub-verzoek: {method} {endpoint}")
+                blob_sha = endpoint.rsplit("/", 1)[-1]
+                data = blob_contents[blob_sha]
+                return {
+                    "encoding": "base64",
+                    "content": base64.b64encode(data).decode("ascii"),
+                }
+
+            # De lege database bestaat al, zoals na een eerste start zonder
+            # GitHub-configuratie. Er zijn nog geen examens of docentbeslissingen.
+            Store(target_root)
+
+            with patch(
+                "examenverwerker.github_sync._config",
+                return_value={
+                    "repository": "aadpors/biologie-in-ontwikkeling",
+                    "branch": DEFAULT_BRANCH,
+                },
+            ), patch(
+                "examenverwerker.github_sync._token", return_value="token"
+            ), patch(
+                "examenverwerker.github_sync._remote_manifest",
+                return_value=("remote-head", manifest, tree_entries, manifest_bytes),
+            ), patch(
+                "examenverwerker.github_sync._request", side_effect=fake_request
+            ):
+                result = restore_remote_data(target_root)
+
+            self.assertEqual(result["status"], "restored")
+            restored_store = Store(target_root)
+            restored_rows = restored_store.list_exams()
+            self.assertEqual(len(restored_rows), 1)
+            restored_exam = restored_store.get_exam(restored_rows[0]["id"])
+            self.assertTrue(restored_exam["confirmed"])
+            self.assertEqual(
+                restored_exam["steps"]["opgaven_starts"]["evidence"]["accepted_questions"],
+                [1],
+            )
+            restored_document = restored_exam["documents"][0]
+            restored_pdf = target_root / restored_document["relative_path"]
+            self.assertTrue(restored_pdf.is_file())
+            self.assertEqual(Store.sha256(restored_pdf), restored_document["sha256"])
+            self.assertEqual(restored_store.fragment_feedback_count(), 1)
+
+
 class BackgroundRetryTests(unittest.TestCase):
+    def test_background_retries_remote_restore_after_network_recovery(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / ".github-sync-status.json").write_text(json.dumps({
+                "restore_checked": True,
+                "restore_blocked": True,
+                "remote_data_status": "unavailable",
+                "remote_data_message": "GitHub is tijdelijk niet bereikbaar.",
+            }), encoding="utf-8")
+            calls = {"restore": 0, "sync": 0}
+
+            def restore_once_offline_then_success(_root):
+                calls["restore"] += 1
+                from examenverwerker.github_sync import _status
+                if calls["restore"] == 1:
+                    _status(
+                        root, restore_checked=True, restore_blocked=True,
+                        remote_data_status="unavailable",
+                        remote_data_message="GitHub is tijdelijk niet bereikbaar.",
+                    )
+                    return {"status": "unavailable", "restored": False}
+                _status(
+                    root, restore_checked=True, restore_blocked=False,
+                    remote_data_status="no_remote_snapshot",
+                )
+                return {"status": "no_remote_snapshot", "restored": False}
+
+            def sync_after_restore(_root, _store):
+                calls["sync"] += 1
+                from examenverwerker.github_sync import _status
+                _status(
+                    root, running=False, last_status="success",
+                    last_message="Synchronisatie voltooid.",
+                )
+                return {"last_status": "success"}
+
+            import examenverwerker.github_sync as sync_module
+            with patch.object(sync_module, "_sync_requested_again", False), \
+                 patch.object(sync_module, "_thread", None), \
+                 patch("examenverwerker.github_sync.restore_remote_data", side_effect=restore_once_offline_then_success), \
+                 patch("examenverwerker.github_sync.synchronise", side_effect=sync_after_restore), \
+                 patch("examenverwerker.github_sync.time.sleep") as sleep:
+                _background(root, object())
+
+            self.assertEqual(calls, {"restore": 2, "sync": 1})
+            sleep.assert_called_once_with(30)
+            self.assertFalse(get_status(root)["restore_blocked"])
+            self.assertEqual(get_status(root)["last_status"], "success")
+
     def test_offline_sync_is_retried_without_losing_local_state(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

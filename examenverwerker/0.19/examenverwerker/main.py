@@ -4128,12 +4128,23 @@ def github_sync_status():
 def configure_github_sync(payload: dict):
     """Test de repository en sla het PAT uitsluitend in Windows Credential Manager op."""
     try:
-        return save_github_sync_configuration(
+        # Een nieuwe installatie kan de lokale lege SQLite-tabellen al hebben
+        # aangemaakt voordat GitHub wordt ingesteld. Haal daarom na het opslaan
+        # van de verbinding eerst de remote toestand op; start nooit blind een
+        # upload vanaf een computer die nog geen synchronisatiebasis heeft.
+        save_github_sync_configuration(
             DATA,
             payload.get("repository", ""),
             payload.get("token", ""),
             payload.get("branch", DEFAULT_BRANCH),
         )
+        restore_remote_data(DATA)
+        sync_status = get_github_sync_status(DATA)
+        if sync_status.get("remote_data_status") == "unavailable":
+            # De achtergrondtaak probeert eerst het herstel opnieuw. Zolang dat
+            # niet lukt, blijft synchronise() door restore_blocked geblokkeerd.
+            start_background_sync(DATA, STORE)
+        return sync_status
     except GitHubSyncError as exc:
         raise HTTPException(422, str(exc)) from exc
 

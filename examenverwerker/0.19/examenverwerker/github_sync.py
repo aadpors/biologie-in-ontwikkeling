@@ -77,6 +77,56 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def _database_is_empty(database_path: Path) -> bool:
+    """Return True only for a valid application database with no user records.
+
+    A fresh installation creates its SQLite tables before the user configures
+    GitHub. That empty database is not an existing local exam library and may
+    safely be replaced by the remote snapshot. Any unknown schema or SQLite
+    error is treated as non-empty so recovery fails closed.
+    """
+    required_tables = {
+        "exams", "documents", "publication_versions",
+        "fragment_learning_feedback", "steps", "step_reopen_baselines",
+    }
+    try:
+        connection = sqlite3.connect(database_path)
+        try:
+            present_tables = {
+                row[0] for row in connection.execute(
+                    "SELECT name FROM sqlite_master WHERE type='table'"
+                ).fetchall()
+            }
+            if not required_tables.issubset(present_tables):
+                return False
+            for table in sorted(required_tables):
+                if connection.execute(
+                    f"SELECT 1 FROM {table} LIMIT 1"
+                ).fetchone():
+                    return False
+            return True
+        finally:
+            connection.close()
+    except sqlite3.Error:
+        return False
+
+
+def _is_transient_github_error(error: Exception) -> bool:
+    """Herken tijdelijke netwerk- en rate-limitfouten.
+
+    Een tijdelijke storing mag een nieuwe computer niet laten uploaden voordat
+    de remote gegevens zijn opgehaald. De herstelcontrole wordt daarom opnieuw
+    geprobeerd; een inhoudelijk conflict of ongeldige configuratie blijft
+    daarentegen een harde blokkade.
+    """
+    message = str(error).lower()
+    return (
+        "niet bereikbaar" in message
+        or "rate limit" in message
+        or bool(re.search(r"\bhttp (?:408|429|5\d\d)\b", message))
+    )
+
+
 def _read(path: Path, default: Any) -> Any:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -1396,11 +1446,15 @@ def restore_remote_data(root: Path) -> dict:
             # Een bestaande computer met de oorspronkelijke SQLite-database
             # mag de eerste complete momentopname publiceren. Een lege tweede
             # computer mag dit oude bestandsarchief nadrukkelijk niet vervangen.
-            if not local_database.is_file():
+            if (
+                not local_database.is_file()
+                or _database_is_empty(local_database)
+            ):
                 raise GitHubSyncError(
                     "GitHub bevat nog een oude bestandsback-up zonder database. "
-                    "Start eerst de computer waarop de oorspronkelijke examenbibliotheek "
-                    "staat en laat die de eerste complete databaseback-up publiceren."
+                    "Een lege installatie mag deze niet vervangen. Start eerst de "
+                    "computer waarop de oorspronkelijke examenbibliotheek staat en "
+                    "laat die de eerste complete databaseback-up publiceren."
                 )
             _status(
                 root, restore_checked=True, restore_blocked=False,
@@ -1411,6 +1465,13 @@ def restore_remote_data(root: Path) -> dict:
         if database_path != f"{SYNC_DATA_DIR}/database-snapshot.sqlite3.gz":
             raise GitHubSyncError("De remote databaseback-up verwijst naar een onverwacht pad.")
         state = _read(root / STATE, {})
+        # Een checkpoint hoort bij precies deze repository en branch. Een
+        # oude basis van een andere bestemming mag nooit herstelbeslissingen sturen.
+        if (
+            state.get("repository") != repository
+            or state.get("branch") != branch
+        ):
+            state = {}
         baseline_hash = str(state.get("database_sha256") or "")
         remote_hash = str(database_info.get("sha256") or "")
         manifest_path = f"{SYNC_DATA_DIR}/sync-manifest.json"
@@ -1452,11 +1513,17 @@ def restore_remote_data(root: Path) -> dict:
                     )
                     return {"status": "up_to_date", "restored": False}
             elif not baseline_hash:
-                raise GitHubSyncError(
-                    "Er staat al een lokale database, maar deze computer heeft geen "
-                    "bekende synchronisatiebasis en de inhoud wijkt af van GitHub. "
-                    "Automatisch herstellen is daarom geblokkeerd."
-                )
+                # De applicatie kan al een lege tabellenstructuur hebben
+                # aangemaakt voordat de gebruiker GitHub instelt. Dat is geen
+                # lokale examenbibliotheek; de remote snapshot mag die lege
+                # database veilig vervangen. Een database met één of meer
+                # gebruikersrecords blijft zonder vergelijkingsbasis geblokkeerd.
+                if not _database_is_empty(local_database):
+                    raise GitHubSyncError(
+                        "Er staat al een lokale database met gegevens, maar deze "
+                        "computer heeft geen bekende synchronisatiebasis. Automatisch "
+                        "herstellen is daarom geblokkeerd."
+                    )
             elif local_hash != baseline_hash:
                 if (
                     remote_hash == baseline_hash
@@ -1763,15 +1830,29 @@ def restore_remote_data(root: Path) -> dict:
 
     except Exception as exc:
         message = str(exc)
+        transient = _is_transient_github_error(exc)
+        # Ook bij een tijdelijke netwerkstoring blijft herstel verplicht. De
+        # achtergrondtaak mag niet alvast een lege of verouderde database
+        # publiceren; zij probeert eerst de remote herstelcontrole opnieuw.
+        status_message = (
+            "GitHub is tijdelijk niet bereikbaar. Er wordt niets overschreven; "
+            "de herstelcontrole wordt automatisch opnieuw geprobeerd. "
+            + message
+            if transient else message
+        )
         _status(
             root, restore_checked=True, restore_blocked=True,
-            remote_data_status="blocked",
-            remote_data_message=message,
-            last_status="restore_blocked",
-            last_message=message,
+            remote_data_status="unavailable" if transient else "blocked",
+            remote_data_message=status_message,
+            last_status="retrying" if transient else "restore_blocked",
+            last_message=status_message,
         )
-        LOGGER.exception("Remote gegevensherstel is uit voorzorg geblokkeerd.")
-        return {"status": "blocked", "restored": False, "message": message}
+        LOGGER.exception("Remote gegevensherstel kon niet worden afgerond.")
+        return {
+            "status": "unavailable" if transient else "blocked",
+            "restored": False,
+            "message": status_message,
+        }
 
 
 def _make_batches(files: dict[str, bytes]) -> list[dict[str, bytes]]:
@@ -2158,6 +2239,23 @@ def _background(root: Path, store: Any) -> None:
 
     while True:
         try:
+            # Als de eerste controle bij het opstarten door een netwerkstoring
+            # mislukte, haal dan eerst de remote database en bestanden opnieuw
+            # op. Pas na geslaagd herstel mag synchronisatie uploaden. Dit
+            # voorkomt dat een lege tweede computer de remote back-up vervangt.
+            startup_status = _read(root / STATUS, {})
+            if (
+                startup_status.get("restore_blocked")
+                and startup_status.get("remote_data_status") == "unavailable"
+            ):
+                restore_remote_data(root)
+                refreshed_status = _read(root / STATUS, {})
+                if refreshed_status.get("restore_blocked"):
+                    raise GitHubSyncError(
+                        refreshed_status.get("remote_data_message")
+                        or "Remote gegevensherstel is nog niet beschikbaar."
+                    )
+
             synchronise(root, store)
             attempt = 0
 
@@ -2179,9 +2277,13 @@ def _background(root: Path, store: Any) -> None:
         except Exception as exc:
             LOGGER.exception("Automatische GitHub-synchronisatie is mislukt.")
             current_status = _read(root / STATUS, {})
-            if current_status.get("restore_blocked"):
-                # Een gegevensconflict is geen tijdelijke netwerkfout. Stop
-                # zodat een nieuwe poging niet steeds dezelfde blokkade herhaalt.
+            if (
+                current_status.get("restore_blocked")
+                and current_status.get("remote_data_status") != "unavailable"
+            ):
+                # Een inhoudelijk conflict of ongeldige configuratie vraagt om
+                # beoordeling. Alleen een tijdelijke netwerkstoring krijgt
+                # automatisch een nieuwe herstelpoging.
                 _status(
                     root, running=False, last_status="error",
                     last_message=str(exc),
