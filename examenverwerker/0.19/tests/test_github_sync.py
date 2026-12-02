@@ -195,6 +195,11 @@ class FragmentRecoveryMappingTests(unittest.TestCase):
                 self.assertIn(backend_label, backend)
                 self.assertIn(browser_target, frontend)
 
+        # Een niet-herkende stap mag niet naar stap 3 terugvallen. Dat was de
+        # oorzaak van een misleidende herstelknop bij afwijkende stapnummers.
+        self.assertIn("if (!target)", frontend)
+        self.assertNotIn("recoveryMap[recoveryStep] || recoveryMap[3]", frontend)
+
 
 class GitHubSyncValidationTests(unittest.TestCase):
     def test_repository_name_requires_owner_and_repository(self):
