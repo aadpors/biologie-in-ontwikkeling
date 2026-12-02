@@ -118,7 +118,7 @@ Versies 0.18 en 0.19 gebruiken bewust dezelfde gegevensmap `examenverwerker/data
 ## Testpakket downloaden
 
 Na een volledig geslaagde GitHub Actions-test bouwt de ontwikkelbranch automatisch
-een Windows-testpakket. Open de [geslaagde workflowrun bij pull request #44](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/46899300369) en
+een Windows-testpakket. Open de [geslaagde workflowrun bij pull request #44](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/46900139901) en
 download het artifact **examenverwerker-0.19.15-test**. Het artifact bevat de
 appbestanden direct (geen tweede ZIP). Pak het artifact één keer uit in een eigen
 testmap en start daarna `start-test.bat`.
