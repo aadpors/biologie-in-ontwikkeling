@@ -4,12 +4,12 @@
     "exam_count": 9,
     "reviewed_exam_count": 9,
     "holdout_candidate_count": 0,
-    "feedback_record_count": 91,
+    "feedback_record_count": 92,
     "completed_step_exam_counts": {
       "antwoorden": 8,
       "cv_aanvulling": 8,
       "cv_fragments": 8,
-      "cv_starts": 8,
+      "cv_starts": 9,
       "eindcontrole": 8,
       "metadata": 9,
       "opgaven_analyse": 9,
@@ -26,14 +26,14 @@
   },
   "feedback_summary": {
     "schema_version": "1.0",
-    "records_analyzed": 91,
+    "records_analyzed": 92,
     "stages": {
       "question_starts:correctievoorschrift": {
-        "records": 13,
-        "records_with_changes": 13,
+        "records": 14,
+        "records_with_changes": 14,
         "changed_paths": {
-          "candidate_count": 13,
-          "examples": 13
+          "candidate_count": 14,
+          "examples": 14
         }
       },
       "question_starts:uitwerkbijlage": {
@@ -111,9 +111,9 @@
         "independent_exams": 2
       },
       "question_starts:correctievoorschrift": {
-        "feedback_records": 13,
-        "observations": 549,
-        "independent_exams": 8
+        "feedback_records": 14,
+        "observations": 589,
+        "independent_exams": 9
       },
       "question_starts:opgaven": {
         "feedback_records": 10,
@@ -405,8 +405,23 @@
           "y_zone": "body"
         },
         "offsets": {},
-        "observation_count": 5,
-        "independent_exam_count": 4
+        "observation_count": 6,
+        "independent_exam_count": 5
+      },
+      {
+        "case_id": "case-164130a28ea6c14f",
+        "stage": "question_starts:correctievoorschrift",
+        "accepted": true,
+        "features": {
+          "duplicate": "no",
+          "font_band": "small",
+          "form": "manual",
+          "x_band": "0.15",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 2,
+        "independent_exam_count": 1
       },
       {
         "case_id": "case-27dace5120afbc6e",
@@ -420,8 +435,8 @@
           "y_zone": "bottom"
         },
         "offsets": {},
-        "observation_count": 2,
-        "independent_exam_count": 2
+        "observation_count": 3,
+        "independent_exam_count": 3
       },
       {
         "case_id": "case-387a1eebd11b2d3d",
@@ -435,8 +450,8 @@
           "y_zone": "body"
         },
         "offsets": {},
-        "observation_count": 79,
-        "independent_exam_count": 2
+        "observation_count": 109,
+        "independent_exam_count": 3
       },
       {
         "case_id": "case-5091541162fd6518",
@@ -465,8 +480,8 @@
           "y_zone": "top"
         },
         "offsets": {},
-        "observation_count": 7,
-        "independent_exam_count": 2
+        "observation_count": 13,
+        "independent_exam_count": 3
       },
       {
         "case_id": "case-70621459cf597e25",
@@ -1009,7 +1024,7 @@
         "independent_exam_count": 1
       }
     ],
-    "case_count": 53,
+    "case_count": 54,
     "skipped_examples": 554,
     "records_without_exam_id": 0,
     "policy": {
