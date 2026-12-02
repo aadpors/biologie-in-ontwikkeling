@@ -1874,22 +1874,36 @@ def synchronise(root: Path, store: Any) -> dict:
     # immers open blijven staan terwijl elders wordt doorgewerkt.
     baseline_hash = str(state.get("database_sha256") or "")
     if baseline_hash:
-        remote_head, remote_manifest, _remote_tree, _manifest_bytes = _remote_manifest(
+        _remote_head, remote_manifest, _remote_tree, remote_manifest_bytes = _remote_manifest(
             token, repository, branch
         )
         remote_database = (remote_manifest or {}).get("database_snapshot") or {}
         remote_hash = str(remote_database.get("sha256") or "")
-        if not remote_hash or remote_hash != baseline_hash:
+        manifest_path = f"{SYNC_DATA_DIR}/sync-manifest.json"
+        baseline_manifest_hash = str((state.get("files") or {}).get(manifest_path) or "")
+        remote_manifest_hash = _sha(remote_manifest_bytes) if remote_manifest_bytes else ""
+        if (
+            not remote_hash
+            or remote_hash != baseline_hash
+            or not baseline_manifest_hash
+            or remote_manifest_hash != baseline_manifest_hash
+        ):
             local_database = Path(getattr(store, "db_path", root / "examenverwerker.sqlite3"))
             local_hash = (
                 _sha(_portable_sqlite_snapshot(local_database))
                 if local_database.is_file() else ""
             )
-            if local_hash == baseline_hash:
+            if local_hash == baseline_hash and remote_hash == baseline_hash:
                 message = (
-                    "GitHub bevat nieuwere examenvoortgang dan deze computer. "
+                    "GitHub bevat nieuwe bestanden sinds de laatste synchronisatie. "
                     "De upload is gestopt; sluit de app volledig af en start opnieuw "
-                    "om de remote gegevens veilig op te halen."
+                    "om de remote bestanden veilig op te halen."
+                )
+            elif local_hash == remote_hash and remote_hash:
+                message = (
+                    "De database op deze computer is al gelijk aan GitHub, maar de "
+                    "remote bestandslijst is gewijzigd. Sluit de app volledig af en "
+                    "start opnieuw om de ontbrekende bestanden op te halen."
                 )
             else:
                 message = (
