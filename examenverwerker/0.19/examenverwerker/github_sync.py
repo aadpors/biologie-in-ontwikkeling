@@ -24,13 +24,23 @@ from typing import Any
 import fitz
 from PIL import Image
 
-from .learning_diagnostics import _pseudonymous_exam_key, build_exam_learning_dataset
+from .learning_diagnostics import (
+    _pseudonymous_exam_key,
+    build_exam_learning_dataset,
+    summarize_records,
+    independent_exam_summary,
+    build_regression_case_inventory,
+    layout_family_summary,
+)
 
 LOGGER = logging.getLogger("examenverwerker.github_sync")
 SERVICE_NAME = "Examenverwerker GitHub Sync"
 CONFIG = ".github-sync-config.json"
 STATE = ".github-sync-state.json"
 STATUS = ".github-sync-status.json"
+# De standaardbestemming is de door de gebruiker aangewezen ontwikkelbranch.
+# Een ontbrekende branch wordt nooit stilzwijgend vervangen door main.
+DEFAULT_BRANCH = "bouw/examenverwerker-0.19-voorzichtig"
 # GitHub accepteert de blob-inhoud als Base64 in een JSON-verzoek.
 # De bestandsgrootte blijft daarom begrensd; batches beperken daarnaast de
 # omvang van iedere Git-tree/commit en maken hervatten na fouten mogelijk.
@@ -197,7 +207,7 @@ def _repo_name(value: str) -> str:
     return value
 
 
-def save_configuration(root: Path, repository: str, token: str, branch: str = "main") -> dict:
+def save_configuration(root: Path, repository: str, token: str, branch: str = DEFAULT_BRANCH) -> dict:
     """Test de verbinding en sla het geheim uitsluitend in de OS-kluis op."""
     repository = _repo_name(repository)
     branch = str(branch or "main").strip()
@@ -215,6 +225,20 @@ def save_configuration(root: Path, repository: str, token: str, branch: str = "m
     info = _request(token, "GET", "/repos/" + repository)
     if not (info.get("permissions") or {}).get("push", False):
         raise GitHubSyncError("Het GitHub-account heeft geen schrijfrechten op deze repository.")
+
+    # Controleer de exacte branch vóórdat token en configuratie worden opgeslagen.
+    # Zonder deze controle kon een typefout later een nieuwe branch vanaf main
+    # laten aanmaken, waardoor de synchronisatie ongemerkt op de verkeerde
+    # ontwikkeltak terechtkwam.
+    encoded_branch = urllib.parse.quote(branch, safe="")
+    try:
+        _request(token, "GET", f"/repos/{repository}/git/ref/heads/{encoded_branch}")
+    except GitHubSyncError as exc:
+        raise GitHubSyncError(
+            f"De branch '{branch}' bestaat niet in {repository}. "
+            "Controleer de branchnaam; er wordt geen branch vanaf main aangemaakt."
+        ) from exc
+
     try:
         keyring.set_password(SERVICE_NAME, repository, token)
     except Exception as exc:
@@ -257,7 +281,7 @@ def get_status(root: Path) -> dict:
     return {
         "configured": bool(repository and available),
         "repository": repository,
-        "branch": config.get("branch", "main"),
+        "branch": config.get("branch", DEFAULT_BRANCH),
         "visibility": config.get("repository_visibility", "unknown"),
         "running": bool(status.get("running", False)),
         "last_status": status.get("last_status", "not_started"),
@@ -374,7 +398,38 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
         exam for row in store.list_exams()
         if (exam := store.get_exam(row["id"])) is not None and bool(exam.get("confirmed"))
     ]
-    dataset = build_exam_learning_dataset(exams, store.list_fragment_feedback())
+    # De volledige dataset bevat de afgeronde workflow-evidence. De aanvullende
+    # diagnostiek is bewust inhoudsvrij: aantallen, discrete detectorfeatures,
+    # onafhankelijke examendekking en layoutfamilies. Daardoor kan een reviewer
+    # snel zien waar bewijs ontbreekt zonder eerst alle casusbestanden te openen.
+    feedback_records = store.list_fragment_feedback()
+    dataset = build_exam_learning_dataset(exams, feedback_records)
+    completed_step_counts: dict[str, int] = {}
+    for exported_exam in dataset.get("exams", []):
+        for step_key, step in (exported_exam.get("steps") or {}).items():
+            if step.get("status") == "complete":
+                completed_step_counts[step_key] = completed_step_counts.get(step_key, 0) + 1
+    diagnostics = {
+        "schema_version": "1.0",
+        "dataset": {
+            "exam_count": dataset.get("exam_count", 0),
+            "reviewed_exam_count": dataset.get("reviewed_exam_count", 0),
+            "holdout_candidate_count": dataset.get("holdout_candidate_count", 0),
+            "feedback_record_count": dataset.get("feedback_record_count", 0),
+            "completed_step_exam_counts": dict(sorted(completed_step_counts.items())),
+        },
+        "feedback_summary": summarize_records(feedback_records),
+        "independent_exam_summary": independent_exam_summary(feedback_records),
+        "regression_case_inventory": build_regression_case_inventory(feedback_records),
+        "layout_family_summary": layout_family_summary(feedback_records),
+        "policy": {
+            "contains_question_or_answer_text": False,
+            "contains_local_paths_or_ids": False,
+            "contains_pseudonymous_regression_features": True,
+            "no_automatic_detector_changes": True,
+            "teacher_review_required": True,
+        },
+    }
     files: dict[str, bytes] = {}
     # Houd de hash van de lokale bron apart van de hash van het uploadbestand.
     # Meestal zijn ze gelijk; bij een PNG-naar-JPEG-conversie verschillen ze.
@@ -422,7 +477,12 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
                 # wordt hierdoor nooit gewijzigd.
                 source_sha256 = _sha(raw)
             except OSError as exc:
-                warnings.append(f"{local_file.name}: bestand kon niet worden gelezen ({exc}).")
+                # OSError-teksten kunnen een absoluut lokaal pad bevatten.
+                # Bewaar daarom alleen de bestandsnaam en foutklasse in GitHub.
+                warnings.append(
+                    f"{local_file.name}: bestand kon niet worden gelezen "
+                    f"({type(exc).__name__})."
+                )
                 continue
             remote = f"exams/{key}/{relative}"
             # Zeer grote stitched PNG's krijgen een JPEG-kopie met dezelfde pixelafmetingen.
@@ -474,6 +534,9 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
     files["learning/examenverwerker-leerdataset.json"] = json.dumps(
         dataset, ensure_ascii=False, indent=2
     ).encode("utf-8")
+    files["learning/diagnostics.json"] = json.dumps(
+        diagnostics, ensure_ascii=False, indent=2
+    ).encode("utf-8")
     files["README.md"] = (
         "# Examenverwerker — gesynchroniseerde data\n\n"
         "Deze repository bevat de lokale bron-PDF's, stitched afbeeldingen, snippets, "
@@ -503,38 +566,21 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
 
 
 def _branch_head(token: str, repository: str, branch: str) -> str:
+    """Lees uitsluitend de expliciet geconfigureerde branch.
+
+    Een ontbrekende branch is een configuratiefout. Automatisch terugvallen op
+    de repository-defaultbranch of een branch vanaf main creëren is onveilig:
+    dat kan code- en praktijkdata op een andere ontwikkeltak laten belanden.
+    """
     encoded = urllib.parse.quote(branch, safe="")
     try:
         ref = _request(token, "GET", f"/repos/{repository}/git/ref/heads/{encoded}")
-        return str(ref["object"]["sha"])
     except GitHubSyncError as exc:
-        if "niet gevonden" not in str(exc):
-            raise
-    info = _request(token, "GET", f"/repos/{repository}")
-    default = str(info.get("default_branch") or "")
-    if default:
-        try:
-            ref = _request(token, "GET", f"/repos/{repository}/git/ref/heads/{urllib.parse.quote(default, safe='')}")
-            sha = str(ref["object"]["sha"])
-            _request(token, "POST", f"/repos/{repository}/git/refs", {"ref": "refs/heads/" + branch, "sha": sha})
-            return sha
-        except GitHubSyncError:
-            # Een nieuw aangemaakte repository kan nog leeg zijn en dus
-            # nog geen branchref hebben. Initialiseer die hieronder.
-            pass
-
-    # Ondersteun ook een lege repository zonder README of eerste commit.
-    empty_tree = _request(token, "POST", f"/repos/{repository}/git/trees", {"tree": []})
-    initial_commit = _request(token, "POST", f"/repos/{repository}/git/commits", {
-        "message": "Initialiseer examenverwerker-synchronisatie",
-        "tree": empty_tree["sha"],
-        "parents": [],
-    })
-    _request(token, "POST", f"/repos/{repository}/git/refs", {
-        "ref": "refs/heads/" + branch,
-        "sha": initial_commit["sha"],
-    })
-    return str(initial_commit["sha"])
+        raise GitHubSyncError(
+            f"De ingestelde branch '{branch}' bestaat niet in {repository}. "
+            "De synchronisatie is afgebroken; er is niets naar een andere branch geschreven."
+        ) from exc
+    return str(ref["object"]["sha"])
 
 
 def _make_batches(files: dict[str, bytes]) -> list[dict[str, bytes]]:
@@ -628,7 +674,7 @@ def synchronise(root: Path, store: Any) -> dict:
     """
     config = _config(root)
     repository = _repo_name(config.get("repository", ""))
-    branch = str(config.get("branch") or "main")
+    branch = str(config.get("branch") or DEFAULT_BRANCH)
     token = _token(repository)
     files, warnings = _snapshot(root, store)
     state = _read(root / STATE, {})
