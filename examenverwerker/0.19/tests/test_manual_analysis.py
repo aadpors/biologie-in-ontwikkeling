@@ -4,10 +4,106 @@ from __future__ import annotations
 import json
 import unittest
 
-from examenverwerker.learning_diagnostics import build_manual_analysis_package
+from examenverwerker.learning_diagnostics import (
+    build_manual_analysis_package,
+    summarize_workflow_decisions,
+)
 
 
 class ManualAnalysisPackageTests(unittest.TestCase):
+    def test_workflow_decisions_are_aggregated_without_exporting_text_or_ids(self):
+        dataset = {
+            "exams": [{
+                "exam_key": "pseudonymous-exam-key",
+                "title": "local exam title",
+                "steps": {
+                    "opgaven_analyse": {
+                        "status": "complete",
+                        "evidence": {
+                            "automatic_questions": [{
+                                "question_number": 1,
+                                "question_type": "open",
+                                "max_points": 2,
+                                "options": [],
+                            }],
+                            "questions": [{
+                                "question_number": 1,
+                                "question_type": "meerkeuze",
+                                "max_points": 3,
+                                "options": ["Question option text"],
+                                "question_text": "Question text must not appear",
+                            }],
+                        },
+                    },
+                    "opgaven_starts": {
+                        "status": "complete",
+                        "evidence": {
+                            "candidates": [
+                                {"accepted": True, "text": "Question start text"},
+                                {"accepted": False, "text": "Rejected question text"},
+                            ],
+                        },
+                    },
+                    "opgaven_fragments": {
+                        "status": "complete",
+                        "evidence": {
+                            "boundary_overrides": [{"top": 10, "bottom": 20}],
+                            "stitched_selections": [{"id": "local-row-id"}],
+                        },
+                    },
+                    "antwoorden": {
+                        "status": "complete",
+                        "evidence": {
+                            "questions": [{
+                                "question_number": 1,
+                                "answer_text": "Answer text must not appear",
+                                "points_match": False,
+                            }],
+                        },
+                    },
+                    "relaties": {
+                        "status": "complete",
+                        "evidence": {
+                            "score_mismatches": [{"question_number": 1}],
+                            "unverified_scores": [],
+                            "missing_cv": [2],
+                            "extra_cv": [],
+                        },
+                    },
+                    "snippets": {
+                        "status": "complete",
+                        "evidence": {
+                            "contexts": [
+                                {"reviewed": True, "title": "Private context title"},
+                                {"reviewed": False, "title": "Another private title"},
+                            ],
+                            "confirmed_no_contexts": False,
+                        },
+                    },
+                },
+            }],
+        }
+
+        summary = summarize_workflow_decisions(dataset)
+        rendered = json.dumps(summary, ensure_ascii=False)
+
+        self.assertEqual(
+            summary["question_analysis"]["field_change_counts"],
+            {"question_type": 1, "max_points": 1, "options": 1},
+        )
+        self.assertEqual(summary["question_start_review"]["opgaven"]["accepted_count"], 1)
+        self.assertEqual(summary["question_start_review"]["opgaven"]["rejected_count"], 1)
+        self.assertEqual(summary["fragment_review"]["opgaven"]["boundary_override_count"], 1)
+        self.assertEqual(summary["answer_review"]["points_mismatch_count"], 1)
+        self.assertEqual(summary["relationship_review"]["score_mismatch_count"], 1)
+        self.assertEqual(summary["context_review"]["unreviewed_context_count"], 1)
+        self.assertNotIn("pseudonymous-exam-key", rendered)
+        self.assertNotIn("Question text must not appear", rendered)
+        self.assertNotIn("Answer text must not appear", rendered)
+        self.assertNotIn("Question option text", rendered)
+        self.assertNotIn("Private context title", rendered)
+        self.assertNotIn("local-row-id", rendered)
+
     def test_package_contains_review_patterns_but_no_local_or_exam_content(self):
         records = [
             {
