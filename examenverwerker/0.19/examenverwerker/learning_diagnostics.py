@@ -687,12 +687,158 @@ def build_exam_learning_dataset(
     }
 
 
+def summarize_workflow_decisions(dataset: dict[str, Any]) -> dict[str, Any]:
+    """Vat afgeronde docentbeslissingen samen zonder exameninhoud te exporteren.
+
+    Alleen aantallen en veldnamen worden gerapporteerd. Vraagteksten,
+    antwoordteksten, antwoordopties, examennummers, bestandsnamen en lokale
+    identificatoren worden uitsluitend intern vergeleken en nooit opgenomen.
+    """
+    result: dict[str, Any] = {
+        "question_analysis": {
+            "exam_count": 0,
+            "question_count": 0,
+            "field_change_counts": {
+                "question_type": 0,
+                "max_points": 0,
+                "options": 0,
+            },
+        },
+        "question_start_review": {
+            "opgaven": {"exam_count": 0, "candidate_count": 0, "accepted_count": 0, "rejected_count": 0},
+            "correctievoorschrift": {"exam_count": 0, "candidate_count": 0, "accepted_count": 0, "rejected_count": 0},
+        },
+        "fragment_review": {
+            "opgaven": {"exam_count": 0, "boundary_override_count": 0, "stitched_selection_count": 0},
+            "correctievoorschrift": {"exam_count": 0, "boundary_override_count": 0, "stitched_selection_count": 0},
+        },
+        "answer_review": {"exam_count": 0, "question_count": 0, "points_mismatch_count": 0},
+        "relationship_review": {
+            "exam_count": 0,
+            "score_mismatch_count": 0,
+            "unverified_score_count": 0,
+            "missing_cv_count": 0,
+            "extra_cv_count": 0,
+        },
+        "context_review": {
+            "exam_count": 0,
+            "context_count": 0,
+            "reviewed_context_count": 0,
+            "unreviewed_context_count": 0,
+            "confirmed_no_contexts_exam_count": 0,
+        },
+    }
+
+    def list_count(evidence: dict[str, Any], key: str) -> int:
+        value = evidence.get(key)
+        return len(value) if isinstance(value, list) else 0
+
+    for exam in dataset.get("exams", []):
+        steps = exam.get("steps") or {}
+
+        question_step = steps.get("opgaven_analyse") or {}
+        if question_step.get("status") == "complete":
+            evidence = question_step.get("evidence") or {}
+            automatic = {
+                item.get("question_number"): item
+                for item in evidence.get("automatic_questions", [])
+                if isinstance(item, dict)
+            }
+            accepted = [
+                item for item in evidence.get("questions", [])
+                if isinstance(item, dict)
+            ]
+            if accepted:
+                result["question_analysis"]["exam_count"] += 1
+            for item in accepted:
+                number = item.get("question_number")
+                original = automatic.get(number)
+                if original is None:
+                    continue
+                result["question_analysis"]["question_count"] += 1
+                for field in ("question_type", "max_points", "options"):
+                    if original.get(field) != item.get(field):
+                        result["question_analysis"]["field_change_counts"][field] += 1
+
+        for step_key, label in (
+            ("opgaven_starts", "opgaven"),
+            ("cv_starts", "correctievoorschrift"),
+        ):
+            step = steps.get(step_key) or {}
+            if step.get("status") != "complete":
+                continue
+            evidence = step.get("evidence") or {}
+            candidates = [
+                item for item in evidence.get("candidates", [])
+                if isinstance(item, dict)
+            ]
+            summary = result["question_start_review"][label]
+            summary["exam_count"] += 1
+            summary["candidate_count"] += len(candidates)
+            summary["accepted_count"] += sum(item.get("accepted") is True for item in candidates)
+            summary["rejected_count"] += sum(item.get("accepted") is False for item in candidates)
+
+        for step_key, label in (
+            ("opgaven_fragments", "opgaven"),
+            ("cv_fragments", "correctievoorschrift"),
+        ):
+            step = steps.get(step_key) or {}
+            if step.get("status") != "complete":
+                continue
+            evidence = step.get("evidence") or {}
+            summary = result["fragment_review"][label]
+            summary["exam_count"] += 1
+            summary["boundary_override_count"] += list_count(evidence, "boundary_overrides")
+            summary["stitched_selection_count"] += list_count(evidence, "stitched_selections")
+
+        answer_step = steps.get("antwoorden") or {}
+        if answer_step.get("status") == "complete":
+            evidence = answer_step.get("evidence") or {}
+            questions = [
+                item for item in evidence.get("questions", [])
+                if isinstance(item, dict)
+            ]
+            result["answer_review"]["exam_count"] += 1
+            result["answer_review"]["question_count"] += len(questions)
+            result["answer_review"]["points_mismatch_count"] += sum(
+                item.get("points_match") is False for item in questions
+            )
+
+        relationship_step = steps.get("relaties") or {}
+        if relationship_step.get("status") == "complete":
+            evidence = relationship_step.get("evidence") or {}
+            summary = result["relationship_review"]
+            summary["exam_count"] += 1
+            summary["score_mismatch_count"] += list_count(evidence, "score_mismatches")
+            summary["unverified_score_count"] += list_count(evidence, "unverified_scores")
+            summary["missing_cv_count"] += list_count(evidence, "missing_cv")
+            summary["extra_cv_count"] += list_count(evidence, "extra_cv")
+
+        snippet_step = steps.get("snippets") or {}
+        if snippet_step.get("status") == "complete":
+            evidence = snippet_step.get("evidence") or {}
+            contexts = [
+                item for item in evidence.get("contexts", [])
+                if isinstance(item, dict)
+            ]
+            summary = result["context_review"]
+            summary["exam_count"] += 1
+            summary["context_count"] += len(contexts)
+            summary["reviewed_context_count"] += sum(item.get("reviewed") is True for item in contexts)
+            summary["unreviewed_context_count"] += sum(item.get("reviewed") is False for item in contexts)
+            if evidence.get("confirmed_no_contexts") is True:
+                summary["confirmed_no_contexts_exam_count"] += 1
+
+    return result
+
+
 def build_manual_analysis_package(
     records: list[dict[str, Any]],
     *,
     app_version: str,
     generated_at: str,
     workflow_step_coverage: dict[str, Any] | None = None,
+    workflow_decision_patterns: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Maak een privacybewust, reproduceerbaar pakket voor menselijke programma-analyse.
 
@@ -711,6 +857,7 @@ def build_manual_analysis_package(
             "exam_count": 0,
             "completed_step_exam_counts": {},
         },
+        "workflow_decision_patterns": workflow_decision_patterns or {},
         "correction_patterns": summarize_records(records),
         "independent_evidence": independent_exam_summary(records),
         "regression_cases": build_regression_case_inventory(records),
