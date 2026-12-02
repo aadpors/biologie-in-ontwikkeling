@@ -972,7 +972,7 @@ def restore_remote_data(root: Path) -> dict:
             for item in remote_file_entries:
                 remote_path = str(item.get("path") or "")
                 remote_parts = PurePosixPath(remote_path).parts
-                if len(remote_parts) < 7 or remote_parts[:4] != (
+                if len(remote_parts) < 6 or remote_parts[:4] != (
                     *PurePosixPath(SYNC_DATA_DIR).parts, "exams"
                 ):
                     continue
@@ -1204,6 +1204,14 @@ def synchronise(root: Path, store: Any) -> dict:
     uitvalt, bevat STATE dus al de bestanden van de afgeronde batches en
     worden die bij de volgende synchronisatie niet opnieuw geüpload.
     """
+    # Een onopgelost herstelconflict blokkeert uploads. Anders zou een oude
+    # lokale database een nieuwere remote momentopname kunnen overschrijven.
+    restore_status = _read(root / STATUS, {})
+    if restore_status.get("restore_blocked"):
+        raise GitHubSyncError(
+            "Synchronisatie geblokkeerd wegens een onopgelost gegevensconflict: "
+            + str(restore_status.get("remote_data_message") or "controleer de synchronisatiestatus")
+        )
     config = _config(root)
     repository = _repo_name(config.get("repository", ""))
     branch = str(config.get("branch") or DEFAULT_BRANCH)
@@ -1360,6 +1368,12 @@ def synchronise(root: Path, store: Any) -> dict:
         state_payload["database_snapshot_sha256"] = database_metadata.get(
             "compressed_sha256"
         )
+        state_payload["source_files"] = {
+            str(item["path"]): str(item.get("source_sha256") or item.get("sha256") or "")
+            for item in sync_manifest.get("files", [])
+            if isinstance(item, dict)
+            and str(item.get("path", "")).startswith(f"{SYNC_DATA_DIR}/exams/")
+        }
     _write(root / STATE, state_payload)
     result = {
         "running": False,
