@@ -3,6 +3,7 @@
 # De workflow draait bij wijzigingen aan deze versie-map en bewaakt zowel
 # de vaste ontwikkelbranch als main; fouten in de ontwikkelbranch worden zo
 # inclusief regressies in de branch-gebonden gegevenssynchronisatie vroeg ontdekt.
+# De tests controleren ook dat lokale paden uit JSON-caches worden verwijderd.
 # gevonden voordat een wijziging eventueel voor een latere integratie in beeld komt.
 # de Python-backend als de browsercode. De Windows-job start bovendien de
 # echte start-test.bat, zodat niet alleen losse Python-tests maar ook de
