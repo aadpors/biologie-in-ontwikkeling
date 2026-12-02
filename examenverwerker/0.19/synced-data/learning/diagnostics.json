@@ -1,0 +1,969 @@
+{
+  "schema_version": "1.0",
+  "dataset": {
+    "exam_count": 7,
+    "reviewed_exam_count": 7,
+    "holdout_candidate_count": 0,
+    "feedback_record_count": 43,
+    "completed_step_exam_counts": {
+      "antwoorden": 7,
+      "cv_aanvulling": 7,
+      "cv_fragments": 7,
+      "cv_starts": 7,
+      "eindcontrole": 7,
+      "metadata": 7,
+      "opgaven_analyse": 7,
+      "opgaven_fragments": 7,
+      "opgaven_starts": 7,
+      "publicatie": 7,
+      "relaties": 7,
+      "snippets": 7,
+      "supplement_fragments": 7,
+      "supplement_starts": 7,
+      "uitwerk_fragments": 7,
+      "uitwerk_starts": 7
+    }
+  },
+  "feedback_summary": {
+    "schema_version": "1.0",
+    "records_analyzed": 43,
+    "stages": {
+      "question_starts:correctievoorschrift": {
+        "records": 12,
+        "records_with_changes": 12,
+        "changed_paths": {
+          "candidate_count": 12,
+          "examples": 12
+        }
+      },
+      "question_starts:uitwerkbijlage": {
+        "records": 1,
+        "records_with_changes": 1,
+        "changed_paths": {
+          "candidate_count": 1,
+          "examples": 1
+        }
+      },
+      "question_starts:opgaven": {
+        "records": 8,
+        "records_with_changes": 8,
+        "changed_paths": {
+          "candidate_count": 8,
+          "examples": 8
+        }
+      },
+      "question_starts:aanvulling_correctievoorschrift": {
+        "records": 2,
+        "records_with_changes": 2,
+        "changed_paths": {
+          "candidate_count": 2,
+          "examples": 2
+        }
+      },
+      "fragment_boundaries:opgaven_stitched_pixels": {
+        "records": 9,
+        "records_with_changes": 9,
+        "changed_paths": {
+          "examples": 9
+        }
+      },
+      "fragment_boundaries:opgaven_stitched_context_pixels": {
+        "records": 9,
+        "records_with_changes": 9,
+        "changed_paths": {
+          "examples": 9
+        }
+      },
+      "question_analysis:opgaven": {
+        "records": 2,
+        "records_with_changes": 0,
+        "changed_paths": {}
+      }
+    },
+    "interpretation": "frequentie van afwijkende structuurvelden; geen kwaliteits- of foutscore",
+    "policy": {
+      "no_detector_changes": true,
+      "teacher_review_required": true
+    }
+  },
+  "independent_exam_summary": {
+    "stages": {
+      "fragment_boundaries:opgaven_stitched_context_pixels": {
+        "feedback_records": 9,
+        "observations": 85,
+        "independent_exams": 6
+      },
+      "fragment_boundaries:opgaven_stitched_pixels": {
+        "feedback_records": 9,
+        "observations": 372,
+        "independent_exams": 6
+      },
+      "question_analysis:opgaven": {
+        "feedback_records": 2,
+        "observations": 78,
+        "independent_exams": 1
+      },
+      "question_starts:aanvulling_correctievoorschrift": {
+        "feedback_records": 2,
+        "observations": 2,
+        "independent_exams": 2
+      },
+      "question_starts:correctievoorschrift": {
+        "feedback_records": 12,
+        "observations": 507,
+        "independent_exams": 7
+      },
+      "question_starts:opgaven": {
+        "feedback_records": 8,
+        "observations": 523,
+        "independent_exams": 6
+      },
+      "question_starts:uitwerkbijlage": {
+        "feedback_records": 1,
+        "observations": 2,
+        "independent_exams": 1
+      }
+    },
+    "records_without_exam_id": 0,
+    "interpretation": "Aantal examens is een indicatie van spreiding, geen bewijs voor generaliseerbaarheid.",
+    "policy": {
+      "no_detector_changes": true,
+      "teacher_review_required": true
+    }
+  },
+  "regression_case_inventory": {
+    "schema_version": "1.0",
+    "cases": [
+      {
+        "case_id": "case-3dc27ad6060c140a",
+        "stage": "question_analysis:opgaven",
+        "features": {
+          "automatic_question_type": "meerkeuze",
+          "automatic_max_points": 2,
+          "automatic_option_count": 5,
+          "automatic_option_letters": "ABCDE",
+          "automatic_image_option_count": 0
+        },
+        "offsets": {},
+        "outcome": {
+          "question_type": "meerkeuze",
+          "max_points": 2,
+          "option_count": 5,
+          "option_letters": "ABCDE",
+          "image_option_count": 0
+        },
+        "changed_fields": [],
+        "observation_count": 2,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-433ccb61418fea3b",
+        "stage": "question_analysis:opgaven",
+        "features": {
+          "automatic_question_type": "meerkeuze",
+          "automatic_max_points": 1,
+          "automatic_option_count": 3,
+          "automatic_option_letters": "ABC",
+          "automatic_image_option_count": 0
+        },
+        "offsets": {},
+        "outcome": {
+          "question_type": "meerkeuze",
+          "max_points": 1,
+          "option_count": 3,
+          "option_letters": "ABC",
+          "image_option_count": 0
+        },
+        "changed_fields": [],
+        "observation_count": 4,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-524779b39efba0c4",
+        "stage": "question_analysis:opgaven",
+        "features": {
+          "automatic_question_type": "meerkeuze",
+          "automatic_max_points": 2,
+          "automatic_option_count": 4,
+          "automatic_option_letters": "ABCD",
+          "automatic_image_option_count": 0
+        },
+        "offsets": {},
+        "outcome": {
+          "question_type": "meerkeuze",
+          "max_points": 2,
+          "option_count": 4,
+          "option_letters": "ABCD",
+          "image_option_count": 0
+        },
+        "changed_fields": [],
+        "observation_count": 10,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-7ecd3e3d49a4d24f",
+        "stage": "question_analysis:opgaven",
+        "features": {
+          "automatic_question_type": "meerkeuze",
+          "automatic_max_points": 2,
+          "automatic_option_count": 6,
+          "automatic_option_letters": "ABCDEF",
+          "automatic_image_option_count": 0
+        },
+        "offsets": {},
+        "outcome": {
+          "question_type": "meerkeuze",
+          "max_points": 2,
+          "option_count": 6,
+          "option_letters": "ABCDEF",
+          "image_option_count": 0
+        },
+        "changed_fields": [],
+        "observation_count": 2,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-9802d07a4e93e0db",
+        "stage": "question_analysis:opgaven",
+        "features": {
+          "automatic_question_type": "open",
+          "automatic_max_points": 3,
+          "automatic_option_count": 0,
+          "automatic_option_letters": "",
+          "automatic_image_option_count": 0
+        },
+        "offsets": {},
+        "outcome": {
+          "question_type": "open",
+          "max_points": 3,
+          "option_count": 0,
+          "option_letters": "",
+          "image_option_count": 0
+        },
+        "changed_fields": [],
+        "observation_count": 4,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-aee322560c8ef872",
+        "stage": "question_analysis:opgaven",
+        "features": {
+          "automatic_question_type": "meerkeuze",
+          "automatic_max_points": 1,
+          "automatic_option_count": 4,
+          "automatic_option_letters": "ABCD",
+          "automatic_image_option_count": 0
+        },
+        "offsets": {},
+        "outcome": {
+          "question_type": "meerkeuze",
+          "max_points": 1,
+          "option_count": 4,
+          "option_letters": "ABCD",
+          "image_option_count": 0
+        },
+        "changed_fields": [],
+        "observation_count": 2,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-bdd58b27dd3bc37b",
+        "stage": "question_analysis:opgaven",
+        "features": {
+          "automatic_question_type": "gesloten",
+          "automatic_max_points": 2,
+          "automatic_option_count": 0,
+          "automatic_option_letters": "",
+          "automatic_image_option_count": 0
+        },
+        "offsets": {},
+        "outcome": {
+          "question_type": "gesloten",
+          "max_points": 2,
+          "option_count": 0,
+          "option_letters": "",
+          "image_option_count": 0
+        },
+        "changed_fields": [],
+        "observation_count": 12,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-d086db0d7dde685a",
+        "stage": "question_analysis:opgaven",
+        "features": {
+          "automatic_question_type": "open",
+          "automatic_max_points": 2,
+          "automatic_option_count": 0,
+          "automatic_option_letters": "",
+          "automatic_image_option_count": 0
+        },
+        "offsets": {},
+        "outcome": {
+          "question_type": "open",
+          "max_points": 2,
+          "option_count": 0,
+          "option_letters": "",
+          "image_option_count": 0
+        },
+        "changed_fields": [],
+        "observation_count": 20,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-ea98d4acafce9256",
+        "stage": "question_analysis:opgaven",
+        "features": {
+          "automatic_question_type": "open",
+          "automatic_max_points": 1,
+          "automatic_option_count": 0,
+          "automatic_option_letters": "",
+          "automatic_image_option_count": 0
+        },
+        "offsets": {},
+        "outcome": {
+          "question_type": "open",
+          "max_points": 1,
+          "option_count": 0,
+          "option_letters": "",
+          "image_option_count": 0
+        },
+        "changed_fields": [],
+        "observation_count": 22,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-c4a2bdc1c8948492",
+        "stage": "question_starts:aanvulling_correctievoorschrift",
+        "accepted": true,
+        "features": {
+          "duplicate": "no",
+          "font_band": "small",
+          "form": "manual",
+          "x_band": "0.35000000000000003",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 2,
+        "independent_exam_count": 2
+      },
+      {
+        "case_id": "case-00abca51ec730afc",
+        "stage": "question_starts:correctievoorschrift",
+        "accepted": false,
+        "features": {
+          "duplicate": "no",
+          "font_band": "normal",
+          "form": "standalone_number",
+          "x_band": "0.2",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 5,
+        "independent_exam_count": 4
+      },
+      {
+        "case_id": "case-27dace5120afbc6e",
+        "stage": "question_starts:correctievoorschrift",
+        "accepted": true,
+        "features": {
+          "duplicate": "no",
+          "font_band": "normal",
+          "form": "standalone_number",
+          "x_band": "0.15",
+          "y_zone": "bottom"
+        },
+        "offsets": {},
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-387a1eebd11b2d3d",
+        "stage": "question_starts:correctievoorschrift",
+        "accepted": true,
+        "features": {
+          "duplicate": "no",
+          "font_band": "normal",
+          "form": "standalone_number",
+          "x_band": "0.15",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 42,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-5091541162fd6518",
+        "stage": "question_starts:correctievoorschrift",
+        "accepted": true,
+        "features": {
+          "duplicate": "no",
+          "font_band": "small",
+          "form": "manual",
+          "x_band": "0.15000000000000002",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 10,
+        "independent_exam_count": 4
+      },
+      {
+        "case_id": "case-5e1d06108d798e5b",
+        "stage": "question_starts:correctievoorschrift",
+        "accepted": true,
+        "features": {
+          "duplicate": "no",
+          "font_band": "normal",
+          "form": "standalone_number",
+          "x_band": "0.15",
+          "y_zone": "top"
+        },
+        "offsets": {},
+        "observation_count": 3,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-70621459cf597e25",
+        "stage": "question_starts:correctievoorschrift",
+        "accepted": true,
+        "features": {
+          "duplicate": "no",
+          "font_band": "normal",
+          "form": "standalone_number",
+          "x_band": "0.15000000000000002",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 380,
+        "independent_exam_count": 7
+      },
+      {
+        "case_id": "case-95dcd1eacde86a3e",
+        "stage": "question_starts:correctievoorschrift",
+        "accepted": true,
+        "features": {
+          "duplicate": "no",
+          "font_band": "normal",
+          "form": "standalone_number",
+          "x_band": "0.15000000000000002",
+          "y_zone": "bottom"
+        },
+        "offsets": {},
+        "observation_count": 12,
+        "independent_exam_count": 3
+      },
+      {
+        "case_id": "case-e2c6f695fa3bc7bc",
+        "stage": "question_starts:correctievoorschrift",
+        "accepted": true,
+        "features": {
+          "duplicate": "no",
+          "font_band": "normal",
+          "form": "standalone_number",
+          "x_band": "0.15000000000000002",
+          "y_zone": "top"
+        },
+        "offsets": {},
+        "observation_count": 54,
+        "independent_exam_count": 7
+      },
+      {
+        "case_id": "case-2b6c2e9a56c08ae3",
+        "stage": "question_starts:opgaven",
+        "accepted": true,
+        "features": {
+          "duplicate": "no",
+          "font_band": "normal",
+          "form": "standalone_number",
+          "x_band": "0.15000000000000002",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 243,
+        "independent_exam_count": 6
+      },
+      {
+        "case_id": "case-42a3257caa562960",
+        "stage": "question_starts:opgaven",
+        "accepted": true,
+        "features": {
+          "duplicate": "no",
+          "font_band": "normal",
+          "form": "standalone_number",
+          "x_band": "0.1",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 12,
+        "independent_exam_count": 2
+      },
+      {
+        "case_id": "case-5a0cd49a00b371ba",
+        "stage": "question_starts:opgaven",
+        "accepted": true,
+        "features": {
+          "duplicate": "yes",
+          "font_band": "normal",
+          "form": "standalone_number",
+          "x_band": "0.4",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-5daf02fb6a6d724d",
+        "stage": "question_starts:opgaven",
+        "accepted": true,
+        "features": {
+          "duplicate": "yes",
+          "font_band": "normal",
+          "form": "sequence_warning",
+          "x_band": "0.15000000000000002",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 9,
+        "independent_exam_count": 5
+      },
+      {
+        "case_id": "case-65a8761a46627415",
+        "stage": "question_starts:opgaven",
+        "accepted": true,
+        "features": {
+          "duplicate": "no",
+          "font_band": "normal",
+          "form": "standalone_number",
+          "x_band": "0.15000000000000002",
+          "y_zone": "bottom"
+        },
+        "offsets": {},
+        "observation_count": 20,
+        "independent_exam_count": 6
+      },
+      {
+        "case_id": "case-664be60837ada17c",
+        "stage": "question_starts:opgaven",
+        "accepted": true,
+        "features": {
+          "duplicate": "yes",
+          "font_band": "normal",
+          "form": "sequence_warning",
+          "x_band": "0.15000000000000002",
+          "y_zone": "bottom"
+        },
+        "offsets": {},
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-79882fad56068417",
+        "stage": "question_starts:opgaven",
+        "accepted": false,
+        "features": {
+          "duplicate": "yes",
+          "font_band": "normal",
+          "form": "sequence_warning",
+          "x_band": "0.4",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 9,
+        "independent_exam_count": 2
+      },
+      {
+        "case_id": "case-7eeec0084d7864b6",
+        "stage": "question_starts:opgaven",
+        "accepted": true,
+        "features": {
+          "duplicate": "yes",
+          "font_band": "normal",
+          "form": "sequence_warning",
+          "x_band": "0.15000000000000002",
+          "y_zone": "top"
+        },
+        "offsets": {},
+        "observation_count": 2,
+        "independent_exam_count": 2
+      },
+      {
+        "case_id": "case-83effe2f62b4131b",
+        "stage": "question_starts:opgaven",
+        "accepted": false,
+        "features": {
+          "duplicate": "yes",
+          "font_band": "normal",
+          "form": "standalone_number",
+          "x_band": "0.4",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 2,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-848395cd45c0bbfd",
+        "stage": "question_starts:opgaven",
+        "accepted": true,
+        "features": {
+          "duplicate": "no",
+          "font_band": "normal",
+          "form": "standalone_number",
+          "x_band": "0.1",
+          "y_zone": "top"
+        },
+        "offsets": {},
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-8ad84ecfdad2f646",
+        "stage": "question_starts:opgaven",
+        "accepted": false,
+        "features": {
+          "duplicate": "yes",
+          "font_band": "small",
+          "form": "sequence_warning",
+          "x_band": "0.30000000000000004",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 2,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-8fadfec12bc238aa",
+        "stage": "question_starts:opgaven",
+        "accepted": false,
+        "features": {
+          "duplicate": "yes",
+          "font_band": "normal",
+          "form": "sequence_warning",
+          "x_band": "0.30000000000000004",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 2,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-9324a5db294abcf3",
+        "stage": "question_starts:opgaven",
+        "accepted": false,
+        "features": {
+          "duplicate": "yes",
+          "font_band": "normal",
+          "form": "number_with_text",
+          "x_band": "0.2",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 10,
+        "independent_exam_count": 4
+      },
+      {
+        "case_id": "case-98519808431a68cf",
+        "stage": "question_starts:opgaven",
+        "accepted": true,
+        "features": {
+          "duplicate": "no",
+          "font_band": "normal",
+          "form": "standalone_number",
+          "x_band": "0.1",
+          "y_zone": "bottom"
+        },
+        "offsets": {},
+        "observation_count": 8,
+        "independent_exam_count": 2
+      },
+      {
+        "case_id": "case-a7288b3e37a30a1f",
+        "stage": "question_starts:opgaven",
+        "accepted": false,
+        "features": {
+          "duplicate": "yes",
+          "font_band": "normal",
+          "form": "sequence_warning",
+          "x_band": "0.15000000000000002",
+          "y_zone": "bottom"
+        },
+        "offsets": {},
+        "observation_count": 12,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-b06f7a458dc2e6e2",
+        "stage": "question_starts:opgaven",
+        "accepted": false,
+        "features": {
+          "duplicate": "yes",
+          "font_band": "normal",
+          "form": "sequence_warning",
+          "x_band": "0.15000000000000002",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 34,
+        "independent_exam_count": 3
+      },
+      {
+        "case_id": "case-b72f7d9bc5b1a533",
+        "stage": "question_starts:opgaven",
+        "accepted": false,
+        "features": {
+          "duplicate": "yes",
+          "font_band": "normal",
+          "form": "sequence_warning",
+          "x_band": "0.2",
+          "y_zone": "bottom"
+        },
+        "offsets": {},
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-c89c3ce45d327e63",
+        "stage": "question_starts:opgaven",
+        "accepted": false,
+        "features": {
+          "duplicate": "yes",
+          "font_band": "normal",
+          "form": "sequence_warning",
+          "x_band": "0.35000000000000003",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 2,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-caaa206461f33c7f",
+        "stage": "question_starts:opgaven",
+        "accepted": false,
+        "features": {
+          "duplicate": "yes",
+          "font_band": "normal",
+          "form": "sequence_warning",
+          "x_band": "0.2",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 107,
+        "independent_exam_count": 6
+      },
+      {
+        "case_id": "case-d2363e8cf5bd98ad",
+        "stage": "question_starts:opgaven",
+        "accepted": false,
+        "features": {
+          "duplicate": "yes",
+          "font_band": "normal",
+          "form": "sequence_warning",
+          "x_band": "0.2",
+          "y_zone": "top"
+        },
+        "offsets": {},
+        "observation_count": 5,
+        "independent_exam_count": 2
+      },
+      {
+        "case_id": "case-df97d46864155477",
+        "stage": "question_starts:opgaven",
+        "accepted": true,
+        "features": {
+          "duplicate": "no",
+          "font_band": "normal",
+          "form": "standalone_number",
+          "x_band": "0.15000000000000002",
+          "y_zone": "top"
+        },
+        "offsets": {},
+        "observation_count": 11,
+        "independent_exam_count": 5
+      },
+      {
+        "case_id": "case-e905b46e2e537f7d",
+        "stage": "question_starts:opgaven",
+        "accepted": true,
+        "features": {
+          "duplicate": "yes",
+          "font_band": "normal",
+          "form": "standalone_number",
+          "x_band": "0.1",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-e96040974fbbbdd6",
+        "stage": "question_starts:opgaven",
+        "accepted": true,
+        "features": {
+          "duplicate": "yes",
+          "font_band": "normal",
+          "form": "standalone_number",
+          "x_band": "0.15000000000000002",
+          "y_zone": "top"
+        },
+        "offsets": {},
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-ef4ce31633cfd89f",
+        "stage": "question_starts:opgaven",
+        "accepted": true,
+        "features": {
+          "duplicate": "yes",
+          "font_band": "normal",
+          "form": "standalone_number",
+          "x_band": "0.15000000000000002",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 25,
+        "independent_exam_count": 6
+      },
+      {
+        "case_id": "case-fdcb86e90fdcb2db",
+        "stage": "question_starts:opgaven",
+        "accepted": false,
+        "features": {
+          "duplicate": "yes",
+          "font_band": "normal",
+          "form": "sequence_warning",
+          "x_band": "0.25",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 2,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-632c074e883ab05f",
+        "stage": "question_starts:uitwerkbijlage",
+        "accepted": true,
+        "features": {
+          "duplicate": "no",
+          "font_band": "normal",
+          "form": "standalone_number",
+          "x_band": "0.15000000000000002",
+          "y_zone": "body"
+        },
+        "offsets": {},
+        "observation_count": 2,
+        "independent_exam_count": 1
+      }
+    ],
+    "case_count": 44,
+    "skipped_examples": 457,
+    "records_without_exam_id": 0,
+    "policy": {
+      "content_free": true,
+      "exam_ids_excluded": true,
+      "human_review_required": true,
+      "automatic_detector_changes": false
+    }
+  },
+  "layout_family_summary": {
+    "families": [
+      {
+        "signature": "vertical_zone=lower|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
+        "independent_exam_count": 2,
+        "example_count": 10
+      },
+      {
+        "signature": "vertical_zone=lower|fragment_height_band=short|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
+        "independent_exam_count": 2,
+        "example_count": 24
+      },
+      {
+        "signature": "vertical_zone=lower|fragment_height_band=short|page_shape=portrait|top_whitespace_band=normal|bottom_whitespace_band=broad",
+        "independent_exam_count": 2,
+        "example_count": 5
+      },
+      {
+        "signature": "vertical_zone=middle|fragment_height_band=long|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
+        "independent_exam_count": 2,
+        "example_count": 3
+      },
+      {
+        "signature": "vertical_zone=middle|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
+        "independent_exam_count": 2,
+        "example_count": 6
+      },
+      {
+        "signature": "vertical_zone=middle|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=normal",
+        "independent_exam_count": 2,
+        "example_count": 2
+      },
+      {
+        "signature": "vertical_zone=middle|fragment_height_band=short|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
+        "independent_exam_count": 2,
+        "example_count": 12
+      },
+      {
+        "signature": "vertical_zone=upper|fragment_height_band=long|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
+        "independent_exam_count": 2,
+        "example_count": 6
+      },
+      {
+        "signature": "vertical_zone=upper|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
+        "independent_exam_count": 2,
+        "example_count": 7
+      },
+      {
+        "signature": "vertical_zone=upper|fragment_height_band=short|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
+        "independent_exam_count": 2,
+        "example_count": 5
+      },
+      {
+        "signature": "vertical_zone=upper|fragment_height_band=short|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=normal",
+        "independent_exam_count": 2,
+        "example_count": 2
+      },
+      {
+        "signature": "vertical_zone=middle|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=normal|bottom_whitespace_band=broad",
+        "independent_exam_count": 1,
+        "example_count": 2
+      },
+      {
+        "signature": "vertical_zone=upper|fragment_height_band=long|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=normal",
+        "independent_exam_count": 1,
+        "example_count": 1
+      },
+      {
+        "signature": "vertical_zone=upper|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=normal",
+        "independent_exam_count": 1,
+        "example_count": 3
+      },
+      {
+        "signature": "vertical_zone=upper|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=normal|bottom_whitespace_band=broad",
+        "independent_exam_count": 1,
+        "example_count": 1
+      },
+      {
+        "signature": "vertical_zone=upper|fragment_height_band=short|page_shape=portrait|top_whitespace_band=normal|bottom_whitespace_band=normal",
+        "independent_exam_count": 1,
+        "example_count": 1
+      }
+    ],
+    "family_count": 16,
+    "skipped_examples": 0,
+    "policy": {
+      "exam_ids_excluded": true,
+      "incomplete_layouts_excluded": true,
+      "no_detector_changes": true
+    }
+  },
+  "policy": {
+    "contains_question_or_answer_text": false,
+    "contains_local_paths_or_ids": false,
+    "contains_pseudonymous_regression_features": true,
+    "no_automatic_detector_changes": true,
+    "teacher_review_required": true
+  }
+}
