@@ -37,6 +37,17 @@ REMOTE_PREFIX = "examenverwerker/0.19/"
 STATE_FILE = ".auto-update-state.json"
 STAGING_DIR = ".auto-update-staging"
 BACKUP_DIR = ".auto-update-backup"
+
+# Deze kleine bootstraplaag blijft bij een rollback op de huidige versie.
+# Zo blijft de rollbackpauze werken en kan de gebruiker updates later hervatten.
+ROLLBACK_BOOTSTRAP_FILES = {
+    "examenverwerker/auto_update.py",
+    "start.bat",
+    "start.ps1",
+    "enable-auto-updates.ps1",
+    "rollback-latest.ps1",
+    "resume-auto-updates.ps1",
+}
 TIMEOUT_SECONDS = 35
 MAX_FILE_BYTES = 60 * 1024 * 1024
 LOGGER = logging.getLogger("examenverwerker.auto_update")
@@ -410,8 +421,11 @@ def rollback_latest(project_root: Path) -> dict[str, Any]:
     overwritten = list(manifest.get("overwritten_files") or [])
     added = list(manifest.get("added_files") or [])
     deleted = list(manifest.get("deleted_files") or [])
-    restore_paths = sorted(set(overwritten + deleted))
-    remove_paths = sorted(set(added))
+    # Laat updater en start-/beheerbestanden staan. De nieuwere bootstrap
+    # moet de rollbackpauze herkennen; anders zou de oude updater de rollback
+    # bij de eerstvolgende start direct weer ongedaan maken.
+    restore_paths = sorted(set(overwritten + deleted) - ROLLBACK_BOOTSTRAP_FILES)
+    remove_paths = sorted(set(added) - ROLLBACK_BOOTSTRAP_FILES)
 
     # Controleer alle paden en back-ups voordat de eerste wijziging plaatsvindt.
     for relative in restore_paths:
@@ -450,6 +464,10 @@ def rollback_latest(project_root: Path) -> dict[str, Any]:
                     destination.unlink()
 
             restored_state = dict(previous_state)
+            restored_state["managed_files"] = sorted(
+                set(previous_state.get("managed_files", []))
+                | ROLLBACK_BOOTSTRAP_FILES
+            )
             restored_state["rollback_pin"] = previous_commit
             restored_state["rollback_from_commit"] = current_commit
             restored_state["rollback_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
