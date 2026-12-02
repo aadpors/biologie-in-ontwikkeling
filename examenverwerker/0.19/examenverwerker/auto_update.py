@@ -96,6 +96,7 @@ def _is_managed_program_file(relative_path: str) -> bool:
         "README.md", "CHANGELOG.md", "requirements.txt",
         "requirements-dev.txt", "start.bat",
         "start.ps1", "start-test.bat", "start-test.ps1",
+        "enable-auto-updates.ps1",
     }:
         return False
     protected_parts = {
