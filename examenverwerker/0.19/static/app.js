@@ -1233,6 +1233,10 @@ async function renderFinalReviewStage() {
     const unresolvedMismatches = () => result.questions.filter(question =>
       question.points_match === false && !String(notes[question.question_number] || '').trim()
     );
+    // Een ontbrekende scorevergelijking is een open controlepunt, geen akkoord.
+    const unverifiedScoreQuestions = () => result.questions.filter(
+      question => question.points_match == null
+    );
 
     const contextHtml = question => question.context.length
       ? question.context.map(context => `
@@ -1254,7 +1258,7 @@ async function renderFinalReviewStage() {
       <article class="analysis-card final-review-card" data-final-card="${question.question_number}">
         <div class="card-heading">
           <h3>Vraag ${question.question_number}</h3>
-          <span class="status-pill">${question.points_match === false ? 'Scoreverschil' : question.correctievoorschrift.length ? 'CV gekoppeld' : 'CV ontbreekt'}</span>
+          <span class="status-pill">${question.points_match === false ? 'Scoreverschil' : question.points_match == null ? 'Scorecontrole ontbreekt' : question.correctievoorschrift.length ? 'CV gekoppeld' : 'CV ontbreekt'}</span>
         </div>
 
         <h4>Gekoppelde context</h4>
@@ -1303,6 +1307,11 @@ async function renderFinalReviewStage() {
               <textarea rows="3" data-final-note="${question.question_number}">${escapeHtml(notes[question.question_number])}</textarea>
             </label>
           </section>
+        ` : question.points_match == null ? `
+          <section class="analysis-card">
+            <p class="form-error">De maximumscorevergelijking ontbreekt. Heropen de antwoordstap om de scores opnieuw te laten berekenen en controleer daarna de bronfragmenten.</p>
+            <button class="quiet" type="button" data-repair="antwoorden">Antwoorden en puntenscores opnieuw controleren</button>
+          </section>
         ` : ''}
 
         <details>
@@ -1322,9 +1331,13 @@ async function renderFinalReviewStage() {
     const overviewHtml = () => result.questions.map((question, index) => {
       const number = question.question_number;
       const isVisited = visited.has(number);
-      const hasIssue = question.points_match === false;
+      const hasIssue = question.points_match !== true;
       const label = hasIssue ? `${number} · !` : isVisited ? `${number} · ✓` : String(number);
-      return `<button class="quiet small" type="button" data-final-jump="${index}" aria-label="Ga naar vraag ${number}" title="${hasIssue ? 'Scoreverschil toelichten' : isVisited ? 'Bekeken' : 'Nog niet bekeken'}">${label}</button>`;
+      const issueTitle = question.points_match === false
+        ? 'Scoreverschil toelichten'
+        : question.points_match == null ? 'Puntenscore opnieuw controleren'
+        : isVisited ? 'Bekeken' : 'Nog niet bekeken';
+      return `<button class="quiet small" type="button" data-final-jump="${index}" aria-label="Ga naar vraag ${number}" title="${issueTitle}">${label}</button>`;
     }).join('');
 
     const collect = (markAllReviewed = false) => result.questions.map(question => ({
@@ -1379,7 +1392,7 @@ async function renderFinalReviewStage() {
         progress.textContent = `Vraag ${currentIndex + 1} van ${result.questions.length} · ${remaining} nog te bekijken`;
       }
       if (complete) {
-        complete.disabled = !allVisited() || unresolvedMismatches().length > 0 || completing;
+        complete.disabled = !allVisited() || unresolvedMismatches().length > 0 || unverifiedScoreQuestions().length > 0 || completing;
         complete.textContent = completing ? 'Eindcontrole afronden…' : 'Eindcontrole afronden';
       }
       panel.querySelectorAll('[data-final-jump]').forEach(button => {
@@ -1387,7 +1400,7 @@ async function renderFinalReviewStage() {
         button.classList.toggle('active', index === currentIndex);
         const question = result.questions[index];
         button.classList.toggle('candidate-suspect',
-          question.points_match === false && !String(notes[question.question_number] || '').trim());
+          question.points_match !== true && (question.points_match == null || !String(notes[question.question_number] || '').trim()));
       });
     };
 
@@ -1397,7 +1410,7 @@ async function renderFinalReviewStage() {
       panel.innerHTML = `
         <p class="eyebrow">FASE 9 · INTEGRALE EINDCONTROLE</p>
         <h2>Vraag voor vraag controleren</h2>
-        <p class="lead">Bekijk per vraag de context, opgave, eventuele uitwerkbijlage, correctievoorschrift en antwoord. Met Vorige en Volgende doorloop je het examen. Een toelichting is alleen nodig bij een afwijkende maximumscore.</p>
+        <p class="lead">Bekijk per vraag de context, opgave, eventuele uitwerkbijlage, correctievoorschrift en antwoord. Met Vorige en Volgende doorloop je het examen. Een afwijkende score vraagt om een toelichting; een ontbrekende scorevergelijking moet eerst in stap 12 worden hersteld.</p>
         <div class="notice" id="finalReviewProgress"></div>
         <div class="final-review-overview" style="display:flex;flex-wrap:wrap;gap:0.35rem;margin:0.75rem 0 1rem">
           ${overviewHtml()}
@@ -1456,7 +1469,7 @@ async function renderFinalReviewStage() {
       });
 
       $('#completeFinalReview').addEventListener('click', async () => {
-        if (completing || !allVisited() || unresolvedMismatches().length) return;
+        if (completing || !allVisited() || unresolvedMismatches().length || unverifiedScoreQuestions().length) return;
         completing = true;
         refreshControls();
         try {
