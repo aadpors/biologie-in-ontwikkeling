@@ -1321,20 +1321,25 @@ def restore_remote_data(root: Path) -> dict:
 
         database_info = manifest.get("database_snapshot") or {}
         database_path = str(database_info.get("path") or "")
+        local_database = root / "examenverwerker.sqlite3"
         if not database_path:
-            # Oudere synchronisaties hadden nog geen databaseback-up. Laat de
-            # huidige computer de eerste complete back-up publiceren, maar
-            # verzin geen restorebasis voor een tweede computer.
+            # Een bestaande computer met de oorspronkelijke SQLite-database
+            # mag de eerste complete momentopname publiceren. Een lege tweede
+            # computer mag dit oude bestandsarchief nadrukkelijk niet vervangen.
+            if not local_database.is_file():
+                raise GitHubSyncError(
+                    "GitHub bevat nog een oude bestandsback-up zonder database. "
+                    "Start eerst de computer waarop de oorspronkelijke examenbibliotheek "
+                    "staat en laat die de eerste complete databaseback-up publiceren."
+                )
             _status(
                 root, restore_checked=True, restore_blocked=False,
                 remote_data_status="legacy_remote_snapshot",
-                remote_data_message="De remote bestanden zijn ouder dan de databaseback-upfunctie. De volgende synchronisatie maakt een complete momentopname.",
+                remote_data_message="De remote bestanden zijn ouder dan de databaseback-upfunctie. De bestaande computer maakt bij de volgende synchronisatie een complete momentopname.",
             )
             return {"status": "legacy_remote_snapshot", "restored": False}
         if database_path != f"{SYNC_DATA_DIR}/database-snapshot.sqlite3.gz":
             raise GitHubSyncError("De remote databaseback-up verwijst naar een onverwacht pad.")
-
-        local_database = root / "examenverwerker.sqlite3"
         state = _read(root / STATE, {})
         baseline_hash = str(state.get("database_sha256") or "")
         remote_hash = str(database_info.get("sha256") or "")
