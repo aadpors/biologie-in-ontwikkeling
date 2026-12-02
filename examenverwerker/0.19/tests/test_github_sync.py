@@ -28,6 +28,7 @@ from examenverwerker.github_sync import (
     _repo_name,
     _request,
     _snapshot,
+    _portable_sqlite_snapshot,
     _source_markdown,
     get_status,
     synchronise,
@@ -208,6 +209,65 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
         self.assertEqual(entry["sha256"], original_hash)
         self.assertEqual(restored, original)
         self.assertTrue(all(len(files[chunk["path"]]) <= 100_000 for chunk in entry["chunks"]))
+
+    def test_portable_database_remaps_ids_and_preserves_publication_history(self):
+        """De remote database behoudt alle relaties zonder lokale exam-ID's."""
+        self._create_exam("local-id-that-must-not-leak", confirmed=True)
+        self.store.complete_step(
+            "local-id-that-must-not-leak",
+            "opgaven_starts",
+            {"accepted_questions": [1, 2]},
+        )
+        self.store.record_fragment_feedback(
+            "local-id-that-must-not-leak",
+            "opgaven_starts",
+            "source-hash",
+            {"candidate_count": 1},
+            {"examples": [{"question": 1, "accepted": True}]},
+            {"reviewed_by_user": True},
+        )
+        self.store.publish_exam("local-id-that-must-not-leak")
+
+        portable = _portable_sqlite_snapshot(self.store.db_path)
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "portable.sqlite3"
+            path.write_bytes(portable)
+            connection = sqlite3.connect(path)
+            connection.row_factory = sqlite3.Row
+            try:
+                self.assertEqual(connection.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+                self.assertEqual(connection.execute("PRAGMA foreign_key_check").fetchall(), [])
+                exam = connection.execute("SELECT id FROM exams").fetchone()
+                self.assertRegex(exam["id"], r"^[a-f0-9]{20}$")
+                self.assertNotEqual(exam["id"], "local-id-that-must-not-leak")
+
+                document = connection.execute(
+                    "SELECT id, exam_id, relative_path FROM documents"
+                ).fetchone()
+                self.assertEqual(document["exam_id"], exam["id"])
+                self.assertTrue(document["relative_path"].startswith(
+                    "exams/" + exam["id"] + "/"
+                ))
+
+                feedback = connection.execute(
+                    "SELECT exam_id FROM fragment_learning_feedback"
+                ).fetchone()
+                self.assertEqual(feedback["exam_id"], exam["id"])
+
+                publication = json.loads(connection.execute(
+                    "SELECT snapshot_json FROM publication_versions"
+                ).fetchone()["snapshot_json"])
+                self.assertEqual(publication["exam"]["id"], exam["id"])
+                self.assertEqual(publication["documents"][0]["exam_id"], exam["id"])
+                self.assertEqual(
+                    publication["documents"][0]["id"],
+                    document["id"],
+                )
+            finally:
+                connection.close()
+
+        # De actieve lokale database is door de export niet aangepast.
+        self.assertIsNotNone(self.store.get_exam("local-id-that-must-not-leak"))
 
     def test_snapshot_is_reproducible_when_local_data_did_not_change(self):
         self._create_exam("stable-exam", confirmed=True)
