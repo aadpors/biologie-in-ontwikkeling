@@ -37,6 +37,17 @@ De gesynchroniseerde export `learning/examenverwerker-leerdataset.json` gebruikt
 
 De vraagnummerkoppeling is in de export voor alle 292 vragen beoordeeld. Er zijn geen ontbrekende CV-koppelingen, extra CV-koppelingen of geregistreerde scoreverschillen.
 
+## Aanvullende diagnose op een echt examen
+
+De 0.19.15-CI-diagnose op het VWO-examen 2026 tijdvak 2 leverde het volgende op:
+
+- 39 verwachte vraagstarts in de opgaven; 39 gedetecteerd.
+- 39 verwachte vraagstarts in het correctievoorschrift; 39 gedetecteerd.
+- 39 van de 39 pixelcontroles vonden zichtbare donkere pixels op de positie van het vraagnummer.
+- De fragmentvoorstellen bevatten 39 vraagvoorstellen en 24 contextvoorstellen. Dit zijn automatische voorstellen, geen reeds door een docent bevestigde fragmenten.
+
+Deze diagnose controleert de detectie van vraagstarts en de aanwezigheid van de vraagnummerpixels. Zij bewijst niet dat alle context- en vraagfragmenten inhoudelijk perfect zijn uitgesneden; daarvoor blijft de visuele controle in de verwerker nodig.
+
 ## Gevonden aandachtspunten
 
 ### 1. Samengestelde bestandsnaam van CV-aanvulling
