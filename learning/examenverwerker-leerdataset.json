@@ -38349,8 +38349,9 @@
             "level": "vwo",
             "year": 2024,
             "period": 1,
-            "document_type": "correctievoorschrift",
-            "needs_confirmation": true
+            "document_type": "aanvulling_correctievoorschrift",
+            "needs_confirmation": true,
+            "suggested_document_type": "correctievoorschrift"
           }
         },
         {
@@ -56507,6 +56508,7 @@
         "cv_aanvulling": {
           "status": "complete",
           "evidence": {
+            "not_applicable": true,
             "reviewed": true,
             "not_required": true
           }
@@ -61391,6 +61393,22 @@
             "reviewed": true
           }
         },
+        "supplement_fragments": {
+          "status": "complete",
+          "evidence": {
+            "not_applicable": true,
+            "reviewed": true,
+            "not_required": true
+          }
+        },
+        "supplement_starts": {
+          "status": "complete",
+          "evidence": {
+            "not_applicable": true,
+            "reviewed": true,
+            "not_required": true
+          }
+        },
         "uitwerk_fragments": {
           "status": "complete",
           "evidence": {
@@ -61501,7 +61519,7 @@
           }
         }
       },
-      "reviewed_step_count": 13,
+      "reviewed_step_count": 15,
       "reviewed_steps": [
         "antwoorden",
         "cv_aanvulling",
@@ -61514,6 +61532,8 @@
         "publicatie",
         "relaties",
         "snippets",
+        "supplement_fragments",
+        "supplement_starts",
         "uitwerk_fragments",
         "uitwerk_starts"
       ],
