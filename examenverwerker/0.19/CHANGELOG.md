@@ -1,4 +1,16 @@
-# Wijzigingen Examenverwerker 0.19.16
+# Wijzigingen Examenverwerker 0.19.17
+
+## 0.19.17 — gegevensborging tussen computers en gecontroleerde programmaverbetering
+- Maak met de SQLite-back-up-API een consistente portable momentopname; upload nooit het actieve databasebestand rechtstreeks.
+- Gebruik stabiele examensleutels en hernummer lokale database-ID's. Verwijder absolute lokale paden en tijdelijke browser-/base64-previewdata uit de remote kopie.
+- Synchroniseer ook onafgeronde imports en hun bronbestanden, zodat een tweede computer het werk kan hervatten.
+- Splits grote bestanden in gehashte chunks en publiceer het manifest pas nadat alle gegevensbatches zijn bevestigd.
+- Behoud de laatst bevestigde databasebasis in checkpoints; hervat uploads na offline storingen en herstart.
+- Herstel remote gegevens vóórdat de lokale database wordt geopend. Maak eerst een lokale herstelkopie en blokkeer conflicten zonder stilzwijgend te overschrijven.
+- Voeg een handmatige workflowanalyse toe met veldniveauverschillen tussen automatische voorstellen en docentbeslissingen, plus regressie- en dekkingsinformatie. Het analysepakket bevat geen vraag-/antwoordteksten en wijzigt geen detector automatisch.
+- Bewaar vijf rollbacksets; voeg expliciete PowerShell-acties toe voor terugzetten en hervatten van automatische updates.
+- Archiveer verouderde audits en blauwdrukken; verwijder ongebruikte lege leerdata-placeholders.
+- Voeg regressietests toe voor herstel op een tweede computer, onafgeronde imports, retries, chunks, manifestvolgorde, ID-hernummering, privacy en rollback.
 
 ## Automatische programmaupdates
 - Controleer bij iedere start de actuele commit van de vaste branch `bouw/examenverwerker-0.19-voorzichtig`.
@@ -10,9 +22,7 @@
 - Bij een ontbrekende internetverbinding start de bestaande lokale versie gewoon door.
 - Voeg regressietests toe voor padbeveiliging, Git-hashcontrole en uitsluiting van lokale gegevens.
 
-# Wijzigingen Examenverwerker 0.19.16
-
-## GitHub-synchronisatie: branchbewaking en diagnostiekexport
+## 0.19.16 — branchbewaking en diagnostiekexport
 - Sanitizeer JSON-caches recursief vóór upload: lokale paden, tijdelijke afbeeldings-URL's en base64-previewdata worden verwijderd; ongeldige JSON wordt overgeslagen. Losse TXT-bestanden worden niet geüpload.
 - Plaats alle gesynchroniseerde examens, bronregisters, leerdata, diagnostiek en het synchronisatiemanifest onder `examenverwerker/0.19/synced-data/`; de hoofdmap en README van de Bioscope-site blijven onaangeroerd.
 
