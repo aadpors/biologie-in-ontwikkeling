@@ -212,9 +212,16 @@ def _repo_name(value: str) -> str:
 def save_configuration(root: Path, repository: str, token: str, branch: str = DEFAULT_BRANCH) -> dict:
     """Test de verbinding en sla het geheim uitsluitend in de OS-kluis op."""
     repository = _repo_name(repository)
-    branch = str(branch or "main").strip()
+    branch = str(branch or DEFAULT_BRANCH).strip()
     if not re.fullmatch(r"[A-Za-z0-9._/-]{1,120}", branch) or branch.startswith("/"):
         raise GitHubSyncError("De branchnaam is ongeldig.")
+    # Deze ontwikkel- en beoordelingsronde is bewust aan één branch gebonden.
+    # Voorkom dat een oude lokale configuratie of een handmatige wijziging
+    # gegevens naar main of een andere tak stuurt.
+    if branch != DEFAULT_BRANCH:
+        raise GitHubSyncError(
+            f"Voor deze synchronisatie is uitsluitend branch '{DEFAULT_BRANCH}' toegestaan."
+        )
     try:
         import keyring
     except ImportError as exc:
@@ -275,6 +282,8 @@ def get_status(root: Path) -> dict:
             })
             _write(root / STATUS, status)
     repository = str(config.get("repository") or "")
+    stored_branch = str(config.get("branch") or DEFAULT_BRANCH)
+    branch_is_allowed = stored_branch == DEFAULT_BRANCH
     available = False
     if repository:
         try:
@@ -283,9 +292,11 @@ def get_status(root: Path) -> dict:
         except Exception:
             available = False
     return {
-        "configured": bool(repository and available),
+        "configured": bool(repository and available and branch_is_allowed),
         "repository": repository,
-        "branch": config.get("branch", DEFAULT_BRANCH),
+        # Toon de toegestane branch zodat een oude configuratie die nog main
+        # bevat via het instellingenvenster veilig kan worden bijgewerkt.
+        "branch": DEFAULT_BRANCH,
         "visibility": config.get("repository_visibility", "unknown"),
         "running": bool(status.get("running", False)),
         "last_status": status.get("last_status", "not_started"),
@@ -687,6 +698,11 @@ def synchronise(root: Path, store: Any) -> dict:
     config = _config(root)
     repository = _repo_name(config.get("repository", ""))
     branch = str(config.get("branch") or DEFAULT_BRANCH)
+    if branch != DEFAULT_BRANCH:
+        raise GitHubSyncError(
+            f"Synchronisatie geblokkeerd: alleen branch '{DEFAULT_BRANCH}' is toegestaan. "
+            "Open de synchronisatie-instellingen en sla de verbinding opnieuw op."
+        )
     token = _token(repository)
     files, warnings = _snapshot(root, store)
     state = _read(root / STATE, {})
