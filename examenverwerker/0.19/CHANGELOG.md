@@ -1,5 +1,13 @@
 # Wijzigingen Examenverwerker 0.19.15
 
+## Herstel CV-herkenning antwoord F
+
+- De antwoordherkenning accepteerde tot nu toe alleen antwoordletters A-E. Correctievoorschriften met antwoord F werden daardoor ten onrechte als open antwoord weergegeven.
+- Breid de herkenning van losse, inline en tabelvormige meerkeuzeantwoorden uit naar A-F.
+- Pas dezelfde letterreeks toe in de echte-examendiagnostiek, zodat de diagnosefilter antwoord F niet meer afwijst.
+- Voeg regressietests toe voor HAVO 2026 tijdvak 2, vragen 4 en 32: antwoord F met maximumscore 2 moet als meerkeuzeantwoord worden herkend en de score moet worden uitgelezen.
+
+
 ## 0.19.15 — herkenning van aanvullingen op het correctievoorschrift
 
 - Herken de samengestelde officiële bestandsnaamsuffixen `-c-a` en `-c-a1_0` als aanvulling op het correctievoorschrift.
