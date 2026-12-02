@@ -19,13 +19,13 @@ from .question_analysis import _ocr_image_text
 # Veel Cito-correctievoorschriften plaatsen het antwoord en de score naast
 # elkaar. Deze patronen zijn bewust strikt: een losse letter midden in tekst
 # is geen bewijs voor een meerkeuzeantwoord.
-MC_LINE = re.compile(r"^\s*([A-E])\s+([012])\s*$", re.IGNORECASE)
-MC_INLINE = re.compile(r"^\s*([A-E])\s{2,}([012])\s*$", re.IGNORECASE)
+MC_LINE = re.compile(r"^\s*([A-F])\s+([012])\s*$", re.IGNORECASE)
+MC_INLINE = re.compile(r"^\s*([A-F])\s{2,}([012])\s*$", re.IGNORECASE)
 # Sommige PDF-tekstextracties voegen de vraagnummerkolom, antwoordkolom en
 # scorekolom samen tot één regel, bijvoorbeeld "2 B 2". Binnen het fragment
 # van vraag 2 is dat een eenduidig patroon; buiten dat fragment gebruiken we
 # deze regex niet om te voorkomen dat een willekeurige tabelrij wordt gelezen.
-MC_TABLE_LINE = re.compile(r"^\s*(\d{1,2})\s+([A-E])\s+([012])\s*$", re.IGNORECASE)
+MC_TABLE_LINE = re.compile(r"^\s*(\d{1,2})\s+([A-F])\s+([012])\s*$", re.IGNORECASE)
 CLOSED_LINE = re.compile(r"^\s*(\d{1,2})\s+(juist|onjuist|wel|geen|niet|meer|minder|hoger|lager|ja|nee)\s*$", re.IGNORECASE)
 MAX_SCORE = re.compile(r"(?:maximum\s*score|max\.?\s*score|maxscore|score\s*(?:maximum|max\.?))\s*[:：=–-]?\s*(\d{1,2})", re.IGNORECASE)
 
@@ -96,7 +96,7 @@ def detect_cv_answer(text: str, question_number: int | None = None) -> dict[str,
             mc_candidates.append(table_match.group(2).upper())
     if len(set(mc_candidates)) == 1:
         return {"answer_kind": "meerkeuze", "answer_text": mc_candidates[0],
-                "confidence": "middel", "reason": "Een losse antwoordletter met scorekolom is gevonden."}
+                "confidence": "middel", "reason": "Een losse antwoordletter A-F met scorekolom is gevonden."}
     if len(set(mc_candidates)) > 1:
         return {"answer_kind": "handmatig", "answer_text": "", "confidence": "laag",
                 "reason": "Meerdere mogelijke antwoordletters gevonden; handmatige controle nodig."}
