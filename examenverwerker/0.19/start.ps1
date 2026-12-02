@@ -40,7 +40,7 @@ if (-not (Test-Path $Updater)) {
     try {
         $UpdaterDirectory = Split-Path $Updater -Parent
         New-Item -ItemType Directory -Force -Path $UpdaterDirectory | Out-Null
-        $UpdaterUrl = 'https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.19-voorzichtig/examenverwerker/0.19/examenverwerker/auto_update.py'
+        $UpdaterUrl = 'https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.19-voorzichtig/examenverwerker/0.19/examenverwerker/auto_update.py?cache=' + [guid]::NewGuid().ToString('N')
         Invoke-WebRequest -Uri $UpdaterUrl -OutFile $Updater -TimeoutSec 20 -UseBasicParsing
     }
     catch {
