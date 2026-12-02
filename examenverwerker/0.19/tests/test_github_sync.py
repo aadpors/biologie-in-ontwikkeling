@@ -199,6 +199,7 @@ class FragmentRecoveryMappingTests(unittest.TestCase):
         # oorzaak van een misleidende herstelknop bij afwijkende stapnummers.
         self.assertIn("if (!target)", frontend)
         self.assertNotIn("recoveryMap[recoveryStep] || recoveryMap[3]", frontend)
+        self.assertNotIn("recoveryMatch ? Number(recoveryMatch[1]) : 3", frontend)
 
 
 class GitHubSyncValidationTests(unittest.TestCase):
