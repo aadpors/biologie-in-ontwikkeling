@@ -875,8 +875,6 @@ def restore_remote_data(root: Path) -> dict:
 
         database_info = manifest.get("database_snapshot") or {}
         database_path = str(database_info.get("path") or "")
-        if database_path != f"{SYNC_DATA_DIR}/database-snapshot.sqlite3.gz":
-            raise GitHubSyncError("De remote databaseback-up verwijst naar een onverwacht pad.")
         if not database_path:
             # Oudere synchronisaties hadden nog geen databaseback-up. Laat de
             # huidige computer de eerste complete back-up publiceren, maar
@@ -887,6 +885,8 @@ def restore_remote_data(root: Path) -> dict:
                 remote_data_message="De remote bestanden zijn ouder dan de databaseback-upfunctie. De volgende synchronisatie maakt een complete momentopname.",
             )
             return {"status": "legacy_remote_snapshot", "restored": False}
+        if database_path != f"{SYNC_DATA_DIR}/database-snapshot.sqlite3.gz":
+            raise GitHubSyncError("De remote databaseback-up verwijst naar een onverwacht pad.")
 
         local_database = root / "examenverwerker.sqlite3"
         state = _read(root / STATE, {})
