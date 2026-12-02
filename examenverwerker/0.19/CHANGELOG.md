@@ -1,4 +1,10 @@
-# Wijzigingen Examenverwerker 0.19.14
+# Wijzigingen Examenverwerker 0.19.15
+
+## 0.19.15 — herkenning van aanvullingen op het correctievoorschrift
+
+- Herken de samengestelde officiële bestandsnaamsuffixen `-c-a` en `-c-a1_0` als aanvulling op het correctievoorschrift.
+- Geef de specifiekere aanvullingcode voorrang op de algemene correctievoorschriftcode `-c`.
+- Voeg regressietests toe op basis van twee daadwerkelijk gesynchroniseerde examenbestanden.
 
 ## 0.19.14 — robuuste, hervatbare GitHub-synchronisatie
 
