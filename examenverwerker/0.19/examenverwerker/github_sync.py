@@ -324,6 +324,12 @@ def get_status(root: Path) -> dict:
         "current_file": str(status.get("current_file") or ""),
         "batch_number": int(status.get("batch_number", 0) or 0),
         "total_batches": int(status.get("total_batches", 0) or 0),
+        # Herstelstatus is afzonderlijk zichtbaar; een blokkade mag niet
+        # verdwijnen achter de gewone uploadvoortgang.
+        "restore_checked": bool(status.get("restore_checked", False)),
+        "restore_blocked": bool(status.get("restore_blocked", False)),
+        "remote_data_status": str(status.get("remote_data_status") or "not_checked"),
+        "remote_data_message": str(status.get("remote_data_message") or ""),
     }
 
 
