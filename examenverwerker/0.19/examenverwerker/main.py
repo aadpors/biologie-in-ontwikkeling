@@ -2894,6 +2894,15 @@ def get_relations(exam_id: str):
          "cv_max_points": item["cv_max_points"]}
         for item in questions if item["points_match"] is False
     ]
+    # Een ontbrekende score is geen scoreovereenkomst. Houd deze vragen apart
+    # van echte verschillen, zodat een lege waarde niet stilzwijgend als
+    # 'geen afwijking' wordt behandeld.
+    unverified_scores = [
+        {"question_number": item["question_number"],
+         "opgaven_max_points": item["max_points"],
+         "cv_max_points": item["cv_max_points"]}
+        for item in questions if item["points_match"] is None
+    ]
     answer_numbers = set(cv_scores)
     # De vraaganalyse en antwoordherkenning leveren ook onzekerheden op die
     # eerder al inhoudelijk zijn goedgekeurd. Toon ze hier nogmaals als
@@ -2911,6 +2920,7 @@ def get_relations(exam_id: str):
             "missing_answers": sorted((opgaven & cv) - answer_numbers),
             "extra_answers": sorted(answer_numbers - opgaven),
             "score_mismatches": score_mismatches,
+            "unverified_scores": unverified_scores,
             "uncertain_analysis": uncertain_analysis,
             "uncertain_answers": uncertain_answers,
             "uitwerk_questions": sorted(uitwerk)}
@@ -2961,6 +2971,7 @@ def save_relations_review(exam_id: str, payload: dict):
         "missing_cv": result["missing_cv"],
         "extra_cv": result["extra_cv"],
         "score_mismatches": result["score_mismatches"],
+        "unverified_scores": result["unverified_scores"],
     }
     # Ook toelichtingen worden automatisch opgeslagen. Behoud een afgeronde
     # status wanneer een vertraagde autosave exact hetzelfde bewijs bevat.
@@ -2975,7 +2986,12 @@ def save_relations_review(exam_id: str, payload: dict):
     return {
         "ok": True, **evidence,
         "unresolved_score_mismatches": unresolved_scores,
-        "complete": not result["missing_cv"] and not result["extra_cv"] and not result["missing_answers"] and not result["extra_answers"] and not unresolved_scores,
+        "unverified_scores": result["unverified_scores"],
+        "complete": (
+            not result["missing_cv"] and not result["extra_cv"]
+            and not result["missing_answers"] and not result["extra_answers"]
+            and not unresolved_scores and not result["unverified_scores"]
+        ),
     }
 
 
@@ -3475,9 +3491,14 @@ def get_final_review(exam_id: str):
             "url": f"/api/exams/{exam_id}/documents/{document['id']}/file",
         }
 
+    unverified_scores = [
+        item["question_number"] for item in questions
+        if item["points_match"] is None
+    ]
     return {
         "question_count": len(questions),
         "questions": questions,
+        "unverified_scores": unverified_scores,
         "uitwerkbijlage_document": workbook_document,
     }
 
@@ -3550,8 +3571,14 @@ def save_final_review(exam_id: str, payload: dict):
         not next(item for item in cleaned if item["question_number"] == number)["resolution_note"].strip()
         for number in expected
     )
+    unverified_scores = sorted(
+        number for number in expected
+        if analysis_by.get(number, {}).get("max_points") is None
+        or answers_by.get(number, {}).get("cv_max_points") is None
+    )
     return {"ok": True, **evidence,
-            "complete": evidence["reviewed_all_questions"] and not unresolved}
+            "unverified_scores": unverified_scores,
+            "complete": evidence["reviewed_all_questions"] and not unresolved and not unverified_scores}
 
 
 @app.get("/api/context-images/{exam_id}/{filename}")
@@ -3776,6 +3803,17 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
             raise HTTPException(422, "Er ontbreken antwoordrecords bij vraag/vraagvragen: " + str(previous["missing_answers"]))
         if previous.get("extra_answers"):
             raise HTTPException(422, "Er zijn antwoordrecords zonder overeenkomstige opgave: " + str(previous["extra_answers"]))
+        # Bereken deze controle opnieuw uit de actuele bronstappen. Een oude
+        # opgeslagen relatiesnapshot mag ontbrekende puntenscores niet verbergen.
+        current_relations = get_relations(exam_id)
+        if current_relations.get("unverified_scores"):
+            numbers = [str(item["question_number"]) for item in current_relations["unverified_scores"]]
+            raise HTTPException(
+                422,
+                "De maximumscorevergelijking ontbreekt nog bij vraag/vraagvragen: "
+                + ", ".join(numbers)
+                + ". Heropen stap 12 (Antwoorden) en controleer de puntenscores opnieuw."
+            )
         # Een scoreverschil is geen automatische fout: het kan bijvoorbeeld
         # ontstaan door een gewijzigde beoordelingsregel. Wel moet stap 11
         # vastleggen waarom de twee maximumscores bewust niet gelijk zijn.
@@ -3817,6 +3855,18 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
             and answers_by[number].get("cv_max_points") is not None
             and analysis_by[number].get("max_points") != answers_by[number].get("cv_max_points")
         }
+        unverified = sorted(
+            number for number in expected
+            if analysis_by.get(number, {}).get("max_points") is None
+            or answers_by.get(number, {}).get("cv_max_points") is None
+        )
+        if unverified:
+            raise HTTPException(
+                422,
+                "De maximumscorevergelijking ontbreekt nog bij vraag/vraagvragen: "
+                + ", ".join(map(str, unverified))
+                + ". Heropen stap 12 (Antwoorden) en controleer de puntenscores opnieuw."
+            )
         unresolved = [item["question_number"] for item in questions
                       if item["question_number"] in mismatched and not item.get("resolution_note", "").strip()]
         if unresolved:
