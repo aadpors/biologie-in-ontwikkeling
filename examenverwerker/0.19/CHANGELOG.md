@@ -1,3 +1,13 @@
+# Wijzigingen Examenverwerker 0.19.18
+
+## 0.19.18 — visuele controle van opgeslagen fragmentgrenzen
+- Breid de handmatige analyseactie uit met een inventaris van alle aanwezige `exam-long.png`-afbeeldingen en hun opgeslagen fragmentselecties.
+- Genereer afzonderlijke overlay-afbeeldingen met boven- en ondergrenzen, vraag-/contextlabels, paginakoppeling en kenmerken van de bladspiegel.
+- Markeer coördinaten die niet meer overeenkomen met de actuele afbeelding; teken deze grenzen gestippeld en pas ze niet automatisch aan.
+- Leg per grens een menselijke beoordeling vast als nog openstaand: te hoog, te laag of correct. De analyse wijzigt geen opgeslagen docentbeslissingen of detectorregels.
+- Synchroniseer de overlay-afbeeldingen samen met de drie nieuwste analysepakketten en herstel ze op een tweede computer.
+- Voeg regressietests toe voor bronintegriteit, verouderde coördinaten, analyse-retentie en herstel van overlaybestanden.
+
 # Wijzigingen Examenverwerker 0.19.17
 
 ## 0.19.17 — gegevensborging tussen computers en gecontroleerde programmaverbetering
