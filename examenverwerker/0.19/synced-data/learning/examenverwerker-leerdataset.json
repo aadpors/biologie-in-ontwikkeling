@@ -4,7 +4,7 @@
   "exam_count": 9,
   "reviewed_exam_count": 9,
   "holdout_candidate_count": 0,
-  "feedback_record_count": 50,
+  "feedback_record_count": 52,
   "exams": [
     {
       "exam_key": "564b6b3a936efeb7cc0b",
@@ -29806,6 +29806,955 @@
             "confirmed": true
           }
         },
+        "opgaven_fragments": {
+          "status": "complete",
+          "evidence": {
+            "stitched_selections": [
+              {
+                "id": "auto-context-before-p2-q1",
+                "type": "context",
+                "top": 123.0,
+                "bottom": 726.0,
+                "question_numbers": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "page_number": 2,
+                "page_anchor_question_number": 1,
+                "label": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina"
+              },
+              {
+                "id": "auto-vraag-1-1",
+                "type": "vraag",
+                "top": 737.0,
+                "bottom": 940.0,
+                "question_numbers": [
+                  1
+                ],
+                "page_number": 2,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 0.0,
+                "page_bottom": 948.0
+              },
+              {
+                "id": "auto-vraag-2-2",
+                "type": "vraag",
+                "top": 1005.0,
+                "bottom": 1168.0,
+                "question_numbers": [
+                  2
+                ],
+                "page_number": 3,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 948.0,
+                "page_bottom": 1926.0
+              },
+              {
+                "id": "auto-vraag-3-3",
+                "type": "vraag",
+                "top": 1186.0,
+                "bottom": 1314.0,
+                "question_numbers": [
+                  3
+                ],
+                "page_number": 3,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 948.0,
+                "page_bottom": 1926.0
+              },
+              {
+                "id": "fragment-1796245110058-59",
+                "type": "context",
+                "top": 1330.0,
+                "bottom": 1600.0,
+                "question_numbers": [
+                  4,
+                  5
+                ],
+                "page_number": 3,
+                "page_anchor_question_number": 2,
+                "label": ""
+              },
+              {
+                "id": "auto-vraag-4-4",
+                "type": "vraag",
+                "top": 1606.0,
+                "bottom": 1907.0,
+                "question_numbers": [
+                  4
+                ],
+                "page_number": 3,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 948.0,
+                "page_bottom": 1926.0
+              },
+              {
+                "id": "auto-vraag-5-5",
+                "type": "vraag",
+                "top": 1983.0,
+                "bottom": 2017.0,
+                "question_numbers": [
+                  5
+                ],
+                "page_number": 4,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 1926.0,
+                "page_bottom": 2904.0
+              },
+              {
+                "id": "auto-vraag-6-6",
+                "type": "vraag",
+                "top": 2039.0,
+                "bottom": 2879.0,
+                "question_numbers": [
+                  6
+                ],
+                "page_number": 4,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 1926.0,
+                "page_bottom": 2904.0
+              },
+              {
+                "id": "auto-context-before-p5-q7",
+                "type": "context",
+                "top": 2960.0,
+                "bottom": 3629.0,
+                "question_numbers": [
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13
+                ],
+                "page_number": 5,
+                "page_anchor_question_number": 7,
+                "label": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina"
+              },
+              {
+                "id": "auto-vraag-7-7",
+                "type": "vraag",
+                "top": 3638.0,
+                "bottom": 3823.0,
+                "question_numbers": [
+                  7
+                ],
+                "page_number": 5,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 2904.0,
+                "page_bottom": 3831.0
+              },
+              {
+                "id": "auto-vraag-8-8",
+                "type": "vraag",
+                "top": 3888.0,
+                "bottom": 4559.0,
+                "question_numbers": [
+                  8
+                ],
+                "page_number": 6,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 3831.0,
+                "page_bottom": 4717.0
+              },
+              {
+                "id": "fragment-1796243436203-57",
+                "type": "context",
+                "top": 4580.0,
+                "bottom": 4709.0,
+                "question_numbers": [
+                  9
+                ],
+                "page_number": 6,
+                "page_anchor_question_number": 8,
+                "label": ""
+              },
+              {
+                "id": "auto-vraag-9-9",
+                "type": "vraag",
+                "top": 4774.0,
+                "bottom": 4937.0,
+                "question_numbers": [
+                  9
+                ],
+                "page_number": 7,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 4717.0,
+                "page_bottom": 5660.0
+              },
+              {
+                "id": "auto-context-between-p7-9-10",
+                "type": "context",
+                "top": 4947.0,
+                "bottom": 5195.0,
+                "question_numbers": [
+                  10,
+                  13
+                ],
+                "page_number": 7,
+                "page_anchor_question_number": 9,
+                "label": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina"
+              },
+              {
+                "id": "auto-vraag-10-10",
+                "type": "vraag",
+                "top": 5205.0,
+                "bottom": 5256.0,
+                "question_numbers": [
+                  10
+                ],
+                "page_number": 7,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 4717.0,
+                "page_bottom": 5660.0
+              },
+              {
+                "id": "auto-context-between-p7-10-11",
+                "type": "context",
+                "top": 5266.0,
+                "bottom": 5570.0,
+                "question_numbers": [
+                  11,
+                  13
+                ],
+                "page_number": 7,
+                "page_anchor_question_number": 9,
+                "label": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina"
+              },
+              {
+                "id": "auto-vraag-11-11",
+                "type": "vraag",
+                "top": 5580.0,
+                "bottom": 5652.0,
+                "question_numbers": [
+                  11
+                ],
+                "page_number": 7,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 4717.0,
+                "page_bottom": 5660.0
+              },
+              {
+                "id": "auto-context-before-p8-q12",
+                "type": "context",
+                "top": 5704.0,
+                "bottom": 6165.0,
+                "question_numbers": [
+                  12,
+                  13
+                ],
+                "page_number": 8,
+                "page_anchor_question_number": 12,
+                "label": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina"
+              },
+              {
+                "id": "auto-vraag-12-12",
+                "type": "vraag",
+                "top": 6176.0,
+                "bottom": 6263.0,
+                "question_numbers": [
+                  12
+                ],
+                "page_number": 8,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 5660.0,
+                "page_bottom": 6481.0
+              },
+              {
+                "id": "auto-vraag-13-13",
+                "type": "vraag",
+                "top": 6289.0,
+                "bottom": 6473.0,
+                "question_numbers": [
+                  13
+                ],
+                "page_number": 8,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 5660.0,
+                "page_bottom": 6481.0
+              },
+              {
+                "id": "auto-context-before-p9-q14",
+                "type": "context",
+                "top": 6537.0,
+                "bottom": 7340.0,
+                "question_numbers": [
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20,
+                  21,
+                  22,
+                  23,
+                  24
+                ],
+                "page_number": 9,
+                "page_anchor_question_number": 14,
+                "label": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina"
+              },
+              {
+                "id": "auto-vraag-14-14",
+                "type": "vraag",
+                "top": 7351.0,
+                "bottom": 7386.0,
+                "question_numbers": [
+                  14
+                ],
+                "page_number": 9,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 6481.0,
+                "page_bottom": 7394.0
+              },
+              {
+                "id": "auto-context-before-p10-q15",
+                "type": "context",
+                "top": 7438.0,
+                "bottom": 7590.0,
+                "question_numbers": [
+                  15,
+                  16,
+                  21,
+                  24
+                ],
+                "page_number": 10,
+                "page_anchor_question_number": 15,
+                "label": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina"
+              },
+              {
+                "id": "auto-vraag-15-15",
+                "type": "vraag",
+                "top": 7601.0,
+                "bottom": 7635.0,
+                "question_numbers": [
+                  15
+                ],
+                "page_number": 10,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 7394.0,
+                "page_bottom": 8314.0
+              },
+              {
+                "id": "auto-vraag-16-16",
+                "type": "vraag",
+                "top": 7657.0,
+                "bottom": 7820.0,
+                "question_numbers": [
+                  16
+                ],
+                "page_number": 10,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 7394.0,
+                "page_bottom": 8314.0
+              },
+              {
+                "id": "auto-context-between-p10-16-17",
+                "type": "context",
+                "top": 7831.0,
+                "bottom": 7906.0,
+                "question_numbers": [
+                  17,
+                  18
+                ],
+                "page_number": 10,
+                "page_anchor_question_number": 15,
+                "label": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina"
+              },
+              {
+                "id": "auto-vraag-17-17",
+                "type": "vraag",
+                "top": 7919.0,
+                "bottom": 7990.0,
+                "question_numbers": [
+                  17
+                ],
+                "page_number": 10,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 7394.0,
+                "page_bottom": 8314.0
+              },
+              {
+                "id": "fragment-1796244630736-58",
+                "type": "context",
+                "top": 8013.0,
+                "bottom": 8249.0,
+                "question_numbers": [
+                  18,
+                  19
+                ],
+                "page_number": 10,
+                "page_anchor_question_number": 15,
+                "label": ""
+              },
+              {
+                "id": "auto-vraag-18-18",
+                "type": "vraag",
+                "top": 8271.0,
+                "bottom": 8306.0,
+                "question_numbers": [
+                  18
+                ],
+                "page_number": 10,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 7394.0,
+                "page_bottom": 8314.0
+              },
+              {
+                "id": "auto-vraag-19-19",
+                "type": "vraag",
+                "top": 8371.0,
+                "bottom": 8462.0,
+                "question_numbers": [
+                  19
+                ],
+                "page_number": 11,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 8314.0,
+                "page_bottom": 9194.0
+              },
+              {
+                "id": "auto-vraag-20-20",
+                "type": "vraag",
+                "top": 8483.0,
+                "bottom": 9186.0,
+                "question_numbers": [
+                  20
+                ],
+                "page_number": 11,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 8314.0,
+                "page_bottom": 9194.0
+              },
+              {
+                "id": "auto-vraag-21-21",
+                "type": "vraag",
+                "top": 9251.0,
+                "bottom": 9360.0,
+                "question_numbers": [
+                  21
+                ],
+                "page_number": 12,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 9194.0,
+                "page_bottom": 9987.0
+              },
+              {
+                "id": "auto-context-between-p12-21-22",
+                "type": "context",
+                "top": 9369.0,
+                "bottom": 9483.0,
+                "question_numbers": [
+                  22,
+                  23,
+                  24
+                ],
+                "page_number": 12,
+                "page_anchor_question_number": 21,
+                "label": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina"
+              },
+              {
+                "id": "auto-vraag-22-22",
+                "type": "vraag",
+                "top": 9494.0,
+                "bottom": 9567.0,
+                "question_numbers": [
+                  22
+                ],
+                "page_number": 12,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 9194.0,
+                "page_bottom": 9987.0
+              },
+              {
+                "id": "auto-vraag-23-23",
+                "type": "vraag",
+                "top": 9588.0,
+                "bottom": 9697.0,
+                "question_numbers": [
+                  23
+                ],
+                "page_number": 12,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 9194.0,
+                "page_bottom": 9987.0
+              },
+              {
+                "id": "auto-vraag-24-24",
+                "type": "vraag",
+                "top": 9719.0,
+                "bottom": 9979.0,
+                "question_numbers": [
+                  24
+                ],
+                "page_number": 12,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 9194.0,
+                "page_bottom": 9987.0
+              },
+              {
+                "id": "auto-context-before-p13-q25",
+                "type": "context",
+                "top": 10043.0,
+                "bottom": 10712.0,
+                "question_numbers": [
+                  25,
+                  26,
+                  27,
+                  28,
+                  29,
+                  30,
+                  31,
+                  32,
+                  33
+                ],
+                "page_number": 13,
+                "page_anchor_question_number": 25,
+                "label": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina"
+              },
+              {
+                "id": "auto-vraag-25-25",
+                "type": "vraag",
+                "top": 10721.0,
+                "bottom": 10851.0,
+                "question_numbers": [
+                  25
+                ],
+                "page_number": 13,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 9987.0,
+                "page_bottom": 10859.0
+              },
+              {
+                "id": "auto-context-before-p14-q26",
+                "type": "context",
+                "top": 10903.0,
+                "bottom": 11128.0,
+                "question_numbers": [
+                  26,
+                  27
+                ],
+                "page_number": 14,
+                "page_anchor_question_number": 26,
+                "label": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina"
+              },
+              {
+                "id": "auto-vraag-26-26",
+                "type": "vraag",
+                "top": 11141.0,
+                "bottom": 11363.0,
+                "question_numbers": [
+                  26
+                ],
+                "page_number": 14,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 10859.0,
+                "page_bottom": 11540.0
+              },
+              {
+                "id": "auto-vraag-27-27",
+                "type": "vraag",
+                "top": 11384.0,
+                "bottom": 11532.0,
+                "question_numbers": [
+                  27
+                ],
+                "page_number": 14,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 10859.0,
+                "page_bottom": 11540.0
+              },
+              {
+                "id": "auto-vraag-28-28",
+                "type": "vraag",
+                "top": 11597.0,
+                "bottom": 11816.0,
+                "question_numbers": [
+                  28
+                ],
+                "page_number": 15,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 11540.0,
+                "page_bottom": 12368.0
+              },
+              {
+                "id": "auto-context-between-p15-28-29",
+                "type": "context",
+                "top": 11827.0,
+                "bottom": 11962.0,
+                "question_numbers": [
+                  29
+                ],
+                "page_number": 15,
+                "page_anchor_question_number": 28,
+                "label": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina"
+              },
+              {
+                "id": "auto-vraag-29-29",
+                "type": "vraag",
+                "top": 11972.0,
+                "bottom": 12100.0,
+                "question_numbers": [
+                  29
+                ],
+                "page_number": 15,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 11540.0,
+                "page_bottom": 12368.0
+              },
+              {
+                "id": "auto-vraag-30-30",
+                "type": "vraag",
+                "top": 12122.0,
+                "bottom": 12360.0,
+                "question_numbers": [
+                  30
+                ],
+                "page_number": 15,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 11540.0,
+                "page_bottom": 12368.0
+              },
+              {
+                "id": "auto-context-before-p16-q31",
+                "type": "context",
+                "top": 12412.0,
+                "bottom": 12565.0,
+                "question_numbers": [
+                  31,
+                  32,
+                  33
+                ],
+                "page_number": 16,
+                "page_anchor_question_number": 31,
+                "label": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina"
+              },
+              {
+                "id": "auto-vraag-31-31",
+                "type": "vraag",
+                "top": 12575.0,
+                "bottom": 12741.0,
+                "question_numbers": [
+                  31
+                ],
+                "page_number": 16,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 12368.0,
+                "page_bottom": 13257.0
+              },
+              {
+                "id": "fragment-1796243649434-56",
+                "type": "context",
+                "top": 12762.0,
+                "bottom": 13250.0,
+                "question_numbers": [
+                  32
+                ],
+                "page_number": 16,
+                "page_anchor_question_number": 31,
+                "label": ""
+              },
+              {
+                "id": "auto-vraag-32-32",
+                "type": "vraag",
+                "top": 13314.0,
+                "bottom": 13480.0,
+                "question_numbers": [
+                  32
+                ],
+                "page_number": 17,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 13257.0,
+                "page_bottom": 13687.0
+              },
+              {
+                "id": "auto-vraag-33-33",
+                "type": "vraag",
+                "top": 13497.0,
+                "bottom": 13679.0,
+                "question_numbers": [
+                  33
+                ],
+                "page_number": 17,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 13257.0,
+                "page_bottom": 13687.0
+              },
+              {
+                "id": "auto-context-before-p19-q34",
+                "type": "context",
+                "top": 13743.0,
+                "bottom": 14643.0,
+                "question_numbers": [
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39
+                ],
+                "page_number": 18,
+                "page_anchor_question_number": null,
+                "label": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina"
+              },
+              {
+                "id": "fragment-1796243691522-57",
+                "type": "context",
+                "top": 14709.0,
+                "bottom": 14862.0,
+                "question_numbers": [
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39
+                ],
+                "page_number": 19,
+                "page_anchor_question_number": 34,
+                "label": ""
+              },
+              {
+                "id": "auto-vraag-34-34",
+                "type": "vraag",
+                "top": 14872.0,
+                "bottom": 14981.0,
+                "question_numbers": [
+                  34
+                ],
+                "page_number": 19,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 14665.0,
+                "page_bottom": 15607.0
+              },
+              {
+                "id": "auto-vraag-35-35",
+                "type": "vraag",
+                "top": 15003.0,
+                "bottom": 15203.0,
+                "question_numbers": [
+                  35
+                ],
+                "page_number": 19,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 14665.0,
+                "page_bottom": 15607.0
+              },
+              {
+                "id": "auto-context-between-p19-35-36",
+                "type": "context",
+                "top": 15215.0,
+                "bottom": 15331.0,
+                "question_numbers": [
+                  36
+                ],
+                "page_number": 19,
+                "page_anchor_question_number": 34,
+                "label": "Automatisch contextvoorstel — inhoud vóór de bijbehorende vraag op dezelfde pagina"
+              },
+              {
+                "id": "auto-vraag-36-36",
+                "type": "vraag",
+                "top": 15340.0,
+                "bottom": 15541.0,
+                "question_numbers": [
+                  36
+                ],
+                "page_number": 19,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 14665.0,
+                "page_bottom": 15607.0
+              },
+              {
+                "id": "auto-context-before-p20-q37",
+                "type": "context",
+                "top": 15651.0,
+                "bottom": 16150.0,
+                "question_numbers": [
+                  37,
+                  38,
+                  39
+                ],
+                "page_number": 20,
+                "page_anchor_question_number": 37,
+                "label": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina"
+              },
+              {
+                "id": "auto-vraag-37-37",
+                "type": "vraag",
+                "top": 16161.0,
+                "bottom": 16177.0,
+                "question_numbers": [
+                  37
+                ],
+                "page_number": 20,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 15607.0,
+                "page_bottom": 16585.0
+              },
+              {
+                "id": "auto-vraag-38-38",
+                "type": "vraag",
+                "top": 16198.0,
+                "bottom": 16267.0,
+                "question_numbers": [
+                  38
+                ],
+                "page_number": 20,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 15607.0,
+                "page_bottom": 16585.0
+              },
+              {
+                "id": "auto-vraag-39-39",
+                "type": "vraag",
+                "top": 16292.0,
+                "bottom": 16401.0,
+                "question_numbers": [
+                  39
+                ],
+                "page_number": 20,
+                "page_anchor_question_number": null,
+                "label": "Automatisch voorstel — begrensd door witregel/kader",
+                "page_top": 15607.0,
+                "page_bottom": 16585.0
+              }
+            ],
+            "stitched_reviewed": true,
+            "document_sha256": "6fe0af630c3f77cf901bb220f09301d6ec2ab8ca7d84ba9126448cb119d4cf9c",
+            "stitched_image_sha256": "96ee326ee713f122dd7e6f22e906ef83ae5b65eebeaa6d21d1ced091a4735af2",
+            "stitched_learning_feedback_key": "a21d1a6f2ebff0fa553a9af9938c10ccb5fa1db062be6f04933e13203cf24692",
+            "reviewed_question_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39
+            ],
+            "expected_question_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39
+            ],
+            "reviewed_all_questions": true,
+            "boundary_overrides": [],
+            "reviewed": true
+          }
+        },
         "opgaven_starts": {
           "status": "complete",
           "evidence": {
@@ -34570,8 +35519,9 @@
           }
         }
       },
-      "reviewed_step_count": 1,
+      "reviewed_step_count": 2,
       "reviewed_steps": [
+        "opgaven_fragments",
         "opgaven_starts"
       ],
       "training_eligible": true,
@@ -89696,6 +90646,852 @@
       },
       "record_key": "0d674b7a10207cecc7c7",
       "reviewed_at": "2026-12-01 13:06:08",
+      "revision": 1
+    },
+    {
+      "exam_key": "7f26bfa4f9c0d327c232",
+      "stage": "fragment_boundaries:opgaven_stitched_context_pixels",
+      "source_sha256": "6fe0af630c3f77cf901bb220f09301d6ec2ab8ca7d84ba9126448cb119d4cf9c",
+      "automatic": {
+        "examples": [
+          {
+            "question_numbers": [
+              12,
+              13
+            ],
+            "top": 5704.0,
+            "bottom": 6176.0
+          },
+          {
+            "question_numbers": [
+              17,
+              18
+            ],
+            "top": 7906.0,
+            "bottom": 7957.0
+          },
+          {
+            "question_numbers": [
+              22,
+              23,
+              24
+            ],
+            "top": 9483.0,
+            "bottom": 9513.0
+          },
+          {
+            "question_numbers": [
+              26,
+              27
+            ],
+            "top": 10903.0,
+            "bottom": 11178.0
+          },
+          {
+            "question_numbers": [
+              36
+            ],
+            "top": 15331.0,
+            "bottom": 15397.0
+          },
+          {
+            "question_numbers": [
+              37,
+              38,
+              39
+            ],
+            "top": 15651.0,
+            "bottom": 16161.0
+          }
+        ]
+      },
+      "accepted": {
+        "examples": [
+          {
+            "question_numbers": [
+              12,
+              13
+            ],
+            "start_offset": 0.0,
+            "end_offset": -11.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "long",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_numbers": [
+              17,
+              18
+            ],
+            "start_offset": -75.0,
+            "end_offset": -51.0,
+            "layout_features": {
+              "vertical_zone": "middle",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_numbers": [
+              22,
+              23,
+              24
+            ],
+            "start_offset": -114.0,
+            "end_offset": -30.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "normal",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_numbers": [
+              26,
+              27
+            ],
+            "start_offset": 0.0,
+            "end_offset": -50.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "medium",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_numbers": [
+              36
+            ],
+            "start_offset": -116.0,
+            "end_offset": -66.0,
+            "layout_features": {
+              "vertical_zone": "middle",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "normal"
+            }
+          },
+          {
+            "question_numbers": [
+              37,
+              38,
+              39
+            ],
+            "start_offset": 0.0,
+            "end_offset": -11.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "long",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          }
+        ]
+      },
+      "summary": {
+        "reviewed_by_user": true,
+        "reviewed_boundary_count": 6,
+        "coordinate_system": "stitched_image_pixels",
+        "fragment_type": "context"
+      },
+      "record_key": "6f7b347464a955028185",
+      "reviewed_at": "2026-12-02 20:59:14",
+      "revision": 1
+    },
+    {
+      "exam_key": "7f26bfa4f9c0d327c232",
+      "stage": "fragment_boundaries:opgaven_stitched_pixels",
+      "source_sha256": "6fe0af630c3f77cf901bb220f09301d6ec2ab8ca7d84ba9126448cb119d4cf9c",
+      "automatic": {
+        "examples": [
+          {
+            "question_number": 1,
+            "top": 868.0,
+            "bottom": 940.0
+          },
+          {
+            "question_number": 2,
+            "top": 1005.0,
+            "bottom": 1258.0
+          },
+          {
+            "question_number": 3,
+            "top": 1261.0,
+            "bottom": 1484.0
+          },
+          {
+            "question_number": 4,
+            "top": 1590.0,
+            "bottom": 1907.0
+          },
+          {
+            "question_number": 5,
+            "top": 1983.0,
+            "bottom": 2547.0
+          },
+          {
+            "question_number": 6,
+            "top": 2826.0,
+            "bottom": 3769.0
+          },
+          {
+            "question_number": 7,
+            "top": 3769.0,
+            "bottom": 4337.0
+          },
+          {
+            "question_number": 8,
+            "top": 4337.0,
+            "bottom": 4792.0
+          },
+          {
+            "question_number": 9,
+            "top": 4774.0,
+            "bottom": 5195.0
+          },
+          {
+            "question_number": 10,
+            "top": 5224.0,
+            "bottom": 5570.0
+          },
+          {
+            "question_number": 11,
+            "top": 5599.0,
+            "bottom": 6176.0
+          },
+          {
+            "question_number": 12,
+            "top": 6176.0,
+            "bottom": 6398.0
+          },
+          {
+            "question_number": 13,
+            "top": 6401.0,
+            "bottom": 7351.0
+          },
+          {
+            "question_number": 14,
+            "top": 7351.0,
+            "bottom": 7601.0
+          },
+          {
+            "question_number": 15,
+            "top": 7601.0,
+            "bottom": 7710.0
+          },
+          {
+            "question_number": 16,
+            "top": 7713.0,
+            "bottom": 7906.0
+          },
+          {
+            "question_number": 17,
+            "top": 7957.0,
+            "bottom": 8249.0
+          },
+          {
+            "question_number": 18,
+            "top": 8271.0,
+            "bottom": 8408.0
+          },
+          {
+            "question_number": 19,
+            "top": 8371.0,
+            "bottom": 8924.0
+          },
+          {
+            "question_number": 20,
+            "top": 9002.0,
+            "bottom": 9307.0
+          },
+          {
+            "question_number": 21,
+            "top": 9251.0,
+            "bottom": 9483.0
+          },
+          {
+            "question_number": 22,
+            "top": 9513.0,
+            "bottom": 9623.0
+          },
+          {
+            "question_number": 23,
+            "top": 9626.0,
+            "bottom": 9923.0
+          },
+          {
+            "question_number": 24,
+            "top": 9926.0,
+            "bottom": 10796.0
+          },
+          {
+            "question_number": 25,
+            "top": 10796.0,
+            "bottom": 11178.0
+          },
+          {
+            "question_number": 26,
+            "top": 11178.0,
+            "bottom": 11475.0
+          },
+          {
+            "question_number": 27,
+            "top": 11478.0,
+            "bottom": 11709.0
+          },
+          {
+            "question_number": 28,
+            "top": 11709.0,
+            "bottom": 11962.0
+          },
+          {
+            "question_number": 29,
+            "top": 12047.0,
+            "bottom": 12156.0
+          },
+          {
+            "question_number": 30,
+            "top": 12159.0,
+            "bottom": 12650.0
+          },
+          {
+            "question_number": 31,
+            "top": 12650.0,
+            "bottom": 13314.0
+          },
+          {
+            "question_number": 32,
+            "top": 13314.0,
+            "bottom": 13551.0
+          },
+          {
+            "question_number": 33,
+            "top": 13554.0,
+            "bottom": 14928.0
+          },
+          {
+            "question_number": 34,
+            "top": 14928.0,
+            "bottom": 15131.0
+          },
+          {
+            "question_number": 35,
+            "top": 15134.0,
+            "bottom": 15331.0
+          },
+          {
+            "question_number": 36,
+            "top": 15397.0,
+            "bottom": 16161.0
+          },
+          {
+            "question_number": 37,
+            "top": 16161.0,
+            "bottom": 16214.0
+          },
+          {
+            "question_number": 38,
+            "top": 16217.0,
+            "bottom": 16308.0
+          },
+          {
+            "question_number": 39,
+            "top": 16311.0,
+            "bottom": 16572.0
+          }
+        ]
+      },
+      "accepted": {
+        "examples": [
+          {
+            "question_number": 1,
+            "start_offset": -131.0,
+            "end_offset": 0.0,
+            "layout_features": {
+              "vertical_zone": "lower",
+              "fragment_height_band": "medium",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 2,
+            "start_offset": 0.0,
+            "end_offset": -90.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 3,
+            "start_offset": -75.0,
+            "end_offset": -170.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 4,
+            "start_offset": 16.0,
+            "end_offset": 0.0,
+            "layout_features": {
+              "vertical_zone": "lower",
+              "fragment_height_band": "medium",
+              "page_shape": "portrait",
+              "top_whitespace_band": "normal",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 5,
+            "start_offset": 0.0,
+            "end_offset": -530.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 6,
+            "start_offset": -787.0,
+            "end_offset": -890.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "long",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 7,
+            "start_offset": -131.0,
+            "end_offset": -514.0,
+            "layout_features": {
+              "vertical_zone": "lower",
+              "fragment_height_band": "medium",
+              "page_shape": "portrait",
+              "top_whitespace_band": "normal",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 8,
+            "start_offset": -449.0,
+            "end_offset": -233.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "long",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 9,
+            "start_offset": 0.0,
+            "end_offset": -258.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 10,
+            "start_offset": -19.0,
+            "end_offset": -314.0,
+            "layout_features": {
+              "vertical_zone": "middle",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 11,
+            "start_offset": -19.0,
+            "end_offset": -524.0,
+            "layout_features": {
+              "vertical_zone": "lower",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 12,
+            "start_offset": 0.0,
+            "end_offset": -135.0,
+            "layout_features": {
+              "vertical_zone": "middle",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 13,
+            "start_offset": -112.0,
+            "end_offset": -878.0,
+            "layout_features": {
+              "vertical_zone": "lower",
+              "fragment_height_band": "medium",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 14,
+            "start_offset": 0.0,
+            "end_offset": -215.0,
+            "layout_features": {
+              "vertical_zone": "lower",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 15,
+            "start_offset": 0.0,
+            "end_offset": -75.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 16,
+            "start_offset": -56.0,
+            "end_offset": -86.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 17,
+            "start_offset": -38.0,
+            "end_offset": -259.0,
+            "layout_features": {
+              "vertical_zone": "middle",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 18,
+            "start_offset": 0.0,
+            "end_offset": -102.0,
+            "layout_features": {
+              "vertical_zone": "lower",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 19,
+            "start_offset": 0.0,
+            "end_offset": -462.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 20,
+            "start_offset": -519.0,
+            "end_offset": -121.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "long",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 21,
+            "start_offset": 0.0,
+            "end_offset": -123.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "normal"
+            }
+          },
+          {
+            "question_number": 22,
+            "start_offset": -19.0,
+            "end_offset": -56.0,
+            "layout_features": {
+              "vertical_zone": "middle",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 23,
+            "start_offset": -38.0,
+            "end_offset": -226.0,
+            "layout_features": {
+              "vertical_zone": "middle",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 24,
+            "start_offset": -207.0,
+            "end_offset": -817.0,
+            "layout_features": {
+              "vertical_zone": "middle",
+              "fragment_height_band": "medium",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 25,
+            "start_offset": -75.0,
+            "end_offset": -327.0,
+            "layout_features": {
+              "vertical_zone": "lower",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "normal",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 26,
+            "start_offset": -37.0,
+            "end_offset": -112.0,
+            "layout_features": {
+              "vertical_zone": "middle",
+              "fragment_height_band": "medium",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 27,
+            "start_offset": -94.0,
+            "end_offset": -177.0,
+            "layout_features": {
+              "vertical_zone": "lower",
+              "fragment_height_band": "medium",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 28,
+            "start_offset": -112.0,
+            "end_offset": -146.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "medium",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 29,
+            "start_offset": -75.0,
+            "end_offset": -56.0,
+            "layout_features": {
+              "vertical_zone": "middle",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 30,
+            "start_offset": -37.0,
+            "end_offset": -290.0,
+            "layout_features": {
+              "vertical_zone": "lower",
+              "fragment_height_band": "medium",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 31,
+            "start_offset": -75.0,
+            "end_offset": -573.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "medium",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 32,
+            "start_offset": 0.0,
+            "end_offset": -71.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "medium",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 33,
+            "start_offset": -57.0,
+            "end_offset": -1249.0,
+            "layout_features": {
+              "vertical_zone": "middle",
+              "fragment_height_band": "long",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 34,
+            "start_offset": -56.0,
+            "end_offset": -150.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 35,
+            "start_offset": -131.0,
+            "end_offset": -128.0,
+            "layout_features": {
+              "vertical_zone": "middle",
+              "fragment_height_band": "medium",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 36,
+            "start_offset": -57.0,
+            "end_offset": -620.0,
+            "layout_features": {
+              "vertical_zone": "lower",
+              "fragment_height_band": "medium",
+              "page_shape": "portrait",
+              "top_whitespace_band": "normal",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 37,
+            "start_offset": 0.0,
+            "end_offset": -37.0,
+            "layout_features": {
+              "vertical_zone": "middle",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 38,
+            "start_offset": -19.0,
+            "end_offset": -41.0,
+            "layout_features": {
+              "vertical_zone": "middle",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          },
+          {
+            "question_number": 39,
+            "start_offset": -19.0,
+            "end_offset": -171.0,
+            "layout_features": {
+              "vertical_zone": "lower",
+              "fragment_height_band": "short",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            }
+          }
+        ]
+      },
+      "summary": {
+        "reviewed_by_user": true,
+        "reviewed_boundary_count": 39,
+        "coordinate_system": "stitched_image_pixels"
+      },
+      "record_key": "b31a618ebdc4668b05bd",
+      "reviewed_at": "2026-12-02 20:59:14",
       "revision": 1
     },
     {
