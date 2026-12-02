@@ -4189,6 +4189,7 @@ def create_manual_learning_analysis():
     from .learning_diagnostics import (
         build_exam_learning_dataset,
         build_manual_analysis_package,
+        summarize_workflow_decisions,
     )
 
     records = STORE.list_fragment_feedback()
@@ -4210,12 +4211,14 @@ def create_manual_learning_analysis():
         "holdout_candidate_count": dataset.get("holdout_candidate_count", 0),
         "completed_step_exam_counts": dict(sorted(completed_step_counts.items())),
     }
+    workflow_decision_patterns = summarize_workflow_decisions(dataset)
     generated_at = datetime.now(timezone.utc).isoformat()
     package = build_manual_analysis_package(
         records,
         app_version=__version__,
         generated_at=generated_at,
         workflow_step_coverage=workflow_step_coverage,
+        workflow_decision_patterns=workflow_decision_patterns,
     )
 
     # Bewaar analyses apart van de actieve SQLite-database. Schrijf eerst een
