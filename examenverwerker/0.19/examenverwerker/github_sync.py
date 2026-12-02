@@ -624,6 +624,19 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
         files[attribution_path] = attribution_json
         source_hashes[attribution_path] = _sha(attribution_json)
 
+    # Bewaar ook de drie meest recente, handmatig gemaakte leeranalyses.
+    # Het pakket is inhoudsvrij en bevat geen leerling- of examenvraagteksten.
+    analysis_root = root / "learning-analysis"
+    if analysis_root.is_dir():
+        for analysis_file in sorted(analysis_root.glob("analysis-*.json")):
+            if not analysis_file.is_file():
+                continue
+            remote_path = f"{SYNC_DATA_DIR}/learning-analysis/{analysis_file.name}"
+            _store_snapshot_file(
+                files, source_hashes, chunked_files,
+                remote_path, analysis_file.read_bytes(),
+            )
+
     # Maak een consistente, volledige momentopname van SQLite via de
     # officiële backup-API. De actieve database zelf wordt nooit gekopieerd:
     # WAL-pagina's kunnen anders ontbreken. Gzip houdt de overdracht compact.
