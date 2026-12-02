@@ -46,6 +46,7 @@ from .learning import (question_start_features, build_learning_profile, learned_
                        apply_stitched_context_learning, stitched_boundary_layout_features)
 from .github_sync import (DEFAULT_BRANCH, GitHubSyncError,
                           get_status as get_github_sync_status,
+                          restore_remote_data,
                           save_configuration as save_github_sync_configuration,
                           run_now as run_github_sync_now,
                           start_background_sync)
@@ -56,6 +57,21 @@ ROOT = Path(__file__).resolve().parent.parent
 # gegevensmap bestaat. Daardoor blijven eerder geïmporteerde examens behouden.
 _data_override = __import__("os").environ.get("EXAMENVERWERKER_DATA")
 DATA = Path(_data_override).resolve() if _data_override else resolve_shared_data_root(ROOT)
+
+# Herstel remote gegevens vóórdat Store de SQLite-database initialiseert.
+# Zo kan een lege tweede computer eerst de laatst bevestigde database en
+# bijbehorende examenbestanden ophalen. Bij twijfel blokkeert de herstelfunctie
+# alleen synchronisatie; lokaal gebruik blijft beschikbaar en niets wordt
+# stilzwijgend overschreven.
+try:
+    if get_github_sync_status(DATA).get("configured"):
+        restore_remote_data(DATA)
+except Exception:
+    _performance_startup_logger = logging.getLogger("examenverwerker.startup")
+    _performance_startup_logger.exception(
+        "Remote gegevenscontrole kon niet worden afgerond; lokale gegevens blijven behouden."
+    )
+
 STORE = Store(DATA)
 app = FastAPI(title="Examenverwerker", version=__version__)
 
