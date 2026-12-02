@@ -4,7 +4,7 @@
     "exam_count": 9,
     "reviewed_exam_count": 9,
     "holdout_candidate_count": 0,
-    "feedback_record_count": 86,
+    "feedback_record_count": 91,
     "completed_step_exam_counts": {
       "antwoorden": 8,
       "cv_aanvulling": 8,
@@ -20,13 +20,13 @@
       "snippets": 8,
       "supplement_fragments": 8,
       "supplement_starts": 8,
-      "uitwerk_fragments": 8,
-      "uitwerk_starts": 8
+      "uitwerk_fragments": 9,
+      "uitwerk_starts": 9
     }
   },
   "feedback_summary": {
     "schema_version": "1.0",
-    "records_analyzed": 86,
+    "records_analyzed": 91,
     "stages": {
       "question_starts:correctievoorschrift": {
         "records": 13,
@@ -75,10 +75,10 @@
         }
       },
       "question_analysis:opgaven": {
-        "records": 38,
-        "records_with_changes": 34,
+        "records": 43,
+        "records_with_changes": 39,
         "changed_paths": {
-          "questions.*.options": 34
+          "questions.*.options": 39
         }
       }
     },
@@ -101,8 +101,8 @@
         "independent_exams": 8
       },
       "question_analysis:opgaven": {
-        "feedback_records": 38,
-        "observations": 1488,
+        "feedback_records": 43,
+        "observations": 1683,
         "independent_exams": 3
       },
       "question_starts:aanvulling_correctievoorschrift": {
@@ -199,7 +199,7 @@
           "image_option_count": 0
         },
         "changed_fields": [],
-        "observation_count": 224,
+        "observation_count": 254,
         "independent_exam_count": 3
       },
       {
@@ -221,7 +221,7 @@
           "image_option_count": 0
         },
         "changed_fields": [],
-        "observation_count": 106,
+        "observation_count": 121,
         "independent_exam_count": 3
       },
       {
@@ -243,7 +243,7 @@
           "image_option_count": 0
         },
         "changed_fields": [],
-        "observation_count": 72,
+        "observation_count": 82,
         "independent_exam_count": 2
       },
       {
@@ -265,7 +265,7 @@
           "image_option_count": 0
         },
         "changed_fields": [],
-        "observation_count": 34,
+        "observation_count": 39,
         "independent_exam_count": 1
       },
       {
@@ -287,7 +287,7 @@
           "image_option_count": 0
         },
         "changed_fields": [],
-        "observation_count": 72,
+        "observation_count": 82,
         "independent_exam_count": 3
       },
       {
@@ -309,7 +309,7 @@
           "image_option_count": 0
         },
         "changed_fields": [],
-        "observation_count": 230,
+        "observation_count": 260,
         "independent_exam_count": 3
       },
       {
@@ -331,7 +331,7 @@
           "image_option_count": 0
         },
         "changed_fields": [],
-        "observation_count": 414,
+        "observation_count": 469,
         "independent_exam_count": 3
       },
       {
@@ -375,7 +375,7 @@
           "image_option_count": 0
         },
         "changed_fields": [],
-        "observation_count": 322,
+        "observation_count": 362,
         "independent_exam_count": 3
       },
       {

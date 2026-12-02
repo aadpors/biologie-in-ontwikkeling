@@ -4,7 +4,7 @@
   "exam_count": 9,
   "reviewed_exam_count": 9,
   "holdout_candidate_count": 0,
-  "feedback_record_count": 86,
+  "feedback_record_count": 91,
   "exams": [
     {
       "exam_key": "564b6b3a936efeb7cc0b",
@@ -29800,6 +29800,9 @@
         }
       ],
       "steps": {
+        "cv_starts": {
+          "status": "pending"
+        },
         "metadata": {
           "status": "complete",
           "evidence": {
@@ -36640,13 +36643,29 @@
             "detector_version": "0.18",
             "reviewed_all_pages": true
           }
+        },
+        "uitwerk_fragments": {
+          "status": "complete",
+          "evidence": {
+            "not_applicable": true,
+            "reviewed": true
+          }
+        },
+        "uitwerk_starts": {
+          "status": "complete",
+          "evidence": {
+            "not_applicable": true,
+            "reviewed": true
+          }
         }
       },
-      "reviewed_step_count": 3,
+      "reviewed_step_count": 5,
       "reviewed_steps": [
         "opgaven_analyse",
         "opgaven_fragments",
-        "opgaven_starts"
+        "opgaven_starts",
+        "uitwerk_fragments",
+        "uitwerk_starts"
       ],
       "training_eligible": true,
       "holdout_candidate": false
@@ -128521,6 +128540,5286 @@
       "record_key": "594c30db683c8d020d9a",
       "reviewed_at": "2026-12-02 21:10:18",
       "revision": 34
+    },
+    {
+      "exam_key": "7f26bfa4f9c0d327c232",
+      "stage": "question_analysis:opgaven",
+      "source_sha256": "6fe0af630c3f77cf901bb220f09301d6ec2ab8ca7d84ba9126448cb119d4cf9c",
+      "automatic": {
+        "questions": {
+          "1": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "2": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "ja                       ja",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "ja                nee",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "nee                     ja",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "nee               nee",
+                "has_image": false
+              }
+            ]
+          },
+          "3": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "4": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "kleiner",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "even groot",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "groter",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "kleiner",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "even groot",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "groter",
+                "has_image": false
+              }
+            ]
+          },
+          "5": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "6": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "7": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "8": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "antigeenpresentatie  alleen de cellulaire respons",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "antigeenpresentatie  alleen de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "antigeenpresentatie  zowel de cellulaire als de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "celkoppeling         alleen de cellulaire respons",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "celkoppeling         alleen de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "celkoppeling        zowel de cellulaire als de humorale respons",
+                "has_image": false
+              }
+            ]
+          },
+          "9": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "10": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "11": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "12": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "NP",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "VP30",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "GP",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "L",
+                "has_image": false
+              }
+            ]
+          },
+          "13": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "14": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "15": {
+            "question_type": "open",
+            "max_points": 3,
+            "options": []
+          },
+          "16": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "geen van beide",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              }
+            ]
+          },
+          "17": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "18": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "19": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "20": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "PP2C bindt niet aan ABA-PYL            blijven geplasmolyseerd",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "PP2C bindt niet aan ABA-PYL            blijven turgescent",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "PP2C bindt sterker aan ABA-PYL        blijven geplasmolyseerd",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "PP2C bindt sterker aan ABA-PYL        blijven turgescent",
+                "has_image": false
+              }
+            ]
+          },
+          "21": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "22": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "23": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "24": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "25": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "26": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "adertjes        linker",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "adertjes       rechter",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "slagadertjes    linker",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "slagadertjes   rechter",
+                "has_image": false
+              }
+            ]
+          },
+          "27": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "28": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "geen van beide",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              }
+            ]
+          },
+          "29": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "30": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "links                   meer",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "links                     minder",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "rechts                 meer",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "rechts                   minder",
+                "has_image": false
+              }
+            ]
+          },
+          "31": {
+            "question_type": "open",
+            "max_points": 3,
+            "options": []
+          },
+          "32": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "activatoreiwit            RNA-polymerase",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "activatoreiwit                transcriptiefactor",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "enhancer (versterker)     RNA-polymerase",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "enhancer (versterker)       transcriptiefactor",
+                "has_image": false
+              }
+            ]
+          },
+          "33": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "apoptose",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "knock-out",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "methylering",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "recombinant DNA",
+                "has_image": false
+              }
+            ]
+          },
+          "34": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "35": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "36": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 3",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "zowel 1 als 3",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "zowel 2 als 3",
+                "has_image": false
+              }
+            ]
+          },
+          "37": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "38": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "39": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          }
+        }
+      },
+      "accepted": {
+        "questions": {
+          "1": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "2": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "ja                       ja",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "ja                nee",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "nee                     ja",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "nee               nee",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "3": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "4": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "1/4     kleiner",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "1/4     even groot",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "1/4     groter",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "1/8     kleiner",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "1/8     even groot",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "1/8     groter",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": true,
+            "reviewed": true
+          },
+          "5": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "6": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "7": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "8": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "antigeenpresentatie  alleen de cellulaire respons",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "antigeenpresentatie  alleen de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "antigeenpresentatie  zowel de cellulaire als de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "celkoppeling         alleen de cellulaire respons",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "celkoppeling         alleen de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "celkoppeling        zowel de cellulaire als de humorale respons",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "9": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "10": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "11": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "12": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "NP",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "VP30",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "GP",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "L",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "13": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "14": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "15": {
+            "question_type": "open",
+            "max_points": 3,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "16": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "geen van beide",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "17": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "18": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "19": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "20": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "PP2C bindt niet aan ABA-PYL            blijven geplasmolyseerd",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "PP2C bindt niet aan ABA-PYL            blijven turgescent",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "PP2C bindt sterker aan ABA-PYL        blijven geplasmolyseerd",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "PP2C bindt sterker aan ABA-PYL        blijven turgescent",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "21": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "22": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "23": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "24": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "25": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "26": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "adertjes        linker",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "adertjes       rechter",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "slagadertjes    linker",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "slagadertjes   rechter",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "27": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "28": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "geen van beide",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "29": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "30": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "links                   meer",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "links                     minder",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "rechts                 meer",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "rechts                   minder",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "31": {
+            "question_type": "open",
+            "max_points": 3,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "32": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "activatoreiwit            RNA-polymerase",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "activatoreiwit                transcriptiefactor",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "enhancer (versterker)     RNA-polymerase",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "enhancer (versterker)       transcriptiefactor",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "33": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "apoptose",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "knock-out",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "methylering",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "recombinant DNA",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "34": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "35": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "36": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 3",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "zowel 1 als 3",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "zowel 2 als 3",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "37": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "38": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "39": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          }
+        }
+      },
+      "summary": {
+        "reviewed_by_user": true,
+        "reviewed_all_questions": true,
+        "question_count": 39,
+        "question_type_corrections": 0,
+        "point_corrections": 0,
+        "option_corrections": 1
+      },
+      "record_key": "594c30db683c8d020d9a",
+      "reviewed_at": "2026-12-02 21:10:33",
+      "revision": 35
+    },
+    {
+      "exam_key": "7f26bfa4f9c0d327c232",
+      "stage": "question_analysis:opgaven",
+      "source_sha256": "6fe0af630c3f77cf901bb220f09301d6ec2ab8ca7d84ba9126448cb119d4cf9c",
+      "automatic": {
+        "questions": {
+          "1": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "2": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "ja                       ja",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "ja                nee",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "nee                     ja",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "nee               nee",
+                "has_image": false
+              }
+            ]
+          },
+          "3": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "4": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "kleiner",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "even groot",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "groter",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "kleiner",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "even groot",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "groter",
+                "has_image": false
+              }
+            ]
+          },
+          "5": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "6": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "7": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "8": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "antigeenpresentatie  alleen de cellulaire respons",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "antigeenpresentatie  alleen de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "antigeenpresentatie  zowel de cellulaire als de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "celkoppeling         alleen de cellulaire respons",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "celkoppeling         alleen de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "celkoppeling        zowel de cellulaire als de humorale respons",
+                "has_image": false
+              }
+            ]
+          },
+          "9": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "10": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "11": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "12": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "NP",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "VP30",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "GP",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "L",
+                "has_image": false
+              }
+            ]
+          },
+          "13": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "14": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "15": {
+            "question_type": "open",
+            "max_points": 3,
+            "options": []
+          },
+          "16": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "geen van beide",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              }
+            ]
+          },
+          "17": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "18": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "19": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "20": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "PP2C bindt niet aan ABA-PYL            blijven geplasmolyseerd",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "PP2C bindt niet aan ABA-PYL            blijven turgescent",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "PP2C bindt sterker aan ABA-PYL        blijven geplasmolyseerd",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "PP2C bindt sterker aan ABA-PYL        blijven turgescent",
+                "has_image": false
+              }
+            ]
+          },
+          "21": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "22": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "23": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "24": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "25": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "26": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "adertjes        linker",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "adertjes       rechter",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "slagadertjes    linker",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "slagadertjes   rechter",
+                "has_image": false
+              }
+            ]
+          },
+          "27": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "28": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "geen van beide",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              }
+            ]
+          },
+          "29": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "30": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "links                   meer",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "links                     minder",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "rechts                 meer",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "rechts                   minder",
+                "has_image": false
+              }
+            ]
+          },
+          "31": {
+            "question_type": "open",
+            "max_points": 3,
+            "options": []
+          },
+          "32": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "activatoreiwit            RNA-polymerase",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "activatoreiwit                transcriptiefactor",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "enhancer (versterker)     RNA-polymerase",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "enhancer (versterker)       transcriptiefactor",
+                "has_image": false
+              }
+            ]
+          },
+          "33": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "apoptose",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "knock-out",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "methylering",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "recombinant DNA",
+                "has_image": false
+              }
+            ]
+          },
+          "34": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "35": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "36": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 3",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "zowel 1 als 3",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "zowel 2 als 3",
+                "has_image": false
+              }
+            ]
+          },
+          "37": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "38": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "39": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          }
+        }
+      },
+      "accepted": {
+        "questions": {
+          "1": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "2": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "ja                       ja",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "ja                nee",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "nee                     ja",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "nee               nee",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "3": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "4": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "1/4     kleiner",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "1/4     even groot",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "1/4     groter",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "1/8     kleiner",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "1/8     even groot",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "1/8     groter",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": true,
+            "reviewed": true
+          },
+          "5": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "6": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "7": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "8": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "antigeenpresentatie  alleen de cellulaire respons",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "antigeenpresentatie  alleen de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "antigeenpresentatie  zowel de cellulaire als de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "celkoppeling         alleen de cellulaire respons",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "celkoppeling         alleen de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "celkoppeling        zowel de cellulaire als de humorale respons",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "9": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "10": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "11": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "12": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "NP",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "VP30",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "GP",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "L",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "13": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "14": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "15": {
+            "question_type": "open",
+            "max_points": 3,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "16": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "geen van beide",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "17": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "18": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "19": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "20": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "PP2C bindt niet aan ABA-PYL            blijven geplasmolyseerd",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "PP2C bindt niet aan ABA-PYL            blijven turgescent",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "PP2C bindt sterker aan ABA-PYL        blijven geplasmolyseerd",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "PP2C bindt sterker aan ABA-PYL        blijven turgescent",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "21": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "22": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "23": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "24": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "25": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "26": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "adertjes        linker",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "adertjes       rechter",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "slagadertjes    linker",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "slagadertjes   rechter",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "27": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "28": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "geen van beide",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "29": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "30": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "links                   meer",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "links                     minder",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "rechts                 meer",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "rechts                   minder",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "31": {
+            "question_type": "open",
+            "max_points": 3,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "32": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "activatoreiwit            RNA-polymerase",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "activatoreiwit                transcriptiefactor",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "enhancer (versterker)     RNA-polymerase",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "enhancer (versterker)       transcriptiefactor",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "33": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "apoptose",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "knock-out",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "methylering",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "recombinant DNA",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "34": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "35": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "36": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 3",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "zowel 1 als 3",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "zowel 2 als 3",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "37": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "38": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "39": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          }
+        }
+      },
+      "summary": {
+        "reviewed_by_user": true,
+        "reviewed_all_questions": true,
+        "question_count": 39,
+        "question_type_corrections": 0,
+        "point_corrections": 0,
+        "option_corrections": 1
+      },
+      "record_key": "594c30db683c8d020d9a",
+      "reviewed_at": "2026-12-02 21:10:45",
+      "revision": 36
+    },
+    {
+      "exam_key": "7f26bfa4f9c0d327c232",
+      "stage": "question_analysis:opgaven",
+      "source_sha256": "6fe0af630c3f77cf901bb220f09301d6ec2ab8ca7d84ba9126448cb119d4cf9c",
+      "automatic": {
+        "questions": {
+          "1": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "2": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "ja                       ja",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "ja                nee",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "nee                     ja",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "nee               nee",
+                "has_image": false
+              }
+            ]
+          },
+          "3": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "4": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "kleiner",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "even groot",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "groter",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "kleiner",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "even groot",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "groter",
+                "has_image": false
+              }
+            ]
+          },
+          "5": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "6": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "7": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "8": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "antigeenpresentatie  alleen de cellulaire respons",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "antigeenpresentatie  alleen de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "antigeenpresentatie  zowel de cellulaire als de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "celkoppeling         alleen de cellulaire respons",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "celkoppeling         alleen de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "celkoppeling        zowel de cellulaire als de humorale respons",
+                "has_image": false
+              }
+            ]
+          },
+          "9": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "10": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "11": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "12": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "NP",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "VP30",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "GP",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "L",
+                "has_image": false
+              }
+            ]
+          },
+          "13": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "14": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "15": {
+            "question_type": "open",
+            "max_points": 3,
+            "options": []
+          },
+          "16": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "geen van beide",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              }
+            ]
+          },
+          "17": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "18": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "19": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "20": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "PP2C bindt niet aan ABA-PYL            blijven geplasmolyseerd",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "PP2C bindt niet aan ABA-PYL            blijven turgescent",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "PP2C bindt sterker aan ABA-PYL        blijven geplasmolyseerd",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "PP2C bindt sterker aan ABA-PYL        blijven turgescent",
+                "has_image": false
+              }
+            ]
+          },
+          "21": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "22": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "23": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "24": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "25": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "26": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "adertjes        linker",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "adertjes       rechter",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "slagadertjes    linker",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "slagadertjes   rechter",
+                "has_image": false
+              }
+            ]
+          },
+          "27": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "28": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "geen van beide",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              }
+            ]
+          },
+          "29": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "30": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "links                   meer",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "links                     minder",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "rechts                 meer",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "rechts                   minder",
+                "has_image": false
+              }
+            ]
+          },
+          "31": {
+            "question_type": "open",
+            "max_points": 3,
+            "options": []
+          },
+          "32": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "activatoreiwit            RNA-polymerase",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "activatoreiwit                transcriptiefactor",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "enhancer (versterker)     RNA-polymerase",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "enhancer (versterker)       transcriptiefactor",
+                "has_image": false
+              }
+            ]
+          },
+          "33": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "apoptose",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "knock-out",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "methylering",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "recombinant DNA",
+                "has_image": false
+              }
+            ]
+          },
+          "34": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "35": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "36": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 3",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "zowel 1 als 3",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "zowel 2 als 3",
+                "has_image": false
+              }
+            ]
+          },
+          "37": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "38": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "39": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          }
+        }
+      },
+      "accepted": {
+        "questions": {
+          "1": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "2": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "ja                       ja",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "ja                nee",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "nee                     ja",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "nee               nee",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "3": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "4": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "1/4     kleiner",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "1/4     even groot",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "1/4     groter",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "1/8     kleiner",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "1/8     even groot",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "1/8     groter",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": true,
+            "reviewed": true
+          },
+          "5": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "6": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "7": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "8": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "antigeenpresentatie  alleen de cellulaire respons",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "antigeenpresentatie  alleen de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "antigeenpresentatie  zowel de cellulaire als de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "celkoppeling         alleen de cellulaire respons",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "celkoppeling         alleen de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "celkoppeling        zowel de cellulaire als de humorale respons",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "9": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "10": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "11": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "12": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "NP",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "VP30",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "GP",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "L",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "13": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "14": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "15": {
+            "question_type": "open",
+            "max_points": 3,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "16": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "geen van beide",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "17": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "18": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "19": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "20": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "PP2C bindt niet aan ABA-PYL            blijven geplasmolyseerd",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "PP2C bindt niet aan ABA-PYL            blijven turgescent",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "PP2C bindt sterker aan ABA-PYL        blijven geplasmolyseerd",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "PP2C bindt sterker aan ABA-PYL        blijven turgescent",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "21": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "22": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "23": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "24": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "25": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "26": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "adertjes        linker",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "adertjes       rechter",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "slagadertjes    linker",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "slagadertjes   rechter",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "27": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "28": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "geen van beide",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "29": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "30": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "links                   meer",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "links                     minder",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "rechts                 meer",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "rechts                   minder",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "31": {
+            "question_type": "open",
+            "max_points": 3,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "32": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "activatoreiwit            RNA-polymerase",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "activatoreiwit                transcriptiefactor",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "enhancer (versterker)     RNA-polymerase",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "enhancer (versterker)       transcriptiefactor",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "33": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "apoptose",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "knock-out",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "methylering",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "recombinant DNA",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "34": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "35": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "36": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 3",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "zowel 1 als 3",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "zowel 2 als 3",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "37": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "38": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "39": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          }
+        }
+      },
+      "summary": {
+        "reviewed_by_user": true,
+        "reviewed_all_questions": true,
+        "question_count": 39,
+        "question_type_corrections": 0,
+        "point_corrections": 0,
+        "option_corrections": 1
+      },
+      "record_key": "594c30db683c8d020d9a",
+      "reviewed_at": "2026-12-02 21:10:54",
+      "revision": 37
+    },
+    {
+      "exam_key": "7f26bfa4f9c0d327c232",
+      "stage": "question_analysis:opgaven",
+      "source_sha256": "6fe0af630c3f77cf901bb220f09301d6ec2ab8ca7d84ba9126448cb119d4cf9c",
+      "automatic": {
+        "questions": {
+          "1": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "2": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "ja                       ja",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "ja                nee",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "nee                     ja",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "nee               nee",
+                "has_image": false
+              }
+            ]
+          },
+          "3": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "4": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "kleiner",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "even groot",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "groter",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "kleiner",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "even groot",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "groter",
+                "has_image": false
+              }
+            ]
+          },
+          "5": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "6": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "7": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "8": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "antigeenpresentatie  alleen de cellulaire respons",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "antigeenpresentatie  alleen de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "antigeenpresentatie  zowel de cellulaire als de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "celkoppeling         alleen de cellulaire respons",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "celkoppeling         alleen de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "celkoppeling        zowel de cellulaire als de humorale respons",
+                "has_image": false
+              }
+            ]
+          },
+          "9": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "10": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "11": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "12": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "NP",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "VP30",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "GP",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "L",
+                "has_image": false
+              }
+            ]
+          },
+          "13": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "14": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "15": {
+            "question_type": "open",
+            "max_points": 3,
+            "options": []
+          },
+          "16": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "geen van beide",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              }
+            ]
+          },
+          "17": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "18": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "19": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "20": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "PP2C bindt niet aan ABA-PYL            blijven geplasmolyseerd",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "PP2C bindt niet aan ABA-PYL            blijven turgescent",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "PP2C bindt sterker aan ABA-PYL        blijven geplasmolyseerd",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "PP2C bindt sterker aan ABA-PYL        blijven turgescent",
+                "has_image": false
+              }
+            ]
+          },
+          "21": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "22": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "23": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "24": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "25": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "26": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "adertjes        linker",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "adertjes       rechter",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "slagadertjes    linker",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "slagadertjes   rechter",
+                "has_image": false
+              }
+            ]
+          },
+          "27": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "28": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "geen van beide",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              }
+            ]
+          },
+          "29": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "30": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "links                   meer",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "links                     minder",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "rechts                 meer",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "rechts                   minder",
+                "has_image": false
+              }
+            ]
+          },
+          "31": {
+            "question_type": "open",
+            "max_points": 3,
+            "options": []
+          },
+          "32": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "activatoreiwit            RNA-polymerase",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "activatoreiwit                transcriptiefactor",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "enhancer (versterker)     RNA-polymerase",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "enhancer (versterker)       transcriptiefactor",
+                "has_image": false
+              }
+            ]
+          },
+          "33": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "apoptose",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "knock-out",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "methylering",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "recombinant DNA",
+                "has_image": false
+              }
+            ]
+          },
+          "34": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "35": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "36": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 3",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "zowel 1 als 3",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "zowel 2 als 3",
+                "has_image": false
+              }
+            ]
+          },
+          "37": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "38": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "39": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          }
+        }
+      },
+      "accepted": {
+        "questions": {
+          "1": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "2": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "ja                       ja",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "ja                nee",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "nee                     ja",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "nee               nee",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "3": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "4": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "1/4     kleiner",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "1/4     even groot",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "1/4     groter",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "1/8     kleiner",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "1/8     even groot",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "1/8     groter",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": true,
+            "reviewed": true
+          },
+          "5": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "6": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "7": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "8": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "antigeenpresentatie  alleen de cellulaire respons",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "antigeenpresentatie  alleen de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "antigeenpresentatie  zowel de cellulaire als de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "celkoppeling         alleen de cellulaire respons",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "celkoppeling         alleen de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "celkoppeling        zowel de cellulaire als de humorale respons",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "9": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "10": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "11": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "12": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "NP",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "VP30",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "GP",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "L",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "13": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "14": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "15": {
+            "question_type": "open",
+            "max_points": 3,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "16": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "geen van beide",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "17": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "18": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "19": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "20": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "PP2C bindt niet aan ABA-PYL            blijven geplasmolyseerd",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "PP2C bindt niet aan ABA-PYL            blijven turgescent",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "PP2C bindt sterker aan ABA-PYL        blijven geplasmolyseerd",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "PP2C bindt sterker aan ABA-PYL        blijven turgescent",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "21": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "22": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "23": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "24": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "25": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "26": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "adertjes        linker",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "adertjes       rechter",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "slagadertjes    linker",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "slagadertjes   rechter",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "27": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "28": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "geen van beide",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "29": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "30": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "links                   meer",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "links                     minder",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "rechts                 meer",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "rechts                   minder",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "31": {
+            "question_type": "open",
+            "max_points": 3,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "32": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "activatoreiwit            RNA-polymerase",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "activatoreiwit                transcriptiefactor",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "enhancer (versterker)     RNA-polymerase",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "enhancer (versterker)       transcriptiefactor",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "33": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "apoptose",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "knock-out",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "methylering",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "recombinant DNA",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "34": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "35": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "36": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 3",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "zowel 1 als 3",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "zowel 2 als 3",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "37": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "38": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "39": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          }
+        }
+      },
+      "summary": {
+        "reviewed_by_user": true,
+        "reviewed_all_questions": true,
+        "question_count": 39,
+        "question_type_corrections": 0,
+        "point_corrections": 0,
+        "option_corrections": 1
+      },
+      "record_key": "594c30db683c8d020d9a",
+      "reviewed_at": "2026-12-02 21:11:04",
+      "revision": 38
+    },
+    {
+      "exam_key": "7f26bfa4f9c0d327c232",
+      "stage": "question_analysis:opgaven",
+      "source_sha256": "6fe0af630c3f77cf901bb220f09301d6ec2ab8ca7d84ba9126448cb119d4cf9c",
+      "automatic": {
+        "questions": {
+          "1": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "2": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "ja                       ja",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "ja                nee",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "nee                     ja",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "nee               nee",
+                "has_image": false
+              }
+            ]
+          },
+          "3": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "4": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "kleiner",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "even groot",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "groter",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "kleiner",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "even groot",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "groter",
+                "has_image": false
+              }
+            ]
+          },
+          "5": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "6": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "7": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "8": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "antigeenpresentatie  alleen de cellulaire respons",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "antigeenpresentatie  alleen de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "antigeenpresentatie  zowel de cellulaire als de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "celkoppeling         alleen de cellulaire respons",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "celkoppeling         alleen de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "celkoppeling        zowel de cellulaire als de humorale respons",
+                "has_image": false
+              }
+            ]
+          },
+          "9": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "10": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "11": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "12": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "NP",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "VP30",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "GP",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "L",
+                "has_image": false
+              }
+            ]
+          },
+          "13": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "14": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "15": {
+            "question_type": "open",
+            "max_points": 3,
+            "options": []
+          },
+          "16": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "geen van beide",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              }
+            ]
+          },
+          "17": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "18": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "19": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "20": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "PP2C bindt niet aan ABA-PYL            blijven geplasmolyseerd",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "PP2C bindt niet aan ABA-PYL            blijven turgescent",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "PP2C bindt sterker aan ABA-PYL        blijven geplasmolyseerd",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "PP2C bindt sterker aan ABA-PYL        blijven turgescent",
+                "has_image": false
+              }
+            ]
+          },
+          "21": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "22": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "23": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "24": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "25": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "26": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "adertjes        linker",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "adertjes       rechter",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "slagadertjes    linker",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "slagadertjes   rechter",
+                "has_image": false
+              }
+            ]
+          },
+          "27": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "28": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "geen van beide",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              }
+            ]
+          },
+          "29": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "30": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "links                   meer",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "links                     minder",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "rechts                 meer",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "rechts                   minder",
+                "has_image": false
+              }
+            ]
+          },
+          "31": {
+            "question_type": "open",
+            "max_points": 3,
+            "options": []
+          },
+          "32": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "activatoreiwit            RNA-polymerase",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "activatoreiwit                transcriptiefactor",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "enhancer (versterker)     RNA-polymerase",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "enhancer (versterker)       transcriptiefactor",
+                "has_image": false
+              }
+            ]
+          },
+          "33": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "apoptose",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "knock-out",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "methylering",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "recombinant DNA",
+                "has_image": false
+              }
+            ]
+          },
+          "34": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "35": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "36": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 3",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "zowel 1 als 3",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "zowel 2 als 3",
+                "has_image": false
+              }
+            ]
+          },
+          "37": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "38": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "39": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          }
+        }
+      },
+      "accepted": {
+        "questions": {
+          "1": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "2": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "ja                       ja",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "ja                nee",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "nee                     ja",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "nee               nee",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "3": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "4": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "1/4     kleiner",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "1/4     even groot",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "1/4     groter",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "1/8     kleiner",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "1/8     even groot",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "1/8     groter",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": true,
+            "reviewed": true
+          },
+          "5": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "6": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "7": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "8": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "antigeenpresentatie  alleen de cellulaire respons",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "antigeenpresentatie  alleen de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "antigeenpresentatie  zowel de cellulaire als de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "celkoppeling         alleen de cellulaire respons",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "celkoppeling         alleen de humorale respons",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "celkoppeling        zowel de cellulaire als de humorale respons",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "9": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "10": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "11": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "12": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "NP",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "VP30",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "GP",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "L",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "13": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "14": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "15": {
+            "question_type": "open",
+            "max_points": 3,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "16": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "geen van beide",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "17": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "18": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "19": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "20": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "PP2C bindt niet aan ABA-PYL            blijven geplasmolyseerd",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "PP2C bindt niet aan ABA-PYL            blijven turgescent",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "PP2C bindt sterker aan ABA-PYL        blijven geplasmolyseerd",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "PP2C bindt sterker aan ABA-PYL        blijven turgescent",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "21": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "22": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "23": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "24": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "25": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "26": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "adertjes        linker",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "adertjes       rechter",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "slagadertjes    linker",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "slagadertjes   rechter",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "27": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "28": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "geen van beide",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "29": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "30": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "links                   meer",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "links                     minder",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "rechts                 meer",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "rechts                   minder",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "31": {
+            "question_type": "open",
+            "max_points": 3,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "32": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "activatoreiwit            RNA-polymerase",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "activatoreiwit                transcriptiefactor",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "enhancer (versterker)     RNA-polymerase",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "enhancer (versterker)       transcriptiefactor",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "33": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "text": "apoptose",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "knock-out",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "methylering",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "recombinant DNA",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "34": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "35": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "36": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "text": "alleen 1",
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "text": "alleen 2",
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "text": "alleen 3",
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "text": "zowel 1 als 2",
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "text": "zowel 1 als 3",
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "text": "zowel 2 als 3",
+                "has_image": false
+              }
+            ],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "37": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "38": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          },
+          "39": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "options_reviewed": false,
+            "reviewed": true
+          }
+        }
+      },
+      "summary": {
+        "reviewed_by_user": true,
+        "reviewed_all_questions": true,
+        "question_count": 39,
+        "question_type_corrections": 0,
+        "point_corrections": 0,
+        "option_corrections": 1
+      },
+      "record_key": "594c30db683c8d020d9a",
+      "reviewed_at": "2026-12-02 21:11:14",
+      "revision": 39
     },
     {
       "exam_key": "7f26bfa4f9c0d327c232",
