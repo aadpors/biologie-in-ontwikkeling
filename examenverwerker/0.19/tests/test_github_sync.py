@@ -698,6 +698,12 @@ class ManifestCommitOrderingTests(unittest.TestCase):
                 return f"commit-{number}"
 
             with patch(
+                "examenverwerker.github_sync._config",
+                return_value={
+                    "repository": "aadpors/biologie-in-ontwikkeling",
+                    "branch": DEFAULT_BRANCH,
+                },
+            ), patch(
                 "examenverwerker.github_sync._token", return_value="token"
             ), patch(
                 "examenverwerker.github_sync._snapshot", return_value=(files, [])
