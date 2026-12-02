@@ -33,6 +33,8 @@ class AutomaticUpdateTests(unittest.TestCase):
             "learning/README.md",
             "docs/update-guide.md",
             "start.bat",
+            "rollback-latest.ps1",
+            "resume-auto-updates.ps1",
             "README.md",
         ):
             with self.subTest(path=path):
