@@ -124,7 +124,7 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
 
         # Een verlaagde limiet activeert dezelfde conversieroute als de echte
         # GitHub-bestandslimiet, zonder een groot testbestand te hoeven bewaren.
-        with patch("examenverwerker.github_sync.MAX_BLOB", 150_000):
+        with patch("examenverwerker.github_sync.MAX_BLOB", 100_000):
             files, warnings = _snapshot(self.root, self.store)
 
         uploaded_path = next(
