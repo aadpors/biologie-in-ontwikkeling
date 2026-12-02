@@ -64,6 +64,11 @@ class AutomaticUpdateTests(unittest.TestCase):
             {"examenverwerker/main.py": "abc"},
         )
 
+    def test_truncated_remote_tree_is_rejected(self):
+        from examenverwerker.auto_update import UpdateError
+        with self.assertRaises(UpdateError):
+            _remote_files({"truncated": True, "tree": []})
+
     def test_destination_cannot_escape_installation_directory(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
