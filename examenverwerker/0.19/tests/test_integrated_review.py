@@ -528,6 +528,75 @@ class IntegratedReviewTests(unittest.TestCase):
         self.assertTrue(next(item for item in listed if item["id"] == exam_id)["published"])
 
 
+    def test_relations_require_score_comparison_before_completion(self):
+        exam_id = self.create_exam()
+        self.complete_starts(exam_id)
+        main.STORE.complete_step(exam_id, "opgaven_analyse", {"questions":[
+            {"question_number":1,"question_type":"meerkeuze","max_points":1}
+        ]})
+        # Een ontbrekende CV-score mag niet worden behandeld als een
+        # automatische overeenkomst of als een afgeronde integriteitscontrole.
+        main.STORE.complete_step(exam_id, "antwoorden", {"questions":[
+            {"question_number":1,"answer_kind":"meerkeuze","answer_text":"B",
+             "cv_max_points":None,"opgaven_max_points":None}
+        ]})
+
+        relations = self.client.get(f"/api/exams/{exam_id}/relations")
+        self.assertEqual(relations.status_code, 200, relations.text)
+        self.assertEqual(
+            [item["question_number"] for item in relations.json()["unverified_scores"]],
+            [1],
+        )
+
+        saved = self.client.post(f"/api/exams/{exam_id}/relations/review", json={
+            "questions":[{"question_number":1,"note":""}]
+        })
+        self.assertEqual(saved.status_code, 200, saved.text)
+        self.assertFalse(saved.json()["complete"])
+
+        completed = self.client.post(
+            f"/api/exams/{exam_id}/steps/relaties/complete",
+            json={"reviewed":True,"reviewed_all_questions":True},
+        )
+        self.assertEqual(completed.status_code, 422)
+        self.assertIn("maximumscorevergelijking ontbreekt", completed.text.lower())
+
+    def test_final_review_cannot_complete_when_score_comparison_is_missing(self):
+        exam_id = self.create_exam()
+        self.complete_starts(exam_id)
+        main.STORE.complete_step(exam_id, "opgaven_analyse", {"questions":[
+            {"question_number":1,"question_type":"meerkeuze","max_points":1}
+        ]})
+        main.STORE.complete_step(exam_id, "antwoorden", {"questions":[
+            {"question_number":1,"answer_kind":"meerkeuze","answer_text":"B",
+             "cv_max_points":None,"opgaven_max_points":None}
+        ]})
+        main.STORE.complete_step(exam_id, "relaties", {"questions":[
+            {"question_number":1,"reviewed":True,"note":""}
+        ]})
+        main.STORE.complete_step(exam_id, "snippets", {"reviewed_all_questions":True,
+            "reviewed_all_contexts":True,"reviewed_all_uitwerk":True,"reviewed_all_cv":True,
+            "expected_question_numbers":[1],"contexts":[],"confirmed_no_contexts":True})
+
+        review = self.client.get(f"/api/exams/{exam_id}/final-review")
+        self.assertEqual(review.status_code, 200, review.text)
+        self.assertIsNone(review.json()["questions"][0]["points_match"])
+        self.assertEqual(review.json()["unverified_scores"], [1])
+
+        saved = self.client.post(f"/api/exams/{exam_id}/final-review/review", json={
+            "questions":[{"question_number":1,"reviewed":True,"resolution_note":""}]
+        })
+        self.assertEqual(saved.status_code, 200, saved.text)
+        self.assertFalse(saved.json()["complete"])
+
+        completed = self.client.post(
+            f"/api/exams/{exam_id}/steps/eindcontrole/complete",
+            json={"reviewed":True,"reviewed_all_questions":True},
+        )
+        self.assertEqual(completed.status_code, 422)
+        self.assertIn("maximumscorevergelijking ontbreekt", completed.text.lower())
+
+
     def test_final_review_autosave_does_not_rebuild_snippet_images(self):
         """POST autosaves validate from stored evidence, not expensive snippet generation."""
         exam_id = self.create_exam()
