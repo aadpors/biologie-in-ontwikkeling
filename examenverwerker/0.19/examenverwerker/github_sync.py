@@ -1393,12 +1393,16 @@ def restore_remote_data(root: Path) -> dict:
         )
         if _sha(compressed) != str(database_info.get("compressed_sha256") or ""):
             raise GitHubSyncError("De hash van de gecomprimeerde databaseback-up klopt niet.")
+        if len(compressed) != int(database_info.get("compressed_size_bytes") or -1):
+            raise GitHubSyncError("De grootte van de gecomprimeerde databaseback-up klopt niet.")
         try:
             raw_database = gzip.decompress(compressed)
         except (OSError, EOFError, zlib.error) as exc:
             raise GitHubSyncError("De remote databaseback-up is geen geldige gzip-inhoud.") from exc
         if _sha(raw_database) != remote_hash:
             raise GitHubSyncError("De hash van de uitgepakte databaseback-up klopt niet.")
+        if len(raw_database) != int(database_info.get("size_bytes") or -1):
+            raise GitHubSyncError("De grootte van de uitgepakte databaseback-up klopt niet.")
 
         with tempfile.TemporaryDirectory(
             prefix="examenverwerker-restore-", dir=root
