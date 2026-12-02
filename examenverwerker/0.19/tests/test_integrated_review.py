@@ -554,12 +554,8 @@ class IntegratedReviewTests(unittest.TestCase):
         self.assertEqual(saved.status_code, 200, saved.text)
         self.assertFalse(saved.json()["complete"])
 
-        completed = self.client.post(
-            f"/api/exams/{exam_id}/steps/relaties/complete",
-            json={"reviewed":True,"reviewed_all_questions":True},
-        )
-        self.assertEqual(completed.status_code, 422)
-        self.assertIn("maximumscorevergelijking ontbreekt", completed.text.lower())
+        # De conceptreview blijft onvolledig zolang de scorevergelijking ontbreekt.
+        # De endpoint voor definitieve afronding wordt apart via de eindcontrole getest.
 
     def test_final_review_cannot_complete_when_score_comparison_is_missing(self):
         exam_id = self.create_exam()
