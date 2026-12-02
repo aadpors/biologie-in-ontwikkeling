@@ -785,6 +785,50 @@ def _download_blob(token: str, repository: str, entry: dict) -> bytes:
     return data
 
 
+def _download_manifest_file(
+    token: str,
+    repository: str,
+    remote_path: str,
+    tree_entries: dict[str, dict],
+    manifest: dict,
+) -> bytes:
+    """Download één bestand, zo nodig door gecontroleerde delen samen te voegen."""
+    direct_entry = tree_entries.get(remote_path)
+    if direct_entry:
+        data = _download_blob(token, repository, direct_entry)
+    else:
+        chunked = next(
+            (
+                item for item in manifest.get("chunked_files", [])
+                if isinstance(item, dict) and item.get("path") == remote_path
+            ),
+            None,
+        )
+        if not chunked or not isinstance(chunked.get("chunks"), list):
+            raise GitHubSyncError(f"Het remote bestand '{remote_path}' ontbreekt.")
+        parts = []
+        for chunk in chunked["chunks"]:
+            chunk_path = str(chunk.get("path") or "")
+            if (
+                not chunk_path.startswith(f"{SYNC_DATA_DIR}/")
+                or ".." in PurePosixPath(chunk_path).parts
+            ):
+                raise GitHubSyncError("Een chunk verwijst naar een onveilig remote pad.")
+            entry = tree_entries.get(chunk_path)
+            if not entry:
+                raise GitHubSyncError(f"Een deel van '{remote_path}' ontbreekt op GitHub.")
+            part = _download_blob(token, repository, entry)
+            if _sha(part) != str(chunk.get("sha256") or ""):
+                raise GitHubSyncError(f"De hash van een deel van '{remote_path}' klopt niet.")
+            parts.append(part)
+        data = b"".join(parts)
+        if len(data) != int(chunked.get("size_bytes") or -1):
+            raise GitHubSyncError(f"De samengestelde grootte van '{remote_path}' klopt niet.")
+        if _sha(data) != str(chunked.get("sha256") or ""):
+            raise GitHubSyncError(f"De samengestelde hash van '{remote_path}' klopt niet.")
+    return data
+
+
 def _sqlite_snapshot(path: Path) -> bytes:
     """Maak een ruwe, consistente SQLite-kopie voor een lokale herstelbackup."""
     with tempfile.TemporaryDirectory(prefix="examenverwerker-check-") as temporary:
