@@ -1408,6 +1408,9 @@ def restore_remote_data(root: Path) -> dict:
         state = _read(root / STATE, {})
         baseline_hash = str(state.get("database_sha256") or "")
         remote_hash = str(database_info.get("sha256") or "")
+        manifest_path = f"{SYNC_DATA_DIR}/sync-manifest.json"
+        baseline_manifest_hash = str((state.get("files") or {}).get(manifest_path) or "")
+        remote_manifest_hash = _sha(manifest_bytes) if manifest_bytes else ""
         if (
             not remote_hash
             or database_info.get("format") != "sqlite3+gzip"
@@ -1433,7 +1436,10 @@ def restore_remote_data(root: Path) -> dict:
                         "bestanden wijken af. Herstel is geblokkeerd; controleer eerst: "
                         + ", ".join(changed_files[:5])
                     )
-                if baseline_hash == remote_hash:
+                if (
+                    baseline_hash == remote_hash
+                    and baseline_manifest_hash == remote_manifest_hash
+                ):
                     _status(
                         root, restore_checked=True, restore_blocked=False,
                         remote_data_status="up_to_date",
