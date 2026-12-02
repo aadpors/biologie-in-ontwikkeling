@@ -1,0 +1,61 @@
+{
+  "exam_key": "aabc9d111d7b4b5ba4fc",
+  "title": "vw-1018-a-24-1",
+  "metadata": {
+    "subject": "biologie",
+    "level": "vwo",
+    "year": 2024,
+    "period": 1,
+    "document_types": {
+      "vw-1018-a-24-1-o-spr.pdf": "opgaven",
+      "vw-1018-a-24-1-c-a.pdf": "aanvulling_correctievoorschrift",
+      "vw-1018-a-24-1-c.pdf": "correctievoorschrift"
+    }
+  },
+  "sources": [
+    {
+      "filename": "vw-1018-a-24-1-o-spr.pdf",
+      "source_sha256": "aad6bc6f14c36d95d9861c707fcd9cf3f207ea0bca035a2dc294ee3726dd9be5",
+      "page_count": 19,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 23.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
+    },
+    {
+      "filename": "vw-1018-a-24-1-c-a.pdf",
+      "source_sha256": "ce03267e62e560cd77f2674be7d89a6cca3bccfb3a2f4e77405da40763afe8bb",
+      "page_count": 1,
+      "author": "Saskia Schekkerman - de Jongh",
+      "author_source": "PDF-metadata (author)",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens",
+        "CvTE"
+      ],
+      "pdf_title": null,
+      "pdf_creator": "Acrobat PDFMaker 24 voor Word",
+      "pdf_producer": "Adobe PDF Library 24.2.23",
+      "source_url": null,
+      "attribution_status": "auteur_vermeld"
+    },
+    {
+      "filename": "vw-1018-a-24-1-c.pdf",
+      "source_sha256": "5bf946be066451071fda5ba92e06dc5c5aa5507491565560bb717b64ef4ae401",
+      "page_count": 14,
+      "author": null,
+      "author_source": "Geen expliciet auteursveld; instantie aangetroffen op eerste pagina's",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens"
+      ],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 24.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "instantie_vermeld_auteur_niet_bevestigd"
+    }
+  ]
+}
