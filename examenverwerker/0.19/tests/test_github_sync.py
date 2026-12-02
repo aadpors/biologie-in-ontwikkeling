@@ -31,6 +31,7 @@ from examenverwerker.github_sync import (
     _portable_sqlite_snapshot,
     _source_markdown,
     _background,
+    restore_remote_data,
     get_status,
     synchronise,
     GitHubSyncError,
@@ -312,6 +313,78 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
         self.assertIn("Niet expliciet vermeld", rendered)
         self.assertIn("Cito", rendered)
         self.assertIn("niet automatisch", rendered)
+
+
+class RemoteRestoreSafetyTests(unittest.TestCase):
+    def _legacy_manifest(self):
+        return {"schema_version": "1.0", "files": []}
+
+    def test_empty_second_computer_does_not_replace_legacy_remote_snapshot(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            with patch(
+                "examenverwerker.github_sync._config",
+                return_value={"repository": "aadpors/biologie-in-ontwikkeling", "branch": DEFAULT_BRANCH},
+            ), patch(
+                "examenverwerker.github_sync._token", return_value="token"
+            ), patch(
+                "examenverwerker.github_sync._remote_manifest",
+                return_value=("remote-head", self._legacy_manifest(), {}, b"{}"),
+            ):
+                result = restore_remote_data(root)
+
+            self.assertEqual(result["status"], "blocked")
+            status = get_status(root)
+            self.assertTrue(status["restore_blocked"])
+            self.assertIn("oorspronkelijke examenbibliotheek", status["remote_data_message"])
+
+    def test_existing_computer_can_upgrade_legacy_snapshot(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            Store(root)
+            with patch(
+                "examenverwerker.github_sync._config",
+                return_value={"repository": "aadpors/biologie-in-ontwikkeling", "branch": DEFAULT_BRANCH},
+            ), patch(
+                "examenverwerker.github_sync._token", return_value="token"
+            ), patch(
+                "examenverwerker.github_sync._remote_manifest",
+                return_value=("remote-head", self._legacy_manifest(), {}, b"{}"),
+            ):
+                result = restore_remote_data(root)
+
+            self.assertEqual(result["status"], "legacy_remote_snapshot")
+            self.assertFalse(get_status(root)["restore_blocked"])
+
+    def test_existing_database_without_baseline_is_not_overwritten(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            Store(root)
+            manifest = {
+                "schema_version": "1.0",
+                "files": [],
+                "database_snapshot": {
+                    "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
+                    "format": "sqlite3+gzip",
+                    "schema_version": 1,
+                    "sha256": "a" * 64,
+                    "compressed_sha256": "b" * 64,
+                },
+            }
+            with patch(
+                "examenverwerker.github_sync._config",
+                return_value={"repository": "aadpors/biologie-in-ontwikkeling", "branch": DEFAULT_BRANCH},
+            ), patch(
+                "examenverwerker.github_sync._token", return_value="token"
+            ), patch(
+                "examenverwerker.github_sync._remote_manifest",
+                return_value=("remote-head", manifest, {}, b"{}"),
+            ):
+                result = restore_remote_data(root)
+
+            self.assertEqual(result["status"], "blocked")
+            self.assertTrue(get_status(root)["restore_blocked"])
+            self.assertTrue((root / "examenverwerker.sqlite3").is_file())
 
 
 class BackgroundRetryTests(unittest.TestCase):
