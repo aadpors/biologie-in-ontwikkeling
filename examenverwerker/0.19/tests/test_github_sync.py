@@ -33,6 +33,7 @@ from examenverwerker.github_sync import (
     _background,
     restore_remote_data,
     get_status,
+    STATE,
     synchronise,
     GitHubSyncError,
 )
@@ -365,6 +366,61 @@ class RemoteRestoreSafetyTests(unittest.TestCase):
                 result = restore_remote_data(root)
 
             self.assertEqual(result["status"], "legacy_remote_snapshot")
+            self.assertFalse(get_status(root)["restore_blocked"])
+
+    def test_local_changes_resume_when_remote_manifest_is_unchanged(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            store = Store(root)
+            baseline_hash = hashlib.sha256(
+                _portable_sqlite_snapshot(store.db_path)
+            ).hexdigest()
+            manifest_path = "examenverwerker/0.19/synced-data/sync-manifest.json"
+            manifest = {
+                "schema_version": "1.0",
+                "files": [],
+                "database_snapshot": {
+                    "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
+                    "format": "sqlite3+gzip",
+                    "schema_version": 1,
+                    "sha256": baseline_hash,
+                },
+            }
+            manifest_bytes = json.dumps(
+                manifest, ensure_ascii=False, indent=2
+            ).encode("utf-8")
+            state = {
+                "repository": "aadpors/biologie-in-ontwikkeling",
+                "branch": DEFAULT_BRANCH,
+                "database_sha256": baseline_hash,
+                "files": {
+                    manifest_path: hashlib.sha256(manifest_bytes).hexdigest(),
+                },
+                "source_files": {},
+            }
+            (root / STATE).write_text(
+                json.dumps(state), encoding="utf-8"
+            )
+
+            # Simuleer een lokale wijziging die al in SQLite staat, maar
+            # waarvan de GitHub-upload nog niet volledig was afgerond.
+            store.create_exam("local-pending-exam", "Biologie vwo 2026 tijdvak 1", [])
+            store.save_step_draft(
+                "local-pending-exam", "opgaven_starts", {"candidate": 1}
+            )
+
+            with patch(
+                "examenverwerker.github_sync._config",
+                return_value={"repository": "aadpors/biologie-in-ontwikkeling", "branch": DEFAULT_BRANCH},
+            ), patch(
+                "examenverwerker.github_sync._token", return_value="token"
+            ), patch(
+                "examenverwerker.github_sync._remote_manifest",
+                return_value=("remote-head", manifest, {}, manifest_bytes),
+            ):
+                result = restore_remote_data(root)
+
+            self.assertEqual(result["status"], "local_pending_upload")
             self.assertFalse(get_status(root)["restore_blocked"])
 
     def test_existing_database_without_baseline_is_not_overwritten(self):
