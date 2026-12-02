@@ -61604,7 +61604,45 @@
           }
         },
         "uitwerk_fragments": {
-          "status": "pending"
+          "status": "complete",
+          "evidence": {
+            "stitched_selections": [
+              {
+                "id": "auto-vraag-4-1",
+                "type": "vraag",
+                "top": 212,
+                "bottom": 445,
+                "question_numbers": [
+                  4
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              },
+              {
+                "id": "auto-vraag-27-2",
+                "type": "vraag",
+                "top": 488,
+                "bottom": 705,
+                "question_numbers": [
+                  27
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              }
+            ],
+            "stitched_reviewed": true,
+            "boundary_overrides": [],
+            "document_sha256": "975dc4fd0839f388c4b6a3f054140b50c29c8466d35980600e4f4e9ddabd76e7",
+            "stitched_image_sha256": "77b6eafd69fcceec3d29d7249011f9f869af4a809f914a08b4f22fdf1b9efa04",
+            "reviewed_question_numbers": [
+              4,
+              27
+            ],
+            "expected_question_numbers": [
+              4,
+              27
+            ],
+            "reviewed_all_questions": true,
+            "reviewed": true
+          }
         },
         "uitwerk_starts": {
           "status": "complete",
@@ -61675,7 +61713,7 @@
           }
         }
       },
-      "reviewed_step_count": 11,
+      "reviewed_step_count": 12,
       "reviewed_steps": [
         "antwoorden",
         "cv_aanvulling",
@@ -61687,6 +61725,7 @@
         "relaties",
         "supplement_fragments",
         "supplement_starts",
+        "uitwerk_fragments",
         "uitwerk_starts"
       ],
       "training_eligible": true,
