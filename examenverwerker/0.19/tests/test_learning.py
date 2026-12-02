@@ -8,6 +8,7 @@ from examenverwerker.learning_diagnostics import (
 )
 from examenverwerker.layout_learning import group_layout_examples, validate_exam_partitions
 from pathlib import Path
+from PIL import Image
 
 from examenverwerker.learning import (
     MIN_EXAMPLES_PER_FEATURE,
@@ -25,6 +26,7 @@ from examenverwerker.learning import (
     stitched_boundary_layout_features,
 )
 from examenverwerker.storage import Store
+from examenverwerker.visual_boundary_audit import build_visual_boundary_audit
 
 
 class LearningTests(unittest.TestCase):
@@ -865,6 +867,134 @@ class LayoutFamilySummaryTests(unittest.TestCase):
         self.assertEqual(report["skipped_examples"], 1)
         self.assertNotIn("exam_ids", report)
         self.assertNotIn("private-exam-a", str(report))
+
+
+class VisualBoundaryAuditTests(unittest.TestCase):
+    def _fixture(self, root: Path, *, stale: bool = False):
+        """Maak een klein synthetisch examen met twee bekende pixelgrenzen."""
+        exam_id = "local-exam-id"
+        stitched_dir = (
+            root / "exams" / exam_id / "derived" / "opgaven_stitched"
+        )
+        stitched_dir.mkdir(parents=True)
+        image_path = stitched_dir / "exam-long.png"
+        image = Image.new("RGB", (200, 400), "white")
+        image.save(image_path, format="PNG")
+        image_hash = Store.sha256(image_path)
+        metadata_path = stitched_dir / "exam-long.metadata.json"
+        metadata_path.write_text(
+            __import__("json").dumps({
+                "metadata": {
+                    "width": 200,
+                    "height": 400,
+                    "pages": [{
+                        "page_number": 1,
+                        "top": 0,
+                        "bottom": 400,
+                        "source_width": 595,
+                        "source_height": 842,
+                    }],
+                },
+                "white_row_ranges": [[49, 51], [199, 201]],
+            }),
+            encoding="utf-8",
+        )
+        exam = {
+            "id": exam_id,
+            "title": "Privé lokale examenaam",
+            "created_at": "2026-12-02T10:00:00Z",
+            "metadata": {
+                "level": "vwo",
+                "year": 2026,
+                "period": 1,
+                "document_types": {"bio-vwo-2026-1-o.pdf": "opgaven"},
+            },
+            "documents": [{
+                "filename": "bio-vwo-2026-1-o.pdf",
+                "sha256": "source-pdf-hash",
+            }],
+            "steps": {
+                "opgaven_fragments": {
+                    "status": "complete",
+                    "evidence": {
+                        "stitched_reviewed": True,
+                        "stitched_image_sha256": "different-hash" if stale else image_hash,
+                        "stitched_selections": [{
+                            "id": "vraag-1",
+                            "type": "vraag",
+                            "top": 50,
+                            "bottom": 200,
+                            "question_numbers": [1],
+                        }],
+                    },
+                },
+            },
+        }
+        return exam, image_path, image_hash
+
+    def test_visual_audit_draws_saved_boundaries_without_changing_source(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            analysis = root / "learning-analysis"
+            exam, image_path, original_hash = self._fixture(root)
+
+            report = build_visual_boundary_audit(
+                [exam], root, analysis, "20261202T000000000001Z"
+            )
+
+            self.assertEqual(report["image_count"], 1)
+            self.assertEqual(report["overlay_count"], 1)
+            self.assertEqual(report["boundary_count"], 2)
+            self.assertEqual(report["reviewed_image_count"], 1)
+            item = report["items"][0]
+            self.assertEqual(item["review_status"], "reviewed")
+            self.assertTrue(item["coordinate_match"])
+            self.assertEqual(item["boundaries"][0]["edge"], "top")
+            self.assertEqual(item["boundaries"][0]["page_numbers"], [1])
+            self.assertTrue(item["boundaries"][0]["is_white_row"])
+            self.assertEqual(item["boundaries"][0]["decision"], "pending")
+            overlay = analysis / item["overlay_filename"]
+            self.assertTrue(overlay.is_file())
+            self.assertNotEqual(Store.sha256(overlay), original_hash)
+            self.assertEqual(Store.sha256(image_path), original_hash)
+            report_text = __import__("json").dumps(report)
+            self.assertNotIn("local-exam-id", report_text)
+            self.assertNotIn("bio-vwo-2026-1-o.pdf", report_text)
+
+    def test_missing_image_hash_is_unverified_not_assumed_current(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            exam, _image_path, _original_hash = self._fixture(root)
+            exam["steps"]["opgaven_fragments"]["evidence"]["stitched_image_sha256"] = ""
+
+            report = build_visual_boundary_audit(
+                [exam], root, root / "learning-analysis",
+                "20261202T000000000003Z",
+            )
+
+            self.assertEqual(report["unverified_coordinate_image_count"], 1)
+            self.assertEqual(
+                report["items"][0]["review_status"], "coordinates_unverified"
+            )
+            self.assertIsNone(report["items"][0]["coordinate_match"])
+
+    def test_stale_saved_coordinates_are_flagged_and_drawn_dashed(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            exam, _image_path, _original_hash = self._fixture(root, stale=True)
+
+            report = build_visual_boundary_audit(
+                [exam], root, root / "learning-analysis",
+                "20261202T000000000002Z",
+            )
+
+            self.assertEqual(report["stale_coordinate_image_count"], 1)
+            self.assertEqual(report["items"][0]["review_status"], "stale_coordinates")
+            self.assertFalse(report["items"][0]["coordinate_match"])
+            self.assertEqual(report["boundary_count"], 2)
+            self.assertTrue(
+                (root / "learning-analysis" / report["items"][0]["overlay_filename"]).is_file()
+            )
 
 
 if __name__ == "__main__":
