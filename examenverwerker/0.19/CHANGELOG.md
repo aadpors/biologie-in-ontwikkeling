@@ -1,5 +1,16 @@
 # Wijzigingen Examenverwerker 0.19.15
 
+## GitHub-synchronisatie: branchbewaking en diagnostiekexport
+
+- Stel de standaardbranch in op `bouw/examenverwerker-0.19-voorzichtig`; de API en interface gebruiken dezelfde standaard.
+- Controleer bij het opslaan van de verbinding of de opgegeven branch echt bestaat.
+- Stop wanneer de ingestelde branch ontbreekt. Maak nooit stilzwijgend een branch vanaf `main` en schrijf nooit naar een andere branch.
+- Synchroniseer naast de volledige leerdata-export ook `learning/diagnostics.json`: taakdekking, aantallen onafhankelijke examens, inhoudsvrije regressiecasussen en layoutfamilies.
+- Houd de diagnostiekexport vrij van vraag-/antwoordtekst, lokale paden en lokale database-ID's.
+- Voorkom dat foutmeldingen van lokale bestandslezingen absolute paden naar de computer bevatten.
+- Voeg regressietests toe voor de expliciete branch, het ontbreken van fallback naar `main` en de diagnostiekexport.
+
+
 ## Herstel CV-herkenning antwoord F
 
 - De antwoordherkenning accepteerde tot nu toe alleen antwoordletters A-E. Correctievoorschriften met antwoord F werden daardoor ten onrechte als open antwoord weergegeven.
