@@ -1,5 +1,5 @@
 @echo off
-REM Examenverwerker 0.19.15 — zelfstandige Windows-testversie.
+REM Examenverwerker 0.19.16 — zelfstandige Windows-testversie.
 setlocal
 REM ================================================================
 REM Examenverwerker starten op Windows
@@ -62,6 +62,18 @@ if errorlevel 1 (
     echo.
     pause
     exit /b 1
+)
+
+REM Controleer en installeer programmaupdates voordat de webserver start.
+REM Bij oudere installaties wordt de kleine updater eenmalig opgehaald.
+REM Dit gebruikt alleen de openbare, vast ingestelde ontwikkelbranch.
+if not exist "examenverwerker\auto_update.py" (
+    echo Automatische updatevoorziening initialiseren...
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "$u='https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.19-voorzichtig/examenverwerker/0.19/examenverwerker/auto_update.py'; try { Invoke-WebRequest -Uri $u -OutFile 'examenverwerker\auto_update.py' -TimeoutSec 20 -UseBasicParsing } catch { Write-Host 'Eerste updatecontrole overgeslagen: geen verbinding.' }"
+)
+if exist "examenverwerker\auto_update.py" (
+    echo Controleren op programmaupdates...
+    py -3.12 "examenverwerker\auto_update.py"
 )
 
 REM Controleer een bestaande omgeving op de juiste Python-hoofd- en
@@ -181,7 +193,7 @@ if not defined APP_PORT (
 REM Open pas de gekozen poort. De browser kan hierdoor niet stilzwijgend
 REM een reeds draaiende, oudere instantie op poort 8000 tonen.
 echo.
-echo Examenverwerker 0.19.15 wordt gestart op http://127.0.0.1:%APP_PORT%
+echo Examenverwerker 0.19.16 wordt gestart op http://127.0.0.1:%APP_PORT%
 echo Laat dit venster open zolang de applicatie wordt gebruikt.
 echo Sluit de applicatie met Ctrl+C.
 echo.
