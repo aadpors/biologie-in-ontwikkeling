@@ -242,6 +242,8 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
             "opgaven_starts",
             {
                 "accepted_questions": [1, 2],
+                "document_id": 101,
+                "feedback_id": 201,
                 "preview_url": "blob:http://localhost/temporary-preview",
                 "preview_base64": "data:image/png;base64,LOCAL-IMAGE-DATA",
             },
@@ -290,6 +292,8 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
                 self.assertNotIn("preview_url", evidence)
                 self.assertNotIn("preview_base64", evidence)
                 self.assertEqual(evidence["accepted_questions"], [1, 2])
+                self.assertEqual(evidence["document_id"], 1)
+                self.assertEqual(evidence["feedback_id"], 1)
 
                 publication = json.loads(connection.execute(
                     "SELECT snapshot_json FROM publication_versions"
