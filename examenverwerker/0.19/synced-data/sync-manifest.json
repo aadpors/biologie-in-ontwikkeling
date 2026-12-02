@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "file_count": 2100,
+  "file_count": 2102,
   "files": [
     {
       "path": "examenverwerker/0.19/synced-data/BRONVERMELDINGEN.md",
@@ -12579,6 +12579,18 @@
       "size_bytes": 1382
     },
     {
+      "path": "examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/derived/opgaven_stitched/exam-long.metadata.json",
+      "sha256": "82e00af2f3c17b7c2a4e708dc1c9b83e38208775d3988307196ffec54973b56b",
+      "source_sha256": "4613f6c3b1824f415b76f17e8538dd65b3d1ed0e93ed6f537da73ab7fedbb584",
+      "size_bytes": 24959
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/derived/opgaven_stitched/exam-long.png",
+      "sha256": "75bd8fcd234160b3c52477ff8cc61a9fa278e4c43c2fa207fc1c9f85520a6587",
+      "source_sha256": "75bd8fcd234160b3c52477ff8cc61a9fa278e4c43c2fa207fc1c9f85520a6587",
+      "size_bytes": 3095169
+    },
+    {
       "path": "examenverwerker/0.19/synced-data/exams/f525a72f519f8e8d725a/sources/vw-1018-a-25-2-c.pdf",
       "sha256": "bb40c09d27698d5c33df675e5da5de0a4293210a97355f90fbe4a422ea31e76b",
       "source_sha256": "bb40c09d27698d5c33df675e5da5de0a4293210a97355f90fbe4a422ea31e76b",
@@ -12598,9 +12610,9 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
-      "sha256": "e59e72529da3f1b20ca4c0eec1405a8eded7dbec134cc573c5d55ce00bdc389b",
-      "source_sha256": "e59e72529da3f1b20ca4c0eec1405a8eded7dbec134cc573c5d55ce00bdc389b",
-      "size_bytes": 2812336
+      "sha256": "c7af57bfed31c00013520e19c9826140ca1577de65a19fecbb79159e4d380056",
+      "source_sha256": "c7af57bfed31c00013520e19c9826140ca1577de65a19fecbb79159e4d380056",
+      "size_bytes": 2812408
     }
   ],
   "learning_dataset_schema": "2.1"
