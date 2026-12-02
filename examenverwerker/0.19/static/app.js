@@ -3666,7 +3666,8 @@ async function renderQuestionAnalysisStage() {
 
 
 /* GitHub-synchronisatie: de gebruiker configureert de verbinding één keer.
-   Daarna worden alleen bevestigde workflowmomenten automatisch geüpload. */
+   Imports, concepten, autosaves en afgeronde workflowmomenten worden daarna
+   automatisch geback-upt. Herstelconflicten blokkeren uploads zichtbaar. */
 function setGithubSyncMessage(text, isError = false) {
   const target = $('#githubSyncMessage');
   if (!target) return;
@@ -3687,17 +3688,21 @@ async function refreshGithubSyncStatus() {
     if (repoInput && status.repository && !repoInput.value) repoInput.value = status.repository;
     if (branchInput && status.branch) branchInput.value = status.branch;
     if (badge) {
-      badge.textContent = status.running
-        ? 'Bezig'
-        : (status.last_status === 'error' ? 'Fout' : (status.configured ? 'Verbonden' : 'Niet ingesteld'));
-      badge.classList.toggle('status-pill-success', Boolean(status.configured && !status.running && status.last_status !== 'error'));
+      badge.textContent = status.restore_blocked
+        ? 'Herstel geblokkeerd'
+        : (status.running
+          ? 'Bezig'
+          : (status.last_status === 'error' ? 'Fout' : (status.configured ? 'Verbonden' : 'Niet ingesteld')));
+      badge.classList.toggle('status-pill-success', Boolean(status.configured && !status.running && status.last_status !== 'error' && !status.restore_blocked));
     }
-    if (nowButton) nowButton.disabled = !status.configured || status.running;
+    if (nowButton) nowButton.disabled = !status.configured || status.running || status.restore_blocked;
 
     const details = [];
     if (status.repository) details.push(status.repository + '/' + status.branch);
     if (status.running) details.push('Synchronisatie loopt op de achtergrond.');
+    else if (status.restore_blocked && status.remote_data_message) details.push(status.remote_data_message);
     else if (status.last_message) details.push(status.last_message);
+    if (status.remote_data_status === 'restored') details.push(status.remote_data_message);
     if (status.last_sync_at) details.push('Laatste geslaagde synchronisatie: ' + new Date(status.last_sync_at).toLocaleString('nl-NL'));
     if (status.warnings?.length) details.push(status.warnings.length + ' aandachtspunt(en); zie hieronder.');
     statusTarget.textContent = details.join(' · ') || 'Nog niet ingesteld.';
@@ -3736,7 +3741,8 @@ async function refreshGithubSyncStatus() {
     }
 
     const message = $('#githubSyncMessage');
-    if (status.last_status === 'error') setGithubSyncMessage(status.last_message, true);
+    if (status.restore_blocked) setGithubSyncMessage(status.remote_data_message || status.last_message, true);
+    else if (status.last_status === 'error') setGithubSyncMessage(status.last_message, true);
     else if (status.warnings?.length) setGithubSyncMessage(status.warnings.join(' '));
     else if (status.last_status === 'success' || status.last_status === 'up_to_date') {
       setGithubSyncMessage(status.last_message);
