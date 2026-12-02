@@ -28,7 +28,7 @@ $RemoteFile = Invoke-RestMethod -Uri $ApiUrl -Headers $Headers -TimeoutSec 35
 if ($RemoteFile.encoding -ne 'base64' -or -not $RemoteFile.content) {
     throw 'GitHub gaf geen geldige updater-inhoud terug.'
 }
-$UpdaterBytes = [Convert]::FromBase64String(($RemoteFile.content -replace '\\s', ''))
+$UpdaterBytes = [Convert]::FromBase64String(($RemoteFile.content -replace '\s', ''))
 [System.IO.File]::WriteAllBytes($Updater, $UpdaterBytes)
 
 Write-Host 'Automatische programmaupdates activeren...'
