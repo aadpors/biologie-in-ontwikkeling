@@ -84,6 +84,12 @@ class AutomaticUpdateTests(unittest.TestCase):
             (root / "examenverwerker").mkdir()
             (root / "examenverwerker" / "main.py").write_text("oude versie", encoding="utf-8")
             (root / "examenverwerker" / "old_module.py").write_text("oud bestand", encoding="utf-8")
+            backup_parent = root / ".auto-update-backup"
+            for index in range(7):
+                old_backup = backup_parent / f"20000101-00000{index}-000000"
+                old_backup.mkdir(parents=True)
+                (old_backup / "placeholder.txt").write_text("oude herstelset", encoding="utf-8")
+
             previous_state = {
                 "repository": "aadpors/biologie-in-ontwikkeling",
                 "branch": "bouw/examenverwerker-0.19-voorzichtig",
@@ -129,6 +135,10 @@ class AutomaticUpdateTests(unittest.TestCase):
                 result = check_and_apply(root)
 
             self.assertTrue(result["updated"])
+            self.assertEqual(
+                len([item for item in backup_parent.iterdir() if item.is_dir()]),
+                5,
+            )
             self.assertEqual(
                 (root / "examenverwerker" / "main.py").read_text(encoding="utf-8"),
                 "nieuwe versie",
