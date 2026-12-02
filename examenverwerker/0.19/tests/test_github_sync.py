@@ -96,14 +96,14 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
         # Synchronisatiebestanden mogen de website-root of haar README niet raken.
         self.assertNotIn("README.md", remote_paths)
         self.assertNotIn("sync-manifest.json", remote_paths)
-        diagnostics = json.loads(files["learning/diagnostics.json"].decode("utf-8"))
+        diagnostics = json.loads(files[sync_root + "learning/diagnostics.json"].decode("utf-8"))
         self.assertFalse(diagnostics["policy"]["contains_question_or_answer_text"])
         self.assertTrue(diagnostics["policy"]["teacher_review_required"])
         self.assertTrue(any(path.endswith("/sources/bio-vwo-2026-1-o.pdf") for path in remote_paths))
         self.assertTrue(any(path.endswith("/derived/opgaven_stitched/exam-long.png") for path in remote_paths))
         self.assertFalse(any("examenverwerker.sqlite3" in path for path in remote_paths))
 
-        register = json.loads(files["bronnenregister.json"].decode("utf-8"))
+        register = json.loads(files[sync_root + "bronnenregister.json"].decode("utf-8"))
         source = register["exams"][0]["sources"][0]
         self.assertEqual(source["author"], "College voor Toetsen en Examens")
         self.assertEqual(source["author_source"], "PDF-metadata (author)")
@@ -115,7 +115,7 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
         files, _warnings = _snapshot(self.root, self.store)
 
         self.assertFalse(any(path.startswith("examenverwerker/0.19/synced-data/exams/") for path in files))
-        dataset = json.loads(files["learning/examenverwerker-leerdataset.json"].decode("utf-8"))
+        dataset = json.loads(files[sync_root + "learning/examenverwerker-leerdataset.json"].decode("utf-8"))
         self.assertEqual(dataset["exam_count"], 0)
 
     def test_converted_stitched_png_keeps_original_hash_in_manifest(self):
@@ -142,7 +142,7 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
             path for path in files
             if path.endswith("/derived/opgaven_stitched/exam-long.jpg")
         )
-        manifest = json.loads(files["sync-manifest.json"].decode("utf-8"))
+        manifest = json.loads(files["examenverwerker/0.19/synced-data/sync-manifest.json"].decode("utf-8"))
         entry = next(item for item in manifest["files"] if item["path"] == uploaded_path)
 
         self.assertTrue(any("JPEG-kopie" in warning for warning in warnings))
@@ -222,7 +222,7 @@ class GitHubSyncValidationTests(unittest.TestCase):
             root = Path(temporary)
             (root / ".github-sync-config.json").write_text(json.dumps({
                 "repository": "aadpors/examen-data",
-                "branch": "main",
+                "branch": DEFAULT_BRANCH,
             }), encoding="utf-8")
             result = get_status(root)
             self.assertEqual(result["branch"], DEFAULT_BRANCH)
@@ -233,7 +233,7 @@ class GitHubSyncValidationTests(unittest.TestCase):
             root = Path(temporary)
             (root / ".github-sync-config.json").write_text(json.dumps({
                 "repository": "aadpors/examen-data",
-                "branch": "main",
+                "branch": DEFAULT_BRANCH,
             }), encoding="utf-8")
             with patch("examenverwerker.github_sync._token") as token:
                 with self.assertRaisesRegex(GitHubSyncError, "alleen branch"):
@@ -375,7 +375,7 @@ class GitHubSyncBatchTests(unittest.TestCase):
             root = Path(temporary)
             (root / ".github-sync-config.json").write_text(json.dumps({
                 "repository": "aadpors/examen-data",
-                "branch": "main",
+                "branch": DEFAULT_BRANCH,
             }), encoding="utf-8")
 
             files = {f"file-{number:02}.txt": f"inhoud-{number}".encode()
@@ -386,7 +386,7 @@ class GitHubSyncBatchTests(unittest.TestCase):
             successful_blob_paths = []
 
             def fake_request(_token, method, endpoint, payload=None):
-                if method == "GET" and endpoint.endswith("/git/ref/heads/main"):
+                if method == "GET" and endpoint.endswith("/git/ref/heads/bouw%2Fexamenverwerker-0.19-voorzichtig"):
                     return {"object": {"sha": branch_head["sha"]}}
                 if method == "GET" and "/git/commits/" in endpoint:
                     return {"tree": {"sha": "tree-" + branch_head["sha"]}}
@@ -402,7 +402,7 @@ class GitHubSyncBatchTests(unittest.TestCase):
                 if method == "POST" and endpoint.endswith("/git/commits"):
                     commit_number["value"] += 1
                     return {"sha": f"commit-{commit_number['value']}"}
-                if method == "PATCH" and endpoint.endswith("/git/refs/heads/main"):
+                if method == "PATCH" and endpoint.endswith("/git/refs/heads/bouw%2Fexamenverwerker-0.19-voorzichtig"):
                     branch_head["sha"] = payload["sha"]
                     return {}
                 raise AssertionError(f"Onverwachte API-aanroep: {method} {endpoint}")
@@ -443,7 +443,7 @@ class GitHubSyncBatchTests(unittest.TestCase):
                 return {"sha": "tree-sha"}
             if method == "POST" and endpoint.endswith("/git/commits"):
                 return {"sha": "new-commit"}
-            if method == "PATCH" and endpoint.endswith("/git/refs/heads/main"):
+            if method == "PATCH" and endpoint.endswith("/git/refs/heads/bouw%2Fexamenverwerker-0.19-voorzichtig"):
                 # Simuleer een gatewayfout nadat GitHub de branch-update al
                 # heeft verwerkt. De daaropvolgende head-controle moet dit zien.
                 raise GitHubSyncError("GitHub gaf HTTP 502 terug.")
