@@ -213,6 +213,17 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
 
     def test_portable_database_remaps_ids_and_preserves_publication_history(self):
         """De remote database behoudt alle relaties zonder lokale exam-ID's."""
+        # Geef de lokale rij-ID's bewust hoge waarden, zodat de test
+        # controleert dat de overdraagbare kopie ze opnieuw nummert.
+        with self.store.connection() as db:
+            db.execute(
+                "INSERT OR REPLACE INTO sqlite_sequence(name, seq) VALUES (?, ?)",
+                ("documents", 100),
+            )
+            db.execute(
+                "INSERT OR REPLACE INTO sqlite_sequence(name, seq) VALUES (?, ?)",
+                ("fragment_learning_feedback", 200),
+            )
         self._create_exam("local-id-that-must-not-leak", confirmed=True)
         self.store.complete_step(
             "local-id-that-must-not-leak",
@@ -246,14 +257,16 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
                     "SELECT id, exam_id, relative_path FROM documents"
                 ).fetchone()
                 self.assertEqual(document["exam_id"], exam["id"])
+                self.assertEqual(document["id"], 1)
                 self.assertTrue(document["relative_path"].startswith(
                     "exams/" + exam["id"] + "/"
                 ))
 
                 feedback = connection.execute(
-                    "SELECT exam_id FROM fragment_learning_feedback"
+                    "SELECT id, exam_id FROM fragment_learning_feedback"
                 ).fetchone()
                 self.assertEqual(feedback["exam_id"], exam["id"])
+                self.assertEqual(feedback["id"], 1)
 
                 publication = json.loads(connection.execute(
                     "SELECT snapshot_json FROM publication_versions"
