@@ -38,6 +38,7 @@ from .answer_detection import analyse_answers, detect_cv_max_points, validate_an
 from .cv_supplement import analyse_supplement, validate_supplement_review
 from .context_detection import generate_context_candidates, validate_context_review
 from .storage import Store, resolve_shared_data_root
+from .visual_boundary_audit import build_visual_boundary_audit
 from . import __version__
 from .learning import (question_start_features, build_learning_profile, learned_adjustment,
                        latest_feedback_snapshots,
@@ -4223,7 +4224,14 @@ def create_manual_learning_analysis():
         "completed_step_exam_counts": dict(sorted(completed_step_counts.items())),
     }
     workflow_decision_patterns = summarize_workflow_decisions(dataset)
-    generated_at = datetime.now(timezone.utc).isoformat()
+    # Gebruik één tijdstempel voor het rapport en alle bijbehorende overlaybestanden.
+    # Daardoor kan synchronisatie precies de assets van de drie bewaarde rapporten meenemen.
+    generated_now = datetime.now(timezone.utc)
+    analysis_stamp = generated_now.strftime("%Y%m%dT%H%M%S%fZ")
+    generated_at = generated_now.isoformat()
+    analysis_dir = DATA / "learning-analysis"
+    analysis_dir.mkdir(parents=True, exist_ok=True)
+
     package = build_manual_analysis_package(
         records,
         app_version=__version__,
@@ -4232,12 +4240,19 @@ def create_manual_learning_analysis():
         workflow_decision_patterns=workflow_decision_patterns,
     )
 
+    # Maak voor iedere aanwezige lange examenafbeelding een inventaris van de
+    # opgeslagen docentgrenzen en, waar grenzen bestaan, een visuele overlay.
+    # De helper leest alleen bestaande gegevens; bronafbeeldingen, SQLite-
+    # evidence en detectorinstellingen blijven onaangeroerd.
+    visual_audit = build_visual_boundary_audit(
+        exams, DATA, analysis_dir, analysis_stamp
+    )
+    package["visual_boundary_audit"] = visual_audit
+
     # Bewaar analyses apart van de actieve SQLite-database. Schrijf eerst een
     # tijdelijk bestand en vervang daarna atomisch, zodat een afgebroken proces
     # nooit een half JSON-bestand als geldige analyse achterlaat.
-    analysis_dir = DATA / "learning-analysis"
-    analysis_dir.mkdir(parents=True, exist_ok=True)
-    filename = "analysis-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ") + ".json"
+    filename = f"analysis-{analysis_stamp}.json"
     destination = analysis_dir / filename
     temporary = analysis_dir / (filename + ".tmp")
     temporary.write_text(
@@ -4246,15 +4261,24 @@ def create_manual_learning_analysis():
     )
     temporary.replace(destination)
 
-    # Houd lokaal de drie meest recente analysepakketten. De remote Git-
-    # geschiedenis blijft daarnaast een extra terugvalmogelijkheid bieden.
+    # Houd de drie meest recente rapporten én hun overlayafbeeldingen lokaal.
+    # Zo blijven de bijbehorende visuele bewijsstukken samen beschikbaar.
     analyses = sorted(
         analysis_dir.glob("analysis-*.json"),
         key=lambda item: item.name,
         reverse=True,
     )
+    retained_analyses = analyses[:3]
+    retained_stamps = {
+        item.stem.removeprefix("analysis-")
+        for item in retained_analyses
+    }
     for obsolete in analyses[3:]:
         obsolete.unlink(missing_ok=True)
+    for overlay in analysis_dir.glob("analysis-*-boundary-*.png"):
+        match = re.match(r"^analysis-([0-9]{8}T[0-9]{12}Z)-boundary-", overlay.name)
+        if match and match.group(1) not in retained_stamps:
+            overlay.unlink(missing_ok=True)
 
     sync_started = False
     if get_github_sync_status(DATA).get("configured"):
@@ -4272,6 +4296,12 @@ def create_manual_learning_analysis():
         "download_url": "/api/learning/analysis/latest",
         "feedback_records": len(records),
         "regression_case_count": package["regression_cases"].get("case_count", 0),
+        "visual_image_count": visual_audit.get("image_count", 0),
+        "visual_overlay_count": visual_audit.get("overlay_count", 0),
+        "visual_boundary_count": visual_audit.get("boundary_count", 0),
+        "visual_stale_image_count": visual_audit.get("stale_coordinate_image_count", 0),
+        "visual_unverified_coordinate_image_count": visual_audit.get("unverified_coordinate_image_count", 0),
+        "visual_missing_image_count": visual_audit.get("missing_image_count", 0),
         "sync_started": sync_started,
         "policy": package["policy"],
     }
