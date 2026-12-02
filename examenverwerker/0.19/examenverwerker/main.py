@@ -4223,7 +4223,7 @@ def create_manual_learning_analysis():
     # nooit een half JSON-bestand als geldige analyse achterlaat.
     analysis_dir = DATA / "learning-analysis"
     analysis_dir.mkdir(parents=True, exist_ok=True)
-    filename = "analysis-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + ".json"
+    filename = "analysis-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ") + ".json"
     destination = analysis_dir / filename
     temporary = analysis_dir / (filename + ".tmp")
     temporary.write_text(
