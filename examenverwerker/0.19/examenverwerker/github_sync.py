@@ -1973,6 +1973,12 @@ def synchronise(root: Path, store: Any) -> dict:
         return result
 
     batches = _make_batches(changed)
+    manifest_path = f"{SYNC_DATA_DIR}/sync-manifest.json"
+    # Publiceer het manifest pas nadat alle bijbehorende blobs zijn bevestigd.
+    # Het manifest is het commitpunt van de complete gegevensmomentopname.
+    manifest_batches = [batch for batch in batches if manifest_path in batch]
+    if manifest_batches:
+        batches = [batch for batch in batches if manifest_path not in batch] + manifest_batches
     total_files = len(changed)
     total_bytes = sum(len(data) for data in changed.values())
     uploaded_files = 0
