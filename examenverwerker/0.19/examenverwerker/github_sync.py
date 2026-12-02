@@ -54,6 +54,9 @@ SYNC_DATA_DIR = "examenverwerker/0.19/synced-data"
 # De bestandsgrootte blijft daarom begrensd; batches beperken daarnaast de
 # omvang van iedere Git-tree/commit en maken hervatten na fouten mogelijk.
 MAX_BLOB = 45 * 1024 * 1024
+# Houd ieder deel onder de GitHub-bloblimiet; de originele bestanden blijven
+# byte-identiek herstelbaar, ook wanneer een PDF of database groter is.
+MAX_CHUNK_BYTES = 40 * 1024 * 1024
 MAX_BATCH_FILES = 10
 # GitHub-blobverzoeken zijn onafhankelijk; begrensde paralleliteit versnelt uploads.
 MAX_PARALLEL_BLOBS = 4
@@ -414,6 +417,44 @@ def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+
+def _store_snapshot_file(
+    files: dict[str, bytes],
+    source_hashes: dict[str, str],
+    chunked_files: list[dict],
+    remote_path: str,
+    data: bytes,
+    source_sha256: str | None = None,
+) -> None:
+    """Voeg een bestand toe of splits het verliesvrij op in GitHub-veilige delen."""
+    original_hash = source_sha256 or _sha(data)
+    if len(data) <= MAX_BLOB:
+        files[remote_path] = data
+        source_hashes[remote_path] = original_hash
+        return
+
+    chunk_size = min(MAX_CHUNK_BYTES, MAX_BLOB)
+    chunks = []
+    for index, offset in enumerate(range(0, len(data), chunk_size), start=1):
+        chunk = data[offset:offset + chunk_size]
+        chunk_path = f"{remote_path}.part{index:04d}"
+        chunk_hash = _sha(chunk)
+        files[chunk_path] = chunk
+        source_hashes[chunk_path] = chunk_hash
+        chunks.append({
+            "path": chunk_path,
+            "sha256": chunk_hash,
+            "size_bytes": len(chunk),
+        })
+    chunked_files.append({
+        "path": remote_path,
+        "sha256": _sha(data),
+        "source_sha256": original_hash,
+        "size_bytes": len(data),
+        "chunks": chunks,
+    })
+
+
 def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
     """Verzamel bevestigde examens, originele PDF's, stitched beelden, snippets en leerdata.
 
@@ -469,6 +510,7 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
     # Houd de hash van de lokale bron apart van de hash van het uploadbestand.
     # Meestal zijn ze gelijk; bij een PNG-naar-JPEG-conversie verschillen ze.
     source_hashes: dict[str, str] = {}
+    chunked_files: list[dict] = []
     register = []
     warnings: list[str] = []
     for exam in all_exams:
@@ -544,23 +586,12 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
                 )
                 continue
             remote = f"{SYNC_DATA_DIR}/exams/{key}/{relative}"
-            # Zeer grote stitched PNG's krijgen een JPEG-kopie met dezelfde pixelafmetingen.
-            if len(raw) > MAX_BLOB and local_file.name == "exam-long.png":
-                try:
-                    with Image.open(BytesIO(raw)) as image:
-                        converted = BytesIO()
-                        image.convert("RGB").save(converted, format="JPEG", quality=92, optimize=True)
-                        raw = converted.getvalue()
-                    remote = remote[:-4] + ".jpg"
-                    warnings.append(f"{relative}: als JPEG-kopie gesynchroniseerd om binnen de GitHub-bestandslimiet te blijven.")
-                except Exception as exc:
-                    warnings.append(f"{relative}: JPEG-conversie mislukt ({exc}).")
-                    continue
-            if len(raw) > MAX_BLOB:
-                warnings.append(f"{relative}: groter dan 45 MB en niet gesynchroniseerd.")
-                continue
-            files[remote] = raw
-            source_hashes[remote] = source_sha256
+            # Grote bestanden worden verliesvrij in opeenvolgende delen
+            # opgeslagen. Daarmee blijft ook een bron-PDF boven 45 MB volledig
+            # herstelbaar; er wordt geen lokale bron vervangen door een JPEG.
+            _store_snapshot_file(
+                files, source_hashes, chunked_files, remote, raw, source_sha256
+            )
 
         source_markdown_path = f"{SYNC_DATA_DIR}/exams/{key}/BRONVERMELDING.md"
         source_markdown = _source_markdown(
@@ -588,14 +619,11 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
         database_bytes = database_file.read_bytes()
 
     compressed_database = gzip.compress(database_bytes, compresslevel=6, mtime=0)
-    if len(compressed_database) > MAX_BLOB:
-        raise GitHubSyncError(
-            "De gecomprimeerde databaseback-up is groter dan 45 MB. "
-            "Er is niets als volledig gesynchroniseerd gemarkeerd; "
-            "de database moet eerst veilig in kleinere delen worden opgeslagen."
-        )
     database_path = f"{SYNC_DATA_DIR}/database-snapshot.sqlite3.gz"
-    files[database_path] = compressed_database
+    _store_snapshot_file(
+        files, source_hashes, chunked_files,
+        database_path, compressed_database, _sha(compressed_database),
+    )
     database_snapshot = {
         "format": "sqlite3+gzip",
         "schema_version": 1,
@@ -661,6 +689,7 @@ def _snapshot(root: Path, store: Any) -> tuple[dict[str, bytes], list[str]]:
             for path, data in sorted(files.items())
         ],
         "learning_dataset_schema": dataset.get("schema_version"),
+        "chunked_files": chunked_files,
         # Deze metadata maakt de databaseback-up controleerbaar en later
         # herstelbaar zonder ooit het actieve SQLite-bestand te uploaden.
         "database_snapshot": database_snapshot,
