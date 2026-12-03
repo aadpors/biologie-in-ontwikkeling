@@ -4,6 +4,8 @@ import json
 import math
 from typing import Any
 
+from .learning import latest_feedback_snapshots
+
 
 def changed_paths(automatic: Any, accepted: Any, prefix: str = "") -> list[str]:
     """Return changed structural keys, treating list values as atomic.
@@ -46,11 +48,24 @@ def question_analysis_changed_paths(
 
 
 def summarize_records(records: list[dict[str, Any]]) -> dict[str, Any]:
-    """Summarize correction patterns by workflow stage; no training actions."""
-    by_stage: dict[str, dict[str, Any]] = {}
+    """Summarize corrections from the latest review per exam, stage and source.
+
+    The append-only history remains available and is reported separately.
+    Repeated autosaves from one review must not inflate correction frequencies.
+    """
+    latest = latest_feedback_snapshots(records)
+    historical_by_stage: dict[str, int] = {}
     for record in records:
         stage = str(record.get("stage", "unknown"))
-        bucket = by_stage.setdefault(stage, {"records": 0, "records_with_changes": 0, "changed_paths": {}})
+        historical_by_stage[stage] = historical_by_stage.get(stage, 0) + 1
+
+    by_stage: dict[str, dict[str, Any]] = {}
+    for record in latest:
+        stage = str(record.get("stage", "unknown"))
+        bucket = by_stage.setdefault(stage, {
+            "records": 0, "historical_records": historical_by_stage.get(stage, 0),
+            "records_with_changes": 0, "changed_paths": {},
+        })
         bucket["records"] += 1
         if stage.startswith("question_analysis:"):
             paths = question_analysis_changed_paths(
@@ -58,54 +73,88 @@ def summarize_records(records: list[dict[str, Any]]) -> dict[str, Any]:
             )
         else:
             paths = changed_paths(record.get("automatic", {}), record.get("accepted", {}))
-        if paths: bucket["records_with_changes"] += 1
-        for path in paths: bucket["changed_paths"][path] = bucket["changed_paths"].get(path, 0) + 1
+        if paths:
+            bucket["records_with_changes"] += 1
+        for path in paths:
+            bucket["changed_paths"][path] = bucket["changed_paths"].get(path, 0) + 1
+
     for bucket in by_stage.values():
-        bucket["changed_paths"] = dict(sorted(bucket["changed_paths"].items(), key=lambda item: (-item[1], item[0])))
-    return {"schema_version":"1.0", "records_analyzed":len(records), "stages":by_stage,
-            "interpretation":"frequentie van afwijkende structuurvelden; geen kwaliteits- of foutscore",
-            "policy":{"no_detector_changes":True,"teacher_review_required":True}}
+        bucket["changed_paths"] = dict(sorted(
+            bucket["changed_paths"].items(),
+            key=lambda item: (-item[1], item[0]),
+        ))
+    return {
+        "schema_version": "1.1",
+        "records_analyzed": len(records),
+        "latest_reviews_analyzed": len(latest),
+        "stages": by_stage,
+        "interpretation": (
+            "Correctiefrequenties gebruiken de laatst opgeslagen review per examen, "
+            "stap en bronbestand. De historische autosaves blijven apart geteld."
+        ),
+        "policy": {"no_detector_changes": True, "teacher_review_required": True},
+    }
 
 
 def independent_exam_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
-    """Report feedback volume and independent-exam coverage by stage.
+    """Report historical and effective feedback volume by workflow stage.
 
-    This is a conservative evidence inventory, not a training split or
-    statistical validation. Multiple corrections from one exam are counted as
-    observations, but only once toward the independent-exam count.
+    Only the latest snapshot per exam/stage/source contributes to observations.
+    The append-only row count is retained for auditability, but repeated saves
+    do not masquerade as independent reviewed examples.
     """
-    stages: dict[str, dict[str, Any]] = {}
-    missing_exam_id = 0
+    latest = latest_feedback_snapshots(records)
+    historical: dict[str, dict[str, int]] = {}
     for record in records:
         stage = str(record.get("stage", "unknown"))
-        bucket = stages.setdefault(stage, {"record_count": 0, "example_count": 0, "exam_ids": set()})
-        bucket["record_count"] += 1
+        bucket = historical.setdefault(stage, {"records": 0, "observations": 0})
+        bucket["records"] += 1
         accepted = record.get("accepted", {})
         if isinstance(accepted, dict) and isinstance(accepted.get("examples"), list):
-            bucket["example_count"] += len(accepted["examples"])
+            bucket["observations"] += len(accepted["examples"])
         elif isinstance(accepted, dict) and isinstance(accepted.get("questions"), dict):
-            # Vraaganalysefeedback gebruikt een dictionary per vraagnummer,
-            # zodat changed_paths verschillen op veldniveau kan rapporteren.
-            bucket["example_count"] += len(accepted["questions"])
+            bucket["observations"] += len(accepted["questions"])
+
+    stages: dict[str, dict[str, Any]] = {}
+    missing_exam_id = 0
+    for record in latest:
+        stage = str(record.get("stage", "unknown"))
+        bucket = stages.setdefault(stage, {
+            "latest_review_records": 0, "observations": 0, "exam_ids": set(),
+        })
+        bucket["latest_review_records"] += 1
+        accepted = record.get("accepted", {})
+        if isinstance(accepted, dict) and isinstance(accepted.get("examples"), list):
+            bucket["observations"] += len(accepted["examples"])
+        elif isinstance(accepted, dict) and isinstance(accepted.get("questions"), dict):
+            bucket["observations"] += len(accepted["questions"])
         exam_id = record.get("exam_id")
         if exam_id:
             bucket["exam_ids"].add(str(exam_id))
         else:
             missing_exam_id += 1
+
     result = {}
     for stage, bucket in stages.items():
+        historical_bucket = historical.get(stage, {})
         result[stage] = {
-            "feedback_records": bucket["record_count"],
-            "observations": bucket["example_count"],
+            "feedback_records": historical_bucket.get("records", 0),
+            "historical_observations": historical_bucket.get("observations", 0),
+            "latest_review_records": bucket["latest_review_records"],
+            "observations": bucket["observations"],
             "independent_exams": len(bucket["exam_ids"]),
         }
     return {
         "stages": dict(sorted(result.items())),
+        "historical_feedback_records": len(records),
+        "latest_review_records": len(latest),
         "records_without_exam_id": missing_exam_id,
-        "interpretation": "Aantal examens is een indicatie van spreiding, geen bewijs voor generaliseerbaarheid.",
+        "interpretation": (
+            "Observaties gebruiken de laatste review per examen, stap en bronbestand. "
+            "Aantal examens is een indicatie van spreiding, geen bewijs voor generaliseerbaarheid."
+        ),
         "policy": {"no_detector_changes": True, "teacher_review_required": True},
     }
-
 
 
 def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, Any]:
@@ -119,6 +168,7 @@ def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, 
     A stable digest groups identical cases. Exam identities are used only in
     memory to count independent coverage; they are never returned to the UI.
     """
+    records = latest_feedback_snapshots(records)
     grouped: dict[str, dict[str, Any]] = {}
     skipped = 0
     missing_exam_id = 0
@@ -348,6 +398,7 @@ def layout_family_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
     """
     from .layout_learning import group_layout_examples
 
+    records = latest_feedback_snapshots(records)
     examples = []
     for record in records:
         accepted = record.get("accepted", {})
