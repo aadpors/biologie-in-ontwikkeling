@@ -7,6 +7,7 @@ from examenverwerker.question_analysis import (
     detect_closed_answer_options,
     detect_options,
     detect_question_type,
+    detect_visual_answer_options,
     build_question_analysis_feedback,
 )
 
@@ -172,6 +173,69 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         app_css = Path(__file__).parents[1].joinpath("static", "app.css").read_text(encoding="utf-8")
         self.assertIn(".analysis-option-content textarea", app_css)
         self.assertIn("resize: vertical;", app_css)
+
+
+    def test_vwo_2023_period_1_closed_answer_categories_are_detected(self):
+        cases = [
+            (
+                "Schrijf de nummers 1, 2 en 3 onder elkaar en noteer erachter of het "
+                "betreffende proces bijdraagt aan de verandering van de kerntemperatuur "
+                "tijdens periode a of tijdens periode b.",
+                ["periode a", "periode b"],
+                "periode a / periode b",
+            ),
+            (
+                "Schrijf de nummers 1 tot en met 4 onder elkaar en noteer erachter of "
+                "het betreffende effect onderdeel is van het aangeboren (aspecifieke) "
+                "afweersysteem of het verworven (specifieke) afweersysteem.",
+                ["aangeboren", "verworven"],
+                "aangeboren / verworven",
+            ),
+            (
+                "Schrijf de nummers 1 tot en met 4 onder elkaar en noteer erachter of "
+                "op de betreffende plaats in de regelkring stimulering (+) of remming (−) optreedt.",
+                ["stimulering (+)", "remming (−)"],
+                "stimulering (+) / remming (−)",
+            ),
+        ]
+        for text, expected_options, expected_form in cases:
+            with self.subTest(expected_form=expected_form):
+                options = detect_closed_answer_options(text)
+                self.assertEqual([item["text"] for item in options], expected_options)
+                self.assertEqual(detect_closed_answer_form(text), expected_form)
+                question_type, _reason = detect_question_type(text, [])
+                self.assertEqual(question_type, "gesloten")
+                analysed = analyse_questions({"questions": [{
+                    "question_number": 17,
+                    "extracted_text": text,
+                    "segments": [],
+                    "image_paths": [],
+                }]})["questions"][0]
+                self.assertEqual(analysed["question_type"], "gesloten")
+                self.assertEqual(analysed["options"], options)
+                self.assertEqual(analysed["closed_answer_form"], expected_form)
+
+    def test_vwo_2023_question_26_detects_four_image_options_from_source_page(self):
+        root = Path(__file__).parents[1]
+        image_path = (
+            root / "synced-data" / "exams" / "17d02f9047462a871354" /
+            "derived" / "opgaven_fragments" / "question-26-26-page-015.png"
+        )
+        self.assertTrue(image_path.is_file(), "De bronpagina van vraag 26 ontbreekt in de gesynchroniseerde dataset.")
+        options = detect_visual_answer_options([image_path])
+        self.assertEqual(len(options), 4)
+        self.assertTrue(all(item["image_data"].startswith("data:image/png;base64,") for item in options))
+        self.assertEqual([item["source_index"] for item in options], [0, 0, 0, 0])
+
+    def test_visual_answer_option_detector_prefers_page_with_most_candidates(self):
+        root = Path(__file__).parents[1]
+        base = root / "synced-data" / "exams" / "17d02f9047462a871354" / "derived" / "opgaven_fragments"
+        first = base / "question-26-26-page-015.png"
+        second = base / "question-26-26-page-016.png"
+        self.assertTrue(first.is_file() and second.is_file())
+        options = detect_visual_answer_options([first, second])
+        self.assertEqual(len(options), 4)
+        self.assertTrue(all(item["source_index"] == 0 for item in options))
 
 
 if __name__ == "__main__":

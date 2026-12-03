@@ -7,10 +7,14 @@ controleren. Bij onvoldoende aanwijzingen blijft een veld leeg/onbekend.
 """
 from __future__ import annotations
 
+import base64
+import io
 import re
 from pathlib import Path
 from statistics import median
 from typing import Any
+
+from PIL import Image
 
 # Alleen opties aan het begin van een tekstregel tellen mee. Een letter A-F
 # midden in lopende tekst mag niet als antwoordoptie worden geïnterpreteerd.
@@ -327,6 +331,9 @@ def detect_closed_answer_form(text: str) -> str | None:
     zij benoemt uitsluitend de antwoordcategorieën die de vraag zelf noemt.
     """
     lowered = re.sub(r"\s+", " ", text.casefold())
+    detected_options = detect_closed_answer_options(lowered)
+    if len(detected_options) >= 2:
+        return " / ".join(option["text"] for option in detected_options)
     # Benoem ook semantisch gepaarde alternatieven met een gedeeld begrip,
     # zodat de interface niet alleen "gesloten" maar ook de vorm benoemt.
     shared_term_pair = re.search(
@@ -403,6 +410,9 @@ def detect_closed_answer_options(text: str) -> list[dict[str, str]]:
         (("sneller", "even snel", "langzamer"), r"sneller\s*(?:,|/)\s*even snel\s*(?:,|/|\s+of\s+)\s*langzamer"),
         (("aanwezig", "afwezig"), r"aanwezig\s*(?:/|,?\s+of\s+)\s*afwezig"),
         (("positief", "negatief"), r"positief\s*(?:/|,?\s+of\s+)\s*negatief"),
+        (("periode a", "periode b"), r"\bperiode\s+a\b.{0,100}\bperiode\s+b\b"),
+        (("aangeboren", "verworven"), r"\baangeboren\b.{0,120}\bverworven\b"),
+        (("stimulering (+)", "remming (−)"), r"\bstimulering\s*\(\s*\+\s*\).{0,100}\bremming\s*\(\s*[−–-]\s*\)"),
     )
     for labels, pattern in known_forms:
         if re.search(pattern, compact, re.IGNORECASE):
@@ -463,6 +473,11 @@ def detect_question_type(text: str, options: list[dict[str, str]]) -> tuple[str,
     for phrase, label in closed_signals:
         if phrase in lowered:
             return "gesloten", f"De tekst bevat de gesloten antwoordvorm {label}."
+
+    closed_options = detect_closed_answer_options(text)
+    if len(closed_options) >= 2:
+        labels = " / ".join(option["text"] for option in closed_options)
+        return "gesloten", f"De tekst bevat gesloten antwoordalternatieven: {labels}."
 
     # Een gesloten antwoordpaar met een gedeeld kernbegrip (bijvoorbeeld
     # "wel een conclusie of geen conclusie") wordt door detect_options ook
@@ -558,6 +573,106 @@ def _should_run_option_ocr(text: str, options: list[dict[str, str]]) -> bool:
     return has_option_label or has_multiple_choice_wording or has_flexible_statement_wording
 
 
+
+def _projection_runs(active: list[bool], max_gap: int) -> list[tuple[int, int]]:
+    """Groepeer actieve rijen/kolommen zolang de tussenruimte klein blijft."""
+    runs: list[tuple[int, int]] = []
+    start: int | None = None
+    last: int | None = None
+    for index, value in enumerate(active):
+        if value:
+            if start is None:
+                start = index
+            elif last is not None and index - last > max_gap + 1:
+                runs.append((start, last + 1))
+                start = index
+            last = index
+    if start is not None and last is not None:
+        runs.append((start, last + 1))
+    return runs
+
+
+def detect_visual_answer_options(image_paths: list[str | Path]) -> list[dict[str, Any]]:
+    """Stel afzonderlijke beeldopties voor vanuit de vraagfragmenten."""
+    page_candidates: list[list[dict[str, Any]]] = []
+    for source_index, image_path in enumerate(image_paths):
+        try:
+            with Image.open(image_path) as source:
+                image = source.convert("RGB")
+        except (OSError, ValueError):
+            continue
+        width, height = image.size
+        if width < 160 or height < 100:
+            continue
+        gray = image.convert("L")
+        pixels = gray.load()
+        row_minimum = max(3, round(width * 0.0025))
+        active_rows = [
+            sum(1 for x in range(width) if pixels[x, y] < 245) >= row_minimum
+            for y in range(height)
+        ]
+        y_runs = _projection_runs(active_rows, max_gap=10)
+        candidates: list[dict[str, Any]] = []
+        for y0, y1 in y_runs:
+            band_height = y1 - y0
+            if band_height < max(28, round(height * 0.045)) or band_height > height * 0.45:
+                continue
+            column_minimum = max(2, round(band_height * 0.012))
+            active_columns = [
+                sum(1 for y in range(y0, y1) if pixels[x, y] < 245) >= column_minimum
+                for x in range(width)
+            ]
+            for x0, x1 in _projection_runs(active_columns, max_gap=18):
+                region_width = x1 - x0
+                region_height = y1 - y0
+                if region_width < max(55, round(width * 0.09)):
+                    continue
+                if region_width > width * 0.72:
+                    continue
+                if region_height < max(30, round(height * 0.04)):
+                    continue
+                if region_width * region_height < width * height * 0.002:
+                    continue
+                region = image.crop((x0, y0, x1, y1))
+                mask = region.convert("L").point(lambda value: 255 if value < 245 else 0)
+                bounds = mask.getbbox()
+                if not bounds:
+                    continue
+                left, top, right, bottom = bounds
+                padding = 5
+                left = max(0, x0 + left - padding)
+                top = max(0, y0 + top - padding)
+                right = min(width, x0 + right + padding)
+                bottom = min(height, y0 + bottom + padding)
+                crop = image.crop((left, top, right, bottom))
+                if max(crop.size) > 1200:
+                    scale = 1200 / max(crop.size)
+                    crop = crop.resize(
+                        (max(1, round(crop.width * scale)),
+                         max(1, round(crop.height * scale))),
+                        Image.Resampling.LANCZOS,
+                    )
+                output = io.BytesIO()
+                crop.save(output, format="PNG", optimize=True)
+                encoded = base64.b64encode(output.getvalue()).decode("ascii")
+                image_data = "data:image/png;base64," + encoded
+                if len(image_data) > 2_000_000:
+                    continue
+                candidates.append({
+                    "image_data": image_data,
+                    "source_index": source_index,
+                    "bbox": [left, top, right, bottom],
+                })
+        page_candidates.append(candidates)
+
+    if not page_candidates:
+        return []
+    best = max(page_candidates, key=len)
+    if not 2 <= len(best) <= 6:
+        return []
+    return best
+
+
 def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
     """Maak per vraag een bewerkbaar voorstel, gekoppeld aan de afbeelding."""
     questions = []
@@ -585,6 +700,10 @@ def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
         # door mogelijke OCR-fouten.
         analysis_text = "\n".join(part for part in (text, ocr_text) if part)
         question_type, type_reason = detect_question_type(analysis_text, options)
+        if question_type == "gesloten":
+            closed_options = detect_closed_answer_options(analysis_text)
+            if closed_options:
+                options = closed_options
         if ocr_text and len(options) >= 2:
             type_reason += " De antwoordopties zijn aanvullend herkend vanuit de vraagafbeelding."
         closed_answer_form = detect_closed_answer_form(analysis_text) if question_type == "gesloten" else None
