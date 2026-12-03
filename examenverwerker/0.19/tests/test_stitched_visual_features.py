@@ -86,6 +86,29 @@ class StitchedVisualFeatureTests(unittest.TestCase):
             finally:
                 close_visual_index(index)
 
+    def test_heading_side_is_relative_to_the_boundary_for_both_edges(self):
+        with tempfile.TemporaryDirectory() as temp:
+            pdf_path, image_path, pages = self.make_source(Path(temp))
+            index = build_stitched_visual_index(
+                pdf_path, image_path, pages, [],
+                render_scale=1.25,
+            )
+            try:
+                # The heading sits below y=45 and above y=75 in the rendered
+                # stitched page. The answer must describe its physical side,
+                # not invert it merely because the boundary is a lower edge.
+                top_with_heading_below = boundary_visual_features(index, 45, "top")
+                bottom_with_heading_below = boundary_visual_features(index, 45, "bottom")
+                top_with_heading_above = boundary_visual_features(index, 75, "top")
+                bottom_with_heading_above = boundary_visual_features(index, 75, "bottom")
+
+                self.assertEqual(top_with_heading_below["heading_side"], "below")
+                self.assertEqual(bottom_with_heading_below["heading_side"], "below")
+                self.assertEqual(top_with_heading_above["heading_side"], "above")
+                self.assertEqual(bottom_with_heading_above["heading_side"], "above")
+            finally:
+                close_visual_index(index)
+
     def test_selection_features_keep_top_and_bottom_distinct(self):
         with tempfile.TemporaryDirectory() as temp:
             pdf_path, image_path, pages = self.make_source(Path(temp))
