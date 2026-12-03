@@ -188,6 +188,67 @@ def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, 
             skipped += 1
             continue
 
+        # Contextbereikfeedback bewaart alleen bereiklengtes en relatieve
+        # verschuivingen. De vraagnummers, context-ID's, titels en teksten
+        # worden niet als regressiecasus geëxporteerd.
+        if stage == "fragment_review":
+            automatic_contexts = record.get("automatic", {}).get("contexts", [])
+            accepted_contexts = accepted_data.get("contexts", [])
+            changes = record.get("summary", {}).get("context_range_changes", [])
+            if not all(isinstance(value, list) for value in (
+                automatic_contexts, accepted_contexts, changes
+            )):
+                skipped += 1
+                continue
+            for index, change in enumerate(changes):
+                if not isinstance(change, dict):
+                    skipped += 1
+                    continue
+                start_shift = change.get("start_shift")
+                end_shift = change.get("end_shift")
+                if any(not isinstance(value, int) or isinstance(value, bool)
+                       for value in (start_shift, end_shift)):
+                    skipped += 1
+                    continue
+                before = automatic_contexts[index] if index < len(automatic_contexts) else {}
+                after = accepted_contexts[index] if index < len(accepted_contexts) else {}
+                features = {
+                    "suggested_range_size": before.get("suggested_range_size")
+                    if isinstance(before, dict) else None,
+                    "accepted_range_size": after.get("accepted_range_size")
+                    if isinstance(after, dict) else None,
+                }
+                features = {
+                    key: value for key, value in features.items()
+                    if isinstance(value, int) and not isinstance(value, bool)
+                }
+                outcome = {
+                    "start_shift": start_shift,
+                    "end_shift": end_shift,
+                }
+                changed_fields = []
+                if start_shift:
+                    changed_fields.append("range_start")
+                if end_shift:
+                    changed_fields.append("range_end")
+                case = {
+                    "stage": stage,
+                    "features": features,
+                    "outcome": outcome,
+                    "changed_fields": changed_fields,
+                }
+                canonical = json.dumps(
+                    case, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+                )
+                case_id = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
+                bucket = grouped.setdefault(case_id, {
+                    **case, "observation_count": 0, "exam_ids": set(),
+                })
+                bucket["observation_count"] += 1
+                if exam_id:
+                    bucket["exam_ids"].add(str(exam_id))
+            continue
+
         # Antwoordanalysefeedback heeft evenmin een binaire accepted-vlag.
         # De velden zijn vooraf gecompacteerd; antwoordtekst is nooit aanwezig,
         # alleen een boolean die aangeeft of de docent de tekst heeft gewijzigd.
