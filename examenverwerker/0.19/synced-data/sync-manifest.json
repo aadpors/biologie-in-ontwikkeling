@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "file_count": 2718,
+  "file_count": 2710,
   "files": [
     {
       "path": "examenverwerker/0.19/synced-data/BRONVERMELDINGEN.md",
@@ -22,8 +22,8 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-      "sha256": "572b6d8dd056490d76c1f9af80b02196f2b096b3e0cac84b6b8e871ce31c80be",
-      "source_sha256": "572b6d8dd056490d76c1f9af80b02196f2b096b3e0cac84b6b8e871ce31c80be",
+      "sha256": "da6b3d4091a9e058eb3c823db6ab84a65744cf41f5677e4c1c3dfcff140965a5",
+      "source_sha256": "da6b3d4091a9e058eb3c823db6ab84a65744cf41f5677e4c1c3dfcff140965a5",
       "size_bytes": 928211
     },
     {
@@ -250,54 +250,6 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/question-18-18-page-012.png",
-      "sha256": "0d92a48ecaf11dfa97698e19bd09fc5d706a2ebc372bf43eab9902095f67c065",
-      "source_sha256": "0d92a48ecaf11dfa97698e19bd09fc5d706a2ebc372bf43eab9902095f67c065",
-      "size_bytes": 33517
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/question-18-18-page-013.png",
-      "sha256": "43292145a80a8ba13295fea189a6a549bfff22f1ab4d8b40e997c603fc9b8884",
-      "source_sha256": "43292145a80a8ba13295fea189a6a549bfff22f1ab4d8b40e997c603fc9b8884",
-      "size_bytes": 2076
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/question-19-19-page-013.png",
-      "sha256": "6f5e9f00886ffeba0fbd92ae178653699b9600fb9a6946f46748e217c9fb86ef",
-      "source_sha256": "6f5e9f00886ffeba0fbd92ae178653699b9600fb9a6946f46748e217c9fb86ef",
-      "size_bytes": 92169
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/question-20-20-page-013.png",
-      "sha256": "ee954b5495794c1da66b4242ee49396c9efca7176b20df811872760855a5fae7",
-      "source_sha256": "ee954b5495794c1da66b4242ee49396c9efca7176b20df811872760855a5fae7",
-      "size_bytes": 19063
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/question-21-21-page-013.png",
-      "sha256": "36abce7e34456cb23950b6d075ad44d7bd6d5b92ec79727bf625cd35271513d2",
-      "source_sha256": "36abce7e34456cb23950b6d075ad44d7bd6d5b92ec79727bf625cd35271513d2",
-      "size_bytes": 30181
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/question-21-21-page-014.png",
-      "sha256": "5e2d289debda4ec506879cb0fa5b054d46b234d3374428764d8e44f8e714fdd1",
-      "source_sha256": "5e2d289debda4ec506879cb0fa5b054d46b234d3374428764d8e44f8e714fdd1",
-      "size_bytes": 168330
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/question-22-22-page-014.png",
-      "sha256": "2f3581feabf0d9e1a1a4cf414111ebfc56499629b799e26ec02d44e7197b5b53",
-      "source_sha256": "2f3581feabf0d9e1a1a4cf414111ebfc56499629b799e26ec02d44e7197b5b53",
-      "size_bytes": 40463
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/question-23-23-page-014.png",
-      "sha256": "98ea9bf5d343c341010cb21f3b8edae9273f18bf4dddd5ce8d9acc0aa4ac7ea2",
-      "source_sha256": "98ea9bf5d343c341010cb21f3b8edae9273f18bf4dddd5ce8d9acc0aa4ac7ea2",
-      "size_bytes": 6568
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/question-24-24-page-014.png",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "size_bytes": 0
@@ -16317,8 +16269,8 @@
     "format": "sqlite3+gzip",
     "schema_version": 1,
     "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-    "sha256": "c0fa1765495876b03108eab9ad32708a856b1574a1fe7f4861e8d0d595555a8a",
-    "compressed_sha256": "572b6d8dd056490d76c1f9af80b02196f2b096b3e0cac84b6b8e871ce31c80be",
+    "sha256": "443b957fbfb307fc625a7f655b3171e874d38fa857415db3ac5e16ba539c94ce",
+    "compressed_sha256": "da6b3d4091a9e058eb3c823db6ab84a65744cf41f5677e4c1c3dfcff140965a5",
     "size_bytes": 7380992,
     "compressed_size_bytes": 928211
   }
