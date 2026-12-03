@@ -854,13 +854,37 @@ class LearningTests(unittest.TestCase):
                 "summary": {"manual_only": True},
             })
 
-        profile = build_boundary_learning_profile(records)[
+        boundary_profile = build_boundary_learning_profile(records)[
             "opgaven_stitched_pixels"
-        ]["manual_reference_profiles"]
+        ]
+        # Vijf handmatige referenties bewijzen een visuele bladspiegelfamilie,
+        # maar leveren nul automatische offsetmetingen op.
+        self.assertEqual(boundary_profile["examples"], 0)
+        self.assertEqual(boundary_profile["independent_exams"], 0)
+        self.assertFalse(boundary_profile["active"])
+        profile = boundary_profile["manual_reference_profiles"]
         self.assertTrue(profile["top"])
         self.assertTrue(profile["bottom"])
         self.assertTrue(all(item["active"] for item in profile["top"].values()))
         self.assertTrue(all(item["active"] for item in profile["bottom"].values()))
+
+        # Een offsetgenerator mag op uitsluitend deze handmatige referenties
+        # geen nuloffset toepassen en geen actieve leerwijziging claimen.
+        geometry = {
+            "vertical_zone": "upper", "fragment_height_band": "medium",
+            "page_shape": "portrait", "top_whitespace_band": "normal",
+            "bottom_whitespace_band": "normal",
+        }
+        original = {
+            "id": "q1", "type": "vraag", "top": 100, "bottom": 300,
+            "question_numbers": [1], "layout_features": geometry,
+        }
+        unchanged = apply_stitched_boundary_learning(
+            [original], boundary_profile, [[90, 100], [290, 300]], 400
+        )
+        self.assertEqual(unchanged[0]["top"], 100)
+        self.assertEqual(unchanged[0]["bottom"], 300)
+        self.assertFalse(unchanged[0].get("learning_adjusted", False))
 
     def test_manual_visual_reference_moves_only_to_matching_white_row_on_same_page(self):
         top_features = {
