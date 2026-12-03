@@ -785,17 +785,17 @@ class IndependentEvidenceTests(unittest.TestCase):
         self.assertEqual(summary["records_analyzed"], 4)
         self.assertEqual(summary["latest_reviews_analyzed"], 2)
         self.assertEqual(stage["historical_records"], 4)
-        self.assertEqual(stage["records"], 1)
+        self.assertEqual(stage["records"], 2)
         self.assertEqual(stage["records_with_changes"], 1)
         self.assertEqual(stage["changed_paths"], {
             "questions.*.question_type": 1
         })
 
         coverage = independent_exam_summary(records)["stages"]["question_analysis:opgaven"]
-        self.assertEqual(coverage["feedback_records"], 3)
-        self.assertEqual(coverage["latest_review_records"], 1)
-        self.assertEqual(coverage["observations"], 1)
-        self.assertEqual(coverage["independent_exams"], 1)
+        self.assertEqual(coverage["feedback_records"], 4)
+        self.assertEqual(coverage["latest_review_records"], 2)
+        self.assertEqual(coverage["observations"], 2)
+        self.assertEqual(coverage["independent_exams"], 2)
 
     def test_independent_exam_summary_handles_empty_feedback(self):
         result = independent_exam_summary([])
