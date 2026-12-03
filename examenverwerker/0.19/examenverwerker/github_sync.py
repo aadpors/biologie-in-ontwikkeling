@@ -1110,10 +1110,24 @@ def _normalise_database_file(database_path: Path) -> None:
             exam_ids[old_id] = new_id
 
         def remap_document_path(value: str, old_id: str, new_id: str) -> str:
-            relative = PurePosixPath(str(value))
+            # Path.relative_to() gebruikt op Windows backslashes. Oudere
+            # imports hebben die scheidingstekens letterlijk in SQLite
+            # opgeslagen. Normaliseer uitsluitend het scheidingsteken vóór
+            # de veiligheidscontrole; absolute paden, stationsletters en
+            # traversal-segmenten blijven nadrukkelijk verboden.
+            raw_path = str(value)
+            if not raw_path or "\\x00" in raw_path:
+                raise GitHubSyncError(
+                    "Een databasebestand bevat een onveilig of onverwacht relatief pad."
+                )
+            portable_path = raw_path.replace("\\\\", "/")
+            relative = PurePosixPath(portable_path)
             if (
-                relative.is_absolute() or ".." in relative.parts
-                or "\\" in str(relative) or ":" in str(relative)
+                portable_path.startswith("/")
+                or relative.is_absolute()
+                or ".." in relative.parts
+                or ":" in portable_path
+                or relative.as_posix() != portable_path
                 or len(relative.parts) < 3
                 or relative.parts[0] != "exams"
                 or relative.parts[1] != old_id
