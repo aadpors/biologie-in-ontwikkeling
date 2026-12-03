@@ -178,6 +178,95 @@ def analyse_answers(cv_fragments: dict[str, Any], question_analysis: dict[str, A
             "document": cv_fragments.get("document")}
 
 
+
+def build_answer_review_feedback(
+    automatic_questions: list[dict[str, Any]],
+    accepted_questions: list[dict[str, Any]],
+) -> dict[str, Any] | None:
+    """Maak inhoudsvrije voor/na-feedback voor de antwoordherkenning.
+
+    Antwoordteksten worden bewust niet in de leerdataset gekopieerd. Alleen
+    antwoordtype, zekerheid, maximumscores, scorevergelijking en de vraag of
+    de docent de antwoordtekst heeft aangepast worden vastgelegd.
+    """
+    if not isinstance(automatic_questions, list) or not isinstance(accepted_questions, list):
+        return None
+    automatic_by_number = {
+        item.get("question_number"): item
+        for item in automatic_questions if isinstance(item, dict)
+    }
+    accepted_by_number = {
+        item.get("question_number"): item
+        for item in accepted_questions if isinstance(item, dict)
+    }
+    if not automatic_by_number or set(automatic_by_number) != set(accepted_by_number):
+        return None
+
+    automatic_records: dict[str, dict[str, Any]] = {}
+    accepted_records: dict[str, dict[str, Any]] = {}
+    kind_changes = 0
+    cv_score_changes = 0
+    opgaven_score_changes = 0
+    answer_text_changes = 0
+
+    for number in sorted(automatic_by_number):
+        before = automatic_by_number[number]
+        after = accepted_by_number[number]
+        before_text = before.get("answer_text")
+        after_text = after.get("answer_text")
+        text_changed = (
+            isinstance(before_text, str) and isinstance(after_text, str)
+            and before_text != after_text
+        )
+        before_kind = before.get("answer_kind")
+        after_kind = after.get("answer_kind")
+        before_cv_points = before.get("cv_max_points")
+        after_cv_points = after.get("cv_max_points")
+        before_opgaven_points = before.get("opgaven_max_points")
+        after_opgaven_points = after.get("opgaven_max_points")
+        before_match = before.get("points_match")
+        after_match = after.get("points_match")
+
+        kind_changes += int(before_kind != after_kind)
+        cv_score_changes += int(before_cv_points != after_cv_points)
+        opgaven_score_changes += int(before_opgaven_points != after_opgaven_points)
+        answer_text_changes += int(text_changed)
+
+        key = str(number)
+        automatic_records[key] = {
+            "answer_kind": before_kind,
+            "confidence": before.get("confidence"),
+            "cv_max_points": before_cv_points,
+            "opgaven_max_points": before_opgaven_points,
+            "points_match": before_match,
+            "expected_question_type": before.get("expected_question_type"),
+        }
+        accepted_records[key] = {
+            "answer_kind": after_kind,
+            "cv_max_points": after_cv_points,
+            "opgaven_max_points": after_opgaven_points,
+            "points_match": after_match,
+            "answer_text_changed": text_changed,
+            "reviewed": bool(after.get("reviewed")),
+        }
+
+    return {
+        "automatic": {"questions": automatic_records},
+        "accepted": {"questions": accepted_records},
+        "summary": {
+            "question_count": len(accepted_records),
+            "answer_kind_changes": kind_changes,
+            "cv_score_changes": cv_score_changes,
+            "opgaven_score_changes": opgaven_score_changes,
+            "answer_text_changes": answer_text_changes,
+            "reviewed_by_user": all(
+                bool(item.get("reviewed")) for item in accepted_questions
+                if isinstance(item, dict)
+            ),
+        },
+    }
+
+
 def validate_answer_review(payload: dict[str, Any], expected_numbers: set[int]) -> dict[str, Any]:
     """Valideer dat ieder CV-antwoord afzonderlijk is beoordeeld."""
     questions = payload.get("questions")
