@@ -36,7 +36,8 @@ from .question_analysis import (analyse_questions, detect_closed_answer_options,
                                 _ocr_image_text, validate_question_analysis, build_question_analysis_feedback)
 from .answer_detection import (analyse_answers, detect_cv_max_points, validate_answer_review,
                                build_answer_review_feedback)
-from .cv_supplement import analyse_supplement, validate_supplement_review
+from .cv_supplement import (analyse_supplement, validate_supplement_review,
+                           build_supplement_fragment_feedback)
 from .context_detection import generate_context_candidates, validate_context_review
 from .storage import Store, resolve_shared_data_root
 from .visual_boundary_audit import build_visual_boundary_audit
@@ -2893,6 +2894,13 @@ def save_cv_supplement_review(exam_id: str, payload: dict):
     STORE.save_step_draft_preserving_identical_complete(
         exam_id, "cv_aanvulling", review, identity_fields=tuple(review.keys())
     )
+    if review["reviewed_all_fragments"]:
+        feedback = build_supplement_fragment_feedback(expected_fragments, clean)
+        if feedback:
+            _record_learning_feedback_if_changed(
+                exam_id, "cv_supplement", result["document"]["sha256"],
+                feedback["automatic"], feedback["accepted"], feedback["summary"],
+            )
     return {"ok": True, **review, "complete": review["reviewed_all_fragments"]}
 
 
