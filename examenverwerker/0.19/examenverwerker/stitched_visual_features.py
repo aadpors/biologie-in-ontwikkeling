@@ -312,7 +312,14 @@ def boundary_visual_features(
         style = nearest_line.get("heading_style", "plain")
         if style != "plain":
             heading_style = style
-            heading_side = "below" if nearest_line["preferred_side"] else "above"
+            # preferred_side betekent bij een bovengrens 'tekst eronder',
+            # maar bij een ondergrens juist 'tekst erboven'. Vertaal daarom
+            # terug naar de feitelijke positie van de kop ten opzichte van
+            # de grens, onafhankelijk van de grensrichting.
+            if edge == "top":
+                heading_side = "below" if nearest_line["preferred_side"] else "above"
+            else:
+                heading_side = "above" if nearest_line["preferred_side"] else "below"
         repeated_furniture = nearest_line.get("repeated_furniture", "none")
 
     nearest_rule = min(
