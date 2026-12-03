@@ -2386,6 +2386,15 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
                 ),
                 context_candidates_only=True,
             )
+        # Koppel correcties aan de layout van het automatische voorstel.
+        # De uiteindelijke docentuitsnede kan door het verslepen een andere
+        # zone of witruimtemaat krijgen en zou anders in de verkeerde familie vallen.
+        for item in automatic:
+            features = stitched_boundary_layout_features(
+                item, stitched_metadata.get("pages", []), white_rows
+            )
+            if features:
+                item["layout_features"] = features
         automatic_by_number = {
             int(number): item
             for item in automatic if item.get("type") == "vraag"
@@ -2408,9 +2417,7 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
                     "question_number": int(number),
                     "start_offset": round(float(accepted_item["top"]) - float(proposal["top"]), 2),
                     "end_offset": round(float(accepted_item["bottom"]) - float(proposal["bottom"]), 2),
-                    "layout_features": stitched_boundary_layout_features(
-                        accepted_item, stitched_metadata.get("pages", []), white_rows
-                    ),
+                    "layout_features": dict(proposal.get("layout_features") or {}),
                 })
         for accepted_item in clean:
             if accepted_item.get("type") != "context":
@@ -2423,9 +2430,7 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
                 "question_numbers": list(group),
                 "start_offset": round(float(accepted_item["top"]) - float(proposal["top"]), 2),
                 "end_offset": round(float(accepted_item["bottom"]) - float(proposal["bottom"]), 2),
-                "layout_features": stitched_boundary_layout_features(
-                    accepted_item, stitched_metadata.get("pages", []), white_rows
-                ),
+                "layout_features": dict(proposal.get("layout_features") or {}),
             })
 
         if boundary_examples or context_boundary_examples:
@@ -2435,14 +2440,15 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
             ).encode("utf-8")).hexdigest()
             if evidence.get("stitched_learning_feedback_key") != feedback_key:
                 if boundary_examples:
-                    STORE.record_fragment_feedback(
+                    _record_learning_feedback_if_changed(
                         exam_id,
                         "fragment_boundaries:opgaven_stitched_pixels",
                         document["sha256"],
                         {"examples": [
                             {"question_number": number,
                              "top": round(float(item["top"]), 2),
-                             "bottom": round(float(item["bottom"]), 2)}
+                             "bottom": round(float(item["bottom"]), 2),
+                             "layout_features": dict(item.get("layout_features") or {})}
                             for number, item in automatic_by_number.items()
                             if number in {example["question_number"] for example in boundary_examples}
                         ]},
@@ -2453,14 +2459,15 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
                     )
     
                 if context_boundary_examples:
-                    STORE.record_fragment_feedback(
+                    _record_learning_feedback_if_changed(
                         exam_id,
                         "fragment_boundaries:opgaven_stitched_context_pixels",
                         document["sha256"],
                         {"examples": [
                             {"question_numbers": group,
                              "top": round(float(item["top"]), 2),
-                             "bottom": round(float(item["bottom"]), 2)}
+                             "bottom": round(float(item["bottom"]), 2),
+                             "layout_features": dict(item.get("layout_features") or {})}
                             for group, item in automatic_context_by_group.items()
                             if group in {
                                 tuple(example["question_numbers"])
