@@ -511,6 +511,131 @@ def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, 
                     bucket["exam_ids"].add(str(exam_id))
             continue
 
+        # Gestitchte grensfeedback wordt per zijde apart vastgelegd. De
+        # automatische randkenmerken beschrijven de situatie waarin de
+        # detector zijn grens plaatste; de geaccepteerde randkenmerken tonen
+        # waar de docent die grens uiteindelijk neerzette. Geen absolute
+        # pixelposities, tekst, vraagnummers of documentnamen worden geëxporteerd.
+        if stage.startswith("fragment_boundaries:"):
+            allowed_geometry = {
+                "vertical_zone": {"upper", "middle", "lower"},
+                "fragment_height_band": {"short", "medium", "long", "unknown"},
+                "page_shape": {"portrait", "landscape", "square", "unknown"},
+                "top_whitespace_band": {"thin", "normal", "broad", "unknown"},
+                "bottom_whitespace_band": {"thin", "normal", "broad", "unknown"},
+            }
+            allowed_visual = {
+                "page_shape": {"portrait", "landscape", "square"},
+                "page_zone": {"upper", "middle", "lower"},
+                "page_furniture_region": {"header", "footer", "none"},
+                "white_band": {"none", "thin", "normal", "broad"},
+                "horizontal_rule": {"none", "short", "wide", "full"},
+                "frame_edge": {"yes", "no"},
+                "heading_style": {"none", "plain", "large", "bold", "large_bold", "uppercase", "numbered"},
+                "heading_side": {"none", "above", "below"},
+                "repeated_furniture": {"none", "header", "footer"},
+                "inner_ink_density": {"unknown", "low", "medium", "high"},
+                "outer_ink_density": {"unknown", "low", "medium", "high"},
+            }
+
+            def safe_category_map(value: Any, vocabulary: dict[str, set[str]]) -> dict[str, str]:
+                if not isinstance(value, dict):
+                    return {}
+                return {
+                    key: item for key, allowed_values in vocabulary.items()
+                    if isinstance((item := value.get(key)), str) and item in allowed_values
+                }
+
+            for example in accepted_data.get("examples", []):
+                if not isinstance(example, dict):
+                    skipped += 1
+                    continue
+                offsets = {
+                    "start_offset": example.get("start_offset"),
+                    "end_offset": example.get("end_offset"),
+                }
+                offsets = {
+                    key: round(float(value), 2)
+                    for key, value in offsets.items()
+                    if isinstance(value, (int, float))
+                    and not isinstance(value, bool)
+                    and not (isinstance(value, float) and not math.isfinite(value))
+                }
+                if not offsets:
+                    skipped += 1
+                    continue
+
+                # Legacy records zonder edge features blijven als één case
+                # bestaan; zo verliezen oude feedbackvoorbeelden hun waarde.
+                has_visual_edges = any(
+                    isinstance(example.get(field), dict) and example.get(field)
+                    for field in (
+                        "start_layout_features", "end_layout_features",
+                        "accepted_start_layout_features", "accepted_end_layout_features",
+                    )
+                )
+                if not has_visual_edges and isinstance(example.get("accepted"), bool):
+                    layout = safe_category_map(example.get("layout_features"), allowed_geometry)
+                    features = {"layout": layout} if layout else {}
+                    case = {
+                        "stage": stage,
+                        "accepted": bool(example["accepted"]),
+                        "features": features,
+                        "offsets": offsets,
+                    }
+                    canonical = json.dumps(
+                        case, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+                    )
+                    case_id = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
+                    bucket = grouped.setdefault(case_id, {
+                        **case, "observation_count": 0, "exam_ids": set(),
+                    })
+                    bucket["observation_count"] += 1
+                    if exam_id:
+                        bucket["exam_ids"].add(str(exam_id))
+                    continue
+
+                raw_geometry = safe_category_map(
+                    example.get("layout_features"), allowed_geometry
+                )
+                for edge, offset_key, automatic_field, accepted_field in (
+                    ("top", "start_offset", "start_layout_features", "accepted_start_layout_features"),
+                    ("bottom", "end_offset", "end_layout_features", "accepted_end_layout_features"),
+                ):
+                    if offset_key not in offsets:
+                        continue
+                    automatic_visual = safe_category_map(
+                        example.get(automatic_field), allowed_visual
+                    )
+                    accepted_visual = safe_category_map(
+                        example.get(accepted_field), allowed_visual
+                    )
+                    features = {}
+                    if raw_geometry:
+                        features["layout"] = raw_geometry
+                    if automatic_visual:
+                        features["automatic_visual"] = automatic_visual
+                    if accepted_visual:
+                        features["accepted_visual"] = accepted_visual
+                    case = {
+                        "stage": stage,
+                        "edge": edge,
+                        "features": features,
+                        "offset_pixels": offsets[offset_key],
+                        "changed": bool(offsets[offset_key]),
+                    }
+                    canonical = json.dumps(
+                        case, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+                    )
+                    case_id = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
+                    bucket = grouped.setdefault(case_id, {
+                        **case, "observation_count": 0, "exam_ids": set(),
+                    })
+                    bucket["observation_count"] += 1
+                    if exam_id:
+                        bucket["exam_ids"].add(str(exam_id))
+            continue
+
         examples = accepted_data.get("examples", [])
         if not isinstance(examples, list):
             skipped += 1
@@ -656,6 +781,103 @@ def layout_family_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
         },
     }
 
+
+
+def visual_boundary_family_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Groepeer automatische grenskenmerken per documenttype en grenszijde."""
+    allowed_visual = {
+        "page_shape": {"portrait", "landscape", "square"},
+        "page_zone": {"upper", "middle", "lower"},
+        "page_furniture_region": {"header", "footer", "none"},
+        "white_band": {"none", "thin", "normal", "broad"},
+        "horizontal_rule": {"none", "short", "wide", "full"},
+        "frame_edge": {"yes", "no"},
+        "heading_style": {"none", "plain", "large", "bold", "large_bold", "uppercase", "numbered"},
+        "heading_side": {"none", "above", "below"},
+        "repeated_furniture": {"none", "header", "footer"},
+        "inner_ink_density": {"unknown", "low", "medium", "high"},
+        "outer_ink_density": {"unknown", "low", "medium", "high"},
+    }
+    groups: dict[tuple[str, str, str], dict[str, Any]] = {}
+    skipped = 0
+
+    for record in latest_feedback_snapshots(records):
+        stage = str(record.get("stage", "unknown"))
+        if not stage.startswith("fragment_boundaries:"):
+            continue
+        examples = (record.get("accepted") or {}).get("examples", [])
+        if not isinstance(examples, list):
+            continue
+        for example in examples:
+            if not isinstance(example, dict):
+                skipped += 1
+                continue
+            for edge, feature_field, offset_field in (
+                ("top", "start_layout_features", "start_offset"),
+                ("bottom", "end_layout_features", "end_offset"),
+            ):
+                raw = example.get(feature_field)
+                if not isinstance(raw, dict):
+                    continue
+                features = {
+                    key: value for key, allowed_values in allowed_visual.items()
+                    if isinstance((value := raw.get(key)), str) and value in allowed_values
+                }
+                if not features:
+                    skipped += 1
+                    continue
+                offset = example.get(offset_field)
+                if not isinstance(offset, (int, float)) or isinstance(offset, bool):
+                    continue
+                if isinstance(offset, float) and not math.isfinite(offset):
+                    continue
+                signature = json.dumps(
+                    features, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+                )
+                key = (stage.split(":", 1)[1], edge, signature)
+                bucket = groups.setdefault(key, {
+                    "features": features, "offsets": [], "exam_ids": set(),
+                })
+                bucket["offsets"].append(float(offset))
+                exam_id = record.get("exam_id")
+                if exam_id:
+                    bucket["exam_ids"].add(str(exam_id))
+
+    families = []
+    for (document_type, edge, _signature), bucket in groups.items():
+        count = len(bucket["offsets"])
+        exam_count = len(bucket["exam_ids"])
+        families.append({
+            "document_type": document_type,
+            "edge": edge,
+            "features": bucket["features"],
+            "example_count": count,
+            "independent_exam_count": exam_count,
+            "median_offset_pixels": round(float(median(bucket["offsets"])), 2),
+            "active_for_learning": count >= 5 and exam_count >= 3,
+        })
+    families.sort(
+        key=lambda item: (
+            item["document_type"], item["edge"],
+            -item["independent_exam_count"], -item["example_count"],
+        )
+    )
+    return {
+        "families": families,
+        "family_count": len(families),
+        "eligible_family_count": sum(item["active_for_learning"] for item in families),
+        "skipped_examples": skipped,
+        "minimum_examples": 5,
+        "minimum_independent_exams": 3,
+        "policy": {
+            "automatic_and_accepted_edge_features_separated": True,
+            "document_types_separated": True,
+            "top_and_bottom_separated": True,
+            "exam_ids_excluded": True,
+            "question_and_answer_text_excluded": True,
+            "no_detector_changes": True,
+        },
+    }
 
 
 def build_learning_export(records: list[dict[str, Any]]) -> dict[str, Any]:
@@ -1252,6 +1474,7 @@ def build_manual_analysis_package(
         "independent_evidence": independent_exam_summary(records),
         "regression_cases": build_regression_case_inventory(records),
         "layout_families": layout_family_summary(records),
+        "visual_boundary_families": visual_boundary_family_summary(records),
         "review_questions": [
             "Welke automatische voorstellen worden het vaakst door docenten aangepast?",
             "Welke correctiepatronen komen terug in meerdere onafhankelijke examens?",
