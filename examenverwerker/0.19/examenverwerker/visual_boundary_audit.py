@@ -16,10 +16,6 @@ from typing import Any
 from PIL import Image, ImageDraw, ImageFont
 
 from .learning import stitched_boundary_layout_features
-from .question_fragments import (
-    normalise_stitched_selections,
-    propose_stitched_question_selections,
-)
 from .stitched_visual_features import (
     boundary_visual_features,
     build_stitched_visual_index,
@@ -388,49 +384,6 @@ def _historical_feedback_baseline(
     baseline = list(baseline_by_key.values())
     baseline.sort(key=lambda item: (item["top"], item["bottom"], item["type"]))
     return baseline
-
-def _reconstruct_current_detector_baseline(
-    document_type: str,
-    source_path: Path,
-    image_path: Path,
-    pages: list[dict[str, Any]],
-    white_rows: list[Any],
-    image_height: int,
-    exam_steps: dict[str, Any],
-) -> list[dict[str, Any]]:
-    starts_key = {
-        "opgaven": "opgaven_starts",
-        "uitwerkbijlage": "uitwerk_starts",
-        "correctievoorschrift": "cv_starts",
-        "aanvulling_correctievoorschrift": "supplement_starts",
-    }[document_type]
-    starts = (exam_steps.get(starts_key) or {}).get("evidence") or {}
-    accepted_starts = [
-        item for item in starts.get("candidates", [])
-        if isinstance(item, dict) and item.get("accepted") and not item.get("removed")
-    ]
-    if not accepted_starts or not pages:
-        return []
-    proposals = propose_stitched_question_selections(
-        pages, accepted_starts, render_scale=1.25,
-        image_height=image_height, pdf_path=source_path,
-    )
-    if document_type != "opgaven":
-        proposals = [item for item in proposals if item.get("type") == "vraag"]
-    if proposals:
-        proposals = normalise_stitched_selections(
-            proposals,
-            white_rows,
-            image_path,
-            image_height=image_height,
-            leading_top=min(
-                (float(page["top"]) for page in pages),
-                default=0.0,
-            ),
-            context_candidates_only=True,
-        )
-    return proposals
-
 
 def _compare_selections(
     automatic: list[dict[str, Any]],
