@@ -43,7 +43,8 @@ from .context_detection import generate_context_candidates, validate_context_rev
 from .storage import Store, resolve_shared_data_root
 from .visual_boundary_audit import build_visual_boundary_audit
 from .stitched_visual_features import (
-    build_stitched_visual_index, stitched_selection_visual_features, close_visual_index,
+    build_stitched_visual_index, boundary_visual_features,
+    stitched_selection_visual_features, close_visual_index,
 )
 from . import __version__
 from .learning import (question_start_features, build_learning_profile, learned_adjustment,

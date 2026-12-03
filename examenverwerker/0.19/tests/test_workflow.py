@@ -318,14 +318,35 @@ class WorkflowApplicationTests(unittest.TestCase):
         bottom = last[1]
         self.assertGreater(bottom, top)
 
+        displayed_baseline = stitched.json()["automatic_stitched_selections"]
+        detector_baseline = stitched.json()["detector_stitched_selections"]
+        self.assertEqual(len(displayed_baseline), 1)
+        self.assertEqual(len(detector_baseline), 1)
         saved_selection = self.client.post(
             f"/api/exams/{exam_id}/stitched-document/uitwerkbijlage/review",
-            json={"selections":[{
-                "id":"workbook-q1", "type":"vraag", "top":top, "bottom":bottom,
-                "question_numbers":[1], "label":"Vraag 1",
-            }], "reviewed":True},
+            json={
+                "selections":[{
+                    "id":"workbook-q1", "type":"vraag", "top":top, "bottom":bottom,
+                    "question_numbers":[1], "label":"Vraag 1",
+                }],
+                "reviewed":True,
+                "automatic_stitched_selections": displayed_baseline,
+                "detector_stitched_selections": detector_baseline,
+                "boundary_baseline_source": stitched.json()["boundary_baseline_source"],
+            },
         )
         self.assertEqual(saved_selection.status_code, 200, saved_selection.text)
+        saved_evidence = main.STORE.get_exam(exam_id)["steps"]["uitwerk_fragments"]["evidence"]
+        self.assertEqual(
+            saved_evidence["automatic_stitched_selections"], displayed_baseline
+        )
+        self.assertEqual(
+            saved_evidence["detector_stitched_selections"], detector_baseline
+        )
+        self.assertEqual(
+            saved_evidence["automatic_stitched_image_sha256"],
+            stitched.json()["stitched_image_sha256"],
+        )
         boundary_feedback = main.STORE.list_fragment_feedback(
             "fragment_boundaries:uitwerkbijlage_stitched_pixels"
         )
