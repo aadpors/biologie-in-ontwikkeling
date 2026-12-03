@@ -2189,6 +2189,11 @@ def get_stitched_opgaven(exam_id: str):
             allow_context=True,
         )
         baseline_source = str(previous.get("boundary_baseline_source") or "captured_displayed_proposal")
+    elif saved_selections:
+        # De huidige stitch is niet dezelfde afbeelding als de opgeslagen
+        # automatische nulmeting. Gebruik geen nieuw berekende detectorgrens
+        # als vervanging: de docent moet de bewaarde eindselecties beoordelen.
+        baseline_source = "manual_only"
     else:
         detector_baseline = _build_visual_stitched_detector_proposals(
             source, target, metadata, "opgaven", accepted_starts, white_rows,
@@ -2196,12 +2201,9 @@ def get_stitched_opgaven(exam_id: str):
         )
         proposed_for_screen = [dict(item) for item in detector_baseline]
         profile_records = STORE.list_fragment_feedback()
-        question_profile = build_boundary_learning_profile(profile_records).get(
-            "opgaven_stitched_pixels", {}
-        )
-        context_profile = build_boundary_learning_profile(profile_records).get(
-            "opgaven_stitched_context_pixels", {}
-        )
+        profiles = build_boundary_learning_profile(profile_records)
+        question_profile = profiles.get("opgaven_stitched_pixels", {})
+        context_profile = profiles.get("opgaven_stitched_context_pixels", {})
         displayed_baseline = apply_stitched_boundary_learning(
             proposed_for_screen, question_profile, white_rows, int(metadata["height"])
         )
@@ -2216,10 +2218,10 @@ def get_stitched_opgaven(exam_id: str):
                 default=0.0,
             ))),
         )
-        baseline_source = (
-            "reconstructed_current_detector" if saved_selections
-            else "captured_displayed_proposal"
+        displayed_baseline = _apply_manual_reference_to_new_proposals(
+            source, target, metadata, "opgaven", displayed_baseline, white_rows
         )
+        baseline_source = "captured_displayed_proposal"
 
     for selection in [*saved_selections, *displayed_baseline]:
         if selection.get("type") == "context":
@@ -2327,6 +2329,10 @@ def get_stitched_document(exam_id: str, document_type: str):
             allow_context=False,
         )
         baseline_source = str(previous.get("boundary_baseline_source") or "captured_displayed_proposal")
+    elif saved:
+        # Bij een gewijzigde stitch of een ontbrekende historische nulmeting
+        # beschouwen we uitsluitend de laatste handmatige eindselecties.
+        baseline_source = "manual_only"
     else:
         detector_baseline = _build_visual_stitched_detector_proposals(
             source, target, metadata, document_type, accepted_starts, white_rows,
@@ -2339,10 +2345,10 @@ def get_stitched_document(exam_id: str, document_type: str):
         displayed_baseline = apply_stitched_boundary_learning(
             proposed_for_screen, profile, white_rows, int(metadata["height"])
         )
-        baseline_source = (
-            "reconstructed_current_detector" if saved
-            else "captured_displayed_proposal"
+        displayed_baseline = _apply_manual_reference_to_new_proposals(
+            source, target, metadata, document_type, displayed_baseline, white_rows
         )
+        baseline_source = "captured_displayed_proposal"
 
     if not saved:
         proposed_for_screen = [dict(item) for item in displayed_baseline]
