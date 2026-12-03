@@ -844,6 +844,63 @@ class RegressionCaseInventoryTests(unittest.TestCase):
         self.assertNotIn("page_index", case["features"])
         self.assertNotIn("VERBODEN BRONTEKST", str(first))
 
+    def test_answer_analysis_and_metadata_feedback_become_content_free_cases(self):
+        records = [
+            {
+                "exam_id": "private-exam-answer",
+                "stage": "answer_analysis:correctievoorschrift",
+                "automatic": {"questions": {
+                    "7": {
+                        "answer_kind": "open", "confidence": "laag",
+                        "cv_max_points": 2, "opgaven_max_points": 2,
+                        "points_match": True, "expected_question_type": "open",
+                    },
+                }},
+                "accepted": {"questions": {
+                    "7": {
+                        "answer_kind": "handmatig", "cv_max_points": 2,
+                        "opgaven_max_points": 2, "points_match": True,
+                        "answer_text_changed": True, "reviewed": True,
+                    },
+                }},
+            },
+            {
+                "exam_id": "private-exam-metadata",
+                "stage": "metadata",
+                "automatic": {
+                    "subject": "biologie", "level": "vwo",
+                    "year": 2026, "period": 2,
+                    "document_type": "correctievoorschrift",
+                },
+                "accepted": {
+                    "subject": "biologie", "level": "vwo",
+                    "year": 2026, "period": 2,
+                    "document_type": "aanvulling_correctievoorschrift",
+                },
+                "summary": {"changed_fields": ["document_type"]},
+            },
+        ]
+
+        report = build_regression_case_inventory(records)
+        answer_case = next(
+            item for item in report["cases"]
+            if item["stage"] == "answer_analysis:correctievoorschrift"
+        )
+        metadata_case = next(
+            item for item in report["cases"] if item["stage"] == "metadata"
+        )
+
+        self.assertIn("answer_kind", answer_case["changed_fields"])
+        self.assertIn("answer_text", answer_case["changed_fields"])
+        self.assertTrue(answer_case["outcome"]["answer_text_changed"])
+        self.assertNotIn("PRIVATE ANSWER CONTENT", str(report))
+        self.assertNotIn("private-exam-answer", str(report))
+        self.assertEqual(metadata_case["features"]["suggested_document_type"], "correctievoorschrift")
+        self.assertEqual(metadata_case["outcome"]["document_type"], "aanvulling_correctievoorschrift")
+        self.assertEqual(metadata_case["changed_fields"], ["document_type"])
+        self.assertNotIn("filename", str(report))
+        self.assertTrue(report["policy"]["content_free"])
+
     def test_boundary_offsets_and_layout_features_are_preserved(self):
         report = build_regression_case_inventory([{
             "exam_id": "exam-a",
