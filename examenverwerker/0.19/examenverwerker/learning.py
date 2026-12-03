@@ -291,6 +291,87 @@ def stitched_boundary_layout_features(
     }
 
 
+
+def build_stitched_boundary_feedback(
+    automatic_selections: list[dict[str, Any]],
+    accepted_selections: list[dict[str, Any]],
+    page_metadata: list[dict[str, Any]],
+    white_row_ranges: list[list[int]],
+) -> dict[str, Any] | None:
+    """Vergelijk handmatig goedgekeurde vraaggrenzen met de ruwe voorstellen.
+
+    Layoutkenmerken komen van het automatische voorstel, niet van de
+    gecorrigeerde uitsnede. Daardoor blijft de geleerde correctie gekoppeld
+    aan de layout waarvoor de detector het voorstel deed. De helper bewaart
+    alleen vraagnummers, relatieve pixelverschillen en discrete layoutvelden;
+    geen PDF-tekst, labels of afbeeldingen.
+    """
+    automatic_by_number: dict[int, dict[str, Any]] = {}
+    for item in automatic_selections:
+        if not isinstance(item, dict) or item.get("type") != "vraag":
+            continue
+        features = item.get("layout_features")
+        if not isinstance(features, dict) or not features:
+            features = stitched_boundary_layout_features(
+                item, page_metadata, white_row_ranges
+            )
+        if not features:
+            # Zonder bronpagina-layout is de correctie niet veilig aan een
+            # vergelijkbare bladspiegel te koppelen; sla deze casus over.
+            continue
+        for raw_number in item.get("question_numbers", []):
+            try:
+                number = int(raw_number)
+            except (TypeError, ValueError):
+                continue
+            automatic_by_number.setdefault(number, {
+                "question_number": number,
+                "top": round(float(item.get("top", 0)), 2),
+                "bottom": round(float(item.get("bottom", 0)), 2),
+                "layout_features": dict(features),
+            })
+
+    automatic_examples: list[dict[str, Any]] = []
+    accepted_examples: list[dict[str, Any]] = []
+    seen_numbers: set[int] = set()
+    for item in accepted_selections:
+        if not isinstance(item, dict) or item.get("type") != "vraag":
+            continue
+        try:
+            accepted_top = float(item["top"])
+            accepted_bottom = float(item["bottom"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        for raw_number in item.get("question_numbers", []):
+            try:
+                number = int(raw_number)
+            except (TypeError, ValueError):
+                continue
+            proposal = automatic_by_number.get(number)
+            if proposal is None or number in seen_numbers:
+                continue
+            seen_numbers.add(number)
+            automatic_examples.append(dict(proposal))
+            accepted_examples.append({
+                "question_number": number,
+                "start_offset": round(accepted_top - float(proposal["top"]), 2),
+                "end_offset": round(accepted_bottom - float(proposal["bottom"]), 2),
+                "layout_features": dict(proposal["layout_features"]),
+            })
+
+    if not accepted_examples:
+        return None
+    return {
+        "automatic": {"examples": automatic_examples},
+        "accepted": {"examples": accepted_examples},
+        "summary": {
+            "reviewed_by_user": True,
+            "reviewed_boundary_count": len(accepted_examples),
+            "coordinate_system": "stitched_image_pixels",
+        },
+    }
+
+
 def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, Any]:
     """Leer grenscorrecties uit de laatste review per examen en documenttype.
 
