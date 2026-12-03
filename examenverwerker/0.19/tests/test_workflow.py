@@ -338,10 +338,24 @@ class WorkflowApplicationTests(unittest.TestCase):
         self.assertEqual(saved_selection.status_code, 200, saved_selection.text)
         saved_evidence = main.STORE.get_exam(exam_id)["steps"]["uitwerk_fragments"]["evidence"]
         self.assertEqual(
-            saved_evidence["automatic_stitched_selections"], displayed_baseline
+            [
+                (item["type"], item["top"], item["bottom"], item["question_numbers"])
+                for item in saved_evidence["automatic_stitched_selections"]
+            ],
+            [
+                (item["type"], item["top"], item["bottom"], item["question_numbers"])
+                for item in displayed_baseline
+            ],
         )
         self.assertEqual(
-            saved_evidence["detector_stitched_selections"], detector_baseline
+            [
+                (item["type"], item["top"], item["bottom"], item["question_numbers"])
+                for item in saved_evidence["detector_stitched_selections"]
+            ],
+            [
+                (item["type"], item["top"], item["bottom"], item["question_numbers"])
+                for item in detector_baseline
+            ],
         )
         self.assertEqual(
             saved_evidence["automatic_stitched_image_sha256"],

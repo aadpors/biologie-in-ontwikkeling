@@ -556,6 +556,8 @@ def build_visual_boundary_audit(
                     metadata_dimensions_match = False
                 pages_for_review = pages if metadata_dimensions_match else []
                 white_rows_for_review = white_rows if metadata_dimensions_match else []
+                if review_complete and coordinate_match is True and metadata_dimensions_match:
+                    reviewed_image_count += 1
                 manual_selections = [
                     item for item in manual_selections
                     if isinstance(item.get("top"), (int, float))
