@@ -15,7 +15,7 @@ from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
 
-from .learning import latest_feedback_snapshots, stitched_boundary_layout_features
+from .learning import stitched_boundary_layout_features
 from .question_fragments import (
     normalise_stitched_selections,
     propose_stitched_question_selections,
@@ -255,64 +255,139 @@ def _captured_baseline(
 
 
 def _historical_feedback_baseline(
-    exam_id: str,
+    exam_key: str,
+    local_exam_id: str,
     document_type: str,
     document_hash: str,
     feedback_records: list[dict[str, Any]],
+    manual_selections: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
-    """Herstel historische automatische grenzen uit de destijds opgeslagen vergelijking."""
+    """Herstel alleen automatische grenzen die exact door de eindselectie worden bevestigd.
+
+    De gesynchroniseerde export gebruikt exam_key/source_sha256/revision; oudere
+    lokale records kunnen exam_id/source_hash/feedback_id gebruiken. Een
+    bron-PDF-hash alleen is niet voldoende: de bewaarde correctie-offsets moeten
+    de huidige handmatige eindgrenzen exact reconstrueren. Zo worden oude
+    coördinaten van een gewijzigde stitched afbeelding niet als nulmeting gebruikt.
+    """
     stages = [
         f"fragment_boundaries:{document_type}_stitched_pixels",
     ]
     if document_type == "opgaven":
         stages.append("fragment_boundaries:opgaven_stitched_context_pixels")
-    relevant = latest_feedback_snapshots([
-        record for record in feedback_records
-        if str(record.get("exam_id") or "") == str(exam_id)
-        and record.get("source_hash") == document_hash
-        and record.get("stage") in stages
-    ])
-    baseline: list[dict[str, Any]] = []
-    by_key: dict[tuple[str, tuple[int, ...]], dict[str, Any]] = {}
-    for record in relevant:
+
+    latest_by_stage: dict[str, tuple[tuple[int, str, str], dict[str, Any]]] = {}
+    for index, record in enumerate(feedback_records):
+        if not isinstance(record, dict):
+            continue
+        record_exam_key = str(record.get("exam_key") or "")
+        record_exam_id = str(record.get("exam_id") or "")
+        if record_exam_key:
+            if record_exam_key != exam_key:
+                continue
+        elif record_exam_id != local_exam_id:
+            continue
+        record_hash = str(record.get("source_sha256") or record.get("source_hash") or "")
+        if not document_hash or record_hash != document_hash:
+            continue
         stage = str(record.get("stage") or "")
+        if stage not in stages:
+            continue
+        try:
+            revision = int(record.get("revision", record.get("feedback_id", record.get("id", index))) or index)
+        except (TypeError, ValueError):
+            revision = index
+        rank = (
+            revision,
+            str(record.get("reviewed_at") or record.get("created_at") or ""),
+            str(record.get("record_key") or ""),
+        )
+        if stage not in latest_by_stage or rank >= latest_by_stage[stage][0]:
+            latest_by_stage[stage] = (rank, record)
+
+    manual_by_key = {
+        key: item
+        for item in manual_selections
+        if (key := _selection_key(item)) is not None
+    }
+    baseline_by_key: dict[tuple[str, tuple[int, ...]], dict[str, Any]] = {}
+
+    for stage, (_, record) in latest_by_stage.items():
         is_context = stage.endswith("_context_pixels")
-        for example in record.get("automatic", {}).get("examples", []):
+        accepted_by_key: dict[tuple[str, tuple[int, ...]], dict[str, Any]] = {}
+        for example in (record.get("accepted") or {}).get("examples", []):
             if not isinstance(example, dict):
                 continue
-            try:
-                top, bottom = int(example["top"]), int(example["bottom"])
-            except (KeyError, TypeError, ValueError, OverflowError):
+            if is_context:
+                candidate = {
+                    "type": "context",
+                    "question_numbers": example.get("question_numbers") or [],
+                }
+            else:
+                number = example.get("question_number")
+                candidate = {
+                    "type": "vraag",
+                    "question_numbers": [number] if isinstance(number, int) and not isinstance(number, bool) else [],
+                }
+            key = _selection_key(candidate)
+            if key is not None:
+                accepted_by_key[key] = example
+
+        for example in (record.get("automatic") or {}).get("examples", []):
+            if not isinstance(example, dict):
                 continue
             if is_context:
-                fragment_type = "context"
-                numbers = sorted({
-                    int(number) for number in (example.get("question_numbers") or [])
-                    if isinstance(number, int) and not isinstance(number, bool)
-                })
+                candidate = {
+                    "id": "",
+                    "type": "context",
+                    "question_numbers": example.get("question_numbers") or [],
+                }
             else:
-                fragment_type = "vraag"
                 number = example.get("question_number")
-                numbers = [number] if isinstance(number, int) and not isinstance(number, bool) else []
-            if not numbers:
+                candidate = {
+                    "id": "",
+                    "type": "vraag",
+                    "question_numbers": [number] if isinstance(number, int) and not isinstance(number, bool) else [],
+                }
+            key = _selection_key(candidate)
+            if key is None:
                 continue
-            item = {
-                "id": f"historical-{fragment_type}-{'-'.join(map(str, numbers))}",
-                "type": fragment_type,
-                "top": top,
-                "bottom": bottom,
-                "question_numbers": numbers,
-                "layout_features": example.get("layout_features") or {},
-                "start_layout_features": example.get("start_layout_features") or {},
-                "end_layout_features": example.get("end_layout_features") or {},
+            accepted = accepted_by_key.get(key)
+            manual = manual_by_key.get(key)
+            if accepted is None or manual is None:
+                continue
+            try:
+                automatic_top = int(example["top"])
+                automatic_bottom = int(example["bottom"])
+                top_offset = accepted["start_offset"]
+                bottom_offset = accepted["end_offset"]
+                if (
+                    isinstance(top_offset, bool) or not isinstance(top_offset, (int, float))
+                    or isinstance(bottom_offset, bool) or not isinstance(bottom_offset, (int, float))
+                ):
+                    continue
+                if (
+                    automatic_top + top_offset != int(manual["top"])
+                    or automatic_bottom + bottom_offset != int(manual["bottom"])
+                ):
+                    continue
+            except (KeyError, TypeError, ValueError, OverflowError):
+                continue
+
+            baseline_by_key[key] = {
+                "id": f"historical-{key[0]}-{'-'.join(map(str, key[1]))}",
+                "type": key[0],
+                "top": automatic_top,
+                "bottom": automatic_bottom,
+                "question_numbers": list(key[1]),
+                "layout_features": {},
+                "start_layout_features": {},
+                "end_layout_features": {},
             }
-            key = _selection_key(item)
-            if key is not None:
-                by_key[key] = item
-    baseline = list(by_key.values())
+
+    baseline = list(baseline_by_key.values())
     baseline.sort(key=lambda item: (item["top"], item["bottom"], item["type"]))
     return baseline
-
 
 def _reconstruct_current_detector_baseline(
     document_type: str,
@@ -411,9 +486,9 @@ def build_visual_boundary_audit(
     """Vergelijk per stitched afbeelding de automatische baseline en de laatste docentgrenzen.
 
     Voorrang: exacte, met de afbeelding opgeslagen nulmeting; daarna historische
-    feedback uit dezelfde bron-PDF; pas als laatste een expliciet gemarkeerde
-    reconstructie met de huidige detector. Reconstructies worden niet als
-    historische automatische voorstellen gepresenteerd of als nieuw leersample gebruikt.
+    feedback waarvan de bewaarde correctie-offsets de huidige handmatige
+    eindgrenzen exact bevestigen. Er wordt nooit achteraf een automatische
+    nulmeting met de huidige detector gereconstrueerd.
     """
     if not _SAFE_ANALYSIS_STAMP.fullmatch(analysis_stamp):
         raise ValueError("De analysetijdstempel heeft een ongeldig formaat.")
@@ -591,24 +666,16 @@ def build_visual_boundary_audit(
                     captured_baseline_count += 1
                 elif coordinate_match is True:
                     automatic_selections = _historical_feedback_baseline(
-                        local_id, document_type, str(document.get("sha256") or ""), records
+                        exam_key,
+                        local_id,
+                        document_type,
+                        str(document.get("sha256") or document.get("source_sha256") or ""),
+                        records,
+                        manual_selections,
                     )
                     if automatic_selections:
-                        baseline_source = "historical_review_feedback"
+                        baseline_source = "historical_review_feedback_verified"
                         historical_baseline_count += 1
-
-                if not automatic_selections and baseline_source == "missing" and source_available and pages_for_review:
-                    try:
-                        automatic_selections = _reconstruct_current_detector_baseline(
-                            document_type, source_path, image_path,
-                            pages_for_review, white_rows_for_review, image_height,
-                            exam.get("steps") or {},
-                        )
-                        if automatic_selections:
-                            baseline_source = "reconstructed_current_detector"
-                            reconstructed_baseline_count += 1
-                    except (OSError, ValueError, RuntimeError):
-                        automatic_selections = []
 
                 # Bereken voor beide grenssets dezelfde visuele kenmerken op
                 # exact de huidige afbeelding. Deze metadata bevat uitsluitend
