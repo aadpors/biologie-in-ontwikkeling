@@ -22,7 +22,7 @@ Behandel deze volledige export en de bijbehorende repository als openbare examen
 
 ### Handmatig analysepakket
 
-De knop **Analyseer handelingen en verbeter programma** in de examenbibliotheek maakt op verzoek een pakket onder `learning-analysis/`. De laatste drie pakketten blijven lokaal beschikbaar en worden meegenomen in de GitHub-back-up.
+De knop **Analyseer handelingen en verbeter programma** in de examenbibliotheek maakt op verzoek een pakket in de gedeelde lokale gegevensmap `examenverwerker/data/learning-analysis/` (de `DATA`-map van de applicatie, buiten de versiegebonden programmamap). De laatste drie pakketten blijven lokaal beschikbaar en worden meegenomen in de GitHub-back-up.
 
 Het pakket bevat uitsluitend geaggregeerde kenmerken en aantallen:
 - verschillen tussen automatische vraagtype-, punten- en optievoorstellen en de docentbeslissing;
