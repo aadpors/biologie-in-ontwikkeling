@@ -526,9 +526,17 @@ def build_context_learning_profile(records: list[dict[str, Any]]) -> dict[str, A
         if exam_id:
             exam_ids.add(str(exam_id))
         for item in record.get("summary", {}).get("context_range_changes", []):
-            if all(isinstance(item.get(key), int) for key in (
-                "suggested_from", "suggested_to", "accepted_from", "accepted_to"
-            )):
+            # Nieuwere privacyvriendelijke records slaan alleen relatieve
+            # verschuivingen op. Oudere records met absolute vraagbereiken
+            # blijven leesbaar voor backwards compatibility.
+            if all(isinstance(item.get(key), int) and not isinstance(item.get(key), bool)
+                   for key in ("start_shift", "end_shift")):
+                changes.append({
+                    "start_shift": item["start_shift"],
+                    "end_shift": item["end_shift"],
+                })
+            elif all(isinstance(item.get(key), int) and not isinstance(item.get(key), bool)
+                     for key in ("suggested_from", "suggested_to", "accepted_from", "accepted_to")):
                 changes.append({
                     "start_shift": item["accepted_from"] - item["suggested_from"],
                     "end_shift": item["accepted_to"] - item["suggested_to"],
