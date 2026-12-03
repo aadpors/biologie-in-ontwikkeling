@@ -47,7 +47,7 @@ from .learning import (question_start_features, build_learning_profile, learned_
                        apply_context_range_learning, learned_boundary_overrides,
                        apply_stitched_boundary_learning,
                        apply_stitched_context_learning, stitched_boundary_layout_features,
-                       build_stitched_boundary_feedback)
+                       build_stitched_boundary_feedback, build_context_range_feedback)
 from .github_sync import (DEFAULT_BRANCH, GitHubSyncError,
                           get_status as get_github_sync_status,
                           restore_remote_data,
@@ -3427,6 +3427,18 @@ def get_snippets(exam_id: str):
             contexts["contexts"], context_learning,
             {int(item["question_number"]) for item in accepted},
         )
+    # Bewaar de voorstellen zoals de docent ze zag, vóór eerder opgeslagen
+    # handmatige bereiken in de zichtbare review worden teruggezet.
+    # Handmatig op de lange pagina geselecteerde contexten uit stap 3 hebben
+    # geen afzonderlijke automatische context-range baseline in deze stap.
+    automatic_contexts = [] if selected_contexts else [
+        {
+            "id": item.get("id"),
+            "from_question": item.get("from_question"),
+            "to_question": item.get("to_question"),
+        }
+        for item in contexts["contexts"]
+    ]
     saved = {item["id"]: item for item in previous.get("contexts", [])}
     for context in contexts["contexts"]:
         if context["id"] in saved:
@@ -3474,9 +3486,37 @@ def get_snippets(exam_id: str):
     for question in cv["questions"]:
         question["reviewed"] = question["question_number"] in reviewed_cv
     return {"contexts": contexts["contexts"], "context_count": contexts["context_count"],
+            "automatic_contexts": automatic_contexts,
             "opgaven": opgaven, "uitwerkbijlage": uitwerk, "correctievoorschrift": cv,
             "cv_aanvulling": {"snippets": supplement_snippets},
             "question_count": opgaven["question_count"]}
+
+
+def _record_snippet_learning_feedback(
+    exam_id: str,
+    evidence: dict[str, Any],
+    automatic_contexts: list[dict[str, Any]],
+) -> bool:
+    """Sla de contextreview inhoudsvrij op zodra de hele snippetstap is bevestigd."""
+    if not (
+        evidence.get("reviewed_all_questions")
+        and evidence.get("reviewed_all_contexts")
+        and evidence.get("reviewed_all_uitwerk")
+        and evidence.get("reviewed_all_cv")
+    ):
+        return False
+    source_hash = str(evidence.get("document_sha256") or "")
+    if not source_hash:
+        return False
+    feedback = build_context_range_feedback(
+        automatic_contexts, evidence.get("contexts", [])
+    )
+    if not feedback:
+        return False
+    return _record_learning_feedback_if_changed(
+        exam_id, "fragment_review", source_hash,
+        feedback["automatic"], feedback["accepted"], feedback["summary"],
+    )
 
 
 @app.post("/api/exams/{exam_id}/snippets/review")
@@ -3532,36 +3572,13 @@ def save_snippets_review(exam_id: str, payload: dict):
     STORE.save_step_draft_preserving_identical_complete(
         exam_id, "snippets", evidence, identity_fields=tuple(evidence.keys())
     )
-    # Leg een leervoorbeeld vast wanneer alle fragmenttypen expliciet zijn
-    # gecontroleerd. De automatische voorstellen en de geaccepteerde review
-    # blijven naast elkaar bewaard, zodat latere regelverbeteringen toetsbaar zijn.
-    if (not payload.get("draft") and evidence["reviewed_all_questions"]
-            and evidence["reviewed_all_contexts"] and evidence["reviewed_all_uitwerk"]
-            and evidence["reviewed_all_cv"]):
-        automatic = {
-            "context_candidates": result["contexts"],
-            "question_fragment_candidates": result["opgaven"]["questions"],
-            "worksheet_candidates": result["uitwerkbijlage"]["questions"],
-            "cv_candidates": result["correctievoorschrift"]["questions"],
-        }
-        accepted = {
-            "reviewed_context_ranges": evidence["contexts"],
-            "reviewed_question_numbers": evidence["reviewed_question_numbers"],
-            "reviewed_worksheet_numbers": evidence["reviewed_uitwerk_numbers"],
-            "reviewed_cv_numbers": evidence["reviewed_cv_numbers"],
-        }
-        summary = {
-            "context_range_changes": [
-                {"id": item["id"], "suggested_from": next((candidate.get("from_question")
-                    for candidate in result["contexts"] if candidate["id"] == item["id"]), None),
-                 "suggested_to": next((candidate.get("to_question")
-                    for candidate in result["contexts"] if candidate["id"] == item["id"]), None),
-                 "accepted_from": item["from_question"], "accepted_to": item["to_question"]}
-                for item in evidence["contexts"]],
-            "manual_review_confirmed": True,
-        }
-        STORE.record_fragment_feedback(exam_id, "fragment_review", evidence["document_sha256"],
-                                      automatic, accepted, summary)
+    # Een niet-conceptreview wordt direct vastgelegd. De afzonderlijke
+    # afrondactie roept dezelfde idempotente helper aan voor het geval de laatste
+    # browsersave nog als concept was verzonden.
+    if not payload.get("draft"):
+        _record_snippet_learning_feedback(
+            exam_id, evidence, result.get("automatic_contexts", [])
+        )
     return {"ok": True, **evidence,
             "complete": (evidence["reviewed_all_questions"] and evidence["reviewed_all_contexts"]
                          and evidence["reviewed_all_uitwerk"] and evidence["reviewed_all_cv"]
@@ -4106,6 +4123,13 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
                 or not previous.get("expected_question_numbers")
                 or (not previous.get("contexts") and not previous.get("confirmed_no_contexts"))):
             raise HTTPException(422, "Controleer alle vraag- en contextsnippets voordat je doorgaat.")
+        # De browser kan de laatste autosave als concept verzenden en daarna
+        # uitsluitend deze afrondactie uitvoeren. Leg de volledige bevestiging
+        # daarom ook hier vast; identieke registraties worden samengevoegd.
+        snippets_result = get_snippets(exam_id)
+        _record_snippet_learning_feedback(
+            exam_id, previous, snippets_result.get("automatic_contexts", [])
+        )
     if step_key == "eindcontrole":
         questions = previous.get("questions", [])
         if not previous.get("reviewed_all_questions") or not questions or any(not item.get("reviewed") for item in questions):
