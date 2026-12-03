@@ -4731,7 +4731,8 @@ def create_manual_learning_analysis():
     # De helper leest alleen bestaande gegevens; bronafbeeldingen, SQLite-
     # evidence en detectorinstellingen blijven onaangeroerd.
     visual_audit = build_visual_boundary_audit(
-        exams, DATA, analysis_dir, analysis_stamp
+        exams, DATA, analysis_dir, analysis_stamp,
+        feedback_records=records,
     )
     package["visual_boundary_audit"] = visual_audit
 
@@ -4785,6 +4786,10 @@ def create_manual_learning_analysis():
         "visual_image_count": visual_audit.get("image_count", 0),
         "visual_overlay_count": visual_audit.get("overlay_count", 0),
         "visual_boundary_count": visual_audit.get("boundary_count", 0),
+        "visual_compared_image_count": visual_audit.get("compared_image_count", 0),
+        "visual_captured_baseline_count": visual_audit.get("captured_baseline_count", 0),
+        "visual_historical_baseline_count": visual_audit.get("historical_baseline_count", 0),
+        "visual_reconstructed_baseline_count": visual_audit.get("reconstructed_baseline_count", 0),
         "visual_stale_image_count": visual_audit.get("stale_coordinate_image_count", 0),
         "visual_unverified_coordinate_image_count": visual_audit.get("unverified_coordinate_image_count", 0),
         "visual_missing_image_count": visual_audit.get("missing_image_count", 0),
