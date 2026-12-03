@@ -535,11 +535,23 @@ def apply_stitched_manual_reference_learning(
 
     page_metadata = page_metadata or []
 
-    def page_for(position: int) -> int | None:
-        matches = [
-            page for page in page_metadata
-            if float(page.get("top", 0)) <= position <= float(page.get("bottom", 0))
-        ]
+    def page_for(position: int, edge: str) -> int | None:
+        # Op een overgang tussen pagina's hoort een bovenrand bij de nieuwe
+        # pagina en een onderrand bij de voorafgaande pagina.
+        if edge == "top":
+            matches = [
+                page for page in page_metadata
+                if float(page.get("top", 0)) <= position < float(page.get("bottom", 0))
+            ]
+            if not matches and page_metadata and position == float(page_metadata[-1].get("bottom", 0)):
+                matches = [page_metadata[-1]]
+        else:
+            matches = [
+                page for page in page_metadata
+                if float(page.get("top", 0)) < position <= float(page.get("bottom", 0))
+            ]
+            if not matches and page_metadata and position == float(page_metadata[0].get("top", 0)):
+                matches = [page_metadata[0]]
         if not matches:
             return None
         return int(matches[0].get("page_number") or 0) or None
@@ -563,7 +575,7 @@ def apply_stitched_manual_reference_learning(
         manual_profiles = profile.get("manual_reference_profiles") or {}
         if not manual_profiles.get(edge):
             return current, 0
-        current_page = page_for(current)
+        current_page = page_for(current, edge)
         # Zonder betrouwbare paginaverankering is niet vast te stellen of een
         # nabijgelegen witte regel bij dezelfde pagina hoort. Behoud dan de
         # handmatige/automatische grens ongewijzigd.
@@ -575,7 +587,7 @@ def apply_stitched_manual_reference_learning(
         for candidate in rows:
             if candidate < lower or candidate > upper or abs(candidate - current) > search_radius:
                 continue
-            if current_page is not None and page_for(candidate) != current_page:
+            if current_page is not None and page_for(candidate, edge) != current_page:
                 continue
             features = feature_lookup(candidate, edge)
             specificity = _manual_reference_match(manual_profiles, edge, features)
