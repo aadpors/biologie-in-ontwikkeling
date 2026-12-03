@@ -1,7 +1,8 @@
 """Prepareer een visueel, reproduceerbaar grenscontrolepakket voor menselijke review.
 
 De module wijzigt nooit bestaande examenbestanden, opgeslagen grenzen of detectoren.
-Zij maakt alleen afgeleide overlay-afbeeldingen en een privacybewuste inventaris.
+Zij vergelijkt per gestitchte afbeelding de beschikbare automatische nulmeting met
+de laatst opgeslagen docentselectie en maakt een overlay met beide grenssets.
 """
 from __future__ import annotations
 
@@ -9,11 +10,21 @@ import hashlib
 import json
 import re
 from pathlib import Path
+from statistics import median
 from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
 
-from .learning import stitched_boundary_layout_features
+from .learning import latest_feedback_snapshots, stitched_boundary_layout_features
+from .question_fragments import (
+    normalise_stitched_selections,
+    propose_stitched_question_selections,
+)
+from .stitched_visual_features import (
+    boundary_visual_features,
+    build_stitched_visual_index,
+    close_visual_index,
+)
 
 
 _DOCUMENT_STEP_KEYS = {
@@ -28,7 +39,6 @@ _SAFE_ANALYSIS_STAMP = re.compile(r"^[0-9]{8}T[0-9]{12}Z$")
 
 
 def _sha256_file(path: Path) -> str:
-    """Bereken de hash in blokken zodat ook grote lange afbeeldingen beheersbaar blijven."""
     digest = hashlib.sha256()
     with path.open("rb") as stream:
         for block in iter(lambda: stream.read(1024 * 1024), b""):
@@ -37,7 +47,6 @@ def _sha256_file(path: Path) -> str:
 
 
 def _stable_exam_key(exam: dict[str, Any]) -> str | None:
-    """Maak dezelfde stabiele, bronhash-gebaseerde sleutel als de leerdata-export."""
     source_hashes = sorted({
         str(document.get("sha256"))
         for document in (exam.get("documents") or [])
@@ -55,13 +64,10 @@ def _stable_exam_key(exam: dict[str, Any]) -> str | None:
 
 
 def _page_matches(y: int, pages: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Koppel een pixelrij aan de pagina('s) waarvan de stitched-band haar bevat."""
     matches = []
     for page in pages:
         try:
-            top = float(page.get("top"))
-            bottom = float(page.get("bottom"))
-            if top <= y <= bottom:
+            if float(page.get("top")) <= y <= float(page.get("bottom")):
                 matches.append(page)
         except (TypeError, ValueError):
             continue
@@ -69,16 +75,19 @@ def _page_matches(y: int, pages: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def _is_white_boundary(y: int, white_rows: list[Any]) -> bool:
-    """Controleer of de opgeslagen grens op een bekende volledig witte rij ligt."""
-    for row_range in white_rows:
-        if not isinstance(row_range, (list, tuple)) or len(row_range) != 2:
-            continue
-        try:
-            if int(row_range[0]) <= y <= int(row_range[1]):
-                return True
-        except (TypeError, ValueError):
-            continue
-    return False
+    return any(
+        isinstance(row_range, (list, tuple))
+        and len(row_range) == 2
+        and _valid_white_range(row_range, y)
+        for row_range in white_rows
+    )
+
+
+def _valid_white_range(row_range: Any, y: int) -> bool:
+    try:
+        return int(row_range[0]) <= y <= int(row_range[1])
+    except (TypeError, ValueError):
+        return False
 
 
 def _draw_horizontal_boundary(
@@ -92,34 +101,46 @@ def _draw_horizontal_boundary(
     dashed: bool,
     font: ImageFont.ImageFont,
 ) -> None:
-    """Teken een grenslijn en een klein label zonder de bronafbeelding te wijzigen."""
     if dashed:
-        # Een gestippelde lijn waarschuwt dat de opgeslagen pixelcoördinaten
-        # niet meer overeenkomen met de huidige afbeelding.
         for x in range(0, width, 18):
             draw.line((x, y, min(x + 9, width - 1), y), fill=colour, width=3)
     else:
         draw.line((0, y, width - 1, y), fill=colour, width=3)
-
     label_y = max(0, min(height - 16, y - 13))
     try:
         text_box = draw.textbbox((0, 0), label, font=font)
         label_width = text_box[2] - text_box[0]
-    except AttributeError:  # Pillow-versies zonder textbbox
+    except AttributeError:
         label_width = max(30, len(label) * 7)
     draw.rectangle((3, label_y, label_width + 11, label_y + 15), fill=(255, 255, 255))
     draw.text((6, label_y + 1), label, fill=colour, font=font)
 
 
-def _selection_boundaries(
+def _selection_key(selection: dict[str, Any]) -> tuple[str, tuple[int, ...]] | None:
+    fragment_type = str(selection.get("type") or "")
+    numbers = sorted({
+        int(number) for number in (selection.get("question_numbers") or [])
+        if isinstance(number, int) and not isinstance(number, bool)
+    })
+    if fragment_type not in {"vraag", "context"} or not numbers:
+        return None
+    # Vraagfragmenten worden per vraag vergeleken; contexten als volledige groep.
+    if fragment_type == "vraag":
+        if len(numbers) != 1:
+            return None
+        return fragment_type, (numbers[0],)
+    return fragment_type, tuple(numbers)
+
+
+def _selection_boundary_records(
     selection: dict[str, Any],
     *,
     pages: list[dict[str, Any]],
     white_rows: list[Any],
-    layout_features: dict[str, Any],
     coordinate_match: bool | None,
+    boundary_kind: str,
+    visual_index: dict[str, Any] | None,
 ) -> tuple[list[dict[str, Any]], list[tuple[int, str, tuple[int, int, int]]]]:
-    """Zet een opgeslagen selectie om in twee expliciete, nog te beoordelen grenzen."""
     try:
         top = int(selection["top"])
         bottom = int(selection["bottom"])
@@ -130,21 +151,28 @@ def _selection_boundaries(
 
     fragment_type = str(selection.get("type") or "onbekend")
     numbers = sorted({
-        int(number)
-        for number in (selection.get("question_numbers") or [])
+        int(number) for number in (selection.get("question_numbers") or [])
         if isinstance(number, int) and not isinstance(number, bool)
     })
-    question_label = ",".join(str(number) for number in numbers) or "?"
-    prefix = "C" if fragment_type == "context" else "V"
-    base_label = f"{prefix}{question_label}"
-    colours = (
-        {"top": (0, 125, 190), "bottom": (220, 115, 0)}
-        if fragment_type == "vraag"
-        else {"top": (125, 65, 160), "bottom": (190, 45, 80)}
-    )
+    number_label = ",".join(str(number) for number in numbers) or "?"
+    if boundary_kind == "automatic":
+        prefix = "A"
+        colours = {"top": (70, 70, 70), "bottom": (105, 105, 105)}
+    else:
+        prefix = "M"
+        colours = (
+            {"top": (0, 125, 190), "bottom": (220, 115, 0)}
+            if fragment_type == "vraag"
+            else {"top": (125, 65, 160), "bottom": (190, 45, 80)}
+        )
 
-    records: list[dict[str, Any]] = []
-    drawing: list[tuple[int, str, tuple[int, int, int]]] = []
+    try:
+        geometry = stitched_boundary_layout_features(selection, pages, white_rows)
+    except (TypeError, ValueError, KeyError, IndexError):
+        geometry = {}
+
+    records = []
+    drawing = []
     for edge, y in (("top", top), ("bottom", bottom)):
         matches = _page_matches(y, pages)
         page_numbers = sorted({
@@ -152,6 +180,13 @@ def _selection_boundaries(
             for page in matches
             if isinstance(page.get("page_number"), int)
         })
+        try:
+            edge_features = (
+                boundary_visual_features(visual_index, y, edge)
+                if visual_index is not None else {}
+            )
+        except (TypeError, ValueError, KeyError, IndexError):
+            edge_features = {}
         records.append({
             "selection_id": str(selection.get("id") or ""),
             "fragment_type": fragment_type,
@@ -162,11 +197,208 @@ def _selection_boundaries(
             "page_transition": len(page_numbers) > 1,
             "is_white_row": _is_white_boundary(y, white_rows),
             "coordinate_match": coordinate_match,
-            "layout_features": layout_features,
-            "decision": "pending",
+            "boundary_kind": boundary_kind,
+            "layout_features": geometry,
+            "edge_visual_features": edge_features,
+            "decision": "baseline" if boundary_kind == "automatic" else "pending",
         })
-        drawing.append((y, f"{base_label} {edge}", colours[edge]))
+        drawing.append((
+            y,
+            f"{prefix}{number_label} {edge}",
+            colours[edge],
+        ))
     return records, drawing
+
+
+def _captured_baseline(
+    evidence: dict[str, Any],
+    image_hash: str,
+    image_height: int,
+) -> list[dict[str, Any]] | None:
+    if (
+        evidence.get("automatic_stitched_image_sha256") != image_hash
+        or evidence.get("boundary_baseline_image_sha256", image_hash) != image_hash
+    ):
+        return None
+    raw = evidence.get("automatic_stitched_selections")
+    if not isinstance(raw, list):
+        return None
+    cleaned = []
+    for item in raw:
+        if not isinstance(item, dict):
+            continue
+        try:
+            top, bottom = int(item["top"]), int(item["bottom"])
+            if float(item["top"]) != top or float(item["bottom"]) != bottom:
+                continue
+        except (KeyError, TypeError, ValueError, OverflowError):
+            continue
+        if not (0 <= top < bottom < image_height):
+            continue
+        numbers = sorted({
+            int(number) for number in (item.get("question_numbers") or [])
+            if isinstance(number, int) and not isinstance(number, bool)
+        })
+        if item.get("type") not in {"vraag", "context"} or not numbers:
+            continue
+        cleaned.append({
+            "id": str(item.get("id") or ""),
+            "type": item["type"],
+            "top": top,
+            "bottom": bottom,
+            "question_numbers": numbers,
+            "layout_features": item.get("layout_features") or {},
+            "start_layout_features": item.get("start_layout_features") or {},
+            "end_layout_features": item.get("end_layout_features") or {},
+        })
+    return cleaned
+
+
+def _historical_feedback_baseline(
+    exam_id: str,
+    document_type: str,
+    document_hash: str,
+    feedback_records: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Herstel historische automatische grenzen uit de destijds opgeslagen vergelijking."""
+    stages = [
+        f"fragment_boundaries:{document_type}_stitched_pixels",
+    ]
+    if document_type == "opgaven":
+        stages.append("fragment_boundaries:opgaven_stitched_context_pixels")
+    relevant = latest_feedback_snapshots([
+        record for record in feedback_records
+        if str(record.get("exam_id") or "") == str(exam_id)
+        and record.get("source_hash") == document_hash
+        and record.get("stage") in stages
+    ])
+    baseline: list[dict[str, Any]] = []
+    by_key: dict[tuple[str, tuple[int, ...]], dict[str, Any]] = {}
+    for record in relevant:
+        stage = str(record.get("stage") or "")
+        is_context = stage.endswith("_context_pixels")
+        for example in record.get("automatic", {}).get("examples", []):
+            if not isinstance(example, dict):
+                continue
+            try:
+                top, bottom = int(example["top"]), int(example["bottom"])
+            except (KeyError, TypeError, ValueError, OverflowError):
+                continue
+            if is_context:
+                fragment_type = "context"
+                numbers = sorted({
+                    int(number) for number in (example.get("question_numbers") or [])
+                    if isinstance(number, int) and not isinstance(number, bool)
+                })
+            else:
+                fragment_type = "vraag"
+                number = example.get("question_number")
+                numbers = [number] if isinstance(number, int) and not isinstance(number, bool) else []
+            if not numbers:
+                continue
+            item = {
+                "id": f"historical-{fragment_type}-{'-'.join(map(str, numbers))}",
+                "type": fragment_type,
+                "top": top,
+                "bottom": bottom,
+                "question_numbers": numbers,
+                "layout_features": example.get("layout_features") or {},
+                "start_layout_features": example.get("start_layout_features") or {},
+                "end_layout_features": example.get("end_layout_features") or {},
+            }
+            key = _selection_key(item)
+            if key is not None:
+                by_key[key] = item
+    baseline = list(by_key.values())
+    baseline.sort(key=lambda item: (item["top"], item["bottom"], item["type"]))
+    return baseline
+
+
+def _reconstruct_current_detector_baseline(
+    document_type: str,
+    source_path: Path,
+    image_path: Path,
+    pages: list[dict[str, Any]],
+    white_rows: list[Any],
+    image_height: int,
+    exam_steps: dict[str, Any],
+) -> list[dict[str, Any]]:
+    starts_key = {
+        "opgaven": "opgaven_starts",
+        "uitwerkbijlage": "uitwerk_starts",
+        "correctievoorschrift": "cv_starts",
+        "aanvulling_correctievoorschrift": "supplement_starts",
+    }[document_type]
+    starts = (exam_steps.get(starts_key) or {}).get("evidence") or {}
+    accepted_starts = [
+        item for item in starts.get("candidates", [])
+        if isinstance(item, dict) and item.get("accepted") and not item.get("removed")
+    ]
+    if not accepted_starts or not pages:
+        return []
+    proposals = propose_stitched_question_selections(
+        pages, accepted_starts, render_scale=1.25,
+        image_height=image_height, pdf_path=source_path,
+    )
+    if document_type != "opgaven":
+        proposals = [item for item in proposals if item.get("type") == "vraag"]
+    if proposals:
+        proposals = normalise_stitched_selections(
+            proposals,
+            white_rows,
+            image_path,
+            image_height=image_height,
+            leading_top=min(
+                (float(page["top"]) for page in pages),
+                default=0.0,
+            ),
+            context_candidates_only=True,
+        )
+    return proposals
+
+
+def _compare_selections(
+    automatic: list[dict[str, Any]],
+    manual: list[dict[str, Any]],
+) -> dict[str, Any]:
+    automatic_by_key = {
+        key: item
+        for item in automatic
+        if (key := _selection_key(item)) is not None
+    }
+    details = []
+    start_offsets = []
+    end_offsets = []
+    for item in manual:
+        key = _selection_key(item)
+        if key is None:
+            continue
+        baseline = automatic_by_key.get(key)
+        if baseline is None:
+            continue
+        start = int(item["top"]) - int(baseline["top"])
+        end = int(item["bottom"]) - int(baseline["bottom"])
+        start_offsets.append(start)
+        end_offsets.append(end)
+        details.append({
+            "fragment_type": key[0],
+            "question_numbers": list(key[1]),
+            "automatic_top": int(baseline["top"]),
+            "manual_top": int(item["top"]),
+            "top_delta_pixels": start,
+            "automatic_bottom": int(baseline["bottom"]),
+            "manual_bottom": int(item["bottom"]),
+            "bottom_delta_pixels": end,
+        })
+    return {
+        "automatic_fragment_count": len(automatic),
+        "manual_fragment_count": len(manual),
+        "matched_fragment_count": len(details),
+        "unmatched_manual_fragment_count": max(0, len(manual) - len(details)),
+        "median_top_delta_pixels": median(start_offsets) if start_offsets else None,
+        "median_bottom_delta_pixels": median(end_offsets) if end_offsets else None,
+        "details": details,
+    }
 
 
 def build_visual_boundary_audit(
@@ -174,13 +406,14 @@ def build_visual_boundary_audit(
     data_root: Path,
     analysis_root: Path,
     analysis_stamp: str,
+    feedback_records: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """Maak overlays en een auditinventaris van alle aanwezige stitched examenafbeeldingen.
+    """Vergelijk per stitched afbeelding de automatische baseline en de laatste docentgrenzen.
 
-    Alleen reeds opgeslagen selecties worden getekend. Automatische voorstellen
-    worden niet als docentbeslissingen gepresenteerd. Bij een afwijkende
-    afbeeldingshash worden lijnen gestippeld en als verouderde coördinaten
-    gemarkeerd; zij worden nooit stilzwijgend opnieuw uitgelijnd.
+    Voorrang: exacte, met de afbeelding opgeslagen nulmeting; daarna historische
+    feedback uit dezelfde bron-PDF; pas als laatste een expliciet gemarkeerde
+    reconstructie met de huidige detector. Reconstructies worden niet als
+    historische automatische voorstellen gepresenteerd of als nieuw leersample gebruikt.
     """
     if not _SAFE_ANALYSIS_STAMP.fullmatch(analysis_stamp):
         raise ValueError("De analysetijdstempel heeft een ongeldig formaat.")
@@ -188,6 +421,7 @@ def build_visual_boundary_audit(
     data_root = Path(data_root).resolve()
     analysis_root = Path(analysis_root).resolve()
     analysis_root.mkdir(parents=True, exist_ok=True)
+    records = feedback_records or []
 
     items: list[dict[str, Any]] = []
     missing_images: list[dict[str, Any]] = []
@@ -196,16 +430,21 @@ def build_visual_boundary_audit(
     stale_image_count = 0
     unverified_coordinate_image_count = 0
     reviewed_image_count = 0
+    captured_baseline_count = 0
+    historical_baseline_count = 0
+    reconstructed_baseline_count = 0
+    compared_image_count = 0
+    all_start_offsets: list[int] = []
+    all_end_offsets: list[int] = []
 
     for exam in exams:
         local_id = str(exam.get("id") or "")
         if not _SAFE_LOCAL_ID.fullmatch(local_id):
-            # Een onbekende lokale sleutel mag nooit als padcomponent worden gebruikt.
             continue
         exam_root = (data_root / "exams" / local_id).resolve()
-        if data_root / "exams" not in exam_root.parents or not exam_root.is_dir():
+        exams_root = (data_root / "exams").resolve()
+        if exams_root not in exam_root.parents or not exam_root.is_dir():
             continue
-
         exam_key = _stable_exam_key(exam)
         if not exam_key:
             continue
@@ -223,9 +462,7 @@ def build_visual_boundary_audit(
                 continue
             seen_types.add(document_type)
 
-            relative_image = (
-                Path("derived") / f"{document_type}_stitched" / "exam-long.png"
-            )
+            relative_image = Path("derived") / f"{document_type}_stitched" / "exam-long.png"
             image_path = (exam_root / relative_image).resolve()
             if exam_root not in image_path.parents:
                 continue
@@ -237,6 +474,13 @@ def build_visual_boundary_audit(
                 })
                 continue
 
+            source_relative = str(document.get("relative_path") or "")
+            source_path = (data_root / source_relative).resolve()
+            source_available = (
+                bool(source_relative)
+                and exam_root in source_path.parents
+                and source_path.is_file()
+            )
             metadata_path = image_path.with_name("exam-long.metadata.json")
             stitched_metadata: dict[str, Any] = {}
             metadata_available = False
@@ -265,10 +509,9 @@ def build_visual_boundary_audit(
             step_key = _DOCUMENT_STEP_KEYS[document_type]
             step = (exam.get("steps") or {}).get(step_key) or {}
             evidence = step.get("evidence") or {}
-            selections = evidence.get("stitched_selections") or []
-            selections = [
-                selection for selection in selections
-                if isinstance(selection, dict)
+            manual_selections = [
+                item for item in (evidence.get("stitched_selections") or [])
+                if isinstance(item, dict)
             ]
             stored_image_hash = str(evidence.get("stitched_image_sha256") or "")
             coordinate_match: bool | None = (
@@ -276,23 +519,29 @@ def build_visual_boundary_audit(
             )
             if coordinate_match is False:
                 stale_image_count += 1
-            elif coordinate_match is None and selections:
-                # Zonder opgeslagen afbeeldingshash is niet te bewijzen dat de
-                # pixelcoördinaten nog bij deze render horen. Teken ze daarom
-                # gestippeld en behandel ze niet als gevalideerde grenzen.
+            elif coordinate_match is None and manual_selections:
                 unverified_coordinate_image_count += 1
 
             review_complete = (
                 step.get("status") == "complete"
                 and evidence.get("stitched_reviewed") is True
             )
-            boundaries: list[dict[str, Any]] = []
-            drawing: list[tuple[int, str, tuple[int, int, int]]] = []
             image_width = 0
             image_height = 0
             metadata_dimensions_match = False
             pages_for_review: list[dict[str, Any]] = []
             white_rows_for_review: list[Any] = []
+            manual_boundaries: list[dict[str, Any]] = []
+            automatic_boundaries: list[dict[str, Any]] = []
+            manual_drawing: list[tuple[int, str, tuple[int, int, int]]] = []
+            automatic_drawing: list[tuple[int, str, tuple[int, int, int]]] = []
+            visual_index = None
+            baseline_source = "missing"
+            automatic_selections: list[dict[str, Any]] = []
+            comparison: dict[str, Any] = _compare_selections([], manual_selections)
+            overlay_filename = None
+            overlay_hash = None
+
             try:
                 with Image.open(image_path) as source:
                     image_width, image_height = source.size
@@ -304,55 +553,144 @@ def build_visual_boundary_audit(
                     )
                 except (TypeError, ValueError):
                     metadata_dimensions_match = False
-                # Paginageometrie en witte rijen zijn alleen betrouwbaar als
-                # de metadata aantoonbaar bij exact deze afbeeldingsafmetingen hoort.
                 pages_for_review = pages if metadata_dimensions_match else []
                 white_rows_for_review = white_rows if metadata_dimensions_match else []
-                if review_complete and coordinate_match is True and metadata_dimensions_match:
-                    reviewed_image_count += 1
 
-                for selection in selections:
+                if metadata_dimensions_match and source_available:
                     try:
-                        top = int(selection["top"])
-                        bottom = int(selection["bottom"])
-                        if not (0 <= top < bottom < image_height):
-                            continue
-                    except (KeyError, TypeError, ValueError, OverflowError):
-                        continue
-                    try:
-                        layout_features = stitched_boundary_layout_features(
-                            selection, pages_for_review, white_rows_for_review
+                        visual_index = build_stitched_visual_index(
+                            source_path, image_path, pages_for_review,
+                            white_rows_for_review, render_scale=1.25,
                         )
-                    except (TypeError, ValueError, KeyError, IndexError):
-                        layout_features = {}
-                    records, lines = _selection_boundaries(
+                    except (OSError, ValueError, RuntimeError):
+                        visual_index = None
+
+                if (
+                    evidence.get("automatic_stitched_image_sha256") == image_hash
+                    and evidence.get("boundary_baseline_image_sha256", image_hash) == image_hash
+                    and isinstance(evidence.get("automatic_stitched_selections"), list)
+                ):
+                    automatic_selections = [
+                        item for item in evidence["automatic_stitched_selections"]
+                        if isinstance(item, dict)
+                    ]
+                    baseline_source = str(
+                        evidence.get("boundary_baseline_source") or "captured_displayed_proposal"
+                    )
+                    captured_baseline_count += 1
+                elif coordinate_match is True:
+                    automatic_selections = _historical_feedback_baseline(
+                        local_id, document_type, str(document.get("sha256") or ""), records
+                    )
+                    if automatic_selections:
+                        baseline_source = "historical_review_feedback"
+                        historical_baseline_count += 1
+
+                if not automatic_selections and baseline_source == "missing" and source_available and pages_for_review:
+                    try:
+                        automatic_selections = _reconstruct_current_detector_baseline(
+                            document_type, source_path, image_path,
+                            pages_for_review, white_rows_for_review, image_height,
+                            exam.get("steps") or {},
+                        )
+                        if automatic_selections:
+                            baseline_source = "reconstructed_current_detector"
+                            reconstructed_baseline_count += 1
+                    except (OSError, ValueError, RuntimeError):
+                        automatic_selections = []
+
+                # Bereken voor beide grenssets dezelfde visuele kenmerken op
+                # exact de huidige afbeelding. Deze metadata bevat uitsluitend
+                # categorieën; geen PDF-tekst wordt geëxporteerd.
+                for selection in [*automatic_selections, *manual_selections]:
+                    if not isinstance(selection, dict):
+                        continue
+                    if pages_for_review:
+                        try:
+                            selection["layout_features"] = stitched_boundary_layout_features(
+                                selection, pages_for_review, white_rows_for_review
+                            )
+                        except (TypeError, ValueError, KeyError, IndexError):
+                            selection["layout_features"] = {}
+                    if visual_index is not None:
+                        try:
+                            selection["start_layout_features"] = boundary_visual_features(
+                                visual_index, selection["top"], "top"
+                            )
+                            selection["end_layout_features"] = boundary_visual_features(
+                                visual_index, selection["bottom"], "bottom"
+                            )
+                        except (TypeError, ValueError, KeyError, IndexError):
+                            selection["start_layout_features"] = {}
+                            selection["end_layout_features"] = {}
+
+                comparison = _compare_selections(automatic_selections, manual_selections)
+                all_start_offsets.extend(
+                    item["top_delta_pixels"] for item in comparison["details"]
+                )
+                all_end_offsets.extend(
+                    item["bottom_delta_pixels"] for item in comparison["details"]
+                )
+                if comparison["matched_fragment_count"]:
+                    compared_image_count += 1
+
+                for selection in automatic_selections:
+                    records_for_edge, lines = _selection_boundary_records(
                         selection,
                         pages=pages_for_review,
                         white_rows=white_rows_for_review,
-                        layout_features=layout_features,
-                        coordinate_match=coordinate_match,
+                        coordinate_match=True if baseline_source != "reconstructed_current_detector" else None,
+                        boundary_kind="automatic",
+                        visual_index=visual_index,
                     )
-                    boundaries.extend(records)
-                    drawing.extend(lines)
+                    automatic_boundaries.extend(records_for_edge)
+                    automatic_drawing.extend(lines)
 
-                overlay_filename = None
-                overlay_hash = None
-                if drawing:
+                comparison_index = {
+                    (item["fragment_type"], tuple(item["question_numbers"])): item
+                    for item in comparison["details"]
+                }
+                for selection in manual_selections:
+                    records_for_edge, lines = _selection_boundary_records(
+                        selection,
+                        pages=pages_for_review,
+                        white_rows=white_rows_for_review,
+                        coordinate_match=coordinate_match,
+                        boundary_kind="manual",
+                        visual_index=visual_index,
+                    )
+                    key = _selection_key(selection)
+                    paired = comparison_index.get(key) if key else None
+                    if paired:
+                        for boundary in records_for_edge:
+                            is_top = boundary["edge"] == "top"
+                            boundary["automatic_y"] = (
+                                paired["automatic_top"] if is_top else paired["automatic_bottom"]
+                            )
+                            boundary["delta_pixels"] = (
+                                paired["top_delta_pixels"] if is_top else paired["bottom_delta_pixels"]
+                            )
+                            boundary["baseline_source"] = baseline_source
+                    manual_boundaries.extend(records_for_edge)
+                    manual_drawing.extend(lines)
+
+                overlay_count_for_image = bool(automatic_drawing or manual_drawing)
+                if overlay_count_for_image:
                     overlay_filename = (
                         f"analysis-{analysis_stamp}-boundary-{exam_key}-{document_type}.png"
                     )
                     overlay_path = analysis_root / overlay_filename
                     font = ImageFont.load_default()
                     painter = ImageDraw.Draw(image)
-                    for y, label, colour in drawing:
+                    for y, label, colour in automatic_drawing:
                         _draw_horizontal_boundary(
-                            painter,
-                            width=image_width,
-                            height=image_height,
-                            y=y,
-                            label=label,
-                            colour=colour,
-                            dashed=coordinate_match is not True,
+                            painter, width=image_width, height=image_height, y=y,
+                            label=label, colour=colour, dashed=True, font=font,
+                        )
+                    for y, label, colour in manual_drawing:
+                        _draw_horizontal_boundary(
+                            painter, width=image_width, height=image_height, y=y,
+                            label=label, colour=colour, dashed=coordinate_match is not True,
                             font=font,
                         )
                     temporary_path = overlay_path.with_name(overlay_path.name + ".tmp")
@@ -368,17 +706,20 @@ def build_visual_boundary_audit(
                 image_height = 0
                 overlay_filename = None
                 overlay_hash = None
+            finally:
+                if visual_index is not None:
+                    close_visual_index(visual_index)
 
-            total_boundaries += len(boundaries)
+            total_boundaries += len(manual_boundaries)
             if coordinate_match is False:
                 review_status = "stale_coordinates"
-            elif coordinate_match is None and selections:
+            elif coordinate_match is None and manual_selections:
                 review_status = "coordinates_unverified"
             elif not metadata_available:
                 review_status = "metadata_unavailable"
             elif not metadata_dimensions_match:
                 review_status = "metadata_image_mismatch"
-            elif not selections:
+            elif not manual_selections:
                 review_status = "no_saved_boundaries"
             elif review_complete:
                 review_status = "reviewed"
@@ -402,17 +743,32 @@ def build_visual_boundary_audit(
                 "page_count": len(pages_for_review),
                 "review_status": review_status,
                 "coordinate_match": coordinate_match,
+                "boundary_baseline_source": baseline_source,
+                "automatic_fragment_count": len(automatic_selections),
+                "manual_fragment_count": len(manual_selections),
+                "comparison": comparison,
+                "automatic_boundaries": automatic_boundaries,
+                "boundaries": manual_boundaries,
                 "overlay_filename": overlay_filename,
                 "overlay_sha256": overlay_hash,
-                "boundaries": boundaries,
             })
+            try:
+                image.close()
+            except UnboundLocalError:
+                pass
 
     return {
-        "schema_version": "1.0",
-        "purpose": "human_visual_review_of_saved_stitched_fragment_boundaries",
+        "schema_version": "1.1",
+        "purpose": "comparison_of_automatic_and_latest_teacher_stitched_boundaries",
         "image_count": len(items),
         "overlay_count": overlay_count,
         "boundary_count": total_boundaries,
+        "compared_image_count": compared_image_count,
+        "captured_baseline_count": captured_baseline_count,
+        "historical_baseline_count": historical_baseline_count,
+        "reconstructed_baseline_count": reconstructed_baseline_count,
+        "median_top_delta_pixels": median(all_start_offsets) if all_start_offsets else None,
+        "median_bottom_delta_pixels": median(all_end_offsets) if all_end_offsets else None,
         "stale_coordinate_image_count": stale_image_count,
         "unverified_coordinate_image_count": unverified_coordinate_image_count,
         "reviewed_image_count": reviewed_image_count,
@@ -423,13 +779,17 @@ def build_visual_boundary_audit(
             "decision_values": ["te_hoog", "te_laag", "correct"],
             "top_boundary": {
                 "te_hoog": "De lijn staat boven het begin van de benodigde inhoud en neemt onnodige witruimte mee.",
-                "te_laag": "De lijn snijdt in de eerste benodigde tekst, afbeelding of andere inhoud.",
+                "te_laag": "De lijn snijdt in de eerste benodigde tekst, afbeelding of andere inhoud af.",
             },
             "bottom_boundary": {
                 "te_hoog": "De lijn snijdt de laatste benodigde tekst, afbeelding of andere inhoud af.",
                 "te_laag": "De lijn staat onder het einde van de benodigde inhoud en neemt onnodige witruimte mee.",
             },
-            "layout_rule": "Vergelijk alleen grenzen binnen vergelijkbare documenttypen en bladspiegels; beoordeel iedere PDF-pagina afzonderlijk.",
+            "layout_rule": (
+                "Vergelijk eerst de bovenrand met bovenranden en de onderrand met onderranden. "
+                "Gebruik de visuele kenmerken van witstroken, kaders, lijnen, koppen en "
+                "herhaalde headers/footers om vergelijkbare grenssituaties te groeperen."
+            ),
             "minimum_evidence_per_layout": {
                 "corrections": 5,
                 "independent_exams": 3,
