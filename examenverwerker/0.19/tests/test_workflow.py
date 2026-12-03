@@ -290,6 +290,37 @@ class WorkflowApplicationTests(unittest.TestCase):
         self.assertEqual(detector, [])
         self.assertEqual(source, "manual_only")
 
+    def test_empty_automatic_stitched_proposal_is_manual_only(self):
+        displayed, detector, source = main._boundary_baseline_from_request(
+            {
+                "automatic_stitched_selections": [],
+                "detector_stitched_selections": [],
+                "boundary_baseline_source": "captured_displayed_proposal",
+                "boundary_baseline_image_sha256": "same-image-sha",
+            },
+            {},
+            image_hash="same-image-sha",
+            image_height=300,
+            white_rows=[[90, 100], [190, 200]],
+            allow_context=False,
+        )
+        self.assertEqual(displayed, [])
+        self.assertEqual(detector, [])
+        self.assertEqual(source, "manual_only")
+
+    def test_missing_auto_baseline_is_manual_only_even_without_prior_review(self):
+        displayed, detector, source = main._boundary_baseline_from_request(
+            {},
+            {},
+            image_hash="new-image-sha",
+            image_height=300,
+            white_rows=[[90, 100], [190, 200]],
+            allow_context=False,
+        )
+        self.assertEqual(displayed, [])
+        self.assertEqual(detector, [])
+        self.assertEqual(source, "manual_only")
+
     def test_stitched_baseline_uses_captured_auto_positions_for_same_image(self):
         automatic = [{
             "id": "q1", "type": "vraag", "top": 100, "bottom": 200,
