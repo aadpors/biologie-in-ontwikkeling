@@ -221,6 +221,18 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn('"aanvulling_correctievoorschrift"} or filename != "exam-long.png"', backend)
         self.assertIn('/api/stitched-document-images/{exam_id}/{document_type}/{filename}', backend)
 
+    def test_question_start_learning_highlights_risk_without_auto_rejecting(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        # Sterke negatieve historie valt op voor de docent, maar verandert
+        # nooit automatisch de opgeslagen acceptatie van een kandidaat.
+        self.assertIn("item.sequence_warning || item.learning_suspect", js)
+        self.assertIn("item.learning_review_hint", js)
+        self.assertIn("item.accepted ? 'checked' : ''", js)
+        self.assertIn('candidate["learning_suspect"] = bool(', backend)
+        self.assertIn('adjustment["score_adjustment"] <= -0.10', backend)
+        self.assertNotIn('candidate["accepted"] =', backend)
+
     def test_fragment_review_hides_question_cards_and_preserves_scroll(self):
         js = APP_JS.read_text(encoding="utf-8")
         self.assertNotIn('class="context-group-questions"', js)
