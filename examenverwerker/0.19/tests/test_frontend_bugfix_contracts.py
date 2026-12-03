@@ -229,9 +229,12 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("item.sequence_warning || item.learning_suspect", js)
         self.assertIn("item.learning_review_hint", js)
         self.assertIn("item.accepted ? 'checked' : ''", js)
-        self.assertIn('candidate["learning_suspect"] = bool(', backend)
-        self.assertIn('adjustment["score_adjustment"] <= -0.10', backend)
-        self.assertNotIn('candidate["accepted"] =', backend)
+        self.assertIn('candidate["learning_suspect"] = bool(strong_negative)', backend)
+        self.assertIn('int(item.get("examples", 0)) >= 10', backend)
+        self.assertIn('int(item.get("independent_exams", 0)) >= 5', backend)
+        start = backend.index('candidate["learning_suspect"] = bool(strong_negative)')
+        end = backend.index('result["learning_profile"] =', start)
+        self.assertNotIn('candidate["accepted"] =', backend[start:end])
 
     def test_fragment_review_hides_question_cards_and_preserves_scroll(self):
         js = APP_JS.read_text(encoding="utf-8")
