@@ -134,7 +134,7 @@ function restoreUiPreferences(){
  try{
   const saved=JSON.parse(localStorage.getItem(uiPrefsKey)||'null');
   if(!saved||typeof saved!=='object')return;
-  if(['science','education'].includes(saved.page))page=saved.page;
+  if(!requestedPage&&['science','education'].includes(saved.page))page=saved.page;
   if(saved.controls&&typeof saved.controls==='object')filterControlIds.forEach(id=>{
    const el=$(id),v=saved.controls[id];if(!el||typeof v!=='string')return;
    if(el.tagName==='SELECT'&&Array.from(el.options).some(option=>option.value===v))el.value=v;
