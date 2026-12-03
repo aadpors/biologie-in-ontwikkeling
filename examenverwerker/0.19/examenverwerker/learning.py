@@ -1085,14 +1085,17 @@ def apply_stitched_boundary_learning(
         if isinstance(geometry, dict) and geometry:
             key = _boundary_layout_key(geometry)
             legacy = profile.get("layout_profiles", {}).get(key, {})
-            if legacy.get("active") and not has_visual_learning:
-                field = "median_start_offset" if edge == "top" else "median_end_offset"
-                return float(legacy.get(field) or 0), True, "legacy_layout"
+            field = "median_start_offset" if edge == "top" else "median_end_offset"
+            # Handmatige-only reviews hebben geen offsets. Een ontbrekende
+            # mediaan mag dus nooit als actieve nulcorrectie worden toegepast.
+            if legacy.get("active") and not has_visual_learning and legacy.get(field) is not None:
+                return float(legacy[field]), True, "legacy_layout"
             return 0.0, False, "unconfirmed_geometry"
 
         if profile.get("active") and not has_visual_learning:
             field = "median_start_offset" if edge == "top" else "median_end_offset"
-            return float(profile.get(field) or 0), True, "legacy_global"
+            if profile.get(field) is not None:
+                return float(profile[field]), True, "legacy_global"
         return 0.0, False, "no_matching_profile"
 
     adjusted_tops: list[int] = []
@@ -1222,14 +1225,15 @@ def apply_stitched_context_learning(
             geometry = item.get("layout_features", {})
             if isinstance(geometry, dict) and geometry:
                 legacy = profile.get("layout_profiles", {}).get(_boundary_layout_key(geometry), {})
-                if legacy.get("active") and not has_visual_learning:
-                    field = "median_start_offset" if edge == "top" else "median_end_offset"
-                    return float(legacy.get(field) or 0), True
+                field = "median_start_offset" if edge == "top" else "median_end_offset"
+                if legacy.get("active") and not has_visual_learning and legacy.get(field) is not None:
+                    return float(legacy[field]), True
                 return 0.0, False
 
             if profile.get("active") and not has_visual_learning:
                 field = "median_start_offset" if edge == "top" else "median_end_offset"
-                return float(profile.get(field) or 0), True
+                if profile.get(field) is not None:
+                    return float(profile[field]), True
             return 0.0, False
 
         first_top = int(round(float(first_question["top"])))
