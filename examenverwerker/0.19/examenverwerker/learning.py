@@ -692,22 +692,36 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
 
     result = {}
     for document_type, examples in by_type.items():
+        # Alleen voorbeelden met een echte automatische-versus-handmatige
+        # vergelijking leveren offsets op. Handmatige eindresultaten zonder
+        # nulmeting blijven uitsluitend visuele referenties.
+        paired_examples = [
+            item for item in examples
+            if any(
+                isinstance(item.get(field), (int, float))
+                and not isinstance(item.get(field), bool)
+                for field in ("start_offset", "end_offset")
+            )
+        ]
         starts = [
-            float(item["start_offset"]) for item in examples
+            float(item["start_offset"]) for item in paired_examples
             if isinstance(item.get("start_offset"), (int, float))
+            and not isinstance(item.get("start_offset"), bool)
         ]
         ends = [
-            float(item["end_offset"]) for item in examples
+            float(item["end_offset"]) for item in paired_examples
             if isinstance(item.get("end_offset"), (int, float))
+            and not isinstance(item.get("end_offset"), bool)
         ]
-        exam_ids = {
-            str(item["exam_id"]) for item in examples if item.get("exam_id")
+        paired_exam_ids = {
+            str(item["exam_id"]) for item in paired_examples if item.get("exam_id")
         }
 
         # Legacy-groepen blijven uitsluitend als terugval beschikbaar wanneer
-        # een documenttype nog geen visueel verrijkte feedback heeft.
+        # een documenttype nog geen visueel verrijkte feedback heeft. Een
+        # layoutfamilie telt alleen de werkelijk beschikbare offsetmetingen.
         by_layout: dict[str, list[dict[str, Any]]] = defaultdict(list)
-        for example in examples:
+        for example in paired_examples:
             features = example.get("layout_features")
             if isinstance(features, dict) and features:
                 by_layout[_boundary_layout_key(features)].append(example)
@@ -717,6 +731,16 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
             layout_exam_ids = {
                 str(item["exam_id"]) for item in layout_examples if item.get("exam_id")
             }
+            layout_start_offsets = [
+                float(item["start_offset"]) for item in layout_examples
+                if isinstance(item.get("start_offset"), (int, float))
+                and not isinstance(item.get("start_offset"), bool)
+            ]
+            layout_end_offsets = [
+                float(item["end_offset"]) for item in layout_examples
+                if isinstance(item.get("end_offset"), (int, float))
+                and not isinstance(item.get("end_offset"), bool)
+            ]
             layout_profiles[layout_key] = {
                 "examples": len(layout_examples),
                 "independent_exams": len(layout_exam_ids),
@@ -724,18 +748,14 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
                     len(layout_examples) >= MIN_BOUNDARY_EXAMPLES
                     and len(layout_exam_ids) >= MIN_BOUNDARY_EXAMS
                 ),
-                "median_start_offset": _median([
-                    float(item["start_offset"]) for item in layout_examples
-                    if isinstance(item.get("start_offset"), (int, float))
-                ]),
-                "median_end_offset": _median([
-                    float(item["end_offset"]) for item in layout_examples
-                    if isinstance(item.get("end_offset"), (int, float))
-                ]),
+                "median_start_offset": _median(layout_start_offsets),
+                "median_end_offset": _median(layout_end_offsets),
+                "start_examples": len(layout_start_offsets),
+                "end_examples": len(layout_end_offsets),
             }
 
         visual_examples: dict[str, list[dict[str, Any]]] = {"top": [], "bottom": []}
-        for example in examples:
+        for example in paired_examples:
             exam_id = example.get("exam_id")
             for edge, feature_field, offset_field in (
                 ("top", "start_layout_features", "start_offset"),
@@ -743,7 +763,11 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
             ):
                 features = example.get(feature_field)
                 offset = example.get(offset_field)
-                if isinstance(features, dict) and features and isinstance(offset, (int, float)):
+                if (
+                    isinstance(features, dict) and features
+                    and isinstance(offset, (int, float))
+                    and not isinstance(offset, bool)
+                ):
                     visual_examples[edge].append({
                         "features": features,
                         "offset": float(offset),
@@ -812,11 +836,16 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
                 }
 
         result[document_type] = {
-            "examples": len(examples),
-            "independent_exams": len(exam_ids),
+            # Deze aantallen gaan uitsluitend over vergeleken automatische
+            # en handmatige grenzen; handmatige referenties staan apart.
+            "examples": len(paired_examples),
+            "independent_exams": len(paired_exam_ids),
+            "manual_reference_examples": sum(
+                len(items) for items in manual_reference_examples.values()
+            ),
             "active": (
-                len(examples) >= MIN_BOUNDARY_EXAMPLES
-                and len(exam_ids) >= MIN_BOUNDARY_EXAMS
+                len(paired_examples) >= MIN_BOUNDARY_EXAMPLES
+                and len(paired_exam_ids) >= MIN_BOUNDARY_EXAMS
             ),
             "median_start_offset": _median(starts),
             "median_end_offset": _median(ends),
