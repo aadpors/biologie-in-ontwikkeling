@@ -6,7 +6,7 @@ from pathlib import Path
 import fitz
 
 from examenverwerker.answer_detection import (detect_cv_answer, detect_cv_max_points, validate_answer_review, build_answer_review_feedback)
-from examenverwerker.cv_supplement import analyse_supplement, validate_supplement_review
+from examenverwerker.cv_supplement import (analyse_supplement, validate_supplement_review, build_supplement_fragment_feedback)
 
 
 class AnswerAndSupplementTests(unittest.TestCase):
@@ -35,6 +35,38 @@ class AnswerAndSupplementTests(unittest.TestCase):
         self.assertNotIn("Docenttekst", str(feedback))
         self.assertNotIn('"A"', str(feedback))
         self.assertNotIn('"B"', str(feedback))
+
+    def test_supplement_feedback_records_actions_without_source_content(self):
+        feedback = build_supplement_fragment_feedback(
+            [{
+                "selection_id": "private-selection-1",
+                "question_numbers": [4, 5],
+                "text": "PRIVATE SUPPLEMENT TEXT",
+                "segments": [{"filename": "private-image.png"}],
+            }],
+            [{
+                "selection_id": "private-selection-1",
+                "question_numbers": [4, 5],
+                "action": "vervangen",
+                "reviewed": True,
+                "text": "PRIVATE TEACHER TEXT",
+            }],
+        )
+        self.assertEqual(feedback["automatic"]["fragments"], [{"question_count": 2}])
+        self.assertEqual(feedback["accepted"]["fragments"], [{
+            "question_count": 2, "action": "vervangen", "reviewed": True,
+        }])
+        self.assertEqual(feedback["summary"]["action_counts"]["vervangen"], 1)
+        self.assertNotIn("PRIVATE SUPPLEMENT TEXT", str(feedback))
+        self.assertNotIn("PRIVATE TEACHER TEXT", str(feedback))
+        self.assertNotIn("private-selection-1", str(feedback))
+        self.assertNotIn("private-image.png", str(feedback))
+
+    def test_supplement_feedback_skips_unmatched_fragment_sets(self):
+        self.assertIsNone(build_supplement_fragment_feedback(
+            [{"selection_id": "a", "question_numbers": [1]}],
+            [{"selection_id": "b", "action": "negeren", "reviewed": True}],
+        ))
 
     def test_multiple_choice_answer_requires_explicit_letter_and_score(self):
         result = detect_cv_answer("2\nB 2\n", 2)
