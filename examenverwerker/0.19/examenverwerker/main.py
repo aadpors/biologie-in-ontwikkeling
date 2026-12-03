@@ -276,6 +276,60 @@ def _boundary_baseline_from_request(
     return displayed, detector, source
 
 
+def _build_visual_stitched_detector_proposals(
+    source_path: Path,
+    stitched_path: Path,
+    metadata: dict[str, Any],
+    document_type: str,
+    accepted_starts: list[dict[str, Any]],
+    white_rows: list[Any],
+    *,
+    include_context: bool,
+) -> list[dict[str, Any]]:
+    """Maak ruwe detectorvoorstellen en koppel iedere rand aan de bronbladspiegel."""
+    proposals = propose_stitched_question_selections(
+        metadata.get("pages", []),
+        accepted_starts,
+        render_scale=1.25,
+        image_height=int(metadata["height"]),
+        pdf_path=source_path,
+    )
+    if not include_context:
+        proposals = [item for item in proposals if item.get("type") == "vraag"]
+    if proposals:
+        proposals = normalise_stitched_selections(
+            proposals,
+            white_rows,
+            stitched_path,
+            image_height=int(metadata["height"]),
+            leading_top=min(
+                (float(page["top"]) for page in metadata.get("pages", [])),
+                default=0.0,
+            ),
+            context_candidates_only=True,
+        )
+        visual_index = None
+        try:
+            visual_index = build_stitched_visual_index(
+                source_path, stitched_path, metadata.get("pages", []), white_rows,
+                render_scale=1.25,
+            )
+            _attach_stitched_visual_features(
+                proposals, visual_index, metadata.get("pages", []), white_rows
+            )
+        except (OSError, ValueError, RuntimeError, fitz.FileDataError):
+            # Een misvormde PDF-tekenlaag mag een handmatige fragmentreview
+            # niet blokkeren. De geometrische kenmerken blijven beschikbaar.
+            for item in proposals:
+                item["layout_features"] = stitched_boundary_layout_features(
+                    item, metadata.get("pages", []), white_rows
+                )
+        finally:
+            if visual_index is not None:
+                close_visual_index(visual_index)
+    return proposals
+
+
 @app.on_event("startup")
 def synchronise_pending_changes_on_startup():
     """Controleer bij iedere start automatisch op nog niet gesynchroniseerde wijzigingen."""
@@ -1941,7 +1995,7 @@ def _repair_automatic_context_links(selections: list[dict[str, Any]]) -> list[di
 
 @app.get("/api/exams/{exam_id}/stitched-opgaven")
 def get_stitched_opgaven(exam_id: str):
-    """Lever het lange selectiewerkvlak voor stap 3 van de opgaven."""
+    """Lever de lange examenafbeelding en de onveranderde automatische nulmeting."""
     exam = STORE.get_exam(exam_id)
     if not exam:
         raise HTTPException(404, "Examen niet gevonden.")
@@ -1955,115 +2009,89 @@ def get_stitched_opgaven(exam_id: str):
     try:
         metadata = _load_or_build_stitched_exam(source, target, document["sha256"])
     except (ValueError, RuntimeError) as exc:
-        raise HTTPException(422, str(exc)) from exc
+        raise HTTPException(422, f"De lange examenafbeelding kon niet worden opgebouwd: {exc}") from exc
+
     previous = exam["steps"].get("opgaven_fragments", {}).get("evidence", {})
-    # Bestaande docentselecties blijven altijd leidend. Alleen bij een nieuw
-    # examen worden automatische voorstellen gemaakt op basis van de al
-    # goedgekeurde hoofdvraagstarts; opgeslagen werk wordt nooit overschreven.
-    # Herstel bij het laden ook reeds opgeslagen automatische contexten uit
-    # oudere versies. Zo blijft een context tussen vraag 37 en 38 gekoppeld
-    # aan vraag 37, ook wanneer de gebruiker het examen eerder al had bewaard.
-    saved_selections = _repair_automatic_context_links(
-        previous.get("stitched_selections", [])
-    )
+    saved_selections = _repair_automatic_context_links(previous.get("stitched_selections", []))
     current_image_fingerprint = _stitched_image_fingerprint(target)
     selection_warning = None
     if saved_selections and not _stitched_selection_matches_image(previous, target):
-        # BELANGRIJK: verwijder oude docentgrenzen nooit stilzwijgend.
-        # De nieuwe renderer kan per pagina een andere verticale witmarge
-        # wegsnijden. Daardoor kunnen de bewaarde pixelcoördinaten verschoven
-        # zijn. We tonen ze daarom als herstelvoorstel op de nieuwe afbeelding,
-        # met een duidelijke waarschuwing. De docent kan ze gericht corrigeren
-        # in plaats van alle fragmenten opnieuw vanaf nul te tekenen.
         selection_warning = (
             "Je eerder opgeslagen fragmentgrenzen zijn behouden als herstelvoorstel. "
             "Door de vernieuwde uitsnedes kunnen sommige grenzen verticaal verschoven "
-            "zijn. Controleer alle fragmenten op de afbeelding, corrigeer waar nodig "
-            "en klik op ‘Nu opslaan’ voordat je de controle goedkeurt."
+            "zijn. Controleer alle fragmenten op de afbeelding en klik op ‘Nu opslaan’ "
+            "voordat je de controle goedkeurt."
         )
+
+    white_rows = metadata.get("white_row_ranges") or _white_row_ranges(target)
     starts_evidence = exam["steps"].get("opgaven_starts", {}).get("evidence", {})
     accepted_starts = [
         item for item in starts_evidence.get("candidates", [])
         if item.get("accepted") and not item.get("removed")
     ]
-    proposed = propose_stitched_question_selections(
-        metadata.get("pages", []),
-        accepted_starts,
-        render_scale=1.25,
-        image_height=int(metadata["height"]),
-        pdf_path=source,
-    ) if not saved_selections else []
+    baseline_matches = (
+        previous.get("automatic_stitched_image_sha256") == current_image_fingerprint
+        and isinstance(previous.get("automatic_stitched_selections"), list)
+        and bool(previous.get("automatic_stitched_selections"))
+    )
 
-    # Bereken de enige toegestane grensposities op basis van de werkelijk
-    # gerenderde afbeelding. Automatische voorstellen worden naar de dichtstbijzijnde
-    # volledig witte rij verschoven voordat ze aan de browser worden geleverd.
-    white_rows = metadata.get("white_row_ranges") or _white_row_ranges(target)
-    if proposed:
-        # Normaliseer vraagfragmenten vóórdat de browser ze ziet. Daardoor
-        # overlappen twee vragen nooit en worden lege witruimtes geen context.
-        proposed = normalise_stitched_selections(
-            proposed,
-            white_rows,
-            target,
-            image_height=int(metadata["height"]),
-            leading_top=min((float(page["top"]) for page in metadata.get("pages", [])), default=0.0),
-            context_candidates_only=True,
-        )
+    detector_baseline: list[dict[str, Any]] = []
+    displayed_baseline: list[dict[str, Any]] = []
+    baseline_source = "reconstructed_current_detector"
+    proposed_for_screen: list[dict[str, Any]] = []
 
-    # Leerfeedback uit de moderne visuele review is opgeslagen in pixelrijen.
-    # Pas die correcties alleen toe op nieuwe automatische voorstellen. De
-    # handmatig opgeslagen selecties hierboven blijven altijd onaangeroerd.
-    if proposed:
-        # Koppel elk automatisch voorstel aan kenmerken van de bladspiegel.
-        # De leerlaag kan daardoor correcties uit vergelijkbare pagina-indelingen
-        # gebruiken in plaats van één globale verschuiving voor het hele examen.
-        for item in proposed:
-            if item.get("type") in {"vraag", "context"}:
-                # Zowel vraag- als contextgrenzen hangen samen met de
-                # bladspiegel. Sla beide layoutprofielen op, zodat pixels uit
-                # een andere documentindeling niet als correctie worden hergebruikt.
-                item["layout_features"] = stitched_boundary_layout_features(
-                    item, metadata.get("pages", []), white_rows
-                )
-        boundary_profile = build_boundary_learning_profile(
-            STORE.list_fragment_feedback()
-        ).get("opgaven_stitched_pixels", {})
-        proposed = apply_stitched_boundary_learning(
-            proposed,
-            boundary_profile,
-            white_rows,
-            int(metadata["height"]),
+    if baseline_matches:
+        detector_baseline = _clean_stitched_boundary_baseline(
+            previous.get("detector_stitched_selections"),
+            image_height=int(metadata["height"]), white_rows=white_rows,
+            allow_context=True,
         )
-        # Contexten hebben een eigen leerprofiel. Hun grenzen worden alleen
-        # aangepast binnen de ruimte tussen de vorige vraag en de eerste
-        # gekoppelde vraag; de vraagfragmenten zelf blijven onaangetast.
-        context_profile = build_boundary_learning_profile(
-            STORE.list_fragment_feedback()
-        ).get("opgaven_stitched_context_pixels", {})
-        proposed = apply_stitched_context_learning(
-            proposed,
+        displayed_baseline = _clean_stitched_boundary_baseline(
+            previous.get("automatic_stitched_selections"),
+            image_height=int(metadata["height"]), white_rows=white_rows,
+            allow_context=True,
+        )
+        baseline_source = str(previous.get("boundary_baseline_source") or "captured_displayed_proposal")
+    else:
+        detector_baseline = _build_visual_stitched_detector_proposals(
+            source, target, metadata, "opgaven", accepted_starts, white_rows,
+            include_context=True,
+        )
+        proposed_for_screen = [dict(item) for item in detector_baseline]
+        profile_records = STORE.list_fragment_feedback()
+        question_profile = build_boundary_learning_profile(profile_records).get(
+            "opgaven_stitched_pixels", {}
+        )
+        context_profile = build_boundary_learning_profile(profile_records).get(
+            "opgaven_stitched_context_pixels", {}
+        )
+        displayed_baseline = apply_stitched_boundary_learning(
+            proposed_for_screen, question_profile, white_rows, int(metadata["height"])
+        )
+        displayed_baseline = apply_stitched_context_learning(
+            displayed_baseline,
             context_profile,
             white_rows,
             int(metadata["height"]),
-            [item for item in proposed if item.get("type") == "vraag"],
+            [item for item in displayed_baseline if item.get("type") == "vraag"],
             leading_top=int(round(min(
                 (float(page["top"]) for page in metadata.get("pages", [])),
                 default=0.0,
             ))),
         )
+        baseline_source = (
+            "reconstructed_current_detector" if saved_selections
+            else "captured_displayed_proposal"
+        )
 
-    # De titel van ieder contextdeel wordt uit de oorspronkelijke PDF gelezen.
-    # De afbeelding blijft leidend voor de grenzen; de tekstlaag levert alleen
-    # de eerste tekstregel die als titel in de contextgroep wordt getoond.
-    for selection in [*saved_selections, *proposed]:
+    for selection in [*saved_selections, *displayed_baseline]:
         if selection.get("type") == "context":
             selection["context_title"] = _context_title_for_selection(
                 source, metadata.get("pages", []), selection
             )
 
-    # De voorstelgenerator levert nu zowel vraagfragmenten als contexten.
-    # Contexten zijn exacte uitsneden tussen vraagfragmenten; de docent kan
-    # hun onderlinge samenhang daarna expliciet leggen via overlappende vragen.
+    if not saved_selections:
+        proposed_for_screen = [dict(item) for item in displayed_baseline]
 
     metadata.update({
         "image_url": f"/api/stitched-opgaven-images/{exam_id}/exam-long.png",
@@ -2071,7 +2099,11 @@ def get_stitched_opgaven(exam_id: str):
         "stitched_image_sha256": current_image_fingerprint,
         "selection_warning": selection_warning,
         "selections": saved_selections,
-        "proposed_selections": proposed,
+        "proposed_selections": proposed_for_screen,
+        "automatic_stitched_selections": displayed_baseline,
+        "detector_stitched_selections": detector_baseline,
+        "boundary_baseline_source": baseline_source,
+        "boundary_baseline_image_sha256": current_image_fingerprint,
         "white_row_ranges": white_rows,
         "segmentation_mode": "saved" if saved_selections else "automatic_proposal",
     })
@@ -2080,15 +2112,7 @@ def get_stitched_opgaven(exam_id: str):
 
 @app.get("/api/exams/{exam_id}/stitched-document/{document_type}")
 def get_stitched_document(exam_id: str, document_type: str):
-    """Lever een doorlopende afbeelding voor de fragmentreview van een document.
-
-    De route wordt gebruikt voor de uitwerkbijlage (stap 6) en het
-    correctievoorschrift (stap 8). Beide documenten gebruiken dezelfde
-    doorlopende, paginabrede selectiewerkruimte als de opgaven (stap 3).
-    Alleen vraagfragmenten worden voorgesteld; contextfragmenten zijn hier
-    niet van toepassing. Bij CV's eindigt de afbeelding vóór de administratieve
-    slotsectie, zodat die nooit in het laatste vraagfragment terechtkomt.
-    """
+    """Lever de doorlopende afbeelding en de automatische grensnulmeting."""
     if document_type not in {"uitwerkbijlage", "correctievoorschrift", "aanvulling_correctievoorschrift"}:
         raise HTTPException(404, "Deze doorlopende fragmentreview is niet beschikbaar voor dit documenttype.")
     exam = STORE.get_exam(exam_id)
@@ -2110,7 +2134,7 @@ def get_stitched_document(exam_id: str, document_type: str):
             clean_cv=document_type == "correctievoorschrift",
         )
     except (ValueError, RuntimeError) as exc:
-        raise HTTPException(422, str(exc)) from exc
+        raise HTTPException(422, f"De lange documentafbeelding kon niet worden opgebouwd: {exc}") from exc
 
     starts_step_key, fragments_step_key = _fragment_step_keys(document_type)
     previous = exam["steps"].get(fragments_step_key, {}).get("evidence", {})
@@ -2125,78 +2149,87 @@ def get_stitched_document(exam_id: str, document_type: str):
                 legacy_metadata = json.loads(legacy_path.read_text(encoding="utf-8"))
                 saved = _remap_cv_stitched_selections(saved, legacy_metadata, metadata)
                 selection_warning = (
-                    "De eerder opgeslagen CV-fragmentgrenzen zijn automatisch "
-                    "omgerekend naar de opgeschoonde afbeelding. Controleer ze visueel."
+                    "De eerder opgeslagen CV-fragmentgrenzen zijn omgerekend naar de "
+                    "opgeschoonde afbeelding. Controleer ze visueel."
                 )
-            except (OSError, ValueError, TypeError, KeyError):
+            except (OSError, UnicodeDecodeError, ValueError, TypeError, KeyError):
                 pass
     if saved and not _stitched_selection_matches_image(previous, target) and not selection_warning:
-        # Bewaar oude docentgrenzen als herstelvoorstel. De nieuwe renderer
-        # kan verticale witmarges per pagina anders afsnijden; pixelcoördinaten
-        # kunnen daardoor verschoven zijn. De waarschuwing vraagt om visuele
-        # controle en expliciet opnieuw opslaan voordat de stap wordt afgerond.
         selection_warning = (
             "Je eerder opgeslagen fragmentgrenzen zijn behouden als herstelvoorstel. "
             "Door de vernieuwde uitsnedes kunnen sommige grenzen verticaal verschoven "
-            "zijn. Controleer alle fragmenten op de afbeelding, corrigeer waar nodig "
-            "en klik op ‘Nu opslaan’ voordat je de controle goedkeurt."
+            "zijn. Controleer alle fragmenten op de afbeelding en klik op ‘Nu opslaan’ "
+            "voordat je de controle goedkeurt."
         )
+
     starts = exam["steps"].get(starts_step_key, {}).get("evidence", {})
-    accepted = [
+    accepted_starts = [
         item for item in starts.get("candidates", [])
         if item.get("accepted") and not item.get("removed")
     ]
-    proposed = []
-    if not saved:
-        proposed = propose_stitched_question_selections(
-            metadata.get("pages", []), accepted,
-            render_scale=1.25, image_height=int(metadata["height"]),
-            pdf_path=source,
-        )
-        # Uitwerkbijlage en CV bestaan hier uitsluitend uit vraagfragmenten;
-        # contextselecties zijn niet van toepassing in deze documenttypen.
-        proposed = [item for item in proposed if item.get("type") == "vraag"]
-
     white_rows = metadata.get("white_row_ranges") or _white_row_ranges(target)
-    learning_profile = build_boundary_learning_profile(
-        STORE.list_fragment_feedback()
-    ).get(f"{document_type}_stitched_pixels", {})
-    if proposed:
-        # Net als in stap 3 worden automatische grenzen vóór weergave op
-        # volledig witte pixelrijen gelegd. De docent kan ze daarna verfijnen.
-        proposed = normalise_stitched_selections(
-            proposed, white_rows, target,
-            image_height=int(metadata["height"]),
-            leading_top=min(
-                (float(page["top"]) for page in metadata.get("pages", [])),
-                default=0.0,
-            ),
-            context_candidates_only=True,
+    baseline_matches = (
+        previous.get("automatic_stitched_image_sha256") == current_image_fingerprint
+        and isinstance(previous.get("automatic_stitched_selections"), list)
+        and bool(previous.get("automatic_stitched_selections"))
+    )
+    detector_baseline: list[dict[str, Any]] = []
+    displayed_baseline: list[dict[str, Any]] = []
+    proposed_for_screen: list[dict[str, Any]] = []
+    baseline_source = "reconstructed_current_detector"
+
+    if baseline_matches:
+        detector_baseline = _clean_stitched_boundary_baseline(
+            previous.get("detector_stitched_selections"),
+            image_height=int(metadata["height"]), white_rows=white_rows,
+            allow_context=False,
         )
-        # Het leerprofiel gebruikt de layout van het ruwe voorstel. De docent
-        # blijft iedere grens controleren; bestaande opgeslagen selecties
-        # worden hierboven bewust niet opnieuw aangepast.
-        for item in proposed:
-            features = stitched_boundary_layout_features(
-                item, metadata.get("pages", []), white_rows
-            )
-            if features:
-                item["layout_features"] = features
-        proposed = apply_stitched_boundary_learning(
-            proposed, learning_profile, white_rows, int(metadata["height"])
+        displayed_baseline = _clean_stitched_boundary_baseline(
+            previous.get("automatic_stitched_selections"),
+            image_height=int(metadata["height"]), white_rows=white_rows,
+            allow_context=False,
         )
+        baseline_source = str(previous.get("boundary_baseline_source") or "captured_displayed_proposal")
+    else:
+        detector_baseline = _build_visual_stitched_detector_proposals(
+            source, target, metadata, document_type, accepted_starts, white_rows,
+            include_context=False,
+        )
+        proposed_for_screen = [dict(item) for item in detector_baseline]
+        profile = build_boundary_learning_profile(STORE.list_fragment_feedback()).get(
+            f"{document_type}_stitched_pixels", {}
+        )
+        displayed_baseline = apply_stitched_boundary_learning(
+            proposed_for_screen, profile, white_rows, int(metadata["height"])
+        )
+        baseline_source = (
+            "reconstructed_current_detector" if saved
+            else "captured_displayed_proposal"
+        )
+
+    if not saved:
+        proposed_for_screen = [dict(item) for item in displayed_baseline]
+
     metadata.update({
         "image_url": f"/api/stitched-document-images/{exam_id}/{document_type}/exam-long.png",
         "document_sha256": document["sha256"],
         "stitched_image_sha256": current_image_fingerprint,
         "selection_warning": selection_warning,
         "selections": saved,
-        "proposed_selections": proposed,
+        "proposed_selections": proposed_for_screen,
+        "automatic_stitched_selections": displayed_baseline,
+        "detector_stitched_selections": detector_baseline,
+        "boundary_baseline_source": baseline_source,
+        "boundary_baseline_image_sha256": current_image_fingerprint,
         "white_row_ranges": white_rows,
         "learning_boundary_profile": {
-            "active": bool(learning_profile.get("active")),
-            "examples": int(learning_profile.get("examples", 0)),
-            "independent_exams": int(learning_profile.get("independent_exams", 0)),
+            "active": bool(profile.get("active")) if not baseline_matches else False,
+            "examples": int(profile.get("examples", 0)) if not baseline_matches else 0,
+            "independent_exams": int(profile.get("independent_exams", 0)) if not baseline_matches else 0,
+            "visual_profile_families": sum(
+                1 for edge in (profile.get("visual_profiles") or {}).values()
+                for item in edge.values() if item.get("active")
+            ) if not baseline_matches else 0,
         },
         "segmentation_mode": "saved" if saved else "automatic_proposal",
     })
