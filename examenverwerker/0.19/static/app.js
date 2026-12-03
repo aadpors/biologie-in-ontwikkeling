@@ -1956,21 +1956,27 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
     // De getoonde baseline bevat ook eventuele veilige leercorrecties; de
     // detectorbaseline blijft beschikbaar voor afzonderlijke effectmeting.
     const cloneSelections = items => JSON.parse(JSON.stringify(Array.isArray(items) ? items : []));
-    const automaticBoundaryBaseline = cloneSelections(
+    const boundaryBaselineSource = result.boundary_baseline_source || 'captured_displayed_proposal';
+    const manualOnlyBaseline = boundaryBaselineSource === 'manual_only';
+    // Een handmatige eindselectie op een vernieuwde afbeelding heeft geen
+    // vergelijkbare automatische nulmeting. Stuur dan geen oude of opnieuw
+    // berekende detectorgrenzen mee alsof ze destijds zijn getoond.
+    const automaticBoundaryBaseline = manualOnlyBaseline ? [] : cloneSelections(
       result.automatic_stitched_selections?.length
         ? result.automatic_stitched_selections
         : (result.proposed_selections || [])
     );
-    const detectorBoundaryBaseline = cloneSelections(
+    const detectorBoundaryBaseline = manualOnlyBaseline ? [] : cloneSelections(
       result.detector_stitched_selections?.length
         ? result.detector_stitched_selections
         : (result.proposed_selections || [])
     );
-    const boundaryBaselineSource = result.boundary_baseline_source || 'captured_displayed_proposal';
+    const boundaryBaselineImageSha256 = result.boundary_baseline_image_sha256 || result.stitched_image_sha256 || '';
     const boundaryBaselinePayload = () => ({
       automatic_stitched_selections: cloneSelections(automaticBoundaryBaseline),
       detector_stitched_selections: cloneSelections(detectorBoundaryBaseline),
-      boundary_baseline_source: boundaryBaselineSource
+      boundary_baseline_source: boundaryBaselineSource,
+      boundary_baseline_image_sha256: boundaryBaselineImageSha256
     });
     let selections = (result.selections?.length ? result.selections : (result.proposed_selections || []))
       .map(item => ({...item, question_numbers:[...(item.question_numbers || [])]}));
@@ -2882,7 +2888,8 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
             reviewed:false,
             automatic_stitched_selections:[],
             detector_stitched_selections:[],
-            boundary_baseline_source:'reset'
+            boundary_baseline_source:'reset',
+            boundary_baseline_image_sha256:result.stitched_image_sha256
           })
         });
         // Het opnieuw openen van dezelfde stap ziet nu geen opgeslagen
