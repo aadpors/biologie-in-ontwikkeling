@@ -188,6 +188,50 @@ def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, 
             skipped += 1
             continue
 
+        # CV-aanvullingsbeslissingen zijn categorieën, geen tekstreviews.
+        # Gebruik alleen het aantal gekoppelde vragen, de gekozen actie en
+        # de reviewstatus; nooit fragment-ID's, paginanummers of broninhoud.
+        if stage == "cv_supplement":
+            automatic_fragments = record.get("automatic", {}).get("fragments", [])
+            accepted_fragments = accepted_data.get("fragments", [])
+            if not isinstance(automatic_fragments, list) or not isinstance(accepted_fragments, list):
+                skipped += 1
+                continue
+            if len(automatic_fragments) != len(accepted_fragments):
+                skipped += 1
+                continue
+            for before, after in zip(automatic_fragments, accepted_fragments):
+                if not isinstance(before, dict) or not isinstance(after, dict):
+                    skipped += 1
+                    continue
+                action = after.get("action")
+                if action not in {"toevoegen", "vervangen", "handmatig", "negeren"}:
+                    skipped += 1
+                    continue
+                question_count = before.get("question_count")
+                if not isinstance(question_count, int) or isinstance(question_count, bool):
+                    question_count = 0
+                case = {
+                    "stage": stage,
+                    "features": {"question_count": question_count},
+                    "outcome": {
+                        "action": action,
+                        "reviewed": bool(after.get("reviewed")),
+                    },
+                    "changed_fields": ["action"],
+                }
+                canonical = json.dumps(
+                    case, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+                )
+                case_id = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
+                bucket = grouped.setdefault(case_id, {
+                    **case, "observation_count": 0, "exam_ids": set(),
+                })
+                bucket["observation_count"] += 1
+                if exam_id:
+                    bucket["exam_ids"].add(str(exam_id))
+            continue
+
         # Contextbereikfeedback bewaart alleen bereiklengtes en relatieve
         # verschuivingen. De vraagnummers, context-ID's, titels en teksten
         # worden niet als regressiecasus geëxporteerd.
