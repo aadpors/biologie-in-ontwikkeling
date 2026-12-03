@@ -138,7 +138,7 @@ jobs:
       - name: Upload Windows test package
         uses: actions/upload-artifact@v4
         with:
-          name: examenverwerker-0.19.21-test
-          path: ${{ runner.temp }}/examenverwerker-0.19.21-test/
+          name: examenverwerker-0.19.22-test
+          path: ${{ runner.temp }}/examenverwerker-0.19.22-test/
           if-no-files-found: error
           retention-days: 14
