@@ -297,6 +297,11 @@ def _boundary_baseline_from_request(
         source = previous_evidence.get("boundary_baseline_source")
     if source not in allowed_sources:
         source = "captured_displayed_proposal" if payload_matches_image else "manual_only"
+    if (
+        source == "reconstructed_current_detector"
+        and previous_evidence.get("stitched_selections")
+    ):
+        return [], [], "manual_only"
 
     displayed = _clean_stitched_boundary_baseline(
         displayed_raw, image_height=image_height, white_rows=white_rows,
