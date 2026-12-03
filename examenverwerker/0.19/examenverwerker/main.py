@@ -2289,52 +2289,34 @@ def save_stitched_document_review(exam_id: str, document_type: str, payload: dic
     current_image_fingerprint = _stitched_image_fingerprint(stitched_path)
     previous_evidence = exam["steps"].get(fragments_step_key, {}).get("evidence", {})
 
-    # Houd de oorspronkelijke (niet reeds met leerfeedback verschoven)
-    # voorstellen vast bij de eerste opslag. Zo kunnen volgende autosaves
-    # dezelfde baseline blijven gebruiken en telt herhaald opslaan niet als
-    # een nieuwe handmatige correctie.
-    if (
-        previous_evidence.get("automatic_stitched_image_sha256") == current_image_fingerprint
-        and isinstance(previous_evidence.get("automatic_stitched_selections"), list)
-    ):
-        automatic_baseline = previous_evidence["automatic_stitched_selections"]
-    else:
+    automatic_baseline, detector_baseline, baseline_source = _boundary_baseline_from_request(
+        payload, previous_evidence,
+        image_hash=current_image_fingerprint,
+        image_height=stitched_height,
+        white_rows=white_rows,
+        allow_context=False,
+    )
+    if not automatic_baseline and baseline_source != "reset":
         accepted_starts = [
             item for item in starts.get("evidence", {}).get("candidates", [])
             if item.get("accepted") and not item.get("removed")
         ]
-        automatic_baseline = propose_stitched_question_selections(
-            stitched_metadata.get("pages", []), accepted_starts,
-            render_scale=1.25, image_height=stitched_height,
-            pdf_path=source_path,
+        detector_baseline = _build_visual_stitched_detector_proposals(
+            source_path, stitched_path, stitched_metadata, document_type,
+            accepted_starts, white_rows, include_context=False,
         )
-        automatic_baseline = [
-            item for item in automatic_baseline if item.get("type") == "vraag"
-        ]
-        if automatic_baseline:
-            automatic_baseline = normalise_stitched_selections(
-                automatic_baseline, white_rows, stitched_path,
-                image_height=stitched_height,
-                leading_top=min(
-                    (float(page["top"]) for page in stitched_metadata.get("pages", [])),
-                    default=0.0,
-                ),
-                context_candidates_only=True,
-            )
-        compact_baseline = []
-        for item in automatic_baseline:
-            features = stitched_boundary_layout_features(
-                item, stitched_metadata.get("pages", []), white_rows
-            )
-            compact_baseline.append({
-                "id": str(item.get("id") or ""),
-                "type": "vraag",
-                "top": int(item["top"]),
-                "bottom": int(item["bottom"]),
-                "question_numbers": sorted(set(item.get("question_numbers", []))),
-                "layout_features": features,
-            })
-        automatic_baseline = compact_baseline
+        proposed = [dict(item) for item in detector_baseline]
+        profile = build_boundary_learning_profile(
+            STORE.list_fragment_feedback()
+        ).get(f"{document_type}_stitched_pixels", {})
+        automatic_baseline = apply_stitched_boundary_learning(
+            proposed, profile, white_rows, stitched_height
+        )
+        baseline_source = (
+            "reconstructed_current_detector"
+            if previous_evidence.get("stitched_selections")
+            else "captured_displayed_proposal"
+        )
 
     clean = []
     for index, item in enumerate(selections):
@@ -2374,24 +2356,45 @@ def save_stitched_document_review(exam_id: str, document_type: str, payload: dic
         **previous_evidence,
         "stitched_selections": clean,
         "stitched_reviewed": bool(payload.get("reviewed")),
+        # De weergegeven automatische selectie en de ruwe detectoruitkomst
+        # blijven apart bewaard voor reproduceerbare effectmeting.
         "automatic_stitched_selections": automatic_baseline,
+        "detector_stitched_selections": detector_baseline,
+        "boundary_baseline_source": baseline_source,
         "automatic_stitched_image_sha256": current_image_fingerprint,
-        # Verwijder eventuele oude PDF-puntgrenzen uit de eerdere stap-8-
-        # interface. De nieuwe review bewaart uitsluitend pixelgrenzen van
-        # de volledige lange afbeelding; oude overrides horen niet meer in
-        # het nieuwe coördinatenstelsel thuis.
+        "boundary_baseline_image_sha256": current_image_fingerprint,
         "boundary_overrides": [],
         "document_sha256": starts.get("evidence", {}).get("document_sha256"),
         "stitched_image_sha256": current_image_fingerprint,
     }
     if payload.get("reviewed"):
-        feedback = build_stitched_boundary_feedback(
-            automatic_baseline, clean, stitched_metadata.get("pages", []), white_rows
-        )
+        visual_index = None
+        try:
+            visual_index = build_stitched_visual_index(
+                source_path, stitched_path,
+                stitched_metadata.get("pages", []), white_rows,
+                render_scale=1.25,
+            )
+            feedback = build_stitched_boundary_feedback(
+                automatic_baseline, clean,
+                stitched_metadata.get("pages", []), white_rows,
+                visual_index=visual_index,
+            )
+        except (OSError, ValueError, RuntimeError, fitz.FileDataError):
+            feedback = build_stitched_boundary_feedback(
+                automatic_baseline, clean,
+                stitched_metadata.get("pages", []), white_rows,
+            )
+        finally:
+            if visual_index is not None:
+                close_visual_index(visual_index)
         if feedback:
+            feedback["summary"]["baseline_source"] = baseline_source
             feedback_key = hashlib.sha256(json.dumps(
                 {
                     "image": current_image_fingerprint,
+                    "baseline_source": baseline_source,
+                    "automatic": feedback["automatic"],
                     "accepted": feedback["accepted"],
                 },
                 sort_keys=True, ensure_ascii=False, separators=(",", ":"),
@@ -2455,7 +2458,50 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
         stitched_height = stitched_image.height
     # De server herhaalt de pixelcontrole. Zo kunnen verouderde browsers of
     # handmatig aangepaste API-verzoeken nooit een grens op tekstpixels opslaan.
-    white_rows = _white_row_ranges(stitched_path)
+    white_rows = stitched_metadata.get("white_row_ranges") or _white_row_ranges(stitched_path)
+    current_image_fingerprint = _stitched_image_fingerprint(stitched_path)
+    previous_evidence = exam["steps"].get("opgaven_fragments", {}).get("evidence", {})
+    automatic_baseline, detector_baseline, baseline_source = _boundary_baseline_from_request(
+        payload, previous_evidence,
+        image_hash=current_image_fingerprint,
+        image_height=stitched_height,
+        white_rows=white_rows,
+        allow_context=True,
+    )
+    if not automatic_baseline and baseline_source != "reset":
+        accepted_starts = [
+            item for item in starts.get("evidence", {}).get("candidates", [])
+            if item.get("accepted") and not item.get("removed")
+        ]
+        detector_baseline = _build_visual_stitched_detector_proposals(
+            source_path, stitched_path, stitched_metadata, "opgaven",
+            accepted_starts, white_rows, include_context=True,
+        )
+        profile_records = STORE.list_fragment_feedback()
+        question_profile = build_boundary_learning_profile(profile_records).get(
+            "opgaven_stitched_pixels", {}
+        )
+        context_profile = build_boundary_learning_profile(profile_records).get(
+            "opgaven_stitched_context_pixels", {}
+        )
+        automatic_baseline = apply_stitched_boundary_learning(
+            [dict(item) for item in detector_baseline],
+            question_profile, white_rows, stitched_height
+        )
+        automatic_baseline = apply_stitched_context_learning(
+            automatic_baseline, context_profile, white_rows,
+            stitched_height,
+            [item for item in automatic_baseline if item.get("type") == "vraag"],
+            leading_top=int(round(min(
+                (float(page["top"]) for page in stitched_metadata.get("pages", [])),
+                default=0.0,
+            ))),
+        )
+        baseline_source = (
+            "reconstructed_current_detector"
+            if previous_evidence.get("stitched_selections")
+            else "captured_displayed_proposal"
+        )
     clean = []
     for index, item in enumerate(selections):
         if not isinstance(item, dict):
@@ -2576,136 +2622,114 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
         missing_numbers = sorted(expected_numbers - covered_numbers)
         if missing_numbers:
             raise HTTPException(422, "Selecteer nog vraagfragmenten voor: " + ", ".join(map(str, missing_numbers)))
-    evidence = exam["steps"].get("opgaven_fragments", {}).get("evidence", {})
-    evidence.update({"stitched_selections": clean,
-                     "stitched_reviewed": bool(payload.get("reviewed")),
-                     "document_sha256": starts.get("evidence", {}).get("document_sha256"),
-                     "stitched_image_sha256": _stitched_image_fingerprint(stitched_path)})
+    evidence = {
+        **previous_evidence,
+        "stitched_selections": clean,
+        "stitched_reviewed": bool(payload.get("reviewed")),
+        "automatic_stitched_selections": automatic_baseline,
+        "detector_stitched_selections": detector_baseline,
+        "boundary_baseline_source": baseline_source,
+        "automatic_stitched_image_sha256": current_image_fingerprint,
+        "boundary_baseline_image_sha256": current_image_fingerprint,
+        "document_sha256": starts.get("evidence", {}).get("document_sha256"),
+        "stitched_image_sha256": current_image_fingerprint,
+    }
 
-    # Vergelijk de definitieve docentselecties met de oorspronkelijke
-    # automatische voorstellen. Alleen een expliciet goedgekeurde review
-    # levert leervoorbeelden op; tussentijdse autosaves tellen nooit mee.
-    # Een fingerprint voorkomt dat dezelfde goedkeuring bij herhaald openen
-    # of opslaan meerdere keren als nieuw voorbeeld wordt geregistreerd.
+    # Vergelijk de laatste zichtbare automatische plaatsing met de nu
+    # goedgekeurde grenzen. De ruwe detectorbaseline blijft apart voor diagnose.
     if payload.get("reviewed"):
-        accepted_starts = [
-            item for item in starts.get("evidence", {}).get("candidates", [])
-            if item.get("accepted") and not item.get("removed")
-        ]
-        automatic = propose_stitched_question_selections(
-            stitched_metadata.get("pages", []),
-            accepted_starts,
-            render_scale=1.25,
-            image_height=stitched_height,
-            pdf_path=source_path,
-        )
-        if automatic:
-            automatic = normalise_stitched_selections(
-                automatic,
-                white_rows,
-                stitched_path,
-                image_height=stitched_height,
-                leading_top=min(
-                    (float(page["top"]) for page in stitched_metadata.get("pages", [])),
-                    default=0.0,
-                ),
-                context_candidates_only=True,
+        visual_index = None
+        try:
+            visual_index = build_stitched_visual_index(
+                source_path, stitched_path,
+                stitched_metadata.get("pages", []), white_rows,
+                render_scale=1.25,
             )
-        # Koppel correcties aan de layout van het automatische voorstel.
-        # De uiteindelijke docentuitsnede kan door het verslepen een andere
-        # zone of witruimtemaat krijgen en zou anders in de verkeerde familie vallen.
-        for item in automatic:
-            features = stitched_boundary_layout_features(
-                item, stitched_metadata.get("pages", []), white_rows
+            question_feedback = build_stitched_boundary_feedback(
+                automatic_baseline, clean,
+                stitched_metadata.get("pages", []), white_rows,
+                visual_index=visual_index,
             )
-            if features:
-                item["layout_features"] = features
-        automatic_by_number = {
-            int(number): item
-            for item in automatic if item.get("type") == "vraag"
-            for number in item.get("question_numbers", [])
-        }
-        automatic_context_by_group = {
-            tuple(sorted(int(number) for number in item.get("question_numbers", []))): item
-            for item in automatic if item.get("type") == "context"
-        }
-        boundary_examples = []
-        context_boundary_examples = []
-        for accepted_item in clean:
-            if accepted_item.get("type") != "vraag":
-                continue
-            for number in accepted_item.get("question_numbers", []):
-                proposal = automatic_by_number.get(int(number))
-                if not proposal:
+            context_by_group = {
+                tuple(sorted(int(number) for number in item.get("question_numbers", []))): item
+                for item in automatic_baseline if item.get("type") == "context"
+            }
+            automatic_context_examples = []
+            accepted_context_examples = []
+            for accepted_item in clean:
+                if accepted_item.get("type") != "context":
                     continue
-                boundary_examples.append({
-                    "question_number": int(number),
-                    "start_offset": round(float(accepted_item["top"]) - float(proposal["top"]), 2),
-                    "end_offset": round(float(accepted_item["bottom"]) - float(proposal["bottom"]), 2),
-                    "layout_features": dict(proposal.get("layout_features") or {}),
+                group = tuple(sorted(int(number) for number in accepted_item.get("question_numbers", [])))
+                proposal = context_by_group.get(group)
+                if proposal is None:
+                    continue
+                auto_top = int(proposal["top"])
+                auto_bottom = int(proposal["bottom"])
+                accepted_top = int(accepted_item["top"])
+                accepted_bottom = int(accepted_item["bottom"])
+                automatic_context_examples.append({
+                    "question_numbers": list(group),
+                    "top": auto_top,
+                    "bottom": auto_bottom,
+                    "start_layout_features": boundary_visual_features(visual_index, auto_top, "top"),
+                    "end_layout_features": boundary_visual_features(visual_index, auto_bottom, "bottom"),
                 })
-        for accepted_item in clean:
-            if accepted_item.get("type") != "context":
-                continue
-            group = tuple(sorted(int(number) for number in accepted_item.get("question_numbers", [])))
-            proposal = automatic_context_by_group.get(group)
-            if not proposal:
-                continue
-            context_boundary_examples.append({
-                "question_numbers": list(group),
-                "start_offset": round(float(accepted_item["top"]) - float(proposal["top"]), 2),
-                "end_offset": round(float(accepted_item["bottom"]) - float(proposal["bottom"]), 2),
-                "layout_features": dict(proposal.get("layout_features") or {}),
-            })
+                accepted_context_examples.append({
+                    "question_numbers": list(group),
+                    "start_offset": round(accepted_top - auto_top, 2),
+                    "end_offset": round(accepted_bottom - auto_bottom, 2),
+                    "start_layout_features": boundary_visual_features(visual_index, auto_top, "top"),
+                    "end_layout_features": boundary_visual_features(visual_index, auto_bottom, "bottom"),
+                    "accepted_start_layout_features": boundary_visual_features(visual_index, accepted_top, "top"),
+                    "accepted_end_layout_features": boundary_visual_features(visual_index, accepted_bottom, "bottom"),
+                })
+        except (OSError, ValueError, RuntimeError, fitz.FileDataError):
+            question_feedback = build_stitched_boundary_feedback(
+                automatic_baseline, clean,
+                stitched_metadata.get("pages", []), white_rows,
+            )
+            automatic_context_examples = []
+            accepted_context_examples = []
+        finally:
+            if visual_index is not None:
+                close_visual_index(visual_index)
 
-        if boundary_examples or context_boundary_examples:
-            feedback_key = hashlib.sha256(json.dumps(
-                {"image": _stitched_image_fingerprint(stitched_path), "selections": clean},
-                sort_keys=True, ensure_ascii=False, separators=(",", ":"),
-            ).encode("utf-8")).hexdigest()
-            if evidence.get("stitched_learning_feedback_key") != feedback_key:
-                if boundary_examples:
-                    _record_learning_feedback_if_changed(
-                        exam_id,
-                        "fragment_boundaries:opgaven_stitched_pixels",
-                        document["sha256"],
-                        {"examples": [
-                            {"question_number": number,
-                             "top": round(float(item["top"]), 2),
-                             "bottom": round(float(item["bottom"]), 2),
-                             "layout_features": dict(item.get("layout_features") or {})}
-                            for number, item in automatic_by_number.items()
-                            if number in {example["question_number"] for example in boundary_examples}
-                        ]},
-                        {"examples": boundary_examples},
-                        {"reviewed_by_user": True,
-                         "reviewed_boundary_count": len(boundary_examples),
-                         "coordinate_system": "stitched_image_pixels"},
-                    )
-    
-                if context_boundary_examples:
-                    _record_learning_feedback_if_changed(
-                        exam_id,
-                        "fragment_boundaries:opgaven_stitched_context_pixels",
-                        document["sha256"],
-                        {"examples": [
-                            {"question_numbers": group,
-                             "top": round(float(item["top"]), 2),
-                             "bottom": round(float(item["bottom"]), 2),
-                             "layout_features": dict(item.get("layout_features") or {})}
-                            for group, item in automatic_context_by_group.items()
-                            if group in {
-                                tuple(example["question_numbers"])
-                                for example in context_boundary_examples
-                            }
-                        ]},
-                        {"examples": context_boundary_examples},
-                        {"reviewed_by_user": True,
-                         "reviewed_boundary_count": len(context_boundary_examples),
-                         "coordinate_system": "stitched_image_pixels",
-                         "fragment_type": "context"},
-                    )
-                evidence["stitched_learning_feedback_key"] = feedback_key
+        feedback_key = hashlib.sha256(json.dumps(
+            {
+                "image": current_image_fingerprint,
+                "baseline_source": baseline_source,
+                "automatic": automatic_baseline,
+                "selections": clean,
+            },
+            sort_keys=True, ensure_ascii=False, separators=(",", ":"),
+        ).encode("utf-8")).hexdigest()
+        if previous_evidence.get("stitched_learning_feedback_key") != feedback_key:
+            if question_feedback:
+                question_feedback["summary"]["baseline_source"] = baseline_source
+                _record_learning_feedback_if_changed(
+                    exam_id,
+                    "fragment_boundaries:opgaven_stitched_pixels",
+                    document["sha256"],
+                    question_feedback["automatic"],
+                    question_feedback["accepted"],
+                    question_feedback["summary"],
+                )
+            if accepted_context_examples:
+                _record_learning_feedback_if_changed(
+                    exam_id,
+                    "fragment_boundaries:opgaven_stitched_context_pixels",
+                    document["sha256"],
+                    {"examples": automatic_context_examples},
+                    {"examples": accepted_context_examples},
+                    {
+                        "reviewed_by_user": True,
+                        "reviewed_boundary_count": len(accepted_context_examples),
+                        "coordinate_system": "stitched_image_pixels",
+                        "fragment_type": "context",
+                        "baseline_source": baseline_source,
+                    },
+                )
+            evidence["stitched_learning_feedback_key"] = feedback_key
 
     # Ook voor de fragmentreview kan een autosave vanaf pagehide of
     # visibilitychange pas na de afrondactie aankomen. Een identieke
