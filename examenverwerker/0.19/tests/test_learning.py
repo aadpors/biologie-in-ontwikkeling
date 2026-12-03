@@ -24,6 +24,7 @@ from examenverwerker.learning import (
     apply_stitched_boundary_learning,
     apply_stitched_context_learning,
     stitched_boundary_layout_features,
+    build_stitched_boundary_feedback,
 )
 from examenverwerker.storage import Store
 from examenverwerker.visual_boundary_audit import build_visual_boundary_audit
@@ -582,6 +583,55 @@ class LearningTests(unittest.TestCase):
             800, questions
         )
         self.assertEqual(result[0], context)
+
+
+    def test_stitched_boundary_feedback_uses_automatic_layout_and_content_free_fields(self):
+        pages = [{
+            "top": 0, "bottom": 1000,
+            "source_width": 600, "source_height": 1000,
+        }]
+        white_rows = [[90, 100], [280, 300], [300, 310]]
+        automatic = [{
+            "id": "proposal-q1", "type": "vraag", "top": 100, "bottom": 300,
+            "question_numbers": [1],
+        }]
+        accepted = [{
+            "id": "accepted-q1", "type": "vraag", "top": 110, "bottom": 280,
+            "question_numbers": [1], "label": "Niet als leerinhoud bewaren",
+            "layout_features": {"vertical_zone": "wrong"},
+        }]
+
+        feedback = build_stitched_boundary_feedback(
+            automatic, accepted, pages, white_rows
+        )
+
+        self.assertIsNotNone(feedback)
+        example = feedback["accepted"]["examples"][0]
+        self.assertEqual(example["question_number"], 1)
+        self.assertEqual(example["start_offset"], 10)
+        self.assertEqual(example["end_offset"], -20)
+        self.assertEqual(
+            example["layout_features"],
+            feedback["automatic"]["examples"][0]["layout_features"],
+        )
+        self.assertEqual(example["layout_features"]["vertical_zone"], "upper")
+        self.assertNotIn("label", str(feedback))
+        self.assertNotIn("image", str(feedback))
+        self.assertEqual(feedback["summary"]["reviewed_boundary_count"], 1)
+
+    def test_stitched_boundary_feedback_skips_unmatched_or_unclassified_selections(self):
+        feedback = build_stitched_boundary_feedback(
+            [{
+                "type": "vraag", "top": 100, "bottom": 300,
+                "question_numbers": [1],
+            }],
+            [{
+                "type": "vraag", "top": 110, "bottom": 280,
+                "question_numbers": [2],
+            }],
+            [], [],
+        )
+        self.assertIsNone(feedback)
 
 
 class LearningDiagnosticsTests(unittest.TestCase):
