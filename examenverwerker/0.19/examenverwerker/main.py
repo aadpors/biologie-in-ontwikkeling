@@ -541,7 +541,7 @@ async def import_exam(files: list[UploadFile] = File(...),
                         raise ValueError("PDF bevat geen pagina's")
             except Exception as exc:
                 raise HTTPException(400, f"{filename} is geen leesbare PDF: {exc}") from exc
-            relative = str(target.relative_to(DATA))
+            relative = target.relative_to(DATA).as_posix()
             docs.append({
                 "filename": filename,
                 "relative_path": relative,
