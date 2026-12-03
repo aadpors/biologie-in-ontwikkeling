@@ -978,7 +978,7 @@ class RegressionCaseInventoryTests(unittest.TestCase):
         self.assertEqual(
             context_case["outcome"], {"start_shift": -1, "end_shift": 1}
         )
-        self.assertEqual(context_case["changed_fields"], ["range_end", "range_start"])
+        self.assertEqual(context_case["changed_fields"], ["range_start", "range_end"])
         self.assertNotIn("filename", str(report))
         self.assertNotIn("private-exam-context", str(report))
         supplement_case = next(
