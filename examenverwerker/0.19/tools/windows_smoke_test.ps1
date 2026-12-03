@@ -77,6 +77,44 @@ try {
         throw "De Windows-startprocedure leverde binnen 12 minuten geen versie $expectedVersion op.`nSTDOUT:`n$stdout`nSTDERR:`n$stderr"
     }
 
+    # Controleer ook dat de analyseknop in de werkelijk geserveerde
+    # examenbibliotheek aanwezig is. Alleen een correcte pakketversie is
+    # onvoldoende wanneer een oude HTML-template wordt gebruikt.
+    $homePage = Invoke-WebRequest -Uri "$baseUrl/" -UseBasicParsing -TimeoutSec 10
+    if ($homePage.Content -notmatch 'id="runLearningAnalysis"') {
+        throw 'De analyseknop ontbreekt in de door de server geserveerde examenbibliotheek.'
+    }
+    if ($homePage.Content -notmatch 'id="learningAnalysisMessage"') {
+        throw 'Het statusveld van de analysefunctie ontbreekt in de geserveerde HTML.'
+    }
+
+    # Test de volledige analyseketen in de geïsoleerde testbibliotheek:
+    # pakket aanmaken, lokaal opslaan en het nieuwste JSON-pakket downloaden.
+    # Er is geen GitHub-configuratie en er zijn geen examens nodig voor deze rooktest.
+    $analysis = Invoke-RestMethod -Method Post -Uri "$baseUrl/api/learning/analyse" -TimeoutSec 30
+    if ($analysis.status -ne 'created') {
+        throw "De analyse-API heeft geen pakket aangemaakt: $($analysis | ConvertTo-Json -Compress)"
+    }
+    $analysisDirectory = Join-Path $testData 'learning-analysis'
+    if (-not (Test-Path $analysisDirectory)) {
+        throw 'De analyse-API heeft de lokale map test-data/learning-analysis niet aangemaakt.'
+    }
+    $analysisReports = @(Get-ChildItem -LiteralPath $analysisDirectory -Filter 'analysis-*.json' -File)
+    if ($analysisReports.Count -ne 1) {
+        throw "Verwacht één analysepakket in de lege testbibliotheek, gevonden: $($analysisReports.Count)."
+    }
+    $downloadedAnalysis = Invoke-WebRequest -Uri "$baseUrl/api/learning/analysis/latest" -UseBasicParsing -TimeoutSec 10
+    if ($downloadedAnalysis.StatusCode -ne 200) {
+        throw "Download van het nieuwste analysepakket gaf HTTP $($downloadedAnalysis.StatusCode)."
+    }
+    $analysisPackage = $downloadedAnalysis.Content | ConvertFrom-Json
+    if ($analysisPackage.export_type -ne 'manual_program_improvement_analysis') {
+        throw 'Het gedownloade bestand heeft niet het verwachte analysepakketformaat.'
+    }
+    if ($analysisPackage.policy.automatic_detector_changes -ne $false) {
+        throw 'Het analysepakket meldt ten onrechte dat detectoren automatisch mogen worden aangepast.'
+    }
+
     # De HTML-versie en FastAPI/OpenAPI-versie moeten uit dezelfde pakket-
     # versie komen. Dit vangt het soort versieverschil op dat eerder optrad.
     $openApi = Invoke-RestMethod -Uri "$baseUrl/openapi.json" -TimeoutSec 10
