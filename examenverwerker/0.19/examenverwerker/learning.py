@@ -16,6 +16,8 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Any
 
+from .stitched_visual_features import boundary_visual_features, stitched_selection_visual_features
+
 
 MIN_EXAMPLES_PER_FEATURE = 5
 # Een groot aantal vragen uit één examen is geen bewijs dat een patroon ook
@@ -240,6 +242,42 @@ def _boundary_layout_key(features: dict[str, Any]) -> str:
     return "|".join(f"{key}={features.get(key, 'unknown')}" for key in keys)
 
 
+
+
+def _visual_edge_keys(features: dict[str, Any]) -> tuple[str, str]:
+    """Maak strikte en bredere sleutels voor een automatische afbeeldingsgrens."""
+    exact_fields = (
+        "page_shape", "page_zone", "page_furniture_region", "white_band",
+        "horizontal_rule", "frame_edge", "heading_style", "heading_side",
+        "repeated_furniture", "inner_ink_density", "outer_ink_density",
+    )
+    core_fields = (
+        "page_shape", "page_furniture_region", "white_band",
+        "horizontal_rule", "frame_edge", "heading_style", "repeated_furniture",
+    )
+    def key(level: str, fields: tuple[str, ...]) -> str:
+        return level + "|" + "|".join(
+            f"{field}={features.get(field, 'unknown')}" for field in fields
+        )
+    return key("exact", exact_fields), key("core", core_fields)
+
+
+def _visual_edge_profile(
+    profile: dict[str, Any],
+    edge: str,
+    features: dict[str, Any] | None,
+) -> dict[str, Any] | None:
+    """Zoek eerst een exacte en daarna een inhoudelijk veilige visuele familie."""
+    if not isinstance(features, dict) or not features:
+        return None
+    profiles = (profile.get("visual_profiles") or {}).get(edge) or {}
+    exact_key, core_key = _visual_edge_keys(features)
+    for key in (exact_key, core_key):
+        candidate = profiles.get(key)
+        if candidate and candidate.get("active"):
+            return candidate
+    return None
+
 def stitched_boundary_layout_features(
     selection: dict[str, Any],
     page_metadata: list[dict[str, Any]],
@@ -297,39 +335,43 @@ def build_stitched_boundary_feedback(
     accepted_selections: list[dict[str, Any]],
     page_metadata: list[dict[str, Any]],
     white_row_ranges: list[list[int]],
+    visual_index: dict[str, Any] | None = None,
 ) -> dict[str, Any] | None:
-    """Vergelijk handmatig goedgekeurde vraaggrenzen met de ruwe voorstellen.
+    """Vergelijk automatische vraaggrenzen met de laatste docentgrenzen.
 
-    Layoutkenmerken komen van het automatische voorstel, niet van de
-    gecorrigeerde uitsnede. Daardoor blijft de geleerde correctie gekoppeld
-    aan de layout waarvoor de detector het voorstel deed. De helper bewaart
-    alleen vraagnummers, relatieve pixelverschillen en discrete layoutvelden;
-    geen PDF-tekst, labels of afbeeldingen.
+    De eigenschappen van de automatische rand verklaren waarom de detector
+    daar uitkwam; de eigenschappen van de goedgekeurde rand beschrijven waar
+    de docent de grens uiteindelijk heeft gelegd. Alleen geometrie en
+    categorieën worden bewaard, nooit PDF-tekst of afbeeldingspixels.
     """
     automatic_by_number: dict[int, dict[str, Any]] = {}
     for item in automatic_selections:
         if not isinstance(item, dict) or item.get("type") != "vraag":
             continue
-        features = item.get("layout_features")
-        if not isinstance(features, dict) or not features:
-            features = stitched_boundary_layout_features(
-                item, page_metadata, white_row_ranges
-            )
-        if not features:
-            # Zonder bronpagina-layout is de correctie niet veilig aan een
-            # vergelijkbare bladspiegel te koppelen; sla deze casus over.
-            continue
+        geometry = item.get("layout_features")
+        if not isinstance(geometry, dict) or not geometry:
+            geometry = stitched_boundary_layout_features(item, page_metadata, white_row_ranges)
+        visual = (
+            stitched_selection_visual_features(visual_index, item)
+            if visual_index is not None else {}
+        )
         for raw_number in item.get("question_numbers", []):
             try:
                 number = int(raw_number)
-            except (TypeError, ValueError):
+                top = float(item["top"])
+                bottom = float(item["bottom"])
+            except (TypeError, ValueError, KeyError):
                 continue
-            automatic_by_number.setdefault(number, {
+            if number in automatic_by_number or not geometry:
+                continue
+            automatic_by_number[number] = {
                 "question_number": number,
-                "top": round(float(item.get("top", 0)), 2),
-                "bottom": round(float(item.get("bottom", 0)), 2),
-                "layout_features": dict(features),
-            })
+                "top": round(top, 2),
+                "bottom": round(bottom, 2),
+                "layout_features": dict(geometry),
+                "start_layout_features": dict(visual.get("top") or {}),
+                "end_layout_features": dict(visual.get("bottom") or {}),
+            }
 
     automatic_examples: list[dict[str, Any]] = []
     accepted_examples: list[dict[str, Any]] = []
@@ -351,12 +393,23 @@ def build_stitched_boundary_feedback(
             if proposal is None or number in seen_numbers:
                 continue
             seen_numbers.add(number)
+            accepted_visual = (
+                {
+                    "top": boundary_visual_features(visual_index, accepted_top, "top"),
+                    "bottom": boundary_visual_features(visual_index, accepted_bottom, "bottom"),
+                }
+                if visual_index is not None else {}
+            )
             automatic_examples.append(dict(proposal))
             accepted_examples.append({
                 "question_number": number,
                 "start_offset": round(accepted_top - float(proposal["top"]), 2),
                 "end_offset": round(accepted_bottom - float(proposal["bottom"]), 2),
                 "layout_features": dict(proposal["layout_features"]),
+                "start_layout_features": dict(proposal["start_layout_features"]),
+                "end_layout_features": dict(proposal["end_layout_features"]),
+                "accepted_start_layout_features": dict(accepted_visual.get("top") or {}),
+                "accepted_end_layout_features": dict(accepted_visual.get("bottom") or {}),
             })
 
     if not accepted_examples:
@@ -368,16 +421,20 @@ def build_stitched_boundary_feedback(
             "reviewed_by_user": True,
             "reviewed_boundary_count": len(accepted_examples),
             "coordinate_system": "stitched_image_pixels",
+            "visual_features_included": bool(visual_index is not None),
         },
     }
 
 
-def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, Any]:
-    """Leer grenscorrecties uit de laatste review per examen en documenttype.
 
-    De offsets zijn pixels voor stitched-reviews en PDF-punten voor de oudere
-    documentreviews. De stage houdt die coördinatenstelsels gescheiden. Een
-    profiel wordt pas actief bij voldoende voorbeelden uit meerdere examens.
+def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Leer grenscorrecties per documenttype, zijde en visuele paginavorm.
+
+    Oudere feedback met alleen vijf geometrische kenmerken blijft bruikbaar.
+    Nieuwe feedback wordt afzonderlijk per boven- en onderrand gegroepeerd op
+    witte banden, kaders, lijnen, koppen en terugkerende header/footer-indeling.
+    Een visuele regel wordt pas actief bij minimaal vijf grenzen uit drie
+    onafhankelijke examens.
     """
     by_type: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for record in latest_feedback_snapshots(records):
@@ -405,9 +462,8 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
             str(item["exam_id"]) for item in examples if item.get("exam_id")
         }
 
-        # Per-layoutprofielen vereisen dezelfde spreiding over examens als het
-        # algemene profiel. Meerdere vragen uit één examen vormen geen
-        # onafhankelijke bevestigingen van een layoutpatroon.
+        # Legacy-groepen blijven uitsluitend als terugval beschikbaar wanneer
+        # een documenttype nog geen visueel verrijkte feedback heeft.
         by_layout: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for example in examples:
             features = example.get("layout_features")
@@ -416,14 +472,6 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
 
         layout_profiles = {}
         for layout_key, layout_examples in by_layout.items():
-            layout_starts = [
-                float(item["start_offset"]) for item in layout_examples
-                if isinstance(item.get("start_offset"), (int, float))
-            ]
-            layout_ends = [
-                float(item["end_offset"]) for item in layout_examples
-                if isinstance(item.get("end_offset"), (int, float))
-            ]
             layout_exam_ids = {
                 str(item["exam_id"]) for item in layout_examples if item.get("exam_id")
             }
@@ -434,9 +482,54 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
                     len(layout_examples) >= MIN_BOUNDARY_EXAMPLES
                     and len(layout_exam_ids) >= MIN_BOUNDARY_EXAMS
                 ),
-                "median_start_offset": _median(layout_starts),
-                "median_end_offset": _median(layout_ends),
+                "median_start_offset": _median([
+                    float(item["start_offset"]) for item in layout_examples
+                    if isinstance(item.get("start_offset"), (int, float))
+                ]),
+                "median_end_offset": _median([
+                    float(item["end_offset"]) for item in layout_examples
+                    if isinstance(item.get("end_offset"), (int, float))
+                ]),
             }
+
+        visual_examples: dict[str, list[dict[str, Any]]] = {"top": [], "bottom": []}
+        for example in examples:
+            exam_id = example.get("exam_id")
+            for edge, feature_field, offset_field in (
+                ("top", "start_layout_features", "start_offset"),
+                ("bottom", "end_layout_features", "end_offset"),
+            ):
+                features = example.get(feature_field)
+                offset = example.get(offset_field)
+                if isinstance(features, dict) and features and isinstance(offset, (int, float)):
+                    visual_examples[edge].append({
+                        "features": features,
+                        "offset": float(offset),
+                        "exam_id": str(exam_id) if exam_id else None,
+                    })
+
+        visual_profiles: dict[str, dict[str, Any]] = {"top": {}, "bottom": {}}
+        for edge, edge_examples in visual_examples.items():
+            groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+            for example in edge_examples:
+                exact_key, core_key = _visual_edge_keys(example["features"])
+                # Exact en bredere kernfamilie worden apart geteld. De
+                # toepassing kiest de meest specifieke familie die actief is.
+                groups[exact_key].append(example)
+                groups[core_key].append(example)
+            for key, group in groups.items():
+                independent = {
+                    item["exam_id"] for item in group if item.get("exam_id")
+                }
+                visual_profiles[edge][key] = {
+                    "examples": len(group),
+                    "independent_exams": len(independent),
+                    "active": (
+                        len(group) >= MIN_BOUNDARY_EXAMPLES
+                        and len(independent) >= MIN_BOUNDARY_EXAMS
+                    ),
+                    "median_offset": _median([item["offset"] for item in group]),
+                }
 
         result[document_type] = {
             "examples": len(examples),
@@ -448,6 +541,7 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
             "median_start_offset": _median(starts),
             "median_end_offset": _median(ends),
             "layout_profiles": layout_profiles,
+            "visual_profiles": visual_profiles,
         }
     return result
 
@@ -647,31 +741,19 @@ def apply_stitched_boundary_learning(
     *,
     minimum_fragment_height: int = 12,
 ) -> list[dict[str, Any]]:
-    """Pas geleerde pixelcorrecties veilig toe op nieuwe stitchvoorstellen.
+    """Pas alleen onderbouwde randcorrecties toe en blijf binnen de witstroken.
 
-    De moderne fragmentreview werkt uitsluitend met pixelrijen van de lange
-    examenafbeelding. De feedback gebruikt daarom exact dezelfde eenheid.
-    Er vindt geen impliciete omzetting van PDF-punten naar pixels plaats.
-
-    De functie werkt in twee fasen:
-    1. Bepaal de nieuwe bovenranden, maar laat die nooit over de oorspronkelijke
-       onderrand van de vorige vraag schuiven.
-    2. Bepaal de onderranden binnen de ruimte tot de nieuwe bovenrand van de
-       volgende vraag.
-
-    Iedere grens wordt op een volledige witte strook geplaatst. Als een
-    correctie geen veilige fragmenthoogte oplevert, blijft het oorspronkelijke
-    voorstel voor die vraag behouden. Contextfragmenten veranderen niet.
+    Top- en bottom-offsets worden onafhankelijk geleerd. Een visuele familie
+    heeft voorrang; een geometrische legacy-familie wordt alleen gebruikt
+    zolang voor dit documenttype nog geen visuele feedback beschikbaar is.
     """
-    if not profile.get("active") or not selections or not white_row_ranges:
+    if not selections or not white_row_ranges:
         return [dict(item) for item in selections]
 
-    # Bovenranden van vraagfragmenten vallen op de onderste rij van een witte
-    # strook; onderranden vallen op de bovenste rij van een witte strook.
     top_rows = sorted({int(end) for _start, end in white_row_ranges})
     bottom_rows = sorted({int(start) for start, _end in white_row_ranges})
-    global_start_offset = float(profile.get("median_start_offset") or 0)
-    global_end_offset = float(profile.get("median_end_offset") or 0)
+    visual_profiles = profile.get("visual_profiles") or {}
+    has_visual_learning = bool(visual_profiles.get("top") or visual_profiles.get("bottom"))
 
     questions = sorted(
         (dict(item) for item in selections if item.get("type") == "vraag"),
@@ -680,126 +762,93 @@ def apply_stitched_boundary_learning(
     if not questions:
         return [dict(item) for item in selections]
 
-    # Fase 1: bovenranden bepalen. Een nieuwe vraag mag niet terugschuiven
-    # over de oorspronkelijke onderrand van de voorgaande vraag.
+    def edge_offset(item: dict[str, Any], edge: str) -> tuple[float, bool, str]:
+        features = item.get("start_layout_features" if edge == "top" else "end_layout_features")
+        if isinstance(features, dict) and features:
+            visual_profile = _visual_edge_profile(profile, edge, features)
+            if visual_profile is not None:
+                return float(visual_profile.get("median_offset") or 0), True, "visual"
+            if has_visual_learning:
+                return 0.0, False, "unconfirmed_visual_layout"
+
+        geometry = item.get("layout_features", {})
+        if isinstance(geometry, dict) and geometry:
+            key = _boundary_layout_key(geometry)
+            legacy = profile.get("layout_profiles", {}).get(key, {})
+            if legacy.get("active") and not has_visual_learning:
+                field = "median_start_offset" if edge == "top" else "median_end_offset"
+                return float(legacy.get(field) or 0), True, "legacy_layout"
+            return 0.0, False, "unconfirmed_geometry"
+
+        if profile.get("active") and not has_visual_learning:
+            field = "median_start_offset" if edge == "top" else "median_end_offset"
+            return float(profile.get(field) or 0), True, "legacy_global"
+        return 0.0, False, "no_matching_profile"
+
     adjusted_tops: list[int] = []
+    top_learning: list[tuple[float, bool, str]] = []
     previous_original_bottom = 0
     for original in questions:
         original_top = int(round(float(original.get("top", 0))))
         original_bottom = int(round(float(original.get("bottom", image_height))))
-        layout_features = original.get("layout_features", {})
-        layout_key = _boundary_layout_key(layout_features) if isinstance(layout_features, dict) else ""
-        layout_profile = profile.get("layout_profiles", {}).get(layout_key, {})
-        if layout_features and not layout_profile.get("active"):
-            # Moderne reviews bevatten expliciete kenmerken van de bladspiegel.
-            # Als die exacte layoutfamilie nog niet in meerdere examens is
-            # bevestigd, gebruiken we nadrukkelijk geen algemeen pixelgemiddelde.
-            # Een verschoven grens uit een andere layout kan anders een heel
-            # fragment verkeerd afsnijden. Laat deze vraag daarom ongewijzigd.
+        offset, active, source = edge_offset(original, "top")
+        top_learning.append((offset, active, source))
+        if not active:
             adjusted_tops.append(original_top)
             previous_original_bottom = original_bottom
             continue
-        if not layout_features:
-            # Alleen oudere feedback zonder layoutkenmerken mag terugvallen op
-            # het algemene profiel. Nieuwe feedback wordt per layout beoordeeld.
-            layout_profile = profile
-        layout_start = layout_profile.get("median_start_offset")
-        start_offset = float(global_start_offset if layout_start is None else layout_start)
-        target_top = original_top + start_offset
+        target_top = original_top + offset
         lower_limit = max(0, previous_original_bottom)
         upper_limit = min(image_height - 1, original_bottom - minimum_fragment_height)
-        valid_tops = [
-            row for row in top_rows if lower_limit <= row <= upper_limit
-        ]
-        if valid_tops:
-            new_top = min(valid_tops, key=lambda row: abs(row - target_top))
-        else:
-            # De bronselectie is al gevalideerd. Als de leerregel hier geen
-            # veilige witte grens kan vinden, gebruik dan de originele grens.
-            new_top = original_top
+        valid_tops = [row for row in top_rows if lower_limit <= row <= upper_limit]
+        new_top = min(valid_tops, key=lambda row: abs(row - target_top)) if valid_tops else original_top
         adjusted_tops.append(int(new_top))
         previous_original_bottom = original_bottom
 
-    # Fase 2: onderranden bepalen. De bovengrens is de aangepaste start van
-    # de volgende vraag, niet de oude start. Zo kan een startcorrectie nooit
-    # een overlap met het voorgaande vraagfragment veroorzaken.
     adjusted_questions: list[dict[str, Any]] = []
     for index, original in enumerate(questions):
         original_top = int(round(float(original.get("top", 0))))
         original_bottom = int(round(float(original.get("bottom", image_height))))
         new_top = adjusted_tops[index]
-        next_top = (
-            adjusted_tops[index + 1]
-            if index + 1 < len(adjusted_tops) else image_height
-        )
-        layout_features = original.get("layout_features", {})
-        layout_key = _boundary_layout_key(layout_features) if isinstance(layout_features, dict) else ""
-        layout_profile = profile.get("layout_profiles", {}).get(layout_key, {})
-        if layout_features and not layout_profile.get("active"):
-            # Houd ook de onderrand ongemoeid wanneer de layoutfamilie nog
-            # onvoldoende onafhankelijk bewijs heeft. De startfase heeft de
-            # oorspronkelijke bovenrand al behouden; hier behouden we het
-            # volledige oorspronkelijke fragment.
-            adjusted_questions.append(original)
-            continue
-        if not layout_features:
-            # Legacy-feedback heeft geen layoutkenmerken; alleen daarvoor is
-            # het algemene profiel nog een bruikbare terugvaloptie.
-            layout_profile = profile
-        layout_start = layout_profile.get("median_start_offset")
-        layout_end = layout_profile.get("median_end_offset")
-        start_offset = float(global_start_offset if layout_start is None else layout_start)
-        end_offset = float(global_end_offset if layout_end is None else layout_end)
-        target_bottom = original_bottom + end_offset
+        next_top = adjusted_tops[index + 1] if index + 1 < len(adjusted_tops) else image_height
+        start_offset, start_active, start_source = top_learning[index]
+        end_offset, end_active, end_source = edge_offset(original, "bottom")
+        target_bottom = original_bottom + (end_offset if end_active else 0.0)
         valid_bottoms = [
             row for row in bottom_rows
             if new_top + minimum_fragment_height <= row <= next_top
         ]
-        if valid_bottoms:
-            new_bottom = min(
-                valid_bottoms, key=lambda row: abs(row - target_bottom)
-            )
-        else:
-            # Geen veilige combinatie: behoud beide originele grenzen.
-            new_top = original_top
-            new_bottom = original_bottom
-
-        # Extra defensieve controle op ongeldige hoogten en overlap. Dit vangt
-        # ook afwijkende of oude feedbackrecords af die buiten de normale
-        # bandbreedte van nieuwe examens vallen.
+        new_bottom = (
+            min(valid_bottoms, key=lambda row: abs(row - target_bottom))
+            if end_active and valid_bottoms else original_bottom
+        )
         if (
             new_bottom - new_top < minimum_fragment_height
             or (index + 1 < len(adjusted_tops) and new_bottom > adjusted_tops[index + 1])
         ):
-            new_top = original_top
-            new_bottom = original_bottom
+            new_top, new_bottom = original_top, original_bottom
 
         original.update({
             "top": int(new_top),
             "bottom": int(new_bottom),
-            "learning_adjusted": bool(
-                new_top != original_top or new_bottom != original_bottom
-            ),
+            "learning_adjusted": bool(new_top != original_top or new_bottom != original_bottom),
             "learning_offsets_pixels": {
-                "start": round(start_offset, 2),
-                "end": round(end_offset, 2),
+                "start": round(start_offset if start_active else 0.0, 2),
+                "end": round(end_offset if end_active else 0.0, 2),
             },
-            "learning_layout_features": dict(original.get("layout_features", {})),
+            "learning_boundary_sources": {"top": start_source, "bottom": end_source},
+            "learning_start_features": dict(original.get("start_layout_features") or {}),
+            "learning_end_features": dict(original.get("end_layout_features") or {}),
             "learning_examples": int(profile.get("examples", 0)),
         })
         adjusted_questions.append(original)
 
-    # Contexten blijven exact gelijk; alleen vraaggrenzen worden geleerd.
-    non_questions = [
-        dict(item) for item in selections if item.get("type") != "vraag"
-    ]
+    non_questions = [dict(item) for item in selections if item.get("type") != "vraag"]
     return sorted(
         [*non_questions, *adjusted_questions],
-        key=lambda item: (
-            float(item.get("top", 0)),
-            0 if item.get("type") == "context" else 1,
-        ),
+        key=lambda item: (float(item.get("top", 0)), 0 if item.get("type") == "context" else 1),
     )
+
 
 
 def apply_stitched_context_learning(
@@ -812,19 +861,8 @@ def apply_stitched_context_learning(
     leading_top: int = 0,
     minimum_fragment_height: int = 12,
 ) -> list[dict[str, Any]]:
-    """Pas geleerde pixelcorrecties toe op contextfragmenten.
-
-    Contexten liggen in de visuele ruimte vóór de eerste bijbehorende vraag.
-    Daarom worden hun grenzen begrensd door de onderrand van de voorgaande
-    vraag en de bovenrand van de eerste gekoppelde vraag. De correctie kan
-    nooit tekst van een vraag in de context opnemen of context over een
-    vraagfragment heen schuiven.
-
-    Alleen contextvoorstellen met een bestaand, exact vraagbereik worden
-    aangepast. Bij een onveilige of te kleine uitsnede blijft de oorspronkelijke
-    contextgrens behouden.
-    """
-    if not profile.get("active") or not selections or not white_row_ranges:
+    """Leer contextgrenzen los van vraaggrenzen, binnen aangrenzende vragen."""
+    if not selections or not white_row_ranges:
         return [dict(item) for item in selections]
 
     top_rows = sorted({int(end) for _start, end in white_row_ranges})
@@ -838,6 +876,8 @@ def apply_stitched_context_learning(
         for item in ordered_questions
         for number in item.get("question_numbers", [])
     }
+    visual_profiles = profile.get("visual_profiles") or {}
+    has_visual_learning = bool(visual_profiles.get("top") or visual_profiles.get("bottom"))
     adjusted: list[dict[str, Any]] = []
 
     for original in selections:
@@ -846,35 +886,36 @@ def apply_stitched_context_learning(
             adjusted.append(item)
             continue
 
-        # Moderne contextselecties dragen dezelfde layoutkenmerken als
-        # vraagfragmenten. Gebruik alleen een profiel dat voor deze exacte
-        # bladspiegel uit meerdere onafhankelijke examens is bevestigd.
-        # Een globale pixelcorrectie is voor een onbekende contextlayout
-        # onveilig, omdat contexten sterk in hoogte en positie verschillen.
-        layout_features = item.get("layout_features", {})
-        layout_profile = (
-            profile.get("layout_profiles", {}).get(_boundary_layout_key(layout_features), {})
-            if isinstance(layout_features, dict) and layout_features else {}
-        )
-        if layout_features and not layout_profile.get("active"):
-            adjusted.append(item)
-            continue
-        if not layout_features:
-            # Alleen oudere feedback zonder layoutkenmerken mag het algemene
-            # profiel gebruiken; nieuwe feedback wordt layout-specifiek.
-            layout_profile = profile
-        start_offset = float(layout_profile.get("median_start_offset") or 0)
-        end_offset = float(layout_profile.get("median_end_offset") or 0)
-
         numbers = sorted({
             int(number) for number in item.get("question_numbers", [])
-            if isinstance(number, int)
+            if isinstance(number, int) and not isinstance(number, bool)
         })
-        first_number = numbers[0] if numbers else None
-        first_question = by_number.get(first_number) if first_number is not None else None
+        first_question = by_number.get(numbers[0]) if numbers else None
         if first_question is None:
             adjusted.append(item)
             continue
+
+        def edge_offset(edge: str) -> tuple[float, bool]:
+            features = item.get("start_layout_features" if edge == "top" else "end_layout_features")
+            if isinstance(features, dict) and features:
+                matched = _visual_edge_profile(profile, edge, features)
+                if matched is not None:
+                    return float(matched.get("median_offset") or 0), True
+                if has_visual_learning:
+                    return 0.0, False
+
+            geometry = item.get("layout_features", {})
+            if isinstance(geometry, dict) and geometry:
+                legacy = profile.get("layout_profiles", {}).get(_boundary_layout_key(geometry), {})
+                if legacy.get("active") and not has_visual_learning:
+                    field = "median_start_offset" if edge == "top" else "median_end_offset"
+                    return float(legacy.get(field) or 0), True
+                return 0.0, False
+
+            if profile.get("active") and not has_visual_learning:
+                field = "median_start_offset" if edge == "top" else "median_end_offset"
+                return float(profile.get(field) or 0), True
+            return 0.0, False
 
         first_top = int(round(float(first_question["top"])))
         previous_questions = [
@@ -888,9 +929,14 @@ def apply_stitched_context_learning(
         upper_limit = first_top
         original_top = int(round(float(item.get("top", 0))))
         original_bottom = int(round(float(item.get("bottom", image_height))))
-        target_top = original_top + start_offset
-        target_bottom = original_bottom + end_offset
+        start_offset, start_active = edge_offset("top")
+        end_offset, end_active = edge_offset("bottom")
+        if not start_active and not end_active:
+            adjusted.append(item)
+            continue
 
+        target_top = original_top + (start_offset if start_active else 0.0)
+        target_bottom = original_bottom + (end_offset if end_active else 0.0)
         valid_tops = [
             row for row in top_rows
             if lower_limit <= row <= upper_limit - minimum_fragment_height
@@ -903,8 +949,8 @@ def apply_stitched_context_learning(
             adjusted.append(item)
             continue
 
-        new_top = min(valid_tops, key=lambda row: abs(row - target_top))
-        new_bottom = min(valid_bottoms, key=lambda row: abs(row - target_bottom))
+        new_top = min(valid_tops, key=lambda row: abs(row - target_top)) if start_active else original_top
+        new_bottom = min(valid_bottoms, key=lambda row: abs(row - target_bottom)) if end_active else original_bottom
         if new_bottom - new_top < minimum_fragment_height:
             adjusted.append(item)
             continue
@@ -912,12 +958,10 @@ def apply_stitched_context_learning(
         item.update({
             "top": int(new_top),
             "bottom": int(new_bottom),
-            "learning_adjusted": bool(
-                new_top != original_top or new_bottom != original_bottom
-            ),
+            "learning_adjusted": bool(new_top != original_top or new_bottom != original_bottom),
             "learning_offsets_pixels": {
-                "start": round(start_offset, 2),
-                "end": round(end_offset, 2),
+                "start": round(start_offset if start_active else 0.0, 2),
+                "end": round(end_offset if end_active else 0.0, 2),
             },
             "learning_examples": int(profile.get("examples", 0)),
         })
@@ -925,8 +969,5 @@ def apply_stitched_context_learning(
 
     return sorted(
         adjusted,
-        key=lambda item: (
-            float(item.get("top", 0)),
-            0 if item.get("type") == "context" else 1,
-        ),
+        key=lambda item: (float(item.get("top", 0)), 0 if item.get("type") == "context" else 1),
     )
