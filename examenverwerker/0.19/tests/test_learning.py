@@ -177,6 +177,101 @@ class LearningTests(unittest.TestCase):
         self.assertEqual(profile["opgaven"]["median_start_offset"], -3)
         self.assertEqual(profile["opgaven"]["median_end_offset"], 5)
 
+    def test_boundary_profiles_learn_top_and_bottom_from_visual_features_separately(self):
+        top_features = {
+            "page_shape": "portrait", "page_zone": "upper",
+            "page_furniture_region": "none", "white_band": "thin",
+            "horizontal_rule": "none", "frame_edge": "no",
+            "heading_style": "large_bold", "heading_side": "below",
+            "repeated_furniture": "none", "inner_ink_density": "medium",
+            "outer_ink_density": "low",
+        }
+        bottom_features = {
+            "page_shape": "portrait", "page_zone": "middle",
+            "page_furniture_region": "none", "white_band": "broad",
+            "horizontal_rule": "wide", "frame_edge": "yes",
+            "heading_style": "none", "heading_side": "none",
+            "repeated_furniture": "none", "inner_ink_density": "low",
+            "outer_ink_density": "low",
+        }
+        records = []
+        for exam, start, end in (
+            ("exam-a", -6, -30), ("exam-b", -8, -34),
+            ("exam-c", -7, -32), ("exam-d", -5, -28),
+            ("exam-e", -9, -35),
+        ):
+            records.append({
+                "exam_id": exam,
+                "stage": "fragment_boundaries:opgaven_stitched_pixels",
+                "source_hash": f"pdf-{exam}",
+                "accepted": {"examples": [{
+                    "start_offset": start, "end_offset": end,
+                    "start_layout_features": top_features,
+                    "end_layout_features": bottom_features,
+                }]},
+            })
+
+        profile = build_boundary_learning_profile(records)["opgaven_stitched_pixels"]
+        self.assertTrue(profile["visual_profiles"]["top"])
+        self.assertTrue(profile["visual_profiles"]["bottom"])
+        top_key = next(iter(profile["visual_profiles"]["top"]))
+        bottom_key = next(iter(profile["visual_profiles"]["bottom"]))
+        self.assertTrue(profile["visual_profiles"]["top"][top_key]["active"])
+        self.assertTrue(profile["visual_profiles"]["bottom"][bottom_key]["active"])
+        self.assertEqual(profile["visual_profiles"]["top"][top_key]["median_offset"], -7)
+        self.assertEqual(profile["visual_profiles"]["bottom"][bottom_key]["median_offset"], -32)
+
+    def test_visual_boundary_learning_changes_only_a_confirmed_edge_family(self):
+        top_features = {
+            "page_shape": "portrait", "page_zone": "upper",
+            "page_furniture_region": "none", "white_band": "thin",
+            "horizontal_rule": "none", "frame_edge": "no",
+            "heading_style": "large_bold", "heading_side": "below",
+            "repeated_furniture": "none", "inner_ink_density": "medium",
+            "outer_ink_density": "low",
+        }
+        bottom_features = {
+            "page_shape": "portrait", "page_zone": "middle",
+            "page_furniture_region": "none", "white_band": "broad",
+            "horizontal_rule": "wide", "frame_edge": "yes",
+            "heading_style": "none", "heading_side": "none",
+            "repeated_furniture": "none", "inner_ink_density": "low",
+            "outer_ink_density": "low",
+        }
+        records = []
+        for exam, start, end in (
+            ("exam-a", -8, -30), ("exam-b", -8, -30),
+            ("exam-c", -8, -30), ("exam-d", -8, -30),
+            ("exam-e", -8, -30),
+        ):
+            records.append({
+                "exam_id": exam, "stage": "fragment_boundaries:opgaven_stitched_pixels",
+                "source_hash": exam,
+                "accepted": {"examples": [{
+                    "start_offset": start, "end_offset": end,
+                    "start_layout_features": top_features,
+                    "end_layout_features": bottom_features,
+                }]},
+            })
+        profile = build_boundary_learning_profile(records)["opgaven_stitched_pixels"]
+        selections = [{
+            "id": "q1", "type": "vraag", "top": 100, "bottom": 300,
+            "question_numbers": [1],
+            "start_layout_features": top_features,
+            "end_layout_features": bottom_features,
+        }]
+        result = apply_stitched_boundary_learning(
+            selections, profile,
+            [[90, 100], [260, 270], [290, 300], [400, 410]],
+            500,
+        )
+        self.assertTrue(result[0]["learning_adjusted"])
+        self.assertEqual(result[0]["top"], 90)
+        self.assertEqual(result[0]["bottom"], 270)
+        self.assertEqual(result[0]["learning_boundary_sources"], {
+            "top": "visual", "bottom": "visual"
+        })
+
     def test_context_profile_learns_corrected_question_ranges(self):
         records = [
             {
