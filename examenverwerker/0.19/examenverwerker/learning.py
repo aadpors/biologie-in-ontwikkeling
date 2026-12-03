@@ -452,6 +452,69 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
     return result
 
 
+
+def build_context_range_feedback(
+    automatic_contexts: list[dict[str, Any]],
+    accepted_contexts: list[dict[str, Any]],
+) -> dict[str, Any] | None:
+    """Maak inhoudsvrije feedback over docentcorrecties op contextbereiken.
+
+    Alleen de breedte van het voorgestelde/aanvaarde bereik en de relatieve
+    begin-/eindverschuiving worden bewaard. Contexttitels, teksten, afbeeldings-
+    paden, vraag-ID's en examenpagina's komen niet in de leerdataset.
+    """
+    if not isinstance(automatic_contexts, list) or not isinstance(accepted_contexts, list):
+        return None
+    automatic_by_id = {
+        str(item.get("id")): item for item in automatic_contexts
+        if isinstance(item, dict) and item.get("id") is not None
+    }
+    accepted_by_id = {
+        str(item.get("id")): item for item in accepted_contexts
+        if isinstance(item, dict) and item.get("id") is not None
+    }
+    if not automatic_by_id or set(automatic_by_id) != set(accepted_by_id):
+        return None
+
+    automatic_records = []
+    accepted_records = []
+    range_changes = []
+    for context_id in sorted(automatic_by_id):
+        before = automatic_by_id[context_id]
+        after = accepted_by_id[context_id]
+        values = (
+            before.get("from_question"), before.get("to_question"),
+            after.get("from_question"), after.get("to_question"),
+        )
+        if any(not isinstance(value, int) or isinstance(value, bool) for value in values):
+            continue
+        suggested_from, suggested_to, accepted_from, accepted_to = values
+        if suggested_from > suggested_to or accepted_from > accepted_to:
+            continue
+        automatic_records.append({
+            "suggested_range_size": suggested_to - suggested_from + 1,
+        })
+        accepted_records.append({
+            "accepted_range_size": accepted_to - accepted_from + 1,
+        })
+        range_changes.append({
+            "start_shift": accepted_from - suggested_from,
+            "end_shift": accepted_to - suggested_to,
+        })
+
+    if not range_changes:
+        return None
+    return {
+        "automatic": {"contexts": automatic_records},
+        "accepted": {"contexts": accepted_records},
+        "summary": {
+            "context_range_changes": range_changes,
+            "reviewed_by_user": True,
+            "context_count": len(range_changes),
+        },
+    }
+
+
 def build_context_learning_profile(records: list[dict[str, Any]]) -> dict[str, Any]:
     """Leer contextbereikcorrecties uit onafhankelijke, laatste reviews."""
     changes = []
