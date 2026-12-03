@@ -25,6 +25,7 @@ from examenverwerker.learning import (
     apply_stitched_context_learning,
     stitched_boundary_layout_features,
     build_stitched_boundary_feedback,
+    build_context_range_feedback,
 )
 from examenverwerker.storage import Store
 from examenverwerker.visual_boundary_audit import build_visual_boundary_audit
@@ -485,6 +486,37 @@ class LearningTests(unittest.TestCase):
             selections[2],
         )
 
+
+    def test_context_range_feedback_is_content_free_and_uses_relative_shifts(self):
+        feedback = build_context_range_feedback(
+            [{"id": "candidate-1", "from_question": 4, "to_question": 7,
+              "title": "Private context title", "text": "PRIVATE CONTEXT TEXT"}],
+            [{"id": "candidate-1", "from_question": 3, "to_question": 8,
+              "title": "Teacher title", "reviewed": True}],
+        )
+        self.assertEqual(
+            feedback["summary"]["context_range_changes"],
+            [{"start_shift": -1, "end_shift": 1}],
+        )
+        self.assertEqual(
+            feedback["automatic"]["contexts"],
+            [{"suggested_range_size": 4}],
+        )
+        self.assertEqual(
+            feedback["accepted"]["contexts"],
+            [{"accepted_range_size": 6}],
+        )
+        self.assertNotIn("Private context title", str(feedback))
+        self.assertNotIn("PRIVATE CONTEXT TEXT", str(feedback))
+        self.assertNotIn("Teacher title", str(feedback))
+        self.assertNotIn("candidate-1", str(feedback))
+
+    def test_context_range_feedback_skips_missing_or_mismatched_candidates(self):
+        self.assertIsNone(build_context_range_feedback([], []))
+        self.assertIsNone(build_context_range_feedback(
+            [{"id": "candidate-1", "from_question": 1, "to_question": 2}],
+            [{"id": "candidate-2", "from_question": 1, "to_question": 2}],
+        ))
 
     def test_modern_context_pixel_offsets_have_separate_learning_profile(self):
         records = [
