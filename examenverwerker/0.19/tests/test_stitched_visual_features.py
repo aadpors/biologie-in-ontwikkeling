@@ -86,6 +86,32 @@ class StitchedVisualFeatureTests(unittest.TestCase):
             finally:
                 close_visual_index(index)
 
+    def test_boundary_at_page_join_uses_next_page_for_top_and_previous_for_bottom(self):
+        image = Image.new("RGB", (200, 200), "white")
+        visual_index = {
+            "_image": image,
+            "white_row_ranges": [[98, 102]],
+            "pages": [
+                {
+                    "page_number": 1, "top": 0, "bottom": 100,
+                    "source_width": 600, "source_height": 800,
+                    "text_lines": [], "horizontal_rules": [], "frame_edges": [],
+                },
+                {
+                    "page_number": 2, "top": 100, "bottom": 200,
+                    "source_width": 1200, "source_height": 800,
+                    "text_lines": [], "horizontal_rules": [], "frame_edges": [],
+                },
+            ],
+        }
+        try:
+            top = boundary_visual_features(visual_index, 100, "top")
+            bottom = boundary_visual_features(visual_index, 100, "bottom")
+            self.assertEqual(top["page_shape"], "landscape")
+            self.assertEqual(bottom["page_shape"], "portrait")
+        finally:
+            close_visual_index(visual_index)
+
     def test_heading_side_is_relative_to_the_boundary_for_both_edges(self):
         with tempfile.TemporaryDirectory() as temp:
             pdf_path, image_path, pages = self.make_source(Path(temp))
