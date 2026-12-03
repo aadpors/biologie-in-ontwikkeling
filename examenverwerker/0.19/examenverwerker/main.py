@@ -271,11 +271,10 @@ def _boundary_baseline_from_request(
     # Een client kan nog een oude nulmeting meesturen nadat de stitchafbeelding
     # intussen is vernieuwd. Coördinaten uit die versie zijn nooit vergelijkbaar.
     if not payload_matches_image and not same_image:
-        if previous_evidence.get("stitched_selections"):
-            return [], [], "manual_only"
-        # Er was nog geen opgeslagen handmatige eindselectie. De save-route
-        # mag voor een eerste review een nieuwe detectorbasis opbouwen.
-        return [], [], "captured_displayed_proposal"
+        # Zonder een bij deze afbeelding horende, daadwerkelijk getoonde
+        # automatische nulmeting is er geen geldige vergelijking. Ook bij een
+        # eerste handmatige review reconstrueren we die nulmeting niet achteraf.
+        return [], [], "manual_only"
 
     displayed_raw = (
         payload.get("automatic_stitched_selections")
@@ -315,7 +314,9 @@ def _boundary_baseline_from_request(
     # Zonder oorspronkelijke automatische grens is er niets zinnigs te
     # vergelijken. Een herberekende detectoruitkomst is geen vervanging van de
     # voorstellen die de docent destijds daadwerkelijk heeft aangepast.
-    if not displayed and previous_evidence.get("stitched_selections"):
+    if not displayed:
+        # Een lege voorstellenlijst is geen automatische grensbasis. Bewaar
+        # uitsluitend de handmatige eindselectie als visueel referentievoorbeeld.
         return [], [], "manual_only"
     return displayed, detector, source
 
