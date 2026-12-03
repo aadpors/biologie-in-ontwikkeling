@@ -564,6 +564,11 @@ def apply_stitched_manual_reference_learning(
         if not manual_profiles.get(edge):
             return current, 0
         current_page = page_for(current)
+        # Zonder betrouwbare paginaverankering is niet vast te stellen of een
+        # nabijgelegen witte regel bij dezelfde pagina hoort. Behoud dan de
+        # handmatige/automatische grens ongewijzigd.
+        if current_page is None:
+            return current, 0
         current_features = feature_lookup(current, edge)
         current_match = _manual_reference_match(manual_profiles, edge, current_features)
         choices = []
