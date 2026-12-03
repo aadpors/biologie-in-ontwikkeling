@@ -51,6 +51,12 @@ if ($repairErrors.Count -gt 0) {
     throw "PowerShell-syntaxfout in repair-analysis-ui.ps1 - $($repairErrors[0].Message)"
 }
 
+# Voer het herstel in de geïsoleerde CI-checkout daadwerkelijk uit. Dit
+# valideert de rechtstreekse HTTPS-downloads, controles, reservekopieën en
+# veilige vervanging van programmabestanden zonder productiegegevens.
+Write-Host 'Test de eenmalige herstelprocedure op de geïsoleerde CI-installatie...'
+& $repairScript
+
 $launcher = $null
 # Voorkom dat de Windows-rooktest een browservenster opent. De gewone
 # start.bat blijft dit standaard wel doen voor de docent.
