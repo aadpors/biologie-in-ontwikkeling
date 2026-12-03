@@ -5,6 +5,7 @@ import unittest
 from examenverwerker.learning_diagnostics import (
     changed_paths, summarize_records, independent_exam_summary,
     build_regression_case_inventory, layout_family_summary,
+    visual_boundary_family_summary,
 )
 from examenverwerker.layout_learning import group_layout_examples, validate_exam_partitions
 from pathlib import Path
@@ -1150,6 +1151,71 @@ class RegressionCaseInventoryTests(unittest.TestCase):
         self.assertNotIn("GEHEIME", str(report))
         self.assertNotIn("question_number", str(report))
         self.assertNotIn("exam-a", str(report))
+
+    def test_stitched_boundary_regression_cases_split_top_and_bottom_visually(self):
+        top_features = {
+            "page_shape": "portrait", "page_zone": "upper",
+            "page_furniture_region": "header", "white_band": "thin",
+            "horizontal_rule": "none", "frame_edge": "no",
+            "heading_style": "large_bold", "heading_side": "below",
+            "repeated_furniture": "header", "inner_ink_density": "medium",
+            "outer_ink_density": "low",
+        }
+        bottom_features = {
+            "page_shape": "portrait", "page_zone": "lower",
+            "page_furniture_region": "footer", "white_band": "broad",
+            "horizontal_rule": "wide", "frame_edge": "yes",
+            "heading_style": "none", "heading_side": "none",
+            "repeated_furniture": "footer", "inner_ink_density": "low",
+            "outer_ink_density": "low",
+        }
+        records = []
+        for exam_id in ("exam-a", "exam-b", "exam-c", "exam-d", "exam-e"):
+            records.append({
+                "exam_id": exam_id,
+                "stage": "fragment_boundaries:opgaven_stitched_pixels",
+                "source_hash": f"pdf-{exam_id}",
+                "automatic": {"examples": [{
+                    "question_number": 1, "top": 100, "bottom": 300,
+                    "start_layout_features": top_features,
+                    "end_layout_features": bottom_features,
+                }]},
+                "accepted": {"examples": [{
+                    "question_number": 1,
+                    "start_offset": -8,
+                    "end_offset": -30,
+                    "start_layout_features": top_features,
+                    "end_layout_features": bottom_features,
+                    "accepted_start_layout_features": {
+                        **top_features, "white_band": "normal",
+                    },
+                    "accepted_end_layout_features": {
+                        **bottom_features, "white_band": "thin",
+                    },
+                }]},
+            })
+
+        report = build_regression_case_inventory(records)
+        cases = [
+            item for item in report["cases"]
+            if item["stage"] == "fragment_boundaries:opgaven_stitched_pixels"
+        ]
+        self.assertEqual(len(cases), 2)
+        top = next(item for item in cases if item["edge"] == "top")
+        bottom = next(item for item in cases if item["edge"] == "bottom")
+        self.assertEqual(top["offset_pixels"], -8)
+        self.assertEqual(bottom["offset_pixels"], -30)
+        self.assertEqual(top["features"]["automatic_visual"]["page_furniture_region"], "header")
+        self.assertEqual(bottom["features"]["automatic_visual"]["page_furniture_region"], "footer")
+        self.assertEqual(top["features"]["accepted_visual"]["white_band"], "normal")
+        self.assertNotIn("exam-a", str(report))
+        self.assertNotIn("question_number", str(report))
+
+        family_report = visual_boundary_family_summary(records)
+        self.assertEqual(family_report["family_count"], 2)
+        self.assertEqual(family_report["eligible_family_count"], 2)
+        self.assertTrue(all(item["active_for_learning"] for item in family_report["families"]))
+        self.assertTrue(family_report["policy"]["top_and_bottom_separated"])
 
     def test_unreproducible_or_unlabelled_examples_are_skipped(self):
         report = build_regression_case_inventory([{

@@ -4828,6 +4828,7 @@ def learning_diagnostics():
         build_regression_case_inventory,
         independent_exam_summary,
         layout_family_summary,
+        visual_boundary_family_summary,
         summarize_records,
     )
 
@@ -4836,4 +4837,5 @@ def learning_diagnostics():
     report["independent_evidence"] = independent_exam_summary(records)
     report["regression_cases"] = build_regression_case_inventory(records)
     report["layout_families"] = layout_family_summary(records)
+    report["visual_boundary_families"] = visual_boundary_family_summary(records)
     return report
