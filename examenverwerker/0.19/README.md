@@ -207,7 +207,7 @@ Bij een bestaande 0.19.22-installatie kan de eerste start de updater zelf vernie
 
 ### Als de analyseknop op een bestaande installatie nog ontbreekt
 
-Gebruik de eenmalige herstelprocedure. Deze omzeilt de verouderde updater, controleert eerst of je in de juiste programmamap staat, maakt terugvalkopieën van de huidige updater en HTML-template en laat daarna de normale gecontroleerde updater alle programmabestanden bijwerken.
+Gebruik de eenmalige herstelprocedure. Deze omzeilt de verouderde updater en de GitHub REST API, controleert eerst of je in de juiste programmamap staat, downloadt de benodigde programmabestanden rechtstreeks via HTTPS, controleert of template, JavaScript en backend bij elkaar passen en maakt terugvalkopieën voordat bestanden worden vervangen.
 
 1. Sluit de Examenverwerker volledig af.
 2. Download [repair-analysis-ui.ps1](https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.19-voorzichtig/examenverwerker/0.19/tools/repair-analysis-ui.ps1) naar de map `tools` van je bestaande installatie.
@@ -216,7 +216,7 @@ Gebruik de eenmalige herstelprocedure. Deze omzeilt de verouderde updater, contr
 
 Het script stopt zonder wijzigingen wanneer het niet de juiste programmamap herkent of wanneer een bewuste rollbackpauze actief is. Het maakt terugvalkopieën in `%LOCALAPPDATA%\Examenverwerker\repair-backups\`. De SQLite-database, examenbestanden, synchronisatiegegevens en virtuele omgeving worden niet gewijzigd.
 
-De updater werkt alleen programmabestanden bij. De gedeelde examendatabase, bron-PDF's, lokale synchronisatiebestanden, GitHub-token, instellingen en Python-omgeving blijven buiten de update. Van de laatste vijf programmaupdates worden rollbacksets bewaard. Een rollback herstelt de applicatiecode en de vorige updaterstatus; de kleine bootstraplaag (updater, start-/beheerbestanden en rollbackinstructies) blijft actueel zodat de rollbackpauze blijft werken. Examendata wordt nooit teruggezet of overschreven.
+De updater werkt alleen programmabestanden bij. De herstelprocedure vervangt uitsluitend de geselecteerde runtimebestanden. De gedeelde examendatabase, bron-PDF's, lokale synchronisatiebestanden, GitHub-token, instellingen en Python-omgeving blijven buiten de update. Van de laatste vijf programmaupdates worden rollbacksets bewaard. Een rollback herstelt de applicatiecode en de vorige updaterstatus; de kleine bootstraplaag (updater, start-/beheerbestanden en rollbackinstructies) blijft actueel zodat de rollbackpauze blijft werken. Examendata wordt nooit teruggezet of overschreven.
 
 ### Een vorige programmaversie terugzetten
 
