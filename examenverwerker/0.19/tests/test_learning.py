@@ -262,12 +262,12 @@ class LearningTests(unittest.TestCase):
         }]
         result = apply_stitched_boundary_learning(
             selections, profile,
-            [[90, 100], [260, 270], [290, 300], [400, 410]],
+            [[80, 90], [100, 100], [260, 270], [290, 300], [400, 410]],
             500,
         )
         self.assertTrue(result[0]["learning_adjusted"])
         self.assertEqual(result[0]["top"], 90)
-        self.assertEqual(result[0]["bottom"], 270)
+        self.assertEqual(result[0]["bottom"], 260)
         self.assertEqual(result[0]["learning_boundary_sources"], {
             "top": "visual", "bottom": "visual"
         })

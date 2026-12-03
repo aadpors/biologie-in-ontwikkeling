@@ -1952,6 +1952,26 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
       : `/api/exams/${state.examId}/stitched-opgaven`);
     // Herstel altijd de serverversie van eerder opgeslagen werk. Automatische
     // voorstellen worden alleen gebruikt als er nog geen concept bestaat.
+    // De twee nulmetingen zijn onafhankelijk van de bewerkbare selectie.
+    // De getoonde baseline bevat ook eventuele veilige leercorrecties; de
+    // detectorbaseline blijft beschikbaar voor afzonderlijke effectmeting.
+    const cloneSelections = items => JSON.parse(JSON.stringify(Array.isArray(items) ? items : []));
+    const automaticBoundaryBaseline = cloneSelections(
+      result.automatic_stitched_selections?.length
+        ? result.automatic_stitched_selections
+        : (result.proposed_selections || [])
+    );
+    const detectorBoundaryBaseline = cloneSelections(
+      result.detector_stitched_selections?.length
+        ? result.detector_stitched_selections
+        : (result.proposed_selections || [])
+    );
+    const boundaryBaselineSource = result.boundary_baseline_source || 'captured_displayed_proposal';
+    const boundaryBaselinePayload = () => ({
+      automatic_stitched_selections: cloneSelections(automaticBoundaryBaseline),
+      detector_stitched_selections: cloneSelections(detectorBoundaryBaseline),
+      boundary_baseline_source: boundaryBaselineSource
+    });
     let selections = (result.selections?.length ? result.selections : (result.proposed_selections || []))
       .map(item => ({...item, question_numbers:[...(item.question_numbers || [])]}));
     let activeIndex = selections.length ? 0 : -1;
@@ -2233,7 +2253,7 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
       saveChain = saveChain.catch(() => {}).then(() => api(
         stitchedReviewUrl,
         {method:'POST', headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({selections:snapshot, reviewed:false})}
+          body:JSON.stringify({selections:snapshot, reviewed:false, ...boundaryBaselinePayload()})}
       )).then(response => {
         // De server leest de eerste tekstregel opnieuw uit de PDF op basis
         // van de actuele pixelgrenzen. Daardoor blijft de contextgroeptitel
@@ -2273,7 +2293,7 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
     const saveOnHide = () => {
       if (completingStep || recoveryNeedsExplicitSave) return;
       clearTimeout(saveTimer);
-      const body = JSON.stringify({selections, reviewed:false});
+      const body = JSON.stringify({selections, reviewed:false, ...boundaryBaselinePayload()});
       fetch(stitchedReviewUrl, {
         method:'POST', keepalive:true,
         headers:{'Content-Type':'application/json'}, body
@@ -2857,7 +2877,13 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
         await api(stitchedReviewUrl, {
           method: 'POST',
           headers: {'Content-Type':'application/json'},
-          body: JSON.stringify({selections:[], reviewed:false})
+          body: JSON.stringify({
+            selections:[],
+            reviewed:false,
+            automatic_stitched_selections:[],
+            detector_stitched_selections:[],
+            boundary_baseline_source:'reset'
+          })
         });
         // Het opnieuw openen van dezelfde stap ziet nu geen opgeslagen
         // selecties meer en genereert daarom verse automatische voorstellen.
@@ -2912,7 +2938,10 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
         await saveChain;
         // Doorgaan is tevens een expliciete opslagactie.
         await persistSelections(true);
-        await api(stitchedReviewUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({selections,reviewed:true})});
+        await api(stitchedReviewUrl,{
+          method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({selections,reviewed:true,...boundaryBaselinePayload()})
+        });
         await api(fragmentsReviewUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reviewed_question_numbers:[...new Set(numbers)],reviewed_all_questions:true,boundary_overrides:[]})});
         await api(`/api/exams/${state.examId}/steps/${stepKey}/complete`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reviewed:true,reviewed_all_questions:true,reviewed_question_numbers:[...new Set(numbers)]})});
         await openWorkspace(state.examId);
