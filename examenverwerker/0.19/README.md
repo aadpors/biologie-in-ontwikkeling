@@ -214,16 +214,16 @@ Gebruik de eenmalige herstelprocedure. Deze omzeilt de verouderde updater, contr
 3. Open PowerShell in de hoofdmap van Examenverwerker 0.19 (de map waarin `start.bat` staat) en voer uit: `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\repair-analysis-ui.ps1`.
 4. Ga alleen verder wanneer het script **HERSTEL GESLAAGD** en versie **0.19.23** meldt. Start daarna `start.bat`.
 
-Het script stopt zonder wijzigingen wanneer het niet de juiste programmamap herkent of wanneer een bewuste rollbackpauze actief is. Het maakt terugvalkopieën in `%LOCALAPPDATA%\\Examenverwerker\\repair-backups\\`. De SQLite-database, examenbestanden, synchronisatiegegevens en virtuele omgeving worden niet gewijzigd.
+Het script stopt zonder wijzigingen wanneer het niet de juiste programmamap herkent of wanneer een bewuste rollbackpauze actief is. Het maakt terugvalkopieën in `%LOCALAPPDATA%\Examenverwerker\repair-backups\`. De SQLite-database, examenbestanden, synchronisatiegegevens en virtuele omgeving worden niet gewijzigd.
 
 De updater werkt alleen programmabestanden bij. De gedeelde examendatabase, bron-PDF's, lokale synchronisatiebestanden, GitHub-token, instellingen en Python-omgeving blijven buiten de update. Van de laatste vijf programmaupdates worden rollbacksets bewaard. Een rollback herstelt de applicatiecode en de vorige updaterstatus; de kleine bootstraplaag (updater, start-/beheerbestanden en rollbackinstructies) blijft actueel zodat de rollbackpauze blijft werken. Examendata wordt nooit teruggezet of overschreven.
 
 ### Een vorige programmaversie terugzetten
 
 1. Sluit de Examenverwerker volledig af.
-2. Voer in de programmamap `rollback-latest.ps1` uit via PowerShell: `powershell -NoProfile -ExecutionPolicy Bypass -File .\\rollback-latest.ps1`.
+2. Voer in de programmamap `rollback-latest.ps1` uit via PowerShell: `powershell -NoProfile -ExecutionPolicy Bypass -File .\rollback-latest.ps1`.
 3. Start de Examenverwerker opnieuw. De teruggezette versie blijft actief; automatische updates zijn bewust gepauzeerd.
-4. Hervat updates pas na beoordeling met `resume-auto-updates.ps1`: `powershell -NoProfile -ExecutionPolicy Bypass -File .\\resume-auto-updates.ps1`.
+4. Hervat updates pas na beoordeling met `resume-auto-updates.ps1`: `powershell -NoProfile -ExecutionPolicy Bypass -File .\resume-auto-updates.ps1`.
 
 Een rollback wordt geweigerd wanneer geen passende herstelset bestaat of wanneer een vereist bestand ontbreekt. De huidige programmaversie blijft dan behouden. De handmatige gegevenssynchronisatie naar GitHub blijft een afzonderlijke functie.
 
