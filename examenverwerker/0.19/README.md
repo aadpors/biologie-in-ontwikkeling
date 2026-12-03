@@ -4,6 +4,8 @@ Versie 0.19.19 herstelt Windows-padnormalisatie in de SQLite-export: bestaande d
 
 ## Recente ontwikkelstappen
 
+- **0.19.19:** Windows-documentpaden worden vóór portable SQLite-validatie naar POSIX-scheidingstekens genormaliseerd; nieuwe imports slaan direct platformonafhankelijke relatieve paden op. De regressietest controleert expliciet dat een Windows-pad wordt hersteld zonder de actieve database te wijzigen.
+
 - **0.19.18:** de handmatige analyseactie maakt ook visuele overlays van alle aanwezige lange examenafbeeldingen. Opgeslagen fragmentgrenzen worden per pagina gemarkeerd, verouderde coördinaten vallen op en overlays worden samen met de drie nieuwste analysepakketten gesynchroniseerd. De analyse wijzigt geen docentbeslissingen of detectoren.
 
 - **Synchronisatie:** uitsluitend naar `bouw/examenverwerker-0.19-voorzichtig`; de branch wordt vooraf gecontroleerd en er is geen fallback naar `main`. Alle imports en workflowgegevens worden in een portable databaseback-up opgenomen; bronbestanden, fragmenten, leerdata en analysepakketten staan onder `examenverwerker/0.19/synced-data/`. Het manifest wordt pas gepubliceerd nadat alle gegevensbestanden zijn bevestigd.
@@ -136,7 +138,7 @@ Versies 0.18 en 0.19 gebruiken bewust dezelfde gegevensmap `examenverwerker/data
 ## Testpakket downloaden
 
 Na een volledig geslaagde GitHub Actions-test bouwt de ontwikkelbranch automatisch
-een Windows-testpakket. Open de [geslaagde workflowrun #892](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/46974411924) en
+een Windows-testpakket. Open de [geslaagde workflowrun #892](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/47064111033) en
 download het artifact **examenverwerker-0.19.19-test**. Het artifact bevat de
 appbestanden direct (geen tweede ZIP). Pak het artifact één keer uit in een eigen
 testmap en start daarna `start-test.bat`.
