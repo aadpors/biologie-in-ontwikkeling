@@ -188,6 +188,105 @@ def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, 
             skipped += 1
             continue
 
+        # Antwoordanalysefeedback heeft evenmin een binaire accepted-vlag.
+        # De velden zijn vooraf gecompacteerd; antwoordtekst is nooit aanwezig,
+        # alleen een boolean die aangeeft of de docent de tekst heeft gewijzigd.
+        if stage.startswith("answer_analysis:"):
+            automatic_data = record.get("automatic", {})
+            automatic_questions = (
+                automatic_data.get("questions", {}) if isinstance(automatic_data, dict) else {}
+            )
+            accepted_questions = accepted_data.get("questions", {})
+            if not isinstance(automatic_questions, dict) or not isinstance(accepted_questions, dict):
+                skipped += 1
+                continue
+            safe_fields = (
+                "answer_kind", "confidence", "cv_max_points",
+                "opgaven_max_points", "points_match", "expected_question_type",
+            )
+            for number in sorted(set(automatic_questions) & set(accepted_questions), key=str):
+                automatic = automatic_questions[number]
+                accepted = accepted_questions[number]
+                if not isinstance(automatic, dict) or not isinstance(accepted, dict):
+                    skipped += 1
+                    continue
+                features = {
+                    f"automatic_{field}": automatic.get(field)
+                    for field in safe_fields
+                    if automatic.get(field) is not None
+                    and isinstance(automatic.get(field), (str, int, float, bool))
+                }
+                outcome = {
+                    field: accepted.get(field)
+                    for field in (*safe_fields[:-1], "answer_text_changed")
+                    if accepted.get(field) is not None
+                    and isinstance(accepted.get(field), (str, int, float, bool))
+                }
+                changed_fields = [
+                    field for field in ("answer_kind", "cv_max_points", "opgaven_max_points", "points_match")
+                    if automatic.get(field) != accepted.get(field)
+                ]
+                if accepted.get("answer_text_changed") is True:
+                    changed_fields.append("answer_text")
+                case = {
+                    "stage": stage,
+                    "features": features,
+                    "outcome": outcome,
+                    "changed_fields": sorted(changed_fields),
+                }
+                canonical = json.dumps(
+                    case, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+                )
+                case_id = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
+                bucket = grouped.setdefault(case_id, {
+                    **case, "observation_count": 0, "exam_ids": set(),
+                })
+                bucket["observation_count"] += 1
+                if exam_id:
+                    bucket["exam_ids"].add(str(exam_id))
+            continue
+
+        # Metadata bevat één beoordeling per bronbestand. Alleen een vaste
+        # lijst metadata-attributen is toegestaan; bestandsnamen en inhoud
+        # worden uit de regressiecasus gehouden.
+        if stage == "metadata":
+            allowed_metadata = ("subject", "level", "year", "period", "document_type")
+            features = {
+                f"suggested_{field}": record.get("automatic", {}).get(field)
+                for field in allowed_metadata
+                if isinstance(record.get("automatic"), dict)
+                and record["automatic"].get(field) not in (None, "")
+            }
+            outcome = {
+                field: record.get("accepted", {}).get(field)
+                for field in allowed_metadata
+                if isinstance(record.get("accepted"), dict)
+                and record["accepted"].get(field) not in (None, "")
+            }
+            changed_fields = [
+                field for field in allowed_metadata
+                if field in record.get("automatic", {})
+                and record["automatic"].get(field) not in (None, "")
+                and record["automatic"].get(field) != record.get("accepted", {}).get(field)
+            ]
+            case = {
+                "stage": stage,
+                "features": features,
+                "outcome": outcome,
+                "changed_fields": changed_fields,
+            }
+            canonical = json.dumps(
+                case, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+            )
+            case_id = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
+            bucket = grouped.setdefault(case_id, {
+                **case, "observation_count": 0, "exam_ids": set(),
+            })
+            bucket["observation_count"] += 1
+            if exam_id:
+                bucket["exam_ids"].add(str(exam_id))
+            continue
+
         # Vraagtype-/punten-/optiefeedback heeft geen binaire accepted-vlag.
         # Bouw hiervoor een apart, inhoudsvrij geval per vraag: alleen de
         # automatische kenmerken, de definitieve structuur en gewijzigde
