@@ -1043,6 +1043,26 @@ def _load_document_question_starts(exam_id: str, document_type: str):
         candidate["learning_score_adjustment"] = adjustment["score_adjustment"]
         candidate["learning_evidence"] = adjustment["evidence"]
         candidate["learning_active"] = adjustment["learning_active"]
+        # Gebruik feedback alleen als opvallende reviewhint. De checkbox en
+        # automatische acceptatie blijven volledig bepaald door de bestaande
+        # detector en docentbeslissing.
+        candidate["learning_suspect"] = bool(
+            adjustment["learning_active"] and adjustment["score_adjustment"] <= -0.10
+        )
+        if adjustment["learning_active"] and adjustment["score_adjustment"] <= -0.10:
+            candidate["learning_review_hint"] = "Vergelijkbare kandidaten werden vaak afgewezen"
+        elif adjustment["learning_active"] and adjustment["score_adjustment"] >= 0.10:
+            candidate["learning_review_hint"] = "Vergelijkbare kandidaten werden vaak geaccepteerd"
+        else:
+            candidate["learning_review_hint"] = None
+        candidate["learning_examples"] = min(
+            (int(item.get("examples", 0)) for item in adjustment["evidence"]),
+            default=0,
+        )
+        candidate["learning_exams"] = min(
+            (int(item.get("independent_exams", 0)) for item in adjustment["evidence"]),
+            default=0,
+        )
 
     result["learning_profile"] = {
         "examples": learning_profile["example_count"],
