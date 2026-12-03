@@ -1257,6 +1257,60 @@ class RegressionCaseInventoryTests(unittest.TestCase):
         self.assertNotIn("private-exam-supplement", str(report))
         self.assertTrue(report["policy"]["content_free"])
 
+    def test_manual_only_stitched_boundaries_export_as_positive_visual_references(self):
+        top_features = {
+            "page_shape": "portrait", "page_zone": "upper",
+            "page_furniture_region": "header", "white_band": "thin",
+            "horizontal_rule": "none", "frame_edge": "no",
+            "heading_style": "large_bold", "heading_side": "below",
+            "repeated_furniture": "header", "inner_ink_density": "medium",
+            "outer_ink_density": "low",
+        }
+        bottom_features = {
+            "page_shape": "portrait", "page_zone": "lower",
+            "page_furniture_region": "footer", "white_band": "broad",
+            "horizontal_rule": "wide", "frame_edge": "yes",
+            "heading_style": "none", "heading_side": "none",
+            "repeated_furniture": "footer", "inner_ink_density": "low",
+            "outer_ink_density": "low",
+        }
+        records = [{
+            "exam_id": f"manual-exam-{index}",
+            "stage": "fragment_boundaries:opgaven_stitched_pixels",
+            "source_hash": f"stitched-image-{index}",
+            "automatic": {"baseline_available": False},
+            "accepted": {"examples": [{
+                "layout_features": {"vertical_zone": "upper"},
+                "accepted_start_layout_features": top_features,
+                "accepted_end_layout_features": bottom_features,
+            }]},
+            "summary": {"manual_only": True, "baseline_source": "manual_only"},
+        } for index in range(5)]
+
+        report = build_regression_case_inventory(records)
+        cases = [
+            item for item in report["cases"]
+            if item["stage"] == "fragment_boundaries:opgaven_stitched_pixels"
+        ]
+        self.assertEqual(len(cases), 2)
+        self.assertEqual({item["edge"] for item in cases}, {"top", "bottom"})
+        self.assertTrue(all(item["manual_only_reference"] for item in cases))
+        self.assertTrue(all(item["baseline_available"] is False for item in cases))
+        self.assertTrue(all("offset_pixels" not in item for item in cases))
+        self.assertNotIn("manual-exam-0", str(report))
+
+        family_report = visual_boundary_family_summary(records)
+        self.assertEqual(family_report["manual_reference_family_count"], 2)
+        self.assertEqual(family_report["automatic_comparison_family_count"], 0)
+        self.assertEqual(family_report["eligible_family_count"], 2)
+        self.assertTrue(family_report["policy"]["manual_only_never_mixed_with_offsets"])
+        self.assertTrue(all(
+            item["evidence_type"] == "manual_reference"
+            and item["active_for_learning"]
+            and item["median_offset_pixels"] is None
+            for item in family_report["families"]
+        ))
+
     def test_boundary_offsets_and_layout_features_are_preserved(self):
         report = build_regression_case_inventory([{
             "exam_id": "exam-a",
