@@ -206,10 +206,14 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("HERSTEL GESLAAGD", repair)
         self.assertIn('id="runLearningAnalysis"', repair)
         self.assertIn(r"0\.19\.23", repair)
-        # Het herstel start uitsluitend de programme-updater; het mag nooit
-        # een datamigratie, databaseverwijdering of examensynchronisatie starten.
-        self.assertNotIn("Remove-Item -Recurse", repair)
+        # Het herstel raakt alleen geselecteerde programmabestanden.
+        # Data- en synchronisatiemappen mogen nooit doelpad van een wijziging zijn.
+        self.assertNotIn("Join-Path $appRoot 'data'", repair)
+        self.assertNotIn("Join-Path $appRoot 'synced-data'", repair)
+        self.assertNotIn("Join-Path $appRoot 'test-data'", repair)
         self.assertNotIn("examenverwerker.sqlite3", repair)
+        self.assertIn("raw.githubusercontent.com", repair)
+        self.assertNotIn("api.github.com", repair)
 
 
     def test_import_bundle_key_groups_document_suffixes_after_removing_pdf_extension(self):
