@@ -158,7 +158,7 @@ def _is_managed_program_file(relative_path: str) -> bool:
             or "\\" in relative_path or ":" in relative_path):
         return False
     if path.parts[0] != "examenverwerker" and path.parts[0] not in {
-        "static", "tools", "tests", "learning", "docs", "assets",
+        "static", "templates", "tools", "tests", "learning", "docs", "assets",
         "README.md", "CHANGELOG.md", "requirements.txt",
         "requirements-dev.txt", "start.bat",
         "start.ps1", "start-test.bat", "start-test.ps1",
