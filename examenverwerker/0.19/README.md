@@ -1,4 +1,6 @@
-# Examenverwerker 0.19.22
+# Examenverwerker 0.19.23
+
+Versie 0.19.23 herstelt een fout in de automatische updater: de map `templates/` werd niet bijgewerkt, waardoor de lokale interface achter kon blijven op de ontwikkelbranch. De updater neemt HTML-templates nu mee en een regressietest bewaakt dit.
 
 Versie 0.19.22 herstelt de koppeling met de gesynchroniseerde historische leerdata. Een automatische nulmeting wordt alleen gebruikt als de bewaarde correctie-offsets de huidige handmatige eindgrenzen exact reconstrueren. Bij ontbrekende of niet-verifieerbare automatische grenzen wordt niet achteraf met de huidige detector gereconstrueerd; alleen de handmatige eindgrenzen blijven als visuele referentie beschikbaar.\n\nVersie 0.19.21 verbetert het leren van fragmentgrenzen per exacte gestitchte afbeelding. Automatische en definitieve handmatige grenzen worden alleen vergeleken wanneer de afbeeldingshash overeenkomt. De visuele beoordeling gebruikt witregels, kaders, lijnen, koppen/titels, herhaalde headers/footers en de lokale beeldstructuur. Bij een gewijzigde afbeelding zonder passende automatische nulmeting worden alleen de handmatige eindgrenzen als visuele referentie gebruikt; er worden geen offsets afgeleid. De docent behoudt altijd de controle over elke grens.
 
