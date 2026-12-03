@@ -511,6 +511,30 @@ class LearningTests(unittest.TestCase):
         self.assertNotIn("Teacher title", str(feedback))
         self.assertNotIn("candidate-1", str(feedback))
 
+    def test_context_profile_uses_relative_feedback_from_independent_sources(self):
+        records = []
+        shifts = [(-1, 1), (-1, 0), (0, 1), (-2, 1), (-1, 1)]
+        for index, (start_shift, end_shift) in enumerate(shifts):
+            records.append({
+                "exam_id": f"exam-{index % 3}",
+                "source_hash": f"source-{index}",
+                "stage": "fragment_review",
+                "automatic": {"contexts": [{"suggested_range_size": 4}]},
+                "accepted": {"contexts": [{"accepted_range_size": 5}]},
+                "summary": {
+                    "context_range_changes": [{
+                        "start_shift": start_shift,
+                        "end_shift": end_shift,
+                    }]
+                },
+            })
+        profile = build_context_learning_profile(records)
+        self.assertEqual(profile["examples"], 5)
+        self.assertEqual(profile["independent_exams"], 3)
+        self.assertTrue(profile["active"])
+        self.assertEqual(profile["median_start_shift"], -1)
+        self.assertEqual(profile["median_end_shift"], 1)
+
     def test_context_range_feedback_skips_missing_or_mismatched_candidates(self):
         self.assertIsNone(build_context_range_feedback([], []))
         self.assertIsNone(build_context_range_feedback(
