@@ -36,6 +36,21 @@ foreach ($scriptName in @('rollback-latest.ps1', 'resume-auto-updates.ps1')) {
     }
 }
 
+# Parse ook de eenmalige herstelprocedure. Die wordt door de gebruiker
+# direct uit de repository gedownload wanneer een oude updater niet kan bijwerken.
+$repairScript = Join-Path $appRoot 'tools\repair-analysis-ui.ps1'
+if (-not (Test-Path -LiteralPath $repairScript -PathType Leaf)) {
+    throw "Herstelscript ontbreekt: $repairScript"
+}
+$repairTokens = $null
+$repairErrors = $null
+[System.Management.Automation.Language.Parser]::ParseFile(
+    $repairScript, [ref]$repairTokens, [ref]$repairErrors
+) | Out-Null
+if ($repairErrors.Count -gt 0) {
+    throw "PowerShell-syntaxfout in repair-analysis-ui.ps1 - $($repairErrors[0].Message)"
+}
+
 $launcher = $null
 # Voorkom dat de Windows-rooktest een browservenster opent. De gewone
 # start.bat blijft dit standaard wel doen voor de docent.
