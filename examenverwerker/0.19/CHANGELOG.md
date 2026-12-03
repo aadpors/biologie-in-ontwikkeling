@@ -1,3 +1,13 @@
+# Wijzigingen Examenverwerker 0.19.22
+
+## 0.19.22 — veilige vergelijking met gesynchroniseerde grensleerdata
+- Herken de actuele exportvelden `exam_key`, `source_sha256`, `revision` en `reviewed_at`, naast oudere lokale veldnamen.
+- Selecteer per examen, documenttype en bron-PDF uitsluitend de laatste feedbackrevisie.
+- Gebruik een historische automatische grens alleen wanneer de bijbehorende opgeslagen correctie-offsets de huidige definitieve handmatige boven- en ondergrens exact reconstrueren.
+- Vergelijk uitsluitend grenzen die aantoonbaar bij dezelfde huidige stitched afbeelding horen; niet-overeenkomende historische voorbeelden blijven buiten de vergelijking.
+- Verwijder de reconstructie-fallback met de huidige detector. Als een stitched afbeelding is gewijzigd en geen passende automatische nulmeting beschikbaar is, worden uitsluitend de handmatige eindgrenzen visueel beschreven.
+- Voeg regressietests toe voor de gesynchroniseerde exportschema's, exacte grensverificatie en de gewijzigde-afbeelding-situatie.
+
 # Wijzigingen Examenverwerker 0.19.18
 
 ## 0.19.18 — visuele controle van opgeslagen fragmentgrenzen
