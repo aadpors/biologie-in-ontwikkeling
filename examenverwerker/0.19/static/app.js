@@ -3204,6 +3204,8 @@ async function renderQuestionAnalysisStage() {
     // lijst als expliciete keuze. Anders kan een verwijderde OCR-optie bij
     // het heropenen ongemerkt opnieuw verschijnen.
     const closedDetectionRequest = new Map();
+    const imageDetectionRequest = new Map();
+    const imageAutoDetectionDone = new Set();
     const optionReviewState = new Set(
       result.questions.filter(question => question.options_reviewed).map(question => Number(question.question_number))
     );
@@ -3220,6 +3222,48 @@ async function renderQuestionAnalysisStage() {
       if (revision) {
         revision.value = String(Number(revision.value || 0) + 1);
         revision.dispatchEvent(new Event('change', {bubbles:true}));
+      }
+    };
+
+    const detectAndAssignVisualOptions = async (number, card, force = false) => {
+      if (!force && (optionReviewState.has(number) || imageAutoDetectionDone.has(number))) return;
+      const requestId = (imageDetectionRequest.get(number) || 0) + 1;
+      imageDetectionRequest.set(number, requestId);
+      const status = card.querySelector('[data-closed-detection-status]');
+      if (status) status.textContent = 'Afbeeldingsopties zoeken op de bronpagina…';
+      try {
+        const detected = await api('/api/exams/' + state.examId + '/question-analysis/image-options', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({question_number:number})
+        });
+        if (imageDetectionRequest.get(number) !== requestId
+            || optionReviewState.has(number)
+            || card.querySelector('[data-analysis-type]')?.value !== 'meerkeuze') return;
+        if (!detected.detected) {
+          if (status) status.textContent = detected.message;
+          imageAutoDetectionDone.add(number);
+          return;
+        }
+        const options = optionState.get(number) || [];
+        detected.options.forEach((candidate, index) => {
+          const letter = 'ABCDEF'[index];
+          if (!letter) return;
+          const existing = options.find(option => option.letter === letter);
+          if (existing) {
+            existing.image_data = candidate.image_data;
+            existing.option_type = existing.text ? 'combinatie' : 'afbeelding';
+          } else {
+            options.push({letter, text:'', option_type:'afbeelding', image_data:candidate.image_data});
+          }
+        });
+        optionState.set(number, options);
+        imageAutoDetectionDone.add(number);
+        renderOptionRows(card, number);
+        if (status) status.textContent = detected.message + ' De docent moet elke uitsnede controleren.';
+        notifyOptionChange(card);
+        refreshComplete();
+      } catch (error) {
+        if (status) status.textContent = 'Automatische afbeeldingsherkenning niet gelukt: ' + error.message + '. Selecteer de opties handmatig.';
       }
     };
 
@@ -3279,6 +3323,8 @@ async function renderQuestionAnalysisStage() {
                 <div class="analysis-source-image" data-question="${number}" data-segment-index="${segmentIndex}">
                   <img loading="eager" src="${segment.url}" alt="Vraag ${number}, pagina ${segment.page_number}">
                   <div class="analysis-crop-selection" hidden></div>
+                  <div class="analysis-crop-crosshair horizontal" hidden></div>
+                  <div class="analysis-crop-crosshair vertical" hidden></div>
                 </div>
                 <button type="button" class="quiet analysis-crop-button" data-option-crop="${number}" data-segment-index="${segmentIndex}">Afbeeldingsoptie uit deze pagina selecteren</button>
               </figure>`).join('')}
@@ -3301,10 +3347,13 @@ async function renderQuestionAnalysisStage() {
             <p class="muted" data-closed-detection-status="${number}">${question.closed_answer_form ? 'Herkenningsvoorstel: ' + escapeHtml(question.closed_answer_form) : ''}</p>
             <div class="analysis-options-heading">
               <div><h4 data-option-heading="${number}">${question.question_type === 'gesloten' ? 'Gesloten antwoordalternatieven' : 'Antwoordopties'}</h4><p data-option-description="${number}">${question.question_type === 'gesloten' ? 'Automatisch herkende alternatieven zijn voorstellen. Controleer en corrigeer ze aan de hand van de vraagafbeelding.' : 'Een optie kan tekst, een afbeelding of beide bevatten.'}</p></div>
-              <button type="button" class="quiet" data-option-add-text="${number}" ${(question.options || []).length >= 6 ? 'disabled' : ''}>Tekstantwoord toevoegen</button>
+              <div class="analysis-option-heading-actions">
+                <button type="button" class="quiet" data-option-auto-images="${number}">Afbeeldingen automatisch zoeken</button>
+                <button type="button" class="quiet" data-option-add-text="${number}" ${(question.options || []).length >= 6 ? 'disabled' : ''}>Tekstantwoord toevoegen</button>
+              </div>
             </div>
             <div data-option-list>${optionRows || '<p class="muted">Nog geen antwoordopties vastgelegd. Voeg tekstopties toe of snijd de opties uit de afbeelding.</p>'}</div>
-            <p class="analysis-crop-help" data-crop-help="${number}">Zijn de letters al herkend? Gebruik dan bij die letter de knop ‘Afbeelding toevoegen / vervangen’ en kies de bronpagina. Zijn er nog geen opties? Gebruik de knop onder de vraagafbeelding; nieuwe uitsneden krijgen A tot en met F in volgorde. Sleep daarna een kader om precies één antwoordoptie.</p>
+            <p class="analysis-crop-help" data-crop-help="${number}">Bij een meerkeuzevraag zoekt de verwerker automatisch naar afzonderlijke antwoordfiguren. Controleer de gevonden opties. Als automatische herkenning niet lukt, kies je een bronpagina en sleep je een kader; de uitsnede wordt daarna automatisch tot de buitenste niet-witte pixels bijgesneden. De cursor toont tijdens het selecteren horizontale en verticale hulplijnen.</p>
           </section>
           <p class="analysis-reason">Type: ${escapeHtml(question.type_reason)} Score: ${escapeHtml(question.points_reason)}</p>
           ${question.closed_answer_form ? `<p class="analysis-reason closed-answer-form"><strong>Gesloten antwoordvorm:</strong> ${escapeHtml(question.closed_answer_form)}</p>` : ''}
@@ -3329,6 +3378,12 @@ async function renderQuestionAnalysisStage() {
     // Event delegation houdt de bediening intact wanneer een optiekaart
     // opnieuw wordt opgebouwd na toevoegen, uitsnijden of verwijderen.
     panel.addEventListener('click', event => {
+      const autoImageButton = event.target.closest('[data-option-auto-images]');
+      if (autoImageButton) {
+        const number = Number(autoImageButton.dataset.optionAutoImages);
+        detectAndAssignVisualOptions(number, autoImageButton.closest('[data-analysis-card]'), true);
+        return;
+      }
       const addButton = event.target.closest('[data-option-add-text]');
       if (addButton) {
         const number = Number(addButton.dataset.optionAddText);
@@ -3401,6 +3456,7 @@ async function renderQuestionAnalysisStage() {
         source.classList.remove('is-cropping');
         const overlay = source.querySelector('.analysis-crop-selection');
         if (overlay) overlay.hidden = true;
+        source.querySelectorAll('.analysis-crop-crosshair').forEach(line => line.hidden = true);
       });
       const help = panel.querySelector(`[data-crop-help="${number}"]`);
       if (help) help.textContent = 'Selectie geannuleerd. Je kunt een andere afbeelding kiezen.';
@@ -3454,15 +3510,32 @@ async function renderQuestionAnalysisStage() {
         overlay.style.height = '0';
         source.setPointerCapture(event.pointerId);
       });
+      const horizontalCrosshair = source.querySelector('.analysis-crop-crosshair.horizontal');
+      const verticalCrosshair = source.querySelector('.analysis-crop-crosshair.vertical');
       source.addEventListener('pointermove', event => {
+        const matchesActiveSource = activeCrop
+          && Number(source.dataset.question) === activeCrop.questionNumber
+          && Number(source.dataset.segmentIndex) === activeCrop.segmentIndex;
+        if (matchesActiveSource) {
+          const cursor = point(event);
+          horizontalCrosshair.style.top = cursor.y + 'px';
+          verticalCrosshair.style.left = cursor.x + 'px';
+          horizontalCrosshair.hidden = false;
+          verticalCrosshair.hidden = false;
+        }
         if (!dragSelection || dragSelection.source !== source) return;
         const p = point(event);
         dragSelection.currentX = p.x;
         dragSelection.currentY = p.y;
-        overlay.style.left = `${Math.min(dragSelection.startX,p.x)}px`;
-        overlay.style.top = `${Math.min(dragSelection.startY,p.y)}px`;
-        overlay.style.width = `${Math.abs(p.x-dragSelection.startX)}px`;
-        overlay.style.height = `${Math.abs(p.y-dragSelection.startY)}px`;
+        overlay.style.left = Math.min(dragSelection.startX,p.x) + 'px';
+        overlay.style.top = Math.min(dragSelection.startY,p.y) + 'px';
+        overlay.style.width = Math.abs(p.x-dragSelection.startX) + 'px';
+        overlay.style.height = Math.abs(p.y-dragSelection.startY) + 'px';
+      });
+      source.addEventListener('pointerleave', () => {
+        if (dragSelection?.source === source) return;
+        horizontalCrosshair.hidden = true;
+        verticalCrosshair.hidden = true;
       });
       source.addEventListener('pointercancel', () => {
         if (!dragSelection || dragSelection.source !== source) return;
@@ -3475,6 +3548,7 @@ async function renderQuestionAnalysisStage() {
         dragSelection = null;
         if (source.hasPointerCapture(event.pointerId)) source.releasePointerCapture(event.pointerId);
         overlay.hidden = true;
+        source.querySelectorAll('.analysis-crop-crosshair').forEach(line => line.hidden = true);
 
         const left = Math.min(selection.startX, selection.currentX);
         const top = Math.min(selection.startY, selection.currentY);
@@ -3492,6 +3566,38 @@ async function renderQuestionAnalysisStage() {
         let sy = Math.round(top * scaleY);
         let sw = Math.round(width * scaleX);
         let sh = Math.round(height * scaleY);
+
+        // Snijd automatisch de witte marge binnen het getekende kader weg.
+        const rawCanvas = document.createElement('canvas');
+        rawCanvas.width = Math.max(1, sw);
+        rawCanvas.height = Math.max(1, sh);
+        const rawContext = rawCanvas.getContext('2d', {willReadFrequently:true});
+        rawContext.drawImage(img, sx, sy, sw, sh, 0, 0, rawCanvas.width, rawCanvas.height);
+        const pixelData = rawContext.getImageData(0, 0, rawCanvas.width, rawCanvas.height).data;
+        let minX = rawCanvas.width, minY = rawCanvas.height, maxX = -1, maxY = -1;
+        for (let y = 0; y < rawCanvas.height; y++) {
+          for (let x = 0; x < rawCanvas.width; x++) {
+            const offset = (y * rawCanvas.width + x) * 4;
+            if (pixelData[offset + 3] > 8
+                && (pixelData[offset] < 247 || pixelData[offset + 1] < 247 || pixelData[offset + 2] < 247)) {
+              if (x < minX) minX = x;
+              if (y < minY) minY = y;
+              if (x > maxX) maxX = x;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+        if (maxX >= minX && maxY >= minY) {
+          const padding = 5;
+          const trimLeft = Math.max(0, minX - padding);
+          const trimTop = Math.max(0, minY - padding);
+          const trimRight = Math.min(rawCanvas.width, maxX + padding + 1);
+          const trimBottom = Math.min(rawCanvas.height, maxY + padding + 1);
+          sx += trimLeft;
+          sy += trimTop;
+          sw = trimRight - trimLeft;
+          sh = trimBottom - trimTop;
+        }
         const maxDimension = 1200;
         const resize = Math.min(1, maxDimension / Math.max(sw, sh));
         const canvas = document.createElement('canvas');
@@ -3629,7 +3735,8 @@ async function renderQuestionAnalysisStage() {
             } catch (error) {
               if (status) status.textContent = `Herkenning niet gelukt: ${error.message}. Voeg de alternatieven zo nodig handmatig toe.`;
             }
-          }
+          } else if (input.value === 'meerkeuze' && !optionReviewState.has(number)) {
+            detectAndAssignVisualOptions(number, card);
         }
         refreshComplete();
       });

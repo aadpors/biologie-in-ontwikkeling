@@ -174,6 +174,20 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         self.assertIn(".analysis-option-content textarea", app_css)
         self.assertIn("resize: vertical;", app_css)
 
+    def test_step_four_supports_image_detection_crosshairs_and_nonwhite_crop(self):
+        root = Path(__file__).parents[1]
+        app_js = root.joinpath("static", "app.js").read_text(encoding="utf-8")
+        app_css = root.joinpath("static", "app.css").read_text(encoding="utf-8")
+        main_py = root.joinpath("examenverwerker", "main.py").read_text(encoding="utf-8")
+        self.assertIn("/question-analysis/image-options", app_js)
+        self.assertIn("detectAndAssignVisualOptions(number, card)", app_js)
+        self.assertIn("analysis-crop-crosshair horizontal", app_js)
+        self.assertIn("analysis-crop-crosshair vertical", app_js)
+        self.assertIn("pixelData[offset] < 247", app_js)
+        self.assertIn("detect_visual_answer_options", main_py)
+        self.assertIn(".analysis-crop-crosshair.horizontal", app_css)
+        self.assertIn(".analysis-crop-crosshair.vertical", app_css)
+
 
     def test_vwo_2023_period_1_closed_answer_categories_are_detected(self):
         cases = [

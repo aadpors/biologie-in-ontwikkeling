@@ -967,6 +967,34 @@
   pointer-events: none;
   box-shadow: 0 0 0 1px #fff;
 }
+.analysis-crop-crosshair {
+  position: absolute;
+  z-index: 4;
+  display: block;
+  background: #e33b2f;
+  opacity: .9;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px #fff;
+}
+.analysis-crop-crosshair.horizontal {
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+.analysis-crop-crosshair.vertical {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+.analysis-option-heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: flex-start;
+}
+.analysis-option-heading-actions button {
+  flex: 0 0 auto;
+}
 .analysis-crop-button {
   margin-top: 6px;
   padding: 6px 8px !important;

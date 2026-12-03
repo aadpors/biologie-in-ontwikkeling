@@ -34,7 +34,8 @@ from .question_fragments import (generate_question_fragments, build_stitched_exa
                                   cv_content_end_page, cv_model_start,
                                   trim_bottom_whitespace)
 from .question_analysis import (analyse_questions, detect_closed_answer_options,
-                                _ocr_image_text, validate_question_analysis, build_question_analysis_feedback)
+                                detect_visual_answer_options, _ocr_image_text,
+                                validate_question_analysis, build_question_analysis_feedback)
 from .answer_detection import (analyse_answers, detect_cv_max_points, validate_answer_review,
                                build_answer_review_feedback)
 from .cv_supplement import (analyse_supplement, validate_supplement_review,
@@ -3122,6 +3123,39 @@ def redetect_closed_question_options(exam_id: str, payload: dict):
         "message": ("Antwoordalternatieven voorgesteld; controleer ze aan de hand van de vraagafbeelding."
                     if options else
                     "Geen betrouwbare antwoordvorm herkend. Voeg de alternatieven zo nodig handmatig toe.")
+    }
+
+
+@app.post("/api/exams/{exam_id}/question-analysis/image-options")
+def detect_question_image_options(exam_id: str, payload: dict):
+    """Zoek mogelijke afbeeldingsopties op de bronpagina's van één vraag."""
+    exam = STORE.get_exam(exam_id)
+    if not exam:
+        raise HTTPException(404, "Examen niet gevonden.")
+    number = payload.get("question_number")
+    if not isinstance(number, int):
+        raise HTTPException(422, "Een geldig vraagnummer is vereist.")
+    fragments = get_question_fragments(exam_id)
+    question = next((item for item in fragments.get("questions", [])
+                     if item.get("question_number") == number), None)
+    if question is None:
+        raise HTTPException(404, "Vraagfragment niet gevonden.")
+    image_dir = DATA / "exams" / exam_id / "derived" / "opgaven_fragments"
+    image_paths = [
+        image_dir / segment["filename"]
+        for segment in question.get("segments", [])
+        if segment.get("filename") and (image_dir / segment["filename"]).is_file()
+    ]
+    options = detect_visual_answer_options(image_paths)
+    return {
+        "question_number": number,
+        "options": options,
+        "detected": len(options) >= 2,
+        "message": (
+            f"{len(options)} mogelijke afbeeldingsopties gevonden. Controleer de uitsneden en de volgorde."
+            if len(options) >= 2 else
+            "Geen betrouwbare reeks van meerdere afbeeldingsopties gevonden. Selecteer de afbeeldingen handmatig."
+        ),
     }
 
 
