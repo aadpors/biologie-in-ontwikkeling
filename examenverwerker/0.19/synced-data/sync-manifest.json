@@ -4,9 +4,9 @@
   "files": [
     {
       "path": "examenverwerker/0.19/synced-data/BRONVERMELDINGEN.md",
-      "sha256": "567567ba769d9d8e6e03a5d66a10f43029db00e30ea0757fd911e51064e745c3",
-      "source_sha256": "567567ba769d9d8e6e03a5d66a10f43029db00e30ea0757fd911e51064e745c3",
-      "size_bytes": 584
+      "sha256": "bfd945124bfc70bffe40cde0af18b54d2cd7bf066941652fcf702b14a1bc283b",
+      "source_sha256": "bfd945124bfc70bffe40cde0af18b54d2cd7bf066941652fcf702b14a1bc283b",
+      "size_bytes": 626
     },
     {
       "path": "examenverwerker/0.19/synced-data/README.md",
@@ -16,15 +16,15 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/bronnenregister.json",
-      "sha256": "7e8e2a280427b6eb9e7140963a1d8494142dcd85538a76e92ebb3cbea1caa680",
-      "source_sha256": "7e8e2a280427b6eb9e7140963a1d8494142dcd85538a76e92ebb3cbea1caa680",
-      "size_bytes": 16264
+      "sha256": "8953e9c97eb6ea8340d66a2b367da505d8836e89a919c5232a56816c3a5efa6e",
+      "source_sha256": "8953e9c97eb6ea8340d66a2b367da505d8836e89a919c5232a56816c3a5efa6e",
+      "size_bytes": 17825
     },
     {
       "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-      "sha256": "a042c4595e6fbf107032c66946185f16d628e4cb94013f19a638903c5f7ad506",
-      "source_sha256": "a042c4595e6fbf107032c66946185f16d628e4cb94013f19a638903c5f7ad506",
-      "size_bytes": 858805
+      "sha256": "908f701dea41f6c8c2ee4b8e00fac6be59bf748fb45af80864a297fb17147416",
+      "source_sha256": "908f701dea41f6c8c2ee4b8e00fac6be59bf748fb45af80864a297fb17147416",
+      "size_bytes": 857968
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/BRONVERMELDING.md",
@@ -82,9 +82,9 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/bronvermelding.json",
-      "sha256": "67946755bfc3eab7988c7279ff260108fae7bd266afd940f5025107739e72492",
-      "source_sha256": "67946755bfc3eab7988c7279ff260108fae7bd266afd940f5025107739e72492",
-      "size_bytes": 1173
+      "sha256": "294dafcd683f67e5b860bbc96e4e7d9051b3f142774292dc643e10c87446a3f6",
+      "source_sha256": "294dafcd683f67e5b860bbc96e4e7d9051b3f142774292dc643e10c87446a3f6",
+      "size_bytes": 1382
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/sources/VW-1018-a-23-1-c.pdf",
@@ -15838,15 +15838,15 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/learning/diagnostics.json",
-      "sha256": "d0edfe1860548f597902dde43c708c984db95ad2a51d34eba07e5d12f41e4058",
-      "source_sha256": "d0edfe1860548f597902dde43c708c984db95ad2a51d34eba07e5d12f41e4058",
-      "size_bytes": 252910
+      "sha256": "477be29b25754621b44fbf03b02208e42ba2247d99332bd4a8c9466a38f55e6c",
+      "source_sha256": "477be29b25754621b44fbf03b02208e42ba2247d99332bd4a8c9466a38f55e6c",
+      "size_bytes": 254501
     },
     {
       "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
-      "sha256": "5a73e70efde6d94a188d791959cab5bdfa252d11e50080477fe9ba19c3401346",
-      "source_sha256": "5a73e70efde6d94a188d791959cab5bdfa252d11e50080477fe9ba19c3401346",
-      "size_bytes": 4707034
+      "sha256": "60311f31fadc6c55e7b4d58be1be7891afef5ba8242a0316f8da9714e9937f4e",
+      "source_sha256": "60311f31fadc6c55e7b4d58be1be7891afef5ba8242a0316f8da9714e9937f4e",
+      "size_bytes": 4709972
     }
   ],
   "learning_dataset_schema": "2.1",
@@ -15855,9 +15855,9 @@
     "format": "sqlite3+gzip",
     "schema_version": 1,
     "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-    "sha256": "36ffe69213cd796a028f1b4d842aff1857d47a2feb43a905f3be56049da72c29",
-    "compressed_sha256": "a042c4595e6fbf107032c66946185f16d628e4cb94013f19a638903c5f7ad506",
-    "size_bytes": 6963200,
-    "compressed_size_bytes": 858805
+    "sha256": "ffee1bb7450eaa26fe98981ef8942f0effa605a9d0a1a7d82bac412a01725772",
+    "compressed_sha256": "908f701dea41f6c8c2ee4b8e00fac6be59bf748fb45af80864a297fb17147416",
+    "size_bytes": 6967296,
+    "compressed_size_bytes": 857968
   }
 }
