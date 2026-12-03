@@ -1966,6 +1966,9 @@ def get_stitched_document(exam_id: str, document_type: str):
         proposed = [item for item in proposed if item.get("type") == "vraag"]
 
     white_rows = metadata.get("white_row_ranges") or _white_row_ranges(target)
+    learning_profile = build_boundary_learning_profile(
+        STORE.list_fragment_feedback()
+    ).get(f"{document_type}_stitched_pixels", {})
     if proposed:
         # Net als in stap 3 worden automatische grenzen vóór weergave op
         # volledig witte pixelrijen gelegd. De docent kan ze daarna verfijnen.
@@ -1978,6 +1981,18 @@ def get_stitched_document(exam_id: str, document_type: str):
             ),
             context_candidates_only=True,
         )
+        # Het leerprofiel gebruikt de layout van het ruwe voorstel. De docent
+        # blijft iedere grens controleren; bestaande opgeslagen selecties
+        # worden hierboven bewust niet opnieuw aangepast.
+        for item in proposed:
+            features = stitched_boundary_layout_features(
+                item, metadata.get("pages", []), white_rows
+            )
+            if features:
+                item["layout_features"] = features
+        proposed = apply_stitched_boundary_learning(
+            proposed, learning_profile, white_rows, int(metadata["height"])
+        )
     metadata.update({
         "image_url": f"/api/stitched-document-images/{exam_id}/{document_type}/exam-long.png",
         "document_sha256": document["sha256"],
@@ -1986,6 +2001,11 @@ def get_stitched_document(exam_id: str, document_type: str):
         "selections": saved,
         "proposed_selections": proposed,
         "white_row_ranges": white_rows,
+        "learning_boundary_profile": {
+            "active": bool(learning_profile.get("active")),
+            "examples": int(learning_profile.get("examples", 0)),
+            "independent_exams": int(learning_profile.get("independent_exams", 0)),
+        },
         "segmentation_mode": "saved" if saved else "automatic_proposal",
     })
     return metadata
@@ -2024,19 +2044,72 @@ def save_stitched_document_review(exam_id: str, document_type: str, payload: dic
     if not isinstance(selections, list):
         raise HTTPException(422, "De fragmentselecties ontbreken.")
 
+    document = _document_for_type(exam, document_type)
+    source_path = DATA / document["relative_path"]
+    if STORE.sha256(source_path) != document["sha256"]:
+        raise HTTPException(409, "Het bronbestand is gewijzigd sinds import.")
     stitched_path = DATA / "exams" / exam_id / "derived" / f"{document_type}_stitched" / "exam-long.png"
-    if not stitched_path.is_file():
-        document = _document_for_type(exam, document_type)
-        source_path = DATA / document["relative_path"]
-        start_page, end_page, start_y = _stitched_page_selection(source_path, document_type)
-        _load_or_build_stitched_exam(
+    start_page, end_page, start_y = _stitched_page_selection(source_path, document_type)
+    try:
+        stitched_metadata = _load_or_build_stitched_exam(
             source_path, stitched_path, document["sha256"],
             start_page=start_page, end_page=end_page, start_y=start_y,
             clean_cv=document_type == "correctievoorschrift",
         )
+    except (ValueError, RuntimeError) as exc:
+        raise HTTPException(422, str(exc)) from exc
     with Image.open(stitched_path) as image:
         stitched_height = image.height
-    white_rows = _white_row_ranges(stitched_path)
+    white_rows = stitched_metadata.get("white_row_ranges") or _white_row_ranges(stitched_path)
+    current_image_fingerprint = _stitched_image_fingerprint(stitched_path)
+    previous_evidence = exam["steps"].get(fragments_step_key, {}).get("evidence", {})
+
+    # Houd de oorspronkelijke (niet reeds met leerfeedback verschoven)
+    # voorstellen vast bij de eerste opslag. Zo kunnen volgende autosaves
+    # dezelfde baseline blijven gebruiken en telt herhaald opslaan niet als
+    # een nieuwe handmatige correctie.
+    if (
+        previous_evidence.get("automatic_stitched_image_sha256") == current_image_fingerprint
+        and isinstance(previous_evidence.get("automatic_stitched_selections"), list)
+    ):
+        automatic_baseline = previous_evidence["automatic_stitched_selections"]
+    else:
+        accepted_starts = [
+            item for item in starts.get("evidence", {}).get("candidates", [])
+            if item.get("accepted") and not item.get("removed")
+        ]
+        automatic_baseline = propose_stitched_question_selections(
+            stitched_metadata.get("pages", []), accepted_starts,
+            render_scale=1.25, image_height=stitched_height,
+            pdf_path=source_path,
+        )
+        automatic_baseline = [
+            item for item in automatic_baseline if item.get("type") == "vraag"
+        ]
+        if automatic_baseline:
+            automatic_baseline = normalise_stitched_selections(
+                automatic_baseline, white_rows, stitched_path,
+                image_height=stitched_height,
+                leading_top=min(
+                    (float(page["top"]) for page in stitched_metadata.get("pages", [])),
+                    default=0.0,
+                ),
+                context_candidates_only=True,
+            )
+        compact_baseline = []
+        for item in automatic_baseline:
+            features = stitched_boundary_layout_features(
+                item, stitched_metadata.get("pages", []), white_rows
+            )
+            compact_baseline.append({
+                "id": str(item.get("id") or ""),
+                "type": "vraag",
+                "top": int(item["top"]),
+                "bottom": int(item["bottom"]),
+                "question_numbers": sorted(set(item.get("question_numbers", []))),
+                "layout_features": features,
+            })
+        automatic_baseline = compact_baseline
 
     clean = []
     for index, item in enumerate(selections):
@@ -2073,17 +2146,41 @@ def save_stitched_document_review(exam_id: str, document_type: str, payload: dic
                                 ", ".join(map(str, missing)))
 
     evidence = {
-        **exam["steps"].get(fragments_step_key, {}).get("evidence", {}),
+        **previous_evidence,
         "stitched_selections": clean,
         "stitched_reviewed": bool(payload.get("reviewed")),
+        "automatic_stitched_selections": automatic_baseline,
+        "automatic_stitched_image_sha256": current_image_fingerprint,
         # Verwijder eventuele oude PDF-puntgrenzen uit de eerdere stap-8-
         # interface. De nieuwe review bewaart uitsluitend pixelgrenzen van
         # de volledige lange afbeelding; oude overrides horen niet meer in
         # het nieuwe coördinatenstelsel thuis.
         "boundary_overrides": [],
         "document_sha256": starts.get("evidence", {}).get("document_sha256"),
-        "stitched_image_sha256": _stitched_image_fingerprint(stitched_path),
+        "stitched_image_sha256": current_image_fingerprint,
     }
+    if payload.get("reviewed"):
+        feedback = build_stitched_boundary_feedback(
+            automatic_baseline, clean, stitched_metadata.get("pages", []), white_rows
+        )
+        if feedback:
+            feedback_key = hashlib.sha256(json.dumps(
+                {
+                    "image": current_image_fingerprint,
+                    "accepted": feedback["accepted"],
+                },
+                sort_keys=True, ensure_ascii=False, separators=(",", ":"),
+            ).encode("utf-8")).hexdigest()
+            if previous_evidence.get("stitched_learning_feedback_key") != feedback_key:
+                _record_learning_feedback_if_changed(
+                    exam_id,
+                    f"fragment_boundaries:{document_type}_stitched_pixels",
+                    document["sha256"],
+                    feedback["automatic"],
+                    feedback["accepted"],
+                    feedback["summary"],
+                )
+                evidence["stitched_learning_feedback_key"] = feedback_key
     saved_as_draft = STORE.save_step_draft_preserving_identical_complete(
         exam_id, fragments_step_key, evidence,
         identity_fields=("stitched_selections", "document_sha256", "stitched_image_sha256"),
