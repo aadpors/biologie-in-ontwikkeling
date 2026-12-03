@@ -436,6 +436,55 @@ class WorkflowApplicationTests(unittest.TestCase):
         self.assertTrue(fragments.json()["questions"][0]["stitched"])
         self.assertEqual(fragments.json()["questions"][0]["question_number"], 1)
 
+        # Simuleer dat dezelfde bron-PDF inmiddels een gewijzigde gestitchte
+        # afbeelding heeft opgeleverd, terwijl de vorige automatische grenzen
+        # alleen bij de oude afbeelding hoorden. De laatste docentselectie blijft
+        # behouden, maar mag niet met opnieuw berekende grenzen worden vergeleken.
+        stale_evidence = {
+            **saved_evidence,
+            "stitched_image_sha256": "stale-image-hash",
+            "automatic_stitched_image_sha256": "stale-image-hash",
+            "boundary_baseline_image_sha256": "stale-image-hash",
+        }
+        main.STORE.save_step_draft(exam_id, "uitwerk_fragments", stale_evidence)
+
+        refreshed = self.client.get(
+            f"/api/exams/{exam_id}/stitched-document/uitwerkbijlage"
+        )
+        self.assertEqual(refreshed.status_code, 200, refreshed.text)
+        self.assertEqual(refreshed.json()["boundary_baseline_source"], "manual_only")
+        self.assertEqual(refreshed.json()["automatic_stitched_selections"], [])
+        self.assertTrue(refreshed.json()["selection_warning"])
+
+        manual_payload = {
+            "selections": refreshed.json()["selections"],
+            "reviewed": True,
+            "automatic_stitched_selections": [],
+            "detector_stitched_selections": [],
+            "boundary_baseline_source": "manual_only",
+            "boundary_baseline_image_sha256": refreshed.json()["stitched_image_sha256"],
+        }
+        with patch.object(
+            main,
+            "_build_visual_stitched_detector_proposals",
+            side_effect=AssertionError("Manual-only herstel mag de detector niet opnieuw draaien."),
+        ):
+            manual_saved = self.client.post(
+                f"/api/exams/{exam_id}/stitched-document/uitwerkbijlage/review",
+                json=manual_payload,
+            )
+        self.assertEqual(manual_saved.status_code, 200, manual_saved.text)
+        manual_evidence = main.STORE.get_exam(exam_id)["steps"]["uitwerk_fragments"]["evidence"]
+        self.assertEqual(manual_evidence["boundary_baseline_source"], "manual_only")
+        self.assertEqual(manual_evidence["automatic_stitched_selections"], [])
+        manual_feedback = main.STORE.list_fragment_feedback(
+            "fragment_boundaries:uitwerkbijlage_stitched_pixels"
+        )[-1]
+        self.assertFalse(manual_feedback["automatic"]["baseline_available"])
+        self.assertTrue(manual_feedback["summary"]["manual_only"])
+        self.assertNotIn("start_offset", str(manual_feedback["accepted"]))
+        self.assertNotIn("end_offset", str(manual_feedback["accepted"]))
+
     def test_legacy_automatic_context_link_is_repaired_without_changing_manual_links(self):
         """Heropenen van oude examens herstelt alleen de oude automatische koppeling."""
         selections = [
