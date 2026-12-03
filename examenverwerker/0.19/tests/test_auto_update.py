@@ -76,6 +76,63 @@ class AutomaticUpdateTests(unittest.TestCase):
             {"examenverwerker/main.py": "abc", "templates/index.html": "tpl"},
         )
 
+    def test_upgrade_installs_html_template_missing_from_previous_updater_inventory(self):
+        """Een oude installatie moet de nieuwe bibliotheektemplate alsnog ophalen."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            old_template = root / "templates" / "index.html"
+            old_template.parent.mkdir(parents=True)
+            old_template.write_text("<html>oude bibliotheek</html>", encoding="utf-8")
+
+            # Een lokale gegevensmap die niet door de programmaupdater beheerd
+            # wordt, moet tijdens dezelfde update byte-identiek behouden blijven.
+            local_exam = root / "data" / "exams" / "keep" / "source.pdf"
+            local_exam.parent.mkdir(parents=True)
+            local_exam.write_bytes(b"lokale examenbron")
+
+            previous_state = {
+                "repository": "aadpors/biologie-in-ontwikkeling",
+                "branch": "bouw/examenverwerker-0.19-voorzichtig",
+                "commit": "previous-commit",
+                # De oude updater had templates/index.html nooit in deze lijst.
+                "managed_files": [],
+            }
+            (root / STATE_FILE).write_text(
+                json.dumps(previous_state), encoding="utf-8"
+            )
+
+            new_template = b'<html><button id="runLearningAnalysis">Analyse</button></html>'
+            commit_payload = {
+                "sha": "new-commit",
+                "commit": {"tree": {"sha": "new-tree"}},
+            }
+            tree_payload = {"tree": [{
+                "path": "examenverwerker/0.19/templates/index.html",
+                "type": "blob",
+                "sha": _git_blob_sha(new_template),
+                "size": len(new_template),
+            }]}
+
+            from unittest.mock import patch
+            with patch(
+                "examenverwerker.auto_update._api_json",
+                side_effect=[commit_payload, tree_payload],
+            ), patch(
+                "examenverwerker.auto_update._download_git_blob",
+                return_value=new_template,
+            ):
+                result = check_and_apply(root)
+
+            self.assertTrue(result["updated"])
+            self.assertEqual(
+                old_template.read_bytes(),
+                new_template,
+                "De eerder niet-beheerde HTML-template moet worden geïnstalleerd.",
+            )
+            state = json.loads((root / STATE_FILE).read_text(encoding="utf-8"))
+            self.assertIn("templates/index.html", state["managed_files"])
+            self.assertEqual(local_exam.read_bytes(), b"lokale examenbron")
+
     def test_truncated_remote_tree_is_rejected(self):
         from examenverwerker.auto_update import UpdateError
         with self.assertRaises(UpdateError):
