@@ -14,7 +14,7 @@ posities aanpassen wanneer meerdere vergelijkbare bladspiegels zijn beoordeeld.
 from __future__ import annotations
 
 from collections import defaultdict
-from typing import Any
+from typing import Any, Callable
 
 from .stitched_visual_features import boundary_visual_features, stitched_selection_visual_features
 
@@ -425,6 +425,242 @@ def build_stitched_boundary_feedback(
         },
     }
 
+
+
+def build_manual_boundary_reference_feedback(
+    accepted_selections: list[dict[str, Any]],
+    page_metadata: list[dict[str, Any]],
+    white_row_ranges: list[list[int]],
+    *,
+    selection_type: str | None = None,
+    visual_index: dict[str, Any] | None = None,
+) -> dict[str, Any] | None:
+    """Leg uitsluitend de handmatige eindgrenzen vast als positieve visuele voorbeelden.
+
+    Gebruik dit wanneer de gestitchte afbeelding is gewijzigd en er geen
+    automatische nulmeting van diezelfde afbeelding bestaat. Er wordt dan
+    nadrukkelijk geen offset of foutcorrectie afgeleid. Alleen kenmerken die
+    zichtbaar zijn rond de definitieve boven- en onderrand worden bewaard.
+    """
+    if not isinstance(accepted_selections, list):
+        return None
+    examples = []
+    for item in accepted_selections:
+        if not isinstance(item, dict) or item.get("type") not in {"vraag", "context"}:
+            continue
+        if selection_type and item.get("type") != selection_type:
+            continue
+        try:
+            top = float(item["top"])
+            bottom = float(item["bottom"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not (0 <= top < bottom):
+            continue
+        geometry = stitched_boundary_layout_features(
+            item, page_metadata, white_row_ranges
+        )
+        visual = (
+            stitched_selection_visual_features(visual_index, item)
+            if visual_index is not None else {}
+        )
+        top_features = dict(visual.get("top") or {})
+        bottom_features = dict(visual.get("bottom") or {})
+        # Ook wanneer PDF-tekstextractie of tekenobjecten ontbreken, blijft
+        # de handmatige eindgrens als geometrisch voorbeeld behouden.
+        if not geometry and not top_features and not bottom_features:
+            continue
+        examples.append({
+            "layout_features": geometry,
+            "accepted_start_layout_features": top_features,
+            "accepted_end_layout_features": bottom_features,
+        })
+    if not examples:
+        return None
+    return {
+        "automatic": {"baseline_available": False},
+        "accepted": {"examples": examples},
+        "summary": {
+            "reviewed_by_user": True,
+            "manual_only": True,
+            "baseline_source": "manual_only",
+            "reviewed_boundary_count": len(examples) * 2,
+            "reviewed_fragment_count": len(examples),
+            "coordinate_system": "stitched_image_pixels",
+            "visual_features_included": bool(visual_index is not None),
+        },
+    }
+
+
+def _manual_reference_match(
+    profiles: dict[str, Any],
+    edge: str,
+    features: dict[str, Any] | None,
+) -> int:
+    """Return visual-family specificity for a previously approved manual edge."""
+    if not isinstance(features, dict) or not features:
+        return 0
+    exact_key, core_key = _visual_edge_keys(features)
+    edge_profiles = profiles.get(edge) or {}
+    exact = edge_profiles.get(exact_key)
+    if exact and exact.get("active"):
+        return 2
+    core = edge_profiles.get(core_key)
+    if core and core.get("active"):
+        return 1
+    return 0
+
+
+def apply_stitched_manual_reference_learning(
+    selections: list[dict[str, Any]],
+    profiles_by_type: dict[str, dict[str, Any]],
+    white_row_ranges: list[list[int]],
+    image_height: int,
+    feature_lookup: Callable[[int, str], dict[str, str]],
+    page_metadata: list[dict[str, Any]] | None = None,
+    *,
+    search_radius: int = 40,
+    minimum_fragment_height: int = 12,
+) -> list[dict[str, Any]]:
+    """Verplaats een nieuw voorstel alleen naar een nabijgelegen bekende goede rand.
+
+    De positieve visuele voorbeelden zijn afkomstig van handmatige eindresultaten
+    waarvoor geen automatische nulmeting bestond. Er wordt alleen gezocht op
+    volledig witte rijen, binnen dezelfde bronpagina en binnen een kleine lokale
+    straal. Bestaande, opgeslagen docentselecties worden nooit door deze helper
+    verwerkt: de functie hoort uitsluitend bij de generator voor nieuwe voorstellen.
+    """
+    if not selections or not white_row_ranges:
+        return [dict(item) for item in selections]
+
+    page_metadata = page_metadata or []
+
+    def page_for(position: int) -> int | None:
+        matches = [
+            page for page in page_metadata
+            if float(page.get("top", 0)) <= position <= float(page.get("bottom", 0))
+        ]
+        if not matches:
+            return None
+        return int(matches[0].get("page_number") or 0) or None
+
+    top_rows = sorted({int(end) for _start, end in white_row_ranges})
+    bottom_rows = sorted({int(start) for start, _end in white_row_ranges})
+    result = [dict(item) for item in selections]
+
+    def best_local_row(
+        current: int,
+        edge: str,
+        rows: list[int],
+        profile: dict[str, Any],
+        lower: int,
+        upper: int,
+    ) -> tuple[int, int]:
+        manual_profiles = profile.get("manual_reference_profiles") or {}
+        if not manual_profiles.get(edge):
+            return current, 0
+        current_page = page_for(current)
+        current_features = feature_lookup(current, edge)
+        current_match = _manual_reference_match(manual_profiles, edge, current_features)
+        choices = []
+        for candidate in rows:
+            if candidate < lower or candidate > upper or abs(candidate - current) > search_radius:
+                continue
+            if current_page is not None and page_for(candidate) not in {None, current_page}:
+                continue
+            features = feature_lookup(candidate, edge)
+            specificity = _manual_reference_match(manual_profiles, edge, features)
+            if specificity:
+                choices.append((specificity, -abs(candidate - current), candidate))
+        if not choices:
+            return current, current_match
+        specificity, _distance, chosen = max(choices)
+        # Keep a boundary already supported by an equally specific family.
+        if current_match >= specificity:
+            return current, current_match
+        return int(chosen), int(specificity)
+
+    # Work question fragments as a sequence so a learned edge cannot create
+    # overlap or invert a fragment. Context fragments are constrained locally
+    # as well, but are never allowed to cross a source-page boundary.
+    ordered_questions = sorted(
+        (item for item in result if item.get("type") == "vraag"),
+        key=lambda item: (float(item.get("top", 0)), float(item.get("bottom", 0))),
+    )
+    for index, item in enumerate(ordered_questions):
+        profile = profiles_by_type.get("vraag") or {}
+        old_top, old_bottom = int(item["top"]), int(item["bottom"])
+        previous_bottom = int(ordered_questions[index - 1]["bottom"]) if index else 0
+        next_top = int(ordered_questions[index + 1]["top"]) if index + 1 < len(ordered_questions) else image_height
+        new_top, top_match = best_local_row(
+            old_top, "top", top_rows, profile,
+            previous_bottom, min(old_bottom - minimum_fragment_height, image_height - 1),
+        )
+        new_bottom, bottom_match = best_local_row(
+            old_bottom, "bottom", bottom_rows, profile,
+            new_top + minimum_fragment_height, next_top,
+        )
+        if new_bottom - new_top < minimum_fragment_height or new_bottom > next_top:
+            new_top, new_bottom = old_top, old_bottom
+        item["top"], item["bottom"] = new_top, new_bottom
+        if new_top != old_top or new_bottom != old_bottom:
+            item["manual_reference_adjusted"] = True
+        item["manual_reference_support"] = {
+            "top": top_match,
+            "bottom": bottom_match,
+        }
+
+    # Context proposals use their own reference family and remain between the
+    # neighbouring question fragments, if those are present.
+    ordered_contexts = [item for item in result if item.get("type") == "context"]
+    for item in ordered_contexts:
+        profile = profiles_by_type.get("context") or {}
+        old_top, old_bottom = int(item["top"]), int(item["bottom"])
+        previous_questions = [
+            question for question in ordered_questions
+            if int(question["bottom"]) <= old_top
+        ]
+        next_questions = [
+            question for question in ordered_questions
+            if int(question["top"]) >= old_bottom
+        ]
+        lower = int(max(previous_questions, key=lambda x: x["bottom"])["bottom"]) if previous_questions else 0
+        upper = int(min(next_questions, key=lambda x: x["top"])["top"]) if next_questions else image_height
+        new_top, top_match = best_local_row(
+            old_top, "top", top_rows, profile, lower, min(old_bottom - minimum_fragment_height, upper - minimum_fragment_height)
+        )
+        new_bottom, bottom_match = best_local_row(
+            old_bottom, "bottom", bottom_rows, profile, new_top + minimum_fragment_height, upper
+        )
+        if new_bottom - new_top < minimum_fragment_height or new_top < lower or new_bottom > upper:
+            new_top, new_bottom = old_top, old_bottom
+        item["top"], item["bottom"] = new_top, new_bottom
+        if new_top != old_top or new_bottom != old_bottom:
+            item["manual_reference_adjusted"] = True
+        item["manual_reference_support"] = {
+            "top": top_match,
+            "bottom": bottom_match,
+        }
+
+    # A final safeguard protects all question fragments from overlapping after
+    # a series of locally selected white rows.
+    for index in range(1, len(ordered_questions)):
+        previous = ordered_questions[index - 1]
+        current = ordered_questions[index]
+        if float(previous["bottom"]) > float(current["top"]):
+            current["top"] = int(selections[
+                next(i for i, original in enumerate(selections)
+                     if original.get("id") == current.get("id"))
+            ]["top"])
+            current["bottom"] = int(selections[
+                next(i for i, original in enumerate(selections)
+                     if original.get("id") == current.get("id"))
+            ]["bottom"])
+            current.pop("manual_reference_adjusted", None)
+    return sorted(
+        result,
+        key=lambda item: (float(item.get("top", 0)), 0 if item.get("type") == "context" else 1),
+    )
 
 
 def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, Any]:
