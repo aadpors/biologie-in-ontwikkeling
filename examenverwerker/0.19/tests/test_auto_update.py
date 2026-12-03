@@ -29,6 +29,7 @@ class AutomaticUpdateTests(unittest.TestCase):
         for path in (
             "examenverwerker/main.py",
             "static/app.js",
+            "templates/index.html",
             "tools/auto_update.py",
             "learning/README.md",
             "docs/update-guide.md",
@@ -61,6 +62,8 @@ class AutomaticUpdateTests(unittest.TestCase):
         tree = {"tree": [
             {"path": "examenverwerker/0.19/examenverwerker/main.py",
              "type": "blob", "sha": "abc"},
+            {"path": "examenverwerker/0.19/templates/index.html",
+             "type": "blob", "sha": "tpl"},
             {"path": "examenverwerker/0.19/synced-data/data.json",
              "type": "blob", "sha": "def"},
             {"path": "examenverwerker/0.18/main.py",
@@ -70,7 +73,7 @@ class AutomaticUpdateTests(unittest.TestCase):
         ]}
         self.assertEqual(
             _remote_files(tree),
-            {"examenverwerker/main.py": "abc"},
+            {"examenverwerker/main.py": "abc", "templates/index.html": "tpl"},
         )
 
     def test_truncated_remote_tree_is_rejected(self):
