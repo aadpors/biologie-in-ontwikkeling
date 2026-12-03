@@ -827,7 +827,7 @@ def layout_family_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def visual_boundary_family_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
-    """Groepeer automatische grenskenmerken per documenttype en grenszijde."""
+    """Groepeer automatische vergelijkingen en handmatige referenties per randzijde."""
     allowed_visual = {
         "page_shape": {"portrait", "landscape", "square"},
         "page_zone": {"upper", "middle", "lower"},
@@ -841,67 +841,99 @@ def visual_boundary_family_summary(records: list[dict[str, Any]]) -> dict[str, A
         "inner_ink_density": {"unknown", "low", "medium", "high"},
         "outer_ink_density": {"unknown", "low", "medium", "high"},
     }
-    groups: dict[tuple[str, str, str], dict[str, Any]] = {}
+    groups: dict[tuple[str, str, str, str], dict[str, Any]] = {}
     skipped = 0
+
+    def safe_features(raw: Any) -> dict[str, str]:
+        if not isinstance(raw, dict):
+            return {}
+        return {
+            key: value for key, allowed_values in allowed_visual.items()
+            if isinstance((value := raw.get(key)), str) and value in allowed_values
+        }
 
     for record in latest_feedback_snapshots(records):
         stage = str(record.get("stage", "unknown"))
         if not stage.startswith("fragment_boundaries:"):
             continue
+        document_type = stage.split(":", 1)[1]
         examples = (record.get("accepted") or {}).get("examples", [])
         if not isinstance(examples, list):
             continue
+        manual_only = bool((record.get("summary") or {}).get("manual_only"))
+
         for example in examples:
             if not isinstance(example, dict):
                 skipped += 1
                 continue
-            for edge, feature_field, offset_field in (
-                ("top", "start_layout_features", "start_offset"),
-                ("bottom", "end_layout_features", "end_offset"),
+            for edge, automatic_field, accepted_field, offset_field in (
+                ("top", "start_layout_features", "accepted_start_layout_features", "start_offset"),
+                ("bottom", "end_layout_features", "accepted_end_layout_features", "end_offset"),
             ):
-                raw = example.get(feature_field)
-                if not isinstance(raw, dict):
-                    continue
-                features = {
-                    key: value for key, allowed_values in allowed_visual.items()
-                    if isinstance((value := raw.get(key)), str) and value in allowed_values
-                }
-                if not features:
-                    skipped += 1
-                    continue
+                automatic = safe_features(example.get(automatic_field))
+                accepted = safe_features(example.get(accepted_field))
                 offset = example.get(offset_field)
-                if not isinstance(offset, (int, float)) or isinstance(offset, bool):
-                    continue
-                if isinstance(offset, float) and not math.isfinite(offset):
-                    continue
+
+                if manual_only:
+                    # Zonder automatische nulmeting is dit uitsluitend een
+                    # positieve referentie van de definitieve handmatige rand.
+                    features = accepted
+                    mode = "manual_reference"
+                    if not features:
+                        skipped += 1
+                        continue
+                else:
+                    # Voor vergelijkingsvoorbeelden zijn automatische en
+                    # geaccepteerde kenmerken samen nodig om de correctie te
+                    # verklaren. Oude records zonder visuele data worden apart
+                    # door de geometrische regressie-inventaris afgehandeld.
+                    features = automatic or accepted
+                    mode = "automatic_comparison"
+                    if not features or not isinstance(offset, (int, float)) or isinstance(offset, bool):
+                        continue
+                    if isinstance(offset, float) and not math.isfinite(offset):
+                        continue
+
                 signature = json.dumps(
                     features, sort_keys=True, separators=(",", ":"), ensure_ascii=False
                 )
-                key = (stage.split(":", 1)[1], edge, signature)
+                key = (document_type, edge, mode, signature)
                 bucket = groups.setdefault(key, {
-                    "features": features, "offsets": [], "exam_ids": set(),
+                    "features": features,
+                    "offsets": [],
+                    "exam_ids": set(),
+                    "reference_examples": 0,
                 })
-                bucket["offsets"].append(float(offset))
+                if mode == "automatic_comparison":
+                    bucket["offsets"].append(float(offset))
+                else:
+                    bucket["reference_examples"] += 1
                 exam_id = record.get("exam_id")
                 if exam_id:
                     bucket["exam_ids"].add(str(exam_id))
 
     families = []
-    for (document_type, edge, _signature), bucket in groups.items():
-        count = len(bucket["offsets"])
+    for (document_type, edge, mode, _signature), bucket in groups.items():
+        offset_count = len(bucket["offsets"])
+        reference_count = bucket["reference_examples"]
         exam_count = len(bucket["exam_ids"])
+        example_count = offset_count if mode == "automatic_comparison" else reference_count
         families.append({
             "document_type": document_type,
             "edge": edge,
             "features": bucket["features"],
-            "example_count": count,
+            "evidence_type": mode,
+            "example_count": example_count,
             "independent_exam_count": exam_count,
-            "median_offset_pixels": round(float(median(bucket["offsets"])), 2),
-            "active_for_learning": count >= 5 and exam_count >= 3,
+            "median_offset_pixels": (
+                round(float(median(bucket["offsets"])), 2)
+                if bucket["offsets"] else None
+            ),
+            "active_for_learning": example_count >= 5 and exam_count >= 3,
         })
     families.sort(
         key=lambda item: (
-            item["document_type"], item["edge"],
+            item["document_type"], item["edge"], item["evidence_type"],
             -item["independent_exam_count"], -item["example_count"],
         )
     )
@@ -909,6 +941,12 @@ def visual_boundary_family_summary(records: list[dict[str, Any]]) -> dict[str, A
         "families": families,
         "family_count": len(families),
         "eligible_family_count": sum(item["active_for_learning"] for item in families),
+        "automatic_comparison_family_count": sum(
+            item["evidence_type"] == "automatic_comparison" for item in families
+        ),
+        "manual_reference_family_count": sum(
+            item["evidence_type"] == "manual_reference" for item in families
+        ),
         "skipped_examples": skipped,
         "minimum_examples": 5,
         "minimum_independent_exams": 3,
@@ -916,6 +954,7 @@ def visual_boundary_family_summary(records: list[dict[str, Any]]) -> dict[str, A
             "automatic_and_accepted_edge_features_separated": True,
             "document_types_separated": True,
             "top_and_bottom_separated": True,
+            "manual_only_never_mixed_with_offsets": True,
             "exam_ids_excluded": True,
             "question_and_answer_text_excluded": True,
             "no_detector_changes": True,
