@@ -149,7 +149,7 @@ Na een volledig geslaagde GitHub Actions-test bouwt de ontwikkelbranch automatis
 een Windows-testpakket. Open de [workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml),
 selecteer de meest recente geslaagde run voor branch
 `bouw/examenverwerker-0.19-voorzichtig` en download het artifact
-**examenverwerker-0.19.22-test**. Het artifact bevat de appbestanden direct
+**examenverwerker-0.19.23-test**. Het artifact bevat de appbestanden direct
 (geen tweede ZIP). Pak het artifact één keer uit in een eigen testmap en start
 daarna `start-test.bat`.
 
@@ -162,7 +162,7 @@ beoordeeld en samengevoegd.
 
 - Start de applicatie vanuit deze map met `start.bat` of `start.ps1`. De scripts tonen bij het starten de versie en de lokale URL.
 - De startprocedure zoekt een vrije poort vanaf 8000 tot en met 8010. Als bijvoorbeeld een oudere instantie nog op poort 8000 draait, wordt deze niet afgesloten; de nieuwe instantie start op 8001. De browser wordt naar de nieuwe instantie geleid.
-- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.22** staan.
+- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.23** staan.
 - Als geen vrije poort wordt gevonden, sluit dan een oude lokale examenverwerker en start opnieuw. Er worden nooit automatisch bestaande processen beëindigd.
 
 
@@ -202,6 +202,8 @@ De analyse is adviserend. Zij verandert geen detector, workflowregel of docentbe
 De Windows-startbestanden controleren automatisch op een nieuwere programmaversie op de vaste branch `bouw/examenverwerker-0.19-voorzichtig`. Daarvoor zijn Git, fetch en pull niet nodig. De updater haalt alleen gewijzigde programmabestanden op en controleert ieder bestand met de Git-blobhash voordat het wordt geïnstalleerd.
 
 De updatecontrole wordt uitgevoerd voordat de lokale webserver start. De applicatie wordt dus niet tijdens een actieve examensessie overschreven. Als GitHub niet bereikbaar is, start de laatst geïnstalleerde versie gewoon door. De eerste keer wordt de kleine updater automatisch opgehaald vanuit de openbare repository.
+
+Bij een bestaande 0.19.22-installatie kan de eerste start de updater zelf vernieuwen. Start de app daarna nog een keer: de vernieuwde updater haalt dan ook de HTML-templates op. Bij latere updates worden templates direct meegenomen.
 
 De updater werkt alleen programmabestanden bij. De gedeelde examendatabase, bron-PDF's, lokale synchronisatiebestanden, GitHub-token, instellingen en Python-omgeving blijven buiten de update. Van de laatste vijf programmaupdates worden rollbacksets bewaard. Een rollback herstelt de applicatiecode en de vorige updaterstatus; de kleine bootstraplaag (updater, start-/beheerbestanden en rollbackinstructies) blijft actueel zodat de rollbackpauze blijft werken. Examendata wordt nooit teruggezet of overschreven.
 
