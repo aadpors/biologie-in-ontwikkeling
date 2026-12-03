@@ -474,11 +474,6 @@ def detect_question_type(text: str, options: list[dict[str, str]]) -> tuple[str,
         if phrase in lowered:
             return "gesloten", f"De tekst bevat de gesloten antwoordvorm {label}."
 
-    closed_options = detect_closed_answer_options(text)
-    if len(closed_options) >= 2:
-        labels = " / ".join(option["text"] for option in closed_options)
-        return "gesloten", f"De tekst bevat gesloten antwoordalternatieven: {labels}."
-
     # Een gesloten antwoordpaar met een gedeeld kernbegrip (bijvoorbeeld
     # "wel een conclusie of geen conclusie") wordt door detect_options ook
     # als twee kandidaten A/B teruggegeven. Dat zijn geen meerkeuzeopties:
@@ -492,6 +487,11 @@ def detect_question_type(text: str, options: list[dict[str, str]]) -> tuple[str,
     )
     if binary_closed_pair:
         return "gesloten", "De tekst bevat een expliciet wel/geen-paar met hetzelfde kernbegrip."
+
+    closed_options = detect_closed_answer_options(text)
+    if len(closed_options) >= 2:
+        labels = " / ".join(option["text"] for option in closed_options)
+        return "gesloten", f"De tekst bevat gesloten antwoordalternatieven: {labels}."
 
     # Een vraag kan expliciet meerkeuze zijn zonder dat de antwoordopties als
     # losse tekstregels zijn geëxtraheerd. De vraagformulering is dan genoeg
@@ -606,32 +606,41 @@ def detect_visual_answer_options(image_paths: list[str | Path]) -> list[dict[str
             continue
         gray = image.convert("L")
         pixels = gray.load()
-        row_minimum = max(3, round(width * 0.0025))
+
+        # Het bovenste deel van een vraagfragment bevat meestal de vraagtekst;
+        # het onderste deel de antwoordfiguren. De marge is bewust ruim zodat
+        # een figuur die direct onder de vraagzin staat niet wordt afgesneden.
+        scan_top = round(height * 0.12)
+        scan_bottom = round(height * 0.84)
+        row_minimum = max(1, round(width * 0.001))
         active_rows = [
             sum(1 for x in range(width) if pixels[x, y] < 245) >= row_minimum
-            for y in range(height)
+            for y in range(scan_top, scan_bottom)
         ]
-        y_runs = _projection_runs(active_rows, max_gap=10)
+        y_runs = [
+            (start + scan_top, finish + scan_top)
+            for start, finish in _projection_runs(active_rows, max_gap=5)
+        ]
         candidates: list[dict[str, Any]] = []
         for y0, y1 in y_runs:
             band_height = y1 - y0
-            if band_height < max(28, round(height * 0.045)) or band_height > height * 0.45:
+            if band_height < max(24, round(height * 0.035)) or band_height > height * 0.35:
                 continue
-            column_minimum = max(2, round(band_height * 0.012))
+            column_minimum = max(1, round(band_height * 0.008))
             active_columns = [
                 sum(1 for y in range(y0, y1) if pixels[x, y] < 245) >= column_minimum
                 for x in range(width)
             ]
-            for x0, x1 in _projection_runs(active_columns, max_gap=18):
+            for x0, x1 in _projection_runs(active_columns, max_gap=24):
                 region_width = x1 - x0
                 region_height = y1 - y0
-                if region_width < max(55, round(width * 0.09)):
+                if region_width < max(45, round(width * 0.08)):
                     continue
-                if region_width > width * 0.72:
+                if region_width > width * 0.75:
                     continue
-                if region_height < max(30, round(height * 0.04)):
+                if region_height < max(25, round(height * 0.035)):
                     continue
-                if region_width * region_height < width * height * 0.002:
+                if region_width * region_height < width * height * 0.0015:
                     continue
                 region = image.crop((x0, y0, x1, y1))
                 mask = region.convert("L").point(lambda value: 255 if value < 245 else 0)
