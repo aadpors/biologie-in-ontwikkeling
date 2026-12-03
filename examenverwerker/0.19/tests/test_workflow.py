@@ -255,6 +255,63 @@ class WorkflowApplicationTests(unittest.TestCase):
         self.assertIn("vraag 28", fragments.json()["detail"])
         self.assertIn("stap 7", fragments.json()["detail"])
 
+    def test_stitched_baseline_is_ignored_when_image_fingerprint_has_changed(self):
+        old_baseline = [{
+            "id": "q1", "type": "vraag", "top": 100, "bottom": 200,
+            "question_numbers": [1],
+        }]
+        previous = {
+            "stitched_selections": [{
+                "id": "q1", "type": "vraag", "top": 110, "bottom": 210,
+                "question_numbers": [1],
+            }],
+            "automatic_stitched_image_sha256": "old-image-sha",
+            "automatic_stitched_selections": old_baseline,
+            "detector_stitched_selections": old_baseline,
+            "boundary_baseline_source": "captured_displayed_proposal",
+        }
+        stale_payload = {
+            "automatic_stitched_selections": old_baseline,
+            "detector_stitched_selections": old_baseline,
+            "boundary_baseline_source": "captured_displayed_proposal",
+            "boundary_baseline_image_sha256": "old-image-sha",
+        }
+
+        displayed, detector, source = main._boundary_baseline_from_request(
+            stale_payload,
+            previous,
+            image_hash="new-image-sha",
+            image_height=500,
+            white_rows=[[90, 100], [190, 200], [200, 210], [210, 220]],
+            allow_context=False,
+        )
+
+        self.assertEqual(displayed, [])
+        self.assertEqual(detector, [])
+        self.assertEqual(source, "manual_only")
+
+    def test_stitched_baseline_uses_captured_auto_positions_for_same_image(self):
+        automatic = [{
+            "id": "q1", "type": "vraag", "top": 100, "bottom": 200,
+            "question_numbers": [1],
+        }]
+        result = main._boundary_baseline_from_request(
+            {
+                "automatic_stitched_selections": automatic,
+                "detector_stitched_selections": automatic,
+                "boundary_baseline_source": "captured_displayed_proposal",
+                "boundary_baseline_image_sha256": "same-image-sha",
+            },
+            {},
+            image_hash="same-image-sha",
+            image_height=300,
+            white_rows=[[90, 100], [190, 200]],
+            allow_context=False,
+        )
+        self.assertEqual(result[0][0]["top"], 100)
+        self.assertEqual(result[0][0]["bottom"], 200)
+        self.assertEqual(result[2], "captured_displayed_proposal")
+
     def test_step_six_uses_stitched_workbook_selections_for_final_fragments(self):
         """Stap 6 gebruikt dezelfde doorlopende selectiewerkruimte als stap 3."""
         opgaven = fitz.open()
@@ -333,6 +390,7 @@ class WorkflowApplicationTests(unittest.TestCase):
                 "automatic_stitched_selections": displayed_baseline,
                 "detector_stitched_selections": detector_baseline,
                 "boundary_baseline_source": stitched.json()["boundary_baseline_source"],
+                "boundary_baseline_image_sha256": stitched.json()["stitched_image_sha256"],
             },
         )
         self.assertEqual(saved_selection.status_code, 200, saved_selection.text)
