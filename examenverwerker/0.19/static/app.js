@@ -3737,6 +3737,7 @@ async function renderQuestionAnalysisStage() {
             }
           } else if (input.value === 'meerkeuze' && !optionReviewState.has(number)) {
             detectAndAssignVisualOptions(number, card);
+          }
         }
         refreshComplete();
       });

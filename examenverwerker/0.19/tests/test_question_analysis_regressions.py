@@ -4,6 +4,7 @@ from pathlib import Path
 
 from examenverwerker.question_analysis import (
     analyse_questions,
+    detect_closed_answer_form,
     detect_closed_answer_options,
     detect_options,
     detect_question_type,
