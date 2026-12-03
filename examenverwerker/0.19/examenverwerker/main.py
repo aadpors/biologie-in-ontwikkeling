@@ -34,7 +34,8 @@ from .question_fragments import (generate_question_fragments, build_stitched_exa
                                   trim_bottom_whitespace)
 from .question_analysis import (analyse_questions, detect_closed_answer_options,
                                 _ocr_image_text, validate_question_analysis, build_question_analysis_feedback)
-from .answer_detection import analyse_answers, detect_cv_max_points, validate_answer_review
+from .answer_detection import (analyse_answers, detect_cv_max_points, validate_answer_review,
+                               build_answer_review_feedback)
 from .cv_supplement import analyse_supplement, validate_supplement_review
 from .context_detection import generate_context_candidates, validate_context_review
 from .storage import Store, resolve_shared_data_root
@@ -45,7 +46,8 @@ from .learning import (question_start_features, build_learning_profile, learned_
                        build_boundary_learning_profile, build_context_learning_profile,
                        apply_context_range_learning, learned_boundary_overrides,
                        apply_stitched_boundary_learning,
-                       apply_stitched_context_learning, stitched_boundary_layout_features)
+                       apply_stitched_context_learning, stitched_boundary_layout_features,
+                       build_stitched_boundary_feedback)
 from .github_sync import (DEFAULT_BRANCH, GitHubSyncError,
                           get_status as get_github_sync_status,
                           restore_remote_data,
@@ -84,6 +86,34 @@ _performance_logger = logging.getLogger("examenverwerker.performance")
 # Uvicorn gebruikt standaard geen INFO-niveau voor applicatieloggers; stel het
 # expliciet in zodat de gemeten doorlooptijden ook in de lokale console staan.
 _performance_logger.setLevel(logging.INFO)
+
+
+def _record_learning_feedback_if_changed(
+    exam_id: str,
+    stage: str,
+    source_hash: str,
+    automatic: dict[str, Any],
+    accepted: dict[str, Any],
+    summary: dict[str, Any],
+) -> bool:
+    """Append alleen een nieuwe inhoudelijke reviewrevisie, niet elke autosave."""
+    latest = latest_feedback_snapshots(STORE.list_fragment_feedback(stage))
+    previous = next((
+        record for record in latest
+        if str(record.get("exam_id") or "") == str(exam_id)
+        and record.get("source_hash") == source_hash
+    ), None)
+    if (
+        previous
+        and previous.get("automatic") == automatic
+        and previous.get("accepted") == accepted
+    ):
+        return False
+    STORE.record_fragment_feedback(
+        exam_id, stage, source_hash, automatic, accepted, summary
+    )
+    return True
+
 
 
 @app.on_event("startup")
