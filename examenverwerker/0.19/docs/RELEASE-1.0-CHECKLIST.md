@@ -19,8 +19,8 @@ Deze checklist voorkomt dat een geslaagde code-test wordt verward met een beweze
 - [x] Vijf lokale rollbacksets en expliciete PowerShell-acties voor rollback en hervatten.
 - [x] Historische audits en blauwdrukken gearchiveerd; ongebruikte lege leerdata-placeholders verwijderd.
 - [x] Geautomatiseerde tests voor portable database, ID-hernummering, previewsanering, lege tweede computer, herstel van PDF/workflowbewijs/feedback, offline retry, pending uploads, manifestvolgorde, chunkherstel en rollback.
-- [x] Python-, JavaScript- en echte-examendiagnostiek geslaagd in CI: 328 Python-tests.
-- [x] Windows-starttest en pakketcontrole geslaagd in dezelfde CI-run (run 814, commit `38b536e`).
+- [x] Python-, JavaScript- en echte-examendiagnostiek geslaagd in CI: 332 Python-tests (workflowrun #892, commit `b0dec41`).
+- [x] Windows-starttest en schoon testpakket 0.19.18 geslaagd in dezelfde CI-run #892.
 
 ## Nog nodig voor 1.0
 
