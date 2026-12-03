@@ -262,6 +262,11 @@ def _boundary_baseline_from_request(
         return [], [], "reset"
     if source == "manual_only":
         return [], [], "manual_only"
+    if (
+        source == "reconstructed_current_detector"
+        and previous_evidence.get("stitched_selections")
+    ):
+        return [], [], "manual_only"
 
     # Een client kan nog een oude nulmeting meesturen nadat de stitchafbeelding
     # intussen is vernieuwd. Coördinaten uit die versie zijn nooit vergelijkbaar.
@@ -2315,6 +2320,9 @@ def get_stitched_document(exam_id: str, document_type: str):
     detector_baseline: list[dict[str, Any]] = []
     displayed_baseline: list[dict[str, Any]] = []
     proposed_for_screen: list[dict[str, Any]] = []
+    profile = build_boundary_learning_profile(STORE.list_fragment_feedback()).get(
+        f"{document_type}_stitched_pixels", {}
+    )
     baseline_source = "reconstructed_current_detector"
 
     if baseline_matches:
@@ -2339,9 +2347,6 @@ def get_stitched_document(exam_id: str, document_type: str):
             include_context=False,
         )
         proposed_for_screen = [dict(item) for item in detector_baseline]
-        profile = build_boundary_learning_profile(STORE.list_fragment_feedback()).get(
-            f"{document_type}_stitched_pixels", {}
-        )
         displayed_baseline = apply_stitched_boundary_learning(
             proposed_for_screen, profile, white_rows, int(metadata["height"])
         )
@@ -2439,7 +2444,7 @@ def save_stitched_document_review(exam_id: str, document_type: str, payload: dic
         white_rows=white_rows,
         allow_context=False,
     )
-    if not automatic_baseline and baseline_source != "reset":
+    if not automatic_baseline and baseline_source not in {"reset", "manual_only"}:
         accepted_starts = [
             item for item in starts.get("evidence", {}).get("candidates", [])
             if item.get("accepted") and not item.get("removed")
@@ -2456,10 +2461,11 @@ def save_stitched_document_review(exam_id: str, document_type: str, payload: dic
             proposed, profile, white_rows, stitched_height
         )
         baseline_source = (
-            "reconstructed_current_detector"
-            if previous_evidence.get("stitched_selections")
+            "manual_only" if previous_evidence.get("stitched_selections")
             else "captured_displayed_proposal"
         )
+    if not automatic_baseline and baseline_source != "reset":
+        baseline_source = "manual_only"
 
     clean = []
     for index, item in enumerate(selections):
@@ -2546,12 +2552,18 @@ def save_stitched_document_review(exam_id: str, document_type: str, payload: dic
                 _record_learning_feedback_if_changed(
                     exam_id,
                     f"fragment_boundaries:{document_type}_stitched_pixels",
-                    document["sha256"],
+                    current_image_fingerprint,
                     feedback["automatic"],
                     feedback["accepted"],
                     feedback["summary"],
                 )
                 evidence["stitched_learning_feedback_key"] = feedback_key
+    elif payload.get("reviewed") and baseline_source == "manual_only":
+        feedback_key = _record_manual_only_stitched_feedback(
+            exam_id, document_type, current_image_fingerprint,
+            source_path, stitched_path, stitched_metadata, white_rows, clean,
+        )
+        evidence["stitched_learning_feedback_key"] = feedback_key
     saved_as_draft = STORE.save_step_draft_preserving_identical_complete(
         exam_id, fragments_step_key, evidence,
         identity_fields=("stitched_selections", "document_sha256", "stitched_image_sha256"),
@@ -2611,7 +2623,7 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
         white_rows=white_rows,
         allow_context=True,
     )
-    if not automatic_baseline and baseline_source != "reset":
+    if not automatic_baseline and baseline_source not in {"reset", "manual_only"}:
         accepted_starts = [
             item for item in starts.get("evidence", {}).get("candidates", [])
             if item.get("accepted") and not item.get("removed")
@@ -2641,10 +2653,11 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
             ))),
         )
         baseline_source = (
-            "reconstructed_current_detector"
-            if previous_evidence.get("stitched_selections")
+            "manual_only" if previous_evidence.get("stitched_selections")
             else "captured_displayed_proposal"
         )
+    if not automatic_baseline and baseline_source != "reset":
+        baseline_source = "manual_only"
     clean = []
     for index, item in enumerate(selections):
         if not isinstance(item, dict):
@@ -2852,7 +2865,7 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
                 _record_learning_feedback_if_changed(
                     exam_id,
                     "fragment_boundaries:opgaven_stitched_pixels",
-                    document["sha256"],
+                    current_image_fingerprint,
                     question_feedback["automatic"],
                     question_feedback["accepted"],
                     question_feedback["summary"],
@@ -2861,7 +2874,7 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
                 _record_learning_feedback_if_changed(
                     exam_id,
                     "fragment_boundaries:opgaven_stitched_context_pixels",
-                    document["sha256"],
+                    current_image_fingerprint,
                     {"examples": automatic_context_examples},
                     {"examples": accepted_context_examples},
                     {
@@ -2873,6 +2886,12 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
                     },
                 )
             evidence["stitched_learning_feedback_key"] = feedback_key
+    elif payload.get("reviewed") and baseline_source == "manual_only":
+        feedback_key = _record_manual_only_stitched_feedback(
+            exam_id, "opgaven", current_image_fingerprint,
+            source_path, stitched_path, stitched_metadata, white_rows, clean,
+        )
+        evidence["stitched_learning_feedback_key"] = feedback_key
 
     # Ook voor de fragmentreview kan een autosave vanaf pagehide of
     # visibilitychange pas na de afrondactie aankomen. Een identieke
