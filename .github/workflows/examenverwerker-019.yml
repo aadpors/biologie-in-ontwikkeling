@@ -118,7 +118,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           Remove-Item -Recurse -Force .venv, test-data -ErrorAction SilentlyContinue
-          $packageDirectory = Join-Path $env:RUNNER_TEMP 'examenverwerker-0.19.21-test'
+          $packageDirectory = Join-Path $env:RUNNER_TEMP 'examenverwerker-0.19.22-test'
           New-Item -ItemType Directory -Force -Path $packageDirectory | Out-Null
           Copy-Item -Path (Join-Path (Get-Location) '*') -Destination $packageDirectory -Recurse -Force
           # Examenbestanden en lokale runtime-informatie horen niet in het
