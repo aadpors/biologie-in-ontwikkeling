@@ -250,10 +250,23 @@ def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, 
                     continue
                 start_shift = change.get("start_shift")
                 end_shift = change.get("end_shift")
-                if any(not isinstance(value, int) or isinstance(value, bool)
-                       for value in (start_shift, end_shift)):
-                    skipped += 1
-                    continue
+                if not all(isinstance(value, int) and not isinstance(value, bool)
+                           for value in (start_shift, end_shift)):
+                    # Oudere append-only feedback bewaarde nog absolute
+                    # vraagbereiken. Zet die om naar dezelfde relatieve vorm
+                    # zonder de absolute nummers in de regressiecasus op te nemen.
+                    old_values = (
+                        change.get("suggested_from"), change.get("suggested_to"),
+                        change.get("accepted_from"), change.get("accepted_to"),
+                    )
+                    if all(isinstance(value, int) and not isinstance(value, bool)
+                           for value in old_values):
+                        suggested_from, suggested_to, accepted_from, accepted_to = old_values
+                        start_shift = accepted_from - suggested_from
+                        end_shift = accepted_to - suggested_to
+                    else:
+                        skipped += 1
+                        continue
                 before = automatic_contexts[index] if index < len(automatic_contexts) else {}
                 after = accepted_contexts[index] if index < len(accepted_contexts) else {}
                 features = {
