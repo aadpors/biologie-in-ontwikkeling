@@ -26,6 +26,8 @@ from examenverwerker.learning import (
     apply_stitched_context_learning,
     stitched_boundary_layout_features,
     build_stitched_boundary_feedback,
+    build_manual_boundary_reference_feedback,
+    apply_stitched_manual_reference_learning,
     build_context_range_feedback,
 )
 from examenverwerker.storage import Store
@@ -785,6 +787,176 @@ class LearningTests(unittest.TestCase):
             [], [],
         )
         self.assertIsNone(feedback)
+
+
+    def test_manual_only_boundary_feedback_contains_final_visual_features_without_offsets(self):
+        selection = {
+            "id": "q1",
+            "type": "vraag",
+            "top": 100,
+            "bottom": 300,
+            "question_numbers": [1],
+            "label": "Deze tekst mag niet in leerdata",
+        }
+        pages = [{
+            "page_number": 1,
+            "top": 0,
+            "bottom": 400,
+            "source_width": 600,
+            "source_height": 400,
+        }]
+        feedback = build_manual_boundary_reference_feedback(
+            [selection], pages, [[90, 100], [290, 300]]
+        )
+
+        self.assertIsNotNone(feedback)
+        self.assertFalse(feedback["automatic"]["baseline_available"])
+        self.assertTrue(feedback["summary"]["manual_only"])
+        example = feedback["accepted"]["examples"][0]
+        self.assertTrue(example["layout_features"])
+        self.assertNotIn("start_offset", example)
+        self.assertNotIn("end_offset", example)
+        self.assertNotIn("question_number", example)
+        self.assertNotIn("top", example)
+        self.assertNotIn("bottom", example)
+        self.assertNotIn("Deze tekst mag niet", str(feedback))
+
+    def test_manual_only_visual_reference_profile_requires_independent_exams(self):
+        top_features = {
+            "page_shape": "portrait", "page_zone": "upper",
+            "page_furniture_region": "none", "white_band": "thin",
+            "horizontal_rule": "none", "frame_edge": "no",
+            "heading_style": "large_bold", "heading_side": "below",
+            "repeated_furniture": "none", "inner_ink_density": "medium",
+            "outer_ink_density": "low",
+        }
+        bottom_features = {
+            "page_shape": "portrait", "page_zone": "middle",
+            "page_furniture_region": "none", "white_band": "broad",
+            "horizontal_rule": "wide", "frame_edge": "yes",
+            "heading_style": "none", "heading_side": "none",
+            "repeated_furniture": "footer", "inner_ink_density": "low",
+            "outer_ink_density": "low",
+        }
+        records = []
+        for index in range(5):
+            records.append({
+                "feedback_id": index + 1,
+                "exam_id": f"exam-{index}",
+                "stage": "fragment_boundaries:opgaven_stitched_pixels",
+                "source_hash": f"stitched-image-{index}",
+                "automatic": {"baseline_available": False},
+                "accepted": {"examples": [{
+                    "layout_features": {"vertical_zone": "upper"},
+                    "accepted_start_layout_features": top_features,
+                    "accepted_end_layout_features": bottom_features,
+                }]},
+                "summary": {"manual_only": True},
+            })
+
+        profile = build_boundary_learning_profile(records)[
+            "opgaven_stitched_pixels"
+        ]["manual_reference_profiles"]
+        self.assertTrue(profile["top"])
+        self.assertTrue(profile["bottom"])
+        self.assertTrue(all(item["active"] for item in profile["top"].values()))
+        self.assertTrue(all(item["active"] for item in profile["bottom"].values()))
+
+    def test_manual_visual_reference_moves_only_to_matching_white_row_on_same_page(self):
+        top_features = {
+            "page_shape": "portrait", "page_zone": "upper",
+            "page_furniture_region": "none", "white_band": "thin",
+            "horizontal_rule": "none", "frame_edge": "no",
+            "heading_style": "large_bold", "heading_side": "below",
+            "repeated_furniture": "none", "inner_ink_density": "medium",
+            "outer_ink_density": "low",
+        }
+        bottom_features = {
+            "page_shape": "portrait", "page_zone": "middle",
+            "page_furniture_region": "none", "white_band": "broad",
+            "horizontal_rule": "wide", "frame_edge": "yes",
+            "heading_style": "none", "heading_side": "none",
+            "repeated_furniture": "footer", "inner_ink_density": "low",
+            "outer_ink_density": "low",
+        }
+        records = []
+        for index in range(5):
+            records.append({
+                "feedback_id": index + 1, "exam_id": f"exam-{index}",
+                "stage": "fragment_boundaries:opgaven_stitched_pixels",
+                "source_hash": f"stitch-{index}",
+                "automatic": {"baseline_available": False},
+                "accepted": {"examples": [{
+                    "accepted_start_layout_features": top_features,
+                    "accepted_end_layout_features": bottom_features,
+                }]},
+            })
+        profile = build_boundary_learning_profile(records)["opgaven_stitched_pixels"]
+
+        def lookup(y, edge):
+            if edge == "top" and y == 120:
+                return top_features
+            if edge == "bottom" and y == 280:
+                return bottom_features
+            return {
+                "page_shape": "landscape", "page_zone": "lower",
+                "page_furniture_region": "none", "white_band": "normal",
+                "horizontal_rule": "none", "frame_edge": "no",
+                "heading_style": "plain", "heading_side": "none",
+                "repeated_furniture": "none", "inner_ink_density": "high",
+                "outer_ink_density": "high",
+            }
+
+        selections = [{
+            "id": "q1", "type": "vraag", "top": 100, "bottom": 300,
+            "question_numbers": [1],
+        }]
+        result = apply_stitched_manual_reference_learning(
+            selections,
+            {"vraag": profile},
+            [[90, 100], [110, 120], [280, 290], [290, 300]],
+            400,
+            lookup,
+            [{"page_number": 1, "top": 0, "bottom": 400}],
+        )
+        self.assertEqual(result[0]["top"], 120)
+        self.assertEqual(result[0]["bottom"], 280)
+        self.assertTrue(result[0]["manual_reference_adjusted"])
+
+    def test_manual_visual_reference_does_not_cross_page_when_anchor_missing(self):
+        top_features = {
+            "page_shape": "portrait", "page_zone": "upper",
+            "page_furniture_region": "none", "white_band": "thin",
+            "horizontal_rule": "none", "frame_edge": "no",
+            "heading_style": "large_bold", "heading_side": "below",
+            "repeated_furniture": "none", "inner_ink_density": "medium",
+            "outer_ink_density": "low",
+        }
+        records = [{
+            "feedback_id": index + 1, "exam_id": f"exam-{index}",
+            "stage": "fragment_boundaries:opgaven_stitched_pixels",
+            "source_hash": f"stitch-{index}",
+            "automatic": {"baseline_available": False},
+            "accepted": {"examples": [{
+                "accepted_start_layout_features": top_features,
+                "accepted_end_layout_features": top_features,
+            }]},
+        } for index in range(5)]
+        profile = build_boundary_learning_profile(records)["opgaven_stitched_pixels"]
+        result = apply_stitched_manual_reference_learning(
+            [{
+                "id": "q1", "type": "vraag", "top": 100, "bottom": 300,
+                "question_numbers": [1],
+            }],
+            {"vraag": profile},
+            [[90, 100], [110, 120], [280, 290], [290, 300]],
+            400,
+            lambda _y, _edge: top_features,
+            [],
+        )
+        self.assertEqual(result[0]["top"], 100)
+        self.assertEqual(result[0]["bottom"], 300)
+        self.assertFalse(result[0].get("manual_reference_adjusted"))
 
 
 class LearningDiagnosticsTests(unittest.TestCase):
