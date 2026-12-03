@@ -1,4 +1,9 @@
-# Wijzigingen Examenverwerker 0.19.22
+# Wijzigingen Examenverwerker 0.19.23
+
+## 0.19.23 — herstel automatische template-updates
+- Voeg `templates/` toe aan de expliciete allowlist van de automatische updater. Daardoor worden `templates/index.html` en toekomstige programmabrede HTML-templatewijzigingen voortaan meegenomen in veilige updates.
+- Voeg een regressietest toe die controleert dat `templates/index.html` wordt opgenomen in de update-inventaris en niet langer buiten de updater valt.
+- Werk de zichtbare startversie gelijk aan de pakketversie bij.
 
 ## 0.19.22 — veilige vergelijking met gesynchroniseerde grensleerdata
 - Herken de actuele exportvelden `exam_key`, `source_sha256`, `revision` en `reviewed_at`, naast oudere lokale veldnamen.
