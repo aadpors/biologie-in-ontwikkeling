@@ -2,19 +2,33 @@
 #
 # Plaats dit bestand in de map tools van de bestaande 0.19-installatie en
 # voer het uit nadat de Examenverwerker volledig is afgesloten.
-# Het script vervangt eerst alleen de updater-bootstrap met een gecontroleerde
-# kopie van de vaste ontwikkelbranch. Daarna voert die updater de normale,
-# transactionele programmaupdate uit.
+# Dit script omzeilt de GitHub REST API en de mogelijk verouderde lokale updater:
+# het downloadt de vereiste programmabestanden rechtstreeks via raw.githubusercontent.com,
+# controleert ze, maakt terugvalkopieën en vervangt daarna alleen deze codebestanden.
 #
-# De gedeelde data-, synced-data-, test-data- en .venv-mappen worden door de
-# updater expliciet uitgesloten. Dit script verwijdert of migreert geen data.
+# De gedeelde data-, synced-data-, test-data- en .venv-mappen worden niet benaderd.
 
 $ErrorActionPreference = 'Stop'
 
 $branch = 'bouw/examenverwerker-0.19-voorzichtig'
 $repository = 'aadpors/biologie-in-ontwikkeling'
 $appRoot = Split-Path -Parent $PSScriptRoot
+$remotePrefix = 'examenverwerker/0.19/'
 
+$programFiles = @(
+    'templates/index.html',
+    'static/app.js',
+    'examenverwerker/main.py',
+    'examenverwerker/learning_diagnostics.py',
+    'examenverwerker/visual_boundary_audit.py',
+    'examenverwerker/auto_update.py',
+    'examenverwerker/__init__.py',
+    'start.bat',
+    'start.ps1'
+)
+
+# Controleer eerst of het script vanuit de hoofdmap van de juiste applicatie
+# is geplaatst. Een verkeerd gekozen map veroorzaakt geen wijzigingen.
 $requiredPaths = @(
     'start.bat',
     'examenverwerker\main.py',
@@ -43,83 +57,119 @@ if (Test-Path -LiteralPath $statePath -PathType Leaf) {
     }
 }
 
-$updaterPath = Join-Path $appRoot 'examenverwerker\auto_update.py'
-$bootstrapUrl = "https://raw.githubusercontent.com/$repository/$branch/examenverwerker/0.19/examenverwerker/auto_update.py"
+$stageRoot = Join-Path $env:TEMP ("examenverwerker-ui-repair-" + [guid]::NewGuid().ToString('N'))
+$backupStamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+$backupRoot = Join-Path $env:LOCALAPPDATA "Examenverwerker\repair-backups\$backupStamp"
+$appliedFiles = @()
 
-# Download eerst naar een tijdelijk bestand. Controleer de inhoud vóórdat
-# de bestaande updater wordt aangeraakt.
-$tempUpdater = Join-Path $env:TEMP ("examenverwerker-auto_update-" + [guid]::NewGuid().ToString('N') + '.py')
 try {
-    Write-Host "Gecontroleerde updater ophalen van branch $branch ..."
-    $downloadUrl = $bootstrapUrl + '?cache=' + [guid]::NewGuid().ToString('N')
-    Invoke-WebRequest -Uri $downloadUrl -OutFile $tempUpdater -TimeoutSec 45 -UseBasicParsing
+    New-Item -ItemType Directory -Force -Path $stageRoot | Out-Null
+    Write-Host "Bestanden ophalen van $repository op branch $branch ..."
+    Write-Host 'Deze herstelroute gebruikt rechtstreekse HTTPS-bestandsdownloads en niet de GitHub API.'
 
-    $downloadedUpdater = Get-Content -LiteralPath $tempUpdater -Raw -Encoding UTF8
-    $expectedBranchLine = 'BRANCH = "' + $branch + '"'
-    if ($downloadedUpdater.Length -lt 10000 -or
-        $downloadedUpdater.IndexOf($expectedBranchLine, [StringComparison]::Ordinal) -lt 0 -or
-        $downloadedUpdater -notmatch '"static", "templates", "tools"') {
-        throw 'De opgehaalde updater heeft niet de verwachte branch- en template-ondersteuning. De bestaande installatie is niet gewijzigd.'
-    }
-
-    # Bewaar de huidige updater en template buiten de programmamappen.
-    # Dit is uitsluitend een extra terugvalkopie; de normale updater maakt
-    # daarnaast zijn eigen rollbackset voor programmabestanden.
-    $backupStamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-    $backupRoot = Join-Path $env:LOCALAPPDATA "Examenverwerker\repair-backups\$backupStamp"
-    New-Item -ItemType Directory -Force -Path $backupRoot | Out-Null
-    if (Test-Path -LiteralPath $updaterPath -PathType Leaf) {
-        Copy-Item -LiteralPath $updaterPath -Destination (Join-Path $backupRoot 'auto_update.py.before')
-    }
-    Copy-Item -LiteralPath (Join-Path $appRoot 'templates\index.html') -Destination (Join-Path $backupRoot 'index.html.before')
-
-    # Vervang uitsluitend de bootstrap-updater. De normale updater controleert
-    # vervolgens alle programmabestanden op Git-blobhash en voert updates
-    # transactioneel uit. De data-map valt buiten zijn beheer.
-    Copy-Item -LiteralPath $tempUpdater -Destination $updaterPath -Force
-
-    $venvPython = Join-Path $appRoot '.venv\Scripts\python.exe'
-    if (Test-Path -LiteralPath $venvPython -PathType Leaf) {
-        Write-Host 'De bijgewerkte updater uitvoeren met de bestaande applicatieomgeving...'
-        & $venvPython $updaterPath
-        $updateExitCode = $LASTEXITCODE
-    }
-    else {
-        $launcher = Get-Command py -ErrorAction SilentlyContinue
-        if (-not $launcher) {
-            throw 'Python Launcher (py) ontbreekt. De bootstrap is bijgewerkt, maar de programmaupdate kon niet starten.'
+    # Download eerst alle bestanden naar een tijdelijke map. Er wordt nog
+    # niets in de bestaande installatie gewijzigd.
+    foreach ($relative in $programFiles) {
+        $remotePath = $remotePrefix + $relative
+        $encodedPath = $remotePath -replace '\\', '/'
+        $url = "https://raw.githubusercontent.com/$repository/$branch/$encodedPath"
+        $downloadUrl = $url + '?cache=' + [guid]::NewGuid().ToString('N')
+        $stageFile = Join-Path $stageRoot ($relative.Replace('/', [System.IO.Path]::DirectorySeparatorChar))
+        $stageDirectory = Split-Path -Parent $stageFile
+        New-Item -ItemType Directory -Force -Path $stageDirectory | Out-Null
+        Invoke-WebRequest -Uri $downloadUrl -OutFile $stageFile -TimeoutSec 60 -UseBasicParsing
+        if (-not (Test-Path -LiteralPath $stageFile -PathType Leaf) -or
+            (Get-Item -LiteralPath $stageFile).Length -lt 20) {
+            throw "Download of bestandsgrootte niet geldig voor $relative. Er zijn nog geen programmabestanden gewijzigd."
         }
-        Write-Host 'De bijgewerkte updater uitvoeren met Python 3.12...'
-        & py -3.12 $updaterPath
-        $updateExitCode = $LASTEXITCODE
-    }
-    if ($updateExitCode -ne 0) {
-        throw "De programmaupdater stopte met exitcode $updateExitCode. Controleer de melding hierboven. De updater heeft zijn eigen rollbackbeveiliging."
+        Write-Host "  gecontroleerd opgehaald: $relative"
     }
 
-    # Controleer de bestanden die voor dit probleem doorslaggevend zijn.
-    $versionSource = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\__init__.py') -Raw -Encoding UTF8
-    $template = Get-Content -LiteralPath (Join-Path $appRoot 'templates\index.html') -Raw -Encoding UTF8
-    $updater = Get-Content -LiteralPath $updaterPath -Raw -Encoding UTF8
+    # Valideer samenhang vóór de eerste wijziging.
+    $stagedVersion = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\__init__.py') -Raw -Encoding UTF8
+    $stagedTemplate = Get-Content -LiteralPath (Join-Path $stageRoot 'templates\index.html') -Raw -Encoding UTF8
+    $stagedJavaScript = Get-Content -LiteralPath (Join-Path $stageRoot 'static\app.js') -Raw -Encoding UTF8
+    $stagedBackend = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\main.py') -Raw -Encoding UTF8
+    $stagedUpdater = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\auto_update.py') -Raw -Encoding UTF8
 
-    if ($versionSource -notmatch '__version__\s*=\s*"0\.19\.23"') {
-        throw 'De lokale programmaversie is na de update niet 0.19.23. Er is geen succes gemeld; bekijk de updatermelding.'
+    if ($stagedVersion -notmatch '__version__\s*=\s*"0\.19\.23"') {
+        throw 'De opgehaalde bestanden hebben niet allemaal de verwachte versie 0.19.23. Er zijn geen programmabestanden gewijzigd.'
     }
-    if ($template -notmatch 'id="runLearningAnalysis"' -or
-        $template -notmatch 'Analyseer handelingen en verbeter programma') {
-        throw 'De lokale HTML-template bevat de analyseknop nog niet. Er is geen succes gemeld.'
+    if ($stagedTemplate -notmatch 'id="runLearningAnalysis"' -or
+        $stagedTemplate -notmatch 'Analyseer handelingen en verbeter programma') {
+        throw 'De opgehaalde HTML-template bevat de analyseknop niet. Er zijn geen programmabestanden gewijzigd.'
     }
-    if ($updater -notmatch '"static", "templates", "tools"') {
-        throw 'De lokale updater bevat de template-whitelist nog niet. Er is geen succes gemeld.'
+    if ($stagedJavaScript -notmatch "api\('/api/learning/analyse'" -or
+        $stagedBackend -notmatch '@app\.post\("/api/learning/analyse"\)') {
+        throw 'De frontend en backend bevatten niet beide de analysefunctie. Er zijn geen programmabestanden gewijzigd.'
+    }
+    $expectedBranchLine = 'BRANCH = "' + $branch + '"'
+    if ($stagedUpdater.IndexOf($expectedBranchLine, [System.StringComparison]::Ordinal) -lt 0 -or
+        $stagedUpdater -notmatch '"static", "templates", "tools"') {
+        throw 'De opgehaalde updater heeft niet de verwachte branch- en template-ondersteuning. Er zijn geen programmabestanden gewijzigd.'
+    }
+
+    # Bewaar alle bestaande doelbestanden buiten de installatie. De map met
+    # examengegevens wordt niet gelezen, gekopieerd of gewijzigd.
+    New-Item -ItemType Directory -Force -Path $backupRoot | Out-Null
+    foreach ($relative in $programFiles) {
+        $localRelative = $relative.Replace('/', [System.IO.Path]::DirectorySeparatorChar)
+        $source = Join-Path $appRoot $localRelative
+        $backup = Join-Path $backupRoot $localRelative
+        $backupDirectory = Split-Path -Parent $backup
+        New-Item -ItemType Directory -Force -Path $backupDirectory | Out-Null
+        if (Test-Path -LiteralPath $source -PathType Leaf) {
+            Copy-Item -LiteralPath $source -Destination $backup
+        }
+    }
+
+    # Vervang de programmabestanden pas nadat alle downloads en controles
+    # zijn geslaagd. Bij een schrijfprobleem worden reeds vervangen bestanden
+    # vanuit de reservekopieën teruggezet.
+    try {
+        foreach ($relative in $programFiles) {
+            $localRelative = $relative.Replace('/', [System.IO.Path]::DirectorySeparatorChar)
+            $source = Join-Path $stageRoot $localRelative
+            $destination = Join-Path $appRoot $localRelative
+            $temporaryDestination = $destination + '.repair-tmp'
+            Copy-Item -LiteralPath $source -Destination $temporaryDestination -Force
+            Move-Item -LiteralPath $temporaryDestination -Destination $destination -Force
+            $appliedFiles += $relative
+        }
+    }
+    catch {
+        foreach ($relative in $appliedFiles) {
+            $localRelative = $relative.Replace('/', [System.IO.Path]::DirectorySeparatorChar)
+            $destination = Join-Path $appRoot $localRelative
+            $backup = Join-Path $backupRoot $localRelative
+            if (Test-Path -LiteralPath $backup -PathType Leaf) {
+                Copy-Item -LiteralPath $backup -Destination $destination -Force
+            }
+        }
+        throw "Installatie van herstelbestanden is afgebroken; reeds vervangen bestanden zijn teruggezet. Oorzaak: $($_.Exception.Message)"
+    }
+
+    # Lees de werkelijk geïnstalleerde bestanden terug en controleer opnieuw.
+    $installedVersion = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\__init__.py') -Raw -Encoding UTF8
+    $installedTemplate = Get-Content -LiteralPath (Join-Path $appRoot 'templates\index.html') -Raw -Encoding UTF8
+    $installedJavaScript = Get-Content -LiteralPath (Join-Path $appRoot 'static\app.js') -Raw -Encoding UTF8
+    $installedBackend = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\main.py') -Raw -Encoding UTF8
+
+    if ($installedVersion -notmatch '__version__\s*=\s*"0\.19\.23"' -or
+        $installedTemplate -notmatch 'id="runLearningAnalysis"' -or
+        $installedJavaScript -notmatch "api\('/api/learning/analyse'" -or
+        $installedBackend -notmatch '@app\.post\("/api/learning/analyse"\)') {
+        throw "De nacontrole van de geïnstalleerde programmabestanden is mislukt. Reservekopieën staan in $backupRoot"
     }
 
     Write-Host ''
     Write-Host 'HERSTEL GESLAAGD' -ForegroundColor Green
     Write-Host 'Versie: 0.19.23'
-    Write-Host 'De analyseknop staat in templates/index.html en toekomstige updates nemen templates mee.'
+    Write-Host 'De HTML-knop, JavaScript-handler en backend-API zijn aanwezig.'
+    Write-Host 'De updater neemt voortaan ook templates/ mee.'
     Write-Host "Terugvalkopieën: $backupRoot"
     Write-Host 'Start nu start.bat opnieuw. De examenbibliotheek en de examendata zijn niet aangepast.'
 }
 finally {
-    Remove-Item -LiteralPath $tempUpdater -Force -ErrorAction SilentlyContinue
+    Remove-Item -LiteralPath $stageRoot -Recurse -Force -ErrorAction SilentlyContinue
 }
