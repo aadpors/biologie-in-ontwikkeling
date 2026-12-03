@@ -1043,24 +1043,36 @@ def _load_document_question_starts(exam_id: str, document_type: str):
         candidate["learning_score_adjustment"] = adjustment["score_adjustment"]
         candidate["learning_evidence"] = adjustment["evidence"]
         candidate["learning_active"] = adjustment["learning_active"]
-        # Gebruik feedback alleen als opvallende reviewhint. De checkbox en
-        # automatische acceptatie blijven volledig bepaald door de bestaande
-        # detector en docentbeslissing.
-        candidate["learning_suspect"] = bool(
-            adjustment["learning_active"] and adjustment["score_adjustment"] <= -0.10
-        )
-        if adjustment["learning_active"] and adjustment["score_adjustment"] <= -0.10:
+        # Een opvallende reviewhint vereist sterker bewijs dan alleen het
+        # minimum om een rangschikkingshint te berekenen: ten minste tien
+        # voorbeelden uit vijf onafhankelijke examens. De checkbox en
+        # automatische acceptatie blijven volledig onaangeraakt.
+        strong_negative = [
+            item for item in adjustment["evidence"]
+            if int(item.get("examples", 0)) >= 10
+            and int(item.get("independent_exams", 0)) >= 5
+            and float(item.get("acceptance_rate", 0.5)) <= 0.10
+        ]
+        strong_positive = [
+            item for item in adjustment["evidence"]
+            if int(item.get("examples", 0)) >= 10
+            and int(item.get("independent_exams", 0)) >= 5
+            and float(item.get("acceptance_rate", 0.5)) >= 0.90
+        ]
+        candidate["learning_suspect"] = bool(strong_negative)
+        strong_evidence = strong_negative or strong_positive
+        if strong_negative:
             candidate["learning_review_hint"] = "Vergelijkbare kandidaten werden vaak afgewezen"
-        elif adjustment["learning_active"] and adjustment["score_adjustment"] >= 0.10:
+        elif strong_positive:
             candidate["learning_review_hint"] = "Vergelijkbare kandidaten werden vaak geaccepteerd"
         else:
             candidate["learning_review_hint"] = None
         candidate["learning_examples"] = min(
-            (int(item.get("examples", 0)) for item in adjustment["evidence"]),
+            (int(item.get("examples", 0)) for item in strong_evidence),
             default=0,
         )
         candidate["learning_exams"] = min(
-            (int(item.get("independent_exams", 0)) for item in adjustment["evidence"]),
+            (int(item.get("independent_exams", 0)) for item in strong_evidence),
             default=0,
         )
 
