@@ -53,7 +53,8 @@ from .learning import (question_start_features, build_learning_profile, learned_
                        apply_context_range_learning, learned_boundary_overrides,
                        apply_stitched_boundary_learning,
                        apply_stitched_context_learning, stitched_boundary_layout_features,
-                       build_stitched_boundary_feedback, build_context_range_feedback)
+                       build_stitched_boundary_feedback, build_manual_boundary_reference_feedback,
+                       apply_stitched_manual_reference_learning, build_context_range_feedback)
 from .github_sync import (DEFAULT_BRANCH, GitHubSyncError,
                           get_status as get_github_sync_status,
                           restore_remote_data,
@@ -249,20 +250,48 @@ def _boundary_baseline_from_request(
     white_rows: list[Any],
     allow_context: bool,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], str]:
-    """Kies de destijds getoonde nulmeting en behoud de detector-nulmeting."""
-    same_image = previous_evidence.get("automatic_stitched_image_sha256") == image_hash
-    displayed_raw = payload.get("automatic_stitched_selections")
-    detector_raw = payload.get("detector_stitched_selections")
+    """Kies alleen een automatische nulmeting die bij exact deze stitchafbeelding hoort."""
+    same_image = (
+        previous_evidence.get("automatic_stitched_image_sha256") == image_hash
+    )
+    payload_image_hash = payload.get("boundary_baseline_image_sha256")
+    payload_matches_image = payload_image_hash == image_hash
     source = payload.get("boundary_baseline_source")
 
+    if source == "reset":
+        return [], [], "reset"
+    if source == "manual_only":
+        return [], [], "manual_only"
+
+    # Een client kan nog een oude nulmeting meesturen nadat de stitchafbeelding
+    # intussen is vernieuwd. Coördinaten uit die versie zijn nooit vergelijkbaar.
+    if not payload_matches_image and not same_image:
+        if previous_evidence.get("stitched_selections"):
+            return [], [], "manual_only"
+        # Er was nog geen opgeslagen handmatige eindselectie. De save-route
+        # mag voor een eerste review een nieuwe detectorbasis opbouwen.
+        return [], [], "captured_displayed_proposal"
+
+    displayed_raw = (
+        payload.get("automatic_stitched_selections")
+        if payload_matches_image else None
+    )
+    detector_raw = (
+        payload.get("detector_stitched_selections")
+        if payload_matches_image else None
+    )
     if not isinstance(displayed_raw, list) and same_image:
         displayed_raw = previous_evidence.get("automatic_stitched_selections")
     if not isinstance(detector_raw, list) and same_image:
         detector_raw = previous_evidence.get("detector_stitched_selections")
-    if not isinstance(source, str) or source not in {
-        "captured_displayed_proposal", "reconstructed_current_detector", "reset",
-    }:
-        source = previous_evidence.get("boundary_baseline_source") or "reconstructed_current_detector"
+
+    allowed_sources = {
+        "captured_displayed_proposal", "reconstructed_current_detector",
+    }
+    if not isinstance(source, str) or source not in allowed_sources:
+        source = previous_evidence.get("boundary_baseline_source")
+    if source not in allowed_sources:
+        source = "captured_displayed_proposal" if payload_matches_image else "manual_only"
 
     displayed = _clean_stitched_boundary_baseline(
         displayed_raw, image_height=image_height, white_rows=white_rows,
@@ -272,9 +301,116 @@ def _boundary_baseline_from_request(
         detector_raw, image_height=image_height, white_rows=white_rows,
         allow_context=allow_context,
     )
-    if source == "reset":
-        return [], [], "reset"
+
+    # Zonder oorspronkelijke automatische grens is er niets zinnigs te
+    # vergelijken. Een herberekende detectoruitkomst is geen vervanging van de
+    # voorstellen die de docent destijds daadwerkelijk heeft aangepast.
+    if not displayed and previous_evidence.get("stitched_selections"):
+        return [], [], "manual_only"
     return displayed, detector, source
+
+
+
+def _apply_manual_reference_to_new_proposals(
+    source_path: Path,
+    stitched_path: Path,
+    metadata: dict[str, Any],
+    document_type: str,
+    selections: list[dict[str, Any]],
+    white_rows: list[Any],
+) -> list[dict[str, Any]]:
+    """Gebruik eerdere handmatige eindgrenzen als visuele referentie voor nieuwe voorstellen."""
+    if not selections:
+        return selections
+    all_profiles = build_boundary_learning_profile(STORE.list_fragment_feedback())
+    profiles_by_type = {
+        "vraag": all_profiles.get(f"{document_type}_stitched_pixels", {}),
+    }
+    if document_type == "opgaven":
+        profiles_by_type["context"] = all_profiles.get(
+            "opgaven_stitched_context_pixels", {}
+        )
+    if not any(
+        profile.get("manual_reference_profiles")
+        for profile in profiles_by_type.values()
+    ):
+        return selections
+
+    visual_index = None
+    try:
+        visual_index = build_stitched_visual_index(
+            source_path, stitched_path, metadata.get("pages", []), white_rows,
+            render_scale=1.25,
+        )
+        return apply_stitched_manual_reference_learning(
+            selections,
+            profiles_by_type,
+            white_rows,
+            int(metadata["height"]),
+            lambda y, edge: boundary_visual_features(visual_index, y, edge),
+            metadata.get("pages", []),
+        )
+    except (OSError, ValueError, RuntimeError, fitz.FileDataError):
+        # Zonder betrouwbare visuele index gebruiken we geen referentiecorrectie.
+        return selections
+    finally:
+        if visual_index is not None:
+            close_visual_index(visual_index)
+
+
+def _record_manual_only_stitched_feedback(
+    exam_id: str,
+    document_type: str,
+    image_hash: str,
+    source_path: Path,
+    stitched_path: Path,
+    metadata: dict[str, Any],
+    white_rows: list[Any],
+    final_selections: list[dict[str, Any]],
+) -> str:
+    """Leg alleen de visuele eigenschappen van de laatste handmatige grenzen vast."""
+    visual_index = None
+    try:
+        try:
+            visual_index = build_stitched_visual_index(
+                source_path, stitched_path, metadata.get("pages", []), white_rows,
+                render_scale=1.25,
+            )
+        except (OSError, ValueError, RuntimeError, fitz.FileDataError):
+            visual_index = None
+
+        selections_by_kind = {
+            "vraag": [item for item in final_selections if item.get("type") == "vraag"],
+            "context": [item for item in final_selections if item.get("type") == "context"],
+        }
+        stages = {
+            "vraag": f"fragment_boundaries:{document_type}_stitched_pixels",
+            "context": "fragment_boundaries:opgaven_stitched_context_pixels",
+        }
+        for kind, selected in selections_by_kind.items():
+            if kind == "context" and document_type != "opgaven":
+                continue
+            feedback = build_manual_boundary_reference_feedback(
+                selected, metadata.get("pages", []), white_rows,
+                selection_type=kind, visual_index=visual_index,
+            )
+            if feedback:
+                _record_learning_feedback_if_changed(
+                    exam_id, stages[kind], image_hash,
+                    feedback["automatic"], feedback["accepted"], feedback["summary"],
+                )
+    finally:
+        if visual_index is not None:
+            close_visual_index(visual_index)
+
+    return hashlib.sha256(json.dumps(
+        {
+            "image": image_hash,
+            "baseline_source": "manual_only",
+            "selections": final_selections,
+        },
+        sort_keys=True, ensure_ascii=False, separators=(",", ":"),
+    ).encode("utf-8")).hexdigest()
 
 
 def _build_visual_stitched_detector_proposals(
