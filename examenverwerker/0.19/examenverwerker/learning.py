@@ -547,6 +547,10 @@ def apply_stitched_manual_reference_learning(
     top_rows = sorted({int(end) for _start, end in white_row_ranges})
     bottom_rows = sorted({int(start) for start, _end in white_row_ranges})
     result = [dict(item) for item in selections]
+    original_by_id = {
+        str(item.get("id")): dict(item)
+        for item in selections if isinstance(item, dict) and item.get("id") is not None
+    }
 
     def best_local_row(
         current: int,
@@ -566,7 +570,7 @@ def apply_stitched_manual_reference_learning(
         for candidate in rows:
             if candidate < lower or candidate > upper or abs(candidate - current) > search_radius:
                 continue
-            if current_page is not None and page_for(candidate) not in {None, current_page}:
+            if current_page is not None and page_for(candidate) != current_page:
                 continue
             features = feature_lookup(candidate, edge)
             specificity = _manual_reference_match(manual_profiles, edge, features)
@@ -648,15 +652,12 @@ def apply_stitched_manual_reference_learning(
         previous = ordered_questions[index - 1]
         current = ordered_questions[index]
         if float(previous["bottom"]) > float(current["top"]):
-            current["top"] = int(selections[
-                next(i for i, original in enumerate(selections)
-                     if original.get("id") == current.get("id"))
-            ]["top"])
-            current["bottom"] = int(selections[
-                next(i for i, original in enumerate(selections)
-                     if original.get("id") == current.get("id"))
-            ]["bottom"])
+            original = original_by_id.get(str(current.get("id")))
+            if original is not None:
+                current["top"] = int(original["top"])
+                current["bottom"] = int(original["bottom"])
             current.pop("manual_reference_adjusted", None)
+            current.pop("manual_reference_support", None)
     return sorted(
         result,
         key=lambda item: (float(item.get("top", 0)), 0 if item.get("type") == "context" else 1),
