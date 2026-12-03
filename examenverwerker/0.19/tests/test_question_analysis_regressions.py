@@ -48,6 +48,15 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         self.assertEqual(feedback["summary"]["question_type_corrections"], 1)
         self.assertEqual(feedback["summary"]["point_corrections"], 1)
         self.assertEqual(feedback["summary"]["option_corrections"], 1)
+        self.assertEqual(feedback["summary"]["option_text_corrections"], 1)
+        self.assertTrue(
+            feedback["accepted"]["questions"]["1"]["option_text_changed"]
+        )
+        self.assertTrue(
+            feedback["automatic"]["questions"]["1"]["options"][0]["has_text"]
+        )
+        self.assertNotIn("automatisch", str(feedback))
+        self.assertNotIn("docentcorrectie", str(feedback))
         self.assertNotIn("image_data", str(feedback))
 
     def test_question_analysis_feedback_is_not_created_without_automatic_baseline(self):

@@ -718,23 +718,38 @@ def build_question_analysis_feedback(
     point_corrections = 0
     option_corrections = 0
 
+    def option_texts(options: Any) -> list[str]:
+        """Lees optie-inhoud alleen tijdelijk om een wijzigingsvlag te bepalen."""
+        if not isinstance(options, list):
+            return []
+        return [
+            item.get("text", "").strip()
+            for item in options
+            if isinstance(item, dict) and isinstance(item.get("text", ""), str)
+        ]
+
     def compact_options(options: Any) -> list[dict[str, Any]]:
-        """Bewaar alleen tekstuele en structurele kenmerken van opties."""
+        """Bewaar alleen structuur en aanwezigheid; nooit de antwoordtekst zelf."""
         if not isinstance(options, list):
             return []
         compact = []
         for option in options:
             if not isinstance(option, dict):
                 continue
-            text_value = option.get("text", "")
+            option_type = option.get("option_type")
             compact.append({
                 "letter": str(option.get("letter") or ""),
-                "text": text_value.strip() if isinstance(text_value, str) else "",
+                "has_text": (
+                    bool(isinstance(option.get("text"), str) and option["text"].strip())
+                    or bool(option.get("has_text"))
+                ),
                 "has_image": (
                     bool(option.get("image_data"))
                     or bool(option.get("has_image"))
-                    or option.get("option_type") in {"afbeelding", "combinatie"}
+                    or option_type in {"afbeelding", "combinatie"}
                 ),
+                **({"option_type": option_type}
+                   if option_type in {"tekst", "afbeelding", "combinatie"} else {}),
             })
         return compact
 
@@ -755,10 +770,15 @@ def build_question_analysis_feedback(
         accepted_type = accepted.get("question_type")
         accepted_points = accepted.get("max_points")
         accepted_options = compact_options(accepted.get("options"))
+        option_text_changed = (
+            option_texts(automatic.get("options")) != option_texts(accepted.get("options"))
+        )
 
         question_type_corrections += int(automatic_type != accepted_type)
         point_corrections += int(automatic_points != accepted_points)
-        option_corrections += int(automatic_options != accepted_options)
+        option_corrections += int(
+            automatic_options != accepted_options or option_text_changed
+        )
 
         key = str(number)
         automatic_questions[key] = {
@@ -770,6 +790,7 @@ def build_question_analysis_feedback(
             "question_type": accepted_type,
             "max_points": accepted_points,
             "options": accepted_options,
+            "option_text_changed": option_text_changed,
             "options_reviewed": bool(accepted.get("options_reviewed")),
             "reviewed": bool(accepted.get("reviewed")),
         }
@@ -787,5 +808,9 @@ def build_question_analysis_feedback(
             "question_type_corrections": question_type_corrections,
             "point_corrections": point_corrections,
             "option_corrections": option_corrections,
+            "option_text_corrections": sum(
+                bool(item.get("option_text_changed"))
+                for item in accepted_questions.values()
+            ),
         },
     }

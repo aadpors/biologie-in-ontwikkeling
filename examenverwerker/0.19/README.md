@@ -1,8 +1,10 @@
-# Examenverwerker 0.19.19
+# Examenverwerker 0.19.20
 
-Versie 0.19.19 herstelt Windows-padnormalisatie in de SQLite-export: bestaande documentpaden met Windows-scheidingstekens worden veilig omgezet naar overdraagbare relatieve paden. Nieuwe imports slaan direct platformonafhankelijke paden op. De gegevensoverdracht blijft geschikt voor opeenvolgend werken op meerdere computers. De app maakt een consistente SQLite-momentopname, synchroniseert ook onafgeronde imports, hervat uploads na netwerkstoringen en herstelt gegevens op een tweede computer. Grote bestanden worden gecontroleerd in chunks overgedragen; conflicten blokkeren automatische overschrijving. De handmatige analyseactie vergelijkt automatische voorstellen met docentbeslissingen op veldniveau en maakt een privacybewust analysepakket. De automatische updater bewaart vijf rollbacksets en ondersteunt expliciet terugzetten en hervatten. Versie 0.19.16 herkent de samengestelde bestandsnaamsuffixen `-c-a` en `-c-a1_0` als aanvulling op het correctievoorschrift. De leerdata-export gebruikt de door de docent bevestigde documenttoewijzing als leidend en bewaart afwijkende automatische suggesties afzonderlijk voor diagnostiek. Ontbrekende maximumscorevergelijkingen worden zichtbaar gemaakt en blokkeren de integriteits- en eindcontrole totdat scores opnieuw zijn gecontroleerd. De eerder ontwikkelde leerprofielen blijven intact: per examen, taak en bron-PDF telt alleen de laatst opgeslagen beoordeling mee. De append-only feedbackhistorie blijft bewaard. De detectoren blijven hulpmiddelen voor rangschikking en voorstellen; de docent blijft beslisser.
+Versie 0.19.20 herstelt Windows-padnormalisatie in de SQLite-export: bestaande documentpaden met Windows-scheidingstekens worden veilig omgezet naar overdraagbare relatieve paden. Nieuwe imports slaan direct platformonafhankelijke paden op. De gegevensoverdracht blijft geschikt voor opeenvolgend werken op meerdere computers. De app maakt een consistente SQLite-momentopname, synchroniseert ook onafgeronde imports, hervat uploads na netwerkstoringen en herstelt gegevens op een tweede computer. Grote bestanden worden gecontroleerd in chunks overgedragen; conflicten blokkeren automatische overschrijving. De handmatige analyseactie vergelijkt automatische voorstellen met docentbeslissingen op veldniveau en maakt een privacybewust analysepakket. De automatische updater bewaart vijf rollbacksets en ondersteunt expliciet terugzetten en hervatten. Versie 0.19.16 herkent de samengestelde bestandsnaamsuffixen `-c-a` en `-c-a1_0` als aanvulling op het correctievoorschrift. De leerdata-export gebruikt de door de docent bevestigde documenttoewijzing als leidend en bewaart afwijkende automatische suggesties afzonderlijk voor diagnostiek. Ontbrekende maximumscorevergelijkingen worden zichtbaar gemaakt en blokkeren de integriteits- en eindcontrole totdat scores opnieuw zijn gecontroleerd. De eerder ontwikkelde leerprofielen blijven intact: per examen, taak en bron-PDF telt alleen de laatst opgeslagen beoordeling mee. De append-only feedbackhistorie blijft bewaard. De detectoren blijven hulpmiddelen voor rangschikking en voorstellen; de docent blijft beslisser.
 
 ## Recente ontwikkelstappen
+
+- **0.19.20:** leerfeedback wordt per examen, stap en bronbestand ontdubbeld, zodat herhaalde autosaves niet als onafhankelijke voorbeelden meetellen. Bevestigde metadata, antwoordcontroles, contextbereiken, CV-aanvullingskeuzes en fragmentgrenzen van uitwerkbijlage/CV worden inhoudsvrij geregistreerd. Sterk onderbouwde vraagstartpatronen geven een niet-bindende reviewwaarschuwing; automatische acceptatie blijft uit. Oude antwoordoptieteksten worden bij de leerdataset-export verwijderd; alleen de indicator dat de docent de tekst heeft gewijzigd blijft behouden.
 
 - **0.19.19:** Windows-documentpaden worden vóór portable SQLite-validatie naar POSIX-scheidingstekens genormaliseerd; nieuwe imports slaan direct platformonafhankelijke relatieve paden op. De regressietest controleert expliciet dat een Windows-pad wordt hersteld zonder de actieve database te wijzigen.
 
@@ -139,7 +141,7 @@ Versies 0.18 en 0.19 gebruiken bewust dezelfde gegevensmap `examenverwerker/data
 
 Na een volledig geslaagde GitHub Actions-test bouwt de ontwikkelbranch automatisch
 een Windows-testpakket. Open de [geslaagde workflowrun #892](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/47064111033) en
-download het artifact **examenverwerker-0.19.19-test**. Het artifact bevat de
+download het artifact **examenverwerker-0.19.20-test**. Het artifact bevat de
 appbestanden direct (geen tweede ZIP). Pak het artifact één keer uit in een eigen
 testmap en start daarna `start-test.bat`.
 
@@ -152,7 +154,7 @@ beoordeeld en samengevoegd.
 
 - Start de applicatie vanuit deze map met `start.bat` of `start.ps1`. De scripts tonen bij het starten de versie en de lokale URL.
 - De startprocedure zoekt een vrije poort vanaf 8000 tot en met 8010. Als bijvoorbeeld een oudere instantie nog op poort 8000 draait, wordt deze niet afgesloten; de nieuwe instantie start op 8001. De browser wordt naar de nieuwe instantie geleid.
-- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.19** staan.
+- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.20** staan.
 - Als geen vrije poort wordt gevonden, sluit dan een oude lokale examenverwerker en start opnieuw. Er worden nooit automatisch bestaande processen beëindigd.
 
 

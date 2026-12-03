@@ -149,6 +149,47 @@ class LearningExportTests(unittest.TestCase):
         self.assertNotIn("exams/local/source.pdf", serialised)
         self.assertIn("vw-25-1-o.pdf", serialised)
 
+    def test_old_question_analysis_feedback_exports_only_option_change_flags(self):
+        from examenverwerker.learning_diagnostics import build_exam_learning_dataset
+        import json
+
+        exams = [{
+            "id": "local-exam-private-options",
+            "title": "Biologie vwo 2026 tijdvak 1",
+            "created_at": "2026-11-30T10:00:00",
+            "metadata": {"subject": "biologie", "level": "vwo", "year": 2026, "period": 1},
+            "documents": [],
+            "steps": {},
+        }]
+        feedback = [{
+            "exam_id": "local-exam-private-options",
+            "stage": "question_analysis:opgaven",
+            "source_hash": "source-hash",
+            "automatic": {"questions": {
+                "4": {"question_type": "meerkeuze", "max_points": 1,
+                      "options": [{"letter": "A", "text": "PRIVATE AUTOMATIC OPTION TEXT"}]},
+            }},
+            "accepted": {"questions": {
+                "4": {"question_type": "meerkeuze", "max_points": 1,
+                      "options": [{"letter": "A", "text": "PRIVATE TEACHER OPTION TEXT"}],
+                      "reviewed": True},
+            }},
+            "summary": {"option_corrections": 1},
+        }]
+
+        result = build_exam_learning_dataset(exams, feedback)
+        exported = result["feedback_records"][0]
+        accepted = exported["accepted"]["questions"]["4"]
+        automatic = exported["automatic"]["questions"]["4"]
+        serialised = json.dumps(result, ensure_ascii=False)
+
+        self.assertTrue(accepted["option_text_changed"])
+        self.assertTrue(accepted["options"][0]["has_text"])
+        self.assertTrue(automatic["options"][0]["has_text"])
+        self.assertNotIn("PRIVATE AUTOMATIC OPTION TEXT", serialised)
+        self.assertNotIn("PRIVATE TEACHER OPTION TEXT", serialised)
+        self.assertNotIn('"text"', serialised)
+
     def test_confirmed_document_type_overrides_stale_filename_suggestion(self):
         from examenverwerker.learning_diagnostics import build_exam_learning_dataset
 

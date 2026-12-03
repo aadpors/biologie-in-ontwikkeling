@@ -471,6 +471,7 @@ def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, 
                     "option_letters": accepted_letters,
                     "image_option_count": accepted_images,
                 }
+                option_text_changed = bool(accepted.get("option_text_changed"))
                 changed_fields = []
                 if automatic_type != accepted_type:
                     changed_fields.append("question_type")
@@ -480,11 +481,20 @@ def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, 
                     accepted_option_count, accepted_letters, accepted_images
                 ):
                     changed_fields.append("options")
+                if option_text_changed:
+                    changed_fields.append("option_text")
 
                 case = {
                     "stage": stage,
                     "features": features,
-                    "outcome": outcome,
+                    "outcome": {
+                        "question_type": accepted_type,
+                        "max_points": accepted_points,
+                        "option_count": accepted_option_count,
+                        "option_letters": accepted_letters,
+                        "image_option_count": accepted_images,
+                        "option_text_changed": option_text_changed,
+                    },
                     "changed_fields": changed_fields,
                 }
                 canonical = json.dumps(
@@ -665,13 +675,18 @@ def build_learning_export(records: list[dict[str, Any]]) -> dict[str, Any]:
             ).hexdigest()[:20]
             if exam_id else None
         )
+        stage = str(record.get("stage", "unknown"))
+        automatic_safe, accepted_safe, summary_safe = _content_free_feedback_parts(
+            stage, record.get("automatic", {}), record.get("accepted", {}),
+            record.get("summary", {}),
+        )
         item = {
             "exam_key": exam_key,
-            "stage": str(record.get("stage", "unknown")),
+            "stage": stage,
             "source_sha256": record.get("source_hash"),
-            "automatic": record.get("automatic", {}),
-            "accepted": record.get("accepted", {}),
-            "summary": record.get("summary", {}),
+            "automatic": automatic_safe,
+            "accepted": accepted_safe,
+            "summary": summary_safe,
         }
         canonical = json.dumps(
             item, sort_keys=True, ensure_ascii=False, separators=(",", ":")
@@ -751,6 +766,109 @@ def _remove_local_storage_details(value: Any) -> Any:
     if isinstance(value, tuple):
         return [_remove_local_storage_details(item) for item in value]
     return value
+
+
+
+def _content_free_feedback_parts(
+    stage: str,
+    automatic: Any,
+    accepted: Any,
+    summary: Any,
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+    """Maak feedbackexport veilig voor oude vraaganalyse-optieteksten.
+
+    Oudere versies bewaarden de letterlijke antwoordoptietekst. Nieuwe
+    feedback bewaart alleen letter, optie-/beeldtype en een boolean die
+    aangeeft of de docent de tekst heeft gewijzigd. Bestaande historische
+    records worden bij iedere export op dezelfde manier opgeschoond.
+    """
+    automatic_clean = _remove_local_storage_details(automatic or {})
+    accepted_clean = _remove_local_storage_details(accepted or {})
+    summary_clean = _remove_local_storage_details(summary or {})
+    if not str(stage).startswith("question_analysis:"):
+        return automatic_clean, accepted_clean, summary_clean
+    if not isinstance(automatic, dict) or not isinstance(accepted, dict):
+        return automatic_clean, accepted_clean, summary_clean
+
+    automatic_questions_raw = automatic.get("questions", {})
+    accepted_questions_raw = accepted.get("questions", {})
+    if not isinstance(automatic_questions_raw, dict) or not isinstance(accepted_questions_raw, dict):
+        return automatic_clean, accepted_clean, summary_clean
+
+    def compact_options(options: Any) -> list[dict[str, Any]]:
+        if not isinstance(options, list):
+            return []
+        result = []
+        for option in options:
+            if not isinstance(option, dict):
+                continue
+            text_value = option.get("text", "")
+            option_type = option.get("option_type")
+            result.append({
+                "letter": str(option.get("letter") or ""),
+                "has_text": (
+                    bool(text_value.strip()) if isinstance(text_value, str)
+                    else bool(option.get("has_text"))
+                ),
+                "has_image": (
+                    bool(option.get("image_data"))
+                    or bool(option.get("has_image"))
+                    or option_type in {"afbeelding", "combinatie"}
+                ),
+                **({"option_type": option_type}
+                   if option_type in {"tekst", "afbeelding", "combinatie"} else {}),
+            })
+        return result
+
+    safe_automatic: dict[str, Any] = {}
+    safe_accepted: dict[str, Any] = {}
+    text_corrections = 0
+    for raw_number in sorted(
+        set(automatic_questions_raw) | set(accepted_questions_raw), key=str
+    ):
+        before = automatic_questions_raw.get(raw_number, {})
+        after = accepted_questions_raw.get(raw_number, {})
+        if not isinstance(before, dict) or not isinstance(after, dict):
+            continue
+        before_options = before.get("options", [])
+        after_options = after.get("options", [])
+
+        def option_text_values(options: Any) -> list[str]:
+            if not isinstance(options, list):
+                return []
+            return [
+                item.get("text", "").strip()
+                for item in options
+                if isinstance(item, dict) and isinstance(item.get("text", ""), str)
+            ]
+
+        text_changed = after.get("option_text_changed")
+        if not isinstance(text_changed, bool):
+            text_changed = option_text_values(before_options) != option_text_values(after_options)
+        text_corrections += int(text_changed)
+
+        safe_before = {
+            field: before[field]
+            for field in ("question_type", "max_points")
+            if field in before and isinstance(before[field], (str, int, float, bool, type(None)))
+        }
+        safe_after = {
+            field: after[field]
+            for field in ("question_type", "max_points", "options_reviewed", "reviewed")
+            if field in after and isinstance(after[field], (str, int, float, bool, type(None)))
+        }
+        safe_before["options"] = compact_options(before_options)
+        safe_after["options"] = compact_options(after_options)
+        safe_after["option_text_changed"] = text_changed
+        key = str(raw_number)
+        safe_automatic[key] = safe_before
+        safe_accepted[key] = safe_after
+
+    automatic_clean = {**automatic_clean, "questions": safe_automatic}
+    accepted_clean = {**accepted_clean, "questions": safe_accepted}
+    summary_clean = dict(summary_clean)
+    summary_clean["option_text_corrections"] = text_corrections
+    return automatic_clean, accepted_clean, summary_clean
 
 
 def _pseudonymous_exam_key(exam_id: Any, documents: list[dict[str, Any]] | None = None) -> str | None:
@@ -905,13 +1023,17 @@ def build_exam_learning_dataset(
         revision_key = (exam_key, stage, str(source_sha256 or ""))
         revisions[revision_key] = revisions.get(revision_key, 0) + 1
 
+        automatic_safe, accepted_safe, summary_safe = _content_free_feedback_parts(
+            stage, record.get("automatic", {}), record.get("accepted", {}),
+            record.get("summary", {}),
+        )
         item = {
             "exam_key": exam_key,
             "stage": stage,
             "source_sha256": source_sha256,
-            "automatic": _remove_local_storage_details(record.get("automatic", {})),
-            "accepted": _remove_local_storage_details(record.get("accepted", {})),
-            "summary": _remove_local_storage_details(record.get("summary", {})),
+            "automatic": automatic_safe,
+            "accepted": accepted_safe,
+            "summary": summary_safe,
         }
         # De recordhash blijft inhoudelijk bepaald. Tijd en revisienummer zijn
         # aanvullende historievelden en veranderen de casusidentiteit niet.
