@@ -348,6 +348,41 @@ class GitHubSyncSnapshotTests(unittest.TestCase):
         # De actieve lokale database is door de export niet aangepast.
         self.assertIsNotNone(self.store.get_exam("local-id-that-must-not-leak"))
 
+    def test_portable_database_normalises_windows_document_paths(self):
+        pdf_path = self._create_exam("windows-exam", confirmed=True)
+        windows_relative_path = chr(92).join((
+            "exams", "windows-exam", "sources", pdf_path.name
+        ))
+        with self.store.connection() as db:
+            db.execute(
+                "UPDATE documents SET relative_path=? WHERE exam_id=?",
+                (windows_relative_path, "windows-exam"),
+            )
+
+        portable = _portable_sqlite_snapshot(self.store.db_path)
+        with tempfile.TemporaryDirectory() as temporary:
+            portable_path = Path(temporary) / "portable.sqlite3"
+            portable_path.write_bytes(portable)
+            with sqlite3.connect(portable_path) as db:
+                portable_exam_id = db.execute(
+                    "SELECT id FROM exams"
+                ).fetchone()[0]
+                relative_path = db.execute(
+                    "SELECT relative_path FROM documents"
+                ).fetchone()[0]
+                self.assertEqual(
+                    relative_path,
+                    "exams/" + portable_exam_id + "/sources/" + pdf_path.name,
+                )
+
+        # De actieve database blijft ongewijzigd; alleen de export wordt genormaliseerd.
+        with self.store.connection() as db:
+            stored_path = db.execute(
+                "SELECT relative_path FROM documents WHERE exam_id=?",
+                ("windows-exam",),
+            ).fetchone()[0]
+        self.assertEqual(stored_path, windows_relative_path)
+
     def test_snapshot_is_reproducible_when_local_data_did_not_change(self):
         self._create_exam("stable-exam", confirmed=True)
 
