@@ -1116,11 +1116,11 @@ def _normalise_database_file(database_path: Path) -> None:
             # de veiligheidscontrole; absolute paden, stationsletters en
             # traversal-segmenten blijven nadrukkelijk verboden.
             raw_path = str(value)
-            if not raw_path or "\\x00" in raw_path:
+            if not raw_path or chr(0) in raw_path:
                 raise GitHubSyncError(
                     "Een databasebestand bevat een onveilig of onverwacht relatief pad."
                 )
-            portable_path = raw_path.replace("\\\\", "/")
+            portable_path = raw_path.replace(chr(92), "/")
             relative = PurePosixPath(portable_path)
             if (
                 portable_path.startswith("/")
