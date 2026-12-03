@@ -155,7 +155,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("TcpListener", batch)
         self.assertIn("CandidatePort", powershell)
         package_version = (root / "examenverwerker" / "__init__.py").read_text(encoding="utf-8")
-        self.assertIn('__version__ = "0.19.18"', package_version)
+        self.assertIn('__version__ = "0.19.19"', package_version)
         readme = (root / "README.md").read_text(encoding="utf-8")
         workflow = (root.parent.parent / ".github" / "workflows" / "examenverwerker-019.yml").read_text(encoding="utf-8")
         self.assertIn("0.19.18", batch)
