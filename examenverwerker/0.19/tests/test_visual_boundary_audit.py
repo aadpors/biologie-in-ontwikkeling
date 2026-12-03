@@ -127,7 +127,7 @@ class VisualBoundaryAuditTests(unittest.TestCase):
             self.assertTrue(overlay.is_file())
 
 
-    def test_historical_export_baseline_requires_exact_final_boundary_match(self):
+    def test_historical_export_baseline_requires_exact_image_hash_and_final_boundary_match(self):
         manual = [
             {
                 "id": "manual-q1", "type": "vraag", "top": 110, "bottom": 260,
@@ -142,9 +142,27 @@ class VisualBoundaryAuditTests(unittest.TestCase):
             "exam_key": "stable-exam-key",
             "stage": "fragment_boundaries:opgaven_stitched_pixels",
             "source_sha256": "source-pdf-hash",
-            "revision": 3,
+            "revision": 99,
             "reviewed_at": "2026-12-01 12:00:00",
             "record_key": "latest-review",
+            "automatic": {"examples": [
+                {"question_number": 1, "top": 100, "bottom": 270},
+                {"question_number": 2, "top": 300, "bottom": 400},
+            ]},
+            "accepted": {"examples": [
+                {"question_number": 1, "start_offset": 10, "end_offset": -10},
+                {"question_number": 2, "start_offset": 99, "end_offset": 0},
+            ]},
+        }, {
+            # De bron-PDF is gelijk, maar dat bewijst niet dat de pixelcoördinaten
+            # bij dezelfde gestitchte afbeelding horen. Deze nieuwere PDF-match
+            # mag de exacte afbeeldingsmatch hieronder dus niet overschrijven.
+            "exam_key": "stable-exam-key",
+            "stage": "fragment_boundaries:opgaven_stitched_pixels",
+            "source_sha256": "stitched-image-hash",
+            "revision": 3,
+            "reviewed_at": "2026-12-01 12:00:00",
+            "record_key": "exact-image-review",
             "automatic": {"examples": [
                 {"question_number": 1, "top": 100, "bottom": 270},
                 {"question_number": 2, "top": 300, "bottom": 400},
@@ -156,7 +174,7 @@ class VisualBoundaryAuditTests(unittest.TestCase):
         }]
 
         baseline = _historical_feedback_baseline(
-            "stable-exam-key", "local-id", "opgaven", "source-pdf-hash",
+            "stable-exam-key", "local-id", "opgaven", "stitched-image-hash",
             records, manual,
         )
 

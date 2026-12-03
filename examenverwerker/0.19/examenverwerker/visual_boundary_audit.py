@@ -254,7 +254,7 @@ def _historical_feedback_baseline(
     exam_key: str,
     local_exam_id: str,
     document_type: str,
-    document_hash: str,
+    image_hash: str,
     feedback_records: list[dict[str, Any]],
     manual_selections: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
@@ -262,9 +262,10 @@ def _historical_feedback_baseline(
 
     De gesynchroniseerde export gebruikt exam_key/source_sha256/revision; oudere
     lokale records kunnen exam_id/source_hash/feedback_id gebruiken. Een
-    bron-PDF-hash alleen is niet voldoende: de bewaarde correctie-offsets moeten
-    de huidige handmatige eindgrenzen exact reconstrueren. Zo worden oude
-    coördinaten van een gewijzigde stitched afbeelding niet als nulmeting gebruikt.
+    De bronhash moet de SHA-256 van exact dezelfde gestitchte afbeelding zijn.
+    Een PDF-hash bewijst niet dat de pixelcoördinaten bij dezelfde afbeelding
+    horen. Ook bij een passende afbeeldingshash moeten de bewaarde correctie-
+    offsets de huidige handmatige eindgrenzen exact reconstrueren.
     """
     stages = [
         f"fragment_boundaries:{document_type}_stitched_pixels",
@@ -284,7 +285,7 @@ def _historical_feedback_baseline(
         elif record_exam_id != local_exam_id:
             continue
         record_hash = str(record.get("source_sha256") or record.get("source_hash") or "")
-        if not document_hash or record_hash != document_hash:
+        if not image_hash or record_hash != image_hash:
             continue
         stage = str(record.get("stage") or "")
         if stage not in stages:
@@ -622,7 +623,7 @@ def build_visual_boundary_audit(
                         exam_key,
                         local_id,
                         document_type,
-                        str(document.get("sha256") or document.get("source_sha256") or ""),
+                        image_hash,
                         records,
                         manual_selections,
                     )
