@@ -672,7 +672,8 @@ class LearningTests(unittest.TestCase):
         )
         self.assertEqual(example["layout_features"]["vertical_zone"], "upper")
         self.assertNotIn("label", str(feedback))
-        self.assertNotIn("image_data", str(feedback))\n        self.assertNotIn("image_base64", str(feedback))
+        self.assertNotIn("image_data", str(feedback))
+        self.assertNotIn("image_base64", str(feedback))
         self.assertEqual(feedback["summary"]["reviewed_boundary_count"], 1)
 
     def test_stitched_boundary_feedback_skips_unmatched_or_unclassified_selections(self):
