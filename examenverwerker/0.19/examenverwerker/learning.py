@@ -813,6 +813,11 @@ def apply_stitched_boundary_learning(
         next_top = adjusted_tops[index + 1] if index + 1 < len(adjusted_tops) else image_height
         start_offset, start_active, start_source = top_learning[index]
         end_offset, end_active, end_source = edge_offset(original, "bottom")
+        if not start_active and not end_active:
+            # Geen voldoende onderbouwde familie: laat de hele selectie exact
+            # staan en markeer haar niet als een door het leerproces gewijzigde grens.
+            adjusted_questions.append(original)
+            continue
         target_bottom = original_bottom + (end_offset if end_active else 0.0)
         valid_bottoms = [
             row for row in bottom_rows

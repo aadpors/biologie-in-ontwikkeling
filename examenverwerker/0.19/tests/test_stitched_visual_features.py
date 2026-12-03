@@ -29,9 +29,11 @@ class StitchedVisualFeatureTests(unittest.TestCase):
             pages.append(page)
         pdf_path = folder / "source.pdf"
         pdf.save(pdf_path)
+        pdf.close()
+        source = fitz.open(pdf_path)
         stitched = Image.new("RGB", (750, 2000), "white")
         page_metadata = []
-        for index, page in enumerate(pages):
+        for index, page in enumerate(source):
             pix = page.get_pixmap(matrix=fitz.Matrix(1.25, 1.25), alpha=False)
             image = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
             stitched.paste(image, (0, index * 1000))
@@ -51,7 +53,7 @@ class StitchedVisualFeatureTests(unittest.TestCase):
         image_path = folder / "stitched.png"
         stitched.save(image_path)
         stitched.close()
-        pdf.close()
+        source.close()
         return pdf_path, image_path, page_metadata
 
     def test_detects_title_frame_and_repeated_footer_without_exporting_text(self):
