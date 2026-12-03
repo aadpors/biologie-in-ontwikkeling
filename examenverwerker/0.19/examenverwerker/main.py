@@ -2368,7 +2368,7 @@ def save_stitched_document_review(exam_id: str, document_type: str, payload: dic
         "document_sha256": starts.get("evidence", {}).get("document_sha256"),
         "stitched_image_sha256": current_image_fingerprint,
     }
-    if payload.get("reviewed"):
+    if payload.get("reviewed") and baseline_source == "captured_displayed_proposal":
         visual_index = None
         try:
             visual_index = build_stitched_visual_index(
@@ -2638,7 +2638,7 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
 
     # Vergelijk de laatste zichtbare automatische plaatsing met de nu
     # goedgekeurde grenzen. De ruwe detectorbaseline blijft apart voor diagnose.
-    if payload.get("reviewed"):
+    if payload.get("reviewed") and baseline_source == "captured_displayed_proposal":
         visual_index = None
         try:
             visual_index = build_stitched_visual_index(

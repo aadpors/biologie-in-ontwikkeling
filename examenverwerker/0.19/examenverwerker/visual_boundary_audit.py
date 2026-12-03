@@ -542,6 +542,7 @@ def build_visual_boundary_audit(
             overlay_filename = None
             overlay_hash = None
 
+            image = None
             try:
                 with Image.open(image_path) as source:
                     image_width, image_height = source.size
@@ -555,6 +556,14 @@ def build_visual_boundary_audit(
                     metadata_dimensions_match = False
                 pages_for_review = pages if metadata_dimensions_match else []
                 white_rows_for_review = white_rows if metadata_dimensions_match else []
+                manual_selections = [
+                    item for item in manual_selections
+                    if isinstance(item.get("top"), (int, float))
+                    and isinstance(item.get("bottom"), (int, float))
+                    and 0 <= float(item["top"]) < float(item["bottom"]) < image_height
+                    and float(item["top"]).is_integer()
+                    and float(item["bottom"]).is_integer()
+                ]
 
                 if metadata_dimensions_match and source_available:
                     try:
@@ -624,6 +633,15 @@ def build_visual_boundary_audit(
                             selection["start_layout_features"] = {}
                             selection["end_layout_features"] = {}
 
+                automatic_selections = [
+                    item for item in automatic_selections
+                    if isinstance(item, dict)
+                    and isinstance(item.get("top"), (int, float))
+                    and isinstance(item.get("bottom"), (int, float))
+                    and 0 <= float(item["top"]) < float(item["bottom"]) < image_height
+                    and float(item["top"]).is_integer()
+                    and float(item["bottom"]).is_integer()
+                ]
                 comparison = _compare_selections(automatic_selections, manual_selections)
                 all_start_offsets.extend(
                     item["top_delta_pixels"] for item in comparison["details"]
@@ -752,10 +770,8 @@ def build_visual_boundary_audit(
                 "overlay_filename": overlay_filename,
                 "overlay_sha256": overlay_hash,
             })
-            try:
+            if image is not None:
                 image.close()
-            except UnboundLocalError:
-                pass
 
     return {
         "schema_version": "1.1",
