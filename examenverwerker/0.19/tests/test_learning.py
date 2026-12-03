@@ -730,7 +730,9 @@ class IndependentEvidenceTests(unittest.TestCase):
         ])
         result = report["stages"]["boundary"]
         self.assertEqual(result["feedback_records"], 4)
-        self.assertEqual(result["observations"], 5)
+        self.assertEqual(result["latest_review_records"], 3)
+        self.assertEqual(result["historical_observations"], 5)
+        self.assertEqual(result["observations"], 3)
         self.assertEqual(result["independent_exams"], 2)
         self.assertEqual(report["records_without_exam_id"], 1)
         self.assertTrue(report["policy"]["teacher_review_required"])
@@ -758,6 +760,42 @@ class IndependentEvidenceTests(unittest.TestCase):
         self.assertEqual(
             coverage["stages"]["question_analysis:opgaven"]["independent_exams"], 1
         )
+
+    def test_diagnostics_use_latest_review_not_repeated_autosaves(self):
+        records = [
+            {"feedback_id": 1, "exam_id": "exam-a", "stage": "question_analysis:opgaven",
+             "source_hash": "pdf-a",
+             "automatic": {"questions": {"1": {"question_type": "open", "max_points": 2, "options": []}}},
+             "accepted": {"questions": {"1": {"question_type": "open", "max_points": 2, "options": []}}}},
+            {"feedback_id": 2, "exam_id": "exam-a", "stage": "question_analysis:opgaven",
+             "source_hash": "pdf-a",
+             "automatic": {"questions": {"1": {"question_type": "open", "max_points": 2, "options": []}}},
+             "accepted": {"questions": {"1": {"question_type": "meerkeuze", "max_points": 2, "options": []}}}},
+            {"feedback_id": 3, "exam_id": "exam-a", "stage": "question_analysis:opgaven",
+             "source_hash": "pdf-a",
+             "automatic": {"questions": {"1": {"question_type": "open", "max_points": 2, "options": []}}},
+             "accepted": {"questions": {"1": {"question_type": "meerkeuze", "max_points": 2, "options": []}}}},
+            {"feedback_id": 4, "exam_id": "exam-b", "stage": "question_analysis:opgaven",
+             "source_hash": "pdf-b",
+             "automatic": {"questions": {"2": {"question_type": "open", "max_points": 1, "options": []}}},
+             "accepted": {"questions": {"2": {"question_type": "open", "max_points": 1, "options": []}}}},
+        ]
+        summary = summarize_records(records)
+        stage = summary["stages"]["question_analysis:opgaven"]
+        self.assertEqual(summary["records_analyzed"], 4)
+        self.assertEqual(summary["latest_reviews_analyzed"], 2)
+        self.assertEqual(stage["historical_records"], 3)
+        self.assertEqual(stage["records"], 1)
+        self.assertEqual(stage["records_with_changes"], 1)
+        self.assertEqual(stage["changed_paths"], {
+            "questions.*.question_type": 1
+        })
+
+        coverage = independent_exam_summary(records)["stages"]["question_analysis:opgaven"]
+        self.assertEqual(coverage["feedback_records"], 3)
+        self.assertEqual(coverage["latest_review_records"], 1)
+        self.assertEqual(coverage["observations"], 1)
+        self.assertEqual(coverage["independent_exams"], 1)
 
     def test_independent_exam_summary_handles_empty_feedback(self):
         result = independent_exam_summary([])
