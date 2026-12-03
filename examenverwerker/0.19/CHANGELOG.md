@@ -1,6 +1,8 @@
 # Wijzigingen Examenverwerker 0.19.23
 
 ## 0.19.23 — herstel automatische template-updates
+- Voeg `tools/repair-analysis-ui.ps1` toe als veilige eenmalige herstelroute wanneer een bestaande installatie haar HTML-template niet heeft bijgewerkt. Het script controleert de installatiemap, respecteert een actieve rollbackpauze, maakt terugvalkopieën en start uitsluitend de normale programmaupdater.
+- Controleer de herstelprocedure met de Windows PowerShell-parser en regressiecontracten.
 - Voeg `templates/` toe aan de expliciete allowlist van de automatische updater. Daardoor worden `templates/index.html` en toekomstige programmabrede HTML-templatewijzigingen voortaan meegenomen in veilige updates.
 - Voeg een regressietest toe die controleert dat `templates/index.html` wordt opgenomen in de update-inventaris en niet langer buiten de updater valt.
 - Werk de zichtbare startversie gelijk aan de pakketversie bij.
