@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import math
 import re
 import shutil
 import time
@@ -41,6 +42,9 @@ from .cv_supplement import (analyse_supplement, validate_supplement_review,
 from .context_detection import generate_context_candidates, validate_context_review
 from .storage import Store, resolve_shared_data_root
 from .visual_boundary_audit import build_visual_boundary_audit
+from .stitched_visual_features import (
+    build_stitched_visual_index, stitched_selection_visual_features, close_visual_index,
+)
 from . import __version__
 from .learning import (question_start_features, build_learning_profile, learned_adjustment,
                        latest_feedback_snapshots,
@@ -115,6 +119,161 @@ def _record_learning_feedback_if_changed(
     )
     return True
 
+
+
+# Alleen deze vaste categorieën mogen in een automatische grensnulmeting worden
+# teruggestuurd en opgeslagen. Tekst, labels, broncoördinaten en afbeeldingsdata
+# horen niet in het leerprofiel.
+_VISUAL_BOUNDARY_VALUES = {
+    "page_shape": {"portrait", "landscape", "square"},
+    "page_zone": {"upper", "middle", "lower"},
+    "page_furniture_region": {"header", "footer", "none"},
+    "white_band": {"none", "thin", "normal", "broad"},
+    "horizontal_rule": {"none", "short", "wide", "full"},
+    "frame_edge": {"yes", "no"},
+    "heading_style": {"none", "plain", "large", "bold", "large_bold", "uppercase", "numbered"},
+    "heading_side": {"none", "above", "below"},
+    "repeated_furniture": {"none", "header", "footer"},
+    "inner_ink_density": {"unknown", "low", "medium", "high"},
+    "outer_ink_density": {"unknown", "low", "medium", "high"},
+}
+_GEOMETRY_BOUNDARY_VALUES = {
+    "vertical_zone": {"upper", "middle", "lower"},
+    "fragment_height_band": {"short", "medium", "long"},
+    "page_shape": {"portrait", "landscape", "square"},
+    "top_whitespace_band": {"thin", "normal", "broad", "unknown"},
+    "bottom_whitespace_band": {"thin", "normal", "broad", "unknown"},
+}
+
+
+def _clean_boundary_feature_map(value: Any, allowed: dict[str, set[str]]) -> dict[str, str]:
+    if not isinstance(value, dict):
+        return {}
+    return {
+        key: item
+        for key, choices in allowed.items()
+        if isinstance((item := value.get(key)), str) and item in choices
+    }
+
+
+def _attach_stitched_visual_features(
+    selections: list[dict[str, Any]],
+    visual_index: dict[str, Any],
+    page_metadata: list[dict[str, Any]],
+    white_rows: list[Any],
+) -> list[dict[str, Any]]:
+    """Annotate raw proposals with independent top- and bottom-edge features."""
+    for selection in selections:
+        if selection.get("type") not in {"vraag", "context"}:
+            continue
+        geometry = stitched_boundary_layout_features(
+            selection, page_metadata, white_rows
+        )
+        visual = stitched_selection_visual_features(visual_index, selection)
+        selection["layout_features"] = geometry
+        selection["start_layout_features"] = visual.get("top", {})
+        selection["end_layout_features"] = visual.get("bottom", {})
+    return selections
+
+
+def _clean_stitched_boundary_baseline(
+    value: Any,
+    *,
+    image_height: int,
+    white_rows: list[Any],
+    allow_context: bool,
+) -> list[dict[str, Any]]:
+    """Valideer en verklein een nulmeting die de browser terugstuurt."""
+    if not isinstance(value, list) or len(value) > 160:
+        return []
+    cleaned = []
+    for index, item in enumerate(value):
+        if not isinstance(item, dict):
+            continue
+        kind = item.get("type")
+        if kind not in ({"vraag", "context"} if allow_context else {"vraag"}):
+            continue
+        try:
+            raw_top, raw_bottom = float(item["top"]), float(item["bottom"])
+            if not math.isfinite(raw_top) or not math.isfinite(raw_bottom):
+                continue
+            top, bottom = int(raw_top), int(raw_bottom)
+            if raw_top != top or raw_bottom != bottom:
+                continue
+        except (KeyError, TypeError, ValueError, OverflowError):
+            continue
+        if not (0 <= top < bottom < image_height):
+            continue
+        if not _is_white_boundary(top, white_rows) or not _is_white_boundary(bottom, white_rows):
+            continue
+        raw_numbers = item.get("question_numbers")
+        if not isinstance(raw_numbers, list):
+            continue
+        numbers = sorted({
+            number for number in raw_numbers
+            if isinstance(number, int) and not isinstance(number, bool) and 1 <= number <= 60
+        })
+        if kind == "vraag" and not numbers:
+            continue
+        cleaned.append({
+            "id": str(item.get("id") or f"baseline-{index + 1}")[:128],
+            "type": kind,
+            "top": top,
+            "bottom": bottom,
+            "question_numbers": numbers,
+            "page_number": (
+                int(item["page_number"])
+                if isinstance(item.get("page_number"), int) and not isinstance(item.get("page_number"), bool)
+                else None
+            ),
+            "layout_features": _clean_boundary_feature_map(
+                item.get("layout_features"), _GEOMETRY_BOUNDARY_VALUES
+            ),
+            "start_layout_features": _clean_boundary_feature_map(
+                item.get("start_layout_features"), _VISUAL_BOUNDARY_VALUES
+            ),
+            "end_layout_features": _clean_boundary_feature_map(
+                item.get("end_layout_features"), _VISUAL_BOUNDARY_VALUES
+            ),
+        })
+    return cleaned
+
+
+def _boundary_baseline_from_request(
+    payload: dict[str, Any],
+    previous_evidence: dict[str, Any],
+    *,
+    image_hash: str,
+    image_height: int,
+    white_rows: list[Any],
+    allow_context: bool,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], str]:
+    """Kies de destijds getoonde nulmeting en behoud de detector-nulmeting."""
+    same_image = previous_evidence.get("automatic_stitched_image_sha256") == image_hash
+    displayed_raw = payload.get("automatic_stitched_selections")
+    detector_raw = payload.get("detector_stitched_selections")
+    source = payload.get("boundary_baseline_source")
+
+    if not isinstance(displayed_raw, list) and same_image:
+        displayed_raw = previous_evidence.get("automatic_stitched_selections")
+    if not isinstance(detector_raw, list) and same_image:
+        detector_raw = previous_evidence.get("detector_stitched_selections")
+    if not isinstance(source, str) or source not in {
+        "captured_displayed_proposal", "reconstructed_current_detector", "reset",
+    }:
+        source = previous_evidence.get("boundary_baseline_source") or "reconstructed_current_detector"
+
+    displayed = _clean_stitched_boundary_baseline(
+        displayed_raw, image_height=image_height, white_rows=white_rows,
+        allow_context=allow_context,
+    )
+    detector = _clean_stitched_boundary_baseline(
+        detector_raw, image_height=image_height, white_rows=white_rows,
+        allow_context=allow_context,
+    )
+    if source == "reset":
+        return [], [], "reset"
+    return displayed, detector, source
 
 
 @app.on_event("startup")
