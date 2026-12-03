@@ -911,6 +911,15 @@ class RegressionCaseInventoryTests(unittest.TestCase):
                 },
                 "summary": {"changed_fields": ["document_type"]},
             },
+            {
+                "exam_id": "private-exam-context",
+                "stage": "fragment_review",
+                "automatic": {"contexts": [{"suggested_range_size": 4}]},
+                "accepted": {"contexts": [{"accepted_range_size": 6}]},
+                "summary": {
+                    "context_range_changes": [{"start_shift": -1, "end_shift": 1}],
+                },
+            },
         ]
 
         report = build_regression_case_inventory(records)
@@ -930,7 +939,15 @@ class RegressionCaseInventoryTests(unittest.TestCase):
         self.assertEqual(metadata_case["features"]["suggested_document_type"], "correctievoorschrift")
         self.assertEqual(metadata_case["outcome"]["document_type"], "aanvulling_correctievoorschrift")
         self.assertEqual(metadata_case["changed_fields"], ["document_type"])
+        context_case = next(
+            item for item in report["cases"] if item["stage"] == "fragment_review"
+        )
+        self.assertEqual(
+            context_case["outcome"], {"start_shift": -1, "end_shift": 1}
+        )
+        self.assertEqual(context_case["changed_fields"], ["range_end", "range_start"])
         self.assertNotIn("filename", str(report))
+        self.assertNotIn("private-exam-context", str(report))
         self.assertTrue(report["policy"]["content_free"])
 
     def test_boundary_offsets_and_layout_features_are_preserved(self):
