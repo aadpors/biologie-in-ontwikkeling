@@ -563,7 +563,43 @@ def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, 
                     and not (isinstance(value, float) and not math.isfinite(value))
                 }
                 if not offsets:
-                    skipped += 1
+                    # Bij een gewijzigde stitch zonder historische automatische
+                    # nulmeting bewaren we alleen de definitieve handmatige rand.
+                    # Dit is een positieve visuele referentie, geen offsetcasus.
+                    raw_geometry = safe_category_map(
+                        example.get("layout_features"), allowed_geometry
+                    )
+                    for edge, accepted_field in (
+                        ("top", "accepted_start_layout_features"),
+                        ("bottom", "accepted_end_layout_features"),
+                    ):
+                        accepted_visual = safe_category_map(
+                            example.get(accepted_field), allowed_visual
+                        )
+                        if not accepted_visual and not raw_geometry:
+                            continue
+                        features = {}
+                        if raw_geometry:
+                            features["layout"] = raw_geometry
+                        if accepted_visual:
+                            features["accepted_visual"] = accepted_visual
+                        case = {
+                            "stage": stage,
+                            "edge": edge,
+                            "features": features,
+                            "baseline_available": False,
+                            "manual_only_reference": True,
+                        }
+                        canonical = json.dumps(
+                            case, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+                        )
+                        case_id = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
+                        bucket = grouped.setdefault(case_id, {
+                            **case, "observation_count": 0, "exam_ids": set(),
+                        })
+                        bucket["observation_count"] += 1
+                        if exam_id:
+                            bucket["exam_ids"].add(str(exam_id))
                     continue
 
                 # Legacy records zonder edge features blijven als één case
@@ -719,6 +755,12 @@ def build_regression_case_inventory(records: list[dict[str, Any]]) -> dict[str, 
             **({"accepted": bucket["accepted"]} if "accepted" in bucket else {}),
             "features": bucket.get("features", {}),
             "offsets": bucket.get("offsets", {}),
+            **({"edge": bucket["edge"]} if "edge" in bucket else {}),
+            **({"offset_pixels": bucket["offset_pixels"], "changed": bucket["changed"]}
+               if "offset_pixels" in bucket else {}),
+            **({"baseline_available": bucket["baseline_available"],
+                "manual_only_reference": bucket["manual_only_reference"]}
+               if "manual_only_reference" in bucket else {}),
             **({"outcome": bucket["outcome"], "changed_fields": bucket["changed_fields"]}
                if "outcome" in bucket else {}),
             "observation_count": bucket["observation_count"],
