@@ -5,11 +5,37 @@ from pathlib import Path
 
 import fitz
 
-from examenverwerker.answer_detection import detect_cv_answer, detect_cv_max_points, validate_answer_review
+from examenverwerker.answer_detection import (detect_cv_answer, detect_cv_max_points, validate_answer_review, build_answer_review_feedback)
 from examenverwerker.cv_supplement import analyse_supplement, validate_supplement_review
 
 
 class AnswerAndSupplementTests(unittest.TestCase):
+    def test_answer_feedback_records_structure_without_copying_answer_text(self):
+        automatic = [
+            {"question_number": 1, "answer_kind": "open", "answer_text": "Automatisch antwoord",
+             "confidence": "laag", "cv_max_points": 2, "opgaven_max_points": 2,
+             "points_match": True, "expected_question_type": "open"},
+            {"question_number": 2, "answer_kind": "meerkeuze", "answer_text": "A",
+             "confidence": "middel", "cv_max_points": 1, "opgaven_max_points": 1,
+             "points_match": True, "expected_question_type": "meerkeuze"},
+        ]
+        accepted = [
+            {"question_number": 1, "answer_kind": "handmatig", "answer_text": "Docenttekst",
+             "cv_max_points": 2, "opgaven_max_points": 2, "points_match": True, "reviewed": True},
+            {"question_number": 2, "answer_kind": "meerkeuze", "answer_text": "B",
+             "cv_max_points": 1, "opgaven_max_points": 1, "points_match": True, "reviewed": True},
+        ]
+
+        feedback = build_answer_review_feedback(automatic, accepted)
+
+        self.assertEqual(feedback["summary"]["answer_kind_changes"], 1)
+        self.assertEqual(feedback["summary"]["answer_text_changes"], 2)
+        self.assertEqual(feedback["accepted"]["questions"]["1"]["answer_text_changed"], True)
+        self.assertNotIn("Automatisch antwoord", str(feedback))
+        self.assertNotIn("Docenttekst", str(feedback))
+        self.assertNotIn('"A"', str(feedback))
+        self.assertNotIn('"B"', str(feedback))
+
     def test_multiple_choice_answer_requires_explicit_letter_and_score(self):
         result = detect_cv_answer("2\nB 2\n", 2)
         self.assertEqual(result["answer_kind"], "meerkeuze")
