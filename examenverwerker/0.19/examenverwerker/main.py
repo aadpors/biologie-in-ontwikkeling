@@ -2642,7 +2642,7 @@ def save_question_analysis_review(exam_id: str, payload: dict):
         ),
     )
     if feedback and review["reviewed_all_questions"]:
-        STORE.record_fragment_feedback(
+        _record_learning_feedback_if_changed(
             exam_id,
             "question_analysis:opgaven",
             fragments["document"]["sha256"],
@@ -2838,6 +2838,22 @@ def get_answers(exam_id: str):
                     question["answer_kind"] = "handmatig"
                     question["confidence"] = "laag"
         question["supplement_fragments"] = matched_fragments
+
+    # Bewaar de automatische baseline die de docent nu werkelijk ziet, vóórdat
+    # eerder opgeslagen handmatige antwoorden in de weergave worden hersteld.
+    # De baseline blijft in de API-respons beschikbaar, maar wordt niet in de
+    # definitieve antwoordreview of leerdataset als antwoordtekst gekopieerd.
+    for question in result["questions"]:
+        question["automatic_analysis"] = {
+            "answer_kind": question.get("answer_kind"),
+            "answer_text": question.get("answer_text", ""),
+            "confidence": question.get("confidence"),
+            "cv_max_points": question.get("cv_max_points"),
+            "opgaven_max_points": question.get("opgaven_max_points"),
+            "points_match": question.get("points_match"),
+            "expected_question_type": question.get("expected_question_type"),
+        }
+
     previous = exam["steps"].get("antwoorden", {}).get("evidence", {})
     saved = {item["question_number"]: item for item in previous.get("questions", [])}
     for question in result["questions"]:
@@ -2917,6 +2933,23 @@ def save_answers_review(exam_id: str, payload: dict):
     STORE.save_step_draft_preserving_identical_complete(
         exam_id, "antwoorden", review, identity_fields=tuple(review.keys())
     )
+    if review["reviewed_all_questions"]:
+        automatic_questions = [
+            {"question_number": item["question_number"], **item.get("automatic_analysis", {})}
+            for item in result["questions"]
+        ]
+        feedback = build_answer_review_feedback(
+            automatic_questions, review["questions"]
+        )
+        if feedback:
+            _record_learning_feedback_if_changed(
+                exam_id,
+                "answer_analysis:correctievoorschrift",
+                result.get("document", {}).get("sha256") or "",
+                feedback["automatic"],
+                feedback["accepted"],
+                feedback["summary"],
+            )
     return {"ok": True, **review, "complete": review["reviewed_all_questions"]}
 
 
@@ -3445,7 +3478,7 @@ def fragment_learning_status(exam_id: str):
     """Expose counts of approved examples, not raw learner data."""
     if not STORE.get_exam(exam_id):
         raise HTTPException(404, "Examen niet gevonden.")
-    records = STORE.list_fragment_feedback()
+    records = latest_feedback_snapshots(STORE.list_fragment_feedback())
     question_examples = sum(
         len(record["accepted"].get("examples", []))
         for record in records if record["stage"].startswith("question_starts:")
@@ -3762,7 +3795,45 @@ def confirm_metadata(exam_id: str, payload: dict):
         if doc["filename"] not in types or not types[doc["filename"]]:
             raise HTTPException(422, f"Bevestig het documenttype van {doc['filename']}.")
     metadata = {**{k: payload[k] for k in required}, "document_types": types}
+
+    # De oorspronkelijke importmetadata bevat de automatische bestandsnaam-
+    # suggesties. Vergelijk die één keer per bron-PDF met de bevestigde keuze;
+    # namen en documentinhoud worden niet als leerdata opgeslagen.
+    metadata_feedback = []
+    for doc in exam.get("documents", []):
+        suggested = doc.get("metadata", {}) or {}
+        automatic = {
+            "subject": suggested.get("subject"),
+            "level": suggested.get("level"),
+            "year": suggested.get("year"),
+            "period": suggested.get("period"),
+            "document_type": suggested.get("document_type"),
+        }
+        accepted = {
+            "subject": metadata["subject"],
+            "level": metadata["level"],
+            "year": metadata["year"],
+            "period": metadata["period"],
+            "document_type": types[doc["filename"]],
+        }
+        changed_fields = [
+            field for field in automatic
+            if automatic.get(field) not in (None, "")
+            and automatic.get(field) != accepted.get(field)
+        ]
+        metadata_feedback.append((
+            str(doc.get("sha256") or ""),
+            automatic,
+            accepted,
+            {"changed_fields": changed_fields, "reviewed_by_user": True},
+        ))
+
     metadata_changed = STORE.confirm_metadata(exam_id, metadata)
+    for source_hash, automatic, accepted, summary in metadata_feedback:
+        if source_hash:
+            _record_learning_feedback_if_changed(
+                exam_id, "metadata", source_hash, automatic, accepted, summary
+            )
     # Alleen een daadwerkelijke wijziging maakt de vervolggoedkeuringen
     # ongeldig. Het opnieuw openen en ongewijzigd bevestigen van metadata
     # laat eerder gecontroleerde stappen dus intact.
