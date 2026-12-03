@@ -326,6 +326,14 @@ class WorkflowApplicationTests(unittest.TestCase):
             }], "reviewed":True},
         )
         self.assertEqual(saved_selection.status_code, 200, saved_selection.text)
+        boundary_feedback = main.STORE.list_fragment_feedback(
+            "fragment_boundaries:uitwerkbijlage_stitched_pixels"
+        )
+        self.assertEqual(len(boundary_feedback), 1)
+        self.assertEqual(
+            len(boundary_feedback[0]["accepted"]["examples"]), 1
+        )
+        self.assertNotIn("label", str(boundary_feedback[0]["accepted"]))
 
         fragments = self.client.get(
             f"/api/exams/{exam_id}/document-question-fragments/uitwerkbijlage"
@@ -454,6 +462,19 @@ class WorkflowApplicationTests(unittest.TestCase):
             "document_types":{"biologie-vwo-2026-tv2-o.pdf":"opgaven", "biologie-vwo-2026-tv2-c.pdf":"correctievoorschrift"}
         })
         self.assertEqual(good.status_code, 200, good.text)
+        # Bevestigde metadata wordt vergeleken met de oorspronkelijke
+        # automatische suggesties, één voorbeeld per bronbestand.
+        metadata_feedback = main.STORE.list_fragment_feedback("metadata")
+        self.assertEqual(len(metadata_feedback), 2)
+        repeated = self.client.post(f"/api/exams/{exam_id}/metadata/confirm", json={
+            "subject":"biologie", "level":"vwo", "year":2026, "period":2,
+            "document_types":{
+                "biologie-vwo-2026-tv2-o.pdf":"opgaven",
+                "biologie-vwo-2026-tv2-c.pdf":"correctievoorschrift",
+            },
+        })
+        self.assertEqual(repeated.status_code, 200, repeated.text)
+        self.assertEqual(len(main.STORE.list_fragment_feedback("metadata")), 2)
         exam = self.client.get(f"/api/exams/{exam_id}").json()
         self.assertTrue(exam["confirmed"])
         self.assertEqual(exam["steps"]["metadata"]["status"], "complete")
