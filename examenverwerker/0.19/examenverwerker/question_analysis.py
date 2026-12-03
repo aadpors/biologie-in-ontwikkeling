@@ -619,7 +619,7 @@ def detect_visual_answer_options(image_paths: list[str | Path]) -> list[dict[str
         ]
         y_runs = [
             (start + scan_top, finish + scan_top)
-            for start, finish in _projection_runs(active_rows, max_gap=16)
+            for start, finish in _projection_runs(active_rows, max_gap=5)
         ]
         candidates: list[dict[str, Any]] = []
         for y0, y1 in y_runs:
