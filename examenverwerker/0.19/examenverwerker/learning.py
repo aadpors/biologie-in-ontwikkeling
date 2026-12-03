@@ -744,6 +744,44 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
                         "exam_id": str(exam_id) if exam_id else None,
                     })
 
+        manual_reference_examples: dict[str, list[dict[str, Any]]] = {
+            "top": [], "bottom": [],
+        }
+        for example in examples:
+            exam_id = example.get("exam_id")
+            for edge, feature_field in (
+                ("top", "accepted_start_layout_features"),
+                ("bottom", "accepted_end_layout_features"),
+            ):
+                features = example.get(feature_field)
+                if isinstance(features, dict) and features:
+                    manual_reference_examples[edge].append({
+                        "features": features,
+                        "exam_id": str(exam_id) if exam_id else None,
+                    })
+
+        manual_reference_profiles: dict[str, dict[str, Any]] = {
+            "top": {}, "bottom": {},
+        }
+        for edge, edge_examples in manual_reference_examples.items():
+            groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+            for example in edge_examples:
+                exact_key, core_key = _visual_edge_keys(example["features"])
+                groups[exact_key].append(example)
+                groups[core_key].append(example)
+            for key, group in groups.items():
+                independent = {
+                    item["exam_id"] for item in group if item.get("exam_id")
+                }
+                manual_reference_profiles[edge][key] = {
+                    "examples": len(group),
+                    "independent_exams": len(independent),
+                    "active": (
+                        len(group) >= MIN_BOUNDARY_EXAMPLES
+                        and len(independent) >= MIN_BOUNDARY_EXAMS
+                    ),
+                }
+
         visual_profiles: dict[str, dict[str, Any]] = {"top": {}, "bottom": {}}
         for edge, edge_examples in visual_examples.items():
             groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -778,6 +816,7 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
             "median_end_offset": _median(ends),
             "layout_profiles": layout_profiles,
             "visual_profiles": visual_profiles,
+            "manual_reference_profiles": manual_reference_profiles,
         }
     return result
 
