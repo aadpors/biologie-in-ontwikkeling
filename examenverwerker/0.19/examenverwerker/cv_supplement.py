@@ -60,6 +60,66 @@ def analyse_supplement(pdf_path: str) -> dict[str, Any]:
     return {"page_count": len(items), "items": items}
 
 
+
+def build_supplement_fragment_feedback(
+    automatic_fragments: list[dict[str, Any]],
+    accepted_fragments: list[dict[str, Any]],
+) -> dict[str, Any] | None:
+    """Maak inhoudsvrije feedback over docentbeslissingen bij CV-fragmenten.
+
+    Alleen het aantal gekoppelde vragen, de gekozen actie en de reviewstatus
+    worden bewaard. Selectie-ID's, paginanummers, fragmenttekst en afbeeldingen
+    blijven buiten de leerdataset.
+    """
+    if not isinstance(automatic_fragments, list) or not isinstance(accepted_fragments, list):
+        return None
+    automatic_by_id = {
+        str(item.get("selection_id")): item for item in automatic_fragments
+        if isinstance(item, dict) and item.get("selection_id") is not None
+    }
+    accepted_by_id = {
+        str(item.get("selection_id")): item for item in accepted_fragments
+        if isinstance(item, dict) and item.get("selection_id") is not None
+    }
+    if not automatic_by_id or set(automatic_by_id) != set(accepted_by_id):
+        return None
+    allowed_actions = {"toevoegen", "vervangen", "handmatig", "negeren"}
+    automatic_records = []
+    accepted_records = []
+    action_counts = {action: 0 for action in sorted(allowed_actions)}
+    for selection_id in sorted(automatic_by_id):
+        before = automatic_by_id[selection_id]
+        after = accepted_by_id[selection_id]
+        numbers = before.get("question_numbers", [])
+        action = after.get("action")
+        if (
+            not isinstance(numbers, list)
+            or any(not isinstance(number, int) or isinstance(number, bool) for number in numbers)
+            or action not in allowed_actions
+        ):
+            continue
+        question_count = len(set(numbers))
+        automatic_records.append({"question_count": question_count})
+        accepted_records.append({
+            "question_count": question_count,
+            "action": action,
+            "reviewed": bool(after.get("reviewed")),
+        })
+        action_counts[action] += 1
+    if not accepted_records:
+        return None
+    return {
+        "automatic": {"fragments": automatic_records},
+        "accepted": {"fragments": accepted_records},
+        "summary": {
+            "reviewed_fragment_count": sum(item["reviewed"] for item in accepted_records),
+            "fragment_count": len(accepted_records),
+            "action_counts": action_counts,
+            "reviewed_by_user": all(item["reviewed"] for item in accepted_records),
+        },
+    }
+
+
 def validate_supplement_review(payload: dict[str, Any], expected_pages: set[int]) -> dict[str, Any]:
     """Bewaar expliciete keuzes per supplementpagina; nooit automatisch toepassen."""
     items = payload.get("items")
