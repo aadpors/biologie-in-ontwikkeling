@@ -267,10 +267,23 @@ def boundary_visual_features(
     if not pages:
         return {}
 
-    page = next((
-        item for item in pages
-        if float(item["top"]) <= position <= float(item["bottom"])
-    ), None)
+    # Een grens op een paginaovergang hoort bij de nieuwe pagina voor
+    # een bovenrand en bij de vorige pagina voor een onderrand. Dat voorkomt
+    # dat een header/footer uit de verkeerde pagina de visuele kenmerken bepaalt.
+    if edge == "top":
+        page = next((
+            item for item in pages
+            if float(item["top"]) <= position < float(item["bottom"])
+        ), None)
+        if page is None and position == float(pages[-1]["bottom"]):
+            page = pages[-1]
+    else:
+        page = next((
+            item for item in pages
+            if float(item["top"]) < position <= float(item["bottom"])
+        ), None)
+        if page is None and position == float(pages[0]["top"]):
+            page = pages[0]
     if page is None:
         page = min(
             pages,
