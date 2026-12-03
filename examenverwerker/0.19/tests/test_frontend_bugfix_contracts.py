@@ -196,6 +196,22 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertFalse(_is_managed_program_file("data/examenverwerker.sqlite3"))
 
 
+    def test_manual_analysis_repair_script_is_guarded_and_targets_fixed_branch(self):
+        repair = (ROOT / "tools" / "repair-analysis-ui.ps1").read_text(encoding="utf-8")
+        self.assertIn("bouw/examenverwerker-0.19-voorzichtig", repair)
+        self.assertIn(r"templates\index.html", repair)
+        self.assertIn(r"examenverwerker\auto_update.py", repair)
+        self.assertIn("if ($state.rollback_pin)", repair)
+        self.assertIn("repair-backups", repair)
+        self.assertIn("HERSTEL GESLAAGD", repair)
+        self.assertIn('id="runLearningAnalysis"', repair)
+        self.assertIn(r"0\.19\.23", repair)
+        # Het herstel start uitsluitend de programme-updater; het mag nooit
+        # een datamigratie, databaseverwijdering of examensynchronisatie starten.
+        self.assertNotIn("Remove-Item -Recurse", repair)
+        self.assertNotIn("examenverwerker.sqlite3", repair)
+
+
     def test_import_bundle_key_groups_document_suffixes_after_removing_pdf_extension(self):
         js = APP_JS.read_text(encoding="utf-8")
         html = (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
