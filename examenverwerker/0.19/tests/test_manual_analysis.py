@@ -7,6 +7,7 @@ import unittest
 from examenverwerker.learning_diagnostics import (
     _content_free_feedback_parts,
     build_manual_analysis_package,
+    question_analysis_changed_paths,
     summarize_workflow_decisions,
 )
 
@@ -107,6 +108,39 @@ class ManualAnalysisPackageTests(unittest.TestCase):
         self.assertNotIn("private form label", rendered)
         self.assertNotIn("Private context title", rendered)
         self.assertNotIn("local-row-id", rendered)
+
+    def test_changed_paths_ignore_empty_option_type_metadata_but_keep_real_edits(self):
+        automatic = {
+            "questions": {
+                "1": {
+                    "question_type": "meerkeuze",
+                    "max_points": 1,
+                    "options": [{"letter": "A", "has_text": False, "has_image": False}],
+                },
+            },
+        }
+        accepted = {
+            "questions": {
+                "1": {
+                    "question_type": "meerkeuze",
+                    "max_points": 1,
+                    "options": [{
+                        "letter": "A",
+                        "has_text": False,
+                        "has_image": False,
+                        "option_type": "tekst",
+                    }],
+                    "option_text_changed": False,
+                },
+            },
+        }
+        self.assertEqual(question_analysis_changed_paths(automatic, accepted), [])
+
+        accepted["questions"]["1"]["option_text_changed"] = True
+        self.assertEqual(
+            question_analysis_changed_paths(automatic, accepted),
+            ["questions.*.options"],
+        )
 
     def test_old_empty_option_type_metadata_is_normalised_before_feedback_export(self):
         automatic = {
