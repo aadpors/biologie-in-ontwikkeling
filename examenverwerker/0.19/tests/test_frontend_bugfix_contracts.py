@@ -188,6 +188,16 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("api('/api/learning/analyse'", js)
         self.assertIn('@app.post("/api/learning/analyse")', backend)
 
+    def test_library_analysis_panel_matches_sync_panel_spacing(self):
+        css = APP_CSS.read_text(encoding="utf-8")
+        marker = "/* Bibliotheek: analysepaneel volgt de ruimtelijke opmaak van synchronisatiepaneel. */"
+        self.assertIn(marker, css)
+        layout = css.split(marker, 1)[1]
+        self.assertIn(".learning-analysis-panel {", layout)
+        self.assertIn("margin-top: 20px;", layout)
+        self.assertIn("padding: 22px 26px;", layout)
+        self.assertIn(".learning-analysis-panel { padding: 18px; }", layout)
+
     def test_updater_manages_html_templates(self):
         updater = (ROOT / "examenverwerker" / "auto_update.py").read_text(encoding="utf-8")
         self.assertIn('"static", "templates", "tools"', updater)
