@@ -183,6 +183,55 @@ class ManualBoundaryBackfillTests(unittest.TestCase):
             save_paired.assert_called_once()
             save_manual.assert_not_called()
 
+    def test_paired_context_feedback_keeps_unmatched_manual_context_references(self):
+        baseline = [{
+            "id": "q1", "type": "vraag", "top": 100, "bottom": 200,
+            "question_numbers": [1],
+        }]
+        selections = [
+            {"id": "q1", "type": "vraag", "top": 105, "bottom": 195, "question_numbers": [1]},
+            {"id": "context-a", "type": "context", "top": 210, "bottom": 300, "question_numbers": [1, 2]},
+            {"id": "context-b", "type": "context", "top": 320, "bottom": 400, "question_numbers": [3, 4]},
+        ]
+        question_feedback = {
+            "automatic": {"examples": [{"question_number": 1, "top": 100, "bottom": 200}]},
+            "accepted": {"examples": [{"question_number": 1, "start_offset": 5, "end_offset": -5}]},
+            "summary": {},
+        }
+        manual_context_feedback = {
+            "automatic": {"baseline_available": False},
+            "accepted": {"examples": [
+                {"question_numbers": [1, 2], "accepted_start_layout_features": {"page_shape": "portrait"}},
+                {"question_numbers": [3, 4], "accepted_end_layout_features": {"page_shape": "portrait"}},
+            ]},
+            "summary": {"manual_only": True},
+        }
+        with (
+            patch.object(main, "build_stitched_visual_index", return_value="visual-index"),
+            patch.object(main, "close_visual_index") as close_index,
+            patch.object(main, "build_stitched_boundary_feedback", return_value=question_feedback),
+            patch.object(main, "build_manual_boundary_reference_feedback", return_value=manual_context_feedback) as manual_refs,
+            patch.object(main, "_record_learning_feedback_if_changed", side_effect=[True, True]) as save_feedback,
+        ):
+            added = main._record_paired_stitched_review_feedback(
+                "exam-1", "opgaven", "image-hash",
+                Path("source.pdf"), Path("exam-long.png"),
+                {"pages": []}, [], baseline, selections,
+                baseline_source="historical_review_feedback_verified",
+            )
+
+        self.assertEqual(added, 2)
+        close_index.assert_called_once_with("visual-index")
+        manual_refs.assert_called_once()
+        self.assertEqual(len(manual_refs.call_args.args[0]), 2)
+        context_call = next(
+            call for call in save_feedback.call_args_list
+            if call.args[1] == "fragment_boundaries:opgaven_stitched_context_pixels"
+        )
+        self.assertEqual(context_call.args[4]["examples"], manual_context_feedback["accepted"]["examples"])
+        self.assertEqual(context_call.args[5]["manual_reference_count"], 2)
+        self.assertEqual(context_call.args[5]["paired_boundary_count"], 0)
+
     def test_stale_saved_pixel_coordinates_are_never_backfilled(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
