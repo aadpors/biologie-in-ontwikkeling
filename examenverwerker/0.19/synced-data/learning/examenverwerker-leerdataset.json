@@ -1,10 +1,10 @@
 {
   "schema_version": "2.1",
   "export_type": "exam_learning_dataset",
-  "exam_count": 12,
+  "exam_count": 13,
   "reviewed_exam_count": 12,
-  "holdout_candidate_count": 0,
-  "feedback_record_count": 144,
+  "holdout_candidate_count": 1,
+  "feedback_record_count": 146,
   "exams": [
     {
       "exam_key": "0f7289667395649db252",
@@ -10412,7 +10412,239 @@
           }
         },
         "eindcontrole": {
-          "status": "pending"
+          "status": "complete",
+          "evidence": {
+            "questions": [
+              {
+                "question_number": 1,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 2,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 3,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 4,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 5,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 6,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 7,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 8,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 9,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 10,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 11,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 12,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 13,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 14,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 15,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 16,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 17,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 18,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 19,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 20,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 21,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 22,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 23,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 24,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 25,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 26,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 27,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 28,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 29,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 30,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 31,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 32,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 33,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 34,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 35,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 36,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 37,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 38,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 39,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 40,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 41,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 42,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 43,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 44,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 45,
+                "reviewed": true,
+                "resolution_note": ""
+              }
+            ],
+            "reviewed_count": 45,
+            "reviewed_all_questions": true,
+            "reviewed": true
+          }
         },
         "metadata": {
           "status": "complete",
@@ -26461,6 +26693,13 @@
             "reviewed_all_pages": true
           }
         },
+        "publicatie": {
+          "status": "complete",
+          "evidence": {
+            "published": true,
+            "version": 1
+          }
+        },
         "relaties": {
           "status": "complete",
           "evidence": {
@@ -27055,15 +27294,17 @@
           }
         }
       },
-      "reviewed_step_count": 13,
+      "reviewed_step_count": 15,
       "reviewed_steps": [
         "antwoorden",
         "cv_aanvulling",
         "cv_fragments",
         "cv_starts",
+        "eindcontrole",
         "opgaven_analyse",
         "opgaven_fragments",
         "opgaven_starts",
+        "publicatie",
         "relaties",
         "snippets",
         "supplement_fragments",
@@ -66779,6 +67020,60 @@
       ],
       "training_eligible": true,
       "holdout_candidate": false
+    },
+    {
+      "exam_key": "7460367b61ceebaac46b",
+      "title": "ha-1018-a-23-2",
+      "metadata": {
+        "subject": "biologie",
+        "level": "havo",
+        "year": 2023,
+        "period": 2,
+        "document_types": {
+          "ha-1018-a-23-2-o.pdf": "opgaven",
+          "HA-1018-a-23-2-c.pdf": "correctievoorschrift"
+        }
+      },
+      "documents": [
+        {
+          "filename": "HA-1018-a-23-2-c.pdf",
+          "source_sha256": "7cdf744cebb3d4aa359c30fe45da4d006b1de658bbfb9cc4eb1da87d8a0482c9",
+          "page_count": 14,
+          "metadata": {
+            "subject": "biologie",
+            "level": "havo",
+            "year": 2023,
+            "period": 2,
+            "document_type": "correctievoorschrift",
+            "needs_confirmation": true
+          }
+        },
+        {
+          "filename": "ha-1018-a-23-2-o.pdf",
+          "source_sha256": "5991240c6296a6db5dcf3371167a91a3babe9154123ba36a3455bea4808b424b",
+          "page_count": 22,
+          "metadata": {
+            "subject": "biologie",
+            "level": "havo",
+            "year": 2023,
+            "period": 2,
+            "document_type": "opgaven",
+            "needs_confirmation": true
+          }
+        }
+      ],
+      "steps": {
+        "metadata": {
+          "status": "complete",
+          "evidence": {
+            "confirmed": true
+          }
+        }
+      },
+      "reviewed_step_count": 0,
+      "reviewed_steps": [],
+      "training_eligible": false,
+      "holdout_candidate": true
     },
     {
       "exam_key": "7bb76280054b93554797",
@@ -187668,6 +187963,58 @@
       },
       "record_key": "ef779b09cd6da1911d02",
       "reviewed_at": "2026-11-30 17:14:16",
+      "revision": 1
+    },
+    {
+      "exam_key": "7460367b61ceebaac46b",
+      "stage": "metadata",
+      "source_sha256": "5991240c6296a6db5dcf3371167a91a3babe9154123ba36a3455bea4808b424b",
+      "automatic": {
+        "subject": "biologie",
+        "level": "havo",
+        "year": 2023,
+        "period": 2,
+        "document_type": "opgaven"
+      },
+      "accepted": {
+        "subject": "biologie",
+        "level": "havo",
+        "year": 2023,
+        "period": 2,
+        "document_type": "opgaven"
+      },
+      "summary": {
+        "changed_fields": [],
+        "reviewed_by_user": true
+      },
+      "record_key": "114507d16c1dcd4088fb",
+      "reviewed_at": "2026-12-04 14:39:13",
+      "revision": 1
+    },
+    {
+      "exam_key": "7460367b61ceebaac46b",
+      "stage": "metadata",
+      "source_sha256": "7cdf744cebb3d4aa359c30fe45da4d006b1de658bbfb9cc4eb1da87d8a0482c9",
+      "automatic": {
+        "subject": "biologie",
+        "level": "havo",
+        "year": 2023,
+        "period": 2,
+        "document_type": "correctievoorschrift"
+      },
+      "accepted": {
+        "subject": "biologie",
+        "level": "havo",
+        "year": 2023,
+        "period": 2,
+        "document_type": "correctievoorschrift"
+      },
+      "summary": {
+        "changed_fields": [],
+        "reviewed_by_user": true
+      },
+      "record_key": "29d7b7f7b919ded62cce",
+      "reviewed_at": "2026-12-04 14:39:13",
       "revision": 1
     },
     {
