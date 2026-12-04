@@ -23,12 +23,14 @@ class ManualAnalysisPackageTests(unittest.TestCase):
                             "automatic_questions": [{
                                 "question_number": 1,
                                 "question_type": "open",
+                                "closed_answer_form": None,
                                 "max_points": 2,
                                 "options": [],
                             }],
                             "questions": [{
                                 "question_number": 1,
                                 "question_type": "meerkeuze",
+                                "closed_answer_form": "private form label",
                                 "max_points": 3,
                                 "options": ["Question option text"],
                                 "question_text": "Question text must not appear",
@@ -89,7 +91,7 @@ class ManualAnalysisPackageTests(unittest.TestCase):
 
         self.assertEqual(
             summary["question_analysis"]["field_change_counts"],
-            {"question_type": 1, "max_points": 1, "options": 1},
+            {"question_type": 1, "max_points": 1, "options": 1, "closed_answer_form": 1},
         )
         self.assertEqual(summary["question_start_review"]["opgaven"]["accepted_count"], 1)
         self.assertEqual(summary["question_start_review"]["opgaven"]["rejected_count"], 1)
@@ -101,6 +103,7 @@ class ManualAnalysisPackageTests(unittest.TestCase):
         self.assertNotIn("Question text must not appear", rendered)
         self.assertNotIn("Answer text must not appear", rendered)
         self.assertNotIn("Question option text", rendered)
+        self.assertNotIn("private form label", rendered)
         self.assertNotIn("Private context title", rendered)
         self.assertNotIn("local-row-id", rendered)
 
