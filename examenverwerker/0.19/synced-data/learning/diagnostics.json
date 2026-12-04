@@ -4,7 +4,7 @@
     "exam_count": 13,
     "reviewed_exam_count": 13,
     "holdout_candidate_count": 0,
-    "feedback_record_count": 183,
+    "feedback_record_count": 184,
     "completed_step_exam_counts": {
       "antwoorden": 11,
       "cv_aanvulling": 11,
@@ -12,7 +12,7 @@
       "cv_starts": 11,
       "eindcontrole": 11,
       "metadata": 13,
-      "opgaven_analyse": 11,
+      "opgaven_analyse": 12,
       "opgaven_fragments": 12,
       "opgaven_starts": 13,
       "publicatie": 11,
@@ -20,13 +20,13 @@
       "snippets": 11,
       "supplement_fragments": 11,
       "supplement_starts": 11,
-      "uitwerk_fragments": 11,
-      "uitwerk_starts": 11
+      "uitwerk_fragments": 12,
+      "uitwerk_starts": 12
     }
   },
   "feedback_summary": {
     "schema_version": "1.1",
-    "records_analyzed": 183,
+    "records_analyzed": 184,
     "latest_reviews_analyzed": 95,
     "stages": {
       "answer_analysis:correctievoorschrift": {
@@ -269,7 +269,7 @@
       },
       "question_analysis:opgaven": {
         "records": 6,
-        "historical_records": 46,
+        "historical_records": 47,
         "records_with_changes": 4,
         "changed_paths": {
           "questions.*.options": 4,
@@ -371,8 +371,8 @@
         "independent_exams": 4
       },
       "question_analysis:opgaven": {
-        "feedback_records": 46,
-        "historical_observations": 1815,
+        "feedback_records": 47,
+        "historical_observations": 1863,
         "latest_review_records": 6,
         "observations": 252,
         "independent_exams": 6
@@ -406,7 +406,7 @@
         "independent_exams": 1
       }
     },
-    "historical_feedback_records": 183,
+    "historical_feedback_records": 184,
     "latest_review_records": 95,
     "records_without_exam_id": 0,
     "interpretation": "Observaties gebruiken de laatste review per examen, stap en bronbestand. Aantal examens is een indicatie van spreiding, geen bewijs voor generaliseerbaarheid.",
@@ -39155,8 +39155,8 @@
           "option_text_changed": false
         },
         "changed_fields": [],
-        "observation_count": 9,
-        "independent_exam_count": 5
+        "observation_count": 5,
+        "independent_exam_count": 4
       },
       {
         "case_id": "case-231211306587ab37",
@@ -39228,8 +39228,8 @@
           "option_text_changed": false
         },
         "changed_fields": [],
-        "observation_count": 27,
-        "independent_exam_count": 5
+        "observation_count": 23,
+        "independent_exam_count": 4
       },
       {
         "case_id": "case-41efd905ea25c573",
@@ -39251,8 +39251,8 @@
           "option_text_changed": false
         },
         "changed_fields": [],
-        "observation_count": 9,
-        "independent_exam_count": 4
+        "observation_count": 8,
+        "independent_exam_count": 3
       },
       {
         "case_id": "case-4425b936b6ba66ea",
@@ -39276,7 +39276,32 @@
         "changed_fields": [
           "option_text"
         ],
-        "observation_count": 5,
+        "observation_count": 9,
+        "independent_exam_count": 2
+      },
+      {
+        "case_id": "case-58a292d93bd64c0d",
+        "stage": "question_analysis:opgaven",
+        "features": {
+          "automatic_question_type": "meerkeuze",
+          "automatic_max_points": 2,
+          "automatic_option_count": 6,
+          "automatic_option_letters": "ABCDEF",
+          "automatic_image_option_count": 0
+        },
+        "offsets": {},
+        "outcome": {
+          "question_type": "meerkeuze",
+          "max_points": 2,
+          "option_count": 6,
+          "option_letters": "ABCDEF",
+          "image_option_count": 0,
+          "option_text_changed": true
+        },
+        "changed_fields": [
+          "option_text"
+        ],
+        "observation_count": 4,
         "independent_exam_count": 1
       },
       {
@@ -39324,7 +39349,32 @@
         "changed_fields": [
           "option_text"
         ],
-        "observation_count": 1,
+        "observation_count": 2,
+        "independent_exam_count": 2
+      },
+      {
+        "case_id": "case-5f809601149a0f6e",
+        "stage": "question_analysis:opgaven",
+        "features": {
+          "automatic_question_type": "meerkeuze",
+          "automatic_max_points": 1,
+          "automatic_option_count": 4,
+          "automatic_option_letters": "ABCD",
+          "automatic_image_option_count": 0
+        },
+        "offsets": {},
+        "outcome": {
+          "question_type": "meerkeuze",
+          "max_points": 1,
+          "option_count": 4,
+          "option_letters": "ABCD",
+          "image_option_count": 0,
+          "option_text_changed": true
+        },
+        "changed_fields": [
+          "option_text"
+        ],
+        "observation_count": 4,
         "independent_exam_count": 1
       },
       {
@@ -39495,8 +39545,8 @@
           "option_text_changed": false
         },
         "changed_fields": [],
-        "observation_count": 10,
-        "independent_exam_count": 5
+        "observation_count": 6,
+        "independent_exam_count": 4
       },
       {
         "case_id": "case-fd9b0472023c8972",
@@ -40152,7 +40202,7 @@
         "independent_exam_count": 1
       }
     ],
-    "case_count": 1374,
+    "case_count": 1376,
     "skipped_examples": 0,
     "records_without_exam_id": 0,
     "policy": {
