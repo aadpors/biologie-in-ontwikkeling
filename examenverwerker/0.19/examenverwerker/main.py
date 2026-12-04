@@ -721,6 +721,7 @@ def _backfill_manual_fragment_learning(
 
             with Image.open(stitched_path) as image:
                 image_height = image.height
+            paired_saved = False
             if baseline and _boundary_baseline_covers_review(baseline, selections):
                 try:
                     added = _record_paired_stitched_review_feedback(
@@ -728,15 +729,18 @@ def _backfill_manual_fragment_learning(
                         stitched_path, metadata, white_rows, baseline, selections,
                         baseline_source=baseline_source,
                     )
-                except (OSError, ValueError, RuntimeError, fitz.FileDataError):
-                    added = 0
-                if added:
                     totals["feedback_records_added"] += added
-                totals["paired_documents"] += 1
-                # Een geldige nulmeting is waardevoller dan een manual-only
-                # referentie. Voeg die laatste niet over dezelfde review toe.
-                records = STORE.list_fragment_feedback()
-            else:
+                    totals["paired_documents"] += 1
+                    records = STORE.list_fragment_feedback()
+                    paired_saved = True
+                except (OSError, ValueError, RuntimeError, fitz.FileDataError):
+                    # Als de visuele nulmeting niet verwerkt kan worden, blijft
+                    # de definitieve handmatige selectie nog steeds bruikbaar
+                    # als positieve referentie. Onvolledige offsets worden niet
+                    # als geldige vergelijking geregistreerd.
+                    paired_saved = False
+
+            if not paired_saved:
                 selection_types = {
                     str(item.get("type"))
                     for item in selections
