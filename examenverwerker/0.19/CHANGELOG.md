@@ -7,7 +7,7 @@
 - Geef bij het kiezen van historische feedback altijd voorrang aan een record met een exacte hash van de lange afbeelding boven een ouder record met alleen de PDF-hash.
 - Voeg regressietests toe voor hashvalidatie, exacte reconstructie, gedeeltelijke contextdekking en gecombineerde automatische/handmatige contextfeedback.
 
-
+## 0.19.26 — structureel grensleren
 - Uitgebreide visuele kenmerken rond fragmentgrenzen: kaders inclusief plaatsing en breedte, afstand tot titels en tekstregels, witruimte, lijnen en beeldvulling op twee schalen.
 - Nieuwe vergelijkingslaag vindt structureel vergelijkbare grenssituaties, ook als niet alle kenmerken exact gelijk zijn. De belangrijkste structurele kenmerken wegen zwaarder dan lokale beeldruis.
 - Correctie-offsets worden per examen samengevat voordat examens onderling worden gewogen. Minimaal vijf voorbeelden uit minimaal drie onafhankelijke examens zijn vereist.
