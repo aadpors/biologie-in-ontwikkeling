@@ -49,7 +49,405 @@
       ],
       "steps": {
         "antwoorden": {
-          "status": "pending"
+          "status": "complete",
+          "evidence": {
+            "questions": [
+              {
+                "question_number": 1,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  Het hart is sterker geworden.\n  toename van de doorbloeding van de longen\n  een grotere vitale capaciteit\n   groter longvolume\n  Het aantal longblaasjes is toegenomen.\n  Het diffusie-oppervlak van de longen neemt toe.\n  De ademhalingsspieren worden sterker.\n  toename van het hartminuutvolume\nOpmerkingen\n  Aan het antwoord ‘De longen worden groter’, het scorepunt toekennen.\n  Aan het antwoord ‘Het hart wordt groter’, het scorepunt toekennen.\n  Aan het antwoord ‘grotere spiermassa’, het scorepunt niet toekennen.\n  Aan het antwoord ‘De ademhalingsfrequentie neemt toe’, het scorepunt\nniet toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 2,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•  Δx / de diffusieafstand / de afstand tussen het bloed en de spiercellen\nkleiner is                                                        1\nof\n•  A / het diffusieoppervlak groter is                                    1\n•   (waardoor) de diffusiesnelheid van zuurstof groter wordt / de\nhoeveelheid zuurstof die (per tijdseenheid) diffundeert groter wordt\n(waardoor meer aerobe dissimilatie kan plaatsvinden)                  1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 3,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van eigenschappen met juiste toelichting:\n   aantal mitochondriën groot: veel aerobe dissimilatie mogelijk\n   veel mitochondriën zodat meer ATP kan worden geproduceerd\n  voorraad glycogeen groot: glycogeen kan worden omgezet in glucose\n   veel glycogeen dat als brandstofvoorraad dient\n  myoglobinegehalte hoog: bij heel lage zuurstofspanning komt extra\nzuurstof beschikbaar\n  een hoog myoglobinegehalte waardoor veel zuurstof in de spieren\ngebonden kan worden\n   dichtheid myofibrillen laag: een hoge dichtheid zou leiden tot een hoger\ngewicht van de spieren\n   weinig myofibrillen: minder ATP-verbruik per beweging\nper eigenschap met juiste toelichting                                    1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 4,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 5,
+                "answer_kind": "gesloten",
+                "answer_text": "1. juist\n2. onjuist\n3. juist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 6,
+                "answer_kind": "open",
+                "answer_text": "(zwem)bewegingen / rillingen",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 7,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 8,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat (alleen) hiermee de (genetische)\naanpassing aan een volgende generatie kan worden doorgegeven / dat\nhiermee genetisch gemodificeerd nageslacht kan ontstaan.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 9,
+                "answer_kind": "gesloten",
+                "answer_text": "1. onjuist\n2. juist\n3. juist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 10,
+                "answer_kind": "gesloten",
+                "answer_text": "1. onjuist\n2. juist\n3. onjuist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 11,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 12,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat in de gemodificeerde PGC’s het fragment\nvan 9,3 kb / het bovenste bandje aanwezig is.\nOpmerking\nAls de kandidaat antwoordt dat het betreffende fragment/bandje bij de\nmannetjes aanwezig is, het scorepunt toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 13,
+                "answer_kind": "open",
+                "answer_text": "voorbeeld van een juist antwoord:\n•   voor een juiste kruisingstabel                                       1\n•   voor het genotype van de onvruchtbare hennetjes omcirkeld             1\nOpmerkingen\n   Als de kandidaat uitgaat van mannetjes met genotype Z+Z+ (die\nonvruchtbaar zijn), het eerste scorepunt niet toekennen.\n   Als de kandidaat het genotype van de vrouwtjes aanduidt met Z+– en\nZ––, dit niet fout rekenen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 14,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 15,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  Zo hou je een grote variatie aan genotypen in stand.\n  Zo kan je voorkomen dat rassen uitsterven.\n  Zo kan je op verzoek extra nakomelingen van zeldzame kippenrassen\nverkrijgen.\nOpmerking\nAls de kandidaat het woord ‘soort’ gebruikt in plaats van ‘ras’, geen\nscorepunt toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 16,
+                "answer_kind": "gesloten",
+                "answer_text": "1. juist\n2. juist\n3. onjuist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 17,
+                "answer_kind": "open",
+                "answer_text": "1   periode b\n2   periode a\n3   periode b\nindien drie nummers correct                                           2\nindien twee nummers correct                                          1\nindien minder dan twee nummers correct                                0",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 18,
+                "answer_kind": "open",
+                "answer_text": "1  verworven / specifieke\n2  aangeboren / aspecifieke\n3  aangeboren / aspecifieke\n4  verworven / specifieke\nindien vier nummers correct                                           2\nindien drie nummers correct                                           1\nindien minder dan drie nummers correct                                 0",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 19,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  De eiwitten denatureren.\n  Enzymen raken beschadigd.\n  Er ontstaan meer schadelijke zuurstofradicalen.\n  Membranen raken beschadigd.\n  Er is een afname van de eiwitsynthese.\n  Enzymen werken minder goed.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 20,
+                "answer_kind": "open",
+                "answer_text": "1   stimulering / +\n2  remming / −\n3  remming / −\n4  remming / −\nindien vier nummers correct                                           2\nindien drie nummers correct                                           1\nindien minder dan drie nummers correct                                 0",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 21,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 22,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat de maisstengelboorder op eigen kracht /\ndoor migratie / door klimaatverandering in Nederland is gekomen.\nOpmerking\nAls de kandidaat antwoordt dat de soort zich nog niet heeft gevestigd of\ndat de soort als dwaalgast aanwezig is, het scorepunt toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 23,
+                "answer_kind": "open",
+                "answer_text": "fysische/mechanische (afweer)\nOpmerking\nAls de kandidaat aspecifieke of aangeboren (afweer) noteert, het\nscorepunt toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 24,
+                "answer_kind": "open",
+                "answer_text": "mutualisme",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 25,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juiste berekening:\n  opbrengst mais per ha 44,6 × 354 / 1000 = 15,8 ton\nopbrengst sorghum C7 per ha: 62,5 × 341 / 1000 = 21,3 ton\nverschil: 5,5 ton\n  (62500 × 341 / 1000) - (44600 × 354 / 1000) = 5524 kg\n•   voor de juiste gegevens van mais en sorghum C7 geselecteerd          1\n•   voor een juiste berekening (op basis van de geselecteerde gegevens)\nmet de bijbehorende uitkomst                                       1\nOpmerking\nAls de kandidaat antwoordt dat sorghum C7 1,35 keer zoveel of 35 % meer\ndroge-stof-productie heeft in plaats van het verschil te benoemen, dit niet\nfout rekenen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 26,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 27,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat methaan een broeikasgas is / dat\nmethaan in de atmosfeer zorgt voor reflectie van warmte(straling) naar de\naarde.\nOpmerking\nAls de kandidaat antwoordt dat methaan wordt omgezet in CO2, het\nscorepunt niet toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 28,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat (doordat sorghum relatief meer eiwit\nbevat) het dier minder voer hoeft te krijgen / er minder koolhydraten\ngegeten worden die kunnen worden omgezet in methaan (waardoor de\nmethaanuitstoot afneemt).",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 29,
+                "answer_kind": "gesloten",
+                "answer_text": "1. onjuist\n2. juist\n3. onjuist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 30,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n   Epibatidine bindt sterker aan de receptor.\n   Epibatidine blijft langer aan de receptor gebonden.\n  Er is geen enzym dat epibatidine afbreekt.\n  Er is geen transportenzym dat epibatidine afvoert.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 31,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 32,
+                "answer_kind": "open",
+                "answer_text": "•   ser(ine) --> cys(teïne); tyr(osine) --> his(tidine)                         1\nof\n•  S --> C ; Y --> H                                                   1\n•   twee (veranderingen)                                              1\nOpmerking\nHet scorepunt voor de tweede deelvraag alleen toekennen als het gegeven\nantwoord past bij het antwoord op de eerste deelvraag.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 33,
+                "answer_kind": "gesloten",
+                "answer_text": "1. onjuist\n2. juist\n3. juist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 34,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 35,
+                "answer_kind": "open",
+                "answer_text": "NADPH én ATP\nOpmerking\nAls de kandidaat NADPH2 noteert in plaats van NADPH, dit niet fout\nrekenen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 36,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   door de geïmporteerde soja / door het geïmporteerde varkensvoer in\nNederland een toename ontstaat aan (organische) fosfor(verbindingen)   1\n•   (door gebruik in de landbouw) fosfaat/fosforverbindingen uit de\nurine/mest/uitwerpselen van de varkens kan/kunnen uitspoelen (naar\nhet oppervlaktewater)                                             1\nOpmerking\nAls de kandidaat alleen antwoordt dat fosfor via menselijke consumptie en\nhet riool in het oppervlaktewater terechtkomt, het 2e scorepunt niet\ntoekennen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 37,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  De fosfaatbemesting wordt efficiënter (bijvoorbeeld door het tijdstip van\nbemesting beter af te stemmen op de groeiperiode van het gewas).\n  De bodem is verrijkt met fosfaat (door fosfaatbemesting in het\nverleden).\n  Door veredeling zijn planten beter in staat het beschikbare fosfaat uit\nde bodem op te nemen.\n  Er is een afname van de uitspoeling van fosfaat.\n  Er worden meer gewasresten op de akker achtergelaten.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 38,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 39,
+                "answer_kind": "open",
+                "answer_text": "In de proefopzet worden de volgende aspecten omschreven:\n•   Alle vijvers krijgen evenveel fosfaat toegediend / krijgen een gelijke\nconcentratie fosfaat (en alle overige omstandigheden zijn gelijk)          1\n•   Er zijn vijvers met en vijvers zonder waterplanten / De vijvers\nverschillen in hoeveelheid (aangeplante) waterplanten                  1\n•   In het water van elke vijver wordt (vooraf en) aan het eind van het\nexperiment / regelmatig de concentratie (beschikbaar) fosfaat (in het\nwater) gemeten                                                  1\nOpmerking\nAls de kandidaat alleen een meting van het fosfaatgehalte van de planten\nnoemt, het derde scorepunt niet toekennen.",
+                "cv_max_points": 3,
+                "opgaven_max_points": 3,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              }
+            ],
+            "reviewed_count": 39,
+            "reviewed_all_questions": true,
+            "cv_sha256": "04e90f819d3bb2a33647f44d71138244167ae5e6f54e35429f8ef2c879b7ee97",
+            "reviewed": true
+          }
         },
         "cv_aanvulling": {
           "status": "complete",
@@ -17843,8 +18241,9 @@
           }
         }
       },
-      "reviewed_step_count": 10,
+      "reviewed_step_count": 11,
       "reviewed_steps": [
+        "antwoorden",
         "cv_aanvulling",
         "cv_fragments",
         "cv_starts",
