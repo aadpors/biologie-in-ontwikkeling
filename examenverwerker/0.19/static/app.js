@@ -3356,7 +3356,7 @@ async function renderQuestionAnalysisStage() {
             <p class="analysis-crop-help" data-crop-help="${number}">Bij een meerkeuzevraag zoekt de verwerker automatisch naar afzonderlijke antwoordfiguren. Controleer de gevonden opties. Als automatische herkenning niet lukt, kies je een bronpagina en sleep je een kader; de uitsnede wordt daarna automatisch tot de buitenste niet-witte pixels bijgesneden. De cursor toont tijdens het selecteren horizontale en verticale hulplijnen.</p>
           </section>
           <p class="analysis-reason">Type: ${escapeHtml(question.type_reason)} Score: ${escapeHtml(question.points_reason)}</p>
-          ${question.closed_answer_form ? `<p class="analysis-reason closed-answer-form"><strong>Gesloten antwoordvorm:</strong> ${escapeHtml(question.closed_answer_form)}</p>` : ''}
+          <p class="analysis-reason closed-answer-form" data-closed-answer-form="${number}" ${question.closed_answer_form ? '' : 'hidden'}><strong>Gesloten antwoordvorm:</strong> <span>${escapeHtml(question.closed_answer_form || '')}</span></p>
           <details class="analysis-text"><summary>Tekstlaag uit dit fragment (hulpmiddel, niet leidend)</summary><pre>${escapeHtml(question.extracted_text || 'Geen selecteerbare tekstlaag aangetroffen. Controleer de afbeelding.')}</pre></details>
           <label class="review-warning"><input type="checkbox" data-analysis-reviewed="${number}" ${question.reviewed ? 'checked' : ''}> Ik heb vraag ${number}, het vraagtype, de maximumscore en alle antwoordopties visueel gecontroleerd.</label>
         </article>`;
@@ -3705,6 +3705,11 @@ async function renderQuestionAnalysisStage() {
           if (description) description.textContent = input.value === 'gesloten'
             ? 'De antwoordvorm wordt opnieuw uit het vraagfragment herkend. Controleer en corrigeer de voorgestelde alternatieven.'
             : 'Een optie kan tekst, een afbeelding of beide bevatten.';
+          const formElement = card.querySelector(`[data-closed-answer-form="${number}"]`);
+          if (formElement) {
+            const formText = formElement.querySelector('span');
+            formElement.hidden = input.value !== 'gesloten' || !formText?.textContent.trim();
+          }
 
           // Alleen bij een expliciete keuze voor 'gesloten' opnieuw analyseren.
           // Een handmatig aangepaste antwoordlijst is leidend en wordt nooit
@@ -3724,12 +3729,20 @@ async function renderQuestionAnalysisStage() {
               if (closedDetectionRequest.get(number) !== requestId
                   || optionReviewState.has(number)
                   || card.querySelector(`[data-analysis-type="${number}"]`)?.value !== 'gesloten') return;
+              const formElement = card.querySelector(`[data-closed-answer-form="${number}"]`);
+              const formText = formElement?.querySelector('span');
+              if (formText && detected.closed_answer_form) {
+                formText.textContent = detected.closed_answer_form;
+                formElement.hidden = false;
+              }
               if (detected.detected) {
                 optionState.set(number, detected.options);
                 renderOptionRows(card, number);
-                if (status) status.textContent = detected.message;
-              } else if (status) {
-                status.textContent = detected.message;
+              }
+              if (status) {
+                status.textContent = detected.closed_answer_form
+                  ? `Herkenningsvoorstel: ${detected.closed_answer_form}. ${detected.message}`
+                  : detected.message;
               }
               notifyOptionChange(card);
             } catch (error) {
@@ -3756,9 +3769,12 @@ async function renderQuestionAnalysisStage() {
       // kan zo het voorstel dat de docent werkelijk zag vergelijken met de
       // definitieve correctie, zonder de analyse achteraf opnieuw uit te voeren.
       const automatic = result.questions.find(question => question.question_number === number)?.automatic_analysis;
+      const questionType = card.querySelector(`[data-analysis-type="${number}"]`).value;
+      const formText = card.querySelector(`[data-closed-answer-form="${number}"] span`)?.textContent.trim() || '';
       return {
         question_number:number,
-        question_type:card.querySelector(`[data-analysis-type="${number}"]`).value,
+        question_type:questionType,
+        closed_answer_form:questionType === 'gesloten' && formText ? formText : null,
         max_points:rawPoints === '' ? null : Number(rawPoints),
         options,
         automatic_analysis:automatic || null,
