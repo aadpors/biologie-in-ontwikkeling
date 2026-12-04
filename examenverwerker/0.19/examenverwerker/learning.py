@@ -29,6 +29,10 @@ MIN_INDEPENDENT_EXAMS_PER_FEATURE = 3
 # wanneer er minstens vijf correcties uit drie onafhankelijke examens zijn.
 MIN_BOUNDARY_EXAMPLES = 5
 MIN_BOUNDARY_EXAMS = 3
+# Een nabijgelegen witte regel moet bij een overeenkomstige visuele familie
+# aantoonbaar beter passen dan de bestaande grens. Kleine scoreverschillen
+# zijn onvoldoende bewijs om een docentachtige grens te verplaatsen.
+MIN_MANUAL_REFERENCE_SIMILARITY_GAIN = 0.06
 
 
 def latest_feedback_snapshots(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -600,18 +604,18 @@ def _manual_reference_match(
     profiles: dict[str, Any],
     edge: str,
     features: dict[str, Any] | None,
-) -> int:
-    """Return visual-family specificity for a previously approved manual edge."""
+) -> tuple[int, float]:
+    """Return both reference specificity and strength of a visual-family match."""
     if not isinstance(features, dict) or not features:
-        return 0
+        return 0, 0.0
     exact_key, core_key = _visual_edge_keys(features)
     edge_profiles = (profiles.get("manual_reference_profiles") or {}).get(edge) or {}
     exact = edge_profiles.get(exact_key)
     if exact and exact.get("active"):
-        return 3
+        return 3, 1.0
     core = edge_profiles.get(core_key)
     if core and core.get("active"):
-        return 2
+        return 2, 1.0
     cases = (profiles.get("manual_reference_cases") or {}).get(edge) or []
     scored = []
     for case in cases:
@@ -624,13 +628,16 @@ def _manual_reference_match(
     if scored:
         best = max(score for score, _case in scored)
         selected = [
-            case for score, case in scored
+            (score, case) for score, case in scored
             if score >= max(0.72, best - 0.08)
         ]
-        exams = {str(case["exam_id"]) for case in selected if case.get("exam_id")}
+        exams = {str(case["exam_id"]) for _score, case in selected if case.get("exam_id")}
         if len(selected) >= MIN_BOUNDARY_EXAMPLES and len(exams) >= MIN_BOUNDARY_EXAMS:
-            return 1
-    return 0
+            # Gebruik de mediaan van de best passende onafhankelijke voorbeelden.
+            # Zo kan de aanroeper een sterker vergelijkbare nabije witte regel
+            # onderscheiden van een grens die slechts net de drempel haalt.
+            return 1, float(_median([score for score, _case in selected]) or 0.0)
+    return 0, 0.0
 
 
 def apply_stitched_manual_reference_learning(
@@ -704,7 +711,9 @@ def apply_stitched_manual_reference_learning(
         if current_page is None:
             return current, 0
         current_features = feature_lookup(current, edge)
-        current_match = _manual_reference_match(profile, edge, current_features)
+        current_specificity, current_similarity = _manual_reference_match(
+            profile, edge, current_features
+        )
         choices = []
         for candidate in rows:
             if candidate < lower or candidate > upper or abs(candidate - current) > search_radius:
@@ -712,15 +721,26 @@ def apply_stitched_manual_reference_learning(
             if current_page is not None and page_for(candidate, edge) != current_page:
                 continue
             features = feature_lookup(candidate, edge)
-            specificity = _manual_reference_match(profile, edge, features)
+            specificity, similarity = _manual_reference_match(profile, edge, features)
             if specificity:
-                choices.append((specificity, -abs(candidate - current), candidate))
+                choices.append((
+                    specificity, similarity, -abs(candidate - current), candidate
+                ))
         if not choices:
-            return current, current_match
-        specificity, _distance, chosen = max(choices)
-        # Keep a boundary already supported by an equally specific family.
-        if current_match >= specificity:
-            return current, current_match
+            return current, current_specificity
+        specificity, similarity, _distance, chosen = max(choices)
+        # Een kandidaat moet inhoudelijk beter passen dan de huidige grens.
+        # Bij dezelfde brede vergelijkbare familie verlangen we een minimum-
+        # verbetering; exact/core-overeenkomsten blijven specifieker dan een
+        # vergelijkbare match en behouden hun bestaande voorrang.
+        if current_specificity > specificity:
+            return current, current_specificity
+        if current_specificity == specificity:
+            if (
+                specificity >= 2
+                or similarity < current_similarity + MIN_MANUAL_REFERENCE_SIMILARITY_GAIN
+            ):
+                return current, current_specificity
         return int(chosen), int(specificity)
 
     # Work question fragments as a sequence so a learned edge cannot create
