@@ -1,4 +1,10 @@
-# Wijzigingen Examenverwerker 0.19.25
+# Examenverwerker 0.19.26
+
+- Uitgebreide visuele kenmerken rond fragmentgrenzen: kaders inclusief plaatsing en breedte, afstand tot titels en tekstregels, witruimte, lijnen en beeldvulling op twee schalen.
+- Nieuwe vergelijkingslaag vindt structureel vergelijkbare grenssituaties, ook als niet alle kenmerken exact gelijk zijn. De belangrijkste structurele kenmerken wegen zwaarder dan lokale beeldruis.
+- Correctie-offsets worden per examen samengevat voordat examens onderling worden gewogen. Minimaal vijf voorbeelden uit minimaal drie onafhankelijke examens zijn vereist.
+- Dezelfde structurele overeenkomst wordt gebruikt voor handmatige referentiegrenzen wanneer geen betrouwbare automatische nulmeting beschikbaar is. Er wordt alleen naar bestaande witte scheidingsregels binnen dezelfde bronpagina gezocht.
+- Geen automatische goedkeuring en geen wijziging van opgeslagen handmatige grenzen.
 
 ## 0.19.25 — bestaande fragmentreviews benutten voor automatisch leren
 - Voeg een idempotente backfill toe aan de handmatige analyseactie. Bestaande goedgekeurde fragmentreviews van opgaven, uitwerkbijlagen, correctievoorschriften en aanvullingen worden meegenomen.
