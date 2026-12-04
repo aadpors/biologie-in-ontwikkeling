@@ -94,7 +94,7 @@ class ManualBoundaryBackfillTests(unittest.TestCase):
         }
         return exam, image_hash
 
-    def test_baseline_must_cover_all_question_and_context_selections(self):
+    def test_baseline_must_cover_all_questions_but_not_manual_context_additions(self):
         selections = [
             {"type": "vraag", "question_numbers": [1]},
             {"type": "vraag", "question_numbers": [2]},
@@ -116,7 +116,9 @@ class ManualBoundaryBackfillTests(unittest.TestCase):
         ]
         self.assertTrue(main._boundary_baseline_covers_review(full, selections))
         self.assertFalse(main._boundary_baseline_covers_review(partial, selections))
-        self.assertFalse(main._boundary_baseline_covers_review(wrong_context_group, selections))
+        # Een docent kan contextgroepen handmatig toevoegen of samenvoegen.
+        # Dat mag de volledig beschikbare automatische vraaggrenzen niet blokkeren.
+        self.assertTrue(main._boundary_baseline_covers_review(wrong_context_group, selections))
 
     def test_review_without_valid_baseline_is_registered_as_manual_reference(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -154,6 +156,31 @@ class ManualBoundaryBackfillTests(unittest.TestCase):
                 save_paired.call_args.kwargs["baseline_source"],
                 "captured_displayed_proposal",
             )
+            save_manual.assert_not_called()
+
+    def test_verified_legacy_pdf_feedback_can_be_used_for_paired_backfill(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            exam, _image_hash = self._fixture(root)
+            source_hash = exam["documents"][0]["sha256"]
+            historical_baseline = [{
+                "id": "historical-q1", "type": "vraag", "top": 1, "bottom": 9,
+                "question_numbers": [1],
+            }]
+            with (
+                patch.object(main, "DATA", root),
+                patch.object(main, "STORE", FakeStore()),
+                patch.object(main, "_historical_feedback_baseline", return_value=historical_baseline) as restore,
+                patch.object(main, "_record_paired_stitched_review_feedback", return_value=1) as save_paired,
+                patch.object(main, "_record_manual_only_stitched_feedback") as save_manual,
+            ):
+                result = main._backfill_manual_fragment_learning([exam])
+
+            self.assertEqual(result["paired_documents"], 1)
+            self.assertEqual(result["manual_reference_documents"], 0)
+            restore.assert_called_once()
+            self.assertEqual(restore.call_args.kwargs["source_document_hash"], source_hash)
+            save_paired.assert_called_once()
             save_manual.assert_not_called()
 
     def test_stale_saved_pixel_coordinates_are_never_backfilled(self):
