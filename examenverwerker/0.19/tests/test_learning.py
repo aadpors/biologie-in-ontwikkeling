@@ -1691,6 +1691,7 @@ class VisualBoundaryAuditTests(unittest.TestCase):
         self.assertIsNotNone(learned)
         self.assertEqual(learned["match_level"], "similar_structure")
         self.assertEqual(learned["independent_exams"], 3)
+        self.assertGreaterEqual(learned["similarity"], 0.72)
         self.assertEqual(learned["median_offset"], -7)
 
         adjusted = apply_stitched_boundary_learning(
