@@ -151,6 +151,11 @@ _VISUAL_BOUNDARY_VALUES = {
     "inner_text_distance": {"none", "touching", "near", "mid", "far"},
     "outer_text_distance": {"none", "touching", "near", "mid", "far"},
     "structural_text_side": {"none", "inner", "outer"},
+    "page_frame_pattern": {"none", "upper", "middle", "lower", "multiple"},
+    "page_rule_pattern": {"none", "upper", "middle", "lower", "multiple"},
+    "page_heading_pattern": {"none", "upper", "middle", "lower", "multiple"},
+    "page_text_density": {"sparse", "medium", "dense"},
+    "page_whitespace_rhythm": {"unknown", "compact", "regular", "spacious"},
 }
 _GEOMETRY_BOUNDARY_VALUES = {
     "vertical_zone": {"upper", "middle", "lower"},
