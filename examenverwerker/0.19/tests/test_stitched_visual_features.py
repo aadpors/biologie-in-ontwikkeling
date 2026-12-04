@@ -71,6 +71,10 @@ class StitchedVisualFeatureTests(unittest.TestCase):
                 self.assertIn(title["heading_style"], {"large", "large_bold", "bold"})
                 self.assertEqual(frame["frame_edge"], "yes")
                 self.assertEqual(frame["white_band"], "normal")
+                self.assertEqual(frame["frame_position"], "inner")
+                self.assertEqual(frame["frame_span"], "wide")
+                self.assertIn(frame["heading_distance"], {"near", "mid", "far"})
+                self.assertIn(frame["inner_ink_density_wide"], {"low", "medium", "high"})
                 self.assertEqual(footer["page_furniture_region"], "footer")
                 self.assertEqual(footer["repeated_furniture"], "footer")
                 rendered = str({
