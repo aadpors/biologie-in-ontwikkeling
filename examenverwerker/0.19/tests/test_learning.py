@@ -1657,26 +1657,27 @@ class VisualBoundaryAuditTests(unittest.TestCase):
             "outer_ink_density_wide": "low",
         }
         records = []
-        corrections = [
-            ("exam-a", -6, "left", "below"),
-            ("exam-a", -8, "inner", "above"),
-            ("exam-b", -7, "left", "above"),
-            ("exam-b", -5, "inner", "below"),
-            ("exam-c", -9, "left", "above"),
-        ]
-        for index, (exam_id, offset, frame_position, heading_side) in enumerate(corrections):
-            features = {
-                **base, "frame_position": frame_position,
-                "heading_side": heading_side,
-            }
+        corrections_by_exam = {
+            "exam-a": [(-6, "left", "below"), (-8, "inner", "above")],
+            "exam-b": [(-7, "left", "above"), (-5, "inner", "below")],
+            "exam-c": [(-9, "left", "above")],
+        }
+        for exam_id, corrections in corrections_by_exam.items():
+            examples = []
+            for offset, frame_position, heading_side in corrections:
+                features = {
+                    **base, "frame_position": frame_position,
+                    "heading_side": heading_side,
+                }
+                examples.append({
+                    "start_offset": offset,
+                    "start_layout_features": features,
+                })
             records.append({
                 "exam_id": exam_id,
                 "stage": "fragment_boundaries:opgaven_stitched_pixels",
                 "source_hash": f"pdf-{exam_id}",
-                "accepted": {"examples": [{
-                    "start_offset": offset,
-                    "start_layout_features": features,
-                }]},
+                "accepted": {"examples": examples},
             })
 
         profile = build_boundary_learning_profile(records)["opgaven_stitched_pixels"]
