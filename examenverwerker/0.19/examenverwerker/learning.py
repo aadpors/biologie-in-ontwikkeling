@@ -248,12 +248,17 @@ def _visual_edge_keys(features: dict[str, Any]) -> tuple[str, str]:
     """Maak strikte en bredere sleutels voor een automatische afbeeldingsgrens."""
     exact_fields = (
         "page_shape", "page_zone", "page_furniture_region", "white_band",
-        "horizontal_rule", "frame_edge", "heading_style", "heading_side",
+        "horizontal_rule", "rule_distance", "frame_edge", "frame_position",
+        "frame_span", "heading_style", "heading_side", "heading_distance",
+        "inner_text_distance", "outer_text_distance", "structural_text_side",
         "repeated_furniture", "inner_ink_density", "outer_ink_density",
+        "inner_ink_density_wide", "outer_ink_density_wide",
     )
     core_fields = (
         "page_shape", "page_furniture_region", "white_band",
-        "horizontal_rule", "frame_edge", "heading_style", "repeated_furniture",
+        "horizontal_rule", "frame_edge", "frame_position", "heading_style",
+        "heading_distance", "repeated_furniture", "inner_text_distance",
+        "outer_text_distance",
     )
     def key(level: str, fields: tuple[str, ...]) -> str:
         return level + "|" + "|".join(
@@ -262,12 +267,102 @@ def _visual_edge_keys(features: dict[str, Any]) -> tuple[str, str]:
     return key("exact", exact_fields), key("core", core_fields)
 
 
+# Structurele kenmerken wegen zwaarder dan een pixelafstand of één lokaal detail.
+_VISUAL_SIMILARITY_WEIGHTS = {
+    "page_shape": 1.0,
+    "page_zone": 0.5,
+    "page_furniture_region": 1.5,
+    "white_band": 1.5,
+    "horizontal_rule": 1.7,
+    "rule_distance": 0.8,
+    "frame_edge": 1.8,
+    "frame_position": 1.8,
+    "frame_span": 0.8,
+    "heading_style": 1.3,
+    "heading_side": 0.8,
+    "heading_distance": 1.0,
+    "inner_text_distance": 1.1,
+    "outer_text_distance": 0.8,
+    "structural_text_side": 0.8,
+    "repeated_furniture": 1.7,
+    "inner_ink_density": 0.5,
+    "outer_ink_density": 0.5,
+    "inner_ink_density_wide": 0.6,
+    "outer_ink_density_wide": 0.6,
+}
+
+
+def _visual_feature_similarity(
+    reference: dict[str, Any], candidate: dict[str, Any],
+) -> tuple[float, float]:
+    """Vergelijk twee randen op hun gedeelde structurele kenmerken."""
+    shared = [
+        key for key in _VISUAL_SIMILARITY_WEIGHTS
+        if key in reference and key in candidate
+    ]
+    total_weight = sum(_VISUAL_SIMILARITY_WEIGHTS.values())
+    shared_weight = sum(_VISUAL_SIMILARITY_WEIGHTS[key] for key in shared)
+    if len(shared) < 6 or shared_weight <= 0:
+        return 0.0, 0.0
+    matched_weight = sum(
+        _VISUAL_SIMILARITY_WEIGHTS[key]
+        for key in shared if reference[key] == candidate[key]
+    )
+    return matched_weight / shared_weight, shared_weight / total_weight
+
+
+def _similar_visual_profile(
+    cases: list[dict[str, Any]] | None,
+    features: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Vind herhaalde, structureel vergelijkbare randen over meerdere examens."""
+    if not isinstance(cases, list) or not cases:
+        return None
+    scored = []
+    for case in cases:
+        reference = case.get("features")
+        if not isinstance(reference, dict):
+            continue
+        similarity, coverage = _visual_feature_similarity(reference, features)
+        if similarity >= 0.72 and coverage >= 0.55:
+            scored.append((similarity, case))
+    if not scored:
+        return None
+    best = max(score for score, _case in scored)
+    selected = [
+        (score, case) for score, case in scored
+        if score >= max(0.72, best - 0.08)
+    ]
+    exam_offsets: dict[str, list[float]] = defaultdict(list)
+    for _score, case in selected:
+        exam_id = case.get("exam_id")
+        offset = case.get("offset")
+        if exam_id and isinstance(offset, (int, float)) and not isinstance(offset, bool):
+            exam_offsets[str(exam_id)].append(float(offset))
+    if len(selected) < MIN_BOUNDARY_EXAMPLES or len(exam_offsets) < MIN_BOUNDARY_EXAMS:
+        return None
+    # Eerst per examen middelen/mediane waarden bepalen, daarna examens gelijk
+    # wegen. Een examen met veel vragen krijgt zo niet automatisch meer invloed.
+    per_exam = [_median(values) for values in exam_offsets.values()]
+    offsets = [value for value in per_exam if value is not None]
+    if not offsets:
+        return None
+    return {
+        "active": True,
+        "median_offset": _median(offsets),
+        "examples": len(selected),
+        "independent_exams": len(exam_offsets),
+        "similarity": round(_median([score for score, _case in selected]) or 0.0, 3),
+        "match_level": "similar_structure",
+    }
+
+
 def _visual_edge_profile(
     profile: dict[str, Any],
     edge: str,
     features: dict[str, Any] | None,
 ) -> dict[str, Any] | None:
-    """Zoek eerst een exacte en daarna een inhoudelijk veilige visuele familie."""
+    """Zoek exacte, kernachtige en daarna vergelijkbare structurele randfamilies."""
     if not isinstance(features, dict) or not features:
         return None
     profiles = (profile.get("visual_profiles") or {}).get(edge) or {}
@@ -276,7 +371,9 @@ def _visual_edge_profile(
         candidate = profiles.get(key)
         if candidate and candidate.get("active"):
             return candidate
-    return None
+    return _similar_visual_profile(
+        (profile.get("visual_cases") or {}).get(edge), features
+    )
 
 def stitched_boundary_layout_features(
     selection: dict[str, Any],
@@ -504,10 +601,28 @@ def _manual_reference_match(
     edge_profiles = profiles.get(edge) or {}
     exact = edge_profiles.get(exact_key)
     if exact and exact.get("active"):
-        return 2
+        return 3
     core = edge_profiles.get(core_key)
     if core and core.get("active"):
-        return 1
+        return 2
+    cases = (profiles.get("manual_reference_cases") or {}).get(edge) or []
+    scored = []
+    for case in cases:
+        reference = case.get("features")
+        if not isinstance(reference, dict):
+            continue
+        similarity, coverage = _visual_feature_similarity(reference, features)
+        if similarity >= 0.72 and coverage >= 0.55:
+            scored.append((similarity, case))
+    if scored:
+        best = max(score for score, _case in scored)
+        selected = [
+            case for score, case in scored
+            if score >= max(0.72, best - 0.08)
+        ]
+        exams = {str(case["exam_id"]) for case in selected if case.get("exam_id")}
+        if len(selected) >= MIN_BOUNDARY_EXAMPLES and len(exams) >= MIN_BOUNDARY_EXAMS:
+            return 1
     return 0
 
 
@@ -767,6 +882,7 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
             }
 
         visual_examples: dict[str, list[dict[str, Any]]] = {"top": [], "bottom": []}
+        visual_cases: dict[str, list[dict[str, Any]]] = {"top": [], "bottom": []}
         for example in paired_examples:
             exam_id = example.get("exam_id")
             for edge, feature_field, offset_field in (
@@ -782,6 +898,11 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
                 ):
                     visual_examples[edge].append({
                         "features": features,
+                        "offset": float(offset),
+                        "exam_id": str(exam_id) if exam_id else None,
+                    })
+                    visual_cases[edge].append({
+                        "features": dict(features),
                         "offset": float(offset),
                         "exam_id": str(exam_id) if exam_id else None,
                     })
@@ -801,9 +922,16 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
                         "features": features,
                         "exam_id": str(exam_id) if exam_id else None,
                     })
+                    manual_reference_cases[edge].append({
+                        "features": dict(features),
+                        "exam_id": str(exam_id) if exam_id else None,
+                    })
 
         manual_reference_profiles: dict[str, dict[str, Any]] = {
             "top": {}, "bottom": {},
+        }
+        manual_reference_cases: dict[str, list[dict[str, Any]]] = {
+            "top": [], "bottom": [],
         }
         for edge, edge_examples in manual_reference_examples.items():
             groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -863,7 +991,9 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
             "median_end_offset": _median(ends),
             "layout_profiles": layout_profiles,
             "visual_profiles": visual_profiles,
+            "visual_cases": visual_cases,
             "manual_reference_profiles": manual_reference_profiles,
+            "manual_reference_cases": manual_reference_cases,
         }
     return result
 
