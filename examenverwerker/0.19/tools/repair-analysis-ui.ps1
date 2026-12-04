@@ -93,7 +93,7 @@ try {
     $stagedUpdater = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\auto_update.py') -Raw -Encoding UTF8
 
     if ($stagedVersion -notmatch '__version__\s*=\s*"0\.19\.23"') {
-        throw 'De opgehaalde bestanden hebben niet allemaal de verwachte versie 0.19.23. Er zijn geen programmabestanden gewijzigd.'
+        throw 'De opgehaalde bestanden hebben niet allemaal de verwachte versie 0.19.24. Er zijn geen programmabestanden gewijzigd.'
     }
     if ($stagedTemplate -notmatch 'id="runLearningAnalysis"' -or
         $stagedTemplate -notmatch 'Analyseer handelingen en verbeter programma') {
@@ -164,7 +164,7 @@ try {
 
     Write-Host ''
     Write-Host 'HERSTEL GESLAAGD' -ForegroundColor Green
-    Write-Host 'Versie: 0.19.23'
+    Write-Host 'Versie: 0.19.24'
     Write-Host 'De HTML-knop, JavaScript-handler en backend-API zijn aanwezig.'
     Write-Host 'De updater neemt voortaan ook templates/ mee.'
     Write-Host "Terugvalkopieën: $backupRoot"
