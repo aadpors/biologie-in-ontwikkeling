@@ -3981,9 +3981,13 @@ function setupGithubSync() {
           const unverifiedText = result.visual_unverified_coordinate_image_count
             ? ` Voor ${result.visual_unverified_coordinate_image_count} afbeeldingen kon de koppeling tussen opgeslagen grenzen en de huidige render niet worden geverifieerd.`
             : '';
+          const backfill = result.boundary_feedback_backfill || {};
+          const backfillText = backfill.reviewed_documents_found
+            ? ` Fragmentleerdata bijgewerkt: ${backfill.feedback_records_added || 0} nieuwe feedbackrecords uit ${backfill.paired_documents || 0} geldige automatische vergelijkingen en ${backfill.manual_reference_documents || 0} handmatige visuele referenties; ${backfill.stale_coordinate_documents_skipped || 0} verouderde selecties overgeslagen.`
+            : '';
           message.textContent =
             `Analysepakket aangemaakt: ${result.feedback_records} feedbackrecords, ${result.regression_case_count} regressiegevallen, ${result.visual_image_count} lange afbeeldingen, ${result.visual_boundary_count} opgeslagen grenzen en ${result.visual_overlay_count} overlays.`
-            + staleText + unverifiedText + syncText;
+            + backfillText + staleText + unverifiedText + syncText;
         }
         await refreshGithubSyncStatus();
       } catch (error) {
