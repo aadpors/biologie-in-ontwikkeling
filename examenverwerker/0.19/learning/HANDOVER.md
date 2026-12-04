@@ -6,7 +6,7 @@
 
 - Repository: `aadpors/biologie-in-ontwikkeling`
 - Werkbranch: `bouw/examenverwerker-0.19-voorzichtig`
-- Versie: Examenverwerker 0.19
+- Versie: Examenverwerker 0.19.29 (nieuwste code; zie werklog §11)
 - Laatst gecontroleerde datasynchronisatie: commit `98b9200db997df73bbcb2b2833b6f8a4e82d3d93`
 - Tijdstip van die synchronisatiecommit: **4 december 2026, 20:04:19 UTC**
 - Commitbericht: `Synchroniseer examenbestanden (batch 3/3) 2026-12-04T20:04:18+00:00`
@@ -193,3 +193,68 @@ Tijdens deze controle zijn **geen detectieregels gewijzigd** en zijn **geen scri
 - Vertaal alleen herhaalbare patronen naar beperkte detectorwijzigingen.
 - Voeg voor elke wijziging positieve én negatieve regressietests toe en valideer op examens die niet voor het afleiden van de regel zijn gebruikt.
 - Log iedere vervolgstap, wijziging, testuitslag en resterende onzekerheid in dit bestand.
+
+
+## 11. Werklog vervolg — gesloten antwoordvormen bewaren (4 december 2026)
+
+### Nieuwe codeversie
+- Actieve branch blijft `bouw/examenverwerker-0.19-voorzichtig`.
+- Nieuwe programmaversie: **0.19.29**.
+- Laatste commit op deze branch vóór deze handover-update: `07e0e60ddec43b9f5a2a10f7cee23a4dc88d02ef`.
+- De wijziging is beperkt tot de keten voor gesloten antwoordvormen en de bijbehorende privacyveilige leerdiagnostiek. De vraagstart- en visuele grensdetectie zijn in deze iteratie niet aangepast.
+
+### Gevonden fout in de keten
+De herkenning van gesloten antwoordvormen bestond al in `question_analysis.py`, met onder andere labels voor:
+- periode a / periode b;
+- aangeboren / verworven;
+- stimulering (+) / remming (−).
+
+De informatie ging vervolgens op verschillende plaatsen verloren:
+1. `validate_question_analysis()` nam `closed_answer_form` niet mee naar de opgeslagen review.
+2. De API-route voor herdetectie na een handmatige keuze voor vraagtype 'gesloten' retourneerde alleen alternatieven en niet het concrete antwoordvormlabel.
+3. De browserinterface liet een eerder label alleen als initiële uitkomst zien, werkte het niet bij na een handmatige typekeuze en stuurde het veld niet mee bij opslaan.
+4. Bij heropenen werd het label niet uit de opgeslagen review hersteld; oudere reviews bevatten het veld bovendien nog niet.
+5. De leerfeedback registreerde deze specifieke wijziging niet.
+
+De bronafbeeldingen van VWO 2023 tijdvak 1 vragen 17, 18 en 20 bevestigen de drie hierboven genoemde antwoordvormen. De oorspronkelijke automatische baseline voor deze drie vragen had het vraagtype als 'open' vastgelegd; de docent veranderde dit in de review naar 'gesloten'. De bronafbeeldingen zijn afzonderlijk bekeken.
+
+### Correctie op een voorlopige interpretatie
+Een eerdere werknotitie legde een verband tussen de vraagtypen aan de opgavenkant en `answer_kind` aan de CV-kant. Dat is geen geldige gelijkstelling: een gesloten antwoordvorm in de opgave kan in het correctievoorschrift nog steeds als een open beoordelings-/antwoordtekst worden geregistreerd. Voor VWO 2023 tijdvak 1 zijn de CV-antwoorden van vragen 17, 18 en 20 door de docent als 'open' geaccepteerd. Deze CV-classificaties zijn daarom **niet** als detectiefout behandeld en `answer_detection.py` is hiervoor niet aangepast.
+
+### Wijzigingen in versie 0.19.29
+- `question_analysis.py`: validatie bewaart `closed_answer_form` uitsluitend bij vraagtype `gesloten`; ongeldige types en labels langer dan 240 tekens worden afgewezen.
+- `main.py`: de automatische nulmeting neemt het veld mee; opgeslagen docentkeuzes behouden het label; bij het heropenen wordt een ontbrekend label opnieuw herkend uit de PDF-tekst en zo nodig via lokale OCR; de herdetectieroute retourneert nu ook `closed_answer_form`.
+- `static/app.js`: de review toont het label bij de gesloten vraag, actualiseert het bij herdetectie en stuurt het mee in de opgeslagen review.
+- `learning_diagnostics.py`: leerfeedback vergelijkt de aanwezigheid/wijziging van het label, maar exporteert de letterlijke antwoordvormtekst niet. Ook de inhoudsvrije aggregatie telt deze correcties als apart veld.
+- `tests/test_question_analysis_regressions.py`: tests voor validatie, het privacyveilige feedbackrecord en de verbinding tussen API en reviewinterface.
+- `tests/test_manual_analysis.py`: aggregatietest controleert dat een gewijzigd label alleen als telling wordt gerapporteerd.
+
+### Belangrijkste implementatie-commits
+- `question_analysis.py`: `2f1eed57e45ee935da43df3b8b08f2420ea8aed7`
+- `main.py`: `20af2e747899ce2b2c89be6e91ac2b4fc33110cd`
+- `static/app.js`: `847f837e677347a763cc5d9890761255c86f60fe`
+- `learning_diagnostics.py`: `b56306cb1d3c6bd31688373468b18b05d3d7fd04`
+- Regressietests vraaganalyse: `2af3634597f087e471f50447fbe84a33c61ad64e`
+- Privacy-/aggregatietest: `8fdb2e79d1793be788dcf65d1500fc182fc958ed`
+- Versie, changelog, README en CI-artifactnaam: commits `af44d3bc50b9c968c5f8c0122df7b690223c0e54`, `64ed3a215e11b6ae6d7388a5a67693452764b93d`, `70f766d50166eae9e90ac3d46f7e06a99231a226` en `07e0e60ddec43b9f5a2a10f7cee23a4dc88d02ef`.
+
+### Teststatus
+- GitHub Actions-workflow: `Examenverwerker 0.19`.
+- Run-ID bij de eerste controle na versiecommit: `47426694347`.
+- De workflow was bij het bijwerken van deze handover nog bezig met checkout en had de Python-, JavaScript- en Windows-starttests nog niet uitgevoerd. Markeer de wijziging dus niet als CI-geslaagd totdat de run is uitgelezen.
+- Beoogde CI-controles: volledige Python-unittestreeks, JavaScript-syntaxis en importbundletest, diagnose op een echt VWO-examen en Windows-starttest met schone testpakketopbouw.
+- Na afronding moet de runconclusie hier worden ingevuld, inclusief eventuele falende job/stap. Als een test faalt, eerst de fout analyseren en herstellen voordat de wijziging als gereed wordt aangemerkt.
+
+### Vervolg
+1. Lees run `47426694347` volledig uit. Controleer zowel de Linux-job als de Windows-job; noteer de uitslagen hier.
+2. Controleer na een geslaagde CI-run of de gegenereerde `examenverwerker-0.19.29-test`-artifact beschikbaar is. Dat is een testpakket, geen vrijgegeven productie-update.
+3. Laat de docent op een nieuw of heropend examen een vraagtype handmatig op 'gesloten' zetten en controleer de drie relevante paden: label tonen, review opslaan en review heropenen. Controleer ook een gesloten vorm die alleen via OCR wordt herkend.
+4. Synchroniseer pas na de handmatige test de actuele dataset opnieuw. Controleer of de nieuwe leerfeedback alleen booleans/tellingen voor de vorm bevat en geen antwoordvormtekst.
+5. Hervat daarna de leeranalyse op alle 12 volledig verwerkte examens. Houd automatische nulmetingen en handmatige eindresultaten strikt gescheiden; de strenge visuele audit uit het analysepakket van 20:16 uur bevatte 28 afbeeldingen maar slechts 6 geldige automatische vergelijkingen uit 3 examens. De andere handmatige eindresultaten zijn visuele referenties, geen gemeten automatische correcties.
+6. Laat de grens-, vraagstart- en contextdetector ongemoeid zolang er geen nieuwe reproduceerbare foutpatronen met betrouwbare automatische baseline zijn gevonden.
+
+### Openstaande beperkingen
+- De wijziging is nog niet door de docent op de eigen Windows-installatie getest.
+- De actuele gesynchroniseerde dataset bevat nog de eerdere handmatige beoordelingen; versie 0.19.29 heeft nog geen nieuwe reviewrecords uit een praktijktest.
+- De handmatige analyse-export van 20:16 uur is appversie 0.19.27. Zij beschrijft de eerdere toestand en valideert de codewijziging van 0.19.29 niet.
+- CI-resultaat bij deze handover-update: **nog niet bekend; run 47426694347 was in uitvoering**.
