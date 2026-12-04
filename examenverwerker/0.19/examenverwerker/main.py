@@ -538,6 +538,8 @@ def _record_paired_stitched_review_feedback(
             }
             automatic_context_examples = []
             accepted_context_examples = []
+            matched_context_groups = set()
+            unmatched_context_selections = []
             for accepted_item in selections:
                 if accepted_item.get("type") != "context":
                     continue
@@ -546,7 +548,9 @@ def _record_paired_stitched_review_feedback(
                 ))
                 proposal = automatic_by_group.get(group)
                 if proposal is None:
+                    unmatched_context_selections.append(accepted_item)
                     continue
+                matched_context_groups.add(group)
                 auto_top = int(proposal["top"])
                 auto_bottom = int(proposal["bottom"])
                 accepted_top = int(accepted_item["top"])
@@ -579,6 +583,22 @@ def _record_paired_stitched_review_feedback(
                         visual_index, accepted_bottom, "bottom"
                     ),
                 })
+            # Handmatig toegevoegde of samengevoegde contextgroepen hebben
+            # geen betrouwbare automatische offset. Bewaar hun visuele
+            # eindgrenzen wel als referentie naast de gepaarde contexten.
+            if unmatched_context_selections:
+                manual_context_feedback = build_manual_boundary_reference_feedback(
+                    unmatched_context_selections,
+                    metadata.get("pages", []),
+                    white_rows,
+                    selection_type="context",
+                    visual_index=visual_index,
+                )
+                if manual_context_feedback:
+                    accepted_context_examples.extend(
+                        manual_context_feedback["accepted"].get("examples", [])
+                    )
+
             if accepted_context_examples and _record_learning_feedback_if_changed(
                 exam_id,
                 "fragment_boundaries:opgaven_stitched_context_pixels",
@@ -588,6 +608,8 @@ def _record_paired_stitched_review_feedback(
                 {
                     "reviewed_by_user": True,
                     "reviewed_boundary_count": len(accepted_context_examples),
+                    "paired_boundary_count": len(automatic_context_examples),
+                    "manual_reference_count": len(unmatched_context_selections),
                     "coordinate_system": "stitched_image_pixels",
                     "fragment_type": "context",
                     "baseline_source": baseline_source,
