@@ -1,5 +1,13 @@
 # Leerdata en programmaverbetering — Examenverwerker 0.19
 
+## Startpunt voor iedere werksessie
+
+Lees eerst [HANDOVER.md](HANDOVER.md). Dat bestand bevat de actuele exameninventaris, de precieze betekenis van de exportaantallen, de beschikbare databestanden en het protocol om na een nieuwe synchronisatie de stand opnieuw vast te stellen.
+
+**Let op de betekenis van de aantallen:** `reviewed_exam_count` telt examens met ten minste één afgeronde inhoudelijke stap (`training_eligible`) en betekent dus niet “volledig verwerkt”. De telling van volledig verwerkte examens moet worden afgeleid uit de afzonderlijke workflowstappen. Imports die niet in de bevestigde leerdata-export staan, zijn ook niet zichtbaar in `holdout_candidate_count`.
+
+De leerdata-export, de volledige synchronisatiemanifestatie en de handmatig gemaakte analysepakketten kunnen verschillende populaties en tijdstippen beschrijven. Vergelijk daarom altijd hun branch, commit en tijdstempel voordat cijfers worden gecombineerd.
+
 ## Bron van waarheid
 
 De lokale SQLite-database is de primaire opslag voor examenmetadata, workflowstappen, docentcorrecties, publicaties en leerfeedback. De tabel `fragment_learning_feedback` bewaart expliciete correcties append-only; afgeronde en tussentijdse workflowbeslissingen staan in de workflow-evidence.
