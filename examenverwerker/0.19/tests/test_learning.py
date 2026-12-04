@@ -180,6 +180,74 @@ class LearningTests(unittest.TestCase):
         self.assertEqual(profile["opgaven"]["median_start_offset"], -3)
         self.assertEqual(profile["opgaven"]["median_end_offset"], 5)
 
+    def test_boundary_offset_profiles_weight_independent_exams_equally(self):
+        """Veel vragen uit één examen mogen de offsetmediaan niet domineren."""
+        visual_features = {
+            "page_shape": "portrait", "page_zone": "upper",
+            "page_furniture_region": "none", "white_band": "thin",
+            "horizontal_rule": "none", "frame_edge": "no",
+            "heading_style": "plain", "heading_side": "none",
+            "repeated_furniture": "none", "inner_ink_density": "medium",
+            "outer_ink_density": "low",
+        }
+        layout_features = {
+            "vertical_zone": "upper", "fragment_height_band": "medium",
+            "page_shape": "portrait", "top_whitespace_band": "normal",
+            "bottom_whitespace_band": "normal",
+        }
+        records = []
+        for exam, count, offset in (
+            ("many-questions", 10, -10),
+            ("independent-b", 1, -100),
+            ("independent-c", 1, -100),
+        ):
+            records.append({
+                "exam_id": exam,
+                "stage": "fragment_boundaries:opgaven_stitched_pixels",
+                "source_hash": f"pdf-{exam}",
+                "accepted": {"examples": [{
+                    "start_offset": offset,
+                    "end_offset": offset * 2,
+                    "layout_features": layout_features,
+                    "start_layout_features": visual_features,
+                    "end_layout_features": visual_features,
+                } for _ in range(count)]},
+            })
+
+        profile = build_boundary_learning_profile(records)[
+            "opgaven_stitched_pixels"
+        ]
+
+        # Een gewone mediaan over twaalf vragen zou door het eerste examen
+        # worden gedomineerd. Met gelijke examengewichten tellen de drie
+        # examengemiddelden/medianen als drie onafhankelijke waarnemingen.
+        self.assertEqual(profile["examples"], 12)
+        self.assertEqual(profile["independent_exams"], 3)
+        self.assertEqual(profile["median_start_offset"], -100)
+        self.assertEqual(profile["median_end_offset"], -200)
+        self.assertEqual(
+            profile["offset_weighting"], "median_of_exam_medians"
+        )
+
+        layout_profile = next(iter(profile["layout_profiles"].values()))
+        self.assertEqual(layout_profile["median_start_offset"], -100)
+        self.assertEqual(layout_profile["median_end_offset"], -200)
+
+        for edge in ("top", "bottom"):
+            active_profiles = [
+                item for item in profile["visual_profiles"][edge].values()
+                if item["active"]
+            ]
+            self.assertTrue(active_profiles)
+            self.assertTrue(all(
+                item["median_offset"] == (-100 if edge == "top" else -200)
+                for item in active_profiles
+            ))
+            self.assertTrue(all(
+                item["offset_weighting"] == "median_of_exam_medians"
+                for item in active_profiles
+            ))
+
     def test_boundary_profiles_learn_top_and_bottom_from_visual_features_separately(self):
         top_features = {
             "page_shape": "portrait", "page_zone": "upper",
