@@ -4,12 +4,12 @@
     "exam_count": 13,
     "reviewed_exam_count": 13,
     "holdout_candidate_count": 0,
-    "feedback_record_count": 185,
+    "feedback_record_count": 186,
     "completed_step_exam_counts": {
       "antwoorden": 11,
       "cv_aanvulling": 11,
       "cv_fragments": 11,
-      "cv_starts": 12,
+      "cv_starts": 11,
       "eindcontrole": 11,
       "metadata": 13,
       "opgaven_analyse": 12,
@@ -26,7 +26,7 @@
   },
   "feedback_summary": {
     "schema_version": "1.1",
-    "records_analyzed": 185,
+    "records_analyzed": 186,
     "latest_reviews_analyzed": 96,
     "stages": {
       "answer_analysis:correctievoorschrift": {
@@ -287,7 +287,7 @@
       },
       "question_starts:correctievoorschrift": {
         "records": 12,
-        "historical_records": 17,
+        "historical_records": 18,
         "records_with_changes": 12,
         "changed_paths": {
           "candidate_count": 12,
@@ -385,8 +385,8 @@
         "independent_exams": 2
       },
       "question_starts:correctievoorschrift": {
-        "feedback_records": 17,
-        "historical_observations": 722,
+        "feedback_records": 18,
+        "historical_observations": 771,
         "latest_review_records": 12,
         "observations": 512,
         "independent_exams": 12
@@ -406,7 +406,7 @@
         "independent_exams": 1
       }
     },
-    "historical_feedback_records": 185,
+    "historical_feedback_records": 186,
     "latest_review_records": 96,
     "records_without_exam_id": 0,
     "interpretation": "Observaties gebruiken de laatste review per examen, stap en bronbestand. Aantal examens is een indicatie van spreiding, geen bewijs voor generaliseerbaarheid.",
@@ -39662,9 +39662,9 @@
         "independent_exam_count": 4
       },
       {
-        "case_id": "case-537ee2b72f6e5aa6",
+        "case_id": "case-5a6cae2835fa6203",
         "stage": "question_starts:correctievoorschrift",
-        "accepted": true,
+        "accepted": false,
         "features": {
           "duplicate": "no",
           "font_band": "normal",
