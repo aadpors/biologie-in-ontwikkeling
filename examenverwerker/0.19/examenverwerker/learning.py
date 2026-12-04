@@ -910,6 +910,9 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
         manual_reference_examples: dict[str, list[dict[str, Any]]] = {
             "top": [], "bottom": [],
         }
+        manual_reference_cases: dict[str, list[dict[str, Any]]] = {
+            "top": [], "bottom": [],
+        }
         for example in examples:
             exam_id = example.get("exam_id")
             for edge, feature_field in (
@@ -929,9 +932,6 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
 
         manual_reference_profiles: dict[str, dict[str, Any]] = {
             "top": {}, "bottom": {},
-        }
-        manual_reference_cases: dict[str, list[dict[str, Any]]] = {
-            "top": [], "bottom": [],
         }
         for edge, edge_examples in manual_reference_examples.items():
             groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
