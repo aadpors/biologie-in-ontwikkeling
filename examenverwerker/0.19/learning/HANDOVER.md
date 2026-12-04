@@ -6,10 +6,10 @@
 
 - Repository: `aadpors/biologie-in-ontwikkeling`
 - Werkbranch: `bouw/examenverwerker-0.19-voorzichtig`
-- Versie: Examenverwerker 0.19.29 (nieuwste code; zie werklog §11)
-- Laatst gecontroleerde datasynchronisatie: commit `98b9200db997df73bbcb2b2833b6f8a4e82d3d93`
-- Tijdstip van die synchronisatiecommit: **4 december 2026, 20:04:19 UTC**
-- Commitbericht: `Synchroniseer examenbestanden (batch 3/3) 2026-12-04T20:04:18+00:00`
+- Versie: Examenverwerker 0.19.30 (nieuwste code; zie werklog §13)
+- Laatst gecontroleerde datasynchronisatie: commit `fe7e0e6278a9f713d44c4285f203f82f6741f48c`
+- Tijdstip van die synchronisatiecommit: **4 december 2026, 20:19:20 UTC**
+- Commitbericht: `Synchroniseer examenbestanden (batch 11/11) 2026-12-04T20:19:20+00:00`
 
 Werk voor deze taak niet stilzwijgend op `main` of een oude synchronisatiebranch. De synchronisatiecode stelt `bouw/examenverwerker-0.19-voorzichtig` expliciet in als standaardbestemming en hoort niet terug te vallen op `main` als die branch ontbreekt.
 
@@ -83,7 +83,7 @@ Gebruik deze bestanden in deze volgorde en voor deze doelen:
 | `examenverwerker/0.19/examenverwerker/` | Actuele broncode van de applicatie en synchronisatie |
 | `examenverwerker/0.19/tests/` | Regressie- en unittests |
 
-De manifestatie bevatte bij de gecontroleerde synchronisatie **3.533 bestanden** en **16 afzonderlijke examenmappen**. Het manifest telt bestanden, geen examens.
+De manifestatie bevat bij de laatste gecontroleerde synchronisatie **3.538 bestanden** en **16 afzonderlijke examenmappen**. Het manifest telt bestanden, geen examens.
 
 ## 4. Belangrijke valkuil: “reviewed” betekent niet “volledig verwerkt”
 
@@ -298,9 +298,63 @@ Een eerdere werknotitie legde een verband tussen de vraagtypen aan de opgavenkan
 - Regressietests voor normalisatie: `482a612bfcb1eff0fd0fdf957a864b75d4dd58c1`, `e29ba1e6dcf737b0379742aa5d332e0e647ba35a` en `c2b1268e83928443df6422ccca71a3c39079a8e6`.
 - Windows-herstelhulpscript en contracttests afgestemd op 0.19.29: `0233905fffa70551cab928a131a7fb41c4098b2f` en `35d0bc9d9cb43038df89571829b606bc6c673cb7`.
 
-### Nieuwe werksessie: begin hier
-1. Gebruik uitsluitend branch `bouw/examenverwerker-0.19-voorzichtig`; versie 0.19.29 is de huidige CI-geteste testbasis.
-2. Lees eerst dit bestand volledig, controleer daarna de actuele branchtip en sync-manifest voordat je een nieuw leer- of codebesluit neemt.
-3. Test gesloten antwoordvormen op Windows en synchroniseer daarna de nieuwe feedback. Controleer eerst of de drie antwoordvormen behouden blijven door de volledige opslag-/heropenketen.
-4. Controleer of de vraagstartleerhints op een nieuw examen daadwerkelijk zichtbaar zijn. De huidige 12 opgaven-reviewrecords bevatten nog niet de volledige feedbackdekking van de 12 volledig verwerkte examens.
-5. Werk pas daarna verder aan detectieregels. Gebruik geen harde conclusies uit kenmerken die sterk met elkaar samenhangen en reconstrueer nooit ontbrekende automatische nulmetingen.
+### Status van het vorige startprotocol
+Het onderstaande vervolg is inmiddels uitgevoerd en ingehaald door de analyse en codewijziging in §13. Gebruik §13 als actuele start- en overdrachtsinformatie.
+
+## 13. Werklog vervolg — leerdata-audit en gelijk gewogen grensoffsets (4 december 2026)
+
+### Actuele branch- en data-stand
+- Laatste codecommit vóór deze overdrachtsupdate: `a25b6f5704c21e8c818445270811a31a73925ccd` — `Release Examenverwerker 0.19.30 with exam-balanced boundary learning`.
+- Actuele werkbranch blijft `bouw/examenverwerker-0.19-voorzichtig`; werk niet op `main`.
+- Laatste datasynchronisatie: `fe7e0e6278a9f713d44c4285f203f82f6741f48c`, batch 11/11 op 4 december 2026 om 20:19:20 UTC.
+- Manifest SHA: `920540009d44bea425ed3ec604acd43be10689f0`; manifest telt **3.538 bestanden** en **16 examenmappen**.
+- Snapshot van SQLite: SHA-256 `37fd942d0d56c4c9cb594d44a0ba36de96d0764962d1607d53abb2c8605eecfc`.
+- Bevestigde leerdata-export: `synced-data/learning/examenverwerker-leerdataset.json`, blob SHA `e37e9846e82562cf1b6bb9ed72d9472692505416`.
+- Laatste handmatige analysepakket: `synced-data/learning-analysis/analysis-20261204T201617898468Z.json`, blob SHA `b8f615f7b0e7b0ab77bd5ddcbdcd39a3f0256b96`. Het is gegenereerd op 20:16:17 UTC met appversie 0.19.27; het pakket is ouder dan de synchronisatiebatch 11/11 en valideert de codewijziging van 0.19.30 niet.
+- De inventaris blijft: **16 imports**, **13 examens in de bevestigde export**, **12 volledig verwerkte examens**, **1 gedeeltelijk verwerkt examen** (HAVO 2023 tijdvak 2) en **3 bron-only imports** (HAVO 2023 tijdvak 1, HAVO 2025 tijdvak 1 en HAVO 2025 tijdvak 2). Gebruik `reviewed_exam_count` niet als maat voor volledige verwerking.
+
+### Antwoord- en vraaganalyse: gecontroleerd, niet onnodig aangepast
+- De twaalf volledig verwerkte examens bevatten samen **505 beoordeelde antwoorden**. Alle 505 zijn als nagekeken gemarkeerd; er zijn geen verschillen tussen de maximale scores uit de opgaven en het correctievoorschrift.
+- HAVO 2026 tijdvak 2 bevat 46 beoordeelde antwoorden; vragen 1 en 2 staan als meerkeuze geregistreerd. De CV-classificatie `answer_kind` mag niet worden gelijkgesteld aan het vraagtype van de opgaven.
+- Er is op basis van deze audit geen reden gevonden om `answer_detection.py` aan te passen. De bestaande correctie van gesloten antwoordvormen in 0.19.29 blijft staan; de docent blijft beslisser.
+- De bestaande vraagstartleerlaag heeft al bruikbare, uitsluitend adviserende patronen uit de laatste reviews. Er zijn geen nieuwe harde vraagstartregels toegevoegd; correlaties tussen `sequence_warning`, `duplicate` en andere kenmerken rechtvaardigen geen automatische acceptatie of afwijzing.
+
+### Audit van automatische en handmatige fragmentgrenzen
+- Het analysepakket bevat een strenge visuele audit van **28 gestitchte afbeeldingen** en **2.540 grensregistraties**.
+- Slechts **6 afbeeldingen** hebben een verifieerbare vergelijking tussen de oorspronkelijk getoonde automatische grenzen en de laatste docentgrenzen; die komen uit **3 onafhankelijke examens**: VWO 2023 tijdvak 1, HAVO 2024 tijdvak 1 en HAVO 2024 tijdvak 2.
+- Er zijn in deze audit **6 vastgelegde automatische baselines**, **0 historische baselines** en **0 achteraf gereconstrueerde baselines**. De overige handmatige eindresultaten mogen niet alsnog als automatische offsets worden geïnterpreteerd.
+- De analyse bevat **85 actieve handmatige visuele referentiefamilies** en **26 actieve families met automatische offsetvergelijkingen**. Handmatige referenties zijn positief visueel bewijsmateriaal, geen exacte pixelcorrecties.
+- De bestaande handmatige referentieroute blijft begrensd: zij kan een nieuw voorstel alleen binnen de lokale zoekstraal van 40 pixels naar een beter passende volledige witte scheidingsrij verplaatsen, binnen dezelfde bronpagina en zonder fragmentoverlap. Opgeslagen docentselecties worden nooit door deze helper aangepast.
+
+### Gevonden probleem: examenaantallen kregen niet overal gelijk gewicht
+De code beschikte al over een per-examen samenvatting in de vergelijkbare-visuele-profielroute, maar documentbrede offsetprofielen, legacy-lay-outprofielen en exacte/kernachtige visuele grensfamilies namen nog de mediaan van alle afzonderlijke vraagvoorbeelden. Daardoor kon een examen met veel fragmenten zwaarder tellen dan een ander onafhankelijk examen.
+
+De gecontroleerde leerdata liet concrete verschillen zien:
+- Opgaven, onderrand, kernfamilie: 7 voorbeelden uit 3 examens. De mediaan over alle vragen was **−158 px**; de mediaan van de drie examenmedianen is **−233,5 px**.
+- Opgaven, bovenrand, kernfamilie: 5 voorbeelden uit 3 examens. De mediaan over alle vragen was **−75 px**; examengelijk gewogen is dat **−150 px**.
+- Correctievoorschrift, onderrand, kernfamilie: 11 voorbeelden uit 3 examens. De mediaan over alle vragen was **−90 px**; examengelijk gewogen is dat **−156 px**.
+
+Dit zijn afzonderlijke visuele families, geen algemene correctie voor alle examens of alle pagina's. De cijfers onderbouwen uitsluitend dat ieder onafhankelijk examen even zwaar moet meetellen wanneer een offsetprofiel wordt opgebouwd.
+
+### Codewijziging in versie 0.19.30
+- In `learning.py` is `_exam_balanced_median()` toegevoegd. Deze helper berekent eerst de mediaan binnen elk examen en daarna de mediaan over die examenmedianen. Voorbeelden zonder aantoonbare examenidentiteit tellen niet mee in de offsetmediaan.
+- Deze weging wordt gebruikt voor documentbrede boven-/onderrandoffsets, legacy-lay-outprofielen en exacte/kernachtige visuele grensfamilies. Boven- en onderrand blijven onafhankelijk.
+- Handmatige eindresultaten zonder betrouwbare automatische nulmeting blijven uitsluitend visuele referenties; er worden geen offsets uit afgeleid of baselines gereconstrueerd.
+- De regressietest `test_boundary_offset_profiles_weight_independent_exams_equally` gebruikt tien voorbeelden uit één examen met offset −10 px en één voorbeeld uit elk van twee andere examens met −100 px. De test verwacht −100 px voor de bovenrand en −200 px voor de onderrand, zowel in document-, lay-out- als visuele profielen.
+- De vraagstart-, vraagtype-, optie- en antwoorddetectoren zijn in deze wijziging niet aangepast. De opgeslagen handmatige grenzen, bron-PDF's en examendata zijn niet gewijzigd.
+
+### Versie, herstelprocedure en CI
+- Applicatieversie is verhoogd naar **0.19.30**. README, changelog, startbestanden, Windows-rooktest en GitHub Actions-testartifact zijn gelijkgetrokken op deze versie.
+- `tools/repair-analysis-ui.ps1` neemt nu ook `examenverwerker/learning.py` mee, en controleert vóór en na installatie of `_exam_balanced_median` aanwezig is. Contracttests bewaken dit.
+- Codecommit `92eaf24823dfc3afcc9f86d836211c3d7dc6dc55`: examengelijk gewogen offsetprofielen.
+- Testcommit `27921ce5ff17299b8a371f1fe9a29ac6af455856`: regressietest voor één examen met veel voorbeelden tegenover twee onafhankelijke examens.
+- Release-/versiecommit `a25b6f5704c21e8c818445270811a31a73925ccd`: versie 0.19.30, changelog, herstelprocedure, Windows-contracts en artifactnaam.
+- GitHub Actions-run **47431836384**: Linux-job geslaagd — volledige Python-testsuite, JavaScript-controle en diagnose op een echt VWO-examen. De Windows-starttest en de bouw/upload van het draagbare testpakket waren bij het schrijven van deze overdracht nog bezig. Noteer de Windows-job en artifact-ID pas als afgerond na controle van de uiteindelijke runstatus.
+- De gebruiker heeft versie 0.19.30 nog niet op de eigen Windows-installatie getest. Een geslaagde CI-rooktest vervangt die praktijktest niet.
+
+### Vervolgprotocol
+1. Controleer eerst of Actions-run 47431836384 inmiddels volledig is afgerond. Leg de eindstatus van de Windows-job en de artifact-ID van `examenverwerker-0.19.30-test` vast.
+2. Laat de docent de 0.19.30-testversie op Windows beoordelen voordat deze als praktijkgevalideerd wordt beschouwd.
+3. Synchroniseer nieuwe feedback pas na die praktijktest; overschrijf geen bestaande handmatige selecties.
+4. Hervat daarna de examengerichte audit van vraagstarts, vraagtype-/optieherkenning en fragmentgrenzen. Houd de 12 volledige examens gescheiden van het gedeeltelijke examen en de 3 bron-only imports.
+5. Voeg alleen detectorwijzigingen toe wanneer een terugkerend patroon uit meerdere onafhankelijke examens met betrouwbare bron-/beeldidentiteit is onderbouwd. Gebruik per-examenweging en positieve én negatieve regressietests. Laat automatische nulmetingen en handmatige eindresultaten strikt gescheiden.
