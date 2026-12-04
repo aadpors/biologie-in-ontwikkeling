@@ -1,4 +1,6 @@
-# Examenverwerker 0.19.25
+# Examenverwerker 0.19.26
+
+Versie 0.19.26 leert fragmentgrenzen niet alleen uit pixelverschillen, maar ook uit de structurele overeenkomst van de lange afbeelding: positie en omvang van kaders, witruimte, lijnen, titels, tekstafstand, headers/footers en lokale beeldstructuur. Bij voldoende vergelijkbare voorbeelden uit minimaal drie onafhankelijke examens worden vergelijkbare visuele families gebruikt; examens wegen daarbij gelijk, zodat één omvangrijk examen het leerprofiel niet domineert. Nieuwe voorstellen blijven voorstellen en handmatige beslissingen blijven leidend.
 
 Versie 0.19.25 neemt alle bestaande, goedgekeurde fragmentreviews mee in de leerregistratie. Bij een aantoonbaar passende automatische nulmeting worden automatische en handmatige grenzen vergeleken. Ontbreekt die nulmeting of dekt zij de huidige eindselecties niet volledig, dan worden uitsluitend de handmatige eindgrenzen als visuele referentie vastgelegd. Dit geldt voor opgaven, uitwerkbijlagen, correctievoorschriften en aanvullingen. Verouderde pixelcoördinaten worden overgeslagen. De backfill is herhaalbaar en verandert geen opgeslagen docentselecties.
 
