@@ -7,7 +7,6 @@
 - Voeg een regressietest toe voor het geval waarin zowel de bestaande grens als de kandidaat op de brede vergelijkbare familie aansluiten, maar de kandidaat duidelijk beter past.
 
 ## 0.19.27 — historische grenscorrecties veilig hergebruiken
-## 0.19.27 — historische grenscorrecties veilig hergebruiken
 - Herken oude feedbackrecords die aan de bron-PDF-hash waren gekoppeld, maar uitsluitend wanneer de huidige bron-PDF-hash én de opgeslagen hash van de lange afbeelding onafhankelijk overeenkomen.
 - Herstel een oude automatische nulmeting alleen per fragment wanneer de bewaarde offsets de actuele handmatige boven- en ondergrens exact reconstrueren.
 - Laat handmatig toegevoegde of samengevoegde contextgroepen geen volledig beschikbare vraaggrenzen blokkeren. Contexten zonder een exact overeenkomend automatisch voorstel blijven als handmatige visuele referenties beschikbaar.
