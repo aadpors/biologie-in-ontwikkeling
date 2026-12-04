@@ -175,12 +175,56 @@ class VisualBoundaryAuditTests(unittest.TestCase):
 
         baseline = _historical_feedback_baseline(
             "stable-exam-key", "local-id", "opgaven", "stitched-image-hash",
-            records, manual,
+            records, manual, source_document_hash="source-pdf-hash",
         )
 
         self.assertEqual(len(baseline), 1)
         self.assertEqual(baseline[0]["question_numbers"], [1])
         self.assertEqual((baseline[0]["top"], baseline[0]["bottom"]), (100, 270))
+
+    def test_pdf_hash_fallback_requires_explicit_source_hash_and_exact_offsets(self):
+        manual = [
+            {"type": "vraag", "top": 110, "bottom": 260, "question_numbers": [1]},
+            {"type": "vraag", "top": 450, "bottom": 610, "question_numbers": [2]},
+        ]
+        records = [{
+            "exam_key": "stable-exam-key",
+            "stage": "fragment_boundaries:opgaven_stitched_pixels",
+            "source_sha256": "source-pdf-hash",
+            "revision": 99,
+            "automatic": {"examples": [
+                {"question_number": 1, "top": 100, "bottom": 270},
+                {"question_number": 2, "top": 300, "bottom": 400},
+            ]},
+            "accepted": {"examples": [
+                {"question_number": 1, "start_offset": 10, "end_offset": -10},
+                {"question_number": 2, "start_offset": 150, "end_offset": 0},
+            ]},
+        }]
+
+        # Zonder expliciet geverifieerde bron-PDF-hash mag een PDF-hash nooit
+        # als bewijs voor pixelcoördinaten op de huidige stitch dienen.
+        unverified = _historical_feedback_baseline(
+            "stable-exam-key", "local-id", "opgaven", "stitched-image-hash",
+            records, manual,
+        )
+        self.assertEqual(unverified, [])
+
+        # Met de door de aanroeper onafhankelijk gecontroleerde PDF-hash
+        # blijft elk fragment afzonderlijk onderworpen aan exacte reconstructie.
+        verified = _historical_feedback_baseline(
+            "stable-exam-key", "local-id", "opgaven", "stitched-image-hash",
+            records, manual, source_document_hash="source-pdf-hash",
+        )
+        self.assertEqual(len(verified), 1)
+        self.assertEqual(verified[0]["question_numbers"], [1])
+        self.assertEqual((verified[0]["top"], verified[0]["bottom"]), (100, 270))
+
+        wrong_source = _historical_feedback_baseline(
+            "stable-exam-key", "local-id", "opgaven", "stitched-image-hash",
+            records, manual, source_document_hash="different-pdf-hash",
+        )
+        self.assertEqual(wrong_source, [])
 
     def test_changed_stitched_image_without_original_baseline_uses_manual_only(self):
         with tempfile.TemporaryDirectory() as folder:
