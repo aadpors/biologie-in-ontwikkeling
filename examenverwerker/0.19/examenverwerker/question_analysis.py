@@ -799,10 +799,21 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
                 **({"image_data": image_data} if image_data else {}),
             })
 
+        closed_answer_form = item.get("closed_answer_form")
+        if closed_answer_form is not None:
+            if not isinstance(closed_answer_form, str):
+                raise ValueError(f"Ongeldige gesloten antwoordvorm bij vraag {number}.")
+            closed_answer_form = closed_answer_form.strip()
+            if len(closed_answer_form) > 240:
+                raise ValueError(f"De gesloten antwoordvorm bij vraag {number} is te lang.")
+        if question_type != "gesloten" or not closed_answer_form:
+            closed_answer_form = None
+
         reviewed = bool(item.get("reviewed"))
         if reviewed and question_type == "meerkeuze" and len(cleaned_options) < 2:
             raise ValueError(f"Meerkeuzevraag {number} heeft minder dan twee vastgelegde antwoordopties.")
         cleaned.append({"question_number": number, "question_type": question_type,
+                        "closed_answer_form": closed_answer_form,
                         "max_points": points, "options": cleaned_options,
                         "options_reviewed": bool(item.get("options_reviewed")), "reviewed": reviewed})
     if seen != expected_numbers:
@@ -845,6 +856,7 @@ def build_question_analysis_feedback(
     question_type_corrections = 0
     point_corrections = 0
     option_corrections = 0
+    closed_answer_form_corrections = 0
 
     def option_texts(options: Any) -> list[str]:
         """Lees optie-inhoud alleen tijdelijk om een wijzigingsvlag te bepalen."""
@@ -898,6 +910,10 @@ def build_question_analysis_feedback(
         accepted_type = accepted.get("question_type")
         accepted_points = accepted.get("max_points")
         accepted_options = compact_options(accepted.get("options"))
+        automatic_form = automatic.get("closed_answer_form")
+        accepted_form = accepted.get("closed_answer_form")
+        closed_form_changed = automatic_form != accepted_form
+        closed_answer_form_corrections += int(closed_form_changed)
         option_text_changed = (
             option_texts(automatic.get("options")) != option_texts(accepted.get("options"))
         )
@@ -913,11 +929,18 @@ def build_question_analysis_feedback(
             "question_type": automatic_type,
             "max_points": automatic_points,
             "options": automatic_options,
+            "closed_answer_form_present": bool(
+                isinstance(automatic_form, str) and automatic_form.strip()
+            ),
         }
         accepted_questions[key] = {
             "question_type": accepted_type,
             "max_points": accepted_points,
             "options": accepted_options,
+            "closed_answer_form_present": bool(
+                isinstance(accepted_form, str) and accepted_form.strip()
+            ),
+            "closed_answer_form_changed": closed_form_changed,
             "option_text_changed": option_text_changed,
             "options_reviewed": bool(accepted.get("options_reviewed")),
             "reviewed": bool(accepted.get("reviewed")),
@@ -936,6 +959,7 @@ def build_question_analysis_feedback(
             "question_type_corrections": question_type_corrections,
             "point_corrections": point_corrections,
             "option_corrections": option_corrections,
+            "closed_answer_form_corrections": closed_answer_form_corrections,
             "option_text_corrections": sum(
                 bool(item.get("option_text_changed"))
                 for item in accepted_questions.values()
