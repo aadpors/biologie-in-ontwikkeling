@@ -97,7 +97,7 @@ try {
     $stagedUpdater = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\auto_update.py') -Raw -Encoding UTF8
     $stagedFragments = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\question_fragments.py') -Raw -Encoding UTF8
 
-    if ($stagedVersion -notmatch '__version__\s*=\s*"0\.19\.29"') {
+    if ($stagedVersion -notmatch '__version__\s*=\s*"0\.19\.30"') {
         throw 'De opgehaalde bestanden hebben niet allemaal de verwachte versie 0.19.30. Er zijn geen programmabestanden gewijzigd.'
     }
     if ($stagedLearning -notmatch 'def _exam_balanced_median') {
@@ -170,7 +170,7 @@ try {
     $installedFragments = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\question_fragments.py') -Raw -Encoding UTF8
 
     if ($installedLearning -notmatch 'def _exam_balanced_median' -or
-        $installedVersion -notmatch '__version__\s*=\s*"0\.19\.29"' -or
+        $installedVersion -notmatch '__version__\s*=\s*"0\.19\.30"' -or
         $installedFragments -notmatch '_serialize_fragment_generation_by_destination' -or
         $installedFragments -notmatch 'old_file\.unlink\(missing_ok=True\)' -or
         $installedTemplate -notmatch 'id="runLearningAnalysis"' -or
