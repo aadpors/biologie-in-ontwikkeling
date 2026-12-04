@@ -400,6 +400,8 @@ def boundary_visual_features(
         frame_span = "wide" if span >= 0.70 else "medium" if span >= 0.35 else "narrow"
         if x0 <= 0.05 and x1 >= 0.95:
             frame_position = "full"
+        elif x0 <= 0.12 and x1 >= 0.88:
+            frame_position = "inset"
         elif x0 <= 0.12:
             frame_position = "left"
         elif x1 >= 0.88:
