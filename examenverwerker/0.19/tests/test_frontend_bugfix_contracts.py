@@ -167,6 +167,8 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("examenverwerker-0.19.28-test", workflow)
         self.assertIn("$packageDirectory = Join-Path $env:RUNNER_TEMP 'examenverwerker-0.19.28-test'", workflow)
         self.assertIn("path: ${{ runner.temp }}/examenverwerker-0.19.28-test/", workflow)
+        repair_script = (root / "tools" / "repair-analysis-ui.ps1").read_text(encoding="utf-8")
+        self.assertEqual(repair_script.count("0\\.19\\.28"), 2)
         smoke_test = (root / "tools" / "windows_smoke_test.ps1").read_text(encoding="utf-8")
         self.assertIn("$expectedVersion = '0.19.28'", smoke_test)
         self.assertIn("[regex]::Escape($expectedVersion)", smoke_test)
