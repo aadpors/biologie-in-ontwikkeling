@@ -42,7 +42,10 @@ from .cv_supplement import (analyse_supplement, validate_supplement_review,
                            build_supplement_fragment_feedback)
 from .context_detection import generate_context_candidates, validate_context_review
 from .storage import Store, resolve_shared_data_root
-from .visual_boundary_audit import build_visual_boundary_audit
+from .visual_boundary_audit import (
+    build_visual_boundary_audit,
+    _historical_feedback_baseline,
+)
 from .stitched_visual_features import (
     build_stitched_visual_index, boundary_visual_features,
     stitched_selection_visual_features, close_visual_index,
@@ -379,6 +382,8 @@ def _record_manual_only_stitched_feedback(
     metadata: dict[str, Any],
     white_rows: list[Any],
     final_selections: list[dict[str, Any]],
+    *,
+    selection_types: set[str] | None = None,
 ) -> str:
     """Leg alleen de visuele eigenschappen van de laatste handmatige grenzen vast."""
     visual_index = None
@@ -392,8 +397,16 @@ def _record_manual_only_stitched_feedback(
             visual_index = None
 
         selections_by_kind = {
-            "vraag": [item for item in final_selections if item.get("type") == "vraag"],
-            "context": [item for item in final_selections if item.get("type") == "context"],
+            "vraag": [
+                item for item in final_selections
+                if item.get("type") == "vraag"
+                and (selection_types is None or "vraag" in selection_types)
+            ],
+            "context": [
+                item for item in final_selections
+                if item.get("type") == "context"
+                and (selection_types is None or "context" in selection_types)
+            ],
         }
         stages = {
             "vraag": f"fragment_boundaries:{document_type}_stitched_pixels",
@@ -423,6 +436,327 @@ def _record_manual_only_stitched_feedback(
         },
         sort_keys=True, ensure_ascii=False, separators=(",", ":"),
     ).encode("utf-8")).hexdigest()
+
+
+def _boundary_baseline_covers_review(
+    baseline: list[dict[str, Any]],
+    selections: list[dict[str, Any]],
+) -> bool:
+    """Controleer dat de automatische nulmeting alle huidige eindselecties afdekt."""
+    expected_questions = {
+        int(number)
+        for item in selections if item.get("type") == "vraag"
+        for number in item.get("question_numbers", [])
+        if isinstance(number, int) and not isinstance(number, bool)
+    }
+    available_questions = {
+        int(number)
+        for item in baseline if item.get("type") == "vraag"
+        for number in item.get("question_numbers", [])
+        if isinstance(number, int) and not isinstance(number, bool)
+    }
+    if not expected_questions.issubset(available_questions):
+        return False
+
+    expected_contexts = {
+        tuple(sorted({
+            int(number) for number in item.get("question_numbers", [])
+            if isinstance(number, int) and not isinstance(number, bool)
+        }))
+        for item in selections if item.get("type") == "context"
+    }
+    available_contexts = {
+        tuple(sorted({
+            int(number) for number in item.get("question_numbers", [])
+            if isinstance(number, int) and not isinstance(number, bool)
+        }))
+        for item in baseline if item.get("type") == "context"
+    }
+    return expected_contexts.issubset(available_contexts)
+
+
+def _record_paired_stitched_review_feedback(
+    exam_id: str,
+    document_type: str,
+    image_hash: str,
+    source_path: Path,
+    stitched_path: Path,
+    metadata: dict[str, Any],
+    white_rows: list[Any],
+    baseline: list[dict[str, Any]],
+    selections: list[dict[str, Any]],
+    *,
+    baseline_source: str,
+) -> int:
+    """Sla geldige automatische-versus-handmatige vergelijkingen per randsoort op."""
+    visual_index = build_stitched_visual_index(
+        source_path, stitched_path, metadata.get("pages", []), white_rows,
+        render_scale=1.25,
+    )
+    added = 0
+    try:
+        question_feedback = build_stitched_boundary_feedback(
+            baseline, selections, metadata.get("pages", []), white_rows,
+            visual_index=visual_index,
+        )
+        if question_feedback:
+            question_feedback["summary"]["baseline_source"] = baseline_source
+            if _record_learning_feedback_if_changed(
+                exam_id,
+                f"fragment_boundaries:{document_type}_stitched_pixels",
+                image_hash,
+                question_feedback["automatic"],
+                question_feedback["accepted"],
+                question_feedback["summary"],
+            ):
+                added += 1
+
+        # Contexten van het opgavendocument hebben een eigen leerprofiel.
+        # Vergelijk ze als volledige groep; vraagfragmenten blijven per vraag.
+        if document_type == "opgaven":
+            automatic_by_group = {
+                tuple(sorted(int(number) for number in item.get("question_numbers", []))): item
+                for item in baseline if item.get("type") == "context"
+            }
+            automatic_context_examples = []
+            accepted_context_examples = []
+            for accepted_item in selections:
+                if accepted_item.get("type") != "context":
+                    continue
+                group = tuple(sorted(
+                    int(number) for number in accepted_item.get("question_numbers", [])
+                ))
+                proposal = automatic_by_group.get(group)
+                if proposal is None:
+                    continue
+                auto_top = int(proposal["top"])
+                auto_bottom = int(proposal["bottom"])
+                accepted_top = int(accepted_item["top"])
+                accepted_bottom = int(accepted_item["bottom"])
+                automatic_context_examples.append({
+                    "question_numbers": list(group),
+                    "top": auto_top,
+                    "bottom": auto_bottom,
+                    "start_layout_features": boundary_visual_features(
+                        visual_index, auto_top, "top"
+                    ),
+                    "end_layout_features": boundary_visual_features(
+                        visual_index, auto_bottom, "bottom"
+                    ),
+                })
+                accepted_context_examples.append({
+                    "question_numbers": list(group),
+                    "start_offset": round(accepted_top - auto_top, 2),
+                    "end_offset": round(accepted_bottom - auto_bottom, 2),
+                    "start_layout_features": boundary_visual_features(
+                        visual_index, auto_top, "top"
+                    ),
+                    "end_layout_features": boundary_visual_features(
+                        visual_index, auto_bottom, "bottom"
+                    ),
+                    "accepted_start_layout_features": boundary_visual_features(
+                        visual_index, accepted_top, "top"
+                    ),
+                    "accepted_end_layout_features": boundary_visual_features(
+                        visual_index, accepted_bottom, "bottom"
+                    ),
+                })
+            if accepted_context_examples and _record_learning_feedback_if_changed(
+                exam_id,
+                "fragment_boundaries:opgaven_stitched_context_pixels",
+                image_hash,
+                {"examples": automatic_context_examples},
+                {"examples": accepted_context_examples},
+                {
+                    "reviewed_by_user": True,
+                    "reviewed_boundary_count": len(accepted_context_examples),
+                    "coordinate_system": "stitched_image_pixels",
+                    "fragment_type": "context",
+                    "baseline_source": baseline_source,
+                },
+            ):
+                added += 1
+    finally:
+        close_visual_index(visual_index)
+    return added
+
+
+def _backfill_manual_fragment_learning(
+    exams: list[dict[str, Any]],
+) -> dict[str, int]:
+    """Neem bestaande goedgekeurde fragmentreviews op in het leerprofiel.
+
+    Een automatische nulmeting wordt alleen gebruikt wanneer zij aantoonbaar
+    bij dezelfde gestitchte afbeelding hoort én alle huidige docentselecties
+    afdekt. Anders worden uitsluitend de definitieve handmatige grenzen als
+    positieve visuele referenties opgeslagen. Verouderde offsets worden zo
+    niet opnieuw als juiste detectorcorrecties aangeleerd.
+    """
+    totals = {
+        "exams_scanned": len(exams),
+        "reviewed_documents_found": 0,
+        "paired_documents": 0,
+        "manual_reference_documents": 0,
+        "feedback_records_added": 0,
+        "stale_coordinate_documents_skipped": 0,
+        "missing_source_or_image_skipped": 0,
+        "missing_metadata_skipped": 0,
+    }
+    records = STORE.list_fragment_feedback()
+    document_steps = (
+        ("opgaven", "opgaven_fragments"),
+        ("uitwerkbijlage", "uitwerk_fragments"),
+        ("correctievoorschrift", "cv_fragments"),
+        ("aanvulling_correctievoorschrift", "supplement_fragments"),
+    )
+
+    for exam in exams:
+        exam_id = str(exam.get("id") or "")
+        if not exam_id:
+            continue
+        document_types = (exam.get("metadata") or {}).get("document_types") or {}
+        for document_type, step_key in document_steps:
+            step = (exam.get("steps") or {}).get(step_key) or {}
+            evidence = step.get("evidence") or {}
+            selections = evidence.get("stitched_selections")
+            if (
+                step.get("status") != "complete"
+                or evidence.get("stitched_reviewed") is not True
+                or not isinstance(selections, list)
+                or not selections
+            ):
+                continue
+
+            matching_documents = [
+                document for document in (exam.get("documents") or [])
+                if document_types.get(document.get("filename")) == document_type
+            ]
+            if len(matching_documents) != 1:
+                continue
+            document = matching_documents[0]
+            source_path = DATA / str(document.get("relative_path") or "")
+            stitched_path = (
+                DATA / "exams" / exam_id / "derived"
+                / f"{document_type}_stitched" / "exam-long.png"
+            )
+            if (
+                not source_path.is_file()
+                or not stitched_path.is_file()
+                or STORE.sha256(source_path) != str(document.get("sha256") or "")
+            ):
+                totals["missing_source_or_image_skipped"] += 1
+                continue
+
+            try:
+                image_hash = STORE.sha256(stitched_path)
+            except OSError:
+                totals["missing_source_or_image_skipped"] += 1
+                continue
+            if (
+                not evidence.get("stitched_image_sha256")
+                or evidence.get("stitched_image_sha256") != image_hash
+            ):
+                # Pixelgrenzen van een andere stitch zijn niet veilig te hergebruiken.
+                totals["stale_coordinate_documents_skipped"] += 1
+                continue
+
+            metadata_path = stitched_path.with_name("exam-long.metadata.json")
+            try:
+                stored_metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+                metadata = stored_metadata.get("metadata") or {}
+                white_rows = stored_metadata.get("white_row_ranges") or []
+                pages = metadata.get("pages") or []
+                with Image.open(stitched_path) as image:
+                    dimensions_match = (
+                        int(metadata.get("width", -1)) == image.width
+                        and int(metadata.get("height", -1)) == image.height
+                    )
+                if not pages or not dimensions_match:
+                    raise ValueError("Stitchmetadata en afbeelding komen niet overeen.")
+            except (OSError, UnicodeDecodeError, ValueError, TypeError, KeyError):
+                totals["missing_metadata_skipped"] += 1
+                continue
+
+            selections = (
+                _repair_automatic_context_links(selections)
+                if document_type == "opgaven"
+                else [dict(item) for item in selections if isinstance(item, dict)]
+            )
+            if not selections:
+                continue
+            totals["reviewed_documents_found"] += 1
+
+            # Gebruik alleen de op deze exacte afbeelding vastgelegde baseline.
+            baseline: list[dict[str, Any]] = []
+            baseline_source = "manual_only"
+            if (
+                evidence.get("boundary_baseline_source") == "captured_displayed_proposal"
+                and evidence.get("automatic_stitched_image_sha256") == image_hash
+                and evidence.get("boundary_baseline_image_sha256") == image_hash
+                and isinstance(evidence.get("automatic_stitched_selections"), list)
+            ):
+                with Image.open(stitched_path) as image:
+                    image_height = image.height
+                baseline = _clean_stitched_boundary_baseline(
+                    evidence.get("automatic_stitched_selections"),
+                    image_height=image_height,
+                    white_rows=white_rows,
+                    allow_context=document_type == "opgaven",
+                )
+                baseline_source = "captured_displayed_proposal"
+
+            if not baseline:
+                # Een oude automatische nulmeting mag alleen terugkomen wanneer
+                # de opgeslagen offsets de huidige handmatige eindgrenzen exact
+                # reconstrueren op dezelfde afbeeldingshash.
+                baseline = _historical_feedback_baseline(
+                    "",
+                    exam_id,
+                    document_type,
+                    image_hash,
+                    records,
+                    selections,
+                )
+                baseline_source = "historical_review_feedback_verified"
+
+            with Image.open(stitched_path) as image:
+                image_height = image.height
+            if baseline and _boundary_baseline_covers_review(baseline, selections):
+                try:
+                    added = _record_paired_stitched_review_feedback(
+                        exam_id, document_type, image_hash, source_path,
+                        stitched_path, metadata, white_rows, baseline, selections,
+                        baseline_source=baseline_source,
+                    )
+                except (OSError, ValueError, RuntimeError, fitz.FileDataError):
+                    added = 0
+                if added:
+                    totals["feedback_records_added"] += added
+                totals["paired_documents"] += 1
+                # Een geldige nulmeting is waardevoller dan een manual-only
+                # referentie. Voeg die laatste niet over dezelfde review toe.
+                records = STORE.list_fragment_feedback()
+            else:
+                selection_types = {
+                    str(item.get("type"))
+                    for item in selections
+                    if item.get("type") in {"vraag", "context"}
+                }
+                if selection_types:
+                    before = len(records)
+                    _record_manual_only_stitched_feedback(
+                        exam_id, document_type, image_hash,
+                        source_path, stitched_path, metadata, white_rows,
+                        selections, selection_types=selection_types,
+                    )
+                    updated_records = STORE.list_fragment_feedback()
+                    totals["feedback_records_added"] += max(
+                        0, len(updated_records) - before
+                    )
+                    records = updated_records
+                totals["manual_reference_documents"] += 1
+
+    return totals
 
 
 def _build_visual_stitched_detector_proposals(
@@ -4891,11 +5225,12 @@ def create_manual_learning_analysis():
         summarize_workflow_decisions,
     )
 
-    records = STORE.list_fragment_feedback()
     exams = [
         exam for row in STORE.list_exams()
         if (exam := STORE.get_exam(row["id"])) is not None
     ]
+    boundary_feedback_backfill = _backfill_manual_fragment_learning(exams)
+    records = STORE.list_fragment_feedback()
     dataset = build_exam_learning_dataset(exams, records)
     completed_step_counts: dict[str, int] = {}
     for exam in dataset.get("exams", []):
@@ -4983,6 +5318,7 @@ def create_manual_learning_analysis():
         "filename": filename,
         "download_url": "/api/learning/analysis/latest",
         "feedback_records": len(records),
+        "boundary_feedback_backfill": boundary_feedback_backfill,
         "regression_case_count": package["regression_cases"].get("case_count", 0),
         "visual_image_count": visual_audit.get("image_count", 0),
         "visual_overlay_count": visual_audit.get("overlay_count", 0),
