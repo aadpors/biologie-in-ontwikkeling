@@ -65,7 +65,9 @@ De actuele leerprofielen gebruiken per combinatie van examen, workflowtaak en br
 
 De export bevat vanaf deze versie een `reviewed_at`-tijdstempel en een oplopend `revision`-nummer per examen/taak/bron-PDF. Zonder deze velden kan een eerdere export met meerdere momentopnamen niet betrouwbaar worden teruggebracht tot de laatste beoordeling.
 
-## Geconstateerde dekking in de eerste praktijkexport
+## Historische dekking van de eerste praktijkexport — niet actueel
+
+> **Historische cijfers; niet gebruiken als actuele stand.** Deze paragraaf beschrijft de eerste praktijkexport. De aantallen zijn ingehaald door de synchronisatie op de actieve 0.19-branch. Raadpleeg [HANDOVER.md](HANDOVER.md) voor de actuele exameninventaris, de status per examen en de geldende definities. De actuele cijfers moeten altijd opnieuw worden gecontroleerd aan de hand van de branch-head, `sync-manifest.json`, de volledige leerdata-export en `diagnostics.json`.
 
 - 7 van de 16 examens bevatten afgeronde inhoudelijke workflowstappen.
 - 9 examens zijn nog niet verwerkt en blijven holdout-kandidaten.
