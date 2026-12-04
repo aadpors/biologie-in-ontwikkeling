@@ -947,6 +947,69 @@ class LearningTests(unittest.TestCase):
         self.assertEqual(result[0]["bottom"], 280)
         self.assertTrue(result[0]["manual_reference_adjusted"])
 
+    def test_manual_visual_reference_prefers_materially_stronger_similar_row(self):
+        base = {
+            "page_shape": "portrait", "page_zone": "middle",
+            "page_furniture_region": "none", "white_band": "broad",
+            "horizontal_rule": "none", "rule_distance": "far",
+            "frame_edge": "no", "frame_position": "none", "frame_span": "none",
+            "heading_style": "bold", "heading_side": "below",
+            "heading_distance": "near", "inner_text_distance": "near",
+            "outer_text_distance": "far", "structural_text_side": "inner",
+            "repeated_furniture": "none", "inner_ink_density": "medium",
+            "outer_ink_density": "low", "inner_ink_density_wide": "medium",
+            "outer_ink_density_wide": "low",
+            "page_frame_pattern": "none", "page_rule_pattern": "none",
+            "page_heading_pattern": "upper", "page_text_density": "medium",
+            "page_whitespace_rhythm": "regular",
+        }
+        references = []
+        heading_distances = ["far", "mid", "near", "touching", "none"]
+        exam_ids = ["exam-a", "exam-b", "exam-c", "exam-a", "exam-b"]
+        for index, (distance, exam_id) in enumerate(zip(heading_distances, exam_ids)):
+            features = {**base, "heading_distance": distance}
+            references.append({"features": features, "exam_id": exam_id})
+
+        # Geen exacte of kernfamilie is actief: de voorbeelden ondersteunen
+        # uitsluitend een vergelijkbare structurele familie.
+        profile = {
+            "manual_reference_profiles": {"top": {}, "bottom": {}},
+            "manual_reference_cases": {"top": references, "bottom": []},
+        }
+        current_features = {
+            **base, "white_band": "normal", "frame_edge": "yes",
+            "heading_style": "none",
+        }
+        candidate_features = dict(base)
+
+        def lookup(y, edge):
+            if edge == "top" and y == 100:
+                return current_features
+            if edge == "top" and y == 120:
+                return candidate_features
+            return {}
+
+        result = apply_stitched_manual_reference_learning(
+            [{
+                "id": "q1", "type": "vraag", "top": 100, "bottom": 300,
+                "question_numbers": [1],
+            }],
+            {"vraag": profile},
+            [[90, 100], [110, 120]],
+            400,
+            lookup,
+            [{"page_number": 1, "top": 0, "bottom": 400}],
+        )
+
+        # Beide randen lijken voldoende op de referenties, maar de tweede
+        # witte regel past aantoonbaar beter. Alleen die lokale verbetering
+        # mag worden toegepast.
+        self.assertEqual(result[0]["top"], 120)
+        self.assertEqual(result[0]["bottom"], 300)
+        self.assertTrue(result[0]["manual_reference_adjusted"])
+        self.assertEqual(result[0]["manual_reference_support"]["top"], 1)
+
+
     def test_manual_visual_reference_does_not_cross_page_when_anchor_missing(self):
         top_features = {
             "page_shape": "portrait", "page_zone": "upper",
