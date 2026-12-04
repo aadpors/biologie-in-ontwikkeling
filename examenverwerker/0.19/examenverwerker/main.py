@@ -33,9 +33,10 @@ from .question_fragments import (generate_question_fragments, build_stitched_exa
                                   propose_stitched_question_selections, normalise_stitched_selections,
                                   cv_content_end_page, cv_model_start,
                                   trim_bottom_whitespace)
-from .question_analysis import (analyse_questions, detect_closed_answer_options,
-                                detect_visual_answer_options, _ocr_image_text,
-                                validate_question_analysis, build_question_analysis_feedback)
+from .question_analysis import (analyse_questions, detect_closed_answer_form,
+                                detect_closed_answer_options, detect_visual_answer_options,
+                                _ocr_image_text, validate_question_analysis,
+                                build_question_analysis_feedback)
 from .answer_detection import (analyse_answers, detect_cv_max_points, validate_answer_review,
                                build_answer_review_feedback)
 from .cv_supplement import (analyse_supplement, validate_supplement_review,
@@ -3346,7 +3347,10 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
         # nooit door een nieuwe automatische analyse worden overschreven.
         question.update({
             key: saved[key]
-            for key in ("question_type", "max_points", "options", "options_reviewed", "reviewed")
+            for key in (
+                "question_type", "closed_answer_form", "max_points",
+                "options", "options_reviewed", "reviewed"
+            )
             if key in saved
         })
         return
@@ -3364,6 +3368,8 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
     # aangevuld met de actuele PDF-/OCR-herkenning.
     if saved.get("max_points") is not None:
         question["max_points"] = saved["max_points"]
+    if saved_type == "gesloten" and isinstance(saved.get("closed_answer_form"), str):
+        question["closed_answer_form"] = saved["closed_answer_form"]
 
     # Voeg de actuele OCR-opties samen met bestaande docentcorrecties. Een
     # handmatig aangepaste tekst heeft voorrang; nieuwe letters die eerder
@@ -3442,6 +3448,7 @@ def get_question_analysis(exam_id: str):
         current_automatic = {
             "question_number": number,
             "question_type": question.get("question_type"),
+            "closed_answer_form": question.get("closed_answer_form"),
             "max_points": question.get("max_points"),
             "options": [
                 {
@@ -3457,6 +3464,17 @@ def get_question_analysis(exam_id: str):
         saved = saved_questions.get(number)
         if saved:
             _merge_saved_question_analysis(question, saved)
+
+        # Een docent kan het vraagtype eerder handmatig op 'gesloten' hebben
+        # gezet. Herstel dan ook de concrete antwoordvorm bij het heropenen,
+        # zelfs wanneer die in een oudere review nog niet werd opgeslagen.
+        if question.get("question_type") == "gesloten" and not question.get("closed_answer_form"):
+            closed_form = detect_closed_answer_form(question.get("extracted_text", ""))
+            if not closed_form and question.get("image_paths"):
+                ocr_text = _ocr_image_text(question["image_paths"])
+                if ocr_text:
+                    closed_form = detect_closed_answer_form(ocr_text)
+            question["closed_answer_form"] = closed_form
     return result
 
 
@@ -3482,8 +3500,9 @@ def redetect_closed_question_options(exam_id: str, payload: dict):
         raise HTTPException(404, "Vraagfragment niet gevonden.")
     text = question.get("extracted_text", "")
     options = detect_closed_answer_options(text)
+    closed_form = detect_closed_answer_form(text)
     ocr_used = False
-    if not options:
+    if not options or not closed_form:
         image_dir = DATA / "exams" / exam_id / "derived" / "opgaven_fragments"
         image_paths = [
             str(image_dir / segment["filename"])
@@ -3492,16 +3511,22 @@ def redetect_closed_question_options(exam_id: str, payload: dict):
         ]
         if image_paths:
             ocr_text = _ocr_image_text(image_paths)
-            options = detect_closed_answer_options(ocr_text)
-            ocr_used = bool(ocr_text)
+            if ocr_text:
+                if not options:
+                    options = detect_closed_answer_options(ocr_text)
+                if not closed_form:
+                    closed_form = detect_closed_answer_form(ocr_text)
+                ocr_used = True
     return {
         "question_number": number,
         "options": options,
         "detected": bool(options),
+        "closed_answer_form": closed_form,
+        "form_detected": bool(closed_form),
         "source": "lokale OCR" if ocr_used else "PDF-tekst",
         "message": ("Antwoordalternatieven voorgesteld; controleer ze aan de hand van de vraagafbeelding."
                     if options else
-                    "Geen betrouwbare antwoordvorm herkend. Voeg de alternatieven zo nodig handmatig toe.")
+                    "Geen afzonderlijke alternatieven gevonden; controleer de antwoordvorm en voeg zo nodig opties handmatig toe.")
     }
 
 
