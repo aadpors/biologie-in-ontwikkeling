@@ -1655,6 +1655,9 @@ class VisualBoundaryAuditTests(unittest.TestCase):
             "repeated_furniture": "none", "inner_ink_density": "medium",
             "outer_ink_density": "low", "inner_ink_density_wide": "medium",
             "outer_ink_density_wide": "low",
+            "page_frame_pattern": "middle", "page_rule_pattern": "upper",
+            "page_heading_pattern": "upper", "page_text_density": "medium",
+            "page_whitespace_rhythm": "spacious",
         }
         records = []
         corrections_by_exam = {
@@ -1715,6 +1718,9 @@ class VisualBoundaryAuditTests(unittest.TestCase):
             "repeated_furniture": "none", "inner_ink_density": "medium",
             "outer_ink_density": "low", "inner_ink_density_wide": "medium",
             "outer_ink_density_wide": "low",
+            "page_frame_pattern": "middle", "page_rule_pattern": "upper",
+            "page_heading_pattern": "upper", "page_text_density": "medium",
+            "page_whitespace_rhythm": "spacious",
         }
         records = []
         for index in range(6):
