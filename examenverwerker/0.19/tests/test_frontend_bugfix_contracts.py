@@ -168,7 +168,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("$packageDirectory = Join-Path $env:RUNNER_TEMP 'examenverwerker-0.19.29-test'", workflow)
         self.assertIn("path: ${{ runner.temp }}/examenverwerker-0.19.29-test/", workflow)
         repair_script = (root / "tools" / "repair-analysis-ui.ps1").read_text(encoding="utf-8")
-        self.assertEqual(repair_script.count("0\\.19\\.28"), 2)
+        self.assertEqual(repair_script.count("0\\.19\\.29"), 2)
         smoke_test = (root / "tools" / "windows_smoke_test.ps1").read_text(encoding="utf-8")
         self.assertIn("$expectedVersion = '0.19.29'", smoke_test)
         self.assertIn("[regex]::Escape($expectedVersion)", smoke_test)
@@ -227,7 +227,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("repair-backups", repair)
         self.assertIn("HERSTEL GESLAAGD", repair)
         self.assertIn('id="runLearningAnalysis"', repair)
-        self.assertIn(r"0\.19\.28", repair)
+        self.assertIn(r"0\.19\.29", repair)
         # Het herstel raakt alleen geselecteerde programmabestanden.
         # Data- en synchronisatiemappen mogen nooit doelpad van een wijziging zijn.
         self.assertNotIn("Join-Path $appRoot 'data'", repair)
