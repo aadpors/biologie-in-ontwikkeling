@@ -2208,6 +2208,31 @@ def _first_visual_break(page: fitz.Page, start_y: float, end_limit: float) -> fl
     return min(options) if options else None
 
 
+# De API voert synchrone endpoints in threadpoolthreads uit. Een GET van de
+# snippetset en een gelijktijdige autosave kunnen daardoor dezelfde afgeleide
+# map opnieuw opbouwen. Serialiseer alleen per uitvoermap: verschillende
+# examens kunnen onafhankelijk blijven verwerken.
+_FRAGMENT_GENERATION_LOCKS: dict[str, threading.Lock] = {}
+_FRAGMENT_GENERATION_LOCKS_GUARD = threading.Lock()
+
+
+def _serialize_fragment_generation_by_destination(function: Any) -> Any:
+    """Voorkom gelijktijdig verwijderen en schrijven in dezelfde fragmentmap."""
+    @wraps(function)
+    def wrapped(*args: Any, **kwargs: Any) -> Any:
+        if len(args) >= 3:
+            output_dir = args[2]
+        else:
+            output_dir = kwargs["output_dir"]
+        key = str(Path(output_dir).resolve())
+        with _FRAGMENT_GENERATION_LOCKS_GUARD:
+            lock = _FRAGMENT_GENERATION_LOCKS.setdefault(key, threading.Lock())
+        with lock:
+            return function(*args, **kwargs)
+
+    return wrapped
+
+
 @_serialize_fragment_generation_by_destination
 def generate_question_fragments(
     pdf_path: str | Path,
