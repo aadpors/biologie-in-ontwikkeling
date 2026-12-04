@@ -92,6 +92,20 @@ def _density_band(image: Image.Image, y0: int, y1: int) -> str:
     return "high"
 
 
+def _distance_band(distance: float | None, page_height: float) -> str:
+    """Normaliseer afstanden op de bronpagina, niet op de renderresolutie."""
+    if distance is None:
+        return "none"
+    ratio = max(0.0, float(distance)) / max(1.0, float(page_height))
+    if ratio <= 0.008:
+        return "touching"
+    if ratio <= 0.025:
+        return "near"
+    if ratio <= 0.065:
+        return "mid"
+    return "far"
+
+
 def _white_band(y: int, white_rows: list[Any]) -> str:
     nearest = None
     nearest_distance = None
@@ -184,6 +198,7 @@ def build_stitched_visual_index(
 
             horizontal_rules: list[dict[str, Any]] = []
             frame_edges: list[float] = []
+            frame_spans: list[dict[str, float]] = []
             for drawing in page.get_drawings():
                 rect = drawing.get("rect")
                 if rect is not None:
@@ -196,10 +211,15 @@ def build_stitched_visual_index(
                             "kind": "rule",
                         })
                     elif 0.20 <= width_ratio <= 0.96 and 0.015 <= height_ratio <= 0.90:
-                        frame_edges.extend([
-                            _to_stitched_y(float(rect.y0), page_info, render_scale),
-                            _to_stitched_y(float(rect.y1), page_info, render_scale),
-                        ])
+                        frame_top = _to_stitched_y(float(rect.y0), page_info, render_scale)
+                        frame_bottom = _to_stitched_y(float(rect.y1), page_info, render_scale)
+                        frame_edges.extend([frame_top, frame_bottom])
+                        frame_spans.append({
+                            "top": frame_top,
+                            "bottom": frame_bottom,
+                            "x0_ratio": max(0.0, min(1.0, float(rect.x0) / max(1.0, float(page.rect.width)))),
+                            "x1_ratio": max(0.0, min(1.0, float(rect.x1) / max(1.0, float(page.rect.width)))),
+                        })
                 for item in drawing.get("items", []):
                     if not item:
                         continue
@@ -222,6 +242,7 @@ def build_stitched_visual_index(
                 "text_lines": text_lines,
                 "horizontal_rules": horizontal_rules,
                 "frame_edges": frame_edges,
+                "frame_spans": frame_spans,
             })
 
     repeated_signatures = {
@@ -305,6 +326,10 @@ def boundary_visual_features(
 
     nearest_line = None
     line_distance = None
+    nearest_structural_line = None
+    structural_distance = None
+    nearest_heading = None
+    heading_distance = None
     for line in page["text_lines"]:
         midpoint = (float(line["top"]) + float(line["bottom"])) / 2
         distance = abs(position - midpoint)
@@ -317,6 +342,13 @@ def boundary_visual_features(
         )):
             nearest_line = {**line, "preferred_side": preferred_side}
             line_distance = distance
+        if distance <= 180 and (nearest_structural_line is None or distance < structural_distance):
+            nearest_structural_line = {**line, "preferred_side": preferred_side}
+            structural_distance = distance
+        if line.get("heading_style") != "plain" and distance <= 180:
+            if nearest_heading is None or distance < heading_distance:
+                nearest_heading = {**line, "preferred_side": preferred_side}
+                heading_distance = distance
 
     heading_style = "none"
     heading_side = "none"
@@ -340,14 +372,40 @@ def boundary_visual_features(
         key=lambda rule: abs(position - float(rule["y"])),
         default=None,
     )
+    rule_distance_px = abs(position - float(nearest_rule["y"])) if nearest_rule else None
     rule_type = "none"
-    if nearest_rule and abs(position - float(nearest_rule["y"])) <= 12:
+    if nearest_rule and rule_distance_px <= 12:
         ratio = float(nearest_rule["width_ratio"])
         rule_type = "full" if ratio >= 0.75 else "wide" if ratio >= 0.40 else "short"
     frame_edge = any(
         abs(position - float(frame_y)) <= 12
         for frame_y in page["frame_edges"]
     )
+    nearby_frame_edges = []
+    for frame in page.get("frame_spans", []):
+        distances = (
+            abs(position - float(frame["top"])),
+            abs(position - float(frame["bottom"])),
+        )
+        distance = min(distances)
+        if distance <= 16:
+            nearby_frame_edges.append((distance, frame))
+    frame_position = "none"
+    frame_span = "none"
+    if nearby_frame_edges:
+        _distance, frame = min(nearby_frame_edges, key=lambda item: item[0])
+        x0 = float(frame["x0_ratio"])
+        x1 = float(frame["x1_ratio"])
+        span = max(0.0, x1 - x0)
+        frame_span = "wide" if span >= 0.70 else "medium" if span >= 0.35 else "narrow"
+        if x0 <= 0.05 and x1 >= 0.95:
+            frame_position = "full"
+        elif x0 <= 0.12:
+            frame_position = "left"
+        elif x1 >= 0.88:
+            frame_position = "right"
+        else:
+            frame_position = "inner"
 
     white_band = _white_band(position, visual_index.get("white_row_ranges") or [])
     side_inner = (
@@ -360,7 +418,28 @@ def boundary_visual_features(
     )
     inner_density = _density_band(image, *side_inner)
     outer_density = _density_band(image, *side_outer)
+    inner_wide = (
+        (position, position + 72) if edge == "top"
+        else (position - 72, position)
+    )
+    outer_wide = (
+        (position - 72, position) if edge == "top"
+        else (position, position + 72)
+    )
+    inner_density_wide = _density_band(image, *inner_wide)
+    outer_density_wide = _density_band(image, *outer_wide)
 
+    def nearest_side_distance(side: str) -> float | None:
+        distances = []
+        for line in page["text_lines"]:
+            midpoint = (float(line["top"]) + float(line["bottom"])) / 2
+            is_inner = midpoint >= position if edge == "top" else midpoint <= position
+            if (side == "inner" and is_inner) or (side == "outer" and not is_inner):
+                distances.append(abs(position - midpoint))
+        return min(distances) if distances else None
+
+    inner_text_distance = nearest_side_distance("inner")
+    outer_text_distance = nearest_side_distance("outer")
     return {
         "page_shape": shape,
         "page_zone": page_zone,
@@ -373,6 +452,18 @@ def boundary_visual_features(
         "repeated_furniture": repeated_furniture,
         "inner_ink_density": inner_density,
         "outer_ink_density": outer_density,
+        "inner_ink_density_wide": inner_density_wide,
+        "outer_ink_density_wide": outer_density_wide,
+        "frame_position": frame_position,
+        "frame_span": frame_span,
+        "rule_distance": _distance_band(rule_distance_px, page_height),
+        "heading_distance": _distance_band(heading_distance, page_height),
+        "inner_text_distance": _distance_band(inner_text_distance, page_height),
+        "outer_text_distance": _distance_band(outer_text_distance, page_height),
+        "structural_text_side": (
+            "inner" if nearest_structural_line and nearest_structural_line["preferred_side"]
+            else "outer" if nearest_structural_line else "none"
+        ),
     }
 
 
