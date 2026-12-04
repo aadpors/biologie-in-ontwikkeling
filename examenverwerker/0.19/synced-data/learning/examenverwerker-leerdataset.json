@@ -134248,7 +134248,3206 @@
           "status": "pending"
         },
         "cv_starts": {
-          "status": "pending"
+          "status": "complete",
+          "evidence": {
+            "candidates": [
+              {
+                "id": "p5-q1-25",
+                "question_number": 1,
+                "page_index": 4,
+                "text": "1",
+                "pdf_bbox": [
+                  82.08,
+                  222.5,
+                  91.01,
+                  234.76
+                ],
+                "preview_bbox": [
+                  110.87,
+                  300.45,
+                  122.93,
+                  317.01
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "removed": false,
+                "learning_score_adjustment": 0.147,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.987,
+                    "examples": 461,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.987,
+                    "examples": 461,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 447,
+                "learning_exams": 12
+              },
+              {
+                "id": "p5-q2-26",
+                "question_number": 2,
+                "page_index": 4,
+                "text": "2",
+                "pdf_bbox": [
+                  82.08,
+                  251.48,
+                  91.01,
+                  263.74
+                ],
+                "preview_bbox": [
+                  110.87,
+                  339.59,
+                  122.93,
+                  356.14
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "removed": false,
+                "learning_score_adjustment": 0.147,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.987,
+                    "examples": 461,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.987,
+                    "examples": 461,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 447,
+                "learning_exams": 12
+              },
+              {
+                "id": "p5-q3-27",
+                "question_number": 3,
+                "page_index": 4,
+                "text": "3",
+                "pdf_bbox": [
+                  82.08,
+                  381.98,
+                  91.01,
+                  394.24
+                ],
+                "preview_bbox": [
+                  110.87,
+                  515.81,
+                  122.93,
+                  532.36
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "removed": false,
+                "learning_score_adjustment": 0.147,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.987,
+                    "examples": 461,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.987,
+                    "examples": 461,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 447,
+                "learning_exams": 12
+              },
+              {
+                "id": "p5-q4-28",
+                "question_number": 4,
+                "page_index": 4,
+                "text": "4",
+                "pdf_bbox": [
+                  82.08,
+                  555.98,
+                  91.01,
+                  568.24
+                ],
+                "preview_bbox": [
+                  110.87,
+                  750.77,
+                  122.93,
+                  767.33
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "removed": false,
+                "learning_score_adjustment": 0.147,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.987,
+                    "examples": 461,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.987,
+                    "examples": 461,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 447,
+                "learning_exams": 12
+              },
+              {
+                "id": "p5-q5-29",
+                "question_number": 5,
+                "page_index": 4,
+                "text": "5",
+                "pdf_bbox": [
+                  82.08,
+                  686.48,
+                  91.01,
+                  698.74
+                ],
+                "preview_bbox": [
+                  110.87,
+                  926.99,
+                  122.93,
+                  943.55
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "removed": false,
+                "learning_score_adjustment": 0.147,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.987,
+                    "examples": 461,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.987,
+                    "examples": 461,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 447,
+                "learning_exams": 12
+              },
+              {
+                "id": "p6-q6-30",
+                "question_number": 6,
+                "page_index": 5,
+                "text": "6",
+                "pdf_bbox": [
+                  82.08,
+                  79.1,
+                  91.01,
+                  91.36
+                ],
+                "preview_bbox": [
+                  110.87,
+                  106.81,
+                  122.93,
+                  123.37
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "removed": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.987,
+                    "examples": 461,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "top",
+                    "acceptance_rate": 1,
+                    "examples": 58,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.987,
+                    "examples": 461,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 58,
+                "learning_exams": 12
+              },
+              {
+                "id": "p6-q7-31",
+                "question_number": 7,
+                "page_index": 5,
+                "text": "7",
+                "pdf_bbox": [
+                  82.08,
+                  180.56,
+                  91.01,
+                  192.82
+                ],
+                "preview_bbox": [
+                  110.87,
+                  243.82,
+                  122.93,
+                  260.38
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "removed": false,
+                "learning_score_adjustment": 0.147,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.987,
+                    "examples": 461,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.987,
+                    "examples": 461,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 447,
+                "learning_exams": 12
+              },
+              {
+                "id": "p6-q8-32",
+                "question_number": 8,
+                "page_index": 5,
+                "text": "8",
+                "pdf_bbox": [
+                  82.08,
+                  450.68,
+                  91.01,
+                  462.94
+                ],
+                "preview_bbox": [
+                  110.87,
+                  608.58,
+                  122.93,
+                  625.13
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "removed": false,
+                "learning_score_adjustment": 0.147,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.987,
+                    "examples": 461,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.987,
+                    "examples": 461,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 447,
+                "learning_exams": 12
+              },
+              {
+                "id": "p7-q9-36",
+                "question_number": 9,
+                "page_index": 6,
+                "text": "9",
+                "pdf_bbox": [
+                  82.08,
+                  79.1,
+                  91.01,
+                  91.36
+                ],
+                "preview_bbox": [
+                  110.87,
+                  106.81,
+                  122.93,
+                  123.37
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "duplicate_number": false,
+                "removed": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.987,
+                    "examples": 461,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "top",
+                    "acceptance_rate": 1,
+                    "examples": 58,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.987,
+                    "examples": 461,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 58,
+                "learning_exams": 12
+              },
+              {
+                "id": "p7-q60-40",
+                "question_number": 60,
+                "page_index": 6,
+                "text": "60",
+                "pdf_bbox": [
+                  142.74,
+                  203.32,
+                  155.12,
+                  215.77
+                ],
+                "preview_bbox": [
+                  192.81,
+                  274.55,
+                  209.53,
+                  291.37
+                ],
+                "font_size": 11.16,
+                "accepted": false,
+                "source": "automatic",
+                "duplicate_number": false,
+                "removed": false,
+                "learning_score_adjustment": 0.146,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "standalone_number",
+                    "acceptance_rate": 0.987,
+                    "examples": 461,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "normal",
+                    "acceptance_rate": 0.987,
+                    "examples": 461,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 447,
+                "learning_exams": 12
+              },
+              {
+                "id": "manual-4107cb24-0a0a-44b5-a6b3-65e86783076d",
+                "question_number": 13,
+                "page_index": 6,
+                "text": "13",
+                "pdf_bbox": [
+                  79.2,
+                  499.43,
+                  90.65,
+                  510.61
+                ],
+                "preview_bbox": [
+                  106.98,
+                  674.41,
+                  122.45,
+                  689.51
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-5e97e5f6-f5db-41ca-89da-ed2eb7248dae",
+                "question_number": 10,
+                "page_index": 6,
+                "text": "10",
+                "pdf_bbox": [
+                  79.2,
+                  354.41,
+                  90.65,
+                  365.59
+                ],
+                "preview_bbox": [
+                  106.98,
+                  478.58,
+                  122.45,
+                  493.68
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-dfa5eb6f-16fe-4955-843e-57704fa8cf96",
+                "question_number": 11,
+                "page_index": 6,
+                "text": "11",
+                "pdf_bbox": [
+                  79.2,
+                  397.91,
+                  90.65,
+                  409.09
+                ],
+                "preview_bbox": [
+                  106.98,
+                  537.32,
+                  122.45,
+                  552.42
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-f96e8a27-a0bb-4a06-bd70-f4e0f1e5955b",
+                "question_number": 12,
+                "page_index": 6,
+                "text": "12",
+                "pdf_bbox": [
+                  79.2,
+                  426.95,
+                  90.65,
+                  438.13
+                ],
+                "preview_bbox": [
+                  106.98,
+                  576.53,
+                  122.45,
+                  591.63
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-32b7e22c-a571-4195-9627-8b5f4bdd918c",
+                "question_number": 48,
+                "page_index": 11,
+                "text": "48",
+                "pdf_bbox": [
+                  79.2,
+                  524.09,
+                  90.65,
+                  535.27
+                ],
+                "preview_bbox": [
+                  106.98,
+                  707.71,
+                  122.45,
+                  722.81
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-4cacb63d-962f-45cb-bf82-4a9160afb11b",
+                "question_number": 47,
+                "page_index": 11,
+                "text": "47",
+                "pdf_bbox": [
+                  79.2,
+                  393.59,
+                  90.65,
+                  404.77
+                ],
+                "preview_bbox": [
+                  106.98,
+                  531.49,
+                  122.45,
+                  546.58
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-035ecbda-3de8-46fb-b673-4b902446e3f7",
+                "question_number": 46,
+                "page_index": 11,
+                "text": "46",
+                "pdf_bbox": [
+                  79.2,
+                  364.55,
+                  90.65,
+                  375.73
+                ],
+                "preview_bbox": [
+                  106.98,
+                  492.27,
+                  122.45,
+                  507.37
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-bdf82dd0-6e94-468a-b588-3a0b720dfaa0",
+                "question_number": 45,
+                "page_index": 11,
+                "text": "45",
+                "pdf_bbox": [
+                  79.2,
+                  335.57,
+                  90.65,
+                  346.75
+                ],
+                "preview_bbox": [
+                  106.98,
+                  453.14,
+                  122.45,
+                  468.24
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-11f66509-08f2-47d7-aed3-e80d63ec0808",
+                "question_number": 44,
+                "page_index": 11,
+                "text": "44",
+                "pdf_bbox": [
+                  79.2,
+                  306.59,
+                  90.65,
+                  317.77
+                ],
+                "preview_bbox": [
+                  106.98,
+                  414.01,
+                  122.45,
+                  429.1
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-a992ebad-35b4-4624-8f64-a4ff69466b52",
+                "question_number": 43,
+                "page_index": 11,
+                "text": "43",
+                "pdf_bbox": [
+                  79.2,
+                  118.07,
+                  90.65,
+                  129.25
+                ],
+                "preview_bbox": [
+                  106.98,
+                  159.44,
+                  122.45,
+                  174.53
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-a64731a2-d41b-48c5-b9f7-6d734c1d8692",
+                "question_number": 42,
+                "page_index": 10,
+                "text": "42",
+                "pdf_bbox": [
+                  79.2,
+                  480.59,
+                  90.65,
+                  491.77
+                ],
+                "preview_bbox": [
+                  106.98,
+                  648.97,
+                  122.45,
+                  664.06
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-78bb66d5-6e50-4fcb-8f68-8ff8534522af",
+                "question_number": 40,
+                "page_index": 10,
+                "text": "40",
+                "pdf_bbox": [
+                  79.2,
+                  364.55,
+                  90.65,
+                  375.73
+                ],
+                "preview_bbox": [
+                  106.98,
+                  492.27,
+                  122.45,
+                  507.37
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-358c9782-9844-4ae2-bb59-a89b9369c142",
+                "question_number": 41,
+                "page_index": 10,
+                "text": "41",
+                "pdf_bbox": [
+                  79.2,
+                  408.05,
+                  90.65,
+                  419.23
+                ],
+                "preview_bbox": [
+                  106.98,
+                  551.01,
+                  122.45,
+                  566.11
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-84ae1418-2dd1-46c5-924d-fe1f2858797e",
+                "question_number": 37,
+                "page_index": 10,
+                "text": "37",
+                "pdf_bbox": [
+                  79.2,
+                  190.55,
+                  90.65,
+                  201.73
+                ],
+                "preview_bbox": [
+                  106.98,
+                  257.31,
+                  122.45,
+                  272.41
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-df6ae574-77f0-4dc7-8b0a-d8258d9dfc88",
+                "question_number": 38,
+                "page_index": 10,
+                "text": "38",
+                "pdf_bbox": [
+                  79.2,
+                  219.59,
+                  90.65,
+                  230.77
+                ],
+                "preview_bbox": [
+                  106.98,
+                  296.52,
+                  122.45,
+                  311.62
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-c3ab01cb-5ec4-4850-b7e5-863ee665253b",
+                "question_number": 39,
+                "page_index": 10,
+                "text": "39",
+                "pdf_bbox": [
+                  79.2,
+                  248.57,
+                  90.65,
+                  259.75
+                ],
+                "preview_bbox": [
+                  106.98,
+                  335.66,
+                  122.45,
+                  350.76
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-c66bd511-0617-4f25-8e90-4be94f758686",
+                "question_number": 36,
+                "page_index": 10,
+                "text": "36",
+                "pdf_bbox": [
+                  79.2,
+                  79.97,
+                  90.65,
+                  91.15
+                ],
+                "preview_bbox": [
+                  106.98,
+                  107.99,
+                  122.45,
+                  123.08
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.149,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "top",
+                    "acceptance_rate": 1,
+                    "examples": 58,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-be817bb5-295f-4649-b351-845805f81de6",
+                "question_number": 35,
+                "page_index": 9,
+                "text": "35",
+                "pdf_bbox": [
+                  79.2,
+                  626.33,
+                  90.65,
+                  637.51
+                ],
+                "preview_bbox": [
+                  106.98,
+                  845.77,
+                  122.45,
+                  860.87
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-880465e9-ed63-4a53-a164-c25e891ba83d",
+                "question_number": 34,
+                "page_index": 9,
+                "text": "34",
+                "pdf_bbox": [
+                  79.2,
+                  597.35,
+                  90.65,
+                  608.53
+                ],
+                "preview_bbox": [
+                  106.98,
+                  806.64,
+                  122.45,
+                  821.73
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-fc3a04d4-4890-4453-a52f-6e0f77caca38",
+                "question_number": 33,
+                "page_index": 9,
+                "text": "33",
+                "pdf_bbox": [
+                  79.2,
+                  413.45,
+                  90.65,
+                  424.63
+                ],
+                "preview_bbox": [
+                  106.98,
+                  558.3,
+                  122.45,
+                  573.4
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-1cc408df-8a83-4b62-b929-dd6a3dd33492",
+                "question_number": 31,
+                "page_index": 9,
+                "text": "31",
+                "pdf_bbox": [
+                  79.2,
+                  311.93,
+                  90.65,
+                  323.11
+                ],
+                "preview_bbox": [
+                  106.98,
+                  421.22,
+                  122.45,
+                  436.31
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-9714ddc4-fea5-4b28-9bee-e76829975e57",
+                "question_number": 28,
+                "page_index": 9,
+                "text": "28",
+                "pdf_bbox": [
+                  79.2,
+                  79.97,
+                  90.65,
+                  91.15
+                ],
+                "preview_bbox": [
+                  106.98,
+                  107.99,
+                  122.45,
+                  123.08
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.149,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "top",
+                    "acceptance_rate": 1,
+                    "examples": 58,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-e79035a5-c47d-4e8b-98d7-380232f6e146",
+                "question_number": 32,
+                "page_index": 9,
+                "text": "32",
+                "pdf_bbox": [
+                  79.2,
+                  384.47,
+                  90.65,
+                  395.65
+                ],
+                "preview_bbox": [
+                  106.98,
+                  519.17,
+                  122.45,
+                  534.27
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-aabd929f-4553-41c9-ae1b-5c4c1c07d639",
+                "question_number": 30,
+                "page_index": 9,
+                "text": "30",
+                "pdf_bbox": [
+                  79.2,
+                  253.97,
+                  90.65,
+                  265.15
+                ],
+                "preview_bbox": [
+                  106.98,
+                  342.95,
+                  122.45,
+                  358.05
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-8d822345-51c8-48b9-a498-c8af17a0f347",
+                "question_number": 29,
+                "page_index": 9,
+                "text": "29",
+                "pdf_bbox": [
+                  79.2,
+                  210.47,
+                  90.65,
+                  221.65
+                ],
+                "preview_bbox": [
+                  106.98,
+                  284.21,
+                  122.45,
+                  299.31
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-288a9ad8-5695-4679-a196-d6161e6e25b7",
+                "question_number": 27,
+                "page_index": 8,
+                "text": "27",
+                "pdf_bbox": [
+                  79.2,
+                  678.23,
+                  90.65,
+                  689.41
+                ],
+                "preview_bbox": [
+                  106.98,
+                  915.85,
+                  122.45,
+                  930.95
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-7b57b3ed-b1c7-4d23-badd-4b49ab548306",
+                "question_number": 26,
+                "page_index": 8,
+                "text": "26",
+                "pdf_bbox": [
+                  79.2,
+                  649.19,
+                  90.65,
+                  660.37
+                ],
+                "preview_bbox": [
+                  106.98,
+                  876.64,
+                  122.45,
+                  891.73
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-6af9934b-53ce-4031-a902-a2c224b04e3a",
+                "question_number": 25,
+                "page_index": 8,
+                "text": "25",
+                "pdf_bbox": [
+                  79.2,
+                  567.59,
+                  90.65,
+                  578.77
+                ],
+                "preview_bbox": [
+                  106.98,
+                  766.45,
+                  122.45,
+                  781.55
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-43357f92-7dec-4fdb-92c1-9992dfb3271a",
+                "question_number": 24,
+                "page_index": 8,
+                "text": "24",
+                "pdf_bbox": [
+                  79.2,
+                  437.09,
+                  90.65,
+                  448.27
+                ],
+                "preview_bbox": [
+                  106.98,
+                  590.23,
+                  122.45,
+                  605.32
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-2cea8cb4-3c23-45b7-9d09-3d0add286867",
+                "question_number": 23,
+                "page_index": 8,
+                "text": "23",
+                "pdf_bbox": [
+                  79.2,
+                  379.07,
+                  90.65,
+                  390.25
+                ],
+                "preview_bbox": [
+                  106.98,
+                  511.88,
+                  122.45,
+                  526.98
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-b13e6dcb-9290-48a1-b847-1f34e5ea91fb",
+                "question_number": 22,
+                "page_index": 8,
+                "text": "22",
+                "pdf_bbox": [
+                  79.2,
+                  277.55,
+                  90.65,
+                  288.73
+                ],
+                "preview_bbox": [
+                  106.98,
+                  374.79,
+                  122.45,
+                  389.89
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-57bfafab-4af4-4727-89bc-bd5b9336b26c",
+                "question_number": 21,
+                "page_index": 8,
+                "text": "21",
+                "pdf_bbox": [
+                  79.2,
+                  205.07,
+                  90.65,
+                  216.25
+                ],
+                "preview_bbox": [
+                  106.98,
+                  276.92,
+                  122.45,
+                  292.01
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-692e6322-3e94-4218-be5b-6fe894ba6f0c",
+                "question_number": 20,
+                "page_index": 8,
+                "text": "20",
+                "pdf_bbox": [
+                  79.2,
+                  118.07,
+                  90.65,
+                  129.25
+                ],
+                "preview_bbox": [
+                  106.98,
+                  159.44,
+                  122.45,
+                  174.53
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-dd54a339-f86e-4212-b201-35782773c826",
+                "question_number": 19,
+                "page_index": 7,
+                "text": "19",
+                "pdf_bbox": [
+                  79.2,
+                  596.57,
+                  90.65,
+                  607.75
+                ],
+                "preview_bbox": [
+                  106.98,
+                  805.58,
+                  122.45,
+                  820.68
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-8451cb9c-dbf2-43d7-8658-9773d96f6bbb",
+                "question_number": 14,
+                "page_index": 7,
+                "text": "14",
+                "pdf_bbox": [
+                  79.2,
+                  118.07,
+                  90.65,
+                  129.25
+                ],
+                "preview_bbox": [
+                  106.98,
+                  159.44,
+                  122.45,
+                  174.53
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-88e40da6-53a0-4593-9ea8-40bce530fb78",
+                "question_number": 15,
+                "page_index": 7,
+                "text": "15",
+                "pdf_bbox": [
+                  79.2,
+                  248.57,
+                  90.65,
+                  259.75
+                ],
+                "preview_bbox": [
+                  106.98,
+                  335.66,
+                  122.45,
+                  350.76
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-a5f39d74-38d2-444f-a99c-d82145972608",
+                "question_number": 16,
+                "page_index": 7,
+                "text": "16",
+                "pdf_bbox": [
+                  79.2,
+                  292.07,
+                  90.65,
+                  303.25
+                ],
+                "preview_bbox": [
+                  106.98,
+                  394.4,
+                  122.45,
+                  409.5
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-f9de4ee2-3f6e-4dbe-a70e-0ac30519792f",
+                "question_number": 17,
+                "page_index": 7,
+                "text": "17",
+                "pdf_bbox": [
+                  79.2,
+                  437.09,
+                  90.65,
+                  448.27
+                ],
+                "preview_bbox": [
+                  106.98,
+                  590.23,
+                  122.45,
+                  605.32
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              },
+              {
+                "id": "manual-378a8aaa-fe2f-486b-988b-7d912ec65edb",
+                "question_number": 18,
+                "page_index": 7,
+                "text": "18",
+                "pdf_bbox": [
+                  79.2,
+                  567.59,
+                  90.65,
+                  578.77
+                ],
+                "preview_bbox": [
+                  106.98,
+                  766.45,
+                  122.45,
+                  781.55
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.148,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.15",
+                    "acceptance_rate": 1,
+                    "examples": 505,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "y_zone",
+                    "value": "body",
+                    "acceptance_rate": 0.987,
+                    "examples": 447,
+                    "independent_exams": 12
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 51,
+                    "independent_exams": 6
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 0.988,
+                    "examples": 512,
+                    "independent_exams": 12
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": "Vergelijkbare kandidaten werden vaak geaccepteerd",
+                "learning_examples": 51,
+                "learning_exams": 6
+              }
+            ],
+            "accepted_count": 48,
+            "rejected_count": 1,
+            "duplicate_question_numbers": [],
+            "reviewed": true,
+            "document_sha256": "2b01278e398b4215af3265bcb42632dc761423216ad8cc93b6efa078b7ce0660",
+            "detector_version": "0.18",
+            "reviewed_all_pages": true
+          }
         },
         "metadata": {
           "status": "complete",
@@ -150864,8 +154063,9 @@
           }
         }
       },
-      "reviewed_step_count": 5,
+      "reviewed_step_count": 6,
       "reviewed_steps": [
+        "cv_starts",
         "opgaven_analyse",
         "opgaven_fragments",
         "opgaven_starts",
