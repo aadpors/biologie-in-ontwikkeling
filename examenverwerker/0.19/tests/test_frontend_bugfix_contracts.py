@@ -186,7 +186,15 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("Analyseer handelingen en verbeter programma", html)
         self.assertIn("$('#runLearningAnalysis')", js)
         self.assertIn("api('/api/learning/analyse'", js)
+        self.assertIn("boundary_feedback_backfill", js)
+        self.assertIn("feedback_records_added", js)
         self.assertIn('@app.post("/api/learning/analyse")', backend)
+        self.assertIn("def _backfill_manual_fragment_learning", backend)
+        for document_type in (
+            '"opgaven"', '"uitwerkbijlage"',
+            '"correctievoorschrift"', '"aanvulling_correctievoorschrift"',
+        ):
+            self.assertIn(document_type, backend)
 
     def test_library_analysis_panel_matches_sync_panel_spacing(self):
         css = APP_CSS.read_text(encoding="utf-8")
