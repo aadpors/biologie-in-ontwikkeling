@@ -118,6 +118,31 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         self.assertIn('"closed_answer_form": closed_form', main_py)
         self.assertIn('"closed_answer_form": question.get("closed_answer_form")', main_py)
 
+    def test_empty_option_type_metadata_is_not_counted_as_a_teacher_correction(self):
+        payload = {
+            "questions": [{
+                "question_number": 1,
+                "automatic_analysis": {
+                    "question_type": "meerkeuze",
+                    "max_points": 1,
+                    "options": [{"letter": "A", "text": ""}],
+                },
+            }],
+        }
+        review = {
+            "questions": [{
+                "question_number": 1,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [{"letter": "A", "text": "", "option_type": "tekst"}],
+                "reviewed": True,
+            }],
+            "reviewed_all_questions": True,
+        }
+        feedback = build_question_analysis_feedback(payload, review)
+        self.assertEqual(feedback["summary"]["option_corrections"], 0)
+        self.assertEqual(feedback["summary"]["option_text_corrections"], 0)
+
     def test_question_analysis_feedback_is_not_created_without_automatic_baseline(self):
         payload = {"questions": [{"question_number": 1}]}
         review = {
