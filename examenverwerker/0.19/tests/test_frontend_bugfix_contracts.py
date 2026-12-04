@@ -211,11 +211,13 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("bouw/examenverwerker-0.19-voorzichtig", repair)
         self.assertIn(r"templates\index.html", repair)
         self.assertIn(r"examenverwerker\auto_update.py", repair)
+        self.assertIn(r"examenverwerker/question_fragments.py", repair)
+        self.assertIn("_serialize_fragment_generation_by_destination", repair)
         self.assertIn("if ($state.rollback_pin)", repair)
         self.assertIn("repair-backups", repair)
         self.assertIn("HERSTEL GESLAAGD", repair)
         self.assertIn('id="runLearningAnalysis"', repair)
-        self.assertIn(r"0\.19\.23", repair)
+        self.assertIn(r"0\.19\.24", repair)
         # Het herstel raakt alleen geselecteerde programmabestanden.
         # Data- en synchronisatiemappen mogen nooit doelpad van een wijziging zijn.
         self.assertNotIn("Join-Path $appRoot 'data'", repair)
