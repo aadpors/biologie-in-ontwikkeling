@@ -1110,19 +1110,26 @@ def _content_free_feedback_parts(
                 continue
             text_value = option.get("text", "")
             option_type = option.get("option_type")
+            has_text = (
+                bool(text_value.strip()) if isinstance(text_value, str)
+                else bool(option.get("has_text"))
+            ) or option_type == "combinatie"
+            has_image = (
+                bool(option.get("image_data"))
+                or bool(option.get("has_image"))
+                or option_type in {"afbeelding", "combinatie"}
+            )
+            effective_type = (
+                "combinatie" if has_text and has_image
+                else "afbeelding" if has_image
+                else "tekst" if has_text
+                else None
+            )
             result.append({
                 "letter": str(option.get("letter") or ""),
-                "has_text": (
-                    bool(text_value.strip()) if isinstance(text_value, str)
-                    else bool(option.get("has_text"))
-                ),
-                "has_image": (
-                    bool(option.get("image_data"))
-                    or bool(option.get("has_image"))
-                    or option_type in {"afbeelding", "combinatie"}
-                ),
-                **({"option_type": option_type}
-                   if option_type in {"tekst", "afbeelding", "combinatie"} else {}),
+                "has_text": has_text,
+                "has_image": has_image,
+                **({"option_type": effective_type} if effective_type else {}),
             })
         return result
 
@@ -1394,6 +1401,66 @@ def build_exam_learning_dataset(
     }
 
 
+def _question_option_signature(options: Any) -> list[dict[str, Any]]:
+    """Normaliseer opties op inhoud, niet op achteraf toegevoegde type-labels."""
+    if not isinstance(options, list):
+        return []
+    signature: list[dict[str, Any]] = []
+    for index, option in enumerate(options):
+        if not isinstance(option, dict):
+            if isinstance(option, str):
+                has_text, has_image = bool(option.strip()), False
+            else:
+                continue
+            letter = str(index)
+        else:
+            option_type = option.get("option_type")
+            text_value = option.get("text", "")
+            has_text = (
+                bool(text_value.strip()) if isinstance(text_value, str)
+                else bool(option.get("has_text"))
+            ) or option_type == "combinatie"
+            has_image = (
+                bool(option.get("image_data"))
+                or bool(option.get("has_image"))
+                or option_type in {"afbeelding", "combinatie"}
+            )
+            letter = str(option.get("letter") or index)
+        effective_type = (
+            "combinatie" if has_text and has_image
+            else "afbeelding" if has_image
+            else "tekst" if has_text
+            else None
+        )
+        signature.append({
+            "letter": letter,
+            "has_text": has_text,
+            "has_image": has_image,
+            **({"option_type": effective_type} if effective_type else {}),
+        })
+    return signature
+
+
+def _question_options_changed(before: Any, after: Any) -> bool:
+    """Vergelijk optie-inhoud intern; exporteer nooit de teksten zelf."""
+    if _question_option_signature(before) != _question_option_signature(after):
+        return True
+
+    def text_values(options: Any) -> list[str]:
+        if not isinstance(options, list):
+            return []
+        values = []
+        for option in options:
+            if isinstance(option, dict):
+                value = option.get("text", "")
+                values.append(value.strip() if isinstance(value, str) else "")
+            elif isinstance(option, str):
+                values.append(option.strip())
+        return values
+
+    return text_values(before) != text_values(after)
+
+
 def summarize_workflow_decisions(dataset: dict[str, Any]) -> dict[str, Any]:
     """Vat afgeronde docentbeslissingen samen zonder exameninhoud te exporteren.
 
@@ -1465,7 +1532,12 @@ def summarize_workflow_decisions(dataset: dict[str, Any]) -> dict[str, Any]:
                     continue
                 result["question_analysis"]["question_count"] += 1
                 for field in ("question_type", "max_points", "options", "closed_answer_form"):
-                    if original.get(field) != item.get(field):
+                    field_changed = (
+                        _question_options_changed(original.get(field), item.get(field))
+                        if field == "options"
+                        else original.get(field) != item.get(field)
+                    )
+                    if field_changed:
                         result["question_analysis"]["field_change_counts"][field] += 1
 
         for step_key, label in (
