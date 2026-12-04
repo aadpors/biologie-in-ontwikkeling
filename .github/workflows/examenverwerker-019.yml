@@ -118,7 +118,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           Remove-Item -Recurse -Force .venv, test-data -ErrorAction SilentlyContinue
-          $packageDirectory = Join-Path $env:RUNNER_TEMP 'examenverwerker-0.19.23-test'
+          $packageDirectory = Join-Path $env:RUNNER_TEMP 'examenverwerker-0.19.24-test'
           New-Item -ItemType Directory -Force -Path $packageDirectory | Out-Null
           Copy-Item -Path (Join-Path (Get-Location) '*') -Destination $packageDirectory -Recurse -Force
           # Examenbestanden en lokale runtime-informatie horen niet in het
@@ -138,7 +138,7 @@ jobs:
       - name: Upload Windows test package
         uses: actions/upload-artifact@v4
         with:
-          name: examenverwerker-0.19.23-test
-          path: ${{ runner.temp }}/examenverwerker-0.19.23-test/
+          name: examenverwerker-0.19.24-test
+          path: ${{ runner.temp }}/examenverwerker-0.19.24-test/
           if-no-files-found: error
           retention-days: 14
