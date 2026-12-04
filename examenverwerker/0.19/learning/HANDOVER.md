@@ -1,0 +1,159 @@
+# HANDOVER — Examenverwerker 0.19
+
+> **Lees dit bestand aan het begin van iedere ontwikkelsessie.** Dit is het centrale overdrachtspunt voor de actuele exameninventaris, de beschikbare leerdata en de interpretatie van de aantallen. De cijfers hieronder zijn een gedateerde momentopname; controleer altijd eerst of de synchronisatiedata op de branch nieuwer zijn.
+
+## 1. Actieve repository en branch
+
+- Repository: `aadpors/biologie-in-ontwikkeling`
+- Werkbranch: `bouw/examenverwerker-0.19-voorzichtig`
+- Versie: Examenverwerker 0.19
+- Laatst gecontroleerde datasynchronisatie: commit `98b9200db997df73bbcb2b2833b6f8a4e82d3d93`
+- Tijdstip van die synchronisatiecommit: **4 december 2026, 20:04:19 UTC**
+- Commitbericht: `Synchroniseer examenbestanden (batch 3/3) 2026-12-04T20:04:18+00:00`
+
+Werk voor deze taak niet stilzwijgend op `main` of een oude synchronisatiebranch. De synchronisatiecode stelt `bouw/examenverwerker-0.19-voorzichtig` expliciet in als standaardbestemming en hoort niet terug te vallen op `main` als die branch ontbreekt.
+
+## 2. De actuele stand — drie verschillende aantallen
+
+De actuele GitHub-synchronisatie bevat **16 examenmappen**. Die zijn niet allemaal opgenomen in de gecontroleerde leerdata-export.
+
+| Onderdeel | Aantal | Betekenis |
+|---|---:|---|
+| Examenmappen in de synchronisatie | **16** | Alle imports waarvan bestanden in `synced-data/exams/` staan |
+| Examens in de gecontroleerde leerdata-export | **13** | Examens die in de export zijn opgenomen |
+| Volledig verwerkte examens | **12** | Alle 15 inhoudelijke workflowstappen zijn afgerond |
+| Gedeeltelijk verwerkt examen in de export | **1** | HAVO 2023 tijdvak 2: alleen metadata en vraagstarts opgaven afgerond |
+| Imports met alleen bronbestanden, buiten de leerdata-export | **3** | HAVO 2023 tijdvak 1, HAVO 2025 tijdvak 1 en HAVO 2025 tijdvak 2 |
+
+Daarom zijn de uitspraken “16 examens aanwezig”, “13 examens in de leerdataset” en “12 examens volledig verwerkt” alle drie juist, maar ze beantwoorden verschillende vragen.
+
+### 2.1 De 12 volledig verwerkte examens
+
+Volledig verwerkt betekent hier: alle onderstaande 15 inhoudelijke stappen hebben in de leerdata-export de status `complete`:
+`antwoorden`, `cv_aanvulling`, `cv_fragments`, `cv_starts`, `eindcontrole`, `opgaven_analyse`, `opgaven_fragments`, `opgaven_starts`, `publicatie`, `relaties`, `snippets`, `supplement_fragments`, `supplement_starts`, `uitwerk_fragments`, `uitwerk_starts`.
+
+De metadataregistratie is daarnaast aanwezig. Een eventuele `metadata_draft`-status is geen van deze 15 inhoudelijke stappen.
+
+| Examen | exam_key |
+|---|---|
+| HAVO 2024 tijdvak 1 | `0f7289667395649db252` |
+| VWO 2023 tijdvak 1 | `17d02f9047462a871354` |
+| VWO 2026 tijdvak 1 | `564b6b3a936efeb7cc0b` |
+| HAVO 2026 tijdvak 2 | `6ff10e6da5b33b42cac2` |
+| VWO 2024 tijdvak 2 | `7bb76280054b93554797` |
+| VWO 2023 tijdvak 2 | `7f26bfa4f9c0d327c232` |
+| VWO 2025 tijdvak 1 | `9ef3ccfcdb1a06722ecb` |
+| VWO 2024 tijdvak 1 — met aanvulling CV | `aabc9d111d7b4b5ba4fc` |
+| HAVO 2026 tijdvak 1 — met aanvulling CV | `b2fdee7aa9f3e3a51f34` |
+| VWO 2026 tijdvak 2 — met uitwerkbijlage | `dec33635fcfd2ac1562f` |
+| VWO 2025 tijdvak 2 | `f525a72f519f8e8d725a` |
+| HAVO 2024 tijdvak 2 | `fbb8b2b8145b9e89f6a4` |
+
+### 2.2 Gedeeltelijk verwerkt
+
+| Examen | exam_key | Vastgestelde voortgang |
+|---|---|---|
+| HAVO 2023 tijdvak 2 | `7460367b61ceebaac46b` | Metadata en `opgaven_starts` afgerond; overige inhoudelijke stappen niet afgerond |
+
+Dit examen telt wel mee in de leerdata-export, maar niet bij de 12 volledig verwerkte examens.
+
+### 2.3 Drie imports buiten de gecontroleerde leerdata-export
+
+Deze mappen bevatten bronbestanden en bronvermeldingsbestanden, maar geen verwerkte `derived`-resultaten in de huidige manifestinventaris. Behandel ze niet als afgeronde examens en gebruik ze niet als beoordeelde leerdata.
+
+| Examen | exam_key | Aanwezige bronbestanden |
+|---|---|---|
+| HAVO 2023 tijdvak 1 | `02bc2c7b77e88f1a4a02` | opgaven, correctievoorschrift |
+| HAVO 2025 tijdvak 2 | `6c725b2b6305bb4deb8d` | opgaven, correctievoorschrift |
+| HAVO 2025 tijdvak 1 | `a48e776ab50b1fb414a3` | opgaven, correctievoorschrift, uitwerkbijlage |
+
+## 3. Waar staat welke informatie?
+
+Gebruik deze bestanden in deze volgorde en voor deze doelen:
+
+| Bestand/map | Gebruik |
+|---|---|
+| `synced-data/sync-manifest.json` | Inventaris van de bestanden die in deze synchronisatie zijn opgenomen; controleer bestandspaden en hashes |
+| `synced-data/database-snapshot.sqlite3.gz` | Overdraagbare, consistente momentopname van de SQLite-brondatabase; leidend bij conflicten die niet uit de exports zijn op te lossen |
+| `synced-data/learning/examenverwerker-leerdataset.json` | Examens, bronhashes, workflowstatussen en opgeslagen workflow-evidence; bevat ook inhoudelijke examen-/antwoorddata |
+| `synced-data/learning/diagnostics.json` | Inhoudsvrije samenvatting van aantallen, correctiepatronen en onafhankelijke examendekking |
+| `synced-data/exams/<exam_key>/sources/` | Originele bron-PDF's |
+| `synced-data/exams/<exam_key>/derived/` | Gestitchte afbeeldingen, metadata, herkende starts en geselecteerde fragmenten |
+| `synced-data/learning-analysis/` | De meest recente handmatig aangevraagde analysepakketten en bijbehorende visuele grensoverlays |
+| `examenverwerker/0.19/examenverwerker/` | Actuele broncode van de applicatie en synchronisatie |
+| `examenverwerker/0.19/tests/` | Regressie- en unittests |
+
+De manifestatie bevatte bij de gecontroleerde synchronisatie **3.533 bestanden** en **16 afzonderlijke examenmappen**. Het manifest telt bestanden, geen examens.
+
+## 4. Belangrijke valkuil: “reviewed” betekent niet “volledig verwerkt”
+
+De huidige export gebruikt in `learning_diagnostics.py` de volgende logica:
+
+- Een examen is `training_eligible` zodra **ten minste één** inhoudelijke workflowstap afgerond is.
+- `reviewed_exam_count` is de som van die `training_eligible`-vlaggen.
+- `holdout_candidate` is alleen waar voor een examen dat wél in de export staat, maar **geen enkele** inhoudelijke workflowstap heeft afgerond.
+
+Daarom rapporteert de huidige export:
+- `exam_count = 13`
+- `reviewed_exam_count = 13`
+- `holdout_candidate_count = 0`
+
+Dit betekent **niet** dat 13 examens volledig zijn verwerkt. Het gedeeltelijke HAVO-examen 2023 tijdvak 2 telt als `training_eligible`, omdat de vraagstartstap is afgerond. De drie bron-only imports staan helemaal niet in deze export en kunnen dus ook niet in `holdout_candidate_count` terechtkomen.
+
+Gebruik `reviewed_exam_count` dus niet als maat voor volledige verwerking. Controleer de afzonderlijke stapstatussen en gebruik de definitie uit §2.1. Dit onderscheid moet bij toekomstige wijzigingen in de exportcode expliciet behouden of verbeterd worden.
+
+Ook:
+- `feedback_record_count = 188` telt opgeslagen feedbackrecords inclusief historische revisies; dit is geen aantal examens en geen aantal actuele reviews.
+- De diagnostiek groepeert historische registraties per examen, taak en bronbestand om de laatst opgeslagen review te analyseren. Gebruik `latest_reviews_analyzed` voor het aantal actuele reviews in die analyse, niet het totale aantal historische records.
+- Het aantal voltooide examens, het aantal examens met feedback en het aantal onafhankelijke examens per detectietaak zijn verschillende maten.
+
+## 5. Huidige leerdata en vergelijkingsmogelijkheden
+
+De actuele diagnostiek op de hierboven genoemde synchronisatie vermeldt **188 feedbackrecords** en **98 actuele reviews**. De relevante aantallen in de diagnostiek zijn aantallen reviews/records per taak; ze zijn geen telling van alle 12 volledig verwerkte examens.
+
+- Vraagstartreviews: opgaven 12 examens; correctievoorschrift 12; aanvulling CV 2; uitwerkbijlage 1.
+- Vraagtype-/punten-/optieanalyse opgaven: 6 actuele reviews; in 4 reviews zijn velden gewijzigd. De gewijzigde velden betroffen opties (4) en vraagtype (1). Dit zijn veld-/reviewaantallen, niet vier of vijf afzonderlijke examens.
+- Stitched grenzen opgaven: 20 actuele reviewrecords; in 9 daarvan is een automatische baseline beschikbaar.
+- Stitched contextgrenzen opgaven: 20 actuele reviewrecords; in 9 daarvan is een automatische baseline beschikbaar.
+- Stitched grenzen correctievoorschrift: 11 actuele reviewrecords; in 8 daarvan is een automatische baseline beschikbaar.
+- Aanvulling CV: 2 actuele reviewrecords; bij beide is een baseline beschikbaar.
+- Uitwerkbijlage: 1 actuele reviewrecord; baseline beschikbaar.
+
+Een feedbackrecord met `baseline_available = false` mag niet achteraf worden voorzien van een gereconstrueerde automatische nulmeting door de huidige detector opnieuw te draaien. Gebruik in dat geval uitsluitend de handmatig vastgestelde eindselectie als visuele referentie. Voor een geldige automatische vergelijking moeten de opgeslagen bron- en beeldidentiteit en de opgeslagen correcties samen aantonen dat de oorspronkelijke automatische grenzen bij die eindselectie horen.
+
+De huidige diagnostiek heeft `no_detector_changes = true` en `teacher_review_required = true`. De diagnostiek inventariseert dus bewijsmateriaal; ze bewijst niet dat de detector zichzelf al heeft aangepast.
+
+## 6. Handmatige analysepakketten zijn tijdgebonden
+
+Het nieuwste handmatige analysepakket in de gecontroleerde branch op het moment van overdracht is:
+`synced-data/learning-analysis/analysis-20261204T174228052400Z.json`
+
+- Gegenereerd: **4 december 2026, 17:42:28 UTC**
+- Applicatieversie: **0.19.27**
+- Bevatte 180 feedbackrecords en 92 actuele reviews.
+- De latere synchronisatiecommit van 20:04:19 UTC bevat 188 feedbackrecords en 98 actuele reviews.
+
+Dit analysepakket is dus ouder dan de nieuwste leerdata-export en diagnostiek. De synchronisatie bewaart de drie meest recente handmatige analysepakketten; zo'n pakket wordt niet automatisch opnieuw berekend bij iedere synchronisatie. Gebruik de tijdstempel in het JSON-bestand en vergelijk die met de actuele synchronisatie voordat je de cijfers gebruikt. Noem een ouder analysepakket nooit “de nieuwste stand” enkel omdat het in de map staat.
+
+## 7. Verouderde bronnen die niet als actuele waarheid mogen dienen
+
+- `examenverwerker/0.19/learning/archive/LEERANALYSE-2026-12-02-examen-data-branch.md` is expliciet historisch en gebaseerd op de oude branch `examen-data`; de aantallen 7/16 en 9 holdouts zijn niet actueel.
+- De paragraaf “Geconstateerde dekking in de eerste praktijkexport” in `learning/DIAGNOSTIEK.md` is een historische analyse, geen actuele momentopname.
+- Een export op `main` of een oudere branch is niet leidend voor 0.19 op de actieve ontwikkelbranch.
+- De handmatige analysebestanden en de actuele leerdata-export kunnen verschillende synchronisatiemomenten vertegenwoordigen.
+
+## 8. Startprotocol voor iedere volgende werksessie
+
+1. Controleer repository en branch: `aadpors/biologie-in-ontwikkeling`, `bouw/examenverwerker-0.19-voorzichtig`.
+2. Lees dit bestand, daarna `synced-data/README.md` en `learning/README.md`.
+3. Controleer de nieuwste branch-head en bepaal of `sync-manifest.json`, de SQLite-snapshot, de leerdata-export of diagnostiek sinds de hier vermelde synchronisatie zijn gewijzigd.
+4. Wanneer de synchronisatie nieuwer is: bouw de inventaris opnieuw op uit de 16-achtige mapstructuur in het manifest en de daadwerkelijke stapstatussen in de leerdata-export. Neem de aantallen uit dit document niet blind over.
+5. Rapporteer voortaan steeds drie aparte cijfers: **aantal imports**, **aantal examens in de bevestigde export**, **aantal volledig verwerkte examens**. Noem daarnaast gedeeltelijke examens en bron-only imports afzonderlijk.
+6. Gebruik bij leeranalyse uitsluitend de nieuwste review per examen, taak en bronbestand; houd historische revisies wel beschikbaar voor audit, maar tel ze niet als extra onafhankelijke voorbeelden.
+7. Vergelijk automatische grenzen alleen met de oorspronkelijke, verifieerbare automatische nulmeting. Zonder die nulmeting blijft het eindresultaat een handmatige referentie.
+8. Wijzig geen detectoren op basis van alleen aantallen of een dashboarddiagnose. Maak reproduceerbare regressietests, houd examens als geheel gescheiden tussen ontwikkeling en validatie en laat docentbeslissingen leidend blijven.
+9. Werk dit bestand bij wanneer een synchronisatie het aantal imports, de verwerkingsstatus, beschikbare bewijslast, branch of relevante beperkingen verandert. Vermeld dan ook de exacte commit of manifesthash waarop de momentopname is gebaseerd.
+
+## 9. Veiligheids- en privacygrenzen
+
+De repository kan openbaar zijn en bevat originele examen-PDF's, afgeleide afbeeldingen en mogelijk geëxtraheerde vraag- en antwoordinhoud. Voeg geen leerlinggegevens, persoonsgegevens, tokens, configuratie of absolute lokale bestandspaden toe. De SQLite-snapshot is een genormaliseerde, overdraagbare back-up; wijzig of vervang de lokale brondatabase niet vanuit deze overdrachtsdocumentatie.
