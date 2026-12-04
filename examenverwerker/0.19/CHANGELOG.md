@@ -1,4 +1,10 @@
-# Examenverwerker 0.19.29
+# Examenverwerker 0.19.30
+
+## 0.19.30 — grensoffsets gelijk wegen per onafhankelijk examen
+- Bereken grensoffsets eerst als mediaan binnen ieder examen en daarna als mediaan over de onafhankelijke examens. Eén examen met veel vragen krijgt zo niet meer gewicht dan een examen met weinig vragen.
+- Pas deze weging toe op documentbrede offsetprofielen, legacy-lay-outfamilies en exacte/kernachtige visuele grensfamilies, voor boven- en onderranden afzonderlijk.
+- Voorbeelden zonder aantoonbare examenidentiteit tellen niet mee bij het bepalen van offsetmedianen. Handmatige eindgrenzen zonder betrouwbare automatische nulmeting blijven uitsluitend visuele referenties; er worden geen pixeloffsets uit afgeleid.
+- Voeg een regressietest toe waarin tien voorbeelden uit één examen worden afgezet tegen één voorbeeld uit elk van twee andere examens.
 
 ## Aanvullende leerdata-normalisatie
 - Negeer bij de vraagoptievergelijking een standaardlabel tekst wanneer de optie geen tekst of afbeelding bevat. Dit voorkomt dat lege standaardvelden als docentcorrectie in de leerfrequenties belanden.

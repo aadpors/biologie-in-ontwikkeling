@@ -19,6 +19,7 @@ $programFiles = @(
     'templates/index.html',
     'static/app.js',
     'examenverwerker/main.py',
+    'examenverwerker/learning.py',
     'examenverwerker/question_fragments.py',
     'examenverwerker/learning_diagnostics.py',
     'examenverwerker/visual_boundary_audit.py',
@@ -92,11 +93,15 @@ try {
     $stagedTemplate = Get-Content -LiteralPath (Join-Path $stageRoot 'templates\index.html') -Raw -Encoding UTF8
     $stagedJavaScript = Get-Content -LiteralPath (Join-Path $stageRoot 'static\app.js') -Raw -Encoding UTF8
     $stagedBackend = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\main.py') -Raw -Encoding UTF8
+    $stagedLearning = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\learning.py') -Raw -Encoding UTF8
     $stagedUpdater = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\auto_update.py') -Raw -Encoding UTF8
     $stagedFragments = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\question_fragments.py') -Raw -Encoding UTF8
 
     if ($stagedVersion -notmatch '__version__\s*=\s*"0\.19\.29"') {
-        throw 'De opgehaalde bestanden hebben niet allemaal de verwachte versie 0.19.29. Er zijn geen programmabestanden gewijzigd.'
+        throw 'De opgehaalde bestanden hebben niet allemaal de verwachte versie 0.19.30. Er zijn geen programmabestanden gewijzigd.'
+    }
+    if ($stagedLearning -notmatch 'def _exam_balanced_median') {
+        throw 'De opgehaalde leerlaag bevat niet de gelijk gewogen grensoffsets. Er zijn geen programmabestanden gewijzigd.'
     }
     if ($stagedFragments -notmatch '_serialize_fragment_generation_by_destination' -or
         $stagedFragments -notmatch 'old_file\.unlink\(missing_ok=True\)') {
@@ -161,9 +166,11 @@ try {
     $installedTemplate = Get-Content -LiteralPath (Join-Path $appRoot 'templates\index.html') -Raw -Encoding UTF8
     $installedJavaScript = Get-Content -LiteralPath (Join-Path $appRoot 'static\app.js') -Raw -Encoding UTF8
     $installedBackend = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\main.py') -Raw -Encoding UTF8
+    $installedLearning = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\learning.py') -Raw -Encoding UTF8
     $installedFragments = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\question_fragments.py') -Raw -Encoding UTF8
 
-    if ($installedVersion -notmatch '__version__\s*=\s*"0\.19\.29"' -or
+    if ($installedLearning -notmatch 'def _exam_balanced_median' -or
+        $installedVersion -notmatch '__version__\s*=\s*"0\.19\.29"' -or
         $installedFragments -notmatch '_serialize_fragment_generation_by_destination' -or
         $installedFragments -notmatch 'old_file\.unlink\(missing_ok=True\)' -or
         $installedTemplate -notmatch 'id="runLearningAnalysis"' -or
@@ -174,7 +181,7 @@ try {
 
     Write-Host ''
     Write-Host 'HERSTEL GESLAAGD' -ForegroundColor Green
-    Write-Host 'Versie: 0.19.29'
+    Write-Host 'Versie: 0.19.30'
     Write-Host 'De HTML-knop, JavaScript-handler en backend-API zijn aanwezig.'
     Write-Host 'De updater neemt voortaan ook templates/ mee.'
     Write-Host "Terugvalkopieën: $backupRoot"

@@ -1,4 +1,6 @@
-# Examenverwerker 0.19.29
+# Examenverwerker 0.19.30
+
+Versie 0.19.30 weegt geleerde correcties op fragmentgrenzen gelijk per onafhankelijk examen. Binnen ieder examen worden eerst de grensoffsets samengevat; pas daarna worden de examens onderling vergeleken. Zo kan een examen met veel vragen het geleerde pixelpatroon niet domineren. Dit geldt voor documentbrede profielen, legacy-lay-outs en exacte/kernachtige visuele grensfamilies. Handmatige eindresultaten zonder betrouwbare automatische nulmeting leveren uitsluitend visuele referenties op, geen verzonnen pixeloffsets.
 
 Versie 0.19.29 bewaart gesloten antwoordvormen consequent van automatische herkenning tot en met de review en het opnieuw openen van een examen. Bij handmatige keuze voor 'gesloten' wordt het concrete label opnieuw herkend, zo nodig met lokale OCR. De leerexport registreert alleen of een label aanwezig of gewijzigd was; de antwoordvormtekst zelf wordt niet geëxporteerd.
 
@@ -164,7 +166,7 @@ Na een volledig geslaagde GitHub Actions-test bouwt de ontwikkelbranch automatis
 een Windows-testpakket. Open de [workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml),
 selecteer de meest recente geslaagde run voor branch
 `bouw/examenverwerker-0.19-voorzichtig` en download het artifact
-**examenverwerker-0.19.29-test**. Het artifact bevat de appbestanden direct
+**examenverwerker-0.19.30-test**. Het artifact bevat de appbestanden direct
 (geen tweede ZIP). Pak het artifact één keer uit in een eigen testmap en start
 daarna `start-test.bat`.
 
@@ -177,7 +179,7 @@ beoordeeld en samengevoegd.
 
 - Start de applicatie vanuit deze map met `start.bat` of `start.ps1`. De scripts tonen bij het starten de versie en de lokale URL.
 - De startprocedure zoekt een vrije poort vanaf 8000 tot en met 8010. Als bijvoorbeeld een oudere instantie nog op poort 8000 draait, wordt deze niet afgesloten; de nieuwe instantie start op 8001. De browser wordt naar de nieuwe instantie geleid.
-- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.29** staan.
+- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.30** staan.
 - Als geen vrije poort wordt gevonden, sluit dan een oude lokale examenverwerker en start opnieuw. Er worden nooit automatisch bestaande processen beëindigd.
 
 
@@ -227,7 +229,7 @@ Gebruik de eenmalige herstelprocedure. Deze omzeilt de verouderde updater en de 
 1. Sluit de Examenverwerker volledig af.
 2. Download [repair-analysis-ui.ps1](https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.19-voorzichtig/examenverwerker/0.19/tools/repair-analysis-ui.ps1) naar de map `tools` van je bestaande installatie.
 3. Open PowerShell in de hoofdmap van Examenverwerker 0.19 (de map waarin `start.bat` staat) en voer uit: `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\repair-analysis-ui.ps1`.
-4. Ga alleen verder wanneer het script **HERSTEL GESLAAGD** en versie **0.19.29** meldt. Start daarna `start.bat`.
+4. Ga alleen verder wanneer het script **HERSTEL GESLAAGD** en versie **0.19.30** meldt. Start daarna `start.bat`.
 
 Het script stopt zonder wijzigingen wanneer het niet de juiste programmamap herkent of wanneer een bewuste rollbackpauze actief is. Het maakt terugvalkopieën in `%LOCALAPPDATA%\Examenverwerker\repair-backups\`. De SQLite-database, examenbestanden, synchronisatiegegevens en virtuele omgeving worden niet gewijzigd.
 
