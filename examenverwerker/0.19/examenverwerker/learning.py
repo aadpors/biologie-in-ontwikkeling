@@ -598,7 +598,7 @@ def _manual_reference_match(
     if not isinstance(features, dict) or not features:
         return 0
     exact_key, core_key = _visual_edge_keys(features)
-    edge_profiles = profiles.get(edge) or {}
+    edge_profiles = (profiles.get("manual_reference_profiles") or {}).get(edge) or {}
     exact = edge_profiles.get(exact_key)
     if exact and exact.get("active"):
         return 3
@@ -697,7 +697,7 @@ def apply_stitched_manual_reference_learning(
         if current_page is None:
             return current, 0
         current_features = feature_lookup(current, edge)
-        current_match = _manual_reference_match(manual_profiles, edge, current_features)
+        current_match = _manual_reference_match(profile, edge, current_features)
         choices = []
         for candidate in rows:
             if candidate < lower or candidate > upper or abs(candidate - current) > search_radius:
@@ -705,7 +705,7 @@ def apply_stitched_manual_reference_learning(
             if current_page is not None and page_for(candidate, edge) != current_page:
                 continue
             features = feature_lookup(candidate, edge)
-            specificity = _manual_reference_match(manual_profiles, edge, features)
+            specificity = _manual_reference_match(profile, edge, features)
             if specificity:
                 choices.append((specificity, -abs(candidate - current), candidate))
         if not choices:
