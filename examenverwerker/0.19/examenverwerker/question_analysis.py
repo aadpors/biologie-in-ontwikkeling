@@ -877,19 +877,30 @@ def build_question_analysis_feedback(
             if not isinstance(option, dict):
                 continue
             option_type = option.get("option_type")
+            has_text = (
+                bool(isinstance(option.get("text"), str) and option["text"].strip())
+                or bool(option.get("has_text"))
+                or option_type == "combinatie"
+            )
+            has_image = (
+                bool(option.get("image_data"))
+                or bool(option.get("has_image"))
+                or option_type in {"afbeelding", "combinatie"}
+            )
+            # Normaliseer het type op basis van daadwerkelijke inhoud. Een oud
+            # leeg optieobject dat alleen achteraf het label 'tekst' kreeg,
+            # is geen inhoudelijke docentcorrectie.
+            effective_type = (
+                "combinatie" if has_text and has_image
+                else "afbeelding" if has_image
+                else "tekst" if has_text
+                else None
+            )
             compact.append({
                 "letter": str(option.get("letter") or ""),
-                "has_text": (
-                    bool(isinstance(option.get("text"), str) and option["text"].strip())
-                    or bool(option.get("has_text"))
-                ),
-                "has_image": (
-                    bool(option.get("image_data"))
-                    or bool(option.get("has_image"))
-                    or option_type in {"afbeelding", "combinatie"}
-                ),
-                **({"option_type": option_type}
-                   if option_type in {"tekst", "afbeelding", "combinatie"} else {}),
+                "has_text": has_text,
+                "has_image": has_image,
+                **({"option_type": effective_type} if effective_type else {}),
             })
         return compact
 
