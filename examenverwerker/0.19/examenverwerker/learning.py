@@ -237,6 +237,38 @@ def _median(values: list[float]) -> float | None:
     return round((ordered[middle - 1] + ordered[middle]) / 2, 2)
 
 
+def _exam_balanced_median(
+    examples: list[dict[str, Any]],
+    value_field: str,
+) -> float | None:
+    """Geef ieder onafhankelijk examen hetzelfde gewicht in een offsetmediaan.
+
+    Eerst wordt per examen de mediaan van diens waarnemingen bepaald. Daarna
+    wordt de mediaan van die examenmedianen genomen. Zo kan een examen met
+    uitzonderlijk veel vragen een terugkerend patroon niet domineren.
+    Voorbeelden zonder examenidentiteit tellen niet mee in deze berekening:
+    hun onafhankelijkheid kan niet worden vastgesteld.
+    """
+    values_by_exam: dict[str, list[float]] = defaultdict(list)
+    for example in examples:
+        exam_id = example.get("exam_id")
+        value = example.get(value_field)
+        if (
+            not exam_id
+            or not isinstance(value, (int, float))
+            or isinstance(value, bool)
+        ):
+            continue
+        values_by_exam[str(exam_id)].append(float(value))
+
+    exam_medians = [
+        median
+        for values in values_by_exam.values()
+        if (median := _median(values)) is not None
+    ]
+    return _median(exam_medians)
+
+
 def _boundary_layout_key(features: dict[str, Any]) -> str:
     """Maak een stabiele sleutel van de lokale pagina-/fragmentindeling."""
     keys = (
@@ -857,16 +889,6 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
                 for field in ("start_offset", "end_offset")
             )
         ]
-        starts = [
-            float(item["start_offset"]) for item in paired_examples
-            if isinstance(item.get("start_offset"), (int, float))
-            and not isinstance(item.get("start_offset"), bool)
-        ]
-        ends = [
-            float(item["end_offset"]) for item in paired_examples
-            if isinstance(item.get("end_offset"), (int, float))
-            and not isinstance(item.get("end_offset"), bool)
-        ]
         paired_exam_ids = {
             str(item["exam_id"]) for item in paired_examples if item.get("exam_id")
         }
@@ -902,8 +924,9 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
                     len(layout_examples) >= MIN_BOUNDARY_EXAMPLES
                     and len(layout_exam_ids) >= MIN_BOUNDARY_EXAMS
                 ),
-                "median_start_offset": _median(layout_start_offsets),
-                "median_end_offset": _median(layout_end_offsets),
+                "median_start_offset": _exam_balanced_median(layout_examples, "start_offset"),
+                "median_end_offset": _exam_balanced_median(layout_examples, "end_offset"),
+                "offset_weighting": "median_of_exam_medians",
                 "start_examples": len(layout_start_offsets),
                 "end_examples": len(layout_end_offsets),
             }
@@ -999,7 +1022,8 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
                         len(group) >= MIN_BOUNDARY_EXAMPLES
                         and len(independent) >= MIN_BOUNDARY_EXAMS
                     ),
-                    "median_offset": _median([item["offset"] for item in group]),
+                    "median_offset": _exam_balanced_median(group, "offset"),
+                    "offset_weighting": "median_of_exam_medians",
                 }
 
         result[document_type] = {
@@ -1014,8 +1038,9 @@ def build_boundary_learning_profile(records: list[dict[str, Any]]) -> dict[str, 
                 len(paired_examples) >= MIN_BOUNDARY_EXAMPLES
                 and len(paired_exam_ids) >= MIN_BOUNDARY_EXAMS
             ),
-            "median_start_offset": _median(starts),
-            "median_end_offset": _median(ends),
+            "median_start_offset": _exam_balanced_median(paired_examples, "start_offset"),
+            "median_end_offset": _exam_balanced_median(paired_examples, "end_offset"),
+            "offset_weighting": "median_of_exam_medians",
             "layout_profiles": layout_profiles,
             "visual_profiles": visual_profiles,
             "visual_cases": visual_cases,
