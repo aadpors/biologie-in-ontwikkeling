@@ -1,5 +1,14 @@
-# Examenverwerker 0.19.28
+# Examenverwerker 0.19.29
 
+## 0.19.29 — gesloten antwoordvormen bewaren en opnieuw herkennen
+- Bewaar het concrete antwoordvormlabel (zoals periode a / periode b, aangeboren / verworven en stimulering / remming) bij de vraagtypecontrole; de validatielaag filtert het niet langer weg.
+- Geef de antwoordvorm ook terug vanuit de herdetectieroute wanneer het vraagtype handmatig op gesloten wordt gezet. Herken de vorm aanvullend via lokale OCR wanneer de PDF-tekstlaag tekortschiet.
+- Herstel een ontbrekend antwoordvormlabel bij het heropenen van een eerder gecontroleerde gesloten vraag, zonder opgeslagen docentkeuzes of de oorspronkelijke automatische nulmeting te overschrijven.
+- Toon het herkende label direct in de reviewinterface en sla het samen met de vraagtypecorrectie op.
+- Registreer alleen aanwezigheid en wijzigingsvlaggen in de privacyveilige leerfeedback; antwoordvormtekst wordt niet in de leerexport opgenomen.
+- Voeg regressietests toe voor validatie, heropenen, browserkoppeling en privacyveilige aggregatie.
+
+## 0.19.28 — vergelijkbare grensreferenties nauwkeuriger toepassen
 ## 0.19.28 — vergelijkbare grensreferenties nauwkeuriger toepassen
 - Vergelijk bij handmatige visuele referenties niet alleen de familieklasse, maar ook de sterkte van de overeenkomst tussen de huidige grens en nabije witte regels.
 - Verplaats een bestaande voorstelgrens binnen maximaal 40 pixels en op dezelfde bronpagina alleen wanneer de kandidaat aantoonbaar beter past; bij vergelijkbare families geldt minimaal 0,06 scoreverbetering.
