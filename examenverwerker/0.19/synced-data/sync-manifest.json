@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "file_count": 2922,
+  "file_count": 2923,
   "files": [
     {
       "path": "examenverwerker/0.19/synced-data/BRONVERMELDINGEN.md",
@@ -17367,10 +17367,16 @@
       "size_bytes": 1391
     },
     {
+      "path": "examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/derived/opgaven_stitched/exam-long.metadata.json",
+      "sha256": "2c519b6c7e36fc27e06457c7cfda4e8f1f659d5d52db5260e857770cfb0ddad2",
+      "source_sha256": "9a265ee0ca136bdded2fd08733d939e652f57b2773cb9cd72b635d7187914017",
+      "size_bytes": 26213
+    },
+    {
       "path": "examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/derived/opgaven_stitched/exam-long.png",
-      "sha256": "ce292f86dcd878ad1781a0dd94c4cbf45c51b6dd01d381c509ebe9c5b4e80196",
-      "source_sha256": "ce292f86dcd878ad1781a0dd94c4cbf45c51b6dd01d381c509ebe9c5b4e80196",
-      "size_bytes": 1966469
+      "sha256": "28d54d067f4818ff82fcb827eb420ea516eb344260338c9df16736e089060acb",
+      "source_sha256": "28d54d067f4818ff82fcb827eb420ea516eb344260338c9df16736e089060acb",
+      "size_bytes": 3342073
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/fbb8b2b8145b9e89f6a4/sources/ha-1018-a-24-2-c.pdf",
