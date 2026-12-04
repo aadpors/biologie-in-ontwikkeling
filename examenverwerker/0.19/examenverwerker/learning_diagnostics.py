@@ -42,9 +42,14 @@ def question_analysis_changed_paths(
         if not isinstance(before, dict) or not isinstance(after, dict):
             changed.add("questions.*")
             continue
-        for field in ("question_type", "max_points", "options", "closed_answer_form_present"):
+        for field in ("question_type", "max_points", "closed_answer_form_present"):
             if before.get(field) != after.get(field):
                 changed.add(f"questions.*.{field}")
+        if (
+            _question_options_changed(before.get("options"), after.get("options"))
+            or after.get("option_text_changed") is True
+        ):
+            changed.add("questions.*.options")
         if after.get("closed_answer_form_changed") is True:
             changed.add("questions.*.closed_answer_form")
     return sorted(changed)
