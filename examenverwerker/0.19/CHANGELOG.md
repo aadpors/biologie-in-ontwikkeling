@@ -1,4 +1,11 @@
-# Wijzigingen Examenverwerker 0.19.23
+# Wijzigingen Examenverwerker 0.19.25
+
+## 0.19.25 — bestaande fragmentreviews benutten voor automatisch leren
+- Voeg een idempotente backfill toe aan de handmatige analyseactie. Bestaande goedgekeurde fragmentreviews van opgaven, uitwerkbijlagen, correctievoorschriften en aanvullingen worden meegenomen.
+- Gebruik een automatische nulmeting alleen wanneer de afbeeldingshash overeenkomt en alle huidige vraag- en contextfragmenten volledig door die nulmeting worden afgedekt.
+- Controleer bij historische vergelijkingen of de opgeslagen automatische grenzen plus offsets de actuele docentgrenzen exact reconstrueren. Bij ontbrekende of verouderde nulmetingen worden uitsluitend visuele kenmerken van de definitieve handmatige grenzen geregistreerd.
+- Laat verouderde pixelcoördinaten buiten het leerprofiel. De opgeslagen selecties, PDF's en gestitchte bronafbeeldingen blijven ongewijzigd.
+- Voeg regressietests toe voor volledige grensdekking, terugval naar handmatige referenties, geldige automatische vergelijkingen en verouderde coördinaten.
 
 ## 0.19.23 — herstel automatische template-updates
 - Voeg `tools/repair-analysis-ui.ps1` toe als veilige eenmalige herstelroute wanneer een bestaande installatie haar HTML-template niet heeft bijgewerkt. Het script omzeilt de GitHub REST API, controleert de installatiemap en de samenhang van HTML, JavaScript en backend, respecteert een actieve rollbackpauze en maakt terugvalkopieën voordat uitsluitend geselecteerde programmabestanden worden vervangen.
