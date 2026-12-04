@@ -42,9 +42,11 @@ def question_analysis_changed_paths(
         if not isinstance(before, dict) or not isinstance(after, dict):
             changed.add("questions.*")
             continue
-        for field in ("question_type", "max_points", "options"):
+        for field in ("question_type", "max_points", "options", "closed_answer_form_present"):
             if before.get(field) != after.get(field):
                 changed.add(f"questions.*.{field}")
+        if after.get("closed_answer_form_changed") is True:
+            changed.add("questions.*.closed_answer_form")
     return sorted(changed)
 
 
@@ -1127,6 +1129,7 @@ def _content_free_feedback_parts(
     safe_automatic: dict[str, Any] = {}
     safe_accepted: dict[str, Any] = {}
     text_corrections = 0
+    closed_form_corrections = 0
     for raw_number in sorted(
         set(automatic_questions_raw) | set(accepted_questions_raw), key=str
     ):
@@ -1150,17 +1153,26 @@ def _content_free_feedback_parts(
         if not isinstance(text_changed, bool):
             text_changed = option_text_values(before_options) != option_text_values(after_options)
         text_corrections += int(text_changed)
+        before_form_present = bool(before.get("closed_answer_form_present"))
+        after_form_present = bool(after.get("closed_answer_form_present"))
+        form_changed = after.get("closed_answer_form_changed")
+        if not isinstance(form_changed, bool):
+            form_changed = before_form_present != after_form_present
+        closed_form_corrections += int(form_changed)
 
         safe_before = {
             field: before[field]
             for field in ("question_type", "max_points")
             if field in before and isinstance(before[field], (str, int, float, bool, type(None)))
         }
+        safe_before["closed_answer_form_present"] = before_form_present
         safe_after = {
             field: after[field]
             for field in ("question_type", "max_points", "options_reviewed", "reviewed")
             if field in after and isinstance(after[field], (str, int, float, bool, type(None)))
         }
+        safe_after["closed_answer_form_present"] = after_form_present
+        safe_after["closed_answer_form_changed"] = form_changed
         safe_before["options"] = compact_options(before_options)
         safe_after["options"] = compact_options(after_options)
         safe_after["option_text_changed"] = text_changed
@@ -1172,6 +1184,7 @@ def _content_free_feedback_parts(
     accepted_clean = {**accepted_clean, "questions": safe_accepted}
     summary_clean = dict(summary_clean)
     summary_clean["option_text_corrections"] = text_corrections
+    summary_clean["closed_answer_form_corrections"] = closed_form_corrections
     return automatic_clean, accepted_clean, summary_clean
 
 
@@ -1396,6 +1409,7 @@ def summarize_workflow_decisions(dataset: dict[str, Any]) -> dict[str, Any]:
                 "question_type": 0,
                 "max_points": 0,
                 "options": 0,
+                "closed_answer_form": 0,
             },
         },
         "question_start_review": {
@@ -1450,7 +1464,7 @@ def summarize_workflow_decisions(dataset: dict[str, Any]) -> dict[str, Any]:
                 if original is None:
                     continue
                 result["question_analysis"]["question_count"] += 1
-                for field in ("question_type", "max_points", "options"):
+                for field in ("question_type", "max_points", "options", "closed_answer_form"):
                     if original.get(field) != item.get(field):
                         result["question_analysis"]["field_change_counts"][field] += 1
 
