@@ -973,7 +973,12 @@ class LearningTests(unittest.TestCase):
         # Geen exacte of kernfamilie is actief: de voorbeelden ondersteunen
         # uitsluitend een vergelijkbare structurele familie.
         profile = {
-            "manual_reference_profiles": {"top": {}, "bottom": {}},
+            # Een bestaande, niet-actieve familie activeert de referentiecontrole
+            # zonder een onjuiste exact/core-match te forceren.
+            "manual_reference_profiles": {
+                "top": {"not-active": {"active": False}},
+                "bottom": {},
+            },
             "manual_reference_cases": {"top": references, "bottom": []},
         }
         current_features = {
