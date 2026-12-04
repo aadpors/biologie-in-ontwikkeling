@@ -95,8 +95,8 @@ try {
     $stagedUpdater = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\auto_update.py') -Raw -Encoding UTF8
     $stagedFragments = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\question_fragments.py') -Raw -Encoding UTF8
 
-    if ($stagedVersion -notmatch '__version__\s*=\s*"0\.19\.28"') {
-        throw 'De opgehaalde bestanden hebben niet allemaal de verwachte versie 0.19.28. Er zijn geen programmabestanden gewijzigd.'
+    if ($stagedVersion -notmatch '__version__\s*=\s*"0\.19\.29"') {
+        throw 'De opgehaalde bestanden hebben niet allemaal de verwachte versie 0.19.29. Er zijn geen programmabestanden gewijzigd.'
     }
     if ($stagedFragments -notmatch '_serialize_fragment_generation_by_destination' -or
         $stagedFragments -notmatch 'old_file\.unlink\(missing_ok=True\)') {
@@ -163,7 +163,7 @@ try {
     $installedBackend = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\main.py') -Raw -Encoding UTF8
     $installedFragments = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\question_fragments.py') -Raw -Encoding UTF8
 
-    if ($installedVersion -notmatch '__version__\s*=\s*"0\.19\.28"' -or
+    if ($installedVersion -notmatch '__version__\s*=\s*"0\.19\.29"' -or
         $installedFragments -notmatch '_serialize_fragment_generation_by_destination' -or
         $installedFragments -notmatch 'old_file\.unlink\(missing_ok=True\)' -or
         $installedTemplate -notmatch 'id="runLearningAnalysis"' -or
@@ -174,7 +174,7 @@ try {
 
     Write-Host ''
     Write-Host 'HERSTEL GESLAAGD' -ForegroundColor Green
-    Write-Host 'Versie: 0.19.28'
+    Write-Host 'Versie: 0.19.29'
     Write-Host 'De HTML-knop, JavaScript-handler en backend-API zijn aanwezig.'
     Write-Host 'De updater neemt voortaan ook templates/ mee.'
     Write-Host "Terugvalkopieën: $backupRoot"
