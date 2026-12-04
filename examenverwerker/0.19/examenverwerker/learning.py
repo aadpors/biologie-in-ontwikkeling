@@ -247,7 +247,9 @@ def _boundary_layout_key(features: dict[str, Any]) -> str:
 def _visual_edge_keys(features: dict[str, Any]) -> tuple[str, str]:
     """Maak strikte en bredere sleutels voor een automatische afbeeldingsgrens."""
     exact_fields = (
-        "page_shape", "page_zone", "page_furniture_region", "white_band",
+        "page_shape", "page_zone", "page_furniture_region", "page_frame_pattern",
+        "page_rule_pattern", "page_heading_pattern", "page_text_density",
+        "page_whitespace_rhythm", "white_band",
         "horizontal_rule", "rule_distance", "frame_edge", "frame_position",
         "frame_span", "heading_style", "heading_side", "heading_distance",
         "inner_text_distance", "outer_text_distance", "structural_text_side",
@@ -271,6 +273,11 @@ def _visual_edge_keys(features: dict[str, Any]) -> tuple[str, str]:
 _VISUAL_SIMILARITY_WEIGHTS = {
     "page_shape": 1.0,
     "page_zone": 0.5,
+    "page_frame_pattern": 1.3,
+    "page_rule_pattern": 1.1,
+    "page_heading_pattern": 1.2,
+    "page_text_density": 0.7,
+    "page_whitespace_rhythm": 1.0,
     "page_furniture_region": 1.5,
     "white_band": 1.5,
     "horizontal_rule": 1.7,
@@ -324,7 +331,7 @@ def _similar_visual_profile(
         if not isinstance(reference, dict):
             continue
         similarity, coverage = _visual_feature_similarity(reference, features)
-        if similarity >= 0.72 and coverage >= 0.55:
+        if similarity >= 0.72 and coverage >= 0.68:
             scored.append((similarity, case))
     if not scored:
         return None
