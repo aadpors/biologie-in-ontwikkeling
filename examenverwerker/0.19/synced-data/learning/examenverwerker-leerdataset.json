@@ -4,7 +4,7 @@
   "exam_count": 13,
   "reviewed_exam_count": 13,
   "holdout_candidate_count": 0,
-  "feedback_record_count": 187,
+  "feedback_record_count": 188,
   "exams": [
     {
       "exam_key": "0f7289667395649db252",
@@ -134244,6 +134244,497 @@
         }
       ],
       "steps": {
+        "antwoorden": {
+          "status": "complete",
+          "evidence": {
+            "questions": [
+              {
+                "question_number": 1,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 2,
+                "answer_kind": "open",
+                "answer_text": "S:  runderen\nT:  mestkevers\nU:  bacteriën\n(pijl/nummer) 4\n•   de drie letters correct                                              1\n•   (pijl/nummer) 4                                                   1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 3,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n   In de mest zitten voedingstoffen die (na afbraak door reducenten)\nbeschikbaar komen voor planten.\n  De bodem wordt luchtiger, waardoor plantenwortels goed zuurstof op\nkunnen nemen.\n  De hoeveelheid humus in de bodem neemt toe, waardoor meer water\nbeschikbaar is voor de planten.\n  Water zakt sneller de grond in, waardoor wortels niet gaan rotten.\n  Regenwater kan via de gangetjes makkelijk de grond in komen en bij\nde wortels terechtkomen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 4,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat er dan minder voedingsstoffen\nopgenomen kunnen worden.\nOpmerking\nAls de kandidaat antwoordt dat het herstel van de darmvlokken veel\nbouwstoffen/energie kost, waardoor er minder over is voor de groei, het\nscorepunt toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 5,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 6,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  Er is dan minder voedsel voor de egels.\n  Door de ivermectine gaan de insecten die in de mest leven dood,\nwaardoor er minder insecten zijn voor de egels.\n  Er zijn dan minder slakken en padden als prooi beschikbaar.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 7,
+                "answer_kind": "open",
+                "answer_text": "In de opzet van het experiment worden de volgende aspecten omschreven:\n•   Er worden twee (vergelijkbare) stukken natuurgebied afgezet (met\nhekwerk/draad).                                                  1\n•   In één gebied wordt boerenwormkruid verwijderd en worden 10\nrunderen/koeien geplaatst; in het andere gebied (met\nboerenwormkruid) worden 10 runderen/koeien geplaatst.                1\n•   In (een steekproef van) de mest worden (na enige tijd, van beide\ngroepen) de eitjes van nematoden geteld.                            1\nOpmerking\nAls de kandidaat beschrijft dat meer dan twee stukken natuurgebied\nworden afgezet, scorepunten toekennen naar analogie van het\ncorrectievoorschrift.",
+                "cv_max_points": 3,
+                "opgaven_max_points": 3,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 8,
+                "answer_kind": "gesloten",
+                "answer_text": "1. onjuist\n2. juist\n3. onjuist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 9,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juiste berekening:\n  Een volledige hartslag duurt 0,7 sec.\n60\nEr zitten dan     = 85,7 hartslagen in een minuut.\n0,7\nDus er wordt per minuut 85,7 × 0,07 = 6,0 L bloed rondgepompt.\n2  60  70\n           = 6000  6,0\n1,4\n3  60  70\n           = 6000  6,0\n2,1\n•   een juiste aflezing van de tijdsduur van\neen volledige hartslag van 0,7 (sec) of nauwkeuriger /\ntwee volledige hartslagen van 1,4 (sec) of nauwkeuriger /\ndrie volledige hartslagen van 2,1 (sec) of nauwkeuriger                 1\n•   een juiste berekening van het hartminuutvolume, juist afgerond op één\ndecimaal                                                        1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 10,
+                "answer_kind": "open",
+                "answer_text": "adrenaline/noradrenaline",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 11,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 12,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat in het littekenweefsel geen\npigmentcellen/melanocyten/pigmentkorrels aanwezig zijn (die voor een\ndonkerder kleur zorgen).",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 13,
+                "answer_kind": "open",
+                "answer_text": "sinusknoop\nOpmerking\nAan het antwoord ‘pacemaker’ of ‘natuurlijke pacemaker’ het scorepunt\ntoekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 14,
+                "answer_kind": "gesloten",
+                "answer_text": "1. onjuist\n2. juist\n3. juist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 15,
+                "answer_kind": "open",
+                "answer_text": "accumulatie/ophoping",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 16,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   er door mutatie / door recombinatie / door genetische variatie\n(voorouders van driekleurige) gifkikkers waren die bestand waren\ntegen gif/epibatidine. / die giftige prooien konden eten.                  1\n•   deze gifkikkers minder vaak gegeten werden en daardoor (vergeleken\nmet niet-giftige soortgenoten) een hogere fitness hadden. / deze\ngifkikkers minder vaak gegeten werden en daardoor meer\nnakomelingen kregen.                                             1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 17,
+                "answer_kind": "gesloten",
+                "answer_text": "1. juist\n2. onjuist\n3. juist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 18,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 19,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  De prooidieren voor de gifkikkers in het terrarium eten geen giftige\nplanten.\n   In het terrarium staan geen giftige planten.\n  De gifkikkers in het terrarium eten geen giftige prooien.\n  Haar gifkikkers krijgen fruitvliegjes en keverlarven te eten.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 20,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   er weinig/geen genetische variatie is, / de bomen allemaal hetzelfde\nDNA/genotype hebben,                                            1\n•   (waardoor) alle individuen even vatbaar zijn voor een ziekte.             1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 21,
+                "answer_kind": "open",
+                "answer_text": "1  werkzaam PLCP-enzym\n2  SDE1\n3   geïnactiveerd PLCP-enzym",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 22,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   er (in vergeelde bladeren) minder/geen bladgroen aanwezig is, / er\nminder/geen fotosynthese mogelijk is,                                1\n•   (waardoor) de hoeveelheid (bouw)stoffen die beschikbaar is (voor de\ngroei van vruchten) kleiner is.                                       1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 23,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat (door de DNA-analyse) het DNA van de\nbacterie aangetoond kan worden (in het blad).",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 24,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  Zo wordt uitgesloten dat de plaats van een geïnfecteerde boom een rol\nspeelt bij de beoordeling.\n  Anders zou de hond de plaats van een geïnfecteerde boom kunnen\nonthouden.\n  De hond leert misschien steeds naar dezelfde plek te gaan waar hij\neerder werd beloond, en let niet meer op de boom.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 25,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 26,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 27,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 28,
+                "answer_kind": "gesloten",
+                "answer_text": "1. juist\n2. juist\n3. onjuist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 29,
+                "answer_kind": "open",
+                "answer_text": "(bij) anaerobe dissimilatie / (bij melkzuur)gisting",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 30,
+                "answer_kind": "open",
+                "answer_text": "•   mitochondrium/mitochondriën/mitochondria                           1\n•  ATP                                                            1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 31,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat de enzymen (die betrokken zijn bij de\nstofwisseling) sneller/beter werken. / dat moleculen sneller bewegen. / dat\nmoleculen vaker botsen. / dat reacties sneller verlopen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 32,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 33,
+                "answer_kind": "open",
+                "answer_text": "voorbeeld van een juist antwoord:\nVader Jan heeft IAIB; moeder heeft IBi.\nIB              i\nIA       IAIB       IAi\nIB       IBIB       IBi\nDe kans op IAIB is 25%.\n•   een juiste kruisingstabel                                           1\n•   een kans van 25% / ¼                                             1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 34,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 35,
+                "answer_kind": "open",
+                "answer_text": "P:  leverader\nQ: poortader\nR:  (onderste) holle ader\nindien drie letters correct                                              2\nindien twee letters correct                                             1\nindien minder dan twee letters correct                                   0",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 36,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat de afweer moet worden onderdrukt. / dat\nafstoting (van de getransplanteerde lever) moet worden voorkomen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 37,
+                "answer_kind": "meerkeuze",
+                "answer_text": "E",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 38,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 39,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat er dan minder geslachtsrijpe vrouwtjes\nzijn. / dat vrouwtjes dan gevangen worden voordat ze zich voortplanten.\nOpmerking\nAan een antwoord als: “de vissen hebben geen tijd gehad om zich voort te\nplanten”, geen scorepunt toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 40,
+                "answer_kind": "open",
+                "answer_text": "uitwerpselen/uitscheiding (van/door de vissen in de kooien)",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 41,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  Er is dan minder kans op overbevissing.\n  Voor de productie van plantaardig eiwit is minder energie nodig.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 42,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   bacteriën die bestand zijn tegen de antibiotica overleven, / antibiotica\nleiden tot resistentie van bacteriën (in de vis of het water),               1\n•   (waardoor) mensen met deze resistente bacteriën in aanraking kunnen\nkomen (via voeding of water).                                       1\nof\n•  mensen met de antibiotica in aanraking kunnen komen (door de\nconsumptie van vis of contact met het zeewater),                      1\n•   (waardoor) bacteriën die bestand zijn tegen deze antibiotica in de\nmens overleven. / (waardoor) deze antibiotica leiden tot resistentie van\nbacteriën bij de mens.                                             1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 43,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n   elektrische isolatie van de zenuwcellen\n   het sneller laten verlopen van impulsen\n  Myeline-schedes maken sprongsgewijze impulsgeleiding mogelijk over\nde zenuwuitlopers.\nOpmerkingen\n   Als de kandidaat alleen isolatie noemt, in plaats van elektrische\nisolatie, dit niet aanrekenen.\n   Als de kandidaat alleen antwoordt dat de myeline-schedes regeneratie\nvan uitlopers mogelijk maken, het scorepunt niet toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 44,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 45,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 46,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 47,
+                "answer_kind": "open",
+                "answer_text": "1  Gamma Knife(-behandeling)\n2  Gamma Knife(-behandeling)\n3   (klassieke) operatie\nindien drie nummers correct                                           2\nindien twee nummers correct                                          1\nindien minder dan twee nummers correct                                0",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 48,
+                "answer_kind": "meerkeuze",
+                "answer_text": "E",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              }
+            ],
+            "reviewed_count": 48,
+            "reviewed_all_questions": true,
+            "cv_sha256": "2b01278e398b4215af3265bcb42632dc761423216ad8cc93b6efa078b7ce0660",
+            "reviewed": true
+          }
+        },
         "cv_aanvulling": {
           "status": "complete",
           "evidence": {
@@ -161643,8 +162134,9 @@
           }
         }
       },
-      "reviewed_step_count": 10,
+      "reviewed_step_count": 11,
       "reviewed_steps": [
+        "antwoorden",
         "cv_aanvulling",
         "cv_fragments",
         "cv_starts",
@@ -375865,6 +376357,798 @@
       },
       "record_key": "09da2d6b55be8e13f457",
       "reviewed_at": "2026-12-02 18:45:10",
+      "revision": 1
+    },
+    {
+      "exam_key": "fbb8b2b8145b9e89f6a4",
+      "stage": "answer_analysis:correctievoorschrift",
+      "source_sha256": "2b01278e398b4215af3265bcb42632dc761423216ad8cc93b6efa078b7ce0660",
+      "automatic": {
+        "questions": {
+          "1": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "2": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "3": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "4": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "5": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "6": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "7": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 3,
+            "opgaven_max_points": 3,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "8": {
+            "answer_kind": "gesloten",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "gesloten"
+          },
+          "9": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "10": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "11": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "12": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "13": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "14": {
+            "answer_kind": "gesloten",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "gesloten"
+          },
+          "15": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "16": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "17": {
+            "answer_kind": "gesloten",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "gesloten"
+          },
+          "18": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "19": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "20": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "21": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "22": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "23": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "24": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "25": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "26": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "gesloten"
+          },
+          "27": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "28": {
+            "answer_kind": "gesloten",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "gesloten"
+          },
+          "29": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "30": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "31": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "32": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "33": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "34": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "35": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "36": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "37": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "38": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "39": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "40": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "41": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "42": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "43": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "44": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "45": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "46": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "47": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "48": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          }
+        }
+      },
+      "accepted": {
+        "questions": {
+          "1": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "2": {
+            "answer_kind": "open",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "3": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "4": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "5": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "6": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "7": {
+            "answer_kind": "open",
+            "cv_max_points": 3,
+            "opgaven_max_points": 3,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "8": {
+            "answer_kind": "gesloten",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "9": {
+            "answer_kind": "open",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "10": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "11": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "12": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "13": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "14": {
+            "answer_kind": "gesloten",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "15": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "16": {
+            "answer_kind": "open",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "17": {
+            "answer_kind": "gesloten",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "18": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "19": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "20": {
+            "answer_kind": "open",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "21": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "22": {
+            "answer_kind": "open",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "23": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "24": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "25": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "26": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "27": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "28": {
+            "answer_kind": "gesloten",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "29": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "30": {
+            "answer_kind": "open",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "31": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "32": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "33": {
+            "answer_kind": "open",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "34": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "35": {
+            "answer_kind": "open",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "36": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "37": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "38": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "39": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "40": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "41": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "42": {
+            "answer_kind": "open",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "43": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "44": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "45": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "46": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "47": {
+            "answer_kind": "open",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "48": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          }
+        }
+      },
+      "summary": {
+        "question_count": 48,
+        "answer_kind_changes": 0,
+        "cv_score_changes": 0,
+        "opgaven_score_changes": 0,
+        "answer_text_changes": 0,
+        "reviewed_by_user": true
+      },
+      "record_key": "4474095ea65a7ea5560e",
+      "reviewed_at": "2026-12-04 19:59:30",
       "revision": 1
     },
     {
