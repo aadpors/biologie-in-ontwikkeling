@@ -2,6 +2,8 @@
 
 Versie 0.19.29 bewaart gesloten antwoordvormen consequent van automatische herkenning tot en met de review en het opnieuw openen van een examen. Bij handmatige keuze voor 'gesloten' wordt het concrete label opnieuw herkend, zo nodig met lokale OCR. De leerexport registreert alleen of een label aanwezig of gewijzigd was; de antwoordvormtekst zelf wordt niet geëxporteerd.
 
+De leerdiagnostiek negeert daarnaast lege standaardopties die alleen achteraf het label tekst kregen. Alleen een aantoonbare wijziging in optie-inhoud, optieaantal of afbeeldingsgebruik telt mee als inhoudelijk correctiesignaal.
+
 Versie 0.19.28 verbetert de selectie van visuele grensreferenties. Een bestaande grens die slechts net op een vergelijkbare referentiefamilie lijkt, wordt niet langer gelijk behandeld aan een veel sterkere lokale overeenkomst. Een nieuwe grens wordt alleen verplaatst wanneer een nabije witte regel op dezelfde bronpagina binnen 40 pixels aantoonbaar beter overeenkomt (minimaal 0,06 scoreverschil). Exacte en kernfamilies behouden voorrang. Opgeslagen docentselecties, bronbestanden en automatische goedkeuring blijven onaangeroerd.
 
 Versie 0.19.27 herstelt historische grenscorrecties wanneer de bron-PDF-hash en de opgeslagen hash van de lange afbeelding aantoonbaar overeenkomen en de opgeslagen offsets de handmatige eindgrenzen exact reconstrueren. Bij opgaven blokkeren handmatig toegevoegde contextgroepen geen volledig beschikbare vraaggrenzen; niet-gematchte contextgroepen blijven als handmatige visuele referenties beschikbaar.
