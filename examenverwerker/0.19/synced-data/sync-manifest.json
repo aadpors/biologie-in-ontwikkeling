@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "file_count": 3215,
+  "file_count": 3217,
   "files": [
     {
       "path": "examenverwerker/0.19/synced-data/BRONVERMELDINGEN.md",
@@ -7195,6 +7195,18 @@
       "sha256": "7bb43d44c54430b7bc31a4cb7f8151632a9ab8cfcd42ccbd06cc2ed6d6446495",
       "source_sha256": "7bb43d44c54430b7bc31a4cb7f8151632a9ab8cfcd42ccbd06cc2ed6d6446495",
       "size_bytes": 1383
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/opgaven_stitched/exam-long.metadata.json",
+      "sha256": "3e73a60caac95d9a6766b9691765343ce213b053efd3a9313a6f87b57ade0a69",
+      "source_sha256": "6a75333e4c0e238ce0ecf3694cdf1562c2143b18d06143bd27fc5ee375367ebb",
+      "size_bytes": 28922
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/opgaven_stitched/exam-long.png",
+      "sha256": "9521a53f78ba0189d305359fd7447b1afae1fbda235d296095b43c517835210d",
+      "source_sha256": "9521a53f78ba0189d305359fd7447b1afae1fbda235d296095b43c517835210d",
+      "size_bytes": 3260211
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/sources/HA-1018-a-23-2-c.pdf",
@@ -19282,15 +19294,15 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/learning/diagnostics.json",
-      "sha256": "0c781fd2d4047b2332cc5613796c984651f240591bcbd03adf95684407452b63",
-      "source_sha256": "0c781fd2d4047b2332cc5613796c984651f240591bcbd03adf95684407452b63",
+      "sha256": "5ea8faae8aabc4d3db712e84307d15d135752e676e79a677e56b5d95ecdcdece",
+      "source_sha256": "5ea8faae8aabc4d3db712e84307d15d135752e676e79a677e56b5d95ecdcdece",
       "size_bytes": 1052808
     },
     {
       "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
-      "sha256": "8d89a5bb3fe556a99399b2fc3ed06575b100efe8a34dbbf8a823707acaa1e820",
-      "source_sha256": "8d89a5bb3fe556a99399b2fc3ed06575b100efe8a34dbbf8a823707acaa1e820",
-      "size_bytes": 9163674
+      "sha256": "162a816b9396575d18fc464016c04f68d786ce3f7186a6d498e82afcbc097ec8",
+      "source_sha256": "162a816b9396575d18fc464016c04f68d786ce3f7186a6d498e82afcbc097ec8",
+      "size_bytes": 9318881
     }
   ],
   "learning_dataset_schema": "2.1",
