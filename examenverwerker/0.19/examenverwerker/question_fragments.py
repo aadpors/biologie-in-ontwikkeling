@@ -8,8 +8,10 @@ visueel worden gecontroleerd voordat de workflow verder mag.
 """
 from __future__ import annotations
 
+from functools import wraps
 from pathlib import Path
 import re
+import threading
 from typing import Any
 
 import fitz
@@ -2206,6 +2208,7 @@ def _first_visual_break(page: fitz.Page, start_y: float, end_limit: float) -> fl
     return min(options) if options else None
 
 
+@_serialize_fragment_generation_by_destination
 def generate_question_fragments(
     pdf_path: str | Path,
     accepted_starts: list[dict[str, Any]],
@@ -2255,7 +2258,9 @@ def generate_question_fragments(
         # Verwijder alleen oude gegenereerde PNG's in deze eigen werkmap.
         # Bronbestanden staan elders en worden nooit gewijzigd of verwijderd.
         for old_file in destination.glob("question-*.png"):
-            old_file.unlink()
+            # Een andere cleanup of externe bestandscontrole kan het bestand
+            # sinds glob() al hebben verwijderd. Dat is geen workflowfout.
+            old_file.unlink(missing_ok=True)
 
         for index, start in enumerate(starts):
             next_start = starts[index + 1] if index + 1 < len(starts) else None
