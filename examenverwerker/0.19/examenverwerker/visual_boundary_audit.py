@@ -257,15 +257,16 @@ def _historical_feedback_baseline(
     image_hash: str,
     feedback_records: list[dict[str, Any]],
     manual_selections: list[dict[str, Any]],
+    source_document_hash: str | None = None,
 ) -> list[dict[str, Any]]:
-    """Herstel alleen automatische grenzen die exact door de eindselectie worden bevestigd.
+    """Herstel oude automatische grenzen die exact door de eindselectie worden bevestigd.
 
-    De gesynchroniseerde export gebruikt exam_key/source_sha256/revision; oudere
-    lokale records kunnen exam_id/source_hash/feedback_id gebruiken. Een
-    De bronhash moet de SHA-256 van exact dezelfde gestitchte afbeelding zijn.
-    Een PDF-hash bewijst niet dat de pixelcoördinaten bij dezelfde afbeelding
-    horen. Ook bij een passende afbeeldingshash moeten de bewaarde correctie-
-    offsets de huidige handmatige eindgrenzen exact reconstrueren.
+    De voorkeur gaat altijd uit naar records met de hash van de gestitchte
+    afbeelding. Oudere exports gebruikten soms de bron-PDF-hash. Die is alleen
+    bruikbaar wanneer de aanroeper óók heeft vastgesteld dat de huidige lange
+    afbeelding exact dezelfde hash heeft als de opgeslagen docentselectie.
+    In beide gevallen moeten de bewaarde offsets de actuele handmatige
+    eindgrenzen exact reconstrueren; anders wordt het voorbeeld verworpen.
     """
     stages = [
         f"fragment_boundaries:{document_type}_stitched_pixels",
@@ -273,7 +274,7 @@ def _historical_feedback_baseline(
     if document_type == "opgaven":
         stages.append("fragment_boundaries:opgaven_stitched_context_pixels")
 
-    latest_by_stage: dict[str, tuple[tuple[int, str, str], dict[str, Any]]] = {}
+    latest_by_stage: dict[str, tuple[tuple[int, int, str, str], dict[str, Any]]] = {}
     for index, record in enumerate(feedback_records):
         if not isinstance(record, dict):
             continue
@@ -285,7 +286,15 @@ def _historical_feedback_baseline(
         elif record_exam_id != local_exam_id:
             continue
         record_hash = str(record.get("source_sha256") or record.get("source_hash") or "")
-        if not image_hash or record_hash != image_hash:
+        if not image_hash:
+            continue
+        if record_hash == image_hash:
+            hash_match_priority = 2
+        elif source_document_hash and record_hash == source_document_hash:
+            # Deze fallback is alleen veilig omdat de aanroeper de actuele
+            # stitchhash al tegen de opgeslagen evidence heeft geverifieerd.
+            hash_match_priority = 1
+        else:
             continue
         stage = str(record.get("stage") or "")
         if stage not in stages:
@@ -295,6 +304,7 @@ def _historical_feedback_baseline(
         except (TypeError, ValueError):
             revision = index
         rank = (
+            hash_match_priority,
             revision,
             str(record.get("reviewed_at") or record.get("created_at") or ""),
             str(record.get("record_key") or ""),
@@ -619,6 +629,14 @@ def build_visual_boundary_audit(
                     )
                     captured_baseline_count += 1
                 elif coordinate_match is True:
+                    source_document_hash = ""
+                    if source_available:
+                        try:
+                            candidate_source_hash = _sha256_file(source_path)
+                        except OSError:
+                            candidate_source_hash = ""
+                        if candidate_source_hash == str(document.get("sha256") or ""):
+                            source_document_hash = candidate_source_hash
                     automatic_selections = _historical_feedback_baseline(
                         exam_key,
                         local_id,
@@ -626,6 +644,7 @@ def build_visual_boundary_audit(
                         image_hash,
                         records,
                         manual_selections,
+                        source_document_hash=source_document_hash,
                     )
                     if automatic_selections:
                         baseline_source = "historical_review_feedback_verified"
