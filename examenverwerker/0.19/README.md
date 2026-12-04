@@ -1,4 +1,6 @@
-# Examenverwerker 0.19.24
+# Examenverwerker 0.19.25
+
+Versie 0.19.25 neemt alle bestaande, goedgekeurde fragmentreviews mee in de leerregistratie. Bij een aantoonbaar passende automatische nulmeting worden automatische en handmatige grenzen vergeleken. Ontbreekt die nulmeting of dekt zij de huidige eindselecties niet volledig, dan worden uitsluitend de handmatige eindgrenzen als visuele referentie vastgelegd. Dit geldt voor opgaven, uitwerkbijlagen, correctievoorschriften en aanvullingen. Verouderde pixelcoördinaten worden overgeslagen. De backfill is herhaalbaar en verandert geen opgeslagen docentselecties.
 
 Versie 0.19.24 voorkomt dat gelijktijdige verzoeken dezelfde vraagfragmentbestanden tegelijk opruimen en opnieuw genereren. De generatie is per examenmap geserialiseerd; een PNG die al verdwenen is tijdens de opruimronde veroorzaakt geen HTTP 500 meer.
 
@@ -10,6 +12,8 @@ Versie 0.19.22 herstelt de koppeling met de gesynchroniseerde historische leerda
 Versie 0.19.20 herstelt Windows-padnormalisatie in de SQLite-export: bestaande documentpaden met Windows-scheidingstekens worden veilig omgezet naar overdraagbare relatieve paden. Nieuwe imports slaan direct platformonafhankelijke paden op. De gegevensoverdracht blijft geschikt voor opeenvolgend werken op meerdere computers. De app maakt een consistente SQLite-momentopname, synchroniseert ook onafgeronde imports, hervat uploads na netwerkstoringen en herstelt gegevens op een tweede computer. Grote bestanden worden gecontroleerd in chunks overgedragen; conflicten blokkeren automatische overschrijving. De handmatige analyseactie vergelijkt automatische voorstellen met docentbeslissingen op veldniveau en maakt een privacybewust analysepakket. De automatische updater bewaart vijf rollbacksets en ondersteunt expliciet terugzetten en hervatten. Versie 0.19.16 herkent de samengestelde bestandsnaamsuffixen `-c-a` en `-c-a1_0` als aanvulling op het correctievoorschrift. De leerdata-export gebruikt de door de docent bevestigde documenttoewijzing als leidend en bewaart afwijkende automatische suggesties afzonderlijk voor diagnostiek. Ontbrekende maximumscorevergelijkingen worden zichtbaar gemaakt en blokkeren de integriteits- en eindcontrole totdat scores opnieuw zijn gecontroleerd. De eerder ontwikkelde leerprofielen blijven intact: per examen, taak en bron-PDF telt alleen de laatst opgeslagen beoordeling mee. De append-only feedbackhistorie blijft bewaard. De detectoren blijven hulpmiddelen voor rangschikking en voorstellen; de docent blijft beslisser.
 
 ## Recente ontwikkelstappen
+
+- **0.19.25:** backfill van bestaande fragmentreviews naar de leerlaag. Alle geldige automatische nulmetingen worden alleen gebruikt als hun afbeeldingshash en volledige vraag-/contextdekking kloppen. Zonder betrouwbare nulmeting worden alleen visuele kenmerken van de huidige handmatige eindgrenzen geregistreerd. De werking is idempotent en overschrijft of verplaatst nooit handmatige fragmentselecties.
 
 - **0.19.21:** grensleren per exacte gestitchte afbeelding. De laatste automatische grensvoorstellen worden alleen vergeleken met de definitieve docentgrenzen als beide bij dezelfde afbeeldingshash horen. De vergelijking gebruikt visuele kenmerken rond boven- en onderranden: volledig witte scheidingsregels, kaders, horizontale lijnen, koppen/titels, herhaalde headers/footers, paginavorm en lokale beelddichtheid. Bij een vernieuwde afbeelding zonder passende automatische nulmeting worden uitsluitend de handmatige eindgrenzen als positieve visuele referentie opgeslagen; er worden dan geen offsets verzonnen of detectorgrenzen achteraf gereconstrueerd. Handmatige referenties kunnen nieuwe voorstellen alleen lokaal, op dezelfde bronpagina en op een passende witte regel helpen plaatsen. Ze activeren nooit de numerieke offsetleerlaag en keuren geen grens automatisch goed.
 
@@ -152,7 +156,7 @@ Na een volledig geslaagde GitHub Actions-test bouwt de ontwikkelbranch automatis
 een Windows-testpakket. Open de [workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml),
 selecteer de meest recente geslaagde run voor branch
 `bouw/examenverwerker-0.19-voorzichtig` en download het artifact
-**examenverwerker-0.19.24-test**. Het artifact bevat de appbestanden direct
+**examenverwerker-0.19.25-test**. Het artifact bevat de appbestanden direct
 (geen tweede ZIP). Pak het artifact één keer uit in een eigen testmap en start
 daarna `start-test.bat`.
 
@@ -165,7 +169,7 @@ beoordeeld en samengevoegd.
 
 - Start de applicatie vanuit deze map met `start.bat` of `start.ps1`. De scripts tonen bij het starten de versie en de lokale URL.
 - De startprocedure zoekt een vrije poort vanaf 8000 tot en met 8010. Als bijvoorbeeld een oudere instantie nog op poort 8000 draait, wordt deze niet afgesloten; de nieuwe instantie start op 8001. De browser wordt naar de nieuwe instantie geleid.
-- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.24** staan.
+- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.25** staan.
 - Als geen vrije poort wordt gevonden, sluit dan een oude lokale examenverwerker en start opnieuw. Er worden nooit automatisch bestaande processen beëindigd.
 
 
@@ -215,7 +219,7 @@ Gebruik de eenmalige herstelprocedure. Deze omzeilt de verouderde updater en de 
 1. Sluit de Examenverwerker volledig af.
 2. Download [repair-analysis-ui.ps1](https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.19-voorzichtig/examenverwerker/0.19/tools/repair-analysis-ui.ps1) naar de map `tools` van je bestaande installatie.
 3. Open PowerShell in de hoofdmap van Examenverwerker 0.19 (de map waarin `start.bat` staat) en voer uit: `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\repair-analysis-ui.ps1`.
-4. Ga alleen verder wanneer het script **HERSTEL GESLAAGD** en versie **0.19.24** meldt. Start daarna `start.bat`.
+4. Ga alleen verder wanneer het script **HERSTEL GESLAAGD** en versie **0.19.25** meldt. Start daarna `start.bat`.
 
 Het script stopt zonder wijzigingen wanneer het niet de juiste programmamap herkent of wanneer een bewuste rollbackpauze actief is. Het maakt terugvalkopieën in `%LOCALAPPDATA%\Examenverwerker\repair-backups\`. De SQLite-database, examenbestanden, synchronisatiegegevens en virtuele omgeving worden niet gewijzigd.
 
