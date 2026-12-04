@@ -10,6 +10,7 @@ from examenverwerker.question_analysis import (
     detect_question_type,
     detect_visual_answer_options,
     build_question_analysis_feedback,
+    validate_question_analysis,
 )
 
 
@@ -60,6 +61,62 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         self.assertNotIn("automatisch", str(feedback))
         self.assertNotIn("docentcorrectie", str(feedback))
         self.assertNotIn("image_data", str(feedback))
+
+    def test_closed_answer_form_survives_validation_and_is_tracked_without_exporting_text(self):
+        phrase = "periode a / periode b"
+        payload = {
+            "questions": [{
+                "question_number": 1,
+                "automatic_analysis": {
+                    "question_type": "open",
+                    "closed_answer_form": None,
+                    "max_points": 2,
+                    "options": [],
+                },
+            }],
+        }
+        review = validate_question_analysis({
+            "questions": [{
+                "question_number": 1,
+                "question_type": "gesloten",
+                "closed_answer_form": phrase,
+                "max_points": 2,
+                "options": [],
+                "reviewed": True,
+            }],
+        }, {1})
+        self.assertEqual(review["questions"][0]["closed_answer_form"], phrase)
+
+        feedback = build_question_analysis_feedback(payload, review)
+        self.assertFalse(feedback["automatic"]["questions"]["1"]["closed_answer_form_present"])
+        self.assertTrue(feedback["accepted"]["questions"]["1"]["closed_answer_form_present"])
+        self.assertTrue(feedback["accepted"]["questions"]["1"]["closed_answer_form_changed"])
+        self.assertEqual(feedback["summary"]["closed_answer_form_corrections"], 1)
+        self.assertNotIn(phrase, str(feedback))
+
+        # Een oude of onbedoelde vorm wordt niet aan een open vraag gekoppeld.
+        open_review = validate_question_analysis({
+            "questions": [{
+                "question_number": 1,
+                "question_type": "open",
+                "closed_answer_form": phrase,
+                "max_points": 2,
+                "options": [],
+                "reviewed": True,
+            }],
+        }, {1})
+        self.assertIsNone(open_review["questions"][0]["closed_answer_form"])
+
+    def test_closed_answer_form_reaches_the_review_ui_and_reopen_endpoint(self):
+        root = Path(__file__).parents[1]
+        app_js = root.joinpath("static", "app.js").read_text(encoding="utf-8")
+        main_py = root.joinpath("examenverwerker", "main.py").read_text(encoding="utf-8")
+        self.assertIn('data-closed-answer-form="${number}"', app_js)
+        self.assertIn("detected.closed_answer_form", app_js)
+        self.assertIn("closed_answer_form:questionType", app_js)
+        self.assertIn("detect_closed_answer_form", main_py)
+        self.assertIn('"closed_answer_form": closed_form', main_py)
+        self.assertIn('"closed_answer_form": question.get("closed_answer_form")', main_py)
 
     def test_question_analysis_feedback_is_not_created_without_automatic_baseline(self):
         payload = {"questions": [{"question_number": 1}]}
