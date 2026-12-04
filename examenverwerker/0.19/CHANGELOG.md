@@ -1,4 +1,8 @@
-# Examenverwerker 0.19.30
+# Examenverwerker 0.19.31
+
+## 0.19.31 — combinatietabellen bij gesloten antwoordvormen behouden
+- Bewaar expliciet herkende A-F-antwoordopties wanneer de vraagtekst ook een gesloten antwoordpaar bevat, zoals "aangeboren / verworven". Het antwoordpaar blijft beschikbaar als gesloten antwoordvorm, maar vervangt geen bestaande tabelkeuzes.
+- Voeg een regressietest toe op HAVO 2024 tijdvak 2, vraag 26: zes combinaties A-F blijven behouden terwijl het vraagtype "gesloten" en de antwoordvorm "aangeboren / verworven" worden herkend.
 
 ## 0.19.30 — grensoffsets gelijk wegen per onafhankelijk examen
 - Bereken grensoffsets eerst als mediaan binnen ieder examen en daarna als mediaan over de onafhankelijke examens. Eén examen met veel vragen krijgt zo niet meer gewicht dan een examen met weinig vragen.

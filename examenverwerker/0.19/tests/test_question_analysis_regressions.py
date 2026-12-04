@@ -272,6 +272,54 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         self.assertIn(".analysis-crop-crosshair.vertical", app_css)
 
 
+    def test_closed_table_preserves_explicit_combination_options(self):
+        # HAVO 2024 tijdvak 2, vraag 26: the stem contains the closed pair
+        # "aangeboren / verworven", but the table has six explicit A-F
+        # combinations. The answer form is closed; the six choices must remain.
+        text = (
+            "Welke cellen produceren antistoffen? En behoren deze cellen tot de "
+            "aangeboren (aspecifieke) afweer of tot de verworven (specifieke) afweer?\n"
+            "productie antistoffen        afweer\n"
+            "A   cytotoxische T-cellen     aangeboren\n"
+            "B   cytotoxische T-cellen     verworven\n"
+            "C   plasmacellen              aangeboren\n"
+            "D   plasmacellen              verworven\n"
+            "E   T-helpercellen            aangeboren\n"
+            "F   T-helpercellen            verworven"
+        )
+        expected = [
+            ("A", "cytotoxische T-cellen     aangeboren"),
+            ("B", "cytotoxische T-cellen     verworven"),
+            ("C", "plasmacellen              aangeboren"),
+            ("D", "plasmacellen              verworven"),
+            ("E", "T-helpercellen            aangeboren"),
+            ("F", "T-helpercellen            verworven"),
+        ]
+
+        detected_options = detect_options(text)
+        self.assertEqual(
+            [(item["letter"], item["text"]) for item in detected_options],
+            expected,
+        )
+        question_type, _reason = detect_question_type(text, detected_options)
+        self.assertEqual(question_type, "gesloten")
+
+        analysed = analyse_questions({"questions": [{
+            "question_number": 26,
+            "extracted_text": text,
+            "segments": [],
+            "image_paths": [],
+        }]})["questions"][0]
+
+        self.assertEqual(analysed["question_type"], "gesloten")
+        self.assertEqual(
+            [(item["letter"], item["text"]) for item in analysed["options"]],
+            expected,
+        )
+        self.assertEqual(
+            analysed["closed_answer_form"], "aangeboren / verworven"
+        )
+
     def test_vwo_2023_period_1_closed_answer_categories_are_detected(self):
         cases = [
             (
