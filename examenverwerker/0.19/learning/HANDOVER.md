@@ -345,16 +345,24 @@ Dit zijn afzonderlijke visuele families, geen algemene correctie voor alle exame
 
 ### Versie, herstelprocedure en CI
 - Applicatieversie is verhoogd naar **0.19.30**. README, changelog, startbestanden, Windows-rooktest en GitHub Actions-testartifact zijn gelijkgetrokken op deze versie.
-- `tools/repair-analysis-ui.ps1` neemt nu ook `examenverwerker/learning.py` mee, en controleert vóór en na installatie of `_exam_balanced_median` aanwezig is. Contracttests bewaken dit.
+- `tools/repair-analysis-ui.ps1` neemt nu ook `examenverwerker/learning.py` mee en controleert vóór en na installatie of `_exam_balanced_median` aanwezig is. De herstelprocedure controleert daarnaast de exacte programmaversie en maakt eerst terugvalkopieën; examendata en gedeelde gegevensmappen worden niet aangepast.
 - Codecommit `92eaf24823dfc3afcc9f86d836211c3d7dc6dc55`: examengelijk gewogen offsetprofielen.
 - Testcommit `27921ce5ff17299b8a371f1fe9a29ac6af455856`: regressietest voor één examen met veel voorbeelden tegenover twee onafhankelijke examens.
 - Release-/versiecommit `a25b6f5704c21e8c818445270811a31a73925ccd`: versie 0.19.30, changelog, herstelprocedure, Windows-contracts en artifactnaam.
-- GitHub Actions-run **47431836384**: Linux-job geslaagd — volledige Python-testsuite, JavaScript-controle en diagnose op een echt VWO-examen. De Windows-starttest en de bouw/upload van het draagbare testpakket waren bij het schrijven van deze overdracht nog bezig. Noteer de Windows-job en artifact-ID pas als afgerond na controle van de uiteindelijke runstatus.
-- De gebruiker heeft versie 0.19.30 nog niet op de eigen Windows-installatie getest. Een geslaagde CI-rooktest vervangt die praktijktest niet.
+- Herstelcorrectiecommit `a34df7881c655b95466c9e9046247e357dc80596`: twee achtergebleven escaped versievergelijkingen in `repair-analysis-ui.ps1` zijn aangepast van 0.19.29 naar 0.19.30.
+- Contracttestcommit `3dad4a7556ad62ac7ef901e2749b57c8ca84fbdc`: de versieassertion voor de herstelregex in `test_frontend_bugfix_contracts.py` is aangepast naar 0.19.30.
+- Contracttestcommit `9b60f1724a8e6b3affec685a07a7cf6f050be637`: ook de tweede, oudere herstelregex-assertion in dezelfde testmodule is aangepast naar 0.19.30. Dit is de actuele codebranch-head vóór deze handover-update.
+- Tussenliggende Windows-run `47431863025` faalde omdat het herstelbestand nog de regexversie 0.19.29 controleerde; de herstelprocedure had toen nog geen programmabestanden gewijzigd. Run `47432669053` faalde vervolgens in twee tests die nog 0.19.29 verwachtten. Beide oorzaken zijn hierboven gecorrigeerd; baseer de eindstatus uitsluitend op de laatste volledige run.
+- Laatste volledige GitHub Actions-run: **47432968289**, commit `9b60f1724a8e6b3affec685a07a7cf6f050be637`, conclusie **success** op 4 december 2026 om 21:57:26 UTC.
+- Linux-job `145390749861`: **392 Python-tests geslaagd**, JavaScript-syntaxis geslaagd en diagnose op een echt VWO-examen geslaagd. Het inhoudsvrije diagnose-artifact is geüpload.
+- Windows-job `145391545121`: de eenmalige herstelprocedure meldde **HERSTEL GESLAAGD**; Windows-starttest geslaagd op `http://127.0.0.1:8000`, met versie **0.19.30** en een lege, geïsoleerde bibliotheek. Het schone draagbare testpakket is opgebouwd en geüpload.
+- Testpakket: artifact **`examenverwerker-0.19.30-test`**, ID `15895530208`, **884.148 bytes**, SHA-256 `bb3fb7cb45702675570e470d914b817ede519534f95f47f5728c7c10c70e5522`. Download: https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/47432968289/artifacts/15895530208
+- Diagnosepakket: artifact **`examenverwerker-019-diagnostics`**, ID `15894635653`, **6.298.542 bytes**, SHA-256 `ef9f348f37fdf13e0806195820d74ade00e8699fbb108a3507b21c197ccc0279`. Download: https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/47432968289/artifacts/15894635653
+- De gebruiker heeft versie 0.19.30 nog niet op de eigen Windows-installatie getest. De geslaagde CI-rooktest bewijst dat de herstelprocedure, Windows-start en testpakket technisch werken; zij vervangt de praktijktest op de eigen computer niet.
 
 ### Vervolgprotocol
-1. Controleer eerst of Actions-run 47431836384 inmiddels volledig is afgerond. Leg de eindstatus van de Windows-job en de artifact-ID van `examenverwerker-0.19.30-test` vast.
-2. Laat de docent de 0.19.30-testversie op Windows beoordelen voordat deze als praktijkgevalideerd wordt beschouwd.
+1. Laat de docent het artifact `examenverwerker-0.19.30-test` op Windows testen in een eigen testmap en gebruik uitsluitend `start-test.bat`. De testbibliotheek is geïsoleerd; behandel dit niet als productie-update.
+2. Controleer na de praktijktest de gesloten antwoordvormen bij VWO 2023 tijdvak 1 vragen 17, 18 en 20, inclusief opslaan en heropenen. Controleer daarnaast een herkenning die lokale OCR nodig heeft.
 3. Synchroniseer nieuwe feedback pas na die praktijktest; overschrijf geen bestaande handmatige selecties.
-4. Hervat daarna de examengerichte audit van vraagstarts, vraagtype-/optieherkenning en fragmentgrenzen. Houd de 12 volledige examens gescheiden van het gedeeltelijke examen en de 3 bron-only imports.
+4. Hervat de examengerichte audit van vraagstarts, vraagtype-/optieherkenning en fragmentgrenzen. Houd de 12 volledige examens gescheiden van het gedeeltelijke examen en de 3 bron-only imports.
 5. Voeg alleen detectorwijzigingen toe wanneer een terugkerend patroon uit meerdere onafhankelijke examens met betrouwbare bron-/beeldidentiteit is onderbouwd. Gebruik per-examenweging en positieve én negatieve regressietests. Laat automatische nulmetingen en handmatige eindresultaten strikt gescheiden.
