@@ -469,8 +469,12 @@ def _boundary_baseline_covers_review(
         for number in item.get("question_numbers", [])
         if isinstance(number, int) and not isinstance(number, bool)
     }
-    if not expected_questions.issubset(available_questions):
-        return False
+    if expected_questions:
+        # Contexten kunnen handmatig zijn toegevoegd, samengevoegd of anders
+        # gegroepeerd dan het oorspronkelijke automatische voorstel. Dat mag
+        # geldige vraaggrenzen niet blokkeren: contextfeedback wordt hieronder
+        # alleen per exact overeenkomende groep gekoppeld.
+        return expected_questions.issubset(available_questions)
 
     expected_contexts = {
         tuple(sorted({
@@ -486,7 +490,7 @@ def _boundary_baseline_covers_review(
         }))
         for item in baseline if item.get("type") == "context"
     }
-    return expected_contexts.issubset(available_contexts)
+    return bool(expected_contexts) and expected_contexts.issubset(available_contexts)
 
 
 def _record_paired_stitched_review_feedback(
@@ -730,6 +734,7 @@ def _backfill_manual_fragment_learning(
                     image_hash,
                     records,
                     selections,
+                    source_document_hash=str(document.get("sha256") or ""),
                 )
                 baseline_source = "historical_review_feedback_verified"
 
