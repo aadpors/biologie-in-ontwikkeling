@@ -1,4 +1,12 @@
-# Examenverwerker 0.19.26
+# Examenverwerker 0.19.27
+
+## 0.19.27 — historische grenscorrecties veilig hergebruiken
+- Herken oude feedbackrecords die aan de bron-PDF-hash waren gekoppeld, maar uitsluitend wanneer de huidige bron-PDF-hash én de opgeslagen hash van de lange afbeelding onafhankelijk overeenkomen.
+- Herstel een oude automatische nulmeting alleen per fragment wanneer de bewaarde offsets de actuele handmatige boven- en ondergrens exact reconstrueren.
+- Laat handmatig toegevoegde of samengevoegde contextgroepen geen volledig beschikbare vraaggrenzen blokkeren. Contexten zonder een exact overeenkomend automatisch voorstel blijven als handmatige visuele referenties beschikbaar.
+- Geef bij het kiezen van historische feedback altijd voorrang aan een record met een exacte hash van de lange afbeelding boven een ouder record met alleen de PDF-hash.
+- Voeg regressietests toe voor hashvalidatie, exacte reconstructie, gedeeltelijke contextdekking en gecombineerde automatische/handmatige contextfeedback.
+
 
 - Uitgebreide visuele kenmerken rond fragmentgrenzen: kaders inclusief plaatsing en breedte, afstand tot titels en tekstregels, witruimte, lijnen en beeldvulling op twee schalen.
 - Nieuwe vergelijkingslaag vindt structureel vergelijkbare grenssituaties, ook als niet alle kenmerken exact gelijk zijn. De belangrijkste structurele kenmerken wegen zwaarder dan lokale beeldruis.
