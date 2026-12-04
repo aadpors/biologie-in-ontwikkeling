@@ -2,6 +2,7 @@
 
 Per examen staat een afzonderlijk bestand BRONVERMELDING.md. Het centrale register vermeldt de auteur volgens de PDF-metadata en instanties die op de eerste pagina's zijn aangetroffen.
 
+- 7460367b61ceebaac46b — ha-1018-a-23-2
 - 7f26bfa4f9c0d327c232 — VW-1018-a-23-2
 - 17d02f9047462a871354 — vw-1018-a-23-1
 - fbb8b2b8145b9e89f6a4 — ha-1018-a-24-2
