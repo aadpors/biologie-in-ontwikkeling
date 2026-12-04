@@ -1641,5 +1641,95 @@ class VisualBoundaryAuditTests(unittest.TestCase):
             )
 
 
+    def test_similar_visual_layouts_learn_across_exams_when_exact_keys_differ(self):
+        from examenverwerker.learning import _visual_edge_profile
+
+        base = {
+            "page_shape": "portrait", "page_zone": "middle",
+            "page_furniture_region": "none", "white_band": "broad",
+            "horizontal_rule": "none", "rule_distance": "far",
+            "frame_edge": "yes", "frame_position": "inner", "frame_span": "wide",
+            "heading_style": "large_bold", "heading_side": "below",
+            "heading_distance": "near", "inner_text_distance": "near",
+            "outer_text_distance": "far", "structural_text_side": "inner",
+            "repeated_furniture": "none", "inner_ink_density": "medium",
+            "outer_ink_density": "low", "inner_ink_density_wide": "medium",
+            "outer_ink_density_wide": "low",
+        }
+        records = []
+        corrections = [
+            ("exam-a", -6, "left", "below"),
+            ("exam-a", -8, "inner", "above"),
+            ("exam-b", -7, "left", "above"),
+            ("exam-b", -5, "inner", "below"),
+            ("exam-c", -9, "left", "above"),
+        ]
+        for index, (exam_id, offset, frame_position, heading_side) in enumerate(corrections):
+            features = {
+                **base, "frame_position": frame_position,
+                "heading_side": heading_side,
+            }
+            records.append({
+                "exam_id": exam_id,
+                "stage": "fragment_boundaries:opgaven_stitched_pixels",
+                "source_hash": f"pdf-{exam_id}",
+                "accepted": {"examples": [{
+                    "start_offset": offset,
+                    "start_layout_features": features,
+                }]},
+            })
+
+        profile = build_boundary_learning_profile(records)["opgaven_stitched_pixels"]
+        candidate_features = {
+            **base, "frame_position": "right", "heading_side": "below",
+        }
+        learned = _visual_edge_profile(profile, "top", candidate_features)
+        self.assertIsNotNone(learned)
+        self.assertEqual(learned["match_level"], "similar_structure")
+        self.assertEqual(learned["independent_exams"], 3)
+        self.assertEqual(learned["median_offset"], -7)
+
+        adjusted = apply_stitched_boundary_learning(
+            [{
+                "id": "q1", "type": "vraag", "top": 100, "bottom": 300,
+                "question_numbers": [1],
+                "start_layout_features": candidate_features,
+                "end_layout_features": {},
+            }],
+            profile, [[90, 93], [300, 304]], 500,
+        )
+        self.assertEqual(adjusted[0]["top"], 93)
+        self.assertTrue(adjusted[0]["learning_adjusted"])
+        self.assertEqual(adjusted[0]["learning_boundary_sources"]["top"], "visual")
+
+    def test_similar_visual_layout_learning_requires_three_independent_exams(self):
+        base = {
+            "page_shape": "portrait", "page_zone": "middle",
+            "page_furniture_region": "none", "white_band": "broad",
+            "horizontal_rule": "none", "rule_distance": "far",
+            "frame_edge": "yes", "frame_position": "inner", "frame_span": "wide",
+            "heading_style": "large_bold", "heading_side": "below",
+            "heading_distance": "near", "inner_text_distance": "near",
+            "outer_text_distance": "far", "structural_text_side": "inner",
+            "repeated_furniture": "none", "inner_ink_density": "medium",
+            "outer_ink_density": "low", "inner_ink_density_wide": "medium",
+            "outer_ink_density_wide": "low",
+        }
+        records = []
+        for index in range(6):
+            records.append({
+                "exam_id": f"exam-{index % 2}",
+                "stage": "fragment_boundaries:opgaven_stitched_pixels",
+                "source_hash": f"pdf-{index}",
+                "accepted": {"examples": [{
+                    "start_offset": -7,
+                    "start_layout_features": {**base, "frame_position": "left" if index % 2 else "right"},
+                }]},
+            })
+        profile = build_boundary_learning_profile(records)["opgaven_stitched_pixels"]
+        from examenverwerker.learning import _visual_edge_profile
+        self.assertIsNone(_visual_edge_profile(profile, "top", base))
+
+
 if __name__ == "__main__":
     unittest.main()
