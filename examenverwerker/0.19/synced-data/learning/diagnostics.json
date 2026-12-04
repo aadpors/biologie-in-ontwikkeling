@@ -12,7 +12,7 @@
       "cv_starts": 9,
       "eindcontrole": 9,
       "metadata": 10,
-      "opgaven_analyse": 9,
+      "opgaven_analyse": 10,
       "opgaven_fragments": 10,
       "opgaven_starts": 10,
       "publicatie": 9,
@@ -20,8 +20,8 @@
       "snippets": 9,
       "supplement_fragments": 9,
       "supplement_starts": 9,
-      "uitwerk_fragments": 9,
-      "uitwerk_starts": 9
+      "uitwerk_fragments": 10,
+      "uitwerk_starts": 10
     }
   },
   "feedback_summary": {
