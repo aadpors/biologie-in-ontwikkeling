@@ -10411,6 +10411,9 @@
             "reviewed_all_pages": true
           }
         },
+        "eindcontrole": {
+          "status": "pending"
+        },
         "metadata": {
           "status": "complete",
           "evidence": {
