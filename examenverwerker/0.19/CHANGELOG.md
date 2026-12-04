@@ -1,5 +1,9 @@
 # Examenverwerker 0.19.29
 
+## Aanvullende leerdata-normalisatie
+- Negeer bij de vraagoptievergelijking een standaardlabel tekst wanneer de optie geen tekst of afbeelding bevat. Dit voorkomt dat lege standaardvelden als docentcorrectie in de leerfrequenties belanden.
+- Pas dezelfde normalisatie toe in de inhoudsvrije samenvatting, de historische feedbackexport en de gewijzigde-veldenanalyse.
+- Voeg regressietests toe voor zowel feedbackrecords als geaggregeerde leerpatronen.
 ## 0.19.29 — gesloten antwoordvormen bewaren en opnieuw herkennen
 - Bewaar het concrete antwoordvormlabel (zoals periode a / periode b, aangeboren / verworven en stimulering / remming) bij de vraagtypecontrole; de validatielaag filtert het niet langer weg.
 - Geef de antwoordvorm ook terug vanuit de herdetectieroute wanneer het vraagtype handmatig op gesloten wordt gezet. Herken de vorm aanvullend via lokale OCR wanneer de PDF-tekstlaag tekortschiet.
