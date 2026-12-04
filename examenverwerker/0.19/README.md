@@ -1,6 +1,6 @@
-# Examenverwerker 0.19.26
+# Examenverwerker 0.19.27
 
-Versie 0.19.26 leert fragmentgrenzen niet alleen uit pixelverschillen, maar ook uit de structurele overeenkomst van de lange afbeelding: positie en omvang van kaders, witruimte, lijnen, titels, tekstafstand, headers/footers en lokale beeldstructuur. Bij voldoende vergelijkbare voorbeelden uit minimaal drie onafhankelijke examens worden vergelijkbare visuele families gebruikt; examens wegen daarbij gelijk, zodat één omvangrijk examen het leerprofiel niet domineert. Nieuwe voorstellen blijven voorstellen en handmatige beslissingen blijven leidend.
+Versie 0.19.27 maakt historische grenscorrecties opnieuw bruikbaar voor automatisch leren. Oude feedback die de bron-PDF-hash opsloeg, kan nu worden gekoppeld aan de huidige gestitchte afbeelding wanneer de bron-PDF-hash aantoonbaar overeenkomt, de afbeeldingshash exact gelijk is aan de opgeslagen docentselectie en de opgeslagen offsets de handmatige eindgrenzen exact reconstrueren. Bij opgaven blokkeren handmatig toegevoegde of samengevoegde contextgroepen geen volledig beschikbare vraaggrenzen. Niet-overeenkomende contextgroepen worden apart als handmatige visuele referenties bewaard. De structurele leerlaag uit 0.19.27 blijft actief, zonder automatische goedkeuring of wijziging van handmatige grenzen.
 
 Versie 0.19.25 neemt alle bestaande, goedgekeurde fragmentreviews mee in de leerregistratie. Bij een aantoonbaar passende automatische nulmeting worden automatische en handmatige grenzen vergeleken. Ontbreekt die nulmeting of dekt zij de huidige eindselecties niet volledig, dan worden uitsluitend de handmatige eindgrenzen als visuele referentie vastgelegd. Dit geldt voor opgaven, uitwerkbijlagen, correctievoorschriften en aanvullingen. Verouderde pixelcoördinaten worden overgeslagen. De backfill is herhaalbaar en verandert geen opgeslagen docentselecties.
 
@@ -158,7 +158,7 @@ Na een volledig geslaagde GitHub Actions-test bouwt de ontwikkelbranch automatis
 een Windows-testpakket. Open de [workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml),
 selecteer de meest recente geslaagde run voor branch
 `bouw/examenverwerker-0.19-voorzichtig` en download het artifact
-**examenverwerker-0.19.26-test**. Het artifact bevat de appbestanden direct
+**examenverwerker-0.19.27-test**. Het artifact bevat de appbestanden direct
 (geen tweede ZIP). Pak het artifact één keer uit in een eigen testmap en start
 daarna `start-test.bat`.
 
@@ -171,7 +171,7 @@ beoordeeld en samengevoegd.
 
 - Start de applicatie vanuit deze map met `start.bat` of `start.ps1`. De scripts tonen bij het starten de versie en de lokale URL.
 - De startprocedure zoekt een vrije poort vanaf 8000 tot en met 8010. Als bijvoorbeeld een oudere instantie nog op poort 8000 draait, wordt deze niet afgesloten; de nieuwe instantie start op 8001. De browser wordt naar de nieuwe instantie geleid.
-- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.26** staan.
+- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.27** staan.
 - Als geen vrije poort wordt gevonden, sluit dan een oude lokale examenverwerker en start opnieuw. Er worden nooit automatisch bestaande processen beëindigd.
 
 
@@ -221,7 +221,7 @@ Gebruik de eenmalige herstelprocedure. Deze omzeilt de verouderde updater en de 
 1. Sluit de Examenverwerker volledig af.
 2. Download [repair-analysis-ui.ps1](https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.19-voorzichtig/examenverwerker/0.19/tools/repair-analysis-ui.ps1) naar de map `tools` van je bestaande installatie.
 3. Open PowerShell in de hoofdmap van Examenverwerker 0.19 (de map waarin `start.bat` staat) en voer uit: `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\repair-analysis-ui.ps1`.
-4. Ga alleen verder wanneer het script **HERSTEL GESLAAGD** en versie **0.19.26** meldt. Start daarna `start.bat`.
+4. Ga alleen verder wanneer het script **HERSTEL GESLAAGD** en versie **0.19.27** meldt. Start daarna `start.bat`.
 
 Het script stopt zonder wijzigingen wanneer het niet de juiste programmamap herkent of wanneer een bewuste rollbackpauze actief is. Het maakt terugvalkopieën in `%LOCALAPPDATA%\Examenverwerker\repair-backups\`. De SQLite-database, examenbestanden, synchronisatiegegevens en virtuele omgeving worden niet gewijzigd.
 
