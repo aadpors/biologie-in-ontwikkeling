@@ -5,6 +5,7 @@ import json
 import unittest
 
 from examenverwerker.learning_diagnostics import (
+    _content_free_feedback_parts,
     build_manual_analysis_package,
     summarize_workflow_decisions,
 )
@@ -106,6 +107,44 @@ class ManualAnalysisPackageTests(unittest.TestCase):
         self.assertNotIn("private form label", rendered)
         self.assertNotIn("Private context title", rendered)
         self.assertNotIn("local-row-id", rendered)
+
+    def test_old_empty_option_type_metadata_is_normalised_before_feedback_export(self):
+        automatic = {
+            "questions": {
+                "1": {
+                    "question_type": "meerkeuze",
+                    "max_points": 1,
+                    "options": [{"letter": "A", "has_text": False, "has_image": False}],
+                },
+            },
+        }
+        accepted = {
+            "questions": {
+                "1": {
+                    "question_type": "meerkeuze",
+                    "max_points": 1,
+                    "options": [{
+                        "letter": "A",
+                        "has_text": False,
+                        "has_image": False,
+                        "option_type": "tekst",
+                    }],
+                    "option_text_changed": False,
+                },
+            },
+        }
+        safe_automatic, safe_accepted, summary = _content_free_feedback_parts(
+            "question_analysis:opgaven",
+            automatic,
+            accepted,
+            {},
+        )
+        self.assertEqual(
+            safe_automatic["questions"]["1"]["options"],
+            safe_accepted["questions"]["1"]["options"],
+        )
+        self.assertNotIn("option_type", safe_accepted["questions"]["1"]["options"][0])
+        self.assertEqual(summary["option_text_corrections"], 0)
 
     def test_package_contains_review_patterns_but_no_local_or_exam_content(self):
         records = [
