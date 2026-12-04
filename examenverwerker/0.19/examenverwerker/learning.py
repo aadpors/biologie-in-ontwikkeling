@@ -619,7 +619,7 @@ def _manual_reference_match(
         if not isinstance(reference, dict):
             continue
         similarity, coverage = _visual_feature_similarity(reference, features)
-        if similarity >= 0.72 and coverage >= 0.55:
+        if similarity >= 0.72 and coverage >= 0.68:
             scored.append((similarity, case))
     if scored:
         best = max(score for score, _case in scored)
