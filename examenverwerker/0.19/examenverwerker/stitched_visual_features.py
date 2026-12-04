@@ -324,6 +324,65 @@ def boundary_visual_features(
     page_zone = "upper" if relative_y < 0.33 else "middle" if relative_y < 0.67 else "lower"
     furniture_region = "header" if relative_y <= 0.14 else "footer" if relative_y >= 0.86 else "none"
 
+    # Beschrijf ook de compositie van de volledige bronpagina binnen de lange
+    # afbeelding. Zo leert de detector onderscheid maken tussen bijvoorbeeld
+    # een pagina met één groot kader, meerdere kaders of veel losse tekstregels.
+    def zone_for_y(value: float) -> str:
+        relative = (float(value) - float(page["top"])) / page_height
+        return "upper" if relative < 0.33 else "lower" if relative >= 0.67 else "middle"
+
+    frame_zones = [
+        zone_for_y((float(frame["top"]) + float(frame["bottom"])) / 2)
+        for frame in page.get("frame_spans", [])
+    ]
+    if not frame_zones:
+        page_frame_pattern = "none"
+    elif len(frame_zones) > 1:
+        page_frame_pattern = "multiple"
+    else:
+        page_frame_pattern = frame_zones[0]
+
+    rule_zones = [
+        zone_for_y(float(rule["y"]))
+        for rule in page.get("horizontal_rules", [])
+    ]
+    page_rule_pattern = (
+        "none" if not rule_zones else
+        "multiple" if len(set(rule_zones)) > 1 or len(rule_zones) > 2 else
+        rule_zones[0]
+    )
+    heading_positions = [
+        (float(line["top"]) + float(line["bottom"])) / 2
+        for line in page["text_lines"]
+        if line.get("heading_style") != "plain"
+    ]
+    heading_zones = [zone_for_y(value) for value in heading_positions]
+    page_heading_pattern = (
+        "none" if not heading_zones else
+        "multiple" if len(set(heading_zones)) > 1 or len(heading_zones) > 2 else
+        heading_zones[0]
+    )
+    text_line_count = len(page["text_lines"])
+    page_text_density = (
+        "sparse" if text_line_count <= 10 else
+        "medium" if text_line_count <= 28 else "dense"
+    )
+    line_midpoints = sorted(
+        (float(line["top"]) + float(line["bottom"])) / 2
+        for line in page["text_lines"]
+    )
+    line_gaps = [
+        (second - first) / page_height
+        for first, second in zip(line_midpoints, line_midpoints[1:])
+        if second > first
+    ]
+    median_gap = sorted(line_gaps)[len(line_gaps) // 2] if line_gaps else None
+    page_whitespace_rhythm = (
+        "unknown" if median_gap is None else
+        "compact" if median_gap < 0.018 else
+        "spacious" if median_gap > 0.05 else "regular"
+    )
+
     nearest_line = None
     line_distance = None
     nearest_structural_line = None
@@ -466,6 +525,11 @@ def boundary_visual_features(
             "inner" if nearest_structural_line and nearest_structural_line["preferred_side"]
             else "outer" if nearest_structural_line else "none"
         ),
+        "page_frame_pattern": page_frame_pattern,
+        "page_rule_pattern": page_rule_pattern,
+        "page_heading_pattern": page_heading_pattern,
+        "page_text_density": page_text_density,
+        "page_whitespace_rhythm": page_whitespace_rhythm,
     }
 
 
