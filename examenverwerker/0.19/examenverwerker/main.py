@@ -144,7 +144,7 @@ _VISUAL_BOUNDARY_VALUES = {
     "outer_ink_density": {"unknown", "low", "medium", "high"},
     "inner_ink_density_wide": {"unknown", "low", "medium", "high"},
     "outer_ink_density_wide": {"unknown", "low", "medium", "high"},
-    "frame_position": {"none", "full", "left", "right", "inner"},
+    "frame_position": {"none", "full", "inset", "left", "right", "inner"},
     "frame_span": {"none", "wide", "medium", "narrow"},
     "rule_distance": {"none", "touching", "near", "mid", "far"},
     "heading_distance": {"none", "touching", "near", "mid", "far"},
