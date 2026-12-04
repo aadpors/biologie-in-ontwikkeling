@@ -1,5 +1,12 @@
-# Examenverwerker 0.19.27
+# Examenverwerker 0.19.28
 
+## 0.19.28 — vergelijkbare grensreferenties nauwkeuriger toepassen
+- Vergelijk bij handmatige visuele referenties niet alleen de familieklasse, maar ook de sterkte van de overeenkomst tussen de huidige grens en nabije witte regels.
+- Verplaats een bestaande voorstelgrens binnen maximaal 40 pixels en op dezelfde bronpagina alleen wanneer de kandidaat aantoonbaar beter past; bij vergelijkbare families geldt minimaal 0,06 scoreverbetering.
+- Behoud de voorrang van exacte en kernfamilies, de controle op voldoende onafhankelijke examens, de overlapbeveiliging en de onveranderde handmatige selecties.
+- Voeg een regressietest toe voor het geval waarin zowel de bestaande grens als de kandidaat op de brede vergelijkbare familie aansluiten, maar de kandidaat duidelijk beter past.
+
+## 0.19.27 — historische grenscorrecties veilig hergebruiken
 ## 0.19.27 — historische grenscorrecties veilig hergebruiken
 - Herken oude feedbackrecords die aan de bron-PDF-hash waren gekoppeld, maar uitsluitend wanneer de huidige bron-PDF-hash én de opgeslagen hash van de lange afbeelding onafhankelijk overeenkomen.
 - Herstel een oude automatische nulmeting alleen per fragment wanneer de bewaarde offsets de actuele handmatige boven- en ondergrens exact reconstrueren.
