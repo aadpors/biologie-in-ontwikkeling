@@ -103,13 +103,13 @@ Dit betekent **niet** dat 13 examens volledig zijn verwerkt. Het gedeeltelijke H
 Gebruik `reviewed_exam_count` dus niet als maat voor volledige verwerking. Controleer de afzonderlijke stapstatussen en gebruik de definitie uit §2.1. Dit onderscheid moet bij toekomstige wijzigingen in de exportcode expliciet behouden of verbeterd worden.
 
 Ook:
-- `feedback_record_count = 188` telt opgeslagen feedbackrecords inclusief historische revisies; dit is geen aantal examens en geen aantal actuele reviews.
+- `feedback_record_count = 189` telt opgeslagen feedbackrecords inclusief historische revisies; dit is geen aantal examens en geen aantal actuele reviews.
 - De diagnostiek groepeert historische registraties per examen, taak en bronbestand om de laatst opgeslagen review te analyseren. Gebruik `latest_reviews_analyzed` voor het aantal actuele reviews in die analyse, niet het totale aantal historische records.
 - Het aantal voltooide examens, het aantal examens met feedback en het aantal onafhankelijke examens per detectietaak zijn verschillende maten.
 
 ## 5. Huidige leerdata en vergelijkingsmogelijkheden
 
-De actuele diagnostiek op de hierboven genoemde synchronisatie vermeldt **188 feedbackrecords** en **98 actuele reviews**. De relevante aantallen in de diagnostiek zijn aantallen reviews/records per taak; ze zijn geen telling van alle 12 volledig verwerkte examens.
+De nieuwste gecontroleerde analyse-export (gegenereerd 4 december 2026 om 20:16:17 UTC) vermeldt **189 feedbackrecords** en **98 actuele reviews**. Dit analysepakket is nieuwer dan de synchronisatiecommit van 20:04:19 UTC. De relevante aantallen in de diagnostiek zijn aantallen reviews/records per taak; ze zijn geen telling van alle 12 volledig verwerkte examens.
 
 - Vraagstartreviews: opgaven 12 examens; correctievoorschrift 12; aanvulling CV 2; uitwerkbijlage 1.
 - Vraagtype-/punten-/optieanalyse opgaven: 6 actuele reviews; in 4 reviews zijn velden gewijzigd. De gewijzigde velden betroffen opties (4) en vraagtype (1). Dit zijn veld-/reviewaantallen, niet vier of vijf afzonderlijke examens.
@@ -125,15 +125,15 @@ De huidige diagnostiek heeft `no_detector_changes = true` en `teacher_review_req
 
 ## 6. Handmatige analysepakketten zijn tijdgebonden
 
-Het nieuwste handmatige analysepakket in de gecontroleerde branch op het moment van overdracht is:
-`synced-data/learning-analysis/analysis-20261204T174228052400Z.json`
+Het nieuwste handmatige analysepakket in de gecontroleerde branch op het moment van deze controle is:
+`synced-data/learning-analysis/analysis-20261204T201617898468Z.json`
 
-- Gegenereerd: **4 december 2026, 17:42:28 UTC**
+- Gegenereerd: **4 december 2026, 20:16:17 UTC**
 - Applicatieversie: **0.19.27**
-- Bevatte 180 feedbackrecords en 92 actuele reviews.
-- De latere synchronisatiecommit van 20:04:19 UTC bevat 188 feedbackrecords en 98 actuele reviews.
+- Bevat 189 feedbackrecords en 98 actuele reviews.
+- Workflowdekking: 16 imports, 13 examens in de export, 12 volledig afgerond en 3 bron-only imports.
 
-Dit analysepakket is dus ouder dan de nieuwste leerdata-export en diagnostiek. De synchronisatie bewaart de drie meest recente handmatige analysepakketten; zo'n pakket wordt niet automatisch opnieuw berekend bij iedere synchronisatie. Gebruik de tijdstempel in het JSON-bestand en vergelijk die met de actuele synchronisatie voordat je de cijfers gebruikt. Noem een ouder analysepakket nooit “de nieuwste stand” enkel omdat het in de map staat.
+Dit analysepakket is nieuwer dan de synchronisatiecommit van 20:04:19 UTC. De synchronisatie bewaart de drie meest recente handmatige analysepakketten; zo'n pakket wordt niet automatisch opnieuw berekend bij iedere synchronisatie. Gebruik de tijdstempel in het JSON-bestand en vergelijk die met de actuele synchronisatie voordat je de cijfers gebruikt. Noem een ouder analysepakket nooit “de nieuwste stand” enkel omdat het in de map staat.
 
 ## 7. Verouderde bronnen die niet als actuele waarheid mogen dienen
 
@@ -157,3 +157,39 @@ Dit analysepakket is dus ouder dan de nieuwste leerdata-export en diagnostiek. D
 ## 9. Veiligheids- en privacygrenzen
 
 De repository kan openbaar zijn en bevat originele examen-PDF's, afgeleide afbeeldingen en mogelijk geëxtraheerde vraag- en antwoordinhoud. Voeg geen leerlinggegevens, persoonsgegevens, tokens, configuratie of absolute lokale bestandspaden toe. De SQLite-snapshot is een genormaliseerde, overdraagbare back-up; wijzig of vervang de lokale brondatabase niet vanuit deze overdrachtsdocumentatie.
+
+
+## 10. Werklog — controle leeropbrengst 12 examens (4 december 2026)
+
+### Uitgevoerde controles
+- Ontwikkelbranch gecontroleerd: `bouw/examenverwerker-0.19-voorzichtig`, branch-head bij start van deze controle: `6b37199af3f7f797403d12e380e8a13ed59cd64d`.
+- Centrale handover, leerdata-README, diagnostiek en bronmodules voor leren, visuele grenscontrole, vraagdetectie, fragmentdetectie en antwoorddetectie geraadpleegd.
+- Nieuwste handmatige analysepakket vastgesteld: `synced-data/learning-analysis/analysis-20261204T201617898468Z.json`, gegenereerd op 2026-12-04 20:16:17 UTC, appversie 0.19.27.
+- Dit pakket bevat 189 feedbackrecords en 98 actuele reviews. De handover vermeldde op enkele plaatsen nog 188; dit is hierboven gecorrigeerd.
+- Analyse bevestigt 12 volledig verwerkte examens, 13 examens in de leerdata-export en 16 imports in totaal. De drie bron-only imports blijven uitgesloten van beoordeelde leerdata.
+- In de vraaganalyse zijn 252 vragen uit 12 examens beoordeeld; 4 wijzigingen in vraagtype en 71 wijzigingen in antwoordopties zijn geregistreerd; geen wijzigingen in maximumscore.
+- Vraagstartreviews: opgaven 859 kandidaten (551 geaccepteerd, 308 afgewezen) over 13 examens; CV 512 kandidaten (505 geaccepteerd, 7 afgewezen) over 12 examens.
+- Fragmentreview: 761 opgaven-selecties en 505 CV-selecties over 12 examens. De analyse telt geen handmatige grensoverschrijvingen in deze geaggregeerde samenvatting; dat is geen bewijs dat alle automatische grenzen exact goed waren.
+- Antwoordreview omvat 505 vragen uit 12 examens; geen scoreverschillen gemeld. Relatiecontrole meldt geen scoreverschillen, niet-geverifieerde scores, ontbrekende of extra CV-koppelingen.
+- Alle 256 contexten in de export zijn als beoordeeld geregistreerd.
+- De broncode bevat al een uitlegbare leerlaag met minimumdrempels en een visuele grens-audit. Deze infrastructuur kan feedback rangschikken/diagnosticeren, maar de diagnostiek en analyse tonen niet aan dat de detectoren al door alle 12 examens zijn aangepast. Er is dus geen grond om te melden dat het leerwerk volledig is toegepast.
+
+### Voorlopige conclusie — niet afvinken als afgerond
+De 12 examens leveren omvangrijk bewijsmateriaal, maar de analyse-export is hoofdzakelijk een inventaris van feedback en workflowbeslissingen. De belangrijkste volgende stap blijft een inhoudelijke, examengerichte vergelijking van:
+1. de oorspronkelijke automatische vraagstarts met de definitief geaccepteerde starts;
+2. de oorspronkelijke automatische grenzen met de laatste handmatige grenzen, afzonderlijk voor opgaven, context, CV, CV-aanvulling en uitwerkbijlage;
+3. de automatische vraagtype-/punten-/optievoorstellen met de definitieve docentbeslissingen;
+4. de herkenning van antwoorden en de koppeling met CV-fragmenten.
+
+Gebruik alleen de opgeslagen oorspronkelijke automatische baseline als die aantoonbaar bij dezelfde bron- en gestitchte afbeelding hoort. Wanneer die ontbreekt, beoordeel uitsluitend het handmatige eindresultaat visueel en label de automatische vergelijking als niet beschikbaar. Reconstrueer nooit achteraf een baseline door de huidige detector opnieuw te draaien.
+
+### Wijzigingen aan scripts
+Tijdens deze controle zijn **geen detectieregels gewijzigd** en zijn **geen scripts als verbeterd of gevalideerd aangemerkt**. Dit is bewust: eerst moeten concrete fout-/succespatronen uit de 12 examens worden vastgesteld en in regressietests worden vastgelegd. De docentbeslissing blijft leidend.
+
+### Vervolgprotocol
+- Maak per detectietaak een tabel met exam_key, documenttype, bron-/beeldhash, baseline beschikbaar ja/nee, aantal automatische voorstellen, definitieve selecties en afwijkingen.
+- Analyseer de overlays visueel; gebruik niet alleen geaggregeerde aantallen of pixelcoördinaten.
+- Cluster fouten op herkenbare lay-outkenmerken (witregels, kaders, koppen, headers/footers, paginawissels en doorlopende fragmenten).
+- Vertaal alleen herhaalbare patronen naar beperkte detectorwijzigingen.
+- Voeg voor elke wijziging positieve én negatieve regressietests toe en valideer op examens die niet voor het afleiden van de regel zijn gebruikt.
+- Log iedere vervolgstap, wijziging, testuitslag en resterende onzekerheid in dit bestand.
