@@ -326,6 +326,18 @@ Het onderstaande vervolg is inmiddels uitgevoerd en ingehaald door de analyse en
 
 - De bestaande vraagstartleerlaag heeft al bruikbare, uitsluitend adviserende patronen uit de laatste reviews. Er zijn geen nieuwe harde vraagstartregels toegevoegd; correlaties tussen `sequence_warning`, `duplicate` en andere kenmerken rechtvaardigen geen automatische acceptatie of afwijzing.
 
+### Audit van vraagstartprofielweging
+- `build_learning_profile()` in `learning.py` berekent de acceptatiegraad per kandidaat, maar activeert een feature pas bij minimaal 5 voorbeelden uit minimaal 3 onafhankelijke examens. `learned_adjustment()` middelt de beschikbare featurepercentages en begrenst de uiteindelijke rangschikkingscorrectie op ±0,15; het wijzigt nooit rechtstreeks de acceptatiebeslissing.
+- De actuele opgavenfeedback laat de grootste afwijking tussen kandidaatweging en een macro-gemiddelde per examen zien bij `y_zone=bottom`: 40/52 = **76,9%** tegenover **85,3%** (maximaal 11/52 = 21% van één examen). Bij `y_zone=top` is dat 29/36 = **80,6%** tegenover **87,1%** (maximaal 6/36 = 17% van één examen).
+- Voor de overige opgavenkenmerken is het verschil maximaal **0,7 procentpunt**; bij het correctievoorschrift maximaal **0,6 procentpunt**. De verschillen bij boven-/onderzones leveren door de middeling over meerdere feature-signalen slechts een kleine verschuiving in de uiteindelijke scorecorrectie op (maximaal ongeveer 0,005).
+- Besluit: de kandidaatweging van de vraagstartprofielen is in 0.19.30 niet aangepast. De huidige aantallen geven geen overtuigend bewijs dat het macro-gemiddelde per examen de voorspelling verbetert; een macro-gemiddelde zou kleine examengroepen zwaarder laten meetellen. Behoud de huidige begrenzing en heroverweeg dit pas bij onafhankelijke holdoutresultaten die een daadwerkelijke rangschikkingsfout aantonen.
+
+### VWO 2023 tijdvak 1 — gesloten antwoordvormen
+- In de leerdata zijn vragen **17, 18 en 20** automatisch als `open` voorgesteld en door de docent als `gesloten` bevestigd.
+- De actuele `question_analysis.py` bevat concrete herkenning voor de drie antwoordparen: **periode a / periode b**, **aangeboren / verworven** en **stimulering (+) / remming (−)**. Deze paren worden als gesloten antwoordopties herkend en de concrete vorm wordt bewaard in `closed_answer_form`.
+- De test `test_vwo_2023_period_1_closed_answer_categories_are_detected` in `tests/test_question_analysis_regressions.py` doorloopt voor alle drie de woordparen zowel `detect_closed_answer_options()`, `detect_closed_answer_form()`, `detect_question_type()` als `analyse_questions()`. De test controleert dus dat het voorstel `gesloten` is en de juiste labels en antwoordvorm door de analyse heen behouden blijven.
+- De opgeslagen historische stap voor deze drie vragen bevat geen `closed_answer_form`-veld; de regressietest bewijst de huidige detectorroute op de drie concrete vraagformuleringen, maar niet dat de oorspronkelijke historische analyse al die labels had opgeslagen. Er is op basis hiervan geen extra codewijziging nodig.
+
 ### Audit van automatische en handmatige fragmentgrenzen
 - Het analysepakket bevat een strenge visuele audit van **28 gestitchte afbeeldingen** en **2.540 grensregistraties**.
 - Slechts **6 afbeeldingen** hebben een verifieerbare vergelijking tussen de oorspronkelijk getoonde automatische grenzen en de laatste docentgrenzen; die komen uit **3 onafhankelijke examens**: VWO 2023 tijdvak 1, HAVO 2024 tijdvak 1 en HAVO 2024 tijdvak 2.
