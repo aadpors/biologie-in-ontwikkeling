@@ -4,7 +4,7 @@
   "exam_count": 13,
   "reviewed_exam_count": 13,
   "holdout_candidate_count": 0,
-  "feedback_record_count": 183,
+  "feedback_record_count": 184,
   "exams": [
     {
       "exam_key": "0f7289667395649db252",
@@ -134251,7 +134251,1394 @@
           }
         },
         "opgaven_analyse": {
-          "status": "pending"
+          "status": "complete",
+          "evidence": {
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "denitrificerende bacteriën",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "knolletjesbacteriën",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "nitrificerende bacteriën",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "rottingsbacteriën",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 2,
+                "question_type": "open",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 3,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 4,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 5,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "commensalisme",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "mutualisme",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "parasitisme",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "predator-prooi",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 6,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 7,
+                "question_type": "open",
+                "max_points": 3,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 8,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 9,
+                "question_type": "open",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 10,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 11,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "bovenste holle ader        linkerkamer",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "bovenste holle ader        rechterkamer",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "longader                  linkerkamer",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "longader                  rechterkamer",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 12,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 13,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 14,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 15,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 16,
+                "question_type": "open",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 17,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 18,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "een A vervangen door een U.",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "een C vervangen door een A.",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "een G vervangen door een C.",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "een U vervangen door een G.",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 19,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 20,
+                "question_type": "open",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 21,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 22,
+                "question_type": "open",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 23,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 24,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 25,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "Akim",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "Boby",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "Foreszt",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "Vera",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 26,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "cytotoxische T-cellen     aangeboren",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "cytotoxische T-cellen     verworven",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "plasmacellen     aangeboren",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "plasmacellen     verworven",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "E",
+                    "text": "T-helpercellen     aangeboren",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "F",
+                    "text": "T-helpercellen     verworven",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 27,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "De afbraak van bloedcellen neemt toe.",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "De productie van insuline neemt af.",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "De vertering van koolhydraten gaat minder snel.",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "De vorming van ureum neemt af.",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 28,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 29,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 30,
+                "question_type": "open",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 31,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 32,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "emulgeren van vetten     maag",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "emulgeren van vetten      twaalfvingerige darm",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "emulgeren van vetten      dikke darm",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "verteren van vetten      maag",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "E",
+                    "text": "verteren van vetten         twaalfvingerige darm",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "F",
+                    "text": "verteren van vetten        dikke darm",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 33,
+                "question_type": "open",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 34,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "alleen bepaalde tussenribspieren",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "alleen de buikspieren",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "alleen het middenrif",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "bepaalde tussenribspieren en de buikspieren",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "E",
+                    "text": "bepaalde tussenribspieren en het middenrif",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "F",
+                    "text": "de buikspieren en het middenrif",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 35,
+                "question_type": "open",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 36,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 37,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "alleen consumenten",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "alleen producenten",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "alleen reducenten",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "zowel consumenten als producenten",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "E",
+                    "text": "zowel producenten als reducenten",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "F",
+                    "text": "zowel reducenten als consumenten",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 38,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "één populatie              hetzelfde",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "één populatie               verschillend",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "twee aparte populaties     hetzelfde",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "twee aparte populaties     verschillend",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 39,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 40,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 41,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 42,
+                "question_type": "open",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 43,
+                "question_type": "open",
+                "max_points": 1,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 44,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "motorische      grote hersenen",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "motorische      kleine hersenen",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "sensorische     grote hersenen",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "sensorische     kleine hersenen",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 45,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "geen van beide",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "alleen 1",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "alleen 2",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "zowel 1 als 2",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 46,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "de kniepeesreflex",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "de regulatie van de ademhaling",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "de regulatie van de testosteronproductie",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 47,
+                "question_type": "open",
+                "max_points": 2,
+                "options": [],
+                "options_reviewed": false,
+                "reviewed": true
+              },
+              {
+                "question_number": 48,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "alleen 1",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "alleen 2",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "alleen 3",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "zowel 1 als 2",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "E",
+                    "text": "zowel 1 als 3",
+                    "option_type": "tekst"
+                  },
+                  {
+                    "letter": "F",
+                    "text": "zowel 2 als 3",
+                    "option_type": "tekst"
+                  }
+                ],
+                "options_reviewed": false,
+                "reviewed": true
+              }
+            ],
+            "reviewed_count": 48,
+            "reviewed_all_questions": true,
+            "document_sha256": "c3726866f212016dd22eb0fb764de9499ee0a5c2784db759676756f7c6dc80d3",
+            "automatic_questions": [
+              {
+                "question_number": 1,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [
+                  {
+                    "letter": "A",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "D",
+                    "has_text": true,
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 2,
+                "question_type": "open",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 3,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 4,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 5,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [
+                  {
+                    "letter": "A",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "D",
+                    "has_text": true,
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 6,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 7,
+                "question_type": "open",
+                "max_points": 3,
+                "options": []
+              },
+              {
+                "question_number": 8,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 9,
+                "question_type": "open",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 10,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 11,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "D",
+                    "has_text": true,
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 12,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 13,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 14,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 15,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 16,
+                "question_type": "open",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 17,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 18,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [
+                  {
+                    "letter": "A",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "D",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "E",
+                    "has_text": true,
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 19,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 20,
+                "question_type": "open",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 21,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 22,
+                "question_type": "open",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 23,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 24,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 25,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [
+                  {
+                    "letter": "A",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "D",
+                    "has_text": true,
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 26,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "has_text": true,
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 27,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [
+                  {
+                    "letter": "A",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "D",
+                    "has_text": true,
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 28,
+                "question_type": "gesloten",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 29,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 30,
+                "question_type": "open",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 31,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 32,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "D",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "E",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "F",
+                    "has_text": true,
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 33,
+                "question_type": "open",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 34,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "D",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "E",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "F",
+                    "has_text": true,
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 35,
+                "question_type": "open",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 36,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 37,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "D",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "E",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "F",
+                    "has_text": true,
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 38,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "D",
+                    "has_text": true,
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 39,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 40,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 41,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 42,
+                "question_type": "open",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 43,
+                "question_type": "open",
+                "max_points": 1,
+                "options": []
+              },
+              {
+                "question_number": 44,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "D",
+                    "has_text": true,
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 45,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "D",
+                    "has_text": true,
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 46,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [
+                  {
+                    "letter": "A",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "has_text": true,
+                    "has_image": false
+                  }
+                ]
+              },
+              {
+                "question_number": 47,
+                "question_type": "open",
+                "max_points": 2,
+                "options": []
+              },
+              {
+                "question_number": 48,
+                "question_type": "meerkeuze",
+                "max_points": 2,
+                "options": [
+                  {
+                    "letter": "A",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "B",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "C",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "D",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "E",
+                    "has_text": true,
+                    "has_image": false
+                  },
+                  {
+                    "letter": "F",
+                    "has_text": true,
+                    "has_image": false
+                  }
+                ]
+              }
+            ],
+            "reviewed": true
+          }
         },
         "opgaven_fragments": {
           "status": "complete",
@@ -149455,12 +150842,29 @@
             "detector_version": "0.18",
             "reviewed_all_pages": true
           }
+        },
+        "uitwerk_fragments": {
+          "status": "complete",
+          "evidence": {
+            "not_applicable": true,
+            "reviewed": true
+          }
+        },
+        "uitwerk_starts": {
+          "status": "complete",
+          "evidence": {
+            "not_applicable": true,
+            "reviewed": true
+          }
         }
       },
-      "reviewed_step_count": 2,
+      "reviewed_step_count": 5,
       "reviewed_steps": [
+        "opgaven_analyse",
         "opgaven_fragments",
-        "opgaven_starts"
+        "opgaven_starts",
+        "uitwerk_fragments",
+        "uitwerk_starts"
       ],
       "training_eligible": true,
       "holdout_candidate": false
@@ -375365,6 +376769,1429 @@
       "record_key": "0fa36792a09eae1dc636",
       "reviewed_at": "2026-12-04 19:29:18",
       "revision": 1
+    },
+    {
+      "exam_key": "fbb8b2b8145b9e89f6a4",
+      "stage": "question_analysis:opgaven",
+      "source_sha256": "c3726866f212016dd22eb0fb764de9499ee0a5c2784db759676756f7c6dc80d3",
+      "automatic": {
+        "questions": {
+          "1": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false
+              }
+            ]
+          },
+          "10": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "11": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false
+              }
+            ]
+          },
+          "12": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "13": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "14": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "15": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "16": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "17": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "18": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "has_text": false,
+                "has_image": false
+              }
+            ]
+          },
+          "19": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "2": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "20": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "21": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "22": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "23": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "24": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "25": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false
+              }
+            ]
+          },
+          "26": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false
+              }
+            ]
+          },
+          "27": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false
+              }
+            ]
+          },
+          "28": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "29": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "3": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "30": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "31": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "32": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "has_text": false,
+                "has_image": false
+              }
+            ]
+          },
+          "33": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "34": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "has_text": false,
+                "has_image": false
+              }
+            ]
+          },
+          "35": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "36": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "37": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "has_text": false,
+                "has_image": false
+              }
+            ]
+          },
+          "38": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false
+              }
+            ]
+          },
+          "39": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "4": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "40": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "41": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "42": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "43": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "44": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false
+              }
+            ]
+          },
+          "45": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false
+              }
+            ]
+          },
+          "46": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false
+              }
+            ]
+          },
+          "47": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          },
+          "48": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "E",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "F",
+                "has_text": false,
+                "has_image": false
+              }
+            ]
+          },
+          "5": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false
+              }
+            ]
+          },
+          "6": {
+            "question_type": "open",
+            "max_points": 1,
+            "options": []
+          },
+          "7": {
+            "question_type": "open",
+            "max_points": 3,
+            "options": []
+          },
+          "8": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options": []
+          },
+          "9": {
+            "question_type": "open",
+            "max_points": 2,
+            "options": []
+          }
+        }
+      },
+      "accepted": {
+        "questions": {
+          "1": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              }
+            ],
+            "option_text_changed": true
+          },
+          "10": {
+            "question_type": "open",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "11": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              }
+            ],
+            "option_text_changed": true
+          },
+          "12": {
+            "question_type": "open",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "13": {
+            "question_type": "open",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "14": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "15": {
+            "question_type": "open",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "16": {
+            "question_type": "open",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "17": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "18": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options_reviewed": true,
+            "reviewed": true,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              }
+            ],
+            "option_text_changed": true
+          },
+          "19": {
+            "question_type": "open",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "2": {
+            "question_type": "open",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "20": {
+            "question_type": "open",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "21": {
+            "question_type": "open",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "22": {
+            "question_type": "open",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "23": {
+            "question_type": "open",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "24": {
+            "question_type": "open",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "25": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              }
+            ],
+            "option_text_changed": true
+          },
+          "26": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options_reviewed": true,
+            "reviewed": true,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "E",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "F",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              }
+            ],
+            "option_text_changed": true
+          },
+          "27": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              }
+            ],
+            "option_text_changed": true
+          },
+          "28": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "29": {
+            "question_type": "open",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "3": {
+            "question_type": "open",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "30": {
+            "question_type": "open",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "31": {
+            "question_type": "open",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "32": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "E",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "F",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              }
+            ],
+            "option_text_changed": true
+          },
+          "33": {
+            "question_type": "open",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "34": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "E",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "F",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              }
+            ],
+            "option_text_changed": true
+          },
+          "35": {
+            "question_type": "open",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "36": {
+            "question_type": "open",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "37": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "E",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "F",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              }
+            ],
+            "option_text_changed": true
+          },
+          "38": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              }
+            ],
+            "option_text_changed": true
+          },
+          "39": {
+            "question_type": "open",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "4": {
+            "question_type": "open",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "40": {
+            "question_type": "open",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "41": {
+            "question_type": "open",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "42": {
+            "question_type": "open",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "43": {
+            "question_type": "open",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "44": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              }
+            ],
+            "option_text_changed": true
+          },
+          "45": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              }
+            ],
+            "option_text_changed": true
+          },
+          "46": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              }
+            ],
+            "option_text_changed": true
+          },
+          "47": {
+            "question_type": "open",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "48": {
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "E",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "F",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              }
+            ],
+            "option_text_changed": true
+          },
+          "5": {
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [
+              {
+                "letter": "A",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "B",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "C",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              },
+              {
+                "letter": "D",
+                "has_text": false,
+                "has_image": false,
+                "option_type": "tekst"
+              }
+            ],
+            "option_text_changed": true
+          },
+          "6": {
+            "question_type": "open",
+            "max_points": 1,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "7": {
+            "question_type": "open",
+            "max_points": 3,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "8": {
+            "question_type": "gesloten",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          },
+          "9": {
+            "question_type": "open",
+            "max_points": 2,
+            "options_reviewed": false,
+            "reviewed": true,
+            "options": [],
+            "option_text_changed": false
+          }
+        }
+      },
+      "summary": {
+        "reviewed_by_user": true,
+        "reviewed_all_questions": true,
+        "question_count": 48,
+        "question_type_corrections": 0,
+        "point_corrections": 0,
+        "option_corrections": 15,
+        "option_text_corrections": 15
+      },
+      "record_key": "78ba65692984c1e59e97",
+      "reviewed_at": "2026-12-04 19:47:19",
+      "revision": 2
     },
     {
       "exam_key": "fbb8b2b8145b9e89f6a4",
