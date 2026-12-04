@@ -200,7 +200,7 @@ Tijdens deze controle zijn **geen detectieregels gewijzigd** en zijn **geen scri
 ### Nieuwe codeversie
 - Actieve branch blijft `bouw/examenverwerker-0.19-voorzichtig`.
 - Nieuwe programmaversie: **0.19.29**.
-- Laatste commit op deze branch vóór deze handover-update: `07e0e60ddec43b9f5a2a10f7cee23a4dc88d02ef`.
+- Laatste applicatie-/testcommit vóór deze handover-update: `35d0bc9d9cb43038df89571829b606bc6c673cb7`.
 - De wijziging is beperkt tot de keten voor gesloten antwoordvormen en de bijbehorende privacyveilige leerdiagnostiek. De vraagstart- en visuele grensdetectie zijn in deze iteratie niet aangepast.
 
 ### Gevonden fout in de keten
@@ -239,22 +239,68 @@ Een eerdere werknotitie legde een verband tussen de vraagtypen aan de opgavenkan
 - Versie, changelog, README en CI-artifactnaam: commits `af44d3bc50b9c968c5f8c0122df7b690223c0e54`, `64ed3a215e11b6ae6d7388a5a67693452764b93d`, `70f766d50166eae9e90ac3d46f7e06a99231a226` en `07e0e60ddec43b9f5a2a10f7cee23a4dc88d02ef`.
 
 ### Teststatus
-- GitHub Actions-workflow: `Examenverwerker 0.19`.
-- Run-ID bij de eerste controle na versiecommit: `47426694347`.
-- De workflow was bij het bijwerken van deze handover nog bezig met checkout en had de Python-, JavaScript- en Windows-starttests nog niet uitgevoerd. Markeer de wijziging dus niet als CI-geslaagd totdat de run is uitgelezen.
-- Beoogde CI-controles: volledige Python-unittestreeks, JavaScript-syntaxis en importbundletest, diagnose op een echt VWO-examen en Windows-starttest met schone testpakketopbouw.
-- Na afronding moet de runconclusie hier worden ingevuld, inclusief eventuele falende job/stap. Als een test faalt, eerst de fout analyseren en herstellen voordat de wijziging als gereed wordt aangemerkt.
+- Volledige eindrun: GitHub Actions-run 47428303647; commit `35d0bc9d9cb43038df89571829b606bc6c673cb7`; conclusie **success** op 4 december 2026 om 21:27:35 UTC.
+- Linux-job 145374529843: **391 Python-tests geslaagd** (6,73 seconden), JavaScript-syntaxis geslaagd, diagnose op een echt VWO-examen geslaagd en diagnostiek-artifact geüpload.
+- Windows-job 145375259724: Windows-starttest geslaagd; schoon draagbaar testpakket opgebouwd en geüpload.
+- Tussenrun 47427790209: Linux-controles slaagden, maar Windows stopte omdat `tools/repair-analysis-ui.ps1` nog versie 0.19.28 verwachtte. De versiecontrole en de bijbehorende contracttests zijn bijgewerkt in commits `0233905fffa70551cab928a131a7fb41c4098b2f` en `35d0bc9d9cb43038df89571829b606bc6c673cb7`; de daaropvolgende volledige run slaagde.
+- Testpakket (geen productie-release): [examenverwerker-0.19.29-test.zip](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/47428303647/artifacts/15893105064), artifact-ID 15893105064, 878.119 bytes.
+- Diagnosepakket: [examenverwerker-019-diagnostics.zip](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/47428303647/artifacts/15890601972), artifact-ID 15890601972, 6.298.545 bytes.
+- Niet-blokkerende waarschuwingen: de diagnose gebruikt nog de verouderende PyMuPDF-importnaam `fitz` en Pillow meldt een toekomstige wijziging aan `Image.getdata`; GitHub Actions meldde tevens de overgang van Node.js 20 naar 24.
 
 ### Vervolg
-1. Lees run `47426694347` volledig uit. Controleer zowel de Linux-job als de Windows-job; noteer de uitslagen hier.
-2. Controleer na een geslaagde CI-run of de gegenereerde `examenverwerker-0.19.29-test`-artifact beschikbaar is. Dat is een testpakket, geen vrijgegeven productie-update.
-3. Laat de docent op een nieuw of heropend examen een vraagtype handmatig op 'gesloten' zetten en controleer de drie relevante paden: label tonen, review opslaan en review heropenen. Controleer ook een gesloten vorm die alleen via OCR wordt herkend.
-4. Synchroniseer pas na de handmatige test de actuele dataset opnieuw. Controleer of de nieuwe leerfeedback alleen booleans/tellingen voor de vorm bevat en geen antwoordvormtekst.
-5. Hervat daarna de leeranalyse op alle 12 volledig verwerkte examens. Houd automatische nulmetingen en handmatige eindresultaten strikt gescheiden; de strenge visuele audit uit het analysepakket van 20:16 uur bevatte 28 afbeeldingen maar slechts 6 geldige automatische vergelijkingen uit 3 examens. De andere handmatige eindresultaten zijn visuele referenties, geen gemeten automatische correcties.
-6. Laat de grens-, vraagstart- en contextdetector ongemoeid zolang er geen nieuwe reproduceerbare foutpatronen met betrouwbare automatische baseline zijn gevonden.
+1. Voer op de eigen Windows-installatie een praktijktest uit met het 0.19.29-testpakket. Dit pakket is CI-getest, maar nog niet door de docent op de eigen computer getest.
+2. Controleer bij VWO 2023 tijdvak 1 vragen 17, 18 en 20 of de antwoordvorm zichtbaar blijft na handmatige keuze voor 'gesloten', na opslaan en na heropenen. Controleer daarnaast een antwoordvorm die uitsluitend via lokale OCR gevonden wordt.
+3. Synchroniseer na die praktijktest de nieuwe feedback. Controleer dat de letterlijke antwoordvorm niet in de leerexport staat en dat de nieuwe telling voor gesloten antwoordvormen wel zichtbaar is.
+4. Controleer in de vraagstartreview of de bestaande leerhints zichtbaar zijn op de nieuwe kandidaatvoorstellen. Houd de hints uitsluitend adviserend; wijzig de harde selectie niet op basis van gecorreleerde kenmerken.
+5. Hervat daarna de vergelijking van vraagstarts, vraagtype-/optieherkenning en fragmentgrenzen. Houd automatische nulmetingen en handmatige eindresultaten strikt gescheiden; de strenge visuele audit uit het analysepakket van 20:16 uur bevatte 28 afbeeldingen maar slechts 6 geldige automatische vergelijkingen uit 3 examens.
+6. Laat grens- en contextdetectoren ongemoeid zolang er geen herhaalbare foutpatronen met betrouwbare automatische baseline zijn gevonden.
 
 ### Openstaande beperkingen
 - De wijziging is nog niet door de docent op de eigen Windows-installatie getest.
-- De actuele gesynchroniseerde dataset bevat nog de eerdere handmatige beoordelingen; versie 0.19.29 heeft nog geen nieuwe reviewrecords uit een praktijktest.
-- De handmatige analyse-export van 20:16 uur is appversie 0.19.27. Zij beschrijft de eerdere toestand en valideert de codewijziging van 0.19.29 niet.
-- CI-resultaat bij deze handover-update: **nog niet bekend; run 47426694347 was in uitvoering**.
+- De gesynchroniseerde dataset bevat nog de eerdere handmatige beoordelingen; versie 0.19.29 heeft nog geen nieuwe reviewrecords uit een praktijktest.
+- De handmatige analyse-export van 20:16 uur is appversie 0.19.27. Zij beschrijft de eerdere toestand en valideert de codewijzigingen van 0.19.29 niet.
+- De CI-run bewijst dat de code en het draagbare pakket technisch bouwen en starten; zij bewijst niet dat de herkenning op elk examen inhoudelijk juist is. De vergelijking met de door de docent bevestigde eindresultaten blijft noodzakelijk.
+
+
+## 12. Werklog vervolg — vraagstartleren en ruis uit optiefeedback (4 december 2026)
+
+### Controle van vraagstartbeoordelingen over de examens
+- De dataset heeft 13 examenrecords: 12 volledig verwerkte examens en één gedeeltelijk verwerkt examen (HAVO 2023 tijdvak 2).
+- Voor `question_starts:opgaven` zijn 12 laatste feedbackrecords beschikbaar: 11 van volledig verwerkte examens en één van het gedeeltelijke HAVO 2023 tijdvak 2. De opgaven-startreview van volledig verwerkt VWO 2026 tijdvak 2 (`dec33635fcfd2ac1562f`) ontbreekt nog in deze feedbackreeks.
+- Die 12 feedbackrecords bevatten 802 beoordeelde automatische kandidaten: 512 geaccepteerd en 290 afgewezen.
+- Voor `question_starts:correctievoorschrift` zijn 12 laatste feedbackrecords beschikbaar voor de 12 volledig verwerkte examens: 512 kandidaten, waarvan 505 geaccepteerd en 7 afgewezen. Daarin zijn 51 handmatig toegevoegde kandidaten uit 6 examens opgenomen; alle 51 zijn geaccepteerd.
+
+### Gevonden patronen in de opgaven-starts
+- `standalone_number`: 499 van 500 kandidaten geaccepteerd (99,8%), verspreid over 12 examens.
+- `number_with_text`: 0 van 12 kandidaten geaccepteerd, verspreid over 6 examens.
+- `sequence_warning`: 13 van 290 kandidaten uiteindelijk geaccepteerd; 277 afgewezen. De waarschuwing is dus zeer sterk negatief, maar niet absoluut.
+- `duplicate=no`: 455 van 455 geaccepteerd. `duplicate=yes`: 57 van 347 geaccepteerd (16,4%). Deze kenmerken overlappen met de sequentiewaarschuwing en zijn geen onafhankelijke harde regels.
+- De oude feedback bevat numerieke x-posities zowel als `0.15` als `0.15000000000000002`. `learning.py` normaliseert deze voor profielopbouw naar dezelfde band; behandel dit niet als twee verschillende lay-outpatronen.
+
+### Wat de bestaande leerlaag hiermee doet
+- `main.py` bouwt voor elk documenttype een profiel op uit de laatste feedbacksnapshot per examen en bronbestand.
+- De leerlaag vereist minimaal 5 voorbeelden en 3 onafhankelijke examens per kenmerk. Voor een sterke reviewhint zijn minimaal 10 voorbeelden uit 5 examens en een acceptatiepercentage van hoogstens 10% of minstens 90% vereist.
+- De scoreaanpassing is begrensd tot maximaal ±0,15 en rangschikt kandidaten alleen. Leren accepteert of verwijdert nooit automatisch een vraagstart en verandert de bestaande sequentie- en visuele controles niet.
+- De twaalf reviews ondersteunen dus al bruikbare rangschikkingssignalen, onder meer voor `number_with_text` en `sequence_warning`. De 13 door de docent alsnog geaccepteerde sequence-warning-kandidaten laten zien waarom deze signalen adviserend moeten blijven.
+- Er is in deze iteratie geen nieuwe harde vraagstartregel toegevoegd. De huidige feedback bewijst vooral dat de leerlaag betekenisvolle reviewhints kan geven; handmatige controle blijft leidend.
+
+### Normalisatie van de vraagoptiefeedback
+- In de zes laatste vraaganalyse-reviews waren 40 ruwe optieverschillen geregistreerd. Vijftien daarvan waren geen inhoudelijke correcties: er was alleen `option_type=tekst` toegevoegd aan een leeg optieobject zonder tekst of afbeelding.
+- Na inhoudelijke normalisatie blijven 25 betekenisvolle optieverschillen over. De 25 bevatten tekstcorrecties; binnen deze groep veranderden bij 3 ook het aantal opties en bij 1 de afbeeldingsstatus (categorieën kunnen overlappen).
+- `question_analysis.py` normaliseert optie-inhoud voordat het feedback vergelijkt. Een leeg optieobject met alleen standaardlabel `tekst` telt niet als docentcorrectie.
+- `learning_diagnostics.py` past dezelfde normalisatie toe in de privacyveilige feedbackexport en in `question_analysis_changed_paths()`. Cosmetische metadata wordt zo ook niet meer als terugkerend leerpatroon geteld.
+- Regressietests controleren zowel het feedbackrecord als de geaggregeerde gewijzigde-veldenanalyse. De letterlijke optie-inhoud blijft uit de inhoudsvrije leerexport.
+- De historische feedbackrecords en analyse-export van 20:16 uur zijn niet achteraf gewijzigd. De normalisatie werkt bij nieuwe feedback en een volgende analyse-export; herbereken historische tellingen alleen via de nieuwe analysetool, zonder docentdata te overschrijven.
+
+### Relevante commits na versie 0.19.29
+- Optiefeedback normaliseren in `question_analysis.py`: `ce20de0189e7f70f892359f26369a1cfc60a0cc1`.
+- Optiefeedback en gewijzigde-veldenanalyse normaliseren in `learning_diagnostics.py`: `f68862ae61878c75c59334c0cd9f1ed0a48431e9` en `4b7ea3fdd0f50218d189d54780aec9fead8b4107`.
+- Regressietests voor normalisatie: `482a612bfcb1eff0fd0fdf957a864b75d4dd58c1`, `e29ba1e6dcf737b0379742aa5d332e0e647ba35a` en `c2b1268e83928443df6422ccca71a3c39079a8e6`.
+- Windows-herstelhulpscript en contracttests afgestemd op 0.19.29: `0233905fffa70551cab928a131a7fb41c4098b2f` en `35d0bc9d9cb43038df89571829b606bc6c673cb7`.
+
+### Nieuwe werksessie: begin hier
+1. Gebruik uitsluitend branch `bouw/examenverwerker-0.19-voorzichtig`; versie 0.19.29 is de huidige CI-geteste testbasis.
+2. Lees eerst dit bestand volledig, controleer daarna de actuele branchtip en sync-manifest voordat je een nieuw leer- of codebesluit neemt.
+3. Test gesloten antwoordvormen op Windows en synchroniseer daarna de nieuwe feedback. Controleer eerst of de drie antwoordvormen behouden blijven door de volledige opslag-/heropenketen.
+4. Controleer of de vraagstartleerhints op een nieuw examen daadwerkelijk zichtbaar zijn. De huidige 12 opgaven-reviewrecords bevatten nog niet de volledige feedbackdekking van de 12 volledig verwerkte examens.
+5. Werk pas daarna verder aan detectieregels. Gebruik geen harde conclusies uit kenmerken die sterk met elkaar samenhangen en reconstrueer nooit ontbrekende automatische nulmetingen.
