@@ -175,20 +175,21 @@ Versies 0.18 en 0.19 gebruiken bewust dezelfde gegevensmap `examenverwerker/data
 - `test-data/` is uitgesloten van Git.
 
 
-## Testpakket downloaden
+## Normale Windows-update downloaden
 
-Na een volledig geslaagde GitHub Actions-test bouwt de ontwikkelbranch automatisch
-een Windows-testpakket. Open de [workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml),
+Na een volledig geslaagde GitHub Actions-controle bouwt de ontwikkelbranch
+automatisch de normale portable Windows-update. Open de
+[workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml),
 selecteer de meest recente geslaagde run voor branch
 `bouw/examenverwerker-0.19-voorzichtig` en download het artifact
-**examenverwerker-0.19.32-test**. Het artifact bevat de appbestanden direct
-(geen tweede ZIP). Pak het artifact één keer uit in een eigen testmap en start
-daarna `start-test.bat`.
+**examenverwerker-0.19.32**. Het artifact bevat de programmabestanden direct
+(geen tweede ZIP), inclusief `start.bat`; `start-test.bat` is niet opgenomen.
 
-De testlauncher gebruikt een afzonderlijke gegevensmap. Importeer voor de test
-een kopie van een examen; de bestaande examenbibliotheek wordt niet gewijzigd.
-Gebruik het pakket niet als productieversie zolang pull request #44 niet is
-beoordeeld en samengevoegd.
+Sluit de bestaande applicatie, pak de bestanden uit in de bestaande
+programmamap en overschrijf de programmabestanden. Laat de bestaande
+gegevensmap en synchronisatie-instellingen ongemoeid. Start daarna zoals
+gebruikelijk met `start.bat`. De examenbibliotheek en opgeslagen beoordelingen
+blijven buiten het updatepakket.
 
 ## Lokale start en versies herkennen
 
