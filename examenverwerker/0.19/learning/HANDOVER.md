@@ -462,3 +462,44 @@ Dit zijn afzonderlijke visuele families, geen algemene correctie voor alle exame
 5. Houd vraagstart-, vraagtype-, optie- en antwoordleren gescheiden van grensleren. Verander de gesloten combinatiecorrectie niet zonder nieuwe regressie-evidence. Laat bestaande docentselecties leidend.
 6. Laat PR #44 draft en ongefuseerd totdat de gebruiker de relevante praktijktest heeft uitgevoerd en expliciet besluit over samenvoegen.
 
+
+
+## 15. Werklog vervolg — pixelafgeleide controle van zes betrouwbare grensvergelijkingen (5 december 2026)
+
+### Uitgangspunt en bron
+- Deze controle voert de eerstvolgende stap uit §14 uit: toetsen of de docentgrenzen op de feitelijke afbeelding betere scheidingen opleveren dan de oorspronkelijk getoonde automatische grenzen.
+- Gebruikte export: `synced-data/learning-analysis/analysis-20261204T201617898468Z.json`, gegenereerd 4 december 2026 om 20:16:17.898468 UTC met appversie **0.19.27**. Blob SHA: `b8f615f7b0e7b0ab77bd5ddcbdcd39a3f0256b96`.
+- De zes betrouwbare vergelijkingen zijn ongewijzigd: VWO 2023 tijdvak 1, HAVO 2024 tijdvak 1 en HAVO 2024 tijdvak 2, telkens opgaven en correctievoorschrift.
+- Alle zes gebruiken een destijds vastgelegde automatische nulmeting (`captured_displayed_proposal`) met overeenkomende gestitchte afbeeldingshash. Geen historische of gereconstrueerde nulmetingen gebruikt.
+- De analyse is vastgelegd in `examenverwerker/0.19/learning/PIXEL-PLACEMENT-AUDIT-2026-12-05.md`; rapportcommit: `0685a1c0b34b7dfe59b37bcf659f834d60a0ef51`.
+
+### Methode
+- Automatische en handmatige grenzen zijn per fragment gekoppeld op exact fragmenttype en vraagnummer(s). Er zijn 151 gepaarde opgavenfragmenten en 132 gepaarde CV-fragmenten (283 totaal).
+- De audit gebruikt de al opgeslagen pixelafgeleide kenmerken uit `boundary_visual_features()`: breedte van de witte strook, afstand tot de dichtstbijzijnde tekstregel aan de binnenzijde en afstand tot tekst aan de buitenzijde.
+- Definitie indicatoren: brede witte scheiding = `white_band=broad` (>10 px); binnenste tekst dichtbij = `near|touching` (maximaal 2,5% van de bronpaginahoogte); buitenste tekst gescheiden = `mid|far|none` (minimaal 2,5% of geen tekst aan die zijde).
+- Alle 646 automatische en 666 handmatige grensposities vallen in een opgeslagen witte-rijrange. In deze zes afbeeldingen is geen grens als paginaovergang geregistreerd.
+- De indicatoren worden afzonderlijk gerapporteerd; er is geen samengestelde kwaliteitsscore gemaakt.
+
+### Resultaten
+- Opgaven, bovenrand: brede witte scheiding **35,1% → 91,4%**; binnenste tekst dichtbij **96,0% → 97,4%**; buitenste tekst gescheiden **33,1% → 91,4%**.
+- Opgaven, onderrand: brede witte scheiding **22,5% → 86,1%**; binnenste tekst dichtbij **89,4% → 93,4%**; buitenste tekst gescheiden **15,2% → 90,1%**.
+- CV, bovenrand: brede witte scheiding **97,7% → 100%**; binnenste tekst dichtbij en buitenste tekst gescheiden bleven **100%**.
+- CV, onderrand: brede witte scheiding **97,0% → 97,7%**; binnenste tekst dichtbij **76,5% → 100%**; buitenste tekst gescheiden **75,8% → 100%**.
+- De verbetering bij opgaven is in dezelfde richting zichtbaar in elk van de drie examens. Bij CV zitten de bovenranden al dicht bij het plafond; de duidelijkste winst zit bij de onderranden.
+- De mediane absolute verschuivingen van opgavenfragmenten zijn per examen 38–75 px voor de bovenrand en 113–154,5 px voor de onderrand. CV-medianen zijn 0 px, maar de grootste afzonderlijke verschuivingen zijn 224 px (boven) en 205 px (onder). Een mediaan verbergt dus uitzonderingen.
+- De gepaarde dekking is niet volledig: bij opgaven zijn 39 automatische en 50 handmatige fragmenten niet gematcht; bij CV is één automatische fragmentselectie niet gematcht. Trek de pixelindicatoren niet door naar niet-gematchte fragmenten.
+
+### Voorlopige conclusie en beperkingen
+- De pixelafgeleide kenmerken ondersteunen dat de definitieve docentgrenzen in deze drie examens de opgavenfragmenten veel strakker afbakenen dan de oorspronkelijke automatische voorstellen, zonder dat de eerste benodigde tekst verder van de grens komt te liggen.
+- Bij CV waren de bovenranden al sterk; de docentgrenzen verbeteren vooral de onderrandafstand tot de eigen en aangrenzende tekst.
+- Dit levert geen universele pixeloffset op en is geen onafhankelijke validatie van de automatische correctieroute: er zijn slechts drie onafhankelijke examens.
+- De export is gemaakt met appversie 0.19.27, vóór 0.19.30 en 0.19.31. De opgeslagen kenmerken zijn dus niet opnieuw berekend met de huidige applicatieversie. Herhaal deze audit met een nieuwe analyse-export uit 0.19.31.
+- Dit is een pixelafgeleide kenmerkentoets, geen volledige handmatige pixel-voor-pixel inspectie van iedere pagina. Tekstafstand gebruikt mede PDF-tekstregels; figuren, kaders en de inhoudelijke betekenis vragen zo nodig nog visuele controle.
+- Geen detectorregels, visuele gewichten, drempels of offsetprofielen gewijzigd. Geen docentselecties, bronbestanden, synchronisatiegegevens of database-inhoud gewijzigd.
+
+### Vervolg
+1. Genereer na de praktijktest een nieuwe analyse-export met appversie 0.19.31 en herhaal exact dezelfde indicatorberekening op de zes betrouwbare vergelijkingen. Controleer eerst of de beeldhashes ongewijzigd zijn.
+2. Bekijk daarna op hoge resolutie de grootste resterende afwijkingen, met prioriteit voor opgavenfragmenten met grote onderrandverschillen en de niet-gematchte contextgroepen. Beoordeel expliciet afsnijding van tekst/figuren, onnodige witruimte, paginawisselingen en overlap tussen context en vraag.
+3. Verzamel bij nieuwe examens opnieuw de oorspronkelijke getoonde nulmeting én de definitieve docentgrenzen. Houd volledige examens als onafhankelijke testeenheid.
+4. Houd de minimumdrempel van vijf voorbeelden uit drie onafhankelijke examens ongewijzigd. Pas geen automatische offsets toe op basis van deze drie examens.
+5. PR #44 blijft draft en ongefuseerd totdat de gebruiker de relevante praktijktest heeft uitgevoerd en expliciet over samenvoegen besluit.
