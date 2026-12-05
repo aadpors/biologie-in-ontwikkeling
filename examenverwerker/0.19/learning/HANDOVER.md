@@ -708,3 +708,38 @@ Deze registratie legt uitsluitend de controle van de beschikbare GitHub-data vas
 2. Bekijk bij een toekomstige import of de visuele optievoorstellen op andere diagram-/grafiekvragen correct blijven; deze specifieke layout is nu afgedekt door de echte-afbeeldingstest, maar is geen bewijs voor iedere lay-out.
 3. Onderzoek de tweekolomsopties van HAVO 2025 tijdvak 2 vraag 17 apart; pas de tekstparser pas generiek aan wanneer vergelijkbare onafhankelijke voorbeelden zijn gevonden.
 4. Houd docentcontrole verplicht voor optie-inhoud en volgorde.
+
+## 21. Werklog vervolg — bronpagina-validatie bij automatische grensvergelijking (5 december 2026)
+
+### Aanleiding en gecontroleerde fout
+- De pixelplaatsingsaudit van 5 december 2026 koppelde contextfragmenten op documenttype en exacte vraagnummerverzameling. De bronpagina's waren nog geen voorwaarde voor een automatische-versus-handmatige pixelvergelijking.
+- Daardoor werd één van de 25 exact gekoppelde contextgroepen ten onrechte als vergelijkbaar meegeteld: HAVO 2024 tijdvak 1, contextvragen 24–25. De automatische grens lag op bronpagina 13 en de docentgrens op bronpagina 12.
+- Dit is een audit-/vergelijkingsfout. Het verandert niets aan de door de docent opgeslagen selectie en is geen aanwijzing dat de fragmentdetectie zelf fout is.
+
+### Aangebrachte wijziging op de actieve branch
+- In `examenverwerker/0.19/examenverwerker/visual_boundary_audit.py` is `_selection_page_signature()` toegevoegd. Deze registreert afzonderlijk de bronpagina('s) van de boven- en onderrand.
+- `_compare_selections()` controleert nu, wanneer de audit wordt uitgevoerd, of zowel de boven- als de onderrand van automatische en handmatige selectie op dezelfde bronpagina('s) liggen.
+- Een fragmentpaar met verschillende bronpagina's wordt niet als pixelvergelijking gebruikt. Een paar waarvan de pagina niet betrouwbaar kan worden vastgesteld, wordt apart als niet-verifieerbaar geregistreerd.
+- De audit rapporteert nu ook `page_mismatch_fragment_count`, `page_unverified_fragment_count` en per ongeldige koppeling de automatische en handmatige pagina-indeling.
+- De productie-audit geeft de beschikbare pagina-indeling expliciet door. Zonder bruikbare paginametadata ontstaat dus geen schijnbaar geldige pixelvergelijking.
+- De exacte fragment-/vraagnummermatching blijft bestaan; deze wijziging introduceert geen ruimere fuzzy matching en verandert geen offset-, similariteits- of minimumdrempels.
+
+### Regressietests toegevoegd
+- Verschillende bronpagina's: niet vergelijken en expliciet als mismatch registreren.
+- Dezelfde bronpagina's: de vergelijking blijft geldig.
+- Fragment dat over twee pagina's loopt: zowel boven- als onderrandpagina moeten overeenkomen.
+- Ontbrekende paginametadata: niet vergelijken en als niet-verifieerbaar registreren.
+- Aanroep zonder paginametadata behoudt de bestaande compatibiliteit voor eventuele niet-auditgebruikers van de helper.
+
+### Commits en validatiestatus
+- Codecommit: `f9eb2e9704d83e5ba180e73888ddeb4ae3bcaa55`.
+- Testcommit: `f8bcf5d33259a9ea6709d254eb1aa2cb498d33d0`.
+- Beide commits staan op `bouw/examenverwerker-0.19-voorzichtig`; er is niets naar `main` samengevoegd.
+- De commits zijn vastgelegd, maar een nieuwe GitHub Actions-run met de uitslag van deze specifieke tests is bij deze registratie nog niet bevestigd. Behandel deze wijziging dus als geïmplementeerd, nog niet CI-gevalideerd.
+
+### Ongewijzigd en vervolg
+- Geen bron-PDF's, stitched afbeeldingen, docentselecties, feedbackrecords, sync-manifest, leerdata-export of SQLite-brondatabase gewijzigd.
+- Geen vraagstart-, vraagtype-, optie-, fragmentdetectie- of offsetprofielen aangepast. Er is uitsluitend een foutieve vergelijking in de analyse/audit afgeschermd.
+- De bestaande analyse-export van 5 december 2026 blijft historisch en ongewijzigd. De nieuwe bronpaginacontrole geldt pas voor een volgende analyse-export.
+- Na succesvolle CI moet een nieuwe analyse-export deze controle benutten. Controleer dan expliciet of de HAVO 2024 tijdvak 1-contextgroep 24–25 niet langer in de pixelvergelijking meetelt.
+- De 65 eerder niet exact gekoppelde contextgroepen en de overige grote uitschieters blijven inhoudelijke vervolgcasussen. Er is nog geen onderbouwing om contextoffsets of detectiedrempels te veranderen.
