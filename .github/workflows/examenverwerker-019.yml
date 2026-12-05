@@ -104,15 +104,14 @@ jobs:
         with:
           python-version: '3.12'
 
-      # Start de echte start-test.bat. Deze maakt een eigen testdatabase aan
-      # onder test-data/ en controleert de webinterface, de API-versie en de
-      # isolatie van de testbibliotheek.
+      # Voer de Windows-startcontrole uit met een geïsoleerde tijdelijke bibliotheek.
+      # De testdata worden na afloop niet in het normale updatepakket opgenomen.
       - name: Run Windows startup smoke test
         shell: pwsh
         run: ./tools/windows_smoke_test.ps1
 
-      # Verwijder uitsluitend tijdelijke CI-bestanden. De downloadbare
-      # testmap bevat dus geen virtuele omgeving of testdatabase.
+      # Verwijder uitsluitend tijdelijke CI-bestanden voordat de normale update
+      # wordt samengesteld. De lokale database wordt niet meegeleverd.
       - name: Prepare clean portable update package
         shell: pwsh
         run: |
@@ -142,6 +141,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: examenverwerker-0.19.32
-          path: ${{ runner.temp }}/examenverwerker-0.19.32-test/
+          path: ${{ runner.temp }}/examenverwerker-0.19.32/
           if-no-files-found: error
           retention-days: 30
