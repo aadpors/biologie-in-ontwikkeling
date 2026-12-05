@@ -75,20 +75,24 @@ Ook dit resultaat rechtvaardigt geen generieke CV-offset. De mediane afwijking k
 
 De geaggregeerde cijfers voor alle opgavenfragmenten verbergen een wezenlijk verschil tussen vraagfragmenten en contextfragmenten. Daarom zijn de contexten apart geteld.
 
-Er zijn maar **25 exact één-op-één vergelijkbare contextgroepen** over de vier opgavenafbeeldingen: VWO 2023 tijdvak 1 (7), HAVO 2024 tijdvak 1 (5), HAVO 2024 tijdvak 2 (7) en HAVO 2025 tijdvak 2 (6). De resterende **65 handmatig vastgestelde contextgroepen** konden niet exact worden gekoppeld aan een automatische groep met dezelfde vraagnummerverzameling. Het gaat om gewijzigde groepsindelingen, splitsingen en samenvoegingen; dit betekent niet automatisch dat een context ontbreekt of fout is.
+De audit koppelt contextgroepen op fragmenttype en exact dezelfde vraagnummerverzameling. Een aanvullende bronpagina-controle laat zien dat **één van de 25 exact gekoppelde groepen niet op dezelfde bronpagina ligt**: HAVO 2024 tijdvak 1, contextvragen 24–25 (automatische boven-/onderrand op pagina 13, docentgrens op pagina 12). De pixelverschillen van deze groep zijn niet inhoudelijk vergelijkbaar en worden uit de strikte contextindicatoren weggelaten. Er blijven **24 pagina-uitgelijnde contextparen** over: VWO 2023 tijdvak 1 (7), HAVO 2024 tijdvak 1 (4), HAVO 2024 tijdvak 2 (7) en HAVO 2025 tijdvak 2 (6).
 
-Bij de 25 exact gekoppelde contextgroepen is het beeld gemengd:
+De overige **65 handmatig vastgestelde contextgroepen** konden niet exact worden gekoppeld aan een automatische groep met dezelfde vraagnummerverzameling. Het gaat om gewijzigde groepsindelingen, splitsingen en samenvoegingen; dit betekent niet automatisch dat een context ontbreekt of fout is.
+
+Bij de 24 pagina-uitgelijnde contextgroepen is het beeld gemengd:
 
 | Rand | Indicator | Automatisch | Docentgrens |
 |---|---|---:|---:|
-| Boven | Brede witte scheiding | 22/25 (88,0%) | 17/25 (68,0%) |
-| Boven | Benodigde tekst dichtbij | 21/25 (84,0%) | 21/25 (84,0%) |
-| Boven | Tekst buiten gescheiden | 19/25 (76,0%) | 14/25 (56,0%) |
-| Onder | Brede witte scheiding | 5/25 (20,0%) | 22/25 (88,0%) |
-| Onder | Benodigde tekst dichtbij | 21/25 (84,0%) | 12/25 (48,0%) |
-| Onder | Tekst buiten gescheiden | 3/25 (12,0%) | 8/25 (32,0%) |
+| Boven | Brede witte scheiding | 21/24 (87,5%) | 17/24 (70,8%) |
+| Boven | Benodigde tekst dichtbij | 20/24 (83,3%) | 20/24 (83,3%) |
+| Boven | Tekst buiten gescheiden | 18/24 (75,0%) | 14/24 (58,3%) |
+| Onder | Brede witte scheiding | 5/24 (20,8%) | 21/24 (87,5%) |
+| Onder | Benodigde tekst dichtbij | 20/24 (83,3%) | 11/24 (45,8%) |
+| Onder | Tekst buiten gescheiden | 3/24 (12,5%) | 7/24 (29,2%) |
 
-De context-bovenranden worden op deze indicatoren niet beter; de context-onderranden liggen veel vaker in een brede witte strook, maar de afstand tot de benodigde binnenste tekst verslechtert. De resultaten verschillen bovendien per examen. Deze 25 paren zijn een kleine, mogelijk selectieve deelverzameling van alle contextgroepen.
+De context-bovenranden worden op deze indicatoren niet beter; de context-onderranden liggen veel vaker in een brede witte strook, maar de afstand tot de benodigde binnenste tekst verslechtert. De resultaten verschillen bovendien per examen. Deze 24 paren zijn een kleine, mogelijk selectieve deelverzameling van alle contextgroepen.
+
+**Methodologische beperking:** de huidige auditfunctie matcht op fragmenttype en vraagnummerverzameling, maar markeert een verschil in bronpagina nog niet als ongeldige pixelvergelijking. Het hierboven gevonden pagina-ongelijke paar is daarom handmatig uitgesloten. Een volgende auditcodewijziging moet de boven- en onderrandpagina's expliciet registreren en pagina-ongelijke paren als zodanig labelen.
 
 **Besluit:** contexten mogen niet worden samengevoegd met vraagfragmenten in één prestatiegetal. De 65 niet-gematchte groepen moeten eerst afzonderlijk op basis van bronpagina, vraagnummer-overlap en de daadwerkelijke afbeelding worden onderzocht. Geen contextgrensoffset leren uit deze cijfers.
 
