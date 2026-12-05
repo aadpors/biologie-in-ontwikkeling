@@ -396,18 +396,57 @@ def _historical_feedback_baseline(
     baseline.sort(key=lambda item: (item["top"], item["bottom"], item["type"]))
     return baseline
 
+def _selection_page_signature(
+    selection: dict[str, Any],
+    pages: list[dict[str, Any]],
+) -> dict[str, list[int]] | None:
+    """Return the source-page assignment of both edges, or None if unverifiable."""
+    try:
+        top = int(selection["top"])
+        bottom = int(selection["bottom"])
+        if float(selection["top"]) != top or float(selection["bottom"]) != bottom:
+            return None
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return None
+
+    signature: dict[str, list[int]] = {}
+    for edge, y in (("top", top), ("bottom", bottom)):
+        page_numbers = sorted({
+            int(page.get("page_number"))
+            for page in _page_matches(y, pages)
+            if isinstance(page.get("page_number"), int)
+            and not isinstance(page.get("page_number"), bool)
+        })
+        if not page_numbers:
+            return None
+        signature[edge] = page_numbers
+    return signature
+
+
 def _compare_selections(
     automatic: list[dict[str, Any]],
     manual: list[dict[str, Any]],
+    *,
+    pages: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
+    """Pair exact fragment keys; when page metadata is supplied, require equal page assignments.
+
+    A pair is not pixel-comparable when either boundary cannot be assigned
+    to a source page or when the automatic and teacher boundaries belong to
+    different source pages. This prevents a visually similar group on an
+    adjacent page from being treated as a valid pixel-offset example.
+    """
     automatic_by_key = {
         key: item
         for item in automatic
         if (key := _selection_key(item)) is not None
     }
     details = []
+    page_mismatch_details = []
     start_offsets = []
     end_offsets = []
+    page_mismatch_count = 0
+    page_unverified_count = 0
     for item in manual:
         key = _selection_key(item)
         if key is None:
@@ -415,6 +454,23 @@ def _compare_selections(
         baseline = automatic_by_key.get(key)
         if baseline is None:
             continue
+
+        if pages is not None:
+            automatic_pages = _selection_page_signature(baseline, pages)
+            manual_pages = _selection_page_signature(item, pages)
+            if automatic_pages is None or manual_pages is None:
+                page_unverified_count += 1
+                continue
+            if automatic_pages != manual_pages:
+                page_mismatch_count += 1
+                page_mismatch_details.append({
+                    "fragment_type": key[0],
+                    "question_numbers": list(key[1]),
+                    "automatic_pages": automatic_pages,
+                    "manual_pages": manual_pages,
+                })
+                continue
+
         start = int(item["top"]) - int(baseline["top"])
         end = int(item["bottom"]) - int(baseline["bottom"])
         start_offsets.append(start)
@@ -434,6 +490,10 @@ def _compare_selections(
         "manual_fragment_count": len(manual),
         "matched_fragment_count": len(details),
         "unmatched_manual_fragment_count": max(0, len(manual) - len(details)),
+        "page_match_mode": "checked" if pages is not None else "not_checked",
+        "page_mismatch_fragment_count": page_mismatch_count,
+        "page_unverified_fragment_count": page_unverified_count,
+        "page_mismatch_details": page_mismatch_details,
         "median_top_delta_pixels": median(start_offsets) if start_offsets else None,
         "median_bottom_delta_pixels": median(end_offsets) if end_offsets else None,
         "details": details,
@@ -473,6 +533,8 @@ def build_visual_boundary_audit(
     historical_baseline_count = 0
     reconstructed_baseline_count = 0
     compared_image_count = 0
+    page_mismatch_fragment_count = 0
+    page_unverified_fragment_count = 0
     all_start_offsets: list[int] = []
     all_end_offsets: list[int] = []
 
@@ -684,7 +746,9 @@ def build_visual_boundary_audit(
                     and float(item["top"]).is_integer()
                     and float(item["bottom"]).is_integer()
                 ]
-                comparison = _compare_selections(automatic_selections, manual_selections)
+                comparison = _compare_selections(automatic_selections, manual_selections, pages=pages_for_review)
+                page_mismatch_fragment_count += comparison["page_mismatch_fragment_count"]
+                page_unverified_fragment_count += comparison["page_unverified_fragment_count"]
                 all_start_offsets.extend(
                     item["top_delta_pixels"] for item in comparison["details"]
                 )
@@ -822,6 +886,8 @@ def build_visual_boundary_audit(
         "overlay_count": overlay_count,
         "boundary_count": total_boundaries,
         "compared_image_count": compared_image_count,
+        "page_mismatch_fragment_count": page_mismatch_fragment_count,
+        "page_unverified_fragment_count": page_unverified_fragment_count,
         "captured_baseline_count": captured_baseline_count,
         "historical_baseline_count": historical_baseline_count,
         "reconstructed_baseline_count": reconstructed_baseline_count,
