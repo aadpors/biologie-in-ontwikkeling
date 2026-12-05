@@ -759,6 +759,83 @@ def detect_visual_answer_options(image_paths: list[str | Path]) -> list[dict[str
                     "source_index": source_index,
                     "bbox": [left, top, right, bottom],
                 })
+
+        # Een projectie kan twee naast elkaar liggende antwoordfiguren als
+        # één brede regio zien wanneer de bovenste rand door vraagtekst is
+        # verbonden. Als er daarnaast minstens twee vergelijkbare, smallere
+        # figuren zijn, splits dan uitsluitend die duidelijke breedte-uitbijter
+        # op het diepste verticale witdal. Een gewone brede grafiek heeft geen
+        # vergelijkbaar diep witdal en blijft één optie.
+        if len(candidates) >= 3:
+            typical_width = median(
+                item["bbox"][2] - item["bbox"][0] for item in candidates
+            )
+            refined: list[dict[str, Any]] = []
+            for candidate in candidates:
+                left, top, right, bottom = candidate["bbox"]
+                region_width = right - left
+                region_height = bottom - top
+                if region_width <= typical_width * 2.2:
+                    refined.append(candidate)
+                    continue
+
+                projection_top = top + min(12, round(region_height * 0.10))
+                x_start = left + round(region_width * 0.30)
+                x_end = left + round(region_width * 0.70)
+                column_counts = [
+                    sum(
+                        1 for y in range(projection_top, bottom)
+                        if pixels[x, y] < 245
+                    )
+                    for x in range(x_start, x_end)
+                ]
+                if not column_counts:
+                    refined.append(candidate)
+                    continue
+                valley_index = min(range(len(column_counts)), key=column_counts.__getitem__)
+                valley_count = column_counts[valley_index]
+                if valley_count > max(2, round(median(column_counts) * 0.45)):
+                    refined.append(candidate)
+                    continue
+                split_x = x_start + valley_index
+                minimum_width = max(45, round(width * 0.08))
+                if split_x - left < minimum_width or right - split_x < minimum_width:
+                    refined.append(candidate)
+                    continue
+
+                for crop_box in ((left, top, split_x, bottom), (split_x, top, right, bottom)):
+                    region = image.crop(crop_box)
+                    bounds = region.convert("L").point(
+                        lambda value: 255 if value < 245 else 0
+                    ).getbbox()
+                    if not bounds:
+                        continue
+                    crop_left, crop_top, crop_right, crop_bottom = bounds
+                    padding = 5
+                    crop_left = max(0, crop_box[0] + crop_left - padding)
+                    crop_top = max(0, crop_box[1] + crop_top - padding)
+                    crop_right = min(width, crop_box[0] + crop_right + padding)
+                    crop_bottom = min(height, crop_box[1] + crop_bottom + padding)
+                    crop = image.crop((crop_left, crop_top, crop_right, crop_bottom))
+                    if max(crop.size) > 1200:
+                        scale = 1200 / max(crop.size)
+                        crop = crop.resize(
+                            (max(1, round(crop.width * scale)),
+                             max(1, round(crop.height * scale))),
+                            Image.Resampling.LANCZOS,
+                        )
+                    output = io.BytesIO()
+                    crop.save(output, format="PNG", optimize=True)
+                    encoded = base64.b64encode(output.getvalue()).decode("ascii")
+                    image_data = "data:image/png;base64," + encoded
+                    if len(image_data) > 2_000_000:
+                        continue
+                    refined.append({
+                        "image_data": image_data,
+                        "source_index": source_index,
+                        "bbox": [crop_left, crop_top, crop_right, crop_bottom],
+                    })
+            candidates = refined
         page_candidates.append(candidates)
 
     if not page_candidates:
