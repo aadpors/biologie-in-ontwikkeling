@@ -377,6 +377,11 @@ def detect_closed_answer_options(text: str) -> list[dict[str, str]]:
     if _is_repeated_binary_judgement(text):
         return []
     compact = re.sub(r"\s+", " ", text.casefold()).strip()
+    # "Wel / niet" is een gesloten antwoordvorm, geen A/B-keuzelijst.
+    # Het label blijft via detect_closed_answer_form() beschikbaar; lege
+    # optiekaarten zouden hier alleen een kunstmatige letterindeling tonen.
+    if re.search(r"\bwel\s*(?:/|,?\s+of\s+)\s*niet\b", compact, re.IGNORECASE):
+        return []
     # Bewaar het woord dat daadwerkelijk in de vraag staat. "Evenveel" en
     # "gelijk" zijn inhoudelijk verwant, maar het zijn verschillende
     # formuleringen; de docent moet het oorspronkelijke alternatief terugzien.
@@ -400,7 +405,6 @@ def detect_closed_answer_options(text: str) -> list[dict[str, str]]:
         (("juist", "onjuist"), r"juist\s*(?:/|,?\s+of\s+)\s*onjuist"),
         (("waar", "niet waar"), r"waar\s*(?:/|,?\s+of\s+)\s*niet waar"),
         (("ja", "nee"), r"ja\s*(?:/|,?\s+of\s+)\s*nee"),
-        (("wel", "niet"), r"wel\s*(?:/|,?\s+of\s+)\s*niet"),
         (("wel", "geen"), r"wel\s*(?:/|,?\s+of\s+)\s*geen"),
         (("hoger", "gelijk", "lager"), r"hoger\s*(?:,|/)\s*gelijk(?:\s+aan)?\s*(?:,|/|\s+of\s+)\s*lager|hoger\s*,?\s*gelijk(?:\s+aan)?,?\s+of\s+lager"),
         (("lager", "gelijk", "hoger"), r"lager\s*(?:,|/)\s*gelijk(?:\s+aan)?\s*(?:,|/|\s+of\s+)\s*hoger"),
