@@ -81,7 +81,7 @@ E"""
 
         options = detect_visual_answer_options([image_path])
 
-        self.assertEqual(len(options), 4)
+        self.assertEqual(len(options), 4, f"Gedetecteerde uitsneden: {[item.get('bbox') for item in options]}")
         self.assertTrue(all(item["image_data"].startswith("data:image/png;base64,") for item in options))
 
     def test_which_image_question_uses_visual_options_as_a_reviewable_proposal(self):
