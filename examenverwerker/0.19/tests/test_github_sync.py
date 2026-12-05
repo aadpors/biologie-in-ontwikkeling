@@ -1193,7 +1193,8 @@ class GitHubSyncBatchTests(unittest.TestCase):
             patch.object(sync_module, "_sync_requested_again", False),
             patch("examenverwerker.github_sync._status") as status,
         ):
-            started = sync_module.start_background_sync(self.root, self.store)
+            with tempfile.TemporaryDirectory() as folder:
+                started = sync_module.start_background_sync(Path(folder), None)
 
             self.assertFalse(started)
             self.assertTrue(sync_module._sync_requested_again)
