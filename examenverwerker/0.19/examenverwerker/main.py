@@ -5374,11 +5374,17 @@ def create_manual_learning_analysis():
             overlay.unlink(missing_ok=True)
 
     sync_started = False
+    sync_queued = False
+    sync_error = None
     if get_github_sync_status(DATA).get("configured"):
         try:
-            start_background_sync(DATA, STORE)
-            sync_started = True
-        except Exception:
+            # De synchronisatie draait in een achtergrondthread. Wanneer er
+            # al een upload loopt, plant start_background_sync automatisch een
+            # vervolgronde in; maak dat onderscheid expliciet voor de UI.
+            sync_started = start_background_sync(DATA, STORE)
+            sync_queued = not sync_started
+        except Exception as exc:
+            sync_error = str(exc)
             logging.getLogger("examenverwerker.learning").exception(
                 "Het analysepakket is lokaal opgeslagen, maar synchronisatie kon niet starten."
             )
@@ -5401,6 +5407,9 @@ def create_manual_learning_analysis():
         "visual_unverified_coordinate_image_count": visual_audit.get("unverified_coordinate_image_count", 0),
         "visual_missing_image_count": visual_audit.get("missing_image_count", 0),
         "sync_started": sync_started,
+        "sync_queued": sync_queued,
+        "sync_scheduled": sync_started or sync_queued,
+        "sync_error": sync_error,
         "policy": package["policy"],
     }
 
