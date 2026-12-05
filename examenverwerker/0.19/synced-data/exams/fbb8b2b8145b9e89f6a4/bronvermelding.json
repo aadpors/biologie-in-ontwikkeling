@@ -1,0 +1,44 @@
+{
+  "exam_key": "fbb8b2b8145b9e89f6a4",
+  "title": "ha-1018-a-24-2",
+  "metadata": {
+    "subject": "biologie",
+    "level": "havo",
+    "year": 2024,
+    "period": 2,
+    "document_types": {
+      "ha-1018-a-24-2-o-spr.pdf": "opgaven",
+      "ha-1018-a-24-2-c.pdf": "correctievoorschrift"
+    }
+  },
+  "sources": [
+    {
+      "filename": "ha-1018-a-24-2-o-spr.pdf",
+      "source_sha256": "c3726866f212016dd22eb0fb764de9499ee0a5c2784db759676756f7c6dc80d3",
+      "page_count": 19,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 23.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
+    },
+    {
+      "filename": "ha-1018-a-24-2-c.pdf",
+      "source_sha256": "2b01278e398b4215af3265bcb42632dc761423216ad8cc93b6efa078b7ce0660",
+      "page_count": 13,
+      "author": null,
+      "author_source": "Geen expliciet auteursveld; instantie aangetroffen op eerste pagina's",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens"
+      ],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 23.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "instantie_vermeld_auteur_niet_bevestigd"
+    }
+  ]
+}

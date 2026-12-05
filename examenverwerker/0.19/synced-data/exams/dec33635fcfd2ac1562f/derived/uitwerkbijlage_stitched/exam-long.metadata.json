@@ -1,0 +1,85 @@
+{
+  "cache_version": 18,
+  "clean_cv": false,
+  "source_sha256": "975dc4fd0839f388c4b6a3f054140b50c29c8466d35980600e4f4e9ddabd76e7",
+  "start_page": 0,
+  "end_page": null,
+  "start_y": 0.0,
+  "metadata": {
+    "width": 745,
+    "height": 1001,
+    "page_gap": 0,
+    "pages": [
+      {
+        "page_number": 1,
+        "source_width": 595.219970703125,
+        "source_height": 842.0,
+        "crop_pixels": [
+          0,
+          0,
+          745,
+          1001
+        ],
+        "render_width": 745,
+        "render_height": 1001,
+        "footer_cropped": false,
+        "whitespace_trim_top": 0,
+        "whitespace_trim_bottom": 52,
+        "row_map": [],
+        "cv_cleaned": false,
+        "cv_header_bands_removed": 0,
+        "cv_whitespace_pixels_removed": 0,
+        "top": 0,
+        "bottom": 1001,
+        "stitched_width": 745,
+        "stitched_height": 1001
+      }
+    ]
+  },
+  "white_row_ranges": [
+    [
+      0,
+      52
+    ],
+    [
+      79,
+      99
+    ],
+    [
+      127,
+      153
+    ],
+    [
+      166,
+      166
+    ],
+    [
+      168,
+      212
+    ],
+    [
+      222,
+      223
+    ],
+    [
+      445,
+      488
+    ],
+    [
+      498,
+      499
+    ],
+    [
+      705,
+      929
+    ],
+    [
+      941,
+      981
+    ],
+    [
+      994,
+      1000
+    ]
+  ]
+}

@@ -1,0 +1,174 @@
+"""Tests voor contextvoorstellen en contextkoppelingen."""
+import tempfile
+import unittest
+from pathlib import Path
+
+import fitz
+
+from examenverwerker.context_detection import generate_context_candidates, validate_context_review
+
+
+class ContextDetectionTests(unittest.TestCase):
+    def test_context_before_first_question_is_rendered_and_grouped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc = fitz.open()
+            page = doc.new_page()
+            page.insert_text((60, 70), "Onderwerp over een biologisch proces", fontsize=14)
+            page.insert_textbox((60, 100, 520, 260), "Wetenschappers onderzochten verschillende organismen en beschreven de omstandigheden waaronder dit proces plaatsvindt. De resultaten laten zien hoe de betrokken organismen reageren op veranderingen in hun leefomgeving en welke factoren daarbij een rol spelen.", fontsize=10)
+            page.insert_text((60, 360), "Vraag 1 begint hier", fontsize=10)
+            path = root / "context.pdf"
+            doc.save(path)
+            doc.close()
+            result = generate_context_candidates(path,
+                [{"question_number":1,"page_index":0,"pdf_bbox":[60,350,90,365]},
+                 {"question_number":2,"page_index":0,"pdf_bbox":[60,500,90,515]}],
+                root / "derived")
+            self.assertEqual(result["context_count"], 1)
+            context = result["contexts"][0]
+            self.assertEqual(context["from_question"], 1)
+            self.assertEqual(context["to_question"], 2)
+            self.assertTrue((root / "derived" / context["filename"]).is_file())
+
+    def test_continuation_without_heading_on_next_page_does_not_split_context(self):
+        """Doorlopende tekst op pagina 2 hoort niet automatisch een nieuwe contextgroep."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc = fitz.open()
+            page1 = doc.new_page()
+            page1.insert_text((60, 70), "Nieuwe context", fontsize=16)
+            page1.insert_textbox((60, 100, 520, 260),
+                "Dit is een uitgebreide introductie over een biologisch onderwerp. "
+                "De tekst beschrijft de achtergrond en de belangrijkste gegevens. "
+                "De context loopt door naar de volgende pagina.", fontsize=10)
+            page1.insert_text((60, 360), "Vraag 1", fontsize=10)
+            page2 = doc.new_page()
+            page2.insert_textbox((60, 80, 520, 250),
+                "Deze alinea is het vervolg van de context op de vorige pagina. "
+                "Er staat geen nieuwe kop en de tekst hoort inhoudelijk bij hetzelfde onderwerp. "
+                "Dit moet geen afzonderlijke contextgroep opleveren.", fontsize=10)
+            page2.insert_text((60, 360), "Vraag 2", fontsize=10)
+            path = root / "continued.pdf"
+            doc.save(path)
+            doc.close()
+            result = generate_context_candidates(path,
+                [{"question_number":1,"page_index":0,"pdf_bbox":[60,350,90,365]},
+                 {"question_number":2,"page_index":1,"pdf_bbox":[60,350,90,365]}],
+                root / "derived")
+            self.assertEqual(result["context_count"], 1)
+            self.assertEqual(result["contexts"][0]["from_question"], 1)
+            self.assertEqual(result["contexts"][0]["to_question"], 2)
+
+    def test_new_large_heading_on_following_page_starts_new_context(self):
+        """Een duidelijke grotere kop op pagina 2 blijft een nieuw contextvoorstel."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc = fitz.open()
+            page1 = doc.new_page()
+            page1.insert_text((60, 70), "Context één", fontsize=16)
+            page1.insert_textbox((60, 100, 520, 260),
+                "Een langere introductie met voldoende woorden om als context te worden herkend. "
+                "Deze tekst hoort bij de eerste vraag.", fontsize=10)
+            page1.insert_text((60, 360), "Vraag 1", fontsize=10)
+            page2 = doc.new_page()
+            page2.insert_text((60, 70), "Context twee", fontsize=18)
+            page2.insert_textbox((60, 100, 520, 260),
+                "Een tweede onderwerp met eigen achtergrondinformatie. "
+                "Deze tekst is een zelfstandige context en hoort bij een andere vraag.", fontsize=10)
+            page2.insert_text((60, 360), "Vraag 2", fontsize=10)
+            path = root / "new-topic.pdf"
+            doc.save(path)
+            doc.close()
+            result = generate_context_candidates(path,
+                [{"question_number":1,"page_index":0,"pdf_bbox":[60,350,90,365]},
+                 {"question_number":2,"page_index":1,"pdf_bbox":[60,350,90,365]}],
+                root / "derived")
+            self.assertEqual(result["context_count"], 2)
+            self.assertEqual(result["contexts"][0]["to_question"], 1)
+            self.assertEqual(result["contexts"][1]["from_question"], 2)
+
+
+    def test_large_gap_and_small_previous_question_remnant_are_trimmed(self):
+        """Een klein los restblok boven de context wordt niet meegeknipt."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc = fitz.open()
+            page = doc.new_page()
+            page.insert_text((60, 65), "D neemt toe positief", fontsize=11)
+            page.insert_text((60, 190), "VW-1018-a-26-1-o 2 / 19 lees verder", fontsize=8)
+            page.insert_textbox((60, 520, 530, 700),
+                "Om de trombocytopenie bij Rosie vast te stellen is het aantal "
+                "bloedplaatjes in het bloed bepaald. Door toevoeging van een "
+                "kleurstof aan een microscopisch preparaat van bloed worden "
+                "bloedplaatjes zichtbaar als donkere vlekken.", fontsize=12)
+            page.insert_text((60, 760), "Vraag 3", fontsize=10)
+            path = root / "gap.pdf"
+            doc.save(path)
+            doc.close()
+            result = generate_context_candidates(path,
+                [{"question_number":3,"page_index":0,"pdf_bbox":[60,750,90,765]}],
+                root / "derived")
+            self.assertEqual(result["context_count"], 1)
+            context = result["contexts"][0]
+            self.assertNotIn("D neemt toe positief", context["extracted_text"])
+            self.assertIn("trombocytopenie", context["extracted_text"])
+            self.assertLess(context["pdf_clip"][1], 520)
+
+
+    def test_footer_gap_trim_is_not_blocked_by_many_words_in_upper_blocks(self):
+        """Los antwoordrest + footer wordt ook bij meer dan 12 woorden weggeknipt."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc = fitz.open()
+            page = doc.new_page()
+            page.insert_text((60, 65), "D neemt toe en het antwoord is positief", fontsize=11)
+            page.insert_text((60, 190), "VW-1018-a-26-1-o 2 / 19 lees verder", fontsize=8)
+            page.insert_textbox((60, 520, 530, 700),
+                "Om de trombocytopenie bij Rosie vast te stellen is het aantal "
+                "bloedplaatjes in het bloed bepaald. Door toevoeging van een "
+                "kleurstof aan een microscopisch preparaat van bloed worden "
+                "bloedplaatjes zichtbaar als donkere vlekken.", fontsize=12)
+            page.insert_text((60, 760), "Vraag 3", fontsize=10)
+            path = root / "footer-gap.pdf"
+            doc.save(path)
+            doc.close()
+            result = generate_context_candidates(path,
+                [{"question_number":3,"page_index":0,"pdf_bbox":[60,750,90,765]}],
+                root / "derived")
+            self.assertEqual(result["context_count"], 1)
+            context = result["contexts"][0]
+            self.assertNotIn("D neemt toe", context["extracted_text"])
+            self.assertNotIn("lees verder", context["extracted_text"])
+            self.assertIn("trombocytopenie", context["extracted_text"])
+            self.assertGreater(context["pdf_clip"][1], 450)
+
+    def test_short_text_above_large_gap_is_preserved_without_footer_signal(self):
+        """Korte echte tekst boven een witruimtezone mag niet blind verdwijnen."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc = fitz.open()
+            page = doc.new_page()
+            page.insert_text((60, 65), "Korte relevante kop", fontsize=11)
+            page.insert_textbox((60, 520, 530, 700),
+                "De context beschrijft het biologisch onderzoek en de omstandigheden. "
+                "Deze gegevens zijn relevant voor de volgende vraag en moeten "
+                "zichtbaar blijven in de contextafbeelding.", fontsize=12)
+            page.insert_text((60, 760), "Vraag 3", fontsize=10)
+            path = root / "preserve.pdf"
+            doc.save(path)
+            doc.close()
+            result = generate_context_candidates(path,
+                [{"question_number":3,"page_index":0,"pdf_bbox":[60,750,90,765]}],
+                root / "derived")
+            self.assertEqual(result["context_count"], 1)
+            context = result["contexts"][0]
+            self.assertIn("Korte relevante kop", context["extracted_text"])
+            self.assertEqual(context["pdf_clip"][1], 38.0)
+
+    def test_context_review_requires_all_contexts_and_valid_question_range(self):
+        payload = {"contexts":[{"id":"context-p1","from_question":1,"to_question":3,"reviewed":True}]}
+        result = validate_context_review(payload, {"context-p1"}, {1,2,3,4})
+        self.assertTrue(result["reviewed_all_contexts"])
+        with self.assertRaisesRegex(ValueError, "niet-bestaand vraagnummer"):
+            validate_context_review({"contexts":[{"id":"context-p1","from_question":1,"to_question":5,"reviewed":True}]},
+                                    {"context-p1"}, {1,2,3,4})
