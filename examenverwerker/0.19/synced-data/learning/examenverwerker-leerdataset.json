@@ -55761,6 +55761,9 @@
             "confirmed": true
           }
         },
+        "opgaven_analyse": {
+          "status": "pending"
+        },
         "opgaven_fragments": {
           "status": "complete",
           "evidence": {
