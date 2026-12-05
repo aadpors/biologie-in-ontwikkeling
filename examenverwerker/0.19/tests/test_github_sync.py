@@ -1180,6 +1180,25 @@ class GitHubSyncBatchTests(unittest.TestCase):
         self.assertEqual(branch_head.call_count, 2)
 
 
+    def test_analysis_sync_is_queued_when_an_upload_is_already_running(self):
+        import examenverwerker.github_sync as sync_module
+
+        class RunningThread:
+            def is_alive(self):
+                return True
+
+        with patch.object(sync_module, "_config", return_value={"repository": "owner/repo"}), \\
+             patch.object(sync_module, "_thread", RunningThread()), \\
+             patch.object(sync_module, "_sync_requested_again", False), \\
+             patch("examenverwerker.github_sync._status") as status:
+            started = sync_module.start_background_sync(self.root, self.store)
+
+            self.assertFalse(started)
+            self.assertTrue(sync_module._sync_requested_again)
+            self.assertIn("vervolgronde", status.call_args.kwargs["last_message"])
+
+
+
 
 if __name__ == "__main__":
     unittest.main()
