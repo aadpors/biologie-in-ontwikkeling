@@ -3989,8 +3989,12 @@ function setupGithubSync() {
         }
         if (message) {
           const syncText = result.sync_started
-            ? ' Het rapport en de overlay-afbeeldingen worden ook naar GitHub gesynchroniseerd.'
-            : ' Het pakket is lokaal opgeslagen; controleer de GitHub-synchronisatiestatus.';
+            ? ' De GitHub-synchronisatie is automatisch gestart; rapport en overlays worden meegenomen.'
+            : (result.sync_queued
+              ? ' Er liep al een GitHub-upload; het rapport en de overlays zijn automatisch voor de vervolgronde ingepland.'
+              : (result.sync_error
+                ? ' Automatische GitHub-synchronisatie kon niet worden ingepland: ' + result.sync_error
+                : ' Het pakket is lokaal opgeslagen; stel GitHub-synchronisatie in om het te back-uppen.'));
           const staleText = result.visual_stale_image_count
             ? ` ${result.visual_stale_image_count} afbeeldingen hebben verouderde grenscoördinaten en vragen om extra controle.`
             : '';
@@ -4010,7 +4014,7 @@ function setupGithubSync() {
         if (message) message.textContent = error.message;
       } finally {
         analysisButton.disabled = false;
-        analysisButton.textContent = 'Analyseer handelingen en verbeter programma';
+        analysisButton.textContent = 'Analyseer en synchroniseer automatisch';
       }
     };
   }
