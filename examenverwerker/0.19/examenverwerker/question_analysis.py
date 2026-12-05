@@ -96,6 +96,52 @@ def detect_unlabelled_binary_options(text: str) -> list[dict[str, str]]:
     return []
 
 
+def _detect_stacked_fraction_options(lines: list[str]) -> list[dict[str, str]]:
+    """Herken meerkeuzeopties waarvan breuken verticaal zijn geëxtraheerd.
+
+    In examen-PDF's staan teller en noemer vaak boven en onder een horizontale
+    breukstreep. De PDF-tekstlaag levert dan bijvoorbeeld A, 1, 4, B, 1, 3
+    als afzonderlijke regels. Behandel dit alleen als breukopties wanneer
+    minimaal twee opeenvolgende labels vanaf A aanwezig zijn én ieder
+    labelblok precies twee geldige teller/noemer-getallen bevat.
+    """
+    label_pattern = re.compile(r"^\s*([A-F])(?:[.)])?(?:\s+(\d{1,2}))?\s*$", re.IGNORECASE)
+    labels: list[tuple[str, int, str | None]] = []
+    for index, line in enumerate(lines):
+        match = label_pattern.fullmatch(line)
+        if match:
+            labels.append((match.group(1).upper(), index, match.group(2)))
+
+    if len(labels) < 2:
+        return []
+    expected = list("ABCDEF")[:len(labels)]
+    if [item[0] for item in labels] != expected:
+        return []
+
+    options: list[dict[str, str]] = []
+    for position, (letter, line_index, inline_numerator) in enumerate(labels):
+        block_end = labels[position + 1][1] if position + 1 < len(labels) else len(lines)
+        values = ([inline_numerator] if inline_numerator is not None else [])
+        values.extend(
+            line.strip() for line in lines[line_index + 1:block_end]
+            if re.fullmatch(r"\d{1,2}", line.strip())
+        )
+        other_content = [
+            line.strip() for line in lines[line_index + 1:block_end]
+            if line.strip() and not re.fullmatch(r"\d{1,2}", line.strip())
+        ]
+        if other_content or len(values) != 2:
+            return []
+        try:
+            numerator, denominator = (int(value) for value in values)
+        except (TypeError, ValueError):
+            return []
+        if denominator <= 0 or numerator < 0 or numerator >= denominator:
+            return []
+        options.append({"letter": letter, "text": f"{numerator}/{denominator}"})
+    return options
+
+
 def detect_options(text: str) -> list[dict[str, str]]:
     """Herken antwoordopties in de meest voorkomende PDF-tekstindelingen.
 
@@ -110,6 +156,9 @@ def detect_options(text: str) -> list[dict[str, str]]:
         return []
     normalised_text = text.replace("\r", "\n")
     lines = _normalise_lines(normalised_text)
+    stacked_fractions = _detect_stacked_fraction_options(lines)
+    if stacked_fractions:
+        return stacked_fractions
     found: dict[str, str] = {}
 
     # Herken expliciete markeringen zoals 'A. tekst', '(A) tekst', 'A) tekst'
@@ -502,6 +551,8 @@ def detect_question_type(text: str, options: list[dict[str, str]]) -> tuple[str,
     # voor een voorstel; het ontbreken van opties verhindert de classificatie niet.
     multiple_choice_signals = (
         "kies het juiste antwoord", "kies de juiste optie",
+        "welke afbeelding", "welke grafiek", "welke tekening",
+        "welk schema", "welk diagram",
         "welke van de volgende", "welke van onderstaande",
         "welke uitspraak is juist", "welke uitspraak is onjuist",
         "welke bewering is juist", "welke bewering is onjuist",
@@ -550,13 +601,26 @@ def _should_run_option_ocr(text: str, options: list[dict[str, str]]) -> bool:
 
     # Labels zonder leesteken komen voor in officiële examens (bijvoorbeeld
     # "A 9" en "B 19"). Ook een los label op een eigen regel is een aanwijzing.
+    option_lines = _normalise_lines(text)
+    standalone_labels = []
+    for line in option_lines:
+        match = re.fullmatch(r"\s*([A-F])(?:[.)])?\s*", line, re.IGNORECASE)
+        if match:
+            standalone_labels.append(match.group(1).upper())
+    has_standalone_option_sequence = (
+        len(standalone_labels) >= 2
+        and standalone_labels == list("ABCDEF")[:len(standalone_labels)]
+    )
     has_option_label = bool(
         re.search(r"(?m)^\s*[A-F](?:[.) :]\s*|\s+\S)", text, re.IGNORECASE)
+        or has_standalone_option_sequence
     )
     has_multiple_choice_wording = any(
         phrase in text.casefold()
         for phrase in (
             "kies het juiste antwoord", "kies de juiste optie",
+            "welke afbeelding", "welke grafiek", "welke tekening",
+            "welk schema", "welk diagram",
             "welke van de volgende", "welke van onderstaande",
             "welke uitspraak is juist", "welke uitspraak is onjuist",
             "welke bewering is juist", "welke bewering is onjuist",
@@ -722,8 +786,41 @@ def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
             closed_options = detect_closed_answer_options(analysis_text)
             if closed_options:
                 options = closed_options
+
+        # Bij een expliciete vraag naar de juiste afbeelding/grafiek kan de
+        # antwoordset volledig uit tekeningen bestaan en daardoor ontbreken
+        # in zowel de PDF-tekstlaag als OCR. Gebruik dan de bestaande visuele
+        # optiedetectie als voorzichtig voorstel. De docent controleert en
+        # bevestigt de volgorde; willekeurige figuren bij open vragen worden
+        # niet als antwoordopties geïnterpreteerd.
+        visual_options_used = False
+        if (
+            len(options) < 2
+            and question.get("image_paths")
+            and re.search(
+                r"\bwelke\s+(?:afbeelding|grafiek|tekening)\b|\bwelk\s+(?:schema|diagram)\b",
+                analysis_text,
+                re.IGNORECASE,
+            )
+        ):
+            visual_candidates = detect_visual_answer_options(question["image_paths"])
+            if 2 <= len(visual_candidates) <= 6:
+                options = [
+                    {
+                        "letter": chr(65 + index),
+                        "text": "",
+                        "image_data": candidate["image_data"],
+                        "option_type": "afbeelding",
+                    }
+                    for index, candidate in enumerate(visual_candidates)
+                    if isinstance(candidate, dict) and candidate.get("image_data")
+                ]
+                visual_options_used = len(options) >= 2
+
         if ocr_text and len(options) >= 2:
             type_reason += " De antwoordopties zijn aanvullend herkend vanuit de vraagafbeelding."
+        if visual_options_used:
+            type_reason += " Mogelijke afbeeldingsopties zijn visueel uitgesneden; controleer de volgorde."
         closed_answer_form = detect_closed_answer_form(analysis_text) if question_type == "gesloten" else None
         max_points, points_reason = detect_max_points(text)
         if max_points is None and ocr_text:
