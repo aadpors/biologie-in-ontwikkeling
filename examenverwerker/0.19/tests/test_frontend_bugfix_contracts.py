@@ -170,7 +170,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         repair_script = (root / "tools" / "repair-analysis-ui.ps1").read_text(encoding="utf-8")
         self.assertIn("'examenverwerker/learning.py'", repair_script)
         self.assertIn("$stagedLearning -notmatch 'def _exam_balanced_median'", repair_script)
-        self.assertEqual(repair_script.count("0\\.19\\.31"), 2)
+        self.assertEqual(repair_script.count("0\\.19\\.32"), 2)
         smoke_test = (root / "tools" / "windows_smoke_test.ps1").read_text(encoding="utf-8")
         self.assertIn("$expectedVersion = '0.19.32'", smoke_test)
         self.assertIn("[regex]::Escape($expectedVersion)", smoke_test)
@@ -229,7 +229,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("repair-backups", repair)
         self.assertIn("HERSTEL GESLAAGD", repair)
         self.assertIn('id="runLearningAnalysis"', repair)
-        self.assertIn(r"0\.19\.31", repair)
+        self.assertIn(r"0\.19\.32", repair)
         # Het herstel raakt alleen geselecteerde programmabestanden.
         # Data- en synchronisatiemappen mogen nooit doelpad van een wijziging zijn.
         self.assertNotIn("Join-Path $appRoot 'data'", repair)
