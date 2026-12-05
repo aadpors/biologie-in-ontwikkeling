@@ -1187,10 +1187,12 @@ class GitHubSyncBatchTests(unittest.TestCase):
             def is_alive(self):
                 return True
 
-        with patch.object(sync_module, "_config", return_value={"repository": "owner/repo"}), \\
-             patch.object(sync_module, "_thread", RunningThread()), \\
-             patch.object(sync_module, "_sync_requested_again", False), \\
-             patch("examenverwerker.github_sync._status") as status:
+        with (
+            patch.object(sync_module, "_config", return_value={"repository": "owner/repo"}),
+            patch.object(sync_module, "_thread", RunningThread()),
+            patch.object(sync_module, "_sync_requested_again", False),
+            patch("examenverwerker.github_sync._status") as status,
+        ):
             started = sync_module.start_background_sync(self.root, self.store)
 
             self.assertFalse(started)
