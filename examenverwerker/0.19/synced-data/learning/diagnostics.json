@@ -282,9 +282,9 @@
       "question_analysis:opgaven": {
         "records": 6,
         "historical_records": 47,
-        "records_with_changes": 4,
+        "records_with_changes": 3,
         "changed_paths": {
-          "questions.*.options": 4,
+          "questions.*.options": 3,
           "questions.*.question_type": 1
         }
       },
