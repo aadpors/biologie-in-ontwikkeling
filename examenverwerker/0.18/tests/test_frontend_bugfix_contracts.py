@@ -1,0 +1,305 @@
+"""Static contract tests for high-risk browser workflow regressions.
+
+These checks supplement the API tests: they protect the exact browser-side
+wiring for autosave flush, step-specific recovery and context-card layout.
+A real browser smoke test is still needed for pixel-level interaction.
+"""
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).parents[1]
+APP_JS = ROOT / "static" / "app.js"
+APP_CSS = ROOT / "static" / "app.css"
+
+
+class FrontendBugfixContractTests(unittest.TestCase):
+    def test_autosave_flush_listens_to_input_and_change_and_exposes_flush(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn("panel.addEventListener('input', schedule);", js)
+        self.assertIn("panel.addEventListener('change', schedule);", js)
+        self.assertIn("panel._stageAutoSaveFlush = saveNow;", js)
+        self.assertIn("panel.removeEventListener('input', schedule);", js)
+        self.assertIn("panel.removeEventListener('change', schedule);", js)
+
+    def test_step3_continue_flushes_pending_selection_before_completion(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("$('#completeStitched').addEventListener('click'")
+        end = js.index("    render();", start)
+        completion = js[start:end]
+        self.assertIn("clearTimeout(saveTimer);", completion)
+        self.assertIn("await saveChain;", completion)
+        self.assertIn("await persistSelections(true);", completion)
+        self.assertLess(completion.index("await persistSelections(true);"),
+                        completion.index("await api(`/api/exams/"))
+
+    def test_stale_fragment_recovery_parses_step_number_and_maps_step6(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn(r"error.message.match(/heropen stap\s*(\d+)/i)", js)
+        self.assertIn("6: {key: 'uitwerk_fragments', label: 'stap 6 · fragmenten uitwerkbijlage'}", js)
+
+    def test_open_workspace_auto_skips_missing_supplement_before_answers(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        # Ook wanneer de navigatie rechtstreeks op antwoorden uitkomt,
+        # moet de browser een ontbrekende aanvulling als niet van toepassing
+        # afronden, zodat stap 12 geen niet-bestaand document vereist.
+        self.assertIn("next?.key === 'antwoorden' && !examHasDocumentType('aanvulling_correctievoorschrift')", js)
+        self.assertIn("/api/exams/\u0024{examId}/skip-optional-supplement", js)
+
+    def test_cv_supplement_stitched_page_has_a_tall_scrollable_viewport(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        css = APP_CSS.read_text(encoding="utf-8")
+        # De CV-aanvulling gebruikt de lange samengevoegde pagina in de
+        # fragmentselectiestap. De klasse moet daar worden gezet en bij het
+        # openen van een volgende stap weer worden verwijderd.
+        self.assertIn("panel.classList.toggle('supplement-fragments-stage', documentType === 'aanvulling_correctievoorschrift');", js)
+        self.assertIn("stagePanel?.classList.remove('supplement-fragments-stage', 'supplement-merge-stage');", js)
+        self.assertIn(".stage-panel.supplement-fragments-stage .stitched-image-scroll", css)
+        self.assertIn("height: clamp(360px, 70vh, 900px) !important;", css)
+        self.assertIn("overflow-y: scroll !important;", css)
+        self.assertIn(".stage-panel.supplement-fragments-stage .stitched-image-wrap img", css)
+        self.assertIn("height: auto !important;", css)
+
+    def test_manual_closed_answer_selection_calls_server_redetection(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        # Een docent kan een gemiste gesloten antwoordvorm handmatig kiezen.
+        # Die keuze moet de serverherkenning starten en de voorgestelde opties
+        # direct in dezelfde editor tonen.
+        start = js.index("if (input.value === 'gesloten' && !optionReviewState.has(number))")
+        end = js.index("        refreshComplete();", start)
+        block = js[start:end]
+        self.assertIn("/question-analysis/closed-options", block)
+        self.assertIn("optionState.set(number, detected.options)", block)
+        self.assertIn("renderOptionRows(card, number)", block)
+        self.assertIn("notifyOptionChange(card)", block)
+
+    def test_closed_answer_redetection_cannot_overwrite_manual_options(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("if (input.value === 'gesloten' && !optionReviewState.has(number))")
+        end = js.index("        refreshComplete();", start)
+        block = js[start:end]
+        # Handmatige wijzigingen en verouderde async-antwoorden zijn leidend.
+        self.assertIn("optionReviewState.has(number)", block)
+        self.assertIn("closedDetectionRequest.get(number) !== requestId", block)
+        self.assertIn("?.value !== 'gesloten'", block)
+        self.assertIn("optionReviewState.add(number)", js)
+
+    def test_closed_answer_redetection_failure_keeps_manual_editor_available(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("if (input.value === 'gesloten' && !optionReviewState.has(number))")
+        end = js.index("        refreshComplete();", start)
+        block = js[start:end]
+        self.assertIn("catch (error)", block)
+        self.assertIn("Herkenning niet gelukt:", block)
+        self.assertIn("Voeg de alternatieven zo nodig handmatig toe.", block)
+
+    def test_answer_review_restore_tolerates_older_saved_records_without_supplement_field(self):
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        # Oude reviews kunnen het supplementveld missen; herstel moet .get() gebruiken.
+        # De backend voegt opgeslagen reviews per veld samen. Een ontbrekend
+        # veld in een oud record mag de actuele herkenning niet overschrijven.
+        self.assertIn('saved_question = saved[question["question_number"]]', backend)
+        self.assertIn('saved_value = saved_question.get(key)', backend)
+        self.assertIn('if saved_value is not None or current_value is None:', backend)
+
+    def test_answer_review_sends_server_detected_scores_to_persistent_evidence(self):
+        # Stap 12 toont de herkende scores, maar de antwoordvelden zelf zijn
+        # niet bewerkbaar. De browser moet ze meesturen; de backend vult ze
+        # bovendien server-side aan zodat een oudere client ze niet verliest.
+        js = APP_JS.read_text(encoding="utf-8")
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        self.assertIn("cv_max_points:detected.cv_max_points", js)
+        self.assertIn("opgaven_max_points:detected.opgaven_max_points", js)
+        self.assertIn('detected_by_number = {', backend)
+        self.assertIn('"cv_max_points": (', backend)
+        self.assertIn('"opgaven_max_points": (', backend)
+        self.assertIn('else detected_by_number.get(item.get("question_number"), {}).get("cv_max_points")', backend)
+
+    def test_multi_exam_import_keeps_only_unprocessed_bundles_after_failure(self):
+        # Elke afgeronde of bewust overgeslagen bundel verdwijnt meteen uit
+        # de selectie. Een fout bij een volgende bundel mag geen reeds
+        # geïmporteerde bundel opnieuw aanbieden bij een retry.
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("for (const [key, files] of groups)")
+        end = js.index("if (completed.length === 1", start)
+        loop = js[start:end]
+        self.assertIn("const processedFiles = new Set(files);", loop)
+        self.assertIn("selectedImportFiles = selectedImportFiles.filter(file => !processedFiles.has(file));", loop)
+        self.assertIn("renderImportSelection();", loop)
+        self.assertNotIn("selectedImportFiles = [];", loop)
+
+    def test_launcher_avoids_an_already_running_old_server_and_marks_version(self):
+        root = Path(__file__).parents[1]
+        batch = (root / "start.bat").read_text(encoding="utf-8")
+        powershell = (root / "start.ps1").read_text(encoding="utf-8")
+        html = (root / "templates" / "index.html").read_text(encoding="utf-8")
+        backend = (root / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        self.assertIn("APP_PORT", batch)
+        self.assertIn("TcpListener", batch)
+        self.assertIn("CandidatePort", powershell)
+        package_version = (root / "examenverwerker" / "__init__.py").read_text(encoding="utf-8")
+        self.assertIn('__version__ = "0.18.19"', package_version)
+        readme = (root / "README.md").read_text(encoding="utf-8")
+        workflow = (root.parent.parent / ".github" / "workflows" / "examenverwerker-018.yml").read_text(encoding="utf-8")
+        self.assertIn("0.18.19", batch)
+        self.assertIn("0.18.19", powershell)
+        self.assertIn("0.18.19", readme)
+        self.assertIn("examenverwerker-0.18.19-test", workflow)
+        smoke_test = (root / "tools" / "windows_smoke_test.ps1").read_text(encoding="utf-8")
+        self.assertIn("$expectedVersion = '0.18.19'", smoke_test)
+        self.assertIn("[regex]::Escape($expectedVersion)", smoke_test)
+        self.assertNotIn("0.18.17", smoke_test)
+        self.assertEqual(html.count("__APP_VERSION__"), 4)
+        self.assertIn('html.replace("__APP_VERSION__", __version__)', backend)
+        self.assertIn("version=__version__", backend)
+        self.assertIn("Cache-Control", backend)
+
+
+    def test_import_bundle_key_groups_document_suffixes_after_removing_pdf_extension(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        html = (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
+        helper = (ROOT / "static" / "import-bundles.js").read_text(encoding="utf-8")
+        # De browser laadt de geïsoleerde bundelfunctie vóór app.js. Dezelfde
+        # functie wordt afzonderlijk met Node.js getest op echte bestandsnamen.
+        self.assertIn("window.ExamenImportBundles.importBundleKey(filename)", js)
+        self.assertIn('src="/static/import-bundles.js?v=__APP_VERSION__"', html)
+        self.assertIn("pdf$/i", helper)
+        self.assertIn("-(?:o|u|c|a)", helper)
+        self.assertIn("c-a", helper)
+
+    def test_metadata_stage_offers_document_removal_and_refreshes_workspace(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn('data-remove-document', js)
+        self.assertIn("method:'DELETE'", js)
+        self.assertIn("await openWorkspace(state.examId);", js)
+        self.assertIn("exam.documents.length <= 1", js)
+
+    def test_backend_document_removal_endpoint_has_safety_guards(self):
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        storage = (ROOT / "examenverwerker" / "storage.py").read_text(encoding="utf-8")
+        self.assertIn('@app.delete("/api/exams/{exam_id}/documents/{document_id}")', backend)
+        self.assertIn('if exam.get("confirmed")', backend)
+        self.assertIn('len(exam.get("documents", [])) <= 1', backend)
+        self.assertIn('def remove_document(self, exam_id: str, document_id: int)', storage)
+
+    def test_context_group_cards_wrap_inside_inspector(self):
+        css = APP_CSS.read_text(encoding="utf-8")
+        for rule in [
+            "#contextGroupSummary .context-group-card",
+            "#contextGroupSummary .context-group-title",
+            "overflow-wrap: anywhere;",
+            "#contextGroupSummary .context-group-questions",
+            "flex-wrap: wrap;",
+            "#contextGroupSummary .context-group-question-card",
+            "min-width: 0;",
+        ]:
+            self.assertIn(rule, css)
+
+    def test_supplement_stitched_image_route_allows_fetching_png(self):
+        # De review-API kan een afbeelding genereren, maar een aparte route-
+        # whitelist moet diezelfde afbeelding ook aan de browser kunnen leveren.
+        # Dit beschermt tegen het geval waarin een URL 404 geeft terwijl de
+        # fragmentreview verder wel metadata voor die afbeelding ontvangt.
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        self.assertIn('"aanvulling_correctievoorschrift"} or filename != "exam-long.png"', backend)
+        self.assertIn('/api/stitched-document-images/{exam_id}/{document_type}/{filename}', backend)
+
+    def test_fragment_review_hides_question_cards_and_preserves_scroll(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertNotIn('class="context-group-questions"', js)
+        self.assertIn("preservedImageScrollTop = imageScroll.scrollTop", js)
+        self.assertIn("imageScroll.scrollTop = preservedImageScrollTop", js)
+        self.assertIn("saveTimer = setTimeout(() => persistSelections().catch(() => {}), 90);", js)
+
+    def test_fragment_review_displays_learning_counts(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn("/fragment-learning-status", js)
+        self.assertIn("fragmentLearningStatus", js)
+        self.assertIn("minimaal 5 voorbeelden per kenmerk", js)
+    def test_fragment_png_filename_is_content_addressed(self):
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        # Aangepaste crops krijgen een unieke URL, zodat de browser geen
+        # verouderde afbeelding hergebruikt bij de daaropvolgende analyse.
+        self.assertIn("crop_digest = hashlib.sha256(crop.tobytes()).hexdigest()[:12]", backend)
+        self.assertIn("selected-question-{selection_index:02d}-{crop_digest}.png", backend)
+
+    def test_recovery_reset_is_only_rendered_when_saved_selections_exist(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        # De resetactie is gekoppeld aan een herstelwaarschuwing en aan
+        # daadwerkelijk opgeslagen fragmenten; nieuwe examens krijgen haar niet.
+        self.assertIn("result.selection_warning ?", js)
+        self.assertIn('id="resetStitchedSelections"', js)
+        self.assertIn("recoveryNeedsExplicitSave = Boolean(result.selection_warning);", js)
+        self.assertIn("Oude grenzen wissen en opnieuw detecteren", js)
+
+    def test_stitched_page_pieces_join_without_artificial_blank_gap(self):
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        self.assertIn("fragment_height = sum(piece.height for piece in page_pieces)", backend)
+        self.assertIn("offset_y += piece.height", backend)
+
+
+
+
+    def test_library_exposes_confirmed_delete_for_unpublished_workspaces(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        self.assertIn('data-delete-exam', js)
+        self.assertIn("{method:'DELETE'}", js)
+        self.assertIn('window.confirm(', js)
+        self.assertIn('Alle bron-PDF', js)
+        self.assertIn('@app.delete("/api/exams/{exam_id}")', backend)
+        self.assertIn('if exam.get("published")', backend)
+        self.assertIn('shutil.rmtree(exam_dir', backend)
+
+
+
+    def test_closed_type_change_triggers_redetection_without_overwriting_manual_options(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        analysis = (ROOT / "examenverwerker" / "question_analysis.py").read_text(encoding="utf-8")
+        self.assertIn("/question-analysis/closed-options", js)
+        self.assertIn("optionReviewState.has(number)", js)
+        self.assertIn("closedDetectionRequest.get(number) !== requestId", js)
+        self.assertIn('@app.post("/api/exams/{exam_id}/question-analysis/closed-options")', backend)
+        # De route in main.py roept de herkenner aan; de helper zelf staat
+        # in question_analysis.py. Controleer beide schakels op de juiste plek.
+        self.assertIn("detect_closed_answer_options(text)", backend)
+        self.assertIn("def detect_closed_answer_options", analysis)
+
+    def test_closed_question_options_are_visible_and_reviewed(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        # Gesloten antwoordalternatieven gebruiken dezelfde bewerkbare
+        # optiegegevens als meerkeuze, maar hebben een eigen uitleg in de UI.
+        self.assertIn("['meerkeuze', 'gesloten'].includes(question.question_type)", js)
+        self.assertIn("!['meerkeuze', 'gesloten'].includes(input.value)", js)
+        self.assertIn("Gesloten antwoordalternatieven", js)
+        self.assertIn("type === 'gesloten' && options.length > 0", js)
+        # De wijziging van vraagtype verbergt of vervangt geen bestaande opties.
+        self.assertIn("optionState.get(number)", js)
+        self.assertIn("Bestaande, eventueel handmatig aangepaste opties blijven in optionState.", js)
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+    def test_contexts_are_anchored_only_to_question_starts_on_the_same_pdf_page(self):
+        fragments = (
+            ROOT / "examenverwerker" / "question_fragments.py"
+        ).read_text(encoding="utf-8")
+
+        # Automatische vraagfragmenten bewaren de bronpagina van de
+        # goedgekeurde vraagstart, ook al staan de uitsneden op één lange
+        # gestitchte afbeelding.
+        self.assertIn('"page_number": page_number,', fragments)
+        self.assertIn('"page_top": round(page_top, 2),', fragments)
+
+        # Zowel de eerste context bovenaan een pagina als een context tussen
+        # vragen moet een expliciete paginakoppeling bewaren.
+        self.assertIn('"page_number": page_number,', fragments)
+        self.assertIn('if not previous_page or previous_page != following_page:', fragments)
+
+        # Contextgroepen mogen niet doorlopen naar een vraagstart op de
+        # volgende pagina. Ook opgeslagen voorstellen zonder paginametadata
+        # worden daarom niet stilzwijgend opnieuw gekoppeld.
+        self.assertIn('if not previous_page or previous_page != following_page:', fragments)
+        self.assertIn('if int(item.get("page_number", 0) or 0) == gap["page_number"]', fragments)
+        self.assertIn('"page_number": gap["page_number"],', fragments)

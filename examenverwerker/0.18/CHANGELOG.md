@@ -1,0 +1,284 @@
+# Versie 0.18.19 — importbundels voor officiële examenbestanden
+
+- Importbundeling herkent nu ook bron-/distributiesuffixen ná de documentcode, zoals `-o-spr`.
+- Opgaven en correctievoorschrift met dezelfde niveau-, vakcode-, jaar- en tijdvakbasis worden nu samen in één examenbundel geplaatst.
+- Tijdvak 1 en tijdvak 2 blijven afzonderlijke examenbundels.
+- De server gebruikt dezelfde normalisatie voor de examenaam.
+- Een regressietest gebruikt de vier concrete havo-bestandsnamen uit de praktijksituatie en controleert dat precies twee bundels met elk twee bestanden ontstaan.
+
+# Versie 0.18.18 — officiële examenbestandsnamen herkennen
+
+- De importherkenning leest nu niveau-afkortingen zoals `vw` als `vwo` en zet tweecijferige jaartallen zoals `24` om naar `2024`.
+- Tijdvak en documenttype worden positioneel herkend. De documentcode hoeft niet langer het laatste onderdeel van de bestandsnaam te zijn; aanvullende codes zoals `spr` mogen erachter staan.
+- De losse letter `a` vóór het jaartal wordt niet verward met de code voor een aanvulling op het correctievoorschrift.
+- Regressietests toegevoegd voor `vw-1018-a-24-2-o-spr.pdf`, de vier documenttypen en de combinatie met metadata van de eerste PDF-pagina.
+
+# Versie 0.18.18 — lege OCR-resultaten veilig afhandelen
+
+- De OCR-verwerking behandelt een RapidOCR-resultaat zonder herkende tekst (waarbij `boxes` en `txts` None zijn) als een normale lege uitkomst.
+- Een lege of afwijkende OCR-uitkomst bij één afbeelding onderbreekt de verwerking van volgende afbeeldingen en examenvragen niet meer.
+- Zowel het huidige RapidOCR-resultaatobject als het oudere tupleformaat worden veilig afgehandeld.
+- Regressietests toegevoegd voor een None-resultaat, lege resultaatarrays, een leeg resultaat vóór een volgende afbeelding en het oudere tupleformaat.
+
+# Ontwikkelwijziging — gesloten antwoordalternatieven in stap 4
+
+- De optie-editor blijft nu ook zichtbaar wanneer een vraag handmatig als gesloten antwoord wordt geclassificeerd.
+- De editor krijgt een eigen titel en toelichting voor binaire of andere gesloten antwoordalternatieven.
+- Bestaande antwoordopties en handmatige correcties blijven behouden bij het wisselen van vraagtype.
+- Gesloten vragen zonder gedetecteerde alternatieven blijven geldig; wanneer er wel alternatieven zijn vastgelegd, worden ze op volledigheid gecontroleerd.
+- Regressietests toegevoegd voor de zichtbaarheid van de editor, het behoud van correcties en de herkenning van ongemarkeerde binaire paren.
+- De volledige regressiesuite vond één verouderde frontend-contractassertie die nog de oude editorlogica verwachtte. Die test is bijgewerkt; een nieuwe volledige CI-uitvoering moet de reparatie nog bevestigen.
+
+# Versie 0.18.16 — afzonderlijke verwijdering van examenwerkruimtes
+
+- In de examenbibliotheek staat bij ieder niet-gepubliceerd examen een afzonderlijke verwijderactie.
+- De actie vraagt expliciete bevestiging en noemt de gevolgen: bron-PDF's, afgeleide bestanden, correcties en workflowvoortgang worden verwijderd.
+- De API controleert het examen-ID, beschermt gepubliceerde examens en verwijdert de databasegegevens en uitsluitend de bijbehorende examenmap.
+- Regressietests controleren de databaseverwijdering, bestandsopruiming, bescherming van publicaties en de bediening in de bibliotheek.
+
+# Versie 0.18.15 — betrouwbare importbundels en Windows-teststart
+
+- De importbundelfunctie staat in een afzonderlijk bestand en wordt met echte bestandsnamen getest. Opgaven, correctievoorschrift, uitwerkbijlage en aanvulling met dezelfde examenbasis vormen één importbundel.
+- De titel van een examen wordt op dezelfde suffixregels gebaseerd en is niet langer afhankelijk van welk document als eerste is geselecteerd.
+- De FastAPI/OpenAPI-versie wordt rechtstreeks uit `__version__` gelezen; HTML, API, startbestanden, documentatie en Windows-testartifact gebruiken dezelfde releaseaanduiding.
+- De CI voert naast de regressietests een Windows-rooktest uit die de echte `start-test.bat` start, de webinterface en API-versie controleert en verifieert dat de testbibliotheek geïsoleerd en leeg begint.
+
+# Versie 0.18.14 — technische pagina-ankers los van inhoudelijke contextkoppelingen
+
+- Contextfragmenten worden technisch verankerd aan een goedgekeurde vraagstart op dezelfde PDF-pagina. Dit anker bepaalt uitsluitend de technische plaatsing en paginagrens.
+- Meerdere contextfragmenten op dezelfde pagina mogen hetzelfde technische anker delen.
+- De inhoudelijke koppeling via `question_numbers` blijft onafhankelijk en mag verwijzen naar vragen op andere pagina's. Deze koppeling wordt niet afgeleid uit of beperkt door het technische anker.
+- Een duidelijke validatiefout verschijnt alleen wanneer op de pagina van het contextfragment geen goedgekeurde vraagstart beschikbaar is.
+- Regressietest toegevoegd voor meerdere contextfragmenten op dezelfde pagina met verschillende inhoudelijke vraagkoppelingen en hetzelfde technische anker.
+- De zichtbare versieaanduiding en de cacheversies van CSS/JavaScript worden nu rechtstreeks uit `__version__` gelezen. Daardoor kan de interface niet achterblijven op een oudere versie.
+- De importbundeling verwijdert eerst de `.pdf`-extensie en herkent daarna de documentcodes `-o`, `-c`, `-u` en `-a`. Opgaven en bijbehorende documenten met dezelfde bestandsbasis worden zo als één examen geïmporteerd.
+- Regressietests toegevoegd voor de dynamische versieaanduiding en het groeperen van documentbestanden.
+
+# Versie 0.18.13 — context mag gekoppeld zijn aan vragen op vervolgpagina's
+- Handmatige contextkoppelingen zijn niet langer beperkt tot vraagstarts op dezelfde PDF-pagina. Een contextbeschrijving kan op een eerdere pagina staan en bij vragen op meerdere volgende pagina's horen.
+- Automatische contextvoorstellen blijven per PDF-pagina opgebouwd; alleen de expliciete docentkoppeling mag over pagina's heen lopen.
+- De actuele fragmentgrenzen bepalen opnieuw het opgeslagen paginanummer. Een verouderd paginanummer uit de browser kan niet langer de actuele selectie overschrijven.
+- Regressietest toegevoegd voor een contextfragment op pagina 2 dat aan een vraagstart op pagina 3 wordt gekoppeld.
+
+# Versie 0.18.12 — stap 12 niet blokkeren bij ontbrekende CV-aanvulling
+
+- De werkruimte markeert een ontbrekende CV-aanvulling ook als niet van toepassing wanneer de navigatie rechtstreeks bij antwoordherkenning (stap 12) uitkomt.
+- Dit vangnet herstelt de optionele workflowstappen vóór antwoordherkenning en voorkomt dat een niet-geïmporteerd aanvullingsdocument als verplichte voorganger blijft staan.
+- Een frontend-contracttest bewaakt deze directe route.
+
+# Versie 0.18.11 — betrouwbare herkenning van gekleurde paginabodems
+
+- Vraagfragmenten bewaren voortaan expliciet het nummer van de bronpagina waarop de goedgekeurde vraagstart staat.
+- Contexten bovenaan een pagina worden gekoppeld aan de eerste vraagstart op diezelfde pagina. Contexten tussen vragen worden alleen gedeeld met vraagstarts op dezelfde pagina; een contextgroep loopt nooit automatisch door over een paginaovergang.
+- Oude automatische contextkoppelingen zonder betrouwbare paginametadata worden niet langer globaal hersteld. De koppeling wordt ter controle aan de docent voorgelegd.
+- Inhoud tussen pagina's die niet veilig als context kan worden gekoppeld, blijft behouden in het voorafgaande fragment in plaats van te verdwijnen.
+- Regressietests controleren contexten binnen één pagina, contexten over een paginaovergang en de migratie van oude selecties.
+- De echte-examendiagnose is hersteld na een onbedoeld letterlijk ingevoegde regeleindemarkering in het JSON-rapport.
+
+
+- De detectie van lege ondermarges schat de achtergrondkleur nu uit een steekproef van de onderste 20% van de pagina. Daardoor worden ook pagina's met witte buitenhoeken en een lichtblauwe of lichtgrijze achtergrond correct opgeschoond.
+- De regressietest simuleert expliciet een gekleurde achtergrond die net binnen de witte PDF-rand begint.
+- De bestaande herstelactie in stap 3 blijft beschikbaar om oude fragmentgrenzen bewust te wissen en opnieuw te detecteren.
+
+---
+
+# Versie 0.18.10 — behoud van bronpixels en bijsnijden van alleen de ondermarge
+
+- De visuele werkafbeeldingen behouden voortaan de volledige bronpagina, inclusief herhaalde voetteksten, paginanummers en annotaties. Automatische herkenning maskeert deze elementen niet meer.
+- Definitieve opgaven- en CV-fragmenten snijden uitsluitend een aantoonbaar lege ondermarge weg wanneer het fragment tot de onderrand van de bronpagina doorloopt.
+- Bovenmarges, interne witruimte, volledige paginabreedte en zichtbare tekst blijven behouden. Een fragmentgrens die vóór de pagina-onderrand ligt, wordt niet bijgesneden.
+- De selectiecoördinaten worden na het bijsnijden terugvertaald naar PDF-coördinaten, zodat opgeslagen grenzen overeenkomen met de uiteindelijke afbeelding.
+- De cacheversie wordt verhoogd, zodat eerder opgebouwde werkafbeeldingen met ontbrekende voetregels opnieuw vanuit de originele PDF worden opgebouwd.
+- De Windows-startscripts, zichtbare applicatieversie, documentatie en testartifact zijn gelijkgetrokken op versie 0.18.10.
+- Regressietests controleren het behoud van bovenmarges, interne witruimte, paginanummers, voetregels en de werking voor zowel opgaven als correctievoorschriften.
+
+# Versie 0.18.9 — behoud van herhaalde vaktermen in de gestitchte afbeelding
+
+- Herhaalde tekst in kop- en voetteksten wordt voortaan alleen gemaskeerd wanneer dezelfde tekst op meerdere pagina's op vrijwel dezelfde relatieve positie staat.
+- Voorkomt dat herhaalde vaktermen of soortnamen in de bovenste paginamarge uit de gestitchte examenafbeelding verdwijnen.
+- Verhoogt de cacheversie van de gestitchte afbeelding, zodat bestaande afbeeldingen met de oude opschoningsregel automatisch opnieuw worden opgebouwd.
+- Voegt een regressietest toe voor de term E. coli op verschillende posities in de bovenmarge.
+
+# Versie 0.18.8 — veilig toepassen van geleerde fragmentgrenzen
+
+- De zelflerende fragmentcorrectie begrenst een nieuwe vraagstart nu expliciet tot ná de oorspronkelijke onderrand van de voorgaande vraag.
+- De onderrand van ieder vraagfragment wordt bepaald ten opzichte van de aangepaste start van de volgende vraag. Een grote historische correctie kan daardoor geen overlap veroorzaken.
+- Wanneer een geleerde correctie geen veilige combinatie van witte grensrijen oplevert, blijft het oorspronkelijke automatische voorstel behouden.
+- De visuele contextfragmenten worden door de leerlaag niet gewijzigd.
+- Een regressietest dekt nu ook uitzonderlijk grote geleerde offsets af.
+- De interface- en documentatieversie is bijgewerkt naar 0.18.8.
+
+# Versie 0.18.7 — daadwerkelijke adaptieve fragmentgrenzen
+
+- Grenscorrecties bij vraagfragmenten worden nu actief vanaf drie expliciet gecontroleerde fragmenten per documenttype (in plaats van vijf).
+- De geleerde mediaan-offset voor boven- en ondergrens wordt bij een nieuw examen als voorstel toegepast op de automatisch bepaalde vraagstarts. Individuele handmatige overrides blijven leidend.
+- Regressietest toegevoegd die controleert dat drie grenscorrecties de leer-offset activeren.
+
+# Versie 0.18.6 — stap 3 fragmentreview
+
+- Contextgroepoverzicht is compacter: de losse vraagfragmentkaartjes worden niet langer onder iedere contextgroep herhaald; de details blijven beschikbaar via Contextdelen bekijken.
+- Scrollposities van de examenstrook en inspector worden bij het opnieuw renderen behouden, zodat het beeld niet springt na het verschuiven van fragmentgrenzen.
+- De automatische opslagdebounce na veldwijzigingen is verkort tot 90 ms om sneller door te kunnen werken.
+- De titelrespons bij autosave triggert geen volledige DOM-herbouw meer, die onnodig scrollverschuiving veroorzaakte.
+- In stap 3 is een zichtbare leerstatus toegevoegd met het aantal opgeslagen vraagstart-, grens- en contextcorrectievoorbeelden. De minimumdrempel voor activering blijft expliciet.
+- Regressietests toegevoegd voor de compacte inspector, scrollbehoud, snelle autosave en zichtbare leerstatus.
+
+# Reparatie na eerste CI-controle
+- De eerste volledige CI-run vond twee testproblemen: een foutief pad in een bestaande frontend-contracttest en een CV-regel waarin regeleinden als de letterlijke tekens `\\n` waren opgeslagen.
+- Beide zijn hersteld; de CV-scoreherkenning normaliseert nu zowel echte regeleinden als ge-escapete regeleinden voordat het scorelabel wordt gelezen.
+- De CI-run voerde 153 tests uit; de overige tests slaagden, maar door deze twee bevindingen was de totale run niet geslaagd. De nieuwe testuitvoering moet de reparaties bevestigen.
+
+# CV-maximumscores: gerichte OCR-terugval
+- De herkenning leest maximumscores eerst uit de selecteerbare tekstlaag van het goedgekeurde CV-fragment.
+- Alleen wanneer daar geen score wordt gevonden, wordt de lokale RapidOCR-engine op de exacte fragmentafbeelding gestart. Volledige pagina's en niet-goedgekeurde fragmenten worden niet verwerkt.
+- De API geeft bij de score aan of deze uit de PDF-tekstlaag of via OCR is herkend, zodat de herkomst zichtbaar blijft in de analysegegevens.
+- Regressietests toegevoegd voor beide routes, voor het overslaan van OCR wanneer die niet nodig is en voor schrijfvarianten als `Maximumscore: 2`.
+
+# CV-tekstextractie: regressietest op afwijkende renderfactor
+
+- Een regressietest controleert nu dat selectiecoördinaten uit een stitch met renderfactor 2.0 correct teruggezet worden naar PDF-coördinaten, zodat tekstlabels zoals `maximumscore 2` binnen de clip blijven.
+
+# Reparatie CV-tekstextractie — renderfactor
+
+- De omzetting van stitchpixel naar PDF-coördinaten gebruikt voortaan de werkelijke renderfactor uit paginametadata, in plaats van een vaste factor 1.25.
+- Dit voorkomt verschoven tekstclips bij afwijkende paginagrootte of schaal, waardoor inhoud zoals maximumscores buiten het geselecteerde CV-tekstgebied kan vallen.
+- De vaste factor blijft uitsluitend fallback voor metadata zonder bronbreedte.
+
+## Herstel stap 12 — compatibiliteit met oudere antwoordreviews\n\n- Het ophalen van herkende antwoorden crasht niet meer wanneer een bestaande opgeslagen review het nieuwe veld `supplement_fragments` nog niet bevat. Ontbrekende velden worden veilig uit de actuele analyse overgenomen.\n\n## Herstel CV-aanvulling — volledige pagina zichtbaar en scrollbaar
+
+- De fragmentselectiestap van de CV-aanvulling krijgt nu een eigen afbeeldingsvenster van minimaal 360 px en ongeveer 70% van de schermhoogte (met een maximum van 900 px).
+- Het venster heeft altijd een verticale scrollbar; de samengevoegde PDF-afbeelding behoudt haar natuurlijke volledige hoogte en wordt niet tot één regel teruggebracht.
+- De wijziging is beperkt tot de CV-aanvulling en lekt niet door naar de andere documentstappen.
+
+## CV-aanvulling als volwaardig fragmentdocument
+
+- Voeg afzonderlijke vraagstartdetectie en visuele vraagstartcontrole toe voor het aanvullingsdocument.
+- Herken ook expliciete koppen als `Vraag 22:` in aanvullings-PDF's; deze worden als controleerbare kandidaten aan de bestaande visuele vraagstartreview toegevoegd.
+- Gebruik voor de aanvulling dezelfde paginabrede stitchwerkruimte en versleepbare fragmentgrenzen als voor de uitwerkbijlage en het correctievoorschrift.
+- Laat de docent per uitgesneden fragment kiezen voor toevoegen, vervangen, handmatig beoordelen of negeren.
+- Stap 10 ontvangt uitsluitend de goedgekeurde fragmentuitsneden; volledige pagina-afbeeldingen worden niet meer aan antwoordvoorstellen toegevoegd.
+- Neem in de definitieve snippetcontrole alleen goedgekeurde, niet-genegeerde fragmenten op.
+- Sla bronhashes, pixelgrenzen, fragmentkoppelingen en verwerkingsbeslissingen afzonderlijk op. Een wijziging in eerdere stappen maakt afhankelijke goedkeuringen opnieuw controleplichtig.
+- Sla de twee verwerkingsstappen automatisch over wanneer geen aanvullings-PDF is geïmporteerd.
+- Voeg regressietests toe voor workflowafhankelijkheden, optionele afhandeling en de fragmentbron bij antwoordherkenning.
+
+# Wijzigingen Examenverwerker 0.18
+
+## Snippets uit CV-aanvullingen
+
+- De snippetfase toont nu ook afzonderlijke pagina-snippets uit de gecontroleerde CV-aanvulling. Pagina’s die als negeren zijn beoordeeld, worden niet meegenomen.
+- De gekozen verwerking (toevoegen/vervangen/handmatig) en vraagkoppeling worden zichtbaar bij ieder snippet.
+- Regressietest toegevoegd voor de aanwezigheid van de aanvulling-snippets in API en interface.
+
+## Nieuwe correcties na praktijktest
+
+- Stap 4 toont de antwoordoptie-editor alleen bij vragen die meerkeuze zijn; bij het wijzigen van het vraagtype schakelt de editor direct mee.
+- Bij het goedkeuren van de vraaganalyse geeft de knop onmiddellijk feedback dat de opslag en afronding bezig zijn.
+- Bij het verslepen van fragmentgrenzen scrollt het documentleesvenster geleidelijk wanneer de cursor dicht bij de boven- of onderrand komt.
+- Stap 9 (CV-aanvulling) haalt het examenrecord eerst op voordat de controle op gekoppelde vraagnummering plaatsvindt; dit voorkwam de Internal Server Error.
+- Regressietests toegevoegd voor de zichtbaarheid van de optie-editor, rand-scroll en het ontbrekende examenrecord.
+
+
+
+## Visuele antwoordopties en compacte stap-3-inspector
+
+- Maak contextgroepkaarten in de rechter inspector compacter, zodat de lange examenstrook in het middendeel visueel leidend blijft.
+- Ondersteun meerkeuzeopties als tekst, afbeelding of combinatie van beide.
+- Laat de docent grafische antwoordopties rechtstreeks uit een vraagfragment uitsnijden met een sleepkader; de crop gebruikt de originele afbeeldingspixels.
+- Sla uitsneden als begrensde lokale PNG/JPEG-data op in de bestaande vraaganalyse-evidence. De bron-PDF blijft ongewijzigd.
+- Laat bestaande automatisch herkende antwoordletters behouden en koppel er een afbeelding aan; de bronpagina is selecteerbaar bij meerpagina-vragen.
+- Behoud beeldopties bij heropenen en toon ze opnieuw in de integrale eindcontrole.
+- Vereis bij een expliciet goedgekeurde meerkeuzevraag minimaal twee complete antwoordopties.
+- Voeg regressietests toe voor beeldopties, PNG-validatie, heropenen, opslag en de compacte inspector.
+- Trek de vraagreview automatisch in wanneer vraagtype, maximumscore of antwoordopties na controle worden gewijzigd.
+
+
+## Zelflerende detectie
+
+- Voeg een uitlegbare leerlaag toe die expliciete docentcorrecties bewaart als gelabelde detectievoorbeelden.
+- Leg feedback op vraagstartdetecties pas vast wanneer de docent de betreffende stap expliciet afrondt; autosaves worden niet als trainingsdata gebruikt.
+- Bereken acceptatiepercentages per detectiekenmerk, uitgesplitst naar documenttype.
+- Gebruik alleen kenmerken met minimaal vijf gecontroleerde voorbeelden als beperkt rangschikkingssignaal.
+- Beperk de invloed van geleerde feedback tot maximaal 0,15 scorepunt.
+- Toon bij ieder voorstel de geleerde kenmerken en de onderliggende voorbeeldtelling.
+- Automatische detectie mag nooit een vraagstart goedkeuren, verwijderen of een bestaande docentbeslissing overschrijven.
+
+## Reikwijdte van deze eerste iteratie
+
+De eerste werkende leerkring betreft vraagstarts. De opslag en feedbackstructuur is voorbereid op uitbreiding naar fragmentgrenzen en contextgroepen. Die twee detectietypen worden in volgende iteraties aangesloten, met aparte labels voor verplaatste boven- en ondergrenzen en gewijzigde contextbereiken.
+
+
+### Reparatie CV-aanvulling – vraagstartreview
+
+- De opslagroute voor vraagstartcorrecties ondersteunt nu ook `aanvulling_correctievoorschrift` en bewaart de controle onder workflowstap `supplement_starts`.
+- Een regressietest doorloopt voor de CV-aanvulling dezelfde volledige API-keten als voor de uitwerkbijlage en het correctievoorschrift: detecteren, review opslaan, stap afronden, fragmenten ophalen en fragmentreview opslaan.
+
+
+### Leesvenster CV-aanvulling
+
+- Vergroot het leesvenster in de stap met fragmenten van de CV-aanvulling tot een groot deel van de beschikbare schermhoogte (met een bruikbare minimumhoogte).
+- De extra leesruimte geldt uitsluitend voor deze stap; de weergave van opgaven, uitwerkbijlage en regulier correctievoorschrift blijft ongewijzigd.
+- Voeg een frontend-regressietest toe voor de stapgebonden hoogte-instelling en het resetten van de layoutklasse.
+
+
+### Leesvenster tekst CV-aanvulling gecorrigeerd
+
+- Pas de hoogtevergroting toe op het uitklapbare tekstleesvenster in de stap waarin CV-aanvullingsfragmenten worden beoordeeld. De eerdere wijziging vergrootte ten onrechte de afbeeldingviewport van de voorafgaande fragmentstap.
+- Toon minimaal 12 rem teksthoogte en maximaal 32 rem, met regelafbreking en een eigen scrollbar voor lange fragmentteksten.
+- Reset de tijdelijke layoutklasse bij het wisselen van workflowstap en dek de juiste koppeling af met een frontend-regressietest.
+
+
+### Herstel afbeelding CV-aanvulling in fragmentreview
+- De afbeeldingsserverroute accepteert nu ook `aanvulling_correctievoorschrift`. De lange afbeelding werd wel opgebouwd, maar de whitelist van de afbeeldingsroute sloot dit documenttype uit, waardoor de browser de PNG niet kon ophalen.
+- Regressiecontract toegevoegd om deze route-toegang te bewaken.
+
+
+- **Maximumscores uit CV herkennen:** herkenning uitgebreid met varianten zoals `max. score`, `maxscore` en labels die over meerdere regels zijn verdeeld; regressietests toegevoegd.
+
+### Herstel: maximumscores van stap 12 naar stap 15
+- Oorzaak: de browser stuurde bij het opslaan van stap 12 alleen antwoordvorm, antwoordtekst en reviewstatus mee. De herkende CV- en opgavenscores stonden daardoor wel op het scherm, maar ontbraken in de opgeslagen `antwoorden`-evidence die stap 15 uitleest.
+- De browser stuurt de herkende scores nu expliciet mee. De API vult ontbrekende scorevelden bovendien zelf aan vanuit de actuele serveranalyse, zodat ook oudere browserclients geen scores meer verliezen.
+- Bestaande niet-lege opgeslagen scorecorrecties blijven behouden. De integrale eindcontrole leest vervolgens de opgeslagen scores zoals bedoeld.
+- Er is een regressietest toegevoegd voor de overdracht en opslag van beide scorevelden.
+
+### Meerdere examenbundels tegelijk importeren
+- De bibliotheek accepteert nu bestanden van meerdere examens in één selectieronde of in meerdere rondes.
+- PDF's worden op basis van de bestandsnaam-basis en documentcode (-o, -u, -c, -a en CV-aanvullingen) in afzonderlijke examenbundels gegroepeerd. Elke bundel wordt als eigen examenwerkruimte geïmporteerd.
+- De selectie wordt vóór upload getoond, inclusief bundelindeling en bestandsgrootte. Een afzonderlijk bestand kan met één actie uit de selectie worden verwijderd.
+- Dubbelen binnen de selectie worden tegengehouden. Bij een importfout blijft de selectie beschikbaar om opnieuw te proberen.
+- Reeds bestaande examens worden per bundel afzonderlijk afgehandeld; een bestaande verwerking wordt nooit automatisch vervangen.
+
+
+## 0.18.3 — betrouwbare lokale start en versieherkenning
+
+- De startbestanden zoeken nu eerst een vrije lokale poort vanaf 8000. Als een oude Examenverwerker nog actief is, wordt die niet afgesloten en wordt de nieuwe versie op de eerstvolgende vrije poort gestart.
+- De browser wordt geopend op exact de poort waarop de nieuwe server start; een oude server kan daardoor niet ongemerkt als de nieuwe versie worden getoond.
+- De startpagina toont zichtbaar versienummer 0.18.3. De HTML krijgt no-cache-headers en de CSS- en JavaScript-verwijzingen gebruiken een nieuwe cacheversie.
+- De selectie van meerdere importbestanden heeft nu expliciete opmaak voor examenbundels en individuele verwijderknoppen.
+
+- Bij een gedeeltelijk mislukte batchimport blijven alleen nog niet verwerkte examenbundels in de selectie staan. Eerder geslaagde of bewust overgeslagen bundels worden direct verwijderd, zodat opnieuw proberen geen dubbele import veroorzaakt.
+- Regressietests toegevoegd voor de importretry, poortkeuze en versie-/cacheherkenning.
+
+## 0.18.4 — afronding importpresentatie
+
+- De opmaak van de geselecteerde bestanden sluit nu aan op de daadwerkelijke lijststructuur van de interface.
+- Versie- en cacheaanduidingen verhoogd naar 0.18.4, zodat ook deze laatste presentatiecorrectie gegarandeerd als nieuwe browserasset wordt geladen.
+
+
+## 0.18.5 — documenten beheren in bestaande werkruimte
+
+- Een afzonderlijke PDF kan in fase 1 uit een bestaande, nog niet bevestigde werkruimte worden verwijderd; herimport is niet nodig.
+- Na verwijderen wordt de werkruimte direct opnieuw geladen. Het laatste bestand en bestanden in bevestigde examens zijn beschermd.
+- Metadata-concepten worden bijgewerkt zodat verwijderde bestandsnamen niet blijven hangen.
+
+
+## Correctie gesloten antwoordvormen
+
+- Het wijzigen van het vraagtype naar **gesloten** start nu een nieuwe herkenning
+  van de concrete antwoordvorm op basis van het vraagfragment, met lokale OCR
+  als aanvullende bron wanneer de tekstlaag onvoldoende informatie bevat.
+- Antwoordvormen kunnen uit twee of meer alternatieven bestaan; herkenning is
+  dus niet langer beperkt tot binaire paren.
+- Handmatig aangepaste antwoordopties worden niet automatisch overschreven.
+- Nieuwe regressietests dekken drieledige antwoordschalen, wel/geen-vormen,
+  slashnotatie en de frontend-herkenningsaanroep.
