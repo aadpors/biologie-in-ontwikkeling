@@ -1,5 +1,5 @@
 @echo off
-REM Examenverwerker 0.19.32 — zelfstandige Windows-testversie.
+REM Examenverwerker 0.19.32 — portable Windows-versie.
 setlocal
 REM ================================================================
 REM Examenverwerker starten op Windows
