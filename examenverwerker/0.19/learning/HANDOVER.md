@@ -6,7 +6,7 @@
 
 - Repository: `aadpors/biologie-in-ontwikkeling`
 - Werkbranch: `bouw/examenverwerker-0.19-voorzichtig`
-- Versie: Examenverwerker 0.19.30 (nieuwste code; zie werklog §13)
+- Versie: Examenverwerker 0.19.31 (nieuwste code; zie werklog §14)
 - Laatst gecontroleerde datasynchronisatie: commit `fe7e0e6278a9f713d44c4285f203f82f6741f48c`
 - Tijdstip van die synchronisatiecommit: **4 december 2026, 20:19:20 UTC**
 - Commitbericht: `Synchroniseer examenbestanden (batch 11/11) 2026-12-04T20:19:20+00:00`
@@ -385,3 +385,78 @@ Dit zijn afzonderlijke visuele families, geen algemene correctie voor alle exame
 3. Synchroniseer nieuwe feedback pas na die praktijktest; overschrijf geen bestaande handmatige selecties.
 4. Hervat de examengerichte audit van vraagstarts, vraagtype-/optieherkenning en fragmentgrenzen. Houd de 12 volledige examens gescheiden van het gedeeltelijke examen en de 3 bron-only imports.
 5. Voeg alleen detectorwijzigingen toe wanneer een terugkerend patroon uit meerdere onafhankelijke examens met betrouwbare bron-/beeldidentiteit is onderbouwd. Gebruik per-examenweging en positieve én negatieve regressietests. Laat automatische nulmetingen en handmatige eindresultaten strikt gescheiden.
+
+## 14. Werklog vervolg — 0.19.31 en onafhankelijke controle van grensleren (5 december 2026)
+
+### Actuele branch-, code- en CI-status
+- Repository: `aadpors/biologie-in-ontwikkeling`; actieve werkbranch: `bouw/examenverwerker-0.19-voorzichtig`. Niet op `main werken.
+- Codebranch-head bij deze controle: `017b1ff2cc9fa8f3b2b9417d99b636c0ea955270`.
+- Actuele applicatieversie: **0.19.31**. De handoverkop (§1) is hierop bijgewerkt; §13 blijft bewust de historische beschrijving van versie 0.19.30.
+- Versie 0.19.31 bevat een gerichte correctie in de analyse van gesloten combinatievragen. Bij HAVO 2024 tijdvak 2, vraag 26, blijven de zes expliciet gedetecteerde tabelopties A–F behouden naast de herkende antwoordvorm **aangeboren / verworven**. De automatische antwoordvormherkenning mag expliciete antwoordopties niet opnieuw vervangen of versmallen.
+- Regressietest: `test_closed_table_preserves_explicit_combination_options`. Deze controleert zes opties, de gesloten classificatie en de bewaarde `closed_answer_form`.
+- GitHub Actions-run **47435904357** op de actuele 0.19.31-code is volledig geslaagd op Linux en Windows. Testartifact: `examenverwerker-0.19.31-test`, artifact-ID `15894352526`, 887.009 bytes. Download: https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/47435904357/artifacts/15894352526
+- De CI-rooktest op Windows is geen praktijktest op de computer van de docent. De gebruiker moet het pakket nog in een geïsoleerde testmap starten met `start-test.bat`; voer geen productie-update uit op basis van alleen CI.
+- PR **#44** is nog open en draft: https://github.com/aadpors/biologie-in-ontwikkeling/pull/44. Niet mergen of publiceren zonder expliciete toestemming van de gebruiker.
+- De wijziging naar 0.19.31 bevat geen aanpassing aan opgeslagen examenbestanden, de gesynchroniseerde dataset of de handmatige docentselecties.
+
+### Datasynchronisatie: sinds §13 ongewijzigd
+- Laatste synchronisatiecommit blijft `fe7e0e6278a9f713d44c4285f203f82f6741f48c`, batch 11/11, 4 december 2026 om 20:19:20 UTC.
+- Manifest `synced-data/sync-manifest.json`: blob SHA `920540009d44bea425ed3ec604acd43be10689f0`; **3.538 bestanden** in **16 examenmappen**.
+- Leerdata-export `synced-data/learning/examenverwerker-leerdataset.json`: blob SHA `e37e9846e82562cf1b6bb9ed72d9472692505416`; schema 2.1, **13 examens** en **189 historische feedbackrecords**.
+- De inventaris blijft **16 imports**, **13 examens in de bevestigde export**, **12 volledig verwerkte examens**, **1 gedeeltelijk verwerkt examen** (HAVO 2023 tijdvak 2) en **3 bron-only imports** (HAVO 2023 tijdvak 1, HAVO 2025 tijdvak 1 en HAVO 2025 tijdvak 2). De twaalf volledige examens staan met exam_key in §2.1.
+- De analyse-export `analysis-20261204T201617898468Z.json` is nog steeds het nieuwste opgeslagen handmatige analysepakket; blob SHA `b8f615f7b0e7b0ab77bd5ddcbdcd39a3f0256b96`. Het pakket is gegenereerd met **appversie 0.19.27**, dus vóór de codeversies 0.19.30 en 0.19.31. Gebruik het niet alsof het een nieuwe 0.19.31-run is.
+- Er is in deze werksessie geen nieuwe synchronisatie uitgevoerd. De bron-PDF's, lokale SQLite-database, export, manifest en bestaande docentgrenzen zijn niet gewijzigd.
+
+### Herbeoordeling van de beschikbare automatische grensvergelijkingen
+- De opgeslagen analyse bevat 28 gestitchte afbeeldingen, 2.540 grensregistraties en 27 overlays.
+- Er zijn slechts **6 betrouwbare automatische-versus-handmatige beeldvergelijkingen**, afkomstig uit **3 onafhankelijke examens**: VWO 2023 tijdvak 1, HAVO 2024 tijdvak 1 en HAVO 2024 tijdvak 2. Per examen zijn opgaven en correctievoorschrift afzonderlijk vergeleken.
+- Er zijn 6 vastgelegde automatische baselines; er zijn geen achteraf gereconstrueerde baselines en geen historische baselines gebruikt.
+- Bij de opgaven zijn de automatische grenzen relatief vaak substantieel verplaatst. De mediane boven-/onderrandverschillen per examen zijn:
+  - VWO 2023 tijdvak 1: opgaven −28,5 / −154,5 px.
+  - HAVO 2024 tijdvak 2: opgaven −38 / −108 px.
+  - HAVO 2024 tijdvak 1: opgaven −75 / −114,5 px.
+- Bij de drie correctievoorschriften zijn respectievelijk 39, 48 en 45 grenzen één-op-één vergelijkbaar. De geaggregeerde medianen zijn 0 px voor boven- en onderrand, maar dit verbergt individuele grote verplaatsingen. Een documentgemiddelde of één generieke offset is daarom geen verantwoorde correctie.
+- De overlays van de drie correctievoorschriften zijn visueel gecontroleerd. De opgavenverschillen zijn numeriek vergeleken; de grote opgavenoverlays zijn in deze sessie niet allemaal op hoge resolutie visueel nagekeken.
+- De analyse vermeldt 26 actieve automatische-vergelijkingsfamilies (297 voorbeelden uit 3 examens) en 85 actieve families uit uitsluitend handmatige referenties (1.564 voorbeelden). Dit zijn diagnostische groepen op basis van de beperktere visuele samenvatting; ze mogen niet worden verward met alle exacte/kernachtige profielen die de runtime uit de leerrecords opbouwt.
+- De code houdt automatische offsets en handmatige eindresultaten terecht gescheiden. Automatische offsets kunnen alleen uit echte, identificeerbare nulmetingen worden afgeleid. Een handmatig resultaat zonder nulmeting mag wel een positieve visuele referentie vormen, maar nooit een automatische offset of achteraf gereconstrueerde baseline.
+- De bestaande grensleerroute corrigeert uitsluitend nieuwe voorstellen. Zij zoekt naar een vergelijkbare volledige witte rij in dezelfde bronpagina en binnen een straal van 40 pixels; minimale fragmenthoogte en overlapbeveiliging blijven actief. Bestaande, opgeslagen docentselecties worden niet automatisch overschreven.
+
+### Verouderde beeldcoördinaten: VWO 2026 tijdvak 2, correctievoorschrift
+- De audit markeert één afbeelding als `stale_coordinates`: examen `dec33635fcfd2ac1562f`, correctievoorschrift. Er zijn 39 opgeslagen handmatige vraagfragmenten en 78 grensregistraties.
+- De huidige gestitchte afbeelding is 745 × 6.806 pixels; de metadata heeft dezelfde afmetingen. De SHA-256 van de huidige afbeelding verschilt echter van de opgeslagen afbeeldingshash bij de docentselectie.
+- Dit is bewijs van een afbeeldingsversieverschil, niet bewijs dat de oorspronkelijke PDF-coördinaten inhoudelijk fout zijn. De huidige grensaudit weigert daarom de oude pixelgrenzen als betrouwbare vergelijking te gebruiken. De test `test_stale_saved_pixel_coordinates_are_never_backfilled` borgt dat verouderde grenzen niet alsnog worden opgenomen in de offsetleerdata.
+- De 39 handmatige selecties blijven bewaard. Niet verwijderen, niet automatisch corrigeren en niet als gepaarde offsetdata gebruiken. Alleen een nieuwe, expliciete controle op de actuele gestitchte afbeelding kan de coördinaten opnieuw bevestigen.
+
+### Onafhankelijke controle van de visuele referentieherkenning
+- De leerdata-export bevat 189 historische feedbackrecords. Na terugbrengen tot de laatste registratie per examen, taak en bronbestand blijven **98 actuele reviews** over. Voor de grensreviews zijn er **12 onafhankelijke examens**.
+- Er is een aanvullende leave-one-exam-out-controle uitgevoerd: telkens is één volledig examen buiten de profielopbouw gehouden; de herkenningsfamilies zijn opgebouwd uit de overige examens. De controle gebruikt de bestaande exacte-, kern- en vergelijkbare-visuele matchlogica, met de huidige drempels (minimaal 5 voorbeelden uit 3 onafhankelijke examens; overeenkomst ≥0,72 en dekking ≥0,68 voor vergelijkbare families).
+- Resultaten voor handmatig bevestigde grenskenmerken:
+
+| Document / rand | Herkende grenzen | Aantal beoordeeld | Dekking |
+|---|---:|---:|---:|
+| Correctievoorschrift bovenrand | 466 | 468 | 99,6% |
+| Correctievoorschrift onderrand | 466 | 468 | 99,6% |
+| Opgaven vraagfragment bovenrand | 484 | 505 | 95,8% |
+| Opgaven vraagfragment onderrand | 502 | 505 | 99,4% |
+| Opgaven contextfragment bovenrand | 246 | 256 | 96,1% |
+| Opgaven contextfragment onderrand | 227 | 256 | 88,7% |
+
+- Dit meet uitsluitend of de kenmerken van een door de docent bevestigde grens een passende familie in de overige examens vinden. Het meet **niet** of de uiteindelijk gekozen witte pixelrij de inhoud optimaal afbakent. De percentages zijn dus geen pixelnauwkeurigheid, geen recall op automatische voorstellen en geen bewijs dat alle nieuwe grenzen correct worden geplaatst.
+- De zwakste herkenning zit bij de onderrand van contextfragmenten. In de leave-one-exam-out-controle waren de laagste dekkingen: VWO 2026 tijdvak 1 20/28 (71,4%), VWO 2023 tijdvak 1 21/28 (75,0%) en HAVO 2024 tijdvak 1 14/17 (82,4%). Bij de bovenrand van opgavenfragmenten was VWO 2026 tijdvak 2 de laagste groep: 34/39 (87,2%).
+- Aanvulling CV heeft slechts 2 voorbeelden per rand uit 2 examens; uitwerkbijlage slechts 2 voorbeelden per rand uit 1 examen. Voor deze documenttypen is nog geen onderbouwde onafhankelijke grensfamilie beschikbaar. Houd de bestaande handmatige controle leidend.
+- De leave-one-exam-out-resultaten zijn in deze werksessie opnieuw berekend met de huidige profiel-/matchregels en de bestaande export. Ze zijn nog niet opgenomen in het historische analyse-JSON-bestand. Een volgende analyse-export mag deze resultaten alleen overnemen wanneer de berekening reproduceerbaar in de diagnosecode en tests is vastgelegd.
+
+### Wat nog niet gevalideerd is
+- De offsetprofielen zijn examengelijk gewogen sinds versie 0.19.30: per examen eerst de mediaan, daarna de mediaan over examenmedianen. Dit voorkomt dat één examen met veel fragmenten domineert.
+- De gepaarde automatische nulmetingen komen echter uit slechts 3 examens. Wanneer één van die examens wordt weggelaten, blijven er maar 2 over; dat is minder dan de drempel van 3 onafhankelijke examens. Daarom is een betrouwbare leave-one-exam-out-validatie van de automatische pixeloffsets met de huidige dataset nog niet mogelijk.
+- De hoge dekking bij handmatige referentiekenmerken mag dus niet worden gebruikt als argument om de offsetdrempel te verlagen of grotere offsetcorrecties automatisch toe te passen.
+- Er zijn in deze sessie geen detectorregels, visuele gewichten of drempels aangepast op basis van de gevonden dekking. Eerst zijn extra onafhankelijke vergelijkingen en een toets op de feitelijke pixelplaatsing nodig.
+
+### Vervolg — eerstvolgende ontwikkelstappen
+1. Laat versie 0.19.31 in een geïsoleerde Windows-testmap testen via `start-test.bat`. Controleer in elk geval HAVO 2024 tijdvak 2 vraag 26 (zes A–F-opties plus antwoordvorm) en VWO 2023 tijdvak 1 vragen 17, 18 en 20, inclusief opslaan en opnieuw openen.
+2. Verzamel bij volgende nieuw verwerkte examens de oorspronkelijke getoonde automatische nulmeting én de uiteindelijke docentgrenzen, met exacte hash van de gestitchte afbeelding. Gebruik alleen nieuwe, betrouwbaar gekoppelde reviews; reconstrueer geen oude nulmetingen met de actuele detector.
+3. Onderzoek de gemiste context-onderranden van VWO 2026 tijdvak 1, VWO 2023 tijdvak 1 en HAVO 2024 tijdvak 1. Bekijk de betreffende witte stroken, kaders, lijnen, koppen en herhaalde headers/footers. Pas visuele kenmerken pas aan wanneer een terugkerend, inhoudelijk verklaarbaar verschil is vastgesteld en maak zowel positieve als negatieve regressietests.
+4. Ontwikkel een aparte validatie van de uiteindelijke pixelplaatsing: houd volledige examens als onafhankelijke testeenheid, rapporteer boven- en onderrand apart, en controleer ook oversnijding van tekst/figuren, onnodige witruimte, paginaovergangen en context-/vraagoverlap.
+5. Houd vraagstart-, vraagtype-, optie- en antwoordleren gescheiden van grensleren. Verander de gesloten combinatiecorrectie niet zonder nieuwe regressie-evidence. Laat bestaande docentselecties leidend.
+6. Laat PR #44 draft en ongefuseerd totdat de gebruiker de relevante praktijktest heeft uitgevoerd en expliciet besluit over samenvoegen.
+
