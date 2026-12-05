@@ -22,9 +22,9 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-      "sha256": "d90f22fdac91dbcb116b6d10b2b505f5d097fd4bcb885b7814494b8645698cdf",
-      "source_sha256": "d90f22fdac91dbcb116b6d10b2b505f5d097fd4bcb885b7814494b8645698cdf",
-      "size_bytes": 1544085
+      "sha256": "04fcfb70fc9e1d3958544ddf81ad1567f26974112cd6c27bc85c8d8c958cfb4f",
+      "source_sha256": "04fcfb70fc9e1d3958544ddf81ad1567f26974112cd6c27bc85c8d8c958cfb4f",
+      "size_bytes": 1544182
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/BRONVERMELDING.md",
@@ -5836,15 +5836,15 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/opgaven_fragments/selected-question-09-d557a8ea04b7.png",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "size_bytes": 0
+      "sha256": "ef934a7198b03a834892bbe9d44c5ca6c7aa738f615cb35af1217f5a80c5a63c",
+      "source_sha256": "ef934a7198b03a834892bbe9d44c5ca6c7aa738f615cb35af1217f5a80c5a63c",
+      "size_bytes": 22476
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/opgaven_fragments/selected-question-10-5aecfe290801.png",
-      "sha256": "2d60c2ee3101de4295d7cd187e80de82a3a41812ad3e2c8add957143a59b7f75",
-      "source_sha256": "2d60c2ee3101de4295d7cd187e80de82a3a41812ad3e2c8add957143a59b7f75",
-      "size_bytes": 29883
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/opgaven_fragments/selected-question-11-7cb5e6cd40bd.png",
@@ -21879,9 +21879,9 @@
     "format": "sqlite3+gzip",
     "schema_version": 1,
     "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-    "sha256": "8d7994f97c505e3d5e67c0b1a0e8961b63559a0422fd39b7975361f1b91daffd",
-    "compressed_sha256": "d90f22fdac91dbcb116b6d10b2b505f5d097fd4bcb885b7814494b8645698cdf",
+    "sha256": "3378eca1a93126e830bfb584a4cc8cba06913ce7edce898db00bf258d03217eb",
+    "compressed_sha256": "04fcfb70fc9e1d3958544ddf81ad1567f26974112cd6c27bc85c8d8c958cfb4f",
     "size_bytes": 18059264,
-    "compressed_size_bytes": 1544085
+    "compressed_size_bytes": 1544182
   }
 }
