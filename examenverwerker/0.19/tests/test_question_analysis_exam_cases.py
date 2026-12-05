@@ -10,6 +10,7 @@ De bronexamengegevens blijven ongewijzigd. Deze tests bewaken uitsluitend de
 herkenningslogica; zij maken geen automatische docentbeslissingen.
 """
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from examenverwerker.question_analysis import (
@@ -18,6 +19,7 @@ from examenverwerker.question_analysis import (
     detect_closed_answer_options,
     detect_options,
     detect_question_type,
+    detect_visual_answer_options,
 )
 
 
@@ -63,6 +65,24 @@ D
 E"""
 
         self.assertTrue(_should_run_option_ocr(extracted, []))
+
+    def test_real_havo_2025_2_question_4_yields_four_visual_option_crops(self):
+        app_root = Path(__file__).resolve().parents[1]
+        image_path = (
+            app_root
+            / "synced-data"
+            / "exams"
+            / "6c725b2b6305bb4deb8d"
+            / "derived"
+            / "opgaven_fragments"
+            / "selected-question-04-7d6558fca6e4.png"
+        )
+        self.assertTrue(image_path.is_file(), "De vastgelegde bronafbeelding van vraag 4 ontbreekt.")
+
+        options = detect_visual_answer_options([image_path])
+
+        self.assertEqual(len(options), 4)
+        self.assertTrue(all(item["image_data"].startswith("data:image/png;base64,") for item in options))
 
     def test_which_image_question_uses_visual_options_as_a_reviewable_proposal(self):
         image_data = "data:image/png;base64,aGVsbG8="
