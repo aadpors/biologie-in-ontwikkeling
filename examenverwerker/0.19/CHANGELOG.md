@@ -1,4 +1,15 @@
-# Examenverwerker 0.19.31
+# Examenverwerker 0.19.32
+
+## 0.19.32 — wel/niet als gesloten antwoordvorm bewaren
+- Herken "wel / niet", "wel/niet" en "wel of niet" als gesloten antwoordvorm zonder ze om te zetten naar kunstmatige antwoordopties A en B.
+- Behoud de afzonderlijke gesloten antwoordvormweergave en laat expliciet aangetroffen meerkeuzeopties, waaronder A–F-combinatietabellen, ongemoeid.
+- Voeg regressietests toe voor de drie schrijfwijzen, de gesloten classificatie, de bewaarde antwoordvorm en lege opties.
+
+## Analyse en synchronisatie duidelijker gekoppeld
+- De analyseactie start automatisch een GitHub-synchronisatie wanneer een verbinding is ingesteld.
+- Wanneer al een synchronisatie loopt, wordt de nieuwste analyse automatisch voor een vervolgronde ingepland.
+- De API en bibliotheek tonen nu afzonderlijk of de synchronisatie direct is gestart, is ingepland, of niet kon worden gestart.
+
 
 ## 0.19.31 — combinatietabellen bij gesloten antwoordvormen behouden
 - Bewaar expliciet herkende A-F-antwoordopties wanneer de vraagtekst ook een gesloten antwoordpaar bevat, zoals "aangeboren / verworven". Het antwoordpaar blijft beschikbaar als gesloten antwoordvorm, maar vervangt geen bestaande tabelkeuzes.
