@@ -204,6 +204,21 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
                 self.assertEqual(question["closed_answer_form"], "wel / niet")
                 self.assertEqual(question["options"], [])
 
+    def test_analysis_action_reports_automatic_github_sync_queue_state(self):
+        root = Path(__file__).parents[1]
+        main_py = root.joinpath("examenverwerker", "main.py").read_text(encoding="utf-8")
+        app_js = root.joinpath("static", "app.js").read_text(encoding="utf-8")
+        html = root.joinpath("templates", "index.html").read_text(encoding="utf-8")
+
+        # Een draaiende upload krijgt automatisch een vervolgronde; de UI
+        # moet die wachtrij niet verwarren met een mislukte synchronisatie.
+        self.assertIn("sync_queued = not sync_started", main_py)
+        self.assertIn('"sync_scheduled": sync_started or sync_queued', main_py)
+        self.assertIn("result.sync_queued", app_js)
+        self.assertIn("result.sync_error", app_js)
+        self.assertIn('id="runLearningAnalysis"', html)
+        self.assertIn("Analyseer en synchroniseer automatisch", html)
+
     def test_real_multiple_choice_still_has_lettered_options(self):
         text = (
             "Welke uitspraak is juist?\n"
