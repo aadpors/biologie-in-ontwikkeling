@@ -698,9 +698,18 @@ def detect_visual_answer_options(image_paths: list[str | Path]) -> list[dict[str
             # naast elkaar staande antwoordfiguren niet tot één uitsnede
             # verbinden. Vereis daarom meerdere verticale inktpixels en
             # gebruik een kleinere horizontale overbruggingsafstand.
-            column_minimum = max(2, round(band_height * 0.02))
+            # Een brede vraagzin kan direct boven de eerste rij
+            # antwoordfiguren liggen en de projectie over de tussenruimte
+            # verbinden. Gebruik bij hoge banden een iets lager gelegen
+            # meetstrook voor de x-projectie; de uiteindelijke uitsnede houdt
+            # wel de volledige oorspronkelijke band inclusief labels.
+            projection_top = y0
+            if band_height > height * 0.15:
+                projection_top = min(y1 - 1, y0 + min(12, round(band_height * 0.10)))
+            projection_height = max(1, y1 - projection_top)
+            column_minimum = max(2, round(projection_height * 0.02))
             active_columns = [
-                sum(1 for y in range(y0, y1) if pixels[x, y] < 245) >= column_minimum
+                sum(1 for y in range(projection_top, y1) if pixels[x, y] < 245) >= column_minimum
                 for x in range(width)
             ]
             for x0, x1 in _projection_runs(active_columns, max_gap=12):
