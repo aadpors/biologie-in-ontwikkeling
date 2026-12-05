@@ -694,12 +694,16 @@ def detect_visual_answer_options(image_paths: list[str | Path]) -> list[dict[str
             band_height = y1 - y0
             if band_height < max(24, round(height * 0.035)) or band_height > height * 0.35:
                 continue
-            column_minimum = max(1, round(band_height * 0.008))
+            # Een enkele donkere pixel in de tussenruimte mag twee
+            # naast elkaar staande antwoordfiguren niet tot één uitsnede
+            # verbinden. Vereis daarom meerdere verticale inktpixels en
+            # gebruik een kleinere horizontale overbruggingsafstand.
+            column_minimum = max(2, round(band_height * 0.02))
             active_columns = [
                 sum(1 for y in range(y0, y1) if pixels[x, y] < 245) >= column_minimum
                 for x in range(width)
             ]
-            for x0, x1 in _projection_runs(active_columns, max_gap=24):
+            for x0, x1 in _projection_runs(active_columns, max_gap=12):
                 region_width = x1 - x0
                 region_height = y1 - y0
                 if region_width < max(45, round(width * 0.08)):
@@ -707,6 +711,12 @@ def detect_visual_answer_options(image_paths: list[str | Path]) -> list[dict[str
                 if region_width > width * 0.75:
                     continue
                 if region_height < max(25, round(height * 0.035)):
+                    continue
+                # Twee of meer regels vraagtekst kunnen samen een brede,
+                # lage projectieregio vormen. Dat is geen afzonderlijke
+                # afbeeldingsoptie. Horizontale grafieken blijven mogelijk,
+                # maar gewone tekstblokken worden hiermee uitgesloten.
+                if region_width / max(1, region_height) > 8.0:
                     continue
                 if region_width * region_height < width * height * 0.0015:
                     continue
