@@ -595,7 +595,7 @@ Deze registratie legt uitsluitend de controle van de beschikbare GitHub-data vas
 - Definitieve CI-run **47523742395** op codecommit `06120c77800ad64bcb6c6fc6e2321738bd653bde`: volledig geslaagd.
   - **396 Python-tests:** geslaagd.
   - JavaScript-syntaxiscontrole: geslaagd.
-  - Diagnose op VWO 2026 tijdvak 2: alle **39 vraagstarts** in opgaven en correctievoorschrift herkend; de pixelcontrole controleerde alle 39 vraagnummerposities.
+  - Diagnose op VWO 2026 tijdvak 2: opgaven herkende alle **39 vraagstarts** en voerde 39 positieve vraagnummerpixelcontroles uit; voor het CV is de afzonderlijke pixelcontrole van vraag 28 positief. De diagnose-uitvoer claimt in deze run geen volledige 39/39-CV-startcontrole.
   - Windows-herstelprocedure: `HERSTEL GESLAAGD`, versie 0.19.32.
   - Windows-starttest: `start-test.bat` startte de echte applicatie op de geïsoleerde testbibliotheek; versiecontrole, OpenAPI-versie, lege bibliotheek, lokale analyse-API en download van het analysepakket geslaagd.
   - Draagbaar testpakket gebouwd en geüpload.
