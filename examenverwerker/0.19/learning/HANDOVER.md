@@ -633,3 +633,58 @@ Deze registratie legt uitsluitend de controle van de beschikbare GitHub-data vas
 1. Controleer de nieuwe workflowrun op de branch en bevestig dat het artifact `examenverwerker-0.19.32` is aangemaakt.
 2. Geef de gebruiker uitsluitend de normale update en de korte bijwerkstappen; vraag niet om een aparte testprocedure.
 3. Wacht op gebruikservaring. Onderzoek eventuele gemelde fouten op basis van de normale gebruiksdata en de gesynchroniseerde leerdata, zonder bestaande docentbeslissingen te overschrijven.
+
+
+
+## 19. Werklog vervolg — leerverbeteringen uit HAVO 2025 tijdvak 2 (5 december 2026)
+
+### Bron en controle van de nieuwste leerdata
+- De actuele branch is opnieuw gecontroleerd aan de hand van `synced-data/sync-manifest.json`, blob SHA `ca16a64cd4f6561d8d4df96f971859541c206223`, met 3.816 bestanden en 16 examenmappen.
+- De leidende synchronisatie blijft commit `d764b861b3701273339861ee21b5bc03eee30e11`, batch 12/12, 5 december 2026 12:49:11 UTC.
+- De bevestigde leerdata-export is `synced-data/learning/examenverwerker-leerdataset.json`, 14 examens en 199 historische feedbackrecords.
+- De nieuwste analyse-export is `synced-data/learning-analysis/analysis-20261205T124556858607Z.json`, gegenereerd op 5 december 2026 12:45:56 UTC met appversie 0.19.31. De analyse-export is bewijsmateriaal uit de vorige applicatieversie; hij wordt niet voorgesteld als een 0.19.32-meting.
+- Het nieuwste volledig verwerkte examen in deze dataset is **HAVO 2025 tijdvak 2**, exam_key `6c725b2b6305bb4deb8d`, 44 vragen, opgaven-PDF SHA-256 `d06cfba3a29127517b63bf855c36e0156b819d115cfb58b39fcb983750a03da9`, CV-PDF SHA-256 `5198bb0b2df5053f68bc4d8c406d135d0b1da830e2a8ad834c25ec3b74d01dbc`.
+
+### Wat dit examen leert over de bestaande herkenning
+- Vraaganalyse: alle 44 vragen zijn door de docent beoordeeld. De opgeslagen feedback telt 2 vraagtypecorrecties, 5 optiecorrecties/optietekstcorrecties, 0 maximumscorecorrecties en 0 correcties op de aanwezigheid van een gesloten antwoordvorm.
+- **Vraag 4:** de automatische analyse stelde `open` voor en vond geen opties. De docent stelde `meerkeuze` vast met vier afbeeldingsopties A–D. De bronafbeelding toont vier schema's bij de vraagformulering "Welke afbeelding ...?". Dit is een herhaalbaar structureel signaal voor visuele optiedetectie.
+- **Vraag 7:** de automatische analyse stelde `open` voor en vond geen opties. De docent stelde `meerkeuze` vast met vijf breukopties: A 1/4, B 1/3, C 1/2, D 2/3 en E 3/4. In de bronafbeelding staan teller en noemer verticaal boven/onder de breukstreep. De PDF-tekstextractie kan deze als afzonderlijke regels teruggeven.
+- **Vraag 17:** er is een optie-/optietekstcorrectie vastgelegd bij een antwoordtabel met twee kolommen (diffusie-afstand en factor). De bewaarde leerexport bevat om privacy- en omvangredenen alleen de wijzigingsvlaggen en structuur, niet de automatische of definitieve antwoordteksten. Dit is daarom een vervolgcasus voor visuele/PDF-tekstcontrole; er is nog geen algemene tabelregel aangepast.
+- **Vragen 32 en 36:** de oude 0.19.31-baseline classificeerde beide correct als gesloten, maar leverde kunstmatige lege A/B-opties naast antwoordvorm `wel / niet`. De definitieve docentbeslissing had geen A/B-opties. De reeds ontwikkelde correctie in 0.19.32 laat deze antwoordvorm gesloten en levert geen kunstmatige opties.
+- Vragen 5, 29 en 39 bevestigen dat een herhaalde juist/onjuist-beoordeling een gesloten vraagvorm is. Vraag 41 bevestigt dat een gesloten antwoordvorm zoals `meer / minder` naast echte A–D-combinatieopties kan bestaan. Verwijder expliciete combinatieopties dus niet alleen omdat een gesloten label is herkend.
+- De antwoordcontrole omvat 44 vragen; de opgeslagen controle meldt geen vraagtypecorrecties, antwoordtekstcorrecties of scoreverschillen in de CV-antwoorden. De relaties/scorekoppelingen zijn zonder ontbrekende of extra CV-koppelingen en zonder scoremismatches afgerond.
+
+### Vraagstartleren: positieve onafhankelijke bevestiging
+- HAVO 2025 tijdvak 2 leverde 74 kandidaat-vraagstarts op: 44 geaccepteerd en 30 afgewezen.
+- Bij alle 74 kandidaten was het bestaande leerprofiel actief. De kandidaten bevatten bewijs uit 500 voorbeelden en 12 onafhankelijke examens; dit examen fungeert dus als een nieuwe, dertiende onafhankelijke controle voor die rangschikking.
+- Alle 30 afgewezen kandidaten kregen `learning_suspect=true`; geen van de 44 geaccepteerde kandidaten kreeg die markering. Alle 30 afgewezen kandidaten hadden ook een sequence warning. Er waren 4 geaccepteerde kandidaten met een duplicate-number-indicator, maar geen sequence warning.
+- Dit is een sterke bevestiging dat de bestaande leerlaag verdachte subvragen/nummerherhalingen goed lager rangschikt zonder ze automatisch te verwijderen of vraagstarts automatisch goed te keuren. Geen drempel of detectorregel aangepast.
+
+### Fragment- en contextfeedback uit dit examen
+- Opgaven: 44 vraaggrenzen beoordeeld; 67 definitieve stitched selecties tegenover 66 in de getoonde automatische baseline. De betrouwbare automatische baseline en de definitieve review verwijzen naar dezelfde lange afbeeldinghash.
+- Correctievoorschrift: 44 vraaggrenzen beoordeeld; 44 automatische en 44 definitieve selecties, met dezelfde lange afbeeldinghash.
+- Contexten: 23 definitieve contextgroepen; slechts 6 daarvan hebben een exact gekoppelde automatische baseline. De overige 17 zijn handmatige referenties en mogen niet als automatische grenscorrecties worden geteld.
+- De opgaven-vraaggrenzen bevatten enkele grote individuele verschuivingen (onder meer vraag 2 bovenrand +371 px en vraag 6 onderrand −464 px). Dit bevestigt dat gemiddelden of een universele offset ongeschikt zijn. Bekijk zulke uitschieters inhoudelijk, maar gebruik één examen niet om een algemeen profiel te wijzigen.
+- De minimumdrempel van vijf vergelijkbare voorbeelden uit ten minste drie onafhankelijke examens blijft ongewijzigd. Contextgroepen zonder aantoonbaar vergelijkbare automatische baseline blijven uitsluitend handmatige visuele referenties.
+
+### Codeverbeteringen aangebracht op basis van deze bevindingen
+- In `examenverwerker/0.19/examenverwerker/question_analysis.py` is herkenning van gestapelde breukopties toegevoegd. Alleen wanneer minimaal twee opeenvolgende labels vanaf A aanwezig zijn en ieder labelblok precies twee geldige teller/noemer-getallen bevat, wordt de breukoptie samengevoegd (bijvoorbeeld `1/4`). Dit voorkomt dat willekeurige losse getallen als breuken worden geïnterpreteerd.
+- `_should_run_option_ocr()` herkent nu ook meerdere opeenvolgende losse A–F-labels op eigen regels als OCR-aanwijzing. Dit dekt PDF-layouts waarin de letter en de optie-inhoud als aparte tekstobjecten zijn opgeslagen.
+- De vraagformuleringen "welke afbeelding", "welke grafiek", "welke tekening", "welk schema" en "welk diagram" gelden als meerkeuzesignaal.
+- Wanneer zo'n expliciete visuele vraag nog geen twee tekstopties heeft, gebruikt de analyse de bestaande `detect_visual_answer_options()` als voorstel. Alleen 2–6 gevonden uitsneden worden als afbeeldingsopties A–F toegevoegd. De reden meldt expliciet dat de volgorde moet worden gecontroleerd. De docent blijft iedere optie en de volgorde beoordelen; niets wordt automatisch goedgekeurd.
+- Nieuwe regressietests: `tests/test_question_analysis_exam_cases.py` met vier gevallen: gestapelde breuken, OCR-trigger bij losse A–E-labels, afbeeldingsopties bij "Welke afbeelding ...?" en behoud van wel/niet als gesloten vorm zonder A/B.
+- README en CHANGELOG zijn bijgewerkt. De pakketversie blijft voorlopig 0.19.32; de codewijzigingen worden meegenomen in de eerstvolgende geslaagde normale updatebuild. De normale updateworkflow blijft gericht op artifact `examenverwerker-0.19.32`, niet op een afzonderlijk testpakket.
+- Codecommit `a167681d99331d5b94a181c9f76bb8d1cff39454`; regressietestcommit `5840bd9ef5af4e26efc99e0bfcb58bb584828a7a`; README-commit `79708b0dfb148a135bc6c9c2fed0c7d04b1a223c`; CHANGELOG-commit `6757b2a0b74b46ffcca16b3780760f4c9019ee5b`. Deze commits staan op de actieve ontwikkelbranch.
+
+### Validatie en grenzen
+- De nieuwe regressietests en de volledige CI-run moeten nog worden bevestigd; beschouw de wijziging nog niet als gevalideerd zolang de nieuwe workflowrun niet succesvol is afgerond.
+- De vorige analyse-export en de gesynchroniseerde examens zijn alleen gelezen. Er zijn geen bron-PDF's, docentselecties, feedbackrecords, stitched afbeeldingen, SQLite-data, sync-manifest of leerdataset gewijzigd.
+- Er zijn geen algemene grensoffsets, vraagstartdrempels of automatische goedkeuringsregels aangepast.
+- De nieuwe visuele afbeeldingsherkenning is een voorstelgenerator, geen garantie dat ieder gevonden beeld een antwoordoptie is. Controle van aantal, volgorde en inhoud blijft noodzakelijk.
+- PR #44 blijft open, draft en ongefuseerd. Niet mergen of publiceren zonder expliciete toestemming van de gebruiker.
+
+### Vervolg
+1. Controleer de nieuwe CI-run inclusief de vier regressietests, de bestaande 396 tests, JavaScript-controle, examendiagnose en normale Windows-updatebuild.
+2. Als de echte visuele helper op de opgeslagen HAVO 2025-2 vraag 4 niet vier bruikbare uitsneden oplevert, pas dan de segmentatie aan op basis van die bronafbeelding; laat geen ruwe figuurdetector onbegrensd op alle vragen draaien.
+3. Onderzoek vraag 17 als aparte tweekoloms-combinatietabelcasus en verzamel vergelijkbare voorbeelden uit andere onafhankelijke examens voordat de optieparser generiek wordt aangepast.
+4. Houd de vraagstartleerlaag rangschikkend en niet-autoriseren; behoud de minimumdrempel voor grensprofielen en laat docentbeslissingen altijd leidend.
