@@ -1,5 +1,10 @@
 # Examenverwerker 0.19.32
 
+## 0.19.32 — bronpagina's bewaken bij grensanalyse
+- Vergelijk automatische en handmatige fragmentgrenzen alleen wanneer boven- én onderrand aan dezelfde bronpagina('s) zijn toegewezen.
+- Registreer pagina-mismatches en niet-verifieerbare paginatoewijzingen afzonderlijk; gebruik deze gevallen niet voor pixeloffsets of medianen.
+- Voeg regressietests toe voor afwijkende pagina's, meerpaginafragmenten, ontbrekende metadata en compatibiliteit van de vergelijkingshelper.
+
 ## 0.19.32 — wel/niet als gesloten antwoordvorm bewaren
 - Herken "wel / niet", "wel/niet" en "wel of niet" als gesloten antwoordvorm zonder ze om te zetten naar kunstmatige antwoordopties A en B.
 - Behoud de afzonderlijke gesloten antwoordvormweergave en laat expliciet aangetroffen meerkeuzeopties, waaronder A–F-combinatietabellen, ongemoeid.
