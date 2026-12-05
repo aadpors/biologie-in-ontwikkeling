@@ -1874,6 +1874,94 @@ class VisualBoundaryAuditTests(unittest.TestCase):
         from examenverwerker.learning import _visual_edge_profile
         self.assertIsNone(_visual_edge_profile(profile, "top", base))
 
+class VisualBoundaryPageMatchingTests(unittest.TestCase):
+    def setUp(self):
+        from examenverwerker.visual_boundary_audit import _compare_selections
+        self.compare = _compare_selections
+        self.pages = [
+            {"page_number": 12, "top": 0, "bottom": 99},
+            {"page_number": 13, "top": 100, "bottom": 199},
+        ]
+
+    def _selection(self, top, bottom):
+        return {
+            "type": "context",
+            "question_numbers": [24, 25],
+            "top": top,
+            "bottom": bottom,
+        }
+
+    def test_context_pair_on_different_source_pages_is_not_pixel_compared(self):
+        automatic = [self._selection(110, 160)]
+        manual = [self._selection(10, 60)]
+
+        result = self.compare(automatic, manual, pages=self.pages)
+
+        self.assertEqual(result["page_match_mode"], "checked")
+        self.assertEqual(result["matched_fragment_count"], 0)
+        self.assertEqual(result["page_mismatch_fragment_count"], 1)
+        self.assertEqual(result["page_unverified_fragment_count"], 0)
+        self.assertEqual(result["median_top_delta_pixels"], None)
+        self.assertEqual(
+            result["page_mismatch_details"],
+            [{
+                "fragment_type": "context",
+                "question_numbers": [24, 25],
+                "automatic_pages": {"top": [13], "bottom": [13]},
+                "manual_pages": {"top": [12], "bottom": [12]},
+            }],
+        )
+
+    def test_context_pair_on_same_source_pages_remains_comparable(self):
+        automatic = [self._selection(110, 160)]
+        manual = [self._selection(120, 170)]
+
+        result = self.compare(automatic, manual, pages=self.pages)
+
+        self.assertEqual(result["matched_fragment_count"], 1)
+        self.assertEqual(result["page_mismatch_fragment_count"], 0)
+        self.assertEqual(result["page_unverified_fragment_count"], 0)
+        self.assertEqual(result["median_top_delta_pixels"], 10)
+        self.assertEqual(result["median_bottom_delta_pixels"], 10)
+
+    def test_both_boundary_pages_must_match_for_a_multi_page_fragment(self):
+        automatic = [self._selection(10, 160)]
+        manual = [self._selection(20, 60)]
+
+        result = self.compare(automatic, manual, pages=self.pages)
+
+        self.assertEqual(result["matched_fragment_count"], 0)
+        self.assertEqual(result["page_mismatch_fragment_count"], 1)
+        self.assertEqual(
+            result["page_mismatch_details"][0]["automatic_pages"],
+            {"top": [12], "bottom": [13]},
+        )
+        self.assertEqual(
+            result["page_mismatch_details"][0]["manual_pages"],
+            {"top": [12], "bottom": [12]},
+        )
+
+    def test_pair_without_page_metadata_is_not_pixel_compared(self):
+        automatic = [self._selection(110, 160)]
+        manual = [self._selection(120, 170)]
+
+        result = self.compare(automatic, manual, pages=[])
+
+        self.assertEqual(result["matched_fragment_count"], 0)
+        self.assertEqual(result["page_mismatch_fragment_count"], 0)
+        self.assertEqual(result["page_unverified_fragment_count"], 1)
+        self.assertEqual(result["median_top_delta_pixels"], None)
+
+    def test_legacy_call_without_page_metadata_keeps_compatibility(self):
+        automatic = [self._selection(110, 160)]
+        manual = [self._selection(120, 170)]
+
+        result = self.compare(automatic, manual)
+
+        self.assertEqual(result["page_match_mode"], "not_checked")
+        self.assertEqual(result["matched_fragment_count"], 1)
+        self.assertEqual(result["median_top_delta_pixels"], 10)
+
 
 if __name__ == "__main__":
     unittest.main()
