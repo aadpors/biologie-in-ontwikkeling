@@ -1,6 +1,13 @@
-# Examenverwerker 0.19.31
+# Examenverwerker 0.19.32
 
-Versie 0.19.31 behoudt expliciet herkende antwoordopties bij gesloten combinatievragen. Bij een tabelvraag zoals HAVO 2024 tijdvak 2 vraag 26 blijven de zes keuzes A-F zichtbaar, ook wanneer de vraagzin het antwoordpaar "aangeboren / verworven" noemt. Dat antwoordpaar blijft als gesloten antwoordvorm bewaard, maar overschrijft de tabel niet.
+Versie 0.19.32 herkent `wel / niet`, `wel/niet` en `wel of niet` als gesloten antwoordvorm zonder daarvan kunstmatige antwoordopties A en B te maken. De vraag blijft gesloten en het label `wel / niet` blijft zichtbaar. Expliciete antwoordopties blijven behouden; de correctie verandert bijvoorbeeld niets aan de zes A–F-combinaties bij HAVO 2024 tijdvak 2 vraag 26.
+
+De analyseactie heet nu **Analyseer en synchroniseer automatisch**. Bij een ingestelde GitHub-verbinding wordt het analysepakket automatisch gesynchroniseerd. Wanneer al een upload loopt, wordt het nieuwe pakket voor de eerstvolgende synchronisatieronde ingepland. De interface onderscheidt expliciet een gestarte synchronisatie, een ingeplande vervolgronde en een synchronisatie die niet kon worden gestart.
+
+## 0.19.31 — combinatietabellen bij gesloten antwoordvormen behouden
+- Bewaar expliciet herkende A-F-antwoordopties wanneer de vraagtekst ook een gesloten antwoordpaar bevat, zoals "aangeboren / verworven". Het antwoordpaar blijft als gesloten antwoordvorm beschikbaar, maar vervangt geen bestaande tabelkeuzes.
+
+
 
 Versie 0.19.30 weegt geleerde correcties op fragmentgrenzen gelijk per onafhankelijk examen. Binnen ieder examen worden eerst de grensoffsets samengevat; pas daarna worden de examens onderling vergeleken. Zo kan een examen met veel vragen het geleerde pixelpatroon niet domineren. Dit geldt voor documentbrede profielen, legacy-lay-outs en exacte/kernachtige visuele grensfamilies. Handmatige eindresultaten zonder betrouwbare automatische nulmeting leveren uitsluitend visuele referenties op, geen verzonnen pixeloffsets.
 
@@ -168,7 +175,7 @@ Na een volledig geslaagde GitHub Actions-test bouwt de ontwikkelbranch automatis
 een Windows-testpakket. Open de [workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml),
 selecteer de meest recente geslaagde run voor branch
 `bouw/examenverwerker-0.19-voorzichtig` en download het artifact
-**examenverwerker-0.19.31-test**. Het artifact bevat de appbestanden direct
+**examenverwerker-0.19.32-test**. Het artifact bevat de appbestanden direct
 (geen tweede ZIP). Pak het artifact één keer uit in een eigen testmap en start
 daarna `start-test.bat`.
 
@@ -181,7 +188,7 @@ beoordeeld en samengevoegd.
 
 - Start de applicatie vanuit deze map met `start.bat` of `start.ps1`. De scripts tonen bij het starten de versie en de lokale URL.
 - De startprocedure zoekt een vrije poort vanaf 8000 tot en met 8010. Als bijvoorbeeld een oudere instantie nog op poort 8000 draait, wordt deze niet afgesloten; de nieuwe instantie start op 8001. De browser wordt naar de nieuwe instantie geleid.
-- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.31** staan.
+- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.32** staan.
 - Als geen vrije poort wordt gevonden, sluit dan een oude lokale examenverwerker en start opnieuw. Er worden nooit automatisch bestaande processen beëindigd.
 
 
@@ -212,9 +219,9 @@ alternatief inhoudelijk juist is.
 
 ## Handmatige leeranalyse
 
-In de examenbibliotheek staat de actie **Analyseer handelingen en verbeter programma**. Deze maakt op verzoek een reproduceerbaar JSON-analysepakket met verschillen tussen automatische voorstellen en docentbeslissingen per veld, correctiepatronen, regressiegevallen, lay-outfamilies en de spreiding van afgeronde workflowstappen over onafhankelijke examens. Het pakket bevat alleen geaggregeerde kenmerken en aantallen; vraag- en antwoordteksten, antwoordopties, lokale database-ID's, examennummers en absolute bestandspaden worden niet geëxporteerd.
+In de examenbibliotheek staat de actie **Analyseer en synchroniseer automatisch**. Deze maakt op verzoek een reproduceerbaar JSON-analysepakket met verschillen tussen automatische voorstellen en docentbeslissingen per veld, correctiepatronen, regressiegevallen, lay-outfamilies en de spreiding van afgeronde workflowstappen over onafhankelijke examens. Het pakket bevat alleen geaggregeerde kenmerken en aantallen; vraag- en antwoordteksten, antwoordopties, lokale database-ID's, examennummers en absolute bestandspaden worden niet geëxporteerd.
 
-De analyse is adviserend. Zij verandert geen detector, workflowregel of docentbeslissing automatisch. De laatste drie pakketten blijven lokaal beschikbaar en worden bij een werkende GitHub-verbinding meegenomen in de gegevensback-up. Het nieuwste pakket kan vanuit de interface worden gedownload en vervolgens door een beoordelaar worden onderzocht.
+De analyse is adviserend. Zij verandert geen detector, workflowregel of docentbeslissing automatisch. De laatste drie pakketten blijven lokaal beschikbaar. Bij een ingestelde GitHub-verbinding start de analyseactie automatisch een synchronisatie. Als er al een upload loopt, wordt de nieuwste analyse voor de volgende ronde ingepland; er ontstaan geen parallelle uploads. Het nieuwste pakket kan vanuit de interface worden gedownload en vervolgens door een beoordelaar worden onderzocht.
 
 ## Automatische programmaupdates
 
