@@ -143,9 +143,10 @@ examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T12455685860
 De pixelplaatsingsaudit staat in PIXEL-PLACEMENT-AUDIT-2026-12-05-0.19.31.md. De vier onafhankelijke examens met betrouwbare automatische vergelijkingen zijn VWO 2023 tijdvak 1, HAVO 2024 tijdvak 1, HAVO 2024 tijdvak 2 en HAVO 2025 tijdvak 2.
 
 Vraagfragmenten opgaven vertonen duidelijke verbetering in de drie pixelindicatoren. Correctievoorschriften laten vooral bij onderranden verbetering zien. Contextfragmenten geven een ander en gemengd beeld:
-- Slechts 25 contextgroepen zijn exact één-op-één vergelijkbaar.
+- De huidige audit koppelt 25 contextgroepen op fragmenttype en exacte vraagnummerverzameling. Een aanvullende bronpagina-controle vond daarin één ongeldige pixelvergelijking: HAVO 2024 tijdvak 1, contextvragen 24–25, automatische grens op pagina 13 en docentgrens op pagina 12. Na uitsluiting blijven 24 pagina-uitgelijnde contextparen over.
 - 65 handmatige contextgroepen konden niet exact aan een automatische groep met dezelfde vraagnummerverzameling worden gekoppeld.
-- Bij de 25 exact gekoppelde contextgroepen verbetert de witte scheiding vooral aan de onderrand, maar de afstand tot de benodigde binnenste tekst verslechtert daar; bij de bovenrand zijn de witte scheiding en buitenste scheiding juist minder gunstig.
+- Bij de 24 pagina-uitgelijnde contextgroepen verbetert de witte scheiding vooral aan de onderrand, maar de afstand tot de benodigde binnenste tekst verslechtert daar; bij de bovenrand zijn de witte scheiding en buitenste scheiding juist minder gunstig.
+- De huidige auditcode matcht contextgroepen nog zonder bronpaginacontrole. Een volgende auditcodewijziging moet de boven- en onderrandpagina's expliciet registreren en pagina-ongelijke paren als niet-vergelijkbaar markeren.
 - De 65 niet-gematchte groepen zijn geen bewijs dat een fragment ontbreekt of fout is. Groepssplitsingen en -samenvoegingen vragen eerst een afzonderlijke matching op bronpagina, vraagnummer-overlap en visuele inhoud.
 
 Deze pixelindicatoren bewijzen geen volledige inhoudelijke uitsnijdkwaliteit en leveren geen universele pixeloffset op. De minimumdrempel van vijf voorbeelden uit minimaal drie onafhankelijke examens blijft gehandhaafd. Er zijn geen grensdetectorregels, visuele gewichten, drempels of offsetprofielen aangepast.
@@ -582,7 +583,7 @@ Deze registratie legt uitsluitend de controle van de beschikbare GitHub-data vas
 - De herhaling omvat 8 betrouwbare automatische-versus-handmatige afbeeldingen uit 4 onafhankelijke examens: VWO 2023 t1, HAVO 2024 t1, HAVO 2024 t2 en HAVO 2025 t2.
 - Er zijn 377 exact gepaarde fragmenten: 201 opgaven en 176 CV. De nieuwe audit is vastgelegd in PIXEL-PLACEMENT-AUDIT-2026-12-05-0.19.31.md.
 - Vraagfragmenten opgaven verbeteren sterk op brede witte scheiding, nabijheid van de eigen tekst en scheiding van tekst buiten het fragment. CV-vraagfragmenten waren aan de bovenrand al sterk; de onderranden verbeteren in tekstnabijheid en scheiding.
-- Contextgroepen zijn afzonderlijk geanalyseerd: slechts 25 exact gekoppelde groepen; 65 handmatige contextgroepen blijven zonder exacte automatische partner. De 25 paren geven gemengde resultaten en mogen niet als een generieke contextverbetering worden samengevat.
+- Contextgroepen zijn afzonderlijk geanalyseerd: 25 exacte vraagnummermatches, waarvan 1 pagina-ongelijk en dus uitgesloten. De 24 pagina-uitgelijnde paren geven gemengde resultaten; 65 handmatige contextgroepen blijven zonder exacte automatische partner. De auditcode moet nog bronpaginamatches expliciet valideren.
 - Hoogste prioriteit voor inhoudelijke controle: opgaven VWO 2023 t1 vraag 15 onderrand (−895 px), HAVO 2025 t2 vraag 23 onderrand (−831 px), HAVO 2024 t2 vraag 7 onderrand (−739 px), HAVO 2024 t1 vraag 13 onderrand (−925 px), en CV HAVO 2025 t2 vraag 44 onderrand (−918 px).
 - Een delta is uitsluitend het verschil tussen automatische en docentgrens; de richting of grootte is geen inhoudelijk oordeel. Hoge-resolutiecontrole van tekst, figuren, kaders en de niet-gematchte contextgroepen is nog niet afgerond.
 - Geen grensdetectorregels, visuele gewichten, drempels of offsetprofielen gewijzigd. De vijf-voorbeelden/ drie-examens-drempel blijft intact.
