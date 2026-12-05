@@ -588,6 +588,12 @@ Deze registratie legt uitsluitend de controle van de beschikbare GitHub-data vas
 - Een delta is uitsluitend het verschil tussen automatische en docentgrens; de richting of grootte is geen inhoudelijk oordeel. Hoge-resolutiecontrole van tekst, figuren, kaders en de niet-gematchte contextgroepen is nog niet afgerond.
 - Geen grensdetectorregels, visuele gewichten, drempels of offsetprofielen gewijzigd. De vijf-voorbeelden/ drie-examens-drempel blijft intact.
 
+### CI-validatie en herstel van de Windows-rooktest (5 december 2026)
+- CI-run 47523503592: alle 396 Python-tests geslaagd; JavaScript-syntaxiscontrole en diagnose op het echte VWO-examen geslaagd.
+- De eerste Windows-rooktest faalde in `tools/repair-analysis-ui.ps1`: de procedure downloadde de actuele 0.19.32-bestanden, maar controleerde nog op versie 0.19.31 en de oude analyseknoptekst. De procedure stopte vóór het wijzigen van programmabestanden; het Windows-testpakket werd daarom terecht niet gebouwd.
+- De herstelprocedure controleert nu versie 0.19.32 en de nieuwe knoptekst, en rapporteert na installatie versie 0.19.32. De README en bijbehorende regressiecontracten zijn hierop afgestemd.
+- Dit was een CI-gedetecteerde versie-inconsistentie; nog geen Windows-starttest van 0.19.32 is geslaagd. De volledige CI, inclusief Windows, moet na deze reparatie opnieuw worden uitgevoerd.
+
 ### Behoud en vervolg
 - Geen bestaande docentselecties, bron-PDF's, synchronisatiebestanden, manifest of SQLite-brondatabase gewijzigd door de code-/documentatiewijzigingen.
 - De nieuwste analyse-export en bestaande gesynchroniseerde dataset zijn alleen gelezen; zij zijn niet overschreven.
