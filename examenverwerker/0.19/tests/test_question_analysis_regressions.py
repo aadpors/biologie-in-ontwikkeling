@@ -180,6 +180,30 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         self.assertEqual(question["closed_answer_form"], "juist / onjuist")
         self.assertEqual(question["options"], [])
 
+    def test_wel_niet_is_a_closed_form_not_two_lettered_options(self):
+        cases = [
+            "Geef aan of de bewering wel / niet juist is.",
+            "Geef aan of de bewering wel of niet juist is.",
+            "Geef aan of de bewering wel/niet juist is.",
+        ]
+        for text in cases:
+            with self.subTest(text=text):
+                self.assertEqual(detect_closed_answer_options(text), [])
+                self.assertEqual(detect_options(text), [])
+                self.assertEqual(detect_closed_answer_form(text), "wel / niet")
+                question_type, _reason = detect_question_type(text, [])
+                self.assertEqual(question_type, "gesloten")
+
+                question = analyse_questions({"questions": [{
+                    "question_number": 32,
+                    "extracted_text": text,
+                    "segments": [],
+                    "image_paths": [],
+                }]})["questions"][0]
+                self.assertEqual(question["question_type"], "gesloten")
+                self.assertEqual(question["closed_answer_form"], "wel / niet")
+                self.assertEqual(question["options"], [])
+
     def test_real_multiple_choice_still_has_lettered_options(self):
         text = (
             "Welke uitspraak is juist?\n"
