@@ -503,3 +503,29 @@ Dit zijn afzonderlijke visuele families, geen algemene correctie voor alle exame
 3. Verzamel bij nieuwe examens opnieuw de oorspronkelijke getoonde nulmeting én de definitieve docentgrenzen. Houd volledige examens als onafhankelijke testeenheid.
 4. Houd de minimumdrempel van vijf voorbeelden uit drie onafhankelijke examens ongewijzigd. Pas geen automatische offsets toe op basis van deze drie examens.
 5. PR #44 blijft draft en ongefuseerd totdat de gebruiker de relevante praktijktest heeft uitgevoerd en expliciet over samenvoegen besluit.
+
+
+## 16. Werklog vervolg — controle beschikbaarheid 0.19.31-analyse-export (5 december 2026)
+
+### Uitgevoerde controles
+- De centrale handover en de leerdata-README zijn opnieuw gelezen op de actieve branch.
+- De actuele `synced-data/sync-manifest.json` is gecontroleerd. De manifestblob is `920540009d44bea425ed3ec604acd43be10689f0`; het manifest vermeldt 3.538 bestanden.
+- De manifestinventaris bevat als nieuwste handmatige analysepakket `analysis-20261204T201617898468Z.json` (bestandsgrootte 8.098.650 bytes; SHA-256 volgens manifest `ab352253f279c859adb98fedaaf292e581d43fd5400198466759a49c30fc82db`). De JSON is rechtstreeks gecontroleerd: `generated_at = 2026-12-04T20:16:17.898468+00:00` en `app_version = 0.19.27`.
+- De bijbehorende leerdata-export heeft volgens hetzelfde manifest SHA-256 `f77202b35873d47f97cac9c65097e3eb4e609819416f8f6c86165519025c2253`. De diagnostiek bevestigt 13 examens in de export, 12 examens met alle inhoudelijke stappen afgerond en 189 historische feedbackrecords.
+- Er staat geen analyse-export uit versie 0.19.31 in de manifestinventaris. De bestaande export is dus niet geschikt om de pixelplaatsingsaudit als actuele 0.19.31-meting te herhalen.
+- De eerder vastgelegde pixelplaatsingsaudit blijft inhoudelijk bruikbaar als historische nulmeting/vergelijking, maar niet als validatie van de huidige 0.19.31-runtime.
+
+### Besluit en ongewijzigde grenzen
+- Geen automatische grensberekening herhaald met de oude export; daarmee zou ten onrechte de indruk kunnen ontstaan dat de kenmerken opnieuw door 0.19.31 zijn berekend.
+- Geen detectorregels, visuele gewichten, drempels of offsetprofielen gewijzigd.
+- Geen docentselecties, bronbestanden, synchronisatiegegevens, manifest, leerdata-export of database gewijzigd.
+- De minimumdrempel van vijf voorbeelden uit minimaal drie onafhankelijke examens blijft ongewijzigd.
+- PR #44 blijft draft en ongefuseerd.
+
+### Eerstvolgende noodzakelijke stap
+1. Voer de geïsoleerde Windows-praktijktest van versie 0.19.31 uit met `start-test.bat`.
+2. Laat daarna vanuit die versie een nieuwe analyse-export genereren en synchroniseer die naar de actieve branch.
+3. Controleer bij ontvangst eerst exporttijdstip, `app_version`, bron-/beeldhashes en volledigheid van de zes betrouwbare gepaarde vergelijkingen.
+4. Herhaal pas daarna de pixelindicatoren. Ga vervolgens door met hoge-resolutiecontrole van de grootste afwijkingen en het afzonderlijke onderzoek van niet-gematchte contextfragmenten.
+
+Deze registratie legt uitsluitend de controle van de beschikbare GitHub-data vast. Zij vervangt de Windows-praktijktest niet.
