@@ -1,5 +1,11 @@
 # Examenverwerker 0.19.32
 
+## Normale Windows-update
+
+De normale portable programmaupdate wordt na de geslaagde GitHub Actions-controle aangeboden als artifact **examenverwerker-0.19.32**. Dit is geen wegwerp-testbibliotheek: het pakket bevat de programmabestanden en `start.bat`, maar geen examens, gesynchroniseerde leerdata, lokale database of persoonlijke synchronisatie-instellingen.
+
+Sluit de Examenverwerker voordat je de update uitpakt. Pak de inhoud uit in de bestaande programmamap en overschrijf de programmabestanden. Laat bestaande data- en synchronisatiebestanden ongemoeid. Start daarna zoals gebruikelijk met `start.bat`; de bestaande examenbibliotheek blijft buiten het updatepakket.
+
 Versie 0.19.32 herkent `wel / niet`, `wel/niet` en `wel of niet` als gesloten antwoordvorm zonder daarvan kunstmatige antwoordopties A en B te maken. De vraag blijft gesloten en het label `wel / niet` blijft zichtbaar. Expliciete antwoordopties blijven behouden; de correctie verandert bijvoorbeeld niets aan de zes A–F-combinaties bij HAVO 2024 tijdvak 2 vraag 26.
 
 De analyseactie heet nu **Analyseer en synchroniseer automatisch**. Bij een ingestelde GitHub-verbinding wordt het analysepakket automatisch gesynchroniseerd. Wanneer al een upload loopt, wordt het nieuwe pakket voor de eerstvolgende synchronisatieronde ingepland. De interface onderscheidt expliciet een gestarte synchronisatie, een ingeplande vervolgronde en een synchronisatie die niet kon worden gestart.
