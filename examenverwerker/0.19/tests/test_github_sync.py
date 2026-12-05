@@ -1198,7 +1198,7 @@ class GitHubSyncBatchTests(unittest.TestCase):
 
             self.assertFalse(started)
             self.assertTrue(sync_module._sync_requested_again)
-            self.assertIn("vervolgronde", status.call_args.kwargs["last_message"])
+            self.assertIn("volgende ronde", status.call_args.kwargs["last_message"])
 
 
 
