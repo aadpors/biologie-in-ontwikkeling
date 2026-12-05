@@ -612,3 +612,22 @@ Deze registratie legt uitsluitend de controle van de beschikbare GitHub-data vas
 - De CI bevestigt niet dat de programmaversie op de Windows-computer van de docent onafhankelijk is gevalideerd; die praktijktest blijft noodzakelijk.
 - Daarna de grootste grensafwijkingen op hoge resolutie controleren en de 65 niet-gematchte contextgroepen afzonderlijk onderzoeken. De bronpaginacontrole in de contextaudit is nog handmatig; geen context- of vraaggrensregels wijzigen voordat dat onderzoek en de regressietests overtuigend zijn.
 
+
+
+
+## 18. Werklog vervolg — normale gebruikersupdate 0.19.32 (5 december 2026)
+
+- De gebruiker heeft expliciet aangegeven geen afzonderlijk testpakket of testprocedure te willen ontvangen. Gewenst is een normale programmaupdate; de gebruiker beoordeelt de werking tijdens het gewone gebruik en meldt eventuele problemen.
+- De functionele correcties uit 0.19.32 blijven ongewijzigd: wel/niet blijft een gesloten antwoordvorm zonder kunstmatige A/B-opties; expliciete meerkeuzeopties blijven behouden; de analyseactie start of plant de synchronisatie automatisch in en rapporteert de werkelijke status.
+- De CI-workflow is aangepast om na dezelfde technische controles een normale portable update aan te bieden als artifact **examenverwerker-0.19.32** in plaats van **examenverwerker-0.19.32-test**.
+- Het updatepakket bevat de programmabestanden en de gewone `start.bat`; de aparte `start-test.bat` wordt niet opgenomen. Examenbestanden, `synced-data`, lokale database-/runtimegegevens en persoonlijke GitHub-synchronisatie-instellingen blijven buiten het pakket.
+- De README beschrijft dat de applicatie eerst gesloten moet worden, dat de programmabestanden in de bestaande programmamap worden bijgewerkt en dat lokale data- en synchronisatiebestanden ongemoeid blijven. De gewone startprocedure blijft `start.bat`.
+- De startmelding is verduidelijkt: 0.19.32 is de portable Windows-versie en niet uitsluitend een testversie.
+- De wijziging is uitsluitend packaging/documentatie; er zijn geen detectoren, leeralgoritmen, examens, docentselecties, gesynchroniseerde leerdata of databases gewijzigd.
+- De CI-workflow wordt door de commits op deze branch opnieuw uitgevoerd. Het normale update-artifact is pas beschikbaar nadat de nieuwe workflowrun succesvol is afgerond; tot dat moment mag geen downloadlink als gereed worden gepresenteerd.
+- PR #44 blijft open, draft en ongefuseerd. Er is niets naar `main` samengevoegd of uitgerold.
+
+### Vervolg
+1. Controleer de nieuwe workflowrun op de branch en bevestig dat het artifact `examenverwerker-0.19.32` is aangemaakt.
+2. Geef de gebruiker uitsluitend de normale update en de korte bijwerkstappen; vraag niet om een aparte testprocedure.
+3. Wacht op gebruikservaring. Onderzoek eventuele gemelde fouten op basis van de normale gebruiksdata en de gesynchroniseerde leerdata, zonder bestaande docentbeslissingen te overschrijven.
