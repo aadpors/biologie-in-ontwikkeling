@@ -677,7 +677,7 @@ Deze registratie legt uitsluitend de controle van de beschikbare GitHub-data vas
 - Codecommit `a167681d99331d5b94a181c9f76bb8d1cff39454`; regressietestcommit `5840bd9ef5af4e26efc99e0bfcb58bb584828a7a`; README-commit `79708b0dfb148a135bc6c9c2fed0c7d04b1a223c`; CHANGELOG-commit `6757b2a0b74b46ffcca16b3780760f4c9019ee5b`. Deze commits staan op de actieve ontwikkelbranch.
 
 ### Validatie en grenzen
-- De nieuwe regressietests en de volledige CI-run moeten nog worden bevestigd; beschouw de wijziging nog niet als gevalideerd zolang de nieuwe workflowrun niet succesvol is afgerond.
+- De volledige Python-testset (401 tests) en JavaScript-syntaxcontrole zijn geslaagd in workflowrun 47569566937 op commit `bfad2e52d8c7d3985458aef23bbac589c59143a1`. De aanvullende diagnose van het bestaande VWO-examen was bij de laatste controle nog bezig; de Windows-startcontrole en normale updatebuild moeten eveneens succesvol afronden voordat een update als gereed geldt.
 - De vorige analyse-export en de gesynchroniseerde examens zijn alleen gelezen. Er zijn geen bron-PDF's, docentselecties, feedbackrecords, stitched afbeeldingen, SQLite-data, sync-manifest of leerdataset gewijzigd.
 - Er zijn geen algemene grensoffsets, vraagstartdrempels of automatische goedkeuringsregels aangepast.
 - De nieuwe visuele afbeeldingsherkenning is een voorstelgenerator, geen garantie dat ieder gevonden beeld een antwoordoptie is. Controle van aantal, volgorde en inhoud blijft noodzakelijk.
@@ -688,3 +688,23 @@ Deze registratie legt uitsluitend de controle van de beschikbare GitHub-data vas
 2. Als de echte visuele helper op de opgeslagen HAVO 2025-2 vraag 4 niet vier bruikbare uitsneden oplevert, pas dan de segmentatie aan op basis van die bronafbeelding; laat geen ruwe figuurdetector onbegrensd op alle vragen draaien.
 3. Onderzoek vraag 17 als aparte tweekoloms-combinatietabelcasus en verzamel vergelijkbare voorbeelden uit andere onafhankelijke examens voordat de optieparser generiek wordt aangepast.
 4. Houd de vraagstartleerlaag rangschikkend en niet-autoriseren; behoud de minimumdrempel voor grensprofielen en laat docentbeslissingen altijd leidend.
+
+
+## 20. Werklog vervolg — visuele optieherkenning op echte vraag 4 gevalideerd (5 december 2026)
+
+- De eerste regressietest op de echte bronafbeelding van HAVO 2025 tijdvak 2 vraag 4 toonde aan dat de bestaande visuele detector vijf uitsneden terug gaf in plaats van de vier door de docent bevestigde antwoordopties.
+- De eerste diagnostische run legde de vijf begrenzingen vast: `[126,52,648,114]`, `[66,127,621,171]`, `[126,168,454,318]`, `[126,334,232,407]` en `[291,334,398,407]`. De eerste twee waren brede tekststroken; de bovenste twee diagrammen waren samengevoegd tot één brede uitsnede.
+- Een eerste filter op de beeldverhouding verwijderde de twee tekststroken, maar liet drie uitsneden over doordat de bovenste twee diagrammen nog samengevoegd waren.
+- De definitieve segmentatieverbetering doet daarom drie dingen: (1) de kolomprojectie gebruikt een iets lager meetvenster bij hoge beeldbanden, zodat de vraagzin boven de antwoordfiguren de x-projectie niet verbindt; (2) een brede regio wordt alleen als mogelijke samenvoeging gesplitst wanneer deze meer dan 2,2 maal de mediane breedte van de andere kandidaten heeft; (3) de splitsing wordt geplaatst op het diepste verticale witdal in het centrale deel van die regio. Brede, gelijkmatige grafieken worden niet op basis van breedte alleen gesplitst.
+- De echte bronafbeelding van vraag 4 levert nu precies vier uitsneden op. De integratietest controleert ook dat de analyse die vier uitsneden als afbeeldingsopties A–D voorstelt en expliciet meldt dat de volgorde moet worden gecontroleerd.
+- De eerste 4 regressietests draaiden in 400 tests succesvol. De extra echte-afbeeldingstest verhoogde de suite naar 401. Twee tussenruns faalden bewust op de nieuwe regressietest (5 uitsneden, daarna 3 uitsneden); na de segmentatiecorrectie slaagden alle 401 tests en de JavaScript-controle in workflowrun `47569566937` op commit `bfad2e52d8c7d3985458aef23bbac589c59143a1`.
+- De teststap en JavaScript-controle zijn daarmee gevalideerd. De VWO-diagnose in dezelfde workflowrun was bij het bijwerken van deze handover nog bezig. De Windows-startcontrole en de normale updatebuild moeten apart worden bevestigd.
+- Relevante codecommits: `9196495f77c7bb4f90a00968ab21a2a1ff79570a` (tekstbanden en kolomprojectie), `c4cf0c922b074c58619f4b0a3d2f8c33e3f73680` (lager projectievenster) en `bfad2e52d8c7d3985458aef23bbac589c59143a1` (splitsen van brede samengevoegde regio's).
+- De wijzigingen zijn alleen herkenningsvoorstellen. Er is geen automatische goedkeuring, geen aanpassing aan docentfeedback en geen wijziging aan bestaande examenbestanden. De test gebruikt de reeds gesynchroniseerde originele vraagafbeelding; die is niet aangepast.
+- De handover zelf is bijgewerkt nadat de code- en testcommits zijn gemaakt. PR #44 blijft open, draft en ongefuseerd.
+
+### Vervolg
+1. Laat de huidige workflowrun afronden en controleer ook de VWO-diagnose, Windows-startcontrole en normale updateartifact.
+2. Bekijk bij een toekomstige import of de visuele optievoorstellen op andere diagram-/grafiekvragen correct blijven; deze specifieke layout is nu afgedekt door de echte-afbeeldingstest, maar is geen bewijs voor iedere lay-out.
+3. Onderzoek de tweekolomsopties van HAVO 2025 tijdvak 2 vraag 17 apart; pas de tekstparser pas generiek aan wanneer vergelijkbare onafhankelijke voorbeelden zijn gevonden.
+4. Houd docentcontrole verplicht voor optie-inhoud en volgorde.
