@@ -735,7 +735,7 @@ Deze registratie legt uitsluitend de controle van de beschikbare GitHub-data vas
 - Codecommit: `f9eb2e9704d83e5ba180e73888ddeb4ae3bcaa55`.
 - Testcommit: `f8bcf5d33259a9ea6709d254eb1aa2cb498d33d0`.
 - Beide commits staan op `bouw/examenverwerker-0.19-voorzichtig`; er is niets naar `main` samengevoegd.
-- GitHub Actions-run `47571134553` heeft de nieuwe regressietests gevalideerd: **406 Python-tests geslaagd**, JavaScript-syntaxiscontrole geslaagd en diagnose op het echte VWO-examen geslaagd. De Windows-startcontrole en normale updatebuild van deze run waren bij het opstellen van deze notitie nog bezig. De Linux-controles zijn dus geslaagd; de portable Windows-update is nog niet als gereed bevestigd.
+- GitHub Actions-run `47571134553` is volledig geslaagd: **406 Python-tests**, JavaScript-syntaxiscontrole, diagnose op het echte VWO-examen, Windows-startcontrole en normale updatebuild zijn allemaal succesvol. Het normale portable updateartifact heet `examenverwerker-0.19.32`, artifact-ID `15954726289` (920.762 bytes). De update is beschikbaar via [de geslaagde workflowrun](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/47571134553). Er is geen testpakket aangeboden.
 
 ### Ongewijzigd en vervolg
 - Geen bron-PDF's, stitched afbeeldingen, docentselecties, feedbackrecords, sync-manifest, leerdata-export of SQLite-brondatabase gewijzigd.
