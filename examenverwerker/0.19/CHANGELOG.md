@@ -4,6 +4,9 @@
 - Herken "wel / niet", "wel/niet" en "wel of niet" als gesloten antwoordvorm zonder ze om te zetten naar kunstmatige antwoordopties A en B.
 - Behoud de afzonderlijke gesloten antwoordvormweergave en laat expliciet aangetroffen meerkeuzeopties, waaronder A–F-combinatietabellen, ongemoeid.
 - Voeg regressietests toe voor de drie schrijfwijzen, de gesloten classificatie, de bewaarde antwoordvorm en lege opties.
+- Herken meerkeuzeopties met gestapelde tellers/noemers (bijvoorbeeld A: 1/4) wanneer de PDF-tekstlaag de breuk op afzonderlijke regels zet.
+- Gebruik bij expliciete vragen naar een afbeelding, grafiek, tekening of schema de bestaande visuele optiedetectie als controleerbaar voorstel voor afbeeldingsopties.
+- Voeg regressiegevallen toe op basis van HAVO 2025 tijdvak 2, vragen 4, 7, 32 en 36. De docent blijft iedere optie en de volgorde controleren.
 
 ## Analyse en synchronisatie duidelijker gekoppeld
 - De analyseactie start automatisch een GitHub-synchronisatie wanneer een verbinding is ingesteld.
