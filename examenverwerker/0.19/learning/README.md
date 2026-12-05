@@ -42,6 +42,10 @@ Het pakket bevat uitsluitend geaggregeerde kenmerken en aantallen:
 
 Het analysepakket bevat geen vraag- of antwoordteksten, antwoordopties, examennummers, lokale database-ID's, bestandsnamen of absolute bestandspaden. Het is bewijsmateriaal voor menselijke beoordeling. Het past geen detector, workflowregel of docentbeslissing automatisch aan. De inhoudelijke AI-/ontwikkelaarsbeoordeling vindt na het downloaden buiten de applicatie plaats.
 
+## Bronpagina's bij grensvergelijking
+
+Een automatische en handmatige fragmentgrens zijn alleen pixelmatig vergelijkbaar wanneer zowel de bovenrand als de onderrand naar dezelfde bronpagina('s) verwijzen. Een fragment dat over meerdere bronpagina's loopt, moet op beide randen dezelfde pagina-indeling hebben. Ontbrekende of tegenstrijdige paginametadata maakt het paar niet-verifieerbaar; neem het niet op in offsetmedianen of pixelkwaliteitstellingen.
+
 ## Verificatie van historische grensfeedback
 
 Voor historische grensfeedback uit de gesynchroniseerde export gelden extra verificatieregels. De export gebruikt `exam_key` en `source_sha256`; oudere lokale opslag kan `exam_id` en `source_hash` gebruiken. Per examen, documentsoort en bronbestand wordt alleen de laatste revisie gebruikt. Een historisch automatisch voorstel wordt uitsluitend als vergelijkingsbasis geaccepteerd wanneer de opgeslagen boven- en ondergrenscorrecties samen exact de huidige definitieve handmatige grenzen opleveren. Een overeenkomst van alleen de bron-PDF-hash is onvoldoende. Als de afbeelding is gewijzigd of de automatische nulmeting niet kan worden geverifieerd, worden geen automatische grenzen gereconstrueerd met de actuele detector. De handmatige eindgrenzen blijven dan uitsluitend visuele referenties.
