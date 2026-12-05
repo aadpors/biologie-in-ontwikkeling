@@ -735,7 +735,7 @@ Deze registratie legt uitsluitend de controle van de beschikbare GitHub-data vas
 - Codecommit: `f9eb2e9704d83e5ba180e73888ddeb4ae3bcaa55`.
 - Testcommit: `f8bcf5d33259a9ea6709d254eb1aa2cb498d33d0`.
 - Beide commits staan op `bouw/examenverwerker-0.19-voorzichtig`; er is niets naar `main` samengevoegd.
-- De commits zijn vastgelegd, maar een nieuwe GitHub Actions-run met de uitslag van deze specifieke tests is bij deze registratie nog niet bevestigd. Behandel deze wijziging dus als geïmplementeerd, nog niet CI-gevalideerd.
+- GitHub Actions-run `47571134553` heeft de nieuwe regressietests gevalideerd: **406 Python-tests geslaagd**, JavaScript-syntaxiscontrole geslaagd en diagnose op het echte VWO-examen geslaagd. De Windows-startcontrole en normale updatebuild van deze run waren bij het opstellen van deze notitie nog bezig. De Linux-controles zijn dus geslaagd; de portable Windows-update is nog niet als gereed bevestigd.
 
 ### Ongewijzigd en vervolg
 - Geen bron-PDF's, stitched afbeeldingen, docentselecties, feedbackrecords, sync-manifest, leerdata-export of SQLite-brondatabase gewijzigd.
@@ -743,3 +743,20 @@ Deze registratie legt uitsluitend de controle van de beschikbare GitHub-data vas
 - De bestaande analyse-export van 5 december 2026 blijft historisch en ongewijzigd. De nieuwe bronpaginacontrole geldt pas voor een volgende analyse-export.
 - Na succesvolle CI moet een nieuwe analyse-export deze controle benutten. Controleer dan expliciet of de HAVO 2024 tijdvak 1-contextgroep 24–25 niet langer in de pixelvergelijking meetelt.
 - De 65 eerder niet exact gekoppelde contextgroepen en de overige grote uitschieters blijven inhoudelijke vervolgcasussen. Er is nog geen onderbouwing om contextoffsets of detectiedrempels te veranderen.
+
+## 22. Werklog vervolg — contextgroeprelaties buiten exacte matches onderzocht (5 december 2026)
+
+### Read-only vervolgscan van de bestaande pixel-audit
+- De scan gebruikt uitsluitend de opgeslagen automatische nulmetingen en docentselecties uit de analyse-export van 5 december 2026. Er zijn alleen de vier opgavenafbeeldingen gebruikt waarvoor een betrouwbare, destijds getoonde automatische baseline met exact overeenkomende stitched-imagehash beschikbaar is: VWO 2023 tijdvak 1, HAVO 2025 tijdvak 2, HAVO 2024 tijdvak 2 en HAVO 2024 tijdvak 1.
+- In deze vier examens zijn 80 automatische en 92 handmatige contextgroepen opnieuw gegroepeerd op selectie-ID, vraagnummerverzameling en de afzonderlijke bronpagina's van boven- en onderrand.
+- Er zijn 24 exacte contextgroepmatches waarbij zowel de volledige vraagnummerverzameling als de bronpagina-indeling overeenkomt.
+- Van de overige 68 handmatige groepen hebben er 56 ten minste één automatische kandidaat met overlappende vraagnummer(s) én dezelfde boven-/onderrandpagina-indeling. Acht handmatige groepen hebben geen enkel overlappend vraagnummer; bij vier andere overlapt de vraagnummerverzameling wel, maar verschilt de bronpagina-indeling.
+- Zes handmatige groepen hebben meer dan één automatische kandidaat op dezelfde pagina-indeling. Omgekeerd zijn 17 automatische groepen gekoppeld aan meer dan één handmatige groep. Dat zijn aanwijzingen voor mogelijke splitsingen, samenvoegingen of gedeeltelijke contextgroepen; het zijn nadrukkelijk geen gevalideerde fouten.
+- Drie concrete kandidaten voor visuele controle: HAVO 2025 tijdvak 2 handmatige contextvragen 26–27 tegenover automatische groepen 26 en 27; HAVO 2024 tijdvak 2 handmatige contextvragen 6–7 tegenover automatische groepen 6 en 7; HAVO 2024 tijdvak 1 handmatige contextvragen 11–12 tegenover automatische groepen 11 en 12. In die gevallen dekken de automatische deelgroepen samen de volledige handmatige vraagnummergroep.
+- Andere relaties zijn gedeeltelijk of dubbelzinnig. Voorbeeld: een automatische contextgroep kan tegelijk overlappen met een brede en een smallere docentgroep. Een simpele overlapmatch mag daarom nooit als pixelpaar of als automatische correctie worden gebruikt.
+
+### Betekenis en vervolg
+- De 65 eerder gemelde niet-exact gekoppelde contextgroepen zijn niet één homogene categorie. Een deel heeft geen vraagnummeroverlap, een deel lijkt op een groepssplitsing/samenvoeging, en een deel vraagt om controle van de bronpagina's.
+- De bronpagina-validatie uit §21 voorkomt nu dat een exact genummerde maar op een andere bronpagina liggende groep pixelmatig meetelt.
+- Volgende inhoudelijke stap: bouw desgewenst een aparte diagnostiek voor contextgroeprelaties met expliciete labels voor exact, mogelijke splitsing, mogelijke samenvoeging, gedeeltelijke overlap, pagina-mismatch en geen overlap. Houd deze relaties gescheiden van grensoffsets; laat de docent de visuele inhoud bevestigen.
+- Geen detectieregels, contextindeling, pixeloffsets, drempels of docentselecties gewijzigd. Deze scan is uitsluitend analytisch en read-only.
