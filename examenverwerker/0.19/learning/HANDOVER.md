@@ -589,15 +589,26 @@ Deze registratie legt uitsluitend de controle van de beschikbare GitHub-data vas
 - Geen grensdetectorregels, visuele gewichten, drempels of offsetprofielen gewijzigd. De vijf-voorbeelden/ drie-examens-drempel blijft intact.
 
 ### CI-validatie en herstel van de Windows-rooktest (5 december 2026)
-- CI-run 47523503592: alle 396 Python-tests geslaagd; JavaScript-syntaxiscontrole en diagnose op het echte VWO-examen geslaagd.
-- De eerste Windows-rooktest faalde in `tools/repair-analysis-ui.ps1`: de procedure downloadde de actuele 0.19.32-bestanden, maar controleerde nog op versie 0.19.31 en de oude analyseknoptekst. De procedure stopte vóór het wijzigen van programmabestanden; het Windows-testpakket werd daarom terecht niet gebouwd.
-- De herstelprocedure controleert nu versie 0.19.32 en de nieuwe knoptekst, en rapporteert na installatie versie 0.19.32. De README en bijbehorende regressiecontracten zijn hierop afgestemd.
-- Dit was een CI-gedetecteerde versie-inconsistentie; nog geen Windows-starttest van 0.19.32 is geslaagd. De volledige CI, inclusief Windows, moet na deze reparatie opnieuw worden uitgevoerd.
+- Eerste CI-iteratie 47523335709: 396 Python-tests gedraaid; drie problemen gevonden in de nieuwe tests en de versiecontracten. De testproblemen zijn hersteld.
+- Tweede CI-iteratie 47523503592: 396 Python-tests geslaagd; JavaScript-syntaxiscontrole en diagnose op het echte VWO-examen geslaagd. De Windows-starttest faalde daarna in `tools/repair-analysis-ui.ps1`: de procedure downloadde de actuele 0.19.32-bestanden, maar controleerde nog op versie 0.19.31 en de oude analyseknoptekst. De procedure stopte vóór het wijzigen van programmabestanden; er werd geen testpakket gebouwd.
+- De herstelprocedure is daarna bijgewerkt om versie 0.19.32 en de nieuwe knoptekst te controleren en na installatie versie 0.19.32 te rapporteren. README en regressiecontracten zijn hiermee gelijkgetrokken.
+- Definitieve CI-run **47523742395** op codecommit `06120c77800ad64bcb6c6fc6e2321738bd653bde`: volledig geslaagd.
+  - **396 Python-tests:** geslaagd.
+  - JavaScript-syntaxiscontrole: geslaagd.
+  - Diagnose op VWO 2026 tijdvak 2: alle **39 vraagstarts** in opgaven en correctievoorschrift herkend; de pixelcontrole controleerde alle 39 vraagnummerposities.
+  - Windows-herstelprocedure: `HERSTEL GESLAAGD`, versie 0.19.32.
+  - Windows-starttest: `start-test.bat` startte de echte applicatie op de geïsoleerde testbibliotheek; versiecontrole, OpenAPI-versie, lege bibliotheek, lokale analyse-API en download van het analysepakket geslaagd.
+  - Draagbaar testpakket gebouwd en geüpload.
+- Artifact: **`examenverwerker-0.19.32-test`**, ID `15934631405`, 904.471 bytes, SHA-256 `39d4fae7a20dfc0e448d8542a7918ff2cf05197af7d40eed8efd6454f3a16f45`. Download: https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/47523742395/artifacts/15934631405
+- De Windows-rooktest gebruikte bewust geen GitHub-synchronisatieconfiguratie; ze controleert de geïsoleerde lokale analyseketen. De bestaande automatische analyse→GitHub-synchronisatie en wachtrij bij een lopende upload zijn apart met regressietests afgedekt. Een echte synchronisatie naar de gedeelde dataset is niet vanuit deze wegwerp-testbibliotheek uitgevoerd.
 
 ### Behoud en vervolg
 - Geen bestaande docentselecties, bron-PDF's, synchronisatiebestanden, manifest of SQLite-brondatabase gewijzigd door de code-/documentatiewijzigingen.
 - De nieuwste analyse-export en bestaande gesynchroniseerde dataset zijn alleen gelezen; zij zijn niet overschreven.
 - PR #44 blijft open, draft en ongefuseerd. Niet mergen of publiceren zonder expliciete toestemming van de gebruiker.
-- Eerstvolgende stap: CI-resultaten van kandidaatversie 0.19.32 controleren; daarna in een geïsoleerde Windows-testmap via start-test.bat testen. Controleer HAVO 2025 t2 vragen 32 en 36, een echte A/B-meerkeuzevraag en de A–F-combinatievraag 26 uit HAVO 2024 t2. Test opslaan en heropenen.
-- Daarna de grootste grensafwijkingen op hoge resolutie controleren en de 65 niet-gematchte contextgroepen afzonderlijk onderzoeken. Geen context- of vraaggrensregels wijzigen voordat dat onderzoek en de regressietests overtuigend zijn.
+- Eerstvolgende stap is de praktijktest van artifact 0.19.32 op de Windows-computer in een afzonderlijke testmap met `start-test.bat`. Configureer in deze wegwerp-testmap niet de GitHub-synchronisatie naar de gedeelde dataset: de lege testbibliotheek mag nooit de gedeelde examenbibliotheek overschrijven.
+- Controleer HAVO 2025 tijdvak 2 vragen 32 en 36: vraagtype blijft gesloten, antwoordvorm `wel / niet`, en er verschijnen geen kunstmatige A/B-opties. Sla op, sluit de vraaganalyse, open opnieuw en controleer of de situatie behouden blijft.
+- Controleer daarnaast een echte A/B-meerkeuzevraag en HAVO 2024 tijdvak 2 vraag 26: de zes expliciete A–F-opties plus antwoordvorm `aangeboren / verworven` moeten behouden blijven. Sla ook deze op en heropen ze.
+- De CI bevestigt niet dat de programmaversie op de Windows-computer van de docent onafhankelijk is gevalideerd; die praktijktest blijft noodzakelijk.
+- Daarna de grootste grensafwijkingen op hoge resolutie controleren en de 65 niet-gematchte contextgroepen afzonderlijk onderzoeken. De bronpaginacontrole in de contextaudit is nog handmatig; geen context- of vraaggrensregels wijzigen voordat dat onderzoek en de regressietests overtuigend zijn.
 
