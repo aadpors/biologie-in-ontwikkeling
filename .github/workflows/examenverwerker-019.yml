@@ -84,8 +84,8 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
-  windows-test-package:
-    name: Windows-starttest en testpakket
+  windows-update-package:
+    name: Windows-startcontrole en normale update
     needs: verify
     runs-on: windows-latest
     timeout-minutes: 35
@@ -113,17 +113,17 @@ jobs:
 
       # Verwijder uitsluitend tijdelijke CI-bestanden. De downloadbare
       # testmap bevat dus geen virtuele omgeving of testdatabase.
-      - name: Prepare clean portable test package
+      - name: Prepare clean portable update package
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           Remove-Item -Recurse -Force .venv, test-data -ErrorAction SilentlyContinue
-          $packageDirectory = Join-Path $env:RUNNER_TEMP 'examenverwerker-0.19.32-test'
+          $packageDirectory = Join-Path $env:RUNNER_TEMP 'examenverwerker-0.19.32'
           New-Item -ItemType Directory -Force -Path $packageDirectory | Out-Null
           Copy-Item -Path (Join-Path (Get-Location) '*') -Destination $packageDirectory -Recurse -Force
           # Examenbestanden en lokale runtime-informatie horen niet in het
-          # downloadbare programmaupdatepakket. De testgebruiker behoudt zijn
-          # eigen lokale bibliotheek; de package bevat uitsluitend programmatuur.
+          # downloadbare programmaupdatepakket. De bestaande lokale bibliotheek
+          # blijft buiten het pakket en wordt dus niet vervangen.
           Remove-Item -Recurse -Force (Join-Path $packageDirectory 'synced-data') -ErrorAction SilentlyContinue
           Remove-Item -Recurse -Force (Join-Path $packageDirectory 'data') -ErrorAction SilentlyContinue
           Remove-Item -Force (Join-Path $packageDirectory '.github-sync-config.json') -ErrorAction SilentlyContinue
@@ -131,14 +131,17 @@ jobs:
           Remove-Item -Force (Join-Path $packageDirectory '.github-sync-status.json') -ErrorAction SilentlyContinue
           Remove-Item -Force (Join-Path $packageDirectory '.auto-update-state.json') -ErrorAction SilentlyContinue
           Remove-Item -Recurse -Force (Join-Path $packageDirectory '.auto-update-backup') -ErrorAction SilentlyContinue
-          Write-Host "Schone testmap gemaakt: $packageDirectory"
+          # De normale update gebruikt start.bat; de geïsoleerde teststarter
+          # hoort niet bij de gebruikersupdate.
+          Remove-Item -Force (Join-Path $packageDirectory 'start-test.bat') -ErrorAction SilentlyContinue
+          Write-Host "Normale update voorbereid: $packageDirectory"
 
-      # Dit is het artifact waarnaar de README verwijst. Het bevat de
-      # portable app en start-test.bat, maar geen productie- of testdata.
-      - name: Upload Windows test package
+      # Dit artifact is de normale portable programmaupdate. Het bevat
+      # start.bat en programmabestanden, maar geen examen- of lokale runtime-data.
+      - name: Upload normal Windows update
         uses: actions/upload-artifact@v4
         with:
-          name: examenverwerker-0.19.32-test
+          name: examenverwerker-0.19.32
           path: ${{ runner.temp }}/examenverwerker-0.19.32-test/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
