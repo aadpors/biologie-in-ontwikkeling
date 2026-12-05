@@ -8,6 +8,8 @@ Sluit de Examenverwerker voordat je de update uitpakt. Pak de inhoud uit in de b
 
 Versie 0.19.32 herkent `wel / niet`, `wel/niet` en `wel of niet` als gesloten antwoordvorm zonder daarvan kunstmatige antwoordopties A en B te maken. De vraag blijft gesloten en het label `wel / niet` blijft zichtbaar. Expliciete antwoordopties blijven behouden; de correctie verandert bijvoorbeeld niets aan de zes A–F-combinaties bij HAVO 2024 tijdvak 2 vraag 26.
 
+De vraaganalyse herkent nu ook gestapelde breukopties wanneer teller en noemer door PDF-extractie op aparte regels terechtkomen. Bij expliciete vragen als 'Welke afbeelding ...?' kan de applicatie bovendien mogelijke afbeeldingsopties automatisch uitsnijden en als voorstel tonen. De volgorde en inhoud blijven ter controle aan de docent; deze herkenning keurt niets automatisch goed.
+
 De analyseactie heet nu **Analyseer en synchroniseer automatisch**. Bij een ingestelde GitHub-verbinding wordt het analysepakket automatisch gesynchroniseerd. Wanneer al een upload loopt, wordt het nieuwe pakket voor de eerstvolgende synchronisatieronde ingepland. De interface onderscheidt expliciet een gestarte synchronisatie, een ingeplande vervolgronde en een synchronisatie die niet kon worden gestart.
 
 ## 0.19.31 — combinatietabellen bij gesloten antwoordvormen behouden
