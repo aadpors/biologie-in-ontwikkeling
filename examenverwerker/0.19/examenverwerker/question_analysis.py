@@ -414,6 +414,58 @@ def detect_closed_answer_form(text: str) -> str | None:
 
 
 
+def _detect_classification_answer_options(text: str) -> list[dict[str, str]]:
+    """Herken twee expliciete categorieën bij een genummerde indeelopdracht.
+
+    Sommige gesloten biologievragen vragen niet om A/B of juist/onjuist,
+    maar om kenmerken achter een nummer in een van twee categorieën in te
+    delen. Een categorie kan uit een bijvoeglijk naamwoord plus een gedeeld
+    zelfstandig naamwoord bestaan, zoals 'geslachtelijke voortplanting' en
+    'ongeslachtelijke voortplanting'. Alleen de expliciete instructie om de
+    categorie achter een nummer te noteren, in combinatie met 'bij ... hoort',
+    wordt als gesloten antwoordvorm behandeld.
+    """
+    compact = re.sub(r"\s+", " ", text.casefold()).strip()
+    instruction = re.search(
+        r"\b(?:noteer|schrijf|vermeld|geef|zet)\b"
+        r".{0,140}\b(?:erachter|achter|aan|per\s+(?:nummer|item|kenmerk))\b",
+        compact,
+        re.IGNORECASE,
+    )
+    if not instruction:
+        return []
+
+    relation = r"(?:hoort|horen|past|passen|behoort|behoren|thuishoort|thuishoren)"
+    shared_head = re.search(
+        rf"\b(?:bij|tot)\s+(?:de|het|een)?\s*(?P<first>[\w-]+)"
+        rf"\s+of\s+(?:(?:bij|tot)\s+)?(?:de|het|een)?\s*"
+        rf"(?P<second>[\w-]+)\s+(?P<shared>[\w-]+)\s+{relation}\b",
+        compact,
+        re.IGNORECASE,
+    )
+    if shared_head:
+        first = f"{shared_head.group('first')} {shared_head.group('shared')}"
+        second = f"{shared_head.group('second')} {shared_head.group('shared')}"
+        return [
+            {"letter": "A", "text": first},
+            {"letter": "B", "text": second},
+        ]
+
+    direct_pair = re.search(
+        rf"\b(?:bij|tot)\s+(?:de|het|een)?\s*(?P<first>[\w-]+)"
+        rf"\s+of\s+(?:(?:bij|tot)\s+)?(?:de|het|een)?\s*"
+        rf"(?P<second>[\w-]+)\s+{relation}\b",
+        compact,
+        re.IGNORECASE,
+    )
+    if direct_pair:
+        return [
+            {"letter": "A", "text": direct_pair.group("first")},
+            {"letter": "B", "text": direct_pair.group("second")},
+        ]
+    return []
+
+
 def detect_closed_answer_options(text: str) -> list[dict[str, str]]:
     """Herken de antwoordalternatieven van een gesloten vraag.
 
@@ -471,6 +523,14 @@ def detect_closed_answer_options(text: str) -> list[dict[str, str]]:
         if re.search(pattern, compact, re.IGNORECASE):
             return [{"letter": chr(65 + index), "text": label}
                     for index, label in enumerate(labels)]
+
+    # Herken ook een genummerde indeelopdracht met twee categorieën die
+    # hetzelfde zelfstandig naamwoord delen, zoals geslachtelijke of
+    # ongeslachtelijke voortplanting. Dit zijn antwoordcategorieën, geen
+    # willekeurige twee woorden uit een beschrijvende vraag.
+    classification_options = _detect_classification_answer_options(compact)
+    if classification_options:
+        return classification_options
 
     # Een veelgebruikte vorm heeft een gedeeld kernbegrip: 'wel een conclusie
     # of geen conclusie'. Bewaar de volledige formulering van beide kanten.
