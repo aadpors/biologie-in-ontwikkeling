@@ -2,17 +2,19 @@
 
 > **Lees dit bestand aan het begin van iedere ontwikkelsessie.** Dit is het centrale overdrachtspunt voor de actuele exameninventaris, de beschikbare leerdata en de interpretatie van de aantallen. De cijfers hieronder zijn een gedateerde momentopname; controleer altijd eerst of de synchronisatiedata op de branch nieuwer zijn.
 
-## 1. Actieve repository en branch
+## 1. Actieve repository, branch en synchronisatie
 
-- Repository: aadpors/biologie-in-ontwikkeling
-- Werkbranch: bouw/examenverwerker-0.19-voorzichtig
-- Actuele kandidaatversie in broncode: Examenverwerker 0.19.32. De geïsoleerde Windows-praktijktest van 0.19.32 moet nog worden uitgevoerd.
-- Laatste gecontroleerde datasynchronisatie: commit d764b861b3701273339861ee21b5bc03eee30e11
-- Tijdstip synchronisatiecommit: 5 december 2026, 12:49:11 UTC (batch 12/12)
-- Manifestblob SHA: ca16a64cd4f6561d8d4df96f971859541c206223
-- Manifest: 3.816 bestanden in 16 examenmappen.
+- Repository: `aadpors/biologie-in-ontwikkeling`
+- Werkbranch: `bouw/examenverwerker-0.19-voorzichtig`
+- Actuele kandidaatversie in broncode: **Examenverwerker 0.19.33**. De CI-validatie en normale portable updatebuild van deze specifieke kandidaat moeten nog worden bevestigd.
+- Nieuwste gecontroleerde datasynchronisatie: commit `2aa31e8d647fe2967e7b0377cdcd76324ef4662b`.
+- Tijdstip synchronisatiecommit: **6 december 2026, 20:22:47 UTC** (batch 1/1).
+- Manifestblob SHA: `ecd252c2a3464c4818e59699f4174b3b3bc6cb2f`.
+- Manifest: **3.932 bestanden** in **16 examenmappen**.
+- Leerdata-exportblob SHA: `2970558ae29a071727c00307834612261d186e89`.
+- Diagnostiekblob SHA: `53c6104ead9e91aeba60d846db7121bb9c452463`.
 
-Werk voor deze taak niet stilzwijgend op main of een oude synchronisatiebranch. De synchronisatiecode stelt bouw/examenverwerker-0.19-voorzichtig expliciet in als standaardbestemming en hoort niet terug te vallen op main als die branch ontbreekt.
+Werk voor deze taak niet stilzwijgend op `main` of een oude synchronisatiebranch. De synchronisatiecode stelt `bouw/examenverwerker-0.19-voorzichtig` expliciet in als standaardbestemming en hoort niet terug te vallen op `main` als die branch ontbreekt.
 
 ## 2. De actuele stand — drie verschillende aantallen
 
@@ -21,10 +23,10 @@ De laatste synchronisatie bevat 16 examenmappen. De inventaris moet uit de afzon
 | Onderdeel | Aantal | Betekenis |
 |---|---:|---|
 | Imports in de synchronisatie | 16 | Alle examenmappen in de synchronisatie |
-| Examens in de bevestigde leerdata-export | 14 | Examens met bevestigde metadata en exporteerbare workflowdata |
+| Examens in de bevestigde leerdata-export | 15 | Examens met bevestigde metadata en exporteerbare workflowdata |
 | Volledig verwerkte examens | 13 | Alle 15 inhoudelijke workflowstappen zijn afgerond |
-| Gedeeltelijk verwerkt examen in de export | 1 | HAVO 2023 tijdvak 2: metadata en opgaven-vraagstarts afgerond |
-| Imports met alleen bronbestanden buiten de leerdata-export | 2 | HAVO 2023 tijdvak 1 en HAVO 2025 tijdvak 1 |
+| Gedeeltelijk verwerkte examens in de export | 2 | HAVO 2023 tijdvak 2: metadata en opgaven-vraagstarts afgerond |
+| Imports met alleen bronbestanden buiten de leerdata-export | 1 | HAVO 2023 tijdvak 1 en HAVO 2025 tijdvak 1 |
 
 ### 2.1 De 13 volledig verwerkte examens
 
@@ -54,8 +56,9 @@ De metadataregistratie is daarnaast aanwezig.
 | Examen | exam_key | Vastgestelde voortgang |
 |---|---|---|
 | HAVO 2023 tijdvak 2 | 7460367b61ceebaac46b | Metadata en opgaven_starts afgerond; overige inhoudelijke stappen niet afgerond |
+| HAVO 2025 tijdvak 1 | a48e776ab50b1fb414a3 | Metadata, opgaven_starts en opgaven_fragments afgerond; opgaven_analyse en overige inhoudelijke stappen nog niet afgerond |
 
-Dit examen telt mee in de leerdata-export, maar niet bij de 13 volledig verwerkte examens.
+Deze twee examens tellen mee in de leerdata-export, maar niet bij de 13 volledig verwerkte examens.
 
 ### 2.3 Twee imports buiten de gecontroleerde leerdata-export
 
@@ -64,7 +67,6 @@ Deze mappen bevatten bronbestanden en bronvermeldingsbestanden, maar geen verwer
 | Examen | exam_key | Aanwezige bronbestanden |
 |---|---|---|
 | HAVO 2023 tijdvak 1 | 02bc2c7b77e88f1a4a02 | opgaven, correctievoorschrift |
-| HAVO 2025 tijdvak 1 | a48e776ab50b1fb414a3 | opgaven, correctievoorschrift, uitwerkbijlage |
 
 ## 3. Waar staat welke informatie?
 
@@ -80,51 +82,54 @@ Deze mappen bevatten bronbestanden en bronvermeldingsbestanden, maar geen verwer
 | examenverwerker/0.19/examenverwerker/ | Actuele broncode |
 | examenverwerker/0.19/tests/ | Regressie- en unittests |
 
-De manifestatie bevat 3.816 bestanden in 16 examenmappen. Het manifest telt bestanden, geen examens.
+De manifestatie bevat 3.932 bestanden in 16 examenmappen. Het manifest telt bestanden, geen examens. De aantallen in §1 horen bij synchronisatiecommit `2aa31e8d647fe2967e7b0377cdcd76324ef4662b`.
 
 ## 4. Belangrijke valkuil: reviewed betekent niet volledig verwerkt
 
-Een examen is training_eligible zodra ten minste één inhoudelijke workflowstap afgerond is. reviewed_exam_count is dus geen maat voor volledige verwerking.
+Een examen is `training_eligible` zodra ten minste één inhoudelijke workflowstap afgerond is. `reviewed_exam_count` is dus geen maat voor volledige verwerking.
 
-De actuele bevestigde leerdata-export bevat:
-- exam_count = 14
-- reviewed_exam_count = 14
-- holdout_candidate_count = 0
+De actuele bevestigde leerdata-export (synchronisatie 6 december 2026) bevat:
+- `exam_count = 15`
+- `reviewed_exam_count = 15`
+- `holdout_candidate_count = 0`
+- `feedback_record_count = 205`
 
-De handmatige analyse-export neemt daarnaast alle 16 imports in de workflowdekking mee:
-- workflow_step_coverage.exam_count = 16
-- workflow_step_coverage.reviewed_exam_count = 14
-- workflow_step_coverage.holdout_candidate_count = 2
+De inventaris over alle imports bevat daarnaast:
+- **16 examenimports** in het manifest.
+- **15 examens** in de bevestigde leerdata-export.
+- **13 volledig verwerkte examens**.
+- **2 gedeeltelijk verwerkte examens**: HAVO 2023 tijdvak 2 en HAVO 2025 tijdvak 1.
+- **1 bron-only import** buiten de bevestigde leerdata-export: HAVO 2023 tijdvak 1.
 
-De twee bron-only imports zijn in de analyse-inventaris zichtbaar als holdouts, maar ontbreken in de bevestigde leerdata-export. Van de 14 examens in de bevestigde export zijn 13 volledig verwerkt en is HAVO 2023 tijdvak 2 gedeeltelijk verwerkt.
+De inhoudsvrije diagnostiek bevat `workflow_step_coverage.exam_count = 16`, `reviewed_exam_count = 15` en `holdout_candidate_count = 1`. Dit is de juiste telling wanneer alle imports worden meegeteld. De `holdout_candidate_count = 0` in de bevestigde export betekent alleen dat bron-only imports daar ontbreken; het betekent niet dat er geen bron-only import bestaat.
 
-Gebruik reviewed_exam_count dus nooit als maat voor volledige verwerking. Controleer de afzonderlijke stapstatussen en gebruik de definitie uit §2.1.
+Gebruik `reviewed_exam_count` dus nooit als maat voor volledige verwerking. Controleer de afzonderlijke stapstatussen en gebruik de definitie uit §2.1.
 
 Ook:
-- feedback_record_count = 199 telt historische feedbackrecords inclusief eerdere revisies; dit is geen aantal actuele reviews.
-- latest_reviews_analyzed = 107 telt de nieuwste review per examen, taak en bronbestand.
+- De 205 feedbackrecords tellen historische feedbackrecords inclusief eerdere revisies; dit is geen aantal actuele reviews.
+- De nieuwste diagnostiek telt **113 actuele reviews** (laatste review per examen, taak en bronbestand).
 - Het aantal voltooide examens, het aantal examens met feedback en het aantal onafhankelijke examens per detectietaak zijn verschillende maten.
 
 ## 5. Huidige leerdata en vergelijkingsmogelijkheden
 
-De nieuwste handmatige analyse-export is gemaakt op 5 december 2026 om 12:45:56.858607 UTC met applicatieversie 0.19.31. Deze bevat 199 historische feedbackrecords en 107 actuele reviews.
+De nieuwste bevestigde leerdata-export en inhoudsvrije diagnostiek zijn gesynchroniseerd op 6 december 2026. De export bevat **15 examens** en **205 historische feedbackrecords**; de diagnostiek telt **113 actuele reviews**. De volledige inventaris omvat 13 volledig verwerkte examens en twee gedeeltelijk verwerkte examens.
 
-Belangrijkste actuele leeropbrengst:
-- Vraagstarts opgaven: 933 kandidaten, 595 geaccepteerd en 338 afgewezen; 14 examens in de workflowanalyse, waaronder het gedeeltelijke examen.
-- Vraagstarts correctievoorschrift: 556 kandidaten, 549 geaccepteerd en 7 afgewezen over 13 examens.
-- Vraagtype-/punten-/optieanalyse opgaven: 296 beoordeelde vragen uit 13 examens; 6 vraagtypewijzigingen, 53 optiecorrecties, 6 gesloten-antwoordvormcorrecties en geen maximumscorewijzigingen.
-- Vraagstartreviews: 13 actuele onafhankelijke examendatasets voor opgaven en 13 voor correctievoorschrift.
-- Fragmentreview: 828 opgaven-selecties en 549 CV-selecties over 13 examens.
-- Vraagfragmentgrenzen opgaven: 21 actuele reviews over 13 onafhankelijke examens.
-- Contextgrenzen opgaven: 21 actuele reviews over 13 onafhankelijke examens.
-- CV-grenzen: 12 actuele reviews over 12 onafhankelijke examens.
-- Aanvulling CV: 2 actuele reviews over 2 onafhankelijke examens.
-- Uitwerkbijlage: 1 actuele review over 1 onafhankelijk examen.
-- Antwoordreview: 549 vragen uit 13 examens; geen maximumscoreverschillen.
-- Relatiecontrole: geen scoreverschillen, niet-geverifieerde scores, ontbrekende CV-koppelingen of extra CV-koppelingen.
-- Contextreview: 279 contexten uit 13 examens; alle 279 zijn beoordeeld.
+Belangrijkste actuele leeropbrengst uit de nieuwste diagnostiek:
+- Vraagstarts opgaven: **956 beoordeelde voorbeelden** uit **14 onafhankelijke examens**.
+- Vraagstarts correctievoorschrift: **556 beoordeelde voorbeelden** uit **13 onafhankelijke examens**.
+- Vraagtype-/punten-/optieanalyse opgaven: **296 beoordeelde vragen** uit **7 examens**; de opgeslagen historische diagnose telt 6 vraagtypewijzigingen, 53 optiecorrecties, 6 gesloten-antwoordvormcorrecties en geen maximumscorewijzigingen.
+- Vraagstartreviews: 14 actuele onafhankelijke examendatasets voor opgaven en 13 voor correctievoorschrift.
+- Fragmentgrenzen opgaven: **927 voorbeelden** uit **14 onafhankelijke examens**.
+- Contextgrenzen opgaven: **349 voorbeelden** uit **14 onafhankelijke examens**.
+- CV-grenzen: **510 voorbeelden** uit **12 onafhankelijke examens**.
+- Aanvulling CV: 2 voorbeelden uit 2 onafhankelijke examens.
+- Uitwerkbijlage: 2 voorbeelden uit 1 onafhankelijk examen.
+- Antwoordanalyse CV: 176 voorbeelden uit 4 onafhankelijke examens.
+- Relatiecontrole: de meest recente opgeslagen diagnostiek meldt geen scoreverschillen, niet-geverifieerde scores, ontbrekende CV-koppelingen of extra CV-koppelingen.
 
 Gebruik voor onafhankelijke voorbeelden uitsluitend de laatste review per examen, taak en bronbestand. Historische revisies blijven beschikbaar voor audit, maar tellen niet opnieuw als onafhankelijke voorbeelden.
+
+**Belangrijke actualiteitsbeperking:** het nieuwste handmatige analysepakket in de synchronisatie is nog steeds `analysis-20261205T124556858607Z.json`, gegenereerd op 5 december 2026 met appversie 0.19.31. Het pakket is niet opnieuw opgebouwd met de nieuwste synchronisatie van 6 december. Gebruik de export en diagnostiek uit §1 voor actuele examenvoortgang; presenteer de oude handmatige analyse niet als een analyse van het op 6 december bijgewerkte gegevensbestand.
 
 Een feedbackrecord zonder betrouwbare automatische nulmeting mag niet achteraf worden voorzien van een gereconstrueerde baseline door de actuele detector opnieuw te draaien. Gebruik dan uitsluitend de handmatig vastgestelde eindselectie als visuele referentie.
 
@@ -146,7 +151,7 @@ Vraagfragmenten opgaven vertonen duidelijke verbetering in de drie pixelindicato
 - De huidige audit koppelt 25 contextgroepen op fragmenttype en exacte vraagnummerverzameling. Een aanvullende bronpagina-controle vond daarin één ongeldige pixelvergelijking: HAVO 2024 tijdvak 1, contextvragen 24–25, automatische grens op pagina 13 en docentgrens op pagina 12. Na uitsluiting blijven 24 pagina-uitgelijnde contextparen over.
 - 65 handmatige contextgroepen konden niet exact aan een automatische groep met dezelfde vraagnummerverzameling worden gekoppeld.
 - Bij de 24 pagina-uitgelijnde contextgroepen verbetert de witte scheiding vooral aan de onderrand, maar de afstand tot de benodigde binnenste tekst verslechtert daar; bij de bovenrand zijn de witte scheiding en buitenste scheiding juist minder gunstig.
-- De huidige auditcode matcht contextgroepen nog zonder bronpaginacontrole. Een volgende auditcodewijziging moet de boven- en onderrandpagina's expliciet registreren en pagina-ongelijke paren als niet-vergelijkbaar markeren.
+- De auditcode is inmiddels aangepast: de boven- en onderrandpagina's worden afzonderlijk gecontroleerd en pagina-ongelijke paren tellen niet mee als pixelvergelijking. De nieuwe controle is op 5 december door de vijf gerichte regressietests gevalideerd; de huidige analyse-export is nog niet opnieuw gegenereerd om de aangepaste audit op de volledige dataset te laten rapporteren.
 - De 65 niet-gematchte groepen zijn geen bewijs dat een fragment ontbreekt of fout is. Groepssplitsingen en -samenvoegingen vragen eerst een afzonderlijke matching op bronpagina, vraagnummer-overlap en visuele inhoud.
 
 Deze pixelindicatoren bewijzen geen volledige inhoudelijke uitsnijdkwaliteit en leveren geen universele pixeloffset op. De minimumdrempel van vijf voorbeelden uit minimaal drie onafhankelijke examens blijft gehandhaafd. Er zijn geen grensdetectorregels, visuele gewichten, drempels of offsetprofielen aangepast.
@@ -760,3 +765,36 @@ Deze registratie legt uitsluitend de controle van de beschikbare GitHub-data vas
 - De bronpagina-validatie uit §21 voorkomt nu dat een exact genummerde maar op een andere bronpagina liggende groep pixelmatig meetelt.
 - Volgende inhoudelijke stap: bouw desgewenst een aparte diagnostiek voor contextgroeprelaties met expliciete labels voor exact, mogelijke splitsing, mogelijke samenvoeging, gedeeltelijke overlap, pagina-mismatch en geen overlap. Houd deze relaties gescheiden van grensoffsets; laat de docent de visuele inhoud bevestigen.
 - Geen detectieregels, contextindeling, pixeloffsets, drempels of docentselecties gewijzigd. Deze scan is uitsluitend analytisch en read-only.
+
+## 23. Werklog vervolg — genummerde classificatievraag HAVO 2025 tijdvak 1, vraag 19 (6 december 2026)
+
+### Bron en status van de casus
+- De gebruiker meldde dat de automatische vraaganalyse deze vraag als `open` voorstelde, terwijl de opdracht een gesloten classificatievraag is.
+- De casus is herkenbaar als **HAVO 2025 tijdvak 1, vraag 19**. De gesynchroniseerde afbeelding staat op `synced-data/exams/a48e776ab50b1fb414a3/derived/opgaven_fragments/selected-question-19-04c0534f3a5e.png`, SHA-256 `159b05ff955911774d263cbadd068c7fddf593d66688127626c164dd50c87ad2`.
+- De afbeelding vraagt om de kenmerken 1–3 toe te delen aan één van twee categorieën: **geslachtelijke voortplanting** of **ongeslachtelijke voortplanting**. Er zijn dus twee gesloten antwoordcategorieën, geen vrij te formuleren antwoord.
+- Het HAVO 2025-tijdvak-1-examen is op dit synchronisatiemoment nog gedeeltelijk verwerkt: metadata, vraagstarts en opgavenfragmenten zijn afgerond; `opgaven_analyse` staat nog op pending. De casus is door de gebruiker gemeld, maar de vraagtypecorrectie staat nog niet als afgeronde docentfeedback in de leerdata-export. Schrijf deze daarom niet als opgeslagen leerfeedback weg.
+
+### Oorzaak in de bestaande detector
+- `detect_closed_answer_options()` bevatte vaste vormen zoals juist/onjuist, wel/niet, periode a/periode b en aangeboren/verworven.
+- De constructie waarbij de leerling per genummerd kenmerk een categorie achter de vraag moet noteren, werd niet als antwoordvorm herkend wanneer beide categorieën een gedeeld zelfstandig naamwoord gebruiken.
+- De huidige vraagtypeherkenning viel daardoor terug op `open`.
+
+### Aangebrachte herkenning in kandidaatversie 0.19.33
+- In `question_analysis.py` is `_detect_classification_answer_options()` toegevoegd.
+- Deze helper vereist zowel een expliciete genummerde/invulgerichte instructie (bijvoorbeeld `noteer erachter`) als een categorierelatie met `bij ... of bij ... hoort`, `past` of een overeenkomstige vorm.
+- Bij een gedeeld zelfstandig naamwoord worden beide volledige categorieën opgebouwd. Voor deze casus zijn dat `geslachtelijke voortplanting` en `ongeslachtelijke voortplanting`.
+- De twee categorieën worden als gesloten antwoordopties A en B voorgesteld, zodat de bestaande antwoordvorm- en reviewinterfaceketen ze kan tonen. De detector bepaalt niet welk kenmerk bij welke categorie hoort.
+- Gewone beschrijvende teksten over het verschil tussen geslachtelijke en ongeslachtelijke voortplanting worden niet gesloten op basis van alleen die woorden.
+
+### Regressietests
+- De echte vraagformulering is als test toegevoegd: verwacht vraagtype `gesloten`, antwoordvorm `geslachtelijke voortplanting / ongeslachtelijke voortplanting` en twee antwoordcategorieën.
+- Een tweede genummerde categorieopdracht zonder gedeeld zelfstandig naamwoord (`meiose` tegenover `mitose`) is toegevoegd.
+- Drie negatieve voorbeelden controleren dat beschrijvende uitlegvragen over voortplanting open blijven.
+- Codecommit: `288115d9b9f14c0f725c0df9bd046af0a4580aed`.
+- Testcommit: `6c8885af27f5024e6693378b4d96432101a6a9cc`.
+
+### Releasekoppeling en validatie
+- Kandidaatversie verhoogd naar **0.19.33**. De versieaanduiding, Windows-rooktest, startbestanden, herstelprocedure, versiecontracttests, README, changelog en normale updateworkflow zijn mee bijgewerkt.
+- Release-/contractcommits: `6cc1303fb6df6a1f5111d9e7af798b68e8b23d41`, `4cb3dabc4146df6638d0586addfd6f603be21b81`, `a632b16311d24b26be5c9b21af1427d9a46efbcf`, `9929da0efc68c5a9c8cbdfcfa36e4cbda4891e4b`, `82405d3308312d79fbdf60a5d206e7da1c60bc78`, `7bb540efec484d962ef2d057e60b086e88217c23`, `562ab80425372abefc6c16fd3d08eaa634d0dee0`, `e3ce4c6f27c0d51d99744cd84908952806cd3a02`, `0e633be54ef81ac4d592cc49f47b1bbe3db38c8a`.
+- De CI-validatie van de nieuwe tests en de normale Windows-updatebuild moet nog worden gecontroleerd. Behandel 0.19.33 daarom nog niet als een reeds geteste of downloadbare release totdat de nieuwste workflowrun volledig groen is.
+- Geen bron-PDF, opgeslagen docentselectie, bestaande feedbackrecord, SQLite-database of gesynchroniseerde examenafbeelding is aangepast. De nieuwe helper verandert alleen herkenningsvoorstellen; de docent blijft de classificatie en alle antwoordkeuzes controleren.
