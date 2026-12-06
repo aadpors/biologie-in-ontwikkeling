@@ -169,6 +169,9 @@ proposals = normalise_stitched_selections(
     stitched_path,
     image_height=int(metadata["height"]),
     leading_top=min((float(page["top"]) for page in metadata.get("pages", [])), default=0.0),
+    # De echte API in stap 3 gebruikt deze instelling ook. Zonder deze vlag
+    # zouden de CI-diagnose en de productievoorstellen andere contextregels testen.
+    context_candidates_only=True,
 )
 
 # Laat de echte examenrun falen wanneer een hoofdvraag ontbreekt,
@@ -193,6 +196,24 @@ for previous, following in zip(question_proposals, question_proposals[1:]):
             f"Vraagfragmenten overlappen: {previous['question_numbers']} en "
             f"{following['question_numbers']}"
         )
+context_proposals = [item for item in proposals if item.get("type") == "context"]
+question_context_overlaps = []
+for question in question_proposals:
+    for context in context_proposals:
+        overlap = min(float(question["bottom"]), float(context["bottom"])) - max(
+            float(question["top"]), float(context["top"])
+        )
+        if overlap > 0:
+            question_context_overlaps.append({
+                "question_numbers": question["question_numbers"],
+                "context_questions": context["question_numbers"],
+                "overlap_pixels": round(overlap, 2),
+            })
+if question_context_overlaps:
+    raise SystemExit(
+        "Vraag- en contextfragmenten overlappen in de productie-equivalente "
+        f"stap-3-diagnose: {question_context_overlaps[:10]}"
+    )
 for item in proposals:
     for edge in ("top", "bottom"):
         row = int(round(item[edge]))
@@ -218,6 +239,7 @@ report = {
     ],
     "white_row_range_count": len(white_rows),
     "white_row_ranges": white_rows,
+    "question_context_overlap_count": len(question_context_overlaps),
     "proposals": proposals,
 }
 (OUTPUT / "diagnostics.json").write_text(
