@@ -1,4 +1,10 @@
-# Examenverwerker 0.19.32
+# Examenverwerker 0.19.33
+
+## 0.19.33 — genummerde classificatievragen herkennen
+- Herken genummerde indeelopdrachten waarbij de leerling per kenmerk één van twee categorieën moet noteren, ook wanneer beide categorieën een gedeeld zelfstandig naamwoord gebruiken.
+- Voorbeeld: `geslachtelijke voortplanting` tegenover `ongeslachtelijke voortplanting`.
+- Bewaar de twee categorieën als gesloten antwoordvorm; gewone beschrijvende vragen over dezelfde begrippen blijven open.
+- Voeg regressietests toe voor de echte HAVO 2025 tijdvak 1-vraag 19-formulering, een tweede categoriepaar en open vergelijkingsvragen.
 
 ## 0.19.32 — bronpagina's bewaken bij grensanalyse
 - Vergelijk automatische en handmatige fragmentgrenzen alleen wanneer boven- én onderrand aan dezelfde bronpagina('s) zijn toegewezen.
