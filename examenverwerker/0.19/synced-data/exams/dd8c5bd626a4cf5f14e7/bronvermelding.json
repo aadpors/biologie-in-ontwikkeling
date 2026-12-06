@@ -1,0 +1,35 @@
+{
+  "exam_key": "dd8c5bd626a4cf5f14e7",
+  "title": "HA-1018-a-21-3",
+  "metadata": {},
+  "sources": [
+    {
+      "filename": "HA-1018-a-21-3-c.pdf",
+      "source_sha256": "3bf313562fc1a4e196294a5bc5cc8c021aae51785286c9d952864638f69581e2",
+      "page_count": 12,
+      "author": null,
+      "author_source": "Geen expliciet auteursveld; instantie aangetroffen op eerste pagina's",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens"
+      ],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 20.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "instantie_vermeld_auteur_niet_bevestigd"
+    },
+    {
+      "filename": "HA-1018-a-21-3-o.pdf",
+      "source_sha256": "2e00ab8cb688046235caf9b66f0645ddcc34d97e8799058670c42258bbce4a71",
+      "page_count": 20,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 20.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
+    }
+  ]
+}
