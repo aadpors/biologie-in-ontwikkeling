@@ -6,7 +6,7 @@
 
 - Repository: `aadpors/biologie-in-ontwikkeling`
 - Werkbranch: `bouw/examenverwerker-0.19-voorzichtig`
-- Actuele kandidaatversie in broncode: **Examenverwerker 0.19.33**. De CI-validatie en normale portable updatebuild van deze specifieke kandidaat moeten nog worden bevestigd.
+- Actuele versie op de werkbranch: **Examenverwerker 0.19.33**. De volledige CI, Windows-startcontrole en normale portable updatebuild zijn geslaagd in run `47698248328`. Het downloadbare artifact is `examenverwerker-0.19.33` (ID `16008476332`, 927.447 bytes).
 - Nieuwste gecontroleerde datasynchronisatie: commit `2aa31e8d647fe2967e7b0377cdcd76324ef4662b`.
 - Tijdstip synchronisatiecommit: **6 december 2026, 20:22:47 UTC** (batch 1/1).
 - Manifestblob SHA: `ecd252c2a3464c4818e59699f4174b3b3bc6cb2f`.
@@ -25,7 +25,7 @@ De laatste synchronisatie bevat 16 examenmappen. De inventaris moet uit de afzon
 | Imports in de synchronisatie | 16 | Alle examenmappen in de synchronisatie |
 | Examens in de bevestigde leerdata-export | 15 | Examens met bevestigde metadata en exporteerbare workflowdata |
 | Volledig verwerkte examens | 13 | Alle 15 inhoudelijke workflowstappen zijn afgerond |
-| Gedeeltelijk verwerkte examens in de export | 2 | HAVO 2023 tijdvak 2: metadata en opgaven-vraagstarts afgerond |
+| Gedeeltelijk verwerkte examens in de export | 2 | HAVO 2023 tijdvak 2 en HAVO 2025 tijdvak 1; voortgang staat in §2.2 |
 | Imports met alleen bronbestanden buiten de leerdata-export | 1 | HAVO 2023 tijdvak 1 en HAVO 2025 tijdvak 1 |
 
 ### 2.1 De 13 volledig verwerkte examens
@@ -60,7 +60,7 @@ De metadataregistratie is daarnaast aanwezig.
 
 Deze twee examens tellen mee in de leerdata-export, maar niet bij de 13 volledig verwerkte examens.
 
-### 2.3 Twee imports buiten de gecontroleerde leerdata-export
+### 2.3 Eén import buiten de gecontroleerde leerdata-export
 
 Deze mappen bevatten bronbestanden en bronvermeldingsbestanden, maar geen verwerkte derived-resultaten in de huidige manifestinventaris. Behandel ze niet als afgeronde examens en gebruik ze niet als beoordeelde leerdata.
 
@@ -795,6 +795,14 @@ Deze registratie legt uitsluitend de controle van de beschikbare GitHub-data vas
 
 ### Releasekoppeling en validatie
 - Kandidaatversie verhoogd naar **0.19.33**. De versieaanduiding, Windows-rooktest, startbestanden, herstelprocedure, versiecontracttests, README, changelog en normale updateworkflow zijn mee bijgewerkt.
-- Release-/contractcommits: `6cc1303fb6df6a1f5111d9e7af798b68e8b23d41`, `4cb3dabc4146df6638d0586addfd6f603be21b81`, `a632b16311d24b26be5c9b21af1427d9a46efbcf`, `9929da0efc68c5a9c8cbdfcfa36e4cbda4891e4b`, `82405d3308312d79fbdf60a5d206e7da1c60bc78`, `7bb540efec484d962ef2d057e60b086e88217c23`, `562ab80425372abefc6c16fd3d08eaa634d0dee0`, `e3ce4c6f27c0d51d99744cd84908952806cd3a02`, `0e633be54ef81ac4d592cc49f47b1bbe3db38c8a`.
-- De CI-validatie van de nieuwe tests en de normale Windows-updatebuild moet nog worden gecontroleerd. Behandel 0.19.33 daarom nog niet als een reeds geteste of downloadbare release totdat de nieuwste workflowrun volledig groen is.
+- Release-/contractcommits: `6cc1303fb6df6a1f5111d9e7af798b68e8b23d41`, `4cb3dabc4146df6638d0586addfd6f603be21b81`, `a632b16311d24b26be5c9b21af1427d9a46efbcf`, `9929da0efc68c5a9c8cbdfcfa36e4cbda4891e4b`, `82405d3308312d79fbdf60a5d206e7da1c60bc78`, `7bb540efec484d962ef2d057e60b086e88217c23`, `562ab80425372abefc6c16fd3d08eaa634d0dee0`, `e3ce4c6f27c0d51d99744cd84908952806cd3a02`, `0e633be54ef81ac4d592cc49f47b1bbe3db38c8a`, codecorrectie `bd05d3b67b401d6533c1fb8b73cdc44ba1caafe8`, versiecontractcorrectie `90eba26618576533acc5c8c23db221ac70fa79bd` en laatste contractcorrectie `ed3b8d6f836102f6545274ed358950025b811104`.
+- De eerste CI-runs brachten twee echte testproblemen aan het licht: een optioneel lidwoord kon als tweede categorie worden gelezen (bij meiose/mitose), en twee versiecontractasserties bevatten nog de oude 0.19.32-regex. De helper is aangepast zodat `de`, `het` en `een` nooit als categorie worden opgevoerd; de versieasserties zijn bijgewerkt naar 0.19.33.
+- Definitieve GitHub Actions-run **47698248328** is volledig geslaagd:
+  - **409 Python-tests** geslaagd in 9,509 seconden; de drie nieuwe classificatieregressietests zijn alle geslaagd.
+  - JavaScript-syntaxiscontrole: geslaagd.
+  - Diagnose op het echte VWO 2026 tijdvak 2-examen: geslaagd, inclusief 39 vraagstarts en 39 positieve vraagnummer-pixelcontroles.
+  - Windows-startcontrole: geslaagd; de herstelprocedure, versie 0.19.33, geïsoleerde lokale analyse-API, OpenAPI-versie en lege testbibliotheek zijn gecontroleerd.
+  - Normale Windows-update gebouwd en gepubliceerd als artifact **`examenverwerker-0.19.33`**, ID `16008476332`, **927.447 bytes**. Download via [de geslaagde workflowrun](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/47698248328).
+- Op verzoek is geen afzonderlijk testpakket gemaakt. Het normale updatepakket bevat programmabestanden en `start.bat`, maar geen examens, gesynchroniseerde leerdata, lokale database of persoonlijke synchronisatie-instellingen.
+- PR #44 blijft open, draft en ongefuseerd. De werkbranch-head bij deze release is `ed3b8d6f836102f6545274ed358950025b811104`; er is niets naar `main` samengevoegd.
 - Geen bron-PDF, opgeslagen docentselectie, bestaande feedbackrecord, SQLite-database of gesynchroniseerde examenafbeelding is aangepast. De nieuwe helper verandert alleen herkenningsvoorstellen; de docent blijft de classificatie en alle antwoordkeuzes controleren.
