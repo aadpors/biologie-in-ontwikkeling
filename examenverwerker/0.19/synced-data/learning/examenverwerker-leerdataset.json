@@ -1,10 +1,10 @@
 {
   "schema_version": "2.1",
   "export_type": "exam_learning_dataset",
-  "exam_count": 14,
+  "exam_count": 15,
   "reviewed_exam_count": 14,
-  "holdout_candidate_count": 0,
-  "feedback_record_count": 199,
+  "holdout_candidate_count": 1,
+  "feedback_record_count": 202,
   "exams": [
     {
       "exam_key": "0f7289667395649db252",
@@ -127497,6 +127497,74 @@
       ],
       "training_eligible": true,
       "holdout_candidate": false
+    },
+    {
+      "exam_key": "a48e776ab50b1fb414a3",
+      "title": "ha-1018-a-25-1",
+      "metadata": {
+        "subject": "biologie",
+        "level": "havo",
+        "year": 2025,
+        "period": 1,
+        "document_types": {
+          "ha-1018-a-25-1-u.pdf": "uitwerkbijlage",
+          "ha-1018-a-25-1-o.pdf": "opgaven",
+          "ha-1018-a-25-1-c.pdf": "correctievoorschrift"
+        }
+      },
+      "documents": [
+        {
+          "filename": "ha-1018-a-25-1-c.pdf",
+          "source_sha256": "3b2a3c03b4acfca6a495d37debd64c7594b700a5c378218a97f1ebbf343f481f",
+          "page_count": 15,
+          "metadata": {
+            "subject": "biologie",
+            "level": "havo",
+            "year": 2025,
+            "period": 1,
+            "document_type": "correctievoorschrift",
+            "needs_confirmation": true
+          }
+        },
+        {
+          "filename": "ha-1018-a-25-1-o.pdf",
+          "source_sha256": "2b7d06c50720f96bd4cd34f9a5df2761998ce77a641ff237bbf408389ce76516",
+          "page_count": 20,
+          "metadata": {
+            "subject": "biologie",
+            "level": "havo",
+            "year": 2025,
+            "period": 1,
+            "document_type": "opgaven",
+            "needs_confirmation": true
+          }
+        },
+        {
+          "filename": "ha-1018-a-25-1-u.pdf",
+          "source_sha256": "2143ff2b4b0b1ee21e3a29c75a7a58cf2cb56b64743f5639e68df97546bff1b8",
+          "page_count": 1,
+          "metadata": {
+            "subject": "biologie",
+            "level": "havo",
+            "year": 2025,
+            "period": 1,
+            "document_type": "uitwerkbijlage",
+            "needs_confirmation": true
+          }
+        }
+      ],
+      "steps": {
+        "metadata": {
+          "status": "complete",
+          "evidence": {
+            "confirmed": true
+          }
+        }
+      },
+      "reviewed_step_count": 0,
+      "reviewed_steps": [],
+      "training_eligible": false,
+      "holdout_candidate": true
     },
     {
       "exam_key": "aabc9d111d7b4b5ba4fc",
@@ -388122,6 +388190,84 @@
       },
       "record_key": "2c4032b25fbdc031d116",
       "reviewed_at": "2026-12-01 15:31:16",
+      "revision": 1
+    },
+    {
+      "exam_key": "a48e776ab50b1fb414a3",
+      "stage": "metadata",
+      "source_sha256": "2143ff2b4b0b1ee21e3a29c75a7a58cf2cb56b64743f5639e68df97546bff1b8",
+      "automatic": {
+        "subject": "biologie",
+        "level": "havo",
+        "year": 2025,
+        "period": 1,
+        "document_type": "uitwerkbijlage"
+      },
+      "accepted": {
+        "subject": "biologie",
+        "level": "havo",
+        "year": 2025,
+        "period": 1,
+        "document_type": "uitwerkbijlage"
+      },
+      "summary": {
+        "changed_fields": [],
+        "reviewed_by_user": true
+      },
+      "record_key": "6711889c3b781cf7f009",
+      "reviewed_at": "2026-12-06 19:43:08",
+      "revision": 1
+    },
+    {
+      "exam_key": "a48e776ab50b1fb414a3",
+      "stage": "metadata",
+      "source_sha256": "2b7d06c50720f96bd4cd34f9a5df2761998ce77a641ff237bbf408389ce76516",
+      "automatic": {
+        "subject": "biologie",
+        "level": "havo",
+        "year": 2025,
+        "period": 1,
+        "document_type": "opgaven"
+      },
+      "accepted": {
+        "subject": "biologie",
+        "level": "havo",
+        "year": 2025,
+        "period": 1,
+        "document_type": "opgaven"
+      },
+      "summary": {
+        "changed_fields": [],
+        "reviewed_by_user": true
+      },
+      "record_key": "12d0e97aaefa59287101",
+      "reviewed_at": "2026-12-06 19:43:08",
+      "revision": 1
+    },
+    {
+      "exam_key": "a48e776ab50b1fb414a3",
+      "stage": "metadata",
+      "source_sha256": "3b2a3c03b4acfca6a495d37debd64c7594b700a5c378218a97f1ebbf343f481f",
+      "automatic": {
+        "subject": "biologie",
+        "level": "havo",
+        "year": 2025,
+        "period": 1,
+        "document_type": "correctievoorschrift"
+      },
+      "accepted": {
+        "subject": "biologie",
+        "level": "havo",
+        "year": 2025,
+        "period": 1,
+        "document_type": "correctievoorschrift"
+      },
+      "summary": {
+        "changed_fields": [],
+        "reviewed_by_user": true
+      },
+      "record_key": "583a48e0383623422cb5",
+      "reviewed_at": "2026-12-06 19:43:08",
       "revision": 1
     },
     {
