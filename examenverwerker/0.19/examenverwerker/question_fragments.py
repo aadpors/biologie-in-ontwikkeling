@@ -2014,13 +2014,39 @@ def normalise_stitched_selections(
             # een context over een paginaovergang heen verkeerd toewijzen.
             previous_page = int(previous.get("page_number", 0) or 0)
             following_page = int(following.get("page_number", 0) or 0)
-            if not previous_page or not following_page or previous_page != following_page:
-                # Zonder aantoonbare gelijke bronpagina is een contextkoppeling
-                # onveilig. Behoud de tussenliggende pixels daarom bij het
-                # voorafgaande vraagfragment; zo verdwijnt inhoud niet uit het
-                # examen en wordt ze niet aan een vraag op de volgende pagina
-                # gekoppeld.
+            if not previous_page or not following_page:
+                # Zonder bronpaginametadata blijft de conservatieve terugval
+                # behouden: voeg de tussenruimte toe aan de vorige vraag.
                 previous["bottom"] = gap_bottom
+                continue
+            if previous_page != following_page:
+                previous_number = int(previous["question_numbers"][0])
+                following_number = int(following["question_numbers"][0])
+                # Een vraag kan doorlopen op de volgende bronpagina. Maar als
+                # daar al een afzonderlijk contextvoorstel staat dat expliciet
+                # bij de volgende vraag(groep) hoort en niet bij de vorige,
+                # mag dat contextblok niet alsnog in het vorige vraagfragment
+                # worden opgenomen. Dat veroorzaakte op meerdere examens
+                # overlappende vraag- en contextfragmenten over de paginagrens.
+                has_separate_following_context = context_candidates_only and any(
+                    int(candidate.get("page_number", 0) or 0) == following_page
+                    and following_number in (candidate.get("question_numbers") or [])
+                    and previous_number not in (candidate.get("question_numbers") or [])
+                    and min(gap_bottom, float(candidate.get("bottom", 0)))
+                    - max(gap_top, float(candidate.get("top", 0))) >= 12
+                    for candidate in proposed_contexts
+                    if isinstance(candidate, dict)
+                    and isinstance(candidate.get("top"), (int, float))
+                    and isinstance(candidate.get("bottom"), (int, float))
+                )
+                if not has_separate_following_context:
+                    # Zonder afzonderlijk contextbewijs blijft een mogelijke
+                    # doorlopende vraag intact. De paginagrens alleen is dus
+                    # nooit voldoende om een vraagfragment af te kappen.
+                    previous["bottom"] = gap_bottom
+                # Bij een apart contextvoorstel blijft de inhoud op de volgende
+                # pagina beschikbaar als context; zij wordt niet aan de vorige
+                # vraag toegevoegd.
                 continue
             if context_candidates_only:
                 has_candidate = any(
