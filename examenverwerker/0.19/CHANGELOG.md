@@ -1,3 +1,11 @@
+# Examenverwerker 0.19.34
+
+## 0.19.34 — paginagrensbewaking bij vraagfragmenten opgaven
+- Voorkom dat een vraagfragment automatisch de volgende bronpagina opslokt wanneer daar een afzonderlijk contextvoorstel voor de volgende vraag staat.
+- Laat echte meerpagina-vragen intact wanneer geen afzonderlijk volgend contextblok is aangetoond of wanneer de context ook bij de voorafgaande vraag hoort.
+- Voeg regressietests toe voor afzonderlijke context, gedeelde context en ontbrekend contextbewijs.
+- Verhoog de normale portable Windows-update naar 0.19.34.
+
 # Examenverwerker 0.19.33
 
 ## 0.19.33 — genummerde classificatievragen herkennen

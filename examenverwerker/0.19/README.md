@@ -1,14 +1,16 @@
-# Examenverwerker 0.19.33
+# Examenverwerker 0.19.34
 
 ## Normale Windows-update
 
-De normale portable programmaupdate wordt na de geslaagde GitHub Actions-controle aangeboden als artifact **examenverwerker-0.19.33**. Dit is geen wegwerp-testbibliotheek: het pakket bevat de programmabestanden en `start.bat`, maar geen examens, gesynchroniseerde leerdata, lokale database of persoonlijke synchronisatie-instellingen.
+Versie 0.19.34 verbetert stap 3 (vraagfragmenten opgaven): wanneer op de volgende bronpagina een afzonderlijk contextvoorstel voor de volgende vraag is herkend, wordt dat contextgebied niet meer bij het voorafgaande vraagfragment gevoegd. Een vraag mag nog steeds over pagina's doorlopen als er geen afzonderlijk contextbewijs is of wanneer de context ook bij de voorafgaande vraag hoort.
+
+De normale portable programmaupdate wordt na de geslaagde GitHub Actions-controle aangeboden als artifact **examenverwerker-0.19.34**. Dit is geen wegwerp-testbibliotheek: het pakket bevat de programmabestanden en `start.bat`, maar geen examens, gesynchroniseerde leerdata, lokale database of persoonlijke synchronisatie-instellingen.
 
 Sluit de Examenverwerker voordat je de update uitpakt. Pak de inhoud uit in de bestaande programmamap en overschrijf de programmabestanden. Laat bestaande data- en synchronisatiebestanden ongemoeid. Start daarna zoals gebruikelijk met `start.bat`; de bestaande examenbibliotheek blijft buiten het updatepakket.
 
-Versie 0.19.33 herkent `wel / niet`, `wel/niet` en `wel of niet` als gesloten antwoordvorm zonder daarvan kunstmatige antwoordopties A en B te maken. De vraag blijft gesloten en het label `wel / niet` blijft zichtbaar. Expliciete antwoordopties blijven behouden; de correctie verandert bijvoorbeeld niets aan de zes A–F-combinaties bij HAVO 2024 tijdvak 2 vraag 26.
+Versie 0.19.34 herkent `wel / niet`, `wel/niet` en `wel of niet` als gesloten antwoordvorm zonder daarvan kunstmatige antwoordopties A en B te maken. De vraag blijft gesloten en het label `wel / niet` blijft zichtbaar. Expliciete antwoordopties blijven behouden; de correctie verandert bijvoorbeeld niets aan de zes A–F-combinaties bij HAVO 2024 tijdvak 2 vraag 26.
 
-Versie 0.19.33 herkent daarnaast genummerde classificatievragen waarin kenmerken bij een van twee categorieën moeten worden ingedeeld, ook wanneer beide categorieën hetzelfde zelfstandig naamwoord delen (zoals geslachtelijke en ongeslachtelijke voortplanting). De twee categorieën worden als gesloten antwoordvorm voorgesteld; beschrijvende uitlegvragen over dezelfde begrippen blijven open.
+Versie 0.19.34 herkent daarnaast genummerde classificatievragen waarin kenmerken bij een van twee categorieën moeten worden ingedeeld, ook wanneer beide categorieën hetzelfde zelfstandig naamwoord delen (zoals geslachtelijke en ongeslachtelijke voortplanting). De twee categorieën worden als gesloten antwoordvorm voorgesteld; beschrijvende uitlegvragen over dezelfde begrippen blijven open.
 
 De vraaganalyse herkent nu ook gestapelde breukopties wanneer teller en noemer door PDF-extractie op aparte regels terechtkomen. Bij expliciete vragen als 'Welke afbeelding ...?' kan de applicatie bovendien mogelijke afbeeldingsopties automatisch uitsnijden en als voorstel tonen. De volgorde en inhoud blijven ter controle aan de docent; deze herkenning keurt niets automatisch goed.
 
@@ -186,7 +188,7 @@ automatisch de normale portable Windows-update. Open de
 [workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml),
 selecteer de meest recente geslaagde run voor branch
 `bouw/examenverwerker-0.19-voorzichtig` en download het artifact
-**examenverwerker-0.19.33**. Het artifact bevat de programmabestanden direct
+**examenverwerker-0.19.34**. Het artifact bevat de programmabestanden direct
 (geen tweede ZIP), inclusief `start.bat`; `start-test.bat` is niet opgenomen.
 
 Sluit de bestaande applicatie, pak de bestanden uit in de bestaande
@@ -199,7 +201,7 @@ blijven buiten het updatepakket.
 
 - Start de applicatie vanuit deze map met `start.bat` of `start.ps1`. De scripts tonen bij het starten de versie en de lokale URL.
 - De startprocedure zoekt een vrije poort vanaf 8000 tot en met 8010. Als bijvoorbeeld een oudere instantie nog op poort 8000 draait, wordt deze niet afgesloten; de nieuwe instantie start op 8001. De browser wordt naar de nieuwe instantie geleid.
-- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.33** staan.
+- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.34** staan.
 - Als geen vrije poort wordt gevonden, sluit dan een oude lokale examenverwerker en start opnieuw. Er worden nooit automatisch bestaande processen beëindigd.
 
 
@@ -249,7 +251,7 @@ Gebruik de eenmalige herstelprocedure. Deze omzeilt de verouderde updater en de 
 1. Sluit de Examenverwerker volledig af.
 2. Download [repair-analysis-ui.ps1](https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.19-voorzichtig/examenverwerker/0.19/tools/repair-analysis-ui.ps1) naar de map `tools` van je bestaande installatie.
 3. Open PowerShell in de hoofdmap van Examenverwerker 0.19 (de map waarin `start.bat` staat) en voer uit: `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\repair-analysis-ui.ps1`.
-4. Ga alleen verder wanneer het script **HERSTEL GESLAAGD** en versie **0.19.33** meldt. Start daarna `start.bat`.
+4. Ga alleen verder wanneer het script **HERSTEL GESLAAGD** en versie **0.19.34** meldt. Start daarna `start.bat`.
 
 Het script stopt zonder wijzigingen wanneer het niet de juiste programmamap herkent of wanneer een bewuste rollbackpauze actief is. Het maakt terugvalkopieën in `%LOCALAPPDATA%\Examenverwerker\repair-backups\`. De SQLite-database, examenbestanden, synchronisatiegegevens en virtuele omgeving worden niet gewijzigd.
 
