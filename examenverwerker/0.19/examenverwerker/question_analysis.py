@@ -437,8 +437,8 @@ def _detect_classification_answer_options(text: str) -> list[dict[str, str]]:
 
     relation = r"(?:hoort|horen|past|passen|behoort|behoren|thuishoort|thuishoren)"
     shared_head = re.search(
-        rf"\b(?:bij|tot)\s+(?:de|het|een)?\s*(?P<first>[\w-]+)"
-        rf"\s+of\s+(?:(?:bij|tot)\s+)?(?:de|het|een)?\s*"
+        rf"\b(?:bij|tot)\s+(?:de|het|een)?\s*(?!de\b|het\b|een\b)(?P<first>[\w-]+)"
+        rf"\s+of\s+(?:(?:bij|tot)\s+)?(?:de|het|een)?\s*(?!de\b|het\b|een\b)"
         rf"(?P<second>[\w-]+)\s+(?P<shared>[\w-]+)\s+{relation}\b",
         compact,
         re.IGNORECASE,
@@ -452,8 +452,8 @@ def _detect_classification_answer_options(text: str) -> list[dict[str, str]]:
         ]
 
     direct_pair = re.search(
-        rf"\b(?:bij|tot)\s+(?:de|het|een)?\s*(?P<first>[\w-]+)"
-        rf"\s+of\s+(?:(?:bij|tot)\s+)?(?:de|het|een)?\s*"
+        rf"\b(?:bij|tot)\s+(?:de|het|een)?\s*(?!de\b|het\b|een\b)(?P<first>[\w-]+)"
+        rf"\s+of\s+(?:(?:bij|tot)\s+)?(?:de|het|een)?\s*(?!de\b|het\b|een\b)"
         rf"(?P<second>[\w-]+)\s+{relation}\b",
         compact,
         re.IGNORECASE,
