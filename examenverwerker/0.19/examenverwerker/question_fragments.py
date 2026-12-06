@@ -2006,47 +2006,75 @@ def normalise_stitched_selections(
         ):
             gap_top = int(previous["bottom"])
             gap_bottom = int(following["top"])
-            if gap_bottom - gap_top < 12 or not has_visible_content(gap_top, gap_bottom):
-                continue
+            gap_has_content = (
+                gap_bottom - gap_top >= 12
+                and has_visible_content(gap_top, gap_bottom)
+            )
             # Ook tijdens de normalisatie blijven vraagstarts de ankers.
             # Ontbreekt de paginametadata (bijvoorbeeld bij een oud opgeslagen
             # voorstel), dan koppelen we niet automatisch: dat is veiliger dan
-            # een context over een paginaovergang heen verkeerd toewijzen.
+            # een context over een paginaovergang heen verkeerd toe te wijzen.
             previous_page = int(previous.get("page_number", 0) or 0)
             following_page = int(following.get("page_number", 0) or 0)
             if not previous_page or not following_page:
-                # Zonder bronpaginametadata blijft de conservatieve terugval
-                # behouden: voeg de tussenruimte toe aan de vorige vraag.
-                previous["bottom"] = gap_bottom
+                if gap_has_content:
+                    # Zonder bronpaginametadata blijft de conservatieve terugval
+                    # behouden: voeg zichtbare tussenruimte toe aan de vorige vraag.
+                    previous["bottom"] = gap_bottom
                 continue
             if previous_page != following_page:
-                previous_number = int(previous["question_numbers"][0])
                 following_number = int(following["question_numbers"][0])
-                # Een vraag kan doorlopen op de volgende bronpagina. Maar als
-                # daar al een afzonderlijk contextvoorstel staat dat expliciet
-                # bij de volgende vraag(groep) hoort en niet bij de vorige,
-                # mag dat contextblok niet alsnog in het vorige vraagfragment
-                # worden opgenomen. Dat veroorzaakte op meerdere examens
-                # overlappende vraag- en contextfragmenten over de paginagrens.
-                has_separate_following_context = context_candidates_only and any(
-                    int(candidate.get("page_number", 0) or 0) == following_page
-                    and following_number in (candidate.get("question_numbers") or [])
-                    and previous_number not in (candidate.get("question_numbers") or [])
-                    and min(gap_bottom, float(candidate.get("bottom", 0)))
-                    - max(gap_top, float(candidate.get("top", 0))) >= 12
+                # Een contextblok bovenaan de volgende PDF-pagina kan al binnen
+                # de automatische uitsnede van de vorige vraag vallen. Vergelijk
+                # daarom niet alleen de resterende ruimte ná die uitsnede: toets
+                # het kandidaat-contextblok ook tegen de volledige reeds
+                # opgeschoonde uitsnede van de voorafgaande vraag.
+                following_context_candidates = [
+                    candidate
                     for candidate in proposed_contexts
                     if isinstance(candidate, dict)
+                    and int(candidate.get("page_number", 0) or 0) == following_page
+                    and following_number in (candidate.get("question_numbers") or [])
                     and isinstance(candidate.get("top"), (int, float))
                     and isinstance(candidate.get("bottom"), (int, float))
-                )
-                if not has_separate_following_context:
+                    and float(candidate["bottom"]) > float(candidate["top"])
+                ] if context_candidates_only else []
+                overlapping_context_candidates = [
+                    candidate
+                    for candidate in following_context_candidates
+                    if min(
+                        float(previous["bottom"]), float(candidate["bottom"])
+                    ) - max(
+                        float(previous["top"]), float(candidate["top"])
+                    ) >= 12
+                ]
+                if overlapping_context_candidates:
+                    # Behoud eventuele voortzetting van de vraag op de volgende
+                    # pagina vóór het contextblok, maar stop op de laatste
+                    # volledige witte rij vóór dat blok. Zo komt context nooit
+                    # dubbel in de vraaguitsnede terecht.
+                    first_context_top = min(
+                        float(candidate["top"])
+                        for candidate in overlapping_context_candidates
+                    )
+                    safe_bottom = snap_before(first_context_top)
+                    if safe_bottom > int(previous["top"]):
+                        previous["bottom"] = min(
+                            int(previous["bottom"]), safe_bottom
+                        )
+                    continue
+                if following_context_candidates:
+                    # Het aparte contextblok begint al ná de huidige vraaggrens.
+                    # Laat het fragment daar eindigen; voeg de context niet alsnog
+                    # aan de voorafgaande vraag toe.
+                    continue
+                if gap_has_content:
                     # Zonder afzonderlijk contextbewijs blijft een mogelijke
                     # doorlopende vraag intact. De paginagrens alleen is dus
                     # nooit voldoende om een vraagfragment af te kappen.
                     previous["bottom"] = gap_bottom
-                # Bij een apart contextvoorstel blijft de inhoud op de volgende
-                # pagina beschikbaar als context; zij wordt niet aan de vorige
-                # vraag toegevoegd.
+                continue
+            if gap_bottom - gap_top < 12 or not gap_has_content:
                 continue
             if context_candidates_only:
                 has_candidate = any(
@@ -2054,6 +2082,9 @@ def normalise_stitched_selections(
                     and min(gap_bottom, float(candidate.get("bottom", 0)))
                     - max(gap_top, float(candidate.get("top", 0))) >= 12
                     for candidate in proposed_contexts
+                    if isinstance(candidate, dict)
+                    and isinstance(candidate.get("top"), (int, float))
+                    and isinstance(candidate.get("bottom"), (int, float))
                 )
                 if not has_candidate:
                     # Dit is geen betrouwbaar herkend contextblok. Neem de
