@@ -1,0 +1,35 @@
+{
+  "exam_key": "4c161da4556ff0632f6d",
+  "title": "VW-1018-a-22-3",
+  "metadata": {},
+  "sources": [
+    {
+      "filename": "VW-1018-a-22-3-c.pdf",
+      "source_sha256": "720ce259ff8235b0ce79217fe7aa471193650ec6739e62b05ec023865a23b332",
+      "page_count": 16,
+      "author": null,
+      "author_source": "Geen expliciet auteursveld; instantie aangetroffen op eerste pagina's",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens"
+      ],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 21.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "instantie_vermeld_auteur_niet_bevestigd"
+    },
+    {
+      "filename": "VW-1018-a-22-3-o.pdf",
+      "source_sha256": "3805cb4d538c23bf4efae419993700ecd740623284314167f0f9399d1231455d",
+      "page_count": 23,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 21.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
+    }
+  ]
+}
