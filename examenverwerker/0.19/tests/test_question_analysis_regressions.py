@@ -180,6 +180,68 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         self.assertEqual(question["closed_answer_form"], "juist / onjuist")
         self.assertEqual(question["options"], [])
 
+    def test_numbered_reproduction_classification_is_closed_with_shared_category_noun(self):
+        text = (
+            "Eendenkroos kan zich zowel geslachtelijk als ongeslachtelijk voortplanten. "
+            "In het voorjaar worden soms bloemetjes gevormd, maar meestal plant "
+            "eendenkroos zich voort door nieuwe blaadjes af te splitsen. "
+            "Hieronder staan kenmerken van voortplanting. "
+            "1 Er treedt meiose op. "
+            "2 De nakomelingen zijn genetisch identiek aan de ouders. "
+            "3 Recombinatie van de chromosomen is mogelijk. "
+            "Schrijf de nummers 1, 2 en 3 onder elkaar. Noteer erachter of het "
+            "bijbehorende kenmerk bij geslachtelijke of bij ongeslachtelijke "
+            "voortplanting hoort."
+        )
+        expected = [
+            {"letter": "A", "text": "geslachtelijke voortplanting"},
+            {"letter": "B", "text": "ongeslachtelijke voortplanting"},
+        ]
+
+        self.assertEqual(detect_options(text), [])
+        self.assertEqual(detect_closed_answer_options(text), expected)
+        self.assertEqual(
+            detect_closed_answer_form(text),
+            "geslachtelijke voortplanting / ongeslachtelijke voortplanting",
+        )
+        self.assertEqual(detect_question_type(text, [])[0], "gesloten")
+
+        analysed = analyse_questions({"questions": [{
+            "question_number": 19,
+            "extracted_text": text,
+            "segments": [],
+            "image_paths": [],
+        }]})["questions"][0]
+        self.assertEqual(analysed["question_type"], "gesloten")
+        self.assertEqual(
+            analysed["closed_answer_form"],
+            "geslachtelijke voortplanting / ongeslachtelijke voortplanting",
+        )
+        self.assertEqual(analysed["options"], expected)
+
+    def test_numbered_category_pair_without_shared_noun_is_closed(self):
+        text = (
+            "Schrijf de nummers 1 en 2 onder elkaar en noteer erachter "
+            "of het betreffende proces bij de meiose of bij de mitose hoort."
+        )
+        self.assertEqual(
+            [item["text"] for item in detect_closed_answer_options(text)],
+            ["meiose", "mitose"],
+        )
+        self.assertEqual(detect_question_type(text, [])[0], "gesloten")
+
+    def test_descriptive_comparison_of_reproduction_types_remains_open(self):
+        cases = [
+            "Leg uit wat het verschil is tussen geslachtelijke en ongeslachtelijke voortplanting.",
+            "Eendenkroos kan zich zowel geslachtelijk als ongeslachtelijk voortplanten.",
+            "Beschrijf waarom sommige soorten bij geslachtelijke of bij ongeslachtelijke voortplanting horen.",
+        ]
+        for text in cases:
+            with self.subTest(text=text):
+                self.assertEqual(detect_closed_answer_options(text), [])
+                self.assertIsNone(detect_closed_answer_form(text))
+                self.assertEqual(detect_question_type(text, [])[0], "open")
+
     def test_wel_niet_is_a_closed_form_not_two_lettered_options(self):
         cases = [
             "Geef aan of de bewering wel / niet juist is.",
