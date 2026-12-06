@@ -1,0 +1,48 @@
+{
+  "exam_key": "436031b0d5fff7fee7e3",
+  "title": "VW-1018-a-22-1",
+  "metadata": {},
+  "sources": [
+    {
+      "filename": "VW-1018-a-22-1-c.pdf",
+      "source_sha256": "c1bcfb309cf8e43d4922839bcb906fcee8f97c7622306541a838946587dcc7af",
+      "page_count": 14,
+      "author": null,
+      "author_source": "Geen expliciet auteursveld; instantie aangetroffen op eerste pagina's",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens"
+      ],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 21.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "instantie_vermeld_auteur_niet_bevestigd"
+    },
+    {
+      "filename": "VW-1018-a-22-1-o.pdf",
+      "source_sha256": "c865af2de4d2decbeba511b0fbc057d5677a5857b30a15a36e77f598a6b60e1b",
+      "page_count": 20,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 21.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
+    },
+    {
+      "filename": "VW-1018-a-22-1-u.pdf",
+      "source_sha256": "14b4adb8489b755e61f55e42e2a71775994eddd4a339f634a8653a7511ba4d1e",
+      "page_count": 1,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 21.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
+    }
+  ]
+}
