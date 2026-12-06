@@ -1,0 +1,48 @@
+{
+  "exam_key": "6adaf2182fe55f7c55d6",
+  "title": "HA-1018-a-21-2",
+  "metadata": {},
+  "sources": [
+    {
+      "filename": "HA-1018-a-21-2-c.pdf",
+      "source_sha256": "feb8fbe9576a51c3c22d883d3cb6555db3994042016a22cbbb0fd174937b4bb1",
+      "page_count": 14,
+      "author": null,
+      "author_source": "Geen expliciet auteursveld; instantie aangetroffen op eerste pagina's",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens"
+      ],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 20.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "instantie_vermeld_auteur_niet_bevestigd"
+    },
+    {
+      "filename": "HA-1018-a-21-2-o.pdf",
+      "source_sha256": "7d883aca3748d712563438384f3e8aded6bd489dc5a1d99daf1e621544237e55",
+      "page_count": 23,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 17.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
+    },
+    {
+      "filename": "HA-1018-a-21-2-u.pdf",
+      "source_sha256": "c82515c2958e24c39e9db6f59c1be9da989d8d06549310a374c456a2caf232a0",
+      "page_count": 1,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 17.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
+    }
+  ]
+}
