@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "exam_count": 15,
+  "exam_count": 16,
   "exams": [
     {
       "exam_key": "7460367b61ceebaac46b",
@@ -32,6 +32,50 @@
         {
           "filename": "HA-1018-a-23-2-c.pdf",
           "source_sha256": "7cdf744cebb3d4aa359c30fe45da4d006b1de658bbfb9cc4eb1da87d8a0482c9",
+          "page_count": 14,
+          "author": null,
+          "author_source": "Geen expliciet auteursveld; instantie aangetroffen op eerste pagina's",
+          "organisations_mentioned": [
+            "College voor Toetsen en Examens"
+          ],
+          "pdf_title": null,
+          "pdf_creator": "PScript5.dll Version 5.2.2",
+          "pdf_producer": "Acrobat Distiller 22.0 (Windows)",
+          "source_url": null,
+          "attribution_status": "instantie_vermeld_auteur_niet_bevestigd"
+        }
+      ]
+    },
+    {
+      "exam_key": "02bc2c7b77e88f1a4a02",
+      "title": "ha-1018-a-23-1",
+      "metadata": {
+        "subject": "biologie",
+        "level": "havo",
+        "year": 2023,
+        "period": 1,
+        "document_types": {
+          "ha-1018-a-23-1-o.pdf": "opgaven",
+          "HA-1018-a-23-1-c.pdf": "correctievoorschrift"
+        }
+      },
+      "sources": [
+        {
+          "filename": "ha-1018-a-23-1-o.pdf",
+          "source_sha256": "7bb5183064388954e4a6378a40e1927099f361467d30878f8a444fae876e171e",
+          "page_count": 24,
+          "author": null,
+          "author_source": null,
+          "organisations_mentioned": [],
+          "pdf_title": null,
+          "pdf_creator": "PScript5.dll Version 5.2.2",
+          "pdf_producer": "Acrobat Distiller 22.0 (Windows)",
+          "source_url": null,
+          "attribution_status": "controle_nodig"
+        },
+        {
+          "filename": "HA-1018-a-23-1-c.pdf",
+          "source_sha256": "a235f3c2d0a3e07080aa3185aaa7c9825095957281940500c4d3e6ec2b0c2097",
           "page_count": 14,
           "author": null,
           "author_source": "Geen expliciet auteursveld; instantie aangetroffen op eerste pagina's",
