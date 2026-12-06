@@ -8,6 +8,7 @@
 - Werkbranch: bouw/examenverwerker-0.19-voorzichtig
 - Actuele programmaversie op de branch: **Examenverwerker 0.19.34**.
 - Versiecommit 0.19.34: 6023189c33a1ffb3113f6dcb5f7d8e4a4438f19e, 6 december 2026 21:49:28 UTC.
+- Correctie op de Windows-herstelcontrole: 81814823076e28eacc429d0396cdd9ff073b751f, 6 december 2026 21:53:13 UTC.
 - De codecorrectie voor stap 3 staat in commit f7b3ceee03e2598de66342b55583390b333c46c9; de drie bijbehorende regressietests staan in commit b1d152317a2b507be656c00481421db35a851975.
 - Nieuwste gecontroleerde datasynchronisatie: commit c19b3daf46d4d517a8bb3752dc4850608bf8d8e6, batch 3/3, **6 december 2026 21:35:08 UTC**.
 - Manifestblob SHA: a6c7dd9915c2e6da0bee8f36fcae5c20e0461a44; manifest: **4.178 bestanden**.
@@ -861,11 +862,14 @@ Nieuw testsbestand: tests/test_step3_page_transition_context_guard.py. Het bevat
 - Codecommit: f7b3ceee03e2598de66342b55583390b333c46c9.
 - Testcommit: b1d152317a2b507be656c00481421db35a851975.
 - Versie-, README-, changelog-, Windows-start-, smoke-test-, workflow- en versiecontractbestanden zijn bijgewerkt naar **0.19.34** in commit 6023189c33a1ffb3113f6dcb5f7d8e4a4438f19e.
-- De definitieve branchhead is 6023189c33a1ffb3113f6dcb5f7d8e4a4438f19e.
+- De versiecommit is 6023189c33a1ffb3113f6dcb5f7d8e4a4438f19e; de laatste code-/testcorrectie is 81814823076e28eacc429d0396cdd9ff073b751f.
 
 ### Validatie en resterende controle
 - Op commit b1d152317a2b507be656c00481421db35a851975 slaagden alle **412 Python-tests**, inclusief de drie nieuwe regressietests. JavaScript-syntaxiscontrole en de diagnose op het echte VWO-examen slaagden eveneens in workflowrun 47705729482.
-- Deze run gebruikte nog de versieaanduiding 0.19.33 en is daarom geen finale validatie van de Windows-update 0.19.34.
+- De eerste Windows-startcontrole voor 0.19.34 faalde in run 47706283905 voordat programmabestanden konden worden gewijzigd. Oorzaak: tools/repair-analysis-ui.ps1 controleerde op twee plaatsen nog met regex 0\\.19\\.33, terwijl de melding en releaseversie al 0.19.34 waren.
+- Dit is gericht hersteld: beide regexcontroles gebruiken nu 0\\.19\\.34; de statische versiecontracttest is overeenkomstig aangepast. Correctiecommit 81814823076e28eacc429d0396cdd9ff073b751f.
+- Nieuwe volledige 0.19.34-run na die correctie: 47706641138. Deze run stond bij de laatste handovercontrole nog in uitvoering; bevestig de Windows-startcontrole en artifactupload voordat de update gereed wordt genoemd.
+- Deze eerdere run gebruikte nog de versieaanduiding 0.19.33 en is daarom geen finale validatie van de Windows-update 0.19.34.
 - De versiecommit 6023189c33a1ffb3113f6dcb5f7d8e4a4438f19e heeft de volledige 0.19.34-workflow opnieuw geactiveerd. Controleer voor een volgende overdracht de nieuwe GitHub Actions-run: Python-tests, JavaScript, echte VWO-diagnose, Windows-startcontrole en artifactnaam examenverwerker-0.19.34.
 - Websitevalidatie is opnieuw geactiveerd voor commit 6023189c33a1ffb3113f6dcb5f7d8e4a4438f19e; de run stond bij deze handoverupdate nog queued.
 - PR #44 blijft open, draft en ongefuseerd. Er is niets naar main samengevoegd of uitgerold.
