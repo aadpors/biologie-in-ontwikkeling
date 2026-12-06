@@ -4,12 +4,12 @@
     "exam_count": 15,
     "reviewed_exam_count": 15,
     "holdout_candidate_count": 0,
-    "feedback_record_count": 208,
+    "feedback_record_count": 209,
     "completed_step_exam_counts": {
       "antwoorden": 13,
       "cv_aanvulling": 13,
       "cv_fragments": 13,
-      "cv_starts": 13,
+      "cv_starts": 14,
       "eindcontrole": 13,
       "metadata": 15,
       "opgaven_analyse": 14,
@@ -26,8 +26,8 @@
   },
   "feedback_summary": {
     "schema_version": "1.1",
-    "records_analyzed": 208,
-    "latest_reviews_analyzed": 116,
+    "records_analyzed": 209,
+    "latest_reviews_analyzed": 117,
     "stages": {
       "answer_analysis:correctievoorschrift": {
         "records": 4,
@@ -300,12 +300,12 @@
         }
       },
       "question_starts:correctievoorschrift": {
-        "records": 13,
-        "historical_records": 19,
-        "records_with_changes": 13,
+        "records": 14,
+        "historical_records": 20,
+        "records_with_changes": 14,
         "changed_paths": {
-          "candidate_count": 13,
-          "examples": 13
+          "candidate_count": 14,
+          "examples": 14
         }
       },
       "question_starts:opgaven": {
@@ -399,11 +399,11 @@
         "independent_exams": 2
       },
       "question_starts:correctievoorschrift": {
-        "feedback_records": 19,
-        "historical_observations": 815,
-        "latest_review_records": 13,
-        "observations": 556,
-        "independent_exams": 13
+        "feedback_records": 20,
+        "historical_observations": 863,
+        "latest_review_records": 14,
+        "observations": 604,
+        "independent_exams": 14
       },
       "question_starts:opgaven": {
         "feedback_records": 16,
@@ -420,8 +420,8 @@
         "independent_exams": 2
       }
     },
-    "historical_feedback_records": 208,
-    "latest_review_records": 116,
+    "historical_feedback_records": 209,
+    "latest_review_records": 117,
     "records_without_exam_id": 0,
     "interpretation": "Observaties gebruiken de laatste review per examen, stap en bronbestand. Aantal examens is een indicatie van spreiding, geen bewijs voor generaliseerbaarheid.",
     "policy": {
@@ -51065,8 +51065,8 @@
           "y_zone": "bottom"
         },
         "offsets": {},
-        "observation_count": 4,
-        "independent_exam_count": 4
+        "observation_count": 7,
+        "independent_exam_count": 5
       },
       {
         "case_id": "case-387a1eebd11b2d3d",
@@ -51080,8 +51080,8 @@
           "y_zone": "body"
         },
         "offsets": {},
-        "observation_count": 228,
-        "independent_exam_count": 7
+        "observation_count": 265,
+        "independent_exam_count": 8
       },
       {
         "case_id": "case-5091541162fd6518",
@@ -51125,8 +51125,8 @@
           "y_zone": "top"
         },
         "offsets": {},
-        "observation_count": 30,
-        "independent_exam_count": 7
+        "observation_count": 38,
+        "independent_exam_count": 8
       },
       {
         "case_id": "case-6a49213959d806b2",
