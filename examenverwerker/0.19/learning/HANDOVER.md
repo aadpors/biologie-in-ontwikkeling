@@ -8,8 +8,8 @@
 - Werkbranch: bouw/examenverwerker-0.19-voorzichtig
 - Actuele programmaversie op de branch: **Examenverwerker 0.19.34**.
 - Versiecommit 0.19.34: 6023189c33a1ffb3113f6dcb5f7d8e4a4438f19e, 6 december 2026 21:49:28 UTC.
-- Correctie op de Windows-herstelcontrole: 81814823076e28eacc429d0396cdd9ff073b751f, 6 december 2026 21:53:13 UTC.
-- De codecorrectie voor stap 3 staat in commit f7b3ceee03e2598de66342b55583390b333c46c9; de drie bijbehorende regressietests staan in commit b1d152317a2b507be656c00481421db35a851975.
+- Herstel van de Windows-versiecontrole: 81814823076e28eacc429d0396cdd9ff073b751f; correctie van de versiecontracttest: 2b63bf4c7f72e6adcfdf04d51bfffbec00fcda20.
+- De eerste stap-3-paginagrenscorrectie (f7b3ceee03e2598de66342b55583390b333c46c9) is tijdens diagnose aangescherpt. De definitieve overlapcorrectie staat in commit 0f42a941a1a7f2b867e06bc9caa58298f108a337; vier gerichte regressietests staan in commit 9fcd8205f8112f5bf00a2645fdcbd5033f3cc952; de productie-equivalente diagnose staat in commit f9d45f0fff66b8a2f3dfa19a81fca305f498b154.
 - Nieuwste gecontroleerde datasynchronisatie: commit c19b3daf46d4d517a8bb3752dc4850608bf8d8e6, batch 3/3, **6 december 2026 21:35:08 UTC**.
 - Manifestblob SHA: a6c7dd9915c2e6da0bee8f36fcae5c20e0461a44; manifest: **4.178 bestanden**.
 - Leerdata-exportblob SHA: 4d20d7396fa6a5d1f47d59283917e1cbe910fb79.
@@ -803,82 +803,95 @@ Deze registratie legt uitsluitend de controle van de beschikbare GitHub-data vas
 - Geen bron-PDF, opgeslagen docentselectie, bestaande feedbackrecord, SQLite-database of gesynchroniseerde examenafbeelding is aangepast. De nieuwe helper verandert alleen herkenningsvoorstellen; de docent blijft de classificatie en alle antwoordkeuzes controleren.
 
 
-## 24. Werklog vervolg — stap 3 vraagfragmenten, HAVO 2025 tijdvak 1 en paginagrensbewaking (6 december 2026)
+## 24. Werklog vervolg — stap 3 vraagfragmenten, HAVO 2025 tijdvak 1 en definitieve paginagrensbewaking (6 december 2026)
 
 ### Nieuwe verwerking en bronbeeld
-- De nieuwste verwerking is **HAVO 2025 tijdvak 1**, exam_key a48e776ab50b1fb414a3. Dit examen is nu volledig verwerkt en staat in de leerdata-export met alle 15 inhoudelijke workflowstappen afgerond.
-- De originele lange opgavenafbeelding is 745 × 16.389 pixels en bevat 19 bronpagina's (de zichtbare stitched-paginanummers lopen van 2 t/m 20, omdat de voorpagina niet in de stitch staat).
-- Bronbestand: synced-data/exams/a48e776ab50b1fb414a3/derived/opgaven_stitched/exam-long.png.
-- SHA-256 van de lange afbeelding: df7c8362237bf80f038ef1709acaa7538652cf95121afaada465455812dfdb06.
-- Nieuwste grensreview voor opgaven bevat 48 docentbeoordeelde vraagfragmenten. De contextreview bevat 21 contextfragmenten: 8 gekoppeld aan een getoonde automatische nulmeting en 13 uitsluitend als handmatige visuele referentie.
-- De review is vergeleken in het volledige stitched-coördinatenstelsel. Boven- en ondergrens zijn gekoppeld aan de oorspronkelijke bronpagina; de y-posities zijn dus geen losse paginacoördinaten.
+- De nieuwste verwerking is **HAVO 2025 tijdvak 1**, exam_key `a48e776ab50b1fb414a3`. Dit examen is volledig verwerkt met alle 15 inhoudelijke workflowstappen afgerond.
+- De lange opgavenafbeelding is **745 × 16.389 pixels**, met 19 bronpagina's (zichtbare stitched-paginanummers 2 t/m 20; de voorpagina zit niet in de stitch).
+- Bronbestand: `synced-data/exams/a48e776ab50b1fb414a3/derived/opgaven_stitched/exam-long.png`.
+- SHA-256: `df7c8362237bf80f038ef1709acaa7538652cf95121afaada465455812dfdb06`.
+- De docentreview bevat 48 vraagfragmenten en 21 contextfragmenten. Van die contextfragmenten waren er 8 gekoppeld aan een getoonde automatische nulmeting; 13 zijn uitsluitend handmatige visuele referenties.
+- Alle grensposities zijn beoordeeld in het coördinatenstelsel van de volledige lange afbeelding, met afzonderlijke mapping terug naar de oorspronkelijke bronpagina. Gebruik geen losse paginacoördinaten alsof het absolute stitchposities zijn.
 
 ### Bevinding bij de zeven problematische automatische vraagfragmenten
 De audit laat 72 automatische fragmenten tegenover 69 docentfragmenten zien (48 vragen + 21 contexten). Er zijn 49 vergelijkbare fragmenten, 20 niet exact gekoppelde docentfragmenten en 7 bronpaginamismatches.
 
-Bij alle zeven mismatches stond de automatische bovenrand op dezelfde bronpagina als de docentgrens, maar liep de automatische onderrand door naar de volgende bronpagina. Daardoor nam het automatische vraagfragment pixels mee die in het docentresultaat niet bij de voorafgaande vraag horen:
-- Vraag 4: automatische onderrand op pagina 4; docentonderrand op pagina 3.
-- Vraag 7: automatisch pagina 5; docent pagina 4.
-- Vraag 10: automatisch pagina 6; docent pagina 5.
-- Vraag 25: automatisch pagina 12; docent pagina 11.
-- Vraag 34: automatisch pagina 15; docent pagina 14.
-- Vraag 35: automatisch pagina 16; docent pagina 15.
-- Vraag 45: automatisch pagina 20; docent pagina 19.
+In alle zeven mismatches stond de automatische bovenrand op dezelfde bronpagina als de docentgrens, maar liep de automatische onderrand door naar de volgende bronpagina:
+- Vraag 4: automatische onderrand p4; docentonderrand p3.
+- Vraag 7: automatisch p5; docent p4.
+- Vraag 10: automatisch p6; docent p5.
+- Vraag 25: automatisch p12; docent p11.
+- Vraag 34: automatisch p15; docent p14.
+- Vraag 35: automatisch p16; docent p15.
+- Vraag 45: automatisch p20; docent p19.
 
-In alle zeven gevallen staat op de volgende pagina een afzonderlijk contextvoorstel waarvan de vraagnummerkoppeling de volgende vraag bevat en de voorafgaande vraag uitsluit. Voorbeelden: context vóór vraag 5 bij vraag 4; context vóór vraag 8 bij vraag 7; context vóór vraag 11 bij vraag 10; context vóór vraag 26 bij vraag 25; context vóór vraag 35 bij vraag 34; context vóór vraag 36 bij vraag 35; context vóór vraag 46 bij vraag 45. Het automatisch verlengde vraagfragment overlapt in elk van deze gevallen met dat contextvoorstel.
+Op de volgende pagina stond bij alle zeven een afzonderlijk contextvoorstel voor de volgende vraag(groep), bijvoorbeeld context vóór vraag 5 na vraag 4 en context vóór vraag 46 na vraag 45. Het verlengde automatische vraagfragment liep door dat contextblok heen.
 
-De gematchte, bronpagina-gelijke fragmenten hebben in dit examen een mediane topdelta van -37 pixels en een mediane bottomdelta van 0 pixels. Dat is geen universele offset: de zeven pagina-mismatches zijn niet in die pixelmedianen opgenomen, en de losse fragmenten vertonen uiteenlopende correcties. Gebruik deze mediaan niet als algemene automatische correctie.
+De gematchte, bronpagina-gelijke fragmenten hebben in dit examen een mediane topdelta van -37 pixels en een mediane bottomdelta van 0 pixels. Dit is geen universele pixelcorrectie: de zeven pagin mismatches zijn niet in die mediaan opgenomen en individuele grenzen verschillen. Gebruik deze mediaan niet als globale offset.
 
 ### Controle over meerdere onafhankelijke examens
-Dezelfde foutvorm komt in vijf onafhankelijke examenbestanden voor:
-- VWO 2023 tijdvak 1: 18 automatische vraagfragmenten met een onderrand op de volgende pagina.
+Dezelfde foutvorm is gevonden in vijf onafhankelijke examenbestanden:
+- VWO 2023 tijdvak 1: 18 automatische vraagfragmenten.
 - HAVO 2025 tijdvak 2: 9.
 - HAVO 2025 tijdvak 1: 7.
 - HAVO 2024 tijdvak 2: 15.
 - HAVO 2024 tijdvak 1: 18.
-- Totaal: **67 automatische vraagfragmenten** met deze paginagrensmismatch.
-- In **59 van de 67** gevallen is op de volgende pagina ook een afzonderlijk contextvoorstel gevonden dat de volgende vraag bevat en de voorafgaande vraag uitsluit.
-- In 8 gevallen ontbrak dat specifieke contextbewijs; daar mag de nieuwe regel de vraag niet automatisch afkappen.
-- Er zijn daarnaast twee door de docent goedgekeurde vraagfragmenten die werkelijk over een pagina lopen: VWO 2024 tijdvak 2 vraag 11 en VWO 2024 tijdvak 1 vraag 7.
+- Totaal: **67 automatische vraagfragmenten** met een onderrand op een volgende bronpagina.
+- In **59 van de 67** gevallen is op de volgende pagina ook een afzonderlijk contextvoorstel gevonden dat de volgende vraag bevat.
+- In 8 gevallen ontbrak dat specifieke contextbewijs; alleen de paginawissel rechtvaardigt daar dus geen automatische afkap.
+- Er zijn twee door de docent goedgekeurde vragen die werkelijk over een bronpaginagrens lopen: VWO 2024 tijdvak 2 vraag 11 en VWO 2024 tijdvak 1 vraag 7.
 
-Conclusie: een algemene regel die vraagfragmenten altijd op de paginaovergang afkapt, zou geldige meerpagina-vragen beschadigen. De herkenning moet de relatie met het aparte contextvoorstel meewegen.
+Een algemene regel die elk vraagfragment op een paginagrens afkapt, is dus onjuist. De volledige afbeelding, vraagstarts, contextpositie en bronpaginamapping moeten samen worden gebruikt.
 
-### Aangebrachte codecorrectie in 0.19.34
-- In examenverwerker/question_fragments.py is de normalisatie van stitched-vraagselecties aangepast.
-- Wanneer twee opeenvolgende vragen op verschillende bronpagina's beginnen, controleert de normalisatie of de ruimte op de volgende pagina overlapt met een afzonderlijk contextvoorstel.
-- Dit contextvoorstel moet de volgende vraag bevatten, de voorafgaande vraag uitsluiten en minimaal 12 pixels met de tussenruimte overlappen.
-- Als dat bewijs aanwezig is, wordt het volgende contextgebied niet meer bij het voorafgaande vraagfragment gevoegd.
-- Als geen dergelijk contextvoorstel bestaat, blijft de mogelijke doorlopende vraag intact.
-- Als een contextvoorstel ook bij de voorafgaande vraag hoort (gedeelde context), wordt het vraagfragment evenmin afgekapt.
-- Als de bronpaginametadata ontbreekt, blijft de bestaande conservatieve terugval behouden.
-- Bestaande docentselecties, bron-PDF's, lange afbeeldingen, databases en gesynchroniseerde feedback zijn niet gewijzigd.
+### Definitieve correctie in stap 3 (0.19.34)
+De eerste codeversie controleerde alleen de resterende ruimte ná de opgeschoonde onderrand van de vorige vraag. De echte diagnose liet zien dat de context op de volgende bronpagina soms al **binnen de automatische uitsnede van die vorige vraag** lag. Die eerste correctie was te beperkt en is vervangen.
 
-### Regressietests en versie
-Nieuw testsbestand: tests/test_step3_page_transition_context_guard.py. Het bevat drie tests:
-1. Afzonderlijke context voor de volgende pagina-vraag wordt niet in de vorige vraag opgenomen.
-2. Gedeelde context voor beide vragen triggert geen afkapping.
-3. Zonder contextbewijs blijft een vraag die over de paginagrens loopt intact.
+De definitieve logica in `examenverwerker/question_fragments.py`:
+1. Sorteert de vraagvoorstellen op hun absolute verticale positie in de lange afbeelding en gebruikt de bronpagina van de vraagstart als anker.
+2. Zoekt op de volgende bronpagina een afzonderlijk contextvoorstel dat bij de volgende vraag hoort.
+3. Vergelijkt dit contextblok met de **volledige eerder opgeschoonde uitsnede** van de vorige vraag, niet alleen met de resterende tussenruimte.
+4. Wanneer het contextblok binnen die vraaguitsnede valt, verplaatst het de vraagondergrens naar de laatste volledige witte pixelrij vóór het contextblok (`snap_before`). Zichtbare voortzetting van de vraag vóór die context blijft dus in het vraagfragment.
+5. Als het contextblok al ná de huidige vraaggrens begint, blijft de vraaggrens staan; het contextblok wordt niet achteraf aan de vraag toegevoegd.
+6. Als er geen afzonderlijk contextbewijs is, wordt een vraag niet alleen vanwege een paginawissel afgekapt. Een echte meerpagina-vraag kan doorlopen.
+7. Top- en ondergrens worden afzonderlijk gecontroleerd; er wordt geen universele pixeloffset toegepast.
 
-- Codecommit: f7b3ceee03e2598de66342b55583390b333c46c9.
-- Testcommit: b1d152317a2b507be656c00481421db35a851975.
-- Versie-, README-, changelog-, Windows-start-, smoke-test-, workflow- en versiecontractbestanden zijn bijgewerkt naar **0.19.34** in commit 6023189c33a1ffb3113f6dcb5f7d8e4a4438f19e.
-- De versiecommit is 6023189c33a1ffb3113f6dcb5f7d8e4a4438f19e; de laatste code-/testcorrectie is 81814823076e28eacc429d0396cdd9ff073b751f.
+Het contextfragment blijft een eigen fragment, ook wanneer het inhoudelijk bij meerdere vragen gedeeld wordt. Daardoor wordt dezelfde context niet dubbel in de vraaguitsnede opgenomen. Ontbrekende bronpaginametadata blijft een conservatieve terugval activeren.
 
-### Validatie en resterende controle
-- Op commit b1d152317a2b507be656c00481421db35a851975 slaagden alle **412 Python-tests**, inclusief de drie nieuwe regressietests. JavaScript-syntaxiscontrole en de diagnose op het echte VWO-examen slaagden eveneens in workflowrun 47705729482.
-- De eerste Windows-startcontrole voor 0.19.34 faalde in run 47706283905 voordat programmabestanden konden worden gewijzigd. Oorzaak: tools/repair-analysis-ui.ps1 controleerde op twee plaatsen nog met regex 0\\.19\\.33, terwijl de melding en releaseversie al 0.19.34 waren.
-- Dit is gericht hersteld: beide regexcontroles gebruiken nu 0\\.19\\.34; de statische versiecontracttest is overeenkomstig aangepast. Correctiecommit 81814823076e28eacc429d0396cdd9ff073b751f.
-- Nieuwe volledige 0.19.34-run na die correctie: 47706641138. Deze run stond bij de laatste handovercontrole nog in uitvoering; bevestig de Windows-startcontrole en artifactupload voordat de update gereed wordt genoemd.
-- Deze eerdere run gebruikte nog de versieaanduiding 0.19.33 en is daarom geen finale validatie van de Windows-update 0.19.34.
-- De versiecommit 6023189c33a1ffb3113f6dcb5f7d8e4a4438f19e heeft de volledige 0.19.34-workflow opnieuw geactiveerd. Controleer voor een volgende overdracht de nieuwe GitHub Actions-run: Python-tests, JavaScript, echte VWO-diagnose, Windows-startcontrole en artifactnaam examenverwerker-0.19.34.
-- Websitevalidatie is opnieuw geactiveerd voor commit 6023189c33a1ffb3113f6dcb5f7d8e4a4438f19e; de run stond bij deze handoverupdate nog queued.
-- PR #44 blijft open, draft en ongefuseerd. Er is niets naar main samengevoegd of uitgerold.
-- De grensanalyse is uitgevoerd op de volledige absolute y-coördinaten en bronpaginamapping van de opgeslagen lange afbeelding. De bijbehorende overlay-PNG is in deze controle niet rechtstreeks als afbeelding geopend; de kwantitatieve controle berust op de geregistreerde automatische en docentgrenzen, imagehash, imagehoogte en bronpagina-indeling. Een latere visuele controle van de overlay blijft nuttig voor de resterende niet-gematchte fragmenten.
+### Regressietests
+Bestand: `tests/test_step3_page_transition_context_guard.py`. Vier tests:
+1. Afzonderlijke volgende-pagina-context die ná de huidige vraaggrens begint, wordt niet bij de vorige vraag gevoegd.
+2. Context die al binnen de vorige vraaguitsnede valt, wordt op de laatste veilige witte rij vóór de context afgesplitst; voorafgaande vraaginhoud blijft behouden.
+3. Gedeelde context blijft als zelfstandig contextfragment gescheiden van de voorafgaande vraaguitsnede.
+4. Zonder contextbewijs blijft een mogelijke meerpagina-vraag intact.
 
-### Vervolg
-1. Bevestig de volledige CI-run en normale Windows-update 0.19.34 voordat de update aan de gebruiker wordt aangeboden.
-2. Vergelijk na een nieuwe verwerking de zeven gevallen op HAVO 2025 tijdvak 1 opnieuw; verwacht dat vraaggrenzen niet meer in de aparte volgende-pagina-context doorlopen.
-3. Controleer ook de historische 59 context-ondersteunde gevallen op de volgende verse detectoranalyse, maar wijzig geen bestaande docentselecties.
-4. Houd de acht gevallen zonder apart contextbewijs en de twee echte meerpagina-vragen als expliciete regressierisico's.
-5. Blijf het zwaartepunt op stap 3 houden: verzamel per nieuwe verwerking de absolute top-/bottom-posities, bronpagina's, contextrelaties en fragmentoverlap. Verlaag de minimumdrempel voor visuele families niet; laat nieuwe feedback eerst over meerdere onafhankelijke examens accumuleren.
+Belangrijke commits:
+- Eerste tussenstap, later aangescherpt: `f7b3ceee03e2598de66342b55583390b333c46c9`.
+- Definitieve grenslogica: `0f42a941a1a7f2b867e06bc9caa58298f108a337`.
+- Uitgebreide vier regressietests: `9fcd8205f8112f5bf00a2645fdcbd5033f3cc952`.
+- Productie-equivalente echte-examendiagnose: `f9d45f0fff66b8a2f3dfa19a81fca305f498b154`.
+
+### Productie-equivalente diagnose en validatie
+De CI-diagnose gebruikte aanvankelijk niet dezelfde instelling als de productie-API. Daardoor was de eerste context-overlapuitvoer niet representatief voor stap 3. Dit is gecorrigeerd in `tools/diagnose_real_exam.py`: de diagnose gebruikt nu expliciet `context_candidates_only=True`, zoals de echte stap-3-aanroep in `main.py`, en faalt wanneer vraag- en contextfragmenten elkaar overlappen.
+
+Definitieve GitHub Actions-run **47707994536** (run #2614), op branchhead `f9d45f0fff66b8a2f3dfa19a81fca305f498b154`, is volledig geslaagd:
+- **413 Python-tests** geslaagd.
+- JavaScript-syntaxiscontrole geslaagd.
+- Echte VWO 2026 tijdvak 2-diagnose geslaagd: **39 vraagfragmenten**, **24 contextfragmenten** en **0 overlap** tussen vraag- en contextfragmenten.
+- Alle **39 herkende vraagnummer-pixelcontroles** op de lange afbeelding zijn geslaagd.
+- Windows-startcontrole geslaagd: de herstelprocedure meldde `HERSTEL GESLAAGD`; `start-test.bat` startte de echte applicatie als **0.19.34**, de analyse-API maakte een analysepakket, de OpenAPI-versie klopte en de geïsoleerde testbibliotheek bleef leeg.
+- Normale portable update gebouwd en geüpload als artifact **`examenverwerker-0.19.34`**, ID `16012096655`, **934.518 bytes**, SHA-256 `5a68d8bf311d2a5f269e53227b3914a7c523cdb5b79a07fc8d4eaadd37cd8a0e`. Download via [de geslaagde workflowrun](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/47707994536).
+- Het pakket bevat programma- en startbestanden, geen examens, gesynchroniseerde leerdata, lokale database of persoonlijke synchronisatie-instellingen.
+- Eerdere 0.19.34-artifacts uit tussenliggende commits zijn achterhaald; gebruik uitsluitend artifact ID `16012096655` uit run `47707994536`.
+
+De foutmeldingen tijdens eerdere CI-runs zijn opgelost:
+- Eerst waren in de Windows-herstelprocedure twee regexcontroles nog op 0.19.33 ingesteld; deze zijn naar 0.19.34 bijgewerkt.
+- Daarna bevatte één versiecontracttest nog de oude 0.19.33-verwachting; ook die is bijgewerkt.
+- De definitieve run hierboven bevat alle herstelde controles en is volledig groen.
+
+### Grenzen van de controle en vervolg
+- De numerieke vergelijking is gebaseerd op de absolute y-posities, bronpaginamapping, imagehash en handmatig opgeslagen grenzen in de volledige lange afbeelding. De overlay-PNG is tijdens deze sessie niet rechtstreeks als afbeelding gerenderd; beweer dus niet dat elke rand visueel pixel voor pixel op de overlay is geïnspecteerd.
+- De 67 historische gevallen zijn als leerpatroon onderzocht; ze zijn niet achteraf automatisch opnieuw verwerkt en geen docentselectie is gewijzigd.
+- De echte CI-diagnose bevestigt op een onafhankelijke VWO 2026 TV2-bron dat de productie-equivalente detector 39 vraagfragmenten en 24 contextfragmenten genereert zonder vraag/context-overlap. Dat is een regressiecontrole, geen bewijs dat alle 67 historische gevallen nu exact gelijk zijn aan de docentgrenzen.
+- Blijf de nieuwe handmatige grenzen in de volgende examens vergelijken op absolute stitchpositie, bronpagina, top-/bottom-rand en relatie met een contextblok. Verlaag de minimumdrempel voor visuele leerfamilies niet.
+- PR #44 blijft open, draft en ongefuseerd. Er is niets naar `main` samengevoegd of uitgerold.
 

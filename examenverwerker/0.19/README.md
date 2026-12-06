@@ -2,7 +2,7 @@
 
 ## Normale Windows-update
 
-Versie 0.19.34 verbetert stap 3 (vraagfragmenten opgaven): wanneer op de volgende bronpagina een afzonderlijk contextvoorstel voor de volgende vraag is herkend, wordt dat contextgebied niet meer bij het voorafgaande vraagfragment gevoegd. Een vraag mag nog steeds over pagina's doorlopen als er geen afzonderlijk contextbewijs is of wanneer de context ook bij de voorafgaande vraag hoort.
+Versie 0.19.34 verbetert stap 3 (vraagfragmenten opgaven). De normalisatie gebruikt absolute coördinaten van de volledige lange afbeelding en de bronpagina van elke vraagstart. Wanneer een afzonderlijk contextvoorstel op de volgende bronpagina aantoonbaar binnen de automatische uitsnede van de vorige vraag valt, wordt de ondergrens verplaatst naar de laatste volledig witte pixelrij vóór dat contextblok. Een eventuele voortzetting van de vraag vóór het contextblok blijft behouden. Zonder afzonderlijk contextbewijs wordt een vraag niet alleen vanwege een paginawissel afgekapt; echte meerpagina-vragen blijven mogelijk. Vraag- en contextfragmenten overlappen niet.
 
 De normale portable programmaupdate wordt na de geslaagde GitHub Actions-controle aangeboden als artifact **examenverwerker-0.19.34**. Dit is geen wegwerp-testbibliotheek: het pakket bevat de programmabestanden en `start.bat`, maar geen examens, gesynchroniseerde leerdata, lokale database of persoonlijke synchronisatie-instellingen.
 
