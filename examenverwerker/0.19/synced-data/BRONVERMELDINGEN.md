@@ -6,6 +6,7 @@ Per examen staat een afzonderlijk bestand BRONVERMELDING.md. Het centrale regist
 - 7f26bfa4f9c0d327c232 — VW-1018-a-23-2
 - 17d02f9047462a871354 — vw-1018-a-23-1
 - 6c725b2b6305bb4deb8d — ha-1018-a-25-2
+- a48e776ab50b1fb414a3 — ha-1018-a-25-1
 - fbb8b2b8145b9e89f6a4 — ha-1018-a-24-2
 - 0f7289667395649db252 — ha-1018-a-24-1
 - f525a72f519f8e8d725a — vw-1018-a-25-2

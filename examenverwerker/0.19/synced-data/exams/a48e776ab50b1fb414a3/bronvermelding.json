@@ -1,7 +1,17 @@
 {
   "exam_key": "a48e776ab50b1fb414a3",
   "title": "ha-1018-a-25-1",
-  "metadata": {},
+  "metadata": {
+    "subject": "biologie",
+    "level": "havo",
+    "year": 2025,
+    "period": 1,
+    "document_types": {
+      "ha-1018-a-25-1-u.pdf": "uitwerkbijlage",
+      "ha-1018-a-25-1-o.pdf": "opgaven",
+      "ha-1018-a-25-1-c.pdf": "correctievoorschrift"
+    }
+  },
   "sources": [
     {
       "filename": "ha-1018-a-25-1-u.pdf",
