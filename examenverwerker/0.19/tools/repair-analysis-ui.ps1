@@ -19,6 +19,7 @@ $programFiles = @(
     'templates/index.html',
     'static/app.js',
     'examenverwerker/main.py',
+    'examenverwerker/question_analysis.py',
     'examenverwerker/learning.py',
     'examenverwerker/question_fragments.py',
     'examenverwerker/learning_diagnostics.py',
@@ -34,6 +35,7 @@ $programFiles = @(
 $requiredPaths = @(
     'start.bat',
     'examenverwerker\main.py',
+    'examenverwerker\question_analysis.py',
     'examenverwerker\question_fragments.py',
     'examenverwerker\__init__.py',
     'templates\index.html',
@@ -93,12 +95,17 @@ try {
     $stagedTemplate = Get-Content -LiteralPath (Join-Path $stageRoot 'templates\index.html') -Raw -Encoding UTF8
     $stagedJavaScript = Get-Content -LiteralPath (Join-Path $stageRoot 'static\app.js') -Raw -Encoding UTF8
     $stagedBackend = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\main.py') -Raw -Encoding UTF8
+    $stagedAnalysis = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\question_analysis.py') -Raw -Encoding UTF8
     $stagedLearning = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\learning.py') -Raw -Encoding UTF8
     $stagedUpdater = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\auto_update.py') -Raw -Encoding UTF8
     $stagedFragments = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\question_fragments.py') -Raw -Encoding UTF8
 
     if ($stagedVersion -notmatch '__version__\s*=\s*"0\.19\.35"') {
-        throw 'De opgehaalde bestanden hebben niet allemaal de verwachte versie 0.19.35. Er zijn geen programmabestanden gewijzigd.'
+        throw 'De opgehaalde bestanden hebben niet allemaal de verwachte versie 0.19.36. Er zijn geen programmabestanden gewijzigd.'
+    }
+    if ($stagedAnalysis -notmatch 'def _is_numbered_classification_instruction' -or
+        $stagedAnalysis -notmatch 'shared_suffix_patterns') {
+        throw 'De vraaganalyse bevat niet de herkenning van meerledige gesloten classificatievragen. Er zijn geen programmabestanden gewijzigd.'
     }
     if ($stagedLearning -notmatch 'def _exam_balanced_median') {
         throw 'De opgehaalde leerlaag bevat niet de gelijk gewogen grensoffsets. Er zijn geen programmabestanden gewijzigd.'
@@ -185,7 +192,7 @@ try {
 
     Write-Host ''
     Write-Host 'HERSTEL GESLAAGD' -ForegroundColor Green
-    Write-Host 'Versie: 0.19.35'
+    Write-Host 'Versie: 0.19.36'
     Write-Host 'De HTML-knop, JavaScript-handler en backend-API zijn aanwezig.'
     Write-Host 'De updater neemt voortaan ook templates/ mee.'
     Write-Host "Terugvalkopieën: $backupRoot"

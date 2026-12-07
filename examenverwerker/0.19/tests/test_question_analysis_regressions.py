@@ -1,6 +1,7 @@
 """Regressietests voor gesloten antwoordvormen en meerregelige opties."""
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from examenverwerker.question_analysis import (
     analyse_questions,
@@ -482,6 +483,138 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         options = detect_visual_answer_options([first, second])
         self.assertEqual(len(options), 4)
         self.assertTrue(all(item["source_index"] == 0 for item in options))
+
+
+class NumberedClassificationAnswerTests(unittest.TestCase):
+    VOLUME_TEXT = (
+        "Tuberculose kan een chronische ziekte worden als er littekenweefsel "
+        "in de longblaasjes in het bovenste deel van de longen ontstaat. "
+        "Door het littekenweefsel is dat deel van de longen minder rekbaar. "
+        "Een aantal volumes van het ademhalingsstelsel zijn: "
+        "1 vitale capaciteit (VVC of VC) 2 totale longcapaciteit "
+        "(VTC of TLC) 3 dode ruimte. Schrijf de nummers 1, 2 en 3 onder "
+        "elkaar en noteer achter het betreffende volume groter of kleiner "
+        "is geworden door de vorming van littekenweefsel of gelijk is gebleven."
+    )
+    LEVEL_TEXT = (
+        "Simon is waarschijnlijk bedwelmd geraakt door waterstofsulfide. "
+        "Dit gas leidt na inademing snel tot verward gedrag doordat de "
+        "hersenen heel gevoelig zijn voor dit gas. Waterstofsulfide bindt "
+        "aan bepaalde enzymen in de mitochondriën. Hierdoor wordt de "
+        "ATP-productie geremd, wat de impulsgeleiding verstoort. "
+        "Vier gevolgen van inademing van waterstofsulfide zijn: "
+        "1 aantasting van de hersenen 2 binding aan een enzym "
+        "3 verward gedrag 4 verstoring van de impulsgeleiding. "
+        "Schrijf de nummers 1 tot en met 4 onder elkaar en noteer achter "
+        "of dit een gevolg is op molecuul-, cel-, orgaan- of organisme-niveau. "
+        "Gebruik elk niveau één keer."
+    )
+
+    def test_volume_change_question_is_closed_with_three_categories(self):
+        expected = [
+            {"letter": "A", "text": "groter"},
+            {"letter": "B", "text": "kleiner"},
+            {"letter": "C", "text": "gelijk gebleven"},
+        ]
+        self.assertEqual(detect_closed_answer_options(self.VOLUME_TEXT), expected)
+        self.assertEqual(detect_question_type(self.VOLUME_TEXT, [])[0], "gesloten")
+        self.assertEqual(
+            detect_closed_answer_form(self.VOLUME_TEXT),
+            "groter / kleiner / gelijk gebleven",
+        )
+        analysed = analyse_questions({"questions": [{
+            "question_number": 7,
+            "extracted_text": self.VOLUME_TEXT,
+            "segments": [],
+            "image_paths": [],
+        }]})["questions"][0]
+        self.assertEqual(analysed["question_type"], "gesloten")
+        self.assertEqual(analysed["options"], expected)
+
+    def test_bold_shared_suffix_levels_are_closed_with_four_full_labels(self):
+        expected = [
+            {"letter": "A", "text": "molecuul-niveau"},
+            {"letter": "B", "text": "cel-niveau"},
+            {"letter": "C", "text": "orgaan-niveau"},
+            {"letter": "D", "text": "organisme-niveau"},
+        ]
+        self.assertEqual(detect_closed_answer_options(self.LEVEL_TEXT), expected)
+        self.assertEqual(detect_question_type(self.LEVEL_TEXT, [])[0], "gesloten")
+        self.assertEqual(
+            detect_closed_answer_form(self.LEVEL_TEXT),
+            "molecuul-niveau / cel-niveau / orgaan-niveau / organisme-niveau",
+        )
+        analysed = analyse_questions({"questions": [{
+            "question_number": 35,
+            "extracted_text": self.LEVEL_TEXT,
+            "segments": [],
+            "image_paths": [],
+        }]})["questions"][0]
+        self.assertEqual(analysed["question_type"], "gesloten")
+        self.assertEqual(analysed["options"], expected)
+
+    def test_numbered_classification_starts_local_ocr_when_pdf_text_omits_categories(self):
+        instruction_only = (
+            "Vier gevolgen zijn: 1 ... 2 ... 3 ... 4 ... "
+            "Schrijf de nummers 1 tot en met 4 onder elkaar en "
+            "noteer achter of dit een gevolg is op."
+        )
+        ocr_text = "molecuul-, cel-, orgaan- of organisme-niveau"
+        with patch(
+            "examenverwerker.question_analysis._ocr_image_text",
+            return_value=ocr_text,
+        ) as ocr:
+            analysed = analyse_questions({"questions": [{
+                "question_number": 35,
+                "extracted_text": instruction_only,
+                "segments": [],
+                "image_paths": ["question-35.png"],
+            }]})["questions"][0]
+
+        ocr.assert_called_once_with(["question-35.png"])
+        self.assertEqual(analysed["question_type"], "gesloten")
+        self.assertEqual(
+            [option["text"] for option in analysed["options"]],
+            ["molecuul-niveau", "cel-niveau", "orgaan-niveau", "organisme-niveau"],
+        )
+
+    def test_manual_switch_to_closed_re_detects_both_classification_sets(self):
+        from examenverwerker import main
+
+        cases = [
+            (7, self.VOLUME_TEXT, ["groter", "kleiner", "gelijk gebleven"]),
+            (35, self.LEVEL_TEXT, [
+                "molecuul-niveau", "cel-niveau", "orgaan-niveau", "organisme-niveau"
+            ]),
+        ]
+        for number, text, expected in cases:
+            with self.subTest(question=number):
+                fragments = {"questions": [{
+                    "question_number": number,
+                    "extracted_text": text,
+                    "segments": [],
+                }]}
+                with (
+                    patch.object(main.STORE, "get_exam", return_value={"id": "exam"}),
+                    patch.object(main, "get_question_fragments", return_value=fragments),
+                ):
+                    result = main.redetect_closed_question_options(
+                        "exam", {"question_number": number}
+                    )
+                self.assertTrue(result["detected"])
+                self.assertEqual([item["text"] for item in result["options"]], expected)
+                self.assertEqual(result["source"], "PDF-tekst")
+
+    def test_classification_terms_without_numbered_per_item_instruction_remain_unclassified(self):
+        descriptive = (
+            "Het volume kan groter of kleiner worden door littekenweefsel "
+            "of gelijk blijven."
+        )
+        hierarchy = "De gevolgen kunnen op molecuul-, cel-, orgaan- of organisme-niveau liggen."
+        for text in (descriptive, hierarchy):
+            with self.subTest(text=text):
+                self.assertEqual(detect_closed_answer_options(text), [])
+                self.assertEqual(detect_question_type(text, [])[0], "open")
 
 
 if __name__ == "__main__":

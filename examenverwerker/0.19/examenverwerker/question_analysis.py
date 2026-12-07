@@ -70,6 +70,28 @@ def _is_repeated_binary_judgement(text: str) -> bool:
     return has_numbered_statements and has_per_statement_instruction and has_binary_judgement
 
 
+def _is_numbered_classification_instruction(text: str) -> bool:
+    """Herken een instructie om genummerde kenmerken elk te classificeren.
+
+    Deze vorm komt voor bij opdrachten waarbij leerlingen per nummer één
+    antwoordcategorie moeten noteren. De categorieën zelf kunnen op een andere
+    plaats in de zin staan of typografisch benadrukt zijn. De helper wordt ook
+    gebruikt om lokale OCR te starten als de PDF-tekstlaag de categorieën mist.
+    """
+    compact = re.sub(r"\s+", " ", str(text or "").casefold()).strip()
+    has_numbered_items = bool(re.search(
+        r"\b(?:nummers?|per\s+(?:nummer|item|kenmerk)|"
+        r"(?:elk|ieder)\s+(?:nummer|kenmerk|volume|gevolg|niveau))\b",
+        compact,
+    ))
+    has_per_item_instruction = bool(re.search(
+        r"\b(?:noteer|schrijf|vermeld|geef|zet)\b"
+        r".{0,180}\b(?:erachter|achter|per\s+(?:nummer|item|kenmerk))\b",
+        compact,
+    ))
+    return has_numbered_items and has_per_item_instruction
+
+
 def detect_unlabelled_binary_options(text: str) -> list[dict[str, str]]:
     """Voorstel voor twee niet-lettergemarkeerde antwoordalternatieven.
 
@@ -435,6 +457,56 @@ def _detect_classification_answer_options(text: str) -> list[dict[str, str]]:
     if not instruction:
         return []
 
+    # Drie antwoordcategorieën kunnen grammaticaal over één zin verdeeld
+    # staan. In de longinhoud-opdracht worden volumes bijvoorbeeld groter,
+    # kleiner of gelijk gebleven. Herken dit alleen bij een genummerde
+    # opdracht die expliciet vraagt het oordeel achter ieder nummer te noteren.
+    if _is_numbered_classification_instruction(compact):
+        volume_change = re.search(
+            r"\bgroter\b.{0,180}\bkleiner\b.{0,220}"
+            r"\bgelijk\b\s+(?:is\s+)?gebleven\b",
+            compact,
+            re.IGNORECASE,
+        )
+        if volume_change:
+            return [
+                {"letter": "A", "text": "groter"},
+                {"letter": "B", "text": "kleiner"},
+                {"letter": "C", "text": "gelijk gebleven"},
+            ]
+
+        # PDF-tekstextractie kan een samengesteld label als
+        # "molecuul-, cel-, orgaan- of organisme-niveau" opleveren.
+        # De prefixen delen dan één achtervoegsel. Herstel ieder volledig
+        # label; de vier niveaus worden geen willekeurige losse woorden.
+        shared_suffix_patterns = (
+            re.compile(
+                r"\b(?P<chain>[\w]+-\s*(?:,\s*[\w]+-\s*){1,4}"
+                r"(?:of|en)\s+[\w]+)\s*-\s*(?P<suffix>[\w]+)\b",
+                re.IGNORECASE,
+            ),
+            re.compile(
+                r"\b(?P<chain>[\w]+-\s*(?:of|en)\s+[\w]+)"
+                r"\s*-\s*(?P<suffix>[\w]+)\b",
+                re.IGNORECASE,
+            ),
+        )
+        for pattern in shared_suffix_patterns:
+            match = pattern.search(compact)
+            if not match:
+                continue
+            parts = re.split(r"\s*,\s*|\s+(?:of|en)\s+", match.group("chain"))
+            labels = [
+                f"{part.strip().rstrip('-')}-{match.group('suffix')}"
+                for part in parts
+                if part.strip().rstrip("- ")
+            ]
+            if 2 <= len(labels) <= 6:
+                return [
+                    {"letter": chr(65 + index), "text": label}
+                    for index, label in enumerate(labels)
+                ]
+
     relation = r"(?:hoort|horen|past|passen|behoort|behoren|thuishoort|thuishoren)"
     shared_head = re.search(
         rf"\b(?:bij|tot)\s+(?:de|het|een)?\s*(?!de\b|het\b|een\b)(?P<first>[\w-]+)"
@@ -657,6 +729,12 @@ def _should_run_option_ocr(text: str, options: list[dict[str, str]]) -> bool:
     if len(options) >= 2:
         return False
     if not text.strip():
+        return True
+
+    # Bij genummerde classificatievragen staan de categorieën soms vetgedrukt
+    # of als afzonderlijke PDF-spans. Als de tekstlaag ze niet heeft opgeleverd,
+    # laat lokale OCR de zichtbare categorieën alsnog aanvullen.
+    if not options and _is_numbered_classification_instruction(text):
         return True
 
     # Labels zonder leesteken komen voor in officiële examens (bijvoorbeeld

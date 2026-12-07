@@ -1,4 +1,4 @@
-# Examenverwerker 0.19.35 — zelfstandige Windows-startprocedure.
+# Examenverwerker 0.19.36 — zelfstandige Windows-startprocedure.
 # Start de geïntegreerde Examenverwerker op Windows.
 # Python 3.12 wordt bewust gekozen omdat de lokale OCR-engine ONNX Runtime
 # nodig heeft en daarvoor op Windows stabiele Python 3.12-wheels beschikbaar
@@ -139,7 +139,7 @@ if (-not $Port) {
 }
 
 Write-Host ''
-Write-Host "Examenverwerker 0.19.35 starten op http://127.0.0.1:$Port"
+Write-Host "Examenverwerker 0.19.36 starten op http://127.0.0.1:$Port"
 Write-Host 'Laat dit venster open zolang de applicatie wordt gebruikt.'
 Start-Process "http://127.0.0.1:$Port/"
 & $Python -m uvicorn examenverwerker.main:app --host 127.0.0.1 --port $Port

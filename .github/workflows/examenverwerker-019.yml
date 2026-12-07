@@ -117,7 +117,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           Remove-Item -Recurse -Force .venv, test-data -ErrorAction SilentlyContinue
-          $packageDirectory = Join-Path $env:RUNNER_TEMP 'examenverwerker-0.19.35'
+          $packageDirectory = Join-Path $env:RUNNER_TEMP 'examenverwerker-0.19.36'
           New-Item -ItemType Directory -Force -Path $packageDirectory | Out-Null
           Copy-Item -Path (Join-Path (Get-Location) '*') -Destination $packageDirectory -Recurse -Force
           # Examenbestanden en lokale runtime-informatie horen niet in het
@@ -140,7 +140,7 @@ jobs:
       - name: Upload normal Windows update
         uses: actions/upload-artifact@v4
         with:
-          name: examenverwerker-0.19.35
-          path: ${{ runner.temp }}/examenverwerker-0.19.35/
+          name: examenverwerker-0.19.36
+          path: ${{ runner.temp }}/examenverwerker-0.19.36/
           if-no-files-found: error
           retention-days: 30

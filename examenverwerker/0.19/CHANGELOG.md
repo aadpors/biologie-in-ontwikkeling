@@ -1,3 +1,12 @@
+# Examenverwerker 0.19.36
+
+## 0.19.36 — meerledige gesloten classificatievragen herkennen
+- Herken genummerde classificatievragen met drie antwoordcategorieën, waaronder de combinatie groter, kleiner en gelijk gebleven.
+- Herken samengestelde categorieën met een gedeeld achtervoegsel, zoals molecuul-, cel-, orgaan- of organisme-niveau, als vier afzonderlijke antwoordalternatieven.
+- Start lokale OCR bij genummerde indeelopdrachten wanneer de PDF-tekstlaag geen antwoordcategorieën oplevert, bijvoorbeeld doordat vetgedrukte tekst ontbreekt in de geëxtraheerde tekst.
+- Gebruik dezelfde herkenning bij de handmatige wijziging van het vraagtype naar 'gesloten'.
+- Voeg regressietests toe voor beide voorbeeldvormen, de OCR-terugval, de handmatige herdetectieroute en negatieve voorbeelden. De detector keurt geen antwoorden automatisch goed.
+
 # Examenverwerker 0.19.35
 
 ## 0.19.35 — bewaak scheiding na het leren van fragmentgrenzen

@@ -963,3 +963,37 @@ De foutmeldingen tijdens eerdere CI-runs zijn opgelost:
 - Het artifact bevat alleen programmabestanden en `start.bat`; geen examens, gesynchroniseerde leerdata, lokale database of persoonlijke synchronisatie-instellingen. Er is geen afzonderlijk testpakket gebouwd.
 - De praktijkbevestiging blijft noodzakelijk: bij het volgende automatisch gegenereerde stap-3-voorstel moeten vraag en context ook ná leer-/referentiecorrecties volledig gescheiden blijven. Een eventuele terugval naar automatische nulgrenzen is bewust lokaal tot de betrokken fragmenten beperkt.
 - Er is niets naar `main` samengevoegd; PR #44 blijft open, draft en ongefuseerd.
+
+
+## 27. Werklog vervolg — genummerde classificatievragen en ontbrekende antwoordcategorieën (7 december 2026)
+
+### Aanleiding uit de nieuwe praktijktest
+De docent meldde twee vraagfragmenten die automatisch als open vraag werden geclassificeerd en waarvan de vetgedrukte antwoordcategorieën niet als antwoordalternatieven verschenen:
+
+1. **Longvolumes bij tuberculose (vraag 7 in het screenshot):** de opdracht vraagt om de nummers 1, 2 en 3 te noteren en per volume aan te geven of het groter of kleiner is geworden, of gelijk is gebleven. Dit is een gesloten classificatieopdracht met drie categorieën: 'groter', 'kleiner' en 'gelijk gebleven'.
+2. **Gevolgen van waterstofsulfide (vraag 35 in het screenshot):** de opdracht vraagt om vier genummerde gevolgen elk op molecuul-, cel-, orgaan- of organisme-niveau in te delen. Dit is een gesloten classificatieopdracht met vier categorieën: 'molecuul-niveau', 'cel-niveau', 'orgaan-niveau' en 'organisme-niveau'.
+
+De twee screenshots bevatten geen examenmetadata of bronbestandsnaam. Koppel deze voorbeelden daarom niet zonder verificatie aan een exam_key. De tekst hierboven is uitsluitend overgenomen uit de zichtbare screenshots.
+
+### Oorzaakanalyse van versie 0.19.35
+- De herkenning in _detect_classification_answer_options() was bedoeld voor een genummerde indeling in een paar categorieën, zoals meiose tegenover mitose of geslachtelijke tegenover ongeslachtelijke voortplanting.
+- Die herkenning kon de drieledige formulering van grotere/kleinere/gelijk gebleven volumes niet interpreteren.
+- De vier niveaulabels zijn in de examenformulering afgekort geschreven met een gedeeld achtervoegsel: 'molecuul-, cel-, orgaan- of organisme-niveau'. De bestaande tweecategorieherkenning kon deze reeks niet reconstrueren.
+- De OCR-terugval werd niet gestart bij een gewone genummerde classificatie-instructie zonder expliciete A–F-optielabels of vaste meerkeuzeformulering. Als de PDF-tekstlaag de vetgedrukte labels oversloeg, bleef daardoor ook na het openen van de vraaganalyse onvoldoende tekst beschikbaar.
+- Bij handmatige keuze van het vraagtype 'gesloten' riep de interface al de serverroute voor herdetectie aan. De bestaande lijstbescherming is bewust behouden: zodra de docent zelf antwoordopties heeft aangepast, worden die niet overschreven door nieuwe herkenning.
+
+### Correctie voorbereid in 0.19.36
+- Breid genummerde classificatieherkenning uit naar drie categorieën voor de volgorde groter, kleiner en gelijk gebleven.
+- Reconstrueer categorieën met een gedeeld achtervoegsel als volledige labels; de niveaulabels worden zo vier afzonderlijke alternatieven.
+- Start lokale OCR als een genummerde per-item-classificatie wordt herkend maar de PDF-tekstlaag nog geen antwoordalternatieven bevat.
+- Gebruik dezelfde herkenning bij automatische vraaganalyse en bij het handmatig wijzigen van het vraagtype naar 'gesloten'.
+- Laat alle gevonden categorieën voorstel blijven. De interface markeert geen juist antwoord en de docent blijft ieder alternatief controleren.
+- Voeg negatieve regressiegevallen toe: dezelfde termen in gewone beschrijvende tekst zonder genummerde per-item-instructie blijven open.
+
+### Versie-, synchronisatie- en validatiestatus bij deze overdracht
+- Werkbranch blijft 'bouw/examenverwerker-0.19-voorzichtig'; werk niet op 'main'.
+- Branch-head vóór deze codewijziging: '198baa33faf87f03622d65794dc43c0476f941cb', synchronisatiecommit van 7 december 2026 16:10:01 UTC.
+- Die laatste sync-commit wijzigde de SQLite-snapshot en het synchronisatiemanifest; de bevestigde leerdata-export is niet mee gewijzigd. De meest recente bevestigde export blijft daarom die van 14:20 UTC uit §26: 16 examenrecords, 15 volledig verwerkt en HAVO 2023 tijdvak 2 als enige gedeeltelijk verwerkt. Herbereken deze aantallen pas wanneer een nieuwere leerdata-export beschikbaar is.
+- De screenshotvoorbeelden zijn vertaald naar nieuwe tests voor drie en vier categorieën, OCR-terugval en de handmatige herdetectieroute.
+- De code- en versiewijzigingen worden in deze sessie gecommit op de ontwikkelbranch. De definitieve CI-run en het normale Windows-updateartifact moeten na de commit nog aan deze sectie worden toegevoegd.
+- PR #44 blijft open, draft en ongefuseerd; er is niets naar 'main' samengevoegd.

@@ -1,12 +1,12 @@
-# Examenverwerker 0.19.35
+# Examenverwerker 0.19.36
 
 ## Normale Windows-update
 
-Versie 0.19.35 voorkomt dat vraag- en contextfragmenten na afzonderlijke leer- en referentiecorrecties alsnog overlappen. Alleen de betrokken fragmenten vallen terug op de oorspronkelijke overlapvrije automatische grenzen; niet-betrokken leerverbeteringen en opgeslagen docentselecties blijven behouden.
+Versie 0.19.36 herkent genummerde classificatievragen met drie of meer antwoordcategorieën. Dit omvat onder meer volumes die groter, kleiner of gelijk gebleven zijn en samengestelde labels zoals molecuul-, cel-, orgaan- of organisme-niveau. Als de PDF-tekstlaag zulke categorieën (bijvoorbeeld vetgedrukte tekst) niet volledig bevat, probeert de verwerker aanvullende lokale OCR. Dezelfde herkenning wordt gebruikt wanneer de docent het vraagtype handmatig op 'gesloten' zet. Alle voorstellen blijven controleerbaar en de docentbeslissing blijft leidend.
 
 Versie 0.19.34 verbetert stap 3 (vraagfragmenten opgaven). De normalisatie gebruikt absolute coördinaten van de volledige lange afbeelding en de bronpagina van elke vraagstart. Wanneer een afzonderlijk contextvoorstel op de volgende bronpagina aantoonbaar binnen de automatische uitsnede van de vorige vraag valt, wordt de ondergrens verplaatst naar de laatste volledig witte pixelrij vóór dat contextblok. Een eventuele voortzetting van de vraag vóór het contextblok blijft behouden. Zonder afzonderlijk contextbewijs wordt een vraag niet alleen vanwege een paginawissel afgekapt; echte meerpagina-vragen blijven mogelijk. Vraag- en contextfragmenten overlappen niet.
 
-De normale portable programmaupdate wordt na de geslaagde GitHub Actions-controle aangeboden als artifact **examenverwerker-0.19.35**. Dit is geen wegwerp-testbibliotheek: het pakket bevat de programmabestanden en `start.bat`, maar geen examens, gesynchroniseerde leerdata, lokale database of persoonlijke synchronisatie-instellingen.
+De normale portable programmaupdate wordt na de geslaagde GitHub Actions-controle aangeboden als artifact **examenverwerker-0.19.36**. Dit is geen wegwerp-testbibliotheek: het pakket bevat de programmabestanden en `start.bat`, maar geen examens, gesynchroniseerde leerdata, lokale database of persoonlijke synchronisatie-instellingen.
 
 Sluit de Examenverwerker voordat je de update uitpakt. Pak de inhoud uit in de bestaande programmamap en overschrijf de programmabestanden. Laat bestaande data- en synchronisatiebestanden ongemoeid. Start daarna zoals gebruikelijk met `start.bat`; de bestaande examenbibliotheek blijft buiten het updatepakket.
 
