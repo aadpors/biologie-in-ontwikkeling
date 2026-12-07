@@ -117,10 +117,20 @@ def _record_learning_feedback_if_changed(
         if str(record.get("exam_id") or "") == str(exam_id)
         and record.get("source_hash") == source_hash
     ), None)
+    previous_summary = (
+        previous.get("summary", {}) if isinstance(previous, dict) else {}
+    )
+    backfill_signature_changed = (
+        isinstance(summary, dict)
+        and bool(summary.get("backfill_input_signature"))
+        and previous_summary.get("backfill_input_signature")
+        != summary.get("backfill_input_signature")
+    )
     if (
         previous
         and previous.get("automatic") == automatic
         and previous.get("accepted") == accepted
+        and not backfill_signature_changed
     ):
         return False
     STORE.record_fragment_feedback(
