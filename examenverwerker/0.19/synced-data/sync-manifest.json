@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "file_count": 4180,
+  "file_count": 4298,
   "files": [
     {
       "path": "examenverwerker/0.19/synced-data/BRONVERMELDINGEN.md",
@@ -22,9 +22,9 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-      "sha256": "64edbe991ba13d4e501017e6226aaeda6ff821febaee538d672beb8741281cce",
-      "source_sha256": "64edbe991ba13d4e501017e6226aaeda6ff821febaee538d672beb8741281cce",
-      "size_bytes": 1909188
+      "sha256": "c9d7ee5b61320e775935794bbd742730d8b5aa426280dc3a6170570e3d67b126",
+      "source_sha256": "c9d7ee5b61320e775935794bbd742730d8b5aa426280dc3a6170570e3d67b126",
+      "size_bytes": 1876242
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/BRONVERMELDING.md",
@@ -37,6 +37,714 @@
       "sha256": "5e2158919ab23124d23f426a2ac514128432413c5ac0d5a700551a1509f3ea06",
       "source_sha256": "5e2158919ab23124d23f426a2ac514128432413c5ac0d5a700551a1509f3ea06",
       "size_bytes": 1383
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-01-01-page-002.png",
+      "sha256": "7429579bb5bb8d358761177c18576ef33587151ead08ed4226404d52e0c623af",
+      "source_sha256": "7429579bb5bb8d358761177c18576ef33587151ead08ed4226404d52e0c623af",
+      "size_bytes": 37146
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-02-02-page-002.png",
+      "sha256": "79959f2cc61a2441c86e5972aa2de39b3c746d37aad5c16d5eb9b9cb5bdcaccb",
+      "source_sha256": "79959f2cc61a2441c86e5972aa2de39b3c746d37aad5c16d5eb9b9cb5bdcaccb",
+      "size_bytes": 27115
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-02-02-page-003.png",
+      "sha256": "369642487591fe2a0e66ee0ca1daebb0e2be7adbb0e0fafbd7a574bb8809ac94",
+      "source_sha256": "369642487591fe2a0e66ee0ca1daebb0e2be7adbb0e0fafbd7a574bb8809ac94",
+      "size_bytes": 161298
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-03-03-page-003.png",
+      "sha256": "956911798d45d42a441a4a8fa723c51df19210b94cba4c0753d512a45d44d175",
+      "source_sha256": "956911798d45d42a441a4a8fa723c51df19210b94cba4c0753d512a45d44d175",
+      "size_bytes": 60323
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-04-04-page-003.png",
+      "sha256": "52ca56761590a9b861b776fd9e104df4c66a2df107e719dd3050bcf10f0a5926",
+      "source_sha256": "52ca56761590a9b861b776fd9e104df4c66a2df107e719dd3050bcf10f0a5926",
+      "size_bytes": 23805
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-04-04-page-004.png",
+      "sha256": "47661c435c0ef8ef58f56a155796049775df8a18456e243115535198a3af9f99",
+      "source_sha256": "47661c435c0ef8ef58f56a155796049775df8a18456e243115535198a3af9f99",
+      "size_bytes": 221321
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-05-05-page-004.png",
+      "sha256": "f0ea70c7ae670e8e3d1cb8661f3d8c519af376a3520a1077ef21393024b29fe0",
+      "source_sha256": "f0ea70c7ae670e8e3d1cb8661f3d8c519af376a3520a1077ef21393024b29fe0",
+      "size_bytes": 14620
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-06-06-page-004.png",
+      "sha256": "90f09bca7246fdd875fd7e85057e4dc8eaaa0327bb19f8d5197ca7e571ce0bfb",
+      "source_sha256": "90f09bca7246fdd875fd7e85057e4dc8eaaa0327bb19f8d5197ca7e571ce0bfb",
+      "size_bytes": 43751
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-06-06-page-005.png",
+      "sha256": "bb4230eb2bfb291ed5c38fd22bee55a0fc59760447d8ebab091c353c502caa40",
+      "source_sha256": "bb4230eb2bfb291ed5c38fd22bee55a0fc59760447d8ebab091c353c502caa40",
+      "size_bytes": 23237
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-07-07-page-005.png",
+      "sha256": "b4a7e1c8f63c3659d3839bb691b288059203a2ceed7d809f25b89c50868956fc",
+      "source_sha256": "b4a7e1c8f63c3659d3839bb691b288059203a2ceed7d809f25b89c50868956fc",
+      "size_bytes": 46679
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-08-08-page-005.png",
+      "sha256": "9210d020fc42174175ce44f82f43c923e5aa47c3be10d366588c93445c645453",
+      "source_sha256": "9210d020fc42174175ce44f82f43c923e5aa47c3be10d366588c93445c645453",
+      "size_bytes": 79928
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-09-09-page-005.png",
+      "sha256": "e076885c02fa79b7ce4885cfa840a5e87f5a3083236b89c8c887330eb55f72b4",
+      "source_sha256": "e076885c02fa79b7ce4885cfa840a5e87f5a3083236b89c8c887330eb55f72b4",
+      "size_bytes": 20817
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-09-09-page-006.png",
+      "sha256": "bc22fef860bc22d81797e2fce66cf5509002a35297ff02508cdeb23886e22147",
+      "source_sha256": "bc22fef860bc22d81797e2fce66cf5509002a35297ff02508cdeb23886e22147",
+      "size_bytes": 196805
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-10-10-page-006.png",
+      "sha256": "3dc9ed43486aad8b0d3f6190743bdc6c3757a76bddf47a459e510aa9c8680b34",
+      "source_sha256": "3dc9ed43486aad8b0d3f6190743bdc6c3757a76bddf47a459e510aa9c8680b34",
+      "size_bytes": 25136
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-11-11-page-006.png",
+      "sha256": "01662814c58be7b5649b0de8b2d54d8d3132b549a10597ea06afe914b9b6d8cd",
+      "source_sha256": "01662814c58be7b5649b0de8b2d54d8d3132b549a10597ea06afe914b9b6d8cd",
+      "size_bytes": 36807
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-12-12-page-006.png",
+      "sha256": "2b2f68262a9b0f50450fc9290e001622aadd14f48b251c723bb15277678cfff3",
+      "source_sha256": "2b2f68262a9b0f50450fc9290e001622aadd14f48b251c723bb15277678cfff3",
+      "size_bytes": 36192
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-13-13-page-006.png",
+      "sha256": "f8726c4a0bd7a251ccf6664f0ce787bc0c062047111b6b04efd7cafc9d6ae476",
+      "source_sha256": "f8726c4a0bd7a251ccf6664f0ce787bc0c062047111b6b04efd7cafc9d6ae476",
+      "size_bytes": 23696
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-13-13-page-007.png",
+      "sha256": "0526de69ee2665ceb6ccbb8e302981cb1c60896dd9344ee8735de21561558a82",
+      "source_sha256": "0526de69ee2665ceb6ccbb8e302981cb1c60896dd9344ee8735de21561558a82",
+      "size_bytes": 54046
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-14-14-page-007.png",
+      "sha256": "a0c2e1def5d70cc128aa9c51b877ec8d6b5dd622262a09f9f1c436131bf8b9c9",
+      "source_sha256": "a0c2e1def5d70cc128aa9c51b877ec8d6b5dd622262a09f9f1c436131bf8b9c9",
+      "size_bytes": 42538
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-15-15-page-007.png",
+      "sha256": "d3c0eba5f517462ec497a0046d8952cfb6f154387cfc5038cac068b4ea0786fd",
+      "source_sha256": "d3c0eba5f517462ec497a0046d8952cfb6f154387cfc5038cac068b4ea0786fd",
+      "size_bytes": 51905
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-16-16-page-007.png",
+      "sha256": "9448d2060275596053e7adeff98dc0782880d40ef4bd314e2758d5bfb78d878b",
+      "source_sha256": "9448d2060275596053e7adeff98dc0782880d40ef4bd314e2758d5bfb78d878b",
+      "size_bytes": 18357
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-16-16-page-008.png",
+      "sha256": "48ee962841581ad5a71fccb333a4b131a599ce93edc24627a2f69c99cfd5619c",
+      "source_sha256": "48ee962841581ad5a71fccb333a4b131a599ce93edc24627a2f69c99cfd5619c",
+      "size_bytes": 242716
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-17-17-page-008.png",
+      "sha256": "2c2bffe0e50c6ce44db9ee34d723297d4a4c22528eed282703cc8b284fb71a6d",
+      "source_sha256": "2c2bffe0e50c6ce44db9ee34d723297d4a4c22528eed282703cc8b284fb71a6d",
+      "size_bytes": 21718
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-17-17-page-009.png",
+      "sha256": "43ead5adc3bc6dc21f9cd925282a5d44b95bd94c2011ca67002a05f0f6d56044",
+      "source_sha256": "43ead5adc3bc6dc21f9cd925282a5d44b95bd94c2011ca67002a05f0f6d56044",
+      "size_bytes": 120979
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-18-18-page-009.png",
+      "sha256": "b3b0b2f965676ada38f9b80d2a17bebc493686136751b6a64b75da587aa25f2c",
+      "source_sha256": "b3b0b2f965676ada38f9b80d2a17bebc493686136751b6a64b75da587aa25f2c",
+      "size_bytes": 48322
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-19-19-page-009.png",
+      "sha256": "90dffb44938d446a68f456487aa8a9986304ac871c39b94d4faa87ec9fa4670a",
+      "source_sha256": "90dffb44938d446a68f456487aa8a9986304ac871c39b94d4faa87ec9fa4670a",
+      "size_bytes": 23644
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-19-19-page-010.png",
+      "sha256": "ff0e44bf75c9cf1abee848338725a780a458dde75d91c87ae7cd3df39f6fc8f1",
+      "source_sha256": "ff0e44bf75c9cf1abee848338725a780a458dde75d91c87ae7cd3df39f6fc8f1",
+      "size_bytes": 35501
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-20-20-page-010.png",
+      "sha256": "e769197338bf15982aaccd9583233ff1f13c67cb85b21ac92bb55e20ff71d290",
+      "source_sha256": "e769197338bf15982aaccd9583233ff1f13c67cb85b21ac92bb55e20ff71d290",
+      "size_bytes": 165490
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-21-21-page-010.png",
+      "sha256": "48b9684d20ad0ac45a10d2488a47c6d03118b4883865d49143c759aec75f1663",
+      "source_sha256": "48b9684d20ad0ac45a10d2488a47c6d03118b4883865d49143c759aec75f1663",
+      "size_bytes": 22741
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-21-21-page-011.png",
+      "sha256": "80f468a78eeac3d91045800c2d4caaceed4ffa35a648cdb288ce34d4c4a8d0e5",
+      "source_sha256": "80f468a78eeac3d91045800c2d4caaceed4ffa35a648cdb288ce34d4c4a8d0e5",
+      "size_bytes": 20232
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-22-22-page-011.png",
+      "sha256": "eadbff35aecd9ca72d6600d526f5bb9561159d3ec325d53033d24eeb76f7e2cd",
+      "source_sha256": "eadbff35aecd9ca72d6600d526f5bb9561159d3ec325d53033d24eeb76f7e2cd",
+      "size_bytes": 22212
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-23-23-page-011.png",
+      "sha256": "cf2f3867b5ccc5c14336c3e8487a2d927267517cf4685fb644af66645a0c1b15",
+      "source_sha256": "cf2f3867b5ccc5c14336c3e8487a2d927267517cf4685fb644af66645a0c1b15",
+      "size_bytes": 60019
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-23-23-page-012.png",
+      "sha256": "58820b7bc873b4e222bbd8dd48553c65f09c210ca9180fa3dc118489b45edc81",
+      "source_sha256": "58820b7bc873b4e222bbd8dd48553c65f09c210ca9180fa3dc118489b45edc81",
+      "size_bytes": 129825
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-24-24-page-012.png",
+      "sha256": "78b8c78c6ce17cd8be964b29829ff40601d92fa02db5a142c18a048349f2e300",
+      "source_sha256": "78b8c78c6ce17cd8be964b29829ff40601d92fa02db5a142c18a048349f2e300",
+      "size_bytes": 23336
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-25-25-page-012.png",
+      "sha256": "e9a9701a26db02449164f46bac0b5d0fe56c7f6e01050342c3c2aff4d6cbf0b5",
+      "source_sha256": "e9a9701a26db02449164f46bac0b5d0fe56c7f6e01050342c3c2aff4d6cbf0b5",
+      "size_bytes": 25383
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-25-25-page-013.png",
+      "sha256": "698ae85662dbda1c46b2950068156b8b8f98102a51c5ebb21590ab6e057e4476",
+      "source_sha256": "698ae85662dbda1c46b2950068156b8b8f98102a51c5ebb21590ab6e057e4476",
+      "size_bytes": 83356
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-26-26-page-013.png",
+      "sha256": "cdfe86267a00d6138ab9694df75baaa1712a08c3eeae5bf35e8522dc1ef797b8",
+      "source_sha256": "cdfe86267a00d6138ab9694df75baaa1712a08c3eeae5bf35e8522dc1ef797b8",
+      "size_bytes": 13624
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-27-27-page-013.png",
+      "sha256": "8d2a3c67bdddf0d6cf37adfe8b8502cf02be9d4d538e5e5a1ffbc6e27ad397fe",
+      "source_sha256": "8d2a3c67bdddf0d6cf37adfe8b8502cf02be9d4d538e5e5a1ffbc6e27ad397fe",
+      "size_bytes": 26727
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-27-27-page-014.png",
+      "sha256": "b44d04f3f2e57ec66f50f921bbd3dbb923a90bf5213e03e8a70838398857a730",
+      "source_sha256": "b44d04f3f2e57ec66f50f921bbd3dbb923a90bf5213e03e8a70838398857a730",
+      "size_bytes": 78531
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-28-28-page-014.png",
+      "sha256": "3d620237942f7c8e93ed5dfd14a7c2ec807a70b231688060e1a443f75c397d94",
+      "source_sha256": "3d620237942f7c8e93ed5dfd14a7c2ec807a70b231688060e1a443f75c397d94",
+      "size_bytes": 32687
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-29-29-page-014.png",
+      "sha256": "993f9c40cd21d608ce9a2f9e5436b4dd484edff5f15ef055823dee4d59d2d721",
+      "source_sha256": "993f9c40cd21d608ce9a2f9e5436b4dd484edff5f15ef055823dee4d59d2d721",
+      "size_bytes": 15484
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-29-29-page-015.png",
+      "sha256": "51b01291022c2141536f5b09ba4b98396c194178110aa77890bb8b35c33edcda",
+      "source_sha256": "51b01291022c2141536f5b09ba4b98396c194178110aa77890bb8b35c33edcda",
+      "size_bytes": 97028
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-30-30-page-015.png",
+      "sha256": "e3862b7ef442a8283894023a9064b499970fe5ad99e3afe5d39d4a0a28e382c2",
+      "source_sha256": "e3862b7ef442a8283894023a9064b499970fe5ad99e3afe5d39d4a0a28e382c2",
+      "size_bytes": 27780
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-30-30-page-016.png",
+      "sha256": "4ca88c69e4f3eb22d581ddf66a0d50bf4051d54d716d5966c13d49109cabebf1",
+      "source_sha256": "4ca88c69e4f3eb22d581ddf66a0d50bf4051d54d716d5966c13d49109cabebf1",
+      "size_bytes": 197036
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-31-31-page-016.png",
+      "sha256": "fc1f443e211263a3894b133e4884772f5a2e6c5303f29302255cd51fc9f8fe64",
+      "source_sha256": "fc1f443e211263a3894b133e4884772f5a2e6c5303f29302255cd51fc9f8fe64",
+      "size_bytes": 34601
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-32-32-page-016.png",
+      "sha256": "9e70a06058d76e6c65f76610f23e1c45a5f37ad30130cd57f4e2a10d766aef22",
+      "source_sha256": "9e70a06058d76e6c65f76610f23e1c45a5f37ad30130cd57f4e2a10d766aef22",
+      "size_bytes": 18985
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-33-33-page-016.png",
+      "sha256": "f862a3c5242df71c657a5f64e61df5ddaa07b102f100a36ab5aef91a22d75654",
+      "source_sha256": "f862a3c5242df71c657a5f64e61df5ddaa07b102f100a36ab5aef91a22d75654",
+      "size_bytes": 14564
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-33-33-page-017.png",
+      "sha256": "b7fcfd8bb53c4a44597673ccd03af7b0ad82e9da70e20d700b76bafeb535b578",
+      "source_sha256": "b7fcfd8bb53c4a44597673ccd03af7b0ad82e9da70e20d700b76bafeb535b578",
+      "size_bytes": 80303
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-34-34-page-017.png",
+      "sha256": "6133a4b89a05b2d6c0cab1bf38408cda7ceffcb509f0fae220a4d1ef9415e469",
+      "source_sha256": "6133a4b89a05b2d6c0cab1bf38408cda7ceffcb509f0fae220a4d1ef9415e469",
+      "size_bytes": 29854
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-35-35-page-017.png",
+      "sha256": "b384684b606b478e538b7c499910d20b05a43e3502f43572e344fac24278421c",
+      "source_sha256": "b384684b606b478e538b7c499910d20b05a43e3502f43572e344fac24278421c",
+      "size_bytes": 23817
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-35-35-page-018.png",
+      "sha256": "dfc97014da916c86ec389a628a8c63a9b0c62216954eec2c0452d4815531e7cb",
+      "source_sha256": "dfc97014da916c86ec389a628a8c63a9b0c62216954eec2c0452d4815531e7cb",
+      "size_bytes": 77924
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-36-36-page-018.png",
+      "sha256": "de34d6562f3991241a0cef19f22350d47bc6024bf4da051024cdf6eb5d68f817",
+      "source_sha256": "de34d6562f3991241a0cef19f22350d47bc6024bf4da051024cdf6eb5d68f817",
+      "size_bytes": 82006
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-37-37-page-018.png",
+      "sha256": "1ac469ef96ea2662c89da630dfc234ff2eef6c34c5378a742aebe5741931bcb4",
+      "source_sha256": "1ac469ef96ea2662c89da630dfc234ff2eef6c34c5378a742aebe5741931bcb4",
+      "size_bytes": 25833
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-37-37-page-019.png",
+      "sha256": "dcf5820185df073b36100bc622cc7a6b1d691b3854af151e329f6c5793d4203f",
+      "source_sha256": "dcf5820185df073b36100bc622cc7a6b1d691b3854af151e329f6c5793d4203f",
+      "size_bytes": 7270
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-38-38-page-019.png",
+      "sha256": "35b2897a9acbe9b091ead5e7f3adde1fd45f5fe4a52b318b2f6d0ca8da38912f",
+      "source_sha256": "35b2897a9acbe9b091ead5e7f3adde1fd45f5fe4a52b318b2f6d0ca8da38912f",
+      "size_bytes": 99769
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-39-39-page-019.png",
+      "sha256": "40f2a2580ee0792c61db5318cc8e7764e2b63d3bb3d7e6c2e764f328c49b9248",
+      "source_sha256": "40f2a2580ee0792c61db5318cc8e7764e2b63d3bb3d7e6c2e764f328c49b9248",
+      "size_bytes": 27458
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-39-39-page-020.png",
+      "sha256": "74fe0d2c976186d0e76b398ea4eec0d1fa6bf330e38b445f1ac70d83eea7bd6a",
+      "source_sha256": "74fe0d2c976186d0e76b398ea4eec0d1fa6bf330e38b445f1ac70d83eea7bd6a",
+      "size_bytes": 62598
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-40-40-page-020.png",
+      "sha256": "64fd1c0c099a59e39bb560ef953b11420e6df692c1c5c426fbdda4234703323d",
+      "source_sha256": "64fd1c0c099a59e39bb560ef953b11420e6df692c1c5c426fbdda4234703323d",
+      "size_bytes": 31785
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-41-41-page-020.png",
+      "sha256": "641c081cf48639cacf19d1b94d310321438f34035fcf1d1e520b04c0615cbd51",
+      "source_sha256": "641c081cf48639cacf19d1b94d310321438f34035fcf1d1e520b04c0615cbd51",
+      "size_bytes": 56906
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-42-42-page-020.png",
+      "sha256": "e90df2af5265046932335db654c6dacbd5efdd5f5b0fad0bf825da0202ebd87b",
+      "source_sha256": "e90df2af5265046932335db654c6dacbd5efdd5f5b0fad0bf825da0202ebd87b",
+      "size_bytes": 18499
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-42-42-page-021.png",
+      "sha256": "9e9e6d34c5ef365e3c8f57671a9f5bf8f8cb451236f4f0c098b7f1727912eef2",
+      "source_sha256": "9e9e6d34c5ef365e3c8f57671a9f5bf8f8cb451236f4f0c098b7f1727912eef2",
+      "size_bytes": 36050
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-43-43-page-021.png",
+      "sha256": "0791e2dac9aec193136a3df50606909cb2e94d0bc05220bbe1c916a4630c15b1",
+      "source_sha256": "0791e2dac9aec193136a3df50606909cb2e94d0bc05220bbe1c916a4630c15b1",
+      "size_bytes": 77782
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-44-44-page-021.png",
+      "sha256": "dc4af47acbde9debb887baa08478cdaa75c605154a11a4c7e80212ce05f1e748",
+      "source_sha256": "dc4af47acbde9debb887baa08478cdaa75c605154a11a4c7e80212ce05f1e748",
+      "size_bytes": 23580
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-44-44-page-022.png",
+      "sha256": "285f1df764a4657d0d32386a06b2782279ac1e649d97f46a5674a34c12e5f750",
+      "source_sha256": "285f1df764a4657d0d32386a06b2782279ac1e649d97f46a5674a34c12e5f750",
+      "size_bytes": 235548
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-45-45-page-022.png",
+      "sha256": "971b4b5cfa3e7c2a3bc045c799619927048e7405e3aef9c3f436baa9f5c6bff2",
+      "source_sha256": "971b4b5cfa3e7c2a3bc045c799619927048e7405e3aef9c3f436baa9f5c6bff2",
+      "size_bytes": 26585
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-45-45-page-023.png",
+      "sha256": "1de348f85514f7111056c879e8c4022e502cc0151b21ba16d2f3087152b3c81e",
+      "source_sha256": "1de348f85514f7111056c879e8c4022e502cc0151b21ba16d2f3087152b3c81e",
+      "size_bytes": 171158
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-46-46-page-023.png",
+      "sha256": "c96e0d373af59ed8fa1d005c0a4641c31bb1f04d498b2b9f74be1363be7f8fc0",
+      "source_sha256": "c96e0d373af59ed8fa1d005c0a4641c31bb1f04d498b2b9f74be1363be7f8fc0",
+      "size_bytes": 37969
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-46-46-page-024.png",
+      "sha256": "f4a27aa4a5176e901dcdac104f82950750b8948bf3afeb2890b9ac3f95c86608",
+      "source_sha256": "f4a27aa4a5176e901dcdac104f82950750b8948bf3afeb2890b9ac3f95c86608",
+      "size_bytes": 53239
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-47-47-page-024.png",
+      "sha256": "cd576b67e268146b295bebd8547e646ca1d7358bf0828fcec2bbe0b29fcb5973",
+      "source_sha256": "cd576b67e268146b295bebd8547e646ca1d7358bf0828fcec2bbe0b29fcb5973",
+      "size_bytes": 34333
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/question-48-48-page-024.png",
+      "sha256": "f9324c7e5288c079bf5bb43fe9b88ac3d25bf9821b6dcb253268a3f1d982d916",
+      "source_sha256": "f9324c7e5288c079bf5bb43fe9b88ac3d25bf9821b6dcb253268a3f1d982d916",
+      "size_bytes": 32318
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-01-d55bbf939083.png",
+      "sha256": "1ddbdb9c3f37bb11e3964e65ff06b171198c1bb49ffb521b65494974063ba5ce",
+      "source_sha256": "1ddbdb9c3f37bb11e3964e65ff06b171198c1bb49ffb521b65494974063ba5ce",
+      "size_bytes": 17221
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-02-ce5645373dce.png",
+      "sha256": "5794d73341399eca34299a8f23e22810e600d72a69be3d5f805d9a2e9574a12d",
+      "source_sha256": "5794d73341399eca34299a8f23e22810e600d72a69be3d5f805d9a2e9574a12d",
+      "size_bytes": 34945
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-03-25abbb8ac495.png",
+      "sha256": "70c134563c5edd12742ef8e3015b0063c246345fc444cbb8dc3ca2feae5fbf41",
+      "source_sha256": "70c134563c5edd12742ef8e3015b0063c246345fc444cbb8dc3ca2feae5fbf41",
+      "size_bytes": 26515
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-04-7612c10259bf.png",
+      "sha256": "de143d4cb254f90eefe4a4479886dfe1bba78fab1beb1c34971d310da2eddac2",
+      "source_sha256": "de143d4cb254f90eefe4a4479886dfe1bba78fab1beb1c34971d310da2eddac2",
+      "size_bytes": 57860
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-05-cdd3f4a25266.png",
+      "sha256": "c33cd6addce1e7a20cd6c1cf7f8c29d4a6ac0cec5b6cfd69ee0b5531d307e646",
+      "source_sha256": "c33cd6addce1e7a20cd6c1cf7f8c29d4a6ac0cec5b6cfd69ee0b5531d307e646",
+      "size_bytes": 17862
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-06-69d53f869c60.png",
+      "sha256": "89f70507e7c16b800320d6cd1e7ed3a68cc4f28549d26c7010aa3f199d70733d",
+      "source_sha256": "89f70507e7c16b800320d6cd1e7ed3a68cc4f28549d26c7010aa3f199d70733d",
+      "size_bytes": 26504
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-07-66e1adbc3dba.png",
+      "sha256": "463baaf4d08bbec270dcd311ed014605e623f8c3d1374e1eb70ff438f19fa3a5",
+      "source_sha256": "463baaf4d08bbec270dcd311ed014605e623f8c3d1374e1eb70ff438f19fa3a5",
+      "size_bytes": 28593
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-08-4a6f72b1afdf.png",
+      "sha256": "3a0f3d4d70c2e6d34ffa029de5f4a56122ef58a9f1cc35a637373ba8de9c009c",
+      "source_sha256": "3a0f3d4d70c2e6d34ffa029de5f4a56122ef58a9f1cc35a637373ba8de9c009c",
+      "size_bytes": 53944
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-09-8994b48f2127.png",
+      "sha256": "5d3975a8b10a24c7300ccbb92ec91f754d8a24bb86804a0873cd11ceedd2e91c",
+      "source_sha256": "5d3975a8b10a24c7300ccbb92ec91f754d8a24bb86804a0873cd11ceedd2e91c",
+      "size_bytes": 69410
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-10-83dfe01beb4f.png",
+      "sha256": "f0c5950169b6cb51872133d8db0d5a07575306d949aa8f3acbc9f54a62c7f038",
+      "source_sha256": "f0c5950169b6cb51872133d8db0d5a07575306d949aa8f3acbc9f54a62c7f038",
+      "size_bytes": 23822
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-11-77d350325a20.png",
+      "sha256": "16b65a730b9480f3edd3c1c80150017330610bc85bcb9e86a3f2354687b4f7a5",
+      "source_sha256": "16b65a730b9480f3edd3c1c80150017330610bc85bcb9e86a3f2354687b4f7a5",
+      "size_bytes": 23381
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-12-75c1b9d463bb.png",
+      "sha256": "61dacff6e99cdc9452929bc21496890f2e79a38df3828f4070528f1fdebb4ba5",
+      "source_sha256": "61dacff6e99cdc9452929bc21496890f2e79a38df3828f4070528f1fdebb4ba5",
+      "size_bytes": 34715
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-13-892b5a7c253b.png",
+      "sha256": "b2d305e389059144e957790ae65b0b01c0662db7b3718fb033d8eca6c63f6023",
+      "source_sha256": "b2d305e389059144e957790ae65b0b01c0662db7b3718fb033d8eca6c63f6023",
+      "size_bytes": 31262
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-14-0394a0bdab18.png",
+      "sha256": "180541fd6bd19d366456cf36d58b9291366ecd7798ecce11a1ccc236174da6db",
+      "source_sha256": "180541fd6bd19d366456cf36d58b9291366ecd7798ecce11a1ccc236174da6db",
+      "size_bytes": 55900
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-15-2a447570b02a.png",
+      "sha256": "aeb99bf3509f4d29e73a8065dc95d08204546ce5607ff03bfa873c405b15613e",
+      "source_sha256": "aeb99bf3509f4d29e73a8065dc95d08204546ce5607ff03bfa873c405b15613e",
+      "size_bytes": 43111
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-16-28ad51247d76.png",
+      "sha256": "c101840525ec5efd9cb65c620e99a99cba5b3607a998b4350743a535264fc93f",
+      "source_sha256": "c101840525ec5efd9cb65c620e99a99cba5b3607a998b4350743a535264fc93f",
+      "size_bytes": 38773
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-17-16e2fc9dcd5e.png",
+      "sha256": "a3e69388def4282de41b01a0caee577ee3f485f070360ad741ee48a336b7c15f",
+      "source_sha256": "a3e69388def4282de41b01a0caee577ee3f485f070360ad741ee48a336b7c15f",
+      "size_bytes": 19011
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-18-78a353bd5e41.png",
+      "sha256": "ab6a6b1d6d5c35c4d4661704f7e062bb88796a689ead70a70b731debf6e12287",
+      "source_sha256": "ab6a6b1d6d5c35c4d4661704f7e062bb88796a689ead70a70b731debf6e12287",
+      "size_bytes": 106530
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-19-e6b5cf161b5f.png",
+      "sha256": "b1b08414d8315e7f37538e7ce22d2d1e120b197ae49e62149b629b9d1e77c5f6",
+      "source_sha256": "b1b08414d8315e7f37538e7ce22d2d1e120b197ae49e62149b629b9d1e77c5f6",
+      "size_bytes": 21581
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-20-ba9c40309f60.png",
+      "sha256": "ac2269b915d294554f2ada3ec4486340725fee36eb982bd599ff353e3f11d65e",
+      "source_sha256": "ac2269b915d294554f2ada3ec4486340725fee36eb982bd599ff353e3f11d65e",
+      "size_bytes": 42516
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-21-2187c0c2e70c.png",
+      "sha256": "c223984a5f2e1c286b421f3b369dce93cfb289e0654f89a8e69d2f196172ee83",
+      "source_sha256": "c223984a5f2e1c286b421f3b369dce93cfb289e0654f89a8e69d2f196172ee83",
+      "size_bytes": 140116
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-22-d532c7ac9174.png",
+      "sha256": "cfdf96d1c3558ba3fe532b653d032ce3f3fc35ae5bb5b2cd07562a375502d694",
+      "source_sha256": "cfdf96d1c3558ba3fe532b653d032ce3f3fc35ae5bb5b2cd07562a375502d694",
+      "size_bytes": 27000
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-23-2c6003814133.png",
+      "sha256": "f2a165dd8acf3681749be882f2deb07504d7a717726865d053ef60c3194cb43e",
+      "source_sha256": "f2a165dd8acf3681749be882f2deb07504d7a717726865d053ef60c3194cb43e",
+      "size_bytes": 52109
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-24-7b747a10c600.png",
+      "sha256": "4e16f0d0efd927a32086367163ae5bfd7ed99d2ad0c4d231f8ebc0aeb9c0ee4e",
+      "source_sha256": "4e16f0d0efd927a32086367163ae5bfd7ed99d2ad0c4d231f8ebc0aeb9c0ee4e",
+      "size_bytes": 16066
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-25-7fc0c0b00f45.png",
+      "sha256": "e9040f86686f584d2a5d952d1425f226b3004d415e9b34b035e9331bc74e3751",
+      "source_sha256": "e9040f86686f584d2a5d952d1425f226b3004d415e9b34b035e9331bc74e3751",
+      "size_bytes": 26401
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-26-cfe1151b4733.png",
+      "sha256": "36dff328263da3c182c61fa9d4fd9781179f8567d8758ff534a12a6b5b8094c1",
+      "source_sha256": "36dff328263da3c182c61fa9d4fd9781179f8567d8758ff534a12a6b5b8094c1",
+      "size_bytes": 13518
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-27-98c5dc3a0e7f.png",
+      "sha256": "cc9e5bf02ae37a0ff2de3a87ffcbb2bca05e2fe6cac53ee31018c96c871e77ef",
+      "source_sha256": "cc9e5bf02ae37a0ff2de3a87ffcbb2bca05e2fe6cac53ee31018c96c871e77ef",
+      "size_bytes": 16253
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-28-d3b5ae5e5071.png",
+      "sha256": "fc4d650bbaf9a0663b250ab1a3cd9773d087648c1d66fbfc605bf2417c4e8eb7",
+      "source_sha256": "fc4d650bbaf9a0663b250ab1a3cd9773d087648c1d66fbfc605bf2417c4e8eb7",
+      "size_bytes": 31082
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-29-85910af4261e.png",
+      "sha256": "10b59219937e7647ce36d76cabba9b567865fd346fca178b285bce2648983201",
+      "source_sha256": "10b59219937e7647ce36d76cabba9b567865fd346fca178b285bce2648983201",
+      "size_bytes": 23825
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-30-0e029b8c4f81.png",
+      "sha256": "82655003195e9f494b514470a8d109b475345423c6ad14f1df28cc7d05c15398",
+      "source_sha256": "82655003195e9f494b514470a8d109b475345423c6ad14f1df28cc7d05c15398",
+      "size_bytes": 16742
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-31-b89bae2136f6.png",
+      "sha256": "7941ccfde896f108b246f27563ce8f60da2acb0674a7a29c4826254afaaceb26",
+      "source_sha256": "7941ccfde896f108b246f27563ce8f60da2acb0674a7a29c4826254afaaceb26",
+      "size_bytes": 155921
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-32-43b2643b12ed.png",
+      "sha256": "227bba08719d20dcbde7af115e939949c794617d516f83506ce1290d555fd095",
+      "source_sha256": "227bba08719d20dcbde7af115e939949c794617d516f83506ce1290d555fd095",
+      "size_bytes": 17011
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-33-4c3d08ac9baf.png",
+      "sha256": "3cea43b4d2eb7011cfc2c46364e99a3ad585e970a47f04371b253ab4918165b6",
+      "source_sha256": "3cea43b4d2eb7011cfc2c46364e99a3ad585e970a47f04371b253ab4918165b6",
+      "size_bytes": 13159
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-34-84f639c1bb59.png",
+      "sha256": "66837e1d3556feab35fe1cbb568dfcc06cd63a6b1c1e4f9e0bc66538b7a2ead1",
+      "source_sha256": "66837e1d3556feab35fe1cbb568dfcc06cd63a6b1c1e4f9e0bc66538b7a2ead1",
+      "size_bytes": 79786
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-35-e1c08d75ca40.png",
+      "sha256": "c876723d077fba488fcdddd5d60db43ba9de0cee627c0577b10a08438b67236f",
+      "source_sha256": "c876723d077fba488fcdddd5d60db43ba9de0cee627c0577b10a08438b67236f",
+      "size_bytes": 29248
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-36-8c46909b4d78.png",
+      "sha256": "b477a32e32fff73f62af69140fca40e89963c5cd10ae128e73b9d599888155e8",
+      "source_sha256": "b477a32e32fff73f62af69140fca40e89963c5cd10ae128e73b9d599888155e8",
+      "size_bytes": 41658
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-37-cb051b697732.png",
+      "sha256": "ff09a19797fcb3ebccfa654abe81ce19c165930a29f7faad7076bff841df9d1e",
+      "source_sha256": "ff09a19797fcb3ebccfa654abe81ce19c165930a29f7faad7076bff841df9d1e",
+      "size_bytes": 72252
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-38-d278381734e0.png",
+      "sha256": "86e347b06d3677a4cf9e8dfbdbfc31447e881fddd0965792bc549ef09eee6e79",
+      "source_sha256": "86e347b06d3677a4cf9e8dfbdbfc31447e881fddd0965792bc549ef09eee6e79",
+      "size_bytes": 8789
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-39-77fa92fe7ee8.png",
+      "sha256": "27555e930ad7eb8633bc4b798b88dcd00897cdc63733272460a922dfccdf1342",
+      "source_sha256": "27555e930ad7eb8633bc4b798b88dcd00897cdc63733272460a922dfccdf1342",
+      "size_bytes": 100797
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-40-095c30ff7588.png",
+      "sha256": "9751a57af9ef76c63c309ebee569e1f061a358a1c5c171e69964682bae7c5ec4",
+      "source_sha256": "9751a57af9ef76c63c309ebee569e1f061a358a1c5c171e69964682bae7c5ec4",
+      "size_bytes": 49181
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-41-5f4e45dbb61a.png",
+      "sha256": "2b54c78bd843e7fa18763298b67158cdbfb1e8afe7383ceb34c60d241154fe36",
+      "source_sha256": "2b54c78bd843e7fa18763298b67158cdbfb1e8afe7383ceb34c60d241154fe36",
+      "size_bytes": 33499
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-42-2a429db90aaa.png",
+      "sha256": "1a48283f576c54f0940bb7344930371860becde9a1aee65d27ec29d7fd09470c",
+      "source_sha256": "1a48283f576c54f0940bb7344930371860becde9a1aee65d27ec29d7fd09470c",
+      "size_bytes": 15770
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-43-517357e8f44c.png",
+      "sha256": "034274e1ccf2c6f7a2f4f4589cf2961041fd3f78e1473965262f2f4a0eed87c3",
+      "source_sha256": "034274e1ccf2c6f7a2f4f4589cf2961041fd3f78e1473965262f2f4a0eed87c3",
+      "size_bytes": 48924
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-44-c91b7b59d630.png",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-45-4c0f724f5cf0.png",
+      "sha256": "7427221b8d806f7dad3297b2c11d8af895c9045affd8ab1550e6c6e5f4b2d6d4",
+      "source_sha256": "7427221b8d806f7dad3297b2c11d8af895c9045affd8ab1550e6c6e5f4b2d6d4",
+      "size_bytes": 36591
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-46-22eb428b0300.png",
+      "sha256": "f333e8d5300cccea3d8a0ba610e8d0000371e25bdbe65165a60308e26e49bb73",
+      "source_sha256": "f333e8d5300cccea3d8a0ba610e8d0000371e25bdbe65165a60308e26e49bb73",
+      "size_bytes": 18025
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-47-86e29488b987.png",
+      "sha256": "0a015449fbe6ce5a1d279618e735559770f926981349cc420dcaf825473b282a",
+      "source_sha256": "0a015449fbe6ce5a1d279618e735559770f926981349cc420dcaf825473b282a",
+      "size_bytes": 14839
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-48-8d5a19ab2816.png",
+      "sha256": "b78715fd994eba8698ed9abbd0bbaae1b8293417884f1b97eec3690f620b78d6",
+      "source_sha256": "b78715fd994eba8698ed9abbd0bbaae1b8293417884f1b97eec3690f620b78d6",
+      "size_bytes": 29292
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_stitched/exam-long.metadata.json",
@@ -25072,15 +25780,15 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/learning/diagnostics.json",
-      "sha256": "2e3ccb19180dabd2f283405cb062fb320ee0c3556abd4ebf1fd0b44f4008d7cf",
-      "source_sha256": "2e3ccb19180dabd2f283405cb062fb320ee0c3556abd4ebf1fd0b44f4008d7cf",
-      "size_bytes": 1749337
+      "sha256": "f5efe7c6f136c6949d66681eb51dd396ddddb721dc5d0b17ecf6e074bc1f7dec",
+      "source_sha256": "f5efe7c6f136c6949d66681eb51dd396ddddb721dc5d0b17ecf6e074bc1f7dec",
+      "size_bytes": 1872594
     },
     {
       "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
-      "sha256": "7be0803f15d3c07e5e8f64665cde14dff1dd18b1454378cb1920143302915c5f",
-      "source_sha256": "7be0803f15d3c07e5e8f64665cde14dff1dd18b1454378cb1920143302915c5f",
-      "size_bytes": 19286976
+      "sha256": "85d70b23733f4928ec6826078b9bf523fae4afd43e3aa167ba3ba084c6d1d10c",
+      "source_sha256": "85d70b23733f4928ec6826078b9bf523fae4afd43e3aa167ba3ba084c6d1d10c",
+      "size_bytes": 20209066
     }
   ],
   "learning_dataset_schema": "2.1",
@@ -25089,9 +25797,9 @@
     "format": "sqlite3+gzip",
     "schema_version": 1,
     "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-    "sha256": "6ecc5b4639d6b8ebe61a9988079ccc8272747ecb20bffce1010468f4a050c8c3",
-    "compressed_sha256": "64edbe991ba13d4e501017e6226aaeda6ff821febaee538d672beb8741281cce",
-    "size_bytes": 23732224,
-    "compressed_size_bytes": 1909188
+    "sha256": "0b6adf0444aaff545fd07fff4ffb384c3f483bd4f23fc70cdffbf12565aa8332",
+    "compressed_sha256": "c9d7ee5b61320e775935794bbd742730d8b5aa426280dc3a6170570e3d67b126",
+    "size_bytes": 23756800,
+    "compressed_size_bytes": 1876242
   }
 }
