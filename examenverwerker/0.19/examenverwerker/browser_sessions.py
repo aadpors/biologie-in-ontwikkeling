@@ -11,7 +11,7 @@ class BrowserSessionRegistry:
     def __init__(
         self,
         *,
-        heartbeat_timeout: float = 120.0,
+        heartbeat_timeout: float = 300.0,
         shutdown_grace: float = 15.0,
         tombstone_lifetime: float = 300.0,
     ) -> None:
@@ -84,6 +84,7 @@ class BrowserSessionRegistry:
     @property
     def active_count(self) -> int:
         with self._lock:
+            self._prune_active(time.monotonic())
             return len(self._active)
 
     def should_shutdown(self, *, now: float | None = None) -> bool:
