@@ -1,3 +1,14 @@
+# Examenverwerker 0.19.38
+
+## 0.19.38 — incrementele leeranalyse en visuele grenscontrole
+- Behoud de volledige leer- en examendataset in ieder analysepakket, maar hergebruik de visuele grensuitkomst van documenten waarvan bron-PDF, stitch, metadata, docentgrenzen en relevante feedback ongewijzigd zijn.
+- Gebruik het vorige volledige analysepakket als cache; de invoerhandtekening omvat bron- en afbeeldingshashes, metadata, reviewselecties, nulmeting en relevante grensfeedback.
+- Sla voor een ongewijzigd document de PDF-render, visuele index, grenskenmerkberekening en overlay-rendering over. Kopieer de bestaande overlay naar het nieuwe rapport zodat elk bewaard rapport zijn eigen bewijsbestanden behoudt.
+- Verwerk alleen nieuwe of gewijzigde documenten opnieuw. Ontbrekende of ongeldige cachegegevens leiden tot volledige herberekening, niet tot stilzwijgend overslaan.
+- Laat de fragmentbackfill dezelfde cache gebruiken; sla een document alleen over wanneer de vorige volledige audit exact dezelfde invoerhandtekening heeft.
+- Voeg regressietests toe voor cachehergebruik, cache-invalidatie bij gewijzigde docentgrenzen en feedback, en het behoud van de volledige analyse-inventaris.
+- Toon in de gebruikersinterface hoeveel visuele controles zijn hergebruikt en hoeveel opnieuw zijn berekend. Voeg geen extra of kunstmatige feedbackrecords toe om de cache bij te houden.
+
 # Examenverwerker 0.19.37
 
 ## 0.19.37 — server start- en afsluitcyclus gekoppeld aan browsertabbladen
