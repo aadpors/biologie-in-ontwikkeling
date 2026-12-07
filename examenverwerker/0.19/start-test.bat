@@ -2,7 +2,7 @@
 setlocal
 
 REM ================================================================
-REM Start the 0.19.32 test copy with its own database and exam files.
+REM Start the 0.19.37 test copy with its own database and exam files.
 REM
 REM This launcher deliberately sets EXAMENVERWERKER_DATA to a directory
 REM inside this version folder. The normal shared data root is not used.
