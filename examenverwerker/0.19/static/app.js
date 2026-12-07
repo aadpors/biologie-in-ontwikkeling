@@ -4003,11 +4003,14 @@ function setupGithubSync() {
             : '';
           const backfill = result.boundary_feedback_backfill || {};
           const backfillText = backfill.reviewed_documents_found
-            ? ` Fragmentleerdata bijgewerkt: ${backfill.feedback_records_added || 0} nieuwe feedbackrecords uit ${backfill.paired_documents || 0} geldige automatische vergelijkingen en ${backfill.manual_reference_documents || 0} handmatige visuele referenties; ${backfill.stale_coordinate_documents_skipped || 0} verouderde selecties overgeslagen.`
+            ? ` Fragmentleerdata: ${backfill.feedback_records_added || 0} nieuwe feedbackrecords uit ${backfill.paired_documents || 0} geldige automatische vergelijkingen en ${backfill.manual_reference_documents || 0} handmatige visuele referenties; ${backfill.unchanged_documents_skipped || 0} ongewijzigde documenten overgeslagen en ${backfill.stale_coordinate_documents_skipped || 0} verouderde selecties overgeslagen.`
+            : '';
+          const visualCacheText = Number.isFinite(result.visual_image_count)
+            ? ` Visuele grenscontrole: ${result.visual_reused_image_count || 0} van ${result.visual_image_count} afbeeldingen hergebruikt; ${result.visual_recomputed_image_count || 0} opnieuw berekend.`
             : '';
           message.textContent =
             `Analysepakket aangemaakt: ${result.feedback_records} feedbackrecords, ${result.regression_case_count} regressiegevallen, ${result.visual_image_count} lange afbeeldingen, ${result.visual_boundary_count} opgeslagen grenzen en ${result.visual_overlay_count} overlays.`
-            + backfillText + staleText + unverifiedText + syncText;
+            + backfillText + visualCacheText + staleText + unverifiedText + syncText;
         }
         await refreshGithubSyncStatus();
       } catch (error) {
