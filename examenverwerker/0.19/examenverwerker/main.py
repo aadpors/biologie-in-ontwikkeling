@@ -52,6 +52,7 @@ from .stitched_visual_features import (
     stitched_selection_visual_features, close_visual_index,
 )
 from . import __version__
+from .browser_sessions import browser_sessions
 from .learning import (question_start_features, build_learning_profile, learned_adjustment,
                        latest_feedback_snapshots,
                        build_boundary_learning_profile, build_context_learning_profile,
@@ -1277,6 +1278,47 @@ def home():
             "Pragma": "no-cache",
         },
     )
+
+
+def _browser_session_client_id(payload: Any) -> str:
+    """Valideer een UUID die uitsluitend deze browsertab identificeert."""
+    if not isinstance(payload, dict):
+        raise HTTPException(400, "Ongeldige browser-sessie.")
+    try:
+        return str(uuid.UUID(str(payload.get("client_id") or "")))
+    except (ValueError, TypeError, AttributeError) as exc:
+        raise HTTPException(400, "Ongeldige browser-sessie-ID.") from exc
+
+
+@app.post("/api/runtime/browser-session/connect")
+async def connect_browser_session(request: Request):
+    try:
+        payload = await request.json()
+    except Exception as exc:
+        raise HTTPException(400, "Ongeldig browser-sessiebericht.") from exc
+    client_id = _browser_session_client_id(payload)
+    return {"connected": browser_sessions.connect(client_id)}
+
+
+@app.post("/api/runtime/browser-session/heartbeat")
+async def heartbeat_browser_session(request: Request):
+    try:
+        payload = await request.json()
+    except Exception as exc:
+        raise HTTPException(400, "Ongeldig browser-sessiebericht.") from exc
+    client_id = _browser_session_client_id(payload)
+    return {"connected": browser_sessions.heartbeat(client_id)}
+
+
+@app.post("/api/runtime/browser-session/disconnect")
+async def disconnect_browser_session(request: Request):
+    try:
+        payload = await request.json()
+    except Exception as exc:
+        raise HTTPException(400, "Ongeldig browser-sessiebericht.") from exc
+    client_id = _browser_session_client_id(payload)
+    return {"disconnected": browser_sessions.disconnect(client_id),
+            "active_sessions": browser_sessions.active_count}
 
 
 @app.get("/api/exams")
