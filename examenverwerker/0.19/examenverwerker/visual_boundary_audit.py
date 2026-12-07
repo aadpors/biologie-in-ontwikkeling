@@ -105,6 +105,9 @@ def _visual_audit_input_signature(
         "source_stat": file_stat(source_path),
         "image_sha256": image_hash,
         "metadata_stat": file_stat(metadata_path),
+        "metadata_sha256": (
+            _sha256_file(metadata_path) if metadata_path.is_file() else None
+        ),
         "metadata": {
             "level": (exam.get("metadata") or {}).get("level"),
             "year": (exam.get("metadata") or {}).get("year"),
@@ -625,6 +628,7 @@ def build_visual_boundary_audit(
     missing_images: list[dict[str, Any]] = []
     total_boundaries = 0
     overlay_count = 0
+    reused_image_count = 0
     stale_image_count = 0
     unverified_coordinate_image_count = 0
     reviewed_image_count = 0
@@ -762,6 +766,7 @@ def build_visual_boundary_audit(
                         )
 
             if cache_reusable:
+                reused_image_count += 1
                 items.append(reused_item)
                 total_boundaries += len(reused_item.get("boundaries") or [])
                 if reused_item.get("overlay_filename"):
@@ -1071,6 +1076,8 @@ def build_visual_boundary_audit(
         "purpose": "comparison_of_automatic_and_latest_teacher_stitched_boundaries",
         "image_count": len(items),
         "overlay_count": overlay_count,
+        "reused_image_count": reused_image_count,
+        "recomputed_image_count": max(0, len(items) - reused_image_count),
         "boundary_count": total_boundaries,
         "compared_image_count": compared_image_count,
         "page_mismatch_fragment_count": page_mismatch_fragment_count,
