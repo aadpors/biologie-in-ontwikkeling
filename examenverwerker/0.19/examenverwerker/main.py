@@ -756,6 +756,12 @@ def _backfill_manual_fragment_learning(
                 totals["unchanged_documents_skipped"] += 1
                 continue
 
+            selection_types = {
+                str(item.get("type"))
+                for item in selections
+                if item.get("type") in {"vraag", "context"}
+            }
+
             # Gebruik alleen de op deze exacte afbeelding vastgelegde baseline.
             baseline: list[dict[str, Any]] = []
             baseline_source = "manual_only"
