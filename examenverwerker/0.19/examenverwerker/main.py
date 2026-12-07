@@ -5421,10 +5421,8 @@ def create_manual_learning_analysis():
     # Gebruik één tijdstempel voor het rapport en alle bijbehorende overlaybestanden.
     # Daardoor kan synchronisatie precies de assets van de drie bewaarde rapporten meenemen.
     generated_now = datetime.now(timezone.utc)
-    analysis_stamp = generated_now.strftime("%Y%m%dT%H%M%S%fZ")
+    analysis_stamp = generated_now.strftime("%Y%m%dT%H%M%fZ")
     generated_at = generated_now.isoformat()
-    analysis_dir = DATA / "learning-analysis"
-    analysis_dir.mkdir(parents=True, exist_ok=True)
 
     package = build_manual_analysis_package(
         records,
