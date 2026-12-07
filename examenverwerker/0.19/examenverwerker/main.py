@@ -863,7 +863,7 @@ def _backfill_manual_fragment_learning(
                     totals["feedback_records_added"] += added
                     totals["paired_documents"] += 1
                     records = STORE.list_fragment_feedback()
-                    paired_saved = True
+                    paired_saved = added > 0
                 except (OSError, ValueError, RuntimeError, fitz.FileDataError):
                     # Als de visuele nulmeting niet verwerkt kan worden, blijft
                     # de definitieve handmatige selectie nog steeds bruikbaar
