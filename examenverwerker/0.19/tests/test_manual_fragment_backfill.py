@@ -16,10 +16,6 @@ from examenverwerker import main as main_module
 class FakeStore:
     def __init__(self, records=None):
         self.records = list(records or [])
-        self.next_id = max(
-            (int(record.get("feedback_id", 0)) for record in self.records),
-            default=0,
-        ) + 1
 
     @staticmethod
     def sha256(path: Path) -> str:
@@ -30,19 +26,6 @@ class FakeStore:
         if stage is not None:
             records = [record for record in records if record.get("stage") == stage]
         return [dict(record) for record in records]
-
-    def record_fragment_feedback(self, exam_id, stage, source_hash, automatic, accepted, summary):
-        self.records.append({
-            "exam_id": exam_id,
-            "stage": stage,
-            "source_hash": source_hash,
-            "automatic": automatic,
-            "accepted": accepted,
-            "summary": summary,
-            "feedback_id": self.next_id,
-            "created_at": "2026-12-07 12:00:00",
-        })
-        self.next_id += 1
 
 
 class ManualFragmentBackfillTests(unittest.TestCase):
@@ -83,9 +66,8 @@ class ManualFragmentBackfillTests(unittest.TestCase):
             },
             "white_row_ranges": [[5, 5], [45, 45]],
         }
-        stitched_dir.joinpath("exam-long.metadata.json").write_text(
-            json.dumps(metadata), encoding="utf-8"
-        )
+        metadata_path = stitched_dir / "exam-long.metadata.json"
+        metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
 
         selection = {
             "id": "manual-q1",
@@ -131,25 +113,61 @@ class ManualFragmentBackfillTests(unittest.TestCase):
         }
         return exam, image_hash
 
-    def test_unchanged_review_does_not_rebuild_visual_learning_index(self):
+    def make_previous_audit(self, root: Path, exam, image_hash, records=None):
+        document = exam["documents"][0]
+        source_path = root / document["relative_path"]
+        metadata_path = (
+            root / "exams" / exam["id"] / "derived"
+            / "opgaven_stitched" / "exam-long.metadata.json"
+        )
+        signature = main_module._visual_audit_input_signature(
+            exam, document, "opgaven", image_hash,
+            source_path, metadata_path, list(records or []),
+        )
+        return {
+            "items": [{
+                "exam_key": main_module._stable_exam_key(exam),
+                "document_type": "opgaven",
+                "analysis_input_signature": signature,
+            }]
+        }
+
+    def test_unchanged_review_reuses_previous_analysis_without_visual_index(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             exam, image_hash = self.make_exam(root)
             store = FakeStore()
+            previous_audit = self.make_previous_audit(root, exam, image_hash)
 
-            def save_paired_review(
-                exam_id, document_type, image_hash_arg, source_path,
-                stitched_path, metadata, white_rows, baseline, selections,
-                *, baseline_source, backfill_input_signature,
+            with (
+                patch.object(main_module, "DATA", root),
+                patch.object(main_module, "STORE", store),
+                patch.object(
+                    main_module,
+                    "_record_paired_stitched_review_feedback",
+                    side_effect=AssertionError("unchanged review should be skipped"),
+                ) as record_review,
             ):
-                store.record_fragment_feedback(
-                    exam_id,
-                    f"fragment_boundaries:{document_type}_stitched_pixels",
-                    image_hash_arg,
-                    {"examples": [{"question_number": 1}]},
-                    {"examples": [{"question_number": 1, "start_offset": 0, "end_offset": 0}]},
-                    {"backfill_input_signature": backfill_input_signature},
+                result = main_module._backfill_manual_fragment_learning(
+                    [exam], previous_audit=previous_audit
                 )
+
+            record_review.assert_not_called()
+            self.assertEqual(result["exams_scanned"], 1)
+            self.assertEqual(result["reviewed_documents_found"], 1)
+            self.assertEqual(result["unchanged_documents_skipped"], 1)
+            self.assertEqual(result["feedback_records_added"], 0)
+            self.assertEqual(store.records, [])
+
+    def test_changed_teacher_boundary_invalidates_previous_audit(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            exam, image_hash = self.make_exam(root)
+            store = FakeStore()
+            previous_audit = self.make_previous_audit(root, exam, image_hash)
+            exam["steps"]["opgaven_fragments"]["evidence"]["stitched_selections"][0]["bottom"] = 44
+
+            def save_paired_review(*args, **kwargs):
                 return 1
 
             with (
@@ -161,49 +179,28 @@ class ManualFragmentBackfillTests(unittest.TestCase):
                     side_effect=save_paired_review,
                 ) as record_review,
             ):
-                first = main_module._backfill_manual_fragment_learning([exam])
-                self.assertEqual(first["paired_documents"], 1)
-                self.assertEqual(first["unchanged_documents_skipped"], 0)
-                self.assertEqual(first["feedback_records_added"], 1)
-                record_review.assert_called_once()
+                result = main_module._backfill_manual_fragment_learning(
+                    [exam], previous_audit=previous_audit
+                )
 
-                with patch.object(
-                    main_module,
-                    "_record_paired_stitched_review_feedback",
-                    side_effect=AssertionError("unchanged review should be skipped"),
-                ) as second_record:
-                    second = main_module._backfill_manual_fragment_learning([exam])
-                second_record.assert_not_called()
+            record_review.assert_called_once()
+            self.assertEqual(result["unchanged_documents_skipped"], 0)
+            self.assertEqual(result["paired_documents"], 1)
 
-            self.assertEqual(second["exams_scanned"], 1)
-            self.assertEqual(second["reviewed_documents_found"], 1)
-            self.assertEqual(second["unchanged_documents_skipped"], 1)
-            self.assertEqual(second["feedback_records_added"], 0)
-            self.assertEqual(len(store.records), 1)
-            self.assertTrue(store.records[0]["summary"]["backfill_input_signature"])
-
-    def test_backfill_signature_change_causes_reprocessing(self):
+    def test_new_feedback_invalidates_previous_audit(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             exam, image_hash = self.make_exam(root)
-            store = FakeStore()
-            calls = []
-
-            def save_paired_review(
-                exam_id, document_type, image_hash_arg, source_path,
-                stitched_path, metadata, white_rows, baseline, selections,
-                *, baseline_source, backfill_input_signature,
-            ):
-                calls.append(backfill_input_signature)
-                store.record_fragment_feedback(
-                    exam_id,
-                    f"fragment_boundaries:{document_type}_stitched_pixels",
-                    image_hash_arg,
-                    {"examples": [{"question_number": 1}]},
-                    {"examples": [{"question_number": 1, "start_offset": 0, "end_offset": 0}]},
-                    {"backfill_input_signature": backfill_input_signature},
-                )
-                return 1
+            previous_audit = self.make_previous_audit(root, exam, image_hash)
+            store = FakeStore([{
+                "exam_id": exam["id"],
+                "stage": "fragment_boundaries:opgaven_stitched_pixels",
+                "source_hash": image_hash,
+                "automatic": {"examples": [{"question_number": 1, "top": 5, "bottom": 45}]},
+                "accepted": {"examples": [{"question_number": 1, "start_offset": 0, "end_offset": 0}]},
+                "summary": {"teacher_reviewed": True},
+                "feedback_id": 1,
+            }])
 
             with (
                 patch.object(main_module, "DATA", root),
@@ -211,58 +208,16 @@ class ManualFragmentBackfillTests(unittest.TestCase):
                 patch.object(
                     main_module,
                     "_record_paired_stitched_review_feedback",
-                    side_effect=save_paired_review,
-                ),
+                    return_value=1,
+                ) as record_review,
             ):
-                first = main_module._backfill_manual_fragment_learning([exam])
-                self.assertEqual(first["paired_documents"], 1)
+                result = main_module._backfill_manual_fragment_learning(
+                    [exam], previous_audit=previous_audit
+                )
 
-                # A changed teacher-approved pixel boundary must invalidate the cache.
-                exam["steps"]["opgaven_fragments"]["evidence"]["stitched_selections"][0]["bottom"] = 44
-                second = main_module._backfill_manual_fragment_learning([exam])
-
-            self.assertEqual(second["unchanged_documents_skipped"], 0)
-            self.assertEqual(second["paired_documents"], 1)
-            self.assertEqual(len(calls), 2)
-            self.assertNotEqual(calls[0], calls[1])
-
-    def test_backfill_marker_is_persisted_even_when_feedback_values_are_unchanged(self):
-        previous = {
-            "exam_id": "exam-1",
-            "stage": "fragment_boundaries:opgaven_stitched_pixels",
-            "source_hash": "image-hash",
-            "automatic": {"examples": [{"question_number": 1}]},
-            "accepted": {"examples": [{"question_number": 1, "start_offset": 0, "end_offset": 0}]},
-            "summary": {},
-            "feedback_id": 1,
-            "created_at": "2026-12-07 10:00:00",
-        }
-        store = FakeStore([previous])
-        automatic = previous["automatic"]
-        accepted = previous["accepted"]
-
-        with patch.object(main_module, "STORE", store):
-            updated = main_module._record_learning_feedback_if_changed(
-                "exam-1",
-                "fragment_boundaries:opgaven_stitched_pixels",
-                "image-hash",
-                automatic,
-                accepted,
-                {"backfill_input_signature": "cache-signature-v1"},
-            )
-            self.assertTrue(updated)
-            self.assertEqual(len(store.records), 2)
-
-            repeated = main_module._record_learning_feedback_if_changed(
-                "exam-1",
-                "fragment_boundaries:opgaven_stitched_pixels",
-                "image-hash",
-                automatic,
-                accepted,
-                {"backfill_input_signature": "cache-signature-v1"},
-            )
-            self.assertFalse(repeated)
-            self.assertEqual(len(store.records), 2)
+            record_review.assert_called_once()
+            self.assertEqual(result["unchanged_documents_skipped"], 0)
+            self.assertEqual(result["paired_documents"], 1)
 
 
 if __name__ == "__main__":
