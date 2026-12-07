@@ -716,8 +716,11 @@ def build_visual_boundary_audit(
             step_key = _DOCUMENT_STEP_KEYS[document_type]
             step = (exam.get("steps") or {}).get(step_key) or {}
             evidence = step.get("evidence") or {}
+            # Werk uitsluitend op kopieën: de visuele annotaties hieronder
+            # horen bij dit rapport en mogen de workflow-evidence van de
+            # aangeroepen examenrecords niet in-place wijzigen.
             manual_selections = [
-                item for item in (evidence.get("stitched_selections") or [])
+                dict(item) for item in (evidence.get("stitched_selections") or [])
                 if isinstance(item, dict)
             ]
             stored_image_hash = str(evidence.get("stitched_image_sha256") or "")
@@ -877,7 +880,7 @@ def build_visual_boundary_audit(
                     and isinstance(evidence.get("automatic_stitched_selections"), list)
                 ):
                     automatic_selections = [
-                        item for item in evidence["automatic_stitched_selections"]
+                        dict(item) for item in evidence["automatic_stitched_selections"]
                         if isinstance(item, dict)
                     ]
                     baseline_source = str(
