@@ -6,7 +6,7 @@
 
 - Repository: aadpors/biologie-in-ontwikkeling
 - Werkbranch: bouw/examenverwerker-0.19-voorzichtig
-- Actuele programmaversie op de branch: **Examenverwerker 0.19.35**; volledige CI en normale Windows-update geslaagd op 7 december 2026.
+- Actuele programmaversie op de branch: **Examenverwerker 0.19.37**; browser-readiness en automatisch afsluiten zijn geïmplementeerd. De nieuwe CI-run is gestart; 0.19.37 is nog niet vrijgegeven zolang de Windows-rooktest en volledige CI niet zijn geslaagd.
 - Versiecommit 0.19.34: `6023189c33a1ffb3113f6dcb5f7d8e4a4438f19e`, 6 december 2026 21:49:28 UTC.
 - 0.19.35-codecommit: `5ca37983ceaf26dd8100b85e246c4e0a449e2b8c`; definitieve contracttestcommit: `f16f3dbc042d5dbb9dbb6144f3fbb31e177d8cab`.
 - Herstel van de Windows-versiecontrole: 81814823076e28eacc429d0396cdd9ff073b751f; correctie van de versiecontracttest: 2b63bf4c7f72e6adcfdf04d51bfffbec00fcda20.
@@ -1008,3 +1008,40 @@ De twee screenshots bevatten geen examenmetadata of bronbestandsnaam. Koppel dez
 - PR #44 blijft open, draft en ongefuseerd. Er is niets naar `main` samengevoegd of uitgerold. De update is beschikbaar op de ontwikkelbranch; de docent moet deze zelf op de Windows-installatie toepassen.
 
 - PR #44 blijft open, draft en ongefuseerd; er is niets naar 'main' samengevoegd.
+
+
+## 28. Werklog — serverstart en automatisch afsluiten via browsertabs (7 december 2026)
+
+### Aanleiding
+De browser werd eerder geopend voordat Uvicorn volledig gereed was. Dat gaf een race waarbij de eerste browseraanvraag de lokale server soms nog niet kon bereiken. De docent vroeg daarnaast of de console automatisch kan sluiten wanneer de laatste Examenverwerker-browsertab wordt gesloten, in plaats van dat Ctrl+C nodig blijft.
+
+### Wijzigingen op de ontwikkelbranch — kandidaat 0.19.37
+- `start.bat` en `start.ps1` starten nu `python -m examenverwerker.launcher`; ze openen de webpagina niet langer zelf vóór de serverstart.
+- De launcher wacht op Uvicorns `server.started`, wat betekent dat de socket luistert en de FastAPI-startup is afgerond. Pas daarna wordt de browser geopend.
+- Nieuwe module `browser_sessions.py` houdt per document/tabblad een eigen UUID bij. De frontend meldt een tabblad aan bij openen, stuurt elke 15 seconden een heartbeat en verstuurt bij `pagehide` een kleine `sendBeacon`-afmelding.
+- De server sluit 15 seconden nadat de laatste tab is afgemeld. Die marge voorkomt dat een normale paginavernieuwing de server uitschakelt. Een ander geopend Examenverwerker-tabblad houdt de server actief.
+- Als een browser onverwacht verdwijnt en de afsluitmelding niet aankomt, wordt het tabblad na 300 seconden zonder heartbeat als verdwenen beschouwd; daarna volgt de sluitmarge van 15 seconden. De ruimere timeout voorkomt dat een achtergrondtab of een tijdelijk slapende computer te snel als gesloten wordt beschouwd.
+- Bij normale serverafsluiting eindigt het consoleproces vanzelf. Ctrl+C blijft beschikbaar als noodstop.
+- De nieuwe runtime-modules zijn aan `ROLLBACK_BOOTSTRAP_FILES` toegevoegd; ook de handmatige herstelprocedure neemt ze mee en controleert ze.
+
+### Regressie- en Windows-controles
+- Nieuwe unit-tests dekken readiness, serverafsluiting na het laatste tabblad, meerdere tabs, heropenen/vernieuwen, heartbeat-timeout en late berichten van een al gesloten tab.
+- De statische frontendcontracttests bewaken dat browseropening pas na `server.started` gebeurt en dat de lifecycle-API en `pagehide`-melding aanwezig zijn.
+- De Windows-rooktest start de echte `start-test.bat`, registreert één testtab via de lokale API, meldt die af en wacht tot het gestartte consoleproces vanzelf eindigt. Alleen bij een mislukte/time-outtest wordt het testproces als opruimactie beëindigd.
+- GitHub Actions-run 47929446781 (run #2976) is aangemaakt voor de kandidaatcode. Bij het schrijven van deze overdracht stond de run nog in de wachtrij; de uitkomst is dus nog niet vastgesteld. Er wordt niet beweerd dat de kandidaat al is geslaagd.
+- De normale updateworkflow is omgezet naar artifactnaam `examenverwerker-0.19.37`; het artifact bestaat pas na een geslaagde Windows-job.
+
+### Nieuw door de docent gemeld examen
+De docent heeft tijdens deze ontwikkelronde opnieuw een examen volledig verwerkt. De vorige expliciet gedocumenteerde inventaris telt 15 volledig verwerkte examens; die telling is een momentopname van de eerdere synchronisatie en mag nog niet automatisch als 16 worden vastgelegd.
+- Controleer bij de eerstvolgende leersessie eerst of de nieuwe examenbestanden en feedback/analyses inmiddels op de GitHub-gegevensbranch of in de gesynchroniseerde dataset aanwezig zijn.
+- Bepaal vak, niveau, jaar en tijdvak uit de daadwerkelijk opgeslagen documenten en metadata; leid deze niet af uit de melding alleen.
+- Inspecteer de oorspronkelijke PDF, de lange gestitchte afbeeldingen en alle door de docent vastgestelde vraag- en contextgrenzen. Beoordeel overlap op de volledige afbeelding, niet alleen losse fragmentbestanden.
+- Vergelijk de automatische voorstellen met de goedgekeurde docentgrenzen. Analyseer vooral stap 3 (vraagfragmenten opgaven), maar controleer ook of contextfragmenten ten onrechte doorlopen of in vraagfragmenten vallen.
+- Voeg het examen pas na verificatie toe aan de actuele inventaris en leersteekproef. Houd de aantallen volledig verwerkt, gedeeltelijk verwerkt en source-only afzonderlijk.
+- Zet geen detectorwijziging automatisch door op basis van één voorbeeld. Maak eerst een reproduceerbare casus en voeg een regressietest toe als er een werkelijk terugkerende fout zichtbaar is.
+
+### Status en veiligheidsgrens
+- Werkbranch blijft `bouw/examenverwerker-0.19-voorzichtig`; werk niet rechtstreeks op `main`.
+- 0.19.37 is kandidaatcode, niet vrijgegeven. Laat de CI en Windows-rooktest uitlopen en beoordeel eventuele fouten voordat een portable update wordt aangeboden.
+- De laatst bekende geslaagde normale gebruikersupdate blijft 0.19.36 (artifact-ID 16098755915, workflowrun 47905316341). Dit is de vorige release, niet de nieuwe kandidaat.
+- PR #44 blijft open, draft en ongefuseerd. Geen wijzigingen zijn naar `main` uitgerold.
