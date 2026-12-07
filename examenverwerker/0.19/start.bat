@@ -197,24 +197,20 @@ if not defined APP_PORT (
     exit /b 1
 )
 
-REM Open pas de gekozen poort. De browser kan hierdoor niet stilzwijgend
-REM een reeds draaiende, oudere instantie op poort 8000 tonen.
+REM De launcher opent de browser pas nadat Uvicorn en de applicatie gereed zijn.
+REM Hij sluit de server automatisch wanneer het laatste browsertabblad sluit.
 echo.
-echo Examenverwerker 0.19.36 wordt gestart op http://127.0.0.1:%APP_PORT%
-echo Laat dit venster open zolang de applicatie wordt gebruikt.
-echo Sluit de applicatie met Ctrl+C.
+echo Examenverwerker 0.19.37 wordt geinitialiseerd op http://127.0.0.1:%APP_PORT%
+echo De webpagina opent zodra de server gereed is.
+echo De console sluit automatisch wanneer het laatste browsertabblad wordt gesloten.
+echo Ctrl+C blijft beschikbaar als noodstop.
 echo.
-REM In CI-rooktests hoeft geen browservenster te worden geopend. De gewone
-REM docentstart behoudt het automatische openen van de lokale webinterface.
-if /I "%EXAMENVERWERKER_NO_BROWSER%"=="1" (
-    echo Browser automatisch openen overgeslagen.
-) else (
-    start "" "http://127.0.0.1:%APP_PORT%/"
-)
-"%PYTHON_EXE%" -m uvicorn examenverwerker.main:app --host 127.0.0.1 --port %APP_PORT%
+"%PYTHON_EXE%" -m examenverwerker.launcher --host 127.0.0.1 --port %APP_PORT%
 
-REM Als de server stopt door een fout, blijft de melding zichtbaar.
-echo.
-echo De Examenverwerker is gestopt.
-pause
+REM Alleen bij een fout blijft de melding zichtbaar; normale afsluiting sluit dit venster.
+if errorlevel 1 (
+    echo.
+    echo De Examenverwerker is met een fout gestopt.
+    pause
+)
 endlocal
