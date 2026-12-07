@@ -1,5 +1,5 @@
 @echo off
-REM Examenverwerker 0.19.36 — portable Windows-versie.
+REM Examenverwerker 0.19.38 — portable Windows-versie.
 setlocal
 REM ================================================================
 REM Examenverwerker starten op Windows
@@ -200,7 +200,7 @@ if not defined APP_PORT (
 REM De launcher opent de browser pas nadat Uvicorn en de applicatie gereed zijn.
 REM Hij sluit de server automatisch wanneer het laatste browsertabblad sluit.
 echo.
-echo Examenverwerker 0.19.37 wordt geinitialiseerd op http://127.0.0.1:%APP_PORT%
+echo Examenverwerker 0.19.38 wordt geinitialiseerd op http://127.0.0.1:%APP_PORT%
 echo De webpagina opent zodra de server gereed is.
 echo De console sluit automatisch wanneer het laatste browsertabblad wordt gesloten.
 echo Ctrl+C blijft beschikbaar als noodstop.
