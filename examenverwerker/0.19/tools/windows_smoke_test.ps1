@@ -9,7 +9,7 @@ $ErrorActionPreference = 'Stop'
 $appRoot = Split-Path -Parent $PSScriptRoot
 # Houd de verwachte pakketversie op één plek, zodat een versie-update niet
 # ongemerkt een verouderde controle achterlaat.
-$expectedVersion = '0.19.36'
+$expectedVersion = '0.19.37'
 $testData = Join-Path $appRoot 'test-data'
 $stdoutLog = Join-Path $env:RUNNER_TEMP 'examenverwerker-windows-smoke.stdout.log'
 $stderrLog = Join-Path $env:RUNNER_TEMP 'examenverwerker-windows-smoke.stderr.log'
@@ -161,7 +161,30 @@ try {
         throw "De database is niet in de geïsoleerde testmap aangemaakt: $testDatabase"
     }
 
-    Write-Host "Windows-starttest geslaagd: $baseUrl, versie $expectedVersion, lege geïsoleerde bibliotheek."
+    # Simuleer het sluiten van het laatste browsertabblad via de lifecycle-API.
+    $browserClientId = [guid]::NewGuid().ToString()
+    $browserPayload = @{ client_id = $browserClientId } | ConvertTo-Json -Compress
+    $connectResult = Invoke-RestMethod -Method Post -Uri "$baseUrl/api/runtime/browser-session/connect" -ContentType 'application/json' -Body $browserPayload -TimeoutSec 10
+    if (-not $connectResult.connected) {
+        throw 'De browser-sessie kon niet bij de server worden geregistreerd.'
+    }
+    $disconnectResult = Invoke-RestMethod -Method Post -Uri "$baseUrl/api/runtime/browser-session/disconnect" -ContentType 'application/json' -Body $browserPayload -TimeoutSec 10
+    if (-not $disconnectResult.disconnected -or $disconnectResult.active_sessions -ne 0) {
+        throw 'De server heeft het sluiten van het laatste browsertabblad niet geregistreerd.'
+    }
+
+    $shutdownDeadline = (Get-Date).AddSeconds(35)
+    while (-not $launcher.HasExited -and (Get-Date) -lt $shutdownDeadline) {
+        Start-Sleep -Milliseconds 250
+    }
+    if (-not $launcher.HasExited) {
+        throw 'De server/console sloot niet automatisch nadat het laatste browsertabblad werd afgemeld.'
+    }
+    if ($launcher.ExitCode -ne 0) {
+        throw "De server sloot automatisch, maar de launcher eindigde met exitcode $($launcher.ExitCode)."
+    }
+
+    Write-Host "Windows-starttest geslaagd: $baseUrl, versie $expectedVersion; server en console sloten automatisch na laatste tabblad."
 }
 finally {
     # Stop alleen het proces dat deze rooktest zelf heeft gestart, inclusief
