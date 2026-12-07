@@ -4026,3 +4026,105 @@ function setupGithubSync() {
     window.githubSyncPollingHandle = window.setInterval(refreshGithubSyncStatus, 2500);
   }
 }
+
+
+/* Browser-tabregistratie voor automatisch afsluiten van de lokale server. */
+function startBrowserSessionLifecycle() {
+  const createClientId = () => {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+      return window.crypto.randomUUID();
+    }
+    const bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = [...bytes].map(value => value.toString(16).padStart(2, '0')).join('');
+    return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-');
+  };
+
+  const clientId = createClientId();
+  const connectUrl = '/api/runtime/browser-session/connect';
+  const heartbeatUrl = '/api/runtime/browser-session/heartbeat';
+  const disconnectUrl = '/api/runtime/browser-session/disconnect';
+  const payload = JSON.stringify({client_id:clientId});
+  let connected = false;
+  let closing = false;
+  let heartbeatTimer = null;
+  let reconnectTimer = null;
+
+  const post = (url, keepalive = false) => fetch(url, {
+    method:'POST', headers:{'Content-Type':'application/json'}, body:payload,
+    credentials:'same-origin', cache:'no-store', keepalive
+  });
+
+  const heartbeat = () => {
+    if (!connected || closing) return;
+    post(heartbeatUrl).then(response => {
+      if (!response.ok) throw new Error('Browser-heartbeat geweigerd');
+      return response.json();
+    }).then(result => {
+      if (!result.connected && !closing) {
+        connected = false;
+        clearInterval(heartbeatTimer);
+        heartbeatTimer = null;
+        connect();
+      }
+    }).catch(() => {
+      // Een volgende heartbeat probeert een tijdelijke fout automatisch te herstellen.
+    });
+  };
+
+  const connect = () => {
+    if (closing || connected) return;
+    post(connectUrl).then(response => {
+      if (!response.ok) throw new Error('Browserregistratie geweigerd');
+      return response.json();
+    }).then(result => {
+      if (closing || !result.connected) return;
+      connected = true;
+      if (reconnectTimer) {
+        clearTimeout(reconnectTimer);
+        reconnectTimer = null;
+      }
+      if (!heartbeatTimer) heartbeatTimer = setInterval(heartbeat, 15000);
+    }).catch(() => {
+      if (!closing && !reconnectTimer) {
+        reconnectTimer = setTimeout(() => {
+          reconnectTimer = null;
+          connect();
+        }, 5000);
+      }
+    });
+  };
+
+  const disconnect = () => {
+    if (closing) return;
+    closing = true;
+    connected = false;
+    if (heartbeatTimer) clearInterval(heartbeatTimer);
+    if (reconnectTimer) clearTimeout(reconnectTimer);
+    heartbeatTimer = null;
+    reconnectTimer = null;
+
+    const body = new Blob([payload], {type:'application/json'});
+    let queued = false;
+    try {
+      queued = !!(navigator.sendBeacon && navigator.sendBeacon(disconnectUrl, body));
+    } catch (_) {
+      queued = false;
+    }
+    if (!queued) {
+      fetch(disconnectUrl, {
+        method:'POST', headers:{'Content-Type':'application/json'}, body:payload,
+        credentials:'same-origin', cache:'no-store', keepalive:true
+      }).catch(() => {});
+    }
+  };
+
+  window.addEventListener('pagehide', disconnect, {once:true});
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') heartbeat();
+  });
+  connect();
+}
+startBrowserSessionLifecycle();
