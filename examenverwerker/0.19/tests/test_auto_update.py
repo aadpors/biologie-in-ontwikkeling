@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 from examenverwerker.auto_update import (
+    ROLLBACK_BOOTSTRAP_FILES,
     STATE_FILE,
     _git_blob_sha,
     _is_managed_program_file,
@@ -20,6 +21,10 @@ from examenverwerker.auto_update import (
 
 
 class AutomaticUpdateTests(unittest.TestCase):
+    def test_browser_runtime_modules_survive_program_rollback(self):
+        self.assertIn("examenverwerker/launcher.py", ROLLBACK_BOOTSTRAP_FILES)
+        self.assertIn("examenverwerker/browser_sessions.py", ROLLBACK_BOOTSTRAP_FILES)
+
     def test_git_blob_hash_matches_git_object_format(self):
         data = b"voorbeeld"
         expected = hashlib.sha1(b"blob 9\0" + data).hexdigest()
