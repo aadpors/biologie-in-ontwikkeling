@@ -97,6 +97,11 @@ def _visual_audit_input_signature(
             return None
         return {"size": int(stat.st_size), "mtime_ns": int(stat.st_mtime_ns)}
 
+    try:
+        metadata_sha256 = _sha256_file(metadata_path) if metadata_path.is_file() else None
+    except OSError:
+        metadata_sha256 = None
+
     payload = {
         "cache_version": "visual-boundary-audit-v1",
         "exam_key": _stable_exam_key(exam),
@@ -105,9 +110,7 @@ def _visual_audit_input_signature(
         "source_stat": file_stat(source_path),
         "image_sha256": image_hash,
         "metadata_stat": file_stat(metadata_path),
-        "metadata_sha256": (
-            _sha256_file(metadata_path) if metadata_path.is_file() else None
-        ),
+        "metadata_sha256": metadata_sha256,
         "metadata": {
             "level": (exam.get("metadata") or {}).get("level"),
             "year": (exam.get("metadata") or {}).get("year"),
