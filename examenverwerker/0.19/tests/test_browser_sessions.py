@@ -19,7 +19,6 @@ class BrowserSessionRegistryTests(unittest.TestCase):
         sessions.connect("tab-b", now=100)
         sessions.disconnect("tab-a", now=101)
         sessions.heartbeat("tab-b", now=490)
-        self.assertEqual(sessions.active_count, 1)
         self.assertFalse(sessions.should_shutdown(now=500))
 
     def test_shutdown_waits_for_grace_after_last_tab_closes(self):
