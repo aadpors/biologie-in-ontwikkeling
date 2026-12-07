@@ -5447,6 +5447,26 @@ def create_manual_learning_analysis():
     analysis_dir = DATA / "learning-analysis"
     analysis_dir.mkdir(parents=True, exist_ok=True)
 
+    # Laad het vorige rapport als visuele cache. De totaalanalyse hieronder
+    # gebruikt nog steeds alle actuele feedback; alleen ongewijzigde, dure
+    # afbeeldingsberekeningen mogen uit het vorige rapport worden hergebruikt.
+    previous_visual_audit = None
+    previous_reports = sorted(
+        analysis_dir.glob("analysis-*.json"),
+        key=lambda item: item.name,
+        reverse=True,
+    )
+    if previous_reports:
+        try:
+            previous_package = json.loads(
+                previous_reports[0].read_text(encoding="utf-8")
+            )
+            previous_visual_audit = previous_package.get("visual_boundary_audit")
+        except (OSError, UnicodeDecodeError, ValueError, TypeError):
+            logging.getLogger("examenverwerker.learning").warning(
+                "Vorige visuele analysecache kon niet worden gelezen; alle afbeeldingen worden opnieuw gecontroleerd."
+            )
+
     package = build_manual_analysis_package(
         records,
         app_version=__version__,
@@ -5462,6 +5482,7 @@ def create_manual_learning_analysis():
     visual_audit = build_visual_boundary_audit(
         exams, DATA, analysis_dir, analysis_stamp,
         feedback_records=records,
+        previous_audit=previous_visual_audit,
     )
     package["visual_boundary_audit"] = visual_audit
 
@@ -5521,6 +5542,8 @@ def create_manual_learning_analysis():
         "regression_case_count": package["regression_cases"].get("case_count", 0),
         "visual_image_count": visual_audit.get("image_count", 0),
         "visual_overlay_count": visual_audit.get("overlay_count", 0),
+        "visual_reused_image_count": visual_audit.get("reused_image_count", 0),
+        "visual_recomputed_image_count": visual_audit.get("recomputed_image_count", 0),
         "visual_boundary_count": visual_audit.get("boundary_count", 0),
         "visual_compared_image_count": visual_audit.get("compared_image_count", 0),
         "visual_captured_baseline_count": visual_audit.get("captured_baseline_count", 0),
