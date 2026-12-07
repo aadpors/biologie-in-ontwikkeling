@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "file_count": 4765,
+  "file_count": 4772,
   "files": [
     {
       "path": "examenverwerker/0.19/synced-data/BRONVERMELDINGEN.md",
@@ -27993,186 +27993,6 @@
       "size_bytes": 6264703
     },
     {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-0f7289667395649db252-correctievoorschrift.png",
-      "sha256": "5845c1b850b71d78611ac35c321b46ef6accd6a599b1ecb57a9759f786187fb8",
-      "source_sha256": "5845c1b850b71d78611ac35c321b46ef6accd6a599b1ecb57a9759f786187fb8",
-      "size_bytes": 738764
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-0f7289667395649db252-opgaven.png",
-      "sha256": "d5183e26bc737d0c96d0f11303559c09ea901d0dcf12bfe9b6a5b506150d026f",
-      "source_sha256": "d5183e26bc737d0c96d0f11303559c09ea901d0dcf12bfe9b6a5b506150d026f",
-      "size_bytes": 3152545
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-17d02f9047462a871354-correctievoorschrift.png",
-      "sha256": "840a7f0de10c4b01f098790232a149b715e8335caf15e4fb6192b4baba90ea5f",
-      "source_sha256": "840a7f0de10c4b01f098790232a149b715e8335caf15e4fb6192b4baba90ea5f",
-      "size_bytes": 896074
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-17d02f9047462a871354-opgaven.png",
-      "sha256": "10e124601ef2eaa22235981758e754f85bef5883f0e99063d1df01ec55323e49",
-      "source_sha256": "10e124601ef2eaa22235981758e754f85bef5883f0e99063d1df01ec55323e49",
-      "size_bytes": 3526959
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-564b6b3a936efeb7cc0b-correctievoorschrift.png",
-      "sha256": "73bb58d273970e182e15fd0bf739b770c280c6d0e692aaeaee842c54e1bb4c03",
-      "source_sha256": "73bb58d273970e182e15fd0bf739b770c280c6d0e692aaeaee842c54e1bb4c03",
-      "size_bytes": 986052
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-564b6b3a936efeb7cc0b-opgaven.png",
-      "sha256": "f63698b9b575df365bdf3c0ae99328ba1ce2128253f089ff758feed31181b365",
-      "source_sha256": "f63698b9b575df365bdf3c0ae99328ba1ce2128253f089ff758feed31181b365",
-      "size_bytes": 3341505
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-6c725b2b6305bb4deb8d-correctievoorschrift.png",
-      "sha256": "ef40c706060742c0debb1534792b0628d98daf2f69e94bd4cf276c1ca7de6068",
-      "source_sha256": "ef40c706060742c0debb1534792b0628d98daf2f69e94bd4cf276c1ca7de6068",
-      "size_bytes": 1050064
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-6c725b2b6305bb4deb8d-opgaven.png",
-      "sha256": "537bc1273bd3498277a7c23bb604880b41031ecad6e6266a0e6e3d39e1fa48d2",
-      "source_sha256": "537bc1273bd3498277a7c23bb604880b41031ecad6e6266a0e6e3d39e1fa48d2",
-      "size_bytes": 3251815
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-6ff10e6da5b33b42cac2-correctievoorschrift.png",
-      "sha256": "dc65a3c1d266b127a59fc242c001f1ec0a1dff05349bf6f73d391d4e006440c1",
-      "source_sha256": "dc65a3c1d266b127a59fc242c001f1ec0a1dff05349bf6f73d391d4e006440c1",
-      "size_bytes": 859304
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-6ff10e6da5b33b42cac2-opgaven.png",
-      "sha256": "d05047bded8b08bfd35ada137c67338cef61714dd0a1d76041e89e2e8fdb8c1d",
-      "source_sha256": "d05047bded8b08bfd35ada137c67338cef61714dd0a1d76041e89e2e8fdb8c1d",
-      "size_bytes": 3018958
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-7bb76280054b93554797-correctievoorschrift.png",
-      "sha256": "df6c7c027318ccb9c2ffcac9f2fbaabdb04443149421e77257c783e0f64e0c1c",
-      "source_sha256": "df6c7c027318ccb9c2ffcac9f2fbaabdb04443149421e77257c783e0f64e0c1c",
-      "size_bytes": 1030239
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-7bb76280054b93554797-opgaven.png",
-      "sha256": "9dbe301fd0a68bb6e5b9d3937f4c5783f19235d45ddf46b610b74ba11a1be159",
-      "source_sha256": "9dbe301fd0a68bb6e5b9d3937f4c5783f19235d45ddf46b610b74ba11a1be159",
-      "size_bytes": 3112724
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-7f26bfa4f9c0d327c232-correctievoorschrift.png",
-      "sha256": "6fca0d9fb10e10770595a9f66b214b901659203ec8a3fd81bbb26bc7b46f8503",
-      "source_sha256": "6fca0d9fb10e10770595a9f66b214b901659203ec8a3fd81bbb26bc7b46f8503",
-      "size_bytes": 814931
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-7f26bfa4f9c0d327c232-opgaven.png",
-      "sha256": "6a1208dc89b29485cdf191bd436a8a92928641069cd2251995aa19b3ecda1320",
-      "source_sha256": "6a1208dc89b29485cdf191bd436a8a92928641069cd2251995aa19b3ecda1320",
-      "size_bytes": 3211014
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-9ef3ccfcdb1a06722ecb-correctievoorschrift.png",
-      "sha256": "b57fcf252e28f63c3494d2075abcb13ea276229536a55f92e23bbd55513b1298",
-      "source_sha256": "b57fcf252e28f63c3494d2075abcb13ea276229536a55f92e23bbd55513b1298",
-      "size_bytes": 860880
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-9ef3ccfcdb1a06722ecb-opgaven.png",
-      "sha256": "716008163640eacd1e25582fa57160e26dee27cbb9f326299b6fcfc9095746cb",
-      "source_sha256": "716008163640eacd1e25582fa57160e26dee27cbb9f326299b6fcfc9095746cb",
-      "size_bytes": 2826348
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-aabc9d111d7b4b5ba4fc-aanvulling_correctievoorschrift.png",
-      "sha256": "33e739982f21f2ae9d021e9d0b5e13aaa3d39642a9c4a427a6c76ef2179ccad9",
-      "source_sha256": "33e739982f21f2ae9d021e9d0b5e13aaa3d39642a9c4a427a6c76ef2179ccad9",
-      "size_bytes": 133044
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-aabc9d111d7b4b5ba4fc-correctievoorschrift.png",
-      "sha256": "43010dfc8919c027e5b38c9337964da5fc5c93557791feba4a1f1dc98eb0c427",
-      "source_sha256": "43010dfc8919c027e5b38c9337964da5fc5c93557791feba4a1f1dc98eb0c427",
-      "size_bytes": 1028542
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-aabc9d111d7b4b5ba4fc-opgaven.png",
-      "sha256": "967f7737bb0ec90e3c81a10e4b93630d629e9b3eab2299bbcaf8bb9b38056374",
-      "source_sha256": "967f7737bb0ec90e3c81a10e4b93630d629e9b3eab2299bbcaf8bb9b38056374",
-      "size_bytes": 3010032
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-b2fdee7aa9f3e3a51f34-aanvulling_correctievoorschrift.png",
-      "sha256": "e7437cc61f4af10bb67c32b463a87bb89027767c9024ad752cb637724b311755",
-      "source_sha256": "e7437cc61f4af10bb67c32b463a87bb89027767c9024ad752cb637724b311755",
-      "size_bytes": 77160
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-b2fdee7aa9f3e3a51f34-correctievoorschrift.png",
-      "sha256": "2b477d38553e7e2379f47ff6ff605a977876ccd15ad101fb65d890a91cec7af2",
-      "source_sha256": "2b477d38553e7e2379f47ff6ff605a977876ccd15ad101fb65d890a91cec7af2",
-      "size_bytes": 950286
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-b2fdee7aa9f3e3a51f34-opgaven.png",
-      "sha256": "d76f9486bb1ad21d42cbd868452d8f6386f0282f1357368bff95784f6926c21c",
-      "source_sha256": "d76f9486bb1ad21d42cbd868452d8f6386f0282f1357368bff95784f6926c21c",
-      "size_bytes": 2956982
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-dec33635fcfd2ac1562f-correctievoorschrift.png",
-      "sha256": "faf49bd8e6e4b733b1e3813ef6daa2d2a17b9c44a6142a2241eaab737e88ddd8",
-      "source_sha256": "faf49bd8e6e4b733b1e3813ef6daa2d2a17b9c44a6142a2241eaab737e88ddd8",
-      "size_bytes": 920597
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-dec33635fcfd2ac1562f-opgaven.png",
-      "sha256": "729fc7d80c6734efeb62bfadde38b6714e4ba7f4d26b6e06856ca315d27a6c81",
-      "source_sha256": "729fc7d80c6734efeb62bfadde38b6714e4ba7f4d26b6e06856ca315d27a6c81",
-      "size_bytes": 2851298
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-dec33635fcfd2ac1562f-uitwerkbijlage.png",
-      "sha256": "c7d486b00953619338f5377afc92e7f66f128aa2b93fab94a30a513a19a4012b",
-      "source_sha256": "c7d486b00953619338f5377afc92e7f66f128aa2b93fab94a30a513a19a4012b",
-      "size_bytes": 100468
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-f525a72f519f8e8d725a-correctievoorschrift.png",
-      "sha256": "310794588bdd0564ac430727cd615ee7430666845824a59c8a885dd00ca04c1b",
-      "source_sha256": "310794588bdd0564ac430727cd615ee7430666845824a59c8a885dd00ca04c1b",
-      "size_bytes": 966455
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-f525a72f519f8e8d725a-opgaven.png",
-      "sha256": "59321790a733fbc9bfbbf6b212efa483a37f7a0fa2d3dc9d3f3a7d18cbf579cf",
-      "source_sha256": "59321790a733fbc9bfbbf6b212efa483a37f7a0fa2d3dc9d3f3a7d18cbf579cf",
-      "size_bytes": 3180734
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-fbb8b2b8145b9e89f6a4-correctievoorschrift.png",
-      "sha256": "57804ceb61683f6a669959b43c696d6c1bc4b02ff7d4ae341998118eb19df40a",
-      "source_sha256": "57804ceb61683f6a669959b43c696d6c1bc4b02ff7d4ae341998118eb19df40a",
-      "size_bytes": 828309
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z-boundary-fbb8b2b8145b9e89f6a4-opgaven.png",
-      "sha256": "feed49f32a6fed6a1f795b9f0a07b56f2609b43d93a40e70d799a724d356ec7d",
-      "source_sha256": "feed49f32a6fed6a1f795b9f0a07b56f2609b43d93a40e70d799a724d356ec7d",
-      "size_bytes": 3465107
-    },
-    {
-      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261205T124556858607Z.json",
-      "sha256": "0255d8bca39ddb3ee5c693abf2e8891979aa32f38cf297443956d11125eceb4f",
-      "source_sha256": "0255d8bca39ddb3ee5c693abf2e8891979aa32f38cf297443956d11125eceb4f",
-      "size_bytes": 9234069
-    },
-    {
       "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261206T212236669240Z-boundary-0f7289667395649db252-correctievoorschrift.png",
       "sha256": "5845c1b850b71d78611ac35c321b46ef6accd6a599b1ecb57a9759f786187fb8",
       "source_sha256": "5845c1b850b71d78611ac35c321b46ef6accd6a599b1ecb57a9759f786187fb8",
@@ -28579,6 +28399,228 @@
       "sha256": "2fd586497ce0ea76afb423625e18caaae1fcca39e5efd30a67d77333fa56069a",
       "source_sha256": "2fd586497ce0ea76afb423625e18caaae1fcca39e5efd30a67d77333fa56069a",
       "size_bytes": 11660568
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-02bc2c7b77e88f1a4a02-correctievoorschrift.png",
+      "sha256": "cf2ac0de62f2e49273204051b6a480817bdc2cfb822b86dcccd24b1ea7b18ccc",
+      "source_sha256": "cf2ac0de62f2e49273204051b6a480817bdc2cfb822b86dcccd24b1ea7b18ccc",
+      "size_bytes": 770298
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-02bc2c7b77e88f1a4a02-opgaven.png",
+      "sha256": "b253189e73328cfa84a97c34ed285b7f274924709e385727f7f99591b8362766",
+      "source_sha256": "b253189e73328cfa84a97c34ed285b7f274924709e385727f7f99591b8362766",
+      "size_bytes": 3794234
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-0f7289667395649db252-correctievoorschrift.png",
+      "sha256": "5845c1b850b71d78611ac35c321b46ef6accd6a599b1ecb57a9759f786187fb8",
+      "source_sha256": "5845c1b850b71d78611ac35c321b46ef6accd6a599b1ecb57a9759f786187fb8",
+      "size_bytes": 738764
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-0f7289667395649db252-opgaven.png",
+      "sha256": "d5183e26bc737d0c96d0f11303559c09ea901d0dcf12bfe9b6a5b506150d026f",
+      "source_sha256": "d5183e26bc737d0c96d0f11303559c09ea901d0dcf12bfe9b6a5b506150d026f",
+      "size_bytes": 3152545
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-17d02f9047462a871354-correctievoorschrift.png",
+      "sha256": "840a7f0de10c4b01f098790232a149b715e8335caf15e4fb6192b4baba90ea5f",
+      "source_sha256": "840a7f0de10c4b01f098790232a149b715e8335caf15e4fb6192b4baba90ea5f",
+      "size_bytes": 896074
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-17d02f9047462a871354-opgaven.png",
+      "sha256": "10e124601ef2eaa22235981758e754f85bef5883f0e99063d1df01ec55323e49",
+      "source_sha256": "10e124601ef2eaa22235981758e754f85bef5883f0e99063d1df01ec55323e49",
+      "size_bytes": 3526959
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-564b6b3a936efeb7cc0b-correctievoorschrift.png",
+      "sha256": "73bb58d273970e182e15fd0bf739b770c280c6d0e692aaeaee842c54e1bb4c03",
+      "source_sha256": "73bb58d273970e182e15fd0bf739b770c280c6d0e692aaeaee842c54e1bb4c03",
+      "size_bytes": 986052
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-564b6b3a936efeb7cc0b-opgaven.png",
+      "sha256": "f63698b9b575df365bdf3c0ae99328ba1ce2128253f089ff758feed31181b365",
+      "source_sha256": "f63698b9b575df365bdf3c0ae99328ba1ce2128253f089ff758feed31181b365",
+      "size_bytes": 3341505
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-6c725b2b6305bb4deb8d-correctievoorschrift.png",
+      "sha256": "ef40c706060742c0debb1534792b0628d98daf2f69e94bd4cf276c1ca7de6068",
+      "source_sha256": "ef40c706060742c0debb1534792b0628d98daf2f69e94bd4cf276c1ca7de6068",
+      "size_bytes": 1050064
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-6c725b2b6305bb4deb8d-opgaven.png",
+      "sha256": "537bc1273bd3498277a7c23bb604880b41031ecad6e6266a0e6e3d39e1fa48d2",
+      "source_sha256": "537bc1273bd3498277a7c23bb604880b41031ecad6e6266a0e6e3d39e1fa48d2",
+      "size_bytes": 3251815
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-6ff10e6da5b33b42cac2-correctievoorschrift.png",
+      "sha256": "dc65a3c1d266b127a59fc242c001f1ec0a1dff05349bf6f73d391d4e006440c1",
+      "source_sha256": "dc65a3c1d266b127a59fc242c001f1ec0a1dff05349bf6f73d391d4e006440c1",
+      "size_bytes": 859304
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-6ff10e6da5b33b42cac2-opgaven.png",
+      "sha256": "d05047bded8b08bfd35ada137c67338cef61714dd0a1d76041e89e2e8fdb8c1d",
+      "source_sha256": "d05047bded8b08bfd35ada137c67338cef61714dd0a1d76041e89e2e8fdb8c1d",
+      "size_bytes": 3018958
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-7460367b61ceebaac46b-correctievoorschrift.png",
+      "sha256": "9d8940eee2c168e8869aabd4ce3cadb5d03f674a3bb20d0f702b9da866ee01aa",
+      "source_sha256": "9d8940eee2c168e8869aabd4ce3cadb5d03f674a3bb20d0f702b9da866ee01aa",
+      "size_bytes": 1006192
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-7460367b61ceebaac46b-opgaven.png",
+      "sha256": "96967d46ab0d0bca9e6fe57ffef60a3ffab8fb2075294b3479082353cc208dba",
+      "source_sha256": "96967d46ab0d0bca9e6fe57ffef60a3ffab8fb2075294b3479082353cc208dba",
+      "size_bytes": 3375462
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-7bb76280054b93554797-correctievoorschrift.png",
+      "sha256": "df6c7c027318ccb9c2ffcac9f2fbaabdb04443149421e77257c783e0f64e0c1c",
+      "source_sha256": "df6c7c027318ccb9c2ffcac9f2fbaabdb04443149421e77257c783e0f64e0c1c",
+      "size_bytes": 1030239
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-7bb76280054b93554797-opgaven.png",
+      "sha256": "9dbe301fd0a68bb6e5b9d3937f4c5783f19235d45ddf46b610b74ba11a1be159",
+      "source_sha256": "9dbe301fd0a68bb6e5b9d3937f4c5783f19235d45ddf46b610b74ba11a1be159",
+      "size_bytes": 3112724
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-7f26bfa4f9c0d327c232-correctievoorschrift.png",
+      "sha256": "6fca0d9fb10e10770595a9f66b214b901659203ec8a3fd81bbb26bc7b46f8503",
+      "source_sha256": "6fca0d9fb10e10770595a9f66b214b901659203ec8a3fd81bbb26bc7b46f8503",
+      "size_bytes": 814931
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-7f26bfa4f9c0d327c232-opgaven.png",
+      "sha256": "6a1208dc89b29485cdf191bd436a8a92928641069cd2251995aa19b3ecda1320",
+      "source_sha256": "6a1208dc89b29485cdf191bd436a8a92928641069cd2251995aa19b3ecda1320",
+      "size_bytes": 3211014
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-9ef3ccfcdb1a06722ecb-correctievoorschrift.png",
+      "sha256": "b57fcf252e28f63c3494d2075abcb13ea276229536a55f92e23bbd55513b1298",
+      "source_sha256": "b57fcf252e28f63c3494d2075abcb13ea276229536a55f92e23bbd55513b1298",
+      "size_bytes": 860880
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-9ef3ccfcdb1a06722ecb-opgaven.png",
+      "sha256": "716008163640eacd1e25582fa57160e26dee27cbb9f326299b6fcfc9095746cb",
+      "source_sha256": "716008163640eacd1e25582fa57160e26dee27cbb9f326299b6fcfc9095746cb",
+      "size_bytes": 2826348
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-a48e776ab50b1fb414a3-correctievoorschrift.png",
+      "sha256": "bea6b0bc6a41e16a28c1b5e2e0ba1e6817602e479802e37521cb365afac48c92",
+      "source_sha256": "bea6b0bc6a41e16a28c1b5e2e0ba1e6817602e479802e37521cb365afac48c92",
+      "size_bytes": 907912
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-a48e776ab50b1fb414a3-opgaven.png",
+      "sha256": "2aa54721cadb16c05a3b5a45e06d601939bdb4492588feda0db03e3202161313",
+      "source_sha256": "2aa54721cadb16c05a3b5a45e06d601939bdb4492588feda0db03e3202161313",
+      "size_bytes": 3479012
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-a48e776ab50b1fb414a3-uitwerkbijlage.png",
+      "sha256": "3c6fec536ac9ac769840b7e8ab5130092e220e1a865d5422d2c1e8d9e7863e57",
+      "source_sha256": "3c6fec536ac9ac769840b7e8ab5130092e220e1a865d5422d2c1e8d9e7863e57",
+      "size_bytes": 54125
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-aabc9d111d7b4b5ba4fc-aanvulling_correctievoorschrift.png",
+      "sha256": "33e739982f21f2ae9d021e9d0b5e13aaa3d39642a9c4a427a6c76ef2179ccad9",
+      "source_sha256": "33e739982f21f2ae9d021e9d0b5e13aaa3d39642a9c4a427a6c76ef2179ccad9",
+      "size_bytes": 133044
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-aabc9d111d7b4b5ba4fc-correctievoorschrift.png",
+      "sha256": "43010dfc8919c027e5b38c9337964da5fc5c93557791feba4a1f1dc98eb0c427",
+      "source_sha256": "43010dfc8919c027e5b38c9337964da5fc5c93557791feba4a1f1dc98eb0c427",
+      "size_bytes": 1028542
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-aabc9d111d7b4b5ba4fc-opgaven.png",
+      "sha256": "967f7737bb0ec90e3c81a10e4b93630d629e9b3eab2299bbcaf8bb9b38056374",
+      "source_sha256": "967f7737bb0ec90e3c81a10e4b93630d629e9b3eab2299bbcaf8bb9b38056374",
+      "size_bytes": 3010032
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-b2fdee7aa9f3e3a51f34-aanvulling_correctievoorschrift.png",
+      "sha256": "e7437cc61f4af10bb67c32b463a87bb89027767c9024ad752cb637724b311755",
+      "source_sha256": "e7437cc61f4af10bb67c32b463a87bb89027767c9024ad752cb637724b311755",
+      "size_bytes": 77160
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-b2fdee7aa9f3e3a51f34-correctievoorschrift.png",
+      "sha256": "2b477d38553e7e2379f47ff6ff605a977876ccd15ad101fb65d890a91cec7af2",
+      "source_sha256": "2b477d38553e7e2379f47ff6ff605a977876ccd15ad101fb65d890a91cec7af2",
+      "size_bytes": 950286
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-b2fdee7aa9f3e3a51f34-opgaven.png",
+      "sha256": "d76f9486bb1ad21d42cbd868452d8f6386f0282f1357368bff95784f6926c21c",
+      "source_sha256": "d76f9486bb1ad21d42cbd868452d8f6386f0282f1357368bff95784f6926c21c",
+      "size_bytes": 2956982
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-dec33635fcfd2ac1562f-correctievoorschrift.png",
+      "sha256": "faf49bd8e6e4b733b1e3813ef6daa2d2a17b9c44a6142a2241eaab737e88ddd8",
+      "source_sha256": "faf49bd8e6e4b733b1e3813ef6daa2d2a17b9c44a6142a2241eaab737e88ddd8",
+      "size_bytes": 920597
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-dec33635fcfd2ac1562f-opgaven.png",
+      "sha256": "729fc7d80c6734efeb62bfadde38b6714e4ba7f4d26b6e06856ca315d27a6c81",
+      "source_sha256": "729fc7d80c6734efeb62bfadde38b6714e4ba7f4d26b6e06856ca315d27a6c81",
+      "size_bytes": 2851298
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-dec33635fcfd2ac1562f-uitwerkbijlage.png",
+      "sha256": "c7d486b00953619338f5377afc92e7f66f128aa2b93fab94a30a513a19a4012b",
+      "source_sha256": "c7d486b00953619338f5377afc92e7f66f128aa2b93fab94a30a513a19a4012b",
+      "size_bytes": 100468
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-f525a72f519f8e8d725a-correctievoorschrift.png",
+      "sha256": "310794588bdd0564ac430727cd615ee7430666845824a59c8a885dd00ca04c1b",
+      "source_sha256": "310794588bdd0564ac430727cd615ee7430666845824a59c8a885dd00ca04c1b",
+      "size_bytes": 966455
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-f525a72f519f8e8d725a-opgaven.png",
+      "sha256": "59321790a733fbc9bfbbf6b212efa483a37f7a0fa2d3dc9d3f3a7d18cbf579cf",
+      "source_sha256": "59321790a733fbc9bfbbf6b212efa483a37f7a0fa2d3dc9d3f3a7d18cbf579cf",
+      "size_bytes": 3180734
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-fbb8b2b8145b9e89f6a4-correctievoorschrift.png",
+      "sha256": "57804ceb61683f6a669959b43c696d6c1bc4b02ff7d4ae341998118eb19df40a",
+      "source_sha256": "57804ceb61683f6a669959b43c696d6c1bc4b02ff7d4ae341998118eb19df40a",
+      "size_bytes": 828309
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z-boundary-fbb8b2b8145b9e89f6a4-opgaven.png",
+      "sha256": "feed49f32a6fed6a1f795b9f0a07b56f2609b43d93a40e70d799a724d356ec7d",
+      "source_sha256": "feed49f32a6fed6a1f795b9f0a07b56f2609b43d93a40e70d799a724d356ec7d",
+      "size_bytes": 3465107
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/learning-analysis/analysis-20261207T215437496422Z.json",
+      "sha256": "bcf1e08adcab5e048dc2898c2d088368b48a73af771d5ea2f4c57c4b60462d08",
+      "source_sha256": "bcf1e08adcab5e048dc2898c2d088368b48a73af771d5ea2f4c57c4b60462d08",
+      "size_bytes": 12749442
     },
     {
       "path": "examenverwerker/0.19/synced-data/learning/diagnostics.json",
