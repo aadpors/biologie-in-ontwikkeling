@@ -218,6 +218,27 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("shutdown_grace: float = 15.0", sessions)
         self.assertIn("registry.should_shutdown()", launcher)
 
+    def test_learning_analysis_reuses_unchanged_exam_visual_audits(self):
+        root = Path(__file__).parents[1]
+        backend = (root / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        visual = (root / "examenverwerker" / "visual_boundary_audit.py").read_text(encoding="utf-8")
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn("previous_visual_audit = previous_package.get", backend)
+        self.assertIn("previous_audit=previous_visual_audit", backend)
+        self.assertIn("def _manual_fragment_backfill_signature", backend)
+        self.assertIn('"unchanged_documents_skipped": 0', backend)
+        self.assertIn('"backfill_input_signature"] = backfill_input_signature', backend)
+        self.assertIn("backfill_signature_changed", backend)
+        self.assertIn("def _visual_audit_input_signature", visual)
+        self.assertIn("analysis_input_signature", visual)
+        self.assertIn("shutil.copyfile(old_overlay, new_overlay)", visual)
+        self.assertIn('"reused_image_count": reused_image_count', visual)
+        self.assertIn('"recomputed_image_count": max(0, len(items) - reused_image_count)', visual)
+        self.assertIn("visual_reused_image_count", backend)
+        self.assertIn("visual_recomputed_image_count", backend)
+        self.assertIn("ongewijzigde documenten overgeslagen", js)
+        self.assertIn("afbeeldingen hergebruikt", js)
+
     def test_analysis_button_is_in_library_and_backend_route_is_available(self):
         html = (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
         js = APP_JS.read_text(encoding="utf-8")
