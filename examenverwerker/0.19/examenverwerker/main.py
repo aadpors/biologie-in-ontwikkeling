@@ -401,6 +401,7 @@ def _record_manual_only_stitched_feedback(
     final_selections: list[dict[str, Any]],
     *,
     selection_types: set[str] | None = None,
+    backfill_input_signature: str | None = None,
 ) -> str:
     """Leg alleen de visuele eigenschappen van de laatste handmatige grenzen vast."""
     visual_index = None
@@ -437,6 +438,8 @@ def _record_manual_only_stitched_feedback(
                 selection_type=kind, visual_index=visual_index,
             )
             if feedback:
+                if backfill_input_signature:
+                    feedback["summary"]["backfill_input_signature"] = backfill_input_signature
                 _record_learning_feedback_if_changed(
                     exam_id, stages[kind], image_hash,
                     feedback["automatic"], feedback["accepted"], feedback["summary"],
@@ -508,6 +511,7 @@ def _record_paired_stitched_review_feedback(
     selections: list[dict[str, Any]],
     *,
     baseline_source: str,
+    backfill_input_signature: str | None = None,
 ) -> int:
     """Sla geldige automatische-versus-handmatige vergelijkingen per randsoort op."""
     visual_index = build_stitched_visual_index(
@@ -522,6 +526,8 @@ def _record_paired_stitched_review_feedback(
         )
         if question_feedback:
             question_feedback["summary"]["baseline_source"] = baseline_source
+            if backfill_input_signature:
+                question_feedback["summary"]["backfill_input_signature"] = backfill_input_signature
             if _record_learning_feedback_if_changed(
                 exam_id,
                 f"fragment_boundaries:{document_type}_stitched_pixels",
@@ -610,6 +616,9 @@ def _record_paired_stitched_review_feedback(
                 {"examples": accepted_context_examples},
                 {
                     "reviewed_by_user": True,
+                    **({
+                        "backfill_input_signature": backfill_input_signature,
+                    } if backfill_input_signature else {}),
                     "reviewed_boundary_count": len(accepted_context_examples),
                     "paired_boundary_count": len(automatic_context_examples),
                     "manual_reference_count": len(unmatched_context_selections),
@@ -622,6 +631,35 @@ def _record_paired_stitched_review_feedback(
     finally:
         close_visual_index(visual_index)
     return added
+
+
+def _manual_fragment_backfill_signature(
+    document_type: str,
+    document: dict[str, Any],
+    evidence: dict[str, Any],
+    selections: list[dict[str, Any]],
+    image_hash: str,
+    stitched_metadata: dict[str, Any],
+) -> str:
+    """Identificeer de exacte invoer van een handmatige grensbackfill."""
+    payload = {
+        "cache_version": "manual-fragment-backfill-v1",
+        "document_type": document_type,
+        "source_sha256": document.get("sha256"),
+        "image_sha256": image_hash,
+        "stitched_metadata": stitched_metadata,
+        "selections": selections,
+        "baseline_source": evidence.get("boundary_baseline_source"),
+        "stitched_image_sha256": evidence.get("stitched_image_sha256"),
+        "automatic_stitched_image_sha256": evidence.get("automatic_stitched_image_sha256"),
+        "boundary_baseline_image_sha256": evidence.get("boundary_baseline_image_sha256"),
+        "automatic_stitched_selections": evidence.get("automatic_stitched_selections"),
+    }
+    canonical = json.dumps(
+        payload, sort_keys=True, ensure_ascii=False,
+        separators=(",", ":"), default=str,
+    )
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
 def _backfill_manual_fragment_learning(
@@ -641,6 +679,7 @@ def _backfill_manual_fragment_learning(
         "paired_documents": 0,
         "manual_reference_documents": 0,
         "feedback_records_added": 0,
+        "unchanged_documents_skipped": 0,
         "stale_coordinate_documents_skipped": 0,
         "missing_source_or_image_skipped": 0,
         "missing_metadata_skipped": 0,
@@ -729,6 +768,43 @@ def _backfill_manual_fragment_learning(
                 continue
             totals["reviewed_documents_found"] += 1
 
+            selection_types = {
+                str(item.get("type"))
+                for item in selections
+                if item.get("type") in {"vraag", "context"}
+            }
+            required_feedback_stages = set()
+            if "vraag" in selection_types:
+                required_feedback_stages.add(
+                    f"fragment_boundaries:{document_type}_stitched_pixels"
+                )
+            if document_type == "opgaven" and "context" in selection_types:
+                required_feedback_stages.add(
+                    "fragment_boundaries:opgaven_stitched_context_pixels"
+                )
+            backfill_signature = _manual_fragment_backfill_signature(
+                document_type, document, evidence, selections,
+                image_hash, stored_metadata,
+            )
+            if required_feedback_stages:
+                latest_for_document = {
+                    str(record.get("stage") or ""): record
+                    for record in latest_feedback_snapshots(records)
+                    if str(record.get("exam_id") or "") == exam_id
+                    and str(record.get("source_hash") or "") == image_hash
+                }
+                if all(
+                    (latest_for_document.get(stage) or {}).get("summary", {}).get(
+                        "backfill_input_signature"
+                    ) == backfill_signature
+                    for stage in required_feedback_stages
+                ):
+                    # De bron-PDF, stitch, metadata, docentgrenzen en eerder
+                    # berekende leerfeedback zijn identiek; geen PDF-render of
+                    # visual-index meer opbouwen voor dit document.
+                    totals["unchanged_documents_skipped"] += 1
+                    continue
+
             # Gebruik alleen de op deze exacte afbeelding vastgelegde baseline.
             baseline: list[dict[str, Any]] = []
             baseline_source = "manual_only"
@@ -772,6 +848,7 @@ def _backfill_manual_fragment_learning(
                         exam_id, document_type, image_hash, source_path,
                         stitched_path, metadata, white_rows, baseline, selections,
                         baseline_source=baseline_source,
+                        backfill_input_signature=backfill_signature,
                     )
                     totals["feedback_records_added"] += added
                     totals["paired_documents"] += 1
@@ -785,17 +862,13 @@ def _backfill_manual_fragment_learning(
                     paired_saved = False
 
             if not paired_saved:
-                selection_types = {
-                    str(item.get("type"))
-                    for item in selections
-                    if item.get("type") in {"vraag", "context"}
-                }
                 if selection_types:
                     before = len(records)
                     _record_manual_only_stitched_feedback(
                         exam_id, document_type, image_hash,
                         source_path, stitched_path, metadata, white_rows,
                         selections, selection_types=selection_types,
+                        backfill_input_signature=backfill_signature,
                     )
                     updated_records = STORE.list_fragment_feedback()
                     totals["feedback_records_added"] += max(
