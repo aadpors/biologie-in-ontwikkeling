@@ -1,3 +1,15 @@
+# Examenverwerker 0.19.37
+
+## 0.19.37 — server start- en afsluitcyclus gekoppeld aan browsertabbladen
+- Open de browser pas nadat Uvicorn de socket heeft geopend en de volledige applicatiestartup heeft afgerond.
+- Registreer elke geopende browsertab met een eigen document-ID; meerdere tabs houden de lokale server actief.
+- Meld tabsluiting met `pagehide` en een kleine `sendBeacon`; een fetch met keepalive is de terugval.
+- Sluit de server na een herstelperiode van 15 seconden zonder actieve tabs. Hierdoor overleeft een normale paginavernieuwing.
+- Gebruik een heartbeat elke 15 seconden; een browser die onverwacht verdwijnt, wordt na vijf minuten zonder heartbeat opgeruimd.
+- Laat de console bij normale serverafsluiting vanzelf eindigen. Ctrl+C blijft beschikbaar als noodstop.
+- Neem de twee nieuwe runtime-modules mee in rollback-bescherming en in de handmatige herstelprocedure.
+- Voeg regressietests toe voor readiness, meerdere tabs, herladen, heartbeat-timeout en gecontroleerd afsluiten.
+
 # Examenverwerker 0.19.36
 
 ## 0.19.36 — meerledige gesloten classificatievragen herkennen
