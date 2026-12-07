@@ -1,4 +1,4 @@
-# Examenverwerker 0.19.36 — zelfstandige Windows-startprocedure.
+# Examenverwerker 0.19.38 — zelfstandige Windows-startprocedure.
 # Start de geïntegreerde Examenverwerker op Windows.
 # Python 3.12 wordt bewust gekozen omdat de lokale OCR-engine ONNX Runtime
 # nodig heeft en daarvoor op Windows stabiele Python 3.12-wheels beschikbaar
@@ -139,7 +139,7 @@ if (-not $Port) {
 }
 
 Write-Host ''
-Write-Host "Examenverwerker 0.19.37 initialiseren op http://127.0.0.1:$Port"
+Write-Host "Examenverwerker 0.19.38 initialiseren op http://127.0.0.1:$Port"
 Write-Host 'De webpagina opent zodra de server volledig gereed is.'
 Write-Host 'De server sluit automatisch wanneer het laatste browsertabblad wordt gesloten.'
 Write-Host 'Ctrl+C blijft beschikbaar als noodstop.'
