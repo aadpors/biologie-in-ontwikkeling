@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import shutil
 from pathlib import Path
 from statistics import median
 from typing import Any
@@ -40,6 +41,98 @@ def _sha256_file(path: Path) -> str:
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def _visual_audit_input_signature(
+    exam: dict[str, Any],
+    document: dict[str, Any],
+    document_type: str,
+    image_hash: str,
+    source_path: Path,
+    metadata_path: Path,
+    records: list[dict[str, Any]],
+) -> str:
+    """Maak een cache-identiteit van alle invoer die de visuele audit beïnvloedt.
+
+    De hash bevat alleen de relevante examendocumenten, stitchmetadata,
+    vastgelegde docentgrenzen, automatische nulmeting en grensfeedback.
+    Een wijziging in één van deze onderdelen dwingt een nieuwe berekening af.
+    """
+    exam_id = str(exam.get("id") or "")
+    step_key = _DOCUMENT_STEP_KEYS[document_type]
+    evidence = (
+        (exam.get("steps") or {}).get(step_key) or {}
+    ).get("evidence") or {}
+    relevant_stages = {
+        f"fragment_boundaries:{document_type}_stitched_pixels",
+    }
+    if document_type == "opgaven":
+        relevant_stages.add("fragment_boundaries:opgaven_stitched_context_pixels")
+
+    relevant_feedback = []
+    for record in records:
+        if (
+            str(record.get("exam_id") or "") != exam_id
+            or str(record.get("stage") or "") not in relevant_stages
+        ):
+            continue
+        relevant_feedback.append({
+            "stage": record.get("stage"),
+            "source_hash": record.get("source_hash"),
+            "feedback_id": record.get("feedback_id", record.get("id")),
+            "automatic": record.get("automatic"),
+            "accepted": record.get("accepted"),
+            "summary": record.get("summary"),
+        })
+    relevant_feedback.sort(key=lambda item: (
+        str(item.get("stage") or ""),
+        str(item.get("source_hash") or ""),
+        str(item.get("feedback_id") or ""),
+    ))
+
+    def file_stat(path: Path) -> dict[str, int] | None:
+        try:
+            stat = path.stat()
+        except OSError:
+            return None
+        return {"size": int(stat.st_size), "mtime_ns": int(stat.st_mtime_ns)}
+
+    payload = {
+        "cache_version": "visual-boundary-audit-v1",
+        "exam_key": _stable_exam_key(exam),
+        "document_type": document_type,
+        "document_sha256": document.get("sha256"),
+        "source_stat": file_stat(source_path),
+        "image_sha256": image_hash,
+        "metadata_stat": file_stat(metadata_path),
+        "metadata": {
+            "level": (exam.get("metadata") or {}).get("level"),
+            "year": (exam.get("metadata") or {}).get("year"),
+            "period": (exam.get("metadata") or {}).get("period"),
+        },
+        "step_status": (
+            (exam.get("steps") or {}).get(step_key) or {}
+        ).get("status"),
+        "evidence": {
+            key: evidence.get(key)
+            for key in (
+                "stitched_reviewed",
+                "stitched_selections",
+                "stitched_image_sha256",
+                "automatic_stitched_image_sha256",
+                "boundary_baseline_image_sha256",
+                "boundary_baseline_source",
+                "automatic_stitched_selections",
+                "boundary_overrides",
+            )
+        },
+        "feedback": relevant_feedback,
+    }
+    canonical = json.dumps(
+        payload, sort_keys=True, ensure_ascii=False,
+        separators=(",", ":"), default=str,
+    )
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
 def _stable_exam_key(exam: dict[str, Any]) -> str | None:
@@ -506,6 +599,7 @@ def build_visual_boundary_audit(
     analysis_root: Path,
     analysis_stamp: str,
     feedback_records: list[dict[str, Any]] | None = None,
+    previous_audit: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Vergelijk per stitched afbeelding de automatische baseline en de laatste docentgrenzen.
 
@@ -521,6 +615,11 @@ def build_visual_boundary_audit(
     analysis_root = Path(analysis_root).resolve()
     analysis_root.mkdir(parents=True, exist_ok=True)
     records = feedback_records or []
+    previous_items = {
+        (str(item.get("exam_key") or ""), str(item.get("document_type") or "")): item
+        for item in ((previous_audit or {}).get("items") or [])
+        if isinstance(item, dict)
+    }
 
     items: list[dict[str, Any]] = []
     missing_images: list[dict[str, Any]] = []
@@ -618,6 +717,93 @@ def build_visual_boundary_audit(
             coordinate_match: bool | None = (
                 image_hash == stored_image_hash if stored_image_hash else None
             )
+            input_signature = _visual_audit_input_signature(
+                exam, document, document_type, image_hash,
+                source_path, metadata_path, records,
+            )
+
+            # Hergebruik de vorige visuele uitkomst wanneer alle relevante
+            # invoer gelijk is. Ook de overlay wordt naar de nieuwe rapport-
+            # tijdstempel gekopieerd, zodat elk bewaard rapport zelfstandig
+            # zijn visuele bewijsstukken behoudt.
+            cached_item = previous_items.get((exam_key, document_type))
+            cache_reusable = (
+                isinstance(cached_item, dict)
+                and cached_item.get("analysis_input_signature") == input_signature
+            )
+            cached_overlay_name = str(
+                cached_item.get("overlay_filename") or ""
+            ) if cache_reusable else ""
+            if cache_reusable and cached_overlay_name:
+                old_overlay = (analysis_root / cached_overlay_name).resolve()
+                if (
+                    old_overlay.parent != analysis_root
+                    or not old_overlay.is_file()
+                ):
+                    cache_reusable = False
+
+            if cache_reusable:
+                reused_item = dict(cached_item)
+                reused_item["analysis_input_signature"] = input_signature
+                if cached_overlay_name:
+                    new_overlay_name = (
+                        f"analysis-{analysis_stamp}-boundary-{exam_key}-{document_type}.png"
+                    )
+                    new_overlay = analysis_root / new_overlay_name
+                    try:
+                        shutil.copyfile(old_overlay, new_overlay)
+                    except OSError:
+                        cache_reusable = False
+                    else:
+                        reused_item["overlay_filename"] = new_overlay_name
+                        reused_item["overlay_sha256"] = (
+                            reused_item.get("overlay_sha256")
+                            or _sha256_file(new_overlay)
+                        )
+
+            if cache_reusable:
+                items.append(reused_item)
+                total_boundaries += len(reused_item.get("boundaries") or [])
+                if reused_item.get("overlay_filename"):
+                    overlay_count += 1
+                if reused_item.get("coordinate_match") is False:
+                    stale_image_count += 1
+                elif (
+                    reused_item.get("coordinate_match") is None
+                    and int(reused_item.get("manual_fragment_count") or 0) > 0
+                ):
+                    unverified_coordinate_image_count += 1
+                if (
+                    reused_item.get("review_status") == "reviewed"
+                    and reused_item.get("coordinate_match") is True
+                    and reused_item.get("metadata_dimensions_match") is True
+                ):
+                    reviewed_image_count += 1
+                baseline = reused_item.get("boundary_baseline_source")
+                if baseline == "captured_displayed_proposal":
+                    captured_baseline_count += 1
+                elif baseline == "historical_review_feedback_verified":
+                    historical_baseline_count += 1
+                elif baseline == "reconstructed_current_detector":
+                    reconstructed_baseline_count += 1
+                comparison = reused_item.get("comparison") or {}
+                if int(comparison.get("matched_fragment_count") or 0) > 0:
+                    compared_image_count += 1
+                page_mismatch_fragment_count += int(
+                    comparison.get("page_mismatch_fragment_count") or 0
+                )
+                page_unverified_fragment_count += int(
+                    comparison.get("page_unverified_fragment_count") or 0
+                )
+                for detail in comparison.get("details") or []:
+                    if not isinstance(detail, dict):
+                        continue
+                    if isinstance(detail.get("top_delta_pixels"), (int, float)):
+                        all_start_offsets.append(detail["top_delta_pixels"])
+                    if isinstance(detail.get("bottom_delta_pixels"), (int, float)):
+                        all_end_offsets.append(detail["bottom_delta_pixels"])
+                continue
+
             if coordinate_match is False:
                 stale_image_count += 1
             elif coordinate_match is None and manual_selections:
@@ -875,6 +1061,7 @@ def build_visual_boundary_audit(
                 "boundaries": manual_boundaries,
                 "overlay_filename": overlay_filename,
                 "overlay_sha256": overlay_hash,
+                "analysis_input_signature": input_signature,
             })
             if image is not None:
                 image.close()
