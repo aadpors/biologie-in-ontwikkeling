@@ -9,7 +9,7 @@ $ErrorActionPreference = 'Stop'
 $appRoot = Split-Path -Parent $PSScriptRoot
 # Houd de verwachte pakketversie op één plek, zodat een versie-update niet
 # ongemerkt een verouderde controle achterlaat.
-$expectedVersion = '0.19.34'
+$expectedVersion = '0.19.35'
 $testData = Join-Path $appRoot 'test-data'
 $stdoutLog = Join-Path $env:RUNNER_TEMP 'examenverwerker-windows-smoke.stdout.log'
 $stderrLog = Join-Path $env:RUNNER_TEMP 'examenverwerker-windows-smoke.stderr.log'

@@ -59,7 +59,8 @@ from .learning import (question_start_features, build_learning_profile, learned_
                        apply_stitched_boundary_learning,
                        apply_stitched_context_learning, stitched_boundary_layout_features,
                        build_stitched_boundary_feedback, build_manual_boundary_reference_feedback,
-                       apply_stitched_manual_reference_learning, build_context_range_feedback)
+                       apply_stitched_manual_reference_learning, build_context_range_feedback,
+                       restore_question_context_overlaps)
 from .github_sync import (DEFAULT_BRANCH, GitHubSyncError,
                           get_status as get_github_sync_status,
                           restore_remote_data,
@@ -2612,6 +2613,13 @@ def get_stitched_opgaven(exam_id: str):
         )
         displayed_baseline = _apply_manual_reference_to_new_proposals(
             source, target, metadata, "opgaven", displayed_baseline, white_rows
+        )
+        # Grensleren en contextleren verschuiven hun eigen fragmenttype
+        # onafhankelijk. Herstel uitsluitend deelnemers aan een hierdoor
+        # ontstane overlap naar de oorspronkelijke, overlapvrije detectie.
+        # Opgeslagen docentselecties lopen nooit door deze helper.
+        displayed_baseline = restore_question_context_overlaps(
+            displayed_baseline, detector_baseline
         )
         baseline_source = "captured_displayed_proposal"
 

@@ -4,7 +4,7 @@
 
 Versie 0.19.34 verbetert stap 3 (vraagfragmenten opgaven). De normalisatie gebruikt absolute coördinaten van de volledige lange afbeelding en de bronpagina van elke vraagstart. Wanneer een afzonderlijk contextvoorstel op de volgende bronpagina aantoonbaar binnen de automatische uitsnede van de vorige vraag valt, wordt de ondergrens verplaatst naar de laatste volledig witte pixelrij vóór dat contextblok. Een eventuele voortzetting van de vraag vóór het contextblok blijft behouden. Zonder afzonderlijk contextbewijs wordt een vraag niet alleen vanwege een paginawissel afgekapt; echte meerpagina-vragen blijven mogelijk. Vraag- en contextfragmenten overlappen niet.
 
-De normale portable programmaupdate wordt na de geslaagde GitHub Actions-controle aangeboden als artifact **examenverwerker-0.19.34**. Dit is geen wegwerp-testbibliotheek: het pakket bevat de programmabestanden en `start.bat`, maar geen examens, gesynchroniseerde leerdata, lokale database of persoonlijke synchronisatie-instellingen.
+De normale portable programmaupdate wordt na de geslaagde GitHub Actions-controle aangeboden als artifact **examenverwerker-0.19.35**. Dit is geen wegwerp-testbibliotheek: het pakket bevat de programmabestanden en `start.bat`, maar geen examens, gesynchroniseerde leerdata, lokale database of persoonlijke synchronisatie-instellingen.
 
 Sluit de Examenverwerker voordat je de update uitpakt. Pak de inhoud uit in de bestaande programmamap en overschrijf de programmabestanden. Laat bestaande data- en synchronisatiebestanden ongemoeid. Start daarna zoals gebruikelijk met `start.bat`; de bestaande examenbibliotheek blijft buiten het updatepakket.
 
@@ -188,7 +188,7 @@ automatisch de normale portable Windows-update. Open de
 [workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml),
 selecteer de meest recente geslaagde run voor branch
 `bouw/examenverwerker-0.19-voorzichtig` en download het artifact
-**examenverwerker-0.19.34**. Het artifact bevat de programmabestanden direct
+**examenverwerker-0.19.35**. Het artifact bevat de programmabestanden direct
 (geen tweede ZIP), inclusief `start.bat`; `start-test.bat` is niet opgenomen.
 
 Sluit de bestaande applicatie, pak de bestanden uit in de bestaande
@@ -201,7 +201,7 @@ blijven buiten het updatepakket.
 
 - Start de applicatie vanuit deze map met `start.bat` of `start.ps1`. De scripts tonen bij het starten de versie en de lokale URL.
 - De startprocedure zoekt een vrije poort vanaf 8000 tot en met 8010. Als bijvoorbeeld een oudere instantie nog op poort 8000 draait, wordt deze niet afgesloten; de nieuwe instantie start op 8001. De browser wordt naar de nieuwe instantie geleid.
-- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.34** staan.
+- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.35** staan.
 - Als geen vrije poort wordt gevonden, sluit dan een oude lokale examenverwerker en start opnieuw. Er worden nooit automatisch bestaande processen beëindigd.
 
 
@@ -251,7 +251,7 @@ Gebruik de eenmalige herstelprocedure. Deze omzeilt de verouderde updater en de 
 1. Sluit de Examenverwerker volledig af.
 2. Download [repair-analysis-ui.ps1](https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.19-voorzichtig/examenverwerker/0.19/tools/repair-analysis-ui.ps1) naar de map `tools` van je bestaande installatie.
 3. Open PowerShell in de hoofdmap van Examenverwerker 0.19 (de map waarin `start.bat` staat) en voer uit: `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\repair-analysis-ui.ps1`.
-4. Ga alleen verder wanneer het script **HERSTEL GESLAAGD** en versie **0.19.34** meldt. Start daarna `start.bat`.
+4. Ga alleen verder wanneer het script **HERSTEL GESLAAGD** en versie **0.19.35** meldt. Start daarna `start.bat`.
 
 Het script stopt zonder wijzigingen wanneer het niet de juiste programmamap herkent of wanneer een bewuste rollbackpauze actief is. Het maakt terugvalkopieën in `%LOCALAPPDATA%\Examenverwerker\repair-backups\`. De SQLite-database, examenbestanden, synchronisatiegegevens en virtuele omgeving worden niet gewijzigd.
 

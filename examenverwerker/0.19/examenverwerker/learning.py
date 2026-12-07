@@ -1484,3 +1484,116 @@ def apply_stitched_context_learning(
         adjusted,
         key=lambda item: (float(item.get("top", 0)), 0 if item.get("type") == "context" else 1),
     )
+
+
+def restore_question_context_overlaps(
+    selections: list[dict[str, Any]],
+    detector_baseline: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Undo learned boundary moves that make question and context fragments overlap.
+
+    Learning and manual-reference hints adjust question and context edges
+    independently. Restore only participants in resulting conflicts to their
+    original, normalised detector coordinates. Unrelated learned improvements
+    remain intact. This is for new automatic proposals only, never saved
+    teacher selections.
+    """
+    current = [dict(item) for item in selections]
+    baseline: dict[str, dict[str, Any]] = {}
+
+    def valid_bounds(item: dict[str, Any]) -> tuple[float, float]:
+        top, bottom = item.get("top"), item.get("bottom")
+        if (
+            not isinstance(top, (int, float)) or isinstance(top, bool)
+            or not isinstance(bottom, (int, float)) or isinstance(bottom, bool)
+            or float(bottom) <= float(top)
+        ):
+            raise ValueError("Vraag-/contextfragment heeft ongeldige grenzen.")
+        return float(top), float(bottom)
+
+    def has_cross_type_overlap(items: list[dict[str, Any]]) -> bool:
+        questions = [item for item in items if item.get("type") == "vraag"]
+        contexts = [item for item in items if item.get("type") == "context"]
+        for question in questions:
+            q_top, q_bottom = valid_bounds(question)
+            for context in contexts:
+                c_top, c_bottom = valid_bounds(context)
+                if min(q_bottom, c_bottom) > max(q_top, c_top):
+                    return True
+        return False
+
+    for item in detector_baseline:
+        if item.get("type") not in {"vraag", "context"}:
+            continue
+        identifier = item.get("id")
+        if not isinstance(identifier, str) or not identifier:
+            raise ValueError("Automatisch fragment mist een stabiele selectie-id.")
+        if identifier in baseline:
+            raise ValueError(f"Dubbele selectie-id in automatische nulmeting: {identifier}.")
+        valid_bounds(item)
+        baseline[identifier] = item
+
+    if has_cross_type_overlap(detector_baseline):
+        raise ValueError(
+            "De oorspronkelijke automatische vraag- en contextfragmenten overlappen; "
+            "de nulmeting is niet veilig als herstelbasis."
+        )
+
+    current_ids: set[str] = set()
+    for item in current:
+        if item.get("type") not in {"vraag", "context"}:
+            continue
+        identifier = item.get("id")
+        if not isinstance(identifier, str) or not identifier:
+            raise ValueError("Automatisch fragment mist een stabiele selectie-id.")
+        if identifier in current_ids:
+            raise ValueError(f"Dubbele selectie-id in automatische voorstellen: {identifier}.")
+        current_ids.add(identifier)
+        valid_bounds(item)
+
+    # Restore repeatedly: moving one fragment back can expose a second
+    # conflict that was hidden by the first learned move.
+    restored_ids: set[str] = set()
+    while True:
+        questions = [item for item in current if item.get("type") == "vraag"]
+        contexts = [item for item in current if item.get("type") == "context"]
+        conflicts: set[str] = set()
+        for question in questions:
+            q_top, q_bottom = valid_bounds(question)
+            for context in contexts:
+                c_top, c_bottom = valid_bounds(context)
+                if min(q_bottom, c_bottom) > max(q_top, c_top):
+                    conflicts.add(str(question["id"]))
+                    conflicts.add(str(context["id"]))
+        if not conflicts:
+            break
+
+        changed = False
+        for item in current:
+            identifier = str(item.get("id") or "")
+            if identifier not in conflicts or identifier in restored_ids:
+                continue
+            original = baseline.get(identifier)
+            if original is None:
+                raise ValueError(
+                    f"Overlapguard kan selectie {identifier} niet naar de nulmeting terugzetten."
+                )
+            if original.get("type") != item.get("type"):
+                raise ValueError(f"Fragmenttype van selectie {identifier} wijkt af van de nulmeting.")
+            original_top, original_bottom = valid_bounds(original)
+            item["top"], item["bottom"] = original_top, original_bottom
+            item["overlap_guard_reverted"] = True
+            restored_ids.add(identifier)
+            changed = True
+        if not changed:
+            raise ValueError(
+                "Vraag- en contextfragmenten blijven overlappen na herstel naar de automatische nulmeting."
+            )
+
+    if has_cross_type_overlap(current):
+        raise ValueError("De automatische voorstellen bevatten nog vraag/context-overlap.")
+
+    return sorted(
+        current,
+        key=lambda item: (float(item.get("top", 0)), 0 if item.get("type") == "context" else 1),
+    )

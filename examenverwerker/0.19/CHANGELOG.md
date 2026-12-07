@@ -1,3 +1,13 @@
+# Examenverwerker 0.19.35
+
+## 0.19.35 — bewaak scheiding na het leren van fragmentgrenzen
+- Controleer vraag/context-grenzen opnieuw nadat vraaggrensleren, contextgrensleren en handmatige visuele referenties zijn toegepast.
+- Wanneer die onafhankelijke correcties een overlap veroorzaken, herstel alleen de betrokken fragmenten naar hun oorspronkelijke, genormaliseerde automatische grenzen.
+- Behoud leerverbeteringen van fragmenten die niet aan de overlap deelnemen.
+- Herhaal de controle wanneer het terugzetten van één fragment een tweede conflict blootlegt.
+- Laat opgeslagen docentselecties, bron-PDF's en eerder vastgelegde automatische nulmetingen ongemoeid.
+- Voeg regressietests toe voor grote overlaps, kettingeffecten, meerdere conflicten en behoud van niet-betrokken correcties.
+
 # Examenverwerker 0.19.34
 
 ## 0.19.34 — vraag- en contextgrenzen op de lange opgavenafbeelding

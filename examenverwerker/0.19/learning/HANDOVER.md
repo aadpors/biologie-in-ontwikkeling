@@ -6,14 +6,14 @@
 
 - Repository: aadpors/biologie-in-ontwikkeling
 - Werkbranch: bouw/examenverwerker-0.19-voorzichtig
-- Actuele programmaversie op de branch: **Examenverwerker 0.19.34**.
+- Actuele programmaversie op de branch: **Examenverwerker 0.19.35** (CI-validatie volgt op deze commit).
 - Versiecommit 0.19.34: 6023189c33a1ffb3113f6dcb5f7d8e4a4438f19e, 6 december 2026 21:49:28 UTC.
 - Herstel van de Windows-versiecontrole: 81814823076e28eacc429d0396cdd9ff073b751f; correctie van de versiecontracttest: 2b63bf4c7f72e6adcfdf04d51bfffbec00fcda20.
 - De eerste stap-3-paginagrenscorrectie (f7b3ceee03e2598de66342b55583390b333c46c9) is tijdens diagnose aangescherpt. De definitieve overlapcorrectie staat in commit 0f42a941a1a7f2b867e06bc9caa58298f108a337; vier gerichte regressietests staan in commit 9fcd8205f8112f5bf00a2645fdcbd5033f3cc952; de productie-equivalente diagnose staat in commit f9d45f0fff66b8a2f3dfa19a81fca305f498b154.
-- Nieuwste gecontroleerde datasynchronisatie: commit `2eeffd76a463fcc6b74da29e6d19942d84809ae1`, batch 3/3, **7 december 2026 07:10:36 UTC** (batch 1/3: `0da697be755485138f218a80fea33a8879c6d4a1`; batch 2/3: `ae32be864eb765c83cbc11d90e0e95871752422b`).
-- Manifestblob SHA: `f03a1b708a188bbd75446373758687c1b51bad83`; manifest: **4.180 bestanden**.
-- Leerdata-exportblob SHA: `f49c56a44434bf721eee820830d44c34ea665c65`.
-- Diagnostiekblob SHA: `8cd46e8903b9d8211dc8439c4670aa48a3451b14`.
+- Nieuwste gecontroleerde datasynchronisatie: commit `99d38322323b90cbaaff9bbe9cd2fe36769bfa30`, batch 11/11, **7 december 2026 14:20:04 UTC**.
+- Manifestblob SHA: `e240d383146f43ad25859b09e31682aeb353e439`; manifest: **4.481 bestanden**.
+- Leerdata-exportblob SHA: `12c2d5db8f83b2cce59d62883244666ddf83e539`.
+- Diagnostiekblob SHA: `39f921747d9d431b86a50486ea453c4972f65c17`.
 - Nieuwste handmatige analysepakket: analysis-20261206T212236669240Z.json, blob SHA a7cc352b1bd7c7326f7d7adc302a1ba9248b0f59. Gegenereerd op 6 december 2026 21:22:36 UTC met appversie 0.19.33. Het pakket bevat de laatst gesynchroniseerde docentgrenzen, maar is vóór de nieuwe codecorrectie van 0.19.34 gemaakt.
 - PR #44 blijft open en draft; er is niets naar main samengevoegd of uitgerold.
 
@@ -27,8 +27,8 @@ De leerdata-export bevat 16 examenrecords. De inhoudelijke voortgang moet uit de
 |---|---:|---|
 | Examenrecords in de leerdata-export | 16 | Alle records hebben nu ten minste metadata en/of workflowdata; geen holdoutrecord |
 | Beoordeelde/reviewed records | 16 | Records met inhoudelijke workflowdata; geen maat voor volledige verwerking |
-| Volledig verwerkte examens | **14** | Alle 15 inhoudelijke workflowstappen zijn afgerond |
-| Gedeeltelijk verwerkt | 2 | HAVO 2023 tijdvak 1 en HAVO 2023 tijdvak 2 |
+| Volledig verwerkte examens | **15** | Alle 15 inhoudelijke workflowstappen zijn afgerond |
+| Gedeeltelijk verwerkt | 1 | HAVO 2023 tijdvak 2 |
 | Holdout/source-only | 0 | Geen holdoutrecord meer in de actuele export |
 | Historische feedbackrecords | 215 | Inclusief eerdere revisies; geen aantal onafhankelijke examens |
 
@@ -55,17 +55,17 @@ De metadataregistratie is daarnaast aanwezig.
 | HAVO 2024 tijdvak 2 | fbb8b2b8145b9e89f6a4 |
 | HAVO 2025 tijdvak 2 | 6c725b2b6305bb4deb8d |
 | **HAVO 2025 tijdvak 1** | **a48e776ab50b1fb414a3** |
+| **HAVO 2023 tijdvak 1** | **02bc2c7b77e88f1a4a02** |
 
 ### 2.2 Gedeeltelijk verwerkt
 
 | Examen | exam_key | Vastgestelde voortgang |
 |---|---|---|
-| HAVO 2023 tijdvak 1 | 02bc2c7b77e88f1a4a02 | Metadata en opgaven_starts afgerond; overige inhoudelijke stappen nog niet afgerond |
 | HAVO 2023 tijdvak 2 | 7460367b61ceebaac46b | Metadata en opgaven_starts afgerond; overige inhoudelijke stappen nog niet afgerond |
 
 ### 2.3 Holdout/source-only
 
-Er zijn **geen** holdout/source-only records in de synchronisatie van 7 december 2026 (`holdout_candidate_count = 0`). HAVO 2023 tijdvak 1 is niet langer source-only: metadata en opgaven_starts zijn inmiddels afgerond, maar het examen is nog niet volledig verwerkt.
+Er zijn **geen** holdout/source-only records in de synchronisatie van 7 december 2026 (`holdout_candidate_count = 0`). HAVO 2023 tijdvak 1 is inmiddels volledig verwerkt.
 
 De manifestinventaris telt bestanden en bron-/derived-mappen; deze aantallen zijn geen aantallen volledig verwerkte examens. Gebruik voor leerbeslissingen de 16 examenrecords uit de bevestigde export en de stapstatussen.
 
@@ -87,31 +87,31 @@ De manifestinventaris telt bestanden en bron-/derived-mappen; deze aantallen zij
 
 Een examen is reviewed/training eligible zodra ten minste één inhoudelijke workflowstap afgerond is. reviewed_exam_count is dus geen maat voor volledige verwerking.
 
-De actuele bevestigde leerdata-export (synchronisatie 7 december 2026) bevat:
+De actuele bevestigde leerdata-export (synchronisatie 7 december 2026, 14:20 UTC) bevat:
 - exam_count = 16
 - reviewed_exam_count = 16
 - holdout_candidate_count = 0
-- feedback_record_count = 215
+- feedback_record_count = 223
 
 De actuele stapdekking uit diagnostics.json:
-- 14 examens hebben alle 15 inhoudelijke stappen afgerond.
+- 15 examens hebben alle 15 inhoudelijke stappen afgerond.
 - 16 examens hebben metadata en opgaven_starts afgerond.
-- 14 examens hebben opgaven_analyse, opgaven_fragments en de overige inhoudelijke stappen afgerond.
-- HAVO 2023 tijdvak 1 en HAVO 2023 tijdvak 2 zijn de twee gedeeltelijk verwerkte examens.
+- 15 examens hebben opgaven_analyse, opgaven_fragments en de overige inhoudelijke stappen afgerond.
+- HAVO 2023 tijdvak 2 is het enige gedeeltelijk verwerkte examen.
 - Er is geen holdout/source-only record meer.
 
 Gebruik reviewed_exam_count nooit als maat voor volledige verwerking. Controleer de afzonderlijke stapstatussen en gebruik de definitie uit §2.1.
 
 Ook:
-- De 215 feedbackrecords tellen historische feedbackrecords inclusief eerdere revisies; dit is geen aantal actuele reviews.
+- De 223 feedbackrecords tellen historische feedbackrecords inclusief eerdere revisies; dit is geen aantal actuele reviews.
 - Gebruik voor onafhankelijke voorbeelden uitsluitend de laatste review per examen, taak en bronbestand.
 - Historische revisies blijven beschikbaar voor audit, maar tellen niet opnieuw als onafhankelijke voorbeelden.
 
 ## 5. Huidige leerdata voor vraagfragmenten en de visuele grenscontrole
 
 De nieuwste inhoudsvrije diagnostiek bevat:
-- Vraagfragmentgrenzen opgaven: **927 observaties** uit **14 onafhankelijke examens**.
-- Contextgrenzen opgaven: **362 observaties** uit **14 onafhankelijke examens**.
+- Vraagfragmentgrenzen opgaven: **975 observaties** uit **15 onafhankelijke examens**.
+- Contextgrenzen opgaven: **385 observaties** uit **15 onafhankelijke examens**.
 - Vraagstarts opgaven: **1.045 observaties** in de laatste reviews uit **15 onafhankelijke examens** (diagnostiek); 16 examens hebben de workflowstap afgerond. Dit is uitgebreid ten opzichte van de eerdere 859 kandidaten uit 13 examens.
 - De actuele visuele familieanalyse voor opgaven-vraaggrenzen bevat **278 families**, waarvan **57** voldoende bewijs hebben om in het leerproces actief te zijn: 28 bovenrandfamilies en 29 onderrandfamilies.
 - Drempel voor een actieve visuele familie: minimaal vijf vergelijkbare grenzen uit minimaal drie onafhankelijke examens.
@@ -119,7 +119,7 @@ De nieuwste inhoudsvrije diagnostiek bevat:
 - Die audit registreert 91 bronpaginamismatches in alle documenttypen samen; 0 niet-verifieerbare grenscoördinaten, 1 afbeelding met verouderde opgeslagen coördinaten en 3 ontbrekende afbeeldingen.
 - De 11 vergeleken afbeeldingen gebruiken daadwerkelijk vastgelegde automatische voorstellen; er zijn geen achteraf gereconstrueerde nulmetingen gebruikt.
 
-De aantallen voor vraag- en contextfragmentgrenzen zijn ongewijzigd in de synchronisatie van 7 december: die synchronisatie voegde geen nieuwe stap-3-fragmentreviews toe. Ze blijven dus de beschikbare fragmentfeedback vóór toepassing van de 0.19.34-correctie. Zie §24 voor de analyse van stap 3.
+De synchronisatie van 7 december om 14:20 UTC bevat nieuwe stap-3-feedback van HAVO 2023 tijdvak 1. Zie §26 voor de overlap-audit en de correctie op de toepassing van de geleerde grensverschuivingen.
 
 Belangrijk:
 - De top- en onderrand moeten afzonderlijk worden geleerd; gebruik geen universele pixeloffset.
@@ -917,7 +917,7 @@ De foutmeldingen tijdens eerdere CI-runs zijn opgelost:
 - Vraagfragmentgrenzen opgaven blijven 927 observaties uit 14 onafhankelijke examens.
 - Contextgrenzen opgaven blijven 362 observaties uit 14 onafhankelijke examens.
 - De synchronisatie heeft geen nieuwe vraagfragment- of contextfragmentreviews toegevoegd. De nieuwe HAVO 2023 tijdvak 1-stitch bevat nog geen afgeronde stap-3-review.
-- De 215 feedbackrecords en 122 laatste reviewrecords zijn historische/actuele reviewtellingen volgens de diagnostiek; gebruik uitsluitend de laatste review per examen, taak en bronbestand als onafhankelijke leerwaarneming.
+- De 223 feedbackrecords en 128 laatste reviewrecords zijn historische/actuele reviewtellingen volgens de diagnostiek; gebruik uitsluitend de laatste review per examen, taak en bronbestand als onafhankelijke leerwaarneming.
 
 ### Besluit en vervolg
 - De 0.19.34-correctie voor stap 3 is technisch gevalideerd door CI (413 Python-tests, productie-equivalente VWO 2026 tijdvak 2-diagnose met 39 vraagfragmenten, 24 contextfragmenten en nul overlap, plus Windows-startcontrole). Het normale updateartifact is `examenverwerker-0.19.34`, artifact-ID `16012096655`, uit workflowrun `47707994536`.
@@ -925,3 +925,35 @@ De foutmeldingen tijdens eerdere CI-runs zijn opgelost:
 - Eerstvolgende inhoudelijke leeractie: zodra een volgend examen met 0.19.34 volledig door stap 3 is beoordeeld en gesynchroniseerd, vergelijk de oorspronkelijke getoonde automatische grenzen met de definitieve docentgrenzen op de volledige stitched-afbeelding. Controleer absolute y-posities, bronpaginamapping, top- en onderrand afzonderlijk en vooral de overlap met context op de volgende bronpagina.
 - Tot die praktijkvergelijking zijn geen verdere detectorwijzigingen gerechtvaardigd. De docentgrenzen blijven leidend; geen historische docentselecties of bronbestanden zijn aangepast.
 - PR #44 blijft open, draft en ongefuseerd.
+
+
+## 26. Werklog vervolg — overlap tussen automatische vraag- en contextfragmenten (7 december 2026)
+
+### Nieuwe verwerking en synchronisatie
+- Nieuw volledig verwerkt examen: **HAVO 2023 tijdvak 1**, exam_key `02bc2c7b77e88f1a4a02`. Dit brengt het aantal volledig verwerkte examens op 15; HAVO 2023 tijdvak 2 blijft het enige gedeeltelijk verwerkte examen.
+- Synchronisatiebranch-head: `99d38322323b90cbaaff9bbe9cd2fe36769bfa30`, 7 december 2026 14:20:04 UTC. Manifest telt 4.481 bestanden; leerdata-export bevat 16 examens en 223 historische feedbackrecords.
+- Nieuw analysepakket: `analysis-20261207T141531756999Z.json`, gegenereerd met appversie 0.19.34 op 7 december om 14:15:31.756999 UTC.
+
+### Reproduceerbare overlap-audit
+- De stitched-opgavenafbeelding van HAVO 2023 tijdvak 1 is 745 × 18.119 pixels, met SHA-256 `dd32745a7b49b47ea2859e1f02f7fc55183bc555a4e646695c37baf1b0965d0a`.
+- De bewaarde oorspronkelijke `detector_stitched_selections` bevatten 76 voorstellen en **0 vraag/context-overlaps**.
+- De aan de gebruiker getoonde/bewaarde `automatic_stitched_selections` bevatten eveneens 76 voorstellen, maar **11 vraag/context-overlaps**. De grootste is 235 pixels (vraag 18 en de context vóór vraag 18); andere overlaps zijn onder meer 150 pixels bij vraag 45 en 93 pixels bij vraag 9.
+- De automatische baselines en de huidige stitched-afbeelding hebben dezelfde bron-/beeldhash. De vergelijking gebruikt dus geen achteraf gereconstrueerde nulmeting.
+- De 71 docentfragmenten zijn uitsluitend gelezen. Er zijn geen handmatige grensselecties, PDF's of synchronisatiebestanden gewijzigd.
+
+### Oorzaak
+- De geometrische detector en `normalise_stitched_selections()` leveren in de onderzochte casus een overlapvrije nulmeting.
+- Daarna worden vraaggrensleren, contextgrensleren en handmatige visuele referenties afzonderlijk toegepast. De helpers bewaken elk hun eigen fragmenttype; de laatste helper controleert nog alleen vraag-vraag-overlap en niet de onderlinge vraag-contextscheiding.
+- Daardoor kan een geleerde verschuiving een vraagfragment in een contextfragment trekken, terwijl de oorspronkelijke detectorvoorstellen wel gescheiden waren. Dit is een fout in de combinatie/nabewerking, niet een reden om de oorspronkelijke docentgrenzen te veranderen of de detector-basisregels grofweg strenger te maken.
+
+### Correctie in kandidaatversie 0.19.35
+- Na alle leer- en referentiecorrecties wordt een laatste controle uitgevoerd op iedere positieve overlap tussen een vraag- en contextfragment.
+- Alleen de betrokken fragmenten worden teruggezet naar hun oorspronkelijke, genormaliseerde automatische grenzen. Niet-betrokken leerverbeteringen blijven intact.
+- De controle herhaalt zich wanneer het terugzetten van één fragment een tweede conflict blootlegt. Een ongeldige of ontbrekende nulmeting wordt niet stilzwijgend als herstelbasis gebruikt.
+- De beveiliging wordt alleen toegepast op nieuw gegenereerde automatische voorstellen. Bestaande, opgeslagen docentselecties blijven buiten deze route.
+- Nieuwe regressietests dekken de 235-pixelcasus, kettingeffecten, meerdere onafhankelijke conflicten, ontbrekende/ongeldige nulmetingen en behoud van niet-betrokken leerverbeteringen.
+
+### Validatie en resterende stap
+- De code- en versiewijzigingen staan op de ontwikkelbranch. GitHub Actions moet nog bevestigen dat alle Python-tests, de echte-examendiagnose en de normale Windows-update succesvol zijn.
+- Na succesvolle CI wordt uitsluitend de normale portable Windows-update 0.19.35 aangeboden. Geen testpakket; geen wijzigingen aan main of PR #44.
+- De praktijkbevestiging blijft noodzakelijk: bij het volgende automatisch gegenereerde stap-3-voorstel moeten vraag en context ook ná leer-/referentiecorrecties volledig gescheiden blijven. Een eventuele terugval naar automatische nulgrenzen is bewust lokaal tot de betrokken fragmenten beperkt.
