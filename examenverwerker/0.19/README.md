@@ -1,6 +1,8 @@
-# Examenverwerker 0.19.34
+# Examenverwerker 0.19.35
 
 ## Normale Windows-update
+
+Versie 0.19.35 voorkomt dat vraag- en contextfragmenten na afzonderlijke leer- en referentiecorrecties alsnog overlappen. Alleen de betrokken fragmenten vallen terug op de oorspronkelijke overlapvrije automatische grenzen; niet-betrokken leerverbeteringen en opgeslagen docentselecties blijven behouden.
 
 Versie 0.19.34 verbetert stap 3 (vraagfragmenten opgaven). De normalisatie gebruikt absolute coördinaten van de volledige lange afbeelding en de bronpagina van elke vraagstart. Wanneer een afzonderlijk contextvoorstel op de volgende bronpagina aantoonbaar binnen de automatische uitsnede van de vorige vraag valt, wordt de ondergrens verplaatst naar de laatste volledig witte pixelrij vóór dat contextblok. Een eventuele voortzetting van de vraag vóór het contextblok blijft behouden. Zonder afzonderlijk contextbewijs wordt een vraag niet alleen vanwege een paginawissel afgekapt; echte meerpagina-vragen blijven mogelijk. Vraag- en contextfragmenten overlappen niet.
 
