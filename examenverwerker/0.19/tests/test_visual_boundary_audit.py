@@ -1,6 +1,7 @@
 """Tests for automatic/manual stitched boundary comparison."""
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import tempfile
@@ -106,8 +107,9 @@ class VisualBoundaryAuditTests(unittest.TestCase):
                 },
             }
 
+            original_exam = copy.deepcopy(exam)
             report = build_visual_boundary_audit(
-                [exam], root, root / "learning-analysis",
+                [original_exam], root, root / "learning-analysis",
                 "20261203T110000000000Z",
             )
 
@@ -125,6 +127,40 @@ class VisualBoundaryAuditTests(unittest.TestCase):
             self.assertTrue(item["overlay_filename"])
             overlay = root / "learning-analysis" / item["overlay_filename"]
             self.assertTrue(overlay.is_file())
+
+            # The next analysis should re-use the complete audit and overlay
+            # without opening the source PDF or rebuilding the visual index.
+            with patch(
+                "examenverwerker.visual_boundary_audit.build_stitched_visual_index",
+                side_effect=AssertionError("unchanged document should use the visual cache"),
+            ) as visual_index:
+                cached_report = build_visual_boundary_audit(
+                    [copy.deepcopy(original_exam)], root, root / "learning-analysis",
+                    "20261203T120000000000Z",
+                    previous_audit=report,
+                )
+            visual_index.assert_not_called()
+            self.assertEqual(cached_report["image_count"], 1)
+            self.assertEqual(cached_report["reused_image_count"], 1)
+            self.assertEqual(cached_report["recomputed_image_count"], 0)
+            cached_item = cached_report["items"][0]
+            self.assertEqual(
+                cached_item["analysis_input_signature"],
+                item["analysis_input_signature"],
+            )
+            self.assertNotEqual(cached_item["overlay_filename"], item["overlay_filename"])
+            self.assertTrue((root / "learning-analysis" / cached_item["overlay_filename"]).is_file())
+
+            # A changed teacher boundary invalidates the cache for this image.
+            changed_exam = copy.deepcopy(original_exam)
+            changed_exam["steps"]["opgaven_fragments"]["evidence"]["stitched_selections"][0]["top"] = 120
+            changed_report = build_visual_boundary_audit(
+                [changed_exam], root, root / "learning-analysis",
+                "20261203T130000000000Z",
+                previous_audit=cached_report,
+            )
+            self.assertEqual(changed_report["reused_image_count"], 0)
+            self.assertEqual(changed_report["recomputed_image_count"], 1)
 
 
     def test_historical_export_baseline_requires_exact_image_hash_and_final_boundary_match(self):
