@@ -1,4 +1,12 @@
-# Examenverwerker 0.19.37
+# Examenverwerker 0.19.38
+
+## Incrementele analyse
+
+Versie **0.19.38** behoudt de volledige leerdataset en de totale analyse over alle bevestigde examens, maar hergebruikt de dure visuele grensberekeningen van ongewijzigde documenten uit het vorige volledige analysepakket. Per document vergelijkt de applicatie de bron-PDF, de gestitchte afbeelding, stitchmetadata, opgeslagen docentgrenzen en relevante feedback. Alleen een nieuw of gewijzigd onderdeel wordt opnieuw verwerkt. De cache staat in het analysepakket zelf; er worden geen kunstmatige feedbackrecords aan de leerdataset toegevoegd. Wanneer het vorige analysepakket ontbreekt of de invoerhandtekening niet overeenkomt, wordt de betreffende berekening volledig opnieuw uitgevoerd.
+
+De interface vermeldt hoeveel afbeeldingen zijn hergebruikt en hoeveel opnieuw zijn berekend. De totaalanalyse blijft alle actuele feedback en examendekking meenemen: oudere examens verdwijnen dus niet uit het leerbewijs.
+
+De GitHub-synchronisatie maakt daarnaast nog steeds een volledige vergelijking van de lokale momentopname met de laatst bevestigde hashes, maar uploadt uitsluitend gewijzigde bestanden. Ongewijzigde examen-PDF's en fragmentbestanden worden niet opnieuw geüpload.
 
 ## Automatisch openen en afsluiten
 
@@ -10,7 +18,7 @@ Versie **0.19.36** herkent genummerde classificatievragen met drie of meer antwo
 
 Versie 0.19.34 verbetert stap 3 (vraagfragmenten opgaven). De normalisatie gebruikt absolute coördinaten van de volledige lange afbeelding en de bronpagina van elke vraagstart. Wanneer een afzonderlijk contextvoorstel op de volgende bronpagina aantoonbaar binnen de automatische uitsnede van de vorige vraag valt, wordt de ondergrens verplaatst naar de laatste volledig witte pixelrij vóór dat contextblok. Een eventuele voortzetting van de vraag vóór het contextblok blijft behouden. Zonder afzonderlijk contextbewijs wordt een vraag niet alleen vanwege een paginawissel afgekapt; echte meerpagina-vragen blijven mogelijk. Vraag- en contextfragmenten overlappen niet.
 
-De normale portable programmaupdate wordt na de geslaagde GitHub Actions-controle aangeboden als artifact **examenverwerker-0.19.37**. Dit is geen wegwerp-testbibliotheek: het pakket bevat de programmabestanden en `start.bat`, maar geen examens, gesynchroniseerde leerdata, lokale database of persoonlijke synchronisatie-instellingen.
+De normale portable programmaupdate wordt na de geslaagde GitHub Actions-controle aangeboden als artifact **examenverwerker-0.19.38**. Dit is geen wegwerp-testbibliotheek: het pakket bevat de programmabestanden en `start.bat`, maar geen examens, gesynchroniseerde leerdata, lokale database of persoonlijke synchronisatie-instellingen.
 
 Sluit de Examenverwerker voordat je de update uitpakt. Pak de inhoud uit in de bestaande programmamap en overschrijf de programmabestanden. Laat bestaande data- en synchronisatiebestanden ongemoeid. Start daarna zoals gebruikelijk met `start.bat`; de bestaande examenbibliotheek blijft buiten het updatepakket.
 
