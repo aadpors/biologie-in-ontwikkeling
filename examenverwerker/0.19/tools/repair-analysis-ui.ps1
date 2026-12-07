@@ -104,10 +104,11 @@ try {
     $stagedUpdater = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\auto_update.py') -Raw -Encoding UTF8
     $stagedLauncher = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\launcher.py') -Raw -Encoding UTF8
     $stagedSessions = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\browser_sessions.py') -Raw -Encoding UTF8
+    $stagedVisualAudit = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\visual_boundary_audit.py') -Raw -Encoding UTF8
     $stagedFragments = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\question_fragments.py') -Raw -Encoding UTF8
 
-    if ($stagedVersion -notmatch '__version__\s*=\s*"0\.19\.37"') {
-        throw 'De opgehaalde bestanden hebben niet allemaal de verwachte versie 0.19.37. Er zijn geen programmabestanden gewijzigd.'
+    if ($stagedVersion -notmatch '__version__\s*=\s*"0\.19\.38"') {
+        throw 'De opgehaalde bestanden hebben niet allemaal de verwachte versie 0.19.38. Er zijn geen programmabestanden gewijzigd.'
     }
     if ($stagedAnalysis -notmatch 'def _is_numbered_classification_instruction' -or
         $stagedAnalysis -notmatch 'shared_suffix_patterns') {
@@ -123,6 +124,14 @@ try {
         $stagedLauncher -notmatch 'webbrowser\.open' -or
         $stagedSessions -notmatch 'class BrowserSessionRegistry') {
         throw 'De browser-start- en afsluitmodules ontbreken of zijn onvolledig. Er zijn geen programmabestanden gewijzigd.'
+    }
+    if ($stagedVisualAudit -notmatch 'def _visual_audit_input_signature' -or
+        $stagedVisualAudit -notmatch 'previous_audit: dict\[str, Any\] \| None') {
+        throw 'De visuele analyse bevat niet de cache voor ongewijzigde examens. Er zijn geen programmabestanden gewijzigd.'
+    }
+    if ($stagedBackend -notmatch 'previous_audit=previous_visual_audit' -or
+        $stagedBackend -notmatch 'unchanged_documents_skipped') {
+        throw 'De analysebackend gebruikt de incrementele grenscache niet. Er zijn geen programmabestanden gewijzigd.'
     }
     if ($stagedFragments -notmatch '_serialize_fragment_generation_by_destination' -or
         $stagedFragments -notmatch 'old_file\.unlink\(missing_ok=True\)') {
@@ -190,13 +199,15 @@ try {
     $installedLearning = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\learning.py') -Raw -Encoding UTF8
     $installedLauncher = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\launcher.py') -Raw -Encoding UTF8
     $installedSessions = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\browser_sessions.py') -Raw -Encoding UTF8
+    $installedVisualAudit = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\visual_boundary_audit.py') -Raw -Encoding UTF8
     $installedFragments = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\question_fragments.py') -Raw -Encoding UTF8
 
     if ($installedLearning -notmatch 'def _exam_balanced_median' -or
         $installedLearning -notmatch 'def restore_question_context_overlaps' -or
         $installedLauncher -notmatch 'while not server\.started' -or
         $installedSessions -notmatch 'class BrowserSessionRegistry' -or
-        $installedVersion -notmatch '__version__\s*=\s*"0\.19\.37"' -or
+        $installedVisualAudit -notmatch 'def _visual_audit_input_signature' -or
+        $installedVersion -notmatch '__version__\s*=\s*"0\.19\.38"' -or
         $installedFragments -notmatch '_serialize_fragment_generation_by_destination' -or
         $installedFragments -notmatch 'old_file\.unlink\(missing_ok=True\)' -or
         $installedTemplate -notmatch 'id="runLearningAnalysis"' -or
@@ -207,7 +218,7 @@ try {
 
     Write-Host ''
     Write-Host 'HERSTEL GESLAAGD' -ForegroundColor Green
-    Write-Host 'Versie: 0.19.37'
+    Write-Host 'Versie: 0.19.38'
     Write-Host 'De serverlauncher wacht op volledige startup.'
     Write-Host 'De browser-sessieregistratie en automatische afsluiting zijn aanwezig.'
     Write-Host 'De HTML-knop, JavaScript-handler en backend-API zijn aanwezig.'
