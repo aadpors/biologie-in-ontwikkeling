@@ -6,15 +6,16 @@
 
 - Repository: aadpors/biologie-in-ontwikkeling
 - Werkbranch: bouw/examenverwerker-0.19-voorzichtig
-- Actuele programmaversie op de branch: **Examenverwerker 0.19.35** (CI-validatie volgt op deze commit).
-- Versiecommit 0.19.34: 6023189c33a1ffb3113f6dcb5f7d8e4a4438f19e, 6 december 2026 21:49:28 UTC.
+- Actuele programmaversie op de branch: **Examenverwerker 0.19.35**; volledige CI en normale Windows-update geslaagd op 7 december 2026.
+- Versiecommit 0.19.34: `6023189c33a1ffb3113f6dcb5f7d8e4a4438f19e`, 6 december 2026 21:49:28 UTC.
+- 0.19.35-codecommit: `5ca37983ceaf26dd8100b85e246c4e0a449e2b8c`; definitieve contracttestcommit: `f16f3dbc042d5dbb9dbb6144f3fbb31e177d8cab`.
 - Herstel van de Windows-versiecontrole: 81814823076e28eacc429d0396cdd9ff073b751f; correctie van de versiecontracttest: 2b63bf4c7f72e6adcfdf04d51bfffbec00fcda20.
 - De eerste stap-3-paginagrenscorrectie (f7b3ceee03e2598de66342b55583390b333c46c9) is tijdens diagnose aangescherpt. De definitieve overlapcorrectie staat in commit 0f42a941a1a7f2b867e06bc9caa58298f108a337; vier gerichte regressietests staan in commit 9fcd8205f8112f5bf00a2645fdcbd5033f3cc952; de productie-equivalente diagnose staat in commit f9d45f0fff66b8a2f3dfa19a81fca305f498b154.
 - Nieuwste gecontroleerde datasynchronisatie: commit `99d38322323b90cbaaff9bbe9cd2fe36769bfa30`, batch 11/11, **7 december 2026 14:20:04 UTC**.
 - Manifestblob SHA: `e240d383146f43ad25859b09e31682aeb353e439`; manifest: **4.481 bestanden**.
 - Leerdata-exportblob SHA: `12c2d5db8f83b2cce59d62883244666ddf83e539`.
 - Diagnostiekblob SHA: `39f921747d9d431b86a50486ea453c4972f65c17`.
-- Nieuwste handmatige analysepakket: analysis-20261206T212236669240Z.json, blob SHA a7cc352b1bd7c7326f7d7adc302a1ba9248b0f59. Gegenereerd op 6 december 2026 21:22:36 UTC met appversie 0.19.33. Het pakket bevat de laatst gesynchroniseerde docentgrenzen, maar is vóór de nieuwe codecorrectie van 0.19.34 gemaakt.
+- Nieuwste handmatige analysepakket: `analysis-20261207T141531756999Z.json`, blob SHA `d5b4479da639704e0ec593f3f7b9496f57fa4189`. Gegenereerd op 7 december 2026 14:15:31.756999 UTC met appversie 0.19.34; dit bevat de nieuwste gesynchroniseerde docentgrenzen en de reproduceerbare overlap-audit in §26.
 - PR #44 blijft open en draft; er is niets naar main samengevoegd of uitgerold.
 
 Werk voor deze taak niet stilzwijgend op main of een oude synchronisatiebranch. De synchronisatiecode stelt bouw/examenverwerker-0.19-voorzichtig expliciet in als standaardbestemming en hoort niet terug te vallen op main als die branch ontbreekt.
@@ -30,9 +31,9 @@ De leerdata-export bevat 16 examenrecords. De inhoudelijke voortgang moet uit de
 | Volledig verwerkte examens | **15** | Alle 15 inhoudelijke workflowstappen zijn afgerond |
 | Gedeeltelijk verwerkt | 1 | HAVO 2023 tijdvak 2 |
 | Holdout/source-only | 0 | Geen holdoutrecord meer in de actuele export |
-| Historische feedbackrecords | 215 | Inclusief eerdere revisies; geen aantal onafhankelijke examens |
+| Historische feedbackrecords | 223 | Inclusief eerdere revisies; geen aantal onafhankelijke examens |
 
-### 2.1 De 14 volledig verwerkte examens
+### 2.1 De 15 volledig verwerkte examens
 
 Volledig verwerkt betekent: alle 15 inhoudelijke stappen zijn compleet:
 antwoorden, cv_aanvulling, cv_fragments, cv_starts, eindcontrole, opgaven_analyse, opgaven_fragments, opgaven_starts, publicatie, relaties, snippets, supplement_fragments, supplement_starts, uitwerk_fragments en uitwerk_starts.
@@ -113,11 +114,11 @@ De nieuwste inhoudsvrije diagnostiek bevat:
 - Vraagfragmentgrenzen opgaven: **975 observaties** uit **15 onafhankelijke examens**.
 - Contextgrenzen opgaven: **385 observaties** uit **15 onafhankelijke examens**.
 - Vraagstarts opgaven: **1.045 observaties** in de laatste reviews uit **15 onafhankelijke examens** (diagnostiek); 16 examens hebben de workflowstap afgerond. Dit is uitgebreid ten opzichte van de eerdere 859 kandidaten uit 13 examens.
-- De actuele visuele familieanalyse voor opgaven-vraaggrenzen bevat **278 families**, waarvan **57** voldoende bewijs hebben om in het leerproces actief te zijn: 28 bovenrandfamilies en 29 onderrandfamilies.
+- De laatst eerder afzonderlijk berekende visuele familieanalyse voor opgaven-vraaggrenzen bevat **278 families**, waarvan **57** voldoende bewijs hebben om in het leerproces actief te zijn: 28 bovenrandfamilies en 29 onderrandfamilies. Deze familietelling is niet opnieuw opgebouwd uit de analyse-export van 7 december.
 - Drempel voor een actieve visuele familie: minimaal vijf vergelijkbare grenzen uit minimaal drie onafhankelijke examens.
-- Nieuwste volledige audit: 33 lange afbeeldingen, 32 overlays, 3.002 grensregistraties en 11 afbeeldingen met een betrouwbare automatische-versus-docentvergelijking.
-- Die audit registreert 91 bronpaginamismatches in alle documenttypen samen; 0 niet-verifieerbare grenscoördinaten, 1 afbeelding met verouderde opgeslagen coördinaten en 3 ontbrekende afbeeldingen.
-- De 11 vergeleken afbeeldingen gebruiken daadwerkelijk vastgelegde automatische voorstellen; er zijn geen achteraf gereconstrueerde nulmetingen gebruikt.
+- Nieuwste volledige audit (`analysis-20261207T141531756999Z.json`): 35 lange afbeeldingen, 34 overlays, 3.240 grensregistraties en 13 afbeeldingen met een betrouwbare automatische-versus-docentvergelijking.
+- Die audit registreert 94 bronpaginamismatches in alle documenttypen samen; 0 niet-verifieerbare grenscoördinaten, 1 afbeelding met verouderde opgeslagen coördinaten en 33 ontbrekende afbeeldingen.
+- De 13 vergeleken afbeeldingen gebruiken daadwerkelijk vastgelegde automatische voorstellen; er zijn 0 historische en 0 achteraf gereconstrueerde nulmetingen gebruikt.
 
 De synchronisatie van 7 december om 14:20 UTC bevat nieuwe stap-3-feedback van HAVO 2023 tijdvak 1. Zie §26 voor de overlap-audit en de correctie op de toepassing van de geleerde grensverschuivingen.
 
@@ -897,7 +898,9 @@ De foutmeldingen tijdens eerdere CI-runs zijn opgelost:
 
 
 
-## 25. Werklog vervolg — synchronisatie na stap-3-correctie (7 december 2026)
+## 25. Historische momentopname — synchronisatie na stap-3-correctie (7 december 2026)
+
+> Dit werklogdeel beschrijft de eerdere synchronisatie van 07:10 UTC. De latere synchronisatie van 14:20 UTC, de nieuwe examenstatus en de actuele overlap-audit staan in §26; gebruik §26 als leidend.
 
 ### Nieuwe synchronisatie gecontroleerd
 - De branch is gecontroleerd op de nieuwste synchronisatie na de afronding van 0.19.34. Batch 1/3: `0da697be755485138f218a80fea33a8879c6d4a1`; batch 2/3: `ae32be864eb765c83cbc11d90e0e95871752422b`; batch 3/3 en branch-head: `2eeffd76a463fcc6b74da29e6d19942d84809ae1`.
@@ -954,6 +957,9 @@ De foutmeldingen tijdens eerdere CI-runs zijn opgelost:
 - Nieuwe regressietests dekken de 235-pixelcasus, kettingeffecten, meerdere onafhankelijke conflicten, ontbrekende/ongeldige nulmetingen en behoud van niet-betrokken leerverbeteringen.
 
 ### Validatie en resterende stap
-- De code- en versiewijzigingen staan op de ontwikkelbranch. GitHub Actions moet nog bevestigen dat alle Python-tests, de echte-examendiagnose en de normale Windows-update succesvol zijn.
-- Na succesvolle CI wordt uitsluitend de normale portable Windows-update 0.19.35 aangeboden. Geen testpakket; geen wijzigingen aan main of PR #44.
+- Definitieve GitHub Actions-run: **47844634561**, volledig geslaagd op commit `f16f3dbc042d5dbb9dbb6144f3fbb31e177d8cab`.
+- **419 Python-tests** geslaagd, inclusief de zes nieuwe overlapregressietests; JavaScript-syntaxiscontrole geslaagd; productie-equivalente echte VWO 2026 tijdvak 2-diagnose geslaagd; Windows-starttest en herstelprocedure geslaagd.
+- Normale portable Windows-update: artifact **`examenverwerker-0.19.35`**, ID **`16069993607`**, 942.945 bytes, SHA-256 `91240f945c8c3392796104e071a6d4c7ac85dd6efa1d5adf936bd554261d77f8`. Download via [de geslaagde workflowrun](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/47844634561).
+- Het artifact bevat alleen programmabestanden en `start.bat`; geen examens, gesynchroniseerde leerdata, lokale database of persoonlijke synchronisatie-instellingen. Er is geen afzonderlijk testpakket gebouwd.
 - De praktijkbevestiging blijft noodzakelijk: bij het volgende automatisch gegenereerde stap-3-voorstel moeten vraag en context ook ná leer-/referentiecorrecties volledig gescheiden blijven. Een eventuele terugval naar automatische nulgrenzen is bewust lokaal tot de betrokken fragmenten beperkt.
+- Er is niets naar `main` samengevoegd; PR #44 blijft open, draft en ongefuseerd.
