@@ -6,7 +6,7 @@
 
 - Repository: aadpors/biologie-in-ontwikkeling
 - Werkbranch: bouw/examenverwerker-0.19-voorzichtig
-- Actuele programmaversie op de branch: **Examenverwerker 0.19.37**; browser-readiness en automatisch afsluiten zijn geïmplementeerd. De nieuwe CI-run is gestart; 0.19.37 is nog niet vrijgegeven zolang de Windows-rooktest en volledige CI niet zijn geslaagd.
+- Actuele programmaversie op de branch: **Examenverwerker 0.19.38**. De browser-readiness/automatische afsluiting uit 0.19.37 is afzonderlijk volledig gevalideerd; de incrementele visuele leeranalyse van 0.19.38 is kandidaatcode en wacht op een geslaagde volledige CI-run.
 - Versiecommit 0.19.34: `6023189c33a1ffb3113f6dcb5f7d8e4a4438f19e`, 6 december 2026 21:49:28 UTC.
 - 0.19.35-codecommit: `5ca37983ceaf26dd8100b85e246c4e0a449e2b8c`; definitieve contracttestcommit: `f16f3dbc042d5dbb9dbb6144f3fbb31e177d8cab`.
 - Herstel van de Windows-versiecontrole: 81814823076e28eacc429d0396cdd9ff073b751f; correctie van de versiecontracttest: 2b63bf4c7f72e6adcfdf04d51bfffbec00fcda20.
@@ -1028,8 +1028,8 @@ De browser werd eerder geopend voordat Uvicorn volledig gereed was. Dat gaf een 
 - Nieuwe unit-tests dekken readiness, serverafsluiting na het laatste tabblad, meerdere tabs, heropenen/vernieuwen, heartbeat-timeout en late berichten van een al gesloten tab.
 - De statische frontendcontracttests bewaken dat browseropening pas na `server.started` gebeurt en dat de lifecycle-API en `pagehide`-melding aanwezig zijn.
 - De Windows-rooktest start de echte `start-test.bat`, registreert één testtab via de lokale API, meldt die af en wacht tot het gestartte consoleproces vanzelf eindigt. Alleen bij een mislukte/time-outtest wordt het testproces als opruimactie beëindigd.
-- GitHub Actions-run 47929446781 (run #2976) is aangemaakt voor de kandidaatcode. Bij het schrijven van deze overdracht stond de run nog in de wachtrij; de uitkomst is dus nog niet vastgesteld. Er wordt niet beweerd dat de kandidaat al is geslaagd.
-- De normale updateworkflow is omgezet naar artifactnaam `examenverwerker-0.19.37`; het artifact bestaat pas na een geslaagde Windows-job.
+- GitHub Actions-run 47929446781 (run #2976) is volledig geslaagd op commit 9749715763fdcc2744a9d3d4590350a12252a300: 437 Python-tests, JavaScript-controle en echte-examendiagnose geslaagd. De Windows-rooktest bevestigde expliciet dat de browser pas na volledige startup opende en dat de server/console na het afmelden van het laatste tabblad automatisch eindigden.
+- De normale 0.19.37-update is gepubliceerd als artifact `examenverwerker-0.19.37`, ID `16108688587`, 964.589 bytes, SHA-256 `5913e7930c180bc75ce8ffb7792df2deb2d936e17948acbd6fde8083bc1b5045`. Dit artifact hoort bij de hierboven genoemde geslaagde run; het is de gevalideerde implementatie van de start-/tabafsluitcyclus, niet de latere 0.19.38-cachefunctie.
 
 ### Nieuw door de docent gemeld examen
 De docent heeft tijdens deze ontwikkelronde opnieuw een examen volledig verwerkt. De vorige expliciet gedocumenteerde inventaris telt 15 volledig verwerkte examens; die telling is een momentopname van de eerdere synchronisatie en mag nog niet automatisch als 16 worden vastgelegd.
@@ -1042,6 +1042,40 @@ De docent heeft tijdens deze ontwikkelronde opnieuw een examen volledig verwerkt
 
 ### Status en veiligheidsgrens
 - Werkbranch blijft `bouw/examenverwerker-0.19-voorzichtig`; werk niet rechtstreeks op `main`.
-- 0.19.37 is kandidaatcode, niet vrijgegeven. Laat de CI en Windows-rooktest uitlopen en beoordeel eventuele fouten voordat een portable update wordt aangeboden.
-- De laatst bekende geslaagde normale gebruikersupdate blijft 0.19.36 (artifact-ID 16098755915, workflowrun 47905316341). Dit is de vorige release, niet de nieuwe kandidaat.
+- De start-/tabafsluitlogica van 0.19.37 is gevalideerd zoals hierboven beschreven. De branch is sindsdien doorontwikkeld naar 0.19.38; installeer het 0.19.37-artifact niet als nieuwste versie zolang 0.19.38 nog niet volledig is getest.
+- De laatste eerder beschikbare portable update vóór deze reeks was 0.19.36 (artifact-ID 16098755915). De 0.19.37-build is inmiddels eveneens beschikbaar en gevalideerd; 0.19.38 is nog niet vrijgegeven.
 - PR #44 blijft open, draft en ongefuseerd. Geen wijzigingen zijn naar `main` uitgerold.
+
+
+## 29. Werklog — incrementele visuele leeranalyse 0.19.38 en actuele leerdataset (8 december 2026)
+
+### Nieuwe codefunctie
+- De branch is doorontwikkeld naar **0.19.38**.
+- De leeranalyse bewaart de volledige actuele dataset en totaalanalyse, maar kan de dure visuele grensanalyse per document hergebruiken wanneer de invoer exact gelijk is aan die van het vorige volledige analysepakket.
+- De invoerhandtekening controleert onder meer bron-PDF, gestitchte afbeelding, stitchmetadata, docentselecties en relevante feedback. Bij een wijziging, ontbrekende cache of ongeldige cache wordt de betrokken analyse opnieuw uitgevoerd.
+- Voor ongewijzigde documenten kunnen PDF-rendering, visuele index/kenmerkberekening en overlay-rendering worden overgeslagen. Bestaande overlays blijven in het nieuwe rapport aanwezig; er worden geen kunstmatige feedbackrecords aan de leerdata toegevoegd.
+- De interface meldt hoeveel visuele controles zijn hergebruikt en hoeveel opnieuw zijn berekend.
+- De nieuwe regressietests richten zich op exact cachehergebruik en correcte invalidatie na gewijzigde bron, docentgrenzen of feedback.
+
+### CI van 0.19.38
+- Eerste CI-run op de nieuwe functionaliteit, run 47932516537 (#3030), faalde op commit 9af4490c393b414c1e28f92f94eccbe5ab25acc2.
+- Er waren twee geïsoleerde testproblemen, geen aangetoonde fout in de browser-tabafsluiting:
+  1. De test voor de handmatige herstelprocedure verwachtte nog versie 0.19.37, terwijl de herstelprocedure al terecht op 0.19.38 stond.
+  2. De test voor vergelijking van automatische en handmatige grenzen gebruikte patch zonder unittest.mock.patch te importeren.
+- Beide testproblemen zijn gecorrigeerd: importfix commit 5a5b871490ba1faab7710e3d247febe47db7ca5a; versiecontractfix commit 6b0c4163086fa986be3613ee695c2494c624f3ad.
+- Nieuwe GitHub Actions-run 47998593195 (#3032) draait op branch-head 6b0c4163086fa986be3613ee695c2494c624f3ad. Bij deze handover-update stond de run nog in uitvoering; er wordt dus nog geen succesvolle 0.19.38-release geclaimd. Controleer zowel de Linux-tests als de daaropvolgende Windows-startcontrole en artifactupload.
+
+### Nieuwe examenmelding: nog niet terug te vinden in de bevestigde export
+- De actuele leerdata-export is nog steeds **16 examenrecords**, **16 reviewed**, **15 volledig verwerkt**, **1 gedeeltelijk verwerkt** (HAVO 2023 tijdvak 2), **0 holdout-kandidaten in de export** en **230 historische feedbackrecords**.
+- De exportblob heeft referentie 86f01fa55a15afcf2be469359794d9efa4c75244. De sync-manifestinventaris telt 4.772 bestanden; de manifestreferentie is 9e8605f23d9a7695b87469f627eada61f5aef3e4.
+- Het manifest bevat daarnaast 12 examenmappen die niet in de bevestigde leerdataset voorkomen. In elk van die mappen staan alleen bron-PDF's en BRONVERMELDING.md/bronvermelding.json; er is geen afgeleid verwerkingsbewijs in die mappen. Deze oude bronmappen mogen niet als nieuw volledig verwerkt examen worden meegeteld.
+- Het nieuwste auditpakket op dat moment, analysis-20261207T215437496422Z.json, is gegenereerd met appversie 0.19.36 en telt 230 reviewed feedbackrecords. Het vormt geen bevestiging van een nieuw verwerkt examen.
+- Conclusie: het door de docent gemelde nieuw verwerkte examen is nog niet als nieuw record of nieuwe feedback in de bevestigde export terug te vinden. Het kan lokaal zijn verwerkt maar nog niet naar GitHub zijn gesynchroniseerd; dat is op basis van de huidige branchbestanden niet vast te stellen.
+- Zodra de docent de nieuwste examenverwerking synchroniseert, bepaal ik de metadata uit de werkelijk opgeslagen PDF's, controleer ik alle 15 workflowstappen en inspecteer ik de lange opgavenafbeelding met automatische en definitieve vraag-/contextgrenzen. Stap 3 (vraagfragmenten opgaven), fragmentoverlap en plaatsing op absolute y-coördinaten blijven prioriteit.
+
+### Actuele vervolgstappen
+1. Eerst de nieuwe bevestigde synchronisatie vinden; geen examenidentiteit afleiden uit de melding alleen.
+2. Rond de 0.19.38-CI af; pas na geslaagde Linux- en Windows-jobs mag de nieuwe portable update als beschikbaar worden gemeld.
+3. Behoud 0.19.37 als apart gevalideerde start-/afsluitimplementatie en 0.19.38 als kandidaat met incrementele leeranalyse.
+4. Houd de branch bouw/examenverwerker-0.19-voorzichtig; geen merge naar main uitvoeren.
+
