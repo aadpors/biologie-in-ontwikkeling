@@ -123,6 +123,7 @@ De nieuwste gesynchroniseerde analyse is analysis-20261207T215437496422Z.json, g
 - Vraagstartreview correctievoorschriften: **698 kandidaten**, waarvan **691 geaccepteerd** en **7 afgewezen**, uit 16 examens.
 - Fragmentreview: **1.037 geselecteerde opgavenfragmenten** en **691 CV-fragmenten**, uit 16 examens.
 - Antwoordreview: **691 vragen**; geen scorepuntverschillen.
+- In het laatst verwerkte HAVO 2023 tijdvak 2 zijn vraag 21 en 40 expliciet als gesloten beoordeeld met closed_answer_form = juist / onjuist; beide hebben geen meerkeuze-opties. Dit onderscheid moet behouden blijven: gesloten antwoordvormen zijn niet automatisch gewone A/B/C-meerkeuzevragen.
 - Relatiereview: geen scoremismatches, geen niet-geverifieerde scores, geen ontbrekende CV-vragen en geen extra CV-vragen.
 - Contextreview: **346 contextfragmenten**; alle 346 zijn beoordeeld.
 
@@ -1097,12 +1098,12 @@ De docent heeft tijdens deze ontwikkelronde opnieuw een examen volledig verwerkt
 
 ### CI van 0.19.38
 - Eerste CI-run op de nieuwe functionaliteit, run 47932516537 (#3030), faalde op commit 9af4490c393b414c1e28f92f94eccbe5ab25acc2.
-- Er waren twee geïsoleerde testproblemen, geen aangetoonde fout in de browser-tabafsluiting:
-  1. De test voor de handmatige herstelprocedure verwachtte nog versie 0.19.37, terwijl de herstelprocedure al terecht op 0.19.38 stond.
-  2. De test voor vergelijking van automatische en handmatige grenzen gebruikte patch zonder unittest.mock.patch te importeren.
+- Er waren twee testproblemen: de test voor de herstelprocedure verwachtte nog versie 0.19.37, terwijl de herstelprocedure al op 0.19.38 stond; daarnaast ontbrak unittest.mock.patch in een visuele-audittest.
 - Beide testproblemen zijn gecorrigeerd: importfix commit 5a5b871490ba1faab7710e3d247febe47db7ca5a; versiecontractfix commit 6b0c4163086fa986be3613ee695c2494c624f3ad.
-- Nieuwe GitHub Actions-run 47998593195 (#3032) draait op branch-head 6b0c4163086fa986be3613ee695c2494c624f3ad. Bij deze handover-update stond de run nog in uitvoering; er wordt dus nog geen succesvolle 0.19.38-release geclaimd. Controleer zowel de Linux-tests als de daaropvolgende Windows-startcontrole en artifactupload.
-
+- Run 47998593195 (#3032) bevestigde dat de Linux-suite **441 tests**, JavaScript-syntaxiscontrole en de productie-equivalente VWO 2026 tijdvak 2-diagnose slaagden. De Windows-job faalde daarna bij de rooktest op POST /api/learning/analyse met HTTP 500. De voorafgaande herstelprocedure meldde HERSTEL GESLAAGD en de echte start-test.bat serveerde de juiste versie; de fout zat in de analyse-API, niet in de browser-startprocedure.
+- Oorzaak vastgesteld in de code: main.py maakte de analysetijdstempel met strftime-formaat %Y%m%dT%H%M%fZ, terwijl visual_boundary_audit.py een tijdstempel met 12 cijfers na T valideert. Het ontbreken van %S leverde een te korte tijdstempel op en veroorzaakte de interne fout.
+- Correctie: main.py gebruikt nu %Y%m%dT%H%M%S%fZ (commit f550c4f907191bb9b782dfa1c29ca5ddc10cb25f). Een regressiecontract controleert zowel de tijdstempelopmaak als de validator (commit caa8498150439d49f50709cdb2ac020b43dd820e). De Windows-rooktest toont voortaan stdout/stderr wanneer de analyse-API faalt (commit d724a754f063e76f2630ac1c54a73c5cc215ce49). De commentaarversie van start-test.bat is afgestemd op 0.19.38 (commit 39cacca51c0d1ccd8468324ada30f79da69a73f9).
+- Nieuwe volledige push-run 48005595935 (#3042) draait op branch-head 39cacca51c0d1ccd8468324ada30f79da69a73f9. Bij deze update is de run nog bezig; 0.19.38 blijft kandidaatcode. Er is nog geen normaal Windows-updateartifact vrijgegeven.
 ### Gecontroleerde actuele exameninventaris
 - De actuele leerdataset bevat **16 examens, alle 16 volledig verwerkt en alle 16 gepubliceerd**. Er is geen gedeeltelijk verwerkt examen.
 - Het laatst verwerkte examen is **HAVO 2023 tijdvak 2**, exam_key 7460367b61ceebaac46b. De antwoorden, CV, vraagstarts, fragmenten, relaties, snippets, eindcontrole en publicatie zijn volledig afgerond.
