@@ -112,7 +112,14 @@ try {
     # Test de volledige analyseketen in de geïsoleerde testbibliotheek:
     # pakket aanmaken, lokaal opslaan en het nieuwste JSON-pakket downloaden.
     # Er is geen GitHub-configuratie en er zijn geen examens nodig voor deze rooktest.
-    $analysis = Invoke-RestMethod -Method Post -Uri "$baseUrl/api/learning/analyse" -TimeoutSec 30
+    try {
+        $analysis = Invoke-RestMethod -Method Post -Uri "$baseUrl/api/learning/analyse" -TimeoutSec 30
+    }
+    catch {
+        $stdout = if (Test-Path $stdoutLog) { Get-Content $stdoutLog -Raw } else { '(geen stdout)' }
+        $stderr = if (Test-Path $stderrLog) { Get-Content $stderrLog -Raw } else { '(geen stderr)' }
+        throw "De analyse-API faalde: $($_.Exception.Message)`nSTDOUT:`n$stdout`nSTDERR:`n$stderr"
+    }
     if ($analysis.status -ne 'created') {
         throw "De analyse-API heeft geen pakket aangemaakt: $($analysis | ConvertTo-Json -Compress)"
     }
