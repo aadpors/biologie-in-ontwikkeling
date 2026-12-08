@@ -226,6 +226,8 @@ class FrontendBugfixContractTests(unittest.TestCase):
         visual = (root / "examenverwerker" / "visual_boundary_audit.py").read_text(encoding="utf-8")
         js = APP_JS.read_text(encoding="utf-8")
         self.assertIn("previous_visual_audit = previous_package.get", backend)
+        self.assertIn('generated_now.strftime("%Y%m%dT%H%M%S%fZ")', backend)
+        self.assertIn('_SAFE_ANALYSIS_STAMP = re.compile(r"^[0-9]{8}T[0-9]{12}Z$")', visual)
         self.assertIn("previous_audit=previous_visual_audit", backend)
         self.assertIn("def _backfill_manual_fragment_learning(", backend)
         self.assertIn("previous_audit: dict[str, Any] | None = None", backend)
