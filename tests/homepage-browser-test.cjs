@@ -32,6 +32,7 @@ const fs = require("node:fs");
     await examFrame.locator("#count").waitFor({ state: "visible", timeout: 30000 });
     await examFrame.locator("#questions").waitFor({ state: "visible" });
     assert.match(await examFrame.locator("#count").innerText(), /van \d+ vragen/);
+    await page.waitForFunction(() => parseInt(document.querySelector("#exam-frame")?.style.height || "0", 10) >= 900, { timeout: 10000 });
     const frameHeight = await page.locator("#exam-frame").evaluate(el => parseInt(el.style.height || "0", 10));
     assert.ok(frameHeight >= 900, "De ingebedde examenomgeving moet automatisch hoogte doorgeven");
 
