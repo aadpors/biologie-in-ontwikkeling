@@ -332,6 +332,10 @@ function sourceLinks(q){
  const links=[];
  if(examDoc?.filename)links.push('<a href="examens/'+esc(examDoc.filename)+(page?"#page="+page:"")+'" target="_blank" rel="noopener">Origineel examen-PDF'+(page?" · pagina "+page:"")+' ↗</a>');
  if(cvDoc?.filename)links.push('<a href="examens/'+esc(cvDoc.filename)+'" target="_blank" rel="noopener">Correctievoorschrift-PDF ↗</a>');
+ docs.filter(doc=>doc.type==="uitwerkbijlage"||doc.type==="aanvulling_correctievoorschrift").forEach(doc=>{
+  const label=doc.type==="uitwerkbijlage"?"Volledige uitwerkbijlage (PDF)":"Aanvulling correctievoorschrift (PDF)";
+  links.push('<a href="examens/'+esc(doc.filename)+'" target="_blank" rel="noopener">'+label+' ↗</a>');
+ });
  return links.join('<span aria-hidden="true">·</span>');
 }
 function answerModelMarkup(q){
