@@ -17,6 +17,7 @@ const fs = require("node:fs");
     assert.match(await page.title(), /BioScope/);
     assert.ok(await page.locator("#home").isVisible(), "De BioScope-startpagina moet zichtbaar zijn");
     assert.ok(await page.locator(".pillar").count() === 3, "De startpagina moet de drie pijlers tonen");
+    await page.screenshot({ path: "artifacts/bioscope-home-desktop.png", fullPage: true });
 
     const desktopHome = await page.evaluate(() => ({
       viewport: window.innerWidth,
@@ -26,20 +27,17 @@ const fs = require("node:fs");
     assert.ok(desktopHome.documentWidth <= desktopHome.viewport, "Desktop: horizontale overflow op de BioScope-startpagina");
     assert.equal(desktopHome.heroColumns, 2, "Desktop: introductie en logo moeten naast elkaar staan");
 
-    await page.locator(".choice").filter({ hasText: "Ik ben leerling" }).click();
-    assert.ok(await page.locator("#student").isVisible(), "De leerlingomgeving moet openen");
-    const examFrame = page.frameLocator("#exam-frame");
-    await examFrame.locator("#count").waitFor({ state: "visible", timeout: 30000 });
-    await examFrame.locator("#questions").waitFor({ state: "visible" });
-    assert.match(await examFrame.locator("#count").innerText(), /van \d+ vragen/);
-    await page.waitForFunction(() => parseInt(document.querySelector("#exam-frame")?.style.height || "0", 10) >= 900, { timeout: 10000 });
-    const frameHeight = await page.locator("#exam-frame").evaluate(el => parseInt(el.style.height || "0", 10));
-    assert.ok(frameHeight >= 900, "De ingebedde examenomgeving moet automatisch hoogte doorgeven");
+    const studentCard = page.locator(".choice").filter({ hasText: "Ik ben leerling" });
+    assert.equal(await studentCard.getAttribute("href"), "./examenoefenen.html",
+      "De leerlingkaart moet rechtstreeks naar de bestaande examentrainer verwijzen");
 
-    await page.locator("#nav-teacher").click();
-    assert.ok(await page.locator("#teacher").isVisible(), "De docentomgeving moet openen");
-    await page.locator("#teacher-science .module-link").click();
+    const teacherCard = page.locator(".choice").filter({ hasText: "Ik ben docent" });
+    assert.equal(await teacherCard.getAttribute("href"), "./bibliotheek.html",
+      "De docentkaart moet rechtstreeks naar de geïntegreerde bibliotheek verwijzen");
+    await teacherCard.click();
     await page.waitForURL(/bibliotheek\.html$/);
+    assert.ok(await page.locator(".bs-topbar").isVisible(), "De docentomgeving moet dezelfde BioScope-navigatie tonen");
+    assert.equal(await page.locator("iframe").count(), 0, "De docentbibliotheek mag niet in een iframe zijn ingebed");
     await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("36"));
     assert.ok(await page.locator("#tab-education").isVisible(), "De pedagogisch-didactische bibliotheek moet bereikbaar zijn");
     await page.locator("#tab-education").click();
@@ -52,6 +50,7 @@ const fs = require("node:fs");
     assert.match(initialCount, /36 publicatie/);
     assert.match(await page.locator("#library-view-note").innerText(), /37 verdiepingen/);
     assert.match(await page.locator("#library-view-note").innerText(), /4 docentachtergrondkaarten/);
+    await page.screenshot({ path: "artifacts/bioscope-library-desktop.png", fullPage: true });
 
     const desktopLayout = await page.evaluate(() => ({
       viewport: window.innerWidth,
@@ -125,6 +124,7 @@ const fs = require("node:fs");
     assert.equal(mobileLayout.searchColumns, 1, "Mobiel: zoekbediening moet één kolom gebruiken");
     assert.ok(mobileLayout.documentWidth <= mobileLayout.viewport, "Mobiel: horizontale overflow in de pagina");
     await page.locator(".filter-shell").screenshot({ path: "artifacts/science-filters-mobile.png" });
+    await page.screenshot({ path: "artifacts/bioscope-library-mobile.png", fullPage: true });
 
     assert.deepEqual(pageErrors, [], "JavaScript-fouten in de homepage: " + pageErrors.join(" | "));
     console.log(JSON.stringify({
