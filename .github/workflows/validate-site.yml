@@ -43,7 +43,7 @@ jobs:
       exam: ${{ steps.filter.outputs.exam }}
       exam_processing: ${{ steps.filter.outputs.exam_processing }}
     steps:
-      - name: Detect whether exam files changed
+      - name: Detect whether exam files or source material changed
         uses: dorny/paths-filter@v3
         id: filter
         with:
@@ -74,10 +74,6 @@ jobs:
               - 'supabase/functions/inventory-exam-upload/**'
               - 'supabase/migrations/**'
             exam_processing:
-              - 'exam-mcq.json'
-              - 'exam-open.json'
-              - 'exam-contexts.json'
-              - 'exam-snippets/**'
               - 'examens/**'
               - 'examenverwerker/**'
               - 'scripts/extract-binary-cv-text.py'
@@ -89,31 +85,6 @@ jobs:
               - 'scripts/render-exam-snippets.py'
               - 'scripts/restore-exam-rubricering.py'
               - 'scripts/trim-question-image-edges.py'
-              - 'scripts/validate-exam-snippets.py'
-              - 'scripts/exam-rubricering.json'
-              - 'scripts/exam-snippets.json'
-              - 'scripts/cv-snippets.json'
-              - 'tests/examenoefenen-browser-test.cjs'
-              - 'supabase/functions/inventory-exam-upload/**'
-              - 'supabase/migrations/**'
-            exam_processing:
-              - 'exam-mcq.json'
-              - 'exam-open.json'
-              - 'exam-contexts.json'
-              - 'exam-snippets/**'
-              - 'examens/**'
-              - 'examenverwerker/**'
-              - 'scripts/extract-binary-cv-text.py'
-              - 'scripts/extract-mcq-questions.py'
-              - 'scripts/fix-ha25t1-q34.py'
-              - 'scripts/fix-mcq-options.py'
-              - 'scripts/fix-open-question-crops.py'
-              - 'scripts/render-cv-snippets.py'
-              - 'scripts/render-exam-snippets.py'
-              - 'scripts/restore-exam-rubricering.py'
-              - 'scripts/trim-question-image-edges.py'
-              - 'scripts/validate-exam-snippets.py'
-              - 'scripts/exam-rubricering.json'
               - 'scripts/exam-snippets.json'
               - 'scripts/cv-snippets.json'
 
@@ -244,6 +215,7 @@ jobs:
           python scripts/trim-question-image-edges.py
           python scripts/render-cv-snippets.py
       - name: Audit official marking criteria for binary questions
+        if: needs.changes.outputs.exam_processing == 'true'
         run: python scripts/extract-binary-cv-text.py
       - name: Serve the exact PR website
         run: |
