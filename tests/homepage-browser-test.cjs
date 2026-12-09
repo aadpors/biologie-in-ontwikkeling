@@ -17,6 +17,7 @@ const fs = require("node:fs");
     assert.match(await page.title(), /BioScope/);
     assert.ok(await page.locator("#home").isVisible(), "De BioScope-startpagina moet zichtbaar zijn");
     assert.ok(await page.locator(".pillar").count() === 3, "De startpagina moet de drie pijlers tonen");
+    await page.screenshot({ path: "artifacts/bioscope-home-desktop.png", fullPage: true });
 
     const desktopHome = await page.evaluate(() => ({
       viewport: window.innerWidth,
@@ -49,6 +50,7 @@ const fs = require("node:fs");
     assert.match(initialCount, /36 publicatie/);
     assert.match(await page.locator("#library-view-note").innerText(), /37 verdiepingen/);
     assert.match(await page.locator("#library-view-note").innerText(), /4 docentachtergrondkaarten/);
+    await page.screenshot({ path: "artifacts/bioscope-library-desktop.png", fullPage: true });
 
     const desktopLayout = await page.evaluate(() => ({
       viewport: window.innerWidth,
@@ -122,6 +124,7 @@ const fs = require("node:fs");
     assert.equal(mobileLayout.searchColumns, 1, "Mobiel: zoekbediening moet één kolom gebruiken");
     assert.ok(mobileLayout.documentWidth <= mobileLayout.viewport, "Mobiel: horizontale overflow in de pagina");
     await page.locator(".filter-shell").screenshot({ path: "artifacts/science-filters-mobile.png" });
+    await page.screenshot({ path: "artifacts/bioscope-library-mobile.png", fullPage: true });
 
     assert.deepEqual(pageErrors, [], "JavaScript-fouten in de homepage: " + pageErrors.join(" | "));
     console.log(JSON.stringify({
