@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'bibliotheek.html'
       - 'publicaties.json'
       - 'examenoefenen.html'
       - 'exam-mcq.json'
@@ -40,8 +41,9 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       exam: ${{ steps.filter.outputs.exam }}
+      exam_processing: ${{ steps.filter.outputs.exam_processing }}
     steps:
-      - name: Detect whether exam files changed
+      - name: Detect whether exam files or source material changed
         uses: dorny/paths-filter@v3
         id: filter
         with:
@@ -71,6 +73,20 @@ jobs:
               - 'tests/examenoefenen-browser-test.cjs'
               - 'supabase/functions/inventory-exam-upload/**'
               - 'supabase/migrations/**'
+            exam_processing:
+              - 'examens/**'
+              - 'examenverwerker/**'
+              - 'scripts/extract-binary-cv-text.py'
+              - 'scripts/extract-mcq-questions.py'
+              - 'scripts/fix-ha25t1-q34.py'
+              - 'scripts/fix-mcq-options.py'
+              - 'scripts/fix-open-question-crops.py'
+              - 'scripts/render-cv-snippets.py'
+              - 'scripts/render-exam-snippets.py'
+              - 'scripts/restore-exam-rubricering.py'
+              - 'scripts/trim-question-image-edges.py'
+              - 'scripts/exam-snippets.json'
+              - 'scripts/cv-snippets.json'
 
   validate:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
@@ -86,6 +102,14 @@ jobs:
           node-version: 22
       - name: Validate publication data and frontend
         run: node scripts/validate-site.mjs
+      - name: Set up Python for checked-in exam data validation
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image validation dependency
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Validate checked-in exam questions, fragments and correction images
+        run: python scripts/validate-exam-snippets.py
       - name: Run focused library relevance and discoverability audit
         run: node scripts/audit-library.mjs
       - name: Validate hidden exam-management interface JavaScript
@@ -118,7 +142,7 @@ jobs:
 
   reprocess:
     needs: changes
-    if: github.event_name == 'pull_request' && needs.changes.outputs.exam == 'true'
+    if: github.event_name == 'pull_request' && needs.changes.outputs.exam_processing == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -133,6 +157,7 @@ jobs:
       - name: Install free PDF processing dependencies
         run: python -m pip install --disable-pip-version-check PyMuPDF Pillow
       - name: Audit official marking criteria for binary questions
+        if: needs.changes.outputs.exam_processing == 'true'
         run: python scripts/extract-binary-cv-text.py
       - name: Regenerate all original exam material
         run: |
@@ -181,10 +206,12 @@ jobs:
           npm install --no-save playwright
           npx playwright install --with-deps chromium
       - name: Set up Python for correction-scheme rendering
+        if: needs.changes.outputs.exam_processing == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Regenerate original question, context and CV images for browser tests
+        if: needs.changes.outputs.exam_processing == 'true'
         run: |
           python -m pip install --disable-pip-version-check PyMuPDF Pillow
           rm -rf exam-snippets
@@ -196,6 +223,7 @@ jobs:
           python scripts/trim-question-image-edges.py
           python scripts/render-cv-snippets.py
       - name: Audit official marking criteria for binary questions
+        if: needs.changes.outputs.exam_processing == 'true'
         run: python scripts/extract-binary-cv-text.py
       - name: Serve the exact PR website
         run: |

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 
 const publications = JSON.parse(fs.readFileSync('publicaties.json', 'utf8'));
-const html = fs.readFileSync('index.html', 'utf8');
+const html = fs.readFileSync('bibliotheek.html', 'utf8');
 const science = publications.filter(item => item.page === 'science');
 const education = publications.filter(item => item.page === 'education');
 const roles = ['Kernleskaart', 'Vwo-verdieping', 'Docentachtergrond'];
