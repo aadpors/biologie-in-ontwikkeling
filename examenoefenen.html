@@ -541,7 +541,8 @@ $("previousContext").addEventListener("click",()=>{if(state.currentIndex>0){stat
 $("nextContext").addEventListener("click",()=>{if(state.currentIndex<state.filteredGroups.length-1){state.currentIndex++;render();}});
 window.BioScopeExam={
  snapshot:()=>({totalQuestions:state.allQuestions.length,totalGroups:state.allGroups.length,filteredQuestions:selectedQuestions().length,filteredGroups:state.filteredGroups.length,currentIndex:state.currentIndex}),
- getCurrentGroup:()=>state.filteredGroups[state.currentIndex]||null
+ getCurrentGroup:()=>state.filteredGroups[state.currentIndex]||null,
+ getFilteredGroups:()=>state.filteredGroups.map(group=>({id:group.id,title:group.context.title,questionIds:group.questions.map(q=>q.id),types:group.questions.map(q=>q.type),themes:group.questions.map(q=>q.theme),concepts:group.questions.map(q=>q.concept)}))
 };
 loadDataset();
 </script>
