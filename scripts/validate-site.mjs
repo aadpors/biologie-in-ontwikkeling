@@ -9,6 +9,93 @@ const examQuestions = JSON.parse(fs.readFileSync('exam-mcq.json', 'utf8'));
 const openExamQuestions = JSON.parse(fs.readFileSync('exam-open.json', 'utf8'));
 const examContexts = JSON.parse(fs.readFileSync('exam-contexts.json', 'utf8'));
 
+
+// BioScope v12: validate the new grouped question/context dataset independently
+// from the retained legacy snippet inventory.
+const datasetRoot = 'exam-data/claude-2024-2026';
+const datasetManifest = JSON.parse(fs.readFileSync(datasetRoot + '/manifest.json', 'utf8'));
+const rubricRecords = JSON.parse(fs.readFileSync('scripts/exam-rubricering.json', 'utf8'));
+const datasetExamIds = [
+  'havo-2024-t1','havo-2024-t2','havo-2025-t1','havo-2025-t2','havo-2026-t1','havo-2026-t2',
+  'vwo-2024-t1','vwo-2024-t2','vwo-2025-t1','vwo-2025-t2','vwo-2026-t1','vwo-2026-t2'
+];
+assert.equal(datasetManifest.complete, true, 'Nieuwe examendataset moet als compleet zijn gemarkeerd');
+assert.equal(datasetManifest.exams_expected, 12, 'Manifest verwacht twaalf examens');
+assert.equal(datasetManifest.exams_included.length, 12, 'Alle twaalf examenbestanden moeten in het manifest staan');
+assert.equal(datasetManifest.questions_expected_total, 519, 'Manifest moet 519 vragen verwachten');
+assert.equal(datasetManifest.questions_included, 519, 'Manifest moet alle 519 vragen bevatten');
+
+const rubricById = new Map(rubricRecords.map(item => [item.id, item]));
+assert.equal(rubricById.size, 519, 'De thematische rubricering moet 519 unieke vraagrecords bevatten');
+const datasetQuestionIds = new Set();
+const datasetGroupIds = new Set();
+const datasetThemeSet = new Set();
+const datasetConceptSet = new Set();
+const datasetTypeCounts = {};
+let newExamQuestionCount = 0;
+let newExamContextCount = 0;
+for (const examId of datasetExamIds) {
+  const file = datasetRoot + '/data/' + examId + '.json';
+  assert.ok(fs.existsSync(file), 'Datasetbestand ontbreekt: ' + file);
+  const exam = JSON.parse(fs.readFileSync(file, 'utf8'));
+  assert.ok(Array.isArray(exam.contexts) && Array.isArray(exam.questions), examId + ': contexten of vragen ontbreken');
+  assert.equal(exam.contexts.length > 0, true, examId + ': geen contextgroepen gevonden');
+  const contextById = new Map(exam.contexts.map(context => [context.id, context]));
+  assert.equal(contextById.size, exam.contexts.length, examId + ': dubbel context-ID');
+  newExamContextCount += exam.contexts.length;
+  for (const context of exam.contexts) {
+    const groupKey = examId + '::' + context.id;
+    assert.ok(!datasetGroupIds.has(groupKey), 'Dubbele contextgroep: ' + groupKey);
+    datasetGroupIds.add(groupKey);
+    assert.ok(context.title && Array.isArray(context.question_numbers) && context.question_numbers.length,
+      groupKey + ': titel of vraagkoppeling ontbreekt');
+  }
+  for (const question of exam.questions) {
+    const where = examId + ' vraag ' + question.number;
+    newExamQuestionCount++;
+    assert.ok(question.id && !datasetQuestionIds.has(question.id), where + ': ontbrekend of dubbel vraag-ID');
+    datasetQuestionIds.add(question.id);
+    assert.ok(['open', 'mcq'].includes(question.type), where + ': onbekend vraagtype ' + question.type);
+    datasetTypeCounts[question.type] = (datasetTypeCounts[question.type] || 0) + 1;
+    assert.equal(Array.isArray(question.context_ids) && question.context_ids.length === 1, true,
+      where + ': iedere vraag moet aan precies één contextgroep gekoppeld zijn');
+    const context = contextById.get(question.context_ids[0]);
+    assert.ok(context, where + ': contextkoppeling verwijst naar een onbekend context-ID');
+    assert.ok(context.question_numbers.includes(question.number), where + ': vraagnummer ontbreekt in de contextmetadata');
+    const rubricId = question.id.replace(/-(\d+)$/, '-' + question.type + '-$1');
+    const rubric = rubricById.get(rubricId);
+    assert.ok(rubric, where + ': thematische rubriek ontbreekt (' + rubricId + ')');
+    assert.ok(rubric.theme && rubric.concept, where + ': thema of concept ontbreekt');
+    datasetThemeSet.add(rubric.theme);
+    datasetConceptSet.add(rubric.concept);
+    assert.ok(typeof question.snippet_file === 'string' && question.snippet_file.startsWith('snippets/'),
+      where + ': nieuw vraagfragment ontbreekt');
+    assert.ok(fs.existsSync(datasetRoot + '/' + question.snippet_file),
+      where + ': nieuw PNG-fragment ontbreekt: ' + question.snippet_file);
+    assert.equal(question.quality_check?.complete_question, true, where + ': vraagfragment is niet compleet verklaard');
+    assert.equal(question.quality_check?.all_context_included, true, where + ': contextcontrole is niet geslaagd');
+    assert.equal(question.quality_check?.all_figures_and_tables_included, true, where + ': figuren-/tabelcontrole is niet geslaagd');
+  }
+  for (const document of exam.source_documents || []) {
+    const filePath = 'examens/' + document.filename;
+    assert.ok(fs.existsSync(filePath), examId + ': bron-PDF ontbreekt: ' + filePath);
+  }
+}
+assert.equal(newExamQuestionCount, 519, 'De nieuwe oefendatabase moet exact 519 vragen bevatten');
+assert.equal(newExamContextCount, 73, 'De nieuwe oefendatabase moet exact 73 contextgroepen bevatten');
+assert.equal(datasetGroupIds.size, 73, 'Elke contextgroep moet een uniek ID hebben');
+assert.deepEqual(datasetTypeCounts, { open: 369, mcq: 150 }, 'Het aantal open en meerkeuzevragen wijkt af');
+assert.equal(datasetThemeSet.size, 12, 'De vragen moeten een volledige thematische indeling bevatten');
+assert.equal(datasetConceptSet.size, 16, 'De vragen moeten een volledige conceptindeling bevatten');
+assert.ok(examPage.includes('id="groupDots"') && examPage.includes('context_ids') && examPage.includes('group.questions.map(renderQuestion)'),
+  'De examenoefenmodule moet de expliciete contextkoppelingen gebruiken en vragen binnen een contextgroep tonen');
+assert.ok(examPage.includes('id="theme"') && examPage.includes('id="concept"'),
+  'De oefenmodule mist een thema- of conceptfilter');
+assert.ok(examPage.includes('const matching=group.questions.filter(q=>'),
+  'Thema- en conceptfilters moeten de vragen binnen een contextgroep filteren, niet alleen de contextselectie');
+assert.ok(examPage.includes('exam-data/claude-2024-2026/') && examPage.includes('snippet_file'),
+  'De nieuwe oefenmodule moet de nieuwe vraagfragmenten laden');
+
 function assertSnippetExists(path, where) {
   assert.equal(typeof path, 'string', `${where}: snippetverwijzing ontbreekt`);
   assert.ok(path.startsWith('exam-snippets/'), `${where}: snippet moet uit exam-snippets komen`);
@@ -31,71 +118,10 @@ assert.ok(discoveredExamYears.size > 0, 'Geen examen-PDF’s gevonden');
 for (const year of discoveredExamYears) {
   assert.ok(examYears.has(year), `Meerkeuzevragen voor beschikbaar examenjaar ${year} ontbreken`);
 }
-assert.ok(examPage.includes('/^\\d+$/'), 'Binaire tabellen tonen bij genummerde uitspraken niet uitsluitend het uitspraaknummer');
-const havo2025Question26 = openExamQuestions.find(question => question.id === 'ha25t1-open-26');
-assert.ok(havo2025Question26, 'Havo 2025-I vraag 26 ontbreekt');
-assert.ok(!havo2025Question26.source.includes('Hieronder staan drie uitspraken'), 'De inleiding van vraag 26 staat nog ten onrechte in de context');
-assert.ok(havo2025Question26.q.startsWith('Hieronder staan drie uitspraken.'), 'De inleiding van vraag 26 moet bij de vraagtekst staan');
-assert.ok(
-  [
-    ['exam-snippets/context-ha25t1-q26-context.svg', 'exam-snippets/question-ha25t1-26-with-intro.svg'],
-    ['exam-snippets/context-ha25t1-q26-complete.jpg', 'exam-snippets/question-ha25t1-26-only.jpg'],
-  ].some(expected => JSON.stringify(havo2025Question26.images) === JSON.stringify(expected)),
-  'Havo 2025-I vraag 26 moet een contextuitsnede zonder vraaginleiding en een vraaguitsnede met vraaginleiding tonen'
-);
-const havo2025Question32 = openExamQuestions.find(question => question.id === 'ha25t1-open-32');
-assert.ok(havo2025Question32, 'Havo 2025-I vraag 32 ontbreekt');
-assert.deepEqual(
-  havo2025Question32.images?.slice(0, 2),
-  ['exam-snippets/context-ha25t1-q31-complete.jpg', 'exam-snippets/context-ha25t1-q32-complete.jpg'],
-  'Havo 2025-I vraag 32 moet zowel de contextuitsnede van vraag 31 als de vervolgcontext van vraag 32 tonen'
-);
-assert.deepEqual(
-  havo2025Question32.images,
-  ['exam-snippets/context-ha25t1-q31-complete.jpg', 'exam-snippets/context-ha25t1-q32-complete.jpg', 'exam-snippets/question-ha25t1-32-only.jpg'],
-  'Havo 2025-I vraag 32 moet de context van vraag 31, de vervolgcontext van vraag 32 en de afzonderlijke vraaguitsnede tonen'
-);
-assert.ok(!examPage.includes('(q.image?"":(o.text?" "+o.text:""))'), 'Frontend bevat nog de oude onderdrukking van antwoordteksten');
-assert.ok(examPage.includes('Meerkeuzevragen én juist/onjuist- en wel/niet-vragen worden automatisch nagekeken volgens het officiële correctievoorschrift.'), 'De toelichting over de automatische nakijkinteractie ontbreekt');
-const open2024 = [...examPage.matchAll(/id:"[^"]+",level:"(?:Havo|Vwo)",year:"2024"/g)];
-assert.ok(open2024.length >= 3, 'Te weinig geselecteerde open vragen uit 2024');
-assert.ok(examQuestions.some(question => question.year === '2024' && question.options.length === 6), 'Meerkeuzevragen met zes antwoordopties (A-F) uit 2024 ontbreken');
-
-const selected2024OpenQuestions = [
-  { id: 'ha24t1-10', level: 'Havo', period: '1', n: 10, cv: 'exam-snippets/cv-ha24t1-10.jpg' },
-  { id: 'vw24-1', level: 'Vwo', period: '1', n: 1, cv: 'exam-snippets/cv-vw24-1.jpg' },
-  { id: 'vw24t2-1', level: 'Vwo', period: '2', n: 1, cv: 'exam-snippets/cv-vw24t2-1.jpg' },
-  { id: 'ha24t2-3', level: 'Havo', period: '2', n: 3, cv: 'exam-snippets/cv-ha24t2-3.jpg' },
-  { id: 'ha24t2-6', level: 'Havo', period: '2', n: 6, cv: 'exam-snippets/cv-ha24t2-6.jpg' },
-  { id: 'ha24t2-7', level: 'Havo', period: '2', n: 7, cv: 'exam-snippets/cv-ha24t2-7.jpg' },
-  { id: 'vw24t2-2', level: 'Vwo', period: '2', n: 2, cv: 'exam-snippets/cv-vw24t2-2.jpg' },
-];
-for (const question of selected2024OpenQuestions) {
-  assert.ok(examPage.includes(`id:"${question.id}"`), `Geselecteerde open vraag ${question.id} ontbreekt in examenoefenen.html`);
-  const context = examContexts.find(item =>
-    item.level === question.level && item.year === '2024' &&
-    item.period === question.period && item.n === question.n
-  );
-  assert.ok(context, `Bronafbeeldingen voor open vraag ${question.id} ontbreken`);
-  assertSnippetExists(context.image, `open vraag ${question.id}`);
-  for (const path of context.images || []) assertSnippetExists(path, `open vraag ${question.id}`);
-  assertSnippetExists(question.cv, `correctievoorschrift open vraag ${question.id}`);
-}
-
-assert.ok(examPage.includes('<option>2024</option>'), 'Examenoefenen-filter bevat 2024 niet');
-assert.ok(examPage.includes('id:"ha24-1"') && examPage.includes('id:"ha24-8"'), 'Geselecteerde open vragen uit Havo 2024-I ontbreken');
-for (const number of [1, 8]) {
-  assert.ok(examContexts.some(context => context.level === 'Havo' && context.year === '2024' && context.period === '1' && context.n === number), `Contextafbeeldingen Havo 2024-I vraag ${number} ontbreken`);
-}
-const sortKey = question => [Number(question.year), Number(question.period), Number(question.n), question.level].join("|");
-const sortedExamQuestions = [...examQuestions].sort((a, b) =>
-  Number(a.year) - Number(b.year) ||
-  Number(a.period) - Number(b.period) ||
-  Number(a.n) - Number(b.n) ||
-  a.level.localeCompare(b.level, 'nl')
-);
-assert.deepEqual(examQuestions.map(sortKey), sortedExamQuestions.map(sortKey),
-  'Meerkeuzevragen moeten oplopend op examenjaar, tijdvak en vraagnummer staan');
+assert.ok(examPage.includes('id="groupDots"') && examPage.includes('class="context-navigation bs-panel"'),
+  'De contextnavigatie moet één navigatiepunt per contextgroep bieden');
+assert.ok(examPage.includes('id="theme"') && examPage.includes('id="concept"'),
+  'De nieuwe thema- en conceptfilters ontbreken');
 
 const openIds = new Set();
 for (const [index, question] of openExamQuestions.entries()) {
@@ -126,7 +152,7 @@ const allQuestionKeys = [...examQuestions, ...openExamQuestions].map(q => [q.lev
 assert.equal(new Set(allQuestionKeys).size, allQuestionKeys.length, 'Een examenvraag staat dubbel als open en/of meerkeuzevraag');
 assert.ok(openExamQuestions.length > 0, 'Geen open vragen uit de volledige examenextractie gevonden');
 
-assert.ok(examPage.includes('Volledige uitwerkbijlage'), 'Frontend biedt geen link naar de volledige uitwerkbijlage');
+assert.ok(examPage.includes('Volledige uitwerkbijlage (PDF)') && examPage.includes('Aanvulling correctievoorschrift (PDF)'), 'De module moet aanwezige uitwerkbijlagen en aanvullingen kunnen tonen');
 for (const [index, question] of [...examQuestions, ...openExamQuestions].entries()) {
   for (const attachment of question.attachmentPdfs || []) {
     assert.equal(typeof attachment, 'string', `examenvraag ${index + 1}: ongeldige uitwerkbijlageverwijzing`);
@@ -341,4 +367,4 @@ const counts = publications.reduce((result, item) => {
   result[item.page] = (result[item.page] || 0) + 1;
   return result;
 }, {});
-console.log(`Validatie geslaagd: ${publications.length} publicaties (${counts.science || 0} vakinhoudelijk, ${counts.education || 0} pedagogisch-didactisch), ${examQuestions.length + openExamQuestions.length} examenvragen (${examQuestions.length} meerkeuze, ${openExamQuestions.length} open), ${examContexts.length} contexten en alle bijbehorende afbeeldingen aanwezig; ${inlineScripts.length} JavaScript-blok(ken) syntactisch geldig.`);
+console.log('Validatie geslaagd: ' + publications.length + ' publicaties (' + (counts.science || 0) + ' vakinhoudelijk, ' + (counts.education || 0) + ' pedagogisch-didactisch); BioScope v12 ' + newExamQuestionCount + ' vragen (' + datasetTypeCounts.mcq + ' meerkeuze, ' + datasetTypeCounts.open + ' open) in ' + newExamContextCount + ' contextgroepen; ' + datasetThemeSet.size + ' thema\'s en ' + datasetConceptSet.size + ' concepten; legacy-archief gecontroleerd; ' + inlineScripts.length + ' JavaScript-blok(ken) syntactisch geldig.');
