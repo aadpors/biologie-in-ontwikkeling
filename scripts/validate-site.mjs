@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 
-const html = fs.readFileSync('index.html', 'utf8');
+const html = fs.readFileSync('bibliotheek.html', 'utf8');
+const bioscopeHome = fs.readFileSync('index.html', 'utf8');
 const examPage = fs.readFileSync('examenoefenen.html', 'utf8');
 const publications = JSON.parse(fs.readFileSync('publicaties.json', 'utf8'));
 const examQuestions = JSON.parse(fs.readFileSync('exam-mcq.json', 'utf8'));
@@ -314,7 +315,11 @@ assert.ok(html.includes('<option value="Kernleskaart" selected>Kernleskaarten</o
 assert.ok(html.includes('function updateRoleFilterSummary()') && html.includes('Alle kaarten ('), 'Aantallen en zichtbaarheid van de verdiepingslaag moeten dynamisch worden toegelicht');
 assert.ok(html.includes('function normaliseSearchText(') && html.includes('function matchesSearch('), 'Zoeken moet genormaliseerd en op afzonderlijke zoektermen werken');
 
-const inlineScripts = [html, examPage]
+assert.ok(bioscopeHome.includes('<section id="home">') && bioscopeHome.includes('<section id="student"') && bioscopeHome.includes('<section id="teacher"'), 'BioScope mist een van de hoofdomgevingen');
+assert.ok(bioscopeHome.includes('src="./examenoefenen.html"') && bioscopeHome.includes('href="./bibliotheek.html"'), 'BioScope koppelt de bestaande examen- en publicatieomgeving niet');
+assert.ok(bioscopeHome.includes('bioscope-frame-height'), 'Hoogtekoppeling voor de ingebedde examenomgeving ontbreekt');
+
+const inlineScripts = [bioscopeHome, html, examPage]
   .flatMap(page => [...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(match => match[1]))
   .filter(source => source.trim());
 assert.ok(inlineScripts.length, 'Geen inline JavaScript gevonden');
