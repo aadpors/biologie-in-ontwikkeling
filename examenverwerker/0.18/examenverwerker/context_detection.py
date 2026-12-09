@@ -1,0 +1,252 @@
+"""Voorstellen voor contextfragmenten die bij meerdere examenvragen horen.
+
+Contexten staan doorgaans vóór de eerste vraag van een nieuw onderwerp. Deze
+module zoekt daarom per pagina naar inhoud boven de eerste hoofdvraag. Dat is
+slechts een voorstel: de docent controleert de afbeelding en past het bereik
+van de contextgroep aan. Een context wordt nooit stilzwijgend aan vragen
+gekoppeld zonder expliciete review.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+import statistics
+import re
+
+import fitz
+
+from .question_fragments import _trim_whitespace
+
+def _page_starts_new_context(page: fitz.Page, clip: fitz.Rect, extracted: str) -> bool:
+    """Bepaal of de tekst boven een vraagstart waarschijnlijk een nieuwe contextkop bevat.
+
+    Pagina's kunnen midden in een context beginnen. De oude aanpak maakte van
+    iedere pagina met tekst boven een vraag een nieuwe contextgroep, ook wanneer
+    de tekst gewoon doorliep. Hier gebruiken we een voorzichtig typografisch
+    signaal: een korte eerste regel die duidelijk groter is dan de lopende tekst.
+    Dit is uitsluitend een heuristiek; de docent blijft de contexten controleren.
+    """
+    lines = [line.strip() for line in extracted.splitlines() if line.strip()]
+    if not lines or len(lines[0]) > 100:
+        return False
+
+    # Verzamel lettergroottes in de geselecteerde zone; PyMuPDF levert de
+    # spans met fontinformatie. Niet alle PDF's hebben bruikbare tekstspans.
+    sizes: list[float] = []
+    first_line_size: float | None = None
+    data = page.get_text("dict", clip=clip)
+    for block in data.get("blocks", []):
+        for line in block.get("lines", []):
+            line_text = "".join(span.get("text", "") for span in line.get("spans", [])).strip()
+            line_sizes = [float(span.get("size", 0)) for span in line.get("spans", []) if span.get("text", "").strip()]
+            if not line_sizes:
+                continue
+            sizes.extend(line_sizes)
+            if first_line_size is None and line_text:
+                first_line_size = max(line_sizes)
+
+    if not sizes or first_line_size is None:
+        return False
+    # Mediaan voorkomt dat één opvallend grote kop de referentiegrootte
+    # kunstmatig verhoogt. Een kop moet minimaal 25% groter zijn.
+    body_size = statistics.median(sizes)
+    return first_line_size >= body_size * 1.25
+
+
+
+
+def _trim_context_leading_noise(page: fitz.Page, clip: fitz.Rect, extracted: str) -> tuple[fitz.Rect, str]:
+    """Verwijder alleen een aantoonbaar los bovenste restblok uit een contextvoorstel.
+
+    Op vervolgpagina's kan boven de echte context nog een klein restant van
+    de vorige vraag staan (bijvoorbeeld één antwoordoptie en een paginavoet).
+    De gewone buitenmarge-trim kan zo'n intern leeg gebied niet verwijderen.
+    Deze helper zoekt daarom tekstblokken met een grote verticale tussenruimte.
+
+    De ingreep is bewust streng: alleen wanneer het bovenste tekstdeel weinig
+    woorden bevat, het onderste deel voldoende tekst bevat en de lege ruimte
+    uitzonderlijk groot is, verschuift de clip naar het onderste deel. Bij
+    twijfel blijft de originele uitsnede volledig behouden. Dit is geen
+    inhoudelijke OCR-segmentatie; afbeeldingen/figuren blijven beschermd
+    doordat we alleen op expliciete tekstblokposities beslissen.
+    """
+    blocks = []
+    for block in page.get_text("dict", clip=clip).get("blocks", []):
+        if block.get("type") != 0:
+            continue
+        text = " ".join(span.get("text", "") for line in block.get("lines", [])
+                        for span in line.get("spans", [])).strip()
+        bbox = block.get("bbox")
+        if text and bbox and len(bbox) == 4:
+            blocks.append((float(bbox[1]), float(bbox[3]), text))
+    blocks.sort(key=lambda item: item[0])
+    if len(blocks) < 2:
+        return clip, extracted
+
+    # Alleen een duidelijk verticale scheiding tussen tekstblokken kan een
+    # kandidaat zijn; gewone regelafstand of een alinea-afstand is te klein.
+    gaps = [(blocks[i + 1][0] - blocks[i][1], i) for i in range(len(blocks) - 1)]
+    gap, split_index = max(gaps, default=(0.0, -1))
+    if gap < max(90.0, clip.height * 0.18):
+        return clip, extracted
+
+    upper_text = " ".join(item[2] for item in blocks[:split_index + 1])
+    lower_text = " ".join(item[2] for item in blocks[split_index + 1:])
+    lower_words = len(lower_text.split())
+    if lower_words < 8:
+        return clip, extracted
+
+    # Het oude maximum van 12 woorden voor alle tekst boven de grote gap
+    # bleek te streng: een losse antwoordregel plus examencode, paginanummer
+    # en "lees verder" kunnen samen meer woorden vormen. Herken de footer
+    # expliciet, maar laat de totale woordtelling van het bovenblok los.
+    footer_pattern = re.compile(
+        r"(?:lees\s+verder|\b\\d+\s*/\s*\\d+\b|"
+        r"\b(?:vw|vwo|havo)[-\w]*\b)", re.IGNORECASE
+    )
+    footer_signals = any(
+        footer_pattern.search(block[2]) for block in blocks[:split_index + 1]
+    )
+    if not footer_signals:
+        return clip, extracted
+
+    # Bij een grote gap ná een footer start het contextfragment onder die
+    # footer. Dit blijft een voorstel dat later visueel wordt gecontroleerd.
+    new_top = max(clip.y0, blocks[split_index + 1][0] - 8.0)
+    if new_top >= clip.y1 - 1:
+        return clip, extracted
+    adjusted = fitz.Rect(clip.x0, new_top, clip.x1, clip.y1)
+    adjusted_text = page.get_text("text", clip=adjusted).strip()
+    if len(adjusted_text.split()) < 8:
+        return clip, extracted
+    return adjusted, adjusted_text
+
+
+def generate_context_candidates(
+    pdf_path: str | Path,
+    accepted_starts: list[dict[str, Any]],
+    output_dir: str | Path,
+    *,
+    render_scale: float = 1.5,
+    top_margin: float = 38.0,
+    question_margin: float = 12.0,
+) -> dict[str, Any]:
+    """Maak contextvoorstellen boven de eerste vraagstart op iedere pagina.
+
+    De werkwijze is bewust conservatief: alleen pagina's met voldoende
+    selecteerbare tekst boven een goedgekeurde vraagstart leveren een voorstel
+    op. Afbeeldingen blijven behouden doordat de uitsnede uit de originele
+    PDF-pagina wordt gerenderd, niet uit de tekstlaag wordt opgebouwd.
+    """
+    destination = Path(output_dir)
+    destination.mkdir(parents=True, exist_ok=True)
+    for old in destination.glob("context-*.png"):
+        old.unlink()
+
+    starts_by_page: dict[int, list[dict[str, Any]]] = {}
+    for start in accepted_starts:
+        starts_by_page.setdefault(int(start["page_index"]), []).append(start)
+    candidates = []
+    previous_context_page: int | None = None
+    with fitz.open(pdf_path) as pdf:
+        for page_index, starts in sorted(starts_by_page.items()):
+            page = pdf[page_index]
+            first_start = min(starts, key=lambda item: (item["pdf_bbox"][1], item["pdf_bbox"][0]))
+            # Een contextvoorstel begint onder de vaste documentkop en eindigt
+            # net boven het vraagnummer. Daardoor wordt het nummer niet dubbel
+            # opgenomen in zowel context als vraagfragment.
+            y0 = min(top_margin, page.rect.height - 1)
+            y1 = max(y0 + 1, min(page.rect.height, float(first_start["pdf_bbox"][1]) - question_margin))
+            clip = fitz.Rect(0, y0, page.rect.width, y1)
+            extracted = page.get_text("text", clip=clip).strip()
+            # Op vervolgpagina's kan een los restje van een vorige vraag boven
+            # de echte context staan. Verwijder dat uitsluitend bij een zeer
+            # grote aantoonbare tekstblokafstand en een klein bovenblok.
+            clip, extracted = _trim_context_leading_noise(page, clip, extracted)
+            words = [word for word in extracted.split() if word.strip()]
+            # Een paar losse kopregels of een paginanummer zijn geen context.
+            # Een context kan uit een korte introductie bestaan. Acht woorden
+            # is daarom voldoende voor een voorstel, maar niet voor automatische
+            # goedkeuring. De docent controleert de uitsnede altijd visueel.
+            if len(words) < 8:
+                continue
+
+            # Als een context op de vorige pagina al is voorgesteld en deze
+            # pagina direct aansluit, voorkom dan een tweede contextgroep voor
+            # gewone doorlopende tekst. Een duidelijke typografische kop mag
+            # wél een nieuwe context starten. Zo blijft de eerdere groep
+            # gekoppeld aan vragen die op deze vervolgpagina staan.
+            if (previous_context_page is not None
+                    and page_index == previous_context_page + 1
+                    and not _page_starts_new_context(page, clip, extracted)):
+                continue
+
+            pixmap = page.get_pixmap(matrix=fitz.Matrix(render_scale, render_scale),
+                                     clip=clip, alpha=False, annots=True)
+            filename = f"context-page-{page_index + 1:03d}.png"
+            target = destination / filename
+            pixmap.save(target)
+            _trim_whitespace(target, padding=22)
+            first_line = next((line.strip() for line in extracted.splitlines() if line.strip()), "Context")
+            candidates.append({
+                "id": f"context-p{page_index + 1}",
+                "page_index": page_index,
+                "page_number": page_index + 1,
+                "suggested_from_question": int(first_start["question_number"]),
+                "from_question": int(first_start["question_number"]),
+                "to_question": None,
+                "label": first_line[:120],
+                "extracted_text": extracted,
+                "filename": filename,
+                "url": f"/api/context-images/{target.parent.parent.parent.name}/{filename}",
+                "pdf_clip": [round(clip.x0, 2), round(clip.y0, 2), round(clip.x1, 2), round(clip.y1, 2)],
+                "reviewed": False,
+            })
+            previous_context_page = page_index
+
+    # Een context loopt als voorstel door tot de vraag vóór het volgende
+    # contextbegin. Dit is een startpunt voor menselijke correctie, geen
+    # definitieve semantische koppeling.
+    candidates.sort(key=lambda item: item["from_question"])
+    for index, item in enumerate(candidates):
+        if index + 1 < len(candidates):
+            item["to_question"] = candidates[index + 1]["from_question"] - 1
+        else:
+            item["to_question"] = max((int(start["question_number"]) for start in accepted_starts), default=item["from_question"])
+        item["to_question"] = max(item["from_question"], item["to_question"])
+    return {"context_count": len(candidates), "contexts": candidates,
+            "question_count": len({int(item["question_number"]) for item in accepted_starts})}
+
+
+def validate_context_review(payload: dict[str, Any], expected_ids: set[str], question_numbers: set[int]) -> dict[str, Any]:
+    """Controleer unieke, sluitende contextbereiken en expliciete review."""
+    contexts = payload.get("contexts")
+    if not isinstance(contexts, list):
+        raise ValueError("De contextcontrole ontbreekt.")
+    cleaned = []
+    seen = set()
+    for item in contexts:
+        if not isinstance(item, dict):
+            raise ValueError("Een contextgroep heeft een ongeldig formaat.")
+        context_id = item.get("id")
+        start = item.get("from_question")
+        end = item.get("to_question")
+        if context_id not in expected_ids or context_id in seen:
+            raise ValueError("Een contextgroep ontbreekt of is dubbel.")
+        if not isinstance(start, int) or not isinstance(end, int) or start > end:
+            raise ValueError(f"Ongeldig vraagbereik voor context {context_id}.")
+        if not set(range(start, end + 1)).issubset(question_numbers):
+            raise ValueError(f"Context {context_id} verwijst naar een niet-bestaand vraagnummer.")
+        seen.add(context_id)
+        # Contexttitel is een zelfstandige, bewerkbare metadata-eigenschap.
+        # Gebruik de voorgestelde titel als fallback, maar accepteer nooit
+        # automatisch een titel als inhoudelijke waarheid zonder visuele review.
+        title = str(item.get("title", "")).strip()
+        cleaned.append({"id": context_id, "title": title,
+                        "from_question": start, "to_question": end,
+                        "reviewed": bool(item.get("reviewed"))})
+    if seen != expected_ids:
+        raise ValueError("Controleer alle voorgestelde contexten.")
+    reviewed = sum(item["reviewed"] for item in cleaned)
+    return {"contexts": cleaned, "reviewed_count": reviewed,
+            "reviewed_all_contexts": reviewed == len(cleaned)}
