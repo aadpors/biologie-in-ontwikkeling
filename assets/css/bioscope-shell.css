@@ -115,37 +115,3 @@ body.library-page{font-family:'DM Sans',Arial,sans-serif}
 @media(max-width:780px){.library-page main{padding:20px 18px 42px}}
 @media(max-width:480px){.library-page main{padding:17px 13px 40px}.library-page .controls{padding:13px}}
 
-/* Examenoefenen: zelfde ontwerp, met behoud van de vraag- en nakijkinteractie. */
-body.exam-page{font-family:'DM Sans',Arial,sans-serif}
-.exam-page main{max-width:1180px;margin:0 auto;padding:25px 28px 58px}
-.exam-page .notice,.exam-page .filters,.exam-page .question,.exam-page .method{border:1px solid var(--bs-line);border-radius:14px;box-shadow:var(--bs-shadow)}
-.exam-page .notice{border-left:4px solid var(--bs-moss);padding:15px 18px;background:#fff}
-.exam-page .notice b{color:var(--bs-forest);font:750 14px Manrope,sans-serif}
-.exam-page .notice p{font-size:13px;line-height:1.7}
-.exam-page .filters{padding:20px}
-.exam-page .filters h2,.exam-page .qhead h2,.exam-page .method h2,.exam-page .selfcheck h3,.exam-page .sourceblock h3,.exam-page .questiontext h3{color:var(--bs-forest)}
-.exam-page .filters h2,.exam-page .method h2{font:750 18px Manrope,sans-serif}
-.exam-page .field label,.exam-page .response label{color:var(--bs-muted);font-family:'DM Sans',Arial,sans-serif}
-.exam-page .field select,.exam-page input,.exam-page textarea{border:1px solid #d5dfd4;border-radius:8px;background:#fff;color:var(--bs-ink)}
-.exam-page .field select:focus,.exam-page input:focus,.exam-page textarea:focus{outline:2px solid #b8d0a6;outline-offset:1px}
-.exam-page .filterfoot button,.exam-page .question-nav button{border:1px solid #d5dfd4;border-radius:8px;background:#fff;color:var(--bs-forest);padding:9px 13px;font-weight:700}
-.exam-page .question-nav button:not(:disabled):hover,.exam-page .filterfoot button:hover{background:var(--bs-soft)}
-.exam-page .question{padding:22px;background:#fff}
-.exam-page .qhead h2{font:750 20px/1.3 Manrope,sans-serif}
-.exam-page .tag{border-radius:999px;background:var(--bs-soft);color:var(--bs-forest)}
-.exam-page .tag.gold{background:#f5f0e5;color:#795d2b}
-.exam-page .tag.muted{background:#f0f2ed;color:#647064}
-.exam-page .exam-snippets figure,.exam-page .cv-reveal figure{border:1px solid var(--bs-line);border-radius:11px}
-.exam-page .sourceblock,.exam-page .questiontext,.exam-page .mcq-options,.exam-page .selfcheck{border-color:var(--bs-line);border-radius:10px;background:#fbfcfa}
-.exam-page .sourcehint a,.exam-page .method a{color:var(--bs-forest-2)}
-.exam-page .mcq-options label:has(input:checked),.exam-page .binary-choice-table tr:has(input:checked){outline-color:var(--bs-moss);background:var(--bs-soft)}
-.exam-page .mcq-options input,.exam-page .binary-choice-table input,.exam-page .selfcheck input{accent-color:var(--bs-forest)}
-.exam-page .reveal{background:var(--bs-forest);color:#fff}
-.exam-page .source{background:var(--bs-soft);color:var(--bs-forest)}
-.exam-page .method{padding:18px;background:#fff}
-.exam-page .empty{border:1px dashed #bfd0b9;border-radius:12px;background:#fff}
-.exam-page .dot.active{background:var(--bs-forest)}
-.exam-page .dot.done{background:var(--bs-moss)}
-.exam-page .progress-top{margin-top:4px}
-@media(max-width:760px){.exam-page main{padding:20px 18px 42px}}
-@media(max-width:480px){.exam-page main{padding:17px 13px 40px}.exam-page .filters,.exam-page .question{padding:14px}.exam-page .question-nav{gap:7px}.exam-page .question-nav button{padding:8px 10px}}
