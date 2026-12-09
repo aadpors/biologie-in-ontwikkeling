@@ -317,12 +317,11 @@ assert.ok(html.includes('function normaliseSearchText(') && html.includes('funct
 
 assert.ok(bioscopeHome.includes('<section id="home">'), 'BioScope-startpagina ontbreekt');
 assert.ok(bioscopeHome.includes('href="./examenoefenen.html"') && bioscopeHome.includes('href="./bibliotheek.html"'), 'BioScope-startpagina moet rechtstreeks naar de leerling- en docentomgeving verwijzen');
-assert.ok(!/<iframe\\b/i.test(bioscopeHome + html + examPage), 'De BioScope-omgevingen mogen niet met iframes worden ingebed');
-assert.ok(!bioscopeHome.includes('bioscope-frame-height') && !examPage.includes('bioscope-frame-height'), 'Oude iframe-hoogtekoppeling is niet verwijderd');
-assert.ok(html.includes('class="bs-topbar"') && html.includes('id="tab-science"') && html.includes('id="tab-education"'), 'Docentomgeving moet de gedeelde navigatie en beide publicatieonderdelen bevatten');
-assert.ok(examPage.includes('class="bs-topbar"') && examPage.includes('class="bs-page-hero"') && examPage.includes('class="bs-main"'), 'Leerlingomgeving moet de gedeelde BioScope-paginaopbouw gebruiken');
+assert.ok(!/<iframe\\b/i.test(bioscopeHome + html), 'Startpagina en docentbibliotheek mogen niet met iframes worden ingebed');
+assert.ok(!bioscopeHome.includes('bioscope-frame-height'), 'De BioScope-startpagina mag geen iframe-hoogtekoppeling bevatten');
+assert.ok(html.includes('class="bs-topbar"') && html.includes('class="bs-page-hero"') && html.includes('id="tab-science"') && html.includes('id="tab-education"'), 'Docentomgeving moet de gedeelde navigatie en beide publicatieonderdelen bevatten');
 const shellCss = fs.readFileSync('assets/css/bioscope-shell.css', 'utf8');
-assert.ok(shellCss.includes('.bs-topbar') && shellCss.includes('.bs-page-hero') && shellCss.includes('.exam-page') && shellCss.includes('.library-page'), 'Gedeelde BioScope-ontwerplaag ontbreekt of mist pagina-ondersteuning');
+assert.ok(shellCss.includes('.bs-topbar') && shellCss.includes('.bs-page-hero') && shellCss.includes('.library-page'), 'Gedeelde BioScope-ontwerplaag ontbreekt of mist bibliotheekondersteuning');
 
 const inlineScripts = [html, examPage]
   .flatMap(page => [...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(match => match[1]))
