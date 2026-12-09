@@ -25,7 +25,7 @@ assert.equal(datasetManifest.exams_included.length, 12, 'Alle twaalf examenbesta
 assert.equal(datasetManifest.questions_expected_total, 519, 'Manifest moet 519 vragen verwachten');
 assert.equal(datasetManifest.questions_included, 519, 'Manifest moet alle 519 vragen bevatten');
 
-const rubricById = new Map(rubricRecords.map(item => [item.id, item]));
+const rubricById = new Map(rubricRecords.map(item => [item.id.replace(/-(?:open|mcq)-(?=\\d+$)/, '-'), item]));
 assert.equal(rubricById.size, 519, 'De thematische rubricering moet 519 unieke vraagrecords bevatten');
 const datasetQuestionIds = new Set();
 const datasetGroupIds = new Set();
