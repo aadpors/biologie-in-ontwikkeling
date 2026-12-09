@@ -102,6 +102,14 @@ jobs:
           node-version: 22
       - name: Validate publication data and frontend
         run: node scripts/validate-site.mjs
+      - name: Set up Python for checked-in exam data validation
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image validation dependency
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Validate checked-in exam questions, fragments and correction images
+        run: python scripts/validate-exam-snippets.py
       - name: Run focused library relevance and discoverability audit
         run: node scripts/audit-library.mjs
       - name: Validate hidden exam-management interface JavaScript
