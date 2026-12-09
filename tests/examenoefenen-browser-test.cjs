@@ -98,6 +98,7 @@ const assert = require("node:assert/strict");
     assert.ok(await mcqCard.locator(".answer-feedback").innerText());
     await page.reload({ waitUntil: "networkidle" });
     await page.waitForFunction(() => window.BioScopeExam?.snapshot().totalQuestions === 519);
+    await page.locator("#groupDots .context-dot").nth(mcqGroupIndex).click();
     const restoredMcq = page.locator('.question-item[data-type="mcq"][data-question-id="' + mcqId + '"]');
     assert.equal(await restoredMcq.locator('input[type="radio"]:checked').getAttribute("value"), "A",
       "De gekozen meerkeuzeletter moet bewaard blijven na verversen");
@@ -120,6 +121,7 @@ const assert = require("node:assert/strict");
     assert.ok(await openCard.locator(".answer-model").innerText());
     await page.reload({ waitUntil: "networkidle" });
     await page.waitForFunction(() => window.BioScopeExam?.snapshot().totalQuestions === 519);
+    await page.locator("#groupDots .context-dot").nth(openGroupIndex).click();
     const restoredOpen = page.locator('.question-item[data-question-id="' + openId + '"]');
     assert.equal(await restoredOpen.locator("textarea[data-response]").inputValue(), "Mijn uitgewerkte antwoord.");
     assert.equal(await restoredOpen.locator(".answer-model").isVisible(), true);
