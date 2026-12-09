@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'bibliotheek.html'
       - 'publicaties.json'
       - 'examenoefenen.html'
       - 'exam-mcq.json'
