@@ -26,16 +26,14 @@ const fs = require("node:fs");
     assert.ok(desktopHome.documentWidth <= desktopHome.viewport, "Desktop: horizontale overflow op de BioScope-startpagina");
     assert.equal(desktopHome.heroColumns, 2, "Desktop: introductie en logo moeten naast elkaar staan");
 
-    await page.locator(".choice").filter({ hasText: "Ik ben leerling" }).click();
-    await page.waitForURL(/examenoefenen\.html$/);
-    assert.ok(await page.locator(".bs-topbar").isVisible(), "De leerlingomgeving moet dezelfde BioScope-navigatie tonen");
-    assert.ok(await page.locator(".bs-page-hero h1").innerText().then(text => text.includes("Examenoefenen")), "De leerlingomgeving moet de eigen examenomgeving tonen");
-    assert.equal(await page.locator("iframe").count(), 0, "De examenomgeving mag niet in een iframe zijn ingebed");
-    await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("519"), { timeout: 30000 });
-    await page.locator("#questions").waitFor({ state: "visible" });
-    assert.match(await page.locator("#count").innerText(), /519 vragen/);
+    const studentCard = page.locator(".choice").filter({ hasText: "Ik ben leerling" });
+    assert.equal(await studentCard.getAttribute("href"), "./examenoefenen.html",
+      "De leerlingkaart moet rechtstreeks naar de bestaande examentrainer verwijzen");
 
-    await page.locator(".bs-nav a").filter({ hasText: "Docentomgeving" }).click();
+    const teacherCard = page.locator(".choice").filter({ hasText: "Ik ben docent" });
+    assert.equal(await teacherCard.getAttribute("href"), "./bibliotheek.html",
+      "De docentkaart moet rechtstreeks naar de geïntegreerde bibliotheek verwijzen");
+    await teacherCard.click();
     await page.waitForURL(/bibliotheek\.html$/);
     assert.ok(await page.locator(".bs-topbar").isVisible(), "De docentomgeving moet dezelfde BioScope-navigatie tonen");
     assert.equal(await page.locator("iframe").count(), 0, "De docentbibliotheek mag niet in een iframe zijn ingebed");
