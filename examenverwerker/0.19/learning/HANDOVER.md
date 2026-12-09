@@ -1,22 +1,22 @@
-# HANDOVER — Examenverwerker 0.19
+# HANDOVER — Examenverwerker (0.19.38 → doelrelease 1.0)
 
-> **Lees dit bestand aan het begin van iedere ontwikkelsessie.** Dit is het centrale overdrachtspunt voor de actuele exameninventaris, de beschikbare leerdata en de interpretatie van de aantallen. De cijfers hieronder zijn een gedateerde momentopname; controleer altijd eerst of de synchronisatiedata op de branch nieuwer zijn.
+> **Lees dit bestand aan het begin van iedere ontwikkelsessie.** Dit is het centrale overdrachtspunt voor de actuele exameninventaris, brondata, programmastatus en het release-/opschoningstraject. **§31 is de actuele leidende stand per 9 december 2026.** Oudere paragrafen zijn het historische werklog; neem daaruit geen aantallen of statussen over als §31 nieuwer is.
 
 ## 1. Actieve repository, branch en synchronisatie
 
 - Repository: aadpors/biologie-in-ontwikkeling
 - Werkbranch: bouw/examenverwerker-0.19-voorzichtig
-- Actuele programmaversie op de branch: **Examenverwerker 0.19.38**. De browser-readiness/automatische afsluiting uit 0.19.37 is afzonderlijk volledig gevalideerd; de incrementele visuele leeranalyse van 0.19.38 is kandidaatcode en wacht op een geslaagde volledige CI-run.
+- Actuele programmaversie op de branch: **Examenverwerker 0.19.38**. De volledige Linux- en Windows-CI is geslaagd in run #3044 (run-ID `48005712616`); 0.19.38 is daarmee de huidige gevalideerde basis voor de definitieve 1.0-release. De 1.0-release zelf is nog niet aangemaakt.
 - Versiecommit 0.19.34: `6023189c33a1ffb3113f6dcb5f7d8e4a4438f19e`, 6 december 2026 21:49:28 UTC.
 - 0.19.35-codecommit: `5ca37983ceaf26dd8100b85e246c4e0a449e2b8c`; definitieve contracttestcommit: `f16f3dbc042d5dbb9dbb6144f3fbb31e177d8cab`.
 - Herstel van de Windows-versiecontrole: 81814823076e28eacc429d0396cdd9ff073b751f; correctie van de versiecontracttest: 2b63bf4c7f72e6adcfdf04d51bfffbec00fcda20.
 - De eerste stap-3-paginagrenscorrectie (f7b3ceee03e2598de66342b55583390b333c46c9) is tijdens diagnose aangescherpt. De definitieve overlapcorrectie staat in commit 0f42a941a1a7f2b867e06bc9caa58298f108a337; vier gerichte regressietests staan in commit 9fcd8205f8112f5bf00a2645fdcbd5033f3cc952; de productie-equivalente diagnose staat in commit f9d45f0fff66b8a2f3dfa19a81fca305f498b154.
-- Nieuwste gecontroleerde datasynchronisatie: commit `99d38322323b90cbaaff9bbe9cd2fe36769bfa30`, batch 11/11, **7 december 2026 14:20:04 UTC**.
-- Manifestblob SHA: `e240d383146f43ad25859b09e31682aeb353e439`; manifest: **4.481 bestanden**.
-- Leerdata-exportblob SHA: `12c2d5db8f83b2cce59d62883244666ddf83e539`.
-- Diagnostiekblob SHA: `39f921747d9d431b86a50486ea453c4972f65c17`.
-- Nieuwste handmatige analysepakket: `analysis-20261207T141531756999Z.json`, blob SHA `d5b4479da639704e0ec593f3f7b9496f57fa4189`. Gegenereerd op 7 december 2026 14:15:31.756999 UTC met appversie 0.19.34; dit bevat de nieuwste gesynchroniseerde docentgrenzen en de reproduceerbare overlap-audit in §26.
-- PR #44 blijft open en draft; er is niets naar main samengevoegd of uitgerold.
+- Gecontroleerde branch-head op 9 december 2026: `2e0f07d6f035a25103dcaba2c8186da2c8e08ef5`.
+- Actueel manifest op die branch-head: blob SHA `9e8605f23d9a7695b87469f627eada61f5aef3e4`, **4.772 bestanden**. Dit vervangt de oudere momentopname van 4.481 bestanden hieronder in het historische werklog.
+- Actuele leerdata-export: blob SHA `86f01fa55a15afcf2be469359794d9efa4c75244`; 16 gepubliceerde examens en 230 historische feedbackrecords.
+- SQLite-snapshot: `synced-data/database-snapshot.sqlite3.gz`; gecomprimeerde SHA-256 `1e1b7110977bd6284f88a3faed144ecf4cd5025b6fb669e1c276506ee7c250d9`; ongecomprimeerde database-SHA-256 `175d3b94ec50b968750e63c09d176c6641cc11cb6c2d66cf16885d70845bf46e`.
+- Laatste volledig beschreven handmatige analysepakket in de bestaande overdracht: `analysis-20261207T215437496422Z.json` uit §30; de inhoudelijke bevindingen en de actuele leerdata staan in §5 en §31.
+- PR #44 blijft open en draft; er is niets naar main samengevoegd of uitgerold. PR #48 (nieuwe examenoefenmodule) blijft eveneens open en draft, met expliciete pauzestatus totdat de nieuwe databank 2023–2026 correct wordt aangesloten.
 
 Werk voor deze taak niet stilzwijgend op main of een oude synchronisatiebranch. De synchronisatiecode stelt bouw/examenverwerker-0.19-voorzichtig expliciet in als standaardbestemming en hoort niet terug te vallen op main als die branch ontbreekt.
 
@@ -1146,3 +1146,197 @@ Bij een volgende overdracht eerst de actuele leerdataset, het nieuwste analysepa
 3. gedeeltelijk verwerkte examens;
 4. historische feedbackrecords en onafhankelijke laatste reviews.
 
+
+
+## 31. Actuele overdracht — correcte examenbank 2023–2026 en afronding naar versie 1.0 (9 december 2026)
+
+> **Leidend voor alle vervolgsessies.** Deze sectie is gebaseerd op een nieuwe rechtstreekse controle van de actuele branch-head, het volledige synchronisatiemanifest en de leerdata-export. Oudere aantallen, synchronisatiehashes of conclusies in het historische werklog zijn alleen nog relevant als historische context.
+
+### 31.1 De juiste databank voor BioScope is gevonden
+
+De databank die eerder niet werd herkend, staat niet in `exam-data/claude-2024-2026`. De volledige bron staat in de actieve Examenverwerker-branch:
+
+- Repository: `aadpors/biologie-in-ontwikkeling`
+- Branch: `bouw/examenverwerker-0.19-voorzichtig`
+- Gecontroleerde branch-head: `2e0f07d6f035a25103dcaba2c8186da2c8e08ef5`
+- Primaire, consistente databron: `examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz`
+- Bevestigde leerdata-export: `examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json`
+- Synchronisatiemanifest: `examenverwerker/0.19/synced-data/sync-manifest.json`
+- Gedeelde context- en vraagfragmenten: `examenverwerker/0.19/synced-data/exams/<exam_key>/derived/`
+
+De SQLite-snapshot is de gezaghebbende opslag voor de examenworkflow, metadata, definitieve docentbeslissingen, publicaties en leerfeedback. De JSON-leerdata-export is een gestructureerde export van de bevestigde workflow-evidence; het is niet hetzelfde als een kant-en-klare, voor leerlingen genormaliseerde oefendatabase.
+
+Gecontroleerde hashes en omvang:
+
+| Onderdeel | Waarde |
+|---|---|
+| Manifest blob SHA | `9e8605f23d9a7695b87469f627eada61f5aef3e4` |
+| Manifestbestandenaantal | **4.772** |
+| Leerdata-export blob SHA | `86f01fa55a15afcf2be469359794d9efa4c75244` |
+| Leerdata schema | `2.1` |
+| SQLite-snapshot gecomprimeerde SHA-256 | `1e1b7110977bd6284f88a3faed144ecf4cd5025b6fb669e1c276506ee7c250d9` |
+| SQLite-snapshot ongecomprimeerde SHA-256 | `175d3b94ec50b968750e63c09d176c6641cc11cb6c2d66cf16885d70845bf46e` |
+| SQLite-snapshot omvang | 28.246.016 bytes ongecomprimeerd; 2.036.204 bytes gecomprimeerd |
+
+De structuur van de bevestigde export is als volgt:
+
+- `steps.antwoorden.evidence.questions`: per vraag het vraagnummer, het beoordeelde antwoordtype, antwoord-/correctietekst, scores en reviewstatus.
+- `steps.snippets.evidence.contexts`: de beoordeelde contextgroepen, met onder meer context-ID, titel en bereik `from_question`–`to_question`.
+- `steps.opgaven_fragments.evidence.stitched_selections`: de geselecteerde vraag- en contextfragmenten op de volledige gestitchte opgavenafbeelding, met type, vraagkoppeling en absolute boven-/ondergrens.
+- `synced-data/exams/<exam_key>/derived/contexts/`: gegenereerde contextafbeeldingen.
+- `synced-data/exams/<exam_key>/derived/opgaven_fragments/`: definitieve vraagafbeeldingen en andere afgeleide opgavenfragmenten.
+
+Gebruik de contextgroep-ID's, vraagkoppelingen, bronhashes en selectiemetadata om de juiste afbeeldingen te koppelen. Leid de koppeling niet uitsluitend af uit bestandsvolgorde of aantallen: het manifest bevat 420 context-PNG's en 773 geselecteerde vraag-PNG's, terwijl de logische dataset respectievelijk 346 contextgroepen en 691 vragen bevat. Fysieke afbeeldingsbestanden en logische records zijn dus niet één-op-één gelijk.
+
+**Belangrijke correctie op het eerdere werk aan PR #48:** de bestanden `exam-open.json`, `exam-mcq.json`, `exam-contexts.json` en de export `exam-data/claude-2024-2026` beschrijven de oudere gestructureerde set 2024–2026. Die set bevat 519 vragen/contextrecords (373 open en 146 meerkeuze) en is niet de nieuwe volledige databank. De oefenmodule in PR #48 is daarmee aan een verkeerde bron gekoppeld en mag niet worden samengevoegd of gepubliceerd. Gebruik deze oude export niet als bron voor de 2023–2026-module.
+
+De nieuwe bron bevat wel de antwoordtypen en antwoord-/correctieteksten en de volledige context- en vraagfragmenten. Voor de leerlingweergave moet hieruit een afzonderlijke, stabiele oefendataset worden opgebouwd. De leerlingweergave toont de vraagafbeelding samen met de bijbehorende contextafbeelding(en); antwoord- en correctievoorschriftinformatie blijft achter de antwoordcontrole. Thematische en conceptuele koppelingen moeten opnieuw voor alle vier jaren worden gecontroleerd. De oude rubricering voor de 519 vragen uit 2024–2026 mag niet zonder validatie worden doorgetrokken naar 2023.
+
+### 31.2 Bevestigde inhoudelijke dekking
+
+De actuele export bevat 16 examens: acht havo en acht vwo. Er zijn vier examens per jaar, over 2023 tot en met 2026. Alle 16 records hebben alle vereiste inhoudelijke workflowstappen op `complete`, de publicatiestap heeft `published = true` en alle contextreviewstappen bevestigen dat de contexten zijn beoordeeld.
+
+| Onderdeel | Aantal |
+|---|---:|
+| Volledig verwerkte en gepubliceerde examens | **16** |
+| Havo-examens | 8 |
+| Vwo-examens | 8 |
+| Vraagrecords | **691** |
+| Open vragen | 405 |
+| Meerkeuzevragen | 201 |
+| Overige gesloten antwoordvormen | 85 |
+| Beoordeelde contextgroepen | **346** |
+| Historische feedbackrecords | 230 |
+
+Gesloten antwoordvormen zijn een zelfstandige categorie naast gewone meerkeuze. Zet bijvoorbeeld juist/onjuist, wel/niet of genummerde classificatievragen niet automatisch om in A/B/C-meerkeuzeopties.
+
+Dekking per jaar:
+
+| Jaar | Examens | Vragen | Contextgroepen |
+|---|---:|---:|---:|
+| 2023 | 4 | 172 | 95 |
+| 2024 | 4 | 176 | 82 |
+| 2025 | 4 | 174 | 83 |
+| 2026 | 4 | 169 | 86 |
+| **Totaal** | **16** | **691** | **346** |
+
+Dekking per examen:
+
+| Examen | Vragen | Contextgroepen |
+|---|---:|---:|
+| HAVO 2023 tijdvak 1 | 48 | 23 |
+| HAVO 2023 tijdvak 2 | 46 | 23 |
+| VWO 2023 tijdvak 1 | 39 | 28 |
+| VWO 2023 tijdvak 2 | 39 | 21 |
+| HAVO 2024 tijdvak 1 | 45 | 17 |
+| HAVO 2024 tijdvak 2 | 48 | 24 |
+| VWO 2024 tijdvak 1 | 42 | 19 |
+| VWO 2024 tijdvak 2 | 41 | 22 |
+| HAVO 2025 tijdvak 1 | 48 | 21 |
+| HAVO 2025 tijdvak 2 | 44 | 23 |
+| VWO 2025 tijdvak 1 | 40 | 16 |
+| VWO 2025 tijdvak 2 | 42 | 23 |
+| HAVO 2026 tijdvak 1 | 43 | 19 |
+| HAVO 2026 tijdvak 2 | 46 | 18 |
+| VWO 2026 tijdvak 1 | 41 | 28 |
+| VWO 2026 tijdvak 2 | 39 | 21 |
+
+De export telt 230 feedbackrecords, inclusief historische revisies. Gebruik voor leer- en kwaliteitsanalyses uitsluitend de laatste review per examen, taak en bronbestand als onafhankelijke observatie. Historische revisies blijven beschikbaar voor audit, maar tellen niet als nieuwe onafhankelijke voorbeelden.
+
+### 31.3 Versie 0.19.38 is volledig gevalideerd
+
+De eerdere vermelding dat de CI van 0.19.38 nog liep of nog kandidaatcode was, is achterhaald. De volledige workflowrun is afgerond:
+
+- GitHub Actions-run: **#3044**, ID `48005712616`.
+- Linux-job `Python-, JavaScript- en examendiagnose`: geslaagd.
+  - **441 Python-tests** geslaagd.
+  - JavaScript-syntaxiscontrole geslaagd.
+  - Productie-equivalente diagnose op VWO 2026 tijdvak 2 geslaagd.
+  - Alle 39 herkende vraagnummers hadden een geslaagde pixelcontrole op de originele examenafbeelding.
+- Windows-job `Windows-startcontrole en normale update`: geslaagd.
+  - Windows-starttest bevestigde versie **0.19.38**.
+  - De server startte vóór het openen van de browser.
+  - Serverproces en console sloten automatisch nadat het laatste browsertabblad was afgemeld.
+  - Het normale portable updatepakket is zonder lokale examen- of databasebestanden gebouwd.
+
+Beschikbaar artifact:
+
+- Naam: `examenverwerker-0.19.38`
+- Artifact-ID: `16144100021`
+- Omvang: 980.926 bytes
+- SHA-256: `f31f723b0491bed8a0fc7accffc3322b04afb0c937d7396cc126b9f3bb092f94`
+- Workflowrun: https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/48005712616
+- Artifact: https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/48005712616/artifacts/16144100021
+- Verloopdatum artifact: 7 januari 2027 06:55:48 UTC.
+
+Het aparte diagnose-artifact `examenverwerker-019-diagnostics` heeft ID `16142932118` en is tijdelijk beschikbaar tot 15 december 2026. De 0.19.38-build is de gevalideerde normale update, maar is nog geen formele versie-1.0-release. Er is geen reden om de geslaagde 0.19.38-tests opnieuw als onvoltooid te beschrijven.
+
+### 31.4 Besluit: Examenverwerker afronden als versie 1.0
+
+De gebruiker heeft aangegeven de Examenverwerker als geheel nu definitief te willen maken en als **versie 1.0** te willen benoemen. Daarbij hoort een opgeschoonde repository zonder dubbele oude applicaties of achtergebleven ontwikkelbestanden.
+
+Uitgangspunt:
+
+- **0.19.38 is de technische basis** voor de definitieve release.
+- Het 1.0-label wordt pas aangebracht nadat de releasecontrole, versieconsistentie, update-/herstelcontrole en repositoryopschoning afgerond zijn.
+- Maak geen vrijblijvende testbuild; lever na een geslaagde controle een normale portable Windows-update en een formeel releasepakket.
+- De normale update mag nooit lokale examenbestanden, de lokale SQLite-database, synchronisatie-instellingen, tokens of DATA-mappen overschrijven of verwijderen.
+
+Minimale 1.0-vrijgavecriteria:
+
+1. Eén definitieve versieaanduiding `1.0` in applicatie, start-/herstelbestanden, updatecontrole, diagnostics, README, changelog, workflow en artifactnaam. Geen achtergebleven contracttests of updaterlogica die 0.19.38 als nieuwste versie afdwingt.
+2. Een volledig schone installatie én upgrade vanaf de bestaande 0.19.38-installatie controleren. Bestaande database, originele examen-PDF's, fragmenten, leerdata en persoonlijke synchronisatie-instellingen moeten behouden blijven.
+3. Herstel/rollback blijven testen. Bij een mislukte update mag de applicatie niet in een half bijgewerkte toestand achterblijven.
+4. De volledige CI opnieuw uitvoeren: Python-tests, JavaScript-controle, echte-examendiagnose, Windows-start-/afsluitrooktest en productie-equivalente portable packagebuild.
+5. Het gegenereerde pakket inspecteren: programmabestanden en startbestanden moeten aanwezig zijn; lokale database, examens, DATA-map, tokens en gebruikersinstellingen mogen niet in het updatepakket zitten.
+6. README, installatie-/update-instructies, changelog en overdracht bijwerken. Daarna pas een formele GitHub-release/tag `1.0` aanmaken en de definitieve PR afronden.
+
+### 31.5 Repository opschonen — aangetroffen structuur en veiligheidsgrenzen
+
+De actuele Examenverwerker-branch bevat naast de huidige versie nog oudere applicatiekopieën. De volgende oude mappen zijn aangetroffen:
+
+- `examenverwerker/0.13/`
+- `examenverwerker/0.14/`
+- `examenverwerker/0.15/`
+- `examenverwerker/0.16/`
+- `examenverwerker/0.18/`
+- De oudere, direct onder `examenverwerker/` geplaatste applicatiebestanden en mappen: `examenverwerker/`, `static/`, `templates/`, `tests/`, `requirements.txt`, `start.bat` en `start.ps1`.
+- Verouderde documentatie op dat niveau: `examenverwerker/README.md`, `examenverwerker/CHANGELOG.md` en `Implementatie Nog Niet Afgerond.txt`.
+
+De actieve versie 0.19 staat nu onder `examenverwerker/0.19/` en bevat onder meer de huidige broncode, tests, tools, documentatie, start-/herstelbestanden, leerdata en gesynchroniseerde examenbestanden.
+
+De tree-scan vond geen gebruikelijke tijdelijke buildrommel zoals `__pycache__`, `.pyc`, `.pytest_cache`, `node_modules`, tijdelijke bestanden of logbestanden. De belangrijkste opschoningskans is dus het verwijderen of archiveren van dubbele legacy-code en verouderde documentatie, niet het verwijderen van de actuele examenbestanden.
+
+**Niet verwijderen als clutter:**
+
+- `examenverwerker/0.19/synced-data/`, inclusief de SQLite-snapshot, manifest, originele PDF's, gestitchte afbeeldingen, vraag-/contextfragmenten en de leerdata-export.
+- De actuele leeranalyse, diagnostiek, noodzakelijke historische auditbewijzen en regressietests.
+- De originele bron-PDF's, docentselecties, opgeslagen automatische baselines en hashes. Deze gegevens zijn nodig voor herstel, reproduceerbaarheid en het leerproces.
+- De BioScope-sitebestanden op repository-root. Dat is een afzonderlijk productonderdeel.
+- De rootbestanden `exam-open.json`, `exam-mcq.json`, `exam-contexts.json` en de bijbehorende snippets niet verwijderen tijdens deze Examenverwerker-opschoning. Ze horen bij de bestaande BioScope-oefenmodule en mogen pas worden vervangen nadat de nieuwe 2023–2026-module correct is opgebouwd en getest.
+
+Opschoningsmethode:
+
+1. Werk eerst op een aparte releasebranch vanaf de gecontroleerde 0.19.38-head; meng de grote opschoning niet met BioScope-ontwikkeling.
+2. Kies één canonieke locatie voor de 1.0-applicatie en verplaats de huidige code daarnaartoe. Voorkeur: `examenverwerker/1.0/`, tenzij de audit van workflows en updater aantoont dat een versie-neutrale map veiliger is.
+3. Doorzoek vóór iedere verplaatsing/verwijdering alle workflowbestanden, start-/update-/rollbackbestanden, tests, documentatie, synchronisatiepaden en relatieve imports op verwijzingen naar oude versiemappen.
+4. Verwijder dubbele oude applicatiekopieën pas nadat de 1.0-code op de nieuwe locatie volledig bouwt en de CI slaagt. Git-geschiedenis blijft behouden; maak waar nodig een duidelijke historische tag of archiveer alleen documentatie die nog waarde heeft.
+5. Houd de synchronisatiedataset op een stabiele, expliciet gedocumenteerde locatie. Verplaats of hernoem de gedeelde data niet als bijeffect van het verplaatsen van programmabestanden.
+6. Controleer de uiteindelijke repository-tree op één actieve applicatie, één set start-/update-/herstelbestanden, één actuele README en changelog, geen dubbele test-/bronmappen en geen tijdelijke gegenereerde bestanden.
+7. Verwijder oude branches alleen na een afzonderlijke controle op open PR's, unieke commits, synchronisatiedata en herstelwaarde. Geen bulkverwijdering van branches.
+
+### 31.6 Huidige PR-status en eerstvolgende acties
+
+- PR #44 `Examenverwerker 0.19 — doorontwikkeling en automatische synchronisatie`: open, draft, niet samengevoegd. Dit is de bestaande ontwikkel-PR; herzie titel, basis en inhoud bij het opzetten van de formele 1.0-release.
+- PR #48 `PAUZE — examenoefenen op databank 2023–2026 vereist`: open, draft, niet samengevoegd. Houd gepauzeerd tot de nieuwe oefendataset is afgeleid uit de hierboven gevonden Examenverwerker-bron.
+- Er is bij het bijwerken van deze handover geen applicatiecode, SQLite-database, bron-PDF, docentselectie of gesynchroniseerd examenbestand gewijzigd. Alleen dit overdrachtsdocument wordt bijgewerkt.
+
+Volgorde voor het vervolg:
+
+1. Maak de releasebranch vanaf de gevalideerde 0.19.38-branch-head.
+2. Voer de pad-/afhankelijkhedenaudit uit en maak één canonieke applicatiestructuur.
+3. Breng versieaanduidingen, update-/rollbacklogica en documentatie consistent naar 1.0.
+4. Voer de volledige Linux- en Windows-validatie op die opgeschoonde 1.0-code uit.
+5. Controleer upgrade, databescherming en het uiteindelijke normale portable updatepakket.
+6. Maak de formele versie-1.0-release en rond de bijbehorende PR af.
+7. Hervat daarna PR #48 met een nieuw leerlinggericht datamodel uit de volledige 2023–2026-bron, met contextgroepen als navigatie-eenheid.
