@@ -29,7 +29,6 @@ on:
       - 'scripts/validate-exam-snippets.py'
       - 'scripts/exam-snippets.json'
       - 'scripts/cv-snippets.json'
-      - '.github/workflows/render-exam-snippets.yml'
 permissions:
   contents: write
 
