@@ -5,6 +5,7 @@ on:
     paths:
       - 'index.html'
       - 'bibliotheek.html'
+      - 'assets/css/bioscope-shell.css'
       - 'publicaties.json'
       - 'examenoefenen.html'
       - 'exam-mcq.json'
