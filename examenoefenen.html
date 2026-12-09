@@ -1,492 +1,545 @@
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BioScope | Examenoefenen biologie</title>
+<link rel="stylesheet" href="./assets/css/bioscope-shell.css">
 <style>
-:root{--wine:#741d3b;--teal:#168b8b;--ink:#24313b;--muted:#63717b;--line:#dce3e6;--paper:#f5f7f7}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,sans-serif}
-header{background:white;border-bottom:1px solid var(--line)}.top{max-width:1160px;margin:auto;padding:15px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{font-weight:bold;color:var(--wine);text-decoration:none}.back{color:#087b80;font-weight:bold;text-decoration:none;font-size:14px}
-.hero{background:linear-gradient(115deg,var(--wine),#552039);color:white;padding:34px 22px}.hero>div{max-width:1116px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#f3c9d5}.hero h1{font-size:clamp(29px,4vw,42px);margin:7px 0;line-height:1.15}.hero p{max-width:780px;margin:0;color:#f8eaf0}
-main{max-width:1160px;margin:24px auto;padding:0 20px 55px}.notice,.filters,.question,.method{background:white;border:1px solid var(--line);border-radius:10px}.notice{padding:14px 17px;border-left:5px solid var(--teal);margin-bottom:16px}.notice p{margin:3px 0;color:#53616a;font-size:14px}.filters{padding:16px;margin-bottom:17px}.filters h2{font-size:17px;color:var(--wine);margin:0 0 10px}.filtergrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.field label{display:block;font-size:12px;font-weight:bold;color:var(--muted);margin-bottom:4px}.field select{width:100%;padding:9px;border:1px solid #cbd5d9;border-radius:7px;background:white;font:inherit;font-size:14px}.filterfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}.filterfoot button{border:1px solid var(--line);background:#eef2f3;padding:8px 11px;border-radius:7px;cursor:pointer;font-weight:bold}.count{font-size:13px;color:var(--muted)}
-.list{display:block;max-width:1160px;margin:0 auto}.progress-top{max-width:1160px;margin:0 auto 12px;min-height:14px}.question{padding:20px;min-height:260px}.question-nav{max-width:1160px;margin:14px auto 0;display:flex;align-items:center;justify-content:space-between;gap:12px}.question-nav button{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 15px;border-radius:8px;font-weight:bold;cursor:pointer}.question-nav button:disabled{opacity:.35;cursor:default}.dots{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap}.dot{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:#cbd5d9;cursor:pointer}.dot.active{background:var(--wine);transform:scale(1.25)}.dot.done{background:var(--teal)}.selfcheck{border:1px solid var(--line);border-radius:8px;padding:13px 15px;margin:14px 0;background:#f8fbfb}.selfcheck h3{font-size:14px;color:var(--wine);margin:0 0 8px}.selfcheck label{display:flex;align-items:center;gap:9px;margin:7px 0;font-size:14px}.selfcheck input{width:17px;height:17px;accent-color:var(--teal)}.qhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.qhead h2{font-size:19px;color:var(--wine);margin:0}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tag{font-size:11px;font-weight:bold;padding:3px 8px;border-radius:18px;background:#edf4f4;color:#246d70}.tag.gold{background:#fff3e3;color:#89500c}.tag.muted{background:#f0eef3;color:#66536d}.context{font-size:13px;color:var(--muted);margin:5px 0 10px}.exam-snippets{display:grid;gap:10px;margin:14px 0}.exam-snippets figure{width:100%;max-width:none;margin:0 auto;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f8fbfb}.exam-snippets img{display:block;width:100%;height:auto}.exam-snippets figcaption{padding:7px 10px;font-size:12px;color:var(--muted);background:#fff;border-top:1px solid var(--line)}.sourceblock{border:1px solid #d7dfe2;border-left:4px solid var(--teal);border-radius:8px;background:#f8fbfb;padding:14px 16px;margin:13px 0}.sourceblock h3{font-size:14px;color:var(--wine);margin:0 0 6px}.sourceblock p{margin:5px 0;font-size:14px}.questiontext{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:12px 0;background:#fff}.questiontext h3{font-size:15px;color:var(--wine);margin:0 0 8px}.questiontext p{margin:6px 0;font-size:14px}.questiontext ol{margin:7px 0 7px 22px;padding:0;font-size:14px}.sourcehint{font-size:12px;color:var(--muted);margin:6px 0 12px}.sourcehint a{color:#087b80;font-weight:bold}.response label{font-size:13px;font-weight:bold;display:block;margin-bottom:5px}.response textarea{width:100%;min-height:90px;resize:vertical;border:1px solid #cbd5d9;border-radius:7px;padding:10px;font:14px/1.5 Arial,sans-serif}.mcq-options{border:1px solid var(--line);border-radius:8px;padding:13px 15px;margin:12px 0}.mcq-options legend{font-size:13px;font-weight:bold;padding:0 5px}.mcq-options label{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:7px;margin:4px 0;background:#f8fbfb;cursor:pointer;font-size:14px}.mcq-options label:has(input:checked){outline:2px solid var(--teal);background:#edf7f6}.mcq-options input{margin-top:3px;accent-color:var(--teal)}.mcq-feedback{border-radius:8px;padding:12px 14px;margin:10px 0;font-size:14px}.mcq-feedback.correct{background:#eaf6ef;color:#205b39}.mcq-feedback.incorrect{background:#fff1ed;color:#873b2b}.mcq-feedback[hidden]{display:none}.binary-choice-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:8px}.binary-choice-table{width:100%;border-collapse:collapse;background:#fff}.binary-choice-table th,.binary-choice-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}.binary-choice-table thead th{background:#f3f7f6;color:var(--ink);font-size:13px;text-align:center}.binary-choice-table thead th:first-child{text-align:left}.binary-choice-table tbody tr:last-child td{border-bottom:0}.binary-choice-table td.binary-statement{font-size:14px}.binary-choice-table td.binary-option{text-align:center;width:105px}.binary-choice-table td.binary-option label{display:flex;align-items:center;justify-content:center;min-height:34px;cursor:pointer}.binary-choice-table input{width:19px;height:19px;margin:0;accent-color:var(--teal);cursor:pointer}.binary-choice-table tr:has(input:checked){background:#edf7f6}.binary-explanation{margin:12px 0}.binary-explanation label{display:block;font-size:13px;font-weight:bold;margin-bottom:5px}.binary-explanation textarea{width:100%;min-height:75px;resize:vertical;border:1px solid #cbd5d9;border-radius:7px;padding:10px;font:14px/1.5 Arial,sans-serif}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}.actions button,.actions a{border:0;border-radius:7px;padding:8px 11px;font-size:13px;font-weight:bold;text-decoration:none;cursor:pointer}.reveal{background:var(--teal);color:white}.source{background:#eef2f3;color:#34434c;border:1px solid var(--line)!important}.cv-reveal{margin:12px 0 0}.cv-reveal figure{width:100%;max-width:none;margin:10px auto 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f8fbfb}.cv-reveal img{display:block;width:100%;height:auto}.cv-reveal figcaption{padding:7px 10px;font-size:12px;color:var(--muted);background:#fff;border-top:1px solid var(--line)}.marking{margin-top:11px;padding:12px;background:#f3f7f6;border-radius:7px;font-size:14px}.marking[hidden]{display:none}.marking b{color:var(--wine)}.marking p{margin:4px 0}.empty{background:white;border:1px dashed #b9c6cb;border-radius:10px;padding:24px;text-align:center;color:var(--muted)}.method{padding:16px;margin-top:20px}.method h2{font-size:17px;color:var(--wine);margin:0 0 5px}.method p{font-size:13px;color:#53616a;margin:5px 0}.method a{color:#087b80}footer{text-align:center;padding:18px;background:white;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
-@media(max-width:760px){.filtergrid{grid-template-columns:repeat(2,minmax(0,1fr))}.preview{height:370px}}@media(max-width:480px){.filtergrid{grid-template-columns:1fr}.preview{height:320px}main{padding:0 12px 40px}.hero{padding:27px 17px}}
-</style></head><body>
-<header><div class="top"><a class="brand" href="./index.html" target="_top">BioScope</a><a class="back" href="./index.html" target="_top">← Terug naar BioScope</a></div></header>
-<section class="hero"><div><div class="eyebrow">Oefenomgeving · bèta</div><h1>Examenoefenen biologie</h1><p>Oefen met echte examenvragen, geselecteerd op wat de vraag daadwerkelijk toetst. Een gedeelde context betekent niet dat alle vragen onder hetzelfde thema vallen.</p></div></section>
-<main>
-<section class="notice"><b>Alle vragen uit de beschikbare havo- en vwo-examens · 2024–2026</b><p>Alle genummerde open en meerkeuzevragen uit de twaalf beschikbare examens zijn opgenomen. Elke vraag krijgt een eigen kaart met de bijbehorende context en de originele opgave. Meerkeuzevragen én juist/onjuist- en wel/niet-vragen worden automatisch nagekeken volgens het officiële correctievoorschrift. Bij overige open vragen kun je je antwoord noteren en jezelf beoordelen aan de hand van de scorepunten. Het correctievoorschrift wordt beschikbaar nadat je de vraag hebt beantwoord. De voortgang en behaalde punten tellen alleen vragen mee die je hebt gemaakt. De thematische rubricering blijft bèta.</p></section>
-<section class="filters"><h2>Filter de vragen</h2><div class="filtergrid">
-<div class="field"><label for="level">Niveau</label><select id="level"><option value="">Alle niveaus</option><option>Vwo</option><option>Havo</option></select></div><div class="field"><label for="year">Jaar</label><select id="year"><option value="">Alle jaren</option><option>2024</option><option>2025</option><option>2026</option></select></div><div class="field"><label for="period">Tijdvak</label><select id="period"><option value="">Alle tijdvakken</option><option value="1">Tijdvak 1</option><option value="2">Tijdvak 2</option></select></div>
-<div class="field"><label for="questionType">Vraagtype</label><select id="questionType"><option value="">Alle vraagtypen</option><option value="open">Open vraag</option><option value="mcq">Meerkeuzevraag</option></select></div><div class="field"><label for="theme">Onderwerp</label><select id="theme"><option value="">Alle onderwerpen</option></select></div>
-</div><div class="filterfoot"><button id="reset" type="button">Wis filters</button><span class="count" id="count" aria-live="polite"></span></div></section>
-<div class="progress-top"><div id="selectionProgress" class="count" aria-live="polite"></div><div class="dots" id="questionDots" aria-label="Voortgang van de gefilterde vragen"></div></div><section class="list" id="questions" aria-live="polite"></section><nav class="question-nav" id="questionNav" aria-label="Navigatie door de vragen"><button type="button" id="prevQuestion">← Vorige</button><span class="count">Blader door de vragen</span><button type="button" id="nextQuestion">Volgende →</button></nav>
-<section class="method"><h2>Hoe de rubricering werkt</h2><p><b>Deelvraagniveau:</b> elke vraag krijgt een eigen thema, concept en eindtermkoppeling. De context wordt alleen als achtergrond gebruikt en is geen automatische classificatie.</p><p><b>Contextbehoud:</b> waar mogelijk worden uitsneden uit de originele examenpagina's als afbeeldingen getoond. Zo blijven figuren, grafieken en tabellen intact zonder een volledig PDF-bestand te laden. De link naar het volledige examen blijft beschikbaar.</p><p><b>Formele koppeling:</b> de weergegeven subdomeincodes verwijzen naar de CvTE-syllabus vwo 2027. De koppeling op het niveau van de afzonderlijke specificatie is redactioneel; bij een deelvraag kunnen meerdere specificaties relevant zijn.</p><p><a href="https://www.examenblad.nl/system/files/exam-document/2025-07/syllabus-biologie-vwo-2027_versie-2.pdf" target="_blank" rel="noopener">Open de officiële syllabus biologie vwo 2027 ↗</a></p></section>
-</main><footer>Biologie in ontwikkeling · Examenoefenen bèta · Bronnen: College voor Toetsen en Examens / Examenblad.nl</footer>
+body.exam-page{font-family:'DM Sans',Arial,sans-serif}
+.exam-page .bs-page-hero{padding-top:34px;padding-bottom:38px}
+.exam-page .bs-page-hero h1{max-width:850px}
+.exam-page .exam-main{display:grid;gap:17px}
+.exam-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;padding:17px 19px}
+.exam-intro strong{display:block;color:var(--bs-forest);font:750 15px Manrope,sans-serif}
+.exam-intro p{margin:5px 0 0;color:var(--bs-muted);font-size:13px;line-height:1.55}
+.dataset-stat{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.dataset-stat div{min-width:76px;text-align:center}
+.dataset-stat b{display:block;color:var(--bs-forest);font:800 25px/1 Manrope,sans-serif;letter-spacing:-.05em}
+.dataset-stat span{display:block;margin-top:5px;color:var(--bs-muted);font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.exam-filters{padding:18px 19px}
+.exam-filters h2{margin:0;color:var(--bs-forest);font:750 19px/1.2 Manrope,sans-serif;letter-spacing:-.035em}
+.exam-filters .filter-intro{margin:4px 0 13px;color:var(--bs-muted);font-size:12px}
+.exam-filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.exam-field{min-width:0}
+.exam-field label{display:block;margin-bottom:5px;color:var(--bs-muted);font-size:11px;font-weight:750}
+.exam-field select,.exam-field input{width:100%;min-width:0;min-height:42px;padding:8px 10px;border:1px solid #d5dfd4;border-radius:8px;background:#fff;color:var(--bs-ink);font:13px 'DM Sans',Arial,sans-serif}
+.exam-field select:focus,.exam-field input:focus{outline:2px solid #b8d0a6;outline-offset:1px}
+.exam-filter-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px;flex-wrap:wrap}
+.exam-filter-footer button,.context-nav button{min-height:38px;padding:8px 13px;border:1px solid var(--bs-line);border-radius:8px;background:#fff;color:var(--bs-forest);font-size:12px;font-weight:750}
+.exam-filter-footer button:hover,.context-nav button:hover:not(:disabled){background:var(--bs-soft)}
+.exam-filter-count{color:var(--bs-muted);font-size:12px;font-weight:650}
+.exam-progress{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 2px}
+.exam-progress strong{color:var(--bs-forest);font:750 13px Manrope,sans-serif}
+.exam-progress span{color:var(--bs-muted);font-size:12px}
+.context-navigation{padding:15px 18px}
+.context-nav-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.context-nav-top strong{color:var(--bs-forest);font:750 14px Manrope,sans-serif}
+.context-nav-top span{color:var(--bs-muted);font-size:12px}
+.context-dots{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-height:24px}
+.context-dot{position:relative;width:13px;height:13px;flex:0 0 13px;padding:0;border:0;border-radius:50%;background:#cbd5cc;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
+.context-dot:hover{transform:scale(1.18)}
+.context-dot[aria-current="step"]{background:var(--bs-forest);box-shadow:0 0 0 4px #b8dc694f;transform:scale(1.16)}
+.context-dot.partial{background:#98b47e}
+.context-dot.done{background:#43815b}
+.context-dot.partial[aria-current="step"],.context-dot.done[aria-current="step"]{box-shadow:0 0 0 4px #b8dc694f}
+.dot-legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:11px;padding-top:10px;border-top:1px solid var(--bs-line);color:var(--bs-muted);font-size:10px}
+.dot-legend span{display:inline-flex;align-items:center;gap:6px}
+.dot-key{width:8px;height:8px;border-radius:50%;background:#cbd5cc}
+.dot-key.partial{background:#98b47e}.dot-key.done{background:#43815b}.dot-key.active{background:var(--bs-forest)}
+.context-stage{display:grid;gap:15px}
+.context-group{padding:clamp(15px,2.4vw,25px)}
+.context-group-heading{display:grid;gap:9px;padding-bottom:16px;border-bottom:1px solid var(--bs-line)}
+.context-kicker{display:flex;align-items:center;gap:8px;color:#52733d;font:750 10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.context-group-heading h2{margin:0;color:var(--bs-forest);font:800 clamp(23px,3vw,31px)/1.16 Manrope,sans-serif;letter-spacing:-.045em}
+.context-description{max-width:850px;margin:0;color:var(--bs-muted);font-size:13px;line-height:1.6}
+.context-meta{display:flex;gap:7px;flex-wrap:wrap}
+.context-meta span,.question-tag{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:var(--bs-soft);color:#42664a;font-size:10px;font-weight:750}
+.context-meta span.context-count{background:#f2f4ee;color:#647163}
+.group-questions{display:grid;gap:15px;margin-top:17px}
+.question-item{padding:17px;border:1px solid var(--bs-line);border-radius:12px;background:#fff}
+.question-item:focus-within{border-color:#b9cda9;box-shadow:0 0 0 3px #b8dc6926}
+.question-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.question-heading h3{margin:0;color:var(--bs-forest);font:750 17px/1.3 Manrope,sans-serif;letter-spacing:-.025em}
+.question-heading .question-points{color:var(--bs-muted);font:600 11px 'DM Mono',monospace;white-space:nowrap}
+.question-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:9px 0 12px}
+.question-tag{font-size:10px;background:#eef3ec;color:#4b6c4a}
+.question-tag.concept{background:#f2f4ee;color:#58685a}
+.question-tag.end{background:#f2eef5;color:#685574}
+.question-tag.kind{background:#fff3e4;color:#865b26}
+.question-fragment{margin:12px 0 0;border:1px solid var(--bs-line);border-radius:10px;overflow:hidden;background:#f8faf6}
+.question-fragment img{display:block;width:100%;height:auto;background:#fff}
+.question-fragment figcaption{padding:7px 10px;border-top:1px solid var(--bs-line);background:#fff;color:var(--bs-muted);font-size:10px}
+.question-source{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:9px 0 14px;color:var(--bs-muted);font-size:11px}
+.question-source a{color:var(--bs-forest-2);font-weight:750;text-decoration:none}
+.question-source a:hover{text-decoration:underline}
+.answer-panel{padding:13px 14px;border:1px solid var(--bs-line);border-radius:10px;background:#fbfcf9}
+.answer-panel h4{margin:0 0 8px;color:var(--bs-forest);font:750 13px Manrope,sans-serif}
+.answer-panel textarea{width:100%;min-height:86px;padding:10px;border:1px solid #d5dfd4;border-radius:8px;background:#fff;color:var(--bs-ink);font:13px/1.55 'DM Sans',Arial,sans-serif;resize:vertical}
+.answer-options{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.answer-option{display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:7px;border:1px solid var(--bs-line);border-radius:8px;background:#fff;color:var(--bs-ink);font-size:12px;font-weight:750;cursor:pointer}
+.answer-option:has(input:checked){border-color:var(--bs-moss);background:#edf4e9;color:var(--bs-forest);box-shadow:inset 0 0 0 1px var(--bs-moss)}
+.answer-option input{accent-color:var(--bs-forest)}
+.answer-feedback{margin-top:9px;padding:9px 11px;border-radius:8px;background:#f1f3ee;color:var(--bs-muted);font-size:12px}
+.answer-feedback.correct{background:#edf5e9;color:#315d3d}
+.answer-feedback.incorrect{background:#f8ecec;color:#8b3540}
+.answer-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:11px}
+.answer-actions button{min-height:35px;padding:7px 11px;border:1px solid var(--bs-line);border-radius:8px;background:#fff;color:var(--bs-forest);font-size:11px;font-weight:750}
+.answer-actions button.primary{border-color:var(--bs-forest);background:var(--bs-forest);color:#fff}
+.answer-actions button:disabled{opacity:.42;cursor:not-allowed}
+.answer-hint{color:var(--bs-muted);font-size:10px}
+.answer-model{margin-top:12px;padding:13px;border:1px solid #dbe5d6;border-radius:9px;background:#f7faf4}
+.answer-model h5{margin:0 0 6px;color:var(--bs-forest);font:750 12px Manrope,sans-serif}
+.answer-model p{margin:6px 0;color:#46564a;font-size:12px;white-space:pre-wrap}
+.answer-model pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0;padding:10px;border-radius:7px;background:#fff;color:#34443a;font:12px/1.55 'DM Sans',Arial,sans-serif}
+.answer-model ul{margin:6px 0;padding-left:19px;color:#46564a;font-size:12px}
+.answer-model li{margin:4px 0}
+.self-score{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid #dbe5d6;color:var(--bs-muted);font-size:11px}
+.self-score input{width:68px;min-height:32px;padding:5px 7px;border:1px solid #d5dfd4;border-radius:7px;background:#fff}
+.context-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:1px}
+.context-nav button:disabled{opacity:.35;cursor:default}
+.context-nav .nav-label{color:var(--bs-muted);font-size:11px;text-align:center}
+.dataset-status{padding:12px 15px;border:1px solid #dce7d7;border-radius:10px;background:#f6f9f2;color:#53634f;font-size:11px;line-height:1.55}
+.dataset-status.error{border-color:#e8caca;background:#fff4f3;color:#8b3540}
+.exam-method{padding:16px 18px}
+.exam-method h2{margin:0 0 5px;color:var(--bs-forest);font:750 16px Manrope,sans-serif}
+.exam-method p{margin:5px 0;color:var(--bs-muted);font-size:11px;line-height:1.6}
+.exam-method strong{color:var(--bs-forest)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){.exam-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.exam-intro{grid-template-columns:1fr;gap:13px}.dataset-stat{justify-content:flex-start}.dataset-stat div{text-align:left}.exam-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.context-navigation{padding:13px}.answer-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:440px){.exam-filter-grid{grid-template-columns:1fr}.exam-filters{padding:14px}.question-item{padding:12px}.context-nav button{padding:7px 9px}.context-nav .nav-label{max-width:110px}}
+</style>
+</head>
+<body class="exam-page">
+<header class="bs-topbar">
+ <div class="bs-topbar-inner">
+  <a class="bs-brand" href="./index.html" aria-label="BioScope startpagina"><span class="bs-brandmark">BS</span><span class="bs-brandname">BioScope<small>Kijk verder dan het boek.</small></span></a>
+  <nav class="bs-nav" aria-label="Hoofdnavigatie">
+   <a href="./index.html">Start</a>
+   <a href="./examenoefenen.html" class="active" aria-current="page">Leerlingomgeving</a>
+   <a href="./bibliotheek.html">Docentomgeving</a>
+  </nav>
+ </div>
+</header>
+<section class="bs-page-hero">
+ <div class="bs-page-hero-inner">
+  <div class="bs-kicker">Leerlingomgeving · Oefenen</div>
+  <h1>Examenvragen in hun context.</h1>
+  <p>Oefen met originele biologie-examenvragen. Verken een context als geheel of filter op thema en concept. De vraagfragmenten blijven gekoppeld aan de contextinformatie die bij iedere vraag hoort.</p>
+ </div>
+</section>
+<main class="bs-main exam-main">
+ <section class="exam-intro bs-panel" aria-label="Over deze oefenmodule">
+  <div>
+   <strong>Oefenen vanuit contextgroepen</strong>
+   <p>Elk bolletje hieronder staat voor één examencontext. Binnen een context zie je de bijbehorende vragen. Na een filter op thema of concept blijven alleen de passende vragen staan, met hun eigen oorspronkelijke fragment.</p>
+  </div>
+  <div class="dataset-stat" aria-label="Omvang van de oefendatabase">
+   <div><b id="totalQuestionStat">519</b><span>vragen</span></div>
+   <div><b id="totalContextStat">73</b><span>contexten</span></div>
+   <div><b>12</b><span>examens</span></div>
+  </div>
+ </section>
+ <section class="exam-filters bs-panel" aria-labelledby="filtersTitle">
+  <h2 id="filtersTitle">Selecteer je oefenstof</h2>
+  <p class="filter-intro">Combineer filters. De contextnavigatie en de vragen binnen iedere context worden direct aangepast.</p>
+  <div class="exam-filter-grid">
+   <div class="exam-field"><label for="level">Niveau</label><select id="level"><option value="">Havo en vwo</option><option value="havo">Havo</option><option value="vwo">Vwo</option></select></div>
+   <div class="exam-field"><label for="year">Examenjaar</label><select id="year"><option value="">Alle jaren</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select></div>
+   <div class="exam-field"><label for="period">Tijdvak</label><select id="period"><option value="">Alle tijdvakken</option><option value="1">Tijdvak 1</option><option value="2">Tijdvak 2</option></select></div>
+   <div class="exam-field"><label for="questionType">Vraagtype</label><select id="questionType"><option value="">Alle vraagtypen</option><option value="open">Open vraag</option><option value="mcq">Meerkeuzevraag</option></select></div>
+   <div class="exam-field"><label for="theme">Thema</label><select id="theme"><option value="">Alle thema's</option></select></div>
+   <div class="exam-field"><label for="concept">Concept</label><select id="concept"><option value="">Alle concepten</option></select></div>
+   <div class="exam-field"><label for="search">Zoek in context of vraagnummer</label><input id="search" type="search" placeholder="Bijv. hartklep of 12" autocomplete="off"></div>
+  </div>
+  <div class="exam-filter-footer">
+   <button id="resetFilters" type="button">Wis filters</button>
+   <span id="filterCount" class="exam-filter-count" aria-live="polite">Database laden…</span>
+  </div>
+ </section>
+ <section class="exam-progress" aria-live="polite">
+  <strong id="contextPosition">Context 0 van 0</strong>
+  <span id="progressSummary">Nog geen voortgang</span>
+ </section>
+ <section class="context-navigation bs-panel" aria-label="Navigatie door contextgroepen">
+  <div class="context-nav-top"><strong>Contexten</strong><span>Elk bolletje is één context</span></div>
+  <div id="groupDots" class="context-dots" aria-label="Contextgroepen"></div>
+  <div class="dot-legend" aria-label="Legenda">
+   <span><i class="dot-key active"></i> Huidige context</span>
+   <span><i class="dot-key partial"></i> Deels gemaakt</span>
+   <span><i class="dot-key done"></i> Alles in deze context gemaakt</span>
+   <span><i class="dot-key"></i> Nog niet gemaakt</span>
+  </div>
+ </section>
+ <section id="contextStage" class="context-stage" aria-live="polite">
+  <div class="bs-panel context-group"><p>De examendatabase wordt geladen…</p></div>
+ </section>
+ <nav id="contextNavigation" class="context-nav" aria-label="Vorige of volgende context">
+  <button id="previousContext" type="button" disabled>← Vorige context</button>
+  <span id="contextNavLabel" class="nav-label">Context 0 / 0</span>
+  <button id="nextContext" type="button" disabled>Volgende context →</button>
+ </nav>
+ <div id="datasetStatus" class="dataset-status" role="status">Examendata worden geladen…</div>
+ <section class="exam-method bs-panel">
+  <h2>Bronnen en beoordeling</h2>
+  <p>Iedere vraag wordt getoond met het bijbehorende originele vraagfragment. Een contextgroep kan meerdere vragen bevatten; een thema- of conceptfilter laat binnen die groep uitsluitend de vragen zien die aan het gekozen onderwerp zijn gekoppeld. De links openen het volledige examen en het bijbehorende correctievoorschrift.</p>
+  <p><strong>Rubricering en antwoordmodellen:</strong> de thema-/conceptkoppeling en de extractie van antwoordmodellen zijn in deze dataset technisch gecontroleerd en visueel geauditeerd, maar nog niet onafhankelijk door een docent gevalideerd. Raadpleeg bij twijfel altijd het originele correctievoorschrift.</p>
+ </section>
+</main>
+<footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Examenoefenen · Havo en vwo 2024–2026</span></div></footer>
 <script>
-let questions=[
-{id:"vw25-14",level:"Vwo",year:"2025",period:"1",n:14,points:2,theme:"Ecologie en ecosystemen",concept:"Populatiedynamiek en draagkracht",end:"P1 · Regulatie van ecosystemen",page:8,focus:"Populatiegroei, dichtheidsafhankelijke factoren en niche.",source:"In Colombia leeft een populatie nijlpaarden die afstamt van een klein aantal dieren dat daar terechtkwam. De dieren planten zich voort en leven in een omgeving die sterk verschilt van hun oorspronkelijke leefgebied in Afrika. Voor 2019 wordt de populatie op ongeveer 65 tot 80 dieren geschat. In afbeelding 2 staan waargenomen aantallen en een voorspelling van de verdere populatieontwikkeling. Gebruik die gegevens om de uitspraken over de groei te beoordelen.",q:"Beoordeel de drie uitspraken over de populatiegroei aan de hand van afbeelding 2:<br>1. De invloed van dichtheidsafhankelijke factoren neemt af naarmate de populatie groter wordt.<br>2. De sterke groei is mogelijk doordat er een passende niche aanwezig is.<br>3. Als de groei zich zo doorzet, zal het aantal in 2080 tussen de 13.000 en 15.000 zijn. Noteer per uitspraak of deze juist of onjuist is.",a:"1 onjuist; 2 juist; 3 onjuist.",why:"De grafiek is nodig om uitspraak 3 te beoordelen.",fig:true},
-{id:"vw25-15",level:"Vwo",year:"2025",period:"1",n:15,points:1,theme:"Ecologie en ecosystemen",concept:"Populatieregulatie",end:"P1 · Regulatie van ecosystemen",page:8,focus:"Biotische factoren die populatiegroei beperken.",source:"De nijlpaarden in Colombia leven in een gebied waar ernstige droogteperioden ontbreken. Daardoor is langdurige schaarste aan water minder bepalend voor de omvang van de populatie. Naarmate een populatie groeit, kunnen ook invloeden vanuit andere organismen en de beschikbaarheid van voedsel een rol spelen. De vraag gaat over factoren die de groei van deze populatie kunnen begrenzen.",q:"Licht aan de hand van een voorbeeld toe hoe een biotische factor de groei van de populatie nijlpaarden in Colombia kan beperken.",a:"Bijvoorbeeld: ziekte veroorzaakt sterfte; voedselgebrek vermindert de overleving van jongen; concurrentie vermindert de voedselbeschikbaarheid en vruchtbaarheid.",why:"Noem een biotische factor én leg het effect op sterfte, overleving of voortplanting uit."},
-{id:"vw25-16",level:"Vwo",year:"2025",period:"1",n:16,points:1,theme:"Evolutie en erfelijkheid",concept:"Genetische drift en stichtereffect",end:"P4 · Soortvorming",page:8,focus:"Verandering van de genenpool door een klein aantal koloniserende individuen.",source:"De huidige nijlpaarden in Colombia stammen af van slechts vier oorspronkelijke dieren. De populatie is daardoor begonnen met een zeer klein aantal individuen. Bij zo'n nieuwe populatie kan de genetische samenstelling anders zijn dan die van de oorspronkelijke populatie, ook zonder dat natuurlijke selectie daarvoor verantwoordelijk is.",q:"Noteer de biologische term voor deze vorm van genetic drift.",a:"Stichtereffect (founder effect).",why:"Dit is niet het flessenhalseffect."},
-{id:"vw25-17",level:"Vwo",year:"2025",period:"1",n:17,points:1,theme:"Evolutie en erfelijkheid",concept:"Allopatrische soortvorming",end:"P4 · Soortvorming",page:8,focus:"Soortvorming in samenhang met geografische isolatie.",source:"De nijlpaarden in Colombia leven geografisch gescheiden van de populaties in Afrika. Er is geen vanzelfsprekende uitwisseling van individuen tussen deze gebieden. Als de populatie zich gedurende lange tijd afzonderlijk ontwikkelt, kan die ruimtelijke scheiding van belang zijn voor het ontstaan van verschillen tussen populaties en mogelijke soortvorming.",q:"Is mogelijke soortvorming bij de Colombiaanse nijlpaarden sympatrisch of allopatrisch? Licht je antwoord toe.",a:"Allopatrische soortvorming, omdat de populaties ruimtelijk van elkaar gescheiden zijn.",why:"Licht de geografische scheiding toe."},
-{id:"vw25-18",level:"Vwo",year:"2025",period:"1",n:18,points:2,theme:"Ecologie en ecosystemen",concept:"Successie en climaxsoorten",end:"P2 · Zelforganisatie van ecosystemen",page:8,focus:"Invloed van grote grazers op successie.",source:"Nijlpaarden gebruiken zowel water als land en kunnen daardoor invloed hebben op verschillende onderdelen van een ecosysteem. Door hun graasgedrag, bewegingen en de verplaatsing van materiaal beïnvloeden grote dieren de omstandigheden waarin planten zich kunnen vestigen en ontwikkelen. In de vraag staat het verloop van de plantengroei in een gebied centraal.",q:"Beschrijf aan de hand van een voorbeeld hoe nijlpaarden successie kunnen tegengaan. Geef aan hoe climaxsoorten worden beïnvloed.",a:"Bijvoorbeeld: nijlpaarden eten jonge boompjes, waardoor climaxsoorten niet groot worden. Bodemverdichting, vertrapping of afvoer van nutriënten kan vestiging of groei ook beperken.",why:"Geef een voorbeeld én beschrijf het negatieve effect op climaxsoorten."},
-{id:"ha25-1",level:"Havo",year:"2025",period:"1",n:1,points:1,theme:"Ecologie en ecosystemen",concept:"Habitat en leefgebied",end:"D · Ecosystemen",page:2,focus:"Ecologische basisbegrippen.",source:"De zeearend is een grote roofvogel die in Nederland onder andere in de Biesbosch broedt. Dit waterrijke natuurgebied bestaat uit kreken, moerassen, oevers en open water. Er leven verschillende soorten vissen en watervogels die als voedsel kunnen dienen. De vraag richt zich op de ecologische betekenis van het gebied voor een soort.",q:"Wat is de biologische term voor een geschikt leefgebied van een soort?",a:"B — habitat.",why:"Een habitat is het leefgebied van een organisme of soort."},
-{id:"ha25-3",level:"Havo",year:"2025",period:"1",n:3,points:2,theme:"Ecologie en ecosystemen",concept:"Biomagnificatie in voedselketens",end:"D · Ecosystemen",page:3,focus:"Ophoping van persistente stoffen in hogere trofische niveaus.",source:"Zeearenden staan hoog in voedselketens en eten onder meer vogels en vissen. Via hun prooien kunnen zij worden blootgesteld aan insecticiden die in het milieu terecht zijn gekomen. Sommige van deze stoffen worden langzaam afgebroken en kunnen daardoor langdurig in organismen aanwezig blijven. De vraag vergelijkt de gevolgen voor de zeearend met die voor vogels die insecten eten.",q:"Leg uit dat de zeearend wél ernstige gezondheidsschade ondervindt van deze insecticiden en de insectenetende vogels niet.",a:"De insecticiden worden niet of nauwelijks afgebroken en hopen zich op. De concentratie neemt toe op hogere trofische niveaus, waardoor de zeearend als toppredator een hogere concentratie opbouwt.",why:"Benoem zowel ophoping als toename van de concentratie hoger in de voedselketen."},
-{id:"ha25-5",level:"Havo",year:"2025",period:"1",n:5,points:2,theme:"Evolutie en erfelijkheid",concept:"Genetische variatie en inteelt",end:"E · Evolutie",page:4,focus:"Het belang van genenuitwisseling tussen populaties.",source:"Zeearenden uit Nederland kunnen paren met vogels die uit Duitsland komen of waarvan de herkomst onbekend is. Daardoor kunnen individuen uit verschillende gebieden samen nakomelingen krijgen. De vraag gaat over de betekenis van zulke verbindingen tussen deelpopulaties voor de genetische samenstelling en het voortbestaan van een populatie.",q:"Leg uit waarom paarvorming met individuen uit andere gebieden belangrijk is voor het voortbestaan van een populatie zeearenden.",a:"Genetische variatie neemt toe en/of de kans op inteelt neemt af. Daardoor is de populatie beter bestand tegen veranderingen in milieufactoren en neemt de kans op recessieve erfelijke aandoeningen af.",why:"Verbind genenuitwisseling met genetische variatie en overlevingskansen."},
-{id:"ha26-4",level:"Havo",year:"2026",period:"1",n:4,points:1,theme:"Stofwisseling en transport",concept:"Hartfunctie en bloeddruk",end:"B · Stofwisseling van het organisme",page:3,focus:"Relatie tussen slagvolume en bloeddruk.",source:"Bij lichamelijke inspanning hebben spieren meer zuurstof en voedingsstoffen nodig. Het hart past zijn werking daarop aan: per minuut wordt meer bloed rondgepompt. Een deel van die verandering komt doordat bij iedere samentrekking de hoeveelheid bloed die het hart uitpompt kan toenemen. De vraag richt zich op het verband tussen die verandering en de bloeddruk.",q:"Verklaar waardoor de bloeddruk stijgt als het slagvolume toeneemt.",a:"Per samentrekking gaat een grotere hoeveelheid bloed de slagaders/aorta in, waardoor de druk op de vaatwanden stijgt.",why:"Koppel meer bloed per hartslag aan de druk op de vaatwand."},
-{id:"ha26-5",level:"Havo",year:"2026",period:"1",n:5,points:1,theme:"Stofwisseling en energie",concept:"Anaerobe dissimilatie",end:"B · Stofwisseling van het organisme",page:3,focus:"Melkzuurvorming bij zuurstoftekort.",source:"Bij zeer zware inspanning kan de zuurstofaanvoer naar spiercellen onvoldoende zijn voor de energiebehoefte. De cellen moeten dan op een andere manier ATP blijven vormen. In de beenspieren kan daarbij melkzuur ontstaan en de zuurgraad veranderen. De vraag gaat over de omstandigheden waaronder deze stofwisselingsroute wordt gebruikt.",q:"Waardoor gaan cellen over op de productie van melkzuur?",a:"D — door een tekort aan zuurstof.",why:"Bij onvoldoende zuurstof kan de aerobe dissimilatie niet voldoende verlopen."},
-{id:"ha26-7",level:"Havo",year:"2026",period:"1",n:7,points:1,theme:"Ecologie en ecosystemen",concept:"Stofkringlopen en mineralisatie",end:"D · Ecosystemen",page:5,focus:"Aanvoer en ontstaan van anorganische stoffen in een beek.",source:"In een beek verandert de samenstelling van het water over de lengte van de beek. Langs de oevers liggen onder andere landbouwgrond en plekken waar organisch materiaal, zoals bladeren en plantenresten, in het water of op de oever terechtkomt. Metingen laten zien dat de concentratie anorganische stoffen stroomafwaarts toeneemt. De vraag vraagt om een verklaring voor die verandering.",q:"Verklaar waardoor de concentratie anorganische stoffen in het water stroomafwaarts toeneemt.",a:"Door uitspoeling van meststoffen uit landbouwgrond en/of doordat reducenten organische resten afbreken waarbij anorganische stoffen ontstaan.",why:"Noem uitspoeling of afbraak/mineralisatie en leg uit hoe stoffen in het water terechtkomen."},
-{id:"ha26-8",level:"Havo",year:"2026",period:"1",n:8,points:2,theme:"Ecologie en ecosystemen",concept:"Fotosynthese en abiotische factoren",end:"D · Ecosystemen",page:5,focus:"Effect van schaduw op algenbloei.",source:"Langs een deel van de beek groeien bomen die schaduw op het water werpen. In voedselrijk water kunnen algen zich sterk vermeerderen, maar de omstandigheden in de beek bepalen of zo'n algenbloei optreedt. De hoeveelheid licht en de temperatuur van het water zijn voorbeelden van omgevingsfactoren die de groei van algen beïnvloeden.",q:"Geef twee verklaringen waardoor schaduw verhindert dat algenbloei in een beek optreedt.",a:"Er is minder licht, waardoor fotosynthese beperkt wordt. Daarnaast blijft het water koeler, waardoor algen minder snel groeien.",why:"Noem twee afzonderlijke effecten: minder licht en lagere temperatuur."},
-{id:"ha26-15",level:"Havo",year:"2026",period:"1",n:15,points:1,theme:"Ecologie en ecosystemen",concept:"Voortplanting en populatiebehoud",end:"D · Ecosystemen",page:8,focus:"Effect van vispassages op voortplanting.",source:"Beekprikken leven een deel van hun leven in beken. Volwassen dieren trekken stroomopwaarts om zich voort te planten en zetten hun eitjes af op grindrijke bodems. Watermolens en andere barrières kunnen de verbinding tussen verschillende delen van een beek onderbreken. Vispassages zijn aangelegd om de doorgang voor trekkende vissen mogelijk te maken.",q:"Verklaar hoe vispassages de overlevingskansen van een populatie beekprikken vergroten.",a:"Vispassages maken het mogelijk dat volwassen beekprikken de bovenloop bereiken en daar eitjes afzetten. Daardoor kan voortplanting plaatsvinden en blijft de populatie in stand.",why:"Benoem de mogelijkheid tot voortplanting."},
-{id:"ha26-16",level:"Havo",year:"2026",period:"1",n:16,points:2,theme:"Evolutie en erfelijkheid",concept:"Natuurlijke selectie en populatieverandering",end:"E · Evolutie",page:9,focus:"Vergelijken van absolute aantallen en percentages bij een veranderde populatie.",source:"Aan het eind van de vorige eeuw doodden stropers veel Afrikaanse olifanten om hun ivoren slagtanden. In 1977 bestond de populatie olifanten in het Nationaal Park Gorongosa in Mozambique uit 1271 vrouwtjes. Daarvan had 18,5% geen slagtanden. In 2000 waren er nog 121 vrouwtjes, waarvan 61 slagtandloos. Alle mannetjes in de populatie hadden wel slagtanden. Tussen 1977 en 2000 nam het absolute aantal slagtandloze vrouwtjes af, maar het percentage slagtandloze vrouwtjes nam toe.",q:"Laat met een berekening zien dat in 2000 ten opzichte van 1977 het aantal slagtandloze vrouwtjes lager is én het percentage slagtandloze vrouwtjes hoger is.",a:"In 1977 waren er (18,5 × 1271) / 100 = 235,1 slagtandloze vrouwtjes (235 of afgerond 236). In 2000 waren er 61. Het percentage slagtandloze vrouwtjes was in 1977 18,5% en in 2000 (61 / 121) × 100% = 50,4%.",why:"Vergelijk het berekende aantal slagtandloze vrouwtjes (circa 235) met 61 en vergelijk 18,5% met circa 50,4%. De officiële aanvulling bepaalt dat afronden op 236 of niet afronden voor het eerste scorepunt niet mag worden aangerekend.",cvAmendment:"exam-snippets/cv-ha26-16-a1.jpg"},
-{id:"vw26-1",level:"Vwo",year:"2026",period:"1",n:1,points:2,theme:"Transport en homeostase",concept:"Bloedvaten en weefselvloeistof",end:"O · Orgaan- en organismeniveau",page:2,focus:"Functie van bloedplaatjes bij het intact houden van vaatwanden.",source:"Bloedvaten zijn aan de binnenkant bekleed met een laag endotheelcellen. Die cellen sluiten op elkaar aan en vormen samen de begrenzing tussen het bloed en de omringende weefsels. Bij Rosie is het aantal bloedplaatjes te laag. Zij heeft daardoor kleine bloedingen die zichtbaar worden als bloeduitstortinkjes in de huid. De vraag gaat over het verband tussen bloedplaatjes en de vaatwand.",q:"Leg uit hoe de bloeduitstortinkjes in Rosies huid ontstaan.",a:"Door het tekort aan bloedplaatjes vermindert de hechting tussen endotheelcellen, waardoor bloed uit de bloedvaten/haarvaten kan weglekken.",why:"Verbind minder stevige verbindingen tussen endotheelcellen met bloedlekkage."},
-{id:"vw26-2",level:"Vwo",year:"2026",period:"1",n:2,points:2,theme:"Regeling en homeostase",concept:"Negatieve terugkoppeling",end:"O · Zelfregulatie van het organisme",page:2,focus:"Regulatie van de bloedplaatjesconcentratie door TPO.",source:"Het aantal bloedplaatjes in het bloed wordt binnen bepaalde grenzen gehouden. Trombopoëtine (TPO) is een signaalstof die betrokken is bij de vorming van bloedplaatjes: het stimuleert de ontwikkeling van voorlopercellen in het beenmerg. De concentratie van zo'n signaalstof kan worden beïnvloed door de hoeveelheid bloedplaatjes die al aanwezig is. De vraag gaat over de richting en het type terugkoppeling.",q:"Neemt bij een toename van het aantal bloedplaatjes de TPO-concentratie af of toe? Is dit negatieve of positieve terugkoppeling?",a:"A — de TPO-concentratie neemt af; dit is negatieve terugkoppeling.",why:"Meer bloedplaatjes remmen de stimulans voor verdere productie."},
-{id:"vw26-12",level:"Vwo",year:"2026",period:"1",n:12,points:2,theme:"Ecologie en interacties",concept:"Symbiose",end:"P3 · Interactie in ecosystemen",page:6,focus:"Samenlevingsvormen tussen mens en bacterie.",source:"In de menselijke darm leven veel bacteriën. Sommige varianten van de darmbacterie Escherichia coli (E. coli) zijn niet-ziekmakend en kunnen bijdragen aan processen in de darm, terwijl andere varianten ziekte kunnen veroorzaken. De vraag vergelijkt de relatie tussen de mens en twee verschillende varianten van dezelfde bacteriesoort.",q:"Noteer de meest passende vorm van symbiose: 1. mens en niet-ziekmakende E. coli; 2. mens en ziekmakende E. coli.",a:"1 mutualisme; 2 parasitisme.",why:"Bij mutualisme hebben beide organismen voordeel; bij parasitisme heeft de gastheer nadeel."},
-{id:"vw26-14",level:"Vwo",year:"2026",period:"1",n:14,points:1,theme:"Genetische modificatie",concept:"Transgene organismen",end:"M · Molecuul- en celniveau",page:7,focus:"Herkomst van ingebouwde genen.",source:"Onderzoekers hebben het DNA van de bacterie E. coli genetisch veranderd door er genen aan toe te voegen die afkomstig zijn van een andere bacteriesoort, Pseudomonas. De gemodificeerde bacteriën beschikken daardoor over erfelijk materiaal dat niet uit hun eigen soort afkomstig is. De vraag gebruikt deze herkomst om de vorm van genetische modificatie te benoemen.",q:"Is de gemodificeerde E. coli cisgeen of transgeen? Licht je antwoord toe.",a:"Transgeen, omdat de ingebouwde genen afkomstig zijn van een andere soort.",why:"Het onderscheid berust op de soort waaruit het ingebouwde genetische materiaal afkomstig is."},
-{id:"vw26-16",level:"Vwo",year:"2026",period:"1",n:16,points:2,theme:"Evolutie en erfelijkheid",concept:"Natuurlijke selectie en selectiedruk",end:"M · Selectie",page:7,focus:"Evolutie onder veranderende voedingsomstandigheden.",source:"Een populatie E. coli-bacteriën werd gedurende langere tijd gekweekt in een voedingsmedium waarvan de samenstelling veranderde. De hoeveelheid xylose in het medium werd geleidelijk verminderd. Na 300 dagen konden de bacteriën volledig autotroof groeien. De vraag gaat over hoe een populatie onder zulke veranderende omstandigheden in de loop van generaties kan veranderen.",q:"Leg uit hoe de E. coli-bacteriën konden evolueren tot volledig autotrofe bacteriën. Benoem ook de selectiedruk.",a:"Er was genetische variatie in de mate waarin bacteriën autotroof waren. De afnemende hoeveelheid xylose vormde de selectiedruk en gaf meer autotrofe bacteriën een selectievoordeel.",why:"Noem erfelijke variatie én de selectiedruk door afnemende xylose."},
-{id:"vw26-20",level:"Vwo",year:"2026",period:"1",n:20,points:2,theme:"Afweer en bescherming",concept:"Allergische reactie en oedeem",end:"O · Afweer van het organisme",page:9,focus:"Histamine en veranderingen in kleine bloedvaten.",source:"Na meerdere bijensteken kwam bij een patiënt histamine vrij. Vervolgens ontstonden zwellingen in het gezicht. Bij een allergische reactie kunnen stoffen uit afweercellen de werking van kleine bloedvaten veranderen. Daardoor kan vocht zich ophopen in het weefsel. De vraag richt zich op de fysiologische stappen die tot deze zwelling leiden.",q:"Leg uit hoe een allergische reactie oedeem veroorzaakt.",a:"Histamine zorgt ervoor dat kleine bloedvaten verwijden en/of meer doorlaatbaar worden, waardoor de hoeveelheid weefselvloeistof toeneemt.",why:"Verbind de werking van histamine aan de toename van weefselvloeistof."},
-{id:"ha25t2-3",level:"Havo",year:"2025",period:"2",n:3,points:2,theme:"Stofwisseling en energie",concept:"Zuurstoftransport en dissimilatie",end:"B · Stofwisseling van het organisme",page:3,focus:"Effect van zuurstoftransport op de ATP-productie.",source:"Bij Britt is een opening aanwezig tussen de linker- en rechterkamer van het hart. Daardoor kan bloed uit beide harthelften met elkaar mengen. Tijdens inspanning stijgt de behoefte van spieren aan zuurstof en voedingsstoffen. De hoeveelheid zuurstof die via het bloed bij de cellen aankomt, is van belang voor de energievoorziening tijdens die inspanning.",q:"Leg uit waardoor de menging van bloed bij inspanning leidt tot minder energieproductie in de cellen.",a:"Door de menging bevat het bloed minder zuurstof, waardoor minder aerobe dissimilatie kan plaatsvinden en minder ATP wordt gevormd.",why:"Twee stappen: minder zuurstof in het bloed en daardoor minder aerobe ATP-productie."},
-{id:"ha25t2-9",level:"Havo",year:"2025",period:"2",n:9,points:1,theme:"Evolutie en erfelijkheid",concept:"Inteelt en recessieve allelen",end:"E · Evolutie",page:6,focus:"Waarom inteelt recessieve erfelijke afwijkingen zichtbaar kan maken.",source:"Bij het fokken van kippen worden soms dieren met bepaalde gewenste eigenschappen met elkaar gekruist. Een manier om eigenschappen in een foklijn te behouden, is het paren van nauw verwante dieren, bijvoorbeeld broer en zus. Deze manier van fokken heeft gevolgen voor de genetische overeenkomst tussen ouders en voor de kans dat bepaalde erfelijke eigenschappen bij nakomelingen tot uiting komen.",q:"Verklaar hoe inteelt kan leiden tot erfelijke afwijkingen bij de nakomelingen.",a:"Bij inteelt is de kans groter dat beide ouders hetzelfde recessieve afwijkende allel hebben en dus drager zijn. Nakomelingen kunnen daardoor homozygoot worden voor het afwijkende allel.",why:"Noem de grotere kans dat beide ouders hetzelfde recessieve allel dragen."},
-{id:"vw25t2-6",level:"Vwo",year:"2025",period:"2",n:6,points:1,theme:"Ecologie en ecosystemen",concept:"Pioniersoorten en successie",end:"P2 · Zelforganisatie van ecosystemen",page:4,focus:"Kenmerken van pioniersoorten.",source:"Jakobskruiskruid groeit onder andere op open plekken waar weinig andere planten aanwezig zijn. De plant vormt in het eerste jaar een bladrozet en produceert in het tweede jaar veel zaden. Zulke kenmerken zijn relevant bij de vraag welke rol een plantensoort speelt wanneer begroeiing zich op een open plek ontwikkelt.",q:"Is jakobskruiskruid een climaxsoort of een pioniersoort? Licht je antwoord toe.",a:"Een pioniersoort, omdat de plant veel zaden vormt, tweejarig is en/of op open plekken groeit.",why:"Koppel de keuze aan kenmerken die passen bij vestiging op open plekken."},
-{id:"vw25t2-8",level:"Vwo",year:"2025",period:"2",n:8,points:2,theme:"Stofwisseling en transport",concept:"Stikstofassimilatie en transport in planten",end:"M · Molecuul- en celniveau",page:5,focus:"Stofwisseling en transport van afweerstoffen in planten.",source:"Jakobskruiskruid maakt verschillende stoffen die een rol kunnen spelen bij de verdediging tegen planteneters. Een voorbeeld is de groep pyrrolizidine-alkaloïden, waaronder senecionine. Bij de vorming van deze stoffen wordt onder meer putrescine gebruikt. De gevormde stoffen kunnen via transportweefsel door de plant worden verplaatst. De vraag gaat over de vorming en het transport van deze stoffen.",q:"Beoordeel de uitspraken: 1. Vorming van senecionine uit putrescine is stikstofassimilatie. 2. Pyrrolizidine-alkaloïden worden via de bastvaten vervoerd. 3. Transport vindt vooral plaats door worteldruk. Noteer per uitspraak juist of onjuist.",a:"1 onjuist; 2 juist; 3 onjuist.",why:"De uitspraken en puntentoekenning volgen het officiële correctievoorschrift."},
-{id:"ha26t2-3",level:"Havo",year:"2026",period:"2",n:3,points:1,theme:"Afweer en bescherming",concept:"Aangeboren afweer en epitheel",end:"O · Afweer van het organisme",page:3,focus:"Bescherming van het luchtwegepitheel tegen binnendringende bacteriën.",source:"Een virusinfectie in de luchtwegen kan de bescherming van het luchtwegoppervlak veranderen. Op dat oppervlak bevindt zich epitheelweefsel dat het onderliggende weefsel afschermt van ingeademde deeltjes en micro-organismen. Na een virusinfectie neemt de kans toe dat pneumokokbacteriën het inwendig milieu bereiken. De vraag vraagt om een verklaring op celniveau.",q:"Verklaar op celniveau waardoor een virusinfectie de kans op binnendringen van de pneumokokbacterie vergroot.",a:"Luchtwegvirussen maken cellen van het luchtwegepitheel kapot, waardoor de bacterie kan binnendringen.",why:"Benoem beschadiging of afbraak van de epitheelcellen."},
-{id:"ha26t2-9",level:"Havo",year:"2026",period:"2",n:9,points:1,theme:"Ecologie en ecosystemen",concept:"Afbraak en zuurstofverbruik",end:"P2 · Zelforganisatie van ecosystemen",page:5,focus:"Afbraak van organisch materiaal in mangrovebodems.",source:"In een mangrovebos valt veel blad en ander organisch materiaal op de bodem. Door de ophoping van dit materiaal bevat de bodem weinig zuurstof. Micro-organismen en andere reducenten verwerken het dode materiaal. Bij die afbraak veranderen organische stoffen in andere stoffen en spelen stofwisseling en zuurstofverbruik een rol.",q:"Verklaar hoe de grote hoeveelheid bladafval op de bodem leidt tot zuurstofarme omstandigheden.",a:"Bacteriën, schimmels of andere reducenten breken het bladafval af en verbruiken daarbij zuurstof.",why:"Noem afbraak door reducenten en het zuurstofverbruik."},
-{id:"vw26t2-14",level:"Vwo",year:"2026",period:"2",n:14,points:1,theme:"Evolutie en erfelijkheid",concept:"Convergente evolutie",end:"M · Selectie",page:9,focus:"Het onafhankelijk ontstaan van vergelijkbare aanpassingen bij niet-nauw verwante groepen.",source:"Waterspreeuwen en verschillende geslachten stormvogels hebben een dicht verenkleed dat het mogelijk maakt om onder water te zwemmen. Niet alle verwante stormvogels bezitten deze eigenschap. De overeenkomst tussen deze groepen roept de vraag op hoe vergelijkbare aanpassingen bij verschillende evolutionaire lijnen kunnen ontstaan.",q:"Is het ontstaan van een extra dicht verenkleed bij waterspreeuwen en stormvogels een voorbeeld van convergente of divergente evolutie? Licht je antwoord toe.",a:"Convergente evolutie: het dichte verenkleed is onafhankelijk meerdere keren ontstaan bij verschillende, niet nauw verwante groepen.",why:"Licht toe dat dezelfde eigenschap afzonderlijk is ontstaan en niet van één gemeenschappelijke voorouder afkomstig is."},
-{id:"vw26t2-24",level:"Vwo",year:"2026",period:"2",n:24,points:2,theme:"Stofwisseling en transport",concept:"Diffusie en de wet van Fick",end:"O · Stofwisseling van het organisme",page:14,focus:"Effect van een gezwollen darmslijmvlies op diffusie en wateropname.",source:"Bij erfelijk oedeem kan vocht zich ophopen in weefsels, waaronder het slijmvlies van de darm. Door die zwelling verandert de opbouw van de darmwand. Bij de patiënt kan diarree optreden doordat minder water vanuit de darminhoud wordt opgenomen. De vraag koppelt deze verandering aan diffusie en aan de factoren die de diffusiesnelheid bepalen.",q:"Beredeneer aan de hand van een factor uit de wet van Fick hoe zwelling van het darmslijmvlies leidt tot verminderde opname van water.",a:"Door het dikkere/gezwollen darmslijmvlies neemt de diffusieafstand toe, waardoor de diffusiesnelheid van water afneemt en minder water wordt opgenomen.",why:"Noem de toegenomen diffusieafstand en het gevolg voor de diffusiesnelheid."}
-,
-{id:"ha24-1",level:"Havo",year:"2024",period:"1",n:1,points:1,theme:"Hart en bloedsomloop",concept:"Hartkleppen en bloedsomloop",end:"B · Stofwisseling van het organisme",page:2,focus:"Herkennen van de hartklep waardoor zuurstofarm bloed naar de longen stroomt.",source:"In het hart zijn vier kleppen aanwezig: twee slagaderkleppen en twee kleppen tussen de boezems en kamers. Gebruik afbeelding 1 uit de oorspronkelijke examenopgave.",q:"Noteer de letter die de klep aangeeft waarlangs zuurstofarm bloed vanuit de kamer richting de longen gaat.",a:"Q — de longslagaderklep.",why:"De rechterkamer pompt zuurstofarm bloed via de longslagaderklep naar de longen.",pdf:"examens/ha-1018-a-24-1-o-spr.pdf",cv:"examens/ha-1018-a-24-1-c.pdf"},
-{id:"ha24-8",level:"Havo",year:"2024",period:"1",n:8,points:2,theme:"Cellen: deling en differentiatie",concept:"Mitose, celdifferentiatie en genexpressie",end:"M · Molecuul- en celniveau",page:5,focus:"Beoordelen van uitspraken over mitose, celdifferentiatie en genexpressie.",source:"Tijdens de groeifase komen verschillende stamcellen het kunstvezelnetwerk binnen. Gestimuleerd door de ontsteking gaan deze stamcellen zich delen om nieuwe cellen te vormen. De vraag bevat drie uitspraken over de groeifase.",q:"Schrijf de nummers 1, 2 en 3 onder elkaar en noteer erachter of de betreffende uitspraak juist of onjuist is.",a:"1 onjuist; 2 juist; 3 juist.",why:"Bij mitose ontstaan genetisch gelijke dochtercellen; celdifferentiatie bepaalt de vorm en functie van cellen en hangt samen met veranderingen in genexpressie.",pdf:"examens/ha-1018-a-24-1-o-spr.pdf",cv:"examens/ha-1018-a-24-1-c.pdf"}
+"use strict";
+const DATA_ROOT = "exam-data/claude-2024-2026/";
+const EXAM_IDS = [
+ "havo-2024-t1","havo-2024-t2","havo-2025-t1","havo-2025-t2","havo-2026-t1","havo-2026-t2",
+ "vwo-2024-t1","vwo-2024-t2","vwo-2025-t1","vwo-2025-t2","vwo-2026-t1","vwo-2026-t2"
 ];
-
-questions.push(
-{id:"vw24-1",level:"Vwo",year:"2024",period:"1",n:1,points:2,theme:"Zenuwstelsel & oog",concept:"Synapsen en neurotransmitters",end:"M · Molecuul- en celniveau",focus:"Farmacologische beïnvloeding van synaptische signaaloverdracht.",source:"Nicotine bindt aan acetylcholinereceptoren op axonen van dopamineproducerende neuronen. Na binding neemt de afgifte van dopamine in de synaps toe. Dopamine wordt vervolgens heropgenomen in het presynaptische neuron.",q:"Over afbeelding 1 worden de volgende uitspraken gedaan: 1. Nicotine is een antagonist van acetylcholine. 2. Dopamine komt via endocytose in de synapsspleet terecht. 3. Heropname van dopamine vindt plaats door dopaminereceptoren. Schrijf de nummers 1, 2 en 3 onder elkaar en noteer erachter of de betreffende uitspraak juist of onjuist is.",a:"1 onjuist; 2 onjuist; 3 onjuist.",why:"Nicotine werkt als agonist op de acetylcholinereceptor. Neurotransmitters worden via exocytose afgegeven; heropname verloopt via transporteiwitten en niet via dopaminereceptoren.",pdf:"examens/vw-1018-a-24-1-o-spr.pdf",cv:"examens/vw-1018-a-24-1-c.pdf",cvImage:"exam-snippets/cv-vw24-1.jpg"},
-{id:"vw24t2-1",level:"Vwo",year:"2024",period:"2",n:1,points:1,theme:"Evolutie en erfelijkheid",concept:"Soortbegrip en voortplantingsisolatie",end:"E · Evolutie",focus:"Het biologische soortbegrip toegepast op chromosoomaantallen en vruchtbare nakomelingen.",source:"Het przewalskipaard heeft 66 chromosomen en het gedomesticeerde paard 64. Een kruising tussen beide levert vruchtbare nakomelingen op met 65 chromosomen.",q:"Stel dat jij mag bepalen welke van de twee wetenschappelijke namen het przewalskipaard krijgt. Noteer welke naam je kiest en geef een biologisch argument dat jouw keuze ondersteunt.",a:"Twee redeneringen zijn mogelijk: Equus przewalskii, omdat het chromosoomaantal verschilt en je de dieren als aparte soort beschouwt; of Equus ferus przewalskii, omdat kruising vruchtbare nakomelingen oplevert en je ze als ondersoorten van één soort beschouwt.",why:"De keuze moet passen bij het biologische argument. Het officiële correctievoorschrift accepteert beide keuzes met een passende toelichting.",pdf:"examens/vw-1018-a-24-2-o-spr.pdf",cv:"examens/vw-1018-a-24-2-c.pdf",cvImage:"exam-snippets/cv-vw24t2-1.jpg"},
-{id:"ha24t1-10",level:"Havo",year:"2024",period:"1",n:10,points:2,theme:"Erfelijkheid",concept:"Multipele allelen en kruisingsschema",end:"E · Evolutie",focus:"Dominantieverhoudingen en het voorspellen van genotypen en fenotypen.",source:"De kleur van het huisje van de gewone tuinslak wordt bepaald door één gen met drie allelen. Het bruine allel Cᵇ is dominant over het roze allel Cʳ; beide zijn dominant over het gele allel cᵍ.",q:"Licht toe dat uit een kruising van een bruine slak en een roze slak gele nakomelingen (F1) kunnen voortkomen. Geef hierbij een kruisingstabel.",a:"De bruine ouder moet genotype Cᵇcᵍ hebben en de roze ouder Cʳcᵍ. Een nakomeling cᵍcᵍ is geel. De kruising levert dus 25% gele nakomelingen op.",why:"Laat met een kruisingstabel zien dat beide ouders het recessieve gele allel kunnen doorgeven.",pdf:"examens/ha-1018-a-24-1-o-spr.pdf",cv:"examens/ha-1018-a-24-1-c.pdf",cvImage:"exam-snippets/cv-ha24t1-10.jpg"}
-
-);
-
-questions.push(
- {id:"ha24t2-3",level:"Havo",year:"2024",period:"2",n:3,page:2,points:1,theme:"Ecologie en ecosystemen",concept:"Bodemvorming en nutriëntenkringloop",end:"D · Ecosystemen",focus:"Effecten van mestkevertunnels op plantengroei.",source:"De gewone mestkever graaft verticale tunnels met horizontale zijgangen in de bodem. In de gangen wordt mest opgeslagen en worden eitjes gelegd. De gangen kunnen naast zaadverspreiding ook op andere manieren de groei van planten bevorderen.",q:"Beschrijf een andere manier waarop de gangen van de gewone mestkever kunnen bijdragen aan de groei van planten.",a:"Bijvoorbeeld: voedingsstoffen uit de mest komen na afbraak door reducenten beschikbaar voor planten; de bodem wordt luchtiger zodat wortels zuurstof kunnen opnemen; humus houdt water vast; regenwater kan gemakkelijker naar de wortels zakken.",why:"Noem een ander voordeel dan zaadverspreiding en leg uit hoe dit de groei van planten bevordert.",pdf:"examens/ha-1018-a-24-2-o-spr.pdf",cv:"examens/ha-1018-a-24-2-c.pdf"},
- {id:"ha24t2-6",level:"Havo",year:"2024",period:"2",n:6,page:4,points:1,theme:"Ecologie en ecosystemen",concept:"Voedselrelaties en populatiedynamiek",end:"D · Ecosystemen",focus:"Indirect effect van een ontwormingsmiddel op de voedselbeschikbaarheid voor egels.",source:"Ivermectine wordt gebruikt om nematoden bij runderen en paarden te bestrijden. Het middel doodt ook insecten die in mest leven. Deze insecten trekken onder meer slakken en padden aan, die als prooi dienen voor egels.",q:"Verklaar dat het aantal egels in een natuurgebied kan afnemen door de aanwezigheid van ivermectine in de mest, hoewel het middel voor egels ongevaarlijk is.",a:"Ivermectine doodt insecten in de mest, waardoor er minder insecten en/of minder slakken en padden als voedsel voor egels beschikbaar zijn.",why:"Leg het indirecte effect via een afname van prooidieren en voedselbeschikbaarheid uit.",pdf:"examens/ha-1018-a-24-2-o-spr.pdf",cv:"examens/ha-1018-a-24-2-c.pdf"},
- {id:"ha24t2-7",level:"Havo",year:"2024",period:"2",n:7,page:4,points:3,theme:"Vaardigheden: wetenschappelijk onderzoek",concept:"Experimenteel onderzoek en controlegroep",end:"A · Vaardigheden",focus:"Een experiment ontwerpen om het effect van boerenwormkruid op nematoden bij runderen te onderzoeken.",source:"Boerenwormkruid bevat thujon, een stof die mogelijk nematoden in de darmen van runderen bestrijdt. Er zijn twintig met nematoden geïnfecteerde runderen, een natuurgebied met veel boerenwormkruid en materiaal om gebieden af te zetten beschikbaar.",q:"Beschrijf de opzet van een experiment waarmee onderzocht kan worden of grazen in een gebied met boerenwormkruid werkt tegen nematoden bij runderen. Beschrijf ook welke metingen worden gedaan.",a:"Zet twee vergelijkbare stukken natuurgebied af. Verwijder in één gebied het boerenwormkruid en laat in elk gebied tien geïnfecteerde runderen grazen. Bepaal na enige tijd in mestmonsters van beide groepen het aantal nematodeneitjes (bijvoorbeeld per gram mest) en vergelijk de resultaten.",why:"Gebruik een vergelijkbare controlegroep zonder boerenwormkruid, verdeel de runderen over beide gebieden en meet na verloop van tijd het aantal nematodeneitjes in de mest.",pdf:"examens/ha-1018-a-24-2-o-spr.pdf",cv:"examens/ha-1018-a-24-2-c.pdf"},
- {id:"vw24t2-2",level:"Vwo",year:"2024",period:"2",n:2,page:3,points:2,theme:"Evolutie en erfelijkheid",concept:"Cladogrammen en verwantschap",end:"E · Evolutie",focus:"Uitspraken beoordelen op basis van een cladogram en evolutionaire verwantschap.",source:"In het examen wordt een cladogram gegeven van przewalskipaarden, gedomesticeerde paarden en andere paardachtigen. De vertakkingen geven de evolutionaire verwantschap tussen de groepen weer.",q:"Schrijf de nummers 1, 2 en 3 onder elkaar en noteer erachter of de betreffende uitspraak wel of niet door het cladogram wordt ondersteund.",a:"1 niet; 2 niet; 3 wel.",why:"Het cladogram ondersteunt alleen uitspraak 3. Een cladogram toont verwantschap via gemeenschappelijke voorouders; een huidige groep is niet de voorouder van een andere huidige groep.",pdf:"examens/vw-1018-a-24-2-o-spr.pdf",cv:"examens/vw-1018-a-24-2-c.pdf"}
-);
-
-const baseQuestions = questions;
-const $=id=>document.getElementById(id);
-const onderwerpCategorieen=["Ademhalingsstelsel","Afweer","Anatomie","Cellen: deling en differentiatie","Cellen: organellen","Cellen: stofwisseling","Cellen: transport","Dna: expressie, transcriptie, translatie en onderzoek","Duurzaamheid & milieu","Ecologie","Ecologie: eutrofiëring","Ecologie: kringlopen","Ecologie: relaties & energiestromen","Eiwitten & enzymen","Enzymen","Erfelijkheid","Evolutie","Hart en bloedsomloop","Hormonale regulatie","Huid","Organisatieniveaus","Ordening","Planten","Populatiegenetica (hardy-weinberg)","Uitscheiding: lever en nieren","Vaardigheden: grafieken & tabellen","Vaardigheden: rekenen","Vaardigheden: wetenschappelijk onderzoek","Verteringsstelsel","Zenuwstelsel & oog","Zwangerschap"];
-function onderwerpenVanVraag(q){
- // Rubriceer uitsluitend wat de deelvraag zelf toetst. Gebruik geen contextbron
- // of syllabus-eindterm: die zijn vaak gedeeld door meerdere, inhoudelijk
- // verschillende vragen en veroorzaken onterechte extra labels.
- const stem=String(q.q||"").replace(/<[^>]*>/g," ").toLowerCase();
- const focus=String(q.focus||"").toLowerCase();
- const theme=String(q.theme||"").toLowerCase();
- const optionText=Array.isArray(q.options)?q.options.map(option=>String(option.text||"")).join(" ").toLowerCase():"";
- // Een curriculumconcept kan de hele opgavecontext beschrijven, terwijl de
- // deelvraag iets anders toetst. Gebruik het concept daarom niet als
- // automatische bron voor onderwerpstags; de vraagtekst en antwoordopties
- // zijn leidend, met alleen expliciete themamapping als aanvullende bron.
- const t=[stem,focus,optionText].join(" ");
- const hits=new Set(),add=x=>hits.add(x);
- const manualQuestionTopics={
-  "ha24t2-3":["Ecologie: kringlopen"],
-  "vw26t2-open-39":["Ecologie"],
-  "ha25t1-mcq-37":["Zenuwstelsel & oog"],
-  "ha26t1-mcq-23":["Ecologie"]
- };
- (manualQuestionTopics[q.id]||[]).forEach(add);
- const exactTheme={
-  "hart en bloedsomloop":["Hart en bloedsomloop"],
-  "cellen: deling en differentiatie":["Cellen: deling en differentiatie"],
-  "zenuwstelsel & oog":["Zenuwstelsel & oog"],
-  "erfelijkheid":["Erfelijkheid"],
-  "ecologie en interacties":["Ecologie: relaties & energiestromen"],
-  "stofwisseling en energie":["Cellen: stofwisseling"],
-  "afweer en bescherming":["Afweer"],
-  "genetische modificatie":["Dna: expressie, transcriptie, translatie en onderzoek"]
- };
- (exactTheme[theme]||[]).forEach(add);
- // Alleen onderscheidende begrippen; woorden als 'long', 'transport',
- // 'orgaan', 'organisme', 'plant' of 'onderzoek' zijn op zichzelf te breed.
- if(/ademhaling|gaswisseling|longblaasjes|luchtpijp|bronchi(?:ën)?|ventilatie|inademing|uitademing|uitademen|hyperventil|diepe ademhaling|ondiepe ademhaling|dode ruimte|restvolume/.test(t))add("Ademhalingsstelsel");
- if(/afweer|antistof|antilichaam|immuun|immuniteit|vaccin|fagocyt|lymfocyt|mhc|antigeen|allerg(?:ie|isch)|ontstekingsreactie|ziekteverwekker|pathogeen|antiserum|slangengif|gifklier|b-cel|t-cel|cytokin|igg|immunosuppress|antibiotic|infectieziekte|transplantatie|afstoting|immunosuppressiva|afweeronderdrukking/.test(t))add("Afweer");
- if(/stamcel|celdeling|celdifferentiatie|mitose|meiose|celcyclus/.test(t))add("Cellen: deling en differentiatie");
- if(/organel|lysosoom|ribosoom|golgi(?:-systeem)?|endoplasmatisch reticulum|mitochondri(?:um|ën)|chloroplast/.test(t))add("Cellen: organellen");
- if(/dissimilatie|assimilatie|stofwisseling|melkzuur|anaeroob|aeroob|atp-productie|fotosynthese|celademhaling|gistcel|ethanol|fermentatie|elektronendonor|elektronenacceptor|g6pd|vetzuur|fructaan|celprocessen|oxidatieve fosforylering|methaanzuur|aminozuurproductie|bruin vetweefsel|obesitas/.test(t))add("Cellen: stofwisseling");
- if(/diffusie|osmose|osmotische waarde|celmembraan|membraantransport|actief transport|passief transport|wet van fick|wateropname|verzilting/.test(t))add("Cellen: transport");
- if(/dna|chromosoom|genotype|fenotype|allel|mutatie|genoom|codon|transcriptie|translatie|genexpressie|pcr|transgeen|cisgeen|genetische modificatie|chromatine|h2ax|dsb|crispr|aon|intron|exon|promotor|locus|lpl-gen|functioneel gen|gen wordt ingebracht|genetisch verschil|genetische verschillen/.test(t))add("Dna: expressie, transcriptie, translatie en onderzoek");
- if(/duurzaamheid|duurzaam|ecologisch duurzamer|ecologisch duurzame|milieuvervuiling|klimaatverandering|versterkte broeikaseffect|broeikasgas|bestrijdingsmiddel|insecticide|herbicide|persistent/.test(t))add("Duurzaamheid & milieu");
- if(/populatie|ecosysteem|habitat|niche|trofisch|voedselweb|voedselketen|predatie|concurrentie|symbiose|parasitisme|mutualisme|commensalisme|kringloop|mineralisatie|successie|pioniersoort|climaxsoort|biodiversiteit|biotische factor|abiotische factor|slak|zeearend|koolmees|eikels|eikenprocessierups|broedpaar|herbicide|insecticide|pesticide|ambrosia|bladhaantje|exoot|invasief|nematod|gifkikker|driekleurige gifkikker|kustecosysteem|zegras|slijkgras|duurzame bestrijding|biomassa|vraatinsect|zebrarups|sint-jakobsvlinder|citrusplantage|gele drakenziekte|indicatorsoort|waterspreeuw|waterkwaliteit|ecologisch duurzaam|nest met dode koolmees|landelijke omgeving|stedelijke omgeving|broeikasgassen|knolletjesbacterie|wortelknol|rhizobium|witte klaver|klaver|lintworm|taenia|gastheer|beekprik|temperatuurtolerantie|tolerantiegrens|adaptatie|fitness|selectiedruk|genenpool|evolutie|natuurlijke selectie|monocultuur|strokenteelt/.test(t))add("Ecologie");
- if(/eutrofiëring|algenbloei|fosfaat|vermesting/.test(t))add("Ecologie: eutrofiëring");
- if(/kringloop|mineralisatie|afbraak van organisch materiaal|stofkringloop|koolstofkringloop|stikstofkringloop|fosforkringloop/.test(t))add("Ecologie: kringlopen");
- if(/voedselweb|trofisch|predatie|concurrentie|symbiose|parasitisme|mutualisme|commensalisme|interactie tussen soorten|voedselketen/.test(t))add("Ecologie: relaties & energiestromen");
- if(/eiwit|aminozuur|eiwitvouwing/.test(t))add("Eiwitten & enzymen");
- if(/enzym|katalys|substraat|activeringsenergie/.test(t)){hits.delete("Eiwitten & enzymen");add("Enzymen");}
- if(/erfelijk|overerving|allel|genotype|fenotype|stamboom|inteelt|recessief|dominant|kruising|genetische variatie/.test(t))add("Erfelijkheid");
- if(/evolutie|evolutionaire|evolueer|geëvolueerd|selectiedruk|natuurlijke selectie|genetic drift|stichtereffect|soortvorming|convergente evolutie|divergente evolutie|adaptatie|vruchtbare nakomelingen|haploïd|diploïd/.test(t))add("Evolutie");
- if(/hart|bloedvat|slagader|ader|haarvat|bloeddruk|slagvolume|polsslag|bloedsomloop|bloedplaat|bloedcel|lymfe|weefselvloeistof|hartklep|bloedtoevoer|doorbloeding|bloed naar de organen|hartslagfrequentie|hemoglobine|hemolyse|bloedgroep|zuurstofverzadiging|zuurstofafgifte|pco2|oedeem|bilirubine/.test(t))add("Hart en bloedsomloop");
- if(/hormoon|hormonale regulatie|tpo|histamine|ovulatie|terugkoppeling|hypothalamus|insuline|glucagon|oestradiol|oestrogeen|calcitriol|schildklierhormoon|hormonale|groeihormoon/.test(t))add("Hormonale regulatie");
- if(/zweetproductie|zweetklier|thermoregulatie|huidbarrière|hoornlaag|verenkleed|littekenweefsel|bindweefsel|pigment|melanine|opperhuid|huidkleur|laag van de huid/.test(t))add("Huid");
- if(/organisatieniveau|celniveau|weefselniveau|orgaanniveau/.test(t))add("Organisatieniveaus");
- if(/soortbegrip|geslacht|classificatie|taxonomie|taxon|systematiek|ordening|exoot|verspreidingsgebied|soort vestigt|buiten zijn oorspronkelijke/.test(t))add("Ordening");
- if(/plantencel|bladgroenkorrel|huidmondje|wortelhaar|bastvat|xyleem|flo[eë]em|autotroof|stikstofassimilatieplantenvoer|plantaardig voer|plantaardige olie|wateropname door een plant|wortelstelsel|biomassa van planten|putrescine|zonnedauw|zetmeelmat|bruine vetcellen|grondwater|verzilting|zaadverspreiding|quinoa/.test(t))add("Planten");
- if(/hardy.?weinberg|populatiegenetica|allelfrequentie|genfrequentie/.test(t))add("Populatiegenetica (hardy-weinberg)");
- if(/\bnieren?\b|\burine\b|\bnefron\b|kapsel van bowman|leverontgifting|ontgifting in de lever|leverwerking|levercirrose|ureumvorming|uitscheiding|oestradiol.*ontlasting/.test(t))add("Uitscheiding: lever en nieren");
- if(/grafiek|diagram|tabel|gegevens aflezen|trend|verband in de gegevens/.test(stem))add("Vaardigheden: grafieken & tabellen");
- if(/bereken|berekening|percentage|kans|verhouding|snelheid|concentratie|volume|oppervlak/.test(stem))add("Vaardigheden: rekenen");
- if(/hypothese|afhankelijke variabele|onafhankelijke variabele|proefopzet|controlegroep|experimentele groep|onderzoeksopzet|opzet van het experiment|welke metingen|beschrijf.*experiment|positieve controle|negatieve controle|betrouwbaarheid|validiteit|conclusie|infographic|gegevens in afbeelding|ondersteund door de gegevens/.test(stem))add("Vaardigheden: wetenschappelijk onderzoek");
- if(/vertering|maag|alvleesklier|gal|resorptie|darmslijmvlies|dumpingsyndroom|verteringsenzym|darmvlok|darmkanaal|darmwand|emulgeren|vetten|koolhydraat.?arm dieet|monosacharid|dikke darm|diarree|b12-voedingssupplement|voedingssupplement|voedingsstoffen|ham- en kaassmaak|pudding/.test(t))add("Verteringsstelsel");
- if(/zenuwstelsel|zenuwcel|zenuwimpuls|hersenen|hersenstam|synaps|neurotransmitter|membraanpotentiaal|reflexboog|oogzenuw|netvlies|zintuig|sensorische uitloper|sensorische zenuw|stekende pijn|zeurende pijn|pijnbeleving|signaaloverdracht|signaaltransductie|calciumkanaal|second messenger|epilepsie|epileptische aanval/.test(t))add("Zenuwstelsel & oog");
- if(/zwangerschap|embryo|foetus|placenta|baarmoeder|eierstok|zaadcel|eicel|bevruchting|menstruatiecyclus/.test(t))add("Zwangerschap");
- if(["Ecologie: eutrofiëring","Ecologie: kringlopen","Ecologie: relaties & energiestromen"].some(x=>hits.has(x)))hits.delete("Ecologie");
- if(!hits.size && q.source){
-  // Sommige examenprompts zijn bewust generiek (bijv. "beoordeel de uitspraken").
-  // Gebruik dan alleen als noodhulp de bijbehorende context en ken maximaal één
-  // onderwerp toe; zo wordt de hele context niet als lijst met onderwerpen getoond.
-  const fallback=onderwerpenVanVraag({q:q.source,source:"",theme:"",concept:"",focus:""});
-  return fallback.length?[fallback[0]]:[];
- }
- const result=onderwerpCategorieen.filter(x=>hits.has(x));
- const skillTags=["Vaardigheden: grafieken & tabellen","Vaardigheden: rekenen","Vaardigheden: wetenschappelijk onderzoek"];
- const biological=result.filter(x=>!skillTags.includes(x));
- // Vaardigheden zijn geen extra biologisch onderwerp. Toon ze alleen als de
- // deelvraag niet al twee of meer inhoudelijke onderwerpen heeft.
- // Keep multi-topic questions useful in the filter without allowing a
- // long shared focus description to flood the subject list.
- if(biological.length>=2)return biological.slice(0,3);
- return result.slice(0,3);
+const $ = id => document.getElementById(id);
+const state = {
+ allQuestions:[], allGroups:[], filteredGroups:[], currentIndex:0,
+ answers:readStore("bioScopeExamAnswersV2"),
+ scores:readStore("bioScopeExamScoresV2"),
+ revealed:readStore("bioScopeExamRevealedV2")
+};
+function readStore(key){
+ try{const value=JSON.parse(localStorage.getItem(key)||"{}");return value&&typeof value==="object"?value:{};}
+ catch{return {};}
 }
-
-function getBinaryChoiceDefinition(q){
- const prompt=String(q.q||q.question||"");
- let labels=null;
- if(/juist\s+of\s+onjuist/i.test(prompt))labels=["Juist","Onjuist"];
- else if(/wel\s+(?:of\s+geen|een[\s\S]*?of\s+geen)/i.test(prompt))labels=["Wel","Geen"];
- else if(/wel\s+of\s+niet/i.test(prompt))labels=["Wel","Niet"];
- const keyEntry=typeof binaryAnswerKeys!=="undefined"?binaryAnswerKeys[q.id]:null;
- if(!keyEntry)return null;
- const named=prompt.match(/namen\s+Isa,\s*Kate\s+en\s+Mounir/i);
- if(named){
-  const rows=[];let current=null;
-  for(const line of String(q.source||"").replace(/\r/g,"").split("\n")){
-   const m=line.match(/^\s*(Isa|Kate|Mounir)\s*:\s*(.*)$/i);
-   if(m){current={label:m[1],text:m[2].trim()};rows.push(current);}
-   else if(current&&line.trim())current.text+=" "+line.trim();
-  }
-  if(rows.length===3&&rows.every(row=>row.text))return {labels,rows};
-  return null;
- }
- if(q.id==="ha25t1-open-26"){
-  return {labels:["Juist","Onjuist"],rows:[
-   {label:"1",text:"Door het inhouden van de adem wordt het restvolume van de longen groter."},
-   {label:"2",text:"De duiker raakt buiten bewustzijn, doordat de O2-concentratie in zijn bloed te laag wordt."},
-   {label:"3",text:"De ademprikkel blijft uit, omdat de CO2-concentratie in het bloed hoog is."}
-  ]};
- }
- if(/koolhydraatvertering[\s\S]*eiwitvertering/i.test(prompt)){
-  return {labels:["Wel","Geen"],rows:[
-   {label:"In de pouch",text:"Koolhydraatvertering"},
-   {label:"In de pouch",text:"Eiwitvertering"},
-   {label:"Op plaats R",text:"Koolhydraatvertering"},
-   {label:"Op plaats R",text:"Eiwitvertering"}
-  ]};
- }
- if(/B12-voedingssupplement\s+wel\s+of\s+niet\s+veganistisch/i.test(prompt)){
-  return {labels,rows:[{label:"",text:"Het B12-voedingssupplement is veganistisch."}],explanation:true};
- }
- const countMatch=prompt.match(/nummers?\s+1\s+tot en met\s+(\d+)/i);
- const expected=keyEntry?.correct?.length||(countMatch?Number(countMatch[1]):(/nummers?\s+1\s*,\s*2\s+en\s+3/i.test(prompt)?3:0));
- if(!expected)return null;
- const candidates=[];
- // Numbered statements may now live in q.q (after separating them from the
- // shared context), or in q.source for older exam records. Try each field
- // independently so the same statement block is never concatenated twice.
- for(const textValue of [prompt,String(q.source||"")]){
-  const lines=textValue.replace(/\r/g,"").split("\n");
-  for(let i=0;i<lines.length;i++){
-   const first=lines[i].match(/^\s*1[.)]?\s*(.*?)\s*$/);
-   if(!first)continue;
-   const rows=[];let current=first[1].trim(),next=2;
-   for(let j=i+1;j<lines.length;j++){
-    const line=lines[j],m=line.match(/^\s*(\d+)[.)]?\s*(.*?)\s*$/);
-    if(m&&Number(m[1])>=1&&Number(m[1])<=expected){
-     if(Number(m[1])===next){if(current)rows.push(current);current=m[2].trim();next++;if(next===expected+1)break;continue;}
-     if(Number(m[1])===next-1){current+=(current?" ":"")+m[2].trim();continue;}
-     if(Number(m[1])===1)break;
-    }
-    if(!line.trim())continue;
-    current+=(current?" ":"")+line.trim();
-   }
-   if(next===expected+1){rows.push(current);if(rows.length===expected&&rows.every(Boolean))candidates.push(rows);}
-  }
- }
- const statements=candidates[0];
- if(!statements||statements.length!==expected)return null;
- const finalLabels=labels||(/wel\s+of\s+niet|wel\s+of\s+geen/i.test(prompt)?["Wel","Niet"]:["Juist","Onjuist"]);
- return {labels:finalLabels,rows:statements.map((text,index)=>({label:String(index+1),text}))};
+function writeStore(key,value){localStorage.setItem(key,JSON.stringify(value));}
+function esc(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
-const binaryAnswerKeys={"vw24t1-open-1":{"correct":["right","right","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw24t1-open-7":{"correct":["left","right","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha24t1-open-8":{"correct":["right","left","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha24t1-open-11":{"correct":["left","left","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw24t1-open-12":{"correct":["right","left","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw24t1-open-14":{"correct":["right","left","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw24t1-open-16":{"correct":["right","right","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw24t1-open-21":{"correct":["right","left","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha24t1-open-25":{"correct":["left","right","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw24t1-open-31":{"correct":["left","right","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha24t1-open-44":{"correct":["right","left","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw24t2-open-2":{"correct":["right","right","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw24t2-open-4":{"correct":["right","left","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha24t2-open-8":{"correct":["right","left","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw24t2-open-12":{"correct":["right","right","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha24t2-open-14":{"correct":["right","left","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw24t2-open-15":{"correct":["right","right","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha24t2-open-17":{"correct":["left","right","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw24t2-open-21":{"correct":["left","right","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw24t2-open-26":{"correct":["left","right","left","right"],"scoreMap":[0,0,0,1,2],"source":"CvTE correction scheme"},"ha24t2-open-28":{"correct":["left","left","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw24t2-open-30":{"correct":["right","left","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw25t1-open-1":{"correct":["left","right","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha25t1-open-4":{"correct":["right","right","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw25t1-open-7":{"correct":["left","right","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw25t1-open-12":{"correct":["left","right","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw25t1-open-14":{"correct":["right","left","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha25t1-open-21":{"correct":["right","left","left","left"],"scoreMap":[0,0,0,1,2],"source":"CvTE correction scheme"},"vw25t1-open-23":{"correct":["right","left","left","right"],"scoreMap":[0,0,0,1,2],"source":"CvTE correction scheme"},"vw25t1-open-25":{"correct":["left","left","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha25t1-open-26":{"correct":["right","left","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha25t1-open-33":{"correct":["left","left","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw25t1-open-36":{"correct":["right","right","left","right"],"scoreMap":[0,0,0,1,2],"source":"CvTE correction scheme"},"ha25t2-open-5":{"correct":["right","left","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw25t2-open-8":{"correct":["right","left","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw25t2-open-18":{"correct":["left","right","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw25t2-open-26":{"correct":["right","right","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha25t2-open-29":{"correct":["right","left","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw25t2-open-30":{"correct":["left","right","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw25t2-open-31":{"correct":["right","right","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha25t2-open-32":{"correct":["right","right","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw25t2-open-32":{"correct":["left","left","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha25t2-open-36":{"correct":["left","right","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw25t2-open-38":{"correct":["left","right","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha25t2-open-39":{"correct":["right","right","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha26t1-open-2":{"correct":["left","right","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw26t1-open-6":{"correct":["right","right","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha26t1-open-12":{"correct":["right","right","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw26t1-open-27":{"correct":["left","right","left","right"],"scoreMap":[0,0,0,1,2],"source":"CvTE correction scheme"},"ha26t1-open-36":{"correct":["left","right","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw26t1-open-38":{"correct":["left","left","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw26t1-open-39":{"correct":["right","right","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw26t1-open-41":{"correct":["left","right","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha26t2-open-6":{"correct":["left","right","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw26t2-open-9":{"correct":["right","left","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw26t2-open-12":{"correct":["left","right","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha26t2-open-15":{"correct":["left","right","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw26t2-open-18":{"correct":["right","left","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha26t2-open-19":{"correct":["right","left","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw26t2-open-19":{"correct":["right","left","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha26t2-open-22":{"correct":["left","right","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw26t2-open-23":{"correct":["right","right","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha26t2-open-24":{"correct":["right","right","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw26t2-open-26":{"correct":["left","left","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha26t2-open-30":{"correct":["left","right","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw26t2-open-32":{"correct":["left","right","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"vw26t2-open-36":{"correct":["left","left","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha26t2-open-38":{"correct":["left","right","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha26t2-open-40":{"correct":["right","left","left"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha26t2-open-45":{"correct":["right","left","right"],"scoreMap":[0,0,1,2],"source":"CvTE correction scheme"},"ha26t2-open-28":{"correct":["left"],"scoreMap":[0,1],"requiresExplanation":true,"source":"CvTE correction scheme"},"ha26t1-open-29":{"correct":["left","right","left","left"],"scoreGroups":[[0,1],[2,3]],"scoreMap":[0,1,2],"source":"CvTE correction scheme"}};
-binaryAnswerKeys["vw25-14"]=binaryAnswerKeys["vw25t1-open-14"];
-binaryAnswerKeys["vw25t2-8"]=binaryAnswerKeys["vw25t2-open-8"];
-binaryAnswerKeys["ha24-8"]=binaryAnswerKeys["ha24t1-open-8"];
-binaryAnswerKeys["vw24-1"]=binaryAnswerKeys["vw24t1-open-1"];
-binaryAnswerKeys["vw24t2-2"]=binaryAnswerKeys["vw24t2-open-2"];
-const saved=JSON.parse(localStorage.getItem("bioExamAnswersV2")||"{}");
-const filterState=JSON.parse(localStorage.getItem("bioExamFiltersV1")||"{}");
-function fill(id,values){const existing=new Set([...$(id).options].map(o=>o.value));for(const v of [...new Set(values)].sort()){if(!existing.has(v)){const o=document.createElement("option");o.value=v;o.textContent=v;$(id).append(o)}}}
-fill("theme",questions.flatMap(onderwerpenVanVraag));
-  if(filterState.theme && onderwerpCategorieen.includes(filterState.theme))$("theme").value=filterState.theme;
-["level","year","period","questionType","theme"].forEach(id=>{if(filterState[id]!==undefined)$(id).value=filterState[id]});
-let currentIndex=0;
-const selfChecks=JSON.parse(localStorage.getItem("bioExamSelfChecksV1")||"{}");
- const zeroScores=JSON.parse(localStorage.getItem("bioExamZeroScoresV1")||"{}");
- const isSelfChecked=id=>Boolean(zeroScores[id]||selfChecks[id]?.length);
-const cvViewed=JSON.parse(localStorage.getItem("bioExamCvViewedV1")||"{}");
-function isQuestionAnswered(q){
- if(q.options?.length)return Boolean(saved[q.id]);
- if(q.binaryChoice){const state=saved[q.id]&&typeof saved[q.id]==="object"?saved[q.id]:{};const complete=q.binaryChoice.rows.every((_,i)=>state[i]==="left"||state[i]==="right");return complete&&(!q.binaryRequiresExplanation||String(saved[q.id+"_explanation"]||"").trim().length>0);}
- return typeof saved[q.id]==="string"&&saved[q.id].trim().length>0;
+function unique(values){return [...new Set(values.filter(Boolean))];}
+function sortNl(a,b){return String(a).localeCompare(String(b),"nl",{sensitivity:"base"});}
+function questionAnswered(q){
+ const value=state.answers[q.id]||{};
+ return q.type==="mcq"?Boolean(value.choice):Boolean(String(value.response||"").trim());
+}
+function selectedQuestions(){
+ return state.filteredGroups.flatMap(group=>group.questions);
+}
+function getCorrectChoice(q){
+ const answer=String(q.answer_data?.correct_answer||"").trim().toUpperCase();
+ return /^[A-F]$/.test(answer)?answer:"";
 }
 function pointsForQuestion(q){
- if(q.options?.length)return saved[q.id]?(saved[q.id]===q.correct?Number(q.points||0):0):0;
- if(q.binaryChoice&&Array.isArray(q.binaryCorrect)){
-  const state=saved[q.id]&&typeof saved[q.id]==="object"?saved[q.id]:{};
-  if(q.binaryScoreGroups){
-   const groupsCorrect=q.binaryScoreGroups.reduce((n,group)=>n+(group.every(i=>state[i]===q.binaryCorrect[i])?1:0),0);
-   return Number(q.binaryScoreMap?.[groupsCorrect]||0);
-  }
-  const correct=q.binaryCorrect.reduce((n,answer,i)=>n+(state[i]===answer?1:0),0);
-  if(q.binaryRequiresExplanation){
-   const explanation=String(saved[q.id+"_explanation"]||"");
-   const explanationOk=/(bacter|micro-?organ|geen\s+(?:dieren|dierlijke)|zonder\s+(?:dieren|dierlijke)|niet[^.]{0,30}dier)/i.test(explanation);
-   return state[0]===q.binaryCorrect[0]&&explanationOk?Number(q.binaryScoreMap?.[1]||0):0;
-  }
-  return Array.isArray(q.binaryScoreMap)?Number(q.binaryScoreMap[correct]||0):(correct===q.binaryCorrect.length?Number(q.points||0):0);
+ if(q.type==="mcq"){
+  const choice=state.answers[q.id]?.choice;
+  return choice?Number(choice===getCorrectChoice(q)?q.max_points_exam:0):null;
  }
- if(zeroScores[q.id])return 0;
- return (selfChecks[q.id]||[]).length;
+ const value=state.scores[q.id];
+ return Number.isInteger(value)?value:null;
 }
-function updateSelectionProgress(filtered){
- const made=filtered.filter(q=>isQuestionDone(q));
- const earned=made.reduce((sum,q)=>sum+pointsForQuestion(q),0);
- const possible=made.reduce((sum,q)=>sum+Number(q.points||0),0);
- const el=document.getElementById("selectionProgress");
- if(el)el.textContent="Gemaakt: "+made.length+" / "+filtered.length+" · punten: "+earned+" / "+possible;
+function updateProgress(){
+ const qs=selectedQuestions();
+ const completed=qs.filter(questionAnswered).length;
+ const scored=qs.filter(q=>pointsForQuestion(q)!==null);
+ const earned=scored.reduce((sum,q)=>sum+pointsForQuestion(q),0);
+ const possible=scored.reduce((sum,q)=>sum+Number(q.max_points_exam||0),0);
+ $("progressSummary").textContent="Beantwoord: "+completed+" / "+qs.length+" vragen"+(scored.length?" · score: "+earned+" / "+possible+" punten":"");
+ const group=$("contextPosition");
+ if(state.filteredGroups.length){
+  const current=state.filteredGroups[state.currentIndex];
+  group.textContent="Context "+(state.currentIndex+1)+" van "+state.filteredGroups.length+" · "+current.questions.length+" relevante "+(current.questions.length===1?"vraag":"vragen");
+ }else group.textContent="Geen contexten gevonden";
 }
-
-function isQuestionDone(q){return Boolean(cvViewed[q.id])||Boolean(q.options?.length&&saved[q.id]);}
-function getFiltered(){return questions.filter(q=>(!$("level").value||q.level===$("level").value)&&(!$("year").value||q.year===$("year").value)&&(!$("period").value||q.period===$("period").value)&&(!$("questionType").value||($("questionType").value==="mcq"?(q.options?.length>0):!(q.options?.length>0)))&&(!$("theme").value||onderwerpenVanVraag(q).includes($("theme").value))).sort((a,b)=>Number(a.year)-Number(b.year)||Number(a.period)-Number(b.period)||a.level.localeCompare(b.level,"nl")||Number(a.n)-Number(b.n))}
-function render(){
- const filtered=getFiltered();
- updateSelectionProgress(filtered);
- if(currentIndex>=filtered.length)currentIndex=Math.max(0,filtered.length-1);
- $("count").textContent=(filtered.length?currentIndex+1:0)+" van "+filtered.length+" vragen (totaal "+questions.length+")";
- $("questions").innerHTML="";$("questionDots").innerHTML="";
- $("prevQuestion").disabled=currentIndex===0;$("nextQuestion").disabled=currentIndex>=filtered.length-1;
- if(!filtered.length){$("questions").innerHTML='<div class="empty">Geen vragen gevonden. Wis een of meer filters.</div>';$("questionNav").hidden=true;return}
- $("questionNav").hidden=false;
- filtered.forEach((q,i)=>{const d=document.createElement("button");d.type="button";d.className="dot"+(i===currentIndex?" active":"")+(isQuestionDone(q)?" done":"");d.title="Vraag "+q.n+" ("+(i+1)+" van "+filtered.length+")";d.setAttribute("aria-label",d.title);d.addEventListener("click",()=>{currentIndex=i;render()});$("questionDots").append(d)});
- const q=filtered[currentIndex],a=document.createElement("article");a.className="question";
- const pdfBase="examens/"+(q.level==="Havo"?"ha":"vw")+"-1018-a-"+q.year.slice(2)+"-"+q.period+"-o.pdf";
- const pdf=(q.pdf||pdfBase)+"#page="+q.page,cv=q.cv||pdfBase.replace("-o.pdf","-c.pdf");
- const isMCQ=Array.isArray(q.options)&&q.options.length>0;
- const binaryChoice=q.binaryChoice;
- const assetVersion="2026-11-18-04";
- const snippetImages=q.images?.length?q.images:(q.image?[q.image]:[]);
- // If the original exam context is available as a source-page image, show that
- // image as the authoritative context. Do not duplicate it as OCR/PyMuPDF text.
- // Extracted text remains a fallback only for exceptional cards without a
- // separate context crop.
- const hasContextImages=snippetImages.length>1 || (snippetImages.length===1 && /question-complete-.*\.jpg$/i.test(snippetImages[0]));
- const contextText=!hasContextImages&&q.repeatedContext?'<section class="sourceblock"><h3>Context en gegevens</h3><p>'+escapeContextHtml(q.repeatedContext).replace(/\r?\n/g,'<br>')+'</p></section>':'';
- let snippet=snippetImages.map((src,i)=>'<section class="exam-snippets"><figure><img src="'+src+'?v='+assetVersion+'" alt="'+(i<snippetImages.length-1?'Context bij vraag ':'Originele examenopgave bij vraag ')+q.n+'" loading="lazy"><figcaption>'+(i<snippetImages.length-1?'Context uit de oorspronkelijke examenopgave':'Originele examenopgave · vraag '+q.n)+'</figcaption></figure></section>').join("")||'<p class="empty">De originele examensnippet wordt nog gegenereerd.</p>';
- const binaryMarkup=binaryChoice?'<div class="binary-choice-wrap"><table class="binary-choice-table" aria-label="Beoordeel iedere uitspraak"><thead><tr><th scope="col">Uitspraak</th><th scope="col">'+binaryChoice.labels[0]+'</th><th scope="col">'+binaryChoice.labels[1]+'</th></tr></thead><tbody>'+binaryChoice.rows.map((row,index)=>{const selected=saved[q.id]&&typeof saved[q.id]==="object"?saved[q.id][index]:null;return '<tr data-binary-row="'+index+'"><td class="binary-statement">'+(/^\d+$/.test(String(row.label||""))?'<b>'+escapeContextHtml(row.label)+'.</b>':(row.label?'<b>'+escapeContextHtml(row.label)+'.</b> ':'')+escapeContextHtml(row.text))+'</td><td class="binary-option"><label><input type="radio" name="binary-'+q.id+'-'+index+'" value="left" aria-label="'+binaryChoice.labels[0]+', uitspraak '+escapeContextHtml(row.label||String(index+1))+'" '+(selected==="left"?"checked":"")+'></label></td><td class="binary-option"><label><input type="radio" name="binary-'+q.id+'-'+index+'" value="right" aria-label="'+binaryChoice.labels[1]+', uitspraak '+escapeContextHtml(row.label||String(index+1))+'" '+(selected==="right"?"checked":"")+'></label></td></tr>'}).join("")+'</tbody></table></div>'+(binaryChoice.explanation?'<div class="binary-explanation"><label for="binary-explanation-'+q.id+'">Licht je keuze toe</label><textarea id="binary-explanation-'+q.id+'" placeholder="Licht je antwoord toe...">'+escapeContextHtml(saved[q.id+"_explanation"]||"")+'</textarea></div>':"") : "";
- const responseMarkup=isMCQ
-  ?'<fieldset class="mcq-options"><legend>Kies één antwoord</legend>'+q.options.map(o=>'<label><input type="radio" name="answer-'+q.id+'" value="'+o.key+'" '+(saved[q.id]===o.key?'checked':'')+'><span><b>'+o.key+'.</b>'+'</span></label>').join("")+'</fieldset><p class="sourcehint">De antwoordteksten staan in de oorspronkelijke opgave hierboven; kies hier de bijbehorende letter.</p><div class="mcq-feedback" id="mcqFeedback" hidden></div>'
-  :binaryChoice?binaryMarkup:'<div class="response"><label for="answer-'+q.id+'">Jouw antwoord</label><textarea id="answer-'+q.id+'" placeholder="Typ hier je antwoord..."></textarea></div>';
- const cvMarkup=isMCQ?"":'<section class="cv-reveal"><button class="source" type="button" id="toggleCv" aria-expanded="false" '+(isQuestionAnswered(q)?"":"disabled")+'>'+(cvViewed[q.id]?"Verberg correctievoorschrift":"Toon correctievoorschrift bij vraag "+q.n)+'</button>'+(q.cvImage?'<figure id="cvSnippet" hidden><img data-src="'+q.cvImage+'" alt="Origineel beoordelingsmodel uit het officiële correctievoorschrift, vraag '+q.n+'" loading="lazy"><figcaption>Officieel correctievoorschrift · vraag '+q.n+'</figcaption></figure>':"")+(q.cvAmendment?'<figure id="cvAmendment" hidden><img data-src="'+q.cvAmendment+'" alt="Officiële aanvulling op het correctievoorschrift bij vraag '+q.n+'" loading="lazy"><figcaption>Officiële aanvulling op het correctievoorschrift · van toepassing op vraag '+q.n+'</figcaption></figure>':"")+'</section>'
- const selfCheckMarkup=(isMCQ||binaryChoice)?"":'<section class="selfcheck"><h3>Zelf beoordelen</h3><p style="font-size:13px;margin:0 0 8px;color:#53616a">Vergelijk je antwoord met de officiële beoordelingscriteria hierboven en vink per scorepunt aan of je het hebt behaald.</p><label><input type="checkbox" data-zero '+(zeroScores[q.id]?"checked":"")+' > 0 punten behaald</label>'+Array.from({length:q.points},(_,i)=>'<label><input type="checkbox" data-point="'+i+'" '+((selfChecks[q.id]||[]).includes(i)?"checked":"")+' > Punt '+(i+1)+' behaald</label>').join("")+'</section>';
- a.innerHTML='<div class="qhead"><h2>'+q.level+" "+q.year+" · tijdvak "+q.period+" · vraag "+q.n+' <span style="font-size:13px;color:#63717b;font-weight:normal">· '+q.points+" punt"+(q.points===1?"":"en")+'</span></h2><span class="tag gold">'+(isMCQ?"Meerkeuzevraag":"Open vraag")+'</span></div><div class="tags">'+onderwerpenVanVraag(q).map(topic=>'<span class="tag">'+topic+'</span>').join("")+(q.end?'<span class="tag muted">Eindterm · '+escapeContextHtml(q.end)+'</span>':"")+'</div>'+contextText+snippet+'<div class="sourcehint"><a href="'+pdf+'" target="_blank" rel="noopener">Originele examenopgave (PDF) ↗</a> · <a href="'+cv+'" target="_blank" rel="noopener">Officieel correctievoorschrift (volledig, origineel) ↗</a>'+(q.id==="ha26-16"?' · <a href="examens/ha-1018-a-26-1-c-a1_0.pdf" target="_blank" rel="noopener">Officiële aanvulling op het correctievoorschrift ↗</a>':"")+(q.attachmentPdfs?.length?' · '+q.attachmentPdfs.map((path,index)=>'<a href="'+path+'" target="_blank" rel="noopener">Volledige uitwerkbijlage'+(q.attachmentPdfs.length>1?' '+(index+1):'')+' (PDF) ↗</a>').join(' · '):"")+'</div>'+responseMarkup+cvMarkup+selfCheckMarkup;
- $("questions").append(a);
- if(isMCQ){
-  const feedback=a.querySelector("#mcqFeedback");
-  const selectAnswer=value=>{
-   saved[q.id]=value;localStorage.setItem("bioExamAnswersV2",JSON.stringify(saved));
-   if(q.correct){const ok=value===q.correct;feedback.className="mcq-feedback "+(ok?"correct":"incorrect");feedback.hidden=false;feedback.textContent=ok?"Goed! Je hebt het juiste antwoord gekozen.":"Niet juist. Het correcte antwoord is "+q.correct+".";}
-   else{feedback.className="mcq-feedback";feedback.hidden=false;feedback.textContent="Je keuze is opgeslagen. Het antwoordmodel is nog niet beschikbaar.";}
-   [...$("questionDots").children].forEach((d,i)=>{d.className="dot"+(i===currentIndex?" active":"")+(isQuestionDone(filtered[i])?" done":"")});
-   updateSelectionProgress(filtered);
-  };
-  a.querySelectorAll('input[type="radio"]').forEach(input=>input.addEventListener("change",()=>selectAnswer(input.value)));
-  if(saved[q.id]){const chosen=a.querySelector('input[type="radio"][value="'+saved[q.id]+'"]');if(chosen)selectAnswer(saved[q.id]);}
- }else{
-  if(binaryChoice){
-   const feedback=document.createElement("div");feedback.id="binaryFeedback";feedback.className="mcq-feedback";feedback.hidden=true;a.querySelector(".binary-choice-wrap").after(feedback);
-   a.querySelectorAll("[data-binary-row]").forEach(row=>{
-    row.querySelectorAll('input[type="radio"]').forEach(input=>input.addEventListener("change",()=>{
-     const state=saved[q.id]&&typeof saved[q.id]==="object"?saved[q.id]:{};
-     state[row.dataset.binaryRow]=input.value;saved[q.id]=state;
-     localStorage.setItem("bioExamAnswersV2",JSON.stringify(saved));
-     const cvButton=a.querySelector("#toggleCv");if(cvButton)cvButton.disabled=!isQuestionAnswered(q);
-     const binaryFeedback=a.querySelector("#binaryFeedback");
-     if(binaryFeedback&&isQuestionAnswered(q)&&Array.isArray(q.binaryCorrect)){
-      const earned=pointsForQuestion(q);binaryFeedback.hidden=false;binaryFeedback.textContent="Automatisch nagekeken: "+earned+" van "+q.points+" punten.";
-     }
-     [...$("questionDots").children].forEach((dot,index)=>{dot.className="dot"+(index===currentIndex?" active":"")+(isQuestionDone(filtered[index])?" done":"")});
-     updateSelectionProgress(filtered);
-    }));
-   });
-   const explanation=a.querySelector("#binary-explanation-"+q.id);
-   if(explanation)explanation.addEventListener("input",()=>{saved[q.id+"_explanation"]=explanation.value;localStorage.setItem("bioExamAnswersV2",JSON.stringify(saved));const cv=a.querySelector("#toggleCv");if(cv)cv.disabled=!isQuestionAnswered(q);const fb=a.querySelector("#binaryFeedback");if(fb&&isQuestionAnswered(q)){fb.hidden=false;fb.textContent="Automatisch nagekeken: "+pointsForQuestion(q)+" van "+q.points+" punten.";}updateSelectionProgress(filtered);});
-  }else{
-   const ta=a.querySelector("textarea");ta.value=saved[q.id]||"";ta.addEventListener("input",()=>{saved[q.id]=ta.value;localStorage.setItem("bioExamAnswersV2",JSON.stringify(saved));const cvButton=a.querySelector("#toggleCv");if(cvButton)cvButton.disabled=!isQuestionAnswered(q);});
-  }
-  const cvButton=a.querySelector("#toggleCv"),cvFigure=a.querySelector("#cvSnippet"),cvImage=cvFigure?.querySelector("img"),amendmentFigure=a.querySelector("#cvAmendment");
-  const restoredBinaryFeedback=a.querySelector("#binaryFeedback");if(restoredBinaryFeedback&&isQuestionAnswered(q)&&Array.isArray(q.binaryCorrect)){restoredBinaryFeedback.hidden=false;restoredBinaryFeedback.textContent="Automatisch nagekeken: "+pointsForQuestion(q)+" van "+q.points+" punten.";}
-  if(cvButton){
-  const syncCvButton=()=>{cvButton.disabled=!isQuestionAnswered(q);};
-  syncCvButton();
-  cvButton.addEventListener("click",()=>{
-   if(!isQuestionAnswered(q))return;
-   const show=cvFigure?cvFigure.hidden:!cvViewed[q.id];
-   cvViewed[q.id]=true;localStorage.setItem("bioExamCvViewedV1",JSON.stringify(cvViewed));
-   if(cvFigure)cvFigure.hidden=!show;cvButton.setAttribute("aria-expanded",String(show));
-   cvButton.textContent=show?"Verberg correctievoorschrift":"Toon correctievoorschrift bij vraag "+q.n;
-   if(show&&cvImage&&!cvImage.src)cvImage.src=cvImage.dataset.src;
-   if(show&&!cvFigure)throw new Error("Lokale CV-snippet ontbreekt voor "+q.id+"; publicatiecontrole had dit moeten blokkeren.");
-   if(show&&amendmentFigure){amendmentFigure.hidden=false;const amendmentImage=amendmentFigure.querySelector("img");if(!amendmentImage.src)amendmentImage.src=amendmentImage.dataset.src;}
-   [...$("questionDots").children].forEach((d,i)=>{d.className="dot"+(i===currentIndex?" active":"")+(cvViewed[filtered[i].id]?" done":"")});
-   updateSelectionProgress(filtered);
-  });
- }
-  const zeroInput=a.querySelector("[data-zero]");if(zeroInput)zeroInput.addEventListener("change",()=>{zeroScores[q.id]=zeroInput.checked;if(zeroInput.checked){selfChecks[q.id]=[];a.querySelectorAll("[data-point]").forEach(cb=>cb.checked=false)}localStorage.setItem("bioExamZeroScoresV1",JSON.stringify(zeroScores));localStorage.setItem("bioExamSelfChecksV1",JSON.stringify(selfChecks));[...$("questionDots").children].forEach((d,i)=>{d.className="dot"+(i===currentIndex?" active":"")+(isQuestionDone(filtered[i])?" done":"")});updateSelectionProgress(filtered);});
-   a.querySelectorAll("[data-point]").forEach(cb=>cb.addEventListener("change",()=>{const arr=selfChecks[q.id]||[],n=Number(cb.dataset.point);selfChecks[q.id]=cb.checked?[...new Set([...arr,n])]:arr.filter(x=>x!==n);zeroScores[q.id]=false;if(zeroInput)zeroInput.checked=false;localStorage.setItem("bioExamSelfChecksV1",JSON.stringify(selfChecks));localStorage.setItem("bioExamZeroScoresV1",JSON.stringify(zeroScores));[...$("questionDots").children].forEach((d,i)=>{d.className="dot"+(i===currentIndex?" active":"")+(isQuestionDone(filtered[i])?" done":"")});updateSelectionProgress(filtered);}));
- }
+function updateDotStates(){
+ [...$("groupDots").children].forEach((dot,index)=>{
+  const group=state.filteredGroups[index];
+  if(!group)return;
+  const count=group.questions.filter(questionAnswered).length;
+  dot.classList.toggle("done",count===group.questions.length&&count>0);
+  dot.classList.toggle("partial",count>0&&count<group.questions.length);
+  dot.setAttribute("aria-current",index===state.currentIndex?"step":"false");
+ });
 }
-$("prevQuestion").addEventListener("click",()=>{if(currentIndex>0){currentIndex--;render()}});
-$("nextQuestion").addEventListener("click",()=>{const f=getFiltered();if(currentIndex<f.length-1){currentIndex++;render()}});
-
-["level","year","period","questionType","theme"].forEach(id=>$(id).addEventListener("change",()=>{currentIndex=0;const state={};["level","year","period","questionType","theme"].forEach(k=>state[k]=$(k).value);localStorage.setItem("bioExamFiltersV1",JSON.stringify(state));render()}));
-$("reset").addEventListener("click",()=>{["level","year","period","questionType","theme"].forEach(id=>$(id).value="");currentIndex=0;localStorage.removeItem("bioExamFiltersV1");render()});
-function escapeContextHtml(value){
- return String(value||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;');
+function fillSelect(select,values,firstLabel,selectedValue){
+ const current=selectedValue??select.value;
+ select.innerHTML='<option value="">'+esc(firstLabel)+'</option>'+values.map(value=>'<option value="'+esc(value)+'">'+esc(value)+'</option>').join("");
+ if(values.includes(current))select.value=current;
 }
-function buildRepeatedContexts(items){
- // Explicitly checked context starts for all twelve exam editions. Question numbers
- // are taken from the original exam context headings, not inferred from page breaks.
- const contextStarts={
-  'Havo|2024|1':[1,10,14,22,31,36],
-  'Havo|2024|2':[1,8,14,20,26,37,43],
-  'Havo|2025|1':[1,11,18,26,35,44],
-  'Havo|2025|2':[1,5,10,16,24,28,34,40],
-  'Havo|2026|1':[1,7,16,22,29,33,36],
-  'Havo|2026|2':[1,9,17,21,30,33,40],
-  'Vwo|2024|1':[1,10,17,21,26,38],
-  'Vwo|2024|2':[1,9,19,29,37],
-  'Vwo|2025|1':[1,8,14,24,34],
-  'Vwo|2025|2':[1,6,14,23,31,38],
-  'Vwo|2026|1':[1,12,20,28,37],
-  'Vwo|2026|2':[1,7,15,23,33]
+function updateConceptOptions(preferred){
+ const theme=$("theme").value;
+ const concepts=unique(state.allQuestions.filter(q=>!theme||q.theme===theme).map(q=>q.concept)).sort(sortNl);
+ fillSelect($("concept"),concepts,"Alle concepten",preferred??$("concept").value);
+}
+function persistFilters(){
+ const value={};
+ ["level","year","period","questionType","theme","concept","search"].forEach(id=>value[id]=$(id).value);
+ writeStore("bioScopeExamFiltersV2",value);
+}
+function loadFilterState(){
+ const saved=readStore("bioScopeExamFiltersV2");
+ ["level","year","period","questionType","theme"].forEach(id=>{
+  if(saved[id]!==undefined&&$(id).querySelector('option[value="'+CSS.escape(saved[id])+'"]'))$(id).value=saved[id];
+ });
+ updateConceptOptions(saved.concept||"");
+ if(saved.search!==undefined)$("search").value=saved.search;
+}
+function matchesQuestion(q,filters){
+ return (!filters.level||q.level===filters.level)&&
+  (!filters.year||q.year===filters.year)&&
+  (!filters.period||q.period===filters.period)&&
+  (!filters.questionType||q.type===filters.questionType)&&
+  (!filters.theme||q.theme===filters.theme)&&
+  (!filters.concept||q.concept===filters.concept);
+}
+function applyFilters(){
+ const filters={
+  level:$("level").value,year:$("year").value,period:$("period").value,
+  questionType:$("questionType").value,theme:$("theme").value,concept:$("concept").value,
+  search:$("search").value.trim().toLocaleLowerCase("nl")
  };
- const exams=new Map();
- for(const q of items){const key=[q.level,q.year,q.period].join('|');if(!exams.has(key))exams.set(key,[]);exams.get(key).push(q);}
- for(const [key,list] of exams){
-  list.sort((a,b)=>Number(a.n)-Number(b.n));
-  const starts=new Set(contextStarts[key]||[Number(list[0]?.n)]);
-  let segments=[];
-  for(let i=0;i<list.length;i++){
-   const q=list[i],source=String(q.source||'').trim();
-   if(i===0||starts.has(Number(q.n)))segments=[];
-   if(source&&!/^Gebruik de context en gegevens in de oorspronkelijke examenopgave\\.?$/i.test(source))segments.push(source);
-   q.repeatedContext=segments.join('\\n\\n');
-   q.contextHeading=starts.has(Number(q.n))?(source.split(/\\r?\\n/).map(line=>line.trim()).find(Boolean)||'') : '';
-   q.contextGroupStart=starts.has(Number(q.n));
-  }
- }
- return items;
-}
-async function loadMCQ(){
- try{
-  const key=q=>[q.level,q.year,q.period,q.n].join("|");
-  const map=new Map(baseQuestions.map(q=>[key(q),q]));
-  const contextResponse=await fetch("exam-contexts.json?v=2026-11-18-04");
-  if(contextResponse.ok){
-   const contexts=await contextResponse.json();
-   for(const item of contexts){
-    const existing=map.get(key(item));
-    if(existing){
-     if(item.images?.length)existing.images=item.images;
-     if(item.image)existing.image=item.image;
-     if(item.page)existing.page=item.page;
-    }
-   }
-  }
-  const openResponse=await fetch("exam-open.json?v=2026-11-18-04");
-  if(openResponse.ok){
-   const openItems=await openResponse.json();
-   for(const item of openItems){
-    const existing=map.get(key(item));
-    if(existing){
-     if(item.images?.length)existing.images=item.images;
-     if(item.image)existing.image=item.image;
-     if(item.page)existing.page=item.page;
-     if(item.source)existing.source=item.source;
-     if(item.q)existing.q=item.q;
-     for(const field of ["theme","concept","end"])if(item[field])existing[field]=item[field];
-    }else{
-     item.questionType="open";
-     map.set(key(item),item);
-    }
-   }
-  }
-  const response=await fetch("exam-mcq.json?v=2026-11-18-04");
-  if(!response.ok)throw new Error("MCQ-bestand niet beschikbaar");
-  const extra=await response.json();
-  for(const item of extra){
-   const existing=map.get(key(item));
-   if(existing){
-    if(item.images)existing.images=item.images;
-    if(item.source)existing.source=item.source;
-    existing.options=item.options;
-    existing.correct=item.correct;
-    existing.image=item.image;
-    existing.pdf=item.pdf;
-    existing.cv=item.cv;
-    for(const field of ["theme","concept","end"])if(item[field])existing[field]=item[field];
-    existing.questionType="mcq";
-   }else{
-    item.questionType="mcq";
-    map.set(key(item),item);
-   }
-  }
-  const cvResponse=await fetch("scripts/cv-snippets.json?v=2026-11-18-04");
-  if(!cvResponse.ok)throw new Error("CV-snippetsmanifest niet beschikbaar");
-  const cvItems=await cvResponse.json();
-  const cvById=new Map(cvItems.map(item=>[item.id,item]));
-  for(const question of map.values()){
-   const cvItem=cvById.get(question.id);
-   if(cvItem){question.cvImage="exam-snippets/"+cvItem.output;if(cvItem.amendment_output)question.cvAmendment="exam-snippets/"+cvItem.amendment_output;}
-  }
-  questions=buildRepeatedContexts([...map.values()]);
-  for(const question of questions){const key=binaryAnswerKeys[question.id];if(key){question.binaryCorrect=key.correct;question.binaryScoreMap=key.scoreMap;if(key.scoreGroups)question.binaryScoreGroups=key.scoreGroups;if(key.requiresExplanation)question.binaryRequiresExplanation=true;}question.binaryChoice=getBinaryChoiceDefinition(question);}
-  fill("theme",questions.flatMap(onderwerpenVanVraag));
-  if(filterState.theme && onderwerpCategorieen.includes(filterState.theme))$("theme").value=filterState.theme;
- }catch(error){console.warn(error)}
+ state.filteredGroups=state.allGroups.map(group=>{
+  const groupText=[group.context.title,group.context.description,group.examId,group.level,group.year,group.period].join(" ").toLocaleLowerCase("nl");
+  const groupSearchMatch=!filters.search||groupText.includes(filters.search);
+  const matching=group.questions.filter(q=>{
+   if(!matchesQuestion(q,filters))return false;
+   if(!filters.search||groupSearchMatch)return true;
+   const questionText=[q.number,q.id,q.theme,q.concept,q.end].join(" ").toLocaleLowerCase("nl");
+   return questionText.includes(filters.search);
+  });
+  return matching.length?{...group,questions:matching}:null;
+ }).filter(Boolean);
+ state.currentIndex=0;
+ const questionCount=state.filteredGroups.reduce((sum,group)=>sum+group.questions.length,0);
+ $("filterCount").textContent=state.filteredGroups.length+" contexten · "+questionCount+" vragen";
+ persistFilters();
  render();
 }
-loadMCQ();
-</script>
-<script>
-(function(){
- function reportHeight(){
-  if(window.parent===window)return;
-  const height=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);
-  window.parent.postMessage({type:'bioscope-frame-height',height},window.location.origin);
+function renderDots(){
+ const host=$("groupDots");
+ host.innerHTML="";
+ state.filteredGroups.forEach((group,index)=>{
+  const dot=document.createElement("button");
+  dot.type="button";
+  dot.className="context-dot";
+  dot.title="Context "+(index+1)+": "+group.context.title+" · "+group.questions.length+" relevante "+(group.questions.length===1?"vraag":"vragen");
+  dot.setAttribute("aria-label",dot.title);
+  dot.addEventListener("click",()=>{state.currentIndex=index;render();});
+  host.append(dot);
+ });
+ updateDotStates();
+}
+function sourceLinks(q){
+ const docs=q.sourceDocuments||[];
+ const examDoc=docs.find(doc=>doc.type==="opgavenboekje");
+ const cvDoc=docs.find(doc=>doc.type==="correctievoorschrift");
+ const fragments=q.source_fragments||[];
+ const pages=unique(fragments.filter(item=>item.source_document==="opgavenboekje").map(item=>item.pdf_page));
+ const page=pages[0]||fragments[0]?.pdf_page||"";
+ const links=[];
+ if(examDoc?.filename)links.push('<a href="examens/'+esc(examDoc.filename)+(page?"#page="+page:"")+'" target="_blank" rel="noopener">Origineel examen-PDF'+(page?" · pagina "+page:"")+' ↗</a>');
+ if(cvDoc?.filename)links.push('<a href="examens/'+esc(cvDoc.filename)+'" target="_blank" rel="noopener">Correctievoorschrift-PDF ↗</a>');
+ return links.join('<span aria-hidden="true">·</span>');
+}
+function answerModelMarkup(q){
+ const data=q.answer_data||{};
+ const correct=data.correct_answer?'<p><strong>Correct antwoord:</strong> '+esc(data.correct_answer)+'</p>':"";
+ const model=data.model_answer||data.raw_text||"";
+ const modelMarkup=model?'<h5>Modelantwoord</h5><pre>'+esc(model)+'</pre>':"";
+ const criteria=Array.isArray(data.scoring)?data.scoring:[];
+ const criteriaMarkup=criteria.length?'<h5>Beoordelingscriteria</h5><ul>'+criteria.map(item=>'<li>'+esc(item.criterion)+' <strong>('+Number(item.points||0)+' punt'+(Number(item.points||0)===1?"":"en")+')</strong></li>').join("")+'</ul>':"";
+ const remarks=Array.isArray(data.remarks)&&data.remarks.length?'<p><strong>Opmerking:</strong> '+esc(data.remarks.join(" · "))+'</p>':"";
+ const note=data.scoring_note?'<p>'+esc(data.scoring_note)+'</p>':"";
+ const empty=!correct&&!modelMarkup&&!criteriaMarkup&&!remarks&&!note?'<p>Er is geen uitgelezen antwoordmodel beschikbaar. Raadpleeg het officiële correctievoorschrift.</p>':"";
+ const score=q.type==="open"?'<div class="self-score"><label for="score-'+esc(q.id)+'">Mijn score</label><input id="score-'+esc(q.id)+'" type="number" min="0" max="'+Number(q.max_points_exam||0)+'" step="1" value="'+(state.scores[q.id]??"")+'" data-score="'+esc(q.id)+'"><span>van '+Number(q.max_points_exam||0)+' punten</span></div>':"";
+ const shown=Boolean(state.revealed[q.id])&&questionAnswered(q);
+ return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+'>'+correct+modelMarkup+criteriaMarkup+remarks+note+empty+score+'</div>';
+}
+function renderQuestion(q,index){
+ const answer=state.answers[q.id]||{};
+ const isMcq=q.type==="mcq";
+ const answerUI=isMcq?
+  '<section class="answer-panel"><h4>Kies je antwoord</h4><div class="answer-options" role="group" aria-label="Antwoordmogelijkheden bij vraag '+q.number+'">'+
+  "ABCDEF".split("").map(letter=>'<label class="answer-option"><input type="radio" name="answer-'+esc(q.id)+'" value="'+letter+'" '+(answer.choice===letter?"checked":"")+'><span>'+letter+'</span></label>').join("")+
+  '</div><div class="answer-feedback" id="feedback-'+esc(q.id)+'" '+(answer.choice?"":"hidden")+'></div><div class="answer-actions"><button type="button" class="show-model primary" data-show-model="'+esc(q.id)+'" '+(answer.choice?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">Je keuze wordt automatisch nagekeken als een antwoordletter beschikbaar is.</span></div>'+answerModelMarkup(q)+'</section>'
+  :'<section class="answer-panel"><h4>Jouw antwoord</h4><textarea data-response="'+esc(q.id)+'" placeholder="Noteer hier je antwoord voordat je het antwoordmodel opent…">'+esc(answer.response||"")+'</textarea><div class="answer-actions"><button type="button" class="show-model primary" data-show-model="'+esc(q.id)+'" '+(String(answer.response||"").trim()?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">Het antwoordmodel wordt zichtbaar nadat je een antwoord hebt ingevuld.</span></div>'+answerModelMarkup(q)+'</section>';
+ const typeLabel=isMcq?"Meerkeuzevraag":"Open vraag";
+ const tags='<div class="question-tags"><span class="question-tag">'+esc(q.theme)+'</span><span class="question-tag concept">'+esc(q.concept)+'</span>'+(q.end?'<span class="question-tag end">'+esc(q.end)+'</span>':"")+'<span class="question-tag kind">'+typeLabel+'</span></div>';
+ const image=DATA_ROOT+q.snippet_file;
+ const page=unique((q.source_fragments||[]).filter(f=>f.source_document==="opgavenboekje").map(f=>f.pdf_page))[0]||"";
+ return '<article class="question-item" data-question-id="'+esc(q.id)+'" data-type="'+esc(q.type)+'" data-level="'+esc(q.level)+'" data-theme="'+esc(q.theme)+'" data-concept="'+esc(q.concept)+'">'+
+  '<div class="question-heading"><h3>Vraag '+Number(q.number)+'</h3><span class="question-points">'+Number(q.max_points_exam||0)+' punt'+(Number(q.max_points_exam||0)===1?"":"en")+'</span></div>'+
+  tags+
+  '<figure class="question-fragment"><img src="'+esc(image)+'" alt="Origineel examenfragment bij '+esc(q.level.toUpperCase())+' '+q.year+' tijdvak '+q.period+', vraag '+q.number+'" loading="lazy"><figcaption>Oorspronkelijk examenfragment · '+esc(q.examId)+' · '+(page?"PDF-pagina "+page:"paginanummer in bronmetadata ontbreekt")+'</figcaption></figure>'+
+  '<div class="question-source">'+sourceLinks(q)+'</div>'+answerUI+'</article>';
+}
+function render(){
+ const dots=$("groupDots");
+ renderDots();
+ updateProgress();
+ $("previousContext").disabled=state.currentIndex===0||!state.filteredGroups.length;
+ $("nextContext").disabled=!state.filteredGroups.length||state.currentIndex>=state.filteredGroups.length-1;
+ $("contextNavLabel").textContent=state.filteredGroups.length?"Context "+(state.currentIndex+1)+" / "+state.filteredGroups.length:"Geen context";
+ if(!state.filteredGroups.length){
+  $("contextStage").innerHTML='<div class="bs-panel context-group"><h2>Geen passende contexten</h2><p>Er zijn geen vragen gevonden met deze combinatie van filters. Kies een ander thema, concept of examenfilter.</p></div>';
+  return;
  }
- const observer=new ResizeObserver(()=>requestAnimationFrame(reportHeight));
- observer.observe(document.documentElement);
- window.addEventListener('load',reportHeight);
- window.addEventListener('resize',reportHeight);
- document.addEventListener('DOMContentLoaded',reportHeight);
-})();
+ const group=state.filteredGroups[state.currentIndex];
+ const groupIndex=state.currentIndex+1;
+ const pages=unique(group.context.source_pages||[]);
+ const meta='<div class="context-meta"><span>'+esc(group.level.toUpperCase())+'</span><span>'+group.year+'</span><span>Tijdvak '+group.period+'</span><span class="context-count">'+group.questions.length+' relevante '+(group.questions.length===1?"vraag":"vragen")+'</span>'+(pages.length?'<span>Bronpagina'+(pages.length===1?" ":"'s ")+pages.join(", ")+'</span>':"")+'</div>';
+ const questions=group.questions.map(renderQuestion).join("");
+ $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'">'+
+  '<header class="context-group-heading"><div class="context-kicker">Context '+String(groupIndex).padStart(2,"0")+' · '+esc(group.examId)+'</div><h2>'+esc(group.context.title)+'</h2><p class="context-description">'+esc(group.context.description||"Bijbehorende examenvragen uit deze contextgroep.")+'</p>'+meta+'</header>'+
+  '<div class="group-questions">'+questions+'</div></article>';
+ bindQuestionControls(group);
+ updateDotStates();
+}
+function saveAnswer(id,value){state.answers[id]=value;writeStore("bioScopeExamAnswersV2",state.answers);}
+function setFeedback(q,card){
+ const feedback=card.querySelector("#feedback-"+q.id);
+ if(!feedback)return;
+ const choice=state.answers[q.id]?.choice||"";
+ if(!choice){feedback.hidden=true;return;}
+ const correct=getCorrectChoice(q);
+ feedback.hidden=false;
+ if(!correct){feedback.className="answer-feedback";feedback.textContent="Je keuze is opgeslagen. Er is geen eenduidige antwoordletter beschikbaar voor automatische controle.";}
+ else if(choice===correct){feedback.className="answer-feedback correct";feedback.textContent="Correct. Je hebt het juiste antwoord gekozen.";}
+ else{feedback.className="answer-feedback incorrect";feedback.textContent="Niet correct. Het correcte antwoord is "+correct+".";}
+}
+function updateModelButton(q,card){
+ const button=card.querySelector('[data-show-model="'+q.id+'"]');
+ const model=card.querySelector("#model-"+q.id);
+ const answered=questionAnswered(q);
+ if(button){
+  button.disabled=!answered;
+  button.textContent=state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel";
+ }
+ if(model)model.hidden=!Boolean(state.revealed[q.id]&&answered);
+}
+function bindQuestionControls(group){
+ for(const q of group.questions){
+  const card=$("contextStage").querySelector('[data-question-id="'+q.id+'"]');
+  if(!card)continue;
+  if(q.type==="mcq"){
+   card.querySelectorAll('input[type="radio"]').forEach(input=>input.addEventListener("change",()=>{
+    saveAnswer(q.id,{type:"mcq",choice:input.value});
+    setFeedback(q,card);
+    updateModelButton(q,card);
+    updateProgress();updateDotStates();
+   }));
+   setFeedback(q,card);
+  }else{
+   const textarea=card.querySelector('[data-response="'+q.id+'"]');
+   textarea.addEventListener("input",()=>{
+    saveAnswer(q.id,{type:"open",response:textarea.value});
+    updateModelButton(q,card);
+    updateProgress();updateDotStates();
+   });
+  }
+  const modelButton=card.querySelector('[data-show-model="'+q.id+'"]');
+  modelButton.addEventListener("click",()=>{
+   if(!questionAnswered(q))return;
+   state.revealed[q.id]=!state.revealed[q.id];
+   writeStore("bioScopeExamRevealedV2",state.revealed);
+   updateModelButton(q,card);
+  });
+  const score=card.querySelector('[data-score="'+q.id+'"]');
+  if(score)score.addEventListener("change",()=>{
+   if(score.value===""){delete state.scores[q.id];}
+   else{
+    const number=Number(score.value);
+    if(!Number.isInteger(number)||number<0||number>Number(q.max_points_exam||0)){score.value=state.scores[q.id]??"";return;}
+    state.scores[q.id]=number;
+   }
+   writeStore("bioScopeExamScoresV2",state.scores);
+   updateProgress();
+  });
+ }
+}
+function onFilterChange(){
+ state.currentIndex=0;
+ applyFilters();
+}
+function setStatus(message,isError){
+ const status=$("datasetStatus");
+ status.textContent=message;
+ status.classList.toggle("error",Boolean(isError));
+}
+async function loadDataset(){
+ try{
+  const [rubricResponse,...examResponses]=await Promise.all([
+   fetch("scripts/exam-rubricering.json?v=20261209-v12"),
+   ...EXAM_IDS.map(id=>fetch(DATA_ROOT+"data/"+id+".json?v=20261209-v12"))
+  ]);
+  if(!rubricResponse.ok)throw new Error("De thematische rubricering kon niet worden geladen (HTTP "+rubricResponse.status+").");
+  const rubric=await rubricResponse.json();
+  const rubricById=new Map(rubric.map(item=>[String(item.id).replace(/-(?:open|mcq)-(?=\d+$)/,"-"),item]));
+  const exams=[];
+  for(let i=0;i<examResponses.length;i++){
+   const response=examResponses[i];
+   if(!response.ok)throw new Error("Examendataset ontbreekt: "+EXAM_IDS[i]+" (HTTP "+response.status+").");
+   exams.push(await response.json());
+  }
+  let questions=[];
+  let groups=[];
+  for(let i=0;i<exams.length;i++){
+   const exam=exams[i];
+   const examId=EXAM_IDS[i];
+   if(!Array.isArray(exam.questions)||!Array.isArray(exam.contexts)||!exam.exam)throw new Error("Ongeldige examendataset: "+examId+".");
+   const contextsById=new Map(exam.contexts.map(context=>[context.id,context]));
+   const enriched=exam.questions.map(question=>{
+    const rubricItem=rubricById.get(question.id);
+    if(!rubricItem)throw new Error("Thematische koppeling ontbreekt voor "+question.id+".");
+    const contextIds=Array.isArray(question.context_ids)?question.context_ids:[];
+    if(contextIds.length!==1||!contextsById.has(contextIds[0]))throw new Error("Vraag heeft geen unieke, geldige contextgroep: "+question.id+".");
+    const item={...question,examId:examId,level:exam.exam.level,year:String(exam.exam.year),period:String(exam.exam.period),sourceDocuments:exam.source_documents||[],theme:rubricItem.theme,concept:rubricItem.concept,end:rubricItem.end||""};
+    questions.push(item);
+    return item;
+   });
+   for(const context of exam.contexts){
+    const members=enriched.filter(question=>question.context_ids.includes(context.id)).sort((a,b)=>a.number-b.number);
+    if(members.length)groups.push({id:examId+"::"+context.id,examId:examId,level:exam.exam.level,year:String(exam.exam.year),period:String(exam.exam.period),context:context,questions:members,firstNumber:members[0].number});
+   }
+  }
+  if(questions.length!==519)throw new Error("Er zijn "+questions.length+" vragen geladen; 519 verwacht.");
+  if(groups.length!==73)throw new Error("Er zijn "+groups.length+" contextgroepen geladen; 73 verwacht.");
+  if(rubricById.size!==519)throw new Error("De rubricering bevat "+rubricById.size+" unieke vraagkoppelingen; 519 verwacht.");
+  questions.sort((a,b)=>Number(a.year)-Number(b.year)||Number(a.period)-Number(b.period)||(a.level==="havo"?-1:1)-(b.level==="havo"?-1:1)||a.number-b.number);
+  groups.sort((a,b)=>Number(a.year)-Number(b.year)||Number(a.period)-Number(b.period)||(a.level==="havo"?-1:1)-(b.level==="havo"?-1:1)||a.firstNumber-b.firstNumber);
+  state.allQuestions=questions;
+  state.allGroups=groups;
+  $("totalQuestionStat").textContent=String(questions.length);
+  $("totalContextStat").textContent=String(groups.length);
+  fillSelect($("theme"),unique(questions.map(q=>q.theme)).sort(sortNl),"Alle thema's");
+  updateConceptOptions("");
+  loadFilterState();
+  setStatus("Alle "+questions.length+" examenvragen en "+groups.length+" contextgroepen uit twaalf examens zijn geladen. De thema- en conceptfilters worden per vraag toegepast, binnen de oorspronkelijke contextgroep.",false);
+  applyFilters();
+ }catch(error){
+  console.error(error);
+  $("filterCount").textContent="Database niet beschikbaar";
+  $("contextStage").innerHTML='<div class="bs-panel context-group"><h2>De oefendatabase kon niet worden geladen</h2><p>'+esc(error.message)+'</p></div>';
+  $("groupDots").innerHTML="";
+  setStatus("Controleer of de databestanden op de site compleet zijn. "+error.message,true);
+ }
+}
+["level","year","period","questionType","theme","concept"].forEach(id=>$(id).addEventListener("change",()=>{
+ if(id==="theme"){
+  const selected=$("concept").value;
+  const allowed=unique(state.allQuestions.filter(q=>q.theme===$("theme").value||!$("theme").value).map(q=>q.concept));
+  updateConceptOptions(allowed.includes(selected)?selected:"");
+ }
+ onFilterChange();
+}));
+$("search").addEventListener("input",()=>onFilterChange());
+$("resetFilters").addEventListener("click",()=>{
+ ["level","year","period","questionType","theme","concept","search"].forEach(id=>$(id).value="");
+ updateConceptOptions("");
+ state.currentIndex=0;
+ localStorage.removeItem("bioScopeExamFiltersV2");
+ applyFilters();
+});
+$("previousContext").addEventListener("click",()=>{if(state.currentIndex>0){state.currentIndex--;render();}});
+$("nextContext").addEventListener("click",()=>{if(state.currentIndex<state.filteredGroups.length-1){state.currentIndex++;render();}});
+window.BioScopeExam={
+ snapshot:()=>({totalQuestions:state.allQuestions.length,totalGroups:state.allGroups.length,filteredQuestions:selectedQuestions().length,filteredGroups:state.filteredGroups.length,currentIndex:state.currentIndex}),
+ getCurrentGroup:()=>state.filteredGroups[state.currentIndex]||null
+};
+loadDataset();
 </script>
-</body></html>
+</body>
+</html>
