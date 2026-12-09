@@ -78,11 +78,14 @@ function onderwerpenVanVraag(q){
  // of syllabus-eindterm: die zijn vaak gedeeld door meerdere, inhoudelijk
  // verschillende vragen en veroorzaken onterechte extra labels.
  const stem=String(q.q||"").replace(/<[^>]*>/g," ").toLowerCase();
- const concept=String(q.concept||"").toLowerCase();
  const focus=String(q.focus||"").toLowerCase();
  const theme=String(q.theme||"").toLowerCase();
  const optionText=Array.isArray(q.options)?q.options.map(option=>String(option.text||"")).join(" ").toLowerCase():"";
- const t=[stem,concept,focus,optionText].join(" ");
+ // Een curriculumconcept kan de hele opgavecontext beschrijven, terwijl de
+ // deelvraag iets anders toetst. Gebruik het concept daarom niet als
+ // automatische bron voor onderwerpstags; de vraagtekst en antwoordopties
+ // zijn leidend, met alleen expliciete themamapping als aanvullende bron.
+ const t=[stem,focus,optionText].join(" ");
  const hits=new Set(),add=x=>hits.add(x);
  const manualQuestionTopics={
   "vw26t2-open-39":["Ecologie"],
