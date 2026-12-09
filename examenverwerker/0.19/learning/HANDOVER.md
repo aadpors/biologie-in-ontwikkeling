@@ -11,7 +11,7 @@
 - 0.19.35-codecommit: `5ca37983ceaf26dd8100b85e246c4e0a449e2b8c`; definitieve contracttestcommit: `f16f3dbc042d5dbb9dbb6144f3fbb31e177d8cab`.
 - Herstel van de Windows-versiecontrole: 81814823076e28eacc429d0396cdd9ff073b751f; correctie van de versiecontracttest: 2b63bf4c7f72e6adcfdf04d51bfffbec00fcda20.
 - De eerste stap-3-paginagrenscorrectie (f7b3ceee03e2598de66342b55583390b333c46c9) is tijdens diagnose aangescherpt. De definitieve overlapcorrectie staat in commit 0f42a941a1a7f2b867e06bc9caa58298f108a337; vier gerichte regressietests staan in commit 9fcd8205f8112f5bf00a2645fdcbd5033f3cc952; de productie-equivalente diagnose staat in commit f9d45f0fff66b8a2f3dfa19a81fca305f498b154.
-- Gecontroleerde branch-head op 9 december 2026: `2e0f07d6f035a25103dcaba2c8186da2c8e08ef5`.
+- Inhoudelijke code- en databasiscontrole op 9 december 2026 uitgevoerd op branch-head `2e0f07d6f035a25103dcaba2c8186da2c8e08ef5`; deze handover is daarna vastgelegd in commit `5d97a346394848f0079e6dd48cc83abf8022c629` (actuele branch-head).
 - Actueel manifest op die branch-head: blob SHA `9e8605f23d9a7695b87469f627eada61f5aef3e4`, **4.772 bestanden**. Dit vervangt de oudere momentopname van 4.481 bestanden hieronder in het historische werklog.
 - Actuele leerdata-export: blob SHA `86f01fa55a15afcf2be469359794d9efa4c75244`; 16 gepubliceerde examens en 230 historische feedbackrecords.
 - SQLite-snapshot: `synced-data/database-snapshot.sqlite3.gz`; gecomprimeerde SHA-256 `1e1b7110977bd6284f88a3faed144ecf4cd5025b6fb669e1c276506ee7c250d9`; ongecomprimeerde database-SHA-256 `175d3b94ec50b968750e63c09d176c6641cc11cb6c2d66cf16885d70845bf46e`.
@@ -1158,7 +1158,7 @@ De databank die eerder niet werd herkend, staat niet in `exam-data/claude-2024-2
 
 - Repository: `aadpors/biologie-in-ontwikkeling`
 - Branch: `bouw/examenverwerker-0.19-voorzichtig`
-- Gecontroleerde branch-head: `2e0f07d6f035a25103dcaba2c8186da2c8e08ef5`
+- Inhoudelijke controle uitgevoerd op branch-head `2e0f07d6f035a25103dcaba2c8186da2c8e08ef5`; de documentatie is bijgewerkt in commit `5d97a346394848f0079e6dd48cc83abf8022c629`
 - Primaire, consistente databron: `examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz`
 - Bevestigde leerdata-export: `examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json`
 - Synchronisatiemanifest: `examenverwerker/0.19/synced-data/sync-manifest.json`
