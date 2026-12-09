@@ -25,7 +25,7 @@ assert.equal(datasetManifest.exams_included.length, 12, 'Alle twaalf examenbesta
 assert.equal(datasetManifest.questions_expected_total, 519, 'Manifest moet 519 vragen verwachten');
 assert.equal(datasetManifest.questions_included, 519, 'Manifest moet alle 519 vragen bevatten');
 
-const rubricById = new Map(rubricRecords.map(item => [item.id.replace(/-(?:open|mcq)-(?=\\d+$)/, '-'), item]));
+const rubricById = new Map(rubricRecords.map(item => [item.id.replace(/-(?:open|mcq)-(?=\d+$)/, '-'), item]));
 assert.equal(rubricById.size, 519, 'De thematische rubricering moet 519 unieke vraagrecords bevatten');
 const datasetQuestionIds = new Set();
 const datasetGroupIds = new Set();
@@ -62,9 +62,8 @@ for (const examId of datasetExamIds) {
     const context = contextById.get(question.context_ids[0]);
     assert.ok(context, where + ': contextkoppeling verwijst naar een onbekend context-ID');
     assert.ok(context.question_numbers.includes(question.number), where + ': vraagnummer ontbreekt in de contextmetadata');
-    const rubricId = question.id.replace(/-(\d+)$/, '-' + question.type + '-$1');
-    const rubric = rubricById.get(rubricId);
-    assert.ok(rubric, where + ': thematische rubriek ontbreekt (' + rubricId + ')');
+    const rubric = rubricById.get(question.id);
+    assert.ok(rubric, where + ': thematische rubriek ontbreekt (' + question.id + ')');
     assert.ok(rubric.theme && rubric.concept, where + ': thema of concept ontbreekt');
     datasetThemeSet.add(rubric.theme);
     datasetConceptSet.add(rubric.concept);
