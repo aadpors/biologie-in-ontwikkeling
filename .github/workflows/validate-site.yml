@@ -8,6 +8,7 @@ on:
       - 'assets/css/bioscope-shell.css'
       - 'publicaties.json'
       - 'examenoefenen.html'
+      - 'exam-data/claude-2024-2026/**'
       - 'exam-mcq.json'
       - 'exam-open.json'
       - 'exam-contexts.json'
@@ -28,7 +29,7 @@ on:
       - 'docs/science-library-audit.md'
       - 'docs/curriculum-audit.md'
   pull_request:
-    branches: [main]
+    branches: [main, 'ontwikkeling/bioscope-v11-geintegreerd']
   workflow_run:
     workflows: ["Render exam snippets"]
     types: [completed]
@@ -52,6 +53,7 @@ jobs:
           filters: |
             exam:
               - 'examenoefenen.html'
+              - 'exam-data/claude-2024-2026/**'
               - 'exam-mcq.json'
               - 'exam-open.json'
               - 'exam-contexts.json'
