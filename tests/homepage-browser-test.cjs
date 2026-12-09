@@ -12,7 +12,33 @@ const fs = require("node:fs");
   page.on("pageerror", error => pageErrors.push(error.message));
 
   try {
-    await page.goto("http://127.0.0.1:8000/", { waitUntil: "networkidle" });
+    const base = "http://127.0.0.1:8000";
+    await page.goto(base + "/", { waitUntil: "networkidle" });
+    assert.match(await page.title(), /BioScope/);
+    assert.ok(await page.locator("#home").isVisible(), "De BioScope-startpagina moet zichtbaar zijn");
+    assert.ok(await page.locator(".pillar").count() === 3, "De startpagina moet de drie pijlers tonen");
+
+    const desktopHome = await page.evaluate(() => ({
+      viewport: window.innerWidth,
+      documentWidth: document.documentElement.scrollWidth,
+      heroColumns: getComputedStyle(document.querySelector(".hero-layout")).gridTemplateColumns.split(" ").length
+    }));
+    assert.ok(desktopHome.documentWidth <= desktopHome.viewport, "Desktop: horizontale overflow op de BioScope-startpagina");
+    assert.equal(desktopHome.heroColumns, 2, "Desktop: introductie en logo moeten naast elkaar staan");
+
+    await page.locator(".choice").filter({ hasText: "Ik ben leerling" }).click();
+    assert.ok(await page.locator("#student").isVisible(), "De leerlingomgeving moet openen");
+    const examFrame = page.frameLocator("#exam-frame");
+    await examFrame.locator("#count").waitFor({ state: "visible", timeout: 30000 });
+    await examFrame.locator("#questions").waitFor({ state: "visible" });
+    assert.match(await examFrame.locator("#count").innerText(), /van \d+ vragen/);
+    const frameHeight = await page.locator("#exam-frame").evaluate(el => parseInt(el.style.height || "0", 10));
+    assert.ok(frameHeight >= 900, "De ingebedde examenomgeving moet automatisch hoogte doorgeven");
+
+    await page.locator("#nav-teacher").click();
+    assert.ok(await page.locator("#teacher").isVisible(), "De docentomgeving moet openen");
+    await page.locator("#teacher-science .module-link").click();
+    await page.waitForURL(/bibliotheek\.html$/);
     await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("36"));
     const initialCount = await page.locator("#count").innerText();
     assert.match(initialCount, /36 publicatie/);
