@@ -315,11 +315,16 @@ assert.ok(html.includes('<option value="Kernleskaart" selected>Kernleskaarten</o
 assert.ok(html.includes('function updateRoleFilterSummary()') && html.includes('Alle kaarten ('), 'Aantallen en zichtbaarheid van de verdiepingslaag moeten dynamisch worden toegelicht');
 assert.ok(html.includes('function normaliseSearchText(') && html.includes('function matchesSearch('), 'Zoeken moet genormaliseerd en op afzonderlijke zoektermen werken');
 
-assert.ok(bioscopeHome.includes('<section id="home">') && bioscopeHome.includes('<section id="student"') && bioscopeHome.includes('<section id="teacher"'), 'BioScope mist een van de hoofdomgevingen');
-assert.ok(bioscopeHome.includes('src="./examenoefenen.html"') && bioscopeHome.includes('href="./bibliotheek.html"'), 'BioScope koppelt de bestaande examen- en publicatieomgeving niet');
-assert.ok(bioscopeHome.includes('bioscope-frame-height'), 'Hoogtekoppeling voor de ingebedde examenomgeving ontbreekt');
+assert.ok(bioscopeHome.includes('<section id="home">'), 'BioScope-startpagina ontbreekt');
+assert.ok(bioscopeHome.includes('href="./examenoefenen.html"') && bioscopeHome.includes('href="./bibliotheek.html"'), 'BioScope-startpagina moet rechtstreeks naar de leerling- en docentomgeving verwijzen');
+assert.ok(!/<iframe\\b/i.test(bioscopeHome + html + examPage), 'De BioScope-omgevingen mogen niet met iframes worden ingebed');
+assert.ok(!bioscopeHome.includes('bioscope-frame-height') && !examPage.includes('bioscope-frame-height'), 'Oude iframe-hoogtekoppeling is niet verwijderd');
+assert.ok(html.includes('class="bs-topbar"') && html.includes('id="tab-science"') && html.includes('id="tab-education"'), 'Docentomgeving moet de gedeelde navigatie en beide publicatieonderdelen bevatten');
+assert.ok(examPage.includes('class="bs-topbar"') && examPage.includes('class="bs-page-hero"') && examPage.includes('class="bs-main"'), 'Leerlingomgeving moet de gedeelde BioScope-paginaopbouw gebruiken');
+const shellCss = fs.readFileSync('assets/css/bioscope-shell.css', 'utf8');
+assert.ok(shellCss.includes('.bs-topbar') && shellCss.includes('.bs-page-hero') && shellCss.includes('.exam-page') && shellCss.includes('.library-page'), 'Gedeelde BioScope-ontwerplaag ontbreekt of mist pagina-ondersteuning');
 
-const inlineScripts = [bioscopeHome, html, examPage]
+const inlineScripts = [html, examPage]
   .flatMap(page => [...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(match => match[1]))
   .filter(source => source.trim());
 assert.ok(inlineScripts.length, 'Geen inline JavaScript gevonden');
