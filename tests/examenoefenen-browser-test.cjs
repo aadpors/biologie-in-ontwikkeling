@@ -69,8 +69,8 @@ const assert = require("node:assert/strict");
     assert.ok(filtered.filteredGroups > 0 && filtered.filteredQuestions > 0);
     assert.ok(groups.every(group => group.concepts.every(concept => concept === conceptValues[0])),
       "Een conceptfilter mag alleen vragen met het gekozen concept tonen");
-    assert.equal(await page.locator(".question-item").evaluateAll(items =>
-      items.every(item => item.dataset.concept === concept)), true, conceptValues[0]);
+    assert.equal(await page.locator(".question-item").evaluateAll((items, selectedConcept) =>
+      items.every(item => item.dataset.concept === selectedConcept), conceptValues[0]), true);
 
     // Context navigation moves between groups, never between individual questions.
     if (filtered.filteredGroups > 1) {
