@@ -177,7 +177,8 @@ const assert = require("node:assert/strict");
     assert.match(examHref, /^https:\/\/raw\.githubusercontent\.com\//);
     const examResponse = await page.request.get(examHref.split("#")[0]);
     assert.equal(examResponse.status(), 200, "Het officiële examenmateriaal moet bereikbaar zijn");
-    assert.match(examResponse.headers()["content-type"] || "", /pdf/i);
+    const examPdfBytes = await examResponse.body();
+    assert.equal(examPdfBytes.subarray(0, 5).toString("ascii"), "%PDF-", "De gekoppelde bron moet daadwerkelijk een PDF-bestand zijn");
 
     await page.locator("#resetFilters").click();
     await page.locator("#level").selectOption("havo");
