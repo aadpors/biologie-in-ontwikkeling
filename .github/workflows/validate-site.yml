@@ -90,7 +90,9 @@ jobs:
               - 'supabase/migrations/**'
             exam_processing:
               - 'examens/**'
-              - 'examenverwerker/**'
+              # Examenverwerker-bronbestanden voeden de genormaliseerde v13-dataset;
+              # de legacy snippet-herbouw hieronder leest uitsluitend uit examens/**.
+              # Houd ze daarom buiten deze legacy reprocess-trigger.
               - 'scripts/extract-binary-cv-text.py'
               - 'scripts/extract-mcq-questions.py'
               - 'scripts/fix-ha25t1-q34.py'
