@@ -1736,3 +1736,23 @@ Op PR #49 zijn de drie brongecontroleerde uitzonderingen in de dataset-builder v
 De push-validatie op deze branch is gestart als run `48609191679`. De volledige datasetvalidatie, inclusief het opnieuw uitvoeren van de builder en byte-voor-byte vergelijking met de ingecheckte JSON, is **geslaagd**. De browser- en homepage-jobs waren bij het vastleggen van deze paragraaf nog bezig. De legacy `reprocess`-job is overgeslagen, zoals bedoeld (§32.23). De eindstatus moet na afronding van de twee browserjobs worden aangevuld.
 
 De bredere audit liet daarnaast zien dat er 77 gesloten vragen zonder expliciet antwoordvormveld zijn. Dat is niet automatisch een fout: veel vragen gebruiken meerdere genummerde juist/onjuist- of wel/niet-antwoorden, waarvan de antwoordstructuur al in het antwoordmodel staat. Deze 77 gevallen worden niet automatisch van een antwoordvorm voorzien. Alleen brongecontroleerde, expliciete instructies worden als override toegevoegd.
+
+
+### 32.25 Afronding CI en audit van gesloten antwoordvormen (2026-12-10)
+
+De push-validatie na de drie brongecontroleerde antwoordvormen (§32.24) is inmiddels volledig afgerond. Workflowrun **#3177** (run-ID `48609191679`, PR-head `f36016f6f6db4273dd0c1b7559f8f34ab07951d0`) is geslaagd:
+- `validate`: geslaagd, inclusief herbouw en byte-voor-byte vergelijking van de genormaliseerde dataset;
+- `browser-practical`: geslaagd, inclusief de drie regressiecontroles voor VWO 2023 tijdvak 1 vragen 17, 18 en 20;
+- `homepage-browser`: geslaagd;
+- `reprocess`: overgeslagen volgens de bewuste CI-scheiding uit §32.23.
+
+Een aanvullende inventarisatie van de actuele dataset corrigeert het eerder genoemde aantal van 77 niet ingevulde velden: er zijn **94 vragen met interactietype gesloten**, waarvan **20** een expliciete `closedAnswerForm` hebben en **74** dit veld bewust leeg laten. De 74 zijn niet automatisch een defect. Het antwoordmodel bevat bij veel vragen al een reeks afzonderlijke juist/onjuist- of wel/niet-antwoorden. Bij enkele vragen bevat het antwoordmodel juist een inhoudelijk open geformuleerd beoordelingscriterium, ondanks het gesloten interactietype. Het antwoordmodel alleen is daarom geen betrouwbare bron om een invoerformat te reconstrueren.
+
+De drie nieuw toegevoegde antwoordvormen blijven de enige nieuwe uitzonderingen uit deze controle die rechtstreeks aan de oorspronkelijke vraagfragmenten zijn getoetst:
+- VWO 2023-I vraag 17: periode a / periode b;
+- VWO 2023-I vraag 18: aangeboren / verworven;
+- VWO 2023-I vraag 20: stimulering (+) / remming (−).
+
+Op de PR-branch is aanvullend een validatieguard toegevoegd in commit `506613b962c85957afec93ac5001cc2d7e412d09`. Die controleert dat de inventaris 94 gesloten interacties, 20 expliciete antwoordvormen en 74 niet ingevulde antwoordvormen bevat. Zo wordt voorkomen dat ontbrekende antwoordvormen ongemerkt massaal of automatisch worden ingevuld. Voor deze commit is nog geen afzonderlijke Actions-run zichtbaar; de guard moet dus nog door CI worden uitgevoerd.
+
+**Vervolg:** controleer de resterende 74 gesloten vragen steekproefsgewijs aan de hand van hun originele opgavenfragmenten, met prioriteit voor antwoordmodellen die niet uit een eenvoudige reeks juist/onjuist- of wel/niet-items bestaan. Voeg alleen een antwoordvorm toe als de instructie in het vraagfragment die expliciet bevestigt. Controleer daarnaast de 19 verschillen tussen vraagtype- en antwoordtypevelden afzonderlijk; behoud beide bronvelden en verander de interactievorm niet zonder bronbewijs. PR #49 blijft draft en niet samengevoegd; de live site is niet gewijzigd.
