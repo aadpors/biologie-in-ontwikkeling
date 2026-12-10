@@ -70,7 +70,9 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .question-fragment{margin:12px 0 0;border:1px solid var(--bs-line);border-radius:10px;overflow:hidden;background:#f8faf6}
 .question-fragment img{display:block;width:100%;height:auto;background:#fff}
 .question-fragment figcaption{padding:7px 10px;border-top:1px solid var(--bs-line);background:#fff;color:var(--bs-muted);font-size:10px}
-.context-fragments{display:grid;gap:11px;margin:16px 0 18px}
+.context-fragments{display:grid;gap:11px;margin:16px 0 10px}
+.context-source-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px;padding:9px 11px;border:1px solid var(--bs-line);border-radius:8px;background:#f8faf6;color:var(--bs-muted);font-size:11px}
+.context-source-links a{color:var(--bs-forest);font-weight:700;text-decoration:underline}
 .context-fragment{margin:0;border:1px solid var(--bs-line);border-radius:10px;overflow:hidden;background:#f8faf6}
 .context-fragment img{display:block;width:100%;height:auto;background:#fff}
 .context-fragment figcaption{padding:7px 10px;border-top:1px solid var(--bs-line);background:#fff;color:var(--bs-muted);font-size:10px}
@@ -390,8 +392,11 @@ function render(){
  const pages=unique(group.context.source_pages||[]);
  const meta='<div class="context-meta"><span>'+esc(group.level.toUpperCase())+'</span><span>'+group.year+'</span><span>Tijdvak '+group.period+'</span><span class="context-count">'+group.questions.length+' relevante '+(group.questions.length===1?"vraag":"vragen")+'</span>'+(pages.length?'<span>Bronpagina'+(pages.length===1?" ":"’s ")+pages.join(", ")+'</span>':"")+'</div>';
  const contextImages=(group.context.fragments||[]).map((fragment,i)=>'<figure class="context-fragment"><img src="'+esc(fragment.imageUrl)+'" alt="Contextfragment '+(i+1)+' bij '+esc(group.context.title)+'" loading="lazy"><figcaption>Contextfragment '+(i+1)+' van '+group.context.fragments.length+(fragment.pageNumber?" · bronpagina "+fragment.pageNumber:"")+'</figcaption></figure>').join("");
+ const opgavenDocument=(group.sourceDocuments||[]).find(document=>document.type==="opgaven");
+ const contextPageLinks=opgavenDocument?pages.map(page=>'<a href="'+esc(opgavenDocument.url+"#page="+page)+'" target="_blank" rel="noopener">Volledige examenpagina '+page+' ↗</a>').join('<span aria-hidden="true">·</span>'):"";
+ const contextSourceMarkup=contextPageLinks?'<div class="context-source-links"><span>Volledige contextpagina’s:</span>'+contextPageLinks+'</div>':"";
  const questions=group.questions.map(renderQuestion).join("");
- $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'"><header class="context-group-heading"><div class="context-kicker">Contextgroep '+String(index).padStart(2,"0")+' · '+esc(group.examId)+'</div><h2>'+esc(group.context.title)+'</h2><p class="context-description">'+esc(group.context.description||"Bijbehorende examenvragen uit deze contextgroep.")+'</p>'+meta+'</header><div class="context-fragments">'+contextImages+'</div><div class="group-questions">'+questions+'</div></article>';
+ $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'"><header class="context-group-heading"><div class="context-kicker">Contextgroep '+String(index).padStart(2,"0")+' · '+esc(group.examId)+'</div><h2>'+esc(group.context.title)+'</h2><p class="context-description">'+esc(group.context.description||"Bijbehorende examenvragen uit deze contextgroep.")+'</p>'+meta+'</header><div class="context-fragments">'+contextImages+'</div>'+contextSourceMarkup+'<div class="group-questions">'+questions+'</div></article>';
  bindQuestionControls(group);updateDotStates();
 }
 function saveAnswer(id,value){state.answers[id]=value;writeStore("bioScopeExamAnswersV3",state.answers);}
@@ -463,7 +468,7 @@ async function loadDataset(){
   const groups=dataset.contextGroups.map(raw=>{
    const questions=raw.questionIds.map(id=>questionById.get(id));
    if(questions.some(question=>!question))throw new Error("Een contextgroep verwijst naar een ontbrekende vraag: "+raw.id+".");
-   return {...raw,context:{title:raw.title,description:raw.description,source_pages:raw.sourcePages,fragments:raw.fragments},questions,firstNumber:raw.questionNumbers[0]};
+   return {...raw,sourceDocuments:examsById.get(raw.examId)?.sourceDocuments||[],context:{title:raw.title,description:raw.description,source_pages:raw.sourcePages,fragments:raw.fragments},questions,firstNumber:raw.questionNumbers[0]};
   });
   const assigned=groups.flatMap(group=>group.questions.map(question=>question.id));
   if(assigned.length!==dataset.questions.length||new Set(assigned).size!==dataset.questions.length)throw new Error("Niet iedere vraag is precies één keer aan een contextgroep gekoppeld.");
