@@ -1,6 +1,6 @@
 # HANDOVER — Examenverwerker (0.19.38 → doelrelease 1.0)
 
-> **Lees dit bestand aan het begin van iedere ontwikkelsessie.** Dit is het centrale overdrachtspunt voor de actuele exameninventaris, brondata, programmastatus en het release-/opschoningstraject. **§31 is de actuele leidende stand per 9 december 2026.** Oudere paragrafen zijn het historische werklog; neem daaruit geen aantallen of statussen over als §31 nieuwer is.
+> **Lees dit bestand aan het begin van iedere ontwikkelsessie.** Dit is het centrale overdrachtspunt voor de exameninventaris, brondata, programmastatus en het release-/opschoningstraject. **§31 bevat de gecontroleerde basisinventaris per 9 december 2026; §32 bevat de aanvullende audits en actuele vervolgstatus per 10 december 2026 (laatste aanvulling: §32.20).** Oudere paragrafen zijn historisch werklog; neem daaruit geen aantallen of statussen over wanneer een latere paragraaf ze heeft bijgewerkt.
 
 ## 1. Actieve repository, branch en synchronisatie
 
