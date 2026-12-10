@@ -11,6 +11,9 @@ on:
       - 'exam-mcq.json'
       - 'exam-open.json'
       - 'exam-contexts.json'
+      - 'exam-data/bioscope-2023-2026.json'
+      - 'scripts/build-examenoefenen-data.mjs'
+      - 'docs/examenoefenen-brondata.md'
       - 'beheer-7f4d9b2c/**'
       - 'supabase/migrations/**'
       - 'supabase/functions/**'
@@ -33,6 +36,12 @@ on:
     workflows: ["Render exam snippets"]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      run_browser_tests:
+        description: 'Voer ook de Chromium-browsercontroles uit'
+        required: false
+        type: boolean
+        default: true
 permissions:
   contents: read
   pull-requests: read
@@ -55,6 +64,9 @@ jobs:
               - 'exam-mcq.json'
               - 'exam-open.json'
               - 'exam-contexts.json'
+              - 'exam-data/bioscope-2023-2026.json'
+              - 'scripts/build-examenoefenen-data.mjs'
+              - 'docs/examenoefenen-brondata.md'
               - 'exam-snippets/**'
               - 'examens/**'
               - 'examenverwerker/**'
@@ -190,7 +202,7 @@ jobs:
 
   browser-practical:
     needs: changes
-    if: github.event_name == 'pull_request' && needs.changes.outputs.exam == 'true'
+    if: always() && ((github.event_name == 'pull_request' && needs.changes.outputs.exam == 'true') || (github.event_name == 'workflow_dispatch' && inputs.run_browser_tests))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -237,12 +249,12 @@ jobs:
           done
           cat /tmp/exam-site.log
           exit 1
-      - name: Exercise the old exam route in Chromium
+      - name: Exercise the rebuilt exam practice module in Chromium
         run: node tests/examenoefenen-browser-test.cjs
 
 
   homepage-browser:
-    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    if: github.event_name == 'pull_request' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
