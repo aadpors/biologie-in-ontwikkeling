@@ -1,7 +1,7 @@
 name: Validate website
 on:
   push:
-    branches: [main]
+    branches: [main, 'bouw/examenoefenen-v13-brondata-clean']
     paths:
       - 'index.html'
       - 'bibliotheek.html'
@@ -202,7 +202,7 @@ jobs:
 
   browser-practical:
     needs: changes
-    if: always() && ((github.event_name == 'pull_request' && needs.changes.outputs.exam == 'true') || (github.event_name == 'workflow_dispatch' && inputs.run_browser_tests))
+    if: always() && ((github.event_name == 'pull_request' && needs.changes.outputs.exam == 'true') || (github.event_name == 'workflow_dispatch' && inputs.run_browser_tests) || (github.event_name == 'push' && github.ref_name == 'bouw/examenoefenen-v13-brondata-clean'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
