@@ -1,6 +1,6 @@
 # HANDOVER — Examenverwerker (0.19.38 → doelrelease 1.0)
 
-> **Lees dit bestand aan het begin van iedere ontwikkelsessie.** Dit is het centrale overdrachtspunt voor de exameninventaris, brondata, programmastatus en het release-/opschoningstraject. **§31 bevat de gecontroleerde basisinventaris per 9 december 2026; §32 bevat de aanvullende audits en actuele vervolgstatus per 10 december 2026 (laatste aanvulling: §32.23).** Oudere paragrafen zijn historisch werklog; neem daaruit geen aantallen of statussen over wanneer een latere paragraaf ze heeft bijgewerkt.
+> **Lees dit bestand aan het begin van iedere ontwikkelsessie.** Dit is het centrale overdrachtspunt voor de exameninventaris, brondata, programmastatus en het release-/opschoningstraject. **§31 bevat de gecontroleerde basisinventaris per 9 december 2026; §32 bevat de aanvullende audits en actuele vervolgstatus per 10 december 2026 (laatste aanvulling: §32.24).** Oudere paragrafen zijn historisch werklog; neem daaruit geen aantallen of statussen over wanneer een latere paragraaf ze heeft bijgewerkt.
 
 ## 1. Actieve repository, branch en synchronisatie
 
@@ -1716,3 +1716,23 @@ De browsercontrole bevestigde opnieuw de volledige inventaris (691 vragen, 97 co
 De eerder falende PR-validatie #3168 / run `48579209530` is de oude pull-request-run en gebruikte nog de legacy-herbouw; de foutmeldingen betroffen de oude `exam-mcq.json`-rubriceringen. De daaropvolgende push-run van de bijgewerkte workflow bewijst dat de nieuwe filter werkt: de nieuwe genormaliseerde dataset- en browsercontroles draaien wel, de legacy-herbouw wordt overgeslagen. Er is geen reden om rubriceringen in de nieuwe database aan te passen om die oude fout te maskeren.
 
 **Status en begrenzing:** de workflowconfiguratie en de v13-datasetvalidatie zijn nu bevestigd op de PR-branch. PR #49 blijft draft en niet samengevoegd; er is niets naar de live site gepubliceerd. De visuele browserproef blijft een gerichte steekproef van compacte en complexe contextgroepen, geen handmatige inhoudelijke controle van alle 97 groepen. Volgende inhoudelijke stap: gerichte controle van vraagtypen, antwoordmodellen en vraag-/contextkoppelingen aan de hand van de originele examenpagina's.
+
+
+### 32.24 Broncontrole en herstel van drie gesloten antwoordvormen (2026-12-10)
+
+Bij de inhoudelijke controle van de vraagtypen bleek dat VWO 2023 tijdvak 1 vragen 17, 18 en 20 in de nieuwe oefendatabase al correct als **gesloten** zijn ingedeeld, maar dat het veld `closedAnswerForm` leeg bleef. De bronanalyse bevatte geen apart `closed_answer_form`-veld. De definitieve vraagfragmenten zijn daarom afzonderlijk geopend en gecontroleerd:
+- vraag 17 vraagt expliciet om de periode a of periode b;
+- vraag 18 vraagt om aangeboren of verworven afweersysteem;
+- vraag 20 vraagt om stimulering (+) of remming (−).
+
+De officiële antwoordmodellen bevestigen deze antwoordvormen, maar de aanvulling is gebaseerd op de instructie in de originele opgavenfragmenten, niet op een gok uit het antwoordmodel. De bronselecties en Examenverwerker-leerdata zijn niet gewijzigd.
+
+Op PR #49 zijn de drie brongecontroleerde uitzonderingen in de dataset-builder vastgelegd en in `exam-data/bioscope-2023-2026.json` verwerkt. De browserregressietest controleert expliciet dat de antwoordvorm in de invoervelden van alle drie vragen verschijnt. De documentatie is aangevuld. Commits op `bouw/examenoefenen-v13-brondata-clean`:
+- builder: `d8301d127b189fa3e50894a94130f3706e7a42e9`;
+- dataset: `b3908781daeb3dc8c63e846733e9e64673c8ef2f`;
+- browserregressietest: `0a49132cf947a4abf22be1d04402be415b5c2573`;
+- documentatie: `f36016f6f6db4273dd0c1b7559f8f34ab07951d0`.
+
+De push-validatie op deze branch is gestart als run `48609191679`. De volledige datasetvalidatie, inclusief het opnieuw uitvoeren van de builder en byte-voor-byte vergelijking met de ingecheckte JSON, is **geslaagd**. De browser- en homepage-jobs waren bij het vastleggen van deze paragraaf nog bezig. De legacy `reprocess`-job is overgeslagen, zoals bedoeld (§32.23). De eindstatus moet na afronding van de twee browserjobs worden aangevuld.
+
+De bredere audit liet daarnaast zien dat er 77 gesloten vragen zonder expliciet antwoordvormveld zijn. Dat is niet automatisch een fout: veel vragen gebruiken meerdere genummerde juist/onjuist- of wel/niet-antwoorden, waarvan de antwoordstructuur al in het antwoordmodel staat. Deze 77 gevallen worden niet automatisch van een antwoordvorm voorzien. Alleen brongecontroleerde, expliciete instructies worden als override toegevoegd.
