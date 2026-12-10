@@ -70,6 +70,16 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .question-fragment{margin:12px 0 0;border:1px solid var(--bs-line);border-radius:10px;overflow:hidden;background:#f8faf6}
 .question-fragment img{display:block;width:100%;height:auto;background:#fff}
 .question-fragment figcaption{padding:7px 10px;border-top:1px solid var(--bs-line);background:#fff;color:var(--bs-muted);font-size:10px}
+.context-fragments{display:grid;gap:11px;margin:16px 0 18px}
+.context-fragment{margin:0;border:1px solid var(--bs-line);border-radius:10px;overflow:hidden;background:#f8faf6}
+.context-fragment img{display:block;width:100%;height:auto;background:#fff}
+.context-fragment figcaption{padding:7px 10px;border-top:1px solid var(--bs-line);background:#fff;color:var(--bs-muted);font-size:10px}
+.question-tag.unclassified{background:#f2f2ed;color:#6b6d62}
+.answer-option{justify-content:flex-start;text-align:left}
+.answer-option-text{font-weight:500;line-height:1.4}
+.answer-letter-entry{display:flex;align-items:center;gap:10px;color:var(--bs-forest);font-size:12px;font-weight:700}
+.answer-letter-entry input{width:78px;min-height:40px;padding:8px 10px;border:1px solid #d5dfd4;border-radius:8px;background:#fff;text-transform:uppercase}
+.answer-options{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
 .question-source{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:9px 0 14px;color:var(--bs-muted);font-size:11px}
 .question-source a{color:var(--bs-forest-2);font-weight:750;text-decoration:none}
 .question-source a:hover{text-decoration:underline}
@@ -107,7 +117,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .exam-method strong{color:var(--bs-forest)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:900px){.exam-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.exam-intro{grid-template-columns:1fr;gap:13px}.dataset-stat{justify-content:flex-start}.dataset-stat div{text-align:left}.exam-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.context-navigation{padding:13px}.answer-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.exam-intro{grid-template-columns:1fr;gap:13px}.dataset-stat{justify-content:flex-start}.dataset-stat div{text-align:left}.exam-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.context-navigation{padding:13px}.answer-options{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}}
 @media(max-width:440px){.exam-filter-grid{grid-template-columns:1fr}.exam-filters{padding:14px}.question-item{padding:12px}.context-nav button{padding:7px 9px}.context-nav .nav-label{max-width:110px}}
 </style>
 </head>
@@ -126,14 +136,14 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
  <div class="bs-page-hero-inner">
   <div class="bs-kicker">Leerlingomgeving · Oefenen</div>
   <h1>Examenvragen in hun context.</h1>
-  <p>Oefen met originele biologie-examenvragen. Verken een context als geheel of filter op thema en concept. De vraagfragmenten blijven gekoppeld aan de contextinformatie die bij iedere vraag hoort.</p>
+  <p>Oefen met originele havo- en vwo-examenvragen uit 2023–2026. De vraag- en contextfragmenten komen rechtstreeks uit de nieuwe Examenverwerker-database. Meerdere contextfragmenten kunnen samen één contextgroep vormen.</p>
  </div>
 </section>
 <main class="bs-main exam-main">
  <section class="exam-intro bs-panel" aria-label="Over deze oefenmodule">
   <div>
    <strong>Oefenen vanuit contextgroepen</strong>
-   <p>Elk bolletje hieronder staat voor één examencontext. Binnen een context zie je de bijbehorende vragen. Na een filter op thema of concept blijven alleen de passende vragen staan, met hun eigen oorspronkelijke fragment.</p>
+   <p>Elk bolletje staat voor één samenhangende contextgroep. De oorspronkelijke contextfragmenten worden samen getoond; de bijbehorende vragen blijven bij die context. Filters verfijnen de vragen binnen de groep.</p>
   </div>
   <div class="dataset-stat" aria-label="Omvang van de oefendatabase">
    <div><b id="totalQuestionStat">519</b><span>vragen</span></div>
@@ -146,12 +156,12 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
   <p class="filter-intro">Combineer filters. De contextnavigatie en de vragen binnen iedere context worden direct aangepast.</p>
   <div class="exam-filter-grid">
    <div class="exam-field"><label for="level">Niveau</label><select id="level"><option value="">Havo en vwo</option><option value="havo">Havo</option><option value="vwo">Vwo</option></select></div>
-   <div class="exam-field"><label for="year">Examenjaar</label><select id="year"><option value="">Alle jaren</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select></div>
+   <div class="exam-field"><label for="year">Examenjaar</label><select id="year"><option value="">Alle jaren</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select></div>
    <div class="exam-field"><label for="period">Tijdvak</label><select id="period"><option value="">Alle tijdvakken</option><option value="1">Tijdvak 1</option><option value="2">Tijdvak 2</option></select></div>
-   <div class="exam-field"><label for="questionType">Vraagtype</label><select id="questionType"><option value="">Alle vraagtypen</option><option value="open">Open vraag</option><option value="mcq">Meerkeuzevraag</option></select></div>
+   <div class="exam-field"><label for="questionType">Vraagtype</label><select id="questionType"><option value="">Alle vraagtypen</option><option value="open">Open vraag</option><option value="gesloten">Gesloten vraag</option><option value="meerkeuze">Meerkeuzevraag</option></select></div>
    <div class="exam-field"><label for="theme">Thema</label><select id="theme"><option value="">Alle thema's</option></select></div>
    <div class="exam-field"><label for="concept">Concept</label><select id="concept"><option value="">Alle concepten</option></select></div>
-   <div class="exam-field"><label for="search">Zoek in context of vraagnummer</label><input id="search" type="search" placeholder="Bijv. hartklep of 12" autocomplete="off"></div>
+   <div class="exam-field"><label for="search">Zoek in context, thema of vraagnummer</label><input id="search" type="search" placeholder="Bijv. hartklep of 12" autocomplete="off"></div>
   </div>
   <div class="exam-filter-footer">
    <button id="resetFilters" type="button">Wis filters</button>
@@ -163,7 +173,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
   <span id="progressSummary">Nog geen voortgang</span>
  </section>
  <section class="context-navigation bs-panel" aria-label="Navigatie door contextgroepen">
-  <div class="context-nav-top"><strong>Contexten</strong><span>Elk bolletje is één context</span></div>
+  <div class="context-nav-top"><strong>Contexten</strong><span>Elk bolletje is één contextgroep</span></div>
   <div id="groupDots" class="context-dots" aria-label="Contextgroepen"></div>
   <div class="dot-legend" aria-label="Legenda">
    <span><i class="dot-key active"></i> Huidige context</span>
@@ -180,97 +190,97 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
   <span id="contextNavLabel" class="nav-label">Context 0 / 0</span>
   <button id="nextContext" type="button" disabled>Volgende context →</button>
  </nav>
- <div id="datasetStatus" class="dataset-status" role="status">Examendata worden geladen…</div>
+ <div id="datasetStatus" class="dataset-status" role="status">De nieuwe examendatabase wordt geladen…</div>
  <section class="exam-method bs-panel">
   <h2>Bronnen en beoordeling</h2>
-  <p>Iedere vraag wordt getoond met het bijbehorende originele vraagfragment. Een contextgroep kan meerdere vragen bevatten; een thema- of conceptfilter laat binnen die groep uitsluitend de vragen zien die aan het gekozen onderwerp zijn gekoppeld. De links openen het volledige examen en het bijbehorende correctievoorschrift.</p>
-  <p><strong>Rubricering en antwoordmodellen:</strong> de thema-/conceptkoppeling en de extractie van antwoordmodellen zijn in deze dataset technisch gecontroleerd en visueel geauditeerd, maar nog niet onafhankelijk door een docent gevalideerd. Raadpleeg bij twijfel altijd het originele correctievoorschrift.</p>
+  <p>Elke vraag wordt getoond met het definitieve vraagfragment uit de Examenverwerker. De contextgroep toont alle bijbehorende, afzonderlijk beoordeelde contextfragmenten. De links openen het oorspronkelijke opgavenboekje, correctievoorschrift en aanwezige aanvullingen of uitwerkbijlagen.</p>
+  <p><strong>Indeling:</strong> de 519 vragen uit 2024–2026 zijn gekoppeld aan de bestaande thema-/conceptrubricering. De 172 vragen uit 2023 zijn beschikbaar, maar nog niet thematisch ingedeeld. Bij 19 vragen verschillen de vastgelegde vraagtype- en antwoordtypevelden; de oefeninteractie gebruikt daarom ook de aanwezige antwoordopties en gesloten antwoordvorm. Automatische nakijking gebeurt uitsluitend wanneer het antwoordmodel één eenduidige antwoordletter bevat. Raadpleeg bij twijfel altijd het officiële correctievoorschrift.</p>
  </section>
 </main>
-<footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Examenoefenen · Havo en vwo 2024–2026</span></div></footer>
+<footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Examenoefenen · Havo en vwo 2023–2026</span></div></footer>
 <script>
 "use strict";
-const DATA_ROOT = "exam-data/claude-2024-2026/";
-const EXAM_IDS = [
- "havo-2024-t1","havo-2024-t2","havo-2025-t1","havo-2025-t2","havo-2026-t1","havo-2026-t2",
- "vwo-2024-t1","vwo-2024-t2","vwo-2025-t1","vwo-2025-t2","vwo-2026-t1","vwo-2026-t2"
-];
+const DATA_FILE = "exam-data/bioscope-2023-2026.json";
 const $ = id => document.getElementById(id);
 const state = {
  allQuestions:[], allGroups:[], filteredGroups:[], currentIndex:0,
- answers:readStore("bioScopeExamAnswersV2"),
- scores:readStore("bioScopeExamScoresV2"),
- revealed:readStore("bioScopeExamRevealedV2")
+ answers:readStore("bioScopeExamAnswersV3"),
+ scores:readStore("bioScopeExamScoresV3"),
+ revealed:readStore("bioScopeExamRevealedV3")
 };
 function readStore(key){
  try{const value=JSON.parse(localStorage.getItem(key)||"{}");return value&&typeof value==="object"?value:{};}
  catch{return {};}
 }
-function writeStore(key,value){localStorage.setItem(key,JSON.stringify(value));}
+function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch{}}
 function esc(value){
  return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
-function unique(values){return [...new Set(values.filter(Boolean))];}
+function unique(values){return [...new Set(values.filter(value=>value!==null&&value!==undefined&&value!==""))];}
 function sortNl(a,b){return String(a).localeCompare(String(b),"nl",{sensitivity:"base"});}
 function questionAnswered(q){
  const value=state.answers[q.id]||{};
- return q.type==="mcq"?Boolean(value.choice):Boolean(String(value.response||"").trim());
+ return q.interactionType==="meerkeuze"?Boolean(String(value.choice||"").trim()):Boolean(String(value.response||"").trim());
 }
-function selectedQuestions(){
- return state.filteredGroups.flatMap(group=>group.questions);
-}
-function getCorrectChoice(q){
- const answer=String(q.answer_data?.correct_answer||"").trim().toUpperCase();
- return /^[A-F]$/.test(answer)?answer:"";
-}
+function selectedQuestions(){return state.filteredGroups.flatMap(group=>group.questions);}
+function getCorrectChoice(q){return /^[A-F]$/.test(String(q.correctAnswerLetter||"").toUpperCase())?String(q.correctAnswerLetter).toUpperCase():"";}
 function pointsForQuestion(q){
- if(q.type==="mcq"){
+ if(q.interactionType==="meerkeuze"&&q.correctAnswerLetter){
   const choice=state.answers[q.id]?.choice;
-  return choice?Number(choice===getCorrectChoice(q)?q.max_points_exam:0):null;
+  return choice?Number(choice===getCorrectChoice(q)?q.maxPoints:0):null;
  }
  const value=state.scores[q.id];
  return Number.isInteger(value)?value:null;
 }
 function updateProgress(){
- const qs=selectedQuestions();
- const completed=qs.filter(questionAnswered).length;
+ const qs=selectedQuestions(),completed=qs.filter(questionAnswered).length;
  const scored=qs.filter(q=>pointsForQuestion(q)!==null);
  const earned=scored.reduce((sum,q)=>sum+pointsForQuestion(q),0);
- const possible=scored.reduce((sum,q)=>sum+Number(q.max_points_exam||0),0);
- $("progressSummary").textContent="Beantwoord: "+completed+" / "+qs.length+" vragen"+(scored.length?" · score: "+earned+" / "+possible+" punten":"");
- const group=$("contextPosition");
+ const possible=scored.reduce((sum,q)=>sum+Number(q.maxPoints||0),0);
+ $("progressSummary").textContent="Beantwoord: "+completed+" / "+qs.length+" vragen"+(scored.length?" · zelfscore/automatische score: "+earned+" / "+possible+" punten":"");
  if(state.filteredGroups.length){
   const current=state.filteredGroups[state.currentIndex];
-  group.textContent="Context "+(state.currentIndex+1)+" van "+state.filteredGroups.length+" · "+current.questions.length+" relevante "+(current.questions.length===1?"vraag":"vragen");
- }else group.textContent="Geen contexten gevonden";
+  $("contextPosition").textContent="Contextgroep "+(state.currentIndex+1)+" van "+state.filteredGroups.length+" · "+current.questions.length+" relevante "+(current.questions.length===1?"vraag":"vragen");
+ }else $("contextPosition").textContent="Geen contextgroepen gevonden";
 }
 function updateDotStates(){
  [...$("groupDots").children].forEach((dot,index)=>{
-  const group=state.filteredGroups[index];
-  if(!group)return;
+  const group=state.filteredGroups[index];if(!group)return;
   const count=group.questions.filter(questionAnswered).length;
   dot.classList.toggle("done",count===group.questions.length&&count>0);
   dot.classList.toggle("partial",count>0&&count<group.questions.length);
   dot.setAttribute("aria-current",index===state.currentIndex?"step":"false");
  });
 }
-function fillSelect(select,values,firstLabel,selectedValue){
+function fillSelect(select,values,firstLabel,selectedValue,labels){
  const current=selectedValue??select.value;
- select.innerHTML='<option value="">'+esc(firstLabel)+'</option>'+values.map(value=>'<option value="'+esc(value)+'">'+esc(value)+'</option>').join("");
+ select.innerHTML="";
+ const first=document.createElement("option");first.value="";first.textContent=firstLabel;select.append(first);
+ values.forEach(value=>{
+  const option=document.createElement("option");option.value=value;
+  option.textContent=(labels&&labels[value])||value;select.append(option);
+ });
  if(values.includes(current))select.value=current;
 }
 function updateConceptOptions(preferred){
  const theme=$("theme").value;
- const concepts=unique(state.allQuestions.filter(q=>!theme||q.theme===theme).map(q=>q.concept)).sort(sortNl);
- fillSelect($("concept"),concepts,"Alle concepten",preferred??$("concept").value);
+ const subset=state.allQuestions.filter(q=>!theme||(theme==="__unclassified__"?q.classification.status!=="classified":q.classification.theme===theme));
+ const concepts=unique(subset.map(q=>q.classification.concept)).sort(sortNl);
+ const select=$("concept");
+ if(!concepts.length){
+  select.innerHTML='<option value="">Geen conceptindeling beschikbaar</option>';
+  select.disabled=true;return;
+ }
+ select.disabled=false;
+ fillSelect(select,concepts,"Alle concepten",preferred??select.value);
 }
 function persistFilters(){
  const value={};
  ["level","year","period","questionType","theme","concept","search"].forEach(id=>value[id]=$(id).value);
- writeStore("bioScopeExamFiltersV2",value);
+ writeStore("bioScopeExamFiltersV3",value);
 }
 function loadFilterState(){
- const saved=readStore("bioScopeExamFiltersV2");
+ const saved=readStore("bioScopeExamFiltersV3");
  ["level","year","period","questionType","theme"].forEach(id=>{
   if(saved[id]!==undefined&&$(id).querySelector('option[value="'+CSS.escape(saved[id])+'"]'))$(id).value=saved[id];
  });
@@ -278,44 +288,40 @@ function loadFilterState(){
  if(saved.search!==undefined)$("search").value=saved.search;
 }
 function matchesQuestion(q,filters){
+ const classification=q.classification||{};
+ const themeMatch=!filters.theme||(filters.theme==="__unclassified__"?classification.status!=="classified":classification.theme===filters.theme);
  return (!filters.level||q.level===filters.level)&&
-  (!filters.year||q.year===filters.year)&&
-  (!filters.period||q.period===filters.period)&&
-  (!filters.questionType||q.type===filters.questionType)&&
-  (!filters.theme||q.theme===filters.theme)&&
-  (!filters.concept||q.concept===filters.concept);
+  (!filters.year||String(q.year)===filters.year)&&
+  (!filters.period||String(q.period)===filters.period)&&
+  (!filters.questionType||q.interactionType===filters.questionType)&&
+  themeMatch&&(!filters.concept||classification.concept===filters.concept);
 }
 function applyFilters(){
- const filters={
-  level:$("level").value,year:$("year").value,period:$("period").value,
+ const filters={level:$("level").value,year:$("year").value,period:$("period").value,
   questionType:$("questionType").value,theme:$("theme").value,concept:$("concept").value,
-  search:$("search").value.trim().toLocaleLowerCase("nl")
- };
+  search:$("search").value.trim().toLocaleLowerCase("nl")};
  state.filteredGroups=state.allGroups.map(group=>{
   const groupText=[group.context.title,group.context.description,group.examId,group.level,group.year,group.period].join(" ").toLocaleLowerCase("nl");
   const groupSearchMatch=!filters.search||groupText.includes(filters.search);
   const matching=group.questions.filter(q=>{
    if(!matchesQuestion(q,filters))return false;
    if(!filters.search||groupSearchMatch)return true;
-   const questionText=[q.number,q.id,q.theme,q.concept,q.end].join(" ").toLocaleLowerCase("nl");
+   const c=q.classification||{};
+   const questionText=[q.number,q.id,c.theme,c.concept,c.end,q.closedAnswerForm].join(" ").toLocaleLowerCase("nl");
    return questionText.includes(filters.search);
   });
   return matching.length?{...group,questions:matching}:null;
  }).filter(Boolean);
  state.currentIndex=0;
  const questionCount=state.filteredGroups.reduce((sum,group)=>sum+group.questions.length,0);
- $("filterCount").textContent=state.filteredGroups.length+" contexten · "+questionCount+" vragen";
- persistFilters();
- render();
+ $("filterCount").textContent=state.filteredGroups.length+" contextgroepen · "+questionCount+" vragen";
+ persistFilters();render();
 }
 function renderDots(){
- const host=$("groupDots");
- host.innerHTML="";
+ const host=$("groupDots");host.innerHTML="";
  state.filteredGroups.forEach((group,index)=>{
-  const dot=document.createElement("button");
-  dot.type="button";
-  dot.className="context-dot";
-  dot.title="Context "+(index+1)+": "+group.context.title+" · "+group.questions.length+" relevante "+(group.questions.length===1?"vraag":"vragen");
+  const dot=document.createElement("button");dot.type="button";dot.className="context-dot";
+  dot.title="Contextgroep "+(index+1)+": "+group.context.title+" · "+group.questions.length+" "+(group.questions.length===1?"vraag":"vragen");
   dot.setAttribute("aria-label",dot.title);
   dot.addEventListener("click",()=>{state.currentIndex=index;render();});
   host.append(dot);
@@ -323,226 +329,179 @@ function renderDots(){
  updateDotStates();
 }
 function sourceLinks(q){
- const docs=q.sourceDocuments||[];
- const examDoc=docs.find(doc=>doc.type==="opgavenboekje");
- const cvDoc=docs.find(doc=>doc.type==="correctievoorschrift");
- const fragments=q.source_fragments||[];
- const pages=unique(fragments.filter(item=>item.source_document==="opgavenboekje").map(item=>item.pdf_page));
- const page=pages[0]||fragments[0]?.pdf_page||"";
- const links=[];
- if(examDoc?.filename)links.push('<a href="examens/'+esc(examDoc.filename)+(page?"#page="+page:"")+'" target="_blank" rel="noopener">Origineel examen-PDF'+(page?" · pagina "+page:"")+' ↗</a>');
- if(cvDoc?.filename)links.push('<a href="examens/'+esc(cvDoc.filename)+'" target="_blank" rel="noopener">Correctievoorschrift-PDF ↗</a>');
- docs.filter(doc=>doc.type==="uitwerkbijlage"||doc.type==="aanvulling_correctievoorschrift").forEach(doc=>{
-  const label=doc.type==="uitwerkbijlage"?"Volledige uitwerkbijlage (PDF)":"Aanvulling correctievoorschrift (PDF)";
-  links.push('<a href="examens/'+esc(doc.filename)+'" target="_blank" rel="noopener">'+label+' ↗</a>');
+ const docs=q.sourceDocuments||[],links=[];
+ const examDoc=docs.find(doc=>doc.type==="opgaven");
+ docs.forEach(doc=>{
+  let url=doc.url,label=doc.label;
+  if(doc.type==="opgaven"&&q.sourcePages?.length)url+="#page="+q.sourcePages[0];
+  links.push('<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+(doc.type==="opgaven"&&q.sourcePages?.length?" · pagina "+q.sourcePages[0]:"")+' ↗</a>');
  });
  return links.join('<span aria-hidden="true">·</span>');
 }
 function answerModelMarkup(q){
- const data=q.answer_data||{};
- const correct=data.correct_answer?'<p><strong>Correct antwoord:</strong> '+esc(data.correct_answer)+'</p>':"";
- const model=data.model_answer||data.raw_text||"";
- const modelMarkup=model?'<h5>Modelantwoord</h5><pre>'+esc(model)+'</pre>':"";
- const criteria=Array.isArray(data.scoring)?data.scoring:[];
- const criteriaMarkup=criteria.length?'<h5>Beoordelingscriteria</h5><ul>'+criteria.map(item=>'<li>'+esc(item.criterion)+' <strong>('+Number(item.points||0)+' punt'+(Number(item.points||0)===1?"":"en")+')</strong></li>').join("")+'</ul>':"";
- const remarks=Array.isArray(data.remarks)&&data.remarks.length?'<p><strong>Opmerking:</strong> '+esc(data.remarks.join(" · "))+'</p>':"";
- const note=data.scoring_note?'<p>'+esc(data.scoring_note)+'</p>':"";
- const empty=!correct&&!modelMarkup&&!criteriaMarkup&&!remarks&&!note?'<p>Er is geen uitgelezen antwoordmodel beschikbaar. Raadpleeg het officiële correctievoorschrift.</p>':"";
- const score=q.type==="open"?'<div class="self-score"><label for="score-'+esc(q.id)+'">Mijn score</label><input id="score-'+esc(q.id)+'" type="number" min="0" max="'+Number(q.max_points_exam||0)+'" step="1" value="'+(state.scores[q.id]??"")+'" data-score="'+esc(q.id)+'"><span>van '+Number(q.max_points_exam||0)+' punten</span></div>':"";
+ const model=q.answerText?'<h5>Officieel antwoordmodel</h5><pre>'+esc(q.answerText)+'</pre>':'<p>Geen uitgelezen antwoordtekst beschikbaar. Raadpleeg het officiële correctievoorschrift.</p>';
+ const points='<p>Maximumscore: '+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+(q.cvMaxPoints!==null&&q.cvMaxPoints!==undefined?" · correctievoorschrift: "+Number(q.cvMaxPoints):"")+'</p>';
+ const selfScore=q.correctAnswerLetter&&q.interactionType==="meerkeuze"?"":'<div class="self-score"><label for="score-'+esc(q.id)+'">Mijn score</label><input id="score-'+esc(q.id)+'" type="number" min="0" max="'+Number(q.maxPoints||0)+'" step="1" value="'+(state.scores[q.id]??"")+'" data-score><span>van '+Number(q.maxPoints||0)+' punten</span></div>';
  const shown=Boolean(state.revealed[q.id])&&questionAnswered(q);
- return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+'>'+correct+modelMarkup+criteriaMarkup+remarks+note+empty+score+'</div>';
+ return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+'>'+model+points+selfScore+'</div>';
 }
 function renderQuestion(q,index){
- const answer=state.answers[q.id]||{};
- const isMcq=q.type==="mcq";
- const answerUI=isMcq?
-  '<section class="answer-panel"><h4>Kies je antwoord</h4><div class="answer-options" role="group" aria-label="Antwoordmogelijkheden bij vraag '+q.number+'">'+
-  "ABCDEF".split("").map(letter=>'<label class="answer-option"><input type="radio" name="answer-'+esc(q.id)+'" value="'+letter+'" '+(answer.choice===letter?"checked":"")+'><span>'+letter+'</span></label>').join("")+
-  '</div><div class="answer-feedback" id="feedback-'+esc(q.id)+'" '+(answer.choice?"":"hidden")+'></div><div class="answer-actions"><button type="button" class="show-model primary" data-show-model="'+esc(q.id)+'" '+(answer.choice?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">Je keuze wordt automatisch nagekeken als een antwoordletter beschikbaar is.</span></div>'+answerModelMarkup(q)+'</section>'
-  :'<section class="answer-panel"><h4>Jouw antwoord</h4><textarea data-response="'+esc(q.id)+'" placeholder="Noteer hier je antwoord voordat je het antwoordmodel opent…">'+esc(answer.response||"")+'</textarea><div class="answer-actions"><button type="button" class="show-model primary" data-show-model="'+esc(q.id)+'" '+(String(answer.response||"").trim()?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">Het antwoordmodel wordt zichtbaar nadat je een antwoord hebt ingevuld.</span></div>'+answerModelMarkup(q)+'</section>';
- const typeLabel=isMcq?"Meerkeuzevraag":"Open vraag";
- const tags='<div class="question-tags"><span class="question-tag">'+esc(q.theme)+'</span><span class="question-tag concept">'+esc(q.concept)+'</span>'+(q.end?'<span class="question-tag end">'+esc(q.end)+'</span>':"")+'<span class="question-tag kind">'+typeLabel+'</span></div>';
- const image=DATA_ROOT+q.snippet_file;
- const page=unique((q.source_fragments||[]).filter(f=>f.source_document==="opgavenboekje").map(f=>f.pdf_page))[0]||"";
- return '<article class="question-item" data-question-id="'+esc(q.id)+'" data-type="'+esc(q.type)+'" data-level="'+esc(q.level)+'" data-theme="'+esc(q.theme)+'" data-concept="'+esc(q.concept)+'">'+
-  '<div class="question-heading"><h3>Vraag '+Number(q.number)+'</h3><span class="question-points">'+Number(q.max_points_exam||0)+' punt'+(Number(q.max_points_exam||0)===1?"":"en")+'</span></div>'+
-  tags+
-  '<figure class="question-fragment"><img src="'+esc(image)+'" alt="Origineel examenfragment bij '+esc(q.level.toUpperCase())+' '+q.year+' tijdvak '+q.period+', vraag '+q.number+'" loading="lazy"><figcaption>Oorspronkelijk examenfragment · '+esc(q.examId)+' · '+(page?"PDF-pagina "+page:"paginanummer in bronmetadata ontbreekt")+'</figcaption></figure>'+
+ const answer=state.answers[q.id]||{},isMcq=q.interactionType==="meerkeuze",isClosed=q.interactionType==="gesloten";
+ let answerUI="";
+ if(isMcq){
+  let choices="";
+  if(q.options&&q.options.length){
+   choices=q.options.map(option=>{
+    const letter=String(option.letter||"").toUpperCase();
+    const text=option.text|| (option.option_type==="afbeelding"?"Afbeelding in de opgave":"");
+    return '<label class="answer-option"><input type="radio" name="answer-'+esc(q.id)+'" value="'+esc(letter)+'" data-choice-radio '+(answer.choice===letter?"checked":"")+'><span class="answer-option-letter">'+esc(letter)+'</span><span class="answer-option-text">'+esc(text)+'</span></label>';
+   }).join("");
+  }else{
+   choices='<label class="answer-letter-entry">Antwoordletter <input type="text" maxlength="1" autocomplete="off" placeholder="A–F" value="'+esc(answer.choice||"")+'" data-choice-text></label>';
+  }
+  answerUI='<section class="answer-panel"><h4>Kies je antwoord</h4><div class="answer-options" role="group" aria-label="Antwoordmogelijkheden bij vraag '+Number(q.number)+'">'+choices+'</div><div class="answer-feedback" data-feedback '+(answer.choice?"":"hidden")+'></div><div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(answer.choice?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">'+(q.correctAnswerLetter?"Je keuze wordt automatisch gecontroleerd.":"Je keuze wordt opgeslagen; vergelijk met het antwoordmodel.")+'</span></div>'+answerModelMarkup(q)+'</section>';
+ }else{
+  const placeholder=q.closedAnswerForm?"Antwoordvorm: "+q.closedAnswerForm:"Noteer hier je antwoord voordat je het antwoordmodel opent…";
+  const hint=isClosed&&q.closedAnswerForm?'<p class="answer-hint">Antwoordvorm: '+esc(q.closedAnswerForm)+'</p>':"";
+  answerUI='<section class="answer-panel"><h4>'+(isClosed?"Jouw antwoord · gesloten vraag":"Jouw antwoord")+'</h4>'+hint+'<textarea data-response placeholder="'+esc(placeholder)+'">'+esc(answer.response||"")+'</textarea><div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(String(answer.response||"").trim()?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">Het antwoordmodel wordt zichtbaar nadat je een antwoord hebt ingevuld.</span></div>'+answerModelMarkup(q)+'</section>';
+ }
+ const typeLabel=isMcq?"Meerkeuzevraag":isClosed?"Gesloten vraag":"Open vraag";
+ const c=q.classification||{};
+ const classificationTags=c.status==="classified"
+  ?'<span class="question-tag">'+esc(c.theme)+'</span><span class="question-tag concept">'+esc(c.concept)+'</span>'+(c.end?'<span class="question-tag end">'+esc(c.end)+'</span>':"")
+  :'<span class="question-tag unclassified">Thema en concept nog niet ingedeeld</span>';
+ const tags='<div class="question-tags">'+classificationTags+'<span class="question-tag kind">'+typeLabel+'</span></div>';
+ const images=(q.questionImages||[]).map((item,i)=>'<img src="'+esc(item.url)+'" alt="Origineel examenfragment bij '+esc(q.level.toUpperCase())+' '+q.year+' tijdvak '+q.period+', vraag '+q.number+(q.questionImages.length>1?", deel "+(i+1):"")+'" loading="lazy">').join("");
+ const pageText=q.sourcePages?.length?"Bronpagina"+(q.sourcePages.length===1?" ":"'s ")+q.sourcePages.join(", "):"Oorspronkelijk vraagfragment";
+ return '<article class="question-item" data-question-id="'+esc(q.id)+'" data-type="'+esc(q.interactionType)+'" data-level="'+esc(q.level)+'" data-theme="'+esc(c.theme||"")+'" data-concept="'+esc(c.concept||"")+'">'+
+  '<div class="question-heading"><h3>Vraag '+Number(q.number)+'</h3><span class="question-points">'+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+'</span></div>'+
+  tags+'<figure class="question-fragment">'+images+'<figcaption>Definitief vraagfragment · '+esc(q.examId)+' · '+esc(pageText)+'</figcaption></figure>'+
   '<div class="question-source">'+sourceLinks(q)+'</div>'+answerUI+'</article>';
 }
 function render(){
- const dots=$("groupDots");
- renderDots();
- updateProgress();
+ renderDots();updateProgress();
  $("previousContext").disabled=state.currentIndex===0||!state.filteredGroups.length;
  $("nextContext").disabled=!state.filteredGroups.length||state.currentIndex>=state.filteredGroups.length-1;
- $("contextNavLabel").textContent=state.filteredGroups.length?"Context "+(state.currentIndex+1)+" / "+state.filteredGroups.length:"Geen context";
+ $("contextNavLabel").textContent=state.filteredGroups.length?"Contextgroep "+(state.currentIndex+1)+" / "+state.filteredGroups.length:"Geen contextgroep";
  if(!state.filteredGroups.length){
-  $("contextStage").innerHTML='<div class="bs-panel context-group"><h2>Geen passende contexten</h2><p>Er zijn geen vragen gevonden met deze combinatie van filters. Kies een ander thema, concept of examenfilter.</p></div>';
-  return;
+  $("contextStage").innerHTML='<div class="bs-panel context-group"><h2>Geen passende contextgroepen</h2><p>Er zijn geen vragen gevonden met deze combinatie van filters. Kies een ander niveau, jaar, thema of vraagtype.</p></div>';return;
  }
- const group=state.filteredGroups[state.currentIndex];
- const groupIndex=state.currentIndex+1;
+ const group=state.filteredGroups[state.currentIndex],index=state.currentIndex+1;
  const pages=unique(group.context.source_pages||[]);
- const meta='<div class="context-meta"><span>'+esc(group.level.toUpperCase())+'</span><span>'+group.year+'</span><span>Tijdvak '+group.period+'</span><span class="context-count">'+group.questions.length+' relevante '+(group.questions.length===1?"vraag":"vragen")+'</span>'+(pages.length?'<span>Bronpagina'+(pages.length===1?" ":"'s ")+pages.join(", ")+'</span>':"")+'</div>';
+ const meta='<div class="context-meta"><span>'+esc(group.level.toUpperCase())+'</span><span>'+group.year+'</span><span>Tijdvak '+group.period+'</span><span class="context-count">'+group.questions.length+' relevante '+(group.questions.length===1?"vraag":"vragen")+'</span>'+(pages.length?'<span>Bronpagina'+(pages.length===1?" ":"’s ")+pages.join(", ")+'</span>':"")+'</div>';
+ const contextImages=(group.context.fragments||[]).map((fragment,i)=>'<figure class="context-fragment"><img src="'+esc(fragment.imageUrl)+'" alt="Contextfragment '+(i+1)+' bij '+esc(group.context.title)+'" loading="lazy"><figcaption>Contextfragment '+(i+1)+' van '+group.context.fragments.length+(fragment.pageNumber?" · bronpagina "+fragment.pageNumber:"")+'</figcaption></figure>').join("");
  const questions=group.questions.map(renderQuestion).join("");
- $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'">'+
-  '<header class="context-group-heading"><div class="context-kicker">Context '+String(groupIndex).padStart(2,"0")+' · '+esc(group.examId)+'</div><h2>'+esc(group.context.title)+'</h2><p class="context-description">'+esc(group.context.description||"Bijbehorende examenvragen uit deze contextgroep.")+'</p>'+meta+'</header>'+
-  '<div class="group-questions">'+questions+'</div></article>';
- bindQuestionControls(group);
- updateDotStates();
+ $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'"><header class="context-group-heading"><div class="context-kicker">Contextgroep '+String(index).padStart(2,"0")+' · '+esc(group.examId)+'</div><h2>'+esc(group.context.title)+'</h2><p class="context-description">'+esc(group.context.description||"Bijbehorende examenvragen uit deze contextgroep.")+'</p>'+meta+'</header><div class="context-fragments">'+contextImages+'</div><div class="group-questions">'+questions+'</div></article>';
+ bindQuestionControls(group);updateDotStates();
 }
-function saveAnswer(id,value){state.answers[id]=value;writeStore("bioScopeExamAnswersV2",state.answers);}
+function saveAnswer(id,value){state.answers[id]=value;writeStore("bioScopeExamAnswersV3",state.answers);}
 function setFeedback(q,card){
- const feedback=card.querySelector("#feedback-"+q.id);
- if(!feedback)return;
- const choice=state.answers[q.id]?.choice||"";
+ const feedback=card.querySelector("[data-feedback]");if(!feedback)return;
+ const choice=String(state.answers[q.id]?.choice||"").toUpperCase();
  if(!choice){feedback.hidden=true;return;}
- const correct=getCorrectChoice(q);
- feedback.hidden=false;
- if(!correct){feedback.className="answer-feedback";feedback.textContent="Je keuze is opgeslagen. Er is geen eenduidige antwoordletter beschikbaar voor automatische controle.";}
+ const correct=getCorrectChoice(q);feedback.hidden=false;
+ if(!correct){feedback.className="answer-feedback";feedback.textContent="Je antwoord is opgeslagen. Automatische controle is niet beschikbaar; vergelijk met het antwoordmodel.";}
  else if(choice===correct){feedback.className="answer-feedback correct";feedback.textContent="Correct. Je hebt het juiste antwoord gekozen.";}
  else{feedback.className="answer-feedback incorrect";feedback.textContent="Niet correct. Het correcte antwoord is "+correct+".";}
 }
 function updateModelButton(q,card){
- const button=card.querySelector('[data-show-model="'+q.id+'"]');
- const model=card.querySelector("#model-"+q.id);
- const answered=questionAnswered(q);
- if(button){
-  button.disabled=!answered;
-  button.textContent=state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel";
- }
+ const button=card.querySelector("[data-show-model]"),model=card.querySelector("#model-"+q.id),answered=questionAnswered(q);
+ if(button){button.disabled=!answered;button.textContent=state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel";}
  if(model)model.hidden=!Boolean(state.revealed[q.id]&&answered);
 }
 function bindQuestionControls(group){
  for(const q of group.questions){
-  const card=$("contextStage").querySelector('[data-question-id="'+q.id+'"]');
-  if(!card)continue;
-  if(q.type==="mcq"){
-   card.querySelectorAll('input[type="radio"]').forEach(input=>input.addEventListener("change",()=>{
-    saveAnswer(q.id,{type:"mcq",choice:input.value});
-    setFeedback(q,card);
-    updateModelButton(q,card);
-    updateProgress();updateDotStates();
+  const card=$("contextStage").querySelector('[data-question-id="'+q.id+'"]');if(!card)continue;
+  if(q.interactionType==="meerkeuze"){
+   card.querySelectorAll("[data-choice-radio]").forEach(input=>input.addEventListener("change",()=>{
+    saveAnswer(q.id,{type:"meerkeuze",choice:input.value});setFeedback(q,card);updateModelButton(q,card);updateProgress();updateDotStates();
    }));
+   const textChoice=card.querySelector("[data-choice-text]");
+   if(textChoice)textChoice.addEventListener("input",()=>{
+    const choice=textChoice.value.trim().slice(0,1).toUpperCase();textChoice.value=choice;
+    saveAnswer(q.id,{type:"meerkeuze",choice});setFeedback(q,card);updateModelButton(q,card);updateProgress();updateDotStates();
+   });
    setFeedback(q,card);
   }else{
-   const textarea=card.querySelector('[data-response="'+q.id+'"]');
+   const textarea=card.querySelector("[data-response]");
    textarea.addEventListener("input",()=>{
-    saveAnswer(q.id,{type:"open",response:textarea.value});
-    updateModelButton(q,card);
-    updateProgress();updateDotStates();
+    saveAnswer(q.id,{type:q.interactionType,response:textarea.value});updateModelButton(q,card);updateProgress();updateDotStates();
    });
   }
-  const modelButton=card.querySelector('[data-show-model="'+q.id+'"]');
+  const modelButton=card.querySelector("[data-show-model]");
   modelButton.addEventListener("click",()=>{
    if(!questionAnswered(q))return;
-   state.revealed[q.id]=!state.revealed[q.id];
-   writeStore("bioScopeExamRevealedV2",state.revealed);
-   updateModelButton(q,card);
+   state.revealed[q.id]=!state.revealed[q.id];writeStore("bioScopeExamRevealedV3",state.revealed);updateModelButton(q,card);
   });
-  const score=card.querySelector('[data-score="'+q.id+'"]');
+  const score=card.querySelector("[data-score]");
   if(score)score.addEventListener("change",()=>{
-   if(score.value===""){delete state.scores[q.id];}
+   if(score.value==="")delete state.scores[q.id];
    else{
     const number=Number(score.value);
-    if(!Number.isInteger(number)||number<0||number>Number(q.max_points_exam||0)){score.value=state.scores[q.id]??"";return;}
+    if(!Number.isInteger(number)||number<0||number>Number(q.maxPoints||0)){score.value=state.scores[q.id]??"";return;}
     state.scores[q.id]=number;
    }
-   writeStore("bioScopeExamScoresV2",state.scores);
-   updateProgress();
+   writeStore("bioScopeExamScoresV3",state.scores);updateProgress();
   });
  }
 }
-function onFilterChange(){
- state.currentIndex=0;
- applyFilters();
-}
-function setStatus(message,isError){
- const status=$("datasetStatus");
- status.textContent=message;
- status.classList.toggle("error",Boolean(isError));
-}
+function onFilterChange(){state.currentIndex=0;applyFilters();}
+function setStatus(message,isError){const status=$("datasetStatus");status.textContent=message;status.classList.toggle("error",Boolean(isError));}
 async function loadDataset(){
  try{
-  const [rubricResponse,...examResponses]=await Promise.all([
-   fetch("scripts/exam-rubricering.json?v=20261209-v12"),
-   ...EXAM_IDS.map(id=>fetch(DATA_ROOT+"data/"+id+".json?v=20261209-v12"))
-  ]);
-  if(!rubricResponse.ok)throw new Error("De thematische rubricering kon niet worden geladen (HTTP "+rubricResponse.status+").");
-  const rubric=await rubricResponse.json();
-  const rubricById=new Map(rubric.map(item=>[String(item.id).replace(/-(?:open|mcq)-(?=\d+$)/,"-"),item]));
-  const exams=[];
-  for(let i=0;i<examResponses.length;i++){
-   const response=examResponses[i];
-   if(!response.ok)throw new Error("Examendataset ontbreekt: "+EXAM_IDS[i]+" (HTTP "+response.status+").");
-   exams.push(await response.json());
-  }
-  let questions=[];
-  let groups=[];
-  for(let i=0;i<exams.length;i++){
-   const exam=exams[i];
-   const examId=EXAM_IDS[i];
-   if(!Array.isArray(exam.questions)||!Array.isArray(exam.contexts)||!exam.exam)throw new Error("Ongeldige examendataset: "+examId+".");
-   const contextsById=new Map(exam.contexts.map(context=>[context.id,context]));
-   const enriched=exam.questions.map(question=>{
-    const rubricItem=rubricById.get(question.id);
-    if(!rubricItem)throw new Error("Thematische koppeling ontbreekt voor "+question.id+".");
-    const contextIds=Array.isArray(question.context_ids)?question.context_ids:[];
-    if(contextIds.length!==1||!contextsById.has(contextIds[0]))throw new Error("Vraag heeft geen unieke, geldige contextgroep: "+question.id+".");
-    const item={...question,examId:examId,level:exam.exam.level,year:String(exam.exam.year),period:String(exam.exam.period),sourceDocuments:exam.source_documents||[],theme:rubricItem.theme,concept:rubricItem.concept,end:rubricItem.end||""};
-    questions.push(item);
-    return item;
-   });
-   for(const context of exam.contexts){
-    const members=enriched.filter(question=>question.context_ids.includes(context.id)).sort((a,b)=>a.number-b.number);
-    if(members.length)groups.push({id:examId+"::"+context.id,examId:examId,level:exam.exam.level,year:String(exam.exam.year),period:String(exam.exam.period),context:context,questions:members,firstNumber:members[0].number});
-   }
-  }
-  if(questions.length!==519)throw new Error("Er zijn "+questions.length+" vragen geladen; 519 verwacht.");
-  if(groups.length!==73)throw new Error("Er zijn "+groups.length+" contextgroepen geladen; 73 verwacht.");
-  if(rubricById.size!==519)throw new Error("De rubricering bevat "+rubricById.size+" unieke vraagkoppelingen; 519 verwacht.");
-  questions.sort((a,b)=>Number(a.year)-Number(b.year)||Number(a.period)-Number(b.period)||(a.level==="havo"?-1:1)-(b.level==="havo"?-1:1)||a.number-b.number);
-  groups.sort((a,b)=>Number(a.year)-Number(b.year)||Number(a.period)-Number(b.period)||(a.level==="havo"?-1:1)-(b.level==="havo"?-1:1)||a.firstNumber-b.firstNumber);
-  state.allQuestions=questions;
+  const response=await fetch(DATA_FILE+"?v=20261210-v2");
+  if(!response.ok)throw new Error("De nieuwe examendatabase kon niet worden geladen (HTTP "+response.status+").");
+  const dataset=await response.json(),totals=dataset.totals||{};
+  if(totals.examCount!==16||totals.questionCount!==691||totals.contextFragmentCount!==346||totals.contextGroupCount!==97)throw new Error("De datasetomvang wijkt af van de gecontroleerde broninventaris.");
+  const examsById=new Map(dataset.exams.map(exam=>[exam.examId,exam]));
+  const questionById=new Map();
+  dataset.questions.forEach(question=>{
+   const exam=examsById.get(question.examId);
+   if(!exam)throw new Error("Examenmetadata ontbreekt voor "+question.examId+".");
+   questionById.set(question.id,{...question,sourceDocuments:exam.sourceDocuments||[],theme:question.classification.theme,concept:question.classification.concept,end:question.classification.end,type:question.interactionType});
+  });
+  const groups=dataset.contextGroups.map(raw=>{
+   const questions=raw.questionIds.map(id=>questionById.get(id));
+   if(questions.some(question=>!question))throw new Error("Een contextgroep verwijst naar een ontbrekende vraag: "+raw.id+".");
+   return {...raw,context:{title:raw.title,description:raw.description,source_pages:raw.sourcePages,fragments:raw.fragments},questions,firstNumber:raw.questionNumbers[0]};
+  });
+  const assigned=groups.flatMap(group=>group.questions.map(question=>question.id));
+  if(assigned.length!==dataset.questions.length||new Set(assigned).size!==dataset.questions.length)throw new Error("Niet iedere vraag is precies één keer aan een contextgroep gekoppeld.");
+  state.allQuestions=[...questionById.values()];
   state.allGroups=groups;
-  $("totalQuestionStat").textContent=String(questions.length);
-  $("totalContextStat").textContent=String(groups.length);
-  fillSelect($("theme"),unique(questions.map(q=>q.theme)).sort(sortNl),"Alle thema's");
+  $("totalQuestionStat").textContent=String(totals.questionCount);
+  $("totalContextStat").textContent=String(totals.contextGroupCount);
+  $("totalExamStat").textContent=String(totals.examCount);
+  const themes=unique(state.allQuestions.map(q=>q.classification.theme)).sort(sortNl);
+  if(totals.unclassifiedQuestionCount)themes.push("__unclassified__");
+  fillSelect($("theme"),themes,"Alle thema's",undefined,{"__unclassified__":"Nog niet thematisch ingedeeld"});
   updateConceptOptions("");
   loadFilterState();
-  setStatus("Alle "+questions.length+" examenvragen en "+groups.length+" contextgroepen uit twaalf examens zijn geladen. De thema- en conceptfilters worden per vraag toegepast, binnen de oorspronkelijke contextgroep.",false);
+  setStatus("De gecontroleerde database bevat "+totals.examCount+" examens, "+totals.questionCount+" vragen en "+totals.contextGroupCount+" contextgroepen. "+totals.classifiedQuestionCount+" vragen zijn thematisch ingedeeld; "+totals.unclassifiedQuestionCount+" vragen uit 2023 nog niet.",false);
   applyFilters();
  }catch(error){
   console.error(error);
   $("filterCount").textContent="Database niet beschikbaar";
-  $("contextStage").innerHTML='<div class="bs-panel context-group"><h2>De oefendatabase kon niet worden geladen</h2><p>'+esc(error.message)+'</p></div>';
-  $("groupDots").innerHTML="";
-  setStatus("Controleer of de databestanden op de site compleet zijn. "+error.message,true);
+  $("contextStage").innerHTML='<div class="bs-panel context-group"><h2>De examendatabase kon niet worden geladen</h2><p>'+esc(error.message)+'</p></div>';
+  $("groupDots").innerHTML="";setStatus("Controleer of de databestanden op de site compleet zijn. "+error.message,true);
  }
 }
 ["level","year","period","questionType","theme","concept"].forEach(id=>$(id).addEventListener("change",()=>{
- if(id==="theme"){
-  const selected=$("concept").value;
-  const allowed=unique(state.allQuestions.filter(q=>q.theme===$("theme").value||!$("theme").value).map(q=>q.concept));
-  updateConceptOptions(allowed.includes(selected)?selected:"");
- }
+ if(id==="theme"){const selected=$("concept").value;updateConceptOptions(selected);}
  onFilterChange();
 }));
 $("search").addEventListener("input",()=>onFilterChange());
 $("resetFilters").addEventListener("click",()=>{
  ["level","year","period","questionType","theme","concept","search"].forEach(id=>$(id).value="");
- updateConceptOptions("");
- state.currentIndex=0;
- localStorage.removeItem("bioScopeExamFiltersV2");
- applyFilters();
+ $("concept").disabled=false;updateConceptOptions("");
+ state.currentIndex=0;localStorage.removeItem("bioScopeExamFiltersV3");applyFilters();
 });
 $("previousContext").addEventListener("click",()=>{if(state.currentIndex>0){state.currentIndex--;render();}});
 $("nextContext").addEventListener("click",()=>{if(state.currentIndex<state.filteredGroups.length-1){state.currentIndex++;render();}});
 window.BioScopeExam={
  snapshot:()=>({totalQuestions:state.allQuestions.length,totalGroups:state.allGroups.length,filteredQuestions:selectedQuestions().length,filteredGroups:state.filteredGroups.length,currentIndex:state.currentIndex}),
  getCurrentGroup:()=>state.filteredGroups[state.currentIndex]||null,
- getFilteredGroups:()=>state.filteredGroups.map(group=>({id:group.id,title:group.context.title,questionIds:group.questions.map(q=>q.id),types:group.questions.map(q=>q.type),themes:group.questions.map(q=>q.theme),concepts:group.questions.map(q=>q.concept)}))
+ getFilteredGroups:()=>state.filteredGroups.map(group=>({id:group.id,title:group.context.title,questionIds:group.questions.map(q=>q.id),types:group.questions.map(q=>q.interactionType),themes:group.questions.map(q=>q.classification.theme),concepts:group.questions.map(q=>q.classification.concept)}))
 };
 loadDataset();
 </script>
