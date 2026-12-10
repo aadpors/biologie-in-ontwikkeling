@@ -94,7 +94,7 @@ const assert = require("node:assert/strict");
     assert.equal(await page.locator("#concept").isDisabled(), true);
     assert.equal(await page.locator(".question-item").evaluateAll(items =>
       items.every(item => item.dataset.year === "2023" && item.dataset.theme === "")), true);
-    assert.equal(await page.locator(".question-tag.unclassified").count(), 172);
+    assert.equal(await page.locator(".question-tag.unclassified").count(), await page.locator(".question-item").count(), "Alle getoonde vragen uit de huidige contextgroep moeten als niet ingedeeld zijn gemarkeerd");
 
     // Context navigation moves between groups, never between individual questions.
     await page.locator("#resetFilters").click();
