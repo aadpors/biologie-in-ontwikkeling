@@ -128,15 +128,15 @@ fs.mkdirSync("artifacts", { recursive: true });
     await page.screenshot({ path: "artifacts/examenoefenen-meerfragmenten-mobiel.png", fullPage: true });
     await page.setViewportSize({ width: 1440, height: 1000 });
 
-    // Also inspect a contrasting group: one context fragment with the largest question set.
+    // Also inspect a contrasting group: the fewest available context fragments with a large question set.
     const compactCandidates = allGroups.map((group, index) => ({ ...group, index }))
-      .filter(group => group.contextFragmentCount === 1 && group.questionIds.length >= 4)
+      .filter(group => group.contextFragmentCount === 2 && group.questionIds.length >= 8)
       .sort((a, b) => b.questionIds.length - a.questionIds.length);
-    assert.ok(compactCandidates.length > 0, "De dataset moet ook een contextgroep met één contextfragment en meerdere vragen bevatten");
+    assert.ok(compactCandidates.length > 0, "De dataset moet ook een contextgroep met het kleinste aanwezige aantal fragmenten en meerdere vragen bevatten");
     const compactGroupMeta = compactCandidates[0];
     await page.locator("#groupDots .context-dot").nth(compactGroupMeta.index).click();
     const compactGroup = page.locator(".context-group");
-    assert.equal(await compactGroup.locator(".context-fragment").count(), 1);
+    assert.equal(await compactGroup.locator(".context-fragment").count(), 2);
     assert.equal(await compactGroup.locator(".question-item").count(), compactGroupMeta.questionIds.length);
     await compactGroup.locator(".context-fragment img, .question-fragment img").evaluateAll(images => Promise.all(images.map(img => { img.loading = "eager"; return img.decode(); })));
     const compactImageAudit = await compactGroup.locator(".context-fragment img, .question-fragment img").evaluateAll(images => images.map(img => ({
@@ -144,15 +144,15 @@ fs.mkdirSync("artifacts", { recursive: true });
       loaded: img.complete && img.naturalWidth > 0
     })));
     assert.ok(compactImageAudit.every(img => img.loaded && img.renderedWidth <= img.naturalWidth + 1),
-      "Afbeeldingen in de enkel-fragmentgroep moeten geladen zijn en hun bronresolutie behouden: " + JSON.stringify(compactImageAudit));
-    await page.screenshot({ path: "artifacts/examenoefenen-enkel-fragment.png", fullPage: true });
+      "Afbeeldingen in de compacte contextgroep moeten geladen zijn en hun bronresolutie behouden: " + JSON.stringify(compactImageAudit));
+    await page.screenshot({ path: "artifacts/examenoefenen-twee-fragmenten.png", fullPage: true });
     await page.setViewportSize({ width: 390, height: 844 });
     const compactMobileWidth = await page.evaluate(() => ({
       viewport: window.innerWidth, document: document.documentElement.scrollWidth
     }));
     assert.ok(compactMobileWidth.document <= compactMobileWidth.viewport + 1,
-      "Enkel-fragmentgroep veroorzaakt geen horizontale overflow op mobiel: " + JSON.stringify(compactMobileWidth));
-    await page.screenshot({ path: "artifacts/examenoefenen-enkel-fragment-mobiel.png", fullPage: true });
+      "Compacte contextgroep veroorzaakt geen horizontale overflow op mobiel: " + JSON.stringify(compactMobileWidth));
+    await page.screenshot({ path: "artifacts/examenoefenen-twee-fragmenten-mobiel.png", fullPage: true });
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.locator("#groupDots .context-dot").first().click();
 
