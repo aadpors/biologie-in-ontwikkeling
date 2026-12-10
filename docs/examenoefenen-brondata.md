@@ -37,7 +37,7 @@ De originele PDF's en de geselecteerde PNG-fragmenten worden rechtstreeks uit de
 - 2 aanvullingen op correctievoorschriften.
 - 2 uitwerkbijlagen.
 
-Alle vragen zijn aan precies één contextgroep gekoppeld. Contextfragmenten die één of meer vraagnummers delen, worden samengevoegd tot één contextgroep; alle bijbehorende afbeeldingen blijven zichtbaar. De vragen worden niet gedupliceerd. Vanuit iedere contextgroep zijn de bijbehorende volledige bronpagina's rechtstreeks in de originele opgaven-PDF te openen; de contextuitsneden vervangen de volledige examenpagina dus niet.
+Alle vragen zijn aan precies één contextgroep gekoppeld. Contextfragmenten die één of meer vraagnummers delen, worden samengevoegd tot één contextgroep; alle bijbehorende afbeeldingen blijven zichtbaar. De vragen worden niet gedupliceerd. Bij 327 van de 346 contextfragmenten is het oorspronkelijke paginanummer beschikbaar; 90 contextgroepen krijgen daarom directe links naar de volledige bronpagina's in de originele opgaven-PDF. Voor de overige 7 groepen, waarvan de fragmenten geen exact paginanummer bevatten, biedt de module een rechtstreekse link naar het volledige opgavenboekje. De contextuitsneden vervangen de volledige examenpagina dus nergens.
 
 ### Vraagafbeeldingen
 
