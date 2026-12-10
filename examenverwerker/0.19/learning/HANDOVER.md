@@ -1,6 +1,6 @@
 # HANDOVER — Examenverwerker (0.19.38 → doelrelease 1.0)
 
-> **Lees dit bestand aan het begin van iedere ontwikkelsessie.** Dit is het centrale overdrachtspunt voor de exameninventaris, brondata, programmastatus en het release-/opschoningstraject. **§31 bevat de gecontroleerde basisinventaris per 9 december 2026; §32 bevat de aanvullende audits en actuele vervolgstatus per 10 december 2026 (laatste aanvulling: §32.20).** Oudere paragrafen zijn historisch werklog; neem daaruit geen aantallen of statussen over wanneer een latere paragraaf ze heeft bijgewerkt.
+> **Lees dit bestand aan het begin van iedere ontwikkelsessie.** Dit is het centrale overdrachtspunt voor de exameninventaris, brondata, programmastatus en het release-/opschoningstraject. **§31 bevat de gecontroleerde basisinventaris per 9 december 2026; §32 bevat de aanvullende audits en actuele vervolgstatus per 10 december 2026 (laatste aanvulling: §32.23).** Oudere paragrafen zijn historisch werklog; neem daaruit geen aantallen of statussen over wanneer een latere paragraaf ze heeft bijgewerkt.
 
 ## 1. Actieve repository, branch en synchronisatie
 
@@ -1701,3 +1701,18 @@ De oorzaak van de onnodige koppeling is de brede CI-filter `exam_processing`, di
 Daarom is op de afzonderlijke v13-herbouwbranch `bouw/examenoefenen-v13-brondata-clean` de workflowfilter aangepast: `examenverwerker/**` blijft onderdeel van de bredere exam-/browsercontrole, maar triggert niet langer de legacy `exam_processing`-job. De onderbouwing is toegevoegd aan `docs/examenoefenen-brondata.md`. Commit op die branch: `367d8046f13814d8077f722a720bfe1da05f7731`; documentatiecommit: `934694e77837bfc5c25f061b245b7237b99b0113`.
 
 **Begrenzing:** dit verandert geen examendata, legacy-export, rubricering, vraagfragment of bronbestand. Het voorkomt uitsluitend dat wijzigingen in de nieuwe Examenverwerker-bron automatisch de afzonderlijke legacy-herbouw starten. De nieuwe dataset-builder, volledige datasetvalidatie en browserproef blijven actief. De wijziging staat in PR #49 (draft) en is nog niet geïntegreerd. De daaropvolgende PR-validatie moet bevestigen dat de workflowconfiguratie correct werkt.
+
+
+### 32.23 Workflowfilter bevestigd en volledige v13-CI geslaagd (2026-12-10)
+
+Na de aanpassing van de workflowfilter op PR-branch `bouw/examenoefenen-v13-brondata-clean` (§32.22) is de nieuwe branchcommit ook via de push-trigger volledig gevalideerd. Workflowrun **#3171** (run-ID `48579426181`) is volledig geslaagd:
+- `validate`: geslaagd; de gepinde Examenverwerker-brondata is opnieuw verwerkt en de gegenereerde `exam-data/bioscope-2023-2026.json` is byte-voor-byte gelijk aan de ingecheckte dataset; de 691 vragen en fragmenten zijn gevalideerd.
+- `browser-practical`: geslaagd; de oefenmodule is in Chromium getest.
+- `homepage-browser`: geslaagd.
+- `reprocess`: overgeslagen, zoals bedoeld, omdat wijzigingen in `examenverwerker/**` niet langer de oude legacy-PDF-/snippet-herbouw activeren.
+
+De browsercontrole bevestigde opnieuw de volledige inventaris (691 vragen, 97 contextgroepen, 346 contextfragmenten), het laden van 36 officiële PDF-bronverwijzingen en de responsieve weergave zonder horizontale overflow bij 390 px. De complexe HAVO 2026 tijdvak 2-groep bevatte 7 contextfragmenten, 11 vragen en 18 afbeeldingen; de compacte HAVO 2024 tijdvak 1-groep 2 contextfragmenten, 10 vragen en 12 afbeeldingen. Beide groepen zijn door de browsercontrole doorlopen; er waren geen paginafouten. De reviewafbeeldingen staan in artifact [exam-practice-browser-review](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/48579426181/artifacts/16422136008), zeven dagen beschikbaar.
+
+De eerder falende PR-validatie #3168 / run `48579209530` is de oude pull-request-run en gebruikte nog de legacy-herbouw; de foutmeldingen betroffen de oude `exam-mcq.json`-rubriceringen. De daaropvolgende push-run van de bijgewerkte workflow bewijst dat de nieuwe filter werkt: de nieuwe genormaliseerde dataset- en browsercontroles draaien wel, de legacy-herbouw wordt overgeslagen. Er is geen reden om rubriceringen in de nieuwe database aan te passen om die oude fout te maskeren.
+
+**Status en begrenzing:** de workflowconfiguratie en de v13-datasetvalidatie zijn nu bevestigd op de PR-branch. PR #49 blijft draft en niet samengevoegd; er is niets naar de live site gepubliceerd. De visuele browserproef blijft een gerichte steekproef van compacte en complexe contextgroepen, geen handmatige inhoudelijke controle van alle 97 groepen. Volgende inhoudelijke stap: gerichte controle van vraagtypen, antwoordmodellen en vraag-/contextkoppelingen aan de hand van de originele examenpagina's.
