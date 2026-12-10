@@ -1533,3 +1533,15 @@ Voorafgaand aan de screenshots worden alle context- en vraagafbeeldingen van de 
 De workflow uploadt deze afbeeldingen als artifact **`exam-practice-browser-review`**. De artifact is aangemaakt in run **#3152**, ID `16398249132`, en blijft beschikbaar tot **2026-12-17**. De run is volledig geslaagd op actuele PR-head `b751a511b7c7807384528e3ace1c6c1e0e9827ed`: `validate`, `browser-practical` en `homepage-browser` zijn alle drie `success`. De browserproef bevestigt opnieuw de 36 bereikbare PDF's, de afbeeldingsresoluties, de mobiele breedte en alle bestaande functionele interacties.
 
 De screenshots maken een gerichte visuele controle mogelijk, maar vervangen de inhoudelijke beoordeling van de overige contextgroepen niet. Nog te beoordelen: representatieve contextgroepen met drie of meer fragmenten, gedeelde vraagnummerreeksen, lange fragmenten en de visuele aansluiting tussen context en vraagkaarten. PR #49 blijft draft.
+
+
+
+### 32.13 Handmatige screenshotinspectie en vergroting op mobiel
+
+De artifacts van workflowrun #3152 zijn daadwerkelijk geopend en visueel beoordeeld. De eerste contextgroep (twee afzonderlijke contextfragmenten en vier bijbehorende vragen) is op desktop logisch opgebouwd: contextfragmenten staan in volgorde, de vraagkaarten volgen daar direct op en de antwoordpanelen zijn goed van elkaar te onderscheiden. De bronafbeeldingen blijven op desktop op hun intrinsieke breedte van 745 px staan; er is geen kunstmatige vergroting meer.
+
+Op mobiel blijft de hele groep binnen de 390 px viewport en is er geen horizontale overflow. De afbeeldingen worden daardoor uiteraard kleiner weergegeven; de tekst in sommige examenfragmenten is op een telefoonscherm niet comfortabel op normale schaal te lezen. Daarom zijn de context- en vraagafbeeldingen nu rechtstreeks aanklikbaar en openen ze in een nieuw tabblad op hun oorspronkelijke afbeeldingsgrootte. Ook staat er een expliciete link in het onderschrift. De browser-test controleert dat de linkbestemming exact gelijk is aan de bronafbeelding.
+
+Deze laatste wijziging staat op de PR-branch als commits `374ca80bb0cb1c6951514b24e6e7ed1e1e01dd53` en `c224da5823f7e53262bcd5b6e1967bfc29406282`. De dataset-/frontendvalidatie is in workflowrun #3154 al geslaagd; de Chromium-proef en screenshotupload liepen tijdens het schrijven van deze handover nog. De run moet worden gecontroleerd voordat de nieuwe klikbare afbeeldingen als gevalideerd worden beschouwd.
+
+De menselijke review is vooralsnog gebaseerd op één representatieve groep. Nog nodig: meerdere andere groepen, met nadruk op drie of meer contextfragmenten, herhaalde bronpagina's, gedeelde vraagnummerreeksen en zeer lange vraagfragmenten. PR #49 blijft draft.
