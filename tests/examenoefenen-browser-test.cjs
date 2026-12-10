@@ -94,6 +94,10 @@ fs.mkdirSync("artifacts", { recursive: true });
     assert.equal(await firstGroup.locator(".question-fragment").first().locator("figcaption a").getAttribute("href"), questionImageState.src);
     await page.locator(".context-fragment img, .question-fragment img").evaluateAll(images => Promise.all(images.map(img => { img.loading = "eager"; return img.decode(); })));
     await page.screenshot({ path: "artifacts/examenoefenen-desktop.png", fullPage: true });
+    // Capture the untouched initial state on a narrow phone viewport before interaction tests.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.screenshot({ path: "artifacts/examenoefenen-mobiel.png", fullPage: true });
+    await page.setViewportSize({ width: 1440, height: 1000 });
 
     // Check every original PDF reference in all 16 exam records, not just the current sample.
     const datasetResponse = await page.request.get("http://127.0.0.1:8000/exam-data/bioscope-2023-2026.json");
@@ -250,7 +254,6 @@ fs.mkdirSync("artifacts", { recursive: true });
     await page.locator("#resetFilters").click();
     await page.locator("#groupDots .context-dot").first().click();
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.screenshot({ path: "artifacts/examenoefenen-mobiel.png", fullPage: true });
     const overflow = await page.evaluate(() => ({
       viewport: window.innerWidth,
       document: document.documentElement.scrollWidth
