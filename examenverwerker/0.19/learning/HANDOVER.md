@@ -1447,3 +1447,39 @@ The final PR validation run is **#3143** on head commit \`1fccb469abdf4aded81e04
 The browser test confirmed 691 questions, 97 context groups, 346 context fragments, 519 classified questions and 172 unclassified 2023 questions. It also loaded the selected context/question images, opened an original PDF successfully (HTTP 200), tested full-page links and the no-page-number PDF fallback, exercised open/closed/multiple-choice answers and persistence, and found no browser errors or horizontal overflow at 390 px.
 
 PR #49 remains a **draft** and is now targeted at \`ontwikkeling/bioscope-v11-geintegreerd\`. It contains seven files only. It has not been merged or published. PR #48 remains paused.
+
+
+### 32.9 Hercontrole na verbindingsonderbreking (2026-12-10)
+
+De actuele handover is opnieuw gelezen en de status van PR #49 is rechtstreeks op GitHub gecontroleerd. De implementatie staat nog op `bouw/examenoefenen-v13-brondata-clean`, head `1fccb469abdf4aded81e04384a435912acfdd733`, basis `ontwikkeling/bioscope-v11-geintegreerd`. PR #49 is open, draft, mergeable en niet samengevoegd. PR #48 blijft gepauzeerd.
+
+De nieuwste workflowrun voor deze head is **#3144**, run-ID `48515993918`. Alle relevante jobs zijn afgerond met `success`:
+- `validate`
+- `homepage-browser`
+- `changes`
+- `browser-practical`
+- `reprocess` is overgeslagen omdat deze wijziging geen brondata-reprocess vereist.
+
+De browserjob is opnieuw daadwerkelijk uitgevoerd en rapporteerde:
+- 691 vragen, 97 contextgroepen en 346 contextfragmenten;
+- 519 geclassificeerde vragen en 172 expliciet niet-ingedeelde vragen uit 2023;
+- context- en vraagafbeeldingen succesvol geladen vanaf de vastgezette Examenverwerker-commit;
+- originele opgaven-PDF bereikbaar met HTTP 200 en geldige `%PDF-`-signatuur;
+- contextpagina-links en fallback naar het volledige opgavenboekje gecontroleerd;
+- open, gesloten en meerkeuze-interacties, antwoordmodelweergave en opslag na verversen gecontroleerd;
+- uitwerkbijlage HAVO 2025-I en aanvulling correctievoorschrift HAVO 2026-I aanwezig;
+- mobiele viewport van 390 px zonder horizontale overflow;
+- geen browserconsolefouten.
+
+De brondata is opnieuw steekproefsgewijs inhoudelijk gecontroleerd. De zestien examendossiers omvatten havo en vwo, elk jaar 2023–2026 en tijdvak 1 en 2. Het genormaliseerde bestand bevat per examen de opgaven-PDF en het correctievoorschrift; aanvullingen en uitwerkbijlagen zijn als afzonderlijke documenttypen gekoppeld. De 19 vraagtype-/antwoordtypeverschillen blijven in de audit bewaard. De module laadt alleen `exam-data/bioscope-2023-2026.json`; de oude exports en de afgekeurde Claude-export worden niet als runtimebron gebruikt.
+
+**Beoordeling:** de technische en functionele CI-validatie van de herbouw is geslaagd. Dit is nog geen publicatiebesluit. PR #49 blijft bewust draft totdat de visuele beoordeling van de daadwerkelijke pagina en de laatste inhoudelijke controle zijn afgerond. Niet samenvoegen en niet publiceren zonder die review.
+
+Eerstvolgende werkzaamheden:
+1. Voer een gerichte visuele review uit van de oefenpagina op desktop en mobiel, met bijzondere aandacht voor de grootte/leesbaarheid van lange context- en vraagfragmenten, de volgorde van meerdere contextfragmenten, de contextnavigatie en de antwoordpanelen.
+2. Controleer in die review ook of de contextgroepen in de praktijk begrijpelijk blijven wanneer verschillende fragmenten één gedeelde vraagnummerreeks hebben en wanneer een contextgroep meerdere vragen bevat.
+3. Controleer de 16 examenmetadata en documentkoppelingen tegen de broninventaris; de huidige geautomatiseerde tests controleren documenttypen/aantallen en testen een representatieve PDF plus de bijzondere bijlagen, maar downloaden niet elk van de 36 PDF's afzonderlijk.
+4. Noteer eventuele visuele of inhoudelijke correcties op de clean branch, voer daarna de volledige workflow opnieuw uit en werk deze handover bij.
+5. Pas na geslaagde review PR #49 uit draft halen en ter samenvoeging aanbieden. PR #48 blijft gepauzeerd totdat PR #49 de juiste herbouw heeft vervangen en de oude implementatie veilig kan worden opgeruimd.
+
+Bij deze hercontrole zijn geen applicatiebestanden, databestanden, afbeeldingen of PDF's gewijzigd. Alleen deze handover is aangevuld.
