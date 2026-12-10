@@ -68,13 +68,13 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .question-tag.end{background:#f2eef5;color:#685574}
 .question-tag.kind{background:#fff3e4;color:#865b26}
 .question-fragment{margin:12px 0 0;border:1px solid var(--bs-line);border-radius:10px;overflow:hidden;background:#f8faf6}
-.question-fragment img{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto;background:#fff}
+.fragment-image-link{display:block;width:fit-content;max-width:100%;margin-inline:auto;cursor:zoom-in}.question-fragment img{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto;background:#fff}
 .question-fragment figcaption{padding:7px 10px;border-top:1px solid var(--bs-line);background:#fff;color:var(--bs-muted);font-size:10px}
 .context-fragments{display:grid;gap:11px;margin:16px 0 10px}
 .context-source-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px;padding:9px 11px;border:1px solid var(--bs-line);border-radius:8px;background:#f8faf6;color:var(--bs-muted);font-size:11px}
 .context-source-links a{color:var(--bs-forest);font-weight:700;text-decoration:underline}
 .context-fragment{margin:0;border:1px solid var(--bs-line);border-radius:10px;overflow:hidden;background:#f8faf6}
-.context-fragment img{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto;background:#fff}
+.context-fragment img{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto;background:#fff}.question-fragment figcaption a,.context-fragment figcaption a{color:var(--bs-forest);font-weight:700;text-decoration:underline}
 .context-fragment figcaption{padding:7px 10px;border-top:1px solid var(--bs-line);background:#fff;color:var(--bs-muted);font-size:10px}
 .question-tag.unclassified{background:#f2f2ed;color:#6b6d62}
 .answer-option{justify-content:flex-start;text-align:left}
@@ -373,11 +373,12 @@ function renderQuestion(q,index){
   ?'<span class="question-tag">'+esc(c.theme)+'</span><span class="question-tag concept">'+esc(c.concept)+'</span>'+(c.end?'<span class="question-tag end">'+esc(c.end)+'</span>':"")
   :'<span class="question-tag unclassified">Thema en concept nog niet ingedeeld</span>';
  const tags='<div class="question-tags">'+classificationTags+'<span class="question-tag kind">'+typeLabel+'</span></div>';
- const images=(q.questionImages||[]).map((item,i)=>'<img src="'+esc(item.url)+'" alt="Origineel examenfragment bij '+esc(q.level.toUpperCase())+' '+q.year+' tijdvak '+q.period+', vraag '+q.number+(q.questionImages.length>1?", deel "+(i+1):"")+'" loading="lazy">').join("");
+ const images=(q.questionImages||[]).map((item,i)=>'<a class="fragment-image-link" href="'+esc(item.url)+'" target="_blank" rel="noopener" aria-label="Open vraagfragment op ware grootte"><img src="'+esc(item.url)+'" alt="Origineel examenfragment bij '+esc(q.level.toUpperCase())+' '+q.year+' tijdvak '+q.period+', vraag '+q.number+(q.questionImages.length>1?", deel "+(i+1):"")+'" loading="lazy"></a>').join("");
+ const imageLinks=(q.questionImages||[]).map(item=>'<a href="'+esc(item.url)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a>').join(" · ");
  const pageText=q.sourcePages?.length?"Bronpagina"+(q.sourcePages.length===1?" ":"'s ")+q.sourcePages.join(", "):"Oorspronkelijk vraagfragment";
  return '<article class="question-item" data-question-id="'+esc(q.id)+'" data-type="'+esc(q.interactionType)+'" data-level="'+esc(q.level)+'" data-year="'+q.year+'" data-period="'+q.period+'" data-theme="'+esc(c.theme||"")+'" data-concept="'+esc(c.concept||"")+'">'+
   '<div class="question-heading"><h3>Vraag '+Number(q.number)+'</h3><span class="question-points">'+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+'</span></div>'+
-  tags+'<figure class="question-fragment">'+images+'<figcaption>Definitief vraagfragment · '+esc(q.examId)+' · '+esc(pageText)+'</figcaption></figure>'+
+  tags+'<figure class="question-fragment">'+images+'<figcaption>Definitief vraagfragment · '+esc(q.examId)+' · '+esc(pageText)+(imageLinks?' · '+imageLinks:'')+'</figcaption></figure>'+
   '<div class="question-source">'+sourceLinks(q)+'</div>'+answerUI+'</article>';
 }
 function render(){
@@ -391,7 +392,7 @@ function render(){
  const group=state.filteredGroups[state.currentIndex],index=state.currentIndex+1;
  const pages=unique(group.context.source_pages||[]);
  const meta='<div class="context-meta"><span>'+esc(group.level.toUpperCase())+'</span><span>'+group.year+'</span><span>Tijdvak '+group.period+'</span><span class="context-count">'+group.questions.length+' relevante '+(group.questions.length===1?"vraag":"vragen")+'</span>'+(pages.length?'<span>Bronpagina'+(pages.length===1?" ":"’s ")+pages.join(", ")+'</span>':"")+'</div>';
- const contextImages=(group.context.fragments||[]).map((fragment,i)=>'<figure class="context-fragment"><img src="'+esc(fragment.imageUrl)+'" alt="Contextfragment '+(i+1)+' bij '+esc(group.context.title)+'" loading="lazy"><figcaption>Contextfragment '+(i+1)+' van '+group.context.fragments.length+(fragment.pageNumber?" · bronpagina "+fragment.pageNumber:"")+'</figcaption></figure>').join("");
+ const contextImages=(group.context.fragments||[]).map((fragment,i)=>'<figure class="context-fragment"><a class="fragment-image-link" href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener" aria-label="Open contextfragment op ware grootte"><img src="'+esc(fragment.imageUrl)+'" alt="Contextfragment '+(i+1)+' bij '+esc(group.context.title)+'" loading="lazy"></a><figcaption>Contextfragment '+(i+1)+' van '+group.context.fragments.length+(fragment.pageNumber?" · bronpagina "+fragment.pageNumber:"")+' · <a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></figcaption></figure>').join("");
  const opgavenDocument=(group.sourceDocuments||[]).find(document=>document.type==="opgaven");
  const contextPageLinks=opgavenDocument?(pages.length?pages.map(page=>'<a href="'+esc(opgavenDocument.url+"#page="+page)+'" target="_blank" rel="noopener">Volledige examenpagina '+page+' ↗</a>').join('<span aria-hidden="true">·</span>'):'<a href="'+esc(opgavenDocument.url)+'" target="_blank" rel="noopener">Volledig opgavenboekje (PDF) ↗</a>'):"";
  const contextSourceLabel=pages.length?"Volledige contextpagina’s:":"Volledige examenbron:";
