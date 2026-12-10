@@ -1646,3 +1646,25 @@ Resultaten over alle **346 contextselecties** en **691 vraagselecties**:
 - geen geometrische overlap tussen twee vraagselecties onderling.
 
 Daarmee is nu niet alleen de 691-vragen-toewijzing structureel gecontroleerd (§32.17), maar ook de geometrische onderlinge scheiding van alle geselecteerde context- en vraagfragmenten. De audit bevestigt dat de bronselecties geen context/vraag-overlap bevatten. Dit bewijst niet zelfstandig dat iedere afbeelding inhoudelijk de juiste context toont of dat elk contextfragment didactisch bij de bedoelde vragen hoort; daarvoor blijft visuele broncontrole nodig. De brondata en de gegenereerde Bioscope-JSON zijn niet gewijzigd.
+
+### 32.20 Visuele steekproef van twee complexe contextgroepen (2026-12-10)
+
+Als vervolg op de structurele audits (§32.17 en §32.19) zijn de daadwerkelijk geselecteerde context-PNG's van twee complexe groepen afzonderlijk geopend en visueel beoordeeld. Dit is een controle van de gepubliceerde uitsneden, niet een volledige vergelijking met iedere oorspronkelijke PDF-pagina.
+
+**VWO 2026 tijdvak 1 — context bij vragen 28–36**
+- 7 opeenvolgende contextfragmenten, bronpagina's 12–15.
+- De fragmenten vormen inhoudelijk een herkenbare doorlopende context over CRISPR en bruin/beige vetweefsel: introductie, beeldmateriaal, UCP1-mechanisme, CRISPR-aanpak, muizenonderzoek en resultaatgrafiek.
+- De afbeeldingen en tekst zijn zichtbaar in de uitsneden; in deze steekproef is geen evidente afgekapt tekstregel of ontbrekend fragment geconstateerd.
+- De fragmentvolgorde sluit aan op de oplopende bronpagina's en de vraagbereiken in de metadata.
+
+**HAVO 2026 tijdvak 1 — context bij vragen 36–43**
+- 4 opeenvolgende contextfragmenten; de bronpagina's ontbreken in de opgeslagen selectiemetadata.
+- De fragmenten vormen een herkenbare context over mastitisbestrijding zonder antibiotica: introductie en melkklierwerking, onderzoeksachtergrond, toediening van antistoffen en het effect daarvan.
+- De inhoud is in de uitsneden leesbaar en de volgorde is logisch. Er is geen evidente afkapping of ontbrekend fragment geconstateerd.
+- Omdat de bronpaginanummers ontbreken, kan deze controle de fragmenten niet zelfstandig terugplaatsen op specifieke PDF-pagina's. De module moet daarom de bestaande fallback naar het volledige opgavenboekje blijven aanbieden; er zijn geen paginanummers afgeleid of ingevuld.
+
+**Beoordeling en vervolg**
+- Beide groepen zijn bruikbaar als visuele voorbeelden van meerfragment-contexten; de geselecteerde uitsneden tonen een samenhangende inhoudelijke opbouw.
+- Dit blijft een beperkte steekproef. Het bewijst niet dat alle 346 contextfragmenten inhoudelijk juist zijn afgebakend of dat alle 97 groepen semantisch zijn gecontroleerd.
+- Geen bronselecties, vraag-/contextkoppelingen, afbeeldingen, datasetbestanden of detectorregels zijn gewijzigd.
+- De resterende inhoudelijke review kan zich richten op contextgroepen met afwijkende vraagbereiken, ontbrekende paginametadata en meerdere opeenvolgende fragmenten op dezelfde bronpagina.
