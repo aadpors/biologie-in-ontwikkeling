@@ -67,7 +67,10 @@ const sourceExams = [...learning.exams].sort((a, b) =>
   a.metadata.year - b.metadata.year ||
   a.metadata.period - b.metadata.period
 );
+assert.equal(manifest.file_count, 4772, "De gebruikte broninventaris wijkt af; controleer of de volledige synchronisatiebranch is uitgecheckt");
+assert.equal(manifest.files.length, manifest.file_count, "Het bronmanifest bevat niet het opgegeven aantal bestanden");
 assert.equal(sourceExams.length, 16, "De gepubliceerde bronset moet zestien volledig verwerkte examens bevatten");
+assert.equal(rubricByKey.size, 519, "De bestaande rubricering moet 519 unieke vraagkoppelingen bevatten");
 
 const exams = [];
 const contextGroups = [];
@@ -297,6 +300,16 @@ assert.equal(questions.filter(question => question.classification.status === "cl
 assert.equal(questions.filter(question => question.classification.status === "not_classified").length, 172);
 assert.equal(questionTypeMismatchCount, 19);
 assert.equal(questions.filter(question => question.questionImages.length === 1).length, 691);
+const groupedQuestionIds = contextGroups.flatMap(group => group.questionIds);
+assert.equal(groupedQuestionIds.length, questions.length, "Niet iedere vraag is aan een contextgroep gekoppeld");
+assert.equal(new Set(groupedQuestionIds).size, questions.length, "Een vraag is dubbel in contextgroepen opgenomen");
+assert.deepEqual(new Set(groupedQuestionIds), new Set(questions.map(question => question.id)), "Contextgroepen en vraaginventaris zijn niet gelijk");
+const documentCounts = {};
+for (const exam of exams) for (const document of exam.sourceDocuments) documentCounts[document.type] = (documentCounts[document.type] || 0) + 1;
+assert.equal(documentCounts.opgaven, 16, "Niet alle originele opgavenbestanden zijn gekoppeld");
+assert.equal(documentCounts.correctievoorschrift, 16, "Niet alle correctievoorschriften zijn gekoppeld");
+assert.equal(documentCounts.aanvulling_correctievoorschrift, 2, "De twee aanvullingen op correctievoorschriften ontbreken");
+assert.equal(documentCounts.uitwerkbijlage, 2, "De twee uitwerkbijlagen ontbreken");
 
 const bundle = {
   schemaVersion: "1.0",
