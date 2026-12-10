@@ -1340,3 +1340,79 @@ Volgorde voor het vervolg:
 5. Controleer upgrade, databescherming en het uiteindelijke normale portable updatepakket.
 6. Maak de formele versie-1.0-release en rond de bijbehorende PR af.
 7. Hervat daarna PR #48 met een nieuw leerlinggericht datamodel uit de volledige 2023–2026-bron, met contextgroepen als navigatie-eenheid.
+
+
+## 32. Bioscope exam practice rebuild — source verification and data contract (2026-12-10)
+
+### 32.1 Source-branch reconciliation
+
+The separate branch \`examen-data\` is confirmed to contain **2,095 files**, as previously reported. Its root \`sync-manifest.json\` and \`bronnenregister.json\` both identify only **7 exams**:
+- VWO 2024-I and 2024-II;
+- VWO 2025-I;
+- HAVO 2026-I and 2026-II;
+- VWO 2026-I and 2026-II.
+
+This is a useful synchronized subset, but it does not cover havo and vwo 2023–2026 and therefore cannot be the sole publication source.
+
+The active Examenverwerker branch \`bouw/examenverwerker-0.19-voorzichtig\` contains a manifest with **4,772 files** and a reviewed learning dataset with **16 fully processed exams**. It also contains twelve additional source/holdout directories; those twelve are not published as complete exams. The full sixteen-exam source set is the source used for the Bioscope rebuild.
+
+The source snapshot is pinned to commit:
+
+\`5d97a346394848f0079e6dd48cc83abf8022c629\`
+
+Manifest: \`examenverwerker/0.19/synced-data/sync-manifest.json\`  
+Learning data: \`examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json\`
+
+### 32.2 New Bioscope implementation branch
+
+A clean implementation branch was created from \`ontwikkeling/bioscope-v11-geintegreerd\`:
+
+\`bouw/examenoefenen-v13-brondata-clean\`
+
+This clean branch is intentionally based on v11 rather than the v12 staging branch. The v12 branch contains the rejected Claude export; that export is not copied into the clean branch and is not referenced by the rebuilt module.
+
+PR #48 remains paused and is not used as the implementation source. No merge or publication has taken place.
+
+### 32.3 Normalized module dataset
+
+The new runtime dataset is:
+
+\`exam-data/bioscope-2023-2026.json\`
+
+It is generated from the pinned Examenverwerker source and contains:
+- 16 exams: havo and vwo, 2023–2026;
+- 691 question records with answer models;
+- 346 reviewed context fragments;
+- 97 logical context groups;
+- 691 final selected question-fragment images;
+- 16 original opgaven PDFs and 16 correction-scheme PDFs;
+- 2 correction-scheme supplements;
+- 2 full answer/working appendices.
+
+The module groups context fragments that share one or more question numbers into a single logical context group. Every question is assigned to exactly one group; every original fragment image remains available within that group. The module uses the final \`selected-question\` image for each question. Two duplicate image variants in VWO 2026-I (questions 3 and 5) were visually compared and explicit file overrides were recorded in the builder and dataset audit.
+
+The full source images and PDFs are linked to the immutable source commit. The Bioscope repository therefore does not duplicate the full multi-hundred-megabyte Examenverwerker asset collection.
+
+### 32.4 Classification and answer-type safeguards
+
+The existing theme/concept rubric has **519 exact question-key matches** for 2024–2026. The crosswalk was checked by level, year, period and question number: no missing, duplicate or extra keys. Only this classification metadata is reused; no question text, answer model, image or exam record from the rejected Claude export is reused.
+
+The **172 questions from 2023** remain available for practice but are explicitly marked as not yet thematically classified. No theme or concept is inferred for them.
+
+There are **19 disagreements** between the reviewed question-type field and the answer-extraction answer-kind field. Both source values are retained. The module interaction type is derived from explicit options, closed-answer form and answer kind. Automatic checking is enabled only when the answer model contains one unambiguous answer letter. Open and closed responses are not automatically marked right or wrong.
+
+### 32.5 Files added or changed in the clean Bioscope branch
+
+- \`examenoefenen.html\`: standalone rebuild; no iframe and no old export loader.
+- \`exam-data/bioscope-2023-2026.json\`: normalized 16-exam dataset.
+- \`scripts/build-examenoefenen-data.mjs\`: reproducible builder from a local checkout of the pinned source branch.
+- \`docs/examenoefenen-brondata.md\`: source inventory, crosswalk and rebuild instructions.
+- \`scripts/validate-site.mjs\`: validates new dataset totals, question/context membership, images, documents and classification coverage while retaining separate legacy checks.
+- \`tests/examenoefenen-browser-test.cjs\`: Chromium coverage for the new data, context rendering, filters, open/closed/MCQ interaction, answer persistence, source PDFs and mobile layout.
+- \`.github/workflows/validate-site.yml\`: includes the new dataset and supports running browser checks on the isolated implementation branch.
+
+### 32.6 Current status and next actions
+
+The data extraction and normalization are complete. The clean implementation branch is not yet merged or live. The remaining work is to run the full GitHub Actions validation, resolve any failures, inspect the rendered module, and only then prepare a review PR.
+
+Do not switch the module back to \`exam-open.json\`, \`exam-mcq.json\`, the seven-exam \`examen-data\` snapshot, or the rejected Claude export. The pinned sixteen-exam Examenverwerker source and the normalized Bioscope dataset above remain the current data contract.
