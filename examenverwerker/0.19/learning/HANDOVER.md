@@ -1691,3 +1691,13 @@ Aanvullend op de steekproeven in §32.16 en §32.20 is de VWO 2026 tijdvak 1-con
 - De visuele controle ondersteunt de bestaande groepering van vragen 28–36. Er is geen reden om de bronselecties, vraagkoppelingen of builder te wijzigen.
 - Dit is een gerichte steekproef van één groep en geen bewijs dat alle selecties op dezelfde pagina inhoudelijk juist zijn.
 - Dataset, bronafbeeldingen, builder en rubricering zijn ongewijzigd gebleven.
+
+### 32.22 CI-scheiding legacy-herbouw en v13-oefendatabase (2026-12-10)
+
+Bij de PR-validatie van de bronbranch werd workflowrun #3168 (run-ID `48576410059`) onderzocht. De hoofdvalidatie en homepage-browsercontrole slaagden, maar de aparte job `reprocess` faalde in `scripts/validate-exam-snippets.py` nadat de oude PDF-/snippet-pipeline de legacy-export `exam-mcq.json` opnieuw had opgebouwd. De foutmeldingen betroffen ontbrekende of afwijkende theme-, concept- en end-rubriceringen in die legacy-export. Dit is niet de validatie van de nieuwe genormaliseerde databundel `exam-data/bioscope-2023-2026.json`; die controle is in dezelfde run geslaagd.
+
+De oorzaak van de onnodige koppeling is de brede CI-filter `exam_processing`, die ieder bestand onder `examenverwerker/**` als reden zag om de oude snippet-herbouw te starten. De oude render-/extractiescripts lezen de PDF's uit `examens/**` en gebruiken de gesynchroniseerde Examenverwerker-bronbestanden niet rechtstreeks. De nieuwe v13-builder gebruikt juist de vastgezette Examenverwerker-synchronisatie.
+
+Daarom is op de afzonderlijke v13-herbouwbranch `bouw/examenoefenen-v13-brondata-clean` de workflowfilter aangepast: `examenverwerker/**` blijft onderdeel van de bredere exam-/browsercontrole, maar triggert niet langer de legacy `exam_processing`-job. De onderbouwing is toegevoegd aan `docs/examenoefenen-brondata.md`. Commit op die branch: `367d8046f13814d8077f722a720bfe1da05f7731`; documentatiecommit: `934694e77837bfc5c25f061b245b7237b99b0113`.
+
+**Begrenzing:** dit verandert geen examendata, legacy-export, rubricering, vraagfragment of bronbestand. Het voorkomt uitsluitend dat wijzigingen in de nieuwe Examenverwerker-bron automatisch de afzonderlijke legacy-herbouw starten. De nieuwe dataset-builder, volledige datasetvalidatie en browserproef blijven actief. De wijziging staat in PR #49 (draft) en is nog niet geïntegreerd. De daaropvolgende PR-validatie moet bevestigen dat de workflowconfiguratie correct werkt.
