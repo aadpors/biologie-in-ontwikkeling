@@ -1427,3 +1427,23 @@ A draft review PR has been opened: **PR #49**, head \`bouw/examenoefenen-v13-bro
 - GitHub raw serves the PDF with \`application/octet-stream\` rather than a PDF-specific content type, so the test now verifies the actual \`%PDF-\` file signature.
 
 Both test assumptions have been corrected. The latest changes also test the direct full-page context PDF links and add a syntax check for the reproducible data builder. A fresh complete run is still required before the PR is considered validated.
+
+
+### 32.8 Final validation result (2026-12-10)
+
+The source-page audit found page numbers for **327 of the 346 context fragments**. This gives **90 context groups** direct page-anchored links to the full original PDF page. The remaining **7 groups** have no reliable page number in the reviewed selection and therefore show a direct link to the complete opgaven PDF instead. The fragment crops never replace the original full-page source.
+
+The final PR validation run is **#3143** on head commit \`1fccb469abdf4aded81e04384a435912acfdd733\`. All applicable jobs completed successfully:
+- publication/frontend validation;
+- reproducible builder syntax check;
+- checkout of the pinned Examenverwerker source manifest and learning dataset;
+- exact rebuild and byte-for-byte comparison of \`exam-data/bioscope-2023-2026.json\`;
+- existing exam asset/image validation;
+- Bioscope library relevance audit;
+- hidden exam-management JavaScript validation;
+- homepage Chromium test;
+- rebuilt exam practice Chromium test.
+
+The browser test confirmed 691 questions, 97 context groups, 346 context fragments, 519 classified questions and 172 unclassified 2023 questions. It also loaded the selected context/question images, opened an original PDF successfully (HTTP 200), tested full-page links and the no-page-number PDF fallback, exercised open/closed/multiple-choice answers and persistence, and found no browser errors or horizontal overflow at 390 px.
+
+PR #49 remains a **draft** and is now targeted at \`ontwikkeling/bioscope-v11-geintegreerd\`. It contains seven files only. It has not been merged or published. PR #48 remains paused.
