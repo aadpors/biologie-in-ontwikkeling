@@ -1,0 +1,368 @@
+import fs from "node:fs";
+import path from "node:path";
+import { createHash } from "node:crypto";
+import assert from "node:assert/strict";
+
+const [sourceRootArg, sourceCommit, outputArg] = process.argv.slice(2);
+if (!sourceRootArg || !sourceCommit) {
+  console.error("Gebruik: node scripts/build-examenoefenen-data.mjs <pad-naar-synced-data> <bron-commit-sha> [uitvoerbestand]");
+  process.exit(2);
+}
+
+const sourceRoot = path.resolve(sourceRootArg);
+const outputPath = path.resolve(outputArg || "exam-data/bioscope-2023-2026.json");
+const repository = process.env.EXAM_DATA_REPOSITORY || "aadpors/biologie-in-ontwikkeling";
+const sourceBranch = process.env.EXAM_DATA_SOURCE_BRANCH || "bouw/examenverwerker-0.19-voorzichtig";
+const rubricPath = path.resolve("scripts/exam-rubricering.json");
+const manifestPath = path.join(sourceRoot, "sync-manifest.json");
+const learningPath = path.join(sourceRoot, "learning", "examenverwerker-leerdataset.json");
+
+const manifestText = fs.readFileSync(manifestPath, "utf8");
+const learningText = fs.readFileSync(learningPath, "utf8");
+const rubricText = fs.readFileSync(rubricPath, "utf8");
+const manifest = JSON.parse(manifestText);
+const learning = JSON.parse(learningText);
+const rubric = JSON.parse(rubricText);
+
+function gitBlobSha(content) {
+  const bytes = Buffer.from(content, "utf8");
+  return createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
+}
+function pad(number) { return String(number).padStart(2, "0"); }
+function root(parent, index) { return parent[index] === index ? index : (parent[index] = root(parent, parent[index])); }
+function join(parent, left, right) {
+  left = root(parent, left);
+  right = root(parent, right);
+  if (left !== right) parent[right] = left;
+}
+function rangeLabel(numbers) {
+  const sorted = [...new Set(numbers)].sort((a, b) => a - b);
+  if (sorted.length === 1) return String(sorted[0]);
+  const ranges = [];
+  let start = sorted[0], previous = sorted[0];
+  for (let i = 1; i < sorted.length; i++) {
+    if (sorted[i] === previous + 1) { previous = sorted[i]; continue; }
+    ranges.push(start === previous ? String(start) : start + "–" + previous);
+    start = previous = sorted[i];
+  }
+  ranges.push(start === previous ? String(start) : start + "–" + previous);
+  return ranges.join(", ");
+}
+
+const rubricByKey = new Map(rubric.map(item => [
+  String(item.id).replace(/-(?:open|mcq)-(?=\d+$)/, "-"),
+  item
+]));
+const rawBase = "https://raw.githubusercontent.com/" + repository + "/" + sourceCommit +
+  "/examenverwerker/0.19/synced-data/exams/";
+const selectedQuestionOverrides = {
+  "564b6b3a936efeb7cc0b": {
+    "3": "selected-question-03-0b5bcb7ac78a.png",
+    "5": "selected-question-05-d563e8440883.png"
+  }
+};
+const examOrder = { havo: 0, vwo: 1 };
+const sourceExams = [...learning.exams].sort((a, b) =>
+  examOrder[a.metadata.level] - examOrder[b.metadata.level] ||
+  a.metadata.year - b.metadata.year ||
+  a.metadata.period - b.metadata.period
+);
+assert.equal(manifest.file_count, 4772, "De gebruikte broninventaris wijkt af; controleer of de volledige synchronisatiebranch is uitgecheckt");
+assert.equal(manifest.files.length, manifest.file_count, "Het bronmanifest bevat niet het opgegeven aantal bestanden");
+assert.equal(sourceExams.length, 16, "De gepubliceerde bronset moet zestien volledig verwerkte examens bevatten");
+assert.equal(rubricByKey.size, 519, "De bestaande rubricering moet 519 unieke vraagkoppelingen bevatten");
+
+const exams = [];
+const contextGroups = [];
+const questions = [];
+let contextFragmentCount = 0;
+let questionTypeMismatchCount = 0;
+
+for (const exam of sourceExams) {
+  const examKey = exam.exam_key;
+  const metadata = exam.metadata;
+  const examId = metadata.level + "-" + metadata.year + "-t" + metadata.period;
+  const prefix = "exams/" + examKey + "/";
+  const files = manifest.files
+    .filter(file => file.path.startsWith(prefix))
+    .map(file => file.path.slice(prefix.length));
+  const fileSet = new Set(files);
+
+  const sourceDocuments = files.filter(file => /^sources\/.*\.pdf$/i.test(file)).map(file => {
+    const filename = path.basename(file);
+    const exactType = metadata.document_types?.[filename];
+    const caseInsensitiveType = Object.entries(metadata.document_types || {})
+      .find(([name]) => name.toLowerCase() === filename.toLowerCase())?.[1];
+    const type = exactType || caseInsensitiveType || "overig";
+    const labels = {
+      opgaven: "Opgavenboekje (PDF)",
+      correctievoorschrift: "Correctievoorschrift (PDF)",
+      aanvulling_correctievoorschrift: "Aanvulling correctievoorschrift (PDF)",
+      uitwerkbijlage: "Volledige uitwerkbijlage (PDF)"
+    };
+    return {
+      type,
+      label: labels[type] || "Examenmateriaal (PDF)",
+      filename,
+      url: rawBase + examKey + "/" + file
+    };
+  }).sort((a, b) => {
+    const order = { opgaven: 0, correctievoorschrift: 1, aanvulling_correctievoorschrift: 2, uitwerkbijlage: 3 };
+    return (order[a.type] ?? 9) - (order[b.type] ?? 9);
+  });
+
+  const contextRecords = exam.steps.snippets.evidence.contexts || [];
+  const contextSelections = exam.steps.opgaven_fragments.evidence.stitched_selections
+    .filter(selection => selection.type === "context");
+  assert.equal(contextRecords.length, contextSelections.length, examId + ": contextrecords en contextselecties verschillen");
+
+  const fragments = contextRecords.map((record, index) => {
+    const selection = contextSelections[index];
+    assert.equal(record.id, selection.id, examId + ": contextvolgorde/ID wijkt af bij fragment " + (index + 1));
+    const relativePath = "derived/contexts/selected-context-" + pad(index + 1) + ".png";
+    assert.ok(fileSet.has(relativePath), examId + ": contextafbeelding ontbreekt: " + relativePath);
+    return {
+      id: record.id,
+      questionNumbers: [...(selection.question_numbers || [])].sort((a, b) => a - b),
+      pageNumber: selection.page_number ?? null,
+      top: selection.top ?? null,
+      bottom: selection.bottom ?? null,
+      imageUrl: rawBase + examKey + "/" + relativePath,
+      order: index + 1
+    };
+  });
+  contextFragmentCount += fragments.length;
+
+  const parent = fragments.map((_, index) => index);
+  for (let left = 0; left < fragments.length; left++) {
+    for (let right = left + 1; right < fragments.length; right++) {
+      const questionSet = new Set(fragments[left].questionNumbers);
+      if (fragments[right].questionNumbers.some(number => questionSet.has(number))) {
+        join(parent, left, right);
+      }
+    }
+  }
+  const components = new Map();
+  fragments.forEach((fragment, index) => {
+    const component = root(parent, index);
+    if (!components.has(component)) components.set(component, []);
+    components.get(component).push(fragment);
+  });
+  const groupedFragments = [...components.values()].map(items => ({
+    fragments: items.sort((a, b) => a.order - b.order),
+    questionNumbers: [...new Set(items.flatMap(item => item.questionNumbers))].sort((a, b) => a - b)
+  })).sort((a, b) => a.questionNumbers[0] - b.questionNumbers[0]);
+
+  const groupIdByQuestion = new Map();
+  const examGroups = groupedFragments.map((group, index) => {
+    const id = examKey + "-context-" + pad(index + 1);
+    for (const number of group.questionNumbers) {
+      assert.ok(!groupIdByQuestion.has(number), examId + ": vraag " + number + " hoort bij meerdere contextgroepen");
+      groupIdByQuestion.set(number, id);
+    }
+    return {
+      id,
+      examKey,
+      examId,
+      level: metadata.level,
+      year: metadata.year,
+      period: metadata.period,
+      title: "Context bij vragen " + rangeLabel(group.questionNumbers),
+      description: "Oorspronkelijke examencontext · " + group.fragments.length +
+        " contextfragment" + (group.fragments.length === 1 ? "" : "en"),
+      questionNumbers: group.questionNumbers,
+      questionIds: [],
+      sourcePages: [...new Set(group.fragments.map(fragment => fragment.pageNumber)
+        .filter(Number.isInteger))].sort((a, b) => a - b),
+      fragments: group.fragments
+    };
+  });
+
+  const analyses = new Map(exam.steps.opgaven_analyse.evidence.questions
+    .map(question => [question.question_number, question]));
+  const answerQuestions = exam.steps.antwoorden.evidence.questions || [];
+  for (const answer of answerQuestions) {
+    const number = answer.question_number;
+    const analysis = analyses.get(number);
+    assert.ok(analysis, examId + ": vraaganalyse ontbreekt voor vraag " + number);
+    const imagePrefix = "selected-question-" + pad(number);
+    const candidates = files.filter(file =>
+      file.startsWith("derived/opgaven_fragments/" + imagePrefix) && file.endsWith(".png")
+    ).map(file => path.basename(file));
+
+    let selectedImage = selectedQuestionOverrides[examKey]?.[number] || null;
+    if (!selectedImage) {
+      const unhashed = candidates.filter(name => name === imagePrefix + ".png");
+      const hashed = candidates.filter(name => name !== imagePrefix + ".png");
+      if (unhashed.length === 1) selectedImage = unhashed[0];
+      else if (unhashed.length === 0 && hashed.length === 1) selectedImage = hashed[0];
+      else {
+        throw new Error(examId + ": vraag " + number + " heeft geen unieke definitieve vraagafbeelding: " + candidates.join(", "));
+      }
+    }
+    assert.ok(fileSet.has("derived/opgaven_fragments/" + selectedImage),
+      examId + ": geselecteerde vraagafbeelding ontbreekt: " + selectedImage);
+
+    const sourcePages = files.map(file => {
+      const match = file.match(/^derived\/opgaven_fragments\/question-(\d+)-\1-page-(\d+)\.png$/);
+      return match && Number(match[1]) === number ? Number(match[2]) : null;
+    }).filter(Number.isInteger).sort((a, b) => a - b);
+
+    const answerText = String(answer.answer_text ?? "");
+    const answerLetter = /^[A-F]$/i.test(answerText.trim()) ? answerText.trim().toUpperCase() : null;
+    const options = analysis.options || [];
+    let interactionType;
+    if (options.length >= 2 || (answer.answer_kind === "meerkeuze" && answerLetter)) {
+      interactionType = "meerkeuze";
+    } else if (analysis.question_type === "gesloten" || answer.answer_kind === "gesloten" || analysis.closed_answer_form) {
+      interactionType = "gesloten";
+    } else {
+      interactionType = "open";
+    }
+
+    const rubricKey = (metadata.level === "havo" ? "ha" : "vw") +
+      String(metadata.year).slice(-2) + "t" + metadata.period + "-" + number;
+    const rubricItem = rubricByKey.get(rubricKey);
+    const questionId = examId + "-q" + pad(number);
+    const contextGroupId = groupIdByQuestion.get(number);
+    assert.ok(contextGroupId, examId + ": vraag " + number + " heeft geen contextgroep");
+
+    const question = {
+      id: questionId,
+      examKey,
+      examId,
+      level: metadata.level,
+      year: metadata.year,
+      period: metadata.period,
+      number,
+      questionType: analysis.question_type || null,
+      answerKind: answer.answer_kind || null,
+      interactionType,
+      closedAnswerForm: analysis.closed_answer_form || null,
+      maxPoints: analysis.max_points ?? answer.opgaven_max_points ?? answer.cv_max_points ?? null,
+      options,
+      optionsReviewed: Boolean(analysis.options_reviewed),
+      answerText,
+      cvMaxPoints: answer.cv_max_points ?? null,
+      opgavenMaxPoints: answer.opgaven_max_points ?? null,
+      pointsMatch: answer.points_match ?? null,
+      supplementPages: answer.supplement_pages || [],
+      correctAnswerLetter: interactionType === "meerkeuze" && answerLetter ? answerLetter : null,
+      classification: rubricItem ? {
+        status: "classified",
+        theme: rubricItem.theme,
+        concept: rubricItem.concept,
+        end: rubricItem.end || null,
+        source: "existing-rubric-2024-2026"
+      } : {
+        status: "not_classified",
+        theme: null,
+        concept: null,
+        end: null,
+        source: null
+      },
+      classificationConflict: analysis.question_type !== answer.answer_kind,
+      contextGroupId,
+      sourcePages,
+      questionImages: [{
+        url: rawBase + examKey + "/derived/opgaven_fragments/" + selectedImage,
+        kind: "selected-question"
+      }]
+    };
+    if (question.classificationConflict) questionTypeMismatchCount++;
+    questions.push(question);
+    examGroups.find(group => group.id === contextGroupId).questionIds.push(questionId);
+  }
+
+  for (const group of examGroups) {
+    group.questionIds.sort((a, b) =>
+      Number(a.slice(a.lastIndexOf("q") + 1)) - Number(b.slice(b.lastIndexOf("q") + 1))
+    );
+  }
+  contextGroups.push(...examGroups);
+  exams.push({
+    examKey,
+    examId,
+    level: metadata.level,
+    year: metadata.year,
+    period: metadata.period,
+    questionCount: answerQuestions.length,
+    contextFragmentCount: fragments.length,
+    contextGroupCount: examGroups.length,
+    sourceDocuments
+  });
+}
+
+assert.equal(questions.length, 691, "Verwacht 691 vragen");
+assert.equal(contextFragmentCount, 346, "Verwacht 346 contextfragmenten");
+assert.equal(contextGroups.length, 97, "Verwacht 97 logische contextgroepen");
+assert.equal(questions.filter(question => question.classification.status === "classified").length, 519);
+assert.equal(questions.filter(question => question.classification.status === "not_classified").length, 172);
+assert.equal(questionTypeMismatchCount, 19);
+assert.equal(questions.filter(question => question.questionImages.length === 1).length, 691);
+const groupedQuestionIds = contextGroups.flatMap(group => group.questionIds);
+assert.equal(groupedQuestionIds.length, questions.length, "Niet iedere vraag is aan een contextgroep gekoppeld");
+assert.equal(new Set(groupedQuestionIds).size, questions.length, "Een vraag is dubbel in contextgroepen opgenomen");
+assert.deepEqual(new Set(groupedQuestionIds), new Set(questions.map(question => question.id)), "Contextgroepen en vraaginventaris zijn niet gelijk");
+const documentCounts = {};
+for (const exam of exams) for (const document of exam.sourceDocuments) documentCounts[document.type] = (documentCounts[document.type] || 0) + 1;
+assert.equal(documentCounts.opgaven, 16, "Niet alle originele opgavenbestanden zijn gekoppeld");
+assert.equal(documentCounts.correctievoorschrift, 16, "Niet alle correctievoorschriften zijn gekoppeld");
+assert.equal(documentCounts.aanvulling_correctievoorschrift, 2, "De twee aanvullingen op correctievoorschriften ontbreken");
+assert.equal(documentCounts.uitwerkbijlage, 2, "De twee uitwerkbijlagen ontbreken");
+
+const bundle = {
+  schemaVersion: "1.0",
+  dataVersion: new Date().toISOString().slice(0, 10) + "-v2",
+  source: {
+    repository,
+    branch: sourceBranch,
+    commit: sourceCommit,
+    manifestPath: "examenverwerker/0.19/synced-data/sync-manifest.json",
+    manifestSha: gitBlobSha(manifestText),
+    manifestFileCount: manifest.file_count,
+    learningDatasetPath: "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+    learningDatasetSha: gitBlobSha(learningText),
+    rubricPath: "scripts/exam-rubricering.json",
+    rubricSha: gitBlobSha(rubricText)
+  },
+  totals: {
+    examCount: exams.length,
+    questionCount: questions.length,
+    contextFragmentCount,
+    contextGroupCount: contextGroups.length,
+    questionImageCount: questions.reduce((sum, question) => sum + question.questionImages.length, 0),
+    classifiedQuestionCount: questions.filter(question => question.classification.status === "classified").length,
+    unclassifiedQuestionCount: questions.filter(question => question.classification.status === "not_classified").length,
+    questionTypeMismatchCount
+  },
+  audit: {
+    allQuestionsHaveSelectedImages: true,
+    allQuestionsHaveContext: true,
+    allContextFragmentsHaveImages: true,
+    contextFragmentIdsMatchReviewedContextRecords: true,
+    questionAndAnswerRecordsJoinedByQuestionNumber: true,
+    allQuestionNumbersBelongToExactlyOneContextGroup: true,
+    themeRubricExactMatches: 519,
+    unclassified2023Questions: 172,
+    answerTypeConflictsPreserved: true,
+    automaticGradingOnlyForSingleLetterAnswers: true,
+    questionImageOverrides: {
+      "vwo-2026-t1-q03": "selected-question-03-0b5bcb7ac78a.png",
+      "vwo-2026-t1-q05": "selected-question-05-d563e8440883.png"
+    }
+  },
+  exams,
+  contextGroups,
+  questions
+};
+
+fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+fs.writeFileSync(outputPath, JSON.stringify(bundle, null, 2) + "\n", "utf8");
+console.log(JSON.stringify({
+  outputPath,
+  bytes: fs.statSync(outputPath).size,
+  totals: bundle.totals,
+  sourceCommit,
+  sourceBranch
+}, null, 2));
