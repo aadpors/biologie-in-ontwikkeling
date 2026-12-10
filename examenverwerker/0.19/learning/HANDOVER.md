@@ -1599,3 +1599,18 @@ De desktop- en mobiele screenshots van beide groepen zijn handmatig geopend en b
 Reviewartifact **exam-practice-browser-review**, ID `16403505052`, bevat zes screenshots: desktop en mobiel van de beginsituatie, de zeven-fragmentgroep en de twee-fragmentgroep. Beschikbaar tot **17 december 2026**. [Artifact in workflowrun #3163](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/48540352128/artifacts/16403505052).
 
 **Beoordeling:** de technische validatie en de aanvullende visuele steekproef van zowel een compacte als een complexe contextgroep zijn geslaagd. De dekking blijft een steekproef, geen handmatige inspectie van alle 97 groepen. De data is ongewijzigd. PR #49 blijft draft en is niet samengevoegd of gepubliceerd; voor een volgende stap resteert een bredere inhoudelijke controle van de contextindeling en een besluit over het review-/integratiemoment.
+
+
+### 32.17 Volledige structurele audit van alle contextgroepen (2026-12-10)
+
+Naast de visuele steekproef is de volledige genormaliseerde dataset `exam-data/bioscope-2023-2026.json` op de PR-branch structureel doorgelicht. Resultaat:
+- alle **97 contextgroepen** bevatten samen exact **691 vraag-ID's**;
+- alle **691 vragen** komen precies één keer in een contextgroep voor;
+- geen ontbrekende of onbekende vraag-ID's;
+- geen contextgroep met een onderbroken vraagnummerreeks;
+- geen contextfragment dat vraag­nummers buiten de eigen contextgroep claimt;
+- fragmentverdeling: 26 groepen met 2 fragmenten, 26 met 3, 19 met 4, 19 met 5, 4 met 6 en 3 met 7 fragmenten.
+
+Deze controle bevestigt de relationele consistentie van de groepsindeling, niet de semantische juistheid van iedere contextgrens. Daarvoor blijft de oorspronkelijke examenpagina en inhoudelijke beoordeling leidend. De visuele steekproef uit §32.16 vormt aanvullend bewijs voor twee uiteenlopende groepsgroottes.
+
+De handover-update van §32.16 triggert ook de reguliere Examenverwerker-bronworkflow **#3068** (run-ID `48541803234`). Deze workflow controleert de Examenverwerker-bronbranch; hij is gescheiden van de geslaagde Bioscope-validatie #3163. De status van #3068 moet afzonderlijk worden gevolgd.
