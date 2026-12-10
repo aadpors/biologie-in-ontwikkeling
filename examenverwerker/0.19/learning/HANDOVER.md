@@ -1416,3 +1416,14 @@ There are **19 disagreements** between the reviewed question-type field and the 
 The data extraction and normalization are complete. The clean implementation branch is not yet merged or live. The remaining work is to run the full GitHub Actions validation, resolve any failures, inspect the rendered module, and only then prepare a review PR.
 
 Do not switch the module back to \`exam-open.json\`, \`exam-mcq.json\`, the seven-exam \`examen-data\` snapshot, or the rejected Claude export. The pinned sixteen-exam Examenverwerker source and the normalized Bioscope dataset above remain the current data contract.
+
+
+### 32.7 Full-page context access and PR validation
+
+The rebuilt context view retains every selected context-fragment image and now also exposes direct links to the corresponding **full pages in the original opgaven PDF**. Each link uses the reviewed source-page number from the Examenverwerker context selection. The crop is therefore supplementary; it does not replace the full-page source.
+
+A draft review PR has been opened: **PR #49**, head \`bouw/examenoefenen-v13-brondata-clean\`. The first validation run passed the data/frontend validator, legacy exam-asset checks, hidden exam-management JavaScript check and homepage browser check. The practice-module browser test exposed two test-only assumptions:
+- the page renders one context group at a time, so the 172 unclassified questions must be counted through the module state, not the current DOM;
+- GitHub raw serves the PDF with \`application/octet-stream\` rather than a PDF-specific content type, so the test now verifies the actual \`%PDF-\` file signature.
+
+Both test assumptions have been corrected. The latest changes also test the direct full-page context PDF links and add a syntax check for the reproducible data builder. A fresh complete run is still required before the PR is considered validated.
