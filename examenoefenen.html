@@ -393,8 +393,9 @@ function render(){
  const meta='<div class="context-meta"><span>'+esc(group.level.toUpperCase())+'</span><span>'+group.year+'</span><span>Tijdvak '+group.period+'</span><span class="context-count">'+group.questions.length+' relevante '+(group.questions.length===1?"vraag":"vragen")+'</span>'+(pages.length?'<span>Bronpagina'+(pages.length===1?" ":"’s ")+pages.join(", ")+'</span>':"")+'</div>';
  const contextImages=(group.context.fragments||[]).map((fragment,i)=>'<figure class="context-fragment"><img src="'+esc(fragment.imageUrl)+'" alt="Contextfragment '+(i+1)+' bij '+esc(group.context.title)+'" loading="lazy"><figcaption>Contextfragment '+(i+1)+' van '+group.context.fragments.length+(fragment.pageNumber?" · bronpagina "+fragment.pageNumber:"")+'</figcaption></figure>').join("");
  const opgavenDocument=(group.sourceDocuments||[]).find(document=>document.type==="opgaven");
- const contextPageLinks=opgavenDocument?pages.map(page=>'<a href="'+esc(opgavenDocument.url+"#page="+page)+'" target="_blank" rel="noopener">Volledige examenpagina '+page+' ↗</a>').join('<span aria-hidden="true">·</span>'):"";
- const contextSourceMarkup=contextPageLinks?'<div class="context-source-links"><span>Volledige contextpagina’s:</span>'+contextPageLinks+'</div>':"";
+ const contextPageLinks=opgavenDocument?(pages.length?pages.map(page=>'<a href="'+esc(opgavenDocument.url+"#page="+page)+'" target="_blank" rel="noopener">Volledige examenpagina '+page+' ↗</a>').join('<span aria-hidden="true">·</span>'):'<a href="'+esc(opgavenDocument.url)+'" target="_blank" rel="noopener">Volledig opgavenboekje (PDF) ↗</a>'):"";
+ const contextSourceLabel=pages.length?"Volledige contextpagina’s:":"Volledige examenbron:";
+ const contextSourceMarkup=contextPageLinks?'<div class="context-source-links"><span>'+contextSourceLabel+'</span>'+contextPageLinks+'</div>':"";
  const questions=group.questions.map(renderQuestion).join("");
  $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'"><header class="context-group-heading"><div class="context-kicker">Contextgroep '+String(index).padStart(2,"0")+' · '+esc(group.examId)+'</div><h2>'+esc(group.context.title)+'</h2><p class="context-description">'+esc(group.context.description||"Bijbehorende examenvragen uit deze contextgroep.")+'</p>'+meta+'</header><div class="context-fragments">'+contextImages+'</div>'+contextSourceMarkup+'<div class="group-questions">'+questions+'</div></article>';
  bindQuestionControls(group);updateDotStates();
@@ -506,7 +507,7 @@ $("nextContext").addEventListener("click",()=>{if(state.currentIndex<state.filte
 window.BioScopeExam={
  snapshot:()=>({totalQuestions:state.allQuestions.length,totalGroups:state.allGroups.length,filteredQuestions:selectedQuestions().length,filteredGroups:state.filteredGroups.length,currentIndex:state.currentIndex}),
  getCurrentGroup:()=>state.filteredGroups[state.currentIndex]||null,
- getFilteredGroups:()=>state.filteredGroups.map(group=>({id:group.id,title:group.context.title,questionIds:group.questions.map(q=>q.id),types:group.questions.map(q=>q.interactionType),themes:group.questions.map(q=>q.classification.theme),concepts:group.questions.map(q=>q.classification.concept)}))
+ getFilteredGroups:()=>state.filteredGroups.map(group=>({id:group.id,title:group.context.title,questionIds:group.questions.map(q=>q.id),types:group.questions.map(q=>q.interactionType),themes:group.questions.map(q=>q.classification.theme),concepts:group.questions.map(q=>q.classification.concept),sourcePages:group.context.source_pages||[]}))
 };
 loadDataset();
 </script>
