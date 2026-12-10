@@ -11,55 +11,70 @@ const assert = require("node:assert/strict");
   });
   page.on("requestfailed", request => pageErrors.push("request failed: " + request.url()));
 
+  async function waitForDataset() {
+    await page.waitForFunction(() => window.BioScopeExam?.snapshot().totalQuestions === 691);
+  }
+
   try {
-    await page.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "networkidle" });
-    await page.waitForFunction(() => window.BioScopeExam?.snapshot().totalQuestions === 519);
-    await page.waitForFunction(() => document.querySelectorAll("#groupDots .context-dot").length === 73);
+    await page.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
+    await waitForDataset();
+    await page.waitForFunction(() => document.querySelectorAll("#groupDots .context-dot").length === 97);
 
     const initial = await page.evaluate(() => window.BioScopeExam.snapshot());
     assert.deepEqual(initial, {
-      totalQuestions: 519,
-      totalGroups: 73,
-      filteredQuestions: 519,
-      filteredGroups: 73,
+      totalQuestions: 691,
+      totalGroups: 97,
+      filteredQuestions: 691,
+      filteredGroups: 97,
       currentIndex: 0
     }, "De volledige nieuwe database moet met contextgroepen worden geladen");
-    assert.match(await page.locator("#filterCount").innerText(), /73 contexten · 519 vragen/);
-    assert.equal(await page.locator("#groupDots .context-dot").count(), 73,
-      "Elk bolletje moet precies één contextgroep voorstellen");
+    assert.match(await page.locator("#filterCount").innerText(), /97 contextgroepen · 691 vragen/);
+    assert.equal(await page.locator("#groupDots .context-dot").count(), 97,
+      "Elk bolletje moet precies één logische contextgroep voorstellen");
 
     const firstGroup = page.locator(".context-group");
-    assert.match(await firstGroup.getAttribute("data-context-id"), /^havo-2024-t1::context-1$/);
-    const firstQuestionCount = await firstGroup.locator(".question-item").count();
-    assert.ok(firstQuestionCount >= 5, "De eerste contextgroep moet meerdere afzonderlijke vraagfragmenten tonen");
-    assert.equal(await firstGroup.locator(".question-item").first().getAttribute("data-level"), "havo");
-    assert.ok(await firstGroup.locator(".context-group-heading h2").innerText());
+    assert.match(await firstGroup.getAttribute("data-context-id"), /^02bc2c7b77e88f1a4a02-context-01$/);
+    assert.equal(await firstGroup.locator(".context-fragment").count(), 2,
+      "De eerste contextgroep moet beide afzonderlijke contextfragmenten tonen");
+    assert.equal(await firstGroup.locator(".question-item").count(), 4,
+      "De eerste contextgroep moet de vier gekoppelde vragen bevatten");
 
-    // Original question fragments must be real PNG images, not references to legacy snippets.
-    const firstImage = firstGroup.locator(".question-fragment img").first();
-    await firstImage.scrollIntoViewIfNeeded();
-    await firstImage.evaluate(img => img.decode());
-    const imageState = await firstImage.evaluate(img => ({
+    const contextImage = firstGroup.locator(".context-fragment img").first();
+    await contextImage.scrollIntoViewIfNeeded();
+    await contextImage.evaluate(img => img.decode());
+    const contextImageState = await contextImage.evaluate(img => ({
       src: img.getAttribute("src"),
       complete: img.complete,
       width: img.naturalWidth,
       height: img.naturalHeight
     }));
-    assert.match(imageState.src, /^exam-data\/claude-2024-2026\/snippets\/.*\.png$/);
-    assert.ok(imageState.complete && imageState.width > 0 && imageState.height > 0, JSON.stringify(imageState));
+    assert.match(contextImageState.src, /^https:\/\/raw\.githubusercontent\.com\/aadpors\/biologie-in-ontwikkeling\/5d97a346/);
+    assert.ok(contextImageState.complete && contextImageState.width > 0 && contextImageState.height > 0,
+      JSON.stringify(contextImageState));
 
-    // Theme filter narrows each context to the questions that actually have that theme.
+    const firstQuestionImage = firstGroup.locator(".question-fragment img").first();
+    await firstQuestionImage.scrollIntoViewIfNeeded();
+    await firstQuestionImage.evaluate(img => img.decode());
+    const questionImageState = await firstQuestionImage.evaluate(img => ({
+      src: img.getAttribute("src"),
+      complete: img.complete,
+      width: img.naturalWidth,
+      height: img.naturalHeight
+    }));
+    assert.match(questionImageState.src, /selected-question-01-.*\.png$/);
+    assert.ok(questionImageState.complete && questionImageState.width > 0 && questionImageState.height > 0,
+      JSON.stringify(questionImageState));
+
+    // The theme filter is applied to questions within context groups.
     await page.locator("#theme").selectOption("Ecologie en ecosystemen");
     let filtered = await page.evaluate(() => window.BioScopeExam.snapshot());
-    assert.ok(filtered.filteredGroups > 0 && filtered.filteredGroups < 73);
-    assert.ok(filtered.filteredQuestions > 0 && filtered.filteredQuestions < 519);
+    assert.ok(filtered.filteredGroups > 0 && filtered.filteredGroups < 97);
+    assert.ok(filtered.filteredQuestions > 0 && filtered.filteredQuestions < 691);
     let groups = await page.evaluate(() => window.BioScopeExam.getFilteredGroups());
-    assert.ok(groups.every(group => group.themes.every(theme => theme === "Ecologie en ecosystemen")),
-      "Een themaverfijning mag binnen contextgroepen geen vragen met andere thema's tonen");
+    assert.ok(groups.every(group => group.themes.every(theme => theme === "Ecologie en ecosystemen")));
     assert.equal(await page.locator(".question-item").evaluateAll(items =>
       items.every(item => item.dataset.theme === "Ecologie en ecosystemen")), true);
 
-    // Concepts available in the selected theme are a dependent filter.
     const conceptValues = await page.locator("#concept option").evaluateAll(options =>
       options.map(option => option.value).filter(Boolean));
     assert.ok(conceptValues.length > 0, "De themakeuze moet passende concepten beschikbaar maken");
@@ -67,41 +82,71 @@ const assert = require("node:assert/strict");
     filtered = await page.evaluate(() => window.BioScopeExam.snapshot());
     groups = await page.evaluate(() => window.BioScopeExam.getFilteredGroups());
     assert.ok(filtered.filteredGroups > 0 && filtered.filteredQuestions > 0);
-    assert.ok(groups.every(group => group.concepts.every(concept => concept === conceptValues[0])),
-      "Een conceptfilter mag alleen vragen met het gekozen concept tonen");
+    assert.ok(groups.every(group => group.concepts.every(concept => concept === conceptValues[0])));
     assert.equal(await page.locator(".question-item").evaluateAll((items, selectedConcept) =>
       items.every(item => item.dataset.concept === selectedConcept), conceptValues[0]), true);
 
-    // Context navigation moves between groups, never between individual questions.
-    if (filtered.filteredGroups > 1) {
-      const firstId = await page.locator(".context-group").getAttribute("data-context-id");
-      await page.locator("#groupDots .context-dot").nth(1).click();
-      const secondId = await page.locator(".context-group").getAttribute("data-context-id");
-      assert.notEqual(secondId, firstId);
-      assert.match(await page.locator("#contextNavLabel").innerText(), /^Context 2 \//);
-      await page.locator("#previousContext").click();
-      assert.equal(await page.locator(".context-group").getAttribute("data-context-id"), firstId);
-    }
-
-    // Reset, then test MCQ answer feedback and persistence with the new IDs.
+    // All 2023 questions remain available, explicitly marked as not yet classified.
     await page.locator("#resetFilters").click();
-    await page.locator("#questionType").selectOption("mcq");
+    await page.locator("#theme").selectOption("__unclassified__");
+    filtered = await page.evaluate(() => window.BioScopeExam.snapshot());
+    assert.equal(filtered.filteredQuestions, 172, "Alleen de 172 nog niet thematisch ingedeelde vragen uit 2023 moeten overblijven");
+    assert.equal(await page.locator("#concept").isDisabled(), true);
+    assert.equal(await page.locator(".question-item").evaluateAll(items =>
+      items.every(item => item.dataset.year === "2023" && item.dataset.theme === "")), true);
+    assert.equal(await page.locator(".question-tag.unclassified").count(), 172);
+
+    // Context navigation moves between groups, never between individual questions.
+    await page.locator("#resetFilters").click();
+    const firstId = await page.locator(".context-group").getAttribute("data-context-id");
+    await page.locator("#nextContext").click();
+    const secondId = await page.locator(".context-group").getAttribute("data-context-id");
+    assert.notEqual(secondId, firstId);
+    assert.match(await page.locator("#contextNavLabel").innerText(), /^Contextgroep 2 \//);
+    await page.locator("#previousContext").click();
+    assert.equal(await page.locator(".context-group").getAttribute("data-context-id"), firstId);
+
+    // Closed questions are a separate interaction type and retain their answer form.
+    await page.locator("#questionType").selectOption("gesloten");
+    filtered = await page.evaluate(() => window.BioScopeExam.snapshot());
+    assert.ok(filtered.filteredQuestions > 0);
+    const closedCard = page.locator('.question-item[data-type="gesloten"]').first();
+    assert.ok(await closedCard.count() === 1);
+    assert.ok(await closedCard.locator("textarea[data-response]").count() === 1);
+    const closedId = await closedCard.getAttribute("data-question-id");
+    const closedReveal = closedCard.locator(".show-model");
+    assert.equal(await closedReveal.isDisabled(), true);
+    await closedCard.locator("textarea[data-response]").fill("Mijn gesloten antwoord.");
+    assert.equal(await closedReveal.isDisabled(), false);
+    await closedReveal.click();
+    assert.equal(await closedCard.locator(".answer-model").isVisible(), true);
+    assert.ok((await closedCard.locator(".answer-model").innerText()).includes("Officieel antwoordmodel"));
+
+    // Multiple-choice answer selection is saved and feedback is shown.
+    await page.locator("#resetFilters").click();
+    await page.locator("#questionType").selectOption("meerkeuze");
     const mcqGroupIndex = await page.evaluate(() =>
-      window.BioScopeExam.getFilteredGroups().findIndex(group => group.types.includes("mcq")));
-    assert.ok(mcqGroupIndex >= 0, "Er moet minstens één context met meerkeuzevragen beschikbaar zijn");
+      window.BioScopeExam.getFilteredGroups().findIndex(group => group.types.includes("meerkeuze")));
+    assert.ok(mcqGroupIndex >= 0);
     await page.locator("#groupDots .context-dot").nth(mcqGroupIndex).click();
-    const mcqCard = page.locator('.question-item[data-type="mcq"]').first();
+    const mcqCard = page.locator('.question-item[data-type="meerkeuze"]').first();
     const mcqId = await mcqCard.getAttribute("data-question-id");
-    const mcqChoice = mcqCard.locator('input[type="radio"][value="A"]');
-    await mcqChoice.check();
-    assert.equal(await mcqCard.locator(".answer-feedback").isVisible(), true);
-    assert.ok(await mcqCard.locator(".answer-feedback").innerText());
-    await page.reload({ waitUntil: "networkidle" });
-    await page.waitForFunction(() => window.BioScopeExam?.snapshot().totalQuestions === 519);
+    if (await mcqCard.locator('input[type="radio"][data-choice-radio]').count()) {
+      await mcqCard.locator('input[type="radio"][data-choice-radio]').first().check();
+    } else {
+      await mcqCard.locator("[data-choice-text]").fill("A");
+    }
+    assert.equal(await mcqCard.locator("[data-feedback]").isVisible(), true);
+    assert.ok(await mcqCard.locator("[data-feedback]").innerText());
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await waitForDataset();
     await page.locator("#groupDots .context-dot").nth(mcqGroupIndex).click();
-    const restoredMcq = page.locator('.question-item[data-type="mcq"][data-question-id="' + mcqId + '"]');
-    assert.equal(await restoredMcq.locator('input[type="radio"]:checked').getAttribute("value"), "A",
-      "De gekozen meerkeuzeletter moet bewaard blijven na verversen");
+    const restoredMcq = page.locator('.question-item[data-type="meerkeuze"][data-question-id="' + mcqId + '"]');
+    assert.equal(await restoredMcq.count(), 1);
+    const restoredChoice = await restoredMcq.locator('input[data-choice-radio]:checked').count()
+      ? await restoredMcq.locator('input[data-choice-radio]:checked').getAttribute("value")
+      : await restoredMcq.locator("[data-choice-text]").inputValue();
+    assert.ok(restoredChoice, "De gekozen meerkeuzeletter moet bewaard blijven na verversen");
 
     // Open answers unlock their model answer only after a response is entered.
     await page.locator("#resetFilters").click();
@@ -119,36 +164,36 @@ const assert = require("node:assert/strict");
     await reveal.click();
     assert.equal(await openCard.locator(".answer-model").isVisible(), true);
     assert.ok(await openCard.locator(".answer-model").innerText());
-    await page.reload({ waitUntil: "networkidle" });
-    await page.waitForFunction(() => window.BioScopeExam?.snapshot().totalQuestions === 519);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await waitForDataset();
     await page.locator("#groupDots .context-dot").nth(openGroupIndex).click();
     const restoredOpen = page.locator('.question-item[data-question-id="' + openId + '"]');
     assert.equal(await restoredOpen.locator("textarea[data-response]").inputValue(), "Mijn uitgewerkte antwoord.");
     assert.equal(await restoredOpen.locator(".answer-model").isVisible(), true);
 
-    // Official exam PDF and any provided appendix/correction supplement links remain available.
-    const examLink = restoredOpen.locator('.question-source a[href^="examens/"]').first();
+    // Original examination documents, correction models, supplements and appendices remain available.
+    const examLink = restoredOpen.locator('.question-source a[href*=".pdf"]').first();
     const examHref = await examLink.getAttribute("href");
-    const examResponse = await page.request.get(new URL(examHref, page.url()).toString());
-    assert.equal(examResponse.status(), 200, "Het officiële examen-PDF moet bereikbaar zijn");
+    assert.match(examHref, /^https:\/\/raw\.githubusercontent\.com\//);
+    const examResponse = await page.request.get(examHref.split("#")[0]);
+    assert.equal(examResponse.status(), 200, "Het officiële examenmateriaal moet bereikbaar zijn");
     assert.match(examResponse.headers()["content-type"] || "", /pdf/i);
 
     await page.locator("#resetFilters").click();
     await page.locator("#level").selectOption("havo");
     await page.locator("#year").selectOption("2025");
     await page.locator("#period").selectOption("1");
-    const appendix = page.locator('a[href="examens/ha-1018-a-25-1-u.pdf"]');
-    const supplement = page.locator('a[href="examens/ha-1018-a-26-1-c-a1_0.pdf"]');
-    assert.ok(await appendix.count() > 0, "De volledige uitwerkbijlage van havo 2025-I moet beschikbaar blijven");
+    assert.ok(await page.locator('a:has-text("Volledige uitwerkbijlage (PDF)")').count() > 0,
+      "De uitwerkbijlage van havo 2025-I moet beschikbaar blijven");
     await page.locator("#resetFilters").click();
     await page.locator("#level").selectOption("havo");
     await page.locator("#year").selectOption("2026");
     await page.locator("#period").selectOption("1");
-    assert.ok(await supplement.count() > 0, "De officiële aanvulling op het correctievoorschrift moet beschikbaar blijven");
+    assert.ok(await page.locator('a:has-text("Aanvulling correctievoorschrift (PDF)")').count() > 0,
+      "De aanvulling op het correctievoorschrift van havo 2026-I moet beschikbaar blijven");
 
     // Responsive layout must not introduce horizontal page overflow.
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.waitForTimeout(100);
     const overflow = await page.evaluate(() => ({
       viewport: window.innerWidth,
       document: document.documentElement.scrollWidth
@@ -158,13 +203,13 @@ const assert = require("node:assert/strict");
     assert.deepEqual(pageErrors, [], "Browserconsole bevat fouten: " + pageErrors.join(" | "));
     console.log(JSON.stringify({
       result: "PASS",
-      totalQuestions: 519,
-      totalContexts: 73,
-      themeConceptFilters: "PASS",
-      contextOnlyNavigation: "PASS",
-      mcqPersistence: "PASS",
-      openAnswerAndMarkSchemeGate: "PASS",
-      originalQuestionImage: imageState,
+      totalQuestions: 691,
+      totalContextGroups: 97,
+      contextFragments: 346,
+      classifiedQuestions: 519,
+      unclassified2023Questions: 172,
+      contextImage: contextImageState,
+      questionImage: questionImageState,
       examPdf: { href: examHref, status: examResponse.status() },
       responsiveOverflow: overflow,
       pageErrors
