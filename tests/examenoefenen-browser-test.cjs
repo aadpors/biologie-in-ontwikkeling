@@ -119,6 +119,14 @@ fs.mkdirSync("artifacts", { recursive: true });
     assert.ok(complexImageAudit.every(img => img.loaded && img.renderedWidth <= img.naturalWidth + 1),
       "Alle fragmenten in de complexe contextgroep moeten geladen zijn en hun bronresolutie behouden: " + JSON.stringify(complexImageAudit));
     await page.screenshot({ path: "artifacts/examenoefenen-meerfragmenten.png", fullPage: true });
+    await page.setViewportSize({ width: 390, height: 844 });
+    const complexMobileWidth = await page.evaluate(() => ({
+      viewport: window.innerWidth, document: document.documentElement.scrollWidth
+    }));
+    assert.ok(complexMobileWidth.document <= complexMobileWidth.viewport + 1,
+      "Complexe contextgroep veroorzaakt geen horizontale overflow op mobiel: " + JSON.stringify(complexMobileWidth));
+    await page.screenshot({ path: "artifacts/examenoefenen-meerfragmenten-mobiel.png", fullPage: true });
+    await page.setViewportSize({ width: 1440, height: 1000 });
     await page.locator("#groupDots .context-dot").first().click();
 
     // Check every original PDF reference in all 16 exam records, not just the current sample.
@@ -293,6 +301,12 @@ fs.mkdirSync("artifacts", { recursive: true });
       contextImage: contextImageState,
       questionImage: questionImageState,
       imageLayout: { context: contextImageLayout, question: questionImageLayout },
+      complexGroup: {
+        id: complexGroupMeta.id, examId: complexGroupMeta.examId, title: complexGroupMeta.title,
+        contextFragments: complexGroupMeta.contextFragmentCount, questions: complexGroupMeta.questionIds.length,
+        questionNumbers: complexGroupMeta.questionNumbers, imageCount: complexImageAudit.length,
+        mobileWidth: complexMobileWidth
+      },
       checkedSourcePdfs: documentChecks.length,
       examPdf: { href: examHref, status: examResponse.status() },
       responsiveOverflow: overflow,
