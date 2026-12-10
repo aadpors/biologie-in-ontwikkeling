@@ -61,6 +61,15 @@ const selectedQuestionOverrides = {
     "5": "selected-question-05-d563e8440883.png"
   }
 };
+// Handmatig gecontroleerde antwoordvormen die niet als apart veld in de bronanalyse zijn opgeslagen.
+ // De formuleringen zijn letterlijk afgeleid van de definitieve vraagfragmenten.
+const closedAnswerFormOverrides = {
+  "17d02f9047462a871354": {
+    17: "periode a / periode b",
+    18: "aangeboren / verworven",
+    20: "stimulering (+) / remming (−)"
+  }
+};
 const examOrder = { havo: 0, vwo: 1 };
 const sourceExams = [...learning.exams].sort((a, b) =>
   examOrder[a.metadata.level] - examOrder[b.metadata.level] ||
@@ -238,7 +247,7 @@ for (const exam of sourceExams) {
       questionType: analysis.question_type || null,
       answerKind: answer.answer_kind || null,
       interactionType,
-      closedAnswerForm: analysis.closed_answer_form || null,
+      closedAnswerForm: analysis.closed_answer_form || closedAnswerFormOverrides[examKey]?.[number] || null,
       maxPoints: analysis.max_points ?? answer.opgaven_max_points ?? answer.cv_max_points ?? null,
       options,
       optionsReviewed: Boolean(analysis.options_reviewed),
