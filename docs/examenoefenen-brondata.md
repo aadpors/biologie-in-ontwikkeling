@@ -80,3 +80,9 @@ De builder controleert de context-ID's, bronafbeeldingen, vraagkoppelingen, rubr
 - mobiele weergave zonder horizontale overflow.
 
 De oude exports blijven buiten de runtime van deze module. Bestaande legacy-validaties mogen ze nog controleren zolang die oude bestanden in de repository worden bewaard.
+
+## Scheiding tussen v13-validatie en legacy-herverwerking
+
+De genormaliseerde databundel uit Examenverwerker 0.19 is de enige runtimebron voor de nieuwe oefenmodule. De CI-filter `exam_processing` triggert de oude PDF-/snippet-herbouw daarom alleen bij wijzigingen in `examens/**` of de expliciet genoemde legacy extractie- en renderingscripts. Wijzigingen in `examenverwerker/**` zijn wel relevant voor de v13-validatie en browsercontrole, maar mogen niet automatisch de oude exports `exam-open.json` en `exam-mcq.json` opnieuw genereren.
+
+De reden is functioneel: de legacy herbouw leest de PDF's uit `examens/**`; de nieuwe dataset-builder leest de vastgezette Examenverwerker-synchronisatie. Dit zijn gescheiden pipelines. Een rubriceringsfout in een opnieuw gegenereerde legacy-export mag de validatie van de nieuwe, gecontroleerde v13-dataset niet blokkeren. De v13-builder en `scripts/validate-site.mjs` blijven de nieuwe dataset volledig controleren.
