@@ -236,6 +236,30 @@ fs.mkdirSync("artifacts", { recursive: true });
     assert.equal(await closedCard.locator(".answer-model").isVisible(), true);
     assert.ok((await closedCard.locator(".answer-model").innerText()).includes("Officieel antwoordmodel"));
 
+    // The three VWO 2023 t1 closed-answer forms are preserved from the original question images.
+    await page.locator("#resetFilters").click();
+    await page.locator("#level").selectOption("vwo");
+    await page.locator("#year").selectOption("2023");
+    await page.locator("#period").selectOption("1");
+    const vwo23Groups = await page.evaluate(() => window.BioScopeExam.getFilteredGroups());
+    const closedFormGroupIndex = vwo23Groups.findIndex(group =>
+      group.questionIds.includes("vwo-2023-t1-q17") &&
+      group.questionIds.includes("vwo-2023-t1-q18") &&
+      group.questionIds.includes("vwo-2023-t1-q20"));
+    assert.ok(closedFormGroupIndex >= 0, "De contextgroep met gesloten vragen 17, 18 en 20 moet beschikbaar zijn");
+    await page.locator("#groupDots .context-dot").nth(closedFormGroupIndex).click();
+    const expectedForms = {
+      "vwo-2023-t1-q17": "periode a / periode b",
+      "vwo-2023-t1-q18": "aangeboren / verworven",
+      "vwo-2023-t1-q20": "stimulering (+) / remming (−)"
+    };
+    for (const [questionId, expectedForm] of Object.entries(expectedForms)) {
+      const card = page.locator('.question-item[data-question-id="' + questionId + '"]');
+      assert.equal(await card.count(), 1);
+      assert.ok((await card.locator("textarea[data-response]").getAttribute("placeholder")).includes(expectedForm),
+        questionId + ": antwoordvorm uit het originele vraagfragment ontbreekt");
+    }
+
     // Multiple-choice answer selection is saved and feedback is shown.
     await page.locator("#resetFilters").click();
     await page.locator("#questionType").selectOption("meerkeuze");
