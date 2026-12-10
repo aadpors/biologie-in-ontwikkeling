@@ -61,6 +61,12 @@ const assert = require("node:assert/strict");
     assert.match(contextImageState.src, /^https:\/\/raw\.githubusercontent\.com\/aadpors\/biologie-in-ontwikkeling\/5d97a346/);
     assert.ok(contextImageState.complete && contextImageState.width > 0 && contextImageState.height > 0,
       JSON.stringify(contextImageState));
+    const contextImageLayout = await contextImage.evaluate(img => ({
+      naturalWidth: img.naturalWidth,
+      renderedWidth: img.getBoundingClientRect().width
+    }));
+    assert.ok(contextImageLayout.renderedWidth <= contextImageLayout.naturalWidth + 1,
+      "Contextfragmenten mogen op desktop niet groter dan hun bronresolutie worden uitgerekt: " + JSON.stringify(contextImageLayout));
 
     const firstQuestionImage = firstGroup.locator(".question-fragment img").first();
     await firstQuestionImage.scrollIntoViewIfNeeded();
@@ -74,6 +80,35 @@ const assert = require("node:assert/strict");
     assert.match(questionImageState.src, /selected-question-01-.*\.png$/);
     assert.ok(questionImageState.complete && questionImageState.width > 0 && questionImageState.height > 0,
       JSON.stringify(questionImageState));
+    const questionImageLayout = await firstQuestionImage.evaluate(img => ({
+      naturalWidth: img.naturalWidth,
+      renderedWidth: img.getBoundingClientRect().width
+    }));
+    assert.ok(questionImageLayout.renderedWidth <= questionImageLayout.naturalWidth + 1,
+      "Vraagfragmenten mogen op desktop niet groter dan hun bronresolutie worden uitgerekt: " + JSON.stringify(questionImageLayout));
+
+    // Check every original PDF reference in all 16 exam records, not just the current sample.
+    const datasetResponse = await page.request.get("http://127.0.0.1:8000/exam-data/bioscope-2023-2026.json");
+    assert.equal(datasetResponse.status(), 200);
+    const sourceDataset = await datasetResponse.json();
+    const allDocuments = sourceDataset.exams.flatMap(exam => exam.sourceDocuments || []);
+    assert.equal(allDocuments.length, 36, "Alle 36 originele examen-PDF's moeten in de broninventaris staan");
+    const documentTypes = allDocuments.reduce((counts, doc) => {
+      counts[doc.type] = (counts[doc.type] || 0) + 1;
+      return counts;
+    }, {});
+    assert.deepEqual(documentTypes, {
+      opgaven: 16,
+      correctievoorschrift: 16,
+      uitwerkbijlage: 2,
+      aanvulling_correctievoorschrift: 2
+    });
+    const documentChecks = await Promise.all(allDocuments.map(async doc => {
+      const response = await page.request.head(doc.url);
+      return { filename: doc.filename, type: doc.type, status: response.status() };
+    }));
+    const inaccessibleDocuments = documentChecks.filter(doc => doc.status !== 200);
+    assert.deepEqual(inaccessibleDocuments, [], "Alle originele PDF-koppelingen moeten bereikbaar zijn: " + JSON.stringify(inaccessibleDocuments));
 
     // The theme filter is applied to questions within context groups.
     await page.locator("#theme").selectOption("Ecologie en ecosystemen");
@@ -221,6 +256,8 @@ const assert = require("node:assert/strict");
       unclassified2023Questions: 172,
       contextImage: contextImageState,
       questionImage: questionImageState,
+      imageLayout: { context: contextImageLayout, question: questionImageLayout },
+      checkedSourcePdfs: documentChecks.length,
       examPdf: { href: examHref, status: examResponse.status() },
       responsiveOverflow: overflow,
       pageErrors
