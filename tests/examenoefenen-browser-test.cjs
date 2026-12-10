@@ -1,5 +1,7 @@
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+fs.mkdirSync("artifacts", { recursive: true });
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
@@ -86,6 +88,7 @@ const assert = require("node:assert/strict");
     }));
     assert.ok(questionImageLayout.renderedWidth <= questionImageLayout.naturalWidth + 1,
       "Vraagfragmenten mogen op desktop niet groter dan hun bronresolutie worden uitgerekt: " + JSON.stringify(questionImageLayout));
+    await page.screenshot({ path: "artifacts/examenoefenen-desktop.png", fullPage: true });
 
     // Check every original PDF reference in all 16 exam records, not just the current sample.
     const datasetResponse = await page.request.get("http://127.0.0.1:8000/exam-data/bioscope-2023-2026.json");
@@ -239,7 +242,10 @@ const assert = require("node:assert/strict");
       "De aanvulling op het correctievoorschrift van havo 2026-I moet beschikbaar blijven");
 
     // Responsive layout must not introduce horizontal page overflow.
+    await page.locator("#resetFilters").click();
+    await page.locator("#groupDots .context-dot").first().click();
     await page.setViewportSize({ width: 390, height: 844 });
+    await page.screenshot({ path: "artifacts/examenoefenen-mobiel.png", fullPage: true });
     const overflow = await page.evaluate(() => ({
       viewport: window.innerWidth,
       document: document.documentElement.scrollWidth
