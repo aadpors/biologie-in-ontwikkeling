@@ -1483,3 +1483,19 @@ Eerstvolgende werkzaamheden:
 5. Pas na geslaagde review PR #49 uit draft halen en ter samenvoeging aanbieden. PR #48 blijft gepauzeerd totdat PR #49 de juiste herbouw heeft vervangen en de oude implementatie veilig kan worden opgeruimd.
 
 Bij deze hercontrole zijn geen applicatiebestanden, databestanden, afbeeldingen of PDF's gewijzigd. Alleen deze handover is aangevuld.
+
+
+
+### 32.10 Visuele verfijning en uitgebreidere broncontrole (2026-12-10)
+
+Tijdens de vervolgreview van PR #49 is een concreet afbeeldingsprobleem vastgesteld: context- en vraagfragmenten werden op brede schermen geforceerd op 100% van de beschikbare kolombreedte gezet. Daardoor konden bronafbeeldingen met een kleinere intrinsieke breedte onnodig worden opgeschaald. In `examenoefenen.html` is dit aangepast: afbeeldingen behouden hun intrinsieke breedte en worden alleen verkleind wanneer de beschikbare schermbreedte dat vereist. Dit voorkomt kunstmatige vergroting en houdt de bronpixels zo scherp mogelijk.
+
+De browsercontrole is uitgebreid met twee aanvullende controles:
+- de gerenderde breedte van context- en vraagfragmenten mag op desktop niet groter zijn dan de intrinsieke bronbreedte;
+- alle 36 PDF-koppelingen in de zestien examenrecords worden gecontroleerd met een HTTP HEAD-verzoek. De verwachte documentinventaris is expliciet vastgelegd: 16 opgavenboekjes, 16 correctievoorschriften, 2 aanvullingen en 2 uitwerkbijlagen. De bestaande inhoudscontrole blijft daarnaast een representatieve PDF daadwerkelijk ophalen en de `%PDF-`-signatuur controleren.
+
+Bij deze uitbreiding bleek dat wijzigingen aan `tests/examenoefenen-browser-test.cjs` niet in de push-pathfilter van `.github/workflows/validate-site.yml` stonden. Daardoor zou een volgende wijziging van uitsluitend deze test niet automatisch een workflow starten. De test is nu aan de push-pathfilter toegevoegd.
+
+De drie wijzigingen staan op PR-branch `bouw/examenoefenen-v13-brondata-clean`. Workflowrun **#3147** controleerde de CSS-wijziging en slaagde; die run gebruikte nog de vorige versie van de browser-test. De volledige nieuwe controle wordt uitgevoerd in workflowrun **#3148**, gestart op commit `ef41d3587f480b018cedfd2af8b5b19b9c277b1e`. Op het moment van deze handover-aanvulling is de dataset-/frontendvalidatie geslaagd en lopen de twee Chromium-jobs nog. De definitieve uitkomst van run #3148 moet hierna nog worden toegevoegd.
+
+PR #49 blijft draft en wordt niet samengevoegd of gepubliceerd voordat run #3148 is geslaagd en de resterende visuele/inhoudelijke beoordeling is afgerond.
