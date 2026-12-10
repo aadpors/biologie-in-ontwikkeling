@@ -86,3 +86,8 @@ De oude exports blijven buiten de runtime van deze module. Bestaande legacy-vali
 De genormaliseerde databundel uit Examenverwerker 0.19 is de enige runtimebron voor de nieuwe oefenmodule. De CI-filter `exam_processing` triggert de oude PDF-/snippet-herbouw daarom alleen bij wijzigingen in `examens/**` of de expliciet genoemde legacy extractie- en renderingscripts. Wijzigingen in `examenverwerker/**` zijn wel relevant voor de v13-validatie en browsercontrole, maar mogen niet automatisch de oude exports `exam-open.json` en `exam-mcq.json` opnieuw genereren.
 
 De reden is functioneel: de legacy herbouw leest de PDF's uit `examens/**`; de nieuwe dataset-builder leest de vastgezette Examenverwerker-synchronisatie. Dit zijn gescheiden pipelines. Een rubriceringsfout in een opnieuw gegenereerde legacy-export mag de validatie van de nieuwe, gecontroleerde v13-dataset niet blokkeren. De v13-builder en `scripts/validate-site.mjs` blijven de nieuwe dataset volledig controleren.
+
+
+### Gecontroleerde gesloten antwoordvormen uit vraagfragmenten
+
+De bronanalyse bevat voor sommige gesloten vragen geen afzonderlijk veld `closed_answer_form`, terwijl de antwoordvorm wel letterlijk in het oorspronkelijke vraagfragment staat. Voor VWO 2023 tijdvak 1 zijn vraag 17 (periode a / periode b), vraag 18 (aangeboren / verworven) en vraag 20 (stimulering (+) / remming (−)) daarom als expliciete, brongecontroleerde uitzonderingen in de dataset-builder vastgelegd. De formuleringen zijn gecontroleerd aan de hand van de definitieve vraagafbeeldingen. De officiële antwoordmodellen blijven ongewijzigd. De browserregressietest controleert dat alle drie antwoordvormen in de invoervelden zichtbaar zijn.
