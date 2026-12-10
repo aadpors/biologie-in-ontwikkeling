@@ -24,6 +24,7 @@ on:
       - 'scripts/fix-open-question-crops.py'
       - 'scripts/validate-exam-snippets.py'
       - 'scripts/validate-site.mjs'
+      - 'tests/examenoefenen-browser-test.cjs'
       - 'tests/homepage-browser-test.cjs'
       - '.github/workflows/validate-site.yml'
       - 'scripts/audit-library.mjs'
