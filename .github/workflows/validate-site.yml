@@ -25,6 +25,7 @@ on:
       - 'scripts/validate-exam-snippets.py'
       - 'scripts/validate-site.mjs'
       - 'tests/homepage-browser-test.cjs'
+      - '.github/workflows/validate-site.yml'
       - 'scripts/audit-library.mjs'
       - 'docs/library-quality-audit-2026-11.md'
       - 'docs/quality-indicators.md'
