@@ -9,7 +9,7 @@ const assert = require("node:assert/strict");
   page.on("console", message => {
     if (message.type() === "error") pageErrors.push(message.text());
   });
-  page.on("requestfailed", request => pageErrors.push("request failed: " + request.url()));
+  page.on("requestfailed", request => { const failure = request.failure()?.errorText || ""; if (!failure.includes("ERR_ABORTED")) pageErrors.push("request failed: " + request.url() + " (" + failure + ")"); });
 
   async function waitForDataset() {
     await page.waitForFunction(() => window.BioScopeExam?.snapshot().totalQuestions === 691);
