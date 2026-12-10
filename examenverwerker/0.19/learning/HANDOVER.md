@@ -1629,3 +1629,20 @@ De diagnose betreft `vw-1018-a-26-2-o.pdf` (18 PDF-pagina's; samengevoegde afbee
 Aandachtspunt voor het leerwerk: enkele automatische contextvoorstellen zijn erg smal (onder meer 29, 66, 75, 77, 82 en 84 px). Dat kan een korte inleiding of figuur zijn, maar alleen de afmeting bewijst niet of de contextgrens inhoudelijk goed ligt. De lange afbeelding is daarom niet als volledig semantisch gevalideerd aangemerkt. Deze diagnose bevestigt wel dat de overlapbeveiliging voor dit examen geen overlap opleverde en dat alle 39 vraagstarts zijn gevonden. De brondata en de Bioscope-dataset zijn niet gewijzigd.
 
 [Workflow #3068](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/48541803234) · [Diagnose-artifact](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/48541803234/artifacts/16404755115) · [Normale update 0.19.38](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/48541803234/artifacts/16403602662).
+
+
+### 32.19 Verdiepte audit van contextselecties in de vastgezette leerdata (2026-12-10)
+
+De volledige leerdata op de vastgezette broncommit `5d97a346394848f0079e6dd48cc83abf8022c629` is aanvullend doorgelicht op selectie- en contextmetadata. Dit is een audit van de 16 examens die de Bioscope-dataset voeden, niet alleen van één diagnose-examen.
+
+Resultaten over alle **346 contextselecties** en **691 vraagselecties**:
+- alle 346 contextrecords hebben een corresponderende selectie met dezelfde ID;
+- alle 346 contextrecords staan op `reviewed: true`;
+- 80 contextselecties zijn handmatig aangemaakt en 266 zijn automatisch voorgesteld;
+- bij alle 346 selecties vallen de toegewezen vraagnummers binnen de opgeslagen `from_question`–`to_question`-reeks;
+- geen lege vraagnummertoewijzing of ongeldige verticale selectiegrens;
+- geen geometrische overlap tussen context- en vraagselecties;
+- geen geometrische overlap tussen twee contextselecties onderling;
+- geen geometrische overlap tussen twee vraagselecties onderling.
+
+Daarmee is nu niet alleen de 691-vragen-toewijzing structureel gecontroleerd (§32.17), maar ook de geometrische onderlinge scheiding van alle geselecteerde context- en vraagfragmenten. De audit bevestigt dat de bronselecties geen context/vraag-overlap bevatten. Dit bewijst niet zelfstandig dat iedere afbeelding inhoudelijk de juiste context toont of dat elk contextfragment didactisch bij de bedoelde vragen hoort; daarvoor blijft visuele broncontrole nodig. De brondata en de gegenereerde Bioscope-JSON zijn niet gewijzigd.
