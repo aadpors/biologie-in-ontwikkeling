@@ -116,6 +116,8 @@ jobs:
           node-version: 22
       - name: Validate publication data and frontend
         run: node scripts/validate-site.mjs
+      - name: Check reproducible exam dataset builder syntax
+        run: node --check scripts/build-examenoefenen-data.mjs
       - name: Set up Python for checked-in exam data validation
         uses: actions/setup-python@v5
         with:
