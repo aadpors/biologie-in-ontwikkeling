@@ -1519,3 +1519,17 @@ De bijgewerkte Chromium-test heeft nu daadwerkelijk bevestigd:
 Ook is de workflow aangepast zodat wijzigingen aan `tests/examenoefenen-browser-test.cjs` voortaan zelf de push-validatie starten. De eerdere CSS-commit is daarmee niet alleen technisch gecontroleerd; ook de nieuwe broncontrole is op de actuele PR-head uitgevoerd.
 
 **Status:** de technische CI en de uitgebreide PDF-/resolutiecontroles zijn geslaagd. De resterende beoordeling betreft nog de menselijke inhoudelijke/visuele review van verschillende contextgroepen en de vraag of de samenhang en volgorde van meerdere fragmenten overal logisch en goed leesbaar zijn. De bestaande CI controleert niet alle 97 groepen visueel. PR #49 blijft draft en wordt niet samengevoegd of gepubliceerd voordat die review is afgerond.
+
+
+
+### 32.12 Screenshots voor menselijke review beschikbaar
+
+Om de resterende visuele review concreet te maken, maakt de Chromium-test nu twee screenshots van de oefenmodule:
+- desktop (1440 px);
+- mobiel (390 px).
+
+Voorafgaand aan de screenshots worden alle context- en vraagafbeeldingen van de eerste contextgroep expliciet geladen en gedecodeerd. Zo bevat de voorbeeldweergave niet alleen het eerste lazy-loaded fragment, maar de volledige voorbeeldgroep met de twee contextfragmenten en de bijbehorende vragen.
+
+De workflow uploadt deze afbeeldingen als artifact **`exam-practice-browser-review`**. De artifact is aangemaakt in run **#3152**, ID `16398249132`, en blijft beschikbaar tot **2026-12-17**. De run is volledig geslaagd op actuele PR-head `b751a511b7c7807384528e3ace1c6c1e0e9827ed`: `validate`, `browser-practical` en `homepage-browser` zijn alle drie `success`. De browserproef bevestigt opnieuw de 36 bereikbare PDF's, de afbeeldingsresoluties, de mobiele breedte en alle bestaande functionele interacties.
+
+De screenshots maken een gerichte visuele controle mogelijk, maar vervangen de inhoudelijke beoordeling van de overige contextgroepen niet. Nog te beoordelen: representatieve contextgroepen met drie of meer fragmenten, gedeelde vraagnummerreeksen, lange fragmenten en de visuele aansluiting tussen context en vraagkaarten. PR #49 blijft draft.
