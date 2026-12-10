@@ -88,6 +88,7 @@ fs.mkdirSync("artifacts", { recursive: true });
     }));
     assert.ok(questionImageLayout.renderedWidth <= questionImageLayout.naturalWidth + 1,
       "Vraagfragmenten mogen op desktop niet groter dan hun bronresolutie worden uitgerekt: " + JSON.stringify(questionImageLayout));
+    await page.locator(".context-fragment img, .question-fragment img").evaluateAll(images => Promise.all(images.map(img => { img.loading = "eager"; return img.decode(); })));
     await page.screenshot({ path: "artifacts/examenoefenen-desktop.png", fullPage: true });
 
     // Check every original PDF reference in all 16 exam records, not just the current sample.
