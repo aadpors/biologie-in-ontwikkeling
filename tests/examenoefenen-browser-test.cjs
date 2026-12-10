@@ -69,6 +69,8 @@ fs.mkdirSync("artifacts", { recursive: true });
     }));
     assert.ok(contextImageLayout.renderedWidth <= contextImageLayout.naturalWidth + 1,
       "Contextfragmenten mogen op desktop niet groter dan hun bronresolutie worden uitgerekt: " + JSON.stringify(contextImageLayout));
+    assert.equal(await firstGroup.locator(".context-fragment").first().locator(".fragment-image-link").getAttribute("href"), contextImageState.src);
+    assert.equal(await firstGroup.locator(".context-fragment").first().locator("figcaption a").getAttribute("href"), contextImageState.src);
 
     const firstQuestionImage = firstGroup.locator(".question-fragment img").first();
     await firstQuestionImage.scrollIntoViewIfNeeded();
@@ -88,6 +90,8 @@ fs.mkdirSync("artifacts", { recursive: true });
     }));
     assert.ok(questionImageLayout.renderedWidth <= questionImageLayout.naturalWidth + 1,
       "Vraagfragmenten mogen op desktop niet groter dan hun bronresolutie worden uitgerekt: " + JSON.stringify(questionImageLayout));
+    assert.equal(await firstQuestionImage.locator("xpath=..").getAttribute("href"), questionImageState.src);
+    assert.equal(await firstGroup.locator(".question-fragment").first().locator("figcaption a").getAttribute("href"), questionImageState.src);
     await page.locator(".context-fragment img, .question-fragment img").evaluateAll(images => Promise.all(images.map(img => { img.loading = "eager"; return img.decode(); })));
     await page.screenshot({ path: "artifacts/examenoefenen-desktop.png", fullPage: true });
 
