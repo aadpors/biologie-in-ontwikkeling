@@ -1545,3 +1545,25 @@ Op mobiel blijft de hele groep binnen de 390 px viewport en is er geen horizonta
 Deze laatste wijziging staat op de PR-branch als commits `374ca80bb0cb1c6951514b24e6e7ed1e1e01dd53` en `c224da5823f7e53262bcd5b6e1967bfc29406282`. De dataset-/frontendvalidatie is in workflowrun #3154 al geslaagd; de Chromium-proef en screenshotupload liepen tijdens het schrijven van deze handover nog. De run moet worden gecontroleerd voordat de nieuwe klikbare afbeeldingen als gevalideerd worden beschouwd.
 
 De menselijke review is vooralsnog gebaseerd op één representatieve groep. Nog nodig: meerdere andere groepen, met nadruk op drie of meer contextfragmenten, herhaalde bronpagina's, gedeelde vraagnummerreeksen en zeer lange vraagfragmenten. PR #49 blijft draft.
+
+
+
+### 32.14 Review van complexe contextgroepen en schone screenshots (2026-12-10)
+
+De mobiele screenshot werd bij de eerste implementatie pas na de interactietests gemaakt. Daardoor konden eerder ingevulde antwoorden en geopende antwoordmodellen in de afbeelding terechtkomen. Dit is gecorrigeerd: desktop- en mobiele screenshots van de eerste contextgroep worden nu direct na het laden gemaakt, vóórdat de browserproef antwoordvelden, meerkeuzeopties of antwoordmodellen bedient. De mobiele screenshot toont daarmee de ongewijzigde beginsituatie.
+
+De browserproef is daarna inhoudelijk uitgebreid. De module geeft voor de testinterface ook het aantal contextfragmenten, vraagfragmenten en de vraagnummerreeks per contextgroep terug. De test kiest automatisch de contextgroep met de meeste contextfragmenten (met minimaal drie fragmenten), laadt alle context- en vraagafbeeldingen, controleert dat alle afbeeldingen geladen zijn en niet boven hun bronresolutie worden opgeschaald, en maakt desktop- én mobiele screenshots. Ook wordt op mobiel expliciet gecontroleerd dat deze complexe groep geen horizontale overflow veroorzaakt.
+
+De automatisch geselecteerde complexe groep is:
+- examen: **havo 2024 tijdvak 2**;
+- context: **Context bij vragen 26–36**;
+- **7 contextfragmenten**;
+- **11 vragen**, doorlopend genummerd 26 t/m 36;
+- **18 afbeeldingen** in totaal voor context en vragen;
+- mobiel: viewport 390 px en documentbreedte 390 px, dus geen horizontale overflow.
+
+De screenshots zijn handmatig bekeken. De zeven contextfragmenten staan in volgorde boven de elf bijbehorende vraagkaarten. De verschillende vraagtypen, waaronder open en meerkeuzevragen, zijn herkenbaar en blijven binnen dezelfde contextgroep. Ook op mobiel blijft de groep als geheel bruikbaar; de bronafbeeldingen zijn klein weergegeven om binnen de viewport te passen, maar zijn via de afbeeldinglinks op ware grootte te openen. De eerste groep heeft bovendien een schone mobiele beginscreenshot zonder ingevulde antwoorden of geopende antwoordmodellen.
+
+De aanvullende controles staan in workflowrun **#3160**, op commit `43ad57ee01753980211f3a1d014a768611107718`. Alle toepasselijke jobs zijn geslaagd: `validate`, `homepage-browser` en `browser-practical`. De browserproef bevestigde opnieuw de 36 bereikbare officiële PDF's, 691 vragen, 97 contextgroepen, 346 contextfragmenten, geen browserconsolefouten en geen mobiele overflow. De reviewbeelden zijn als artifact `exam-practice-browser-review` opgeslagen (artifact ID `16402371606`, beschikbaar tot 17 december 2026).
+
+**Resterende review:** de automatische visuele proef dekt nu zowel een gewone contextgroep als de groep met de meeste contextfragmenten. Een aanvullende steekproef van contextgroepen met afwijkende opbouw (bijvoorbeeld één contextfragment met veel vragen, of een context met lange samengestelde vraagafbeeldingen) blijft nuttig. PR #49 blijft draft; er is niet samengevoegd of gepubliceerd.
