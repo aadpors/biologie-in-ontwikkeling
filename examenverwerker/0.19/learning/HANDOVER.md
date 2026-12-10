@@ -1567,3 +1567,14 @@ De screenshots zijn handmatig bekeken. De zeven contextfragmenten staan in volgo
 De aanvullende controles staan in workflowrun **#3160**, op commit `43ad57ee01753980211f3a1d014a768611107718`. Alle toepasselijke jobs zijn geslaagd: `validate`, `homepage-browser` en `browser-practical`. De browserproef bevestigde opnieuw de 36 bereikbare officiële PDF's, 691 vragen, 97 contextgroepen, 346 contextfragmenten, geen browserconsolefouten en geen mobiele overflow. De reviewbeelden zijn als artifact `exam-practice-browser-review` opgeslagen (artifact ID `16402371606`, beschikbaar tot 17 december 2026).
 
 **Resterende review:** de automatische visuele proef dekt nu zowel een gewone contextgroep als de groep met de meeste contextfragmenten. Een aanvullende steekproef van contextgroepen met afwijkende opbouw (bijvoorbeeld één contextfragment met veel vragen, of een context met lange samengestelde vraagafbeeldingen) blijft nuttig. PR #49 blijft draft; er is niet samengevoegd of gepubliceerd.
+
+
+### 32.15 Contrasterende contextgroep: datasetcontrole en testcorrectie (2026-12-10)
+
+Workflowrun **#3161** (run-ID `48538683615`) is afgerond. De dataset-/frontendvalidatie en homepage-Chromium-test zijn geslaagd, maar de aanvullende browserproef faalde op een onjuiste testaanname: de test eiste een contextgroep met precies één contextfragment. Een rechtstreekse telling in de vastgezette dataset `exam-data/bioscope-2023-2026.json` laat zien dat geen van de 97 contextgroepen één fragment heeft. De verdeling is: 26 groepen met 2 fragmenten, 26 met 3, 19 met 4, 19 met 5, 4 met 6 en 3 met 7 fragmenten.
+
+De test is daarom niet aangepast door de brondata te veranderen. De contrasterende steekproef is gecorrigeerd naar een bestaande groep met het kleinste aanwezige aantal fragmenten (2) en minimaal 8 vragen. De kandidaat met de meeste vragen binnen die selectie wordt gebruikt. De test controleert opnieuw de daadwerkelijke fragmenttelling, alle afbeeldingslading en bronresolutie, plus de mobiele breedte zonder horizontale overflow. Screenshotbestanden zijn hernoemd naar `examenoefenen-twee-fragmenten.png` en `examenoefenen-twee-fragmenten-mobiel.png`; er wordt niet langer een niet-bestaande één-fragmentgroep gesuggereerd.
+
+De testcorrectie staat op de PR-branch in commit `97e8726886f3591b8800c72cfdcd5471d340d77e`. De daaropvolgende push-validatie is gestart als workflowrun **#3163**, run-ID `48540352128`. Op het moment van deze aanvulling lopen de jobs `validate`, `browser-practical` en `homepage-browser`; de definitieve uitkomst en de visuele beoordeling van de twee-fragmentgroep moeten nog worden toegevoegd zodra de run is afgerond.
+
+PR #49 blijft draft en niet samengevoegd. De dataset zelf is ongewijzigd gebleven.
