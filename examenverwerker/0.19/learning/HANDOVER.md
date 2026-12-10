@@ -1499,3 +1499,23 @@ Bij deze uitbreiding bleek dat wijzigingen aan `tests/examenoefenen-browser-test
 De drie wijzigingen staan op PR-branch `bouw/examenoefenen-v13-brondata-clean`. Workflowrun **#3147** controleerde de CSS-wijziging en slaagde; die run gebruikte nog de vorige versie van de browser-test. De volledige nieuwe controle wordt uitgevoerd in workflowrun **#3148**, gestart op commit `ef41d3587f480b018cedfd2af8b5b19b9c277b1e`. Op het moment van deze handover-aanvulling is de dataset-/frontendvalidatie geslaagd en lopen de twee Chromium-jobs nog. De definitieve uitkomst van run #3148 moet hierna nog worden toegevoegd.
 
 PR #49 blijft draft en wordt niet samengevoegd of gepubliceerd voordat run #3148 is geslaagd en de resterende visuele/inhoudelijke beoordeling is afgerond.
+
+
+
+### 32.11 Uitkomst uitgebreide visuele en bron-PDF-controle
+
+Workflowrun **#3148** is op commit `ef41d3587f480b018cedfd2af8b5b19b9c277b1e` volledig geslaagd. Alle toepasselijke jobs zijn `success`: `validate`, `browser-practical` en `homepage-browser`; `changes` en `reprocess` zijn terecht overgeslagen.
+
+De bijgewerkte Chromium-test heeft nu daadwerkelijk bevestigd:
+- contextafbeelding: bron 745 px breed, gerenderd 745 px;
+- vraagafbeelding: bron 745 px breed, gerenderd 745 px;
+- alle **36 van de 36** officiële PDF-koppelingen geven HTTP 200 via HEAD;
+- documenttypen kloppen: 16 opgavenboekjes, 16 correctievoorschriften, 2 aanvullingen en 2 uitwerkbijlagen;
+- een representatief opgavenboekje is daarnaast volledig opgehaald en heeft de geldige PDF-signatuur;
+- de volledige bestaande oefenproef blijft slagen: 691 vragen, 97 contextgroepen, 346 contextfragmenten, 519 geclassificeerd en 172 ongeclassificeerd;
+- mobiele viewport 390 px: documentbreedte exact 390 px, geen horizontale overflow;
+- geen browserconsolefouten.
+
+Ook is de workflow aangepast zodat wijzigingen aan `tests/examenoefenen-browser-test.cjs` voortaan zelf de push-validatie starten. De eerdere CSS-commit is daarmee niet alleen technisch gecontroleerd; ook de nieuwe broncontrole is op de actuele PR-head uitgevoerd.
+
+**Status:** de technische CI en de uitgebreide PDF-/resolutiecontroles zijn geslaagd. De resterende beoordeling betreft nog de menselijke inhoudelijke/visuele review van verschillende contextgroepen en de vraag of de samenhang en volgorde van meerdere fragmenten overal logisch en goed leesbaar zijn. De bestaande CI controleert niet alle 97 groepen visueel. PR #49 blijft draft en wordt niet samengevoegd of gepubliceerd voordat die review is afgerond.
