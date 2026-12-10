@@ -99,6 +99,28 @@ fs.mkdirSync("artifacts", { recursive: true });
     await page.screenshot({ path: "artifacts/examenoefenen-mobiel.png", fullPage: true });
     await page.setViewportSize({ width: 1440, height: 1000 });
 
+    // Review the context group with the most context fragments, not only the first sample.
+    const allGroups = await page.evaluate(() => window.BioScopeExam.getFilteredGroups());
+    const complexCandidates = allGroups.map((group, index) => ({ ...group, index }))
+      .filter(group => group.contextFragmentCount >= 3)
+      .sort((a, b) => b.contextFragmentCount - a.contextFragmentCount || b.questionIds.length - a.questionIds.length);
+    assert.ok(complexCandidates.length > 0, "De dataset moet contextgroepen met minimaal drie contextfragmenten bevatten");
+    const complexGroupMeta = complexCandidates[0];
+    await page.locator("#groupDots .context-dot").nth(complexGroupMeta.index).click();
+    const complexGroup = page.locator(".context-group");
+    assert.equal(await complexGroup.locator(".context-fragment").count(), complexGroupMeta.contextFragmentCount);
+    assert.equal(await complexGroup.locator(".question-item").count(), complexGroupMeta.questionIds.length);
+    await complexGroup.locator(".context-fragment img, .question-fragment img").evaluateAll(images => Promise.all(images.map(img => { img.loading = "eager"; return img.decode(); })));
+    const complexImageAudit = await complexGroup.locator(".context-fragment img, .question-fragment img").evaluateAll(images => images.map(img => ({
+      naturalWidth: img.naturalWidth, renderedWidth: img.getBoundingClientRect().width,
+      loaded: img.complete && img.naturalWidth > 0
+    })));
+    assert.ok(complexImageAudit.length >= complexGroupMeta.contextFragmentCount);
+    assert.ok(complexImageAudit.every(img => img.loaded && img.renderedWidth <= img.naturalWidth + 1),
+      "Alle fragmenten in de complexe contextgroep moeten geladen zijn en hun bronresolutie behouden: " + JSON.stringify(complexImageAudit));
+    await page.screenshot({ path: "artifacts/examenoefenen-meerfragmenten.png", fullPage: true });
+    await page.locator("#groupDots .context-dot").first().click();
+
     // Check every original PDF reference in all 16 exam records, not just the current sample.
     const datasetResponse = await page.request.get("http://127.0.0.1:8000/exam-data/bioscope-2023-2026.json");
     assert.equal(datasetResponse.status(), 200);
