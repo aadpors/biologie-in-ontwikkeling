@@ -1614,3 +1614,18 @@ Naast de visuele steekproef is de volledige genormaliseerde dataset `exam-data/b
 Deze controle bevestigt de relationele consistentie van de groepsindeling, niet de semantische juistheid van iedere contextgrens. Daarvoor blijft de oorspronkelijke examenpagina en inhoudelijke beoordeling leidend. De visuele steekproef uit §32.16 vormt aanvullend bewijs voor twee uiteenlopende groepsgroottes.
 
 De handover-update van §32.16 triggert ook de reguliere Examenverwerker-bronworkflow **#3068** (run-ID `48541803234`). Deze workflow controleert de Examenverwerker-bronbranch; hij is gescheiden van de geslaagde Bioscope-validatie #3163. De status van #3068 moet afzonderlijk worden gevolgd.
+
+
+### 32.18 Examenverwerker-bronworkflow en diagnose VWO-examen (2026-12-10)
+
+De afzonderlijke Examenverwerker-workflow **#3068** (run-ID `48541803234`, bronbranch `bouw/examenverwerker-0.19-voorzichtig`, commit `325892103596effc0887b5d5b7187a10fc1f7a21`) is volledig geslaagd. Beide jobs zijn `success`:
+- Python-testset, JavaScript-syntaxcontrole en diagnose van een echt vwo-examen;
+- Windows-startcontrole en opbouw van de normale, schone update.
+
+De geïsoleerde Windows-starttest startte versie **0.19.38** op `127.0.0.1:8000`. De server en console sloten automatisch nadat het laatste browsertabblad werd gesloten. De normale update bevat 97 bestanden en is als artifact `examenverwerker-0.19.38` (ID `16403602662`) beschikbaar tot 9 januari 2027. De diagnosebestanden zijn artifact `examenverwerker-019-diagnostics` (ID `16404755115`), beschikbaar tot 17 december 2026. De update is gebouwd en getest; dit betekent niet dat deze al op de lokale computer is geïnstalleerd.
+
+De diagnose betreft `vw-1018-a-26-2-o.pdf` (18 PDF-pagina's; samengevoegde afbeelding 745 × 15.136 px). De diagnose herkende de vraagstarts **1 t/m 39**. Er zijn 63 automatische fragmentvoorstellen en **0 vraag/context-overlaps** gerapporteerd. De voorstellen omvatten 24 contextfragmenten en de bijbehorende vraagfragmenten. De contextvoorstellen zijn gebaseerd op inhoud vóór de eerste vraag op een pagina of op inhoud tussen twee vraagstarts.
+
+Aandachtspunt voor het leerwerk: enkele automatische contextvoorstellen zijn erg smal (onder meer 29, 66, 75, 77, 82 en 84 px). Dat kan een korte inleiding of figuur zijn, maar alleen de afmeting bewijst niet of de contextgrens inhoudelijk goed ligt. De lange afbeelding is daarom niet als volledig semantisch gevalideerd aangemerkt. Deze diagnose bevestigt wel dat de overlapbeveiliging voor dit examen geen overlap opleverde en dat alle 39 vraagstarts zijn gevonden. De brondata en de Bioscope-dataset zijn niet gewijzigd.
+
+[Workflow #3068](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/48541803234) · [Diagnose-artifact](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/48541803234/artifacts/16404755115) · [Normale update 0.19.38](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/48541803234/artifacts/16403602662).
