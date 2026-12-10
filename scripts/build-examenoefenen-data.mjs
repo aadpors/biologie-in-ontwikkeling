@@ -82,7 +82,7 @@ for (const exam of sourceExams) {
   const examKey = exam.exam_key;
   const metadata = exam.metadata;
   const examId = metadata.level + "-" + metadata.year + "-t" + metadata.period;
-  const prefix = "exams/" + examKey + "/";
+  const prefix = "examenverwerker/0.19/synced-data/exams/" + examKey + "/";
   const files = manifest.files
     .filter(file => file.path.startsWith(prefix))
     .map(file => file.path.slice(prefix.length));
