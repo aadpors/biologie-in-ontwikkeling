@@ -1668,3 +1668,26 @@ Als vervolg op de structurele audits (§32.17 en §32.19) zijn de daadwerkelijk 
 - Dit blijft een beperkte steekproef. Het bewijst niet dat alle 346 contextfragmenten inhoudelijk juist zijn afgebakend of dat alle 97 groepen semantisch zijn gecontroleerd.
 - Geen bronselecties, vraag-/contextkoppelingen, afbeeldingen, datasetbestanden of detectorregels zijn gewijzigd.
 - De resterende inhoudelijke review kan zich richten op contextgroepen met afwijkende vraagbereiken, ontbrekende paginametadata en meerdere opeenvolgende fragmenten op dezelfde bronpagina.
+
+### 32.21 Visuele controle van contextfragmenten op dezelfde bronpagina (2026-12-10)
+
+Aanvullend op de steekproeven in §32.16 en §32.20 is de VWO 2026 tijdvak 1-contextgroep bij vragen 28–36 opnieuw op fragmentniveau bekeken, met speciale aandacht voor meerdere selecties op dezelfde bronpagina.
+
+**Gecontroleerde fragmenten**
+- Bronpagina 12: fragment 17 (y=8796–9171) en fragment 18 (y=9226–9635).
+- Bronpagina 13: fragment 19 (y=9818–9929) en fragment 20 (y=10264–10416).
+- Bronpagina 14: fragment 21 (y=10480–10924) en fragment 22 (y=10990–11218).
+- Bronpagina 15: fragment 23 (y=11365–11658).
+
+**Visuele bevindingen**
+- Fragment 17 bevat de introductie over CRISPR en de drie typen vetcellen; fragment 18 vervolgt met de beschrijving en PET-afbeeldingen van bruin vetweefsel. De twee selecties op pagina 12 zijn dus opeenvolgende, inhoudelijk aanvullende delen, geen dubbele uitsneden.
+- Op pagina 13 vervolgt fragment 19 met de UCP1-eiwitfunctie; fragment 20 bevat de onderzoeksaanpak om witte vetcellen met CRISPR te veranderen. De uitsneden tonen verschillende opeenvolgende onderdelen.
+- Op pagina 14 bevat fragment 21 de CRISPR-/Cas-aanpak met schema; fragment 22 beschrijft de muizenproef. Ook dit zijn afzonderlijke delen van de context.
+- Pagina 15 bevat in fragment 23 de grafiek met de uitkomsten van de muizenproef. De volgorde van tekst, schema, onderzoeksopzet en resultaten is inhoudelijk logisch.
+- De geselecteerde grenzen laten tussen opeenvolgende uitsneden op dezelfde pagina een positieve verticale tussenruimte zien (55 px op pagina 12, 93 px op pagina 13 en 66 px op pagina 14). Er is dus geen geometrische overlap; de fragmenten sluiten ook visueel niet dubbel op elkaar aan.
+
+**Beoordeling**
+- Deze groep is een bruikbaar positief voorbeeld van meerdere contextselecties op één bronpagina: fragmenten zijn aanvullend en volgen de leesvolgorde.
+- De visuele controle ondersteunt de bestaande groepering van vragen 28–36. Er is geen reden om de bronselecties, vraagkoppelingen of builder te wijzigen.
+- Dit is een gerichte steekproef van één groep en geen bewijs dat alle selecties op dezelfde pagina inhoudelijk juist zijn.
+- Dataset, bronafbeeldingen, builder en rubricering zijn ongewijzigd gebleven.
