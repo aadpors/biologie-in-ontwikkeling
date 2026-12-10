@@ -42,6 +42,12 @@ const assert = require("node:assert/strict");
     assert.equal(await fullPageLinks.count(), 2, "De oorspronkelijke volledige contextpagina’s moeten rechtstreeks vanuit de contextgroep bereikbaar zijn");
     const fullPageHrefs = await fullPageLinks.evaluateAll(links => links.map(link => link.getAttribute("href")));
     assert.ok(fullPageHrefs.some(href => href.endsWith("#page=2")) && fullPageHrefs.some(href => href.endsWith("#page=3")));
+    const groupWithoutPageNumber = await page.evaluate(() => window.BioScopeExam.getFilteredGroups().findIndex(group => group.sourcePages.length === 0));
+    assert.ok(groupWithoutPageNumber >= 0, "De brondata bevat ook contextgroepen zonder exact paginanummer");
+    await page.locator("#groupDots .context-dot").nth(groupWithoutPageNumber).click();
+    assert.equal(await page.locator(".context-source-links a").count(), 1);
+    assert.match(await page.locator(".context-source-links").innerText(), /Volledig opgavenboekje \(PDF\)/);
+    await page.locator("#groupDots .context-dot").first().click();
 
     const contextImage = firstGroup.locator(".context-fragment img").first();
     await contextImage.scrollIntoViewIfNeeded();
