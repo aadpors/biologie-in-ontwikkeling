@@ -38,6 +38,10 @@ const assert = require("node:assert/strict");
       "De eerste contextgroep moet beide afzonderlijke contextfragmenten tonen");
     assert.equal(await firstGroup.locator(".question-item").count(), 4,
       "De eerste contextgroep moet de vier gekoppelde vragen bevatten");
+    const fullPageLinks = firstGroup.locator(".context-source-links a");
+    assert.equal(await fullPageLinks.count(), 2, "De oorspronkelijke volledige contextpagina’s moeten rechtstreeks vanuit de contextgroep bereikbaar zijn");
+    const fullPageHrefs = await fullPageLinks.evaluateAll(links => links.map(link => link.getAttribute("href")));
+    assert.ok(fullPageHrefs.some(href => href.endsWith("#page=2")) && fullPageHrefs.some(href => href.endsWith("#page=3")));
 
     const contextImage = firstGroup.locator(".context-fragment img").first();
     await contextImage.scrollIntoViewIfNeeded();
