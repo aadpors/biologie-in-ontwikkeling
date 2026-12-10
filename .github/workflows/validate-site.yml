@@ -271,6 +271,14 @@ jobs:
           exit 1
       - name: Exercise the rebuilt exam practice module in Chromium
         run: node tests/examenoefenen-browser-test.cjs
+      - name: Upload exam practice screenshots for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: exam-practice-browser-review
+          path: artifacts/examenoefenen-*.png
+          if-no-files-found: warn
+          retention-days: 7
 
 
   homepage-browser:
