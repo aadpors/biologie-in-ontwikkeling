@@ -1578,3 +1578,24 @@ De test is daarom niet aangepast door de brondata te veranderen. De contrasteren
 De testcorrectie staat op de PR-branch in commit `97e8726886f3591b8800c72cfdcd5471d340d77e`. De daaropvolgende push-validatie is gestart als workflowrun **#3163**, run-ID `48540352128`. Op het moment van deze aanvulling lopen de jobs `validate`, `browser-practical` en `homepage-browser`; de definitieve uitkomst en de visuele beoordeling van de twee-fragmentgroep moeten nog worden toegevoegd zodra de run is afgerond.
 
 PR #49 blijft draft en niet samengevoegd. De dataset zelf is ongewijzigd gebleven.
+
+
+### 32.16 Succesvolle contrasterende contextgroep-review (2026-12-10)
+
+Workflowrun **#3163** (run-ID `48540352128`) is volledig geslaagd op PR-head `97e8726886f3591b8800c72cfdcd5471d340d77e`. De toepasselijke jobs `validate`, `browser-practical` en `homepage-browser` zijn alle drie `success`; `changes` en `reprocess` zijn terecht overgeslagen.
+
+De browserproef bevestigt opnieuw:
+- 691 vragen, 97 contextgroepen en 346 contextfragmenten;
+- 519 geclassificeerde vragen en 172 expliciet ongeclassificeerde vragen uit 2023;
+- bronafbeeldingen geladen en niet opgeschaald boven hun intrinsieke breedte (745 px in de representatieve controle);
+- alle **36 officiële PDF-bronverwijzingen** gecontroleerd; representatief opgavenboekje HTTP 200;
+- geen browserconsolefouten;
+- mobiel 390 px: documentbreedte exact 390 px, geen horizontale overflow.
+
+De contrasterende steekproef is nu daadwerkelijk uitgevoerd op **HAVO 2024 tijdvak 1 – Context bij vragen 36–45**: 2 contextfragmenten, 10 vragen en 12 context-/vraagafbeeldingen. Alle afbeeldingen zijn geladen en op bronresolutie gecontroleerd. De complexe steekproef blijft **HAVO 2024 tijdvak 2 – Context bij vragen 26–36**: 7 contextfragmenten, 11 vragen en 18 afbeeldingen. Ook deze groep blijft zonder mobiele overflow.
+
+De desktop- en mobiele screenshots van beide groepen zijn handmatig geopend en bekeken. De twee contextfragmenten van de compacte groep staan vóór de bijbehorende vraagkaarten; de lange reeks vragen blijft in één logische groep. Op mobiel past de gehele pagina binnen de 390 px breedte. De tekst in de afbeeldingsfragmenten is op de kleine weergave vanzelfsprekend beperkt leesbaar; de afbeeldingen kunnen rechtstreeks op ware grootte worden geopend. Dit is een bewuste leesbaarheidsvoorziening, geen reden om de bronafbeeldingen op mobiel te forceren naar een bredere pagina.
+
+Reviewartifact **exam-practice-browser-review**, ID `16403505052`, bevat zes screenshots: desktop en mobiel van de beginsituatie, de zeven-fragmentgroep en de twee-fragmentgroep. Beschikbaar tot **17 december 2026**. [Artifact in workflowrun #3163](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/48540352128/artifacts/16403505052).
+
+**Beoordeling:** de technische validatie en de aanvullende visuele steekproef van zowel een compacte als een complexe contextgroep zijn geslaagd. De dekking blijft een steekproef, geen handmatige inspectie van alle 97 groepen. De data is ongewijzigd. PR #49 blijft draft en is niet samengevoegd of gepubliceerd; voor een volgende stap resteert een bredere inhoudelijke controle van de contextindeling en een besluit over het review-/integratiemoment.
