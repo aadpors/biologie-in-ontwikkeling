@@ -1,0 +1,82 @@
+# Examenoefenen — databron en herbouw
+
+## Runtimebron
+
+De oefenmodule laadt uitsluitend \`exam-data/bioscope-2023-2026.json\`. De oude exports \`exam-open.json\` en \`exam-mcq.json\`, en de eerdere Claude-export \`exam-data/claude-2024-2026/\`, zijn geen runtimebron.
+
+De module is een zelfstandige HTML/JavaScript-implementatie. Er wordt geen iframe of oude oefenmodule ingesloten.
+
+## Welke Examenverwerker-bron is leidend?
+
+Er zijn twee synchronisatiesnapshots aangetroffen:
+
+| Branch | Manifest | Volledig geregistreerde examens | Beoordeling |
+|---|---:|---:|---|
+| \`examen-data\` | 2.095 bestanden | 7 | Onvoldoende voor havo/vwo 2023–2026 |
+| \`bouw/examenverwerker-0.19-voorzichtig\` | 4.772 bestanden | 16 | Gebruikt voor deze herbouw |
+
+De branch \`examen-data\` bevat inderdaad 2.095 bestanden, maar het manifest en bronregister tonen slechts zeven examens. Deze snapshot is dus geen volledige bron voor de gevraagde periode. De actieve Examenverwerker-werkbranch bevat de zestien volledig verwerkte examens en daarnaast twaalf aanvullende bron-/holdoutmappen. Alleen de zestien volledig verwerkte examens zijn in de oefenmodule opgenomen.
+
+De gebruikte bronversie is vastgezet op commit:
+
+\`5d97a346394848f0079e6dd48cc83abf8022c629\`
+
+Manifest: \`examenverwerker/0.19/synced-data/sync-manifest.json\`  
+Leerdata: \`examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json\`
+
+De originele PDF's en de geselecteerde PNG-fragmenten worden rechtstreeks uit deze onveranderlijke commit geladen. Zo hoeft niet de volledige verzameling van duizenden bronbestanden en honderden megabytes opnieuw in de Bioscope-repository te worden gekopieerd.
+
+## Gecontroleerde inhoud
+
+- 16 examens: havo en vwo, 2023–2026.
+- 691 vragen met antwoordmodel.
+- 346 afzonderlijk beoordeelde contextfragmenten.
+- 97 logische contextgroepen.
+- 691 definitieve geselecteerde vraagafbeeldingen.
+- 16 originele opgaven-PDF's en 16 correctievoorschriften.
+- 2 aanvullingen op correctievoorschriften.
+- 2 uitwerkbijlagen.
+
+Alle vragen zijn aan precies één contextgroep gekoppeld. Contextfragmenten die één of meer vraagnummers delen, worden samengevoegd tot één contextgroep; alle bijbehorende afbeeldingen blijven zichtbaar. De vragen worden niet gedupliceerd.
+
+### Vraagafbeeldingen
+
+De module gebruikt de definitieve \`selected-question-XX\`-fragmenten. In vwo 2026 tijdvak 1 waren voor vraag 3 en vraag 5 meerdere versies aanwezig. Die zijn visueel vergeleken; de gekozen versies zijn vastgelegd in de dataset-builder en de auditmetadata. De losse paginafragmenten blijven in de Examenverwerker-bron beschikbaar voor controle.
+
+### Thema's en concepten
+
+De bestaande rubricering bevat 519 records voor 2024–2026. De crosswalk op niveau, jaar, tijdvak en vraagnummer is exact gecontroleerd: 519 overeenkomsten, geen ontbrekende of dubbele koppelingen. Er worden geen vraagteksten, antwoordmodellen of vraagafbeeldingen uit de oude Claude-export hergebruikt.
+
+De 172 vragen uit 2023 blijven volledig oefenbaar, maar worden expliciet als nog niet thematisch ingedeeld getoond. Er wordt geen thema of concept gegokt.
+
+### Vraagtypen en nakijken
+
+In 19 gevallen verschillen het geregistreerde vraagtype uit de vraaganalyse en het antwoordtype uit de antwoordextractie. Beide bronvelden blijven behouden. De interactievorm wordt afgeleid uit de aanwezige antwoordopties, gesloten antwoordvorm en antwoordsoort. Automatisch nakijken wordt alleen gebruikt wanneer het antwoordmodel één eenduidige antwoordletter bevat. Open en gesloten antwoorden worden niet automatisch als goed of fout bestempeld.
+
+## Dataset opbouwen
+
+De builder verwacht een lokale checkout/worktree van de bronbranch en de exacte broncommit. Vanuit de Bioscope-repository:
+
+\`\`\`bash
+git fetch origin bouw/examenverwerker-0.19-voorzichtig
+git worktree add ../examenverwerker-bron 5d97a346394848f0079e6dd48cc83abf8022c629
+node scripts/build-examenoefenen-data.mjs ../examenverwerker-bron/examenverwerker/0.19/synced-data 5d97a346394848f0079e6dd48cc83abf8022c629
+\`\`\`
+
+De builder controleert de context-ID's, bronafbeeldingen, vraagkoppelingen, rubric-crosswalk en de huidige verwachte aantallen voordat het JSON-bestand wordt geschreven. Bij een nieuwe bronversie moet de nieuwe commit bewust worden vastgelegd en moeten de aantallen, uitzonderingen en browsercontroles opnieuw worden beoordeeld.
+
+## Validatie
+
+\`scripts/validate-site.mjs\` controleert de nieuwe databundel op aantallen, unieke vraag-ID's, contextgroeptoewijzing, bron-PDF's, afbeeldings-URL's, thematische dekking en typeconflicten.
+
+\`tests/examenoefenen-browser-test.cjs\` controleert in Chromium onder meer:
+- laden van alle 691 vragen en 97 contextgroepen;
+- weergave van meerdere contextfragmenten en definitieve vraagfragmenten;
+- thema-, concept-, jaar- en vraagtypefilters;
+- de 172 niet-ingedeelde vragen uit 2023;
+- open, gesloten en meerkeuze-interacties;
+- opslag van antwoorden en zichtbaarheid van antwoordmodellen;
+- bereikbaarheid van opgaven, correctievoorschriften, aanvullingen en uitwerkbijlagen;
+- mobiele weergave zonder horizontale overflow.
+
+De oude exports blijven buiten de runtime van deze module. Bestaande legacy-validaties mogen ze nog controleren zolang die oude bestanden in de repository worden bewaard.
