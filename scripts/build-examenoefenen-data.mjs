@@ -75,6 +75,7 @@ const closedAnswerFormOverrides = {
     44: "juist / onjuist"
   },
   "fbb8b2b8145b9e89f6a4": {
+    8: "juist / onjuist",
     14: "juist / onjuist",
     17: "juist / onjuist",
     28: "juist / onjuist"
@@ -103,7 +104,12 @@ const closedAnswerFormOverrides = {
     6: "juist / onjuist",
     15: "wel een conclusie / geen conclusie",
     19: "juist / onjuist",
-    30: "juist / onjuist"
+    22: "juist / onjuist",
+    24: "juist / onjuist",
+    30: "juist / onjuist",
+    38: "juist / onjuist",
+    40: "juist / onjuist",
+    45: "juist / onjuist"
   },
   "7f26bfa4f9c0d327c232": {
     6: "wel / niet"
@@ -123,9 +129,9 @@ const closedAnswerFormOverrides = {
 };
 const closedAnswerItemCountOverrides = {
   "0f7289667395649db252": { "11": 3, "25": 3, "44": 3 },
-  "fbb8b2b8145b9e89f6a4": { "14": 3, "17": 3, "28": 3 },
+  "fbb8b2b8145b9e89f6a4": { "8": 3, "14": 3, "17": 3, "28": 3 },
   "b2fdee7aa9f3e3a51f34": { "2": 3, "12": 3, "36": 3 },
-  "6ff10e6da5b33b42cac2": { "6": 3, "19": 3 },
+  "6ff10e6da5b33b42cac2": { "6": 3, "19": 3, "22": 3, "24": 3, "38": 3, "40": 3, "45": 3 },
   "0f7289667395649db252": {
     "8": 3,
     "11": 3,
@@ -424,10 +430,10 @@ assert.equal(contextGroups.length, 97, "Verwacht 97 logische contextgroepen");
 assert.equal(questions.filter(question => question.classification.status === "classified").length, 519);
 assert.equal(questions.filter(question => question.classification.status === "not_classified").length, 172);
 const closedInteractions = questions.filter(question => question.interactionType === "gesloten");
-assert.equal(closedInteractions.filter(question => question.closedAnswerForm).length, 38,
-  "Verwacht 38 brongecontroleerde gesloten antwoordvormen");
-assert.equal(closedInteractions.filter(question => !question.closedAnswerForm).length, 55,
-  "De overige 55 gesloten antwoordvormen blijven bewust onbevestigd");
+assert.equal(closedInteractions.filter(question => question.closedAnswerForm).length, 44,
+  "Verwacht 44 brongecontroleerde gesloten antwoordvormen");
+assert.equal(closedInteractions.filter(question => !question.closedAnswerForm).length, 49,
+  "De overige 49 gesloten antwoordvormen blijven bewust onbevestigd");
 assert.equal(questionTypeMismatchCount, 19);
 assert.equal(questions.filter(question => question.questionImages.length === 1).length, 691);
 const groupedQuestionIds = contextGroups.flatMap(group => group.questionIds);
