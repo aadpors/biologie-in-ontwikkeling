@@ -2047,3 +2047,11 @@ Relevante commits op `bouw/examenoefenen-v13-brondata-clean`:
 - CI-cacheversie v6: `b7358c006d46d6d3050f76df20badd7668c5c62b`.
 
 **Validatiestatus:** de v5- en v6-workflows zijn op het moment van deze handover nog bezig. Eerdere tussentijdse runs bevatten achterhaalde verwachtingen en/of een niet-samengevoegde builderoverride; gebruik uitsluitend de nieuwste workflowrun op de uiteindelijke PR-head als releasebewijs. De laatste volledige CI, reproduceerbare buildervergelijking en browserartifact moeten nog worden gecontroleerd. PR #49 blijft draft; niet samenvoegen en niets live publiceren.
+
+### 32.41 Correctie validator en dataset v6-reproduceerbaarheid (2026-12-11)
+
+Bij de eerste CI-runs na de uitbreiding naar 56 gevallen bleek de validator nog 44 bevestigde onderdeel-aantallen te verwachten, terwijl de dataset 56 ingevulde `closedAnswerItemCount`-waarden bevatte. Dit was een onvolledige testverwachting, geen dataprobleem. De validator is gecorrigeerd naar 56 en vastgelegd in commit `94f77183bf273ee86e40c3694addbe90e94d75e7`.
+
+De daaropvolgende workflowrun **#3259** op PR-head `94f77183bf273ee86e40c3694addbe90e94d75e7` heeft inmiddels zowel de algemene sitevalidator als de reproduceerbare buildervergelijking succesvol afgerond. De builderoutput is dus bytegelijk aan de v6-dataset. De resterende Python-/afbeeldingsvalidatie, bibliotheekaudit, homepage-browserproef en browserpraktijktest zijn op het moment van deze aanvulling nog bezig. De run is nog niet als volledig geslaagd te beschouwen.
+
+PR #49 blijft draft. Niet samenvoegen en niets live publiceren.
