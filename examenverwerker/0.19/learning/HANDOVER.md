@@ -2157,3 +2157,17 @@ De openstaande beeldcontrole uit §32.50 is uitgevoerd op de vastgezette broncom
 **Vervolg:** corrigeer de definitieve vraagselectie in Examenverwerker op de volledige gestitchte opgavenafbeelding, controleer dat alle drie uitspraken plus de instructie zichtbaar zijn en sla de docentselectie op. Synchroniseer daarna de nieuwe brondata, bouw de examenoefendataset opnieuw en controleer de resulterende afbeelding in desktop- en mobiele browserproeven. Gebruik het hash-gesuffixt alternatief niet zonder expliciete herkomstcontrole. Tot die tijd blijft PR #49 draft; geen datasetbeeld handmatig vervangen en niets samenvoegen of publiceren.
 
 In deze controle zijn geen bronbestanden, docentselecties, databasegegevens, datasetbestanden of runtimecode gewijzigd.
+
+
+### 32.52 Herkomstcontrole alternatieve uitsnede VWO 2026-II vraag 32 (2026-12-11)
+
+Vervolg op §32.51: de alternatieve afbeelding is inhoudelijk nader beoordeeld en de GitHub-bestandsgeschiedenis is gecontroleerd.
+
+- `selected-question-32-f9ffffbe536a.png` is aanwezig in de synchronisatiebatch van 2 december 2026 (commit `2143ad7c3600eb7313a8a1c69fbfa1c22bd37a89`). De canonieke `selected-question-32.png` is in dezelfde batch toegevoegd. De alternatieve afbeelding is dus geen nieuw door deze controle gegenereerd bestand.
+- De alternatieve afbeelding toont de drie genummerde uitspraken over AON-therapie en CRISPR-Cas, gevolgd door de instructie om juist/onjuist aan te geven. Dit sluit inhoudelijk aan op de AON-/CRISPR-Cas-contextfragmenten uit dezelfde examenbron en op de bevestigde antwoordvorm van vraag 32.
+- Het afzonderlijke paginabeeld `question-32-32-page-016.png` toont alleen de instructieregel. Het paginabeeld `question-32-32-page-017.png` begint met de nieuwe context **Flamingo's op Bonaire**. De eerdere vermelding dat de vraaginhoud doorloopt op pagina 17 moet daarom niet als bewijs worden gebruikt dat pagina 17 bij vraag 32 hoort: het beschikbare beeld wijst juist op een overgang naar een volgende context.
+- De alternatieve afbeelding is inhoudelijk de enige aanwezige uitsnede waarin alle drie uitspraken en de instructie samen zichtbaar zijn. De blobhistorie bevestigt alleen dat het bestand in dezelfde synchronisatiebatch als de canonieke uitsnede is opgeslagen; zij bewijst niet welke docentselectie of grenscoördinaten eraan ten grondslag liggen.
+
+**Aangescherpte conclusie:** de alternatieve uitsnede is een sterke kandidaat voor de bedoelde volledige vraag 32 en lijkt niet willekeurig. Toch is de selectieherkomst niet aantoonbaar uit de opgeslagen bestandsversie. De definitieve dataset blijft daarom ongewijzigd totdat de bijbehorende docentselectie/grenscoördinaten in de Examenverwerker-database of de bronselectiehistorie zijn teruggevonden. Controleer specifiek of de hash-gesuffixt afbeelding overeenkomt met de laatst door de docent opgeslagen selectie; als dat aantoonbaar is, kan de canonieke selectie via de normale Examenverwerker-stap opnieuw worden opgebouwd en gesynchroniseerd.
+
+**CI handovercommit:** de toevoeging §32.51 op commit `857ba7359c6ca0bd97835aa9ccdbded54bb5fa6f` is door workflowrun **#3142** succesvol gevalideerd. Deze aanvulling wijzigt geen programmabestanden, docentselecties, database of examendataset.
