@@ -1,0 +1,64 @@
+{
+  "exam_key": "b8ef3f627c0d6e3f89a2",
+  "title": "VW-1018-a-22-2",
+  "metadata": {},
+  "sources": [
+    {
+      "filename": "VW-1018-a-22-2-c.pdf",
+      "source_sha256": "789ef2d3425df655436f6842d6cdb73420fea9bee5d44cbdc9f65256631221d8",
+      "page_count": 14,
+      "author": null,
+      "author_source": "Geen expliciet auteursveld; instantie aangetroffen op eerste pagina's",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens"
+      ],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 21.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "instantie_vermeld_auteur_niet_bevestigd"
+    },
+    {
+      "filename": "VW-1018-a-22-2-c-A.pdf",
+      "source_sha256": "ec6c86f7eb0edf67a6f126e598713f737309eed8035c285f7324ca4efd283c9f",
+      "page_count": 1,
+      "author": null,
+      "author_source": "Geen expliciet auteursveld; instantie aangetroffen op eerste pagina's",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens",
+        "CvTE"
+      ],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 22.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "instantie_vermeld_auteur_niet_bevestigd"
+    },
+    {
+      "filename": "VW-1018-a-22-2-o.pdf",
+      "source_sha256": "571fe16a58d5194b14da9efe08fb4bb17b2bfb1baa764e4ac1dcdd3904cb9801",
+      "page_count": 23,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 21.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
+    },
+    {
+      "filename": "VW-1018-a-22-2-u.pdf",
+      "source_sha256": "f971b55f57666eede21707a346c56b96ba01a7c05cd6c49417a38a2893f52341",
+      "page_count": 2,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 21.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
+    }
+  ]
+}

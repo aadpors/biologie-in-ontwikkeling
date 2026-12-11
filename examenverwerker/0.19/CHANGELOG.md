@@ -1,0 +1,622 @@
+# Examenverwerker 0.19.38
+
+## 0.19.38 — incrementele leeranalyse en visuele grenscontrole
+- Behoud de volledige leer- en examendataset in ieder analysepakket, maar hergebruik de visuele grensuitkomst van documenten waarvan bron-PDF, stitch, metadata, docentgrenzen en relevante feedback ongewijzigd zijn.
+- Gebruik het vorige volledige analysepakket als cache; de invoerhandtekening omvat bron- en afbeeldingshashes, metadata, reviewselecties, nulmeting en relevante grensfeedback.
+- Sla voor een ongewijzigd document de PDF-render, visuele index, grenskenmerkberekening en overlay-rendering over. Kopieer de bestaande overlay naar het nieuwe rapport zodat elk bewaard rapport zijn eigen bewijsbestanden behoudt.
+- Verwerk alleen nieuwe of gewijzigde documenten opnieuw. Ontbrekende of ongeldige cachegegevens leiden tot volledige herberekening, niet tot stilzwijgend overslaan.
+- Laat de fragmentbackfill dezelfde cache gebruiken; sla een document alleen over wanneer de vorige volledige audit exact dezelfde invoerhandtekening heeft.
+- Voeg regressietests toe voor cachehergebruik, cache-invalidatie bij gewijzigde docentgrenzen en feedback, en het behoud van de volledige analyse-inventaris.
+- Toon in de gebruikersinterface hoeveel visuele controles zijn hergebruikt en hoeveel opnieuw zijn berekend. Voeg geen extra of kunstmatige feedbackrecords toe om de cache bij te houden.
+
+# Examenverwerker 0.19.37
+
+## 0.19.37 — server start- en afsluitcyclus gekoppeld aan browsertabbladen
+- Open de browser pas nadat Uvicorn de socket heeft geopend en de volledige applicatiestartup heeft afgerond.
+- Registreer elke geopende browsertab met een eigen document-ID; meerdere tabs houden de lokale server actief.
+- Meld tabsluiting met `pagehide` en een kleine `sendBeacon`; een fetch met keepalive is de terugval.
+- Sluit de server na een herstelperiode van 15 seconden zonder actieve tabs. Hierdoor overleeft een normale paginavernieuwing.
+- Gebruik een heartbeat elke 15 seconden; een browser die onverwacht verdwijnt, wordt na vijf minuten zonder heartbeat opgeruimd.
+- Laat de console bij normale serverafsluiting vanzelf eindigen. Ctrl+C blijft beschikbaar als noodstop.
+- Neem de twee nieuwe runtime-modules mee in rollback-bescherming en in de handmatige herstelprocedure.
+- Voeg regressietests toe voor readiness, meerdere tabs, herladen, heartbeat-timeout en gecontroleerd afsluiten.
+
+# Examenverwerker 0.19.36
+
+## 0.19.36 — meerledige gesloten classificatievragen herkennen
+- Herken genummerde classificatievragen met drie antwoordcategorieën, waaronder de combinatie groter, kleiner en gelijk gebleven.
+- Herken samengestelde categorieën met een gedeeld achtervoegsel, zoals molecuul-, cel-, orgaan- of organisme-niveau, als vier afzonderlijke antwoordalternatieven.
+- Start lokale OCR bij genummerde indeelopdrachten wanneer de PDF-tekstlaag geen antwoordcategorieën oplevert, bijvoorbeeld doordat vetgedrukte tekst ontbreekt in de geëxtraheerde tekst.
+- Gebruik dezelfde herkenning bij de handmatige wijziging van het vraagtype naar 'gesloten'.
+- Voeg regressietests toe voor beide voorbeeldvormen, de OCR-terugval, de handmatige herdetectieroute en negatieve voorbeelden. De detector keurt geen antwoorden automatisch goed.
+
+# Examenverwerker 0.19.35
+
+## 0.19.35 — bewaak scheiding na het leren van fragmentgrenzen
+- Controleer vraag/context-grenzen opnieuw nadat vraaggrensleren, contextgrensleren en handmatige visuele referenties zijn toegepast.
+- Wanneer die onafhankelijke correcties een overlap veroorzaken, herstel alleen de betrokken fragmenten naar hun oorspronkelijke, genormaliseerde automatische grenzen.
+- Behoud leerverbeteringen van fragmenten die niet aan de overlap deelnemen.
+- Herhaal de controle wanneer het terugzetten van één fragment een tweede conflict blootlegt.
+- Laat opgeslagen docentselecties, bron-PDF's en eerder vastgelegde automatische nulmetingen ongemoeid.
+- Voeg regressietests toe voor grote overlaps, kettingeffecten, meerdere conflicten en behoud van niet-betrokken correcties.
+
+# Examenverwerker 0.19.34
+
+## 0.19.34 — vraag- en contextgrenzen op de lange opgavenafbeelding
+- Herken afzonderlijke context op de volgende bronpagina ook wanneer deze al binnen de automatische uitsnede van de voorafgaande vraag valt.
+- Verplaats de ondergrens naar de laatste volledig witte pixelrij vóór de context; behoud zichtbare voortzetting van de vraag die vóór de context staat.
+- Pas geen algemene afkapregel op de paginagrens toe: zonder afzonderlijk contextbewijs blijft een meerpagina-vraag intact.
+- Houd vraag- en contextfragmenten gescheiden en voorkom overlap op de volledige lange afbeelding.
+- Voeg vier regressietests toe en maak de echte-examendiagnose gelijk aan de productie-aanroep.
+
+# Examenverwerker 0.19.33
+
+## 0.19.33 — genummerde classificatievragen herkennen
+- Herken genummerde indeelopdrachten waarbij de leerling per kenmerk één van twee categorieën moet noteren, ook wanneer beide categorieën een gedeeld zelfstandig naamwoord gebruiken.
+- Voorbeeld: `geslachtelijke voortplanting` tegenover `ongeslachtelijke voortplanting`.
+- Bewaar de twee categorieën als gesloten antwoordvorm; gewone beschrijvende vragen over dezelfde begrippen blijven open.
+- Voeg regressietests toe voor de echte HAVO 2025 tijdvak 1-vraag 19-formulering, een tweede categoriepaar en open vergelijkingsvragen.
+
+## 0.19.32 — bronpagina's bewaken bij grensanalyse
+- Vergelijk automatische en handmatige fragmentgrenzen alleen wanneer boven- én onderrand aan dezelfde bronpagina('s) zijn toegewezen.
+- Registreer pagina-mismatches en niet-verifieerbare paginatoewijzingen afzonderlijk; gebruik deze gevallen niet voor pixeloffsets of medianen.
+- Voeg regressietests toe voor afwijkende pagina's, meerpaginafragmenten, ontbrekende metadata en compatibiliteit van de vergelijkingshelper.
+
+## 0.19.32 — wel/niet als gesloten antwoordvorm bewaren
+- Herken "wel / niet", "wel/niet" en "wel of niet" als gesloten antwoordvorm zonder ze om te zetten naar kunstmatige antwoordopties A en B.
+- Behoud de afzonderlijke gesloten antwoordvormweergave en laat expliciet aangetroffen meerkeuzeopties, waaronder A–F-combinatietabellen, ongemoeid.
+- Voeg regressietests toe voor de drie schrijfwijzen, de gesloten classificatie, de bewaarde antwoordvorm en lege opties.
+- Herken meerkeuzeopties met gestapelde tellers/noemers (bijvoorbeeld A: 1/4) wanneer de PDF-tekstlaag de breuk op afzonderlijke regels zet.
+- Gebruik bij expliciete vragen naar een afbeelding, grafiek, tekening of schema de bestaande visuele optiedetectie als controleerbaar voorstel voor afbeeldingsopties.
+- Voeg regressiegevallen toe op basis van HAVO 2025 tijdvak 2, vragen 4, 7, 32 en 36. De docent blijft iedere optie en de volgorde controleren.
+
+## Analyse en synchronisatie duidelijker gekoppeld
+- De analyseactie start automatisch een GitHub-synchronisatie wanneer een verbinding is ingesteld.
+- Wanneer al een synchronisatie loopt, wordt de nieuwste analyse automatisch voor een vervolgronde ingepland.
+- De API en bibliotheek tonen nu afzonderlijk of de synchronisatie direct is gestart, is ingepland, of niet kon worden gestart.
+
+
+## 0.19.31 — combinatietabellen bij gesloten antwoordvormen behouden
+- Bewaar expliciet herkende A-F-antwoordopties wanneer de vraagtekst ook een gesloten antwoordpaar bevat, zoals "aangeboren / verworven". Het antwoordpaar blijft beschikbaar als gesloten antwoordvorm, maar vervangt geen bestaande tabelkeuzes.
+- Voeg een regressietest toe op HAVO 2024 tijdvak 2, vraag 26: zes combinaties A-F blijven behouden terwijl het vraagtype "gesloten" en de antwoordvorm "aangeboren / verworven" worden herkend.
+
+## 0.19.30 — grensoffsets gelijk wegen per onafhankelijk examen
+- Bereken grensoffsets eerst als mediaan binnen ieder examen en daarna als mediaan over de onafhankelijke examens. Eén examen met veel vragen krijgt zo niet meer gewicht dan een examen met weinig vragen.
+- Pas deze weging toe op documentbrede offsetprofielen, legacy-lay-outfamilies en exacte/kernachtige visuele grensfamilies, voor boven- en onderranden afzonderlijk.
+- Voorbeelden zonder aantoonbare examenidentiteit tellen niet mee bij het bepalen van offsetmedianen. Handmatige eindgrenzen zonder betrouwbare automatische nulmeting blijven uitsluitend visuele referenties; er worden geen pixeloffsets uit afgeleid.
+- Voeg een regressietest toe waarin tien voorbeelden uit één examen worden afgezet tegen één voorbeeld uit elk van twee andere examens.
+
+## Aanvullende leerdata-normalisatie
+- Negeer bij de vraagoptievergelijking een standaardlabel tekst wanneer de optie geen tekst of afbeelding bevat. Dit voorkomt dat lege standaardvelden als docentcorrectie in de leerfrequenties belanden.
+- Pas dezelfde normalisatie toe in de inhoudsvrije samenvatting, de historische feedbackexport en de gewijzigde-veldenanalyse.
+- Voeg regressietests toe voor zowel feedbackrecords als geaggregeerde leerpatronen.
+## 0.19.29 — gesloten antwoordvormen bewaren en opnieuw herkennen
+- Bewaar het concrete antwoordvormlabel (zoals periode a / periode b, aangeboren / verworven en stimulering / remming) bij de vraagtypecontrole; de validatielaag filtert het niet langer weg.
+- Geef de antwoordvorm ook terug vanuit de herdetectieroute wanneer het vraagtype handmatig op gesloten wordt gezet. Herken de vorm aanvullend via lokale OCR wanneer de PDF-tekstlaag tekortschiet.
+- Herstel een ontbrekend antwoordvormlabel bij het heropenen van een eerder gecontroleerde gesloten vraag, zonder opgeslagen docentkeuzes of de oorspronkelijke automatische nulmeting te overschrijven.
+- Toon het herkende label direct in de reviewinterface en sla het samen met de vraagtypecorrectie op.
+- Registreer alleen aanwezigheid en wijzigingsvlaggen in de privacyveilige leerfeedback; antwoordvormtekst wordt niet in de leerexport opgenomen.
+- Voeg regressietests toe voor validatie, heropenen, browserkoppeling en privacyveilige aggregatie.
+
+## 0.19.28 — vergelijkbare grensreferenties nauwkeuriger toepassen
+## 0.19.28 — vergelijkbare grensreferenties nauwkeuriger toepassen
+- Vergelijk bij handmatige visuele referenties niet alleen de familieklasse, maar ook de sterkte van de overeenkomst tussen de huidige grens en nabije witte regels.
+- Verplaats een bestaande voorstelgrens binnen maximaal 40 pixels en op dezelfde bronpagina alleen wanneer de kandidaat aantoonbaar beter past; bij vergelijkbare families geldt minimaal 0,06 scoreverbetering.
+- Behoud de voorrang van exacte en kernfamilies, de controle op voldoende onafhankelijke examens, de overlapbeveiliging en de onveranderde handmatige selecties.
+- Voeg een regressietest toe voor het geval waarin zowel de bestaande grens als de kandidaat op de brede vergelijkbare familie aansluiten, maar de kandidaat duidelijk beter past.
+
+## 0.19.27 — historische grenscorrecties veilig hergebruiken
+- Herken oude feedbackrecords die aan de bron-PDF-hash waren gekoppeld, maar uitsluitend wanneer de huidige bron-PDF-hash én de opgeslagen hash van de lange afbeelding onafhankelijk overeenkomen.
+- Herstel een oude automatische nulmeting alleen per fragment wanneer de bewaarde offsets de actuele handmatige boven- en ondergrens exact reconstrueren.
+- Laat handmatig toegevoegde of samengevoegde contextgroepen geen volledig beschikbare vraaggrenzen blokkeren. Contexten zonder een exact overeenkomend automatisch voorstel blijven als handmatige visuele referenties beschikbaar.
+- Geef bij het kiezen van historische feedback altijd voorrang aan een record met een exacte hash van de lange afbeelding boven een ouder record met alleen de PDF-hash.
+- Voeg regressietests toe voor hashvalidatie, exacte reconstructie, gedeeltelijke contextdekking en gecombineerde automatische/handmatige contextfeedback.
+
+## 0.19.26 — structureel grensleren
+- Uitgebreide visuele kenmerken rond fragmentgrenzen: kaders inclusief plaatsing en breedte, afstand tot titels en tekstregels, witruimte, lijnen en beeldvulling op twee schalen.
+- Nieuwe vergelijkingslaag vindt structureel vergelijkbare grenssituaties, ook als niet alle kenmerken exact gelijk zijn. De belangrijkste structurele kenmerken wegen zwaarder dan lokale beeldruis.
+- Correctie-offsets worden per examen samengevat voordat examens onderling worden gewogen. Minimaal vijf voorbeelden uit minimaal drie onafhankelijke examens zijn vereist.
+- Dezelfde structurele overeenkomst wordt gebruikt voor handmatige referentiegrenzen wanneer geen betrouwbare automatische nulmeting beschikbaar is. Er wordt alleen naar bestaande witte scheidingsregels binnen dezelfde bronpagina gezocht.
+- Geen automatische goedkeuring en geen wijziging van opgeslagen handmatige grenzen.
+
+## 0.19.25 — bestaande fragmentreviews benutten voor automatisch leren
+- Voeg een idempotente backfill toe aan de handmatige analyseactie. Bestaande goedgekeurde fragmentreviews van opgaven, uitwerkbijlagen, correctievoorschriften en aanvullingen worden meegenomen.
+- Gebruik een automatische nulmeting alleen wanneer de afbeeldingshash overeenkomt en alle huidige vraag- en contextfragmenten volledig door die nulmeting worden afgedekt.
+- Controleer bij historische vergelijkingen of de opgeslagen automatische grenzen plus offsets de actuele docentgrenzen exact reconstrueren. Bij ontbrekende of verouderde nulmetingen worden uitsluitend visuele kenmerken van de definitieve handmatige grenzen geregistreerd.
+- Laat verouderde pixelcoördinaten buiten het leerprofiel. De opgeslagen selecties, PDF's en gestitchte bronafbeeldingen blijven ongewijzigd.
+- Voeg regressietests toe voor volledige grensdekking, terugval naar handmatige referenties, geldige automatische vergelijkingen en verouderde coördinaten.
+
+## 0.19.23 — herstel automatische template-updates
+- Voeg `tools/repair-analysis-ui.ps1` toe als veilige eenmalige herstelroute wanneer een bestaande installatie haar HTML-template niet heeft bijgewerkt. Het script omzeilt de GitHub REST API, controleert de installatiemap en de samenhang van HTML, JavaScript en backend, respecteert een actieve rollbackpauze en maakt terugvalkopieën voordat uitsluitend geselecteerde programmabestanden worden vervangen.
+- Controleer de herstelprocedure met de Windows PowerShell-parser en regressiecontracten.
+- Voeg `templates/` toe aan de expliciete allowlist van de automatische updater. Daardoor worden `templates/index.html` en toekomstige programmabrede HTML-templatewijzigingen voortaan meegenomen in veilige updates.
+- Voeg een regressietest toe die controleert dat `templates/index.html` wordt opgenomen in de update-inventaris en niet langer buiten de updater valt.
+- Werk de zichtbare startversie gelijk aan de pakketversie bij.
+
+## 0.19.22 — veilige vergelijking met gesynchroniseerde grensleerdata
+- Herken de actuele exportvelden `exam_key`, `source_sha256`, `revision` en `reviewed_at`, naast oudere lokale veldnamen.
+- Selecteer per examen, documenttype en bron-PDF uitsluitend de laatste feedbackrevisie.
+- Gebruik een historische automatische grens alleen wanneer de bijbehorende opgeslagen correctie-offsets de huidige definitieve handmatige boven- en ondergrens exact reconstrueren.
+- Vergelijk uitsluitend grenzen die aantoonbaar bij dezelfde huidige stitched afbeelding horen; niet-overeenkomende historische voorbeelden blijven buiten de vergelijking.
+- Verwijder de reconstructie-fallback met de huidige detector. Als een stitched afbeelding is gewijzigd en geen passende automatische nulmeting beschikbaar is, worden uitsluitend de handmatige eindgrenzen visueel beschreven.
+- Voeg regressietests toe voor de gesynchroniseerde exportschema's, exacte grensverificatie en de gewijzigde-afbeelding-situatie.
+
+# Wijzigingen Examenverwerker 0.19.18
+
+## 0.19.18 — visuele controle van opgeslagen fragmentgrenzen
+- Breid de handmatige analyseactie uit met een inventaris van alle aanwezige `exam-long.png`-afbeeldingen en hun opgeslagen fragmentselecties.
+- Genereer afzonderlijke overlay-afbeeldingen met boven- en ondergrenzen, vraag-/contextlabels, paginakoppeling en kenmerken van de bladspiegel.
+- Markeer coördinaten die niet meer overeenkomen met de actuele afbeelding; teken deze grenzen gestippeld en pas ze niet automatisch aan.
+- Leg per grens een menselijke beoordeling vast als nog openstaand: te hoog, te laag of correct. De analyse wijzigt geen opgeslagen docentbeslissingen of detectorregels.
+- Synchroniseer de overlay-afbeeldingen samen met de drie nieuwste analysepakketten en herstel ze op een tweede computer.
+- Voeg regressietests toe voor bronintegriteit, verouderde coördinaten, analyse-retentie en herstel van overlaybestanden.
+
+# Wijzigingen Examenverwerker 0.19.17
+
+## 0.19.17 — gegevensborging tussen computers en gecontroleerde programmaverbetering
+- Maak met de SQLite-back-up-API een consistente portable momentopname; upload nooit het actieve databasebestand rechtstreeks.
+- Gebruik stabiele examensleutels en hernummer lokale database-ID's. Verwijder absolute lokale paden en tijdelijke browser-/base64-previewdata uit de remote kopie.
+- Synchroniseer ook onafgeronde imports en hun bronbestanden, zodat een tweede computer het werk kan hervatten.
+- Splits grote bestanden in gehashte chunks en publiceer het manifest pas nadat alle gegevensbatches zijn bevestigd.
+- Behoud de laatst bevestigde databasebasis in checkpoints; hervat uploads na offline storingen en herstart.
+- Herstel remote gegevens vóórdat de lokale database wordt geopend. Maak eerst een lokale herstelkopie en blokkeer conflicten zonder stilzwijgend te overschrijven.
+- Herstel remote gegevens ook wanneer GitHub pas na de eerste appstart wordt ingesteld; een lege lokale database kan geen bestaande remote bibliotheek overschrijven.
+- Herhaal een mislukte remote herstelcontrole automatisch na tijdelijke netwerk- en rate-limitfouten, maar sta geen upload toe voordat herstel is gelukt.
+- Voeg een handmatige workflowanalyse toe met veldniveauverschillen tussen automatische voorstellen en docentbeslissingen, plus regressie- en dekkingsinformatie. Het analysepakket bevat geen vraag-/antwoordteksten en wijzigt geen detector automatisch.
+- Bewaar vijf rollbacksets; voeg expliciete PowerShell-acties toe voor terugzetten en hervatten van automatische updates.
+- Archiveer verouderde audits en blauwdrukken; verwijder ongebruikte lege leerdata-placeholders.
+- Voeg regressietests toe voor herstel op een tweede computer, onafgeronde imports, retries, chunks, manifestvolgorde, ID-hernummering, privacy en rollback.
+
+## Automatische programmaupdates
+- Controleer bij iedere start de actuele commit van de vaste branch `bouw/examenverwerker-0.19-voorzichtig`.
+- Haal uitsluitend gewijzigde programmabestanden op; Git en handmatige fetch/pull-acties zijn niet nodig.
+- Download alle wijzigingen eerst en controleer de Git-blobhash voordat bestanden worden vervangen.
+- Bewaar een herstelkopie en voer bij een fout een rollback uit.
+- Bescherm de lokale examendatabase, bronbestanden, synchronisatiebestanden, GitHub-token, instellingen en virtuele omgeving.
+- Voer updates uit vóór de lokale webserver start, zodat actieve bestanden nooit tijdens gebruik worden vervangen.
+- Bij een ontbrekende internetverbinding start de bestaande lokale versie gewoon door.
+- Voeg regressietests toe voor padbeveiliging, Git-hashcontrole en uitsluiting van lokale gegevens.
+
+## 0.19.16 — branchbewaking en diagnostiekexport
+- Sanitizeer JSON-caches recursief vóór upload: lokale paden, tijdelijke afbeeldings-URL's en base64-previewdata worden verwijderd; ongeldige JSON wordt overgeslagen. Losse TXT-bestanden worden niet geüpload.
+- Plaats alle gesynchroniseerde examens, bronregisters, leerdata, diagnostiek en het synchronisatiemanifest onder `examenverwerker/0.19/synced-data/`; de hoofdmap en README van de Bioscope-site blijven onaangeroerd.
+
+- Stel de standaardbranch in op `bouw/examenverwerker-0.19-voorzichtig`; de API en interface gebruiken dezelfde standaard.
+- Controleer bij het opslaan van de verbinding of de opgegeven branch echt bestaat.
+- Stop wanneer de ingestelde branch ontbreekt. Maak nooit stilzwijgend een branch vanaf `main` en schrijf nooit naar een andere branch.
+- Synchroniseer naast de volledige leerdata-export ook `learning/diagnostics.json`: taakdekking, aantallen onafhankelijke examens, inhoudsvrije regressiecasussen en layoutfamilies.
+- Houd de diagnostiekexport vrij van vraag-/antwoordtekst, lokale paden en lokale database-ID's.
+- Voorkom dat foutmeldingen van lokale bestandslezingen absolute paden naar de computer bevatten.
+- Voeg regressietests toe voor de expliciete branch, het ontbreken van fallback naar `main` en de diagnostiekexport.
+
+
+## Herstel CV-herkenning antwoord F
+
+- De antwoordherkenning accepteerde tot nu toe alleen antwoordletters A-E. Correctievoorschriften met antwoord F werden daardoor ten onrechte als open antwoord weergegeven.
+- Breid de herkenning van losse, inline en tabelvormige meerkeuzeantwoorden uit naar A-F.
+- Pas dezelfde letterreeks toe in de echte-examendiagnostiek, zodat de diagnosefilter antwoord F niet meer afwijst.
+- Voeg regressietests toe voor HAVO 2026 tijdvak 2, vragen 4 en 32: antwoord F met maximumscore 2 moet als meerkeuzeantwoord worden herkend en de score moet worden uitgelezen.
+
+
+## 0.19.16 — herkenning van aanvullingen op het correctievoorschrift
+
+- Herken de samengestelde officiële bestandsnaamsuffixen `-c-a` en `-c-a1_0` als aanvulling op het correctievoorschrift.
+- Geef de specifiekere aanvullingcode voorrang op de algemene correctievoorschriftcode `-c`.
+- Gebruik bij de leerdata-export altijd het door de docent bevestigde documenttype; bewaar een afwijkende automatische suggestie apart voor diagnose.
+- Markeer ontbrekende maximumscorevergelijkingen expliciet en blokkeer de integriteits- en eindcontrole totdat de puntenscores opnieuw zijn gecontroleerd.\n- Voeg regressietests toe op basis van twee daadwerkelijk gesynchroniseerde examenbestanden en de gevonden exportinconsistentie.
+
+## 0.19.14 — robuuste, hervatbare GitHub-synchronisatie
+
+- Upload gewijzigde bestanden in kleine, deterministische batches (maximaal 10 bestanden en 8 MiB brondata per batch; een groter afzonderlijk bestand blijft een eigen batch).
+- Maak per batch een afzonderlijke Git-commit. De lokale hashstaat wordt na iedere geslaagde commit atomisch bijgewerkt.
+- Bij een fout of herstart worden eerder afgeronde batches overgeslagen; alleen nog ontbrekende of gewijzigde bestanden worden opnieuw aangeboden.
+- Tijdelijke HTTP-fouten (waaronder 408, 429, 500, 502, 503 en 504) en netwerk-time-outs krijgen maximaal vijf pogingen met oplopende wachttijden. Rate-limitheaders worden waar mogelijk gevolgd.
+- Na een onduidelijke fout bij het bijwerken van de branch wordt de actuele GitHub-branch gecontroleerd; een commit die al is verwerkt, wordt niet onnodig opnieuw aangemaakt.
+- Verhoog de HTTP-time-out naar 180 seconden en log tijdelijke retries zonder tokens of documentinhoud te registreren.
+- Toon live voortgang: aantal bestanden, percentage, MB, batchnummer en huidig bestand. De status blijft na een fout beschikbaar.
+- Voeg regressietests toe voor batchgrenzen, HTTP 502-retry en hervatten na een mislukte batch.
+
+## 0.19.13 — automatische GitHub-synchronisatie
+
+- Synchroniseer bron-PDF's, stitched afbeeldingen, snippets en JSON-evidence automatisch na metadata-bevestiging en afgeronde workflowstappen.
+- Voeg per examen een bronvermelding toe op basis van PDF-auteursmetadata en instantievermeldingen op de eerste pagina's; onbekend auteurschap wordt niet geraden.
+- Bewaar GitHub-tokens uitsluitend in Windows Credential Manager.
+- Gebruik inhoudshashes, incrementele blobuploads en één atomische Git-commit per synchronisatieronde.
+- Voeg een synchronisatie-instellingenpaneel toe aan de examenbibliotheek.
+- Verwijder de handmatige leerdata-dashboard- en exportknop; de interne API blijft voor compatibiliteit beschikbaar.
+- Sluit SQLite, lokale database-ID's en absolute paden uit van synchronisatie.
+
+## 0.19.12 — leren van onafhankelijke, laatste beoordelingen
+
+- Gebruik per examen, taak en bron-PDF alleen de laatst opgeslagen feedbackmomentopname voor actieve leerprofielen; append-only historie blijft behouden.
+- Vraagstartkenmerken vereisen minimaal vijf labels uit drie onafhankelijke examens.
+- Fragmentgrens- en layoutprofielen vereisen minimaal vijf correcties uit drie onafhankelijke examens.
+- Exporteer `reviewed_at` en een oplopend revisienummer zodat historische momentopnamen reproduceerbaar blijven.
+- Vul ontbrekend documenttype, niveau, jaar en tijdvak aan vanuit de bevestigde examenmetadata.
+- Normaliseer numerieke x-bands zodat oude en nieuwe featurewaarden betrouwbaar overeenkomen.
+- Bewaar bij nieuwe vraaganalyses het getoonde automatische voorstel apart van de docentbeslissing; diagnostiek kan verschillen in vraagtype, punten en antwoordopties op veldniveau tonen.
+- Voeg regressietests toe voor revisieselectie, onafhankelijke dekking en metadataherstel.
+
+## 0.19.11 — volledige examenleerexport
+
+- De export bevat nu alle afgeronde workflowstappen per examen, niet alleen de append-only feedbacktabel.
+- Vraagstarts, fragmenten, vraagtypen, punten, antwoordopties en documentkoppelingen blijven daardoor beschikbaar als gecontroleerde leerevidence.
+- Niet-afgeronde stapconcepten worden niet als trainingsvoorbeeld geëxporteerd.
+- Examens zonder afgeronde inhoudelijke review worden expliciet gemarkeerd als holdout-kandidaten.
+- Bronbestandsnamen en SHA-256-hashes blijven behouden voor koppeling aan de oorspronkelijke PDF's; lokale database-ID's en bestandspaden worden verwijderd.
+- Regressietests toegevoegd voor pseudonimisering, behoud van afgeronde evidence en scheiding van onbewerkte examens.
+
+
+## 0.19.10 — reproduceerbare leerdata-export
+
+- De leerdata-export bevat een stabiele pseudonieme examenidentiteit, recordidentiteit en bronhash.
+- Hierdoor kunnen correcties per examen worden gegroepeerd en kunnen complete examens als onafhankelijke train-, validatie- en testeenheden worden behandeld.
+- De lokale examen-ID's en bestandspaden worden niet geëxporteerd; de bron-PDF's blijven buiten de JSON-export.
+- Tests toegevoegd voor determinisme, groepering en scheiding tussen examens.
+
+# Versie 0.19.9 — privacyveilige regressiecasussen uit feedback
+
+- Herstel de telling van onafhankelijke examens: de opslagquery levert het interne examen-ID mee aan de lokale diagnostiek.
+- De API retourneert uitsluitend aantallen; interne examen-ID's worden niet naar de browser teruggestuurd.
+- Bouw stabiele regressiecasussen uit expliciet beoordeelde detectorfeatures en relatieve grenscorrecties.
+- Casussen sluiten vraagtekst, antwoordtekst, bestandsnamen, absolute coördinaten, vraag-/paginanummers en examen-ID's uit.
+- Identieke voorbeelden worden gegroepeerd met een stabiele hash; het aantal observaties en onafhankelijke examens blijft zichtbaar.
+- Onvolledige, niet-gelabelde of niet-reproduceerbare voorbeelden worden overgeslagen en geteld.
+- Regressiechecks toegevoegd voor stabiliteit, deduplicatie, exam-level spreiding en het uitsluiten van broninhoud.
+- Het dashboard toont complete layoutfamilies met onafhankelijke examendekking; onvolledige lay-outs worden uitgesloten.
+- Geen automatische detectorwijzigingen; docentcontrole blijft verplicht.
+
+# Versie 0.19.8 — spreiding van feedback over examens
+
+- Feedbackobservaties en unieke examens worden afzonderlijk geteld.
+- Diagnostiek meldt ontbrekende examenidentiteiten en vereist menselijke interpretatie.
+- Geen automatische wijzigingen aan detectoren.
+
+# Versie 0.19.8 — layoutfamilies en onafhankelijke partitionering
+
+- Inhoudsarme layoutfamilies op discrete kenmerken.
+- Validatie van exam-ID's en train/validation/test-indeling; geen automatische datasetindeling.
+- Tests voor familieaggregatie en partition-integriteit.
+
+# Versie 0.19.6 — geteste diagnostiek-helper
+
+- Diagnostiek uit de API verplaatst naar een afzonderlijke, pure helper.
+- Regressietests toegevoegd voor veldverschillen, ontbrekende keys, frequenties en afscherming van lijstinhoud.
+- Validatieprotocol vastgelegd.
+
+# Versie 0.19.5 — diagnostiek leerbank
+
+- Diagnose-endpoint en dashboardoverzicht van terugkerende afwijkingen tussen automatische voorstellen en docentacceptatie.
+- Geen ruwe PDF-inhoud en geen automatische detectorwijzigingen.
+
+# Versie 0.19.4 — leerbankdashboard
+
+- Dashboard toegevoegd aan de examenbibliotheek voor overzicht van feedbackrecords en voorbeelden per detectietaak.
+- JSON-export van gestructureerde feedback vanuit de interface.
+- De dashboardweergave wijzigt geen detectie, review of goedkeuring.
+
+# Versie 0.19.3 — leerfeedback overzicht en export
+
+- API-endpoints toegevoegd voor een overzicht van geregistreerde reviewfeedback en een JSON-export voor inspectie/backup.
+- Export bevat feedbackrecords en taaklabels, maar geen bron-PDF's, inhoudelijke tekstblokken, bestandslocaties of exammetadata.
+- Docentbeslissingen blijven leidend; geen automatische goedkeuring.
+
+# Versie 0.19.2 — contextpagina's zonder vraagstart en stabiele grensbediening
+
+- Een contextfragment mag nu op een PDF-pagina staan waarop geen vraagstart voorkomt. De fysieke pagina verankert de uitsnede; het technische vraagstartanker is optioneel en staat los van de inhoudelijke koppeling aan vragen.
+- Bij het loslaten van een fragmentgrens wordt de laatste positie verwerkt zonder een extra automatische scrollstap.
+- Scrollsynchronisatie wordt tijdens het slepen en kort na pointerup geblokkeerd, zodat een laat browser-scroll-event de afbeelding niet alsnog verplaatst.
+- Regressietests toegevoegd voor context-only pagina's en de scrollbeveiliging rond pointerup.
+- Versieaanduidingen, Windows-rooktest en GitHub Actions-testartifact bijgewerkt naar 0.19.2.
+
+# Versie 0.19.1 — meerregelige antwoordopties en juiste gesloten antwoordvorm
+
+- Antwoordopties in stap 4 worden in meerregelige tekstvelden getoond en bewerkt. Regeleinden blijven bij automatisch opslaan en eindcontrole behouden.
+- Genummerde opdrachten waarbij achter iedere uitspraak juist/onjuist moet worden genoteerd, krijgen de gesloten antwoordvorm zonder fictieve A/B-meerkeuzeopties.
+- Regressietests toegevoegd voor meerregelige opties en juist/onjuist-beoordeling per genummerde uitspraak.
+- Grensslepen springt niet meer naar een verafgelegen witte strook; de cursor moet de bedoelde witruimte eerst naderen. Scrollsynchronisatie wordt tijdens slepen onderdrukt en pointer-events worden op het volledige overlay vastgehouden.
+- Automatische contextvoorstellen en hun afbeeldingen worden op basis van de documenthash en goedgekeurde vraagstarts hergebruikt. Bij handmatig geselecteerde contexten wordt de onnodige PDF-rendering overgeslagen.
+- De browser herhaalt een idempotent GET-verzoek één keer bij een tijdelijke HTTP 500/502/503/504-fout. Wijzigende verzoeken worden nooit automatisch herhaald.
+- De backend registreert langlopende API-verzoeken en volledige uitzonderingen in het lokale serverlog, zodat vertragingen en interne fouten gericht te onderzoeken zijn.
+- Fragmentgrenzen leren niet langer uitsluitend één globale verschuiving per documenttype: goedgekeurde correcties worden ook gegroepeerd naar relatieve paginazone, fragmenthoogte, paginavorm en witruimteband. Een layoutprofiel wordt pas toegepast na minimaal drie vergelijkbare voorbeelden; bestaande handmatige grenzen blijven leidend.
+- Versieaanduidingen, Windows-rooktest en testartifact bijgewerkt naar 0.19.1.
+
+# Versie 0.19.0 — stabiele fragmentbediening en documentgerichte synchronisatie
+
+- Behoudt de volledige verwerkingslogica van 0.18.19; deze release bevat uitsluitend gerichte verbeteringen aan de bediening van de gestitchte fragmentreview.
+- Vervangt procentuele scrollkoppeling door koppeling aan het dichtstbijzijnde fragment in de bronpositie van het document.
+- Voorkomt terugkoppeling tussen de twee scrollpanelen tijdens handmatig slepen van fragmentgrenzen.
+- Beperkt grensupdates tot één visuele frame-update, zodat snelle pointer-events geen onnodige herhaalde layout- en scrollacties veroorzaken.
+- Voegt regressiecontracten toe voor documentankers, eenrichtingssync tijdens slepen en behoud van bestaande fragmentbediening.
+
+# Versie 0.19.0 — importbundels voor officiële examenbestanden
+
+- Importbundeling herkent nu ook bron-/distributiesuffixen ná de documentcode, zoals `-o-spr`.
+- Opgaven en correctievoorschrift met dezelfde niveau-, vakcode-, jaar- en tijdvakbasis worden nu samen in één examenbundel geplaatst.
+- Tijdvak 1 en tijdvak 2 blijven afzonderlijke examenbundels.
+- De server gebruikt dezelfde normalisatie voor de examenaam.
+- Een regressietest gebruikt de vier concrete havo-bestandsnamen uit de praktijksituatie en controleert dat precies twee bundels met elk twee bestanden ontstaan.
+
+# Versie 0.18.18 — officiële examenbestandsnamen herkennen
+
+- De importherkenning leest nu niveau-afkortingen zoals `vw` als `vwo` en zet tweecijferige jaartallen zoals `24` om naar `2024`.
+- Tijdvak en documenttype worden positioneel herkend. De documentcode hoeft niet langer het laatste onderdeel van de bestandsnaam te zijn; aanvullende codes zoals `spr` mogen erachter staan.
+- De losse letter `a` vóór het jaartal wordt niet verward met de code voor een aanvulling op het correctievoorschrift.
+- Regressietests toegevoegd voor `vw-1018-a-24-2-o-spr.pdf`, de vier documenttypen en de combinatie met metadata van de eerste PDF-pagina.
+
+# Versie 0.18.18 — lege OCR-resultaten veilig afhandelen
+
+- De OCR-verwerking behandelt een RapidOCR-resultaat zonder herkende tekst (waarbij `boxes` en `txts` None zijn) als een normale lege uitkomst.
+- Een lege of afwijkende OCR-uitkomst bij één afbeelding onderbreekt de verwerking van volgende afbeeldingen en examenvragen niet meer.
+- Zowel het huidige RapidOCR-resultaatobject als het oudere tupleformaat worden veilig afgehandeld.
+- Regressietests toegevoegd voor een None-resultaat, lege resultaatarrays, een leeg resultaat vóór een volgende afbeelding en het oudere tupleformaat.
+
+# Ontwikkelwijziging — gesloten antwoordalternatieven in stap 4
+
+- De optie-editor blijft nu ook zichtbaar wanneer een vraag handmatig als gesloten antwoord wordt geclassificeerd.
+- De editor krijgt een eigen titel en toelichting voor binaire of andere gesloten antwoordalternatieven.
+- Bestaande antwoordopties en handmatige correcties blijven behouden bij het wisselen van vraagtype.
+- Gesloten vragen zonder gedetecteerde alternatieven blijven geldig; wanneer er wel alternatieven zijn vastgelegd, worden ze op volledigheid gecontroleerd.
+- Regressietests toegevoegd voor de zichtbaarheid van de editor, het behoud van correcties en de herkenning van ongemarkeerde binaire paren.
+- De volledige regressiesuite vond één verouderde frontend-contractassertie die nog de oude editorlogica verwachtte. Die test is bijgewerkt; een nieuwe volledige CI-uitvoering moet de reparatie nog bevestigen.
+
+# Versie 0.18.16 — afzonderlijke verwijdering van examenwerkruimtes
+
+- In de examenbibliotheek staat bij ieder niet-gepubliceerd examen een afzonderlijke verwijderactie.
+- De actie vraagt expliciete bevestiging en noemt de gevolgen: bron-PDF's, afgeleide bestanden, correcties en workflowvoortgang worden verwijderd.
+- De API controleert het examen-ID, beschermt gepubliceerde examens en verwijdert de databasegegevens en uitsluitend de bijbehorende examenmap.
+- Regressietests controleren de databaseverwijdering, bestandsopruiming, bescherming van publicaties en de bediening in de bibliotheek.
+
+# Versie 0.18.15 — betrouwbare importbundels en Windows-teststart
+
+- De importbundelfunctie staat in een afzonderlijk bestand en wordt met echte bestandsnamen getest. Opgaven, correctievoorschrift, uitwerkbijlage en aanvulling met dezelfde examenbasis vormen één importbundel.
+- De titel van een examen wordt op dezelfde suffixregels gebaseerd en is niet langer afhankelijk van welk document als eerste is geselecteerd.
+- De FastAPI/OpenAPI-versie wordt rechtstreeks uit `__version__` gelezen; HTML, API, startbestanden, documentatie en Windows-testartifact gebruiken dezelfde releaseaanduiding.
+- De CI voert naast de regressietests een Windows-rooktest uit die de echte `start-test.bat` start, de webinterface en API-versie controleert en verifieert dat de testbibliotheek geïsoleerd en leeg begint.
+
+# Versie 0.18.14 — technische pagina-ankers los van inhoudelijke contextkoppelingen
+
+- Contextfragmenten worden technisch verankerd aan een goedgekeurde vraagstart op dezelfde PDF-pagina. Dit anker bepaalt uitsluitend de technische plaatsing en paginagrens.
+- Meerdere contextfragmenten op dezelfde pagina mogen hetzelfde technische anker delen.
+- De inhoudelijke koppeling via `question_numbers` blijft onafhankelijk en mag verwijzen naar vragen op andere pagina's. Deze koppeling wordt niet afgeleid uit of beperkt door het technische anker.
+- Een duidelijke validatiefout verschijnt alleen wanneer op de pagina van het contextfragment geen goedgekeurde vraagstart beschikbaar is.
+- Regressietest toegevoegd voor meerdere contextfragmenten op dezelfde pagina met verschillende inhoudelijke vraagkoppelingen en hetzelfde technische anker.
+- De zichtbare versieaanduiding en de cacheversies van CSS/JavaScript worden nu rechtstreeks uit `__version__` gelezen. Daardoor kan de interface niet achterblijven op een oudere versie.
+- De importbundeling verwijdert eerst de `.pdf`-extensie en herkent daarna de documentcodes `-o`, `-c`, `-u` en `-a`. Opgaven en bijbehorende documenten met dezelfde bestandsbasis worden zo als één examen geïmporteerd.
+- Regressietests toegevoegd voor de dynamische versieaanduiding en het groeperen van documentbestanden.
+
+# Versie 0.18.13 — context mag gekoppeld zijn aan vragen op vervolgpagina's
+- Handmatige contextkoppelingen zijn niet langer beperkt tot vraagstarts op dezelfde PDF-pagina. Een contextbeschrijving kan op een eerdere pagina staan en bij vragen op meerdere volgende pagina's horen.
+- Automatische contextvoorstellen blijven per PDF-pagina opgebouwd; alleen de expliciete docentkoppeling mag over pagina's heen lopen.
+- De actuele fragmentgrenzen bepalen opnieuw het opgeslagen paginanummer. Een verouderd paginanummer uit de browser kan niet langer de actuele selectie overschrijven.
+- Regressietest toegevoegd voor een contextfragment op pagina 2 dat aan een vraagstart op pagina 3 wordt gekoppeld.
+
+# Versie 0.18.12 — stap 12 niet blokkeren bij ontbrekende CV-aanvulling
+
+- De werkruimte markeert een ontbrekende CV-aanvulling ook als niet van toepassing wanneer de navigatie rechtstreeks bij antwoordherkenning (stap 12) uitkomt.
+- Dit vangnet herstelt de optionele workflowstappen vóór antwoordherkenning en voorkomt dat een niet-geïmporteerd aanvullingsdocument als verplichte voorganger blijft staan.
+- Een frontend-contracttest bewaakt deze directe route.
+
+# Versie 0.18.11 — betrouwbare herkenning van gekleurde paginabodems
+
+- Vraagfragmenten bewaren voortaan expliciet het nummer van de bronpagina waarop de goedgekeurde vraagstart staat.
+- Contexten bovenaan een pagina worden gekoppeld aan de eerste vraagstart op diezelfde pagina. Contexten tussen vragen worden alleen gedeeld met vraagstarts op dezelfde pagina; een contextgroep loopt nooit automatisch door over een paginaovergang.
+- Oude automatische contextkoppelingen zonder betrouwbare paginametadata worden niet langer globaal hersteld. De koppeling wordt ter controle aan de docent voorgelegd.
+- Inhoud tussen pagina's die niet veilig als context kan worden gekoppeld, blijft behouden in het voorafgaande fragment in plaats van te verdwijnen.
+- Regressietests controleren contexten binnen één pagina, contexten over een paginaovergang en de migratie van oude selecties.
+- De echte-examendiagnose is hersteld na een onbedoeld letterlijk ingevoegde regeleindemarkering in het JSON-rapport.
+
+
+- De detectie van lege ondermarges schat de achtergrondkleur nu uit een steekproef van de onderste 20% van de pagina. Daardoor worden ook pagina's met witte buitenhoeken en een lichtblauwe of lichtgrijze achtergrond correct opgeschoond.
+- De regressietest simuleert expliciet een gekleurde achtergrond die net binnen de witte PDF-rand begint.
+- De bestaande herstelactie in stap 3 blijft beschikbaar om oude fragmentgrenzen bewust te wissen en opnieuw te detecteren.
+
+---
+
+# Versie 0.18.10 — behoud van bronpixels en bijsnijden van alleen de ondermarge
+
+- De visuele werkafbeeldingen behouden voortaan de volledige bronpagina, inclusief herhaalde voetteksten, paginanummers en annotaties. Automatische herkenning maskeert deze elementen niet meer.
+- Definitieve opgaven- en CV-fragmenten snijden uitsluitend een aantoonbaar lege ondermarge weg wanneer het fragment tot de onderrand van de bronpagina doorloopt.
+- Bovenmarges, interne witruimte, volledige paginabreedte en zichtbare tekst blijven behouden. Een fragmentgrens die vóór de pagina-onderrand ligt, wordt niet bijgesneden.
+- De selectiecoördinaten worden na het bijsnijden terugvertaald naar PDF-coördinaten, zodat opgeslagen grenzen overeenkomen met de uiteindelijke afbeelding.
+- De cacheversie wordt verhoogd, zodat eerder opgebouwde werkafbeeldingen met ontbrekende voetregels opnieuw vanuit de originele PDF worden opgebouwd.
+- De Windows-startscripts, zichtbare applicatieversie, documentatie en testartifact zijn gelijkgetrokken op versie 0.18.10.
+- Regressietests controleren het behoud van bovenmarges, interne witruimte, paginanummers, voetregels en de werking voor zowel opgaven als correctievoorschriften.
+
+# Versie 0.18.9 — behoud van herhaalde vaktermen in de gestitchte afbeelding
+
+- Herhaalde tekst in kop- en voetteksten wordt voortaan alleen gemaskeerd wanneer dezelfde tekst op meerdere pagina's op vrijwel dezelfde relatieve positie staat.
+- Voorkomt dat herhaalde vaktermen of soortnamen in de bovenste paginamarge uit de gestitchte examenafbeelding verdwijnen.
+- Verhoogt de cacheversie van de gestitchte afbeelding, zodat bestaande afbeeldingen met de oude opschoningsregel automatisch opnieuw worden opgebouwd.
+- Voegt een regressietest toe voor de term E. coli op verschillende posities in de bovenmarge.
+
+# Versie 0.18.8 — veilig toepassen van geleerde fragmentgrenzen
+
+- De zelflerende fragmentcorrectie begrenst een nieuwe vraagstart nu expliciet tot ná de oorspronkelijke onderrand van de voorgaande vraag.
+- De onderrand van ieder vraagfragment wordt bepaald ten opzichte van de aangepaste start van de volgende vraag. Een grote historische correctie kan daardoor geen overlap veroorzaken.
+- Wanneer een geleerde correctie geen veilige combinatie van witte grensrijen oplevert, blijft het oorspronkelijke automatische voorstel behouden.
+- De visuele contextfragmenten worden door de leerlaag niet gewijzigd.
+- Een regressietest dekt nu ook uitzonderlijk grote geleerde offsets af.
+- De interface- en documentatieversie is bijgewerkt naar 0.18.8.
+
+# Versie 0.18.7 — daadwerkelijke adaptieve fragmentgrenzen
+
+- Grenscorrecties bij vraagfragmenten worden nu actief vanaf drie expliciet gecontroleerde fragmenten per documenttype (in plaats van vijf).
+- De geleerde mediaan-offset voor boven- en ondergrens wordt bij een nieuw examen als voorstel toegepast op de automatisch bepaalde vraagstarts. Individuele handmatige overrides blijven leidend.
+- Regressietest toegevoegd die controleert dat drie grenscorrecties de leer-offset activeren.
+
+# Versie 0.18.6 — stap 3 fragmentreview
+
+- Contextgroepoverzicht is compacter: de losse vraagfragmentkaartjes worden niet langer onder iedere contextgroep herhaald; de details blijven beschikbaar via Contextdelen bekijken.
+- Scrollposities van de examenstrook en inspector worden bij het opnieuw renderen behouden, zodat het beeld niet springt na het verschuiven van fragmentgrenzen.
+- De automatische opslagdebounce na veldwijzigingen is verkort tot 90 ms om sneller door te kunnen werken.
+- De titelrespons bij autosave triggert geen volledige DOM-herbouw meer, die onnodig scrollverschuiving veroorzaakte.
+- In stap 3 is een zichtbare leerstatus toegevoegd met het aantal opgeslagen vraagstart-, grens- en contextcorrectievoorbeelden. De minimumdrempel voor activering blijft expliciet.
+- Regressietests toegevoegd voor de compacte inspector, scrollbehoud, snelle autosave en zichtbare leerstatus.
+
+# Reparatie na eerste CI-controle
+- De eerste volledige CI-run vond twee testproblemen: een foutief pad in een bestaande frontend-contracttest en een CV-regel waarin regeleinden als de letterlijke tekens `\\n` waren opgeslagen.
+- Beide zijn hersteld; de CV-scoreherkenning normaliseert nu zowel echte regeleinden als ge-escapete regeleinden voordat het scorelabel wordt gelezen.
+- De CI-run voerde 153 tests uit; de overige tests slaagden, maar door deze twee bevindingen was de totale run niet geslaagd. De nieuwe testuitvoering moet de reparaties bevestigen.
+
+# CV-maximumscores: gerichte OCR-terugval
+- De herkenning leest maximumscores eerst uit de selecteerbare tekstlaag van het goedgekeurde CV-fragment.
+- Alleen wanneer daar geen score wordt gevonden, wordt de lokale RapidOCR-engine op de exacte fragmentafbeelding gestart. Volledige pagina's en niet-goedgekeurde fragmenten worden niet verwerkt.
+- De API geeft bij de score aan of deze uit de PDF-tekstlaag of via OCR is herkend, zodat de herkomst zichtbaar blijft in de analysegegevens.
+- Regressietests toegevoegd voor beide routes, voor het overslaan van OCR wanneer die niet nodig is en voor schrijfvarianten als `Maximumscore: 2`.
+
+# CV-tekstextractie: regressietest op afwijkende renderfactor
+
+- Een regressietest controleert nu dat selectiecoördinaten uit een stitch met renderfactor 2.0 correct teruggezet worden naar PDF-coördinaten, zodat tekstlabels zoals `maximumscore 2` binnen de clip blijven.
+
+# Reparatie CV-tekstextractie — renderfactor
+
+- De omzetting van stitchpixel naar PDF-coördinaten gebruikt voortaan de werkelijke renderfactor uit paginametadata, in plaats van een vaste factor 1.25.
+- Dit voorkomt verschoven tekstclips bij afwijkende paginagrootte of schaal, waardoor inhoud zoals maximumscores buiten het geselecteerde CV-tekstgebied kan vallen.
+- De vaste factor blijft uitsluitend fallback voor metadata zonder bronbreedte.
+
+## Herstel stap 12 — compatibiliteit met oudere antwoordreviews\n\n- Het ophalen van herkende antwoorden crasht niet meer wanneer een bestaande opgeslagen review het nieuwe veld `supplement_fragments` nog niet bevat. Ontbrekende velden worden veilig uit de actuele analyse overgenomen.\n\n## Herstel CV-aanvulling — volledige pagina zichtbaar en scrollbaar
+
+- De fragmentselectiestap van de CV-aanvulling krijgt nu een eigen afbeeldingsvenster van minimaal 360 px en ongeveer 70% van de schermhoogte (met een maximum van 900 px).
+- Het venster heeft altijd een verticale scrollbar; de samengevoegde PDF-afbeelding behoudt haar natuurlijke volledige hoogte en wordt niet tot één regel teruggebracht.
+- De wijziging is beperkt tot de CV-aanvulling en lekt niet door naar de andere documentstappen.
+
+## CV-aanvulling als volwaardig fragmentdocument
+
+- Voeg afzonderlijke vraagstartdetectie en visuele vraagstartcontrole toe voor het aanvullingsdocument.
+- Herken ook expliciete koppen als `Vraag 22:` in aanvullings-PDF's; deze worden als controleerbare kandidaten aan de bestaande visuele vraagstartreview toegevoegd.
+- Gebruik voor de aanvulling dezelfde paginabrede stitchwerkruimte en versleepbare fragmentgrenzen als voor de uitwerkbijlage en het correctievoorschrift.
+- Laat de docent per uitgesneden fragment kiezen voor toevoegen, vervangen, handmatig beoordelen of negeren.
+- Stap 10 ontvangt uitsluitend de goedgekeurde fragmentuitsneden; volledige pagina-afbeeldingen worden niet meer aan antwoordvoorstellen toegevoegd.
+- Neem in de definitieve snippetcontrole alleen goedgekeurde, niet-genegeerde fragmenten op.
+- Sla bronhashes, pixelgrenzen, fragmentkoppelingen en verwerkingsbeslissingen afzonderlijk op. Een wijziging in eerdere stappen maakt afhankelijke goedkeuringen opnieuw controleplichtig.
+- Sla de twee verwerkingsstappen automatisch over wanneer geen aanvullings-PDF is geïmporteerd.
+- Voeg regressietests toe voor workflowafhankelijkheden, optionele afhandeling en de fragmentbron bij antwoordherkenning.
+
+# Wijzigingen Examenverwerker 0.19
+
+## Snippets uit CV-aanvullingen
+
+- De snippetfase toont nu ook afzonderlijke pagina-snippets uit de gecontroleerde CV-aanvulling. Pagina’s die als negeren zijn beoordeeld, worden niet meegenomen.
+- De gekozen verwerking (toevoegen/vervangen/handmatig) en vraagkoppeling worden zichtbaar bij ieder snippet.
+- Regressietest toegevoegd voor de aanwezigheid van de aanvulling-snippets in API en interface.
+
+## Nieuwe correcties na praktijktest
+
+- Stap 4 toont de antwoordoptie-editor alleen bij vragen die meerkeuze zijn; bij het wijzigen van het vraagtype schakelt de editor direct mee.
+- Bij het goedkeuren van de vraaganalyse geeft de knop onmiddellijk feedback dat de opslag en afronding bezig zijn.
+- Bij het verslepen van fragmentgrenzen scrollt het documentleesvenster geleidelijk wanneer de cursor dicht bij de boven- of onderrand komt.
+- Stap 9 (CV-aanvulling) haalt het examenrecord eerst op voordat de controle op gekoppelde vraagnummering plaatsvindt; dit voorkwam de Internal Server Error.
+- Regressietests toegevoegd voor de zichtbaarheid van de optie-editor, rand-scroll en het ontbrekende examenrecord.
+
+
+
+## Visuele antwoordopties en compacte stap-3-inspector
+
+- Maak contextgroepkaarten in de rechter inspector compacter, zodat de lange examenstrook in het middendeel visueel leidend blijft.
+- Ondersteun meerkeuzeopties als tekst, afbeelding of combinatie van beide.
+- Laat de docent grafische antwoordopties rechtstreeks uit een vraagfragment uitsnijden met een sleepkader; de crop gebruikt de originele afbeeldingspixels.
+- Sla uitsneden als begrensde lokale PNG/JPEG-data op in de bestaande vraaganalyse-evidence. De bron-PDF blijft ongewijzigd.
+- Laat bestaande automatisch herkende antwoordletters behouden en koppel er een afbeelding aan; de bronpagina is selecteerbaar bij meerpagina-vragen.
+- Behoud beeldopties bij heropenen en toon ze opnieuw in de integrale eindcontrole.
+- Vereis bij een expliciet goedgekeurde meerkeuzevraag minimaal twee complete antwoordopties.
+- Voeg regressietests toe voor beeldopties, PNG-validatie, heropenen, opslag en de compacte inspector.
+- Trek de vraagreview automatisch in wanneer vraagtype, maximumscore of antwoordopties na controle worden gewijzigd.
+
+
+## Zelflerende detectie
+
+- Voeg een uitlegbare leerlaag toe die expliciete docentcorrecties bewaart als gelabelde detectievoorbeelden.
+- Leg feedback op vraagstartdetecties pas vast wanneer de docent de betreffende stap expliciet afrondt; autosaves worden niet als trainingsdata gebruikt.
+- Bereken acceptatiepercentages per detectiekenmerk, uitgesplitst naar documenttype.
+- Gebruik alleen kenmerken met minimaal vijf gecontroleerde voorbeelden als beperkt rangschikkingssignaal.
+- Beperk de invloed van geleerde feedback tot maximaal 0,15 scorepunt.
+- Toon bij ieder voorstel de geleerde kenmerken en de onderliggende voorbeeldtelling.
+- Automatische detectie mag nooit een vraagstart goedkeuren, verwijderen of een bestaande docentbeslissing overschrijven.
+
+## Reikwijdte van deze eerste iteratie
+
+De eerste werkende leerkring betreft vraagstarts. De opslag en feedbackstructuur is voorbereid op uitbreiding naar fragmentgrenzen en contextgroepen. Die twee detectietypen worden in volgende iteraties aangesloten, met aparte labels voor verplaatste boven- en ondergrenzen en gewijzigde contextbereiken.
+
+
+### Reparatie CV-aanvulling – vraagstartreview
+
+- De opslagroute voor vraagstartcorrecties ondersteunt nu ook `aanvulling_correctievoorschrift` en bewaart de controle onder workflowstap `supplement_starts`.
+- Een regressietest doorloopt voor de CV-aanvulling dezelfde volledige API-keten als voor de uitwerkbijlage en het correctievoorschrift: detecteren, review opslaan, stap afronden, fragmenten ophalen en fragmentreview opslaan.
+
+
+### Leesvenster CV-aanvulling
+
+- Vergroot het leesvenster in de stap met fragmenten van de CV-aanvulling tot een groot deel van de beschikbare schermhoogte (met een bruikbare minimumhoogte).
+- De extra leesruimte geldt uitsluitend voor deze stap; de weergave van opgaven, uitwerkbijlage en regulier correctievoorschrift blijft ongewijzigd.
+- Voeg een frontend-regressietest toe voor de stapgebonden hoogte-instelling en het resetten van de layoutklasse.
+
+
+### Leesvenster tekst CV-aanvulling gecorrigeerd
+
+- Pas de hoogtevergroting toe op het uitklapbare tekstleesvenster in de stap waarin CV-aanvullingsfragmenten worden beoordeeld. De eerdere wijziging vergrootte ten onrechte de afbeeldingviewport van de voorafgaande fragmentstap.
+- Toon minimaal 12 rem teksthoogte en maximaal 32 rem, met regelafbreking en een eigen scrollbar voor lange fragmentteksten.
+- Reset de tijdelijke layoutklasse bij het wisselen van workflowstap en dek de juiste koppeling af met een frontend-regressietest.
+
+
+### Herstel afbeelding CV-aanvulling in fragmentreview
+- De afbeeldingsserverroute accepteert nu ook `aanvulling_correctievoorschrift`. De lange afbeelding werd wel opgebouwd, maar de whitelist van de afbeeldingsroute sloot dit documenttype uit, waardoor de browser de PNG niet kon ophalen.
+- Regressiecontract toegevoegd om deze route-toegang te bewaken.
+
+
+- **Maximumscores uit CV herkennen:** herkenning uitgebreid met varianten zoals `max. score`, `maxscore` en labels die over meerdere regels zijn verdeeld; regressietests toegevoegd.
+
+### Herstel: maximumscores van stap 12 naar stap 15
+- Oorzaak: de browser stuurde bij het opslaan van stap 12 alleen antwoordvorm, antwoordtekst en reviewstatus mee. De herkende CV- en opgavenscores stonden daardoor wel op het scherm, maar ontbraken in de opgeslagen `antwoorden`-evidence die stap 15 uitleest.
+- De browser stuurt de herkende scores nu expliciet mee. De API vult ontbrekende scorevelden bovendien zelf aan vanuit de actuele serveranalyse, zodat ook oudere browserclients geen scores meer verliezen.
+- Bestaande niet-lege opgeslagen scorecorrecties blijven behouden. De integrale eindcontrole leest vervolgens de opgeslagen scores zoals bedoeld.
+- Er is een regressietest toegevoegd voor de overdracht en opslag van beide scorevelden.
+
+### Meerdere examenbundels tegelijk importeren
+- De bibliotheek accepteert nu bestanden van meerdere examens in één selectieronde of in meerdere rondes.
+- PDF's worden op basis van de bestandsnaam-basis en documentcode (-o, -u, -c, -a en CV-aanvullingen) in afzonderlijke examenbundels gegroepeerd. Elke bundel wordt als eigen examenwerkruimte geïmporteerd.
+- De selectie wordt vóór upload getoond, inclusief bundelindeling en bestandsgrootte. Een afzonderlijk bestand kan met één actie uit de selectie worden verwijderd.
+- Dubbelen binnen de selectie worden tegengehouden. Bij een importfout blijft de selectie beschikbaar om opnieuw te proberen.
+- Reeds bestaande examens worden per bundel afzonderlijk afgehandeld; een bestaande verwerking wordt nooit automatisch vervangen.
+
+
+## 0.18.3 — betrouwbare lokale start en versieherkenning
+
+- De startbestanden zoeken nu eerst een vrije lokale poort vanaf 8000. Als een oude Examenverwerker nog actief is, wordt die niet afgesloten en wordt de nieuwe versie op de eerstvolgende vrije poort gestart.
+- De browser wordt geopend op exact de poort waarop de nieuwe server start; een oude server kan daardoor niet ongemerkt als de nieuwe versie worden getoond.
+- De startpagina toont zichtbaar versienummer 0.18.3. De HTML krijgt no-cache-headers en de CSS- en JavaScript-verwijzingen gebruiken een nieuwe cacheversie.
+- De selectie van meerdere importbestanden heeft nu expliciete opmaak voor examenbundels en individuele verwijderknoppen.
+
+- Bij een gedeeltelijk mislukte batchimport blijven alleen nog niet verwerkte examenbundels in de selectie staan. Eerder geslaagde of bewust overgeslagen bundels worden direct verwijderd, zodat opnieuw proberen geen dubbele import veroorzaakt.
+- Regressietests toegevoegd voor de importretry, poortkeuze en versie-/cacheherkenning.
+
+## 0.18.4 — afronding importpresentatie
+
+- De opmaak van de geselecteerde bestanden sluit nu aan op de daadwerkelijke lijststructuur van de interface.
+- Versie- en cacheaanduidingen verhoogd naar 0.18.4, zodat ook deze laatste presentatiecorrectie gegarandeerd als nieuwe browserasset wordt geladen.
+
+
+## 0.18.5 — documenten beheren in bestaande werkruimte
+
+- Een afzonderlijke PDF kan in fase 1 uit een bestaande, nog niet bevestigde werkruimte worden verwijderd; herimport is niet nodig.
+- Na verwijderen wordt de werkruimte direct opnieuw geladen. Het laatste bestand en bestanden in bevestigde examens zijn beschermd.
+- Metadata-concepten worden bijgewerkt zodat verwijderde bestandsnamen niet blijven hangen.
+
+
+## Correctie gesloten antwoordvormen
+
+- Het wijzigen van het vraagtype naar **gesloten** start nu een nieuwe herkenning
+  van de concrete antwoordvorm op basis van het vraagfragment, met lokale OCR
+  als aanvullende bron wanneer de tekstlaag onvoldoende informatie bevat.
+- Antwoordvormen kunnen uit twee of meer alternatieven bestaan; herkenning is
+  dus niet langer beperkt tot binaire paren.
+- Handmatig aangepaste antwoordopties worden niet automatisch overschreven.
+- Nieuwe regressietests dekken drieledige antwoordschalen, wel/geen-vormen,
+  slashnotatie en de frontend-herkenningsaanroep.
+
+
+## 0.19 — automatische en snellere GitHub-synchronisatie
+
+- Bij het opstarten controleert de applicatie automatisch of een geldige GitHub-verbinding bestaat en start zij zo nodig een achtergrond-synchronisatie. De lokale applicatie blijft beschikbaar als GitHub niet bereikbaar is.
+- Onafhankelijke GitHub-blobuploads binnen een batch verlopen met maximaal vier gelijktijdige verzoeken. De uiteindelijke Git-tree blijft deterministisch; geslaagde batches en hervatbaarheid blijven behouden.
+- De handmatige synchronisatieknop blijft beschikbaar als herstel- en controlemogelijkheid.

@@ -1,0 +1,51 @@
+{
+  "exam_key": "f0a2f11e42b6c02f96bc",
+  "title": "VW-1018-a-21-1",
+  "metadata": {},
+  "sources": [
+    {
+      "filename": "VW-1018-a-21-1-c.pdf",
+      "source_sha256": "fd29d19996d559781def0eebbb2142be0e74a8770ed63b48b96e37804f0a98e7",
+      "page_count": 15,
+      "author": "biancat",
+      "author_source": "PDF-metadata (author)",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens"
+      ],
+      "pdf_title": "Microsoft Word - VWO-1018-a-20-1-c.docx",
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 17.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "auteur_vermeld"
+    },
+    {
+      "filename": "VW-1018-a-21-1-c-A.pdf",
+      "source_sha256": "74f4c28a2c24502796a4a11d07f62d554c70a13135c9cd2f29d0604be574bb2c",
+      "page_count": 2,
+      "author": null,
+      "author_source": "Geen expliciet auteursveld; instantie aangetroffen op eerste pagina's",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens",
+        "CvTE"
+      ],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 20.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "instantie_vermeld_auteur_niet_bevestigd"
+    },
+    {
+      "filename": "VW-1018-a-21-1-o.pdf",
+      "source_sha256": "a17a26219ecf779589b83c02eead39fffea0c92406f6a23beee299ce5f816d62",
+      "page_count": 20,
+      "author": "biancat",
+      "author_source": "PDF-metadata (author)",
+      "organisations_mentioned": [],
+      "pdf_title": "Microsoft Word - VWO-1018-a-20-1-o.docx",
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 17.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "auteur_vermeld"
+    }
+  ]
+}

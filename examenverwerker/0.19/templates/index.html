@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Examenverwerker</title>
+  <link rel="stylesheet" href="/static/app.css?v=__APP_VERSION__">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">B</div>
+    <div><strong>Examenverwerker</strong><span>Biologie · examenbeheer · versie __APP_VERSION__</span></div>
+    <button class="quiet" id="backLibrary" hidden>← Examenbibliotheek</button>
+  </header>
+
+  <!-- Eigen dialoogvenster voor dubbele imports; de acties worden door app.js
+       gevuld en hebben altijd een expliciete, beschrijvende knoptekst. -->
+  <dialog id="importDecisionDialog" class="import-decision-dialog" aria-labelledby="importDialogTitle"></dialog>
+  <main id="app" class="shell">
+    <section id="libraryView">
+      <div class="intro"><p class="eyebrow">EXAMENBIBLIOTHEEK</p><h1>Examenbibliotheek</h1><p>Beheer examens en start een nieuwe verwerking. Elk examen krijgt een eigen werkruimte.</p></div>
+      <section class="panel import-panel">
+        <div><h2>Nieuwe examens importeren</h2><p>Selecteer PDF-bestanden van één of meer examens. Bestanden met dezelfde bestandsbasis en documentcode <code>-o</code>, <code>-u</code>, <code>-c</code> of <code>-a</code> worden automatisch bij elkaar gegroepeerd. Controleer de bundels vóór import.</p></div>
+        <form id="importForm">
+          <label class="dropzone" for="pdfFiles"><span class="upload-icon">↑</span><strong>PDF-bestanden toevoegen</strong><span>Voeg bestanden in één of meer selectierondes toe</span><input id="pdfFiles" type="file" accept="application/pdf,.pdf" multiple></label>
+          <div id="selectedImportFiles" class="selected-import-files" aria-live="polite"><p class="muted">Nog geen PDF-bestanden geselecteerd.</p></div>
+          <button class="primary" id="importSubmit" type="submit" disabled>Importeren en verwerken</button>
+          <p class="form-error" id="importError" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="panel sync-panel">
+        <div class="section-heading">
+          <div><h2>GitHub-synchronisatie</h2><p class="muted">Bron-PDF's, fragmenten, tussentijdse voortgang en een consistente databaseback-up worden automatisch gesynchroniseerd. Ook onafgerond werk wordt meegenomen.</p></div>
+          <span id="githubSyncBadge" class="status-pill">Niet ingesteld</span>
+        </div>
+        <p id="githubSyncStatus" class="muted" role="status">Synchronisatie is nog niet ingesteld. Kies een GitHub-repository en geef een token met Contents read/write-rechten.</p>
+        <div id="githubSyncProgress" class="sync-progress" hidden aria-live="polite">
+          <div class="sync-progress-heading"><strong id="githubSyncProgressLabel">0 van 0 bestanden</strong><span>Uploadvoortgang</span></div>
+          <progress id="githubSyncProgressBar" max="100" value="0">0%</progress>
+          <p id="githubSyncProgressDetail" class="muted"></p>
+        </div>
+        <form id="githubSyncForm" class="sync-settings-form">
+          <label>GitHub-repository
+            <input id="githubSyncRepository" type="text" placeholder="eigenaar/examenverwerker-data" autocomplete="off" required>
+          </label>
+          <label>Branch
+            <input id="githubSyncBranch" type="text" value="bouw/examenverwerker-0.19-voorzichtig" autocomplete="off" required>
+          </label>
+          <label>GitHub-token
+            <input id="githubSyncToken" type="password" placeholder="ghp_… of github_pat_…" autocomplete="new-password">
+          </label>
+          <p class="muted">Het token wordt alleen in Windows Credential Manager opgeslagen en nooit in de database of GitHub gezet. Laat het veld leeg om een eerder opgeslagen token te blijven gebruiken.</p>
+          <p class="muted">Let op: in een publieke repository zijn examens en snippets voor iedereen zichtbaar. Kies een private repository als dat niet de bedoeling is.</p>
+          <div class="sync-actions">
+            <button class="primary" type="submit" id="githubSyncSave">Verbinding testen en opslaan</button>
+            <button class="quiet" type="button" id="githubSyncNow" disabled>Nu synchroniseren</button>
+            <button class="quiet" type="button" id="githubSyncRefresh">Status vernieuwen</button>
+          </div>
+          <p id="githubSyncMessage" class="muted" role="status"></p>
+        </form>
+      </section>
+      <section class="panel learning-analysis-panel">
+        <div class="section-heading">
+          <div>
+            <h2>Analyseer en synchroniseer automatisch</h2>
+            <p class="muted">Maak op verzoek een reproduceerbaar analysepakket van verschillen tussen automatische voorstellen en docentbeslissingen, terugkerende foutpatronen en onafhankelijke examendekking.</p>
+          </div>
+        </div>
+        <p class="muted">De actie maakt een analysepakket klaar voor inhoudelijke beoordeling; zij start niet zelfstandig een AI-model. Bij een ingestelde GitHub-verbinding wordt het rapport automatisch gesynchroniseerd. Loopt er al een upload, dan wordt het rapport voor de eerstvolgende synchronisatieronde ingepland. Het pakket bevat geen vraag- of antwoordteksten en geen lokale database-ID's of bestandspaden. Verbeteringen worden pas na menselijke beoordeling als kandidaatversie gebouwd; detectoren en docentbeslissingen wijzigen nooit automatisch. De laatste drie pakketten blijven lokaal beschikbaar.</p>
+        <div class="sync-actions">
+          <button class="primary" type="button" id="runLearningAnalysis">Analyseer en synchroniseer automatisch</button>
+          <a class="quiet" id="downloadLearningAnalysis" href="/api/learning/analysis/latest" hidden>Download analysepakket (JSON)</a>
+        </div>
+        <p id="learningAnalysisMessage" class="muted" role="status"></p>
+      </section>
+      <section class="library-list"><div class="section-heading"><h2>Geïmporteerde examens</h2><span id="examCount" class="muted"></span></div><div id="examList" class="exam-list"><p class="muted">Laden…</p></div></section>
+    </section>
+
+    <section id="workspaceView" hidden>
+      <div class="workspace-head"><div><p class="eyebrow">AFZONDERLIJKE EXAMENWERKRUIMTE</p><h1 id="examTitle">Examen</h1><p id="examMeta" class="muted"></p></div><span id="overallStatus" class="status-pill">In verwerking</span></div>
+      <div class="workspace-grid">
+        <aside class="panel step-panel"><h2>Verwerkingsvolgorde</h2><div id="stepList" class="step-list"></div></aside>
+        <section class="panel stage-panel" id="stagePanel"></section>
+      </div>
+    </section>
+  </main>
+  <script src="/static/import-bundles.js?v=__APP_VERSION__"></script>
+  <script src="/static/app.js?v=__APP_VERSION__"></script>
+</body>
+</html>

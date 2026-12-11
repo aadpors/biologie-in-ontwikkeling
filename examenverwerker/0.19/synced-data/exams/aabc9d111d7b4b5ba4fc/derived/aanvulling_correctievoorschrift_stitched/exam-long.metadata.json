@@ -1,0 +1,177 @@
+{
+  "cache_version": 18,
+  "clean_cv": false,
+  "source_sha256": "ce03267e62e560cd77f2674be7d89a6cca3bccfb3a2f4e77405da40763afe8bb",
+  "start_page": 0,
+  "end_page": null,
+  "start_y": 0.0,
+  "metadata": {
+    "width": 745,
+    "height": 997,
+    "page_gap": 0,
+    "pages": [
+      {
+        "page_number": 1,
+        "source_width": 595.3200073242188,
+        "source_height": 841.9199829101562,
+        "crop_pixels": [
+          0,
+          0,
+          745,
+          997
+        ],
+        "render_width": 745,
+        "render_height": 997,
+        "footer_cropped": false,
+        "whitespace_trim_top": 0,
+        "whitespace_trim_bottom": 56,
+        "row_map": [],
+        "cv_cleaned": false,
+        "cv_header_bands_removed": 0,
+        "cv_whitespace_pixels_removed": 0,
+        "top": 0,
+        "bottom": 997,
+        "stitched_width": 745,
+        "stitched_height": 997
+      }
+    ]
+  },
+  "white_row_ranges": [
+    [
+      0,
+      67
+    ],
+    [
+      91,
+      111
+    ],
+    [
+      129,
+      131
+    ],
+    [
+      139,
+      160
+    ],
+    [
+      173,
+      197
+    ],
+    [
+      211,
+      232
+    ],
+    [
+      245,
+      256
+    ],
+    [
+      259,
+      287
+    ],
+    [
+      300,
+      324
+    ],
+    [
+      338,
+      359
+    ],
+    [
+      374,
+      395
+    ],
+    [
+      410,
+      414
+    ],
+    [
+      428,
+      431
+    ],
+    [
+      446,
+      450
+    ],
+    [
+      465,
+      505
+    ],
+    [
+      516,
+      523
+    ],
+    [
+      537,
+      540
+    ],
+    [
+      555,
+      559
+    ],
+    [
+      573,
+      578
+    ],
+    [
+      592,
+      595
+    ],
+    [
+      610,
+      614
+    ],
+    [
+      628,
+      631
+    ],
+    [
+      646,
+      650
+    ],
+    [
+      664,
+      668
+    ],
+    [
+      682,
+      685
+    ],
+    [
+      698,
+      721
+    ],
+    [
+      736,
+      741
+    ],
+    [
+      755,
+      759
+    ],
+    [
+      773,
+      795
+    ],
+    [
+      809,
+      830
+    ],
+    [
+      845,
+      867
+    ],
+    [
+      881,
+      886
+    ],
+    [
+      898,
+      981
+    ],
+    [
+      990,
+      996
+    ]
+  ]
+}

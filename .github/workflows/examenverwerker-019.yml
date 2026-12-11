@@ -1,0 +1,146 @@
+# CI voor de zelfstandige, versiegebonden Examenverwerker 0.19.
+#
+# De workflow draait bij wijzigingen aan deze versie-map en bewaakt zowel
+# de vaste ontwikkelbranch als main; fouten in de ontwikkelbranch worden zo
+# inclusief regressies in de branch-gebonden gegevenssynchronisatie vroeg ontdekt.
+# De tests controleren ook dat lokale paden uit JSON-caches worden verwijderd.
+# gevonden voordat een wijziging eventueel voor een latere integratie in beeld komt.
+# de Python-backend als de browsercode. De Windows-job start bovendien de
+# echte start-test.bat, zodat niet alleen losse Python-tests maar ook de
+# portable Windows-startprocedure wordt gecontroleerd.
+name: Examenverwerker 0.19
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'examenverwerker/0.19/**'
+      - '.github/workflows/examenverwerker-019.yml'
+  push:
+    branches:
+      - main
+      - bouw/examenverwerker-0.19-voorzichtig
+    paths:
+      - 'examenverwerker/0.19/**'
+      - '.github/workflows/examenverwerker-019.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Python-, JavaScript- en examendiagnose
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: examenverwerker/0.19
+
+    steps:
+      # Controleer exact de code die in de pull request wordt beoordeeld.
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # Gebruik dezelfde Python-hoofdversie als de Windows-startscripts.
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: examenverwerker/0.19/requirements.txt
+
+      # Installeer applicatie- en testafhankelijkheden in de tijdelijke runner.
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt -r requirements-dev.txt
+
+      # Voer alle regressie- en workflowtests vanuit de versie-map uit.
+      - name: Run Python test suite
+        run: python -m unittest discover -s tests -v
+
+      # Controleer ook de JavaScript-bestanden die door de webinterface worden gebruikt.
+      - name: Check JavaScript syntax
+        run: |
+          node --check static/app.js
+          node --check static/import-bundles.js
+          node tests/test_import_bundle_key.js
+
+      # Test vraagstartdetectie en fragmentgrenzen op een echt vwo-examen uit
+      # de repository. De bron-PDF's blijven onaangeraakt; de uitvoer gaat naar
+      # de tijdelijke runner-map en wordt hieronder als diagnose-artifact bewaard.
+      - name: Diagnose real vwo exam
+        run: python tools/diagnose_real_exam.py
+        env:
+          EXAM_DIAGNOSTIC_OUTPUT: ${{ runner.temp }}/exam-diagnostic
+
+      # Bewaar de afbeeldingen en JSON-rapporten ook wanneer een latere stap faalt.
+      - name: Upload real-exam diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: examenverwerker-019-diagnostics
+          path: ${{ runner.temp }}/exam-diagnostic/
+          if-no-files-found: warn
+          retention-days: 7
+
+  windows-update-package:
+    name: Windows-startcontrole en normale update
+    needs: verify
+    runs-on: windows-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: examenverwerker/0.19
+
+    steps:
+      # Gebruik dezelfde PR-code als de Linux-testjob.
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # Zorg dat de Windows Python Launcher Python 3.12 kan selecteren.
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Voer de Windows-startcontrole uit met een geïsoleerde tijdelijke bibliotheek.
+      # De testdata worden na afloop niet in het normale updatepakket opgenomen.
+      - name: Run Windows startup smoke test
+        shell: pwsh
+        run: ./tools/windows_smoke_test.ps1
+
+      # Verwijder uitsluitend tijdelijke CI-bestanden voordat de normale update
+      # wordt samengesteld. De lokale database wordt niet meegeleverd.
+      - name: Prepare clean portable update package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Remove-Item -Recurse -Force .venv, test-data -ErrorAction SilentlyContinue
+          $packageDirectory = Join-Path $env:RUNNER_TEMP 'examenverwerker-0.19.38'
+          New-Item -ItemType Directory -Force -Path $packageDirectory | Out-Null
+          Copy-Item -Path (Join-Path (Get-Location) '*') -Destination $packageDirectory -Recurse -Force
+          # Examenbestanden en lokale runtime-informatie horen niet in het
+          # downloadbare programmaupdatepakket. De bestaande lokale bibliotheek
+          # blijft buiten het pakket en wordt dus niet vervangen.
+          Remove-Item -Recurse -Force (Join-Path $packageDirectory 'synced-data') -ErrorAction SilentlyContinue
+          Remove-Item -Recurse -Force (Join-Path $packageDirectory 'data') -ErrorAction SilentlyContinue
+          Remove-Item -Force (Join-Path $packageDirectory '.github-sync-config.json') -ErrorAction SilentlyContinue
+          Remove-Item -Force (Join-Path $packageDirectory '.github-sync-state.json') -ErrorAction SilentlyContinue
+          Remove-Item -Force (Join-Path $packageDirectory '.github-sync-status.json') -ErrorAction SilentlyContinue
+          Remove-Item -Force (Join-Path $packageDirectory '.auto-update-state.json') -ErrorAction SilentlyContinue
+          Remove-Item -Recurse -Force (Join-Path $packageDirectory '.auto-update-backup') -ErrorAction SilentlyContinue
+          # De normale update gebruikt start.bat; de geïsoleerde teststarter
+          # hoort niet bij de gebruikersupdate.
+          Remove-Item -Force (Join-Path $packageDirectory 'start-test.bat') -ErrorAction SilentlyContinue
+          Write-Host "Normale update voorbereid: $packageDirectory"
+
+      # Dit artifact is de normale portable programmaupdate. Het bevat
+      # start.bat en programmabestanden, maar geen examen- of lokale runtime-data.
+      - name: Upload normal Windows update
+        uses: actions/upload-artifact@v4
+        with:
+          name: examenverwerker-0.19.38
+          path: ${{ runner.temp }}/examenverwerker-0.19.38/
+          if-no-files-found: error
+          retention-days: 30

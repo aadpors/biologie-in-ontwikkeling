@@ -1,0 +1,58 @@
+{
+  "exam_key": "dec33635fcfd2ac1562f",
+  "title": "vw-1018-a-26-2",
+  "metadata": {
+    "subject": "biologie",
+    "level": "vwo",
+    "year": 2026,
+    "period": 2,
+    "document_types": {
+      "vw-1018-a-26-2-u.pdf": "uitwerkbijlage",
+      "vw-1018-a-26-2-o.pdf": "opgaven",
+      "vw-1018-a-26-2-c.pdf": "correctievoorschrift"
+    }
+  },
+  "sources": [
+    {
+      "filename": "vw-1018-a-26-2-u.pdf",
+      "source_sha256": "975dc4fd0839f388c4b6a3f054140b50c29c8466d35980600e4f4e9ddabd76e7",
+      "page_count": 1,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 25.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
+    },
+    {
+      "filename": "vw-1018-a-26-2-o.pdf",
+      "source_sha256": "f4112d5410d994468cb4eda1019805c5b58b2cd6daab48d67410c8fdf239e2f0",
+      "page_count": 19,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 25.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
+    },
+    {
+      "filename": "vw-1018-a-26-2-c.pdf",
+      "source_sha256": "e80c8dd062095b0560f765b57c3372feafc22e3d2f8504bfcb5c30de57aa7eab",
+      "page_count": 14,
+      "author": null,
+      "author_source": "Geen expliciet auteursveld; instantie aangetroffen op eerste pagina's",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens"
+      ],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 25.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "instantie_vermeld_auteur_niet_bevestigd"
+    }
+  ]
+}

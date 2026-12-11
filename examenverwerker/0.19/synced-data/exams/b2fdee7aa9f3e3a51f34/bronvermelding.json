@@ -1,0 +1,60 @@
+{
+  "exam_key": "b2fdee7aa9f3e3a51f34",
+  "title": "ha-1018-a-26-1",
+  "metadata": {
+    "subject": "biologie",
+    "level": "havo",
+    "year": 2026,
+    "period": 1,
+    "document_types": {
+      "ha-1018-a-26-1-o.pdf": "opgaven",
+      "ha-1018-a-26-1-c-a1_0.pdf": "aanvulling_correctievoorschrift",
+      "ha-1018-a-26-1-c.pdf": "correctievoorschrift"
+    }
+  },
+  "sources": [
+    {
+      "filename": "ha-1018-a-26-1-o.pdf",
+      "source_sha256": "a252f151fafa29bf906983bdc9ca34787d9516af820965228a79fcddb8b57745",
+      "page_count": 20,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 25.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
+    },
+    {
+      "filename": "ha-1018-a-26-1-c-a1_0.pdf",
+      "source_sha256": "0bc9f185898d28f7e51510ea2b05fb3e513d2a374e0b8d90596b929d7e9360da",
+      "page_count": 1,
+      "author": "Saskia Schekkerman - de Jongh",
+      "author_source": "PDF-metadata (author)",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens"
+      ],
+      "pdf_title": null,
+      "pdf_creator": "Acrobat PDFMaker 26 voor Word",
+      "pdf_producer": "Adobe PDF Library 26.1.59",
+      "source_url": null,
+      "attribution_status": "auteur_vermeld"
+    },
+    {
+      "filename": "ha-1018-a-26-1-c.pdf",
+      "source_sha256": "54712bbff51add4911ebb08eb6d8cb5422d13a840a242a1f89c4f4b7e6944c88",
+      "page_count": 13,
+      "author": null,
+      "author_source": "Geen expliciet auteursveld; instantie aangetroffen op eerste pagina's",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens"
+      ],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 25.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "instantie_vermeld_auteur_niet_bevestigd"
+    }
+  ]
+}
