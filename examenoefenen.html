@@ -88,6 +88,10 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .answer-panel{padding:13px 14px;border:1px solid var(--bs-line);border-radius:10px;background:#fbfcf9}
 .answer-panel h4{margin:0 0 8px;color:var(--bs-forest);font:750 13px Manrope,sans-serif}
 .answer-panel textarea{width:100%;min-height:86px;padding:10px;border:1px solid #d5dfd4;border-radius:8px;background:#fff;color:var(--bs-ink);font:13px/1.55 'DM Sans',Arial,sans-serif;resize:vertical}
+.closed-response-list{display:grid;gap:7px;margin:9px 0}
+.closed-response-row{display:grid;grid-template-columns:minmax(78px,auto) minmax(0,1fr);align-items:center;gap:10px;padding:7px 9px;border:1px solid var(--bs-line);border-radius:8px;background:#fff}
+.closed-response-row label{color:var(--bs-forest);font-size:12px;font-weight:750}
+.closed-response-row select{width:100%;min-width:0;min-height:38px;padding:7px 9px;border:1px solid #d5dfd4;border-radius:7px;background:#fff;color:var(--bs-ink);font:12px 'DM Sans',Arial,sans-serif}
 .answer-options{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
 .answer-option{display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:7px;border:1px solid var(--bs-line);border-radius:8px;background:#fff;color:var(--bs-ink);font-size:12px;font-weight:750;cursor:pointer}
 .answer-option:has(input:checked){border-color:var(--bs-moss);background:#edf4e9;color:var(--bs-forest);box-shadow:inset 0 0 0 1px var(--bs-moss)}
@@ -203,7 +207,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 <script>
 "use strict";
 const DATA_FILE = "exam-data/bioscope-2023-2026.json";
-const DATA_VERSION = "2026-12-11-v1";
+const DATA_VERSION = "2026-12-11-v2";
 const $ = id => document.getElementById(id);
 const state = {
  allQuestions:[], allGroups:[], filteredGroups:[], currentIndex:0,
@@ -223,7 +227,9 @@ function unique(values){return [...new Set(values.filter(value=>value!==null&&va
 function sortNl(a,b){return String(a).localeCompare(String(b),"nl",{sensitivity:"base"});}
 function questionAnswered(q){
  const value=state.answers[q.id]||{};
- return q.interactionType==="meerkeuze"?Boolean(String(value.choice||"").trim()):Boolean(String(value.response||"").trim());
+ if(q.interactionType==="meerkeuze")return Boolean(String(value.choice||"").trim());
+ if(Array.isArray(value.response))return Number.isInteger(q.closedAnswerItemCount)&&value.response.length===q.closedAnswerItemCount&&value.response.every(item=>String(item||"").trim());
+ return Boolean(String(value.response||"").trim());
 }
 function selectedQuestions(){return state.filteredGroups.flatMap(group=>group.questions);}
 function getCorrectChoice(q){return /^[A-F]$/.test(String(q.correctAnswerLetter||"").toUpperCase())?String(q.correctAnswerLetter).toUpperCase():"";}
@@ -364,9 +370,15 @@ function renderQuestion(q,index){
   }
   answerUI='<section class="answer-panel"><h4>Kies je antwoord</h4><div class="answer-options" role="group" aria-label="Antwoordmogelijkheden bij vraag '+Number(q.number)+'">'+choices+'</div><div class="answer-feedback" data-feedback '+(answer.choice?"":"hidden")+'></div><div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(answer.choice?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">'+(q.correctAnswerLetter?"Je keuze wordt automatisch gecontroleerd.":"Je keuze wordt opgeslagen; vergelijk met het antwoordmodel.")+'</span></div>'+answerModelMarkup(q)+'</section>';
  }else{
-  const placeholder=q.closedAnswerForm?"Antwoordvorm: "+q.closedAnswerForm:"Noteer hier je antwoord voordat je het antwoordmodel opent…";
-  const hint=isClosed&&q.closedAnswerForm?'<p class="answer-hint">Antwoordvorm: '+esc(q.closedAnswerForm)+'</p>':"";
-  answerUI='<section class="answer-panel"><h4>'+(isClosed?"Jouw antwoord · gesloten vraag":"Jouw antwoord")+'</h4>'+hint+'<textarea data-response placeholder="'+esc(placeholder)+'">'+esc(answer.response||"")+'</textarea><div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(String(answer.response||"").trim()?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">Het antwoordmodel wordt zichtbaar nadat je een antwoord hebt ingevuld.</span></div>'+answerModelMarkup(q)+'</section>';
+  const structuredClosed=isClosed&&q.closedAnswerForm&&Number.isInteger(q.closedAnswerItemCount)&&q.closedAnswerItemCount>0;
+  const choices=structuredClosed?q.closedAnswerForm.split(/\\s\\/\\s/):[];
+  const saved=Array.isArray(answer.response)?answer.response:[];
+  const responseMarkup=structuredClosed
+   ?'<div class="closed-response-list" role="group" aria-label="Antwoorden per genummerde uitspraak">'+Array.from({length:q.closedAnswerItemCount},(_,i)=>'<div class="closed-response-row"><label for="closed-'+esc(q.id)+'-'+(i+1)+'">Nummer '+(i+1)+'</label><select id="closed-'+esc(q.id)+'-'+(i+1)+'" data-closed-response aria-label="Antwoord voor nummer '+(i+1)+'"><option value="">Kies een antwoord</option>'+choices.map(choice=>'<option value="'+esc(choice)+'" '+(saved[i]===choice?"selected":"")+'>'+esc(choice)+'</option>').join("")+'</select></div>').join("")+'</div>'
+   :'<textarea data-response placeholder="'+esc(isClosed&&q.closedAnswerForm?"Antwoordvorm: "+q.closedAnswerForm:"Noteer hier je antwoord voordat je het antwoordmodel opent…")+'">'+esc(typeof answer.response==="string"?answer.response:"")+'</textarea>';
+  const hint=structuredClosed?'<p class="answer-hint">Kies voor ieder genummerd onderdeel één antwoord.</p>':(isClosed&&q.closedAnswerForm?'<p class="answer-hint">Antwoordvorm: '+esc(q.closedAnswerForm)+'</p>':"");
+  answerUI='<section class="answer-panel"><h4>'+(isClosed?"Jouw antwoord · gesloten vraag":"Jouw antwoord")+'</h4>'+hint+responseMarkup+'<div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(questionAnswered(q)?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">Het antwoordmodel wordt zichtbaar nadat je alle onderdelen hebt ingevuld.</span></div>'+answerModelMarkup(q)+'</section>';
+ }
  }
  const typeLabel=isMcq?"Meerkeuzevraag":isClosed?"Gesloten vraag":"Open vraag";
  const c=q.classification||{};
@@ -431,10 +443,18 @@ function bindQuestionControls(group){
    });
    setFeedback(q,card);
   }else{
-   const textarea=card.querySelector("[data-response]");
-   textarea.addEventListener("input",()=>{
-    saveAnswer(q.id,{type:q.interactionType,response:textarea.value});updateModelButton(q,card);updateProgress();updateDotStates();
-   });
+   const closedSelects=[...card.querySelectorAll("[data-closed-response]")];
+   if(closedSelects.length){
+    const collect=()=>closedSelects.map(select=>select.value);
+    closedSelects.forEach(select=>select.addEventListener("change",()=>{
+     saveAnswer(q.id,{type:"gesloten",response:collect()});updateModelButton(q,card);updateProgress();updateDotStates();
+    }));
+   }else{
+    const textarea=card.querySelector("[data-response]");
+    textarea.addEventListener("input",()=>{
+     saveAnswer(q.id,{type:q.interactionType,response:textarea.value});updateModelButton(q,card);updateProgress();updateDotStates();
+    });
+   }
   }
   const modelButton=card.querySelector("[data-show-model]");
   modelButton.addEventListener("click",()=>{
