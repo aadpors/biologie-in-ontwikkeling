@@ -2080,3 +2080,11 @@ Workflowrun **#3267** op deze validatorcorrectie staat queued. Wacht op de volle
 De buildercontrole op v7 bracht een fout in de zes laatste overrides aan het licht: de vraagvormen waren correct uit de afbeeldingen gelezen, maar de zes waren per ongeluk gekoppeld aan de examen-ID van VWO 2024-II in plaats van VWO 2024-I. De bron-ID is gecorrigeerd naar `aabc9d111d7b4b5ba4fc` en de zes overrides zijn samengevoegd met de bestaande vraag-1-uitzondering. Commit: `25dcb5005a4117a33813235679851812f84fb731`.
 
 Op workflowrun **#3269** is de algemene validator inmiddels geslaagd; de reproduceerbare buildervergelijking loopt nog. Dit is de eerste run waarin de correcte examen-ID is opgenomen. Gebruik alleen deze of een latere run voor de definitieve conclusie. PR #49 blijft draft en niet samengevoegd.
+
+### 32.45 Dataset v8 en runtimecachecorrectie (2026-12-11)
+
+Zes extra VWO 2024-II-vraagfragmenten zijn brongecontroleerd en toegevoegd: vraag 2 (wel/niet, drie onderdelen), vraag 4, 12, 15 en 21 (juist/onjuist, drie onderdelen) en vraag 26 (wel/niet, vier onderdelen). De inventaris staat nu op **68 van de 93 gesloten interacties bevestigd** en **25 nog onbevestigd**. De datasetversie is `2026-12-11-v8`.
+
+De CI op v7 toonde bovendien dat `examenoefenen.html` nog de cache-/dataversie v3 verwachtte. Daardoor kon de browserpraktijktest de dataset niet initialiseren en liep `waitForDataset` uit. Dit is gecorrigeerd naar v8 in commit `eaaf9531e7453567cc638bc2c00beea2bc108ce5`. De eerdere fout was dus een runtimeversie-mismatch; niet een inhoudelijke fout in de browserinteracties.
+
+De builder-, JSON-, test-, validator-, documentatie-, workflow- en runtimebestanden zijn nu op v8 afgestemd. De definitieve CI op de actuele PR-head `eaaf9531e7453567cc638bc2c00beea2bc108ce5` moet nog volledig worden afgewacht. PR #49 blijft draft; niet samenvoegen en niets live publiceren.
