@@ -1931,3 +1931,22 @@ De dataset bevat 691 vragen, waarvan 23 gesloten vragen nu een brongecontroleerd
 Na de groene run is een aanvullende mobiele regressietest toegevoegd in commit `2a67013b73831dbf342eec1c92cb23da2b01604b`. Deze controleert op viewport 390 px zowel een drieledige HAVO-vraag met drie antwoordcategorieën als de vierledige VWO 2026-vraag, inclusief begrenzing van de invoer binnen de viewport en afwezigheid van horizontale overflow. Workflowrun **#3214** is voor deze commit gestart en stond bij vastlegging nog queued; controleer de volledige run en eventuele browserlog voordat dit als afgerond wordt beschouwd.
 
 PR #49 blijft draft en niet samengevoegd. Geen live publicatie.
+
+
+### 32.35 Eerste integrale visuele review en verbetering mobiele antwoordinvoer (2026-12-11)
+
+De mobiele regressie uit §32.34 is volledig groen geworden. Workflowrun **#3214** op PR-head `2a67013b73831dbf342eec1c92cb23da2b01604b` heeft alle relevante jobs succesvol afgerond:
+- `validate`: geslaagd;
+- `homepage-browser`: geslaagd;
+- `browser-practical`: geslaagd;
+- `changes` en legacy `reprocess`: overgeslagen, zoals bedoeld.
+
+De browserpraktijktest leverde zes screenshots als artifact `exam-practice-browser-review` (artifact-ID `16526644149`). De desktopweergave en mobiele weergave op 390 px zijn visueel geïnspecteerd, inclusief een compacte en een complexe contextgroep. De fragmenten behouden hun bronresolutie en de mobiele pagina heeft geen horizontale overflow. De algemene structuur is rustig en consistent. De mobiele bedieningselementen waren echter relatief klein: filters en antwoordvelden gebruikten 12–13 px tekst en meerdere knoppen/selectvelden hadden een beperkte hoogte.
+
+Daarom zijn op PR-branch `bouw/examenoefenen-v13-brondata-clean` twee gerichte verbeteringen aangebracht:
+- HTML-commit `3de4e747077db30954bd3d744785af46a1831b52`: op smalle schermen krijgen interactieve tekstvelden 16 px tekst om onnodige browserzoom bij focus te voorkomen; selectvelden voor gesloten antwoorden en de belangrijkste bedieningsknoppen krijgen minimaal 44 px hoogte.
+- Browserregressiecommit `734d68c7860f6405688a813f3faab34fffd68038`: aparte desktop- en mobiele screenshots voor de brongecontroleerde drieledige HAVO- en vierledige VWO-antwoordinvoer worden opgeslagen in het review-artifact.
+
+Bij het vastleggen van deze handover was workflowrun **#3216** voor de HTML-commit nog queued. De PR-head is inmiddels `734d68c7860f6405688a813f3faab34fffd68038`; de volledige CI op deze laatste head moet nog worden gecontroleerd. De nieuwe screenshots moeten daarna daadwerkelijk visueel worden beoordeeld. De eerdere groene run #3214 valideert deze twee nieuwe commits dus niet.
+
+**Vervolg:** controleer de volledige CI op PR-head `734d68c7860f6405688a813f3faab34fffd68038`. Inspecteer vervolgens de nieuwe screenshots van de drie- en vierledige gesloten antwoordinvoer op desktop en mobiel. Controleer specifiek leesbaarheid, selectbreedte, tikoppervlak, antwoordmodelknop en eventuele horizontale overflow. Houd PR #49 draft; niet samenvoegen en niets live publiceren.
