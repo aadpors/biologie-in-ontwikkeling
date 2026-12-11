@@ -68,6 +68,13 @@ const closedAnswerFormOverrides = {
     17: "periode a / periode b",
     18: "aangeboren / verworven",
     20: "stimulering (+) / remming (−)"
+  },
+  "564b6b3a936efeb7cc0b": {
+    27: "wel / geen"
+  },
+  "dec33635fcfd2ac1562f": {
+    19: "wel / geen",
+    23: "wel / geen"
   }
 };
 const examOrder = { havo: 0, vwo: 1 };
