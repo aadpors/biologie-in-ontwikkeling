@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "dataVersion": "2026-12-11-v9",
+  "dataVersion": "2026-12-11-v10",
   "source": {
     "repository": "aadpors/biologie-in-ontwikkeling",
     "branch": "bouw/examenverwerker-0.19-voorzichtig",
@@ -41203,7 +41203,7 @@
       ],
       "questionImages": [
         {
-          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/opgaven_fragments/selected-question-32.png",
+          "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/opgaven_fragments/selected-question-32-f9ffffbe536a.png",
           "kind": "selected-question"
         }
       ]
