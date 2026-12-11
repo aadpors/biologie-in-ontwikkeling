@@ -2033,7 +2033,7 @@ Nog zes definitieve vraagfragmenten zijn individueel beoordeeld:
 
 De datasetversie is verhoogd naar `2026-12-11-v6`. De actuele inventaris telt **56 van de 93 gesloten interacties brongecontroleerd** en **37 onbevestigd**. De overige 37 blijven vrije tekstinvoer totdat hun oorspronkelijke vraagfragment is gecontroleerd. De officiële antwoordmodellen zijn ongewijzigd.
 
-Relevante commits op `bouw/examenenoefenen-v13-brondata-clean` (correcte branchnaam: `bouw/examenoefenen-v13-brondata-clean`):
+Relevante commits op `bouw/examenoefenen-v13-brondata-clean`:
 - VWO 2023-I builder: `10a52464b54dec38ef163ab9f3583cc81388a49b`;
 - dataset v5: `8fe3e3131fffa9579605dc24c35b64670846551b`;
 - browserregressies v5: `67afd297d37e912bc6239a4f0d161a312f93494e`;
