@@ -91,3 +91,18 @@ De reden is functioneel: de legacy herbouw leest de PDF's uit `examens/**`; de n
 ### Gecontroleerde gesloten antwoordvormen uit vraagfragmenten
 
 De bronanalyse bevat voor sommige gesloten vragen geen afzonderlijk veld `closed_answer_form`, terwijl de antwoordvorm wel letterlijk in het oorspronkelijke vraagfragment staat. Voor VWO 2023 tijdvak 1 zijn vraag 17 (periode a / periode b), vraag 18 (aangeboren / verworven) en vraag 20 (stimulering (+) / remming (−)) daarom als expliciete, brongecontroleerde uitzonderingen in de dataset-builder vastgelegd. De formuleringen zijn gecontroleerd aan de hand van de definitieve vraagafbeeldingen. De officiële antwoordmodellen blijven ongewijzigd. De browserregressietest controleert dat alle drie antwoordvormen in de invoervelden zichtbaar zijn.
+
+Voor VWO 2026 zijn drie aanvullende antwoordvormen op dezelfde manier gecontroleerd:
+- VWO 2026 tijdvak 1 vraag 27: wel / geen;
+- VWO 2026 tijdvak 2 vraag 19: wel / geen;
+- VWO 2026 tijdvak 2 vraag 23: wel / geen.
+
+De drie opgaven vragen expliciet om per genummerde stelling aan te geven of iets wel of geen effect, informatie of oorzaak oplevert. De afgeleide database bevat daarom nu 23 gesloten interacties met een expliciet vastgelegde antwoordvorm. Van de 93 gesloten interacties blijven 70 antwoordvormen bewust leeg; het antwoordmodel alleen is geen voldoende bewijs om een invoerformat te reconstrueren.
+
+### Open respons ondanks gesloten bronvraagtype
+
+VWO 2025 tijdvak 2 vraag 24 is een afzonderlijke, gecontroleerde uitzondering. De opgave vraagt of de TSH-concentratie hoger of lager was én vraagt om een toelichting. Het antwoordmodel beoordeelt een inhoudelijke verklaring. De oefenmodule biedt deze vraag daarom als open respons aan. De bronvelden `questionType=gesloten` en `answerKind=open` blijven ongewijzigd; alleen het afgeleide `interactionType` is expliciet `open`.
+
+HAVO 2026 tijdvak 1 vraag 41 is eveneens gecontroleerd: de opgave toont vier beeldopties A–D en het antwoordmodel bevat één antwoordletter. Ondanks `questionType=open` blijft de afgeleide interactie terecht meerkeuze. Omdat de opties in de bron als afbeelding zijn weergegeven, gebruikt de module een antwoordletterinvoer in plaats van tekstuele keuzeregels.
+
+De browserregressietest controleert deze uitzonderingen afzonderlijk, naast de drie eerder vastgelegde VWO 2023-vormen. De datasetversie is `2026-12-11-v1`.
