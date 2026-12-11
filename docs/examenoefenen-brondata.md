@@ -105,4 +105,9 @@ VWO 2025 tijdvak 2 vraag 24 is een afzonderlijke, gecontroleerde uitzondering. D
 
 HAVO 2026 tijdvak 1 vraag 41 is eveneens gecontroleerd: de opgave toont vier beeldopties A–D en het antwoordmodel bevat één antwoordletter. Ondanks `questionType=open` blijft de afgeleide interactie terecht meerkeuze. Omdat de opties in de bron als afbeelding zijn weergegeven, gebruikt de module een antwoordletterinvoer in plaats van tekstuele keuzeregels.
 
-De browserregressietest controleert deze uitzonderingen afzonderlijk, naast de drie eerder vastgelegde VWO 2023-vormen. De datasetversie is `2026-12-11-v1`.
+De browserregressietest controleert deze uitzonderingen afzonderlijk, naast de drie eerder vastgelegde VWO 2023-vormen. De datasetversie is `2026-12-11-v2`.
+
+
+### Gestructureerde invoer voor brongecontroleerde gesloten vragen
+
+Voor de 23 gesloten vragen met een expliciete antwoordvorm is het aantal genummerde onderdelen gecontroleerd aan de hand van de definitieve vraagfragmenten. De dataset bevat daarvoor `closedAnswerItemCount` (drie of vier onderdelen). De oefenmodule toont per onderdeel een afzonderlijke keuzelijst met de antwoordcategorieën uit `closedAnswerForm`. Antwoorden worden lokaal opgeslagen; het antwoordmodel blijft leidend voor zelfcontrole en er vindt geen automatische inhoudelijke beoordeling plaats. De overige 70 gesloten vragen zonder bevestigde antwoordvorm behouden vrije tekstinvoer.
