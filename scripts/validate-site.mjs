@@ -83,6 +83,10 @@ assert.equal(explicitClosedForms.length, 23, 'Het aantal expliciet vastgelegde g
 assert.equal(unspecifiedClosedForms.length, 71, 'Onbevestigde gesloten antwoordvormen mogen niet automatisch worden ingevuld');
 assert.ok(explicitClosedForms.every(question => question.closedAnswerForm.trim()),
   'Een expliciete gesloten antwoordvorm mag niet leeg zijn');
+const vwo2025t2q24 = sourceQuestionById.get('vwo-2025-t2-q24');
+assert.equal(vwo2025t2q24.questionType, 'gesloten', 'De oorspronkelijke vraagtypebron moet behouden blijven');
+assert.equal(vwo2025t2q24.answerKind, 'open', 'De oorspronkelijke antwoordtypebron moet behouden blijven');
+assert.equal(vwo2025t2q24.interactionType, 'open', 'Een vraag met verplichte inhoudelijke toelichting moet als open respons worden aangeboden');
 
 const sourceGroupById = new Map();
 const groupMembership = [];
