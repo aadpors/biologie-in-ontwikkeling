@@ -371,14 +371,13 @@ function renderQuestion(q,index){
   answerUI='<section class="answer-panel"><h4>Kies je antwoord</h4><div class="answer-options" role="group" aria-label="Antwoordmogelijkheden bij vraag '+Number(q.number)+'">'+choices+'</div><div class="answer-feedback" data-feedback '+(answer.choice?"":"hidden")+'></div><div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(answer.choice?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">'+(q.correctAnswerLetter?"Je keuze wordt automatisch gecontroleerd.":"Je keuze wordt opgeslagen; vergelijk met het antwoordmodel.")+'</span></div>'+answerModelMarkup(q)+'</section>';
  }else{
   const structuredClosed=isClosed&&q.closedAnswerForm&&Number.isInteger(q.closedAnswerItemCount)&&q.closedAnswerItemCount>0;
-  const choices=structuredClosed?q.closedAnswerForm.split(/\\s\\/\\s/):[];
+  const choices=structuredClosed?q.closedAnswerForm.split(/\s\/\s/):[];
   const saved=Array.isArray(answer.response)?answer.response:[];
   const responseMarkup=structuredClosed
    ?'<div class="closed-response-list" role="group" aria-label="Antwoorden per genummerde uitspraak">'+Array.from({length:q.closedAnswerItemCount},(_,i)=>'<div class="closed-response-row"><label for="closed-'+esc(q.id)+'-'+(i+1)+'">Nummer '+(i+1)+'</label><select id="closed-'+esc(q.id)+'-'+(i+1)+'" data-closed-response aria-label="Antwoord voor nummer '+(i+1)+'"><option value="">Kies een antwoord</option>'+choices.map(choice=>'<option value="'+esc(choice)+'" '+(saved[i]===choice?"selected":"")+'>'+esc(choice)+'</option>').join("")+'</select></div>').join("")+'</div>'
    :'<textarea data-response placeholder="'+esc(isClosed&&q.closedAnswerForm?"Antwoordvorm: "+q.closedAnswerForm:"Noteer hier je antwoord voordat je het antwoordmodel opent…")+'">'+esc(typeof answer.response==="string"?answer.response:"")+'</textarea>';
   const hint=structuredClosed?'<p class="answer-hint">Kies voor ieder genummerd onderdeel één antwoord.</p>':(isClosed&&q.closedAnswerForm?'<p class="answer-hint">Antwoordvorm: '+esc(q.closedAnswerForm)+'</p>':"");
   answerUI='<section class="answer-panel"><h4>'+(isClosed?"Jouw antwoord · gesloten vraag":"Jouw antwoord")+'</h4>'+hint+responseMarkup+'<div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(questionAnswered(q)?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">Het antwoordmodel wordt zichtbaar nadat je alle onderdelen hebt ingevuld.</span></div>'+answerModelMarkup(q)+'</section>';
- }
  }
  const typeLabel=isMcq?"Meerkeuzevraag":isClosed?"Gesloten vraag":"Open vraag";
  const c=q.classification||{};
