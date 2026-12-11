@@ -1863,3 +1863,25 @@ Dit is gecorrigeerd op PR-branch `bouw/examenoefenen-v13-brondata-clean`:
 - Browserregressiecommit `0614e96d5aa4951528575c5e9709f7bc66375c88`: test controleert dat de daadwerkelijk opgevraagde dataset-resource cachekey `2026-12-11-v1` bevat.
 
 De eerdere CI-run #3193 blijft geldig voor de voorgaande head, maar valideert deze twee nieuwe commits nog niet. De nieuwe branch-head moet opnieuw volledig door CI. PR #49 blijft draft en niet samengevoegd; live publicatie blijft uitgesloten.
+
+
+### 32.31 Cachecorrectie volledig groen en functionele review van antwoordinteractie (2026-12-11)
+
+De nieuwe cacheversiecontrole uit §32.30 is volledig door CI gekomen. Workflowrun **#3197** op commit `0614e96d5aa4951528575c5e9709f7bc66375c88` heeft conclusie **success**:
+- `validate`: geslaagd;
+- `homepage-browser`: geslaagd;
+- `browser-practical`: geslaagd;
+- legacy `reprocess`: overgeslagen, zoals bedoeld.
+
+De PR-head is hiermee technisch groen. PR #49 staat nog open als draft en is niet samengevoegd.
+
+Bij de daaropvolgende code-review van de oefeninteractie is vastgesteld:
+- 93 vragen hebben afgeleide interactievorm `gesloten`;
+- 23 daarvan bevatten een expliciet brongecontroleerd `closedAnswerForm`, 70 bewust niet;
+- de huidige interface toont voor alle gesloten vragen een vrije tekst-`textarea`; de antwoordvorm verschijnt als hint/placeholder;
+- gesloten antwoorden worden niet automatisch goed/fout gerekend; de gebruiker vergelijkt met het officiële antwoordmodel en kan zichzelf scoren;
+- automatische controle is bewust beperkt tot meerkeuzevragen met één eenduidige antwoordletter.
+
+De huidige browserregressietests controleren dit gedrag expliciet. Het is dus geen verborgen fout in de implementatie, maar een bewuste beperkte interactievorm. Wel is het een kwaliteitsvraag voor de volgende ontwerpronde: beoordelen of expliciete, eenvoudige antwoordvormen (bijvoorbeeld één keuze uit periode a/b) als selecteerbare opties aangeboden moeten worden, zonder meerstapsvragen zoals de VWO 2026 wel/geen-stellingen ten onrechte tot één keuze te reduceren. Daarvoor moet eerst per antwoordvorm de originele opgave worden bekeken; niet afleiden uit alleen de antwoordmodeltekst.
+
+**Vervolg:** voer een brongecontroleerde inventaris uit van de 23 gesloten antwoordvormen en onderscheid enkelvoudige keuzes van meervoudige/stellinggebonden antwoorden. Ontwerp daarna pas de passende invoercomponenten. Behoud vrije tekst waar de structuur niet betrouwbaar uit de bron kan worden afgeleid. Voeg regressietests toe voor elke nieuwe component. Houd PR #49 draft; niet mergen of live publiceren.
