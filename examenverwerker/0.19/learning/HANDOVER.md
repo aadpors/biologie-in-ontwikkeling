@@ -1792,3 +1792,22 @@ Relevante commits:
 - validatie open-responsuitzondering: `80a60ade924ef8f96cfbc450e386f16fbe0977a0`.
 
 **Validatiebeperking:** deze commits zijn via de GitHub-koppeling geplaatst. Er is nog geen nieuwe Actions-run voor de laatste PR-head zichtbaar; de reeds geslaagde run #3177 betreft een eerdere commit. De GitHub-koppeling biedt hier geen workflow-dispatchactie. Voordat PR #49 uit draft wordt gehaald, moet de actuele branch-head door CI worden gevalideerd en moeten de browserflows voor meerkeuze, gesloten wel/geen en open respons opnieuw slagen. De live website blijft onaangeroerd.
+
+
+### 32.27 Correctie aantallen na open-responsuitzondering en CI (2026-12-11)
+
+Na de broncontrole van §32.26 is VWO 2025-II vraag 24 expliciet van afgeleide interactie `gesloten` naar `open` gezet. Daardoor is de correcte actuele telling:
+- **93** gesloten interacties;
+- **23** gesloten interacties met expliciet bevestigde antwoordvorm;
+- **70** gesloten interacties zonder apart vastgelegde antwoordvorm;
+- **19** verschillen tussen de twee oorspronkelijke bronvelden `questionType` en `answerKind` blijven behouden.
+
+De eerdere validatiepoging op commit `80a60ade924ef8f96cfbc450e386f16fbe0977a0` faalde terecht: de validatie verwachtte nog 94 gesloten interacties, terwijl de afgeleide dataset er door de open-responsuitzondering 93 bevatte. Dit was een verouderde controletelling, geen fout in de dataset. De guard is aangepast in commit `0cd962438e1187d84ca0273ef18f7655f77e6f4f`. De dataset- en builderversie zijn verhoogd naar `2026-12-11-v1` (builder commit `390a6ba9a49b832b8c6d71d20840aa598e1d5820`, dataset commit `81a6027e96ab3b9bb2f680444171657af41f3f40`).
+
+CI-status bij deze handover:
+- Workflowrun **#3187** (commit `0cd962438e1187d84ca0273ef18f7655f77e6f4f`): validatiejob geslaagd; browserjobs waren bij de laatste controle nog bezig.
+- Workflowruns **#3188** en **#3189** bevatten de versie-update en laatste dataset-head; deze zijn bij het schrijven van deze paragraaf nog bezig.
+- De eerdere runs #3184–#3186 faalden door de verouderde verwachting van 94 gesloten interacties; run #3186 toont expliciet de assertie `93 !== 94`.
+- De browserjobs voor de eerdere commits bleven slagen; de laatste versie moet nog volledig groen worden afgewacht.
+
+**Vervolg:** bevestig dat run #3189 volledig slaagt, inclusief homepage- en praktijkbrowser. Controleer daarna de actuele oefenmodule in de browser voor (a) VWO 2025-II vraag 24 als open respons, (b) VWO 2026-I vraag 27 en VWO 2026-II vragen 19/23 als gesloten wel/geen, en (c) HAVO 2026-I vraag 41 als beeld-meerkeuze. Houd PR #49 draft totdat deze regressiecontrole groen is. De live website blijft onaangeroerd.
