@@ -1975,4 +1975,7 @@ Commits op `bouw/examenoefenen-v13-brondata-clean`:
 
 De eerste CI-runs op tussentijdse commits faalden terecht omdat de sitevalidator nog 23/70 verwachtte en de workflow de builder nog met datasetversie v2 uitvoerde. Beide oorzaken zijn gecorrigeerd. Workflowrun **#3226** op de huidige PR-head `4a7af51e1b721b7acb8b386ad8d059c5176b688e` was bij het bijwerken van deze handover nog bezig; de volledige conclusie moet nog worden gecontroleerd. Beoordeel daarna ook de vier nieuwe browsergevallen in het testartifact en bevestig dat de builder-output bytegelijk is aan de vastgelegde v3-dataset.
 
+
+
+**Afgeronde CI-controle:** workflowrun **#3226** op de actuele PR-head `4a7af51e1b721b7acb8b386ad8d059c5176b688e` is volledig afgerond met conclusie **success**. Alle relevante jobs zijn groen: `validate`, `homepage-browser` en `browser-practical`. De reproduceerbare builder-output is bytegelijk aan de v3-dataset; de sitevalidator accepteert exact 27 brongecontroleerde en 66 onbevestigde gesloten antwoordvormen; de browserregressietest voor de vier nieuwe vormen is geslaagd. Het artifact `exam-practice-browser-review` (ID `16566232957`) is beschikbaar. De eerdere tussenruns met foutieve validator-/workflowverwachtingen zijn achterhaald door deze volledig groene run.
 PR #49 blijft draft; niet samenvoegen en niets live publiceren.
