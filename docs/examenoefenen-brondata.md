@@ -97,7 +97,13 @@ Voor VWO 2026 zijn drie aanvullende antwoordvormen op dezelfde manier gecontrole
 - VWO 2026 tijdvak 2 vraag 19: wel / geen;
 - VWO 2026 tijdvak 2 vraag 23: wel / geen.
 
-De drie opgaven vragen expliciet om per genummerde stelling aan te geven of iets wel of geen effect, informatie of oorzaak oplevert. De afgeleide database bevat daarom nu 23 gesloten interacties met een expliciet vastgelegde antwoordvorm. Van de 93 gesloten interacties blijven 70 antwoordvormen bewust leeg; het antwoordmodel alleen is geen voldoende bewijs om een invoerformat te reconstrueren.
+De drie opgaven vragen expliciet om per genummerde stelling aan te geven of iets wel of geen effect, informatie of oorzaak oplevert. De afgeleide database bevatte aanvankelijk 23 gesloten interacties met een expliciet vastgelegde antwoordvorm. Bij een aanvullende visuele broncontrole zijn vier extra uitzonderingen bevestigd en in de builder vastgelegd:
+- HAVO 2024 tijdvak 1 vraag 8: juist / onjuist (drie onderdelen);
+- HAVO 2026 tijdvak 2 vraag 15: wel een conclusie / geen conclusie (drie onderdelen);
+- HAVO 2026 tijdvak 2 vraag 30: juist / onjuist (drie onderdelen);
+- VWO 2023 tijdvak 2 vraag 6: wel / niet (vier onderdelen).
+
+De afgeleide database bevat nu 27 gesloten interacties met een expliciet vastgelegde antwoordvorm. Van de overige 66 gesloten interacties blijven de antwoordvormen bewust leeg; het antwoordmodel alleen is geen voldoende bewijs om een invoerformat te reconstrueren. De vier extra formuleringen zijn letterlijk gecontroleerd aan de hand van de definitieve vraagfragmenten; de officiële antwoordmodellen zijn niet aangepast. De browserregressietest controleert alle vier uitzonderingen afzonderlijk. De datasetversie is verhoogd naar `2026-12-11-v3`.
 
 ### Open respons ondanks gesloten bronvraagtype
 
