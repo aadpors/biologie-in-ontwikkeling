@@ -22,7 +22,7 @@ fs.mkdirSync("artifacts", { recursive: true });
     await waitForDataset();
     const datasetRequestUrl = await page.evaluate(() => performance.getEntriesByType("resource").map(entry => entry.name).find(url => url.includes("exam-data/bioscope-2023-2026.json")));
     assert.ok(datasetRequestUrl, "De nieuwe examendatabase moet als resource worden geladen");
-    assert.equal(new URL(datasetRequestUrl).searchParams.get("v"), "2026-12-11-v9", "De cachekey moet overeenkomen met de dataversie");
+    assert.equal(new URL(datasetRequestUrl).searchParams.get("v"), "2026-12-11-v10", "De cachekey moet overeenkomen met de dataversie");
     await page.waitForFunction(() => document.querySelectorAll("#groupDots .context-dot").length === 97);
 
     const initial = await page.evaluate(() => window.BioScopeExam.snapshot());
@@ -351,6 +351,15 @@ fs.mkdirSync("artifacts", { recursive: true });
       const optionTexts = await card.locator("[data-closed-response]").first().locator("option").allTextContents();
       for (const part of expectedForm.split(" / ")) {
         assert.ok(optionTexts.includes(part), questionId + ": brongecontroleerde optie ontbreekt: " + part);
+      }
+      if (questionId === "vwo-2026-t2-q32") {
+        const image = card.locator(".question-fragment img").first();
+        assert.match(await image.getAttribute("src"), /selected-question-32-f9ffffbe536a\\.png$/,
+          "VWO 2026-II vraag 32 moet de visueel gecontroleerde volledige selectie gebruiken");
+        await image.evaluate(img => img.decode());
+        const dimensions = await image.evaluate(img => ({ width: img.naturalWidth, height: img.naturalHeight }));
+        assert.ok(dimensions.width > 500 && dimensions.height > 70,
+          "VWO 2026-II vraag 32 moet de drie uitspraken tonen, niet alleen de instructieregel: " + JSON.stringify(dimensions));
       }
     }
 
