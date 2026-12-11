@@ -79,10 +79,10 @@ const explicitClosedForms = closedQuestions.filter(question =>
   typeof question.closedAnswerForm === 'string' && question.closedAnswerForm.trim());
 const unspecifiedClosedForms = closedQuestions.filter(question => !question.closedAnswerForm);
 assert.equal(closedQuestions.length, 93, 'Het aantal gesloten interacties wijkt af van de gecontroleerde inventaris');
-assert.equal(explicitClosedForms.length, 56, 'Het aantal expliciet vastgelegde gesloten antwoordvormen wijkt af');
+assert.equal(explicitClosedForms.length, 62, 'Het aantal expliciet vastgelegde gesloten antwoordvormen wijkt af');
 assert.equal(explicitClosedForms.filter(question => Number.isInteger(question.closedAnswerItemCount)).length, 56, 'Alle brongecontroleerde gesloten antwoordvormen moeten een bevestigd aantal onderdelen hebben');
 assert.ok(explicitClosedForms.every(question => question.closedAnswerItemCount >= 2 && question.closedAnswerItemCount <= 4), 'Het aantal onderdelen van een gesloten antwoordvorm moet brongecontroleerd tussen twee en vier liggen');
-assert.equal(unspecifiedClosedForms.length, 37, 'Onbevestigde gesloten antwoordvormen mogen niet automatisch worden ingevuld');
+assert.equal(unspecifiedClosedForms.length, 31, 'Onbevestigde gesloten antwoordvormen mogen niet automatisch worden ingevuld');
 assert.ok(explicitClosedForms.every(question => question.closedAnswerForm.trim()),
   'Een expliciete gesloten antwoordvorm mag niet leeg zijn');
 const vwo2025t2q24 = sourceQuestionById.get('vwo-2025-t2-q24');
