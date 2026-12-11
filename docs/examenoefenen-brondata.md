@@ -129,3 +129,12 @@ De resterende 25 gesloten interacties zijn één voor één gecontroleerd aan de
 - VWO 2026-II: vragen 9, 12, 18, 26, 32 en 36 — juist / onjuist, telkens 3 onderdelen.
 
 Daarmee zijn **93 van de 93 gesloten interacties** voorzien van een expliciete antwoordvorm en een brongecontroleerd aantal onderdelen. De dataset is verhoogd naar `2026-12-11-v9`. De 25 nieuwe gevallen zijn toegevoegd aan de builder, dataset, sitevalidator en browserregressietest. De antwoordmodellen zijn niet aangepast; de antwoordcategorieën zijn uitsluitend uit de originele vraagfragmenten overgenomen.
+
+
+## Visuele correctie VWO 2026-II vraag 32 — 11 december 2026
+
+Bij de visuele controle van de definitieve vraagfragmenten bleek de standaardselectie van vraag 32 onvolledig: deze bevatte alleen de instructieregel en niet de drie uitspraken over AON-therapie en CRISPR-Cas-therapie. In dezelfde vastgezette Examenverwerker-broncommit is een tweede selectie aanwezig: `selected-question-32-f9ffffbe536a.png`. Deze is visueel gecontroleerd en bevat alle drie de uitspraken plus de instructie.
+
+De dataset-builder bevat nu een expliciete selectieoverride voor examen `dec33635fcfd2ac1562f`, vraag 32. De dataset verwijst naar die complete afbeelding. De datasetversie is verhoogd naar `2026-12-11-v10`. De Chromium-regressietest controleert zowel de exacte afbeeldingsselectie als een minimale afbeeldingshoogte, zodat terugval naar de onvolledige uitsnede wordt gedetecteerd.
+
+De broncommit, officiële antwoordmodeltekst en antwoordvorm zijn niet gewijzigd. De correctie betreft uitsluitend de keuze van het reeds aanwezige, volledige vraagfragment.
