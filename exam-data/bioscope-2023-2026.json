@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "dataVersion": "2026-12-11-v1",
+  "dataVersion": "2026-12-11-v2",
   "source": {
     "repository": "aadpors/biologie-in-ontwikkeling",
     "branch": "bouw/examenverwerker-0.19-voorzichtig",
@@ -10243,7 +10243,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-36-8c46909b4d78.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 3
     },
     {
       "id": "havo-2023-t1-q37",
@@ -10563,7 +10564,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-43-517357e8f44c.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 3
     },
     {
       "id": "havo-2023-t1-q44",
@@ -10604,7 +10606,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/derived/opgaven_fragments/selected-question-44-c91b7b59d630.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 3
     },
     {
       "id": "havo-2023-t1-q45",
@@ -11154,7 +11157,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/opgaven_fragments/selected-question-07-707cf0808d21.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 3
     },
     {
       "id": "havo-2023-t2-q08",
@@ -11794,7 +11798,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/opgaven_fragments/selected-question-21-04454337f77e.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 3
     },
     {
       "id": "havo-2023-t2-q22",
@@ -12491,7 +12496,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/opgaven_fragments/selected-question-35-9688ad51ced8.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 4
     },
     {
       "id": "havo-2023-t2-q36",
@@ -12693,7 +12699,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/7460367b61ceebaac46b/derived/opgaven_fragments/selected-question-40-65092459b90a.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 3
     },
     {
       "id": "havo-2023-t2-q41",
@@ -17596,7 +17603,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/derived/opgaven_fragments/selected-question-04-c7abf85f80f6.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 3
     },
     {
       "id": "havo-2025-t1-q05",
@@ -18343,7 +18351,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/derived/opgaven_fragments/selected-question-19-04c0534f3a5e.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 3
     },
     {
       "id": "havo-2025-t1-q20",
@@ -18423,7 +18432,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/derived/opgaven_fragments/selected-question-21-2f6cd94952e3.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 4
     },
     {
       "id": "havo-2025-t1-q22",
@@ -18625,7 +18635,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/derived/opgaven_fragments/selected-question-26-679fa0f2c2ee.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 3
     },
     {
       "id": "havo-2025-t1-q27",
@@ -18965,7 +18976,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/a48e776ab50b1fb414a3/derived/opgaven_fragments/selected-question-33-f6ebbf71b7b1.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 3
     },
     {
       "id": "havo-2025-t1-q34",
@@ -19910,7 +19922,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/opgaven_fragments/selected-question-05-b3fb2232eb76.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 3
     },
     {
       "id": "havo-2025-t2-q06",
@@ -21052,7 +21065,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/opgaven_fragments/selected-question-29-97e113d70b09.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 3
     },
     {
       "id": "havo-2025-t2-q30",
@@ -21194,7 +21208,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/opgaven_fragments/selected-question-32-55d5cf4912d9.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 3
     },
     {
       "id": "havo-2025-t2-q33",
@@ -21356,7 +21371,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/opgaven_fragments/selected-question-36-390a780a8657.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 3
     },
     {
       "id": "havo-2025-t2-q37",
@@ -21477,7 +21493,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/6c725b2b6305bb4deb8d/derived/opgaven_fragments/selected-question-39-2bad9c65b389.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 3
     },
     {
       "id": "havo-2025-t2-q40",
@@ -26801,7 +26818,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-17-aae7df2e351d.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 3
     },
     {
       "id": "vwo-2023-t1-q18",
@@ -26842,7 +26860,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-18-b5c2f61252a1.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 4
     },
     {
       "id": "vwo-2023-t1-q19",
@@ -26922,7 +26941,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-20-c5061010992b.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 4
     },
     {
       "id": "vwo-2023-t1-q21",
@@ -38461,7 +38481,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/564b6b3a936efeb7cc0b/derived/opgaven_fragments/selected-question-27.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 4
     },
     {
       "id": "vwo-2026-t1-q28",
@@ -39918,7 +39939,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/opgaven_fragments/selected-question-19.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 3
     },
     {
       "id": "vwo-2026-t2-q20",
@@ -40101,7 +40123,8 @@
           "url": "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/opgaven_fragments/selected-question-23.png",
           "kind": "selected-question"
         }
-      ]
+      ],
+      "closedAnswerItemCount": 3
     },
     {
       "id": "vwo-2026-t2-q24",
