@@ -120,9 +120,7 @@ const closedAnswerFormOverrides = {
     35: "wel / niet"
   },
   "aabc9d111d7b4b5ba4fc": {
-    1: "juist / onjuist"
-  },
-  "7bb76280054b93554797": {
+    1: "juist / onjuist",
     7: "juist / onjuist",
     12: "wel / niet",
     14: "juist / onjuist",
@@ -179,8 +177,7 @@ const closedAnswerItemCountOverrides = {
     "29": 3,
     "35": 3
   },
-  "aabc9d111d7b4b5ba4fc": { "1": 3 },
-  "7bb76280054b93554797": { "7": 3, "12": 3, "14": 3, "16": 3, "21": 3, "31": 3 },
+  "aabc9d111d7b4b5ba4fc": { "1": 3, "7": 3, "12": 3, "14": 3, "16": 3, "21": 3, "31": 3 },
   "02bc2c7b77e88f1a4a02": {
     "36": 3,
     "43": 3,
