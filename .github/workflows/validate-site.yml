@@ -133,7 +133,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Rebuild and compare the normalized exam dataset
         env:
-          EXAM_DATA_VERSION: 2026-12-10-v2
+          EXAM_DATA_VERSION: 2026-12-11-v1
         run: |
           node scripts/build-examenoefenen-data.mjs _examenverwerker-source/examenverwerker/0.19/synced-data 5d97a346394848f0079e6dd48cc83abf8022c629 /tmp/bioscope-2023-2026.json
           cmp exam-data/bioscope-2023-2026.json /tmp/bioscope-2023-2026.json
