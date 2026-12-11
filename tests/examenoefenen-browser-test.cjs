@@ -310,7 +310,13 @@ fs.mkdirSync("artifacts", { recursive: true });
       ["vwo-2024-t1-q14", "vwo", 2024, 1, "juist / onjuist", 3],
       ["vwo-2024-t1-q16", "vwo", 2024, 1, "juist / onjuist", 3],
       ["vwo-2024-t1-q21", "vwo", 2024, 1, "juist / onjuist", 3],
-      ["vwo-2024-t1-q31", "vwo", 2024, 1, "juist / onjuist", 3]
+      ["vwo-2024-t1-q31", "vwo", 2024, 1, "juist / onjuist", 3],
+      ["vwo-2024-t2-q02", "vwo", 2024, 2, "wel / niet", 3],
+      ["vwo-2024-t2-q04", "vwo", 2024, 2, "juist / onjuist", 3],
+      ["vwo-2024-t2-q12", "vwo", 2024, 2, "juist / onjuist", 3],
+      ["vwo-2024-t2-q15", "vwo", 2024, 2, "juist / onjuist", 3],
+      ["vwo-2024-t2-q21", "vwo", 2024, 2, "juist / onjuist", 3],
+      ["vwo-2024-t2-q26", "vwo", 2024, 2, "wel / niet", 4]
     ];
     for (const [questionId, level, year, period, expectedForm, expectedCount] of additionalClosedForms) {
       const card = await openQuestionById(questionId, level, year, period);
