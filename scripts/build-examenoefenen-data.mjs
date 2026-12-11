@@ -134,7 +134,26 @@ const closedAnswerFormOverrides = {
     12: "juist / onjuist",
     15: "juist / onjuist",
     21: "juist / onjuist",
-    26: "wel / niet"
+    26: "wel / niet",
+    30: "juist / onjuist"
+  },
+  "9ef3ccfcdb1a06722ecb": {
+    1: "juist / onjuist",
+    7: "juist / onjuist",
+    12: "wel / niet",
+    14: "juist / onjuist",
+    23: "wel / niet",
+    25: "wel / niet",
+    36: "wel / niet"
+  },
+  "f525a72f519f8e8d725a": {
+    8: "juist / onjuist",
+    18: "juist / onjuist",
+    26: "juist / onjuist",
+    30: "juist / onjuist",
+    31: "juist / onjuist",
+    32: "juist / onjuist",
+    38: "juist / onjuist"
   },
   "17d02f9047462a871354": {
     5: "juist / onjuist",
@@ -148,11 +167,21 @@ const closedAnswerFormOverrides = {
     33: "juist / onjuist"
   },
   "564b6b3a936efeb7cc0b": {
-    27: "wel / geen"
+    6: "juist / onjuist",
+    27: "wel / geen",
+    38: "juist / onjuist",
+    39: "juist / onjuist",
+    41: "juist / onjuist"
   },
   "dec33635fcfd2ac1562f": {
+    9: "juist / onjuist",
+    12: "juist / onjuist",
+    18: "juist / onjuist",
     19: "wel / geen",
-    23: "wel / geen"
+    23: "wel / geen",
+    26: "juist / onjuist",
+    32: "juist / onjuist",
+    36: "juist / onjuist"
   }
 };
 const closedAnswerItemCountOverrides = {
@@ -186,7 +215,9 @@ const closedAnswerItemCountOverrides = {
     "35": 3
   },
   "aabc9d111d7b4b5ba4fc": { "1": 3, "7": 3, "12": 3, "14": 3, "16": 3, "21": 3, "31": 3 },
-  "7bb76280054b93554797": { "2": 3, "4": 3, "12": 3, "15": 3, "21": 3, "26": 4 },
+  "7bb76280054b93554797": { "2": 3, "4": 3, "12": 3, "15": 3, "21": 3, "26": 4, "30": 3 },
+  "9ef3ccfcdb1a06722ecb": { "1": 3, "7": 3, "12": 3, "14": 3, "23": 4, "25": 3, "36": 4 },
+  "f525a72f519f8e8d725a": { "8": 3, "18": 3, "26": 3, "30": 3, "31": 3, "32": 3, "38": 3 },
   "02bc2c7b77e88f1a4a02": {
     "36": 3,
     "43": 3,
@@ -224,11 +255,21 @@ const closedAnswerItemCountOverrides = {
     "33": 3
   },
   "564b6b3a936efeb7cc0b": {
-    "27": 4
+    "6": 3,
+    "27": 4,
+    "38": 3,
+    "39": 3,
+    "41": 3
   },
   "dec33635fcfd2ac1562f": {
+    "9": 3,
+    "12": 3,
+    "18": 3,
     "19": 3,
-    "23": 3
+    "23": 3,
+    "26": 3,
+    "32": 3,
+    "36": 3
   }
 };
 const examOrder = { havo: 0, vwo: 1 };
@@ -490,7 +531,7 @@ assert.equal(documentCounts.uitwerkbijlage, 2, "De twee uitwerkbijlagen ontbreke
 
 const bundle = {
   schemaVersion: "1.0",
-  dataVersion: process.env.EXAM_DATA_VERSION || "2026-12-11-v8",
+  dataVersion: process.env.EXAM_DATA_VERSION || "2026-12-11-v9",
   source: {
     repository,
     branch: sourceBranch,
