@@ -80,7 +80,7 @@ const explicitClosedForms = closedQuestions.filter(question =>
 const unspecifiedClosedForms = closedQuestions.filter(question => !question.closedAnswerForm);
 assert.equal(closedQuestions.length, 93, 'Het aantal gesloten interacties wijkt af van de gecontroleerde inventaris');
 assert.equal(explicitClosedForms.length, 68, 'Het aantal expliciet vastgelegde gesloten antwoordvormen wijkt af');
-assert.equal(explicitClosedForms.filter(question => Number.isInteger(question.closedAnswerItemCount)).length, 62, 'Alle brongecontroleerde gesloten antwoordvormen moeten een bevestigd aantal onderdelen hebben');
+assert.equal(explicitClosedForms.filter(question => Number.isInteger(question.closedAnswerItemCount)).length, 68, 'Alle brongecontroleerde gesloten antwoordvormen moeten een bevestigd aantal onderdelen hebben');
 assert.ok(explicitClosedForms.every(question => question.closedAnswerItemCount >= 2 && question.closedAnswerItemCount <= 4), 'Het aantal onderdelen van een gesloten antwoordvorm moet brongecontroleerd tussen twee en vier liggen');
 assert.equal(unspecifiedClosedForms.length, 31, 'Onbevestigde gesloten antwoordvormen mogen niet automatisch worden ingevuld');
 assert.ok(explicitClosedForms.every(question => question.closedAnswerForm.trim()),
