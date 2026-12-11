@@ -103,7 +103,7 @@ De drie opgaven vragen expliciet om per genummerde stelling aan te geven of iets
 - HAVO 2026 tijdvak 2 vraag 30: juist / onjuist (drie onderdelen);
 - VWO 2023 tijdvak 2 vraag 6: wel / niet (vier onderdelen).
 
-De afgeleide database bevat nu 27 gesloten interacties met een expliciet vastgelegde antwoordvorm. Van de overige 66 gesloten interacties blijven de antwoordvormen bewust leeg; het antwoordmodel alleen is geen voldoende bewijs om een invoerformat te reconstrueren. De vier extra formuleringen zijn letterlijk gecontroleerd aan de hand van de definitieve vraagfragmenten; de officiële antwoordmodellen zijn niet aangepast. De browserregressietest controleert alle vier uitzonderingen afzonderlijk. De datasetversie is verhoogd naar `2026-12-11-v3`.
+De afgeleide database bevatte 27 gesloten interacties met een expliciet vastgelegde antwoordvorm. Bij een volgende visuele broncontrole zijn nog elf HAVO-vragen bevestigd: HAVO 2024-I vragen 11, 25 en 44; HAVO 2024-II vragen 14, 17 en 28; HAVO 2026-I vragen 2, 12 en 36; HAVO 2026-II vragen 6 en 19. In alle elf opgaven staat expliciet dat per drie genummerde uitspraken juist of onjuist moet worden gekozen. De exacte formulering en drie invoeronderdelen zijn gecontroleerd op de definitieve vraagfragmenten. Daarmee zijn nu 33 van de 93 gesloten interacties brongecontroleerd; de overige 60 blijven bewust onbevestigd. Het antwoordmodel alleen is geen voldoende bewijs om een invoerformat te reconstrueren. De officiële antwoordmodellen zijn niet aangepast. De browserregressietest controleert de elf nieuwe uitzonderingen afzonderlijk. De datasetversie is verhoogd naar `2026-12-11-v4`.
 
 ### Open respons ondanks gesloten bronvraagtype
 
