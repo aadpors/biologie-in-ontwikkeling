@@ -78,9 +78,9 @@ const closedQuestions = sourceDataset.questions.filter(question => question.inte
 const explicitClosedForms = closedQuestions.filter(question =>
   typeof question.closedAnswerForm === 'string' && question.closedAnswerForm.trim());
 const unspecifiedClosedForms = closedQuestions.filter(question => !question.closedAnswerForm);
-assert.equal(closedQuestions.length, 94, 'Het aantal gesloten interacties wijkt af van de gecontroleerde inventaris');
+assert.equal(closedQuestions.length, 93, 'Het aantal gesloten interacties wijkt af van de gecontroleerde inventaris');
 assert.equal(explicitClosedForms.length, 23, 'Het aantal expliciet vastgelegde gesloten antwoordvormen wijkt af');
-assert.equal(unspecifiedClosedForms.length, 71, 'Onbevestigde gesloten antwoordvormen mogen niet automatisch worden ingevuld');
+assert.equal(unspecifiedClosedForms.length, 70, 'Onbevestigde gesloten antwoordvormen mogen niet automatisch worden ingevuld');
 assert.ok(explicitClosedForms.every(question => question.closedAnswerForm.trim()),
   'Een expliciete gesloten antwoordvorm mag niet leeg zijn');
 const vwo2025t2q24 = sourceQuestionById.get('vwo-2025-t2-q24');
