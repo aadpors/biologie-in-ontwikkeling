@@ -2107,3 +2107,5 @@ Workflowrun **#3281** op PR-head `b96fe8c33842f6e6258566d58c3e11927950ccf4` heef
 - bibliotheekrelevantie-audit en syntaxcontrole van de beheerinterface.
 
 De homepage-browser- en browser-practical-jobs zijn nog bezig. De run is daarom nog niet volledig geslaagd; de browserpraktijktest en screenshots moeten nog worden gecontroleerd. PR #49 blijft draft en niet samengevoegd.
+
+**Browserregressiecorrectie:** de run op commit `b96fe8c33842f6e6258566d58c3e11927950ccf4` bevestigde dat de runtime v8 gebruikte, maar de browserregressietest nog cacheversie v3 verwachtte. De testverwachting is nu gelijkgezet op v8 in commit `02e86cdfd1b7ae4df5bdc90920ab264f07184e41`. De inhoudelijke test is nog niet opnieuw groen gevalideerd; wacht op de nieuwste volledige workflow.
