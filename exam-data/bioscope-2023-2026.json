@@ -36331,7 +36331,7 @@
       "number": 24,
       "questionType": "gesloten",
       "answerKind": "open",
-      "interactionType": "gesloten",
+      "interactionType": "open",
       "closedAnswerForm": null,
       "maxPoints": 1,
       "options": [],
