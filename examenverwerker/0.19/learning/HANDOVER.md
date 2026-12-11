@@ -1920,3 +1920,14 @@ De eerste CI-run na invoering van `closedAnswerItemCount` vond een verschil tuss
 Workflowrun **#3211** op commit `f2c43e3ffca83a18e917e332d107ff923a0f8c31` heeft de builder-/dataset-bytevergelijking en validatie inmiddels succesvol doorlopen. Homepage- en praktijkbrowser waren bij de laatste controle nog bezig. Na toevoeging van een extra regressietest voor het volledig invullen en herstellen van vier VWO 2026-I antwoorden is workflowrun **#3212** gestart op commit `48cb8f64d5d4ed77233defc0c30de3dad5e31642`; de validatiejob is ook daar inmiddels geslaagd, terwijl de browserjobs nog liepen.
 
 **Vervolg:** wacht op volledige conclusie van run #3212. Bij een browserfout eerst de exacte joblog beoordelen; geen aannames maken op basis van alleen de validatiejob. Als de browserchecks slagen, noteer de volledige groene status en voer daarna nog een visuele controle uit van een drie- en vier-onderdelen gesloten vraag op desktop en mobiel. PR #49 blijft draft en er wordt niets gepubliceerd.
+
+
+### 32.34 Structured closed-answer controls volledig groen; mobiele regressie toegevoegd (2026-12-11)
+
+Workflowrun **#3212** op commit `48cb8f64d5d4ed77233defc0c30de3dad5e31642` is inmiddels volledig afgerond met conclusie **success**. Alle relevante jobs zijn groen: `validate`, `homepage-browser` en `browser-practical`. De browserpraktijktest bevestigt dat de vierdelige VWO 2026-I vraag pas na invullen van alle vier keuzes het antwoordmodel ontgrendelt en dat alle vier antwoorden na herladen worden hersteld.
+
+De dataset bevat 691 vragen, waarvan 23 gesloten vragen nu een brongecontroleerd aantal invoeronderdelen hebben: 18 vragen met drie onderdelen en 5 vragen met vier onderdelen. De antwoordcategorieën zijn afzonderlijk opgeslagen als `closedAnswerForm`; het aantal genummerde uitspraken staat los daarvan in `closedAnswerItemCount`. Daardoor blijven bijvoorbeeld de drie antwoordcategorieën bij HAVO 2023-II vraag 7 onderscheiden van het aantal van drie uitspraken. De runtime splitst de antwoordcategorieën op de scheiding ` / ` en bouwt voor elk onderdeel een eigen selectveld.
+
+Na de groene run is een aanvullende mobiele regressietest toegevoegd in commit `2a67013b73831dbf342eec1c92cb23da2b01604b`. Deze controleert op viewport 390 px zowel een drieledige HAVO-vraag met drie antwoordcategorieën als de vierledige VWO 2026-vraag, inclusief begrenzing van de invoer binnen de viewport en afwezigheid van horizontale overflow. Workflowrun **#3214** is voor deze commit gestart en stond bij vastlegging nog queued; controleer de volledige run en eventuele browserlog voordat dit als afgerond wordt beschouwd.
+
+PR #49 blijft draft en niet samengevoegd. Geen live publicatie.
