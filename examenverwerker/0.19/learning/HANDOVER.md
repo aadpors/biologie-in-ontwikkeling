@@ -2125,3 +2125,19 @@ De artifact `exam-practice-browser-review` (artifact-ID `16568571464`) is gedown
 Definitieve datasetstand: **691 vragen, 97 contextgroepen, 16 examens**; **68 van 93 gesloten interacties brongecontroleerd** en **25 nog onbevestigd**. Die 25 blijven bewust vrije tekstinvoer; er zijn geen antwoordcategorieën afgeleid uit alleen antwoordmodellen. Datasetversie `2026-12-11-v8`.
 
 PR #49: `https://github.com/aadpors/biologie-in-ontwikkeling/pull/49` blijft **open en draft**. Er is niet samengevoegd en niets naar main of live gepubliceerd. Volgende logische taak: de resterende 25 gesloten interacties één voor één aan de definitieve vraagfragmenten toetsen, dezelfde bewijsdrempel handhaven en alleen bevestigde antwoordvormen toevoegen. Houd de datasetbuilder, JSON, validator, browserregressies, runtimecacheversie, documentatie en deze handover steeds synchroon.
+
+### 32.50 Alle resterende gesloten antwoordvormen brongecontroleerd (2026-12-11)
+
+De resterende 25 gesloten interacties in de nieuwe examenoefenmodule zijn één voor één gecontroleerd aan de definitieve vraagfragmenten uit de vastgezette Examenverwerker-broncommit `5d97a346394848f0079e6dd48cc83abf8022c629`. De expliciete instructieregels in de opgaven bevestigen de antwoordcategorieën en het aantal onderdelen:
+
+- VWO 2024-II: vraag 30 — juist / onjuist, 3 onderdelen.
+- VWO 2025-I: vragen 1, 7 en 14 — juist / onjuist, 3 onderdelen; vraag 12 — wel / niet, 3 onderdelen; vraag 23 — wel / niet, 4 onderdelen; vraag 25 — wel / niet, 3 onderdelen; vraag 36 — wel / niet, 4 onderdelen.
+- VWO 2025-II: vragen 8, 18, 26, 30, 31, 32 en 38 — juist / onjuist, telkens 3 onderdelen.
+- VWO 2026-I: vragen 6, 38, 39 en 41 — juist / onjuist, telkens 3 onderdelen.
+- VWO 2026-II: vragen 9, 12, 18, 26, 32 en 36 — juist / onjuist, telkens 3 onderdelen.
+
+De inventaris is daarmee **93/93 gesloten interacties brongecontroleerd**; er blijven geen onbevestigde gesloten antwoordvormen over. De antwoordmodellen zijn niet gewijzigd. De 25 aanvullingen zijn synchroon verwerkt in builder, JSON-dataset v9, runtimecacheversie, sitevalidator, browserregressietest en brondata-documentatie op branch `bouw/examenoefenen-v13-brondata-clean`. De bijbehorende commits staan op PR #49; actuele bekende head na de builderassertiecorrectie: `cb56196613622c0ebfa7b53338e53454249db4c0`.
+
+**Aandachtspunt voor inhoudelijke beeldcontrole:** het geselecteerde vraagfragment van VWO 2026-II vraag 32 toont alleen de expliciete instructieregel om drie nummers te noteren en daarachter juist/onjuist te vermelden; de drie inhoudelijke uitspraken zijn niet zichtbaar in dat fragment. De antwoordvorm en het aantal onderdelen zijn daarmee wel rechtstreeks bevestigd, maar de volledigheid van de vraaguitsnede moet apart worden beoordeeld.
+
+**Validatie nog niet afgerond:** workflowrun #3296 op commit `cb56196613622c0ebfa7b53338e53454249db4c0` is gestart. De reproduceerbare buildervergelijking, sitevalidatie, homepage-browserproef en examenoefen-browserproef moeten nog allemaal succesvol afronden. Eerdere run #3295 faalde uitsluitend doordat de builderasserties nog 68/25 verwachtten; die assertions zijn in #3296 bijgewerkt naar 93/0. PR #49 blijft draft. Niet samenvoegen en niets live publiceren.
