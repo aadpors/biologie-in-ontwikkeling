@@ -22,7 +22,7 @@ fs.mkdirSync("artifacts", { recursive: true });
     await waitForDataset();
     const datasetRequestUrl = await page.evaluate(() => performance.getEntriesByType("resource").map(entry => entry.name).find(url => url.includes("exam-data/bioscope-2023-2026.json")));
     assert.ok(datasetRequestUrl, "De nieuwe examendatabase moet als resource worden geladen");
-    assert.equal(new URL(datasetRequestUrl).searchParams.get("v"), "2026-12-11-v3", "De cachekey moet overeenkomen met de dataversie");
+    assert.equal(new URL(datasetRequestUrl).searchParams.get("v"), "2026-12-11-v8", "De cachekey moet overeenkomen met de dataversie");
     await page.waitForFunction(() => document.querySelectorAll("#groupDots .context-dot").length === 97);
 
     const initial = await page.evaluate(() => window.BioScopeExam.snapshot());
