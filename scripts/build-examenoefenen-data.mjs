@@ -63,6 +63,11 @@ const selectedQuestionOverrides = {
 };
 // Handmatig gecontroleerde antwoordvormen die niet als apart veld in de bronanalyse zijn opgeslagen.
  // De formuleringen zijn letterlijk afgeleid van de definitieve vraagfragmenten.
+const interactionTypeOverrides = {
+  // The source image asks for a higher/lower choice plus an explanation;
+  // the correction model requires a reason, so this is an open response.
+  "vwo-2025-t2-q24": "open"
+};
 const closedAnswerFormOverrides = {
   "17d02f9047462a871354": {
     17: "periode a / periode b",
@@ -235,6 +240,7 @@ for (const exam of sourceExams) {
     } else {
       interactionType = "open";
     }
+    interactionType = interactionTypeOverrides[metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number)] || interactionType;
 
     const rubricKey = (metadata.level === "havo" ? "ha" : "vw") +
       String(metadata.year).slice(-2) + "t" + metadata.period + "-" + number;
