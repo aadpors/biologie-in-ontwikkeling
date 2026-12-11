@@ -1758,3 +1758,37 @@ Op de PR-branch is aanvullend een validatieguard toegevoegd in commit `506613b96
 **Vervolg:** controleer de resterende 74 gesloten vragen steekproefsgewijs aan de hand van hun originele opgavenfragmenten, met prioriteit voor antwoordmodellen die niet uit een eenvoudige reeks juist/onjuist- of wel/niet-items bestaan. Voeg alleen een antwoordvorm toe als de instructie in het vraagfragment die expliciet bevestigt. Controleer daarnaast de 19 verschillen tussen vraagtype- en antwoordtypevelden afzonderlijk; behoud beide bronvelden en verander de interactievorm niet zonder bronbewijs. PR #49 blijft draft en niet samengevoegd; de live site is niet gewijzigd.
 
 Aanvulling op de CI-status: na het toevoegen van de validatieguard is geen nieuwe push-workflowrun zichtbaar voor commit `506613b962c85957afec93ac5001cc2d7e412d09`. GitHub documenteert dat pushes die met de standaard `GITHUB_TOKEN` worden uitgevoerd geen nieuwe workflowrun starten; `workflow_dispatch` en `repository_dispatch` vormen uitzonderingen. De bestaande geslaagde run #3177 valideert dus de voorafgaande PR-head, niet deze laatste guard. De guard is inhoudelijk eenvoudig en sluit aan op de getelde dataset, maar moet nog via een handmatige workflowstart of een normale push met een daarvoor geschikte token worden gevalideerd. Zie [GitHub-documentatie over workflowtriggers](https://docs.github.com/en/actions/concepts/security/github_token).
+
+
+### 32.26 Broncontrole typeverschillen en antwoordvormen VWO 2026 (2026-12-11)
+
+De 19 verschillen tussen `questionType` en `answerKind` zijn vraag voor vraag geaudit op basis van de originele definitieve vraagfragmenten en de bijbehorende antwoordmodellen. Het verschil is niet automatisch een fout: de velden registreren verschillende bronwaarnemingen. De oefenmodule gebruikt daarom een afzonderlijk afgeleid `interactionType`, zonder de twee bronvelden stilzwijgend te herschrijven.
+
+Bevindingen:
+- Meerkeuzevragen met een gesloten bronvraagtype blijven meerkeuze wanneer het antwoordmodel één antwoordletter bevat en de bronanalyse opties bevat. Dit geldt ook voor combinaties als wel/geen of aangeboren/verworven die als A–D-opties zijn aangeboden.
+- HAVO 2026-I vraag 41 heeft in de bronanalyse `question_type=open`, maar het definitieve vraagfragment toont vier expliciete beeldopties A–D en het antwoordmodel bevat alleen B. De bestaande afgeleide interactie `meerkeuze` is dus correct; het bronverschil blijft zichtbaar.
+- VWO 2026-I vraag 27 en VWO 2026-II vragen 19 en 23 hebben `question_type=open`, maar de originele vraagfragmenten vragen expliciet om per genummerde stelling aan te geven of iets `wel of geen` effect/informatie/oorzaak heeft. Het antwoordmodel bevat overeenkomstige gesloten wel/geen-antwoorden. Deze drie zijn daarom gesloten interacties.
+
+Voor die drie VWO 2026-vragen zijn in de builder expliciete, aan de originele fragmenten getoetste antwoordvormen toegevoegd:
+- VWO 2026-I vraag 27: `wel / geen`;
+- VWO 2026-II vraag 19: `wel / geen`;
+- VWO 2026-II vraag 23: `wel / geen`.
+
+Een afzonderlijke uitzondering betreft VWO 2025-II vraag 24. Het vraagfragment vraagt of de TSH-concentratie hoger of lager was én vraagt expliciet om toelichting. Het correctievoorschrift beoordeelt een inhoudelijke verklaring (TSH lager doordat een hoge T4-concentratie de afgifte remt). Ondanks `question_type=gesloten` is dit dus een open respons. De builder zet alleen het afgeleide `interactionType` voor deze vraag expliciet op `open`; de oorspronkelijke velden `questionType=gesloten` en `answerKind=open` blijven behouden. Een validatieassertie bewaakt deze uitzondering.
+
+Resultaat van deze gecontroleerde wijzigingen op PR-branch `bouw/examenoefenen-v13-brondata-clean`:
+- 23 van de 94 gesloten interacties hebben nu een expliciete antwoordvorm;
+- 71 antwoordvormen blijven bewust leeg omdat er geen afzonderlijk invoerformat is bevestigd of de bestaande vraagvorm anderszins volstaat;
+- de inventaris van 19 bronverschillen blijft behouden;
+- VWO 2025-II vraag 24 wordt als open respons aangeboden;
+- geen van de 19 bronvelden is overschreven.
+
+Relevante commits:
+- Builder VWO 2026 antwoordvormen: `6f93fff465dc29dd2b908eb02803d7cf31a1ca61`;
+- dataset VWO 2026 antwoordvormen: `73608164f1ae724e4f5310e9e07f068d46225aab`;
+- validatie aantallen 23/71: `6ff0f70a6c54d3da795b6f12da8d2eeae8373303`;
+- builder open-responsuitzondering: `16242cea3a35756a20ecc28f6c43651140cf0ce1`;
+- dataset VWO 2025-II vraag 24: `6ca157f904871ab3e2d1df517b7cadd9631dce7e`;
+- validatie open-responsuitzondering: `80a60ade924ef8f96cfbc450e386f16fbe0977a0`.
+
+**Validatiebeperking:** deze commits zijn via de GitHub-koppeling geplaatst. Er is nog geen nieuwe Actions-run voor de laatste PR-head zichtbaar; de reeds geslaagde run #3177 betreft een eerdere commit. De GitHub-koppeling biedt hier geen workflow-dispatchactie. Voordat PR #49 uit draft wordt gehaald, moet de actuele branch-head door CI worden gevalideerd en moeten de browserflows voor meerkeuze, gesloten wel/geen en open respons opnieuw slagen. De live website blijft onaangeroerd.
