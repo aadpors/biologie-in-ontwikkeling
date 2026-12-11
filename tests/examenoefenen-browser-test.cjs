@@ -260,6 +260,47 @@ fs.mkdirSync("artifacts", { recursive: true });
         questionId + ": antwoordvorm uit het originele vraagfragment ontbreekt");
     }
 
+    // Source-verified edge cases: three closed VWO 2026 questions, one open VWO response, and image-based HAVO MCQ.
+    async function openQuestionById(questionId, level, year, period) {
+      await page.locator("#resetFilters").click();
+      await page.locator("#level").selectOption(level);
+      await page.locator("#year").selectOption(String(year));
+      await page.locator("#period").selectOption(String(period));
+      const groupIndex = await page.evaluate(id =>
+        window.BioScopeExam.getFilteredGroups().findIndex(group => group.questionIds.includes(id)), questionId);
+      assert.ok(groupIndex >= 0, "De contextgroep van " + questionId + " moet beschikbaar zijn");
+      await page.locator("#groupDots .context-dot").nth(groupIndex).click();
+      const card = page.locator('.question-item[data-question-id="' + questionId + '"]');
+      assert.equal(await card.count(), 1, questionId + " moet precies eenmaal worden getoond");
+      return card;
+    }
+
+    for (const [questionId, year, period] of [
+      ["vwo-2026-t1-q27", 2026, 1],
+      ["vwo-2026-t2-q19", 2026, 2],
+      ["vwo-2026-t2-q23", 2026, 2]
+    ]) {
+      const card = await openQuestionById(questionId, "vwo", year, period);
+      assert.equal(await card.getAttribute("data-type"), "gesloten", questionId + " moet als gesloten interactie worden getoond");
+      assert.ok((await card.locator("textarea[data-response]").getAttribute("placeholder")).includes("wel / geen"),
+        questionId + ": de brongecontroleerde antwoordvorm wel / geen ontbreekt");
+    }
+
+    const vwo2025t2q24 = await openQuestionById("vwo-2025-t2-q24", "vwo", 2025, 2);
+    assert.equal(await vwo2025t2q24.getAttribute("data-type"), "open",
+      "VWO 2025-II vraag 24 vereist een inhoudelijke toelichting en moet open worden aangeboden");
+    assert.equal(await vwo2025t2q24.locator("textarea[data-response]").count(), 1);
+    assert.match(await vwo2025t2q24.locator(".answer-panel h4").innerText(), /^Jouw antwoord$/);
+
+    const imageMcq = await openQuestionById("havo-2026-t1-q41", "havo", 2026, 1);
+    assert.equal(await imageMcq.getAttribute("data-type"), "meerkeuze",
+      "HAVO 2026-I vraag 41 bevat beeldopties A-D en moet meerkeuze blijven");
+    assert.equal(await imageMcq.locator('input[data-choice-text]').count(), 1,
+      "Beeld-meerkeuze zonder tekstopties moet een antwoordletterinvoer tonen");
+    await imageMcq.locator("input[data-choice-text]").fill("B");
+    assert.equal(await imageMcq.locator("[data-feedback]").isVisible(), true);
+    assert.ok((await imageMcq.locator("[data-feedback]").innerText()).length > 0);
+
     // Multiple-choice answer selection is saved and feedback is shown.
     await page.locator("#resetFilters").click();
     await page.locator("#questionType").selectOption("meerkeuze");
