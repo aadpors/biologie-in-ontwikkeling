@@ -79,8 +79,8 @@ const explicitClosedForms = closedQuestions.filter(question =>
   typeof question.closedAnswerForm === 'string' && question.closedAnswerForm.trim());
 const unspecifiedClosedForms = closedQuestions.filter(question => !question.closedAnswerForm);
 assert.equal(closedQuestions.length, 94, 'Het aantal gesloten interacties wijkt af van de gecontroleerde inventaris');
-assert.equal(explicitClosedForms.length, 20, 'Het aantal expliciet vastgelegde gesloten antwoordvormen wijkt af');
-assert.equal(unspecifiedClosedForms.length, 74, 'Onbevestigde gesloten antwoordvormen mogen niet automatisch worden ingevuld');
+assert.equal(explicitClosedForms.length, 23, 'Het aantal expliciet vastgelegde gesloten antwoordvormen wijkt af');
+assert.equal(unspecifiedClosedForms.length, 71, 'Onbevestigde gesloten antwoordvormen mogen niet automatisch worden ingevuld');
 assert.ok(explicitClosedForms.every(question => question.closedAnswerForm.trim()),
   'Een expliciete gesloten antwoordvorm mag niet leeg zijn');
 
