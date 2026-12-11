@@ -354,7 +354,7 @@ fs.mkdirSync("artifacts", { recursive: true });
       }
       if (questionId === "vwo-2026-t2-q32") {
         const image = card.locator(".question-fragment img").first();
-        assert.match(await image.getAttribute("src"), /selected-question-32-f9ffffbe536a\\.png$/,
+        assert.match(await image.getAttribute("src"), /selected-question-32-f9ffffbe536a\.png$/,
           "VWO 2026-II vraag 32 moet de visueel gecontroleerde volledige selectie gebruiken");
         await image.evaluate(img => img.decode());
         const dimensions = await image.evaluate(img => ({ width: img.naturalWidth, height: img.naturalHeight }));
