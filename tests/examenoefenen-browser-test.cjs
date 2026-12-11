@@ -7,6 +7,7 @@ fs.mkdirSync("artifacts", { recursive: true });
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const pageErrors = [];
+  let activeExamFilter = null;
   page.on("pageerror", error => pageErrors.push(error.message));
   page.on("console", message => {
     if (message.type() === "error") pageErrors.push(message.text());
@@ -367,7 +368,6 @@ fs.mkdirSync("artifacts", { recursive: true });
     // Keep the selected exam filters while checking several questions from the same exam.
     // Resetting all filters for every question caused the CI browser run to spend most of
     // its time rebuilding the same 97-group view repeatedly.
-    let activeExamFilter = null;
     async function openQuestionById(questionId, level, year, period) {
       const nextExamFilter = [level, year, period].join("-");
       if (activeExamFilter !== nextExamFilter) {
