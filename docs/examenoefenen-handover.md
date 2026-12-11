@@ -88,3 +88,11 @@ De filteroptimalisatie in commit `f8c35379c7cf15fea267a95e268b017a104a8a10` maak
 
 Hersteld in commit `b9a26f69b140ef19b9210d021862ed28ecb8b7d7`: de filtercache wordt nu bovenaan de testscope geïnitialiseerd, vóór iedere aanroep. De filteroptimalisatie en alle functionele assertions blijven intact. Wacht de nieuwe workflowrun af; controleer opnieuw de drie jobs en de praktische browseruitkomst.
 
+
+
+### Validatie na initialisatieherstel — workflow #3309
+
+Workflow #3309 draait op testcommit `b9a26f69b140ef19b9210d021862ed28ecb8b7d7`. De `validate`-job is geslaagd, inclusief herbouw en byte-voor-byte vergelijking van dataset v10 met de vastgezette Examenverwerker-bron. De `homepage-browser`-job is eveneens geslaagd. De `browser-practical`-job is nog bezig met `tests/examenoefenen-browser-test.cjs`; de uitkomst is dus nog niet definitief. De filtercache-fix heeft de eerdere directe initialisatiefout weggenomen en de test is voorbij de startfase gekomen.
+
+Na afronding: controleer de browser-jobuitkomst en de geüploade screenshots. Als de praktische test opnieuw vastloopt, voeg per controlefase voortgangslogging toe om de precieze trage stap te lokaliseren; verhoog niet blind de time-out en schrap geen bron-/interactieasserties.
+
