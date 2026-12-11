@@ -315,6 +315,25 @@ fs.mkdirSync("artifacts", { recursive: true });
     assert.deepEqual(await restoredStructured.locator("[data-closed-response]").evaluateAll(selects => selects.map(select => select.value)),
       ["wel", "geen", "wel", "geen"], "De afzonderlijke antwoorden moeten na verversen behouden blijven");
 
+    await page.setViewportSize({ width: 390, height: 844 });
+    const havoThreePart = await openQuestionById("havo-2023-t2-q07", "havo", 2023, 2);
+    assert.equal(await havoThreePart.locator("[data-closed-response]").count(), 3,
+      "De drie genummerde HAVO-onderdelen krijgen elk een eigen invoerveld");
+    assert.equal(await havoThreePart.locator("[data-closed-response]").first().locator("option").count(), 4,
+      "De drie antwoordcategorieën plus de lege startoptie worden getoond");
+    const threePartBounds = await havoThreePart.locator(".closed-response-list").boundingBox();
+    assert.ok(threePartBounds && threePartBounds.x >= 0 && threePartBounds.x + threePartBounds.width <= 390,
+      "De drieledige invoer blijft binnen de mobiele viewport");
+    const mobileDocumentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    assert.ok(mobileDocumentWidth <= 391, "Gestructureerde invoer veroorzaakt geen horizontale overflow op mobiel");
+    const vwoFourPartMobile = await openQuestionById("vwo-2026-t1-q27", "vwo", 2026, 1);
+    assert.equal(await vwoFourPartMobile.locator("[data-closed-response]").count(), 4,
+      "Ook de vierledige VWO-invoer blijft beschikbaar op mobiel");
+    const fourPartBounds = await vwoFourPartMobile.locator(".closed-response-list").boundingBox();
+    assert.ok(fourPartBounds && fourPartBounds.x >= 0 && fourPartBounds.x + fourPartBounds.width <= 390,
+      "De vierledige invoer blijft binnen de mobiele viewport");
+    await page.setViewportSize({ width: 1440, height: 1000 });
+
     const vwo2025t2q24 = await openQuestionById("vwo-2025-t2-q24", "vwo", 2025, 2);
     assert.equal(await vwo2025t2q24.getAttribute("data-type"), "open",
       "VWO 2025-II vraag 24 vereist een inhoudelijke toelichting en moet open worden aangeboden");
