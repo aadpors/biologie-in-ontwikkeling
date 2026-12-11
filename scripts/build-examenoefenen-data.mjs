@@ -82,6 +82,45 @@ const closedAnswerFormOverrides = {
     23: "wel / geen"
   }
 };
+const closedAnswerItemCountOverrides = {
+  "02bc2c7b77e88f1a4a02": {
+    "36": 3,
+    "43": 3,
+    "44": 3
+  },
+  "7460367b61ceebaac46b": {
+    "7": 3,
+    "21": 3,
+    "35": 4,
+    "40": 3
+  },
+  "a48e776ab50b1fb414a3": {
+    "4": 3,
+    "19": 3,
+    "21": 4,
+    "26": 3,
+    "33": 3
+  },
+  "6c725b2b6305bb4deb8d": {
+    "5": 3,
+    "29": 3,
+    "32": 3,
+    "36": 3,
+    "39": 3
+  },
+  "17d02f9047462a871354": {
+    "17": 3,
+    "18": 4,
+    "20": 4
+  },
+  "564b6b3a936efeb7cc0b": {
+    "27": 4
+  },
+  "dec33635fcfd2ac1562f": {
+    "19": 3,
+    "23": 3
+  }
+};
 const examOrder = { havo: 0, vwo: 1 };
 const sourceExams = [...learning.exams].sort((a, b) =>
   examOrder[a.metadata.level] - examOrder[b.metadata.level] ||
@@ -261,6 +300,7 @@ for (const exam of sourceExams) {
       answerKind: answer.answer_kind || null,
       interactionType,
       closedAnswerForm: analysis.closed_answer_form || closedAnswerFormOverrides[examKey]?.[number] || null,
+      closedAnswerItemCount: interactionType === "gesloten" ? (closedAnswerItemCountOverrides[examKey]?.[number] ?? null) : null,
       maxPoints: analysis.max_points ?? answer.opgaven_max_points ?? answer.cv_max_points ?? null,
       options,
       optionsReviewed: Boolean(analysis.options_reviewed),
