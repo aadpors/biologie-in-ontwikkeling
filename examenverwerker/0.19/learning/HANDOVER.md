@@ -2115,3 +2115,13 @@ De homepage-browser- en browser-practical-jobs zijn nog bezig. De run is daarom 
 Workflowrun **#3284** op PR-head `02e86cdfd1b7ae4df5bdc90920ab264f07184e41` heeft opnieuw de volledige `validate`-job succesvol afgerond. Dit omvat de sitevalidator, de builder-syntaxis, de byte-voor-byte vergelijking van de v8-dataset met de vastgezette Examenverwerker-bron, de controle van alle vraag-/contextafbeeldingen en bronbestanden, de bibliotheekaudit en de beheerscript-syntaxcontrole.
 
 De homepage-browser- en browser-practical-jobs zijn nog bezig. De cacheversie in de test staat nu op v8, gelijk aan runtime en dataset. Wacht op de browserproef, controleer de screenshots en werk daarna de definitieve CI-conclusie bij. PR #49 blijft draft en niet samengevoegd.
+
+### 32.49 V8 volledig groen en browserbeelden beoordeeld (2026-12-11)
+
+Workflowrun **#3284** op PR-head `02e86cdfd1b7ae4df5bdc90920ab264f07184e41` is volledig **succesvol** afgerond: `validate`, `homepage-browser` en `browser-practical` zijn allemaal groen. De buildervergelijking is bytegelijk; de dataset, bronafbeeldingen, bibliotheekcontrole, beheerscript-syntax en browserinteracties zijn gevalideerd.
+
+De artifact `exam-practice-browser-review` (artifact-ID `16568571464`) is gedownload en visueel beoordeeld. De desktopweergave en mobiele weergave zijn gecontroleerd, waaronder gesloten vragen met drie onderdelen, gesloten vragen met vier onderdelen en contexten met meerdere fragmenten. De vraagfragmenten blijven leesbaar, de invoervelden zijn bruikbaar en de pagina toont geen zichtbare horizontale overflow of layoutbreuk. De aparte homepage-browserartifact is eveneens gegenereerd; de homepage-browserjob is groen.
+
+Definitieve datasetstand: **691 vragen, 97 contextgroepen, 16 examens**; **68 van 93 gesloten interacties brongecontroleerd** en **25 nog onbevestigd**. Die 25 blijven bewust vrije tekstinvoer; er zijn geen antwoordcategorieën afgeleid uit alleen antwoordmodellen. Datasetversie `2026-12-11-v8`.
+
+PR #49: `https://github.com/aadpors/biologie-in-ontwikkeling/pull/49` blijft **open en draft**. Er is niet samengevoegd en niets naar main of live gepubliceerd. Volgende logische taak: de resterende 25 gesloten interacties één voor één aan de definitieve vraagfragmenten toetsen, dezelfde bewijsdrempel handhaven en alleen bevestigde antwoordvormen toevoegen. Houd de datasetbuilder, JSON, validator, browserregressies, runtimecacheversie, documentatie en deze handover steeds synchroon.
