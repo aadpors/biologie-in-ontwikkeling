@@ -117,3 +117,15 @@ De browserregressietest controleert deze uitzonderingen afzonderlijk, naast de d
 ### Gestructureerde invoer voor brongecontroleerde gesloten vragen
 
 Voor de 23 gesloten vragen met een expliciete antwoordvorm is het aantal genummerde onderdelen gecontroleerd aan de hand van de definitieve vraagfragmenten. De dataset bevat daarvoor `closedAnswerItemCount` (drie of vier onderdelen). De oefenmodule toont per onderdeel een afzonderlijke keuzelijst met de antwoordcategorieën uit `closedAnswerForm`. Antwoorden worden lokaal opgeslagen; het antwoordmodel blijft leidend voor zelfcontrole en er vindt geen automatische inhoudelijke beoordeling plaats. De overige 70 gesloten vragen zonder bevestigde antwoordvorm behouden vrije tekstinvoer.
+
+
+## Broncontrole gesloten antwoordvormen — 11 december 2026
+
+De resterende 25 gesloten interacties zijn één voor één gecontroleerd aan de definitieve vraagfragmenten uit de vastgezette Examenverwerker-broncommit. De controle bevestigde:
+- VWO 2024-II: vraag 30 — juist / onjuist, 3 onderdelen.
+- VWO 2025-I: vragen 1, 7 en 14 — juist / onjuist, 3 onderdelen; vraag 12 — wel / niet, 3 onderdelen; vraag 23 — wel / niet, 4 onderdelen; vraag 25 — wel / niet, 3 onderdelen; vraag 36 — wel / niet, 4 onderdelen.
+- VWO 2025-II: vragen 8, 18, 26, 30, 31, 32 en 38 — juist / onjuist, telkens 3 onderdelen.
+- VWO 2026-I: vragen 6, 38, 39 en 41 — juist / onjuist, telkens 3 onderdelen.
+- VWO 2026-II: vragen 9, 12, 18, 26, 32 en 36 — juist / onjuist, telkens 3 onderdelen.
+
+Daarmee zijn **93 van de 93 gesloten interacties** voorzien van een expliciete antwoordvorm en een brongecontroleerd aantal onderdelen. De dataset is verhoogd naar `2026-12-11-v9`. De 25 nieuwe gevallen zijn toegevoegd aan de builder, dataset, sitevalidator en browserregressietest. De antwoordmodellen zijn niet aangepast; de antwoordcategorieën zijn uitsluitend uit de originele vraagfragmenten overgenomen.
