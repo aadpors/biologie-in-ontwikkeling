@@ -1979,3 +1979,29 @@ De eerste CI-runs op tussentijdse commits faalden terecht omdat de sitevalidator
 
 **Afgeronde CI-controle:** workflowrun **#3226** op de actuele PR-head `4a7af51e1b721b7acb8b386ad8d059c5176b688e` is volledig afgerond met conclusie **success**. Alle relevante jobs zijn groen: `validate`, `homepage-browser` en `browser-practical`. De reproduceerbare builder-output is bytegelijk aan de v3-dataset; de sitevalidator accepteert exact 27 brongecontroleerde en 66 onbevestigde gesloten antwoordvormen; de browserregressietest voor de vier nieuwe vormen is geslaagd. Het artifact `exam-practice-browser-review` (ID `16566232957`) is beschikbaar. De eerdere tussenruns met foutieve validator-/workflowverwachtingen zijn achterhaald door deze volledig groene run.
 PR #49 blijft draft; niet samenvoegen en niets live publiceren.
+
+
+### 32.37 Elf aanvullende brongecontroleerde gesloten antwoordvormen (2026-12-11)
+
+De systematische controle van de resterende gesloten interacties is voortgezet met de originele, definitieve vraagfragmenten uit broncommit `5d97a346394848f0079e6dd48cc83abf8022c629`. Elf HAVO-vragen zijn afzonderlijk visueel beoordeeld. In elk fragment staat expliciet dat per drie genummerde uitspraken juist of onjuist moet worden gekozen:
+
+- HAVO 2024 tijdvak 1: vraag 11, 25 en 44.
+- HAVO 2024 tijdvak 2: vraag 14, 17 en 28.
+- HAVO 2026 tijdvak 1: vraag 2, 12 en 36.
+- HAVO 2026 tijdvak 2: vraag 6 en 19.
+
+De formulering en het aantal van drie invoeronderdelen zijn dus gebaseerd op de opgave zelf, niet afgeleid uit alleen het antwoordmodel. De elf gevallen zijn toegevoegd aan `closedAnswerFormOverrides` en `closedAnswerItemCountOverrides`. De bestaande antwoordmodellen zijn niet gewijzigd.
+
+De dataset is verhoogd naar `2026-12-11-v4`. De telling is nu **38 van de 93 gesloten interacties brongecontroleerd** en **55 nog onbevestigd**. De overige 55 blijven bewust vrije tekstinvoer totdat ook hun originele vraagfragment individueel is gecontroleerd. De browserregressietest bevat elf aanvullende controles; de sitevalidator en builderasserties verwachten 38/55.
+
+Relevante commits op `bouw/examenoefenen-v13-brondata-clean`:
+- builder met elf nieuwe vormen en samengevoegde overrides: `1f60debb2b498997f1a0f86af1bfad9f7f9e0daa`;
+- dataset v4: `f0a923a0225d331956e21374e4dd5b531d7084e9`;
+- browserregressies: `e979c651b9882d2150047a2f8d586ce1e8889a99`;
+- sitevalidator: `9dc764a2434ee08a18b2cb6a44f9008c40312e21`;
+- brondata-documentatie: `0493a37b10ab033238c033498f3d1887bdaee535`;
+- CI-datasetversie v4: `7eaee2f2bf971d2082fe45f2ef6cfc62cfbc1205`.
+
+**Validatiestatus:** de bestanden en aantallen zijn op de branch opnieuw uitgelezen en gecontroleerd. De workflowrun voor de laatste PR-head is nog niet teruggevonden; de builderreproduceerbaarheid en volledige CI moeten dus nog als niet-bevestigd worden beschouwd totdat een run op de actuele PR-head volledig groen is. Controleer daarnaast de browserartifact-screenshots en werk de handover pas daarna bij met de CI-conclusie.
+
+PR #49 blijft draft. Niet samenvoegen, niet publiceren naar main of live.
