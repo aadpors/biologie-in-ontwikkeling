@@ -2109,3 +2109,9 @@ Workflowrun **#3281** op PR-head `b96fe8c33842f6e6258566d58c3e11927950ccf4` heef
 De homepage-browser- en browser-practical-jobs zijn nog bezig. De run is daarom nog niet volledig geslaagd; de browserpraktijktest en screenshots moeten nog worden gecontroleerd. PR #49 blijft draft en niet samengevoegd.
 
 **Browserregressiecorrectie:** de run op commit `b96fe8c33842f6e6258566d58c3e11927950ccf4` bevestigde dat de runtime v8 gebruikte, maar de browserregressietest nog cacheversie v3 verwachtte. De testverwachting is nu gelijkgezet op v8 in commit `02e86cdfd1b7ae4df5bdc90920ab264f07184e41`. De inhoudelijke test is nog niet opnieuw groen gevalideerd; wacht op de nieuwste volledige workflow.
+
+### 32.48 V8-datavalidatie opnieuw volledig geslaagd (2026-12-11)
+
+Workflowrun **#3284** op PR-head `02e86cdfd1b7ae4df5bdc90920ab264f07184e41` heeft opnieuw de volledige `validate`-job succesvol afgerond. Dit omvat de sitevalidator, de builder-syntaxis, de byte-voor-byte vergelijking van de v8-dataset met de vastgezette Examenverwerker-bron, de controle van alle vraag-/contextafbeeldingen en bronbestanden, de bibliotheekaudit en de beheerscript-syntaxcontrole.
+
+De homepage-browser- en browser-practical-jobs zijn nog bezig. De cacheversie in de test staat nu op v8, gelijk aan runtime en dataset. Wacht op de browserproef, controleer de screenshots en werk daarna de definitieve CI-conclusie bij. PR #49 blijft draft en niet samengevoegd.
