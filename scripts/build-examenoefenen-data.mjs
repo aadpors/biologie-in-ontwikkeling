@@ -112,7 +112,15 @@ const closedAnswerFormOverrides = {
     45: "juist / onjuist"
   },
   "7f26bfa4f9c0d327c232": {
-    6: "wel / niet"
+    3: "juist / onjuist",
+    6: "wel / niet",
+    7: "juist / onjuist",
+    25: "juist / onjuist",
+    29: "juist / onjuist",
+    35: "wel / niet"
+  },
+  "aabc9d111d7b4b5ba4fc": {
+    1: "juist / onjuist"
   },
   "17d02f9047462a871354": {
     5: "juist / onjuist",
@@ -156,8 +164,14 @@ const closedAnswerItemCountOverrides = {
     "45": 3
   },
   "7f26bfa4f9c0d327c232": {
-    "6": 4
+    "3": 3,
+    "6": 4,
+    "7": 3,
+    "25": 3,
+    "29": 3,
+    "35": 3
   },
+  "aabc9d111d7b4b5ba4fc": { "1": 3 },
   "02bc2c7b77e88f1a4a02": {
     "36": 3,
     "43": 3,
@@ -442,10 +456,10 @@ assert.equal(contextGroups.length, 97, "Verwacht 97 logische contextgroepen");
 assert.equal(questions.filter(question => question.classification.status === "classified").length, 519);
 assert.equal(questions.filter(question => question.classification.status === "not_classified").length, 172);
 const closedInteractions = questions.filter(question => question.interactionType === "gesloten");
-assert.equal(closedInteractions.filter(question => question.closedAnswerForm).length, 50,
-  "Verwacht 50 brongecontroleerde gesloten antwoordvormen");
-assert.equal(closedInteractions.filter(question => !question.closedAnswerForm).length, 43,
-  "De overige 43 gesloten antwoordvormen blijven bewust onbevestigd");
+assert.equal(closedInteractions.filter(question => question.closedAnswerForm).length, 56,
+  "Verwacht 56 brongecontroleerde gesloten antwoordvormen");
+assert.equal(closedInteractions.filter(question => !question.closedAnswerForm).length, 37,
+  "De overige 37 gesloten antwoordvormen blijven bewust onbevestigd");
 assert.equal(questionTypeMismatchCount, 19);
 assert.equal(questions.filter(question => question.questionImages.length === 1).length, 691);
 const groupedQuestionIds = contextGroups.flatMap(group => group.questionIds);
@@ -461,7 +475,7 @@ assert.equal(documentCounts.uitwerkbijlage, 2, "De twee uitwerkbijlagen ontbreke
 
 const bundle = {
   schemaVersion: "1.0",
-  dataVersion: process.env.EXAM_DATA_VERSION || "2026-12-11-v5",
+  dataVersion: process.env.EXAM_DATA_VERSION || "2026-12-11-v6",
   source: {
     repository,
     branch: sourceBranch,
