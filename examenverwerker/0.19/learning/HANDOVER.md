@@ -1885,3 +1885,29 @@ Bij de daaropvolgende code-review van de oefeninteractie is vastgesteld:
 De huidige browserregressietests controleren dit gedrag expliciet. Het is dus geen verborgen fout in de implementatie, maar een bewuste beperkte interactievorm. Wel is het een kwaliteitsvraag voor de volgende ontwerpronde: beoordelen of expliciete, eenvoudige antwoordvormen (bijvoorbeeld één keuze uit periode a/b) als selecteerbare opties aangeboden moeten worden, zonder meerstapsvragen zoals de VWO 2026 wel/geen-stellingen ten onrechte tot één keuze te reduceren. Daarvoor moet eerst per antwoordvorm de originele opgave worden bekeken; niet afleiden uit alleen de antwoordmodeltekst.
 
 **Vervolg:** voer een brongecontroleerde inventaris uit van de 23 gesloten antwoordvormen en onderscheid enkelvoudige keuzes van meervoudige/stellinggebonden antwoorden. Ontwerp daarna pas de passende invoercomponenten. Behoud vrije tekst waar de structuur niet betrouwbaar uit de bron kan worden afgeleid. Voeg regressietests toe voor elke nieuwe component. Houd PR #49 draft; niet mergen of live publiceren.
+
+
+### 32.32 Gestructureerde invoer voor brongecontroleerde gesloten vragen (2026-12-11)
+
+De review van alle 23 expliciet vastgelegde gesloten antwoordvormen is uitgevoerd aan de hand van de definitieve vraagfragmenten. Het gaat om 23 vragen met drie of vier genummerde onderdelen. Per vraag is het aantal onderdelen handmatig vastgelegd in de builder; er wordt niet gegokt op basis van alleen de antwoordmodeltekst.
+
+De dataset bevat nu `closedAnswerItemCount` voor deze 23 gesloten vragen. De runtime toont per genummerd onderdeel een afzonderlijke keuzelijst met de brongecontroleerde categorieën uit `closedAnswerForm`. Een antwoord telt pas als volledig beantwoord wanneer alle genummerde onderdelen zijn ingevuld. De antwoorden worden lokaal opgeslagen en het officiële antwoordmodel blijft de basis voor zelfcontrole. Er is bewust geen automatische goed/foutbeoordeling toegevoegd. De overige 70 gesloten vragen zonder bevestigde antwoordvorm behouden vrije tekstinvoer.
+
+Brongecontroleerde aantallen:
+- HAVO 2023-I: vragen 36, 43 en 44 (elk 3 onderdelen).
+- HAVO 2023-II: vragen 7, 21 en 40 (elk 3), vraag 35 (4).
+- HAVO 2025-I: vragen 4, 19, 26 en 33 (elk 3), vraag 21 (4).
+- HAVO 2025-II: vragen 5, 29, 32, 36 en 39 (elk 3).
+- VWO 2023-I: vraag 17 (3), vragen 18 en 20 (elk 4).
+- VWO 2026-I: vraag 27 (4).
+- VWO 2026-II: vragen 19 en 23 (elk 3).
+
+Commits op `bouw/examenoefenen-v13-brondata-clean`:
+- builder item-count overrides: `05b3babcdf550135e7bbcb61ae9bfe918c74942a`;
+- datasetvelden en versie `2026-12-11-v2`: `57a285edc38c8d05d4cb5d670742d11caf1df65e`;
+- structured controls: `0e762c37f37f00a546bfc3779d2a46065e716d1e` en syntax/markup-correctie `4faec03a551af0bb07e9ee9f9e5d1d704185fad4`;
+- browserregressies: `d533a7cfba2bdfe28017a2d95ef488dec2d76c0e` en testformatting/cacheversie `d439e8ae0202cde0ea4b8d143ff9751853d100f1`, `8048a5a46efa965edb4bfc9130db1ddc0b00ceda`;
+- validatie, CI-versie en documentatie: validator `43afc86a55deaeeb140d9f2a0329a3ecfc1bf830`, workflow `5eeb86a750240ffbe539835010ce5d32fc0fd9f8`, docs `ab29a9d8925c88cd27c2f54fd4dfd38c38ebd052`.
+- builder defaultversie bijgewerkt in `37af8afde7d9121501aba7676c28e63e7a6f426b`; browsercachetest op v2 in `8048a5a46efa965edb4bfc9130db1ddc0b00ceda`.
+
+De datasetversie is nu `2026-12-11-v2`; HTML-cachekey, builderdefault en CI-omgeving zijn hierop afgestemd. De nieuwe browserworkflow moet nog volledig slagen op de nieuwste head. Controleer specifiek de 3/4 selectvelden, de volledigheidsvoorwaarde voor het tonen van het antwoordmodel, opslag/herstel na verversen en mobiele weergave. PR #49 blijft draft; niet samenvoegen en niets live publiceren.
