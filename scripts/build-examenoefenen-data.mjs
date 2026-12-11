@@ -59,6 +59,10 @@ const selectedQuestionOverrides = {
   "564b6b3a936efeb7cc0b": {
     "3": "selected-question-03-0b5bcb7ac78a.png",
     "5": "selected-question-05-d563e8440883.png"
+  },
+  // Visueel gecontroleerde complete selectie; de standaardselectie bevat alleen de instructieregel.
+  "dec33635fcfd2ac1562f": {
+    "32": "selected-question-32-f9ffffbe536a.png"
   }
 };
 // Handmatig gecontroleerde antwoordvormen die niet als apart veld in de bronanalyse zijn opgeslagen.
