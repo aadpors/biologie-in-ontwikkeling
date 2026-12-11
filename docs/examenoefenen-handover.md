@@ -65,3 +65,18 @@ Dit is hersteld in commit `13277c5a81637d9bbbdc4877ada1f000757d1466`: de regex g
 3. Ga daarna verder met het terugvinden van de opgeslagen docentselectie/grenscoördinaten voor VWO 2026-II vraag 32. Pas de dataset niet aan op basis van alleen de visuele aannemelijkheid van de alternatieve afbeelding.
 4. Maak pas daarna een zelfstandige preview die buiten de live BioScope-site blijft.
 
+
+
+## Browsercontrole geoptimaliseerd na CI-time-out (2026-12-12)
+
+Workflowrun #3307 op commit `13277c5a81637d9bbbdc4877ada1f000757d1466` gaf:
+- `validate`: geslaagd.
+- `homepage-browser`: geslaagd.
+- `browser-practical`: geannuleerd na circa 19 minuten, bij de maximale jobduur van 20 minuten. Er kwam geen assertion-fout naar voren; de test bleef actief in `tests/examenoefenen-browser-test.cjs`.
+
+Analyse van de test wees op onnodig herhaald filterwerk: de helper `openQuestionById` klikte bij elk van circa 70 gecontroleerde vragen opnieuw op 'filters resetten' en stelde vervolgens niveau, jaar en tijdvak opnieuw in. Dit herbouwde herhaaldelijk dezelfde gefilterde contextweergave en maakte de browsercontrole onnodig traag.
+
+In commit `f8c35379c7cf15fea267a95e268b017a104a8a10` is de helper aangepast: hij bewaart het actieve examenfilter en stelt de drie filtervelden alleen opnieuw in wanneer niveau/jaar/tijdvak veranderen. Contextgroep- en vraagasserties blijven behouden; de klik op de contextgroep heeft nu een expliciete timeout van 8 seconden. De test is dus niet uitgezet of inhoudelijk afgezwakt.
+
+**Volgende stap:** controleer de nieuwe workflowrun die door commit `f8c3537` is gestart. Vereist blijven drie geslaagde jobs, plus beoordeling van de screenshots. De herkomst van de selectie voor VWO 2026-II vraag 32 is nog afzonderlijk te bevestigen; CI kan dat niet bewijzen.
+
