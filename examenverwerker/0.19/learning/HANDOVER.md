@@ -2074,3 +2074,9 @@ Relevante commits op `bouw/examenoefenen-v13-brondata-clean`: builder `eedc4419f
 De v7-validatorcontrole wees nog één achtergebleven verwachting aan: het aantal vragen met `closedAnswerItemCount` stond op 56, terwijl alle 62 brongecontroleerde antwoordvormen een bevestigd aantal onderdelen hebben. Dit is gecorrigeerd naar 62 in commit `747b949607caf9eaa5b0447e9ba200d37275e7ba`. De dataset zelf bevat 62 formuleringen en 62 itemaantallen; 31 gesloten interacties blijven onbevestigd.
 
 Workflowrun **#3267** op deze validatorcorrectie staat queued. Wacht op de volledige uitkomst van deze nieuwste run en inspecteer de browserartifact voordat de validatiestatus definitief wordt bijgewerkt. PR #49 blijft draft; niet samenvoegen en niets live publiceren.
+
+### 32.44 Correctie examen-ID voor de zes VWO 2024-I-uitzonderingen (2026-12-11)
+
+De buildercontrole op v7 bracht een fout in de zes laatste overrides aan het licht: de vraagvormen waren correct uit de afbeeldingen gelezen, maar de zes waren per ongeluk gekoppeld aan de examen-ID van VWO 2024-II in plaats van VWO 2024-I. De bron-ID is gecorrigeerd naar `aabc9d111d7b4b5ba4fc` en de zes overrides zijn samengevoegd met de bestaande vraag-1-uitzondering. Commit: `25dcb5005a4117a33813235679851812f84fb731`.
+
+Op workflowrun **#3269** is de algemene validator inmiddels geslaagd; de reproduceerbare buildervergelijking loopt nog. Dit is de eerste run waarin de correcte examen-ID is opgenomen. Gebruik alleen deze of een latere run voor de definitieve conclusie. PR #49 blijft draft en niet samengevoegd.
