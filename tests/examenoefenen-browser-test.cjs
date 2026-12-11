@@ -300,6 +300,21 @@ fs.mkdirSync("artifacts", { recursive: true });
         questionId + ": de brongecontroleerde antwoordvorm wel / geen ontbreekt");
     }
 
+    const structuredPersistenceCard = await openQuestionById("vwo-2026-t1-q27", "vwo", 2026, 1);
+    const structuredFields = structuredPersistenceCard.locator("[data-closed-response]");
+    assert.equal(await structuredFields.count(), 4);
+    const structuredReveal = structuredPersistenceCard.locator(".show-model");
+    assert.equal(await structuredReveal.isDisabled(), true, "Het antwoordmodel blijft vergrendeld zolang niet alle onderdelen zijn ingevuld");
+    for (let i = 0; i < await structuredFields.count(); i++) {
+      await structuredFields.nth(i).selectOption(i % 2 === 0 ? "wel" : "geen");
+    }
+    assert.equal(await structuredReveal.isDisabled(), false, "Alle ingevulde onderdelen moeten het antwoordmodel ontgrendelen");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await waitForDataset();
+    const restoredStructured = await openQuestionById("vwo-2026-t1-q27", "vwo", 2026, 1);
+    assert.deepEqual(await restoredStructured.locator("[data-closed-response]").evaluateAll(selects => selects.map(select => select.value)),
+      ["wel", "geen", "wel", "geen"], "De afzonderlijke antwoorden moeten na verversen behouden blijven");
+
     const vwo2025t2q24 = await openQuestionById("vwo-2025-t2-q24", "vwo", 2025, 2);
     assert.equal(await vwo2025t2q24.getAttribute("data-type"), "open",
       "VWO 2025-II vraag 24 vereist een inhoudelijke toelichting en moet open worden aangeboden");
