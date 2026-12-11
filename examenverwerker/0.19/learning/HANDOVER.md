@@ -1852,3 +1852,14 @@ Daarmee is de reproduceerbare datasetbuild, de datasetvalidatie, de homepage-bro
 PR **#49** staat nog steeds open als **draft**, is niet samengevoegd en heeft head `2892b0f4edd57b3b6eeda24bd80f8330257cba93`. De PR bevat 7 gewijzigde bestanden. Er is niets naar de live website gepubliceerd.
 
 **Vervolg:** voer een afzonderlijke inhoudelijke en visuele eindbeoordeling van de volledige oefenmodule uit, met nadruk op de contextnavigatie, beeldfragmenten, vraagweergave, filters, antwoordinteractie, correctievoorschriften en mobiele bruikbaarheid. CI-groen is noodzakelijk maar op zichzelf geen reden om de PR uit draft te halen of samen te voegen. Houd de live omgeving onaangeroerd.
+
+
+### 32.30 Cacheversie van de runtime-dataset gecorrigeerd (2026-12-11)
+
+Tijdens de eerste integrale code-review na de brondata-audit is een runtimeprobleem gevonden dat de eerdere CI niet detecteerde: `examenoefenen.html` vroeg de dataset nog op met cachekey `20261210-v2`, terwijl de JSON-dataset inmiddels `2026-12-11-v1` rapporteert. De lokale browserworkflow testte de functionaliteit, maar controleerde de cachekey niet. Daardoor kon een browser/proxy met een oude gecachte response achterblijven bij de actuele dataset.
+
+Dit is gecorrigeerd op PR-branch `bouw/examenoefenen-v13-brondata-clean`:
+- HTML-commit `cc1d4486bca4bbab45a05b6b6a9842226198f470`: één expliciete `DATA_VERSION`, gebruikt als queryparameter; de runtime weigert nu ook een JSON-dataset waarvan `dataVersion` niet overeenkomt.
+- Browserregressiecommit `0614e96d5aa4951528575c5e9709f7bc66375c88`: test controleert dat de daadwerkelijk opgevraagde dataset-resource cachekey `2026-12-11-v1` bevat.
+
+De eerdere CI-run #3193 blijft geldig voor de voorgaande head, maar valideert deze twee nieuwe commits nog niet. De nieuwe branch-head moet opnieuw volledig door CI. PR #49 blijft draft en niet samengevoegd; live publicatie blijft uitgesloten.
