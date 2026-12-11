@@ -48,3 +48,20 @@ De vorige versie v9 is op workflowrun #3296 volledig gevalideerd: reproduceerbar
 - Geen wijzigingen aan de vastgezette Examenverwerker-broncommit.
 - Geen automatische nakijking van open of gesloten antwoorden; alleen eenduidige antwoordletters worden automatisch beoordeeld.
 - Ongeclassificeerde vragen uit 2023 niet voorzien van gegokte thema's of concepten.
+
+
+## CI-controle v10 en correctie browserassertie (2026-12-11)
+
+De eerste pushvalidaties na de v10-wijziging zijn niet volledig groen. Workflowrun #3306 op commit `407818fbba89dc110f153466de918a4078ad2525` heeft de volledige `validate`-job en `homepage-browser` succesvol afgerond, maar `browser-practical` faalde op de URL-controle voor VWO 2026-II vraag 32. De fout zat in de testregex: in de regexliteral stond een dubbele backslash voor de punt in `.png`, waardoor de correcte URL ten onrechte niet matchte. De afbeelding zelf werd geladen; de test stopte bij de bestandsnaamassertie.
+
+Dit is hersteld in commit `13277c5a81637d9bbbdc4877ada1f000757d1466`: de regex gebruikt nu de juiste escape voor de punt. Workflowrun **#3307** op deze commit staat queued. Controleer alle drie jobs en de nieuwe screenshots voordat v10 als gevalideerd geldt.
+
+**Belangrijke inhoudelijke begrenzing:** de huidige v10-dataset verwijst voor vraag 32 naar `selected-question-32-f9ffffbe536a.png`. Dit is de volledige kandidaat-afbeelding, maar §32.52 van de Examenverwerker-handover stelt expliciet dat de opgeslagen bestands-/blobgeschiedenis de bijbehorende docentselectie en grenscoördinaten niet bewijst. De CI controleert reproduceerbaarheid en weergave, niet de herkomst van de selectie. Houd PR #49 daarom draft en behandel deze afbeelding als kandidaat totdat de selectieherkomst in de database of selectiehistorie is bevestigd. Een groene CI-run is hiervoor geen vervanging.
+
+## Volgende stap
+
+1. Wacht workflowrun #3307 af; controleer `validate`, `homepage-browser` en `browser-practical`.
+2. Inspecteer de desktop- en mobiele screenshots, met bijzondere aandacht voor vraag 32.
+3. Ga daarna verder met het terugvinden van de opgeslagen docentselectie/grenscoördinaten voor VWO 2026-II vraag 32. Pas de dataset niet aan op basis van alleen de visuele aannemelijkheid van de alternatieve afbeelding.
+4. Maak pas daarna een zelfstandige preview die buiten de live BioScope-site blijft.
+
