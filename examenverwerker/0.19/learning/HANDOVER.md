@@ -2088,3 +2088,9 @@ Zes extra VWO 2024-II-vraagfragmenten zijn brongecontroleerd en toegevoegd: vraa
 De CI op v7 toonde bovendien dat `examenoefenen.html` nog de cache-/dataversie v3 verwachtte. Daardoor kon de browserpraktijktest de dataset niet initialiseren en liep `waitForDataset` uit. Dit is gecorrigeerd naar v8 in commit `eaaf9531e7453567cc638bc2c00beea2bc108ce5`. De eerdere fout was dus een runtimeversie-mismatch; niet een inhoudelijke fout in de browserinteracties.
 
 De builder-, JSON-, test-, validator-, documentatie-, workflow- en runtimebestanden zijn nu op v8 afgestemd. De definitieve CI op de actuele PR-head `eaaf9531e7453567cc638bc2c00beea2bc108ce5` moet nog volledig worden afgewacht. PR #49 blijft draft; niet samenvoegen en niets live publiceren.
+
+### 32.46 V8-validatorverwachting en laatste CI-correctie (2026-12-11)
+
+Na de runtimecachecorrectie bleek de validator nog 62 bevestigde onderdeel-aantallen te verwachten, terwijl de zes VWO 2024-II-vormen de dataset op 68 brengen. Dit is gecorrigeerd naar 68 in commit `9a1a563e89c4785caafa6779037e1208893cc866`. De inhoudelijke telling blijft 68/93 bevestigd en 25/93 onbevestigd.
+
+Workflowrun **#3279** op deze validatorcorrectie is gestart. De validator-, builder- en browserresultaten moeten nog worden afgewacht. De eerdere v7/v8-tussenruns met oude validatorverwachtingen of runtimecacheversie zijn niet leidend. PR #49 blijft draft; niet samenvoegen en niets live publiceren.
