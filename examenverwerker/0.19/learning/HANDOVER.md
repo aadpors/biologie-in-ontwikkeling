@@ -1836,3 +1836,19 @@ Die CI-versieverwachting is aangepast naar `2026-12-11-v1`. Workflowrun **#3192*
 De documentatie `docs/examenoefenen-brondata.md` is daarna bijgewerkt in commit `2892b0f4edd57b3b6eeda24bd80f8330257cba93`. De daaropvolgende workflowrun **#3193** voor de actuele PR-head was bij de laatste controle nog bezig. Run #3192 valideert dus al de volledige functionele code en dataset; #3193 moet nog afronden voor de exacte huidige head.
 
 **Vervolg:** controleer de eindstatus van run #3193. Als die volledig slaagt, kan de audit van de vraagtypen en antwoordvormen als afgerond worden beschouwd. PR #49 blijft draft totdat de volledige review van de nieuwe oefenmodule is afgerond; niet samenvoegen en niets naar de live website publiceren zonder expliciete vervolgstap.
+
+
+### 32.29 Afronding brondata-audit en CI op actuele PR-head (2026-12-11)
+
+De eerder openstaande workflowrun **#3193** is afgerond met conclusie **success** op de actuele PR-head `2892b0f4edd57b3b6eeda24bd80f8330257cba93`. Alle relevante jobs zijn gecontroleerd:
+- `validate`: geslaagd;
+- `homepage-browser`: geslaagd;
+- `browser-practical`: geslaagd;
+- `reprocess`: overgeslagen, zoals bedoeld;
+- `changes`: overgeslagen.
+
+Daarmee is de reproduceerbare datasetbuild, de datasetvalidatie, de homepage-browsercontrole en de praktijkbrowsercontrole ook op de exacte huidige head groen. De inhoudelijke brondata-audit uit §32.25–§32.28 is hiermee afgerond. De vastgelegde uitzonderingen en aantallen blijven zoals beschreven in §32.28.
+
+PR **#49** staat nog steeds open als **draft**, is niet samengevoegd en heeft head `2892b0f4edd57b3b6eeda24bd80f8330257cba93`. De PR bevat 7 gewijzigde bestanden. Er is niets naar de live website gepubliceerd.
+
+**Vervolg:** voer een afzonderlijke inhoudelijke en visuele eindbeoordeling van de volledige oefenmodule uit, met nadruk op de contextnavigatie, beeldfragmenten, vraagweergave, filters, antwoordinteractie, correctievoorschriften en mobiele bruikbaarheid. CI-groen is noodzakelijk maar op zichzelf geen reden om de PR uit draft te halen of samen te voegen. Houd de live omgeving onaangeroerd.
