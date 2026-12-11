@@ -203,6 +203,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 <script>
 "use strict";
 const DATA_FILE = "exam-data/bioscope-2023-2026.json";
+const DATA_VERSION = "2026-12-11-v1";
 const $ = id => document.getElementById(id);
 const state = {
  allQuestions:[], allGroups:[], filteredGroups:[], currentIndex:0,
@@ -456,9 +457,10 @@ function onFilterChange(){state.currentIndex=0;applyFilters();}
 function setStatus(message,isError){const status=$("datasetStatus");status.textContent=message;status.classList.toggle("error",Boolean(isError));}
 async function loadDataset(){
  try{
-  const response=await fetch(DATA_FILE+"?v=20261210-v2");
+  const response=await fetch(DATA_FILE+"?v="+encodeURIComponent(DATA_VERSION));
   if(!response.ok)throw new Error("De nieuwe examendatabase kon niet worden geladen (HTTP "+response.status+").");
   const dataset=await response.json(),totals=dataset.totals||{};
+  if(dataset.dataVersion!==DATA_VERSION)throw new Error("De geladen examendatabase heeft versie "+String(dataset.dataVersion||"onbekend")+"; verwacht "+DATA_VERSION+".");
   if(totals.examCount!==16||totals.questionCount!==691||totals.contextFragmentCount!==346||totals.contextGroupCount!==97)throw new Error("De datasetomvang wijkt af van de gecontroleerde broninventaris.");
   const examsById=new Map(dataset.exams.map(exam=>[exam.examId,exam]));
   const questionById=new Map();
