@@ -229,11 +229,11 @@ fs.mkdirSync("artifacts", { recursive: true });
     assert.ok(filtered.filteredQuestions > 0);
     const closedCard = page.locator('.question-item[data-type="gesloten"]').first();
     assert.ok(await closedCard.count() === 1);
-    assert.ok(await closedCard.locator("textarea[data-response]").count() === 1);
+    assert.ok((await closedCard.locator("textarea[data-response]").count()) + (await closedCard.locator("[data-closed-response]").count()) > 0);
     const closedId = await closedCard.getAttribute("data-question-id");
     const closedReveal = closedCard.locator(".show-model");
     assert.equal(await closedReveal.isDisabled(), true);
-    await closedCard.locator("textarea[data-response]").fill("Mijn gesloten antwoord.");
+    if (await closedCard.locator("[data-closed-response]").count()) {\n      for (const select of await closedCard.locator("[data-closed-response]").all()) await select.selectOption({ index: 1 });\n    } else {\n      await closedCard.locator("textarea[data-response]").fill("Mijn gesloten antwoord.");\n    }
     assert.equal(await closedReveal.isDisabled(), false);
     await closedReveal.click();
     assert.equal(await closedCard.locator(".answer-model").isVisible(), true);
@@ -259,8 +259,11 @@ fs.mkdirSync("artifacts", { recursive: true });
     for (const [questionId, expectedForm] of Object.entries(expectedForms)) {
       const card = page.locator('.question-item[data-question-id="' + questionId + '"]');
       assert.equal(await card.count(), 1);
-      assert.ok((await card.locator("textarea[data-response]").getAttribute("placeholder")).includes(expectedForm),
-        questionId + ": antwoordvorm uit het originele vraagfragment ontbreekt");
+      assert.equal(await card.locator("[data-closed-response]").count(), questionId.endsWith("q18") || questionId.endsWith("q20") ? 4 : 3,
+        questionId + ": aantal invoervelden moet overeenkomen met de bronopgave");
+      const optionTexts = await card.locator("[data-closed-response]").first().locator("option").allTextContents();
+      assert.ok(optionTexts.join(" / ").includes(expectedForm.split(" / ")[0]),
+        questionId + ": antwoordopties uit de originele vraag ontbreken");
     }
 
     // Source-verified edge cases: three closed VWO 2026 questions, one open VWO response, and image-based HAVO MCQ.
@@ -285,7 +288,11 @@ fs.mkdirSync("artifacts", { recursive: true });
     ]) {
       const card = await openQuestionById(questionId, "vwo", year, period);
       assert.equal(await card.getAttribute("data-type"), "gesloten", questionId + " moet als gesloten interactie worden getoond");
-      assert.ok((await card.locator("textarea[data-response]").getAttribute("placeholder")).includes("wel / geen"),
+      const expectedCount = questionId === "vwo-2026-t1-q27" ? 4 : 3;
+      assert.equal(await card.locator("[data-closed-response]").count(), expectedCount,
+        questionId + ": ieder genummerd onderdeel moet een eigen antwoordkeuze hebben");
+      const optionTexts = await card.locator("[data-closed-response]").first().locator("option").allTextContents();
+      assert.ok(optionTexts.includes("wel") && optionTexts.includes("geen"),
         questionId + ": de brongecontroleerde antwoordvorm wel / geen ontbreekt");
     }
 
