@@ -2094,3 +2094,5 @@ De builder-, JSON-, test-, validator-, documentatie-, workflow- en runtimebestan
 Na de runtimecachecorrectie bleek de validator nog 62 bevestigde onderdeel-aantallen te verwachten, terwijl de zes VWO 2024-II-vormen de dataset op 68 brengen. Dit is gecorrigeerd naar 68 in commit `9a1a563e89c4785caafa6779037e1208893cc866`. De inhoudelijke telling blijft 68/93 bevestigd en 25/93 onbevestigd.
 
 Workflowrun **#3279** op deze validatorcorrectie is gestart. De validator-, builder- en browserresultaten moeten nog worden afgewacht. De eerdere v7/v8-tussenruns met oude validatorverwachtingen of runtimecacheversie zijn niet leidend. PR #49 blijft draft; niet samenvoegen en niets live publiceren.
+
+**Aanvullende validatorcorrectie:** de daaropvolgende run wees nog de oude verwachting van 31 onbevestigde gevallen aan. Dit is gecorrigeerd naar 25 in commit `b96fe8c33842f6e6258566d58c3e11927950ccf4`. De correcte validatieverwachtingen zijn nu 93 gesloten interacties, 68 ingevulde antwoordvormen, 68 bevestigde itemaantallen en 25 onbevestigde formulieren. Wacht op de CI-run voor deze laatste correctie.
