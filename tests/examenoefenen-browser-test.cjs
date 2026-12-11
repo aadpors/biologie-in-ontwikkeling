@@ -364,15 +364,22 @@ fs.mkdirSync("artifacts", { recursive: true });
     }
 
     // Source-verified edge cases: three closed VWO 2026 questions, one open VWO response, and image-based HAVO MCQ.
+    // Keep the selected exam filters while checking several questions from the same exam.
+    // Resetting all filters for every question caused the CI browser run to spend most of
+    // its time rebuilding the same 97-group view repeatedly.
+    let activeExamFilter = null;
     async function openQuestionById(questionId, level, year, period) {
-      await page.locator("#resetFilters").click();
-      await page.locator("#level").selectOption(level);
-      await page.locator("#year").selectOption(String(year));
-      await page.locator("#period").selectOption(String(period));
+      const nextExamFilter = [level, year, period].join("-");
+      if (activeExamFilter !== nextExamFilter) {
+        await page.locator("#level").selectOption(level);
+        await page.locator("#year").selectOption(String(year));
+        await page.locator("#period").selectOption(String(period));
+        activeExamFilter = nextExamFilter;
+      }
       const groupIndex = await page.evaluate(id =>
         window.BioScopeExam.getFilteredGroups().findIndex(group => group.questionIds.includes(id)), questionId);
       assert.ok(groupIndex >= 0, "De contextgroep van " + questionId + " moet beschikbaar zijn");
-      await page.locator("#groupDots .context-dot").nth(groupIndex).click();
+      await page.locator("#groupDots .context-dot").nth(groupIndex).click({ timeout: 8000 });
       const card = page.locator('.question-item[data-question-id="' + questionId + '"]');
       assert.equal(await card.count(), 1, questionId + " moet precies eenmaal worden getoond");
       return card;
