@@ -273,6 +273,17 @@ fs.mkdirSync("artifacts", { recursive: true });
     // Additional closed answer forms visually verified against the definitive question fragments.
     const additionalClosedForms = [
       ["havo-2024-t1-q08", "havo", 2024, 1, "juist / onjuist", 3],
+      ["havo-2024-t1-q11", "havo", 2024, 1, "juist / onjuist", 3],
+      ["havo-2024-t1-q25", "havo", 2024, 1, "juist / onjuist", 3],
+      ["havo-2024-t1-q44", "havo", 2024, 1, "juist / onjuist", 3],
+      ["havo-2024-t2-q14", "havo", 2024, 2, "juist / onjuist", 3],
+      ["havo-2024-t2-q17", "havo", 2024, 2, "juist / onjuist", 3],
+      ["havo-2024-t2-q28", "havo", 2024, 2, "juist / onjuist", 3],
+      ["havo-2026-t1-q02", "havo", 2026, 1, "juist / onjuist", 3],
+      ["havo-2026-t1-q12", "havo", 2026, 1, "juist / onjuist", 3],
+      ["havo-2026-t1-q36", "havo", 2026, 1, "juist / onjuist", 3],
+      ["havo-2026-t2-q06", "havo", 2026, 2, "juist / onjuist", 3],
+      ["havo-2026-t2-q19", "havo", 2026, 2, "juist / onjuist", 3],
       ["havo-2026-t2-q15", "havo", 2026, 2, "wel een conclusie / geen conclusie", 3],
       ["havo-2026-t2-q30", "havo", 2026, 2, "juist / onjuist", 3],
       ["vwo-2023-t2-q06", "vwo", 2023, 2, "wel / niet", 4]
