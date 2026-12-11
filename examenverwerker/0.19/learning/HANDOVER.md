@@ -2055,3 +2055,16 @@ Bij de eerste CI-runs na de uitbreiding naar 56 gevallen bleek de validator nog 
 De daaropvolgende workflowrun **#3259** op PR-head `94f77183bf273ee86e40c3694addbe90e94d75e7` heeft inmiddels zowel de algemene sitevalidator als de reproduceerbare buildervergelijking succesvol afgerond. De builderoutput is dus bytegelijk aan de v6-dataset. De resterende Python-/afbeeldingsvalidatie, bibliotheekaudit, homepage-browserproef en browserpraktijktest zijn op het moment van deze aanvulling nog bezig. De run is nog niet als volledig geslaagd te beschouwen.
 
 PR #49 blijft draft. Niet samenvoegen en niets live publiceren.
+
+### 32.42 Zes aanvullende VWO 2024-I-antwoordvormen (2026-12-11)
+
+De visuele broncontrole is voortgezet met zes VWO 2024-I-vraagfragmenten:
+- vraag 7: juist / onjuist, drie onderdelen;
+- vraag 12: wel / niet, drie onderdelen;
+- vragen 14, 16, 21 en 31: juist / onjuist, elk drie onderdelen.
+
+Alle zes instructies en antwoordcategorieën staan expliciet in de originele definitieve vraagfragmenten. De builder, JSON, browserregressietest, sitevalidator en workflowcacheversie zijn verhoogd naar datasetversie `2026-12-11-v7`. De actuele inventaris telt **62 van de 93 gesloten interacties brongecontroleerd** en **31 nog onbevestigd**.
+
+Relevante commits op `bouw/examenoefenen-v13-brondata-clean`: builder `eedc4419fea32c64d2c72b34d7652fdc1f9df65c`; dataset v7 `3d58e53af9d675c976e6f3a3fe1ab5c8dec99795`; browserregressies `77e1279db52090f3487ab2936fae899b58538fe5`; validator `433698e73794327942869e67eabc4db2b2da8914`; documentatie `dd7f46df5dcfb0f1c0fb6c91ad968a6d9c9ad2d9`; CI-versie `830132c20bda688863204d84520f0eeed70e7405`.
+
+**Validatiestatus:** de volledige workflow voor v7 is nog bezig. Eerdere runs voor tussentijdse commits zijn niet leidend. De uiteindelijke PR-head moet de builderbytevergelijking, sitevalidatie, beeld-/bronvalidatie en beide browserjobs succesvol afronden. PR #49 blijft draft; niet samenvoegen en niets live publiceren.
