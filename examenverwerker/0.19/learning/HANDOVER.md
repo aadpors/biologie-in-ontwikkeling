@@ -1950,3 +1950,29 @@ Daarom zijn op PR-branch `bouw/examenoefenen-v13-brondata-clean` twee gerichte v
 Bij het vastleggen van deze handover was workflowrun **#3216** voor de HTML-commit nog queued. De PR-head is inmiddels `734d68c7860f6405688a813f3faab34fffd68038`; de volledige CI op deze laatste head moet nog worden gecontroleerd. De nieuwe screenshots moeten daarna daadwerkelijk visueel worden beoordeeld. De eerdere groene run #3214 valideert deze twee nieuwe commits dus niet.
 
 **Vervolg:** controleer de volledige CI op PR-head `734d68c7860f6405688a813f3faab34fffd68038`. Inspecteer vervolgens de nieuwe screenshots van de drie- en vierledige gesloten antwoordinvoer op desktop en mobiel. Controleer specifiek leesbaarheid, selectbreedte, tikoppervlak, antwoordmodelknop en eventuele horizontale overflow. Houd PR #49 draft; niet samenvoegen en niets live publiceren.
+
+
+### 32.36 Vier extra brongecontroleerde gesloten antwoordvormen (2026-12-11)
+
+Tijdens de visuele controle van de definitieve vraagfragmenten zijn vier aanvullende gesloten vragen gevonden waarvan de antwoordvorm letterlijk in de opgave staat, maar nog niet in de builder als gestructureerde invoer was vastgelegd. Deze vier zijn individueel aan de originele vraagfragmenten gecontroleerd:
+- HAVO 2024 tijdvak 1 vraag 8: `juist / onjuist`, drie genummerde uitspraken.
+- HAVO 2026 tijdvak 2 vraag 15: `wel een conclusie / geen conclusie`, drie genummerde uitspraken.
+- HAVO 2026 tijdvak 2 vraag 30: `juist / onjuist`, drie uitspraken bij Isa, Kate en Mounir.
+- VWO 2023 tijdvak 2 vraag 6: `wel / niet`, vier genummerde genotypen.
+
+De vraagfragmenten zijn opgehaald uit de vastgezette Examenverwerker-broncommit `5d97a346394848f0079e6dd48cc83abf8022c629` en visueel beoordeeld. De antwoordmodeltekst is niet gebruikt als enige bron om de opties te reconstrueren. De vier formuleringen zijn toegevoegd aan `closedAnswerFormOverrides` en de onderdeel-aantallen aan `closedAnswerItemCountOverrides` in `scripts/build-examenoefenen-data.mjs`. De JSON-dataset is bijgewerkt naar `2026-12-11-v3`; de runtime-cachekey en browserregressietest zijn mee verhoogd.
+
+De gecontroleerde inventaris groeit daarmee van 23 naar **27 van de 93 gesloten interacties**. De overige 66 blijven bewust vrije tekstinvoer houden totdat hun oorspronkelijke vraagfragment afzonderlijk is beoordeeld. De builder en sitevalidator controleren nu expliciet 27 bevestigde en 66 onbevestigde vormen. De browserregressietest controleert de vier nieuwe vormen en hun aantal selectvelden.
+
+Commits op `bouw/examenoefenen-v13-brondata-clean`:
+- builder- en datasetuitbreiding: `341da5971b6f669189e20d1eb2527ad2894622bb`, `ea46567a0bccd8e3c19d14c28147bbddab655880`;
+- HTML-cacheversie v3: `ac555a7ddd8a3fc27036c0f66f681a7922cf7c83`;
+- browserregressies: `2bfd9732cb49fab8835be27c5c8cbb6997b0bf80`;
+- brondata-documentatie: `29a03b1d803a5c49217ff9930860ecab5b1d8ece`;
+- validator voor 27/66: `fb9a9e19b4528941e34a039a89dce8bc13a72d6d`;
+- builderasserties voor 27/66: `921941c7c040ba2dca662a81da052beb56afe634`;
+- workflowdatasetversie v3: `4a7af51e1b721b7acb8b386ad8d059c5176b688e`.
+
+De eerste CI-runs op tussentijdse commits faalden terecht omdat de sitevalidator nog 23/70 verwachtte en de workflow de builder nog met datasetversie v2 uitvoerde. Beide oorzaken zijn gecorrigeerd. Workflowrun **#3226** op de huidige PR-head `4a7af51e1b721b7acb8b386ad8d059c5176b688e` was bij het bijwerken van deze handover nog bezig; de volledige conclusie moet nog worden gecontroleerd. Beoordeel daarna ook de vier nieuwe browsergevallen in het testartifact en bevestig dat de builder-output bytegelijk is aan de vastgelegde v3-dataset.
+
+PR #49 blijft draft; niet samenvoegen en niets live publiceren.
