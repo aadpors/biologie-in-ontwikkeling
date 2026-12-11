@@ -22,7 +22,7 @@ fs.mkdirSync("artifacts", { recursive: true });
     await waitForDataset();
     const datasetRequestUrl = await page.evaluate(() => performance.getEntriesByType("resource").map(entry => entry.name).find(url => url.includes("exam-data/bioscope-2023-2026.json")));
     assert.ok(datasetRequestUrl, "De nieuwe examendatabase moet als resource worden geladen");
-    assert.equal(new URL(datasetRequestUrl).searchParams.get("v"), "2026-12-11-v1", "De cachekey moet overeenkomen met de dataversie");
+    assert.equal(new URL(datasetRequestUrl).searchParams.get("v"), "2026-12-11-v2", "De cachekey moet overeenkomen met de dataversie");
     await page.waitForFunction(() => document.querySelectorAll("#groupDots .context-dot").length === 97);
 
     const initial = await page.evaluate(() => window.BioScopeExam.snapshot());
@@ -233,7 +233,11 @@ fs.mkdirSync("artifacts", { recursive: true });
     const closedId = await closedCard.getAttribute("data-question-id");
     const closedReveal = closedCard.locator(".show-model");
     assert.equal(await closedReveal.isDisabled(), true);
-    if (await closedCard.locator("[data-closed-response]").count()) {\n      for (const select of await closedCard.locator("[data-closed-response]").all()) await select.selectOption({ index: 1 });\n    } else {\n      await closedCard.locator("textarea[data-response]").fill("Mijn gesloten antwoord.");\n    }
+    if (await closedCard.locator("[data-closed-response]").count()) {
+      for (const select of await closedCard.locator("[data-closed-response]").all()) await select.selectOption({ index: 1 });
+    } else {
+      await closedCard.locator("textarea[data-response]").fill("Mijn gesloten antwoord.");
+    }
     assert.equal(await closedReveal.isDisabled(), false);
     await closedReveal.click();
     assert.equal(await closedCard.locator(".answer-model").isVisible(), true);
