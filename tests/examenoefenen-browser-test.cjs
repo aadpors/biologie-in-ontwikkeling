@@ -22,7 +22,7 @@ fs.mkdirSync("artifacts", { recursive: true });
     await waitForDataset();
     const datasetRequestUrl = await page.evaluate(() => performance.getEntriesByType("resource").map(entry => entry.name).find(url => url.includes("exam-data/bioscope-2023-2026.json")));
     assert.ok(datasetRequestUrl, "De nieuwe examendatabase moet als resource worden geladen");
-    assert.equal(new URL(datasetRequestUrl).searchParams.get("v"), "2026-12-11-v2", "De cachekey moet overeenkomen met de dataversie");
+    assert.equal(new URL(datasetRequestUrl).searchParams.get("v"), "2026-12-11-v3", "De cachekey moet overeenkomen met de dataversie");
     await page.waitForFunction(() => document.querySelectorAll("#groupDots .context-dot").length === 97);
 
     const initial = await page.evaluate(() => window.BioScopeExam.snapshot());
@@ -268,6 +268,24 @@ fs.mkdirSync("artifacts", { recursive: true });
       const optionTexts = await card.locator("[data-closed-response]").first().locator("option").allTextContents();
       assert.ok(optionTexts.join(" / ").includes(expectedForm.split(" / ")[0]),
         questionId + ": antwoordopties uit de originele vraag ontbreken");
+    }
+
+    // Additional closed answer forms visually verified against the definitive question fragments.
+    const additionalClosedForms = [
+      ["havo-2024-t1-q08", "havo", 2024, 1, "juist / onjuist", 3],
+      ["havo-2026-t2-q15", "havo", 2026, 2, "wel een conclusie / geen conclusie", 3],
+      ["havo-2026-t2-q30", "havo", 2026, 2, "juist / onjuist", 3],
+      ["vwo-2023-t2-q06", "vwo", 2023, 2, "wel / niet", 4]
+    ];
+    for (const [questionId, level, year, period, expectedForm, expectedCount] of additionalClosedForms) {
+      const card = await openQuestionById(questionId, level, year, period);
+      assert.equal(await card.getAttribute("data-type"), "gesloten", questionId + " moet als gesloten vraag worden getoond");
+      assert.equal(await card.locator("[data-closed-response]").count(), expectedCount,
+        questionId + ": ieder genummerd onderdeel krijgt een eigen keuzelijst");
+      const optionTexts = await card.locator("[data-closed-response]").first().locator("option").allTextContents();
+      for (const part of expectedForm.split(" / ")) {
+        assert.ok(optionTexts.includes(part), questionId + ": brongecontroleerde optie ontbreekt: " + part);
+      }
     }
 
     // Source-verified edge cases: three closed VWO 2026 questions, one open VWO response, and image-based HAVO MCQ.
