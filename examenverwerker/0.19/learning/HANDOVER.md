@@ -2005,3 +2005,45 @@ Relevante commits op `bouw/examenoefenen-v13-brondata-clean`:
 **Validatiestatus:** de bestanden en aantallen zijn op de branch opnieuw uitgelezen en gecontroleerd. De workflowrun voor de laatste PR-head is nog niet teruggevonden; de builderreproduceerbaarheid en volledige CI moeten dus nog als niet-bevestigd worden beschouwd totdat een run op de actuele PR-head volledig groen is. Controleer daarnaast de browserartifact-screenshots en werk de handover pas daarna bij met de CI-conclusie.
 
 PR #49 blijft draft. Niet samenvoegen, niet publiceren naar main of live.
+
+### 32.38 Zes aanvullende HAVO-vormen uit de vraagfragmenten (2026-12-11)
+
+Een tweede controlebatch bevestigde zes extra vragen. Alle zes tonen expliciet drie genummerde uitspraken met de instructie juist/onjuist:
+- HAVO 2024 tijdvak 2: vraag 8.
+- HAVO 2026 tijdvak 2: vragen 22, 24, 38, 40 en 45.
+
+De zes zijn gecontroleerd aan de definitieve PNG-vraagfragmenten uit de vastgezette broncommit. De antwoordvorm en het aantal onderdelen zijn letterlijk uit de opgave overgenomen. De dataset kwam daarmee op 44 van 93 bevestigde gesloten interacties en 49 nog onbevestigde.
+
+### 32.39 Zes aanvullende VWO-vormen uit VWO 2023 tijdvak 1 (2026-12-11)
+
+De volgende zes VWO 2023-I-fragmenten zijn visueel gecontroleerd. Alle zes vragen drie juist/onjuist-beoordelingen:
+- VWO 2023 tijdvak 1: vragen 5, 9, 10, 16, 29 en 33.
+
+Deze zes zijn opgenomen in de builder, dataset, browserregressietest en sitevalidator. De inventaris kwam hiermee op 50 van 93 bevestigd en 43 onbevestigd.
+
+### 32.40 Zes aanvullende VWO-vormen uit VWO 2023-II en 2024-I (2026-12-11)
+
+Nog zes definitieve vraagfragmenten zijn individueel beoordeeld:
+- VWO 2023 tijdvak 2 vraag 3: juist / onjuist, drie onderdelen.
+- VWO 2023 tijdvak 2 vraag 7: juist / onjuist, drie onderdelen.
+- VWO 2023 tijdvak 2 vraag 25: juist / onjuist, drie onderdelen.
+- VWO 2023 tijdvak 2 vraag 29: juist / onjuist, drie onderdelen.
+- VWO 2023 tijdvak 2 vraag 35: wel / niet, drie onderdelen.
+- VWO 2024 tijdvak 1 vraag 1: juist / onjuist, drie onderdelen.
+
+De datasetversie is verhoogd naar `2026-12-11-v6`. De actuele inventaris telt **56 van de 93 gesloten interacties brongecontroleerd** en **37 onbevestigd**. De overige 37 blijven vrije tekstinvoer totdat hun oorspronkelijke vraagfragment is gecontroleerd. De officiële antwoordmodellen zijn ongewijzigd.
+
+Relevante commits op `bouw/examenenoefenen-v13-brondata-clean` (correcte branchnaam: `bouw/examenoefenen-v13-brondata-clean`):
+- VWO 2023-I builder: `10a52464b54dec38ef163ab9f3583cc81388a49b`;
+- dataset v5: `8fe3e3131fffa9579605dc24c35b64670846551b`;
+- browserregressies v5: `67afd297d37e912bc6239a4f0d161a312f93494e`;
+- validator v5: `c131db3df3cf762ed01ae53ea8d40abf2832fd9b`;
+- documentatie v5: `1c3258c1a7e107f994b9dddea33095b800f0a174`;
+- VWO 2023-II / 2024-I builder: `0622b084c9af085aeebfa834f5585dcb950a45b3`;
+- dataset v6: `070506934d091cc68293a764f09a325a25af6d50`;
+- browserregressies v6: `a949dd63abf3a487c3dcb477d5b3ba16d77a3ccf`;
+- validator v6: `80e328b8701280423a8282abb24f852a446300c3`;
+- documentatie v6: `f24e981a40ac9d12ec7a08198acdec8c21c80dfc`;
+- CI-cacheversie v6: `b7358c006d46d6d3050f76df20badd7668c5c62b`.
+
+**Validatiestatus:** de v5- en v6-workflows zijn op het moment van deze handover nog bezig. Eerdere tussentijdse runs bevatten achterhaalde verwachtingen en/of een niet-samengevoegde builderoverride; gebruik uitsluitend de nieuwste workflowrun op de uiteindelijke PR-head als releasebewijs. De laatste volledige CI, reproduceerbare buildervergelijking en browserartifact moeten nog worden gecontroleerd. PR #49 blijft draft; niet samenvoegen en niets live publiceren.
