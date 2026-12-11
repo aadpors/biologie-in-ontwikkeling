@@ -80,3 +80,11 @@ In commit `f8c35379c7cf15fea267a95e268b017a104a8a10` is de helper aangepast: hij
 
 **Volgende stap:** controleer de nieuwe workflowrun die door commit `f8c3537` is gestart. Vereist blijven drie geslaagde jobs, plus beoordeling van de screenshots. De herkomst van de selectie voor VWO 2026-II vraag 32 is nog afzonderlijk te bevestigen; CI kan dat niet bewijzen.
 
+
+
+### Vervolg browsercontrole #3308
+
+De filteroptimalisatie in commit `f8c35379c7cf15fea267a95e268b017a104a8a10` maakte de praktische browsercontrole direct snel genoeg om de eerste teststap uit te voeren. De test faalde vervolgens onmiddellijk met een JavaScript-initialisatiefout: `activeExamFilter` was als `let` gedeclareerd ná de eerste aanroep van de (gehoiste) helperfunctie. Dit is een testcodefout, geen modulefout.
+
+Hersteld in commit `b9a26f69b140ef19b9210d021862ed28ecb8b7d7`: de filtercache wordt nu bovenaan de testscope geïnitialiseerd, vóór iedere aanroep. De filteroptimalisatie en alle functionele assertions blijven intact. Wacht de nieuwe workflowrun af; controleer opnieuw de drie jobs en de praktische browseruitkomst.
+
