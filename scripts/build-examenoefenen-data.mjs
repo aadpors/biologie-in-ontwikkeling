@@ -103,12 +103,7 @@ const closedAnswerFormOverrides = {
     6: "juist / onjuist",
     15: "wel een conclusie / geen conclusie",
     19: "juist / onjuist",
-    22: "juist / onjuist",
-    24: "juist / onjuist",
-    30: "juist / onjuist",
-    38: "juist / onjuist",
-    40: "juist / onjuist",
-    45: "juist / onjuist"
+    30: "juist / onjuist"
   },
   "7f26bfa4f9c0d327c232": {
     6: "wel / niet"
@@ -130,7 +125,7 @@ const closedAnswerItemCountOverrides = {
   "0f7289667395649db252": { "11": 3, "25": 3, "44": 3 },
   "fbb8b2b8145b9e89f6a4": { "14": 3, "17": 3, "28": 3 },
   "b2fdee7aa9f3e3a51f34": { "2": 3, "12": 3, "36": 3 },
-  "6ff10e6da5b33b42cac2": { "6": 3, "19": 3, "22": 3, "24": 3, "38": 3, "40": 3, "45": 3 },
+  "6ff10e6da5b33b42cac2": { "6": 3, "19": 3 },
   "0f7289667395649db252": {
     "8": 3,
     "11": 3,
