@@ -1911,3 +1911,12 @@ Commits op `bouw/examenoefenen-v13-brondata-clean`:
 - builder defaultversie bijgewerkt in `37af8afde7d9121501aba7676c28e63e7a6f426b`; browsercachetest op v2 in `8048a5a46efa965edb4bfc9130db1ddc0b00ceda`.
 
 De datasetversie is nu `2026-12-11-v2`; HTML-cachekey, builderdefault en CI-omgeving zijn hierop afgestemd. De nieuwe browserworkflow moet nog volledig slagen op de nieuwste head. Controleer specifiek de 3/4 selectvelden, de volledigheidsvoorwaarde voor het tonen van het antwoordmodel, opslag/herstel na verversen en mobiele weergave. PR #49 blijft draft; niet samenvoegen en niets live publiceren.
+
+
+### 32.33 Eerste reproduceerbaarheidscontrole en actuele CI-status structured inputs (2026-12-11)
+
+De eerste CI-run na invoering van `closedAnswerItemCount` vond een verschil tussen builder-output en de handmatig bijgewerkte JSON: de builder schrijft de property voor alle vragen (met `null` waar geen gecontroleerd aantal bestaat) direct na `closedAnswerForm`; de eerste datasetupdate bevatte alleen de 23 niet-lege waarden en had een andere propertyvolgorde. Dit was geen inhoudelijke bronafwijking. De dataset is daarna opnieuw opgebouwd qua structuur: de property staat nu bij alle 691 vragen op de exacte builderpositie, met 23 gecontroleerde aantallen en 668 null-waarden.
+
+Workflowrun **#3211** op commit `f2c43e3ffca83a18e917e332d107ff923a0f8c31` heeft de builder-/dataset-bytevergelijking en validatie inmiddels succesvol doorlopen. Homepage- en praktijkbrowser waren bij de laatste controle nog bezig. Na toevoeging van een extra regressietest voor het volledig invullen en herstellen van vier VWO 2026-I antwoorden is workflowrun **#3212** gestart op commit `48cb8f64d5d4ed77233defc0c30de3dad5e31642`; de validatiejob is ook daar inmiddels geslaagd, terwijl de browserjobs nog liepen.
+
+**Vervolg:** wacht op volledige conclusie van run #3212. Bij een browserfout eerst de exacte joblog beoordelen; geen aannames maken op basis van alleen de validatiejob. Als de browserchecks slagen, noteer de volledige groene status en voer daarna nog een visuele controle uit van een drie- en vier-onderdelen gesloten vraag op desktop en mobiel. PR #49 blijft draft en er wordt niets gepubliceerd.
