@@ -2068,3 +2068,9 @@ Alle zes instructies en antwoordcategorieën staan expliciet in de originele def
 Relevante commits op `bouw/examenoefenen-v13-brondata-clean`: builder `eedc4419fea32c64d2c72b34d7652fdc1f9df65c`; dataset v7 `3d58e53af9d675c976e6f3a3fe1ab5c8dec99795`; browserregressies `77e1279db52090f3487ab2936fae899b58538fe5`; validator `433698e73794327942869e67eabc4db2b2da8914`; documentatie `dd7f46df5dcfb0f1c0fb6c91ad968a6d9c9ad2d9`; CI-versie `830132c20bda688863204d84520f0eeed70e7405`.
 
 **Validatiestatus:** de volledige workflow voor v7 is nog bezig. Eerdere runs voor tussentijdse commits zijn niet leidend. De uiteindelijke PR-head moet de builderbytevergelijking, sitevalidatie, beeld-/bronvalidatie en beide browserjobs succesvol afronden. PR #49 blijft draft; niet samenvoegen en niets live publiceren.
+
+### 32.43 Laatste validatorcorrectie voor dataset v7 (2026-12-11)
+
+De v7-validatorcontrole wees nog één achtergebleven verwachting aan: het aantal vragen met `closedAnswerItemCount` stond op 56, terwijl alle 62 brongecontroleerde antwoordvormen een bevestigd aantal onderdelen hebben. Dit is gecorrigeerd naar 62 in commit `747b949607caf9eaa5b0447e9ba200d37275e7ba`. De dataset zelf bevat 62 formuleringen en 62 itemaantallen; 31 gesloten interacties blijven onbevestigd.
+
+Workflowrun **#3267** op deze validatorcorrectie staat queued. Wacht op de volledige uitkomst van deze nieuwste run en inspecteer de browserartifact voordat de validatiestatus definitief wordt bijgewerkt. PR #49 blijft draft; niet samenvoegen en niets live publiceren.
