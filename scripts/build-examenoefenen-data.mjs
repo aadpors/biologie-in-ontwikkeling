@@ -69,6 +69,16 @@ const interactionTypeOverrides = {
   "vwo-2025-t2-q24": "open"
 };
 const closedAnswerFormOverrides = {
+  "0f7289667395649db252": {
+    8: "juist / onjuist"
+  },
+  "6ff10e6da5b33b42cac2": {
+    15: "wel een conclusie / geen conclusie",
+    30: "juist / onjuist"
+  },
+  "7f26bfa4f9c0d327c232": {
+    6: "wel / niet"
+  },
   "17d02f9047462a871354": {
     17: "periode a / periode b",
     18: "aangeboren / verworven",
@@ -83,6 +93,16 @@ const closedAnswerFormOverrides = {
   }
 };
 const closedAnswerItemCountOverrides = {
+  "0f7289667395649db252": {
+    "8": 3
+  },
+  "6ff10e6da5b33b42cac2": {
+    "15": 3,
+    "30": 3
+  },
+  "7f26bfa4f9c0d327c232": {
+    "6": 4
+  },
   "02bc2c7b77e88f1a4a02": {
     "36": 3,
     "43": 3,
