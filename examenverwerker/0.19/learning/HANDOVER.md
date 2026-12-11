@@ -1811,3 +1811,28 @@ CI-status bij deze handover:
 - De browserjobs voor de eerdere commits bleven slagen; de laatste versie moet nog volledig groen worden afgewacht.
 
 **Vervolg:** bevestig dat run #3189 volledig slaagt, inclusief homepage- en praktijkbrowser. Controleer daarna de actuele oefenmodule in de browser voor (a) VWO 2025-II vraag 24 als open respons, (b) VWO 2026-I vraag 27 en VWO 2026-II vragen 19/23 als gesloten wel/geen, en (c) HAVO 2026-I vraag 41 als beeld-meerkeuze. Houd PR #49 draft totdat deze regressiecontrole groen is. De live website blijft onaangeroerd.
+
+
+### 32.28 Regressietests en reproduceerbare datasetversie 2026-12-11-v1 (2026-12-11)
+
+De builder, genormaliseerde dataset, validatie, CI en documentatie zijn nu op elkaar afgestemd:
+- datasetversie: `2026-12-11-v1`;
+- 16 examens, 691 vragen, 346 contextfragmenten, 97 contextgroepen;
+- 93 gesloten interacties, waarvan 23 met expliciete antwoordvorm en 70 zonder apart vastgelegde antwoordvorm;
+- 19 bronverschillen tussen `questionType` en `answerKind` blijven behouden;
+- VWO 2025-II vraag 24 wordt als open respons aangeboden;
+- VWO 2026-I vraag 27 en VWO 2026-II vragen 19 en 23 worden als gesloten `wel / geen`-vragen aangeboden;
+- HAVO 2026-I vraag 41 blijft beeld-meerkeuze en gebruikt een antwoordletterinvoer.
+
+De Chromium-browserregressies zijn uitgebreid voor precies deze vier situaties en de drie VWO 2026 antwoordvormen. Workflowrun **#3191** (commit `0ead37816297d725f3862de65077618fabbb50b7`) heeft de volledige praktijkbrowsercontrole succesvol doorlopen: de nieuwe regressies slagen, de volledige dataset wordt geladen en er zijn geen browserconsolefouten. De validatiejob van die run faalde uitsluitend omdat de CI-omgeving nog de oude datasetversie `2026-12-10-v2` verwachtte.
+
+Die CI-versieverwachting is aangepast naar `2026-12-11-v1`. Workflowrun **#3192** (commit `d36c8162e3fefdfb7bf0b4a8b62b2ba0d16d73ca`) is daarna volledig geslaagd:
+- datasetherbouw en byte-voor-byte vergelijking: geslaagd;
+- validatie van alle 691 vragen, contexten, afbeeldingen en bronkoppelingen: geslaagd;
+- homepage-browser: geslaagd;
+- praktijkbrowser: geslaagd;
+- legacy `reprocess`: overgeslagen, zoals bedoeld.
+
+De documentatie `docs/examenoefenen-brondata.md` is daarna bijgewerkt in commit `2892b0f4edd57b3b6eeda24bd80f8330257cba93`. De daaropvolgende workflowrun **#3193** voor de actuele PR-head was bij de laatste controle nog bezig. Run #3192 valideert dus al de volledige functionele code en dataset; #3193 moet nog afronden voor de exacte huidige head.
+
+**Vervolg:** controleer de eindstatus van run #3193. Als die volledig slaagt, kan de audit van de vraagtypen en antwoordvormen als afgerond worden beschouwd. PR #49 blijft draft totdat de volledige review van de nieuwe oefenmodule is afgerond; niet samenvoegen en niets naar de live website publiceren zonder expliciete vervolgstap.
