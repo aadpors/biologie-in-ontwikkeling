@@ -22,7 +22,7 @@ fs.mkdirSync("artifacts", { recursive: true });
     await waitForDataset();
     const datasetRequestUrl = await page.evaluate(() => performance.getEntriesByType("resource").map(entry => entry.name).find(url => url.includes("exam-data/bioscope-2023-2026.json")));
     assert.ok(datasetRequestUrl, "De nieuwe examendatabase moet als resource worden geladen");
-    assert.equal(new URL(datasetRequestUrl).searchParams.get("v"), "2026-12-11-v8", "De cachekey moet overeenkomen met de dataversie");
+    assert.equal(new URL(datasetRequestUrl).searchParams.get("v"), "2026-12-11-v9", "De cachekey moet overeenkomen met de dataversie");
     await page.waitForFunction(() => document.querySelectorAll("#groupDots .context-dot").length === 97);
 
     const initial = await page.evaluate(() => window.BioScopeExam.snapshot());
@@ -316,7 +316,32 @@ fs.mkdirSync("artifacts", { recursive: true });
       ["vwo-2024-t2-q12", "vwo", 2024, 2, "juist / onjuist", 3],
       ["vwo-2024-t2-q15", "vwo", 2024, 2, "juist / onjuist", 3],
       ["vwo-2024-t2-q21", "vwo", 2024, 2, "juist / onjuist", 3],
-      ["vwo-2024-t2-q26", "vwo", 2024, 2, "wel / niet", 4]
+      ["vwo-2024-t2-q26", "vwo", 2024, 2, "wel / niet", 4],
+      ["vwo-2024-t2-q30", "vwo", 2024, 2, "juist / onjuist", 3],
+      ["vwo-2025-t1-q01", "vwo", 2025, 1, "juist / onjuist", 3],
+      ["vwo-2025-t1-q07", "vwo", 2025, 1, "juist / onjuist", 3],
+      ["vwo-2025-t1-q12", "vwo", 2025, 1, "wel / niet", 3],
+      ["vwo-2025-t1-q14", "vwo", 2025, 1, "juist / onjuist", 3],
+      ["vwo-2025-t1-q23", "vwo", 2025, 1, "wel / niet", 4],
+      ["vwo-2025-t1-q25", "vwo", 2025, 1, "wel / niet", 3],
+      ["vwo-2025-t1-q36", "vwo", 2025, 1, "wel / niet", 4],
+      ["vwo-2025-t2-q08", "vwo", 2025, 2, "juist / onjuist", 3],
+      ["vwo-2025-t2-q18", "vwo", 2025, 2, "juist / onjuist", 3],
+      ["vwo-2025-t2-q26", "vwo", 2025, 2, "juist / onjuist", 3],
+      ["vwo-2025-t2-q30", "vwo", 2025, 2, "juist / onjuist", 3],
+      ["vwo-2025-t2-q31", "vwo", 2025, 2, "juist / onjuist", 3],
+      ["vwo-2025-t2-q32", "vwo", 2025, 2, "juist / onjuist", 3],
+      ["vwo-2025-t2-q38", "vwo", 2025, 2, "juist / onjuist", 3],
+      ["vwo-2026-t1-q06", "vwo", 2026, 1, "juist / onjuist", 3],
+      ["vwo-2026-t1-q38", "vwo", 2026, 1, "juist / onjuist", 3],
+      ["vwo-2026-t1-q39", "vwo", 2026, 1, "juist / onjuist", 3],
+      ["vwo-2026-t1-q41", "vwo", 2026, 1, "juist / onjuist", 3],
+      ["vwo-2026-t2-q09", "vwo", 2026, 2, "juist / onjuist", 3],
+      ["vwo-2026-t2-q12", "vwo", 2026, 2, "juist / onjuist", 3],
+      ["vwo-2026-t2-q18", "vwo", 2026, 2, "juist / onjuist", 3],
+      ["vwo-2026-t2-q26", "vwo", 2026, 2, "juist / onjuist", 3],
+      ["vwo-2026-t2-q32", "vwo", 2026, 2, "juist / onjuist", 3],
+      ["vwo-2026-t2-q36", "vwo", 2026, 2, "juist / onjuist", 3]
     ];
     for (const [questionId, level, year, period, expectedForm, expectedCount] of additionalClosedForms) {
       const card = await openQuestionById(questionId, level, year, period);
