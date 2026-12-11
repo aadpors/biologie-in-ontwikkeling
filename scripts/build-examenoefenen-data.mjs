@@ -409,10 +409,10 @@ assert.equal(contextGroups.length, 97, "Verwacht 97 logische contextgroepen");
 assert.equal(questions.filter(question => question.classification.status === "classified").length, 519);
 assert.equal(questions.filter(question => question.classification.status === "not_classified").length, 172);
 const closedInteractions = questions.filter(question => question.interactionType === "gesloten");
-assert.equal(closedInteractions.filter(question => question.closedAnswerForm).length, 33,
-  "Verwacht 33 brongecontroleerde gesloten antwoordvormen");
-assert.equal(closedInteractions.filter(question => !question.closedAnswerForm).length, 60,
-  "De overige 60 gesloten antwoordvormen blijven bewust onbevestigd");
+assert.equal(closedInteractions.filter(question => question.closedAnswerForm).length, 38,
+  "Verwacht 38 brongecontroleerde gesloten antwoordvormen");
+assert.equal(closedInteractions.filter(question => !question.closedAnswerForm).length, 55,
+  "De overige 55 gesloten antwoordvormen blijven bewust onbevestigd");
 assert.equal(questionTypeMismatchCount, 19);
 assert.equal(questions.filter(question => question.questionImages.length === 1).length, 691);
 const groupedQuestionIds = contextGroups.flatMap(group => group.questionIds);
