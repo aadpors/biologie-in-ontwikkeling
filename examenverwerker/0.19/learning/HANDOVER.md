@@ -2096,3 +2096,14 @@ Na de runtimecachecorrectie bleek de validator nog 62 bevestigde onderdeel-aanta
 Workflowrun **#3279** op deze validatorcorrectie is gestart. De validator-, builder- en browserresultaten moeten nog worden afgewacht. De eerdere v7/v8-tussenruns met oude validatorverwachtingen of runtimecacheversie zijn niet leidend. PR #49 blijft draft; niet samenvoegen en niets live publiceren.
 
 **Aanvullende validatorcorrectie:** de daaropvolgende run wees nog de oude verwachting van 31 onbevestigde gevallen aan. Dit is gecorrigeerd naar 25 in commit `b96fe8c33842f6e6258566d58c3e11927950ccf4`. De correcte validatieverwachtingen zijn nu 93 gesloten interacties, 68 ingevulde antwoordvormen, 68 bevestigde itemaantallen en 25 onbevestigde formulieren. Wacht op de CI-run voor deze laatste correctie.
+
+### 32.47 V8-builder en datavalidatie geslaagd (2026-12-11)
+
+Workflowrun **#3281** op PR-head `b96fe8c33842f6e6258566d58c3e11927950ccf4` heeft de volledige `validate`-job succesvol afgerond. Daarmee zijn bevestigd:
+- sitevalidatie met 68 expliciete antwoordvormen, 68 bijbehorende aantallen onderdelen en 25 onbevestigde vormen;
+- syntaxis van de dataset-builder;
+- byte-voor-byte reproduceerbaarheid van `exam-data/bioscope-2023-2026.json` vanuit de vastgezette Examenverwerker-bron;
+- validatie van examenfragmenten en bronafbeeldingen;
+- bibliotheekrelevantie-audit en syntaxcontrole van de beheerinterface.
+
+De homepage-browser- en browser-practical-jobs zijn nog bezig. De run is daarom nog niet volledig geslaagd; de browserpraktijktest en screenshots moeten nog worden gecontroleerd. PR #49 blijft draft en niet samengevoegd.
