@@ -178,3 +178,7 @@ Havo 2023 tijdvak 2 is volledig gerubriceerd (46/46 vragen). Samen met havo 2023
 Vwo-examens uit 2023 worden gerubriceerd aan de hand van de afzonderlijke historische CvTE-syllabus *Biologie vwo 2023*, versie 2. De vwo-codes verschillen op onderdelen van havo (bijvoorbeeld D5 voor interactie in ecosystemen en E3 voor voortplanting van het organisme). Gebruik voor vwo dus nooit de havo-syllabus of havo-eindtermcodes.
 
 Vwo 2023 tijdvak 1 vragen 1–10 zijn ingedeeld. De totale dataset bevat 623 geclassificeerde vragen en 68 nog niet geclassificeerde vragen. Datasetversie `2026-12-12-v19`.
+
+
+
+De rubricering voor vwo 2023 tijdvak 1 is uitgebreid tot en met vraag 20. De totale database bevat 633 geclassificeerde vragen en 58 nog niet geclassificeerde vragen. Datasetversie `2026-12-12-v20`.
