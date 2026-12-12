@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "dataVersion": "2026-12-12-v11",
+  "dataVersion": "2026-12-12-v12",
   "source": {
     "repository": "aadpors/biologie-in-ontwikkeling",
     "branch": "bouw/examenverwerker-0.19-voorzichtig",
@@ -11,7 +11,7 @@
     "learningDatasetPath": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
     "learningDatasetSha": "86f01fa55a15afcf2be469359794d9efa4c75244",
     "rubricPath": "scripts/exam-rubricering.json",
-    "rubricSha": "ecddab1f9a1181f334e8a99e34f4552cddfbeed4"
+    "rubricSha": "fbf5fcbd5846b63714537ed1f7bf83a897fd468c"
   },
   "totals": {
     "examCount": 16,
@@ -19,8 +19,8 @@
     "contextFragmentCount": 346,
     "contextGroupCount": 97,
     "questionImageCount": 691,
-    "classifiedQuestionCount": 559,
-    "unclassifiedQuestionCount": 132,
+    "classifiedQuestionCount": 567,
+    "unclassifiedQuestionCount": 124,
     "questionTypeMismatchCount": 19
   },
   "audit": {
@@ -30,8 +30,8 @@
     "contextFragmentIdsMatchReviewedContextRecords": true,
     "questionAndAnswerRecordsJoinedByQuestionNumber": true,
     "allQuestionNumbersBelongToExactlyOneContextGroup": true,
-    "themeRubricExactMatches": 559,
-    "unclassified2023Questions": 132,
+    "themeRubricExactMatches": 567,
+    "unclassified2023Questions": 124,
     "answerTypeConflictsPreserved": true,
     "automaticGradingOnlyForSingleLetterAnswers": true,
     "questionImageOverrides": {
@@ -10507,11 +10507,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "B",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Stofwisseling en energie",
+        "concept": "Stofwisseling van de cel",
+        "end": "B2 · Stofwisseling van de cel",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-06",
@@ -10548,11 +10548,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Evolutie en erfelijkheid",
+        "concept": "Selectie",
+        "end": "F1 · Selectie",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-06",
@@ -10590,11 +10590,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Evolutie en erfelijkheid",
+        "concept": "Soortvorming",
+        "end": "F2 · Soortvorming",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-06",
@@ -10631,11 +10631,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Evolutie en erfelijkheid",
+        "concept": "Soortvorming",
+        "end": "F2 · Soortvorming",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-06",
@@ -10673,11 +10673,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Stofwisseling en transport",
+        "concept": "Stofwisseling van het organisme",
+        "end": "B3 · Stofwisseling van het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-07",
@@ -10736,11 +10736,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "A",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Stofwisseling en transport",
+        "concept": "Stofwisseling van het organisme",
+        "end": "B3 · Stofwisseling van het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-07",
@@ -10794,11 +10794,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "C",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Biologische vaardigheden",
+        "concept": "Onderzoeken",
+        "end": "A5 · Onderzoeken",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-07",
@@ -10856,11 +10856,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "C",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Biologische vaardigheden",
+        "concept": "Onderzoeken",
+        "end": "A5 · Onderzoeken",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-07",
