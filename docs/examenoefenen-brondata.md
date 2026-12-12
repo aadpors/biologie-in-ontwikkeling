@@ -138,3 +138,13 @@ Bij de visuele controle van de definitieve vraagfragmenten bleek de standaardsel
 De dataset-builder bevat nu een expliciete selectieoverride voor examen `dec33635fcfd2ac1562f`, vraag 32. De dataset verwijst naar die complete afbeelding. De datasetversie is verhoogd naar `2026-12-11-v10`. De Chromium-regressietest controleert zowel de exacte afbeeldingsselectie als een minimale afbeeldingshoogte, zodat terugval naar de onvolledige uitsnede wordt gedetecteerd.
 
 De broncommit, officiële antwoordmodeltekst en antwoordvorm zijn niet gewijzigd. De correctie betreft uitsluitend de keuze van het reeds aanwezige, volledige vraagfragment.
+
+
+
+## Havo 2023-rubricering
+
+Voor alle havo-examens uit 2023 wordt de historische CvTE-syllabus *Biologie havo 2023*, versie 2 (21 juni 2021), gebruikt. De eindtermcodes zijn dus de codes uit die syllabus (onder meer A5, A8, B2, B3, B4, B5, B7, B8, C1, D4, E4, F1 en F2), niet de hernummerde codes uit 2024–2026.
+
+Havo 2023 tijdvak 1 is volledig gerubriceerd: 48 van de 48 vragen. De brongecontroleerde koppelingen zijn opgenomen in `scripts/exam-rubricering.json` en in de genormaliseerde database. De datasetversie is `2026-12-12-v13`; in totaal zijn 567 van de 691 vragen geclassificeerd en blijven 124 vragen uit 2023 nog open.
+
+De eerste tien vragen zijn bij een expliciete audit alsnog gecorrigeerd naar de historische eindtermcodes. De thema- en conceptlabels zijn daarbij behouden. De laatste batch (vragen 41–48) is rechtstreeks aan de officiële opgaven, het correctievoorschrift en de historische syllabus getoetst.
