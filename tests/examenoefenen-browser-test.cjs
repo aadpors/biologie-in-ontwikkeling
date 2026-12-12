@@ -96,7 +96,7 @@ fs.mkdirSync("artifacts", { recursive: true });
       "Vraagfragmenten mogen op desktop niet groter dan hun bronresolutie worden uitgerekt: " + JSON.stringify(questionImageLayout));
     assert.equal(await firstQuestionImage.locator("xpath=..").getAttribute("href"), questionImageState.src);
     assert.equal(await firstGroup.locator(".question-fragment").first().locator("figcaption a").getAttribute("href"), questionImageState.src);
-    await page.locator(".context-fragment img, .question-fragment img").evaluateAll(images => Promise.all(images.map(img => { img.loading = "eager"; return img.decode(); })));
+    await firstGroup.locator(".context-fragment img, .question-fragment img").evaluateAll(images => Promise.all(images.map(img => { img.loading = "eager"; return img.decode(); })));
     await page.screenshot({ path: "artifacts/examenoefenen-desktop.png", fullPage: true });
     // Capture the untouched initial state on a narrow phone viewport before interaction tests.
     await page.setViewportSize({ width: 390, height: 844 });
