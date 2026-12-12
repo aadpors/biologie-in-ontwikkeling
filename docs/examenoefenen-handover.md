@@ -647,3 +647,31 @@ Commits:
 - Workflow `ab3bf13`.
 
 De v22- en v23-CI-runs moeten nog worden gecontroleerd. De browser-practical test blijft een open punt zolang de Chromium-oefentest niet expliciet succesvol afrondt.
+
+
+
+### Zestiende rubriceringsbatch: vwo 2023 tijdvak 2 vragen 11–20 (2026-12-12)
+
+Vragen 11–20 zijn beoordeeld aan de hand van de officiële opgaven (pp. 7–12), het correctievoorschrift (pp. 6–8) en de historische syllabus biologie vwo 2023 versie 2.
+
+Toegekende koppelingen:
+- Q11: C1 — Zelforganisatie van cellen (hybridomacel en blijvende celdeling).
+- Q12–Q13: B5 — Afweer van het organisme (vaccin, antistoffen en immunisatie).
+- Q14: C3 — Zelforganisatie van ecosystemen (climaxsoorten).
+- Q15: F2 — Soortvorming (selectie en adaptatie van kiemingsgedrag).
+- Q16: D5 — Interactie in ecosystemen (mycorrhiza en mutualisme).
+- Q17–Q19: B3 — Stofwisseling van het organisme (dissimilatie, watertransport en xyleem).
+- Q20: D2 — Cellulaire interactie (ABA-receptor en signaalcascade in sluitcellen).
+
+De rubricering telt nu 672 geclassificeerde vragen en 19 nog niet geclassificeerde vragen. Datasetversie `2026-12-12-v24`.
+
+Commits:
+- Rubricering `8ec908f`.
+- Dataset `ac82acd`.
+- Builder `a34bc94`.
+- Validator `3d598e7`.
+- Browserasserties `ff88675`.
+- Examenoefenpagina `2e75f9b`.
+- Workflow `547b624`.
+
+De v23- en v24-CI-runs moeten nog worden gecontroleerd. De browser-practical test blijft een open punt zolang de Chromium-oefentest niet expliciet succesvol afrondt.
