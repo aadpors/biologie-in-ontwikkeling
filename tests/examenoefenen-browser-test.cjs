@@ -379,7 +379,10 @@ fs.mkdirSync("artifacts", { recursive: true });
       const groupIndex = await page.evaluate(id =>
         window.BioScopeExam.getFilteredGroups().findIndex(group => group.questionIds.includes(id)), questionId);
       assert.ok(groupIndex >= 0, "De contextgroep van " + questionId + " moet beschikbaar zijn");
-      await page.locator("#groupDots .context-dot").nth(groupIndex).click({ timeout: 8000 });
+      const currentGroupIndex = await page.evaluate(() => window.BioScopeExam.snapshot().currentIndex);
+      if (currentGroupIndex !== groupIndex) {
+        await page.locator("#groupDots .context-dot").nth(groupIndex).click({ timeout: 8000 });
+      }
       const card = page.locator('.question-item[data-question-id="' + questionId + '"]');
       assert.equal(await card.count(), 1, questionId + " moet precies eenmaal worden getoond");
       return card;
