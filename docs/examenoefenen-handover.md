@@ -96,3 +96,19 @@ Workflow #3309 draait op testcommit `b9a26f69b140ef19b9210d021862ed28ecb8b7d7`. 
 
 Na afronding: controleer de browser-jobuitkomst en de geüploade screenshots. Als de praktische test opnieuw vastloopt, voeg per controlefase voortgangslogging toe om de precieze trage stap te lokaliseren; verhoog niet blind de time-out en schrap geen bron-/interactieasserties.
 
+
+
+### Browsercontrole #3309 en tweede optimalisatie (2026-12-12)
+
+Workflowrun #3309 op commit `b9a26f69b140ef19b9210d021862ed28ecb8b7d7` is afgerond met:
+- `validate`: geslaagd; de datasetbuilder is opnieuw uitgevoerd en de gegenereerde dataset kwam byte-voor-byte overeen met de vastgezette Examenverwerker-bron.
+- `homepage-browser`: geslaagd.
+- `browser-practical`: opnieuw geannuleerd op de ingestelde limiet van 20 minuten. De Chromium-test gaf geen assertion-fout vóór de afbreking; de runner werd na exact circa 20 minuten gestopt.
+
+Het screenshotartifact van #3309 is opgehaald en visueel bekeken. De desktopweergave toont de nieuwe contextgerichte opzet, de filters, 97 contextgroepen, contextfragmenten, bronpagina-PDF-links, vraagkaarten en antwoordvelden. De mobiele startweergave is ook aanwezig. Dit is een bruikbare eerste visuele controle, maar geen vervanging voor het afronden van de functionele interactietest. De screenshots bevatten nog niet de aparte testweergave van VWO 2026-II vraag 32.
+
+Nieuwe optimalisatie in commit `789740f2127ce0b4171e4c4f6ffa6e3ecc2c87a5`: `openQuestionById` vergelijkt nu eerst de gevraagde contextgroep met de al actieve groep en klikt alleen wanneer de groep daadwerkelijk moet wisselen. Bij meerdere gecontroleerde vragen uit dezelfde contextgroep vervalt zo de overbodige her-render en navigatie. Alle vraagtype-, antwoordvorm-, opslag- en bronasserties blijven behouden.
+
+**Actuele status:** wacht op de CI-run voor commit `789740f`. Als de praktische test opnieuw de limiet bereikt, splitsen we de browsercontrole per onafhankelijk testonderdeel in plaats van assertions te verwijderen. De visuele screenshots van #3309 zijn alleen een tussentijdse beoordeling.
+
+**Nog niet vrijgegeven voor gebruik:** PR #49 blijft draft en niet samengevoegd. Er is nog geen afzonderlijke interactieve preview gepubliceerd. De selectieherkomst van de afbeelding voor VWO 2026-II vraag 32 blijft een afzonderlijk open broncontrolepunt; zie de eerdere waarschuwing hierboven.
