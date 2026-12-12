@@ -285,7 +285,7 @@ const sourceExams = [...learning.exams].sort((a, b) =>
 assert.equal(manifest.file_count, 4772, "De gebruikte broninventaris wijkt af; controleer of de volledige synchronisatiebranch is uitgecheckt");
 assert.equal(manifest.files.length, manifest.file_count, "Het bronmanifest bevat niet het opgegeven aantal bestanden");
 assert.equal(sourceExams.length, 16, "De gepubliceerde bronset moet zestien volledig verwerkte examens bevatten");
-assert.equal(rubricByKey.size, 567, "De rubricering moet 559 unieke vraagkoppelingen bevatten");
+assert.equal(rubricByKey.size, 567, "De rubricering moet 567 unieke vraagkoppelingen bevatten");
 
 const exams = [];
 const contextGroups = [];
