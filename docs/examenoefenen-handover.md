@@ -358,3 +358,31 @@ Bronnen:
 - Historische syllabus biologie havo 2023, versie 2: https://www.examenblad.nl/2023/havo/documenten/syllabus-biologie-havo
 
 PR #49 blijft draft. `main` en de live website zijn niet gewijzigd.
+
+
+
+### Zesde rubriceringsbatch: havo 2023 tijdvak 2 vragen 1–10 (2026-12-12)
+
+De eerste tien vragen van havo 2023 tijdvak 2 zijn beoordeeld aan de hand van de officiële opgaven (pp. 2–6), het officiële correctievoorschrift (pp. 5–7) en de historische syllabus biologie havo 2023 versie 2.
+
+Toegekende koppelingen:
+- Q1–Q2: E4 — Erfelijke eigenschap (recessieve overerving, autosomaal/X-chromosomaal).
+- Q3: B4 — Zelfregulatie van het organisme (warmteverlies en energiebehoefte).
+- Q4–Q5: E4 — Erfelijke eigenschap (overerving en nadelige erfelijke kenmerken bij designerkatten).
+- Q6: B5 — Afweer van het organisme (lymfeknoop).
+- Q7: B3 — Stofwisseling van het organisme (longvolumes en ademhaling).
+- Q8: A9 — Waarderen en oordelen (medisch-ethische afweging bij experimenteel onderzoek).
+- Q9: B5 — Afweer van het organisme (Mantoux-test en immunologisch geheugen).
+- Q10: B2 — Stofwisseling van de cel (lysosomen en golgi-systeem).
+
+De tien records hebben provenance `reviewed-rubric-2023`. De rubricering is uitgebreid van 567 naar 577; er blijven 114 vragen ongeclassificeerd. Dataset, builder, validator, browsertest, examenoefenpagina en workflow zijn bijgewerkt naar `2026-12-12-v14`.
+
+Bronnen:
+- Officiële opgaven: https://www.examenblad.nl/2023/havo/documenten/cse-2/ha-1018-a-23-2-o
+- Officieel correctievoorschrift: https://www.examenblad.nl/2023/havo/documenten/cse-2/ha-1018-a-23-2-c
+- Historische syllabus: https://www.examenblad.nl/2023/havo/documenten/syllabus-biologie-havo
+
+Commits:
+- Rubricering `f4f7707`, dataset `5aa00fe`, builder `a09cc07`, validator `e0a27ba`, browserasserties `d1616e9`, pagina `3195274`, workflow `525eb62`.
+
+De definitieve CI-validatie van v14 moet nog worden gecontroleerd. PR #49 blijft draft; `main` en de live website zijn niet gewijzigd.
