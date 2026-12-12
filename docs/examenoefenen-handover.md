@@ -675,3 +675,30 @@ Commits:
 - Workflow `547b624`.
 
 De v23- en v24-CI-runs moeten nog worden gecontroleerd. De browser-practical test blijft een open punt zolang de Chromium-oefentest niet expliciet succesvol afrondt.
+
+
+
+### Zeventiende rubriceringsbatch: vwo 2023 tijdvak 2 vragen 21–30 (2026-12-12)
+
+Vragen 21–30 zijn gecontroleerd aan de hand van de officiële opgaven (pp. 12–16), het correctievoorschrift (pp. 8–10) en de historische syllabus biologie vwo 2023 versie 2.
+
+Toegekende koppelingen:
+- Q21: D5 — Interactie in ecosystemen (ondergrondse parasitaire delen en lang kiemkrachtige zaden).
+- Q22: B8 — Regulatie van ecosystemen (stikstofbinding door vlinderbloemigen).
+- Q23: A5 — Onderzoeken (veldexperiment en netto primaire productie).
+- Q24: D5 — Interactie in ecosystemen (strategieën rond gastheer-parasietrelatie).
+- Q25: F1 — Selectie (puntmutatie en gevolgen voor het β-globine-gen).
+- Q26–Q30: B3 — Stofwisseling van het organisme (longcirculatie, vetvertering, bloedtransfusie, bloedcelvorming en zuurstofafgifte).
+
+De rubricering telt nu 682 geclassificeerde vragen en 9 nog niet geclassificeerde vragen. Datasetversie `2026-12-12-v25`.
+
+Commits:
+- Rubricering `c7232f5`.
+- Dataset `7cd00bc`.
+- Builder `4e08627`.
+- Validator `b0c6896`.
+- Browserasserties `c3e41bc`.
+- Examenoefenpagina `e59b1d8`.
+- Workflow `7c87ccf`.
+
+De v24- en v25-CI-runs moeten nog worden gecontroleerd. De browser-practical test blijft een open punt zolang de Chromium-oefentest niet expliciet succesvol afrondt.
