@@ -589,3 +589,32 @@ Commits:
 - Workflow `253644d`.
 
 De v20- en v21-CI-runs moeten nog worden gecontroleerd. De browser-practical test blijft een open punt zolang de Chromium-oefentest niet expliciet succesvol afrondt.
+
+
+
+### Veertiende rubriceringsbatch: vwo 2023 tijdvak 1 vragen 31–39 (2026-12-12)
+
+Vragen 31–39 zijn gecontroleerd aan de hand van de officiële opgaven (pp. 18–23), het correctievoorschrift (pp. 10–13) en de historische syllabus biologie vwo 2023 versie 2.
+
+Toegekende koppelingen:
+- Q31: F2 — Soortvorming (convergente evolutie in fylogenetische context).
+- Q32: F1 — Selectie (mutaties in het receptor-gen en aminozuurveranderingen).
+- Q33: A8 — Natuurwetenschappelijk instrumentarium (interpretatie van responsgrafieken).
+- Q34: B3 — Stofwisseling van het organisme (transportvaten en voortgezette assimilatie).
+- Q35: B2 — Stofwisseling van de cel (ATP en NADPH bij fotosynthese).
+- Q36–Q37: B8 — Regulatie van ecosystemen (fosforkringloop en bemesting).
+- Q38: D5 — Interactie in ecosystemen (beperkende factor en tolerantie).
+- Q39: A5 — Onderzoeken (opzet van een experiment met waterplanten).
+
+Vwo 2023 tijdvak 1 is nu volledig gerubriceerd (39/39). Samen met havo tijdvak 1 en 2 zijn 133 van de 172 vragen uit 2023 geclassificeerd; 39 vragen uit vwo tijdvak 2 blijven over. Datasetversie `2026-12-12-v22`.
+
+Commits:
+- Rubricering `1129a70`.
+- Dataset `f744ae5`.
+- Builder `160230b`.
+- Validator `9ff1966`.
+- Browserasserties `bc884b1`.
+- Examenoefenpagina `997ce51`.
+- Workflow `1b1f607`.
+
+CI voor v21 en v22 moet nog worden gecontroleerd. De browser-practical test blijft een open punt zolang de Chromium-oefentest niet expliciet succesvol afrondt. PR #49 blijft draft; `main` en de live website zijn niet gewijzigd.
