@@ -501,3 +501,31 @@ Commits:
 - Workflow `58d9d7c`.
 
 CI voor v17 en v18 moet nog worden gecontroleerd. De browser-practical test blijft een open punt zolang de Chromium-oefentest niet expliciet succesvol afrondt. PR #49 blijft draft; `main` en de live website zijn niet gewijzigd.
+
+
+
+### Elfde rubriceringsbatch: vwo 2023 tijdvak 1 vragen 1–10 (2026-12-12)
+
+De rubricering van de vwo-examens gebruikt de eigen historische CvTE-syllabus *Biologie vwo 2023*, versie 2 (21 juni 2021). De vwo-syllabus wijkt op onderdelen af van havo; onder meer D5 (niet D4), E3 (niet E4) en het CE-deel van B1/C1 gelden volgens de vwo-specificatie. Er zijn dus geen havo-codes overgenomen.
+
+Vragen 1–10 zijn gecontroleerd aan de officiële opgaven (pp. 2–8), het correctievoorschrift (pp. 5–7) en de vwo-syllabus:
+- Q1–Q3: B3 — Stofwisseling van het organisme (zuurstofopname, diffusie en spiervezels).
+- Q4: B2 — Stofwisseling van de cel (ATP-productie en melkzuurvorming).
+- Q5: B3 — Stofwisseling van het organisme (vertering en opname van voedingsstoffen).
+- Q6: B4 — Zelfregulatie van het organisme (rillingen en autonome/animale regulatie).
+- Q7: B3 — Stofwisseling van het organisme (filtratie en transport in haarvaten).
+- Q8: E3 — Voortplanting van het organisme (doorgifte van genetische modificatie via geslachtscellen).
+- Q9–Q10: B1 — Eiwitsynthese (transcriptiefactoren, transcriptie en splicing).
+
+De rubricering telt nu 623 geclassificeerde vragen en 68 nog niet geclassificeerde vragen. Datasetversie `2026-12-12-v19`.
+
+Commits:
+- Rubricering `603597b`.
+- Dataset `8a8761b`.
+- Builder `6ceed6b`.
+- Validator `80f6579`.
+- Browserasserties `9e91777`.
+- Examenoefenpagina `92a9aee`.
+- Workflow `80cd2f6`.
+
+De v18- en v19-CI-runs moeten nog worden gecontroleerd. De browser-practical test blijft een open punt zolang de Chromium-oefentest niet expliciet succesvol afrondt. PR #49 blijft draft; `main` en de live website zijn niet gewijzigd.
