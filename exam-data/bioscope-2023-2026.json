@@ -19,8 +19,8 @@
     "contextFragmentCount": 346,
     "contextGroupCount": 97,
     "questionImageCount": 691,
-    "classifiedQuestionCount": 529,
-    "unclassifiedQuestionCount": 162,
+    "classifiedQuestionCount": 539,
+    "unclassifiedQuestionCount": 152,
     "questionTypeMismatchCount": 19
   },
   "audit": {
@@ -30,8 +30,8 @@
     "contextFragmentIdsMatchReviewedContextRecords": true,
     "questionAndAnswerRecordsJoinedByQuestionNumber": true,
     "allQuestionNumbersBelongToExactlyOneContextGroup": true,
-    "themeRubricExactMatches": 529,
-    "unclassified2023Questions": 162,
+    "themeRubricExactMatches": 539,
+    "unclassified2023Questions": 152,
     "answerTypeConflictsPreserved": true,
     "automaticGradingOnlyForSingleLetterAnswers": true,
     "questionImageOverrides": {
@@ -9048,11 +9048,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Stofwisseling en transport",
+        "concept": "Stofwisseling van het organisme",
+        "end": "B3 · Stofwisseling van het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-02",
@@ -9089,11 +9089,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Ecologie en ecosystemen",
+        "concept": "Regulatie van ecosystemen",
+        "end": "B8 · Regulatie van ecosystemen",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-02",
@@ -9130,11 +9130,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Ecologie en ecosystemen",
+        "concept": "Regulatie van ecosystemen",
+        "end": "B8 · Regulatie van ecosystemen",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-02",
@@ -9172,11 +9172,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Stofwisseling en transport",
+        "concept": "Stofwisseling van het organisme",
+        "end": "B3 · Stofwisseling van het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-03",
@@ -9234,11 +9234,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "D",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Stofwisseling en transport",
+        "concept": "Stofwisseling van het organisme",
+        "end": "B3 · Stofwisseling van het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-03",
@@ -9275,11 +9275,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Regeling en homeostase",
+        "concept": "Zelfregulatie van het organisme",
+        "end": "B4 · Zelfregulatie van het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-03",
@@ -9317,11 +9317,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Regeling en homeostase",
+        "concept": "Zelfregulatie van het organisme",
+        "end": "B4 · Zelfregulatie van het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-03",
@@ -9359,11 +9359,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Regeling en homeostase",
+        "concept": "Zelfregulatie van het organisme",
+        "end": "B4 · Zelfregulatie van het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-03",
@@ -9400,11 +9400,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Stofwisseling en transport",
+        "concept": "Stofwisseling van het organisme",
+        "end": "B3 · Stofwisseling van het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-03",
@@ -9458,11 +9458,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "B",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Regeling en homeostase",
+        "concept": "Waarneming door het organisme",
+        "end": "B7 · Waarneming door het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-03",
