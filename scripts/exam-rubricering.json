@@ -3112,5 +3112,65 @@
     "theme": "Evolutie en erfelijkheid",
     "concept": "Soortvorming",
     "end": "P4 · Soortvorming"
+  },
+  {
+    "id": "ha23t1-open-1",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Soortvorming",
+    "end": "P4 · Soortvorming"
+  },
+  {
+    "id": "ha23t1-mcq-2",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "P1 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "ha23t1-open-3",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "P1 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "ha23t1-open-4",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "P1 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "ha23t1-open-5",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "P1 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "ha23t1-mcq-6",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "O1 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-open-7",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Interactie in ecosystemen",
+    "end": "P3 · Interactie in ecosystemen"
+  },
+  {
+    "id": "ha23t1-open-8",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "P1 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "ha23t1-open-9",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "P1 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "ha23t1-mcq-10",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "P1 · Regulatie van ecosystemen"
   }
 ]
