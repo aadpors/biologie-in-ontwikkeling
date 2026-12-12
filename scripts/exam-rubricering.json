@@ -3970,5 +3970,65 @@
     "theme": "Cellen en celprocessen",
     "concept": "Eiwitsynthese",
     "end": "B1 · Eiwitsynthese"
+  },
+  {
+    "id": "vw23t2-open-11",
+    "theme": "Cellen en celprocessen",
+    "concept": "Zelforganisatie van cellen",
+    "end": "C1 · Zelforganisatie van cellen"
+  },
+  {
+    "id": "vw23t2-mcq-12",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "vw23t2-open-13",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "vw23t2-open-14",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Zelforganisatie van ecosystemen",
+    "end": "C3 · Zelforganisatie van ecosystemen"
+  },
+  {
+    "id": "vw23t2-open-15",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Soortvorming",
+    "end": "F2 · Soortvorming"
+  },
+  {
+    "id": "vw23t2-mcq-16",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Interactie in ecosystemen",
+    "end": "D5 · Interactie in ecosystemen"
+  },
+  {
+    "id": "vw23t2-open-17",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t2-open-18",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t2-open-19",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t2-mcq-20",
+    "theme": "Cellen en celprocessen",
+    "concept": "Cellulaire interactie",
+    "end": "D2 · Cellulaire interactie"
   }
 ]
