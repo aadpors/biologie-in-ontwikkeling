@@ -214,15 +214,19 @@ fs.mkdirSync("artifacts", { recursive: true });
       items.every(item => item.dataset.year === "2023" && item.dataset.theme === "")), true);
     assert.equal(await page.locator(".question-tag.unclassified").count(), await page.locator(".question-item").count(), "Alle getoonde vragen uit de huidige contextgroep moeten als niet ingedeeld zijn gemarkeerd");
 
-    // Context navigation moves between groups, never between individual questions.
+    // Context navigation moves between groups and returns the new context heading to the viewport top.
     await page.locator("#resetFilters").click();
     const firstId = await page.locator(".context-group").getAttribute("data-context-id");
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.locator("#nextContext").click();
     const secondId = await page.locator(".context-group").getAttribute("data-context-id");
     assert.notEqual(secondId, firstId);
-    assert.match(await page.locator("#contextNavLabel").innerText(), /^Contextgroep 2 \//);
+    assert.match(await page.locator("#contextNavLabel").innerText(), /^Contextgroep 2 \/);
+    await page.waitForFunction(() => Math.abs(document.querySelector("#contextStage").getBoundingClientRect().top - 18) < 70);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.locator("#previousContext").click();
     assert.equal(await page.locator(".context-group").getAttribute("data-context-id"), firstId);
+    await page.waitForFunction(() => Math.abs(document.querySelector("#contextStage").getBoundingClientRect().top - 18) < 70);
 
     // Closed questions are a separate interaction type and retain their answer form.
     await page.locator("#questionType").selectOption("gesloten");
