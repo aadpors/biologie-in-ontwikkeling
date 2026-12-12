@@ -118,10 +118,10 @@ assert.deepEqual(new Set(groupMembership), new Set(sourceQuestionById.keys()), '
 
 const classifiedQuestions = sourceDataset.questions.filter(question => question.classification.status === 'classified');
 const unclassifiedQuestions = sourceDataset.questions.filter(question => question.classification.status === 'not_classified');
-assert.equal(classifiedQuestions.length, 519, 'De exacte rubric-crosswalk voor 2024–2026 moet 519 vragen bevatten');
-assert.equal(unclassifiedQuestions.length, 172, 'De 172 vragen uit 2023 moeten expliciet als nog niet ingedeeld blijven staan');
-assert.ok(unclassifiedQuestions.every(question => question.year === 2023), 'Alleen de vragen uit 2023 mogen nog niet thematisch ingedeeld zijn');
-assert.ok(classifiedQuestions.every(question => question.year >= 2024), 'Thema-/conceptkoppelingen mogen niet op verkeerde vraagjaren worden toegepast');
+assert.equal(classifiedQuestions.length, 549, 'De brongecontroleerde rubricering moet 549 vragen bevatten');
+assert.equal(unclassifiedQuestions.length, 142, 'De 142 nog niet thematisch ingedeelde vragen uit 2023 moeten expliciet open blijven');
+assert.ok(unclassifiedQuestions.every(question => question.year === 2023), 'Alleen vragen uit 2023 mogen nog niet thematisch ingedeeld zijn');
+assert.ok(classifiedQuestions.every(question => question.year >= 2024 || (question.year === 2023 && question.classification.source === 'reviewed-rubric-2023')), 'Rubriceringen uit 2023 moeten expliciet brongecontroleerd zijn');
 assert.equal(sourceDataset.questions.filter(question => question.classificationConflict).length, 19,
   'De 19 verschillen tussen vraagtype- en antwoordtypevelden moeten zichtbaar in de brondata-audit blijven');
 
