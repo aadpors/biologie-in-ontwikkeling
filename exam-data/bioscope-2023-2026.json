@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "dataVersion": "2026-12-12-v15",
+  "dataVersion": "2026-12-12-v16",
   "source": {
     "repository": "aadpors/biologie-in-ontwikkeling",
     "branch": "bouw/examenverwerker-0.19-voorzichtig",
@@ -11,7 +11,7 @@
     "learningDatasetPath": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
     "learningDatasetSha": "86f01fa55a15afcf2be469359794d9efa4c75244",
     "rubricPath": "scripts/exam-rubricering.json",
-    "rubricSha": "afd642c7487dfb83a5e2c92620fba164fde59511"
+    "rubricSha": "e66104a68d04003055ad2c443932a10c8b004ce7"
   },
   "totals": {
     "examCount": 16,
@@ -19,8 +19,8 @@
     "contextFragmentCount": 346,
     "contextGroupCount": 97,
     "questionImageCount": 691,
-    "classifiedQuestionCount": 587,
-    "unclassifiedQuestionCount": 104,
+    "classifiedQuestionCount": 597,
+    "unclassifiedQuestionCount": 94,
     "questionTypeMismatchCount": 19
   },
   "audit": {
@@ -30,8 +30,8 @@
     "contextFragmentIdsMatchReviewedContextRecords": true,
     "questionAndAnswerRecordsJoinedByQuestionNumber": true,
     "allQuestionNumbersBelongToExactlyOneContextGroup": true,
-    "themeRubricExactMatches": 587,
-    "unclassified2023Questions": 104,
+    "themeRubricExactMatches": 597,
+    "unclassified2023Questions": 94,
     "answerTypeConflictsPreserved": true,
     "automaticGradingOnlyForSingleLetterAnswers": true,
     "questionImageOverrides": {
@@ -11847,11 +11847,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Stofwisseling en transport",
+        "concept": "Stofwisseling van het organisme",
+        "end": "B3 · Stofwisseling van het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7460367b61ceebaac46b-context-04",
@@ -11888,11 +11888,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Biologische vaardigheden",
+        "concept": "Natuurwetenschappelijk instrumentarium",
+        "end": "A8 · Natuurwetenschappelijk instrumentarium",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7460367b61ceebaac46b-context-04",
@@ -11960,11 +11960,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "C",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Stofwisseling en transport",
+        "concept": "Stofwisseling van het organisme",
+        "end": "B3 · Stofwisseling van het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7460367b61ceebaac46b-context-04",
@@ -12023,11 +12023,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "B",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Evolutie en erfelijkheid",
+        "concept": "Soortvorming",
+        "end": "F2 · Soortvorming",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7460367b61ceebaac46b-context-04",
@@ -12065,11 +12065,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Stofwisseling en transport",
+        "concept": "Stofwisseling van het organisme",
+        "end": "B3 · Stofwisseling van het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7460367b61ceebaac46b-context-04",
@@ -12106,11 +12106,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Regeling en homeostase",
+        "concept": "Zelfregulatie van het organisme",
+        "end": "B4 · Zelfregulatie van het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7460367b61ceebaac46b-context-04",
@@ -12147,11 +12147,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Regeling en homeostase",
+        "concept": "Zelfregulatie van het organisme",
+        "end": "B4 · Zelfregulatie van het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7460367b61ceebaac46b-context-04",
@@ -12209,11 +12209,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "B",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Ecologie en ecosystemen",
+        "concept": "Interactie in ecosystemen",
+        "end": "D4 · Interactie in ecosystemen",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7460367b61ceebaac46b-context-04",
@@ -12251,11 +12251,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Ecologie en ecosystemen",
+        "concept": "Regulatie van ecosystemen",
+        "end": "B8 · Regulatie van ecosystemen",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7460367b61ceebaac46b-context-05",
@@ -12313,11 +12313,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "B",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Ecologie en ecosystemen",
+        "concept": "Interactie in ecosystemen",
+        "end": "D4 · Interactie in ecosystemen",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7460367b61ceebaac46b-context-05",
