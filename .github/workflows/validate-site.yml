@@ -305,7 +305,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: bioscope-examenoefenen-preview
-          path: bioscope-examenoefenen-preview.zip
+          path: preview-package/
           retention-days: 14
 
 
