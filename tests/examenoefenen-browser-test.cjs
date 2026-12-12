@@ -23,7 +23,7 @@ fs.mkdirSync("artifacts", { recursive: true });
     await waitForDataset();
     const datasetRequestUrl = await page.evaluate(() => performance.getEntriesByType("resource").map(entry => entry.name).find(url => url.includes("exam-data/bioscope-2023-2026.json")));
     assert.ok(datasetRequestUrl, "De nieuwe examendatabase moet als resource worden geladen");
-    assert.equal(new URL(datasetRequestUrl).searchParams.get("v"), "2026-12-12-v15", "De cachekey moet overeenkomen met de dataversie");
+    assert.equal(new URL(datasetRequestUrl).searchParams.get("v"), "2026-12-12-v16", "De cachekey moet overeenkomen met de dataversie");
     await page.waitForFunction(() => document.querySelectorAll("#groupDots .context-dot").length === 97);
 
     const initial = await page.evaluate(() => window.BioScopeExam.snapshot());
@@ -208,7 +208,7 @@ fs.mkdirSync("artifacts", { recursive: true });
     await page.locator("#resetFilters").click();
     await page.locator("#theme").selectOption("__unclassified__");
     filtered = await page.evaluate(() => window.BioScopeExam.snapshot());
-    assert.equal(filtered.filteredQuestions, 104, "Alleen de 104 nog niet thematisch ingedeelde vragen uit 2023 moeten overblijven");
+    assert.equal(filtered.filteredQuestions, 94, "Alleen de 94 nog niet thematisch ingedeelde vragen uit 2023 moeten overblijven");
     assert.equal(await page.locator("#concept").isDisabled(), true);
     assert.equal(await page.locator(".question-item").evaluateAll(items =>
       items.every(item => item.dataset.year === "2023" && item.dataset.theme === "")), true);
@@ -546,8 +546,8 @@ fs.mkdirSync("artifacts", { recursive: true });
       totalQuestions: 691,
       totalContextGroups: 97,
       contextFragments: 346,
-      classifiedQuestions: 587,
-      unclassified2023Questions: 104,
+      classifiedQuestions: 597,
+      unclassified2023Questions: 94,
       contextImage: contextImageState,
       questionImage: questionImageState,
       imageLayout: { context: contextImageLayout, question: questionImageLayout },
