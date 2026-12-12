@@ -198,3 +198,7 @@ De rubricering voor vwo 2023 tijdvak 2 is uitgebreid tot en met vraag 10. De tot
 
 
 De rubricering voor vwo 2023 tijdvak 2 is uitgebreid tot en met vraag 20. De totale database bevat 672 geclassificeerde vragen en 19 nog niet geclassificeerde vragen. Datasetversie `2026-12-12-v24`.
+
+
+
+De rubricering voor vwo 2023 tijdvak 2 is uitgebreid tot en met vraag 30. De totale database bevat 682 geclassificeerde vragen en 9 nog niet geclassificeerde vragen. Datasetversie `2026-12-12-v25`.
