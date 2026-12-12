@@ -47,7 +47,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .dot-legend span{display:inline-flex;align-items:center;gap:6px}
 .dot-key{width:8px;height:8px;border-radius:50%;background:#cbd5cc}
 .dot-key.partial{background:#98b47e}.dot-key.done{background:#43815b}.dot-key.active{background:var(--bs-forest)}
-.context-stage{display:grid;gap:15px}
+.context-stage{display:grid;gap:15px;scroll-margin-top:18px}
 .context-group{padding:clamp(15px,2.4vw,25px)}
 .context-group-heading{display:grid;gap:9px;padding-bottom:16px;border-bottom:1px solid var(--bs-line)}
 .context-kicker{display:flex;align-items:center;gap:8px;color:#52733d;font:750 10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
@@ -332,7 +332,7 @@ function renderDots(){
   const dot=document.createElement("button");dot.type="button";dot.className="context-dot";
   dot.title="Contextgroep "+(index+1)+": "+group.context.title+" · "+group.questions.length+" "+(group.questions.length===1?"vraag":"vragen");
   dot.setAttribute("aria-label",dot.title);
-  dot.addEventListener("click",()=>{state.currentIndex=index;render();});
+  dot.addEventListener("click",()=>{state.currentIndex=index;render();scrollToContextStart();});
   host.append(dot);
  });
  updateDotStates();
@@ -412,6 +412,12 @@ function render(){
  const questions=group.questions.map(renderQuestion).join("");
  $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'"><header class="context-group-heading"><div class="context-kicker">Contextgroep '+String(index).padStart(2,"0")+' · '+esc(group.examId)+'</div><h2>'+esc(group.context.title)+'</h2><p class="context-description">'+esc(group.context.description||"Bijbehorende examenvragen uit deze contextgroep.")+'</p>'+meta+'</header><div class="context-fragments">'+contextImages+'</div>'+contextSourceMarkup+'<div class="group-questions">'+questions+'</div></article>';
  bindQuestionControls(group);updateDotStates();
+}
+function scrollToContextStart(){
+ const stage=$("contextStage");
+ if(!stage||!state.filteredGroups.length)return;
+ const top=stage.getBoundingClientRect().top+window.scrollY-18;
+ window.scrollTo({top:Math.max(0,top),behavior:"smooth"});
 }
 function saveAnswer(id,value){state.answers[id]=value;writeStore("bioScopeExamAnswersV3",state.answers);}
 function setFeedback(q,card){
@@ -524,8 +530,8 @@ $("resetFilters").addEventListener("click",()=>{
  $("concept").disabled=false;updateConceptOptions("");
  state.currentIndex=0;localStorage.removeItem("bioScopeExamFiltersV3");applyFilters();
 });
-$("previousContext").addEventListener("click",()=>{if(state.currentIndex>0){state.currentIndex--;render();}});
-$("nextContext").addEventListener("click",()=>{if(state.currentIndex<state.filteredGroups.length-1){state.currentIndex++;render();}});
+$("previousContext").addEventListener("click",()=>{if(state.currentIndex>0){state.currentIndex--;render();scrollToContextStart();}});
+$("nextContext").addEventListener("click",()=>{if(state.currentIndex<state.filteredGroups.length-1){state.currentIndex++;render();scrollToContextStart();}});
 window.BioScopeExam={
  snapshot:()=>({totalQuestions:state.allQuestions.length,totalGroups:state.allGroups.length,filteredQuestions:selectedQuestions().length,filteredGroups:state.filteredGroups.length,currentIndex:state.currentIndex}),
  getCurrentGroup:()=>state.filteredGroups[state.currentIndex]||null,
