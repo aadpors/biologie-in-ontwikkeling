@@ -3640,5 +3640,41 @@
     "theme": "Evolutie en erfelijkheid",
     "concept": "Soortvorming",
     "end": "F2 · Soortvorming"
+  },
+  {
+    "id": "ha23t2-open-41",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Interactie in ecosystemen",
+    "end": "D4 · Interactie in ecosystemen"
+  },
+  {
+    "id": "ha23t2-open-42",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken"
+  },
+  {
+    "id": "ha23t2-open-43",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken"
+  },
+  {
+    "id": "ha23t2-open-44",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken"
+  },
+  {
+    "id": "ha23t2-mcq-45",
+    "theme": "Regeling en homeostase",
+    "concept": "Waarneming door het organisme",
+    "end": "B7 · Waarneming door het organisme"
+  },
+  {
+    "id": "ha23t2-mcq-46",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken"
   }
 ]
