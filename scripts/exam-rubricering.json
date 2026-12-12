@@ -3676,5 +3676,65 @@
     "theme": "Biologische vaardigheden",
     "concept": "Onderzoeken",
     "end": "A5 · Onderzoeken"
+  },
+  {
+    "id": "vw23t1-open-1",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t1-open-2",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t1-open-3",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t1-mcq-4",
+    "theme": "Stofwisseling en energie",
+    "concept": "Stofwisseling van de cel",
+    "end": "B2 · Stofwisseling van de cel"
+  },
+  {
+    "id": "vw23t1-closed-5",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t1-open-6",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "vw23t1-mcq-7",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t1-open-8",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Voortplanting van het organisme",
+    "end": "E3 · Voortplanting van het organisme"
+  },
+  {
+    "id": "vw23t1-closed-9",
+    "theme": "Cellen en celprocessen",
+    "concept": "Eiwitsynthese",
+    "end": "B1 · Eiwitsynthese"
+  },
+  {
+    "id": "vw23t1-closed-10",
+    "theme": "Cellen en celprocessen",
+    "concept": "Eiwitsynthese",
+    "end": "B1 · Eiwitsynthese"
   }
 ]
