@@ -291,3 +291,37 @@ Workflow #3337 op commit `34ead5d21845010e7a5b7e44b9e258447b6615bd` heeft het pr
 Workflow #3336 heeft `validate`, `homepage-browser` en `preview-package` succesvol afgerond. De uitgebreide `browser-practical`-test draait nog; workflow #3337 voert dezelfde controles opnieuw uit op de bijgewerkte zichtbare teller. Er wordt dus nog niet geclaimd dat alle praktische browserasserties groen zijn.
 
 Download en start de actuele preview volgens de README in artifact #3337. Live website en `main` blijven onaangeroerd; PR #49 blijft draft.
+
+
+
+### Vijfde rubriceringsbatch: havo 2023 tijdvak 1 vragen 41–48 (2026-12-12)
+
+Het examen havo 2023 tijdvak 1 eindigt bij vraag 48; met deze batch zijn alle 48 vragen van dit examen thematisch ingedeeld. De resterende acht vragen zijn gecontroleerd aan de hand van de officiële opgaven (pp. 20–24), het officiële correctievoorschrift (pp. 11–13) en de historische syllabus biologie havo 2023, versie 2 (21 juni 2021).
+
+Toegekende koppelingen:
+- Q41: B2 — Stofwisseling van de cel (anaerobe dissimilatie: omzetting van lactose in melkzuur).
+- Q42: F1 — Selectie (kunstmatige selectie bij het fokken en verlies van allelen/genetische variatie).
+- Q43–Q44: F2 — Soortvorming (onderscheid populatie/soort/geslacht en verwantschap afleiden uit een evolutionaire stamboom).
+- Q45–Q46: B3 — Stofwisseling van het organisme (uitscheidingsstelsel, nierbouw en route van een calcium-ion).
+- Q47–Q48: A5 — Onderzoeken (afhankelijke variabele en interpreteren van onderzoeksresultaten).
+
+Alle acht records zijn toegevoegd met provenance `reviewed-rubric-2023`. De historische eindtermcodes zijn gebruikt; de classificatie gebruikt dus niet de hernummerde domeincodes van 2024–2026.
+
+De havo 2023 tijdvak 1 reeks is nu compleet: vragen 1–48 zijn ingedeeld. De totale dataset bevat 567 geclassificeerde vragen en 124 nog niet geclassificeerde vragen. De genormaliseerde dataset, builder, validator, browserasserties, pagina-cacheversie en workflowversie zijn bijgewerkt naar `2026-12-12-v12`.
+
+Bronnen:
+- Officiële opgaven: [Examenblad – havo biologie 2023 tijdvak 1](https://www.examenblad.nl/2023/havo/documenten/cse-1/ha-1018-a-23-1-o), vragen 41–48, pp. 20–24.
+- Officieel correctievoorschrift: [Examenblad – havo biologie 2023 tijdvak 1 correctievoorschrift](https://www.examenblad.nl/2023/havo/documenten/cse-1/ha-1018-a-23-1-c), beoordelingsmodel vragen 41–48, pp. 11–13.
+- Historische syllabus: [CvTE – syllabus biologie havo 2023, versie 2](https://www.examenblad.nl/2023/havo/documenten/syllabus-biologie-havo), in het bijzonder B2 (p. 13–14), B3 (p. 15–16), F1/F2 (p. 24–26) en A5 (p. 9–10).
+
+Commits van deze batch:
+- Rubricering: `ee4e33b`.
+- Dataset: `ba1a50b`.
+- Builder: `482e1da`.
+- Validator: `8892ec4`.
+- Browserasserties: `435bfb5`.
+- Examenoefenpagina: `aee60f3`.
+- Workflowversie: `0e4cb7d`.
+
+CI moet nog aantonen dat de builder de dataset reproduceerbaar genereert en dat de browserpraktijktests slagen. De eerdere aandachtspunten rond de browser-practical job blijven open totdat de actuele run is afgerond. PR #49 blijft draft; `main` en de live website zijn niet gewijzigd.
+
