@@ -3400,5 +3400,65 @@
     "theme": "Biologische vaardigheden",
     "concept": "Onderzoeken",
     "end": "A5 · Onderzoeken"
+  },
+  {
+    "id": "ha23t2-open-1",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Erfelijke eigenschap",
+    "end": "E4 · Erfelijke eigenschap"
+  },
+  {
+    "id": "ha23t2-mcq-2",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Erfelijke eigenschap",
+    "end": "E4 · Erfelijke eigenschap"
+  },
+  {
+    "id": "ha23t2-open-3",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "ha23t2-mcq-4",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Erfelijke eigenschap",
+    "end": "E4 · Erfelijke eigenschap"
+  },
+  {
+    "id": "ha23t2-open-5",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Erfelijke eigenschap",
+    "end": "E4 · Erfelijke eigenschap"
+  },
+  {
+    "id": "ha23t2-open-6",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "ha23t2-open-7",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t2-open-8",
+    "theme": "Biologische vaardigheden",
+    "concept": "Waarderen en oordelen",
+    "end": "A9 · Waarderen en oordelen"
+  },
+  {
+    "id": "ha23t2-mcq-9",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "ha23t2-mcq-10",
+    "theme": "Stofwisseling en energie",
+    "concept": "Stofwisseling van de cel",
+    "end": "B2 · Stofwisseling van de cel"
   }
 ]
