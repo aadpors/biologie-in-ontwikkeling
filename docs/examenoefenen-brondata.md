@@ -47,7 +47,7 @@ De module gebruikt de definitieve \`selected-question-XX\`-fragmenten. In vwo 20
 
 De bestaande rubricering bevat 519 records voor 2024–2026. De crosswalk op niveau, jaar, tijdvak en vraagnummer is exact gecontroleerd: 519 overeenkomsten, geen ontbrekende of dubbele koppelingen. Er worden geen vraagteksten, antwoordmodellen of vraagafbeeldingen uit de oude Claude-export hergebruikt.
 
-De 132 nog niet ingedeelde vragen uit 2023 blijven volledig oefenbaar, maar worden expliciet als nog niet thematisch ingedeeld getoond. Er wordt geen thema of concept gegokt.
+De 124 nog niet ingedeelde vragen uit 2023 blijven volledig oefenbaar, maar worden expliciet als nog niet thematisch ingedeeld getoond. Er wordt geen thema of concept gegokt.
 
 ### Vraagtypen en nakijken
 
@@ -73,7 +73,7 @@ De builder controleert de context-ID's, bronafbeeldingen, vraagkoppelingen, rubr
 - laden van alle 691 vragen en 97 contextgroepen;
 - weergave van meerdere contextfragmenten en definitieve vraagfragmenten;
 - thema-, concept-, jaar- en vraagtypefilters;
-- de 132 niet-ingedeelde vragen uit 2023;
+- de 124 niet-ingedeelde vragen uit 2023;
 - open, gesloten en meerkeuze-interacties;
 - opslag van antwoorden en zichtbaarheid van antwoordmodellen;
 - bereikbaarheid van opgaven, correctievoorschriften, aanvullingen en uitwerkbijlagen;
