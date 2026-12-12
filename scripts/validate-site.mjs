@@ -44,8 +44,8 @@ assert.deepEqual(sourceTotals, {
   contextFragmentCount: 346,
   contextGroupCount: 97,
   questionImageCount: 691,
-  classifiedQuestionCount: 519,
-  unclassifiedQuestionCount: 172,
+  classifiedQuestionCount: 539,
+  unclassifiedQuestionCount: 152,
   questionTypeMismatchCount: 19
 }, 'De omvang van de nieuwe oefendatabase wijkt af van de gecontroleerde inventaris');
 
