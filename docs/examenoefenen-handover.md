@@ -732,3 +732,21 @@ Commits:
 - Workflow `e064d78`.
 
 De v25- en v26-CI-runs moeten nog worden gecontroleerd. De browser-practical test blijft een open punt zolang de Chromium-oefentest niet expliciet succesvol afrondt. PR #49 blijft draft; `main` en de live website zijn niet gewijzigd.
+
+
+
+### CI-optimalisatie na volledige rubricering (2026-12-12)
+
+De praktische Chromium-test bleef in eerdere runs steken in stap 8/12. Bij inspectie van `tests/examenoefenen-browser-test.cjs` bleek dat de test bij de eerste screenshot alle context- en vraagafbeeldingen van de volledige database (691 vragen, 97 groepen) tegelijk op eager loading zette en decodeerde. Dit is onnodig en kan de browser-run laten vastlopen door honderden gelijktijdige externe afbeeldingsverzoeken.
+
+De eerste decode-stap is nu beperkt tot de eerste contextgroep; de afzonderlijke complexe en compacte contextgroepen worden later nog steeds expliciet gecontroleerd. Commit: `2f44a04`.
+
+Daarnaast is branchgerichte workflow-concurrency toegevoegd zodat toekomstige pushes op deze werkbranch verouderde validatieruns kunnen vervangen. Commit: `1b8edd9`. Deze instelling kon de reeds aangemaakte queued runs niet met terugwerkende kracht opruimen; de actuele run #3445 staat nog in de wachtrij.
+
+De dataset is inhoudelijk gecontroleerd: 691 rubricrecords, 691 datasetvragen, nul rubric/dataset-mismatches, de rubricbestand-hash komt overeen en alle 691 vragen hebben status `classified`. De 19 bestaande `questionTypeMismatchCount`-gevallen zijn een apart, bewust behouden onderscheid in de brondata (`answerTypeConflictsPreserved: true)); dit is geen open rubricering en mag niet automatisch worden gladgestreken.
+
+**Nog te doen voordat de module als testklaar wordt beschouwd:**
+1. Laat CI voor v26 volledig draaien: `validate`, `homepage-browser`, `browser-practical` en `preview-package`.
+2. Controleer of de Chromium-praktijktest na de afbeeldingsoptimalisatie afrondt.
+3. Haal het actuele v26-preview-artifact op en test de Windows-launcher en de volledige filter-/antwoordworkflow.
+4. Pas na geslaagde praktijktest PR #49 uit draft halen; `main` en live blijven tot dat moment ongewijzigd.
