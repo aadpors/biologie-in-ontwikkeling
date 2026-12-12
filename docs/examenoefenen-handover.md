@@ -325,3 +325,36 @@ Commits van deze batch:
 
 CI moet nog aantonen dat de builder de dataset reproduceerbaar genereert en dat de browserpraktijktests slagen. De eerdere aandachtspunten rond de browser-practical job blijven open totdat de actuele run is afgerond. PR #49 blijft draft; `main` en de live website zijn niet gewijzigd.
 
+
+
+
+### Historische-syllabuscontrole Q1–10 en definitieve dataset v13 (2026-12-12)
+
+Bij hervatting bleek dat de handover eerder vermeldde dat vragen 1–10 al naar de historische eindtermcodes waren omgezet, maar de records in `scripts/exam-rubricering.json` bevatten nog de moderne codes P4/O1/P1/P3. Dit is gecorrigeerd na controle van de originele vraagteksten en de CvTE-syllabus havo 2023 versie 2:
+- Q1: F2 — Soortvorming (adaptatie).
+- Q2–Q3: B8 — Regulatie van ecosystemen (habitat; biotische en abiotische factoren).
+- Q4: D4 — Interactie in ecosystemen (predatie/voedselrelaties).
+- Q5: B8 — Regulatie van ecosystemen (dynamiek van monocultuur en plagen).
+- Q6: B3 — Stofwisseling van het organisme (zuurstofopname door wortels en dissimilatie).
+- Q7: D4 — Interactie in ecosystemen (mutualisme/mycorrhiza).
+- Q8–Q9: B8 — Regulatie van ecosystemen (stikstofkringloop).
+- Q10: D4 — Interactie in ecosystemen (optimum en beperkende factoren).
+
+Thema en concept zijn behouden; alleen de historische eindtermcodes zijn gecorrigeerd. De nieuwe batch vragen 41–48 is eveneens volgens syllabus 2023 gecodeerd. Daarmee zijn alle 48 vragen van havo 2023 tijdvak 1 geclassificeerd met de historische syllabus. Totaal blijft 567 geclassificeerd en 124 nog niet geclassificeerd.
+
+De rubricbestand-hash is opnieuw vastgelegd in de genormaliseerde dataset. Dataset, HTML-cacheversie, browserassertie, builder-default en CI-workflow zijn verhoogd naar `2026-12-12-v13`. De rubricbestand-hash en dataset zijn inhoudelijk gecontroleerd; een volledige reproduceerbaarheidscontrole en de browserpraktijktests moeten nog op de definitieve branch-head worden bevestigd.
+
+Correctiecommits:
+- Historische codes Q1–10 in rubricering: `27bea08`.
+- Genormaliseerde dataset: `88f44eb`.
+- Builder-default: `755ac47`.
+- Examenoefenpagina: `b228d10`.
+- Browser-cacheassertie: `c2669aa`.
+- Workflowversie: `60ff89a`.
+
+Bronnen:
+- Officiële opgaven havo 2023 tijdvak 1: https://www.examenblad.nl/2023/havo/documenten/cse-1/ha-1018-a-23-1-o
+- Officieel correctievoorschrift: https://www.examenblad.nl/2023/havo/documenten/cse-1/ha-1018-a-23-1-c
+- Historische syllabus biologie havo 2023, versie 2: https://www.examenblad.nl/2023/havo/documenten/syllabus-biologie-havo
+
+PR #49 blijft draft. `main` en de live website zijn niet gewijzigd.
