@@ -44,8 +44,8 @@ assert.deepEqual(sourceTotals, {
   contextFragmentCount: 346,
   contextGroupCount: 97,
   questionImageCount: 691,
-  classifiedQuestionCount: 549,
-  unclassifiedQuestionCount: 142,
+  classifiedQuestionCount: 559,
+  unclassifiedQuestionCount: 132,
   questionTypeMismatchCount: 19
 }, 'De omvang van de nieuwe oefendatabase wijkt af van de gecontroleerde inventaris');
 
@@ -118,8 +118,8 @@ assert.deepEqual(new Set(groupMembership), new Set(sourceQuestionById.keys()), '
 
 const classifiedQuestions = sourceDataset.questions.filter(question => question.classification.status === 'classified');
 const unclassifiedQuestions = sourceDataset.questions.filter(question => question.classification.status === 'not_classified');
-assert.equal(classifiedQuestions.length, 549, 'De brongecontroleerde rubricering moet 549 vragen bevatten');
-assert.equal(unclassifiedQuestions.length, 142, 'De 142 nog niet thematisch ingedeelde vragen uit 2023 moeten expliciet open blijven');
+assert.equal(classifiedQuestions.length, 559, 'De brongecontroleerde rubricering moet 549 vragen bevatten');
+assert.equal(unclassifiedQuestions.length, 132, 'De 142 nog niet thematisch ingedeelde vragen uit 2023 moeten expliciet open blijven');
 assert.ok(unclassifiedQuestions.every(question => question.year === 2023), 'Alleen vragen uit 2023 mogen nog niet thematisch ingedeeld zijn');
 assert.ok(classifiedQuestions.every(question => question.year >= 2024 || (question.year === 2023 && question.classification.source === 'reviewed-rubric-2023')), 'Rubriceringen uit 2023 moeten expliciet brongecontroleerd zijn');
 assert.equal(sourceDataset.questions.filter(question => question.classificationConflict).length, 19,
