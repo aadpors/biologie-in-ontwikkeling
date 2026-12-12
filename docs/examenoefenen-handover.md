@@ -124,3 +124,14 @@ Om testen mogelijk te maken zonder de live Pages-site of `main` te wijzigen, is 
 De eerste pakketcontrole liet zien dat het artifact onnodig een ZIP-in-ZIP opleverde. Dit is gecorrigeerd: de workflow uploadt nu rechtstreeks de map met previewbestanden. Nieuwe workflowrun #3312 valideert deze wijziging en maakt het juiste artifact. Gebruik pas het artifact van #3312 of nieuwer voor de test; het eerdere artifact #3311 bevat nog de extra binnenste ZIP.
 
 De preview gebruikt de vastgezette bronafbeeldingen via GitHub en vereist daarom internettoegang. Antwoorden/voortgang worden in de lokale browseropslag bewaard. Dit is uitsluitend een testbundel en verandert geen live publicatie.
+
+
+### Eerste bruikbare testbundel beschikbaar — artifact #3312
+
+Workflowrun #3312 op commit `53d0c39d4c0e9bc5cf02e3a7fc487f0ee2316baa` heeft de job `preview-package` succesvol afgerond. Het artifact `bioscope-examenoefenen-preview` (artifact-ID `16613194316`) is opgehaald en de inhoud van de ZIP is gecontroleerd: launcher, README, shell-CSS, runtime-dataset en examenoefenpagina staan direct op de juiste relatieve paden. Het is dus geen ZIP-in-ZIP meer.
+
+**Teststart:** pak het artifact uit en voer `Start-BioScope-Examenoefenen.ps1` uit met PowerShell. De browser opent lokaal op `http://127.0.0.1:8765/examenoefenen.html`. Python 3 en internettoegang zijn vereist. Laat PowerShell open tijdens het testen; Enter stopt de server.
+
+De overige jobs van #3312 (dataset/sitevalidatie, homepage-browser en praktische modulebrowser) zijn bij het beschikbaar komen van dit artifact nog in uitvoering. De eerdere #3310-run heeft `validate` en `homepage-browser` wel succesvol afgerond; `browser-practical` was op dat moment nog bezig. De testbundel is daarmee beschikbaar om zelf te bekijken, maar de volledige automatische regressiecontrole is nog niet als geslaagd af te tekenen.
+
+PR #49 blijft draft en ongepubliceerd. Geen wijziging aan `main` of de live website.
