@@ -31,62 +31,130 @@ assert.ok(discoveredExamYears.size > 0, 'Geen examen-PDF’s gevonden');
 for (const year of discoveredExamYears) {
   assert.ok(examYears.has(year), `Meerkeuzevragen voor beschikbaar examenjaar ${year} ontbreken`);
 }
-assert.ok(examPage.includes('/^\\d+$/'), 'Binaire tabellen tonen bij genummerde uitspraken niet uitsluitend het uitspraaknummer');
-const havo2025Question26 = openExamQuestions.find(question => question.id === 'ha25t1-open-26');
-assert.ok(havo2025Question26, 'Havo 2025-I vraag 26 ontbreekt');
-assert.ok(!havo2025Question26.source.includes('Hieronder staan drie uitspraken'), 'De inleiding van vraag 26 staat nog ten onrechte in de context');
-assert.ok(havo2025Question26.q.startsWith('Hieronder staan drie uitspraken.'), 'De inleiding van vraag 26 moet bij de vraagtekst staan');
-assert.ok(
-  [
-    ['exam-snippets/context-ha25t1-q26-context.svg', 'exam-snippets/question-ha25t1-26-with-intro.svg'],
-    ['exam-snippets/context-ha25t1-q26-complete.jpg', 'exam-snippets/question-ha25t1-26-only.jpg'],
-  ].some(expected => JSON.stringify(havo2025Question26.images) === JSON.stringify(expected)),
-  'Havo 2025-I vraag 26 moet een contextuitsnede zonder vraaginleiding en een vraaguitsnede met vraaginleiding tonen'
-);
-const havo2025Question32 = openExamQuestions.find(question => question.id === 'ha25t1-open-32');
-assert.ok(havo2025Question32, 'Havo 2025-I vraag 32 ontbreekt');
-assert.deepEqual(
-  havo2025Question32.images?.slice(0, 2),
-  ['exam-snippets/context-ha25t1-q31-complete.jpg', 'exam-snippets/context-ha25t1-q32-complete.jpg'],
-  'Havo 2025-I vraag 32 moet zowel de contextuitsnede van vraag 31 als de vervolgcontext van vraag 32 tonen'
-);
-assert.deepEqual(
-  havo2025Question32.images,
-  ['exam-snippets/context-ha25t1-q31-complete.jpg', 'exam-snippets/context-ha25t1-q32-complete.jpg', 'exam-snippets/question-ha25t1-32-only.jpg'],
-  'Havo 2025-I vraag 32 moet de context van vraag 31, de vervolgcontext van vraag 32 en de afzonderlijke vraaguitsnede tonen'
-);
-assert.ok(!examPage.includes('(q.image?"":(o.text?" "+o.text:""))'), 'Frontend bevat nog de oude onderdrukking van antwoordteksten');
-assert.ok(examPage.includes('Meerkeuzevragen én juist/onjuist- en wel/niet-vragen worden automatisch nagekeken volgens het officiële correctievoorschrift.'), 'De toelichting over de automatische nakijkinteractie ontbreekt');
-const open2024 = [...examPage.matchAll(/id:"[^"]+",level:"(?:Havo|Vwo)",year:"2024"/g)];
-assert.ok(open2024.length >= 3, 'Te weinig geselecteerde open vragen uit 2024');
-assert.ok(examQuestions.some(question => question.year === '2024' && question.options.length === 6), 'Meerkeuzevragen met zes antwoordopties (A-F) uit 2024 ontbreken');
+// BioScope v13: validate the normalized dataset built from Examenverwerker 0.19.
+const sourceDataset = JSON.parse(fs.readFileSync('exam-data/bioscope-2023-2026.json', 'utf8'));
+const sourceTotals = sourceDataset.totals;
+assert.equal(sourceDataset.schemaVersion, '1.0', 'Onbekende schema-versie van de oefendatabase');
+assert.equal(sourceDataset.source.branch, 'bouw/examenverwerker-0.19-voorzichtig', 'De oefendatabase moet uit de actieve Examenverwerker-bron komen');
+assert.equal(sourceDataset.source.commit, '5d97a346394848f0079e6dd48cc83abf8022c629', 'De gebruikte bronversie moet reproduceerbaar zijn');
+assert.equal(sourceDataset.source.manifestFileCount, 4772, 'Het bronmanifest wijkt af van de gecontroleerde inventaris');
+assert.deepEqual(sourceTotals, {
+  examCount: 16,
+  questionCount: 691,
+  contextFragmentCount: 346,
+  contextGroupCount: 97,
+  questionImageCount: 691,
+  classifiedQuestionCount: 519,
+  unclassifiedQuestionCount: 172,
+  questionTypeMismatchCount: 19
+}, 'De omvang van de nieuwe oefendatabase wijkt af van de gecontroleerde inventaris');
 
-const selected2024OpenQuestions = [
-  { id: 'ha24t1-10', level: 'Havo', period: '1', n: 10, cv: 'exam-snippets/cv-ha24t1-10.jpg' },
-  { id: 'vw24-1', level: 'Vwo', period: '1', n: 1, cv: 'exam-snippets/cv-vw24-1.jpg' },
-  { id: 'vw24t2-1', level: 'Vwo', period: '2', n: 1, cv: 'exam-snippets/cv-vw24t2-1.jpg' },
-  { id: 'ha24t2-3', level: 'Havo', period: '2', n: 3, cv: 'exam-snippets/cv-ha24t2-3.jpg' },
-  { id: 'ha24t2-6', level: 'Havo', period: '2', n: 6, cv: 'exam-snippets/cv-ha24t2-6.jpg' },
-  { id: 'ha24t2-7', level: 'Havo', period: '2', n: 7, cv: 'exam-snippets/cv-ha24t2-7.jpg' },
-  { id: 'vw24t2-2', level: 'Vwo', period: '2', n: 2, cv: 'exam-snippets/cv-vw24t2-2.jpg' },
-];
-for (const question of selected2024OpenQuestions) {
-  assert.ok(examPage.includes(`id:"${question.id}"`), `Geselecteerde open vraag ${question.id} ontbreekt in examenoefenen.html`);
-  const context = examContexts.find(item =>
-    item.level === question.level && item.year === '2024' &&
-    item.period === question.period && item.n === question.n
-  );
-  assert.ok(context, `Bronafbeeldingen voor open vraag ${question.id} ontbreken`);
-  assertSnippetExists(context.image, `open vraag ${question.id}`);
-  for (const path of context.images || []) assertSnippetExists(path, `open vraag ${question.id}`);
-  assertSnippetExists(question.cv, `correctievoorschrift open vraag ${question.id}`);
+const sourceQuestionById = new Map();
+for (const question of sourceDataset.questions) {
+  assert.ok(question.id && !sourceQuestionById.has(question.id), 'Ontbrekend of dubbel vraag-ID: ' + question.id);
+  sourceQuestionById.set(question.id, question);
+  assert.ok(['open', 'gesloten', 'meerkeuze'].includes(question.interactionType),
+    question.id + ': onbekend interactietype ' + question.interactionType);
+  assert.ok(typeof question.answerText === 'string' && question.answerText.trim(),
+    question.id + ': antwoordmodel ontbreekt');
+  assert.ok(Number.isInteger(question.maxPoints) && question.maxPoints > 0,
+    question.id + ': maximumscore ontbreekt');
+  assert.ok(Array.isArray(question.questionImages) && question.questionImages.length === 1,
+    question.id + ': definitief vraagfragment ontbreekt');
+  assert.ok(question.questionImages[0].url.startsWith('https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/'),
+    question.id + ': vraagafbeelding verwijst niet naar de vastgelegde bron');
+  assert.ok(question.contextGroupId, question.id + ': contextgroep ontbreekt');
+  assert.ok(question.classification && ['classified', 'not_classified'].includes(question.classification.status),
+    question.id + ': classificatiestatus ontbreekt');
+  if (question.correctAnswerLetter) {
+    assert.ok(question.interactionType === 'meerkeuze' && /^[A-F]$/.test(question.correctAnswerLetter),
+      question.id + ': automatische nakijking mag alleen een eenduidige antwoordletter gebruiken');
+  }
 }
+assert.equal(sourceQuestionById.size, 691, 'Niet alle 691 vragen hebben een uniek ID');
 
-assert.ok(examPage.includes('<option>2024</option>'), 'Examenoefenen-filter bevat 2024 niet');
-assert.ok(examPage.includes('id:"ha24-1"') && examPage.includes('id:"ha24-8"'), 'Geselecteerde open vragen uit Havo 2024-I ontbreken');
-for (const number of [1, 8]) {
-  assert.ok(examContexts.some(context => context.level === 'Havo' && context.year === '2024' && context.period === '1' && context.n === number), `Contextafbeeldingen Havo 2024-I vraag ${number} ontbreken`);
+// Closed-answer forms are source evidence, not something to infer from the answer model.
+const closedQuestions = sourceDataset.questions.filter(question => question.interactionType === 'gesloten');
+const explicitClosedForms = closedQuestions.filter(question =>
+  typeof question.closedAnswerForm === 'string' && question.closedAnswerForm.trim());
+const unspecifiedClosedForms = closedQuestions.filter(question => !question.closedAnswerForm);
+assert.equal(closedQuestions.length, 93, 'Het aantal gesloten interacties wijkt af van de gecontroleerde inventaris');
+assert.equal(explicitClosedForms.length, 93, 'Het aantal expliciet vastgelegde gesloten antwoordvormen wijkt af');
+assert.equal(explicitClosedForms.filter(question => Number.isInteger(question.closedAnswerItemCount )).length, 93, 'Alle brongecontroleerde gesloten antwoordvormen moeten een bevestigd aantal onderdelen hebben');
+assert.ok(explicitClosedForms.every(question => question.closedAnswerItemCount >= 2 && question.closedAnswerItemCount <= 4), 'Het aantal onderdelen van een gesloten antwoordvorm moet brongecontroleerd tussen twee en vier liggen');
+assert.equal(unspecifiedClosedForms.length, 0, 'Alle gesloten antwoordvormen moeten brongecontroleerd zijn');
+assert.ok(explicitClosedForms.every(question => question.closedAnswerForm.trim()),
+  'Een expliciete gesloten antwoordvorm mag niet leeg zijn');
+const vwo2025t2q24 = sourceQuestionById.get('vwo-2025-t2-q24');
+assert.equal(vwo2025t2q24.questionType, 'gesloten', 'De oorspronkelijke vraagtypebron moet behouden blijven');
+assert.equal(vwo2025t2q24.answerKind, 'open', 'De oorspronkelijke antwoordtypebron moet behouden blijven');
+assert.equal(vwo2025t2q24.interactionType, 'open', 'Een vraag met verplichte inhoudelijke toelichting moet als open respons worden aangeboden');
+
+const sourceGroupById = new Map();
+const groupMembership = [];
+let sourceFragmentCount = 0;
+for (const group of sourceDataset.contextGroups) {
+  assert.ok(group.id && !sourceGroupById.has(group.id), 'Ontbrekend of dubbel contextgroep-ID: ' + group.id);
+  sourceGroupById.set(group.id, group);
+  assert.ok(Array.isArray(group.fragments) && group.fragments.length > 0, group.id + ': contextfragmenten ontbreken');
+  assert.ok(Array.isArray(group.questionIds) && group.questionIds.length > 0, group.id + ': vragen ontbreken');
+  sourceFragmentCount += group.fragments.length;
+  for (const fragment of group.fragments) {
+    assert.ok(fragment.imageUrl.startsWith('https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/'),
+      group.id + ': contextafbeelding verwijst niet naar de vastgelegde bron');
+  }
+  for (const questionId of group.questionIds) {
+    const question = sourceQuestionById.get(questionId);
+    assert.ok(question, group.id + ': verwijzing naar onbekende vraag ' + questionId);
+    assert.equal(question.contextGroupId, group.id, questionId + ': vraag en contextgroep verwijzen niet naar elkaar');
+    groupMembership.push(questionId);
+  }
 }
+assert.equal(sourceGroupById.size, 97, 'De contextindeling moet 97 groepen bevatten');
+assert.equal(sourceFragmentCount, 346, 'Alle 346 beoordeelde contextfragmenten moeten behouden blijven');
+assert.equal(groupMembership.length, 691, 'Iedere vraag moet aan een contextgroep zijn gekoppeld');
+assert.equal(new Set(groupMembership).size, 691, 'Een vraag mag niet dubbel in meerdere contextgroepen voorkomen');
+assert.deepEqual(new Set(groupMembership), new Set(sourceQuestionById.keys()), 'Niet alle vragen zijn in de contextgroepen opgenomen');
+
+const classifiedQuestions = sourceDataset.questions.filter(question => question.classification.status === 'classified');
+const unclassifiedQuestions = sourceDataset.questions.filter(question => question.classification.status === 'not_classified');
+assert.equal(classifiedQuestions.length, 519, 'De exacte rubric-crosswalk voor 2024–2026 moet 519 vragen bevatten');
+assert.equal(unclassifiedQuestions.length, 172, 'De 172 vragen uit 2023 moeten expliciet als nog niet ingedeeld blijven staan');
+assert.ok(unclassifiedQuestions.every(question => question.year === 2023), 'Alleen de vragen uit 2023 mogen nog niet thematisch ingedeeld zijn');
+assert.ok(classifiedQuestions.every(question => question.year >= 2024), 'Thema-/conceptkoppelingen mogen niet op verkeerde vraagjaren worden toegepast');
+assert.equal(sourceDataset.questions.filter(question => question.classificationConflict).length, 19,
+  'De 19 verschillen tussen vraagtype- en antwoordtypevelden moeten zichtbaar in de brondata-audit blijven');
+
+const sourceDocumentCounts = {};
+for (const exam of sourceDataset.exams) {
+  const types = new Set((exam.sourceDocuments || []).map(document => document.type));
+  assert.ok(types.has('opgaven') && types.has('correctievoorschrift'),
+    exam.examId + ': origineel examen of correctievoorschrift ontbreekt');
+  for (const document of exam.sourceDocuments || []) {
+    assert.ok(document.url.startsWith('https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/'),
+      exam.examId + ': PDF-link verwijst niet naar de vastgelegde bron');
+    sourceDocumentCounts[document.type] = (sourceDocumentCounts[document.type] || 0) + 1;
+  }
+}
+assert.equal(sourceDocumentCounts.opgaven, 16, 'Alle originele opgaven-PDF’s moeten behouden blijven');
+assert.equal(sourceDocumentCounts.correctievoorschrift, 16, 'Alle correctievoorschriften moeten behouden blijven');
+assert.equal(sourceDocumentCounts.aanvulling_correctievoorschrift, 2, 'De twee aanvullingen op correctievoorschriften moeten behouden blijven');
+assert.equal(sourceDocumentCounts.uitwerkbijlage, 2, 'De twee uitwerkbijlagen moeten behouden blijven');
+
+assert.ok(examPage.includes('exam-data/bioscope-2023-2026.json'), 'De oefenmodule moet de nieuwe genormaliseerde database laden');
+assert.ok(!examPage.includes('exam-data/claude-2024-2026/'), 'De oefenmodule mag de afgekeurde Claude-export niet meer laden');
+assert.ok(!/<iframe\b/i.test(examPage), 'De oefenmodule mag geen iframe/frame-in-frame gebruiken');
+assert.ok(examPage.includes('id="groupDots"') && examPage.includes('context-fragments'),
+  'De oefenmodule moet contextgroepen met hun afzonderlijke contextfragmenten tonen');
+assert.ok(examPage.includes('id="theme"') && examPage.includes('id="concept"'),
+  'De thema- en conceptfilters ontbreken');
+assert.ok(examPage.includes('value="2023"') && examPage.includes('value="gesloten"'),
+  'De filters moeten 2023 en gesloten vragen ondersteunen');
+assert.ok(examPage.includes('questionImages') && examPage.includes('answerText') && examPage.includes('sourceDocuments'),
+  'De module moet de nieuwe vraagafbeeldingen, antwoordmodellen en brondocumenten gebruiken');
+assert.ok(examPage.includes('Volledige uitwerkbijlage (PDF)') && examPage.includes('Aanvulling correctievoorschrift (PDF)'),
+  'De module moet aanwezige uitwerkbijlagen en aanvullingen kunnen aanbieden');
+
 const sortKey = question => [Number(question.year), Number(question.period), Number(question.n), question.level].join("|");
 const sortedExamQuestions = [...examQuestions].sort((a, b) =>
   Number(a.year) - Number(b.year) ||
@@ -341,4 +409,4 @@ const counts = publications.reduce((result, item) => {
   result[item.page] = (result[item.page] || 0) + 1;
   return result;
 }, {});
-console.log(`Validatie geslaagd: ${publications.length} publicaties (${counts.science || 0} vakinhoudelijk, ${counts.education || 0} pedagogisch-didactisch), ${examQuestions.length + openExamQuestions.length} examenvragen (${examQuestions.length} meerkeuze, ${openExamQuestions.length} open), ${examContexts.length} contexten en alle bijbehorende afbeeldingen aanwezig; ${inlineScripts.length} JavaScript-blok(ken) syntactisch geldig.`);
+console.log(`Validatie geslaagd: ${publications.length} publicaties; nieuwe oefendatabase ${sourceTotals.examCount} examens, ${sourceTotals.questionCount} vragen en ${sourceTotals.contextGroupCount} contextgroepen; legacy-inventaris ${examQuestions.length + openExamQuestions.length} vragen en ${examContexts.length} contextrecords; ${inlineScripts.length} JavaScript-blok(ken) syntactisch geldig.`);

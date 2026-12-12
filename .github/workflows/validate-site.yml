@@ -1,7 +1,7 @@
 name: Validate website
 on:
   push:
-    branches: [main]
+    branches: [main, 'bouw/examenoefenen-v13-brondata-clean']
     paths:
       - 'index.html'
       - 'bibliotheek.html'
@@ -11,6 +11,9 @@ on:
       - 'exam-mcq.json'
       - 'exam-open.json'
       - 'exam-contexts.json'
+      - 'exam-data/bioscope-2023-2026.json'
+      - 'scripts/build-examenoefenen-data.mjs'
+      - 'docs/examenoefenen-brondata.md'
       - 'beheer-7f4d9b2c/**'
       - 'supabase/migrations/**'
       - 'supabase/functions/**'
@@ -21,7 +24,10 @@ on:
       - 'scripts/fix-open-question-crops.py'
       - 'scripts/validate-exam-snippets.py'
       - 'scripts/validate-site.mjs'
+      - 'tests/examenoefenen-browser-test.cjs'
       - 'tests/homepage-browser-test.cjs'
+      - 'preview/**'
+      - '.github/workflows/validate-site.yml'
       - 'scripts/audit-library.mjs'
       - 'docs/library-quality-audit-2026-11.md'
       - 'docs/quality-indicators.md'
@@ -33,6 +39,12 @@ on:
     workflows: ["Render exam snippets"]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      run_browser_tests:
+        description: 'Voer ook de Chromium-browsercontroles uit'
+        required: false
+        type: boolean
+        default: true
 permissions:
   contents: read
   pull-requests: read
@@ -55,6 +67,9 @@ jobs:
               - 'exam-mcq.json'
               - 'exam-open.json'
               - 'exam-contexts.json'
+              - 'exam-data/bioscope-2023-2026.json'
+              - 'scripts/build-examenoefenen-data.mjs'
+              - 'docs/examenoefenen-brondata.md'
               - 'exam-snippets/**'
               - 'examens/**'
               - 'examenverwerker/**'
@@ -76,7 +91,9 @@ jobs:
               - 'supabase/migrations/**'
             exam_processing:
               - 'examens/**'
-              - 'examenverwerker/**'
+              # Examenverwerker-bronbestanden voeden de genormaliseerde v13-dataset;
+              # de legacy snippet-herbouw hieronder leest uitsluitend uit examens/**.
+              # Houd ze daarom buiten deze legacy reprocess-trigger.
               - 'scripts/extract-binary-cv-text.py'
               - 'scripts/extract-mcq-questions.py'
               - 'scripts/fix-ha25t1-q34.py'
@@ -103,6 +120,24 @@ jobs:
           node-version: 22
       - name: Validate publication data and frontend
         run: node scripts/validate-site.mjs
+      - name: Check reproducible exam dataset builder syntax
+        run: node --check scripts/build-examenoefenen-data.mjs
+      - name: Check out the pinned Examenverwerker source data
+        uses: actions/checkout@v4
+        with:
+          repository: aadpors/biologie-in-ontwikkeling
+          ref: 5d97a346394848f0079e6dd48cc83abf8022c629
+          path: _examenverwerker-source
+          sparse-checkout: |
+            examenverwerker/0.19/synced-data/sync-manifest.json
+            examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json
+          sparse-checkout-cone-mode: false
+      - name: Rebuild and compare the normalized exam dataset
+        env:
+          EXAM_DATA_VERSION: 2026-12-11-v10
+        run: |
+          node scripts/build-examenoefenen-data.mjs _examenverwerker-source/examenverwerker/0.19/synced-data 5d97a346394848f0079e6dd48cc83abf8022c629 /tmp/bioscope-2023-2026.json
+          cmp exam-data/bioscope-2023-2026.json /tmp/bioscope-2023-2026.json
       - name: Set up Python for checked-in exam data validation
         uses: actions/setup-python@v5
         with:
@@ -190,7 +225,7 @@ jobs:
 
   browser-practical:
     needs: changes
-    if: github.event_name == 'pull_request' && needs.changes.outputs.exam == 'true'
+    if: always() && ((github.event_name == 'pull_request' && needs.changes.outputs.exam == 'true') || (github.event_name == 'workflow_dispatch' && inputs.run_browser_tests) || (github.event_name == 'push' && github.ref_name == 'bouw/examenoefenen-v13-brondata-clean'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -237,12 +272,45 @@ jobs:
           done
           cat /tmp/exam-site.log
           exit 1
-      - name: Exercise the old exam route in Chromium
+      - name: Exercise the rebuilt exam practice module in Chromium
         run: node tests/examenoefenen-browser-test.cjs
+      - name: Upload exam practice screenshots for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: exam-practice-browser-review
+          path: artifacts/examenoefenen-*.png
+          if-no-files-found: warn
+          retention-days: 7
+
+
+
+  preview-package:
+    if: github.event_name == 'push' && github.ref_name == 'bouw/examenoefenen-v13-brondata-clean'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out preview branch
+        uses: actions/checkout@v4
+      - name: Assemble isolated local preview
+        run: |
+          mkdir -p preview-package/assets/css preview-package/exam-data
+          cp examenoefenen.html preview-package/
+          cp assets/css/bioscope-shell.css preview-package/assets/css/
+          cp exam-data/bioscope-2023-2026.json preview-package/exam-data/
+          cp preview/examenoefenen/Start-BioScope-Examenoefenen.ps1 preview-package/
+          cp preview/examenoefenen/README.md preview-package/
+          cd preview-package
+          zip -r ../bioscope-examenoefenen-preview.zip .
+      - name: Upload interactive exam practice preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: bioscope-examenoefenen-preview
+          path: preview-package/
+          retention-days: 14
 
 
   homepage-browser:
-    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    if: github.event_name == 'pull_request' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

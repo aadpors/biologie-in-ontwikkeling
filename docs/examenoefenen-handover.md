@@ -1,0 +1,137 @@
+# Handover — nieuwe BioScope-examenoefenmodule
+
+Laatst bijgewerkt: 11 december 2026
+
+## Doel en status
+
+De nieuwe examenoefenmodule wordt als zelfstandige BioScope-module gebouwd. De bestaande oude oefenomgeving en de exports `exam-open.json` en `exam-mcq.json` zijn geen runtimebron voor deze herbouw. De wetenschappelijke bibliotheek en BioScope v11 blijven behouden.
+
+- Werkbranch: `bouw/examenoefenen-v13-brondata-clean`
+- Review: [PR #49 — Herbouw examenoefenmodule op Examenverwerker 0.19](https://github.com/aadpors/biologie-in-ontwikkeling/pull/49)
+- PR-status: draft; niet samenvoegen en niet live publiceren vóór volledige validatie en visuele beoordeling.
+- Vastgezette Examenverwerker-broncommit: `5d97a346394848f0079e6dd48cc83abf8022c629`
+- Runtimebestand: `exam-data/bioscope-2023-2026.json`
+- Datasetversie na correctie: `2026-12-11-v10`
+
+## Gecontroleerde dataset
+
+- 16 examens: havo en vwo, 2023–2026.
+- 691 vragen en antwoordmodellen.
+- 346 contextfragmenten samengevoegd tot 97 logische contextgroepen.
+- 691 definitieve vraagafbeeldingen.
+- 519 vragen thematisch ingedeeld; 172 vragen uit 2023 blijven expliciet ongeclassificeerd.
+- 93 van de 93 gesloten interacties hebben een brongecontroleerde antwoordvorm en een bevestigd aantal onderdelen.
+- 19 bronverschillen tussen vraagtype en antwoordtype blijven als auditmetadata behouden.
+- 16 opgaven-PDF's, 16 correctievoorschriften, 2 aanvullingen en 2 uitwerkbijlagen.
+
+## Laatste wijziging: VWO 2026-II vraag 32
+
+De eerdere geselecteerde afbeelding `selected-question-32.png` bevatte alleen de instructie en niet de drie uitspraken. In dezelfde vastgezette broncommit is de complete variant `selected-question-32-f9ffffbe536a.png` gevonden en visueel gecontroleerd. De builder-override en runtime-dataset zijn aangepast. De browserregressietest controleert nu de exacte bestandsnaam en een minimale afbeeldingshoogte.
+
+Deze wijziging raakt de brondata of officiële antwoordmodellen niet; alleen de geselecteerde afbeeldingsvariant is gecorrigeerd.
+
+## Validatie
+
+De vorige versie v9 is op workflowrun #3296 volledig gevalideerd: reproduceerbare builderbytevergelijking, sitevalidator, homepage-Chromium en module-Chromium. De v10-correctie is nog niet door CI gevalideerd. Wacht op de nieuwe workflowrun en controleer de desktop-/mobiele screenshots en de test van VWO 2026-II vraag 32.
+
+## Volgende stappen
+
+1. Controleer de nieuwe CI-run voor builderreproduceerbaarheid, sitevalidator en beide Chromium-tests.
+2. Bekijk de desktop- en mobiele screenshots als artifact; controleer expliciet VWO 2026-II vraag 32.
+3. Voer een bredere visuele controle uit van contextgroepen, afbeeldingsselecties, filters, PDF-links, antwoordopslag en zelfcontrole.
+4. Maak een afzonderlijke preview beschikbaar die niet de live BioScope-site vervangt.
+5. Werk dit bestand en de PR-beschrijving bij na iedere relevante wijziging of validatieronde.
+
+## Veiligheidsgrenzen
+
+- Geen merge naar main en geen livepublicatie zonder afzonderlijke expliciete afrondingsbeslissing.
+- Geen wijzigingen aan de vastgezette Examenverwerker-broncommit.
+- Geen automatische nakijking van open of gesloten antwoorden; alleen eenduidige antwoordletters worden automatisch beoordeeld.
+- Ongeclassificeerde vragen uit 2023 niet voorzien van gegokte thema's of concepten.
+
+
+## CI-controle v10 en correctie browserassertie (2026-12-11)
+
+De eerste pushvalidaties na de v10-wijziging zijn niet volledig groen. Workflowrun #3306 op commit `407818fbba89dc110f153466de918a4078ad2525` heeft de volledige `validate`-job en `homepage-browser` succesvol afgerond, maar `browser-practical` faalde op de URL-controle voor VWO 2026-II vraag 32. De fout zat in de testregex: in de regexliteral stond een dubbele backslash voor de punt in `.png`, waardoor de correcte URL ten onrechte niet matchte. De afbeelding zelf werd geladen; de test stopte bij de bestandsnaamassertie.
+
+Dit is hersteld in commit `13277c5a81637d9bbbdc4877ada1f000757d1466`: de regex gebruikt nu de juiste escape voor de punt. Workflowrun **#3307** op deze commit staat queued. Controleer alle drie jobs en de nieuwe screenshots voordat v10 als gevalideerd geldt.
+
+**Belangrijke inhoudelijke begrenzing:** de huidige v10-dataset verwijst voor vraag 32 naar `selected-question-32-f9ffffbe536a.png`. Dit is de volledige kandidaat-afbeelding, maar §32.52 van de Examenverwerker-handover stelt expliciet dat de opgeslagen bestands-/blobgeschiedenis de bijbehorende docentselectie en grenscoördinaten niet bewijst. De CI controleert reproduceerbaarheid en weergave, niet de herkomst van de selectie. Houd PR #49 daarom draft en behandel deze afbeelding als kandidaat totdat de selectieherkomst in de database of selectiehistorie is bevestigd. Een groene CI-run is hiervoor geen vervanging.
+
+## Volgende stap
+
+1. Wacht workflowrun #3307 af; controleer `validate`, `homepage-browser` en `browser-practical`.
+2. Inspecteer de desktop- en mobiele screenshots, met bijzondere aandacht voor vraag 32.
+3. Ga daarna verder met het terugvinden van de opgeslagen docentselectie/grenscoördinaten voor VWO 2026-II vraag 32. Pas de dataset niet aan op basis van alleen de visuele aannemelijkheid van de alternatieve afbeelding.
+4. Maak pas daarna een zelfstandige preview die buiten de live BioScope-site blijft.
+
+
+
+## Browsercontrole geoptimaliseerd na CI-time-out (2026-12-12)
+
+Workflowrun #3307 op commit `13277c5a81637d9bbbdc4877ada1f000757d1466` gaf:
+- `validate`: geslaagd.
+- `homepage-browser`: geslaagd.
+- `browser-practical`: geannuleerd na circa 19 minuten, bij de maximale jobduur van 20 minuten. Er kwam geen assertion-fout naar voren; de test bleef actief in `tests/examenoefenen-browser-test.cjs`.
+
+Analyse van de test wees op onnodig herhaald filterwerk: de helper `openQuestionById` klikte bij elk van circa 70 gecontroleerde vragen opnieuw op 'filters resetten' en stelde vervolgens niveau, jaar en tijdvak opnieuw in. Dit herbouwde herhaaldelijk dezelfde gefilterde contextweergave en maakte de browsercontrole onnodig traag.
+
+In commit `f8c35379c7cf15fea267a95e268b017a104a8a10` is de helper aangepast: hij bewaart het actieve examenfilter en stelt de drie filtervelden alleen opnieuw in wanneer niveau/jaar/tijdvak veranderen. Contextgroep- en vraagasserties blijven behouden; de klik op de contextgroep heeft nu een expliciete timeout van 8 seconden. De test is dus niet uitgezet of inhoudelijk afgezwakt.
+
+**Volgende stap:** controleer de nieuwe workflowrun die door commit `f8c3537` is gestart. Vereist blijven drie geslaagde jobs, plus beoordeling van de screenshots. De herkomst van de selectie voor VWO 2026-II vraag 32 is nog afzonderlijk te bevestigen; CI kan dat niet bewijzen.
+
+
+
+### Vervolg browsercontrole #3308
+
+De filteroptimalisatie in commit `f8c35379c7cf15fea267a95e268b017a104a8a10` maakte de praktische browsercontrole direct snel genoeg om de eerste teststap uit te voeren. De test faalde vervolgens onmiddellijk met een JavaScript-initialisatiefout: `activeExamFilter` was als `let` gedeclareerd ná de eerste aanroep van de (gehoiste) helperfunctie. Dit is een testcodefout, geen modulefout.
+
+Hersteld in commit `b9a26f69b140ef19b9210d021862ed28ecb8b7d7`: de filtercache wordt nu bovenaan de testscope geïnitialiseerd, vóór iedere aanroep. De filteroptimalisatie en alle functionele assertions blijven intact. Wacht de nieuwe workflowrun af; controleer opnieuw de drie jobs en de praktische browseruitkomst.
+
+
+
+### Validatie na initialisatieherstel — workflow #3309
+
+Workflow #3309 draait op testcommit `b9a26f69b140ef19b9210d021862ed28ecb8b7d7`. De `validate`-job is geslaagd, inclusief herbouw en byte-voor-byte vergelijking van dataset v10 met de vastgezette Examenverwerker-bron. De `homepage-browser`-job is eveneens geslaagd. De `browser-practical`-job is nog bezig met `tests/examenoefenen-browser-test.cjs`; de uitkomst is dus nog niet definitief. De filtercache-fix heeft de eerdere directe initialisatiefout weggenomen en de test is voorbij de startfase gekomen.
+
+Na afronding: controleer de browser-jobuitkomst en de geüploade screenshots. Als de praktische test opnieuw vastloopt, voeg per controlefase voortgangslogging toe om de precieze trage stap te lokaliseren; verhoog niet blind de time-out en schrap geen bron-/interactieasserties.
+
+
+
+### Browsercontrole #3309 en tweede optimalisatie (2026-12-12)
+
+Workflowrun #3309 op commit `b9a26f69b140ef19b9210d021862ed28ecb8b7d7` is afgerond met:
+- `validate`: geslaagd; de datasetbuilder is opnieuw uitgevoerd en de gegenereerde dataset kwam byte-voor-byte overeen met de vastgezette Examenverwerker-bron.
+- `homepage-browser`: geslaagd.
+- `browser-practical`: opnieuw geannuleerd op de ingestelde limiet van 20 minuten. De Chromium-test gaf geen assertion-fout vóór de afbreking; de runner werd na exact circa 20 minuten gestopt.
+
+Het screenshotartifact van #3309 is opgehaald en visueel bekeken. De desktopweergave toont de nieuwe contextgerichte opzet, de filters, 97 contextgroepen, contextfragmenten, bronpagina-PDF-links, vraagkaarten en antwoordvelden. De mobiele startweergave is ook aanwezig. Dit is een bruikbare eerste visuele controle, maar geen vervanging voor het afronden van de functionele interactietest. De screenshots bevatten nog niet de aparte testweergave van VWO 2026-II vraag 32.
+
+Nieuwe optimalisatie in commit `789740f2127ce0b4171e4c4f6ffa6e3ecc2c87a5`: `openQuestionById` vergelijkt nu eerst de gevraagde contextgroep met de al actieve groep en klikt alleen wanneer de groep daadwerkelijk moet wisselen. Bij meerdere gecontroleerde vragen uit dezelfde contextgroep vervalt zo de overbodige her-render en navigatie. Alle vraagtype-, antwoordvorm-, opslag- en bronasserties blijven behouden.
+
+**Actuele status:** wacht op de CI-run voor commit `789740f`. Als de praktische test opnieuw de limiet bereikt, splitsen we de browsercontrole per onafhankelijk testonderdeel in plaats van assertions te verwijderen. De visuele screenshots van #3309 zijn alleen een tussentijdse beoordeling.
+
+**Nog niet vrijgegeven voor gebruik:** PR #49 blijft draft en niet samengevoegd. Er is nog geen afzonderlijke interactieve preview gepubliceerd. De selectieherkomst van de afbeelding voor VWO 2026-II vraag 32 blijft een afzonderlijk open broncontrolepunt; zie de eerdere waarschuwing hierboven.
+
+
+### Afzonderlijke lokale testpreview voorbereid (2026-12-12)
+
+Om testen mogelijk te maken zonder de live Pages-site of `main` te wijzigen, is een lokale previewbundel toegevoegd op de werkbranch:
+- `preview/examenoefenen/Start-BioScope-Examenoefenen.ps1`: start op Windows een lokale HTTP-server en opent de module in de browser; Enter stopt de server.
+- `preview/examenoefenen/README.md`: installatie- en testinstructies.
+- Workflowjob `preview-package`: bundelt uitsluitend `examenoefenen.html`, de benodigde Bioscope-shell-CSS, de genormaliseerde examendatabase en de launcher in een afzonderlijk Actions-artifact.
+
+De eerste pakketcontrole liet zien dat het artifact onnodig een ZIP-in-ZIP opleverde. Dit is gecorrigeerd: de workflow uploadt nu rechtstreeks de map met previewbestanden. Nieuwe workflowrun #3312 valideert deze wijziging en maakt het juiste artifact. Gebruik pas het artifact van #3312 of nieuwer voor de test; het eerdere artifact #3311 bevat nog de extra binnenste ZIP.
+
+De preview gebruikt de vastgezette bronafbeeldingen via GitHub en vereist daarom internettoegang. Antwoorden/voortgang worden in de lokale browseropslag bewaard. Dit is uitsluitend een testbundel en verandert geen live publicatie.
+
+
+### Eerste bruikbare testbundel beschikbaar — artifact #3312
+
+Workflowrun #3312 op commit `53d0c39d4c0e9bc5cf02e3a7fc487f0ee2316baa` heeft de job `preview-package` succesvol afgerond. Het artifact `bioscope-examenoefenen-preview` (artifact-ID `16613194316`) is opgehaald en de inhoud van de ZIP is gecontroleerd: launcher, README, shell-CSS, runtime-dataset en examenoefenpagina staan direct op de juiste relatieve paden. Het is dus geen ZIP-in-ZIP meer.
+
+**Teststart:** pak het artifact uit en voer `Start-BioScope-Examenoefenen.ps1` uit met PowerShell. De browser opent lokaal op `http://127.0.0.1:8765/examenoefenen.html`. Python 3 en internettoegang zijn vereist. Laat PowerShell open tijdens het testen; Enter stopt de server.
+
+De overige jobs van #3312 (dataset/sitevalidatie, homepage-browser en praktische modulebrowser) zijn bij het beschikbaar komen van dit artifact nog in uitvoering. De eerdere #3310-run heeft `validate` en `homepage-browser` wel succesvol afgerond; `browser-practical` was op dat moment nog bezig. De testbundel is daarmee beschikbaar om zelf te bekijken, maar de volledige automatische regressiecontrole is nog niet als geslaagd af te tekenen.
+
+PR #49 blijft draft en ongepubliceerd. Geen wijziging aan `main` of de live website.
