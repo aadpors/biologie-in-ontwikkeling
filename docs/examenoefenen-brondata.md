@@ -158,3 +158,7 @@ De eerste tien vragen van havo 2023 tijdvak 2 zijn brongecontroleerd en opgenome
 
 
 De rubricering voor havo 2023 tijdvak 2 is uitgebreid tot en met vraag 20. De totale database bevat 587 geclassificeerde vragen en 104 nog niet geclassificeerde vragen. Datasetversie `2026-12-12-v15`.
+
+
+
+De rubricering voor havo 2023 tijdvak 2 is uitgebreid tot en met vraag 30. De totale database bevat 597 geclassificeerde vragen en 94 nog niet geclassificeerde vragen. Datasetversie `2026-12-12-v16`.
