@@ -560,3 +560,32 @@ Commits:
 - Workflow `4622f59`.
 
 De v19- en v20-CI-runs moeten nog worden gecontroleerd. De browser-practical test blijft een open punt zolang de Chromium-oefentest niet expliciet succesvol afrondt.
+
+
+
+### Dertiende rubriceringsbatch: vwo 2023 tijdvak 1 vragen 21–30 (2026-12-12)
+
+Vragen 21–30 zijn gecontroleerd aan de hand van de officiële opgaven (pp. 13–18), het correctievoorschrift (pp. 8–10) en de historische syllabus biologie vwo 2023 versie 2.
+
+Toegekende koppelingen:
+- Q21: D1 — Moleculaire interactie (RNA-interferentie door thermo-miRNA).
+- Q22: D5 — Interactie in ecosystemen (vestiging/migratie van de maisstengelboorder).
+- Q23: B5 — Afweer van het organisme (fysische/mechanische plantenafweer).
+- Q24: D5 — Interactie in ecosystemen (mutualisme tussen insect en schimmel).
+- Q25: A8 — Natuurwetenschappelijk instrumentarium (berekening droge-stofopbrengst).
+- Q26–Q27: B8 — Regulatie van ecosystemen (energiestroom en broeikasgas).
+- Q28: B3 — Stofwisseling van het organisme (voer, vertering en methaanproductie).
+- Q29–Q30: D2 — Cellulaire interactie (acetylcholinereceptor, ligandbinding en membraanrespons).
+
+De rubricering telt nu 643 geclassificeerde vragen en 48 nog niet geclassificeerde vragen. Datasetversie `2026-12-12-v21`.
+
+Commits:
+- Rubricering `7ebac97`.
+- Dataset `c26de3a`.
+- Builder `2b23c9b`.
+- Validator `d5c3edd`.
+- Browserasserties `f8aa5bb`.
+- Examenoefenpagina `dd93139`.
+- Workflow `253644d`.
+
+De v20- en v21-CI-runs moeten nog worden gecontroleerd. De browser-practical test blijft een open punt zolang de Chromium-oefentest niet expliciet succesvol afrondt.
