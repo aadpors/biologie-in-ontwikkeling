@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "dataVersion": "2026-12-12-v12",
+  "dataVersion": "2026-12-12-v13",
   "source": {
     "repository": "aadpors/biologie-in-ontwikkeling",
     "branch": "bouw/examenverwerker-0.19-voorzichtig",
@@ -11,7 +11,7 @@
     "learningDatasetPath": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
     "learningDatasetSha": "86f01fa55a15afcf2be469359794d9efa4c75244",
     "rubricPath": "scripts/exam-rubricering.json",
-    "rubricSha": "fbf5fcbd5846b63714537ed1f7bf83a897fd468c"
+    "rubricSha": "0fab9c0ee14dfb76e94783db37001b696bae33b3"
   },
   "totals": {
     "examCount": 16,
@@ -8579,7 +8579,7 @@
         "status": "classified",
         "theme": "Evolutie en erfelijkheid",
         "concept": "Soortvorming",
-        "end": "P4 · Soortvorming",
+        "end": "F2 · Soortvorming",
         "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
@@ -8641,7 +8641,7 @@
         "status": "classified",
         "theme": "Ecologie en ecosystemen",
         "concept": "Regulatie van ecosystemen",
-        "end": "P1 · Regulatie van ecosystemen",
+        "end": "B8 · Regulatie van ecosystemen",
         "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
@@ -8683,7 +8683,7 @@
         "status": "classified",
         "theme": "Ecologie en ecosystemen",
         "concept": "Regulatie van ecosystemen",
-        "end": "P1 · Regulatie van ecosystemen",
+        "end": "B8 · Regulatie van ecosystemen",
         "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
@@ -8724,7 +8724,7 @@
         "status": "classified",
         "theme": "Ecologie en ecosystemen",
         "concept": "Regulatie van ecosystemen",
-        "end": "P1 · Regulatie van ecosystemen",
+        "end": "D4 · Interactie in ecosystemen",
         "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
@@ -8766,7 +8766,7 @@
         "status": "classified",
         "theme": "Ecologie en ecosystemen",
         "concept": "Regulatie van ecosystemen",
-        "end": "P1 · Regulatie van ecosystemen",
+        "end": "B8 · Regulatie van ecosystemen",
         "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
@@ -8828,7 +8828,7 @@
         "status": "classified",
         "theme": "Stofwisseling en transport",
         "concept": "Stofwisseling van het organisme",
-        "end": "O1 · Stofwisseling van het organisme",
+        "end": "B3 · Stofwisseling van het organisme",
         "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
@@ -8870,7 +8870,7 @@
         "status": "classified",
         "theme": "Ecologie en ecosystemen",
         "concept": "Interactie in ecosystemen",
-        "end": "P3 · Interactie in ecosystemen",
+        "end": "D4 · Interactie in ecosystemen",
         "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
@@ -8911,7 +8911,7 @@
         "status": "classified",
         "theme": "Ecologie en ecosystemen",
         "concept": "Regulatie van ecosystemen",
-        "end": "P1 · Regulatie van ecosystemen",
+        "end": "B8 · Regulatie van ecosystemen",
         "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
@@ -8952,7 +8952,7 @@
         "status": "classified",
         "theme": "Ecologie en ecosystemen",
         "concept": "Regulatie van ecosystemen",
-        "end": "P1 · Regulatie van ecosystemen",
+        "end": "B8 · Regulatie van ecosystemen",
         "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
@@ -9010,7 +9010,7 @@
         "status": "classified",
         "theme": "Ecologie en ecosystemen",
         "concept": "Regulatie van ecosystemen",
-        "end": "P1 · Regulatie van ecosystemen",
+        "end": "D4 · Interactie in ecosystemen",
         "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
