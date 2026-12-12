@@ -154,3 +154,7 @@ De eerste tien vragen zijn bij een expliciete audit alsnog gecorrigeerd naar de 
 ### Rubricering havo 2023 tijdvak 2
 
 De eerste tien vragen van havo 2023 tijdvak 2 zijn brongecontroleerd en opgenomen in de rubricering. Voor alle havo-examens uit 2023 geldt de historische CvTE-syllabus versie 2 (21 juni 2021). De dataset bevat nu 577 geclassificeerde vragen en 114 nog niet geclassificeerde vragen; datasetversie `2026-12-12-v14`.
+
+
+
+De rubricering voor havo 2023 tijdvak 2 is uitgebreid tot en met vraag 20. De totale database bevat 587 geclassificeerde vragen en 104 nog niet geclassificeerde vragen. Datasetversie `2026-12-12-v15`.
