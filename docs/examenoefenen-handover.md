@@ -204,3 +204,18 @@ De tweede batch **havo 2023 tijdvak 1, vragen 11–20** is visueel gecontroleerd
 - Q20: B7 — Waarneming door het organisme (lokale verdoving van gevoelszenuwcellen).
 
 Rubricering is uitgebreid tot 539 records; 152 vragen blijven ongeclassificeerd. De genormaliseerde dataset is bijgewerkt en de buildertellingen zijn aangepast. Commits: rubricering `c240e5f`, dataset `6c712e9`, builder `cd61ee5`. De historische provenance blijft `reviewed-rubric-2023`. Let op: deze batch moet nog door de reproduceerbaarheidscontrole in CI. De browser-practical job is nog niet betrouwbaar groen; homepage-browser en preview-package waren bij #3316 wel geslaagd.
+
+
+### Derde rubriceringsbatch: havo 2023 tijdvak 1 vragen 21–30 (2026-12-12)
+
+De volgende tien vraagfragmenten zijn visueel gecontroleerd en gekoppeld aan de syllabus 2023:
+- Q21: B3 — Stofwisseling van het organisme (anatomische weefsellagen en organen bij keizersnede).
+- Q22: B4 — Zelfregulatie van het organisme (oxytocine en weeën).
+- Q23: B7 — Waarneming door het organisme (pupilreflex).
+- Q24: B3 — Stofwisseling van het organisme (transport van suikers via bastvaten).
+- Q25: F1 — Selectie (genetische variatie door kruisbestuiving en evolutionair voordeel).
+- Q26–Q27: A5 — Onderzoeken (hypothese en onderzoekswerkwijze herkennen).
+- Q28–Q29: B7 — Waarneming door het organisme (drempelwaarneming bij honingbijen en reactie van bloemen op bestuiversgeluid).
+- Q30: C1 — Zelforganisatie van cellen (differentiatie van stamcellen).
+
+Totaal havo 2023 tijdvak 1 vragen 1–30: 30 rubriceringen. Totaal in de gehele database: 549 geclassificeerd, 142 nog niet geclassificeerd. Rubricering, dataset, builder en validatie-inventaris zijn bijgewerkt; commits `b6263b0`, `69aba00`, `03ac306` en `5abf5ef`. De CI van deze laatste batch moet nog worden gecontroleerd. De historische codes zijn bewust B3/B4/B7/B8/C1/D4/F1/F2/A5 en niet de hernummering vanaf 2024.
