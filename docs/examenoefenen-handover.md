@@ -160,3 +160,10 @@ Geen van de 172 classificaties is in deze wijzigingsbatch op basis van vermoeden
 ### Validatie van scrollgedrag en actuele preview
 
 Workflow #3314 (run `48994249555`) controleert de scrollwijziging, de bijgewerkte browserasserties, de dataset en de previewbundel. Wacht op de uitkomst voordat deze versie als automatisch gevalideerd wordt beschouwd. De previewbundel van de vorige workflow is ouder dan de scrollwijziging; voor een actuele praktijktest moet het nieuwe artifact van #3314 worden gebruikt.
+
+
+### Herstel praktische browsertest (2026-12-12)
+
+Workflowrun #3314 eindigde niet door een functionele fout in de module, maar door een syntaxfout in de nieuw toegevoegde testassertie voor het label van contextgroep 2: de reguliere expressie was niet afgesloten. De job `browser-practical` kon daardoor het testbestand niet laden en heeft nog geen praktische assertions uitgevoerd. Dit is hersteld in commit `719f02bf2a42dd0e5e70ad2e42db0100d48695e9` (de expressie is nu correct afgesloten). Workflowrun #3315 is gestart; preview-package is geslaagd, terwijl validate, homepage-browser en browser-practical bij deze handover-update nog lopen. De uitkomst moet nog worden gecontroleerd.
+
+De 172 rubriceringen uit 2023 blijven inhoudelijk open. De dataset bevat wel de vraagafbeeldingen en correctievoorschriften, maar de rubricering wordt pas uitgebreid nadat de daadwerkelijke vraagbeelden en de bijbehorende syllabusdoelen controleerbaar zijn beoordeeld. Geen classificaties afgeleid uit alleen antwoordteksten of contextlabels.
