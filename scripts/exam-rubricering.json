@@ -3232,5 +3232,65 @@
     "theme": "Regeling en homeostase",
     "concept": "Waarneming door het organisme",
     "end": "B7 · Waarneming door het organisme"
+  },
+  {
+    "id": "ha23t1-open-21",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-open-22",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "ha23t1-mcq-23",
+    "theme": "Regeling en homeostase",
+    "concept": "Waarneming door het organisme",
+    "end": "B7 · Waarneming door het organisme"
+  },
+  {
+    "id": "ha23t1-open-24",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-open-25",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Selectie",
+    "end": "F1 · Selectie"
+  },
+  {
+    "id": "ha23t1-mcq-26",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken"
+  },
+  {
+    "id": "ha23t1-mcq-27",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken"
+  },
+  {
+    "id": "ha23t1-open-28",
+    "theme": "Regeling en homeostase",
+    "concept": "Waarneming door het organisme",
+    "end": "B7 · Waarneming door het organisme"
+  },
+  {
+    "id": "ha23t1-open-29",
+    "theme": "Regeling en homeostase",
+    "concept": "Waarneming door het organisme",
+    "end": "B7 · Waarneming door het organisme"
+  },
+  {
+    "id": "ha23t1-mcq-30",
+    "theme": "Cellen en celprocessen",
+    "concept": "Zelforganisatie van cellen",
+    "end": "C1 · Zelforganisatie van cellen"
   }
 ]
