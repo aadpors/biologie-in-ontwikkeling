@@ -386,3 +386,32 @@ Commits:
 - Rubricering `f4f7707`, dataset `5aa00fe`, builder `a09cc07`, validator `e0a27ba`, browserasserties `d1616e9`, pagina `3195274`, workflow `525eb62`.
 
 De definitieve CI-validatie van v14 moet nog worden gecontroleerd. PR #49 blijft draft; `main` en de live website zijn niet gewijzigd.
+
+
+
+### Zevende rubriceringsbatch: havo 2023 tijdvak 2 vragen 11–20 (2026-12-12)
+
+Vragen 11–20 van havo 2023 tijdvak 2 zijn beoordeeld op basis van de officiële opgaven (pp. 6–11), het officiële correctievoorschrift (pp. 7–9) en de historische syllabus biologie havo 2023 versie 2.
+
+Toegekende koppelingen:
+- Q11: B2 — Stofwisseling van de cel (pH en enzymwerking in lysosomen).
+- Q12–Q13: B5 — Afweer van het organisme (antigeenpresentatie en slijmvliesafweer).
+- Q14: B8 — Regulatie van ecosystemen (terugkoppeling tussen permafrost, microbiële afbraak en broeikaseffect).
+- Q15: C1 — Zelforganisatie van cellen (vrijwel alle lichaamscellen bevatten hetzelfde genoom).
+- Q16: F1 — Selectie (genetische modificatie en transgene organismen).
+- Q17: C1 — Zelforganisatie van cellen (relatie DNA en aminozuurvolgorde/eiwit).
+- Q18–Q19: F2 — Soortvorming (selectievoordeel, populatiegrootte en genetische variatie).
+- Q20: D4 — Interactie in ecosystemen (voedselweb en energiestroom).
+
+De rubricering telt nu 587 geclassificeerde vragen en 104 nog niet geclassificeerde vragen. De databaseversie is `2026-12-12-v15`.
+
+Commits:
+- Rubricering `01ae582`.
+- Dataset `eec9e57`.
+- Builder `66617d7`.
+- Validator `72f9bee`.
+- Browserasserties `c38fda3`.
+- Examenoefenpagina `b7b1154`.
+- Workflow `65e6174`.
+
+Workflow #3357 op v14 heeft `validate`, `homepage-browser` en `preview-package` succesvol afgerond. `browser-practical` blijft hangen tijdens de Chromium-oefentest (8 van 12 stappen afgerond, zonder gerapporteerde fout). Dezelfde praktijktest moet op v15 opnieuw worden gevolgd; geen groene eindstatus claimen zolang deze stap niet afrondt.
