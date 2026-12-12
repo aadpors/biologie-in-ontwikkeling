@@ -19,8 +19,8 @@
     "contextFragmentCount": 346,
     "contextGroupCount": 97,
     "questionImageCount": 691,
-    "classifiedQuestionCount": 519,
-    "unclassifiedQuestionCount": 172,
+    "classifiedQuestionCount": 529,
+    "unclassifiedQuestionCount": 162,
     "questionTypeMismatchCount": 19
   },
   "audit": {
@@ -30,8 +30,8 @@
     "contextFragmentIdsMatchReviewedContextRecords": true,
     "questionAndAnswerRecordsJoinedByQuestionNumber": true,
     "allQuestionNumbersBelongToExactlyOneContextGroup": true,
-    "themeRubricExactMatches": 519,
-    "unclassified2023Questions": 172,
+    "themeRubricExactMatches": 529,
+    "unclassified2023Questions": 162,
     "answerTypeConflictsPreserved": true,
     "automaticGradingOnlyForSingleLetterAnswers": true,
     "questionImageOverrides": {
@@ -8576,11 +8576,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Evolutie en erfelijkheid",
+        "concept": "Soortvorming",
+        "end": "P4 · Soortvorming",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-01",
@@ -8638,11 +8638,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "B",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Ecologie en ecosystemen",
+        "concept": "Regulatie van ecosystemen",
+        "end": "P1 · Regulatie van ecosystemen",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-01",
@@ -8680,11 +8680,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Ecologie en ecosystemen",
+        "concept": "Regulatie van ecosystemen",
+        "end": "P1 · Regulatie van ecosystemen",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-01",
@@ -8721,11 +8721,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Ecologie en ecosystemen",
+        "concept": "Regulatie van ecosystemen",
+        "end": "P1 · Regulatie van ecosystemen",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-01",
@@ -8763,11 +8763,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Ecologie en ecosystemen",
+        "concept": "Regulatie van ecosystemen",
+        "end": "P1 · Regulatie van ecosystemen",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-02",
@@ -8825,11 +8825,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "C",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Stofwisseling en transport",
+        "concept": "Stofwisseling van het organisme",
+        "end": "O1 · Stofwisseling van het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-02",
@@ -8867,11 +8867,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Ecologie en ecosystemen",
+        "concept": "Interactie in ecosystemen",
+        "end": "P3 · Interactie in ecosystemen",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-02",
@@ -8908,11 +8908,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Ecologie en ecosystemen",
+        "concept": "Regulatie van ecosystemen",
+        "end": "P1 · Regulatie van ecosystemen",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-02",
@@ -8949,11 +8949,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Ecologie en ecosystemen",
+        "concept": "Regulatie van ecosystemen",
+        "end": "P1 · Regulatie van ecosystemen",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-02",
@@ -9007,11 +9007,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "B",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Ecologie en ecosystemen",
+        "concept": "Regulatie van ecosystemen",
+        "end": "P1 · Regulatie van ecosystemen",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-02",
