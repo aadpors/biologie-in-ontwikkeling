@@ -112,3 +112,15 @@ Nieuwe optimalisatie in commit `789740f2127ce0b4171e4c4f6ffa6e3ecc2c87a5`: `open
 **Actuele status:** wacht op de CI-run voor commit `789740f`. Als de praktische test opnieuw de limiet bereikt, splitsen we de browsercontrole per onafhankelijk testonderdeel in plaats van assertions te verwijderen. De visuele screenshots van #3309 zijn alleen een tussentijdse beoordeling.
 
 **Nog niet vrijgegeven voor gebruik:** PR #49 blijft draft en niet samengevoegd. Er is nog geen afzonderlijke interactieve preview gepubliceerd. De selectieherkomst van de afbeelding voor VWO 2026-II vraag 32 blijft een afzonderlijk open broncontrolepunt; zie de eerdere waarschuwing hierboven.
+
+
+### Afzonderlijke lokale testpreview voorbereid (2026-12-12)
+
+Om testen mogelijk te maken zonder de live Pages-site of `main` te wijzigen, is een lokale previewbundel toegevoegd op de werkbranch:
+- `preview/examenoefenen/Start-BioScope-Examenoefenen.ps1`: start op Windows een lokale HTTP-server en opent de module in de browser; Enter stopt de server.
+- `preview/examenoefenen/README.md`: installatie- en testinstructies.
+- Workflowjob `preview-package`: bundelt uitsluitend `examenoefenen.html`, de benodigde Bioscope-shell-CSS, de genormaliseerde examendatabase en de launcher in een afzonderlijk Actions-artifact.
+
+De eerste pakketcontrole liet zien dat het artifact onnodig een ZIP-in-ZIP opleverde. Dit is gecorrigeerd: de workflow uploadt nu rechtstreeks de map met previewbestanden. Nieuwe workflowrun #3312 valideert deze wijziging en maakt het juiste artifact. Gebruik pas het artifact van #3312 of nieuwer voor de test; het eerdere artifact #3311 bevat nog de extra binnenste ZIP.
+
+De preview gebruikt de vastgezette bronafbeeldingen via GitHub en vereist daarom internettoegang. Antwoorden/voortgang worden in de lokale browseropslag bewaard. Dit is uitsluitend een testbundel en verandert geen live publicatie.
