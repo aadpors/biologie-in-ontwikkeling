@@ -208,7 +208,7 @@ fs.mkdirSync("artifacts", { recursive: true });
     await page.locator("#resetFilters").click();
     await page.locator("#theme").selectOption("__unclassified__");
     filtered = await page.evaluate(() => window.BioScopeExam.snapshot());
-    assert.equal(filtered.filteredQuestions, 142, "Alleen de 142 nog niet thematisch ingedeelde vragen uit 2023 moeten overblijven");
+    assert.equal(filtered.filteredQuestions, 132, "Alleen de 132 nog niet thematisch ingedeelde vragen uit 2023 moeten overblijven");
     assert.equal(await page.locator("#concept").isDisabled(), true);
     assert.equal(await page.locator(".question-item").evaluateAll(items =>
       items.every(item => item.dataset.year === "2023" && item.dataset.theme === "")), true);
@@ -546,8 +546,8 @@ fs.mkdirSync("artifacts", { recursive: true });
       totalQuestions: 691,
       totalContextGroups: 97,
       contextFragments: 346,
-      classifiedQuestions: 549,
-      unclassified2023Questions: 142,
+      classifiedQuestions: 559,
+      unclassified2023Questions: 132,
       contextImage: contextImageState,
       questionImage: questionImageState,
       imageLayout: { context: contextImageLayout, question: questionImageLayout },
