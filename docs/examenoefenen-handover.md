@@ -135,3 +135,28 @@ Workflowrun #3312 op commit `53d0c39d4c0e9bc5cf02e3a7fc487f0ee2316baa` heeft de 
 De overige jobs van #3312 (dataset/sitevalidatie, homepage-browser en praktische modulebrowser) zijn bij het beschikbaar komen van dit artifact nog in uitvoering. De eerdere #3310-run heeft `validate` en `homepage-browser` wel succesvol afgerond; `browser-practical` was op dat moment nog bezig. De testbundel is daarmee beschikbaar om zelf te bekijken, maar de volledige automatische regressiecontrole is nog niet als geslaagd af te tekenen.
 
 PR #49 blijft draft en ongepubliceerd. Geen wijziging aan `main` of de live website.
+
+
+### Contextnavigatie: terug naar begin van de context (2026-12-12)
+
+Op verzoek is de navigatie aangepast. Bij klikken op **Volgende context**, **Vorige context** én een contextbolletje wordt na het renderen soepel naar de bovenkant van het nieuwe contextblok gescrold. De scrollpositie komt net boven de contextgroep uit, zodat titel, beschrijving en contextfragmenten direct in beeld staan. De filters blijven ongewijzigd; filterwijzigingen springen niet automatisch naar boven.
+
+De browserregressietest is uitgebreid: deze zet de pagina eerst bewust onderaan, wisselt vooruit en achteruit en controleert dat de contextkop daarna terug in beeld staat. Wijzigingen:
+- HTML/JS: commit `2949ec6c2b54ecd4cdfc05556101630ed7027d4b`.
+- Browserasserties: commit `2909a41babe6e2fd1957785e6c2b1bc4f258ff2c`.
+
+### Rubricering — resterend werk expliciet gemaakt
+
+De dataset bevat momenteel 519 gecureerde rubriceringen (2024–2026) en 172 vragen uit 2023 zonder thema/concept/eindterm. De bestaande bronrubricering `scripts/exam-rubricering.json` is vraaggericht en wordt door de builder gecontroleerd via een crosswalk; deze records mogen niet op basis van alleen contextgroeptitels automatisch naar vragen worden gekopieerd. Ook het antwoordmodel alleen is onvoldoende om een leerdoel toe te kennen.
+
+Vervolg:
+1. De 172 vragen uit 2023 per vraag beoordelen aan de hand van de definitieve vraagafbeelding, de context en het correctievoorschrift.
+2. Thema, concept en eindterm toekennen vanuit de geldende havo-/vwo-syllabus; twijfelgevallen expliciet open laten en niet gokken.
+3. Per batch de rubricering vastleggen met herleidbare bronnotitie en tests voor volledigheid, unieke IDs en geldige thema/concept/eindterm-combinaties.
+4. De telling in de interface en documentatie pas aanpassen wanneer een batch brongecontroleerd is.
+
+Geen van de 172 classificaties is in deze wijzigingsbatch op basis van vermoedens ingevuld. Het doel is volledige, controleerbare rubricering, niet alleen een cosmetisch verdwijnen van het label 'nog niet ingedeeld'.
+
+### Validatie van scrollgedrag en actuele preview
+
+Workflow #3314 (run `48994249555`) controleert de scrollwijziging, de bijgewerkte browserasserties, de dataset en de previewbundel. Wacht op de uitkomst voordat deze versie als automatisch gevalideerd wordt beschouwd. De previewbundel van de vorige workflow is ouder dan de scrollwijziging; voor een actuele praktijktest moet het nieuwe artifact van #3314 worden gebruikt.
