@@ -259,3 +259,23 @@ Commits van deze batch:
 
 Workflowrun #3332 op commit `b4556693df23114e024e2bfc44e4dc57f924bab2` is gestart. De uitkomst van `validate`, `homepage-browser` en `browser-practical` moet nog worden gecontroleerd; deze batch geldt pas als CI-gevalideerd wanneer die controles zijn afgerond. PR #49 blijft draft en niet samengevoegd. `main` en de live website zijn niet gewijzigd.
 
+
+
+
+### Herstel CI na uitbreiding rubricering en actuele testpreview (2026-12-12)
+
+Workflow #3332 maakte twee aanvullende inconsistenties zichtbaar:
+1. `validate-exam-snippets.py` controleerde de 559 rubriceringen tegen de oude statische exports met uitsluitend 519 vragen uit 2024–2026. De validator is aangepast zodat de 2023-records uitsluitend bij de nieuwe genormaliseerde dataset horen en niet in de oude exports worden verwacht (commit `c00a3c6`).
+2. De dataset was verhoogd naar `2026-12-12-v11`, maar de examenoefenpagina en browsertest verwezen nog naar `2026-12-11-v10`. Daardoor werd de dataset geweigerd en liep de browserwachtfunctie vast. De HTML en browserassertie zijn gelijkgetrokken op v11 (commits `58e3c46` en `8870a39`).
+
+**Workflow #3336** op branch-head `8870a395888179188c4eb89fcf8f46ef6e207ec9`:
+- `validate`: geslaagd, inclusief herbouw en byte-voor-byte vergelijking van de genormaliseerde dataset en de controle van de oude exports.
+- `preview-package`: geslaagd.
+- `homepage-browser`: nog bezig.
+- `browser-practical`: nog bezig; nog geen eindconclusie.
+
+Het preview-artifact van #3332 is verouderd en moet niet worden gebruikt. Het actuele artifact van #3336 is `bioscope-examenoefenen-preview`, artifact-ID `16635728150`. De ZIP-inhoud is gecontroleerd: launcher, README, shell-CSS, HTML en database staan op de juiste relatieve paden. De dataset en HTML gebruiken allebei versie `2026-12-12-v11`; de database bevat 691 vragen, 97 contextgroepen, 559 rubriceringen en 132 nog niet ingedeelde vragen.
+
+**Lokale teststart:** pak de ZIP uit op Windows 11, zorg voor Python 3, start `Start-BioScope-Examenoefenen.ps1` met PowerShell en open de lokale URL die automatisch verschijnt (`http://127.0.0.1:8765/examenoefenen.html`). Houd het PowerShell-venster open. De preview haalt bronafbeeldingen vanaf GitHub en vereist internet. Antwoorden en voortgang worden lokaal in de browser opgeslagen; gebruik bij voorkeur een apart browserprofiel.
+
+PR #49 blijft draft en niet samengevoegd. `main` en de live website zijn niet gewijzigd. De functionele praktijktest moet nog groen worden voordat de module als volledig gevalideerd wordt beschouwd.
