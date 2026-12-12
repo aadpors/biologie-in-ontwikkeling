@@ -702,3 +702,33 @@ Commits:
 - Workflow `7c87ccf`.
 
 De v24- en v25-CI-runs moeten nog worden gecontroleerd. De browser-practical test blijft een open punt zolang de Chromium-oefentest niet expliciet succesvol afrondt.
+
+
+
+### Achttiende rubriceringsbatch: vwo 2023 tijdvak 2 vragen 31–39 — afronding volledige dataset (2026-12-12)
+
+Vragen 31–39 zijn gecontroleerd aan de hand van de officiële opgaven (pp. 16–20), het officiële correctievoorschrift (pp. 9–12) en de historische syllabus biologie vwo 2023 versie 2.
+
+Toegekende koppelingen:
+- Q31: B5 — Afweer van het organisme (herkenning en vernietiging van beenmergcellen door cytotoxische T-cellen).
+- Q32: B1 — Eiwitsynthese (enhancer en transcriptiefactor).
+- Q33: F1 — Selectie (genetische knock-out).
+- Q34: A5 — Onderzoeken (geschikte controlegroep).
+- Q35: A8 — Natuurwetenschappelijk instrumentarium (interpretatie van onderzoeksgegevens).
+- Q36: B4 — Zelfregulatie van het organisme (effecten van een noradrenaline-achtige stof).
+- Q37: B2 — Stofwisseling van de cel (protonengradiënt en ATP-synthese).
+- Q38: B3 — Stofwisseling van het organisme (verhoogde dissimilatie en vetverbranding).
+- Q39: B2 — Stofwisseling van de cel (eiwitdenaturatie en celschade door hoge temperatuur).
+
+**Alle 691 vragen zijn nu gerubriceerd.** De dataset bevat 519 vragen uit 2024–2026 en alle 172 vragen uit 2023; er blijven geen niet-gerubriceerde vragen over. De genormaliseerde dataset, builder, validator, browserasserties, examenoefenpagina en workflow zijn bijgewerkt naar `2026-12-12-v26`.
+
+Commits:
+- Rubricering `0bcb19a`.
+- Dataset `f3971d2`.
+- Builder `47c5dcd`.
+- Validator `78c89bf`.
+- Browserasserties `bfb658d`.
+- Examenoefenpagina `105ad12`.
+- Workflow `e064d78`.
+
+De v25- en v26-CI-runs moeten nog worden gecontroleerd. De browser-practical test blijft een open punt zolang de Chromium-oefentest niet expliciet succesvol afrondt. PR #49 blijft draft; `main` en de live website zijn niet gewijzigd.
