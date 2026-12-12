@@ -415,3 +415,33 @@ Commits:
 - Workflow `65e6174`.
 
 Workflow #3357 op v14 heeft `validate`, `homepage-browser` en `preview-package` succesvol afgerond. `browser-practical` blijft hangen tijdens de Chromium-oefentest (8 van 12 stappen afgerond, zonder gerapporteerde fout). Dezelfde praktijktest moet op v15 opnieuw worden gevolgd; geen groene eindstatus claimen zolang deze stap niet afrondt.
+
+
+
+### Achtste rubriceringsbatch: havo 2023 tijdvak 2 vragen 21–30 (2026-12-12)
+
+Vragen 21–30 zijn gecontroleerd aan de hand van de officiële opgaven (pp. 10–15), het correctievoorschrift (pp. 8–10) en de historische syllabus havo 2023 versie 2.
+
+Toegekende koppelingen:
+- Q21: B3 — Stofwisseling van het organisme (leverfuncties).
+- Q22: A8 — Natuurwetenschappelijk instrumentarium (berekening van energie-inhoud en energiebehoefte).
+- Q23: B3 — Stofwisseling van het organisme (vettransport via lymfe en bloed).
+- Q24: F2 — Soortvorming (evolutionair selectievoordeel).
+- Q25: B3 — Stofwisseling van het organisme (gaswisseling en zuurstofvoorziening).
+- Q26–Q27: B4 — Zelfregulatie van het organisme (hormonale en neurale vecht-of-vluchtreactie).
+- Q28: D4 — Interactie in ecosystemen (mutualisme en concurrentie).
+- Q29: B8 — Regulatie van ecosystemen (uitspoeling en nutriëntenkringloop).
+- Q30: D4 — Interactie in ecosystemen (eutrofiëring, concurrentie en tolerantie).
+
+De rubricering telt nu 597 geclassificeerde vragen en 94 nog niet geclassificeerde vragen. Datasetversie `2026-12-12-v16`.
+
+Commits:
+- Rubricering `a2c5873`.
+- Dataset `9187d45`.
+- Builder `831d45d`.
+- Validator `1402302`.
+- Browserasserties `b9e4211`.
+- Examenoefenpagina `a867255`.
+- Workflow `01da43c`.
+
+De v15- en v16-CI-runs moeten nog worden gecontroleerd. De browser-practical test blijft een bekend open punt; niet als geslaagd beschouwen zonder expliciete succesvolle afronding.
