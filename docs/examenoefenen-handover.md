@@ -167,3 +167,20 @@ Workflow #3314 (run `48994249555`) controleert de scrollwijziging, de bijgewerkt
 Workflowrun #3314 eindigde niet door een functionele fout in de module, maar door een syntaxfout in de nieuw toegevoegde testassertie voor het label van contextgroep 2: de reguliere expressie was niet afgesloten. De job `browser-practical` kon daardoor het testbestand niet laden en heeft nog geen praktische assertions uitgevoerd. Dit is hersteld in commit `719f02bf2a42dd0e5e70ad2e42db0100d48695e9` (de expressie is nu correct afgesloten). Workflowrun #3315 is gestart; preview-package is geslaagd, terwijl validate, homepage-browser en browser-practical bij deze handover-update nog lopen. De uitkomst moet nog worden gecontroleerd.
 
 De 172 rubriceringen uit 2023 blijven inhoudelijk open. De dataset bevat wel de vraagafbeeldingen en correctievoorschriften, maar de rubricering wordt pas uitgebreid nadat de daadwerkelijke vraagbeelden en de bijbehorende syllabusdoelen controleerbaar zijn beoordeeld. Geen classificaties afgeleid uit alleen antwoordteksten of contextlabels.
+
+
+### Eerste inhoudelijke rubriceringsbatch 2023 afgerond (2026-12-12)
+
+De eerste tien vragen van **havo 2023 tijdvak 1** zijn individueel beoordeeld op basis van de definitieve vraagfragmenten en de bijbehorende correctievoorschriften uit de vastgezette Examenverwerker-broncommit `5d97a346394848f0079e6dd48cc83abf8022c629`. De rubricering is toegevoegd aan `scripts/exam-rubricering.json` in commit `531238f2596f309e81a4938b50379a5697c44b19`.
+
+Toegewezen koppelingen:
+- Q1: P4 — Soortvorming (functionele aanpassingen/kenmerken in relatie tot leefomgeving).
+- Q2–Q5: P1 — Regulatie van ecosystemen (habitat; biotische/abiotische factoren; invloed van een exoot; monocultuur en plaaggevoeligheid).
+- Q6: O1 — Stofwisseling van het organisme (opname van zuurstof door wortels voor dissimilatie/ademhaling).
+- Q7: P3 — Interactie in ecosystemen (mutualisme/symbiose).
+- Q8–Q9: P1 — Regulatie van ecosystemen (stikstofkringloop, nitrificatie en stikstoffixatie).
+- Q10: P1 — Regulatie van ecosystemen (optimum/tolerantie in relatie tot licht als abiotische factor).
+
+De builder is bijgewerkt van 519 naar 529 gecategoriseerde vragen en van 172 naar 162 ongeclassificeerde vragen. De bijbehorende tellingen en auditvelden zijn aangepast in commit `11059b09d0d356e33e7a9b01094b9b2b4c40548a`. De classificaties zijn gebaseerd op de vraaginhoud; de CvTE-syllabus havo beschrijft P1 onder meer als kringloop en dynamiek/evenwicht, P3 als voedselrelaties (waaronder mutualisme), O1 als stofwisseling van het organisme en P4 als selectie/evolutie. Referentie: [CvTE-syllabus biologie havo 2025, versie 2 (juli 2023)](https://www.examenblad.nl/system/files/exam-document/2025-02/syllabus-biologie-havo-syllabus-centraal-examen-2025-versie-2.pdf), met name pp. 5–8 en 24–26.
+
+**Validatie:** workflowrun #3316 op buildercommit `11059b0` is aangemaakt en stond bij deze update in de wachtrij. De tien records tellen nog niet als volledig gevalideerd totdat de builder/CI de nieuwe aantallen en de gegenereerde dataset succesvol heeft gecontroleerd. De resterende 162 vragen blijven open.
