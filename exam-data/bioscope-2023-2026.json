@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "dataVersion": "2026-12-12-v25",
+  "dataVersion": "2026-12-12-v26",
   "source": {
     "repository": "aadpors/biologie-in-ontwikkeling",
     "branch": "bouw/examenverwerker-0.19-voorzichtig",
@@ -11,7 +11,7 @@
     "learningDatasetPath": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
     "learningDatasetSha": "86f01fa55a15afcf2be469359794d9efa4c75244",
     "rubricPath": "scripts/exam-rubricering.json",
-    "rubricSha": "1f9bf8492f4f46ade45a9da3f875e0d0260d572d"
+    "rubricSha": "94ac909849e169f684e35b172c63a6a2e3f550f7"
   },
   "totals": {
     "examCount": 16,
@@ -19,8 +19,8 @@
     "contextFragmentCount": 346,
     "contextGroupCount": 97,
     "questionImageCount": 691,
-    "classifiedQuestionCount": 682,
-    "unclassifiedQuestionCount": 9,
+    "classifiedQuestionCount": 691,
+    "unclassifiedQuestionCount": 0,
     "questionTypeMismatchCount": 19
   },
   "audit": {
@@ -30,8 +30,8 @@
     "contextFragmentIdsMatchReviewedContextRecords": true,
     "questionAndAnswerRecordsJoinedByQuestionNumber": true,
     "allQuestionNumbersBelongToExactlyOneContextGroup": true,
-    "themeRubricExactMatches": 682,
-    "unclassified2023Questions": 9,
+    "themeRubricExactMatches": 691,
+    "unclassified2023Questions": 0,
     "answerTypeConflictsPreserved": true,
     "automaticGradingOnlyForSingleLetterAnswers": true,
     "questionImageOverrides": {
@@ -29672,11 +29672,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Afweer en bescherming",
+        "concept": "Afweer van het organisme",
+        "end": "B5 · Afweer van het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7f26bfa4f9c0d327c232-context-04",
@@ -29735,11 +29735,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "D",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Cellen en celprocessen",
+        "concept": "Eiwitsynthese",
+        "end": "B1 · Eiwitsynthese",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7f26bfa4f9c0d327c232-context-04",
@@ -29797,11 +29797,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "B",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Evolutie en erfelijkheid",
+        "concept": "Selectie",
+        "end": "F1 · Selectie",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7f26bfa4f9c0d327c232-context-04",
@@ -29840,11 +29840,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Biologische vaardigheden",
+        "concept": "Onderzoeken",
+        "end": "A5 · Onderzoeken",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7f26bfa4f9c0d327c232-context-05",
@@ -29881,11 +29881,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Biologische vaardigheden",
+        "concept": "Natuurwetenschappelijk instrumentarium",
+        "end": "A8 · Natuurwetenschappelijk instrumentarium",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7f26bfa4f9c0d327c232-context-05",
@@ -29953,11 +29953,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "D",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Regeling en homeostase",
+        "concept": "Zelfregulatie van het organisme",
+        "end": "B4 · Zelfregulatie van het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7f26bfa4f9c0d327c232-context-05",
@@ -29995,11 +29995,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Stofwisseling en energie",
+        "concept": "Stofwisseling van de cel",
+        "end": "B2 · Stofwisseling van de cel",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7f26bfa4f9c0d327c232-context-05",
@@ -30036,11 +30036,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Stofwisseling en transport",
+        "concept": "Stofwisseling van het organisme",
+        "end": "B3 · Stofwisseling van het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7f26bfa4f9c0d327c232-context-05",
@@ -30077,11 +30077,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Stofwisseling en energie",
+        "concept": "Stofwisseling van de cel",
+        "end": "B2 · Stofwisseling van de cel",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7f26bfa4f9c0d327c232-context-05",
