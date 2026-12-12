@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "dataVersion": "2026-12-12-v17",
+  "dataVersion": "2026-12-12-v18",
   "source": {
     "repository": "aadpors/biologie-in-ontwikkeling",
     "branch": "bouw/examenverwerker-0.19-voorzichtig",
@@ -11,7 +11,7 @@
     "learningDatasetPath": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
     "learningDatasetSha": "86f01fa55a15afcf2be469359794d9efa4c75244",
     "rubricPath": "scripts/exam-rubricering.json",
-    "rubricSha": "42fab1213b77c5c83c37a816f215984f85283557"
+    "rubricSha": "a4964e0d0408056ce7e533de3f55ce35c980527d"
   },
   "totals": {
     "examCount": 16,
@@ -19,8 +19,8 @@
     "contextFragmentCount": 346,
     "contextGroupCount": 97,
     "questionImageCount": 691,
-    "classifiedQuestionCount": 607,
-    "unclassifiedQuestionCount": 84,
+    "classifiedQuestionCount": 613,
+    "unclassifiedQuestionCount": 78,
     "questionTypeMismatchCount": 19
   },
   "audit": {
@@ -30,8 +30,8 @@
     "contextFragmentIdsMatchReviewedContextRecords": true,
     "questionAndAnswerRecordsJoinedByQuestionNumber": true,
     "allQuestionNumbersBelongToExactlyOneContextGroup": true,
-    "themeRubricExactMatches": 607,
-    "unclassified2023Questions": 84,
+    "themeRubricExactMatches": 613,
+    "unclassified2023Questions": 78,
     "answerTypeConflictsPreserved": true,
     "automaticGradingOnlyForSingleLetterAnswers": true,
     "questionImageOverrides": {
@@ -12806,11 +12806,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Ecologie en ecosystemen",
+        "concept": "Interactie in ecosystemen",
+        "end": "D4 · Interactie in ecosystemen",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7460367b61ceebaac46b-context-06",
@@ -12848,11 +12848,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Biologische vaardigheden",
+        "concept": "Onderzoeken",
+        "end": "A5 · Onderzoeken",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7460367b61ceebaac46b-context-06",
@@ -12890,11 +12890,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Biologische vaardigheden",
+        "concept": "Onderzoeken",
+        "end": "A5 · Onderzoeken",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7460367b61ceebaac46b-context-06",
@@ -12931,11 +12931,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Biologische vaardigheden",
+        "concept": "Onderzoeken",
+        "end": "A5 · Onderzoeken",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7460367b61ceebaac46b-context-06",
@@ -12993,11 +12993,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "C",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Regeling en homeostase",
+        "concept": "Waarneming door het organisme",
+        "end": "B7 · Waarneming door het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7460367b61ceebaac46b-context-06",
@@ -13066,11 +13066,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "C",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Biologische vaardigheden",
+        "concept": "Onderzoeken",
+        "end": "A5 · Onderzoeken",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "7460367b61ceebaac46b-context-06",
