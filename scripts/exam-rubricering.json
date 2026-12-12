@@ -3352,5 +3352,53 @@
     "theme": "Biologische vaardigheden",
     "concept": "Natuurwetenschappelijk instrumentarium",
     "end": "A8 · Natuurwetenschappelijk instrumentarium"
+  },
+  {
+    "id": "ha23t1-mcq-41",
+    "theme": "Stofwisseling en energie",
+    "concept": "Stofwisseling van de cel",
+    "end": "B2 · Stofwisseling van de cel"
+  },
+  {
+    "id": "ha23t1-open-42",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Selectie",
+    "end": "F1 · Selectie"
+  },
+  {
+    "id": "ha23t1-open-43",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Soortvorming",
+    "end": "F2 · Soortvorming"
+  },
+  {
+    "id": "ha23t1-open-44",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Soortvorming",
+    "end": "F2 · Soortvorming"
+  },
+  {
+    "id": "ha23t1-open-45",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-mcq-46",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-mcq-47",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken"
+  },
+  {
+    "id": "ha23t1-mcq-48",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken"
   }
 ]
