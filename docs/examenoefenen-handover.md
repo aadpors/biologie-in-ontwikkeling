@@ -279,3 +279,15 @@ Het preview-artifact van #3332 is verouderd en moet niet worden gebruikt. Het ac
 **Lokale teststart:** pak de ZIP uit op Windows 11, zorg voor Python 3, start `Start-BioScope-Examenoefenen.ps1` met PowerShell en open de lokale URL die automatisch verschijnt (`http://127.0.0.1:8765/examenoefenen.html`). Houd het PowerShell-venster open. De preview haalt bronafbeeldingen vanaf GitHub en vereist internet. Antwoorden en voortgang worden lokaal in de browser opgeslagen; gebruik bij voorkeur een apart browserprofiel.
 
 PR #49 blijft draft en niet samengevoegd. `main` en de live website zijn niet gewijzigd. De functionele praktijktest moet nog groen worden voordat de module als volledig gevalideerd wordt beschouwd.
+
+
+
+### Actuele preview v11 met bijgewerkte rubriceringsteller (2026-12-12)
+
+De zichtbare voortgangstekst op de examenoefenpagina is nog gelijkgetrokken met de database: 519 vragen uit 2024–2026 hebben de bestaande rubricering; van de 172 vragen uit 2023 zijn er 40 ingedeeld en 132 blijven nog open. De cacheversie op pagina en dataset is in beide gevallen `2026-12-12-v11`.
+
+Workflow #3337 op commit `34ead5d21845010e7a5b7e44b9e258447b6615bd` heeft het preview-artifact succesvol gemaakt. Artifact-ID: `16636546597`. De ZIP is opgehaald en gecontroleerd: de datasetversie, HTML-cacheversie, rubriceringsteller en aantallen komen overeen; de launcher en README zijn aanwezig. Dit is de actuele preview om te testen; oudere preview-artifacts #3332 en #3336 bevatten nog een oudere voortgangstekst.
+
+Workflow #3336 heeft `validate`, `homepage-browser` en `preview-package` succesvol afgerond. De uitgebreide `browser-practical`-test draait nog; workflow #3337 voert dezelfde controles opnieuw uit op de bijgewerkte zichtbare teller. Er wordt dus nog niet geclaimd dat alle praktische browserasserties groen zijn.
+
+Download en start de actuele preview volgens de README in artifact #3337. Live website en `main` blijven onaangeroerd; PR #49 blijft draft.
