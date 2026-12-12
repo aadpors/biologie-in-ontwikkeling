@@ -535,7 +535,7 @@ assert.equal(documentCounts.uitwerkbijlage, 2, "De twee uitwerkbijlagen ontbreke
 
 const bundle = {
   schemaVersion: "1.0",
-  dataVersion: process.env.EXAM_DATA_VERSION || "2026-12-11-v9",
+  dataVersion: process.env.EXAM_DATA_VERSION || "2026-12-12-v13",
   source: {
     repository,
     branch: sourceBranch,
