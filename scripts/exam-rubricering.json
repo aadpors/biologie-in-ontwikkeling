@@ -3796,5 +3796,65 @@
     "theme": "Regeling en homeostase",
     "concept": "Zelfregulatie van het organisme",
     "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "vw23t1-mcq-21",
+    "theme": "Cellen en celprocessen",
+    "concept": "Moleculaire interactie",
+    "end": "D1 · Moleculaire interactie"
+  },
+  {
+    "id": "vw23t1-open-22",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Interactie in ecosystemen",
+    "end": "D5 · Interactie in ecosystemen"
+  },
+  {
+    "id": "vw23t1-open-23",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "vw23t1-open-24",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Interactie in ecosystemen",
+    "end": "D5 · Interactie in ecosystemen"
+  },
+  {
+    "id": "vw23t1-open-25",
+    "theme": "Biologische vaardigheden",
+    "concept": "Natuurwetenschappelijk instrumentarium",
+    "end": "A8 · Natuurwetenschappelijk instrumentarium"
+  },
+  {
+    "id": "vw23t1-mcq-26",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "B8 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "vw23t1-open-27",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "B8 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "vw23t1-open-28",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t1-closed-29",
+    "theme": "Cellen en celprocessen",
+    "concept": "Cellulaire interactie",
+    "end": "D2 · Cellulaire interactie"
+  },
+  {
+    "id": "vw23t1-open-30",
+    "theme": "Cellen en celprocessen",
+    "concept": "Cellulaire interactie",
+    "end": "D2 · Cellulaire interactie"
   }
 ]
