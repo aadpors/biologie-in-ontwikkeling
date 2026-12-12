@@ -189,3 +189,18 @@ De builder is bijgewerkt van 519 naar 529 gecategoriseerde vragen en van 172 naa
 ### Datasetregeneratie na rubriceringsbatch — CI-correctie (2026-12-12)
 
 Workflow #3316 heeft terecht gefaald op de reproducibility-check: de builder genereerde 529 geclassificeerde vragen en 162 ongeclassificeerde, terwijl de vastgelegde JSON-dataset nog de vorige telling (519/172) bevatte. Dit was een verouderde dataset, geen fout in de brondata. De JSON is nu bijgewerkt met de tien gecontroleerde records uit havo 2023 tijdvak 1 en de audit-/totaaltellingen zijn gelijkgetrokken. De builder markeert deze records voortaan expliciet als `reviewed-rubric-2023`, terwijl bestaande 2024–2026-records hun bestaande bronlabel behouden. Commits: dataset `cc1daa4`, provenance-builder `8f43c3e`. De volgende workflow moet bevestigen dat de gegenereerde JSON byte-voor-byte overeenkomt met de vastgelegde dataset. De praktische browserjob van #3316 is geannuleerd; homepage-browser en preview-package waren wel geslaagd.
+
+
+### Correctie syllabusjaar en tweede rubriceringsbatch (2026-12-12)
+
+**Belangrijke correctie:** havo 2023 moet worden gerubriceerd met de officiële syllabus *Biologie havo 2023*, versie 2 (21 juni 2021), niet met de nieuwe nummering die vanaf havo 2024 geldt. De 2023-syllabus gebruikt de oude codes B3, B4, B7, B8, D4 en F2. Bron: [CvTE-syllabus biologie havo 2023](https://www.examenblad.nl/2023/havo/documenten/syllabus-biologie-havo), in het bijzonder de CE-verdeling op p. 6 en specificaties vanaf p. 13. De tien eerder toegevoegde havo 2023 tijdvak 1 records zijn daarom gecorrigeerd naar de historische eindtermcodes; thema en concept zijn behouden.
+
+De tweede batch **havo 2023 tijdvak 1, vragen 11–20** is visueel gecontroleerd op de definitieve vraagfragmenten en vergeleken met de antwoordmodellen. Toegekende koppelingen:
+- Q11: B3 — Stofwisseling van het organisme (bladbouw en cuticula bij schaduwplanten).
+- Q12–13: B8 — Regulatie van ecosystemen (invasieve exoten; koolstofvastlegging/voedselbos versus maisteelt).
+- Q14–15: B3 — Stofwisseling van het organisme (placentair/bloedvatenstelsel en bloeddruk).
+- Q16–18: B4 — Zelfregulatie van het organisme (weeën/contracties en interpretatie van CTG-signalen; Q18 betrekt autonome regulatie).
+- Q19: B3 — Stofwisseling van het organisme (gaswisseling en zuurstoftekort bij verhoogde CO2-concentratie).
+- Q20: B7 — Waarneming door het organisme (lokale verdoving van gevoelszenuwcellen).
+
+Rubricering is uitgebreid tot 539 records; 152 vragen blijven ongeclassificeerd. De genormaliseerde dataset is bijgewerkt en de buildertellingen zijn aangepast. Commits: rubricering `c240e5f`, dataset `6c712e9`, builder `cd61ee5`. De historische provenance blijft `reviewed-rubric-2023`. Let op: deze batch moet nog door de reproduceerbaarheidscontrole in CI. De browser-practical job is nog niet betrouwbaar groen; homepage-browser en preview-package waren bij #3316 wel geslaagd.
