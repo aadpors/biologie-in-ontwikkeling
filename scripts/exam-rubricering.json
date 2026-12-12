@@ -4090,5 +4090,59 @@
     "theme": "Stofwisseling en transport",
     "concept": "Stofwisseling van het organisme",
     "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t2-open-31",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "vw23t2-mcq-32",
+    "theme": "Cellen en celprocessen",
+    "concept": "Eiwitsynthese",
+    "end": "B1 · Eiwitsynthese"
+  },
+  {
+    "id": "vw23t2-mcq-33",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Selectie",
+    "end": "F1 · Selectie"
+  },
+  {
+    "id": "vw23t2-open-34",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken"
+  },
+  {
+    "id": "vw23t2-closed-35",
+    "theme": "Biologische vaardigheden",
+    "concept": "Natuurwetenschappelijk instrumentarium",
+    "end": "A8 · Natuurwetenschappelijk instrumentarium"
+  },
+  {
+    "id": "vw23t2-mcq-36",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "vw23t2-open-37",
+    "theme": "Stofwisseling en energie",
+    "concept": "Stofwisseling van de cel",
+    "end": "B2 · Stofwisseling van de cel"
+  },
+  {
+    "id": "vw23t2-open-38",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t2-open-39",
+    "theme": "Stofwisseling en energie",
+    "concept": "Stofwisseling van de cel",
+    "end": "B2 · Stofwisseling van de cel"
   }
 ]
