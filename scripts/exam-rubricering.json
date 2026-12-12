@@ -3292,5 +3292,65 @@
     "theme": "Cellen en celprocessen",
     "concept": "Zelforganisatie van cellen",
     "end": "C1 · Zelforganisatie van cellen"
+  },
+  {
+    "id": "ha23t1-mcq-31",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-open-32",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-open-33",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "ha23t1-mcq-34",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-open-35",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Erfelijke eigenschap",
+    "end": "E4 · Erfelijke eigenschap"
+  },
+  {
+    "id": "ha23t1-open-36",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "ha23t1-open-37",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Erfelijke eigenschap",
+    "end": "E4 · Erfelijke eigenschap"
+  },
+  {
+    "id": "ha23t1-mcq-38",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Erfelijke eigenschap",
+    "end": "E4 · Erfelijke eigenschap"
+  },
+  {
+    "id": "ha23t1-open-39",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "ha23t1-open-40",
+    "theme": "Biologische vaardigheden",
+    "concept": "Natuurwetenschappelijk instrumentarium",
+    "end": "A8 · Natuurwetenschappelijk instrumentarium"
   }
 ]
