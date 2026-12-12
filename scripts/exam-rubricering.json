@@ -3172,5 +3172,65 @@
     "theme": "Ecologie en ecosystemen",
     "concept": "Regulatie van ecosystemen",
     "end": "P1 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "ha23t1-open-11",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-open-12",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "B8 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "ha23t1-open-13",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "B8 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "ha23t1-open-14",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-mcq-15",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-open-16",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "ha23t1-open-17",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "ha23t1-open-18",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "ha23t1-open-19",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-mcq-20",
+    "theme": "Regeling en homeostase",
+    "concept": "Waarneming door het organisme",
+    "end": "B7 · Waarneming door het organisme"
   }
 ]
