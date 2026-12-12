@@ -618,3 +618,32 @@ Commits:
 - Workflow `1b1f607`.
 
 CI voor v21 en v22 moet nog worden gecontroleerd. De browser-practical test blijft een open punt zolang de Chromium-oefentest niet expliciet succesvol afrondt. PR #49 blijft draft; `main` en de live website zijn niet gewijzigd.
+
+
+
+### Vijftiende rubriceringsbatch: vwo 2023 tijdvak 2 vragen 1–10 (2026-12-12)
+
+Vragen 1–10 van vwo 2023 tijdvak 2 zijn beoordeeld aan de hand van de officiële opgaven (pp. 2–8), het officiële correctievoorschrift (pp. 5–7) en de historische syllabus biologie vwo 2023 versie 2.
+
+Toegekende koppelingen:
+- Q1: E3 — Reproductie van het organisme (genotypen en allelen).
+- Q2–Q3: F2 — Soortvorming (soortbegrip, reproductieve isolatie en gene flow).
+- Q4–Q5: F1 — Selectie (gekoppelde overerving en crossing-over/recombinatie).
+- Q6: E3 — Reproductie van het organisme (geslachtschromosomen en maternale overdracht).
+- Q7: B1 — Eiwitsynthese (replicatie/transcriptie van viraal RNA en eiwitproductie).
+- Q8: B5 — Afweer van het organisme (antigeenpresentatie en immuunrespons).
+- Q9: B3 — Stofwisseling van het organisme (stollingseiwitten in bloedplasma).
+- Q10: B1 — Eiwitsynthese (nucleotide en RNA-polymerase).
+
+De rubricering telt nu 662 geclassificeerde vragen en 29 nog niet geclassificeerde vragen. Datasetversie `2026-12-12-v23`.
+
+Commits:
+- Rubricering `afdd495`.
+- Dataset `722f3bb`.
+- Builder `6cb080d`.
+- Validator `4f4a0d7`.
+- Browserasserties `c88b62d`.
+- Examenoefenpagina `fcb1ae9`.
+- Workflow `ab3bf13`.
+
+De v22- en v23-CI-runs moeten nog worden gecontroleerd. De browser-practical test blijft een open punt zolang de Chromium-oefentest niet expliciet succesvol afrondt.
