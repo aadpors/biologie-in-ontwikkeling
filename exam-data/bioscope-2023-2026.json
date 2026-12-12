@@ -19,8 +19,8 @@
     "contextFragmentCount": 346,
     "contextGroupCount": 97,
     "questionImageCount": 691,
-    "classifiedQuestionCount": 539,
-    "unclassifiedQuestionCount": 152,
+    "classifiedQuestionCount": 549,
+    "unclassifiedQuestionCount": 142,
     "questionTypeMismatchCount": 19
   },
   "audit": {
@@ -30,8 +30,8 @@
     "contextFragmentIdsMatchReviewedContextRecords": true,
     "questionAndAnswerRecordsJoinedByQuestionNumber": true,
     "allQuestionNumbersBelongToExactlyOneContextGroup": true,
-    "themeRubricExactMatches": 539,
-    "unclassified2023Questions": 152,
+    "themeRubricExactMatches": 549,
+    "unclassified2023Questions": 142,
     "answerTypeConflictsPreserved": true,
     "automaticGradingOnlyForSingleLetterAnswers": true,
     "questionImageOverrides": {
@@ -9499,11 +9499,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Stofwisseling en transport",
+        "concept": "Stofwisseling van het organisme",
+        "end": "B3 · Stofwisseling van het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-03",
@@ -9541,11 +9541,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Regeling en homeostase",
+        "concept": "Zelfregulatie van het organisme",
+        "end": "B4 · Zelfregulatie van het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-03",
@@ -9603,11 +9603,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "C",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Regeling en homeostase",
+        "concept": "Waarneming door het organisme",
+        "end": "B7 · Waarneming door het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-03",
@@ -9645,11 +9645,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Stofwisseling en transport",
+        "concept": "Stofwisseling van het organisme",
+        "end": "B3 · Stofwisseling van het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-04",
@@ -9686,11 +9686,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Evolutie en erfelijkheid",
+        "concept": "Selectie",
+        "end": "F1 · Selectie",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-04",
@@ -9754,11 +9754,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "B",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Biologische vaardigheden",
+        "concept": "Onderzoeken",
+        "end": "A5 · Onderzoeken",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-04",
@@ -9821,11 +9821,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "C",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Biologische vaardigheden",
+        "concept": "Onderzoeken",
+        "end": "A5 · Onderzoeken",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-04",
@@ -9863,11 +9863,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Regeling en homeostase",
+        "concept": "Waarneming door het organisme",
+        "end": "B7 · Waarneming door het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-04",
@@ -9904,11 +9904,11 @@
       "supplementPages": [],
       "correctAnswerLetter": null,
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Regeling en homeostase",
+        "concept": "Waarneming door het organisme",
+        "end": "B7 · Waarneming door het organisme",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-04",
@@ -9972,11 +9972,11 @@
       "supplementPages": [],
       "correctAnswerLetter": "B",
       "classification": {
-        "status": "not_classified",
-        "theme": null,
-        "concept": null,
-        "end": null,
-        "source": null
+        "status": "classified",
+        "theme": "Cellen en celprocessen",
+        "concept": "Zelforganisatie van cellen",
+        "end": "C1 · Zelforganisatie van cellen",
+        "source": "reviewed-rubric-2023"
       },
       "classificationConflict": false,
       "contextGroupId": "02bc2c7b77e88f1a4a02-context-05",
