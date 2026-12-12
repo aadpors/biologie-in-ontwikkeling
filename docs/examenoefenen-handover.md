@@ -476,3 +476,28 @@ Commits:
 - Workflow `7027d47`.
 
 CI voor v16 en v17 moet nog worden gecontroleerd. De browser-practical test blijft een open punt zolang de Chromium-oefentest niet expliciet succesvol afrondt.
+
+
+
+### Tiende rubriceringsbatch: havo 2023 tijdvak 2 vragen 41–46 (2026-12-12)
+
+Het examen havo 2023 tijdvak 2 eindigt bij vraag 46. Met deze batch zijn alle 46 vragen van het examen ingedeeld. De zes laatste vragen zijn gecontroleerd aan de hand van de officiële opgaven (pp. 19–22), het officiële correctievoorschrift (pp. 11–13) en de historische syllabus biologie havo 2023 versie 2.
+
+Toegekende koppelingen:
+- Q41: D4 — Interactie in ecosystemen (ecologische argumenten voor bestrijding van een exoot).
+- Q42–Q44: A5 — Onderzoeken (controle van variabelen en interpretatie van onderzoeksresultaten).
+- Q45: B7 — Waarneming door het organisme (staafjes/kegeltjes en kleurwaarneming bij weinig licht).
+- Q46: A5 — Onderzoeken (toepassen van de onderzoeksresultaten op een beheeradvies).
+
+Havo 2023 tijdvak 2 is nu volledig gerubriceerd (46/46), net als tijdvak 1 (48/48). De totale dataset bevat 613 geclassificeerde vragen en 78 nog niet geclassificeerde vragen. Datasetversie `2026-12-12-v18`.
+
+Commits:
+- Rubricering `492d250`.
+- Dataset `b1ee27a`.
+- Builder `bb3e2f5`.
+- Validator `71f7d25`.
+- Browserasserties `deae052`.
+- Examenoefenpagina `8dc4c06`.
+- Workflow `58d9d7c`.
+
+CI voor v17 en v18 moet nog worden gecontroleerd. De browser-practical test blijft een open punt zolang de Chromium-oefentest niet expliciet succesvol afrondt. PR #49 blijft draft; `main` en de live website zijn niet gewijzigd.
