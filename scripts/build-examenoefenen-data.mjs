@@ -470,7 +470,7 @@ for (const exam of sourceExams) {
         theme: rubricItem.theme,
         concept: rubricItem.concept,
         end: rubricItem.end || null,
-        source: "existing-rubric-2024-2026"
+        source: metadata.year === 2023 ? "reviewed-rubric-2023" : "existing-rubric-2024-2026"
       } : {
         status: "not_classified",
         theme: null,
