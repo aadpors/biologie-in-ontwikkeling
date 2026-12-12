@@ -3910,5 +3910,65 @@
     "theme": "Biologische vaardigheden",
     "concept": "Onderzoeken",
     "end": "A5 · Onderzoeken"
+  },
+  {
+    "id": "vw23t2-open-1",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Voortplanting van het organisme",
+    "end": "E3 · Voortplanting van het organisme"
+  },
+  {
+    "id": "vw23t2-mcq-2",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Soortvorming",
+    "end": "F2 · Soortvorming"
+  },
+  {
+    "id": "vw23t2-closed-3",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Soortvorming",
+    "end": "F2 · Soortvorming"
+  },
+  {
+    "id": "vw23t2-mcq-4",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Selectie",
+    "end": "F1 · Selectie"
+  },
+  {
+    "id": "vw23t2-open-5",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Selectie",
+    "end": "F1 · Selectie"
+  },
+  {
+    "id": "vw23t2-closed-6",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Voortplanting van het organisme",
+    "end": "E3 · Voortplanting van het organisme"
+  },
+  {
+    "id": "vw23t2-closed-7",
+    "theme": "Cellen en celprocessen",
+    "concept": "Eiwitsynthese",
+    "end": "B1 · Eiwitsynthese"
+  },
+  {
+    "id": "vw23t2-mcq-8",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "vw23t2-open-9",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t2-open-10",
+    "theme": "Cellen en celprocessen",
+    "concept": "Eiwitsynthese",
+    "end": "B1 · Eiwitsynthese"
   }
 ]
