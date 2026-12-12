@@ -3736,5 +3736,65 @@
     "theme": "Cellen en celprocessen",
     "concept": "Eiwitsynthese",
     "end": "B1 · Eiwitsynthese"
+  },
+  {
+    "id": "vw23t1-mcq-11",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Selectie",
+    "end": "F1 · Selectie"
+  },
+  {
+    "id": "vw23t1-open-12",
+    "theme": "Biologische vaardigheden",
+    "concept": "Natuurwetenschappelijk instrumentarium",
+    "end": "A8 · Natuurwetenschappelijk instrumentarium"
+  },
+  {
+    "id": "vw23t1-open-13",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Voortplanting van het organisme",
+    "end": "E3 · Voortplanting van het organisme"
+  },
+  {
+    "id": "vw23t1-mcq-14",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Selectie",
+    "end": "F1 · Selectie"
+  },
+  {
+    "id": "vw23t1-open-15",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Soortvorming",
+    "end": "F2 · Soortvorming"
+  },
+  {
+    "id": "vw23t1-closed-16",
+    "theme": "Cellen en celprocessen",
+    "concept": "Cellulaire interactie",
+    "end": "D2 · Cellulaire interactie"
+  },
+  {
+    "id": "vw23t1-closed-17",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "vw23t1-closed-18",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "vw23t1-open-19",
+    "theme": "Stofwisseling en energie",
+    "concept": "Stofwisseling van de cel",
+    "end": "B2 · Stofwisseling van de cel"
+  },
+  {
+    "id": "vw23t1-closed-20",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
   }
 ]
