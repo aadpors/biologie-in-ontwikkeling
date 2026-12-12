@@ -219,3 +219,43 @@ De volgende tien vraagfragmenten zijn visueel gecontroleerd en gekoppeld aan de 
 - Q30: C1 — Zelforganisatie van cellen (differentiatie van stamcellen).
 
 Totaal havo 2023 tijdvak 1 vragen 1–30: 30 rubriceringen. Totaal in de gehele database: 549 geclassificeerd, 142 nog niet geclassificeerd. Rubricering, dataset, builder en validatie-inventaris zijn bijgewerkt; commits `b6263b0`, `69aba00`, `03ac306` en `5abf5ef`. De CI van deze laatste batch moet nog worden gecontroleerd. De historische codes zijn bewust B3/B4/B7/B8/C1/D4/F1/F2/A5 en niet de hernummering vanaf 2024.
+
+
+
+### Vierde rubriceringsbatch: havo 2023 tijdvak 1 vragen 31–40 (2026-12-12)
+
+De vragen 31–40 zijn afzonderlijk beoordeeld aan de hand van de definitieve officiële opgaven, de afbeeldingen op de bronpagina's en het officiële correctievoorschrift. De historische syllabus havo 2023, versie 2 (21 juni 2021), is gebruikt; er is dus niet teruggevallen op de hernummering vanaf havo 2024.
+
+Toegekende koppelingen:
+- Q31: B3 — Stofwisseling van het organisme (verhouding reticulocyten/erytrocyten en bloedsamenstelling).
+- Q32: B3 — Stofwisseling van het organisme (zuurstoftransport en hartslagfrequentie).
+- Q33: B4 — Zelfregulatie van het organisme (EPO als hormoon).
+- Q34: B3 — Stofwisseling van het organisme (bloedvat in de bloedsomloop).
+- Q35: E4 — Erfelijke eigenschap (de mutatie blijft aanwezig in eigen stamcellen).
+- Q36: B5 — Afweer van het organisme (HLA-antigenen en afweerreactie na transplantatie).
+- Q37–Q38: E4 — Erfelijke eigenschap (autosomaal recessieve overerving en dragerschap).
+- Q39: B5 — Afweer van het organisme (transplantatierisico's, afweeronderdrukking en infectierisico).
+- Q40: A8 — Natuurwetenschappelijk instrumentarium (toepassing van de C14-datering op organisch materiaal).
+
+Broncontrole:
+- Officiële opgaven: havo biologie 2023 tijdvak 1, pp. 15–20 (vragen 30–42); de relevante vraagbeelden voor Q31–Q40 zijn visueel gecontroleerd.
+- Officieel correctievoorschrift: havo biologie 2023 tijdvak 1, pp. 10–11, beoordelingsmodel Q31–Q40.
+- Historische CvTE-syllabus havo 2023, versie 2: A8 (natuurwetenschappelijk instrumentarium), B3 (stofwisseling van het organisme), B4 (zelfregulatie), B5 (afweer) en E4 (erfelijke eigenschap).
+- De bronset blijft vastgezet op Examenverwerker-commit `5d97a346394848f0079e6dd48cc83abf8022c629`.
+
+De rubricering bevat nu 559 geclassificeerde vragen en 132 nog niet geclassificeerde vragen. De tien records zijn toegevoegd aan `scripts/exam-rubricering.json`; de genormaliseerde dataset, builder, validator, browserverwachtingen en datasetversie zijn bijgewerkt naar `2026-12-12-v11`.
+
+### CI-herstel en status vierde batch
+
+De eerdere reproduceerbaarheidscontrole faalde omdat de dataset nog een oude `rubricSha` bevatte, hoewel de inhoudelijke rubricering en totalen al gelijk waren. De dataset is opnieuw gegenereerd met de actuele rubricbestand-hash; de builder vergelijkt opnieuw de volledige gegenereerde JSON byte-voor-byte. Ook de browserassertie voor het aantal nog niet ingedeelde vragen is bijgewerkt van 142 naar 132.
+
+Commits van deze batch:
+- Rubricering: `e54d5ff`.
+- Dataset: `583746f`.
+- Builder: `bf08a58`.
+- Validator: `34f278e`.
+- Browserasserties: `4ccccab`.
+- Datasetversie in workflow: `b455669`.
+
+Workflowrun #3332 op commit `b4556693df23114e024e2bfc44e4dc57f924bab2` is gestart. De uitkomst van `validate`, `homepage-browser` en `browser-practical` moet nog worden gecontroleerd; deze batch geldt pas als CI-gevalideerd wanneer die controles zijn afgerond. PR #49 blijft draft en niet samengevoegd. `main` en de live website zijn niet gewijzigd.
+
