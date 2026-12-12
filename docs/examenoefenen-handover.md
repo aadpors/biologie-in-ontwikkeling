@@ -445,3 +445,34 @@ Commits:
 - Workflow `01da43c`.
 
 De v15- en v16-CI-runs moeten nog worden gecontroleerd. De browser-practical test blijft een bekend open punt; niet als geslaagd beschouwen zonder expliciete succesvolle afronding.
+
+
+
+### Negende rubriceringsbatch: havo 2023 tijdvak 2 vragen 31–40 (2026-12-12)
+
+Vragen 31–40 zijn gecontroleerd aan de hand van de officiële opgaven (pp. 15–19), het correctievoorschrift (pp. 10–12) en de historische syllabus havo 2023 versie 2.
+
+Toegekende koppelingen:
+- Q31: B2 — Stofwisseling van de cel (aerobe en anaerobe dissimilatie).
+- Q32: B8 — Regulatie van ecosystemen (ammonificatie in de stikstofkringloop).
+- Q33: B2 — Stofwisseling van de cel (microbiële afbraak van eiwitten en koolhydraten).
+- Q34: B7 — Waarneming door het organisme (geurdrempel en reukwaarneming).
+- Q35: A14 — Systeemdenken (onderscheid tussen molecuul-, cel-, orgaan- en organismeniveau).
+- Q36: B4 — Zelfregulatie van het organisme (hersencentra en ademhalingsregeling).
+- Q37: B2 — Stofwisseling van de cel (enzymactiviteit en temperatuur).
+- Q38: B3 — Stofwisseling van het organisme (gaswisseling/diffusie en zuurstofvoorziening van embryo's).
+- Q39: D4 — Interactie in ecosystemen (bescherming tegen predatie en uitdroging).
+- Q40: F2 — Soortvorming (verwantschap en evolutionaire stamboom).
+
+De rubricering telt nu 607 geclassificeerde vragen en 84 nog niet geclassificeerde vragen. Datasetversie `2026-12-12-v17`.
+
+Commits:
+- Rubricering `38618b6`.
+- Dataset `f12c290`.
+- Builder `5dcd314`.
+- Validator `2ffadc5`.
+- Browserasserties `9cf2e50`.
+- Examenoefenpagina `7033acf`.
+- Workflow `7027d47`.
+
+CI voor v16 en v17 moet nog worden gecontroleerd. De browser-practical test blijft een open punt zolang de Chromium-oefentest niet expliciet succesvol afrondt.
