@@ -285,7 +285,7 @@ const sourceExams = [...learning.exams].sort((a, b) =>
 assert.equal(manifest.file_count, 4772, "De gebruikte broninventaris wijkt af; controleer of de volledige synchronisatiebranch is uitgecheckt");
 assert.equal(manifest.files.length, manifest.file_count, "Het bronmanifest bevat niet het opgegeven aantal bestanden");
 assert.equal(sourceExams.length, 16, "De gepubliceerde bronset moet zestien volledig verwerkte examens bevatten");
-assert.equal(rubricByKey.size, 652, "De rubricering moet 652 unieke vraagkoppelingen bevatten");
+assert.equal(rubricByKey.size, 662, "De rubricering moet 662 unieke vraagkoppelingen bevatten");
 
 const exams = [];
 const contextGroups = [];
@@ -513,8 +513,8 @@ for (const exam of sourceExams) {
 assert.equal(questions.length, 691, "Verwacht 691 vragen");
 assert.equal(contextFragmentCount, 346, "Verwacht 346 contextfragmenten");
 assert.equal(contextGroups.length, 97, "Verwacht 97 logische contextgroepen");
-assert.equal(questions.filter(question => question.classification.status === "classified").length, 652);
-assert.equal(questions.filter(question => question.classification.status === "not_classified").length, 39);
+assert.equal(questions.filter(question => question.classification.status === "classified").length, 662);
+assert.equal(questions.filter(question => question.classification.status === "not_classified").length, 29);
 const closedInteractions = questions.filter(question => question.interactionType === "gesloten");
 assert.equal(closedInteractions.filter(question => question.closedAnswerForm).length, 93,
   "Verwacht 93 brongecontroleerde gesloten antwoordvormen");
@@ -535,7 +535,7 @@ assert.equal(documentCounts.uitwerkbijlage, 2, "De twee uitwerkbijlagen ontbreke
 
 const bundle = {
   schemaVersion: "1.0",
-  dataVersion: process.env.EXAM_DATA_VERSION || "2026-12-12-v22",
+  dataVersion: process.env.EXAM_DATA_VERSION || "2026-12-12-v23",
   source: {
     repository,
     branch: sourceBranch,
@@ -565,8 +565,8 @@ const bundle = {
     contextFragmentIdsMatchReviewedContextRecords: true,
     questionAndAnswerRecordsJoinedByQuestionNumber: true,
     allQuestionNumbersBelongToExactlyOneContextGroup: true,
-    themeRubricExactMatches: 652,
-    unclassified2023Questions: 39,
+    themeRubricExactMatches: 662,
+    unclassified2023Questions: 29,
     answerTypeConflictsPreserved: true,
     automaticGradingOnlyForSingleLetterAnswers: true,
     questionImageOverrides: {
