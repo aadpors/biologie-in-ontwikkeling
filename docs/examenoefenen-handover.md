@@ -529,3 +529,34 @@ Commits:
 - Workflow `80cd2f6`.
 
 De v18- en v19-CI-runs moeten nog worden gecontroleerd. De browser-practical test blijft een open punt zolang de Chromium-oefentest niet expliciet succesvol afrondt. PR #49 blijft draft; `main` en de live website zijn niet gewijzigd.
+
+
+
+### Twaalfde rubriceringsbatch: vwo 2023 tijdvak 1 vragen 11–20 (2026-12-12)
+
+Vragen 11–20 zijn beoordeeld aan de hand van de officiële opgaven (pp. 8–13), het correctievoorschrift (pp. 6–8) en de historische syllabus biologie vwo 2023 versie 2.
+
+Toegekende koppelingen:
+- Q11: F1 — Selectie (genetische modificatie en selectie van transgene cellen).
+- Q12: A8 — Natuurwetenschappelijk instrumentarium (interpretatie van gel-elektroforese).
+- Q13: E3 — Reproductie van het organisme (geslachtschromosomale overerving).
+- Q14: F1 — Selectie (transgene PGC's en genetische modificatie).
+- Q15: F2 — Soortvorming (behoud van genetische variatie in populaties/rassen).
+- Q16: D2 — Cellulaire interactie (signaalcascade, receptoren en second messengers).
+- Q17: B4 — Zelfregulatie van het organisme (temperatuurregeling).
+- Q18: B5 — Afweer van het organisme (aangeboren en verworven afweer).
+- Q19: B2 — Stofwisseling van de cel (eiwitdenaturatie en celschade door koorts).
+- Q20: B4 — Zelfregulatie van het organisme (terugkoppeling van de temperatuurrespons).
+
+De rubricering telt nu 633 geclassificeerde vragen en 58 nog niet geclassificeerde vragen. Datasetversie `2026-12-12-v20`.
+
+Commits:
+- Rubricering `403c9c0`.
+- Dataset `a8334b9`.
+- Builder `7f62eb8`.
+- Validator `8c4d247`.
+- Browserasserties `e092bef`.
+- Examenoefenpagina `cea909e`.
+- Workflow `4622f59`.
+
+De v19- en v20-CI-runs moeten nog worden gecontroleerd. De browser-practical test blijft een open punt zolang de Chromium-oefentest niet expliciet succesvol afrondt.
