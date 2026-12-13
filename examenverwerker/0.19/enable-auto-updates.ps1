@@ -21,10 +21,10 @@ if ($LASTEXITCODE -ne 0) {
 $UpdaterDirectory = Join-Path $PSScriptRoot 'examenverwerker'
 New-Item -ItemType Directory -Force -Path $UpdaterDirectory | Out-Null
 $Updater = Join-Path $UpdaterDirectory 'auto_update.py'
-$Branch = 'bouw/examenverwerker-0.19-voorzichtig'
+$Branch = 'main'
 $ApiUrl = 'https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/contents/examenverwerker/0.19/examenverwerker/auto_update.py?ref=' + [uri]::EscapeDataString($Branch)
 $Headers = @{ 'Accept' = 'application/vnd.github+json'; 'User-Agent' = 'Examenverwerker-Automatische-Update' }
-$BootstrapUrl = 'https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.19-voorzichtig/examenverwerker/0.19/examenverwerker/auto_update.py?cache=' + [guid]::NewGuid().ToString('N')
+$BootstrapUrl = 'https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/examenverwerker/0.19/examenverwerker/auto_update.py?cache=' + [guid]::NewGuid().ToString('N')
 Invoke-WebRequest -Uri $BootstrapUrl -OutFile $Updater -TimeoutSec 35 -UseBasicParsing
 
 Write-Host 'Automatische programmaupdates activeren...'
