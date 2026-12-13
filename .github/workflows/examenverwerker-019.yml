@@ -16,11 +16,12 @@ on:
       - main
     paths:
       - 'examenverwerker/0.19/**'
+      - '!examenverwerker/0.19/synced-data/**'
+      - '!examenverwerker/0.19/data/**'
       - '.github/workflows/examenverwerker-019.yml'
   push:
     branches:
       - main
-      - bouw/examenverwerker-0.19-voorzichtig
     paths:
       - 'examenverwerker/0.19/**'
       - '.github/workflows/examenverwerker-019.yml'
@@ -85,7 +86,7 @@ jobs:
           retention-days: 7
 
   windows-update-package:
-    name: Windows-startcontrole en normale update
+    name: Windows-startcontrole en portable downloadpakket
     needs: verify
     runs-on: windows-latest
     timeout-minutes: 35
@@ -112,12 +113,12 @@ jobs:
 
       # Verwijder uitsluitend tijdelijke CI-bestanden voordat de normale update
       # wordt samengesteld. De lokale database wordt niet meegeleverd.
-      - name: Prepare clean portable update package
+      - name: Prepare clean first-install and update package
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           Remove-Item -Recurse -Force .venv, test-data -ErrorAction SilentlyContinue
-          $packageDirectory = Join-Path $env:RUNNER_TEMP 'examenverwerker-0.19.38'
+          $packageDirectory = Join-Path $env:RUNNER_TEMP 'examenverwerker-0.19.39'
           New-Item -ItemType Directory -Force -Path $packageDirectory | Out-Null
           Copy-Item -Path (Join-Path (Get-Location) '*') -Destination $packageDirectory -Recurse -Force
           # Examenbestanden en lokale runtime-informatie horen niet in het
@@ -135,12 +136,12 @@ jobs:
           Remove-Item -Force (Join-Path $packageDirectory 'start-test.bat') -ErrorAction SilentlyContinue
           Write-Host "Normale update voorbereid: $packageDirectory"
 
-      # Dit artifact is de normale portable programmaupdate. Het bevat
+      # Dit artifact is het portable Windows-downloadpakket voor eerste installatie en updates. Het bevat
       # start.bat en programmabestanden, maar geen examen- of lokale runtime-data.
-      - name: Upload normal Windows update
+      - name: Upload portable Windows package
         uses: actions/upload-artifact@v4
         with:
-          name: examenverwerker-0.19.38
-          path: ${{ runner.temp }}/examenverwerker-0.19.38/
+          name: examenverwerker-0.19.39-portable
+          path: ${{ runner.temp }}/examenverwerker-0.19.39/
           if-no-files-found: error
           retention-days: 30
