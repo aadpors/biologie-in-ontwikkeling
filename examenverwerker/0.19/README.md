@@ -13,9 +13,13 @@ De lokale SQLite-database en examenbestanden staan in de gedeelde map `data` naa
 
 **Veilige eerste test:** laat je bestaande installatie en de bestaande lokale gegevensmap staan. Test de download eerst in een nieuwe map en controleer of de remote gegevens volledig zijn hersteld. Verwijder of overschrijf de oude installatie pas nadat die controle is geslaagd.
 
+## Thema- en eindtermrubricering
+
+Na de aanvullende controles krijgt iedere vraag een verplichte koppeling aan een Bioscope-thema, een concept en een eindterm uit de syllabus die bij niveau en examenjaar hoort. Voor 2023–2026 worden de bestaande gecontroleerde koppelingen bij de eerste start overgezet. Voor andere syllabusjaren wordt uitsluitend een expliciet vastgelegde, gecontroleerde taxonomie gebruikt. De docent controleert en bevestigt alle vragen; zonder volledige rubricering kan een examen niet worden gepubliceerd. Een ontbrekende taxonomie wordt niet automatisch ingevuld of gegokt.
+
 ## Incrementele analyse
 
-Versie **0.19.38** behoudt de volledige leerdataset en de totale analyse over alle bevestigde examens, maar hergebruikt de dure visuele grensberekeningen van ongewijzigde documenten uit het vorige volledige analysepakket. Per document vergelijkt de applicatie de bron-PDF, de gestitchte afbeelding, stitchmetadata, opgeslagen docentgrenzen en relevante feedback. Alleen een nieuw of gewijzigd onderdeel wordt opnieuw verwerkt. De cache staat in het analysepakket zelf; er worden geen kunstmatige feedbackrecords aan de leerdataset toegevoegd. Wanneer het vorige analysepakket ontbreekt of de invoerhandtekening niet overeenkomt, wordt de betreffende berekening volledig opnieuw uitgevoerd.
+Versie **0.19.39** behoudt de volledige leerdataset en de totale analyse over alle bevestigde examens, maar hergebruikt de dure visuele grensberekeningen van ongewijzigde documenten uit het vorige volledige analysepakket. Per document vergelijkt de applicatie de bron-PDF, de gestitchte afbeelding, stitchmetadata, opgeslagen docentgrenzen en relevante feedback. Alleen een nieuw of gewijzigd onderdeel wordt opnieuw verwerkt. De cache staat in het analysepakket zelf; er worden geen kunstmatige feedbackrecords aan de leerdataset toegevoegd. Wanneer het vorige analysepakket ontbreekt of de invoerhandtekening niet overeenkomt, wordt de betreffende berekening volledig opnieuw uitgevoerd.
 
 De interface vermeldt hoeveel afbeeldingen zijn hergebruikt en hoeveel opnieuw zijn berekend. De totaalanalyse blijft alle actuele feedback en examendekking meenemen: oudere examens verdwijnen dus niet uit het leerbewijs.
 
@@ -23,11 +27,11 @@ De GitHub-synchronisatie maakt daarnaast nog steeds een volledige vergelijking v
 
 ## Automatisch openen en afsluiten
 
-Versie **0.19.37** opent de browser pas nadat Uvicorn volledig gereed is. De server registreert elk geopend Examenverwerker-tabblad afzonderlijk. Na het sluiten van het laatste tabblad sluit de server na een herstelperiode van 15 seconden; het consolevenster sluit daarna vanzelf. Bij een browsercrash wordt een verdwenen tabblad via heartbeats na maximaal vijf minuten herkend. Meerdere geopende tabs houden de server actief. Een pagina vernieuwen binnen de herstelperiode beëindigt de server niet. Ctrl+C blijft beschikbaar als noodstop.
+Versie **0.19.39** opent de browser pas nadat Uvicorn volledig gereed is. De server registreert elk geopend Examenverwerker-tabblad afzonderlijk. Na het sluiten van het laatste tabblad sluit de server na een herstelperiode van 15 seconden; het consolevenster sluit daarna vanzelf. Bij een browsercrash wordt een verdwenen tabblad via heartbeats na maximaal vijf minuten herkend. Meerdere geopende tabs houden de server actief. Een pagina vernieuwen binnen de herstelperiode beëindigt de server niet. Ctrl+C blijft beschikbaar als noodstop.
 
 ## Normale Windows-update
 
-Versie **0.19.36** herkent genummerde classificatievragen met drie of meer antwoordcategorieën. Dit omvat onder meer volumes die groter, kleiner of gelijk gebleven zijn en samengestelde labels zoals molecuul-, cel-, orgaan- of organisme-niveau. Als de PDF-tekstlaag zulke categorieën (bijvoorbeeld vetgedrukte tekst) niet volledig bevat, probeert de verwerker aanvullende lokale OCR. Dezelfde herkenning wordt gebruikt wanneer de docent het vraagtype handmatig op 'gesloten' zet. Alle voorstellen blijven controleerbaar en de docentbeslissing blijft leidend.
+Versie **0.19.39** herkent genummerde classificatievragen met drie of meer antwoordcategorieën. Dit omvat onder meer volumes die groter, kleiner of gelijk gebleven zijn en samengestelde labels zoals molecuul-, cel-, orgaan- of organisme-niveau. Als de PDF-tekstlaag zulke categorieën (bijvoorbeeld vetgedrukte tekst) niet volledig bevat, probeert de verwerker aanvullende lokale OCR. Dezelfde herkenning wordt gebruikt wanneer de docent het vraagtype handmatig op 'gesloten' zet. Alle voorstellen blijven controleerbaar en de docentbeslissing blijft leidend.
 
 Versie 0.19.34 verbetert stap 3 (vraagfragmenten opgaven). De normalisatie gebruikt absolute coördinaten van de volledige lange afbeelding en de bronpagina van elke vraagstart. Wanneer een afzonderlijk contextvoorstel op de volgende bronpagina aantoonbaar binnen de automatische uitsnede van de vorige vraag valt, wordt de ondergrens verplaatst naar de laatste volledig witte pixelrij vóór dat contextblok. Een eventuele voortzetting van de vraag vóór het contextblok blijft behouden. Zonder afzonderlijk contextbewijs wordt een vraag niet alleen vanwege een paginawissel afgekapt; echte meerpagina-vragen blijven mogelijk. Vraag- en contextfragmenten overlappen niet.
 
