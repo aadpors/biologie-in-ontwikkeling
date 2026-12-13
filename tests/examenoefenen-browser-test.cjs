@@ -364,6 +364,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     ];
     let auditedClosedForms = 0;
     for (const [questionId, level, year, period, expectedForm, expectedCount] of additionalClosedForms) {
+      progress(`Start antwoordvormcontrole: ${questionId}.`);
       const card = await openQuestionById(questionId, level, year, period);
       assert.equal(await card.getAttribute("data-type"), "gesloten", questionId + " moet als gesloten vraag worden getoond");
       assert.equal(await card.locator("[data-closed-response]").count(), expectedCount,
@@ -396,13 +397,16 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
         await page.locator("#year").selectOption(String(year));
         await page.locator("#period").selectOption(String(period));
         activeExamFilter = nextExamFilter;
+        progress(`Examfilters ingesteld voor ${questionId} (${nextExamFilter}).`);
       }
       const groupIndex = await page.evaluate(id =>
         window.BioScopeExam.getFilteredGroups().findIndex(group => group.questionIds.includes(id)), questionId);
       assert.ok(groupIndex >= 0, "De contextgroep van " + questionId + " moet beschikbaar zijn");
       const currentGroupIndex = await page.evaluate(() => window.BioScopeExam.snapshot().currentIndex);
+      progress(`Contextgroep voor ${questionId}: index ${groupIndex}; huidige index ${currentGroupIndex}.`);
       if (currentGroupIndex !== groupIndex) {
         await page.locator("#groupDots .context-dot").nth(groupIndex).click({ timeout: 8000 });
+        progress(`Contextgroep geopend voor ${questionId}.`);
       }
       const card = page.locator('.question-item[data-question-id="' + questionId + '"]');
       assert.equal(await card.count(), 1, questionId + " moet precies eenmaal worden getoond");
