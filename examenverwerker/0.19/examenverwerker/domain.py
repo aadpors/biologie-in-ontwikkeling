@@ -43,9 +43,10 @@ WORKFLOW: tuple[WorkflowStep, ...] = (
     WorkflowStep("cv_aanvulling", "Aanvulling samenvoegen", "Per gecontroleerd fragment aanvullen, vervangen of negeren.", ("supplement_fragments",)),
     WorkflowStep("antwoorden", "Antwoorden herkennen", "Gesloten antwoordvormen en juiste antwoorden koppelen.", ("opgaven_analyse", "cv_fragments", "cv_aanvulling")),
     WorkflowStep("relaties", "Aanvullende controles", "Nummering, documentkoppelingen, maximumscores en volledigheid automatisch controleren; alleen afwijkingen vragen aandacht.", ("uitwerk_fragments", "cv_aanvulling", "antwoorden")),
-    WorkflowStep("snippets", "Definitieve snippets genereren", "Pas na de controles alle definitieve afbeeldingen uitsnijden.", ("relaties",)),
+    WorkflowStep("rubricering", "Thema's en eindtermen koppelen", "Koppel iedere vraag aan een thema, syllabusconcept en eindterm voordat het examen wordt gepubliceerd.", ("relaties",)),
+    WorkflowStep("snippets", "Definitieve snippets genereren", "Pas na de controles alle definitieve afbeeldingen uitsnijden.", ("relaties", "rubricering")),
     WorkflowStep("eindcontrole", "Integrale eindcontrole", "Per vraag alle bronnen en antwoorden in samenhang controleren.", ("snippets",)),
-    WorkflowStep("publicatie", "Publiceren in examenbibliotheek", "Alleen een volledig en gecontroleerd examen publiceren.", ("eindcontrole",)),
+    WorkflowStep("publicatie", "Publiceren in examenbibliotheek", "Alleen een volledig, gerubriceerd en gecontroleerd examen publiceren.", ("eindcontrole", "rubricering")),
 )
 
 STEP_BY_KEY = {step.key: step for step in WORKFLOW}
