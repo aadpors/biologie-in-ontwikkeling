@@ -499,6 +499,12 @@ for (const exam of sourceExams) {
     if (!rubricItem || !rubricItem.theme || !rubricItem.concept || !rubricItem.end) {
       throw new Error(examId + ": vraag " + number + " is gepubliceerd zonder volledige thema-/eindtermrubricering");
     }
+    if (rubricItem.source === "docent-review" && rubricItem.reviewed !== true) {
+      throw new Error(examId + ": vraag " + number + " heeft een docentkoppeling die nog niet is bevestigd");
+    }
+    if (rubricItem.source === "automatic-keyword-suggestion") {
+      throw new Error(examId + ": vraag " + number + " bevat alleen een automatische suggestie en is niet docentbevestigd");
+    }
     const classificationSource = rubricItem.source === "docent-review"
       ? "teacher-reviewed"
       : rubricItem.source === "legacy-curated-rubric"
