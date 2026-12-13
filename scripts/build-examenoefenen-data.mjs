@@ -293,6 +293,28 @@ assert.equal(manifest.files.length, manifest.file_count, "Het bronmanifest bevat
 assert.equal(new Set(manifest.files.map(file => file.path)).size, manifest.files.length,
   "Het bronmanifest bevat dubbele bestandspaden");
 
+const publishedExamKeys = [...new Set(sourceExams.map(exam => exam.exam_key))].sort();
+const publishedKeySet = new Set(publishedExamKeys);
+const publishedFiles = manifest.files
+  .filter(file => {
+    const match = file.path.match(/\\/exams\\/([^/]+)\\//);
+    return match && publishedKeySet.has(match[1]);
+  })
+  .map(file => ({ path: file.path, sha256: file.sha256 }))
+  .sort((a, b) => a.path.localeCompare(b.path));
+const publishedExamContent = sourceExams.map(exam => ({
+  exam_key: exam.exam_key,
+  metadata: exam.metadata,
+  documents: exam.documents,
+  steps: Object.fromEntries([
+    "opgaven_analyse", "antwoorden", "relaties", "rubricering",
+    "opgaven_fragments", "snippets"
+  ].map(key => [key, exam.steps?.[key]?.evidence || null]))
+}));
+const publishedFingerprint = createHash("sha256")
+  .update(JSON.stringify({ exams: publishedExamContent, files: publishedFiles }))
+  .digest("hex");
+
 const exams = [];
 const contextGroups = [];
 const questions = [];
@@ -566,7 +588,7 @@ assert.equal(documentCounts.correctievoorschrift, exams.length, "Niet ieder gepu
 
 const bundle = {
   schemaVersion: "1.0",
-  dataVersion: process.env.EXAM_DATA_VERSION || "2026-12-12-v26",
+  dataVersion: process.env.EXAM_DATA_VERSION || (new Date().toISOString().slice(0, 10) + "-" + sourceCommit.slice(0, 7)),
   source: {
     repository,
     branch: sourceBranch,
