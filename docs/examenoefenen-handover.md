@@ -787,3 +787,10 @@ De extra diagnose in run #3447 maakte duidelijk dat de ecologiefilter wél slaag
 De praktijktest is aangepast om dit actuele gegeven te controleren: de optie `__unclassified__` hoort afwezig te zijn, de datasettotalen moeten 691 geclassificeerde en 0 ongeclassificeerde vragen tonen, en er mogen geen ongeclassificeerd-tags in de getoonde context staan. De echte ecologiefilterasserties blijven ongewijzigd. Dit is een testcorrectie op basis van de actuele dataset, geen versoepeling van de functionaliteit.
 
 Commits: diagnostiek `adc55b3`; eerste testaanpassing `1f721e8`; gecorrigeerde datasetassertie `82a0b14`. De volgende CI-run moet nu de volledige praktijktest opnieuw doorlopen. PR #49 blijft draft; geen merge/livepublicatie.
+
+
+### CI-wachtrij na actuele browserasserties — 2026-12-13 14:49 CET
+
+De actuele praktijktestcommit is `82a0b14db901922738bd5566bcd2f5da565cedf3` (datasetasserties op basis van de werkelijke JSON-totalen). Workflowrun #3449 (`49117614577`) staat op `pending` en heeft nog geen jobs aangemaakt. De voorgaande run #3448 (`49117600270`) staat volgens GitHub nog op `in_progress`, maar alle jobs behalve `browser-practical` zijn geannuleerd; die ene job blijft hangen in `Install Playwright and Chromium` zonder recente statusupdate sinds 13:49 UTC. Dit blokkeert kennelijk de nieuwste run in de branchconcurrencygroep.
+
+Niet nog meer commits pushen zolang de runqueue zo vastzit. Eerst opnieuw controleren of #3448 vanzelf afrondt en #3449 start. Als #3448 blijft hangen, beëindig die stale run via GitHub Actions (indien de beschikbare repo-acties dat toestaan) en laat daarna #3449 volledig lopen. De codewijziging voor de test is klein en beperkt tot het vervangen van de verouderde verwachting van ongeclassificeerde 2023-vragen door expliciete datasetasserties (691 geclassificeerd, 0 ongeclassificeerd). PR #49 blijft draft; geen merge/livepublicatie.
