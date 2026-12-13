@@ -91,7 +91,7 @@ class RubriceringTests(unittest.TestCase):
         )
         suggestion = main._suggest_rubricering_assignment(
             {"question_type": "open", "options": []},
-            {"answer_text": "De homeostase wordt hersteld door negatieve terugkoppeling."},
+            {"answer_text": "De stofwisseling van de cel wordt gereguleerd door homeostase."},
             taxonomy,
             all_themes,
         )
