@@ -231,7 +231,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     }));
     const inaccessibleDocuments = documentChecks.filter(doc => doc.status !== 200);
     assert.deepEqual(inaccessibleDocuments, [], "Alle originele PDF-koppelingen moeten bereikbaar zijn: " + JSON.stringify(inaccessibleDocuments));
-    progress("Alle 36 bron-PDF-koppelingen gecontroleerd.");
+    progress("Alle " + allDocuments.length + " bron-PDF-koppelingen gecontroleerd.");
 
     // The theme filter is applied to questions within context groups.
     const availableThemes = await page.locator("#theme option").evaluateAll(options => options.map(option => option.value));
