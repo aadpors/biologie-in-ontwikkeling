@@ -142,19 +142,14 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
  <div class="bs-page-hero-inner">
   <div class="bs-kicker">Leerlingomgeving · Oefenen</div>
   <h1>Examenvragen in hun context.</h1>
-  <p>Oefen met originele havo- en vwo-examenvragen uit 2023–2026. De vraag- en contextfragmenten komen rechtstreeks uit de nieuwe Examenverwerker-database. Meerdere contextfragmenten kunnen samen één contextgroep vormen.</p>
+  <p>Oefen met originele havo- en vwo-examenvragen uit 2023–2026. Bekijk de context, maak de bijbehorende vragen en controleer daarna je antwoorden met het antwoordmodel.</p>
  </div>
 </section>
 <main class="bs-main exam-main">
  <section class="exam-intro bs-panel" aria-label="Over deze oefenmodule">
   <div>
-   <strong>Oefenen vanuit contextgroepen</strong>
-   <p>Elk bolletje staat voor één samenhangende contextgroep. De oorspronkelijke contextfragmenten worden samen getoond; de bijbehorende vragen blijven bij die context. Filters verfijnen de vragen binnen de groep.</p>
-  </div>
-  <div class="dataset-stat" aria-label="Omvang van de oefendatabase">
-   <div><b id="totalQuestionStat">691</b><span>vragen</span></div>
-   <div><b id="totalContextStat">97</b><span>contextgroepen</span></div>
-   <div><b id="totalExamStat">16</b><span>examens</span></div>
+   <strong>Oefenen per examencontext</strong>
+   <p>Kies een niveau, jaar, tijdvak of thema. Je ziet steeds de context en de vragen die daarbij horen.</p>
   </div>
  </section>
  <section class="exam-filters bs-panel" aria-labelledby="filtersTitle">
@@ -171,16 +166,16 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
   </div>
   <div class="exam-filter-footer">
    <button id="resetFilters" type="button">Wis filters</button>
-   <span id="filterCount" class="exam-filter-count" aria-live="polite">Database laden…</span>
+   <span id="filterCount" class="exam-filter-count" aria-live="polite">Kies je oefenstof.</span>
   </div>
  </section>
  <section class="exam-progress" aria-live="polite">
   <strong id="contextPosition">Context 0 van 0</strong>
   <span id="progressSummary">Nog geen voortgang</span>
  </section>
- <section class="context-navigation bs-panel" aria-label="Navigatie door contextgroepen">
+ <section class="context-navigation bs-panel" aria-label="Navigatie door contexten">
   <div class="context-nav-top"><strong>Contexten</strong><span>Elk bolletje is één contextgroep</span></div>
-  <div id="groupDots" class="context-dots" aria-label="Contextgroepen"></div>
+  <div id="groupDots" class="context-dots" aria-label="Contexten"></div>
   <div class="dot-legend" aria-label="Legenda">
    <span><i class="dot-key active"></i> Huidige context</span>
    <span><i class="dot-key partial"></i> Deels gemaakt</span>
@@ -196,12 +191,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
   <span id="contextNavLabel" class="nav-label">Context 0 / 0</span>
   <button id="nextContext" type="button" disabled>Volgende context →</button>
  </nav>
- <div id="datasetStatus" class="dataset-status" role="status">De nieuwe examendatabase wordt geladen…</div>
- <section class="exam-method bs-panel">
-  <h2>Bronnen en beoordeling</h2>
-  <p>Elke vraag wordt getoond met het definitieve vraagfragment uit de Examenverwerker. De contextgroep toont alle bijbehorende, afzonderlijk beoordeelde contextfragmenten. De links openen het oorspronkelijke opgavenboekje, correctievoorschrift en aanwezige aanvullingen of uitwerkbijlagen.</p>
-  <p><strong>Indeling:</strong> de 519 vragen uit 2024–2026 zijn gekoppeld aan de bestaande thema-/conceptrubricering. Alle 172 vragen uit 2023 zijn nu thematisch ingedeeld; er staan geen vragen meer open voor rubricering. Bij 19 vragen verschillen de vastgelegde vraagtype- en antwoordtypevelden; de oefeninteractie gebruikt daarom ook de aanwezige antwoordopties en gesloten antwoordvorm. Automatische nakijking gebeurt uitsluitend wanneer het antwoordmodel één eenduidige antwoordletter bevat. De module behoudt ook de links naar Volledige uitwerkbijlage (PDF) en Aanvulling correctievoorschrift (PDF) wanneer die bij een examen aanwezig zijn. Raadpleeg bij twijfel altijd het officiële correctievoorschrift.</p>
- </section>
+
 </main>
 <footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Examenoefenen · Havo en vwo 2023–2026</span></div></footer>
 <script>
@@ -248,8 +238,8 @@ function updateProgress(){
  $("progressSummary").textContent="Beantwoord: "+completed+" / "+qs.length+" vragen"+(scored.length?" · zelfscore/automatische score: "+earned+" / "+possible+" punten":"");
  if(state.filteredGroups.length){
   const current=state.filteredGroups[state.currentIndex];
-  $("contextPosition").textContent="Contextgroep "+(state.currentIndex+1)+" van "+state.filteredGroups.length+" · "+current.questions.length+" relevante "+(current.questions.length===1?"vraag":"vragen");
- }else $("contextPosition").textContent="Geen contextgroepen gevonden";
+  $("contextPosition").textContent="Context "+(state.currentIndex+1)+" van "+state.filteredGroups.length+" · "+current.questions.length+" "+(current.questions.length===1?"vraag":"vragen");
+ }else $("contextPosition").textContent="Geen contexten gevonden";
 }
 function updateDotStates(){
  [...$("groupDots").children].forEach((dot,index)=>{
@@ -309,7 +299,7 @@ function applyFilters(){
   questionType:$("questionType").value,theme:$("theme").value,concept:$("concept").value,
   search:$("search").value.trim().toLocaleLowerCase("nl")};
  state.filteredGroups=state.allGroups.map(group=>{
-  const groupText=[group.context.title,group.context.description,group.examId,group.level,group.year,group.period].join(" ").toLocaleLowerCase("nl");
+  const groupText=[group.context.title,group.level,group.year,group.period].join(" ").toLocaleLowerCase("nl");
   const groupSearchMatch=!filters.search||groupText.includes(filters.search);
   const matching=group.questions.filter(q=>{
    if(!matchesQuestion(q,filters))return false;
@@ -322,7 +312,7 @@ function applyFilters(){
  }).filter(Boolean);
  state.currentIndex=0;
  const questionCount=state.filteredGroups.reduce((sum,group)=>sum+group.questions.length,0);
- $("filterCount").textContent=state.filteredGroups.length+" contextgroepen · "+questionCount+" vragen";
+ $("filterCount").textContent=state.filteredGroups.length+" contexten · "+questionCount+" vragen";
  persistFilters();render();
 }
 function renderDots(){
@@ -382,7 +372,7 @@ function renderQuestion(q,index){
  const c=q.classification||{};
  const classificationTags=c.status==="classified"
   ?'<span class="question-tag">'+esc(c.theme)+'</span><span class="question-tag concept">'+esc(c.concept)+'</span>'+(c.end?'<span class="question-tag end">'+esc(c.end)+'</span>':"")
-  :'<span class="question-tag unclassified">Thema en concept nog niet ingedeeld</span>';
+  :"";
  const tags='<div class="question-tags">'+classificationTags+'<span class="question-tag kind">'+typeLabel+'</span></div>';
  const images=(q.questionImages||[]).map((item,i)=>'<a class="fragment-image-link" href="'+esc(item.url)+'" target="_blank" rel="noopener" aria-label="Open vraagfragment op ware grootte"><img src="'+esc(item.url)+'" alt="Origineel examenfragment bij '+esc(q.level.toUpperCase())+' '+q.year+' tijdvak '+q.period+', vraag '+q.number+(q.questionImages.length>1?", deel "+(i+1):"")+'" loading="lazy"></a>').join("");
  const imageLinks=(q.questionImages||[]).map(item=>'<a href="'+esc(item.url)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a>').join(" · ");
@@ -396,20 +386,23 @@ function render(){
  renderDots();updateProgress();
  $("previousContext").disabled=state.currentIndex===0||!state.filteredGroups.length;
  $("nextContext").disabled=!state.filteredGroups.length||state.currentIndex>=state.filteredGroups.length-1;
- $("contextNavLabel").textContent=state.filteredGroups.length?"Contextgroep "+(state.currentIndex+1)+" / "+state.filteredGroups.length:"Geen contextgroep";
+ $("contextNavLabel").textContent=state.filteredGroups.length?"Context "+(state.currentIndex+1)+" / "+state.filteredGroups.length:"Geen context";
  if(!state.filteredGroups.length){
-  $("contextStage").innerHTML='<div class="bs-panel context-group"><h2>Geen passende contextgroepen</h2><p>Er zijn geen vragen gevonden met deze combinatie van filters. Kies een ander niveau, jaar, thema of vraagtype.</p></div>';return;
+  $("contextStage").innerHTML='<div class="bs-panel context-group"><h2>Geen passende contexten</h2><p>Er zijn geen vragen gevonden met deze combinatie van filters. Kies een ander niveau, jaar, thema of vraagtype.</p></div>';return;
  }
  const group=state.filteredGroups[state.currentIndex],index=state.currentIndex+1;
  const pages=unique(group.context.source_pages||[]);
  const meta='<div class="context-meta"><span>'+esc(group.level.toUpperCase())+'</span><span>'+group.year+'</span><span>Tijdvak '+group.period+'</span><span class="context-count">'+group.questions.length+' relevante '+(group.questions.length===1?"vraag":"vragen")+'</span>'+(pages.length?'<span>Bronpagina'+(pages.length===1?" ":"’s ")+pages.join(", ")+'</span>':"")+'</div>';
- const contextImages=(group.context.fragments||[]).map((fragment,i)=>'<figure class="context-fragment"><a class="fragment-image-link" href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener" aria-label="Open contextfragment op ware grootte"><img src="'+esc(fragment.imageUrl)+'" alt="Contextfragment '+(i+1)+' bij '+esc(group.context.title)+'" loading="lazy"></a><figcaption>Contextfragment '+(i+1)+' van '+group.context.fragments.length+(fragment.pageNumber?" · bronpagina "+fragment.pageNumber:"")+' · <a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></figcaption></figure>').join("");
+ const contextImages=(group.context.fragments||[]).map((fragment,i)=>'<figure class="context-fragment"><a class="fragment-image-link" href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener" aria-label="Open contextafbeelding op ware grootte"><img src="'+esc(fragment.imageUrl)+'" alt="Context bij '+esc(group.context.title)+'" loading="lazy"></a><figcaption>'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></figcaption></figure>').join("");
  const opgavenDocument=(group.sourceDocuments||[]).find(document=>document.type==="opgaven");
  const contextPageLinks=opgavenDocument?(pages.length?pages.map(page=>'<a href="'+esc(opgavenDocument.url+"#page="+page)+'" target="_blank" rel="noopener">Volledige examenpagina '+page+' ↗</a>').join('<span aria-hidden="true">·</span>'):'<a href="'+esc(opgavenDocument.url)+'" target="_blank" rel="noopener">Volledig opgavenboekje (PDF) ↗</a>'):"";
  const contextSourceLabel=pages.length?"Volledige contextpagina’s:":"Volledige examenbron:";
  const contextSourceMarkup=contextPageLinks?'<div class="context-source-links"><span>'+contextSourceLabel+'</span>'+contextPageLinks+'</div>':"";
  const questions=group.questions.map(renderQuestion).join("");
- $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'"><header class="context-group-heading"><div class="context-kicker">Contextgroep '+String(index).padStart(2,"0")+' · '+esc(group.examId)+'</div><h2>'+esc(group.context.title)+'</h2><p class="context-description">'+esc(group.context.description||"Bijbehorende examenvragen uit deze contextgroep.")+'</p>'+meta+'</header><div class="context-fragments">'+contextImages+'</div>'+contextSourceMarkup+'<div class="group-questions">'+questions+'</div></article>';
+ const contextNumber=Number((group.id.match(/-context-(\\d+)$/)||[])[1]||index);
+ const contextDescription=group.context.description?'<p class="context-description">'+esc(group.context.description)+'</p>':"";
+ const contextKicker=group.level.toUpperCase()+" · "+group.year+" · Tijdvak "+group.period+" · Opgave "+contextNumber;
+ $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'"><header class="context-group-heading"><div class="context-kicker">'+esc(contextKicker)+'</div><h2>'+esc(group.context.title)+'</h2>'+contextDescription+meta+'</header><div class="context-fragments">'+contextImages+'</div>'+contextSourceMarkup+'<div class="group-questions">'+questions+'</div></article>';
  bindQuestionControls(group);updateDotStates();
 }
 function scrollToContextStart(){
@@ -478,7 +471,6 @@ function bindQuestionControls(group){
  }
 }
 function onFilterChange(){state.currentIndex=0;applyFilters();}
-function setStatus(message,isError){const status=$("datasetStatus");status.textContent=message;status.classList.toggle("error",Boolean(isError));}
 async function loadDataset(){
  try{
   const response=await fetch(DATA_FILE+"?v="+Date.now(),{cache:"no-store"});
@@ -488,7 +480,7 @@ async function loadDataset(){
   if(!Array.isArray(dataset.exams)||!Array.isArray(dataset.questions)||!Array.isArray(dataset.contextGroups))throw new Error("De examendatabase heeft geen geldige gegevensstructuur.");
   if(totals.examCount!==dataset.exams.length||totals.questionCount!==dataset.questions.length||totals.contextGroupCount!==dataset.contextGroups.length)throw new Error("De totalen in de examendatabase komen niet overeen met de gegevens.");
   const fragmentTotal=dataset.contextGroups.reduce((sum,group)=>sum+(group.fragments||[]).length,0);
-  if(totals.contextFragmentCount!==fragmentTotal)throw new Error("Het aantal contextfragmenten komt niet overeen met de contextgroepen.");
+  if(totals.contextFragmentCount!==fragmentTotal)throw new Error("Het aantal contextfragmenten komt niet overeen met de contexten.");
   if(totals.unclassifiedQuestionCount!==dataset.questions.filter(question=>question.classification?.status!=="classified").length)throw new Error("Het aantal niet-gerubriceerde vragen komt niet overeen met de gegevens.");
   if(totals.classifiedQuestionCount!==dataset.questions.filter(question=>question.classification?.status==="classified").length)throw new Error("Het aantal gerubriceerde vragen komt niet overeen met de gegevens.");
   const examsById=new Map(dataset.exams.map(exam=>[exam.examId,exam]));
@@ -507,21 +499,16 @@ async function loadDataset(){
   if(assigned.length!==dataset.questions.length||new Set(assigned).size!==dataset.questions.length)throw new Error("Niet iedere vraag is precies één keer aan een contextgroep gekoppeld.");
   state.allQuestions=[...questionById.values()];
   state.allGroups=groups;
-  $("totalQuestionStat").textContent=String(totals.questionCount);
-  $("totalContextStat").textContent=String(totals.contextGroupCount);
-  $("totalExamStat").textContent=String(totals.examCount);
   const themes=unique(state.allQuestions.map(q=>q.classification.theme)).sort(sortNl);
-  if(totals.unclassifiedQuestionCount)themes.push("__unclassified__");
   fillSelect($("theme"),themes,"Alle thema's",undefined,{"__unclassified__":"Nog niet thematisch ingedeeld"});
   updateConceptOptions("");
   loadFilterState();
-  setStatus("De gecontroleerde database bevat "+totals.examCount+" examens, "+totals.questionCount+" vragen en "+totals.contextGroupCount+" contextgroepen. "+totals.classifiedQuestionCount+" vragen zijn thematisch ingedeeld; "+totals.unclassifiedQuestionCount+" vragen nog niet.",false);
   applyFilters();
  }catch(error){
   console.error(error);
   $("filterCount").textContent="Database niet beschikbaar";
-  $("contextStage").innerHTML='<div class="bs-panel context-group"><h2>De examendatabase kon niet worden geladen</h2><p>'+esc(error.message)+'</p></div>';
-  $("groupDots").innerHTML="";setStatus("Controleer of de databestanden op de site compleet zijn. "+error.message,true);
+  $("contextStage").innerHTML='<div class="bs-panel context-group"><h2>De oefenvragen zijn tijdelijk niet beschikbaar</h2><p>Vernieuw de pagina of probeer het later opnieuw.</p></div>';
+  $("groupDots").innerHTML="";
  }
 }
 ["level","year","period","questionType","theme","concept"].forEach(id=>$(id).addEventListener("change",()=>{
