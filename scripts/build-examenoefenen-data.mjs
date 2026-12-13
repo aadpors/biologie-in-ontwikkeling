@@ -596,6 +596,8 @@ const bundle = {
     manifestPath: "examenverwerker/0.19/synced-data/sync-manifest.json",
     manifestSha: gitBlobSha(manifestText),
     manifestFileCount: manifest.file_count,
+    publishedFingerprint,
+    publishedExamKeys,
     learningDatasetPath: "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
     learningDatasetSha: gitBlobSha(learningText),
     rubricPath: "scripts/exam-rubricering.json",
