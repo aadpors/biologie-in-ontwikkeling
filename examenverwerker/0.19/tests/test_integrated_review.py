@@ -827,3 +827,14 @@ class IntegratedReviewTests(unittest.TestCase):
         self.assertEqual(result.status_code, 200, result.text)
         self.assertEqual([item["question_number"] for item in result.json()["candidates"]], [1,2,3])
 
+
+    def test_snippets_completion_requires_contentful_context_titles(self):
+        with self.assertRaisesRegex(ValueError, "herkenbare inhoudelijke titel"):
+            main._validate_context_titles([{
+                "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina"
+            }])
+        with self.assertRaisesRegex(ValueError, "herkenbare inhoudelijke titel"):
+            main._validate_context_titles([{"title": "Context bij vragen 1-4"}])
+        main._validate_context_titles([{
+            "title": "Rivierdonderpad in de Leidse grachten"
+        }])
