@@ -750,3 +750,13 @@ De dataset is inhoudelijk gecontroleerd: 691 rubricrecords, 691 datasetvragen, n
 2. Controleer of de Chromium-praktijktest na de afbeeldingsoptimalisatie afrondt.
 3. Haal het actuele v26-preview-artifact op en test de Windows-launcher en de volledige filter-/antwoordworkflow.
 4. Pas na geslaagde praktijktest PR #49 uit draft halen; `main` en live blijven tot dat moment ongewijzigd.
+
+
+### CI-hercontrole v26 en rubriceringssleutelcorrectie (2026-12-13)
+
+Workflowrun #3445 op commit `1b8edd9` is gecontroleerd. De preview-package is geslaagd en homepage-browser is geslaagd. Twee afzonderlijke problemen kwamen naar voren:
+
+1. **Builder/reproduceerbaarheid:** de builder vond 673 rubriceringen in plaats van 691. De 18 ontbrekende koppelingen bleken allemaal vraag-ID's met de tussencomponent `-closed-`; de normalisatie verwijderde alleen `-open-` en `-mcq-`. De rubriceringsrecords zelf zijn aanwezig en het probleem is een sleutel-normalisatiebug. De builder is gecorrigeerd zodat ook `-closed-` wordt genormaliseerd. Nieuwe CI moet bevestigen dat alle 691 koppelingen worden gevonden en de dataset byte-voor-byte reproduceerbaar blijft.
+2. **Praktische browsercontrole:** de Chromium-test faalde bij het selecteren van thema `Ecologie en ecosystemen` (testregel 187): de optie werd niet gevonden in `#theme`. De dataset bevat dit thema, dus dit is nog niet verklaard. De screenshots zijn wel geüpload als artifact `16641458140`; controleer de actuele run en onderzoek de daadwerkelijke thema-opties/DOM voordat de test wordt aangepast. Geen assertions verwijderen of de filtertest afzwakken.
+
+De nieuwe buildercorrectie is vastgelegd in de werkbranch. Wacht de bijbehorende CI-run af; controleer vervolgens alle vier relevante jobs (`validate`, `homepage-browser`, `browser-practical`, `preview-package`). PR #49 blijft draft. Geen merge naar `main` en geen livepublicatie.
