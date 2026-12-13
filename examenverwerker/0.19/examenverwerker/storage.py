@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sqlite3
 import shutil
 from contextlib import contextmanager
@@ -163,6 +164,99 @@ class Store:
                 db.execute("ALTER TABLE exams ADD COLUMN published INTEGER NOT NULL DEFAULT 0")
             if "published_at" not in columns:
                 db.execute("ALTER TABLE exams ADD COLUMN published_at TEXT")
+            self._backfill_legacy_rubricering(db)
+
+    def _backfill_legacy_rubricering(self, db: sqlite3.Connection) -> None:
+        """Vul de nieuwe rubriceringsstap voor bestaande 2023–2026-examens.
+
+        De reeds gepubliceerde dataset bevat een docent-gecontroleerde
+        rubricering. Bij de upgrade wordt die één keer naar de nieuwe
+        workflowstap overgezet. Er wordt alleen een stap toegevoegd wanneer
+        élke vraag een exacte koppeling op niveau/jaar/tijdvak/vraagnummer
+        heeft. Een onvolledige match wordt nooit als goedgekeurd gemarkeerd.
+        """
+        rubric_path = Path(__file__).resolve().parent.parent / "rubricering-legacy-2023-2026.json"
+        if not rubric_path.is_file():
+            return
+        try:
+            records = json.loads(rubric_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return
+
+        lookup: dict[tuple[str, int, int, int], dict[str, Any]] = {}
+        for record in records:
+            match = re.fullmatch(r"(ha|vw)(\d{2})t([12])-[^-]+-(\d+)", str(record.get("id", "")))
+            if not match:
+                continue
+            level = "havo" if match.group(1) == "ha" else "vwo"
+            key = (level, 2000 + int(match.group(2)), int(match.group(3)), int(match.group(4)))
+            lookup[key] = record
+
+        exams = db.execute("SELECT id, metadata_json FROM exams").fetchall()
+        for exam_row in exams:
+            existing = db.execute(
+                "SELECT 1 FROM steps WHERE exam_id=? AND step_key='rubricering'",
+                (exam_row["id"],),
+            ).fetchone()
+            if existing:
+                continue
+            metadata = json.loads(exam_row["metadata_json"] or "{}")
+            level = str(metadata.get("level", "")).lower()
+            try:
+                year = int(metadata.get("year", 0))
+                period = int(metadata.get("period", 0))
+            except (TypeError, ValueError):
+                continue
+            if level not in {"havo", "vwo"} or not 2023 <= year <= 2026 or period not in {1, 2}:
+                continue
+
+            analysis_row = db.execute(
+                "SELECT status, evidence_json FROM steps WHERE exam_id=? AND step_key='opgaven_analyse'",
+                (exam_row["id"],),
+            ).fetchone()
+            if not analysis_row or analysis_row["status"] != "complete":
+                continue
+            analysis = json.loads(analysis_row["evidence_json"] or "{}")
+            questions = analysis.get("questions", [])
+            if not questions:
+                continue
+
+            assignments = []
+            for question in questions:
+                try:
+                    number = int(question["question_number"])
+                except (KeyError, TypeError, ValueError):
+                    assignments = []
+                    break
+                record = lookup.get((level, year, period, number))
+                if not record:
+                    assignments = []
+                    break
+                assignments.append({
+                    "question_number": number,
+                    "theme": record["theme"],
+                    "concept": record["concept"],
+                    "end": record["end"],
+                    "source": "legacy-curated-rubric",
+                    "reviewed": True,
+                })
+
+            if len(assignments) != len(questions):
+                continue
+            evidence = {
+                "questions": assignments,
+                "reviewed": True,
+                "reviewed_all_questions": True,
+                "source": "legacy-curated-rubric",
+                "source_version": "2023-2026",
+                "level": level,
+                "year": year,
+                "period": period,
+            }
+            db.execute(
+                "INSERT OR IGNORE INTO steps(exam_id, step_key, status, evidence_json) VALUES (?,?,?,?)",
+                (exam_row["id"], "rubricering", "complete", json.dumps(evidence, ensure_ascii=False)),
+            )
 
     @staticmethod
     def sha256(path: Path) -> str:
