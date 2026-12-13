@@ -138,6 +138,12 @@ jobs:
           # blijft buiten het pakket en wordt dus niet vervangen.
           Remove-Item -Recurse -Force (Join-Path $packageDirectory 'synced-data') -ErrorAction SilentlyContinue
           Remove-Item -Recurse -Force (Join-Path $packageDirectory 'data') -ErrorAction SilentlyContinue
+          Remove-Item -Recurse -Force (Join-Path $packageDirectory 'tests') -ErrorAction SilentlyContinue
+          Remove-Item -Force (Join-Path $packageDirectory 'requirements-dev.txt') -ErrorAction SilentlyContinue
+          Remove-Item -Force (Join-Path $packageDirectory 'tools/diagnose_real_exam.py') -ErrorAction SilentlyContinue
+          Remove-Item -Force (Join-Path $packageDirectory 'tools/windows_smoke_test.ps1') -ErrorAction SilentlyContinue
+          Get-ChildItem -Path $packageDirectory -Directory -Recurse -Filter '__pycache__' | Remove-Item -Recurse -Force
+          Get-ChildItem -Path $packageDirectory -File -Recurse -Include '*.pyc','*.pyo' | Remove-Item -Force
           Remove-Item -Force (Join-Path $packageDirectory '.github-sync-config.json') -ErrorAction SilentlyContinue
           Remove-Item -Force (Join-Path $packageDirectory '.github-sync-state.json') -ErrorAction SilentlyContinue
           Remove-Item -Force (Join-Path $packageDirectory '.github-sync-status.json') -ErrorAction SilentlyContinue
@@ -146,7 +152,34 @@ jobs:
           # De normale update gebruikt start.bat; de geïsoleerde teststarter
           # hoort niet bij de gebruikersupdate.
           Remove-Item -Force (Join-Path $packageDirectory 'start-test.bat') -ErrorAction SilentlyContinue
-          Write-Host "Normale update voorbereid: $packageDirectory"
+          $requiredFiles = @(
+            'start.bat',
+            'start.ps1',
+            'README.md',
+            'requirements.txt',
+            'rubricering-taxonomy.json',
+            'rubricering-legacy-2023-2026.json',
+            'examenverwerker/main.py',
+            'examenverwerker/auto_update.py',
+            'tools/repair-analysis-ui.ps1'
+          )
+          foreach ($relative in $requiredFiles) {
+            if (-not (Test-Path -LiteralPath (Join-Path $packageDirectory $relative) -PathType Leaf)) {
+              throw "Vereist programmabestand ontbreekt in het downloadpakket: $relative"
+            }
+          }
+          $forbiddenPaths = @('synced-data','data','test-data','tests','.venv','start-test.bat','requirements-dev.txt',
+            '.github-sync-config.json','.github-sync-state.json','.github-sync-status.json','.auto-update-state.json')
+          foreach ($relative in $forbiddenPaths) {
+            if (Test-Path -LiteralPath (Join-Path $packageDirectory $relative)) {
+              throw "Lokale data of testmateriaal staat onterecht in het downloadpakket: $relative"
+            }
+          }
+          $databaseFiles = @(Get-ChildItem -Path $packageDirectory -File -Recurse -Include '*.sqlite3','*.db','*.sqlite','*.sqlite3.gz')
+          if ($databaseFiles.Count -gt 0) {
+            throw "Het downloadpakket bevat een lokale database: $($databaseFiles[0].FullName)"
+          }
+          Write-Host "Portable programmabestand gecontroleerd: $packageDirectory"
 
       # Dit artifact is het portable Windows-downloadpakket voor eerste installatie en updates. Het bevat
       # start.bat en programmabestanden, maar geen examen- of lokale runtime-data.
