@@ -3112,5 +3112,1037 @@
     "theme": "Evolutie en erfelijkheid",
     "concept": "Soortvorming",
     "end": "P4 · Soortvorming"
+  },
+  {
+    "id": "ha23t1-open-1",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Soortvorming",
+    "end": "F2 · Soortvorming"
+  },
+  {
+    "id": "ha23t1-mcq-2",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "B8 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "ha23t1-open-3",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "B8 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "ha23t1-open-4",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "D4 · Interactie in ecosystemen"
+  },
+  {
+    "id": "ha23t1-open-5",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "B8 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "ha23t1-mcq-6",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-open-7",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Interactie in ecosystemen",
+    "end": "D4 · Interactie in ecosystemen"
+  },
+  {
+    "id": "ha23t1-open-8",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "B8 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "ha23t1-open-9",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "B8 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "ha23t1-mcq-10",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "D4 · Interactie in ecosystemen"
+  },
+  {
+    "id": "ha23t1-open-11",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-open-12",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "B8 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "ha23t1-open-13",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "B8 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "ha23t1-open-14",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-mcq-15",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-open-16",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "ha23t1-open-17",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "ha23t1-open-18",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "ha23t1-open-19",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-mcq-20",
+    "theme": "Regeling en homeostase",
+    "concept": "Waarneming door het organisme",
+    "end": "B7 · Waarneming door het organisme"
+  },
+  {
+    "id": "ha23t1-open-21",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-open-22",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "ha23t1-mcq-23",
+    "theme": "Regeling en homeostase",
+    "concept": "Waarneming door het organisme",
+    "end": "B7 · Waarneming door het organisme"
+  },
+  {
+    "id": "ha23t1-open-24",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-open-25",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Selectie",
+    "end": "F1 · Selectie"
+  },
+  {
+    "id": "ha23t1-mcq-26",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken"
+  },
+  {
+    "id": "ha23t1-mcq-27",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken"
+  },
+  {
+    "id": "ha23t1-open-28",
+    "theme": "Regeling en homeostase",
+    "concept": "Waarneming door het organisme",
+    "end": "B7 · Waarneming door het organisme"
+  },
+  {
+    "id": "ha23t1-open-29",
+    "theme": "Regeling en homeostase",
+    "concept": "Waarneming door het organisme",
+    "end": "B7 · Waarneming door het organisme"
+  },
+  {
+    "id": "ha23t1-mcq-30",
+    "theme": "Cellen en celprocessen",
+    "concept": "Zelforganisatie van cellen",
+    "end": "C1 · Zelforganisatie van cellen"
+  },
+  {
+    "id": "ha23t1-mcq-31",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-open-32",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-open-33",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "ha23t1-mcq-34",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-open-35",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Erfelijke eigenschap",
+    "end": "E4 · Erfelijke eigenschap"
+  },
+  {
+    "id": "ha23t1-open-36",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "ha23t1-open-37",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Erfelijke eigenschap",
+    "end": "E4 · Erfelijke eigenschap"
+  },
+  {
+    "id": "ha23t1-mcq-38",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Erfelijke eigenschap",
+    "end": "E4 · Erfelijke eigenschap"
+  },
+  {
+    "id": "ha23t1-open-39",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "ha23t1-open-40",
+    "theme": "Biologische vaardigheden",
+    "concept": "Natuurwetenschappelijk instrumentarium",
+    "end": "A8 · Natuurwetenschappelijk instrumentarium"
+  },
+  {
+    "id": "ha23t1-mcq-41",
+    "theme": "Stofwisseling en energie",
+    "concept": "Stofwisseling van de cel",
+    "end": "B2 · Stofwisseling van de cel"
+  },
+  {
+    "id": "ha23t1-open-42",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Selectie",
+    "end": "F1 · Selectie"
+  },
+  {
+    "id": "ha23t1-open-43",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Soortvorming",
+    "end": "F2 · Soortvorming"
+  },
+  {
+    "id": "ha23t1-open-44",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Soortvorming",
+    "end": "F2 · Soortvorming"
+  },
+  {
+    "id": "ha23t1-open-45",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-mcq-46",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t1-mcq-47",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken"
+  },
+  {
+    "id": "ha23t1-mcq-48",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken"
+  },
+  {
+    "id": "ha23t2-open-1",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Erfelijke eigenschap",
+    "end": "E4 · Erfelijke eigenschap"
+  },
+  {
+    "id": "ha23t2-mcq-2",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Erfelijke eigenschap",
+    "end": "E4 · Erfelijke eigenschap"
+  },
+  {
+    "id": "ha23t2-open-3",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "ha23t2-mcq-4",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Erfelijke eigenschap",
+    "end": "E4 · Erfelijke eigenschap"
+  },
+  {
+    "id": "ha23t2-open-5",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Erfelijke eigenschap",
+    "end": "E4 · Erfelijke eigenschap"
+  },
+  {
+    "id": "ha23t2-open-6",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "ha23t2-open-7",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t2-open-8",
+    "theme": "Biologische vaardigheden",
+    "concept": "Waarderen en oordelen",
+    "end": "A9 · Waarderen en oordelen"
+  },
+  {
+    "id": "ha23t2-mcq-9",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "ha23t2-mcq-10",
+    "theme": "Stofwisseling en energie",
+    "concept": "Stofwisseling van de cel",
+    "end": "B2 · Stofwisseling van de cel"
+  },
+  {
+    "id": "ha23t2-open-11",
+    "theme": "Stofwisseling en energie",
+    "concept": "Stofwisseling van de cel",
+    "end": "B2 · Stofwisseling van de cel"
+  },
+  {
+    "id": "ha23t2-mcq-12",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "ha23t2-open-13",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "ha23t2-open-14",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "B8 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "ha23t2-mcq-15",
+    "theme": "Cellen en celprocessen",
+    "concept": "Zelforganisatie van cellen",
+    "end": "C1 · Zelforganisatie van cellen"
+  },
+  {
+    "id": "ha23t2-open-16",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Selectie",
+    "end": "F1 · Selectie"
+  },
+  {
+    "id": "ha23t2-open-17",
+    "theme": "Cellen en celprocessen",
+    "concept": "Zelforganisatie van cellen",
+    "end": "C1 · Zelforganisatie van cellen"
+  },
+  {
+    "id": "ha23t2-open-18",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Soortvorming",
+    "end": "F2 · Soortvorming"
+  },
+  {
+    "id": "ha23t2-open-19",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Soortvorming",
+    "end": "F2 · Soortvorming"
+  },
+  {
+    "id": "ha23t2-open-20",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Interactie in ecosystemen",
+    "end": "D4 · Interactie in ecosystemen"
+  },
+  {
+    "id": "ha23t2-closed-21",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t2-open-22",
+    "theme": "Biologische vaardigheden",
+    "concept": "Natuurwetenschappelijk instrumentarium",
+    "end": "A8 · Natuurwetenschappelijk instrumentarium"
+  },
+  {
+    "id": "ha23t2-mcq-23",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t2-mcq-24",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Soortvorming",
+    "end": "F2 · Soortvorming"
+  },
+  {
+    "id": "ha23t2-open-25",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t2-open-26",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "ha23t2-open-27",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "ha23t2-mcq-28",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Interactie in ecosystemen",
+    "end": "D4 · Interactie in ecosystemen"
+  },
+  {
+    "id": "ha23t2-open-29",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "B8 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "ha23t2-mcq-30",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Interactie in ecosystemen",
+    "end": "D4 · Interactie in ecosystemen"
+  },
+  {
+    "id": "ha23t2-mcq-31",
+    "theme": "Stofwisseling en energie",
+    "concept": "Stofwisseling van de cel",
+    "end": "B2 · Stofwisseling van de cel"
+  },
+  {
+    "id": "ha23t2-open-32",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "B8 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "ha23t2-mcq-33",
+    "theme": "Stofwisseling en energie",
+    "concept": "Stofwisseling van de cel",
+    "end": "B2 · Stofwisseling van de cel"
+  },
+  {
+    "id": "ha23t2-open-34",
+    "theme": "Regeling en homeostase",
+    "concept": "Waarneming door het organisme",
+    "end": "B7 · Waarneming door het organisme"
+  },
+  {
+    "id": "ha23t2-closed-35",
+    "theme": "Biologische vaardigheden",
+    "concept": "Systeemdenken",
+    "end": "A14 · Systeemdenken"
+  },
+  {
+    "id": "ha23t2-open-36",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "ha23t2-open-37",
+    "theme": "Stofwisseling en energie",
+    "concept": "Stofwisseling van de cel",
+    "end": "B2 · Stofwisseling van de cel"
+  },
+  {
+    "id": "ha23t2-open-38",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "ha23t2-open-39",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Interactie in ecosystemen",
+    "end": "D4 · Interactie in ecosystemen"
+  },
+  {
+    "id": "ha23t2-closed-40",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Soortvorming",
+    "end": "F2 · Soortvorming"
+  },
+  {
+    "id": "ha23t2-open-41",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Interactie in ecosystemen",
+    "end": "D4 · Interactie in ecosystemen"
+  },
+  {
+    "id": "ha23t2-open-42",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken"
+  },
+  {
+    "id": "ha23t2-open-43",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken"
+  },
+  {
+    "id": "ha23t2-open-44",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken"
+  },
+  {
+    "id": "ha23t2-mcq-45",
+    "theme": "Regeling en homeostase",
+    "concept": "Waarneming door het organisme",
+    "end": "B7 · Waarneming door het organisme"
+  },
+  {
+    "id": "ha23t2-mcq-46",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken"
+  },
+  {
+    "id": "vw23t1-open-1",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t1-open-2",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t1-open-3",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t1-mcq-4",
+    "theme": "Stofwisseling en energie",
+    "concept": "Stofwisseling van de cel",
+    "end": "B2 · Stofwisseling van de cel"
+  },
+  {
+    "id": "vw23t1-closed-5",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t1-open-6",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "vw23t1-mcq-7",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t1-open-8",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Voortplanting van het organisme",
+    "end": "E3 · Voortplanting van het organisme"
+  },
+  {
+    "id": "vw23t1-closed-9",
+    "theme": "Cellen en celprocessen",
+    "concept": "Eiwitsynthese",
+    "end": "B1 · Eiwitsynthese"
+  },
+  {
+    "id": "vw23t1-closed-10",
+    "theme": "Cellen en celprocessen",
+    "concept": "Eiwitsynthese",
+    "end": "B1 · Eiwitsynthese"
+  },
+  {
+    "id": "vw23t1-mcq-11",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Selectie",
+    "end": "F1 · Selectie"
+  },
+  {
+    "id": "vw23t1-open-12",
+    "theme": "Biologische vaardigheden",
+    "concept": "Natuurwetenschappelijk instrumentarium",
+    "end": "A8 · Natuurwetenschappelijk instrumentarium"
+  },
+  {
+    "id": "vw23t1-open-13",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Voortplanting van het organisme",
+    "end": "E3 · Voortplanting van het organisme"
+  },
+  {
+    "id": "vw23t1-mcq-14",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Selectie",
+    "end": "F1 · Selectie"
+  },
+  {
+    "id": "vw23t1-open-15",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Soortvorming",
+    "end": "F2 · Soortvorming"
+  },
+  {
+    "id": "vw23t1-closed-16",
+    "theme": "Cellen en celprocessen",
+    "concept": "Cellulaire interactie",
+    "end": "D2 · Cellulaire interactie"
+  },
+  {
+    "id": "vw23t1-closed-17",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "vw23t1-closed-18",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "vw23t1-open-19",
+    "theme": "Stofwisseling en energie",
+    "concept": "Stofwisseling van de cel",
+    "end": "B2 · Stofwisseling van de cel"
+  },
+  {
+    "id": "vw23t1-closed-20",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "vw23t1-mcq-21",
+    "theme": "Cellen en celprocessen",
+    "concept": "Moleculaire interactie",
+    "end": "D1 · Moleculaire interactie"
+  },
+  {
+    "id": "vw23t1-open-22",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Interactie in ecosystemen",
+    "end": "D5 · Interactie in ecosystemen"
+  },
+  {
+    "id": "vw23t1-open-23",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "vw23t1-open-24",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Interactie in ecosystemen",
+    "end": "D5 · Interactie in ecosystemen"
+  },
+  {
+    "id": "vw23t1-open-25",
+    "theme": "Biologische vaardigheden",
+    "concept": "Natuurwetenschappelijk instrumentarium",
+    "end": "A8 · Natuurwetenschappelijk instrumentarium"
+  },
+  {
+    "id": "vw23t1-mcq-26",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "B8 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "vw23t1-open-27",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "B8 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "vw23t1-open-28",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t1-closed-29",
+    "theme": "Cellen en celprocessen",
+    "concept": "Cellulaire interactie",
+    "end": "D2 · Cellulaire interactie"
+  },
+  {
+    "id": "vw23t1-open-30",
+    "theme": "Cellen en celprocessen",
+    "concept": "Cellulaire interactie",
+    "end": "D2 · Cellulaire interactie"
+  },
+  {
+    "id": "vw23t1-mcq-31",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Soortvorming",
+    "end": "F2 · Soortvorming"
+  },
+  {
+    "id": "vw23t1-open-32",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Selectie",
+    "end": "F1 · Selectie"
+  },
+  {
+    "id": "vw23t1-closed-33",
+    "theme": "Biologische vaardigheden",
+    "concept": "Natuurwetenschappelijk instrumentarium",
+    "end": "A8 · Natuurwetenschappelijk instrumentarium"
+  },
+  {
+    "id": "vw23t1-mcq-34",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t1-open-35",
+    "theme": "Stofwisseling en energie",
+    "concept": "Stofwisseling van de cel",
+    "end": "B2 · Stofwisseling van de cel"
+  },
+  {
+    "id": "vw23t1-open-36",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "B8 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "vw23t1-open-37",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "B8 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "vw23t1-mcq-38",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Interactie in ecosystemen",
+    "end": "D5 · Interactie in ecosystemen"
+  },
+  {
+    "id": "vw23t1-open-39",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken"
+  },
+  {
+    "id": "vw23t2-open-1",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Voortplanting van het organisme",
+    "end": "E3 · Voortplanting van het organisme"
+  },
+  {
+    "id": "vw23t2-mcq-2",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Soortvorming",
+    "end": "F2 · Soortvorming"
+  },
+  {
+    "id": "vw23t2-closed-3",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Soortvorming",
+    "end": "F2 · Soortvorming"
+  },
+  {
+    "id": "vw23t2-mcq-4",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Selectie",
+    "end": "F1 · Selectie"
+  },
+  {
+    "id": "vw23t2-open-5",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Selectie",
+    "end": "F1 · Selectie"
+  },
+  {
+    "id": "vw23t2-closed-6",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Voortplanting van het organisme",
+    "end": "E3 · Voortplanting van het organisme"
+  },
+  {
+    "id": "vw23t2-closed-7",
+    "theme": "Cellen en celprocessen",
+    "concept": "Eiwitsynthese",
+    "end": "B1 · Eiwitsynthese"
+  },
+  {
+    "id": "vw23t2-mcq-8",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "vw23t2-open-9",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t2-open-10",
+    "theme": "Cellen en celprocessen",
+    "concept": "Eiwitsynthese",
+    "end": "B1 · Eiwitsynthese"
+  },
+  {
+    "id": "vw23t2-open-11",
+    "theme": "Cellen en celprocessen",
+    "concept": "Zelforganisatie van cellen",
+    "end": "C1 · Zelforganisatie van cellen"
+  },
+  {
+    "id": "vw23t2-mcq-12",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "vw23t2-open-13",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "vw23t2-open-14",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Zelforganisatie van ecosystemen",
+    "end": "C3 · Zelforganisatie van ecosystemen"
+  },
+  {
+    "id": "vw23t2-open-15",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Soortvorming",
+    "end": "F2 · Soortvorming"
+  },
+  {
+    "id": "vw23t2-mcq-16",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Interactie in ecosystemen",
+    "end": "D5 · Interactie in ecosystemen"
+  },
+  {
+    "id": "vw23t2-open-17",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t2-open-18",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t2-open-19",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t2-mcq-20",
+    "theme": "Cellen en celprocessen",
+    "concept": "Cellulaire interactie",
+    "end": "D2 · Cellulaire interactie"
+  },
+  {
+    "id": "vw23t2-open-21",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Interactie in ecosystemen",
+    "end": "D5 · Interactie in ecosystemen"
+  },
+  {
+    "id": "vw23t2-open-22",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "B8 · Regulatie van ecosystemen"
+  },
+  {
+    "id": "vw23t2-open-23",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken"
+  },
+  {
+    "id": "vw23t2-open-24",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Interactie in ecosystemen",
+    "end": "D5 · Interactie in ecosystemen"
+  },
+  {
+    "id": "vw23t2-closed-25",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Selectie",
+    "end": "F1 · Selectie"
+  },
+  {
+    "id": "vw23t2-mcq-26",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t2-open-27",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t2-mcq-28",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t2-closed-29",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t2-mcq-30",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t2-open-31",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "B5 · Afweer van het organisme"
+  },
+  {
+    "id": "vw23t2-mcq-32",
+    "theme": "Cellen en celprocessen",
+    "concept": "Eiwitsynthese",
+    "end": "B1 · Eiwitsynthese"
+  },
+  {
+    "id": "vw23t2-mcq-33",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Selectie",
+    "end": "F1 · Selectie"
+  },
+  {
+    "id": "vw23t2-open-34",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken"
+  },
+  {
+    "id": "vw23t2-closed-35",
+    "theme": "Biologische vaardigheden",
+    "concept": "Natuurwetenschappelijk instrumentarium",
+    "end": "A8 · Natuurwetenschappelijk instrumentarium"
+  },
+  {
+    "id": "vw23t2-mcq-36",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "B4 · Zelfregulatie van het organisme"
+  },
+  {
+    "id": "vw23t2-open-37",
+    "theme": "Stofwisseling en energie",
+    "concept": "Stofwisseling van de cel",
+    "end": "B2 · Stofwisseling van de cel"
+  },
+  {
+    "id": "vw23t2-open-38",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "B3 · Stofwisseling van het organisme"
+  },
+  {
+    "id": "vw23t2-open-39",
+    "theme": "Stofwisseling en energie",
+    "concept": "Stofwisseling van de cel",
+    "end": "B2 · Stofwisseling van de cel"
   }
 ]
