@@ -207,15 +207,14 @@ fs.mkdirSync("artifacts", { recursive: true });
     assert.equal(await page.locator(".question-item").evaluateAll((items, selectedConcept) =>
       items.every(item => item.dataset.concept === selectedConcept), conceptValues[0]), true);
 
-    // All 2023 questions remain available, explicitly marked as not yet classified.
+    // All questions, including the 2023 exams, now have a reviewed rubric classification.
     await page.locator("#resetFilters").click();
-    await page.locator("#theme").selectOption("__unclassified__");
-    filtered = await page.evaluate(() => window.BioScopeExam.snapshot());
-    assert.equal(filtered.filteredQuestions, 0, "Alleen de 0 nog niet thematisch ingedeelde vragen uit 2023 moeten overblijven");
-    assert.equal(await page.locator("#concept").isDisabled(), true);
-    assert.equal(await page.locator(".question-item").evaluateAll(items =>
-      items.every(item => item.dataset.year === "2023" && item.dataset.theme === "")), true);
-    assert.equal(await page.locator(".question-tag.unclassified").count(), await page.locator(".question-item").count(), "Alle getoonde vragen uit de huidige contextgroep moeten als niet ingedeeld zijn gemarkeerd");
+    const unclassifiedOption = await page.locator("#theme option").evaluateAll(options =>
+      options.some(option => option.value === "__unclassified__"));
+    assert.equal(unclassifiedOption, false, "Er zijn geen ongeclassificeerde vragen meer; de filteroptie mag daarom ontbreken");
+    const classificationTotals = await page.evaluate(() => window.BioScopeExam.snapshot());
+    assert.equal(classificationTotals.unclassifiedQuestions, 0);
+    assert.equal(await page.locator(".question-tag.unclassified").count(), 0);
 
     // Context navigation moves between groups and returns the new context heading to the viewport top.
     await page.locator("#resetFilters").click();
