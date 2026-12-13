@@ -108,7 +108,7 @@ class RubriceringTests(unittest.TestCase):
         self.assertEqual(len(records), 691)
         seen = set()
         for record in records:
-            match = __import__("re").fullmatch(r"(ha|vw)(\\d{2})t([12])-[^-]+-(\\d+)", record["id"])
+            match = __import__("re").fullmatch(r"(ha|vw)(\d{2})t([12])-[^-]+-(\d+)", record["id"])
             self.assertIsNotNone(match, record["id"])
             level = "havo" if match.group(1) == "ha" else "vwo"
             year = 2000 + int(match.group(2))
