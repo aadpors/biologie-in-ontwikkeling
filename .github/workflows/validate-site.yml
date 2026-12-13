@@ -295,6 +295,18 @@ jobs:
     steps:
       - name: Check out preview branch
         uses: actions/checkout@v4
+      - name: Check out current Examenverwerker data
+        uses: actions/checkout@v4
+        with:
+          ref: bouw/examenverwerker-0.19-voorzichtig
+          path: examenverwerker-source
+      - name: Build current exam practice data
+        run: |
+          SOURCE_SHA=$(git -C examenverwerker-source rev-parse HEAD)
+          node scripts/build-examenoefenen-data.mjs \
+            examenverwerker-source/examenverwerker/0.19/synced-data \
+            "$SOURCE_SHA" \
+            exam-data/bioscope-examenoefenen.json
       - name: Assemble isolated local preview
         run: |
           mkdir -p preview-package/assets/css preview-package/exam-data
