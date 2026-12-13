@@ -64,22 +64,22 @@ if errorlevel 1 (
     exit /b 1
 )
 
-REM Controleer en installeer programmaupdates voordat de webserver start.
-REM Bij oudere installaties wordt de kleine updater eenmalig opgehaald.
-REM Dit gebruikt alleen de openbare, vast ingestelde main-branch.
-if not exist "examenverwerker\auto_update.py" (
-    echo Automatische updatevoorziening initialiseren...
-    powershell -NoProfile -ExecutionPolicy Bypass -Command "$u='https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/examenverwerker/0.19/examenverwerker/auto_update.py?cache='+[guid]::NewGuid().ToString('N'); try { Invoke-WebRequest -Uri $u -OutFile 'examenverwerker\auto_update.py' -TimeoutSec 20 -UseBasicParsing } catch { Write-Host 'Eerste updatecontrole overgeslagen: geen verbinding.' }"
-)
-if exist "examenverwerker\auto_update.py" (
-    echo Controleren op programmaupdates...
-    REM Gebruik de bestaande applicatieomgeving als die al bestaat.
-    REM Daarin staat keyring, waarmee de updater het reeds opgeslagen
-    REM GitHub-token veilig uit Windows Credential Manager kan lezen.
-    if exist "%PYTHON_EXE%" (
-        "%PYTHON_EXE%" "examenverwerker\auto_update.py"
-    ) else (
-        py -3.12 "examenverwerker\auto_update.py"
+REM Controleer programmaupdates voordat de webserver start.
+REM In de geïsoleerde CI-test wordt dit expliciet overgeslagen: de PR-code
+REM mag niet worden vervangen door de nog niet gemergde main-branch.
+if not "%EXAMENVERWERKER_SKIP_AUTO_UPDATE%"=="1" (
+    REM Bij oudere installaties wordt de kleine updater eenmalig opgehaald.
+    if not exist "examenverwerker\auto_update.py" (
+        echo Automatische updatevoorziening initialiseren...
+        powershell -NoProfile -ExecutionPolicy Bypass -Command "$u='https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/examenverwerker/0.19/examenverwerker/auto_update.py?cache='+[guid]::NewGuid().ToString('N'); try { Invoke-WebRequest -Uri $u -OutFile 'examenverwerker\auto_update.py' -TimeoutSec 20 -UseBasicParsing } catch { Write-Host 'Eerste updatecontrole overgeslagen: geen verbinding.' }"
+    )
+    if exist "examenverwerker\auto_update.py" (
+        echo Controleren op programmaupdates...
+        if exist "%PYTHON_EXE%" (
+            "%PYTHON_EXE%" "examenverwerker\auto_update.py"
+        ) else (
+            py -3.12 "examenverwerker\auto_update.py"
+        )
     )
 )
 
