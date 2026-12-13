@@ -880,3 +880,14 @@ Reviewartifact met negen desktop-/mobiele screenshots: [exam-practice-browser-re
 De testcorrectie staat in commit `9a8fda07843f983e09a17413adb37dbf7796e900`; deze handoveraanvulling staat in commit `f14f2219a1ea09480dfef5b907e86912ce5c7b3d`. PR #49 staat nog open en draft. Er is niets naar `main` samengevoegd en niets live gepubliceerd.
 
 **Volgende stap:** visuele inspectie van de negen screenshots en daarna de geïsoleerde preview op Windows laten testen. Pas na die review eventuele inhoudelijke of responsive correcties uitvoeren. De handmatige inhoudelijke controle van alle 97 contextgroepen is nog niet vervangen door deze CI-steekproeven.
+
+
+### Visuele artifactreview en Windows-preview gecontroleerd — 2026-12-13
+
+De negen screenshots uit artifact `16692879776` zijn gedownload en visueel bekeken: de volledige desktopweergave, mobiele beginsituatie, complexe contextgroep en antwoordinvoer op mobiel/desktop. De context- en vraagfragmenten zijn zichtbaar en de pagina behoudt een duidelijke volgorde van filters, context, vragen en antwoordvelden. De CI-meting bevestigt op mobiel 390 px documentbreedte 390 px; geen horizontale overflow. In de bekeken steekproef is geen zichtbare layoutfout gevonden. Dit blijft een steekproef en geen handmatige inspectie van alle 97 contextgroepen.
+
+De previewbundle `bioscope-examenoefenen-preview.zip` is opgehaald en de inhoud gecontroleerd. De ZIP bevat vijf bestanden: `examenoefenen.html`, de nieuwe JSON-dataset, de Bioscope-shell CSS, README en `Start-BioScope-Examenoefenen.ps1`. De startinstructies zijn gecontroleerd: uitpakken op Windows 11, Python 3 aanwezig, PowerShell-startscript uitvoeren; de module opent lokaal op `http://127.0.0.1:8765/examenoefenen.html`. Bronafbeeldingen en PDF's worden tijdens het testen vanaf de vastgezette GitHub-bron geladen, dus internet is nodig. Antwoorden/voortgang worden lokaal in de browser opgeslagen; gebruik een apart browserprofiel om bestaande voortgang niet te vermengen.
+
+De preview is nu gereed voor de eerste praktijktest op Windows. Downloadartifact: [bioscope-examenoefenen-preview](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49156556974/artifacts/16694142188), geldig tot 27 december 2026. De screenshotreview is beschikbaar als [exam-practice-browser-review](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49156556974/artifacts/16692879776), geldig tot 20 december 2026.
+
+PR #49 blijft open en draft; geen merge naar `main` en geen livepublicatie.
