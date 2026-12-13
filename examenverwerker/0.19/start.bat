@@ -1,5 +1,5 @@
 @echo off
-REM Examenverwerker 0.19.38 — portable Windows-versie.
+REM Examenverwerker 0.19.39 — portable Windows-versie.
 setlocal
 REM ================================================================
 REM Examenverwerker starten op Windows
@@ -66,10 +66,10 @@ if errorlevel 1 (
 
 REM Controleer en installeer programmaupdates voordat de webserver start.
 REM Bij oudere installaties wordt de kleine updater eenmalig opgehaald.
-REM Dit gebruikt alleen de openbare, vast ingestelde ontwikkelbranch.
+REM Dit gebruikt alleen de openbare, vast ingestelde main-branch.
 if not exist "examenverwerker\auto_update.py" (
     echo Automatische updatevoorziening initialiseren...
-    powershell -NoProfile -ExecutionPolicy Bypass -Command "$u='https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.19-voorzichtig/examenverwerker/0.19/examenverwerker/auto_update.py?cache='+[guid]::NewGuid().ToString('N'); try { Invoke-WebRequest -Uri $u -OutFile 'examenverwerker\auto_update.py' -TimeoutSec 20 -UseBasicParsing } catch { Write-Host 'Eerste updatecontrole overgeslagen: geen verbinding.' }"
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "$u='https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/examenverwerker/0.19/examenverwerker/auto_update.py?cache='+[guid]::NewGuid().ToString('N'); try { Invoke-WebRequest -Uri $u -OutFile 'examenverwerker\auto_update.py' -TimeoutSec 20 -UseBasicParsing } catch { Write-Host 'Eerste updatecontrole overgeslagen: geen verbinding.' }"
 )
 if exist "examenverwerker\auto_update.py" (
     echo Controleren op programmaupdates...
@@ -200,7 +200,7 @@ if not defined APP_PORT (
 REM De launcher opent de browser pas nadat Uvicorn en de applicatie gereed zijn.
 REM Hij sluit de server automatisch wanneer het laatste browsertabblad sluit.
 echo.
-echo Examenverwerker 0.19.38 wordt geinitialiseerd op http://127.0.0.1:%APP_PORT%
+echo Examenverwerker 0.19.39 wordt geinitialiseerd op http://127.0.0.1:%APP_PORT%
 echo De webpagina opent zodra de server gereed is.
 echo De console sluit automatisch wanneer het laatste browsertabblad wordt gesloten.
 echo Ctrl+C blijft beschikbaar als noodstop.
