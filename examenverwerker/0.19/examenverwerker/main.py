@@ -4157,11 +4157,11 @@ def get_rubricering(exam_id: str):
         answer = answer_by_number.get(number, {})
         assignment = saved_by_number.get(number, {})
         suggestion = {}
-        if not assignment:
+        if not all(assignment.get(key) for key in ("theme", "end", "concept")):
             suggestion = _suggest_rubricering_assignment(item, answer, {
                 **taxonomy, "themes": all_themes,
             }, all_themes)
-        option_excerpt = "\\n".join(
+        option_excerpt = "\n".join(
             f"{option.get('letter', '')}. {option.get('text', '')}"
             for option in item.get("options", []) if isinstance(option, dict)
         )
