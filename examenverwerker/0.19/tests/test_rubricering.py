@@ -80,6 +80,27 @@ class RubriceringTests(unittest.TestCase):
             self.assertIn("Biologische vaardigheden", payload["themes"])
             self.assertTrue(all(term.get("label") and term.get("concepts") for term in payload["endterms"]))
 
+
+    def test_keyword_suggestion_is_prefilled_but_not_marked_as_reviewed(self):
+        taxonomy = main._load_rubricering_taxonomy("vwo", 2027)
+        all_themes = ["Stofwisseling en energie", "Biologische vaardigheden"]
+        term = next(
+            item for item in taxonomy["endterms"]
+            if "homeostase" in item["label"].lower()
+            or any("homeostase" in concept.lower() for concept in item["concepts"])
+        )
+        suggestion = main._suggest_rubricering_assignment(
+            {"question_type": "open", "options": []},
+            {"answer_text": "De homeostase wordt hersteld door negatieve terugkoppeling."},
+            taxonomy,
+            all_themes,
+        )
+        self.assertEqual(suggestion["end"], term["label"])
+        self.assertIn(suggestion["concept"], term["concepts"])
+        self.assertIn(suggestion["theme"], all_themes)
+        self.assertFalse(suggestion["reviewed"])
+        self.assertEqual(suggestion["source"], "automatic-keyword-suggestion")
+
     def test_unknown_syllabus_year_is_not_guessed(self):
         response = self.client.get("/api/rubricering/taxonomy?level=vwo&year=2028")
         self.assertEqual(response.status_code, 404)
