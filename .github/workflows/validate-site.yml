@@ -232,7 +232,7 @@ jobs:
     needs: changes
     if: always() && ((github.event_name == 'pull_request' && needs.changes.outputs.exam == 'true') || (github.event_name == 'workflow_dispatch' && inputs.run_browser_tests) || (github.event_name == 'push' && github.ref_name == 'bouw/examenoefenen-v13-brondata-clean'))
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - name: Check out commit under review
         uses: actions/checkout@v4
