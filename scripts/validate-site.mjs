@@ -34,6 +34,7 @@ for (const year of discoveredExamYears) {
 // BioScope: validate the growing normalized dataset built from published Examenverwerker exams.
 const sourceDataset = JSON.parse(fs.readFileSync('exam-data/bioscope-examenoefenen.json', 'utf8'));
 const sourceTotals = sourceDataset.totals || {};
+const officialContextTitles = JSON.parse(fs.readFileSync('scripts/exam-context-titles.json', 'utf8'));
 assert.equal(sourceDataset.schemaVersion, '1.0', 'Onbekende schema-versie van de oefendatabase');
 assert.equal(sourceDataset.source.branch, 'bouw/examenverwerker-0.19-voorzichtig', 'De oefendatabase moet uit de vaste Examenverwerker-synchronisatiebranch komen');
 assert.match(sourceDataset.source.commit || '', /^[0-9a-f]{40}$/i, 'De broncommit moet exact vastgelegd zijn');
@@ -88,6 +89,15 @@ const groupMembership = [];
 let sourceFragmentCount = 0;
 for (const group of sourceDataset.contextGroups) {
   assert.ok(group.id && !sourceGroupById.has(group.id), 'Ontbrekend of dubbel contextgroep-ID: ' + group.id);
+  if (!group.standalone) {
+    const contextNumber = Number((group.id.match(/-context-(\\d+)$/) || [])[1] || 0);
+    const expectedTitle = officialContextTitles[group.examId]?.[contextNumber - 1];
+    assert.ok(expectedTitle, group.id + ': officiële contexttitel ontbreekt');
+    assert.equal(group.title, expectedTitle, group.id + ': contexttitel wijkt af van de officiële opgavekop');
+    assert.equal(group.description, '', group.id + ': interne bronbeschrijving hoort niet in de leerlingdataset');
+  } else {
+    assert.match(group.title || '', /^Losse vraag \\d+$/, group.id + ': zelfstandige vraag heeft geen leerlingvriendelijke titel');
+  }
   sourceGroupById.set(group.id, group);
   assert.ok(Array.isArray(group.fragments), group.id + ': fragmentlijst ontbreekt');
   assert.ok(Array.isArray(group.questionIds) && group.questionIds.length > 0, group.id + ': vragen ontbreken');
