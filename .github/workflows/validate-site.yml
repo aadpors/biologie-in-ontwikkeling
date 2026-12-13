@@ -84,7 +84,6 @@ jobs:
               - 'scripts/fix-open-question-crops.py'
               - 'scripts/render-cv-snippets.py'
               - 'scripts/render-exam-snippets.py'
-              - 'scripts/restore-exam-rubricering.py'
               - 'scripts/trim-question-image-edges.py'
               - 'scripts/exam-snippets.json'
               - 'scripts/cv-snippets.json'
