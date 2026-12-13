@@ -31,7 +31,7 @@ jobs:
         with:
           ref: main
           path: website
-          token: \${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Check out the Examenverwerker synchronization snapshot
         uses: actions/checkout@v4
@@ -76,7 +76,7 @@ jobs:
         run: |
           node scripts/build-examenoefenen-data.mjs \
             ../examenverwerker-source/examenverwerker/0.19/synced-data \
-            "\${{ steps.detect.outputs.source_sha }}" \
+            "${{ steps.detect.outputs.source_sha }}" \
             exam-data/bioscope-examenoefenen.json
 
       - name: Validate the complete website and exam dataset
@@ -126,7 +126,7 @@ jobs:
         if: steps.detect.outputs.changed == 'true'
         working-directory: website
         env:
-          SOURCE_SHA: \${{ steps.detect.outputs.source_sha }}
+          SOURCE_SHA: ${{ steps.detect.outputs.source_sha }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
