@@ -285,7 +285,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     await page.locator("#nextContext").click();
     const secondId = await page.locator(".context-group").getAttribute("data-context-id");
     assert.notEqual(secondId, firstId);
-    assert.match(await page.locator("#contextNavLabel").innerText(), /^Contextgroep 2 \//);
+    assert.match(await page.locator("#contextNavLabel").innerText(), /^Context 2 \//);
     await page.waitForFunction(() => Math.abs(document.querySelector("#contextStage").getBoundingClientRect().top - 18) < 70);
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.locator("#previousContext").click();
