@@ -3,6 +3,7 @@
 ## 0.19.39 — syllabusgestuurde rubricering en publicatievoorbereiding
 - Stel per nieuwe vraag een voorzichtige inhoudelijke rubricsuggestie voor op basis van antwoordmodel en antwoordopties; docentbevestiging blijft verplicht.
 - Voeg een verplichte workflowstap toe waarin iedere vraag wordt gekoppeld aan een Bioscope-thema, syllabusconcept en eindterm.
+- Laat de snippetcontrole per context een herkenbare inhoudelijke titel bevestigen; generieke automatische of handmatige labels blokkeren afronding. Deze docentbevestigde titel wordt gebruikt als kop in de online examenoefenmodule.
 - Gebruik een versiegebonden CvTE-taxonomie voor havo en vwo 2027; onbekende syllabusjaren worden niet gegokt en blokkeren publicatie totdat een gecontroleerde taxonomie is toegevoegd.
 - Migreer bestaande, volledig gematchte rubricering uit 2023–2026 automatisch naar de nieuwe stap, zonder eerdere docentbeslissingen te verliezen.
 - Blokkeer publicatie zolang één of meer vragen geen geldige rubricering hebben.
