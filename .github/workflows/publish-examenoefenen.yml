@@ -4,8 +4,10 @@ on:
   push:
     branches:
       - main
+      - bouw/examenverwerker-0.19-voorzichtig
     paths:
       - 'exam-data/bioscope-examenoefenen.json'
+      - 'examenverwerker/0.19/synced-data/**'
       - '.github/workflows/publish-examenoefenen.yml'
   schedule:
     - cron: '*/15 * * * *'
