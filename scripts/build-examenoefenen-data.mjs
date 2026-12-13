@@ -50,7 +50,7 @@ function rangeLabel(numbers) {
 }
 
 const rubricByKey = new Map(rubric.map(item => [
-  String(item.id).replace(/-(?:open|mcq)-(?=\d+$)/, "-"),
+  String(item.id).replace(/-(?:open|mcq|closed)-(?=\d+$)/, "-"),
   item
 ]));
 const rawBase = "https://raw.githubusercontent.com/" + repository + "/" + sourceCommit +
