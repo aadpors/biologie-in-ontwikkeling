@@ -5,7 +5,12 @@ import { createHash } from "node:crypto";
 
 const examOrder = { havo: 0, vwo: 1 };
 
-export function calculatePublishedExamFingerprint(manifest, learning) {
+function gitBlobSha(content) {
+  const bytes = Buffer.from(content, "utf8");
+  return createHash("sha1").update("blob " + bytes.length + "\\0").update(bytes).digest("hex");
+}
+
+export function calculatePublishedExamFingerprint(manifest, learning, rubricText = "") {
   const sourceExams = [...(learning.exams || [])]
     .filter(exam =>
       exam.steps?.publicatie?.status === "complete" &&
@@ -36,7 +41,7 @@ export function calculatePublishedExamFingerprint(manifest, learning) {
     ].map(key => [key, exam.steps?.[key]?.evidence || null]))
   }));
   const publishedFingerprint = createHash("sha256")
-    .update(JSON.stringify({ exams: publishedExamContent, files: publishedFiles }))
+    .update(JSON.stringify({ exams: publishedExamContent, files: publishedFiles, rubricSha: gitBlobSha(rubricText) }))
     .digest("hex");
   return { sourceExams, publishedExamKeys, publishedFingerprint };
 }
@@ -49,7 +54,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   }
   const manifest = JSON.parse(fs.readFileSync(path.join(sourceRoot, "sync-manifest.json"), "utf8"));
   const learning = JSON.parse(fs.readFileSync(path.join(sourceRoot, "learning", "examenverwerker-leerdataset.json"), "utf8"));
-  const result = calculatePublishedExamFingerprint(manifest, learning);
+  const rubricPath = path.resolve(process.argv[3] || "scripts/exam-rubricering.json");
+  const rubricText = fs.readFileSync(rubricPath, "utf8");
+  const result = calculatePublishedExamFingerprint(manifest, learning, rubricText);
   process.stdout.write(JSON.stringify({
     publishedFingerprint: result.publishedFingerprint,
     publishedExamKeys: result.publishedExamKeys,
