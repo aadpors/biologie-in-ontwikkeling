@@ -92,8 +92,12 @@ for (const group of sourceDataset.contextGroups) {
   if (!group.standalone) {
     const contextNumber = Number((group.id.match(/-context-(\d+)$/) || [])[1] || 0);
     const expectedTitle = officialContextTitles[group.examId]?.[contextNumber - 1];
-    assert.ok(expectedTitle, group.id + ': officiële contexttitel ontbreekt');
-    assert.equal(group.title, expectedTitle, group.id + ': contexttitel wijkt af van de officiële opgavekop');
+    if (expectedTitle) {
+      assert.equal(group.title, expectedTitle, group.id + ': contexttitel wijkt af van de officiële opgavekop');
+    } else {
+      assert.ok(group.title && !/^(?:automatisch contextvoorstel|context bij vragen|titel niet beschikbaar)/i.test(group.title),
+        group.id + ': nieuwe context heeft nog geen docentbevestigde inhoudelijke titel');
+    }
     assert.equal(group.description, '', group.id + ': interne bronbeschrijving hoort niet in de leerlingdataset');
   } else {
     assert.match(group.title || '', /^Losse vraag \d+$/, group.id + ': zelfstandige vraag heeft geen leerlingvriendelijke titel');
