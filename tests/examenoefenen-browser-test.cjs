@@ -172,6 +172,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     const sourceDataset = await datasetResponse.json();
 
     // Audit every selected image in all 97 context groups and all 691 questions.
+    // Keep this inventory audit in the practical browser job so source-link regressions block integration.
     // This verifies the complete source inventory, not only the visual samples below.
     const contextImageUrls = sourceDataset.contextGroups.flatMap(group =>
       group.fragments.map(fragment => fragment.imageUrl));
