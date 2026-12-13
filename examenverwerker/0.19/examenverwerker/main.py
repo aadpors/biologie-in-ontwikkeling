@@ -84,6 +84,96 @@ def _load_rubricering_taxonomy(level: str, year: int) -> dict[str, Any] | None:
     return taxonomy.get("levels", {}).get(str(level).lower(), {}).get(str(int(year)))
 
 
+def _suggest_rubricering_assignment(
+    analysis_item: dict[str, Any],
+    answer_item: dict[str, Any],
+    taxonomy: dict[str, Any],
+    themes: list[str],
+) -> dict[str, Any]:
+    """Doe een voorzichtige trefwoordsuggestie; dit is nooit een docentbevestiging."""
+    source_parts = [
+        answer_item.get("answer_text", ""),
+        analysis_item.get("question_text", ""),
+        analysis_item.get("prompt", ""),
+        analysis_item.get("text", ""),
+        analysis_item.get("ocr_text", ""),
+    ]
+    options = analysis_item.get("options", [])
+    if isinstance(options, list):
+        source_parts.extend(
+            item.get("text", "") for item in options if isinstance(item, dict)
+        )
+    source_text = " ".join(str(part or "") for part in source_parts).lower()
+    source_tokens = set(re.findall(r"[a-z0-9]{4,}", source_text))
+    stopwords = {
+        "de", "het", "een", "van", "voor", "door", "naar", "met", "bij",
+        "dat", "wat", "waar", "welke", "wordt", "zijn", "heeft", "heeft",
+        "kan", "kunnen", "moet", "worden", "hier", "daar", "deze", "dit",
+        "juist", "onjuist", "antwoord", "noem", "geef", "beschrijf",
+        "verklaar", "leg", "uit", "per", "punt", "punten", "voorbeeld",
+        "voorbeelden", "kenmerk", "kenmerken", "organisme", "organismen",
+    }
+    source_tokens -= stopwords
+    if not source_tokens:
+        return {}
+
+    ranked = []
+    for endterm in taxonomy.get("endterms", []):
+        phrases = [
+            str(endterm.get("title", "")),
+            str(endterm.get("label", "")),
+            *(str(item) for item in endterm.get("concepts", [])),
+        ]
+        candidate_tokens = set()
+        phrase_hits = []
+        for phrase in phrases:
+            normalized = phrase.lower().strip()
+            tokens = set(re.findall(r"[a-z0-9]{4,}", normalized)) - stopwords
+            candidate_tokens.update(tokens)
+            if len(normalized) >= 6 and normalized in source_text:
+                phrase_hits.append(normalized)
+        overlap = source_tokens & candidate_tokens
+        score = len(overlap) * 2 + len(phrase_hits) * 5
+        if score:
+            ranked.append((score, endterm, sorted(overlap), phrase_hits))
+    ranked.sort(key=lambda item: item[0], reverse=True)
+    if not ranked:
+        return {}
+    best_score, best, matched, phrase_hits = ranked[0]
+    second_score = ranked[1][0] if len(ranked) > 1 else 0
+    if best_score < 2 or (best_score == second_score):
+        return {}
+
+    concepts = [str(item) for item in best.get("concepts", [])]
+    concept_scores = []
+    for concept in concepts:
+        tokens = set(re.findall(r"[a-z0-9]{4,}", concept.lower())) - stopwords
+        phrase_match = concept.lower() in source_text if len(concept) >= 6 else False
+        concept_scores.append((len(tokens & source_tokens) * 2 + (5 if phrase_match else 0), concept))
+    concept_scores.sort(reverse=True)
+    if not concept_scores or concept_scores[0][0] == 0:
+        if len(concepts) != 1:
+            return {}
+        selected_concept = concepts[0]
+    else:
+        if len(concept_scores) > 1 and concept_scores[0][0] == concept_scores[1][0]:
+            return {}
+        selected_concept = concept_scores[0][1]
+
+    suggested_theme = str(best.get("suggestedTheme", "")).strip()
+    if suggested_theme not in set(themes):
+        return {}
+    return {
+        "theme": suggested_theme,
+        "concept": selected_concept,
+        "end": str(best.get("label", "")),
+        "source": "automatic-keyword-suggestion",
+        "reviewed": False,
+        "confidence": "high" if best_score >= 5 and best_score - second_score >= 2 else "indicative",
+        "reason": "Herkenbare inhoudstermen: " + ", ".join(matched[:5]),
+    }
+
+
 def _rubricering_assignment_error(assignment: dict[str, Any], taxonomy: dict[str, Any]) -> str | None:
     themes = set(taxonomy.get("themes", []))
     endterms = {item.get("label"): item for item in taxonomy.get("endterms", [])}
@@ -4061,15 +4151,28 @@ def get_rubricering(exam_id: str):
     answer_by_number = {item.get("question_number"): item for item in answers}
     saved_by_number = {item.get("question_number"): item for item in saved}
     questions = []
+    all_themes = json.loads(RUBRICERING_TAXONOMY_PATH.read_text(encoding="utf-8")).get("themes", [])
     for item in sorted(analysis, key=lambda row: int(row.get("question_number", 0))):
         number = item.get("question_number")
         answer = answer_by_number.get(number, {})
+        assignment = saved_by_number.get(number, {})
+        suggestion = {}
+        if not assignment:
+            suggestion = _suggest_rubricering_assignment(item, answer, {
+                **taxonomy, "themes": all_themes,
+            }, all_themes)
+        option_excerpt = "\\n".join(
+            f"{option.get('letter', '')}. {option.get('text', '')}"
+            for option in item.get("options", []) if isinstance(option, dict)
+        )
         questions.append({
             "question_number": number,
             "question_type": item.get("question_type", "onbekend"),
             "max_points": item.get("max_points"),
             "answer_excerpt": str(answer.get("answer_text", ""))[:900],
-            "assignment": saved_by_number.get(number, {}),
+            "option_excerpt": option_excerpt[:500],
+            "assignment": assignment,
+            "suggestion": suggestion,
         })
     return {
         "level": metadata.get("level"),
