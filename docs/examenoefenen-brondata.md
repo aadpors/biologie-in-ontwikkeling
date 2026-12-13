@@ -2,7 +2,7 @@
 
 ## Runtimebron
 
-De oefenmodule laadt uitsluitend \`exam-data/bioscope-2023-2026.json\`. De oude exports \`exam-open.json\` en \`exam-mcq.json\`, en de eerdere Claude-export \`exam-data/claude-2024-2026/\`, zijn geen runtimebron.
+De oefenmodule laadt uitsluitend \`exam-data/bioscope-examenoefenen.json\`. De oude exports \`exam-open.json\` en \`exam-mcq.json\`, en de eerdere Claude-export \`exam-data/claude-2024-2026/\`, zijn geen runtimebron.
 
 De module is een zelfstandige HTML/JavaScript-implementatie. Er wordt geen iframe of oude oefenmodule ingesloten.
 
@@ -45,7 +45,7 @@ De module gebruikt de definitieve \`selected-question-XX\`-fragmenten. In vwo 20
 
 ### Thema's en concepten
 
-De definitieve rubricering bevat 691 brongecontroleerde records voor havo en vwo 2023–2026. De crosswalk op niveau, jaar, tijdvak en vraagnummer is exact gecontroleerd: 691 overeenkomsten, geen ontbrekende of dubbele koppelingen. De 2023-vragen gebruiken de afzonderlijke historische CvTE-syllabi havo 2023 en vwo 2023. Er worden geen vraagteksten, antwoordmodellen of vraagafbeeldingen uit de oude Claude-export hergebruikt.
+De huidige historische basis bevat 691 brongecontroleerde records voor havo en vwo 2023–2026. De crosswalk op niveau, jaar, tijdvak en vraagnummer is exact gecontroleerd: 691 overeenkomsten, geen ontbrekende of dubbele koppelingen. De 2023-vragen gebruiken de afzonderlijke historische CvTE-syllabi havo 2023 en vwo 2023. In de nieuwe Examenverwerker wordt voor elk nieuw examen een syllabusgestuurde rubriceringsstap verplicht. Nieuwe vragen krijgen waar de inhoud duidelijke trefwoorden bevat een automatische suggestie; een docent moet de koppeling controleren en bevestigen. Zonder volledige rubricering wordt niet gepubliceerd. Er worden geen vraagteksten, antwoordmodellen of vraagafbeeldingen uit de oude Claude-export hergebruikt.
 
 De eerdere tussenstand van 124 nog niet ingedeelde vragen is achterhaald: alle 172 vragen uit 2023 zijn inmiddels afzonderlijk gerubriceerd. De definitieve dataset bevat 0 ongeclassificeerde vragen; er zijn geen thema's of concepten op basis van vermoedens toegekend.
 
@@ -70,16 +70,23 @@ De builder controleert de context-ID's, bronafbeeldingen, vraagkoppelingen, rubr
 \`scripts/validate-site.mjs\` controleert de nieuwe databundel op aantallen, unieke vraag-ID's, contextgroeptoewijzing, bron-PDF's, afbeeldings-URL's, thematische dekking en typeconflicten.
 
 \`tests/examenoefenen-browser-test.cjs\` controleert in Chromium onder meer:
-- laden van alle 691 vragen en 97 contextgroepen;
+- laden van alle vragen en contextgroepen die op dat moment gepubliceerd zijn;
 - weergave van meerdere contextfragmenten en definitieve vraagfragmenten;
 - thema-, concept-, jaar- en vraagtypefilters;
-- de rubricering van alle 691 vragen, inclusief de historische 2023-syllabi;
+- de rubricering van alle gepubliceerde vragen, inclusief de historische 2023-syllabi;
 - open, gesloten en meerkeuze-interacties;
 - opslag van antwoorden en zichtbaarheid van antwoordmodellen;
 - bereikbaarheid van opgaven, correctievoorschriften, aanvullingen en uitwerkbijlagen;
 - mobiele weergave zonder horizontale overflow.
 
 De oude exports blijven buiten de runtime van deze module. Bestaande legacy-validaties mogen ze nog controleren zolang die oude bestanden in de repository worden bewaard.
+
+
+## Automatische publicatie na synchronisatie
+
+De workflow `.github/workflows/publish-examenoefenen.yml` vergelijkt periodiek en bij synchronisatiepushes de fingerprint van de gepubliceerde examendata met de online bundel. Alleen een nieuw of gewijzigd volledig gepubliceerd examen activeert de bouw. De workflow voert de sitevalidator en volledige Chromium-browsercontrole uit. Pas als beide slagen, wordt de bijgewerkte JSON-dataset naar `main` gecommit. GitHub Pages kan daarna de nieuwe oefenvragen tonen zonder handmatige bestandskopie.
+
+De publicatieworkflow wordt na integratie ook op de vaste synchronisatiebranch geplaatst. De geplande controle op `main` blijft als vangnet bestaan. Een examen dat lokaal is verwerkt maar nog niet volledig is gerubriceerd, gecontroleerd en gepubliceerd, verschijnt niet online.
 
 ## Scheiding tussen v13-validatie en legacy-herverwerking
 
