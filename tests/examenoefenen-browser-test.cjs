@@ -33,7 +33,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     progress("Dataset geladen; begin context- en afbeeldingscontroles.");
     const datasetRequestUrl = await page.evaluate(() => performance.getEntriesByType("resource").map(entry => entry.name).find(url => url.includes("exam-data/bioscope-examenoefenen.json")));
     assert.ok(datasetRequestUrl, "De nieuwe examendatabase moet als resource worden geladen");
-    assert.match(new URL(datasetRequestUrl).searchParams.get("v") || "", /^\\d+$/, "De cachekey moet een dynamische versie bevatten");
+    assert.match(new URL(datasetRequestUrl).searchParams.get("v") || "", /^\d+$/, "De cachekey moet een dynamische versie bevatten");
     await page.waitForFunction(expected => document.querySelectorAll("#groupDots .context-dot").length === expected,
       sourceTotals.contextGroupCount);
 
