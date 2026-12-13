@@ -844,3 +844,18 @@ De per-vraag logging in run #3452 heeft de eerdere hypothese (contextwisseling n
 De precieze hang zit ná het selecteren van de contextgroep en vóór de volgende logregel. Om dit te isoleren zijn nu extra logregels toegevoegd na elke Playwright-stap (kaart gevonden, vraagtype gelezen, antwoordvelden geteld, antwoordopties uitgelezen en afbeelding gedecodeerd). De algemene Playwright-timeout is teruggebracht tot 15 seconden zodat een locator die niet kan worden gevonden niet de volledige workflowduur opslokt. Dit verandert geen functionele assertions of productcode.
 
 Diagnostische commit: `8c2eb1b48e142afef3d70d21d1b85ccce693847d`. De volgende run moet één concrete stap aanwijzen. Preview blijft beschikbaar; PR #49 blijft draft; geen merge naar `main` of livepublicatie.
+
+
+### Oorzaak en correctie timeout bij VWO 2026-II vraag 32 — 2026-12-13
+
+De volledige log van run #3453 (`8c2eb1b`) lokaliseert de blokkade nu exact. De praktijktest doorliep de 70 gesloten antwoordvormen en navigeerde naar VWO 2026-II vraag 32. De laatste logregel was het starten van `img.decode()` op het geselecteerde vraagfragment; daarna bleef de job 35 minuten wachten en werd zij door de workflow-timeout afgebroken. De image staat in een vraagkaart buiten de actuele viewport en wordt lazy geladen. De test probeerde dus een offscreen-afbeelding te decoderen voordat de browser het laden had gestart.
+
+De PNG-bron is gecontroleerd via de vastgezette Examenverwerker-commit: 745 × 166 pixels, 39.691 bytes, geldige PNG-signatuur en complete IHDR/IDAT/IEND-chunkstructuur. De datasetverwijzing zelf is correct. Er is geen reden om de bronafbeelding of runtime-dataset te wijzigen.
+
+Gerichte testcorrectie:
+- Zet de vraagafbeelding expliciet op `loading=eager`.
+- Scroll de afbeelding in beeld voordat `img.decode()` wordt aangeroepen.
+- Voeg een decode-timeout van 15 seconden toe met diagnostiek van URL, `complete` en natuurlijke afmetingen, zodat een toekomstige laadblokkade niet opnieuw de volledige 35-minutenjob verbruikt.
+- Alle bestaande inhoudelijke assertions en de controle op minimale afmetingen blijven behouden.
+
+De eerstvolgende workflowrun moet bevestigen dat de afbeelding wordt gedecodeerd en dat de praktijktest daarna de overige interactie-, opslag-, PDF- en mobiele controles afrondt. Geen runtime- of datasetwijziging nodig op basis van deze diagnose. PR #49 blijft draft; geen merge naar `main` en geen livepublicatie.
