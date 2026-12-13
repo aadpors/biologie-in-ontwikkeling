@@ -145,8 +145,13 @@ assert.ok(examPage.includes('value="2023"') && examPage.includes('value="geslote
   'De filters moeten 2023 en gesloten vragen ondersteunen');
 assert.ok(examPage.includes('questionImages') && examPage.includes('answerText') && examPage.includes('sourceDocuments'),
   'De module moet de nieuwe vraagafbeeldingen, antwoordmodellen en brondocumenten gebruiken');
-assert.ok(examPage.includes('Volledige uitwerkbijlage (PDF)') && examPage.includes('Aanvulling correctievoorschrift (PDF)'),
-  'De module moet aanwezige uitwerkbijlagen en aanvullingen kunnen aanbieden');
+const sourceDocumentTypes = new Set(sourceDataset.exams.flatMap(exam =>
+  (exam.sourceDocuments || []).map(document => document.type)
+));
+assert.ok(sourceDocumentTypes.has('uitwerkbijlage') && sourceDocumentTypes.has('aanvulling_correctievoorschrift'),
+  'De bronset moet aanwezige uitwerkbijlagen en aanvullingen bevatten');
+assert.ok(examPage.includes('function sourceLinks(q)') && examPage.includes('const docs=q.sourceDocuments||[]'),
+  'De leerlingmodule moet beschikbare brondocumenten bij de vragen kunnen aanbieden');
 
 const sortKey = question => [Number(question.year), Number(question.period), Number(question.n), question.level].join("|");
 const sortedExamQuestions = [...examQuestions].sort((a, b) =>
