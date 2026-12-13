@@ -4666,6 +4666,20 @@ def get_snippets(exam_id: str):
             "question_count": opgaven["question_count"]}
 
 
+def _validate_context_titles(contexts: list[dict[str, Any]]) -> None:
+    """Blokkeer afronding zolang een context alleen een technisch voorstel als titel heeft."""
+    for context in contexts:
+        title = str(context.get("title") or "").strip()
+        if (len(title) < 4 or title.lower().startswith((
+            "automatisch contextvoorstel",
+            "context bij vragen",
+            "titel niet beschikbaar",
+        ))):
+            raise ValueError(
+                "Geef iedere context een herkenbare inhoudelijke titel voordat je de snippetstap afrondt."
+            )
+
+
 def _record_snippet_learning_feedback(
     exam_id: str,
     evidence: dict[str, Any],
@@ -5317,6 +5331,10 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
             if error:
                 raise HTTPException(422, f"Vraag {item.get('question_number')}: {error}")
     if step_key == "snippets":
+        try:
+            _validate_context_titles(previous.get("contexts", []))
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
         if (not previous.get("reviewed_all_questions") or not previous.get("reviewed_all_contexts")
                 or not previous.get("reviewed_all_uitwerk") or not previous.get("reviewed_all_cv")
                 or not previous.get("expected_question_numbers")
