@@ -1112,6 +1112,7 @@ async function renderSnippetsStage() {
           <label>Contexttitel
             <input type="text" maxlength="200" data-context-title="${escapeHtml(context.id)}" value="${escapeHtml(context.title || context.label || '')}" placeholder="Titel van deze context">
           </label>
+          <p class="muted">Deze titel verschijnt als kop boven de context in de online examenoefenmodule.</p>
           <label>Vanaf vraag
             <input type="number" min="1" max="60" data-context-from="${escapeHtml(context.id)}" value="${context.from_question}">
           </label>
@@ -1236,6 +1237,10 @@ async function renderSnippetsStage() {
 
     const validate = () => {
       for (const context of collect().contexts) {
+        if (!context.title || context.title.trim().length < 4
+            || /^(?:automatisch contextvoorstel|context bij vragen|titel niet beschikbaar)/i.test(context.title.trim())) {
+          return 'Geef iedere context een herkenbare inhoudelijke titel. Deze titel wordt ook online getoond.';
+        }
         if (!Number.isInteger(context.from_question) || !Number.isInteger(context.to_question)
             || context.from_question < 1 || context.to_question < context.from_question
             || context.to_question > 60) {
