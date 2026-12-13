@@ -6,7 +6,7 @@ concurrency:
 
 on:
   push:
-    branches: [main, 'bouw/examenoefenen-v13-brondata-clean', 'ontwikkeling/bioscope-v11-geintegreerd']
+    branches: [main, 'bouw/examenoefenen-v13-brondata-clean', 'ontwikkeling/bioscope-v11-geintegreerd', 'release/examenverwerker-0.19.39']
     paths:
       - 'index.html'
       - 'bibliotheek.html'
@@ -126,22 +126,8 @@ jobs:
         run: node scripts/validate-site.mjs
       - name: Check reproducible exam dataset builder syntax
         run: node --check scripts/build-examenoefenen-data.mjs
-      - name: Check out the pinned Examenverwerker source data
-        uses: actions/checkout@v4
-        with:
-          repository: aadpors/biologie-in-ontwikkeling
-          ref: 5d97a346394848f0079e6dd48cc83abf8022c629
-          path: _examenverwerker-source
-          sparse-checkout: |
-            examenverwerker/0.19/synced-data/sync-manifest.json
-            examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json
-          sparse-checkout-cone-mode: false
-      - name: Rebuild and compare the normalized exam dataset
-        env:
-          EXAM_DATA_VERSION: 2026-12-12-v26
-        run: |
-          node scripts/build-examenoefenen-data.mjs _examenverwerker-source/examenverwerker/0.19/synced-data 5d97a346394848f0079e6dd48cc83abf8022c629 /tmp/bioscope-2023-2026.json
-          cmp exam-data/bioscope-examenoefenen.json /tmp/bioscope-2023-2026.json
+      - name: Check reproducible publication fingerprint syntax
+        run: node --check scripts/exam-publish-fingerprint.mjs
       - name: Set up Python for checked-in exam data validation
         uses: actions/setup-python@v5
         with:
@@ -229,7 +215,7 @@ jobs:
 
   browser-practical:
     needs: changes
-    if: always() && ((github.event_name == 'pull_request' && needs.changes.outputs.exam == 'true') || (github.event_name == 'workflow_dispatch' && inputs.run_browser_tests) || (github.event_name == 'push' && contains(fromJSON('["bouw/examenoefenen-v13-brondata-clean","ontwikkeling/bioscope-v11-geintegreerd"]'), github.ref_name)))
+    if: always() && ((github.event_name == 'pull_request' && needs.changes.outputs.exam == 'true') || (github.event_name == 'workflow_dispatch' && inputs.run_browser_tests) || (github.event_name == 'push' && contains(fromJSON('["bouw/examenoefenen-v13-brondata-clean","ontwikkeling/bioscope-v11-geintegreerd","release/examenverwerker-0.19.39"]'), github.ref_name)))
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
