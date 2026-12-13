@@ -902,3 +902,25 @@ De integratie vervangt `examenoefenen.html` door de nieuwe module op basis van `
 Na de merge bleek dat de validatieworkflow wel op `main` en de tijdelijke bouwbranch draaide, maar niet op de integratiebranch. Daarom is .github/workflows/validate-site.yml bijgewerkt zodat zowel push- als pull-requestvalidatie ook `ontwikkeling/bioscope-v11-geintegreerd` omvat. Dit is commit `22eedf5ff683a22256c6ff9b64d7d995d0e22d9f`. De wijziging triggert een volledige controle op de geïntegreerde branch; controleer de run voordat de site als gereed wordt beschouwd.
 
 **Huidige status:** module geïntegreerd op de ontwikkelwebsite; CI na integratie moet nog worden afgewacht. Geen wijziging aan `main`, geen GitHub Pages/livepublicatie. De resterende inhoudelijke beperking blijft dat CI structurele volledigheid en representatieve visuele voorbeelden controleert, maar niet handmatig alle 97 contextgroepen beoordeelt.
+
+
+### Integratiebranch gecontroleerd en datasetrubricering afgerond — 2026-12-13
+
+De module is daadwerkelijk geïntegreerd op `ontwikkeling/bioscope-v11-geintegreerd` via PR #49 (squashmerge `344495f8ee86b9012623044fc6aa6178d18b9a1a`). De aanvullende workflowtrigger staat op deze branch. De pushvalidatie na integratie is volledig geslaagd in workflowrun [#3456](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49158083155), commit `c4a4b1d7de0695e5322a19ec7728a26c316d2e96`:
+- `validate`: geslaagd, inclusief herbouw en byte-voor-byte vergelijking met de vastgezette Examenverwerker-bron.
+- `homepage-browser`: geslaagd.
+- `browser-practical`: geslaagd.
+- `preview-package`: geslaagd.
+
+De dataset op de integratiebranch is `2026-12-12-v26`: 16 examens, 691 vragen, 346 contextfragmenten, 97 contextgroepen, 691 geselecteerde vraagafbeeldingen, 691 rubriceringen en 0 ongeclassificeerde vragen. De rubricering van alle 172 vragen uit 2023 is voltooid met de afzonderlijke historische CvTE-syllabi havo 2023 versie 2 en vwo 2023 versie 2. De builder controleert 691 unieke rubriceringskoppelingen; de validator controleert dat alle 2023-classificaties het bronlabel `reviewed-rubric-2023` dragen.
+
+De workflowrun #3456 leverde actuele artifacts op:
+- Browserreview: [exam-practice-browser-review](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49158083155/artifacts/16695165674).
+- Geïsoleerde Windows-preview: [bioscope-examenoefenen-preview](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49158083155/artifacts/16695135527).
+- Homepage screenshots: [homepage-search-filter-browser-review](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49158083155/artifacts/16693704361).
+
+### Volledige broninventaris afbeeldingen toevoegen aan praktijktest
+
+De bestaande praktijktest controleerde de weergave van de eerste contextgroep, de grootste contextgroep, een compacte contextgroep en representatieve open/gesloten/meerkeuzevragen. Om ook de volledige broninventaris controleerbaar te maken, is de browserregressietest uitgebreid met een bereikbaarheidsaudit van alle 346 contextafbeeldingen en 691 vraagafbeeldingen (1.037 unieke URL's). Per URL wordt gecontroleerd dat de vastgezette broncommit bereikbaar is en een afbeeldingscontenttype teruggeeft. Dit vult de visuele steekproef aan; het wordt niet gepresenteerd als handmatige visuele beoordeling van alle 97 contextgroepen.
+
+De volgende workflowrun moet deze uitgebreide inventariscontrole uitvoeren. De huidige groene run #3456 valideert de geïntegreerde versie vóór deze uitbreiding. Geen wijziging aan `main` of de livewebsite.
