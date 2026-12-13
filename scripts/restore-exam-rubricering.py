@@ -43,7 +43,7 @@ def main():
     # absent from the legacy exports; every other rubric record must match.
     legacy_2023_records = {
         question_id for question_id in set(rubric) - all_ids
-        if re.fullmatch(r"(?:ha|vw)23t[12]-(?:open|mcq|closed)-\\d+", question_id or "")
+        if re.fullmatch(r"(?:ha|vw)23t[12]-(?:open|mcq|closed)-\d+", question_id or "")
     }
     missing = set(rubric) - all_ids
     unexpected = missing - legacy_2023_records
