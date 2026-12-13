@@ -502,6 +502,9 @@ for (const exam of sourceExams) {
     if (["docent-review", "legacy-curated-rubric"].includes(rubricItem.source) && rubricItem.reviewed !== true) {
       throw new Error(examId + ": vraag " + number + " heeft een rubricering die nog niet is bevestigd");
     }
+    if (rubricItem.source && !["docent-review", "legacy-curated-rubric"].includes(rubricItem.source)) {
+      throw new Error(examId + ": vraag " + number + " heeft een onbekende rubriceringsherkomst");
+    }
     if (rubricItem.source === "automatic-keyword-suggestion") {
       throw new Error(examId + ": vraag " + number + " bevat alleen een automatische suggestie en is niet docentbevestigd");
     }
