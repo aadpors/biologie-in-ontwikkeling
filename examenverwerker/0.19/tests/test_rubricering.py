@@ -1,5 +1,6 @@
 """Tests voor de syllabusgestuurde rubricering en veilige publicatie."""
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
