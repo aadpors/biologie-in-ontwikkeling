@@ -859,3 +859,24 @@ Gerichte testcorrectie:
 - Alle bestaande inhoudelijke assertions en de controle op minimale afmetingen blijven behouden.
 
 De eerstvolgende workflowrun moet bevestigen dat de afbeelding wordt gedecodeerd en dat de praktijktest daarna de overige interactie-, opslag-, PDF- en mobiele controles afrondt. Geen runtime- of datasetwijziging nodig op basis van deze diagnose. PR #49 blijft draft; geen merge naar `main` en geen livepublicatie.
+
+
+### Volledige CI en Chromium-praktijktest geslaagd na lazy-loadcorrectie — 2026-12-13
+
+De testcorrectie is gevalideerd in workflowrun [#3454](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49156556974), op codecommit `9a8fda07843f983e09a17413adb37dbf7796e900`. Alle vier relevante jobs zijn geslaagd: `validate`, `homepage-browser`, `browser-practical` en `preview-package`. De dataset-builder heeft de JSON opnieuw opgebouwd en byte-voor-byte gelijk bevonden aan de gepubliceerde dataset.
+
+De browser-praktijktest is volledig afgerond in circa 58 seconden. De lazy-loadcorrectie werkte: VWO 2026-II vraag 32 kwam in beeld, de afbeelding decodeerde, en de gemeten afmetingen waren 745 × 166 pixels. Alle 70 gesloten antwoordvormen zijn gecontroleerd. De overige controles zijn eveneens geslaagd:
+- 691 vragen, 97 contextgroepen en 346 contextfragmenten;
+- 691 geclassificeerde vragen en 0 ongeclassificeerde vragen;
+- complexe groep HAVO 2024-II vragen 26–36: 7 contextfragmenten, 11 vragen en 18 afbeeldingen;
+- compacte groep HAVO 2024-I vragen 36–45: 2 contextfragmenten, 10 vragen en 12 afbeeldingen;
+- 36 bron-PDF's gecontroleerd; representatieve PDF HTTP 200 en geldige PDF-signatuur;
+- opslag en terugladen van antwoorden, open/gesloten/meerkeuze, aanvulling en uitwerkbijlage;
+- mobiele viewport 390 px zonder horizontale overflow;
+- geen browserconsolefouten.
+
+Reviewartifact met negen desktop-/mobiele screenshots: [exam-practice-browser-review](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49156556974/artifacts/16692879776), beschikbaar tot 20 december 2026. De geïsoleerde previewbundel staat in artifact [bioscope-examenoefenen-preview](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49156556974/artifacts/16694142188), beschikbaar tot 27 december 2026.
+
+De testcorrectie staat in commit `9a8fda07843f983e09a17413adb37dbf7796e900`; deze handoveraanvulling staat in commit `f14f2219a1ea09480dfef5b907e86912ce5c7b3d`. PR #49 staat nog open en draft. Er is niets naar `main` samengevoegd en niets live gepubliceerd.
+
+**Volgende stap:** visuele inspectie van de negen screenshots en daarna de geïsoleerde preview op Windows laten testen. Pas na die review eventuele inhoudelijke of responsive correcties uitvoeren. De handmatige inhoudelijke controle van alle 97 contextgroepen is nog niet vervangen door deze CI-steekproeven.
