@@ -821,3 +821,17 @@ Diagnostische wijzigingen staan inmiddels op de branch:
 - Testinstrumentatie met voortgangstijdstempels: commit `7dfa1a8eac8afeb21ee01082e4c32b5f3f894697`.
 - Browserjob-timeout verhoogd naar 35 minuten: commit `22f9c53bfb2560dd23e9ca0c88962c687707a520`.
 - De opeenvolgende pushes hebben runs #3450 en #3451 gestart. Run #3450 wordt door de nieuwere commit ingehaald/geannuleerd; run #3451 staat nog pending en moet de uiteindelijke test op de gecombineerde actuele branch uitvoeren. Voeg geen extra codepush toe zolang deze runs niet zijn uitgewerkt.
+
+### Tweede diagnose browser-praktijktest — 2026-12-13
+
+Run #3451 (`49127821010`) is afgerond. `validate`, `homepage-browser` en `preview-package` zijn geslaagd. De praktische Chromium-test bereikte na circa 42 seconden de voortgangsregel `60/70` bij de controle van gesloten antwoordvormen, maar bleef daarna tot de job-timeout hangen. De screenshots zijn wel geüpload als artifact `16684168467`.
+
+De eerstvolgende controle in de lijst is `vwo-2026-t1-q06` (de eerste vraag in contextgroep “Context bij vragen 1–11”). Dit is een sterke aanwijzing voor de overgang naar die contextgroep, maar de exacte blokkerende handeling is nog niet bewezen: er ontbrak voortgang per vraag en per navigatiestap.
+
+Daarom is de testinstrumentatie uitgebreid zonder assertions te verwijderen:
+- vóór iedere gesloten antwoordvorm wordt het vraag-ID gelogd;
+- na filterwijziging wordt het ingestelde examen gelogd;
+- vóór contextnavigatie worden doelindex en huidige index gelogd;
+- na het openen van een andere contextgroep wordt dat expliciet gelogd.
+
+Diagnostische commit: `3c8f86415520bbd9de8a3ace08c8a33205e551f3`. De volgende run moet vaststellen of de blokkade optreedt bij het instellen van filters, het ophalen van de contextindex, het openen van de contextgroep of het uitlezen van de vraagkaart. Pas na die lokalisatie volgt een gerichte runtime- of testoptimalisatie. De bestaande inhoudelijke controles blijven behouden. PR #49 blijft draft; geen merge naar `main` en geen livepublicatie.
