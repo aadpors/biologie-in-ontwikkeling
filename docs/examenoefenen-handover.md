@@ -891,3 +891,14 @@ De previewbundle `bioscope-examenoefenen-preview.zip` is opgehaald en de inhoud 
 De preview is nu gereed voor de eerste praktijktest op Windows. Downloadartifact: [bioscope-examenoefenen-preview](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49156556974/artifacts/16694142188), geldig tot 27 december 2026. De screenshotreview is beschikbaar als [exam-practice-browser-review](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49156556974/artifacts/16692879776), geldig tot 20 december 2026.
 
 PR #49 blijft open en draft; geen merge naar `main` en geen livepublicatie.
+
+
+### Integratie in de BioScope-ontwikkelwebsite — 2026-12-13
+
+Op expliciet verzoek is PR #49 samengevoegd naar de ontwikkelbranch `ontwikkeling/bioscope-v11-geintegreerd` (squash merge, commit `344495f8ee86b9012623044fc6aa6178d18b9a1a`). Dit is nadrukkelijk niet `main`: de livewebsite is niet aangepast of gepubliceerd.
+
+De integratie vervangt `examenoefenen.html` door de nieuwe module op basis van `exam-data/bioscope-2023-2026.json`. De homepage op de ontwikkelbranch bevat al de leerlingkaart en navigatielink naar `./examenoefenen.html`; die bestaande homepage is behouden. De module laadt de dataset via het relatieve pad `exam-data/bioscope-2023-2026.json` en gebruikt de gedeelde BioScope-shellstijl. De bestaande bibliotheek-/docentomgeving en homepage zijn niet inhoudelijk gewijzigd door PR #49.
+
+Na de merge bleek dat de validatieworkflow wel op `main` en de tijdelijke bouwbranch draaide, maar niet op de integratiebranch. Daarom is .github/workflows/validate-site.yml bijgewerkt zodat zowel push- als pull-requestvalidatie ook `ontwikkeling/bioscope-v11-geintegreerd` omvat. Dit is commit `22eedf5ff683a22256c6ff9b64d7d995d0e22d9f`. De wijziging triggert een volledige controle op de geïntegreerde branch; controleer de run voordat de site als gereed wordt beschouwd.
+
+**Huidige status:** module geïntegreerd op de ontwikkelwebsite; CI na integratie moet nog worden afgewacht. Geen wijziging aan `main`, geen GitHub Pages/livepublicatie. De resterende inhoudelijke beperking blijft dat CI structurele volledigheid en representatieve visuele voorbeelden controleert, maar niet handmatig alle 97 contextgroepen beoordeelt.
