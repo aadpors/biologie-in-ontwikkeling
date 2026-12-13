@@ -983,7 +983,11 @@ async function renderRubricStage() {
       <div class="rubric-question-list">
         ${rows.map(question => {
           const suggestion = question.suggestion || {};
-          const assignment = {...suggestion, ...(question.assignment || {})};
+          const savedAssignment = question.assignment || {};
+          const assignment = {
+            ...suggestion,
+            ...Object.fromEntries(Object.entries(savedAssignment).filter(([, value]) => value !== '' && value != null)),
+          };
           const end = assignment.end || '';
           return `<article class="analysis-card rubric-question" data-rubric-question="${question.question_number}">
             <div class="rubric-question-heading">
