@@ -760,3 +760,14 @@ Workflowrun #3445 op commit `1b8edd9` is gecontroleerd. De preview-package is ge
 2. **Praktische browsercontrole:** de Chromium-test faalde bij het selecteren van thema `Ecologie en ecosystemen` (testregel 187): de optie werd niet gevonden in `#theme`. De dataset bevat dit thema, dus dit is nog niet verklaard. De screenshots zijn wel geüpload als artifact `16641458140`; controleer de actuele run en onderzoek de daadwerkelijke thema-opties/DOM voordat de test wordt aangepast. Geen assertions verwijderen of de filtertest afzwakken.
 
 De nieuwe buildercorrectie is vastgelegd in de werkbranch. Wacht de bijbehorende CI-run af; controleer vervolgens alle vier relevante jobs (`validate`, `homepage-browser`, `browser-practical`, `preview-package`). PR #49 blijft draft. Geen merge naar `main` en geen livepublicatie.
+
+
+### CI-status na rubriceringssleutelcorrectie — run #3446 (2026-12-13)
+
+Workflowrun #3446 op buildercommit `35b1555f47b1a7ad72d6342188496ad64e7ccab4` heeft inmiddels de volgende resultaten:
+- `validate`: geslaagd. De builder is opnieuw uitgevoerd op de vastgezette Examenverwerker-bron; de 691 rubriceringen worden nu alle gevonden en de gegenereerde dataset is byte-voor-byte gelijk aan de vastgelegde JSON. Ook de overige datavalidatie is geslaagd.
+- `homepage-browser`: geslaagd.
+- `preview-package`: geslaagd; de geïsoleerde previewbundel is opnieuw samengesteld.
+- `browser-practical`: nog in uitvoering bij de Chromium-regressietest. De eerder gevonden fout bij de themafilter (`Ecologie en ecosystemen`) is dus nog niet als opgelost beschouwd. Wacht de jobuitkomst af en inspecteer bij falen de volledige log en de actuele thema-opties.
+
+De nieuwe buildercorrectie is daarmee inhoudelijk en reproduceerbaar gevalideerd. De module is nog niet volledig automatisch getest en blijft niet vrijgegeven. PR #49 blijft draft; geen merge en geen livepublicatie.
