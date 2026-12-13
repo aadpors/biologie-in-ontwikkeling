@@ -996,3 +996,18 @@ De PR is nog niet samengevoegd. De live website en `main` zijn dus nog niet gewi
 3. Voeg na merge de publicatieworkflow toe aan `bouw/examenverwerker-0.19-voorzichtig`, zodat synchronisatie van een nieuw gepubliceerd examen direct de online dataset triggert.
 4. Controleer de eerste automatische datasetbuild en de GitHub Pages-publicatie.
 5. Pas daarna de gevraagde opruimactie uit: inventariseer oude exports, ongebruikte workflows, branches en dubbele bronbestanden; verwijder niets uit de synchronisatiebron of bestaande lokale data zonder gecontroleerde vervangingsroute.
+
+
+## Leerlingweergave en inhoudelijke contextnamen — 13 december 2026
+
+- Alle 97 contextgroepen uit havo en vwo 2023–2026 hebben nu een inhoudelijke titel, gebaseerd op de opgavebenamingen in de officiële examenbundels.
+- De titels staan versiebeheerbaar in `scripts/exam-context-titles.json`. De datasetbuilder controleert per examen dat het aantal titels exact overeenkomt met het aantal contextgroepen; een ontbrekende titel blokkeert de build.
+- Voorbeeld: de eerste havo-opgave 2023 tijdvak 1 heet nu **Rivierdonderpad in de Leidse grachten**. De overige titels volgen dezelfde inhoudelijke benaming.
+- `exam-data/bioscope-examenoefenen.json` bevat de 97 bijgewerkte titels en geen interne bronbeschrijvingen meer.
+- De leerlingpagina toont geen Examenverwerker-verwijzingen, aantallen verwerkte examens, open rubriceringsstatussen of technische uitleg over de opbouw van de dataset meer. De bronlinks naar opgavenboekjes, correctievoorschriften, aanvullingen en uitwerkbijlagen blijven beschikbaar.
+- Navigatie en tooltips tonen voortaan examenopgave/context in plaats van technische contextgroep-ID's. De voortgangs- en filteraantallen zijn leerlinggericht geformuleerd.
+- Browserregressietest uitgebreid met controle op de voorbeeldtitel, inhoudelijke titels voor alle contexten en afwezigheid van procesinformatie. De sitevalidator controleert de titels tegen het vaste titelregister.
+- Een CI-run op de tussencommit faalde doordat de validator nog zocht naar tekst uit de verwijderde procesmatige uitleg om de beschikbaarheid van bijlagen te bewijzen. Dit is aangepast: de validator controleert nu de werkelijke documenttypen in de dataset en de bronlink-renderer. Nieuwe PR- en push-runs zijn gestart op de actuele head; wacht op groen voordat PR #53 wordt gemerged.
+
+**Huidige werkbranch:** `release/examenverwerker-0.19.39`  
+**PR:** #53 naar `main` — nog open; main en de live website zijn niet aangepast.
