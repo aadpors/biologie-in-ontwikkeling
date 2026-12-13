@@ -2,6 +2,8 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 fs.mkdirSync("artifacts", { recursive: true });
+const testStartedAt = Date.now();
+function progress(message) { console.log(`[browser-test +${Math.round((Date.now() - testStartedAt) / 1000)}s] ${message}`); }
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
@@ -21,6 +23,7 @@ fs.mkdirSync("artifacts", { recursive: true });
   try {
     await page.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
     await waitForDataset();
+    progress("Dataset geladen; begin context- en afbeeldingscontroles.");
     const datasetRequestUrl = await page.evaluate(() => performance.getEntriesByType("resource").map(entry => entry.name).find(url => url.includes("exam-data/bioscope-2023-2026.json")));
     assert.ok(datasetRequestUrl, "De nieuwe examendatabase moet als resource worden geladen");
     assert.equal(new URL(datasetRequestUrl).searchParams.get("v"), "2026-12-12-v26", "De cachekey moet overeenkomen met de dataversie");
@@ -102,6 +105,7 @@ fs.mkdirSync("artifacts", { recursive: true });
     await page.setViewportSize({ width: 390, height: 844 });
     await page.screenshot({ path: "artifacts/examenoefenen-mobiel.png", fullPage: true });
     await page.setViewportSize({ width: 1440, height: 1000 });
+    progress("Eerste contextgroep en desktop-/mobielscreenshots gereed.");
 
     // Review the context group with the most context fragments, not only the first sample.
     const allGroups = await page.evaluate(() => window.BioScopeExam.getFilteredGroups());
@@ -131,6 +135,7 @@ fs.mkdirSync("artifacts", { recursive: true });
       "Complexe contextgroep veroorzaakt geen horizontale overflow op mobiel: " + JSON.stringify(complexMobileWidth));
     await page.screenshot({ path: "artifacts/examenoefenen-meerfragmenten-mobiel.png", fullPage: true });
     await page.setViewportSize({ width: 1440, height: 1000 });
+    progress("Complexe contextgroep en mobiele overflow gecontroleerd.");
 
     // Also inspect a contrasting group: the fewest available context fragments with a large question set.
     const compactCandidates = allGroups.map((group, index) => ({ ...group, index }))
@@ -159,6 +164,7 @@ fs.mkdirSync("artifacts", { recursive: true });
     await page.screenshot({ path: "artifacts/examenoefenen-twee-fragmenten-mobiel.png", fullPage: true });
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.locator("#groupDots .context-dot").first().click();
+    progress("Compacte contextgroep en mobiele overflow gecontroleerd.");
 
     // Check every original PDF reference in all 16 exam records, not just the current sample.
     const datasetResponse = await page.request.get("http://127.0.0.1:8000/exam-data/bioscope-2023-2026.json");
@@ -182,6 +188,7 @@ fs.mkdirSync("artifacts", { recursive: true });
     }));
     const inaccessibleDocuments = documentChecks.filter(doc => doc.status !== 200);
     assert.deepEqual(inaccessibleDocuments, [], "Alle originele PDF-koppelingen moeten bereikbaar zijn: " + JSON.stringify(inaccessibleDocuments));
+    progress("Alle 36 bron-PDF-koppelingen gecontroleerd.");
 
     // The theme filter is applied to questions within context groups.
     const availableThemes = await page.locator("#theme option").evaluateAll(options => options.map(option => option.value));
@@ -282,6 +289,7 @@ fs.mkdirSync("artifacts", { recursive: true });
     }
 
     // Additional closed answer forms visually verified against the definitive question fragments.
+    progress("Filtercontroles gereed; start audit van gesloten antwoordvormen.");
     const additionalClosedForms = [
       ["havo-2024-t1-q08", "havo", 2024, 1, "juist / onjuist", 3],
       ["havo-2024-t1-q11", "havo", 2024, 1, "juist / onjuist", 3],
@@ -354,6 +362,7 @@ fs.mkdirSync("artifacts", { recursive: true });
       ["vwo-2026-t2-q32", "vwo", 2026, 2, "juist / onjuist", 3],
       ["vwo-2026-t2-q36", "vwo", 2026, 2, "juist / onjuist", 3]
     ];
+    let auditedClosedForms = 0;
     for (const [questionId, level, year, period, expectedForm, expectedCount] of additionalClosedForms) {
       const card = await openQuestionById(questionId, level, year, period);
       assert.equal(await card.getAttribute("data-type"), "gesloten", questionId + " moet als gesloten vraag worden getoond");
@@ -363,6 +372,8 @@ fs.mkdirSync("artifacts", { recursive: true });
       for (const part of expectedForm.split(" / ")) {
         assert.ok(optionTexts.includes(part), questionId + ": brongecontroleerde optie ontbreekt: " + part);
       }
+      auditedClosedForms++;
+      if (auditedClosedForms % 10 === 0 || auditedClosedForms === additionalClosedForms.length) progress(`Gesloten antwoordvormen gecontroleerd: ${auditedClosedForms}/${additionalClosedForms.length}.`);
       if (questionId === "vwo-2026-t2-q32") {
         const image = card.locator(".question-fragment img").first();
         assert.match(await image.getAttribute("src"), /selected-question-32-f9ffffbe536a\.png$/,
@@ -398,6 +409,7 @@ fs.mkdirSync("artifacts", { recursive: true });
       return card;
     }
 
+    progress("Gesloten antwoordvormen volledig; start randgevallen en opslagcontroles.");
     for (const [questionId, year, period] of [
       ["vwo-2026-t1-q27", 2026, 1],
       ["vwo-2026-t2-q19", 2026, 2],
@@ -465,6 +477,8 @@ fs.mkdirSync("artifacts", { recursive: true });
     assert.equal(await imageMcq.locator("[data-feedback]").isVisible(), true);
     assert.ok((await imageMcq.locator("[data-feedback]").innerText()).length > 0);
 
+    progress("Gesloten/open vraagtypen en mobiele invoer gecontroleerd.");
+
     // Multiple-choice answer selection is saved and feedback is shown.
     await page.locator("#resetFilters").click();
     await page.locator("#questionType").selectOption("meerkeuze");
@@ -514,6 +528,8 @@ fs.mkdirSync("artifacts", { recursive: true });
     assert.equal(await restoredOpen.locator("textarea[data-response]").inputValue(), "Mijn uitgewerkte antwoord.");
     assert.equal(await restoredOpen.locator(".answer-model").isVisible(), true);
 
+    progress("Opslag en feedback voor meerkeuze/open vragen gecontroleerd.");
+
     // Original examination documents, correction models, supplements and appendices remain available.
     const examLink = restoredOpen.locator('.question-source a[href*=".pdf"]').first();
     const examHref = await examLink.getAttribute("href");
@@ -546,6 +562,7 @@ fs.mkdirSync("artifacts", { recursive: true });
     }));
     assert.ok(overflow.document <= overflow.viewport + 1, JSON.stringify(overflow));
 
+    progress("Bron-PDF, uitwerkbijlage, aanvulling en responsive layout gecontroleerd.");
     assert.deepEqual(pageErrors, [], "Browserconsole bevat fouten: " + pageErrors.join(" | "));
     console.log(JSON.stringify({
       result: "PASS",
