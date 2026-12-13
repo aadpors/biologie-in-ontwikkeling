@@ -3,7 +3,7 @@
 ## Eerste installatie op Windows
 
 1. Download het artifact **examenverwerker-0.19.39-portable** uit de meest recente geslaagde workflowrun **Examenverwerker 0.19**.
-2. Pak het ZIP-bestand uit in een eigen map, bijvoorbeeld `C:\\Examenverwerker\\0.19`. Start de applicatie nog niet vanuit een tijdelijke downloadmap.
+2. Synchroniseer eerst de bestaande installatie volledig en sluit die daarna af. Pak het ZIP-bestand voor de eerste test uit in een afzonderlijke map, bijvoorbeeld `C:\\Examenverwerker-test\\0.19.39`. Start de applicatie niet vanuit een tijdelijke downloadmap.
 3. Dubbelklik op `start.bat`. De starter installeert zo nodig Python 3.12, maakt de lokale virtuele omgeving aan en start de webapp.
 4. Open in de examenbibliotheek het onderdeel **GitHub-synchronisatie**. Gebruik repository `aadpors/biologie-in-ontwikkeling`, branch `bouw/examenverwerker-0.19-voorzichtig` en een fine-grained token met Contents Read and write.
 5. Kies **Verbinding testen en opslaan**. De app controleert de remote momentopname en herstelt eerst de bestaande database en examenbestanden. Pas daarna kan een upload plaatsvinden.
@@ -11,7 +11,7 @@
 
 De lokale SQLite-database en examenbestanden staan in de gedeelde map `data` naast de versie-map. Deze map wordt niet in het downloadpakket opgenomen en hoort niet handmatig tussen computers te worden gekopieerd. Iedere computer heeft een eigen lokaal token in Windows Credential Manager; de inhoudelijke gegevens lopen via de synchronisatiebranch.
 
-**Veilige eerste test:** laat je bestaande installatie en de bestaande lokale gegevensmap staan. Test de download eerst in een nieuwe map en controleer of de remote gegevens volledig zijn hersteld. Verwijder of overschrijf de oude installatie pas nadat die controle is geslaagd.
+**Veilige eerste test:** laat de bestaande installatie en de bestaande lokale gegevensmap onaangeroerd. Synchroniseer daarin eerst alle lokale wijzigingen naar GitHub en sluit de applicatie. Test daarna in een afzonderlijke hoofdmap, zodat ook de lokale SQLite-database gescheiden blijft. Controleer of alle examens, bron-PDF's en voortgang uit de remote momentopname zijn hersteld. Verwijder of overschrijf de oude installatie pas nadat die controle is geslaagd. Start nooit twee versies tegelijk wanneer zij dezelfde map `data` delen.
 
 ## Thema- en eindtermrubricering
 
