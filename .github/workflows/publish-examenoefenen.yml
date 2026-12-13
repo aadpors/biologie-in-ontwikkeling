@@ -1,0 +1,138 @@
+name: Publish reviewed exams to BioScope
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'exam-data/bioscope-examenoefenen.json'
+      - '.github/workflows/publish-examenoefenen.yml'
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: publish-examenoefenen-main
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Build, validate and publish reviewed exams
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out the current BioScope main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: website
+          token: \${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check out the Examenverwerker synchronization snapshot
+        uses: actions/checkout@v4
+        with:
+          ref: bouw/examenverwerker-0.19-voorzichtig
+          path: examenverwerker-source
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Detect whether published exam content has changed
+        id: detect
+        working-directory: website
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE_SHA="$(git -C ../examenverwerker-source rev-parse HEAD)"
+          node scripts/exam-publish-fingerprint.mjs \
+            ../examenverwerker-source/examenverwerker/0.19/synced-data \
+            scripts/exam-rubricering.json > "$RUNNER_TEMP/current-published-fingerprint.json"
+          CURRENT="$(node -p "require('$RUNNER_TEMP/current-published-fingerprint.json').publishedFingerprint")"
+          STORED=""
+          if [ -f exam-data/bioscope-examenoefenen.json ]; then
+            STORED="$(node -e "const d=require('./exam-data/bioscope-examenoefenen.json'); process.stdout.write(d.source?.publishedFingerprint || '')")"
+          fi
+          echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
+          if [ "$CURRENT" = "$STORED" ] && [ -n "$STORED" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Geen nieuw of gewijzigd gepubliceerd examen; publicatie overgeslagen."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Nieuwe of gewijzigde gepubliceerde examendata gevonden."
+          fi
+
+      - name: Build the normalized exam practice dataset
+        if: steps.detect.outputs.changed == 'true'
+        working-directory: website
+        env:
+          EXAM_DATA_SOURCE_BRANCH: bouw/examenverwerker-0.19-voorzichtig
+        run: |
+          node scripts/build-examenoefenen-data.mjs \
+            ../examenverwerker-source/examenverwerker/0.19/synced-data \
+            "\${{ steps.detect.outputs.source_sha }}" \
+            exam-data/bioscope-examenoefenen.json
+
+      - name: Validate the complete website and exam dataset
+        if: steps.detect.outputs.changed == 'true'
+        working-directory: website
+        run: |
+          node --check scripts/build-examenoefenen-data.mjs
+          node --check scripts/exam-publish-fingerprint.mjs
+          node scripts/validate-site.mjs
+
+      - name: Install Chromium browser test dependencies
+        if: steps.detect.outputs.changed == 'true'
+        working-directory: website
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Start the website for browser validation
+        if: steps.detect.outputs.changed == 'true'
+        working-directory: website
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > "$RUNNER_TEMP/bioscope-site.log" 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:8000/examenoefenen.html >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/bioscope-site.log"
+          exit 1
+
+      - name: Exercise all published questions and context groups
+        if: steps.detect.outputs.changed == 'true'
+        working-directory: website
+        run: node tests/examenoefenen-browser-test.cjs
+
+      - name: Upload browser review screenshots
+        if: always() && steps.detect.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bioscope-exam-publication-browser-review
+          path: website/artifacts/examenoefenen-*.png
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Commit and publish the validated exam dataset to main
+        if: steps.detect.outputs.changed == 'true'
+        working-directory: website
+        env:
+          SOURCE_SHA: \${{ steps.detect.outputs.source_sha }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add exam-data/bioscope-examenoefenen.json
+          if git diff --cached --quiet; then
+            echo "Dataset is al actueel; geen commit nodig."
+            exit 0
+          fi
+          git commit -m "Publish reviewed biology exams from Examenverwerker"
+          git push origin HEAD:main
