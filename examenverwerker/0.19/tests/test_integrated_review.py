@@ -501,6 +501,25 @@ class IntegratedReviewTests(unittest.TestCase):
         main.STORE.complete_step(exam_id, "relaties", {"questions":[
             {"question_number":1,"reviewed":True,"note":""}
         ]})
+        taxonomy = main._load_rubricering_taxonomy("vwo", 2026)
+        rubric_term = next(
+            item for item in taxonomy["endterms"]
+            if "Reproductie van het organisme" in item["label"]
+        )
+        rubric_review = self.client.post(f"/api/exams/{exam_id}/rubricering/review", json={
+            "questions": [{
+                "question_number": 1,
+                "theme": rubric_term["suggestedTheme"],
+                "concept": rubric_term["concepts"][0],
+                "end": rubric_term["label"],
+            }]
+        })
+        self.assertEqual(rubric_review.status_code, 200, rubric_review.text)
+        rubric_complete = self.client.post(
+            f"/api/exams/{exam_id}/steps/rubricering/complete",
+            json={"reviewed": True, "reviewed_all_questions": True},
+        )
+        self.assertEqual(rubric_complete.status_code, 200, rubric_complete.text)
         main.STORE.complete_step(exam_id, "snippets", {"reviewed_all_questions":True,
             "reviewed_all_contexts":True,"reviewed_all_uitwerk":True,"reviewed_all_cv":True,
             "expected_question_numbers":[1],"contexts":[],"confirmed_no_contexts":True})
