@@ -16,7 +16,7 @@ on:
       - 'exam-mcq.json'
       - 'exam-open.json'
       - 'exam-contexts.json'
-      - 'exam-data/bioscope-2023-2026.json'
+      - 'exam-data/bioscope-examenoefenen.json'
       - 'scripts/build-examenoefenen-data.mjs'
       - 'docs/examenoefenen-brondata.md'
       - 'beheer-7f4d9b2c/**'
@@ -72,7 +72,7 @@ jobs:
               - 'exam-mcq.json'
               - 'exam-open.json'
               - 'exam-contexts.json'
-              - 'exam-data/bioscope-2023-2026.json'
+              - 'exam-data/bioscope-examenoefenen.json'
               - 'scripts/build-examenoefenen-data.mjs'
               - 'docs/examenoefenen-brondata.md'
               - 'exam-snippets/**'
@@ -141,7 +141,7 @@ jobs:
           EXAM_DATA_VERSION: 2026-12-12-v26
         run: |
           node scripts/build-examenoefenen-data.mjs _examenverwerker-source/examenverwerker/0.19/synced-data 5d97a346394848f0079e6dd48cc83abf8022c629 /tmp/bioscope-2023-2026.json
-          cmp exam-data/bioscope-2023-2026.json /tmp/bioscope-2023-2026.json
+          cmp exam-data/bioscope-examenoefenen.json /tmp/bioscope-2023-2026.json
       - name: Set up Python for checked-in exam data validation
         uses: actions/setup-python@v5
         with:
@@ -300,7 +300,7 @@ jobs:
           mkdir -p preview-package/assets/css preview-package/exam-data
           cp examenoefenen.html preview-package/
           cp assets/css/bioscope-shell.css preview-package/assets/css/
-          cp exam-data/bioscope-2023-2026.json preview-package/exam-data/
+          cp exam-data/bioscope-examenoefenen.json preview-package/exam-data/
           cp preview/examenoefenen/Start-BioScope-Examenoefenen.ps1 preview-package/
           cp preview/examenoefenen/README.md preview-package/
           cd preview-package
