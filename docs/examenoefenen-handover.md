@@ -794,3 +794,14 @@ Commits: diagnostiek `adc55b3`; eerste testaanpassing `1f721e8`; gecorrigeerde d
 De actuele praktijktestcommit is `82a0b14db901922738bd5566bcd2f5da565cedf3` (datasetasserties op basis van de werkelijke JSON-totalen). Workflowrun #3449 (`49117614577`) staat op `pending` en heeft nog geen jobs aangemaakt. De voorgaande run #3448 (`49117600270`) staat volgens GitHub nog op `in_progress`, maar alle jobs behalve `browser-practical` zijn geannuleerd; die ene job blijft hangen in `Install Playwright and Chromium` zonder recente statusupdate sinds 13:49 UTC. Dit blokkeert kennelijk de nieuwste run in de branchconcurrencygroep.
 
 Niet nog meer commits pushen zolang de runqueue zo vastzit. Eerst opnieuw controleren of #3448 vanzelf afrondt en #3449 start. Als #3448 blijft hangen, beëindig die stale run via GitHub Actions (indien de beschikbare repo-acties dat toestaan) en laat daarna #3449 volledig lopen. De codewijziging voor de test is klein en beperkt tot het vervangen van de verouderde verwachting van ongeclassificeerde 2023-vragen door expliciete datasetasserties (691 geclassificeerd, 0 ongeclassificeerd). PR #49 blijft draft; geen merge/livepublicatie.
+
+### Hercontrole CI-runs #3448–#3449 en hervatting Chromium-test — 2026-12-13
+
+De eerdere wachtrijdiagnose is aangescherpt op basis van de runmetadata:
+- Run #3448 (`1f721e8`) was de tussencommit met de eerste testaanpassing. De praktijktest faalde daar op een onjuiste datasetveldverwijzing (`undefined` in plaats van 0); dit is niet de actuele commit.
+- Run #3449 (`82a0b14`) bevat de gecorrigeerde test. `validate`, `homepage-browser` en `preview-package` zijn alle drie geslaagd. De preview is samengesteld; artifact `16678044994` bevat de screenshots van de examenoefenmodule. De `browser-practical`-stap is door GitHub geannuleerd voordat de testinhoud draaide; dit is dus geen geslaagde praktijktest en ook geen inhoudelijke testfout.
+- De Chromium-job van run #3449 is vervolgens afzonderlijk opnieuw gestart via GitHub Actions (job `151091646993`). Wacht deze herstart af en inspecteer de volledige uitkomst. Pas daarna eventuele runtime- of testaanpassingen doen.
+
+De actuele dataset op commit `82a0b14` bevestigt `questionCount=691`, `classifiedQuestionCount=691`, `unclassifiedQuestionCount=0` en `questionTypeMismatchCount=19`. De 19 antwoordtypeconflicten blijven bewust behouden en zijn geen ongeclassificeerde vragen. De browserasserties op 691/0 zijn inhoudelijk correct voor deze JSON-structuur (`totals`).
+
+PR #49 blijft draft. `main` en de livewebsite zijn niet gewijzigd. Geen extra codewijzigingen pushen voordat de opnieuw gestarte Chromium-praktijktest is afgerond.
