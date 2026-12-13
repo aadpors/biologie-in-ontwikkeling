@@ -315,7 +315,7 @@ const publishedExamContent = sourceExams.map(exam => ({
   ].map(key => [key, exam.steps?.[key]?.evidence || null]))
 }));
 const publishedFingerprint = createHash("sha256")
-  .update(JSON.stringify({ exams: publishedExamContent, files: publishedFiles, rubricSha: gitBlobSha(rubricText) }))
+  .update(JSON.stringify({ exams: publishedExamContent, files: publishedFiles, rubricSha: gitBlobSha(rubricText), contextTitlesSha: gitBlobSha(contextTitlesText) }))
   .digest("hex");
 
 const exams = [];
