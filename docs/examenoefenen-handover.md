@@ -923,4 +923,32 @@ De workflowrun #3456 leverde actuele artifacts op:
 
 De bestaande praktijktest controleerde de weergave van de eerste contextgroep, de grootste contextgroep, een compacte contextgroep en representatieve open/gesloten/meerkeuzevragen. Om ook de volledige broninventaris controleerbaar te maken, is de browserregressietest uitgebreid met een bereikbaarheidsaudit van alle 346 contextafbeeldingen en 691 vraagafbeeldingen (1.037 unieke URL's). Per URL wordt gecontroleerd dat de vastgezette broncommit bereikbaar is en een afbeeldingscontenttype teruggeeft. Dit vult de visuele steekproef aan; het wordt niet gepresenteerd als handmatige visuele beoordeling van alle 97 contextgroepen.
 
-De volgende workflowrun moet deze uitgebreide inventariscontrole uitvoeren. De huidige groene run #3456 valideert de geïntegreerde versie vóór deze uitbreiding. Geen wijziging aan `main` of de livewebsite.
+
+
+
+### Volledige afbeeldingsinventaris gevalideerd en QA-PR samengevoegd — 2026-12-13
+
+De uitgebreide test is uitgevoerd in PR #50 en volledig geslaagd in workflowrun [#3459](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49159398343), commit `4d665422053b531674a4af392fcade96c93610b5`. De drie toepasselijke jobs zijn geslaagd:
+- `validate`: geslaagd, inclusief herbouw en byte-voor-byte vergelijking van de dataset met de vastgezette Examenverwerker-bron.
+- `homepage-browser`: geslaagd.
+- `browser-practical`: geslaagd.
+
+De nieuwe broninventariscontrole heeft alle **1.037 unieke afbeeldingen** gecontroleerd: 346 contextfragmenten en 691 vraagfragmenten. Alle URL's kwamen uit de vastgezette broncommit `5d97a346394848f0079e6dd48cc83abf8022c629`, gaven HTTP 200 en een afbeeldingscontenttype terug. De audit was binnen circa 11 seconden afgerond. Daarnaast zijn alle 36 originele PDF's gecontroleerd. De volledige praktijktest eindigde met `PASS`, 691 vragen, 97 contextgroepen, 691 rubriceringen, 0 ongeclassificeerde vragen, geen browserconsolefouten en geen mobiele horizontale overflow.
+
+PR #50 is daarna squash-merged naar `ontwikkeling/bioscope-v11-geintegreerd` in commit `74dae4b80dac47ea905316ec24a16ff8ea487da8`. De aanvullende afbeeldingsinventariscontrole maakt nu deel uit van de vaste browserregressietest op de integratiebranch. De na-merge pushrun #3460 is aangemaakt; de PR-validatierun #3459 heeft alle relevante controles al groen afgerond.
+
+De integratiebranch blijft gescheiden van `main`. De vergelijking op dit moment laat zien dat de integratiebranch 24 commits vóór en 3 commits achter `main` staat; de module is dus niet naar `main` overgebracht. Er is geen GitHub Pages-publicatie uitgevoerd.
+
+### Definitieve functionele status
+
+- Nieuwe examenoefenmodule geïntegreerd op de BioScope-ontwikkelbranch.
+- Havo en vwo, examenjaren 2023–2026: 16 examens en 691 vragen.
+- Alle 97 contextgroepen en 346 contextfragmenten gekoppeld.
+- Alle 691 vraagafbeeldingen en 346 contextafbeeldingen op bronbereikbaarheid gecontroleerd.
+- Alle 691 vragen thematisch gerubriceerd; de 172 vragen uit 2023 gebruiken de afzonderlijke historische havo- en vwo-syllabi.
+- Alle 93 gesloten interacties hebben een brongecontroleerde antwoordvorm en een bevestigd aantal onderdelen.
+- 36 officiële PDF-bronnen bereikbaar; antwoordenopslag, zelfcontrole, filters, contextnavigatie en mobiele layout door Chromium gecontroleerd.
+- Uitwerkbijlagen en aanvullingen blijven beschikbaar.
+- Geen wijziging aan `main` of livewebsite.
+
+**Resterend aandachtspunt:** de automatische tests controleren alle afbeeldingslinks en representatieve visuele situaties, maar vormen geen menselijke visuele beoordeling van elke afzonderlijke contextgroep. De inhoudelijke rubricering en technische broninventaris zijn wel volledig gecontroleerd. De eerste Windows-preview is als artifact beschikbaar; een handmatige praktijktest op de eigen Windows-pc is niet door CI te simuleren.
