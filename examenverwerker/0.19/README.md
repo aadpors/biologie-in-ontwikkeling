@@ -1,4 +1,17 @@
-# Examenverwerker 0.19.38
+# Examenverwerker 0.19.39
+
+## Eerste installatie op Windows
+
+1. Download het artifact **examenverwerker-0.19.39-portable** uit de meest recente geslaagde workflowrun **Examenverwerker 0.19**.
+2. Pak het ZIP-bestand uit in een eigen map, bijvoorbeeld `C:\\Examenverwerker\\0.19`. Start de applicatie nog niet vanuit een tijdelijke downloadmap.
+3. Dubbelklik op `start.bat`. De starter installeert zo nodig Python 3.12, maakt de lokale virtuele omgeving aan en start de webapp.
+4. Open in de examenbibliotheek het onderdeel **GitHub-synchronisatie**. Gebruik repository `aadpors/biologie-in-ontwikkeling`, branch `bouw/examenverwerker-0.19-voorzichtig` en een fine-grained token met Contents Read and write.
+5. Kies **Verbinding testen en opslaan**. De app controleert de remote momentopname en herstelt eerst de bestaande database en examenbestanden. Pas daarna kan een upload plaatsvinden.
+6. Wacht tot de synchronisatiestatus aangeeft dat het herstel en de synchronisatie zijn afgerond. Controleer het aantal examens en documenten voordat je deze installatie als hoofdinstallatie gebruikt.
+
+De lokale SQLite-database en examenbestanden staan in de gedeelde map `data` naast de versie-map. Deze map wordt niet in het downloadpakket opgenomen en hoort niet handmatig tussen computers te worden gekopieerd. Iedere computer heeft een eigen lokaal token in Windows Credential Manager; de inhoudelijke gegevens lopen via de synchronisatiebranch.
+
+**Veilige eerste test:** laat je bestaande installatie en de bestaande lokale gegevensmap staan. Test de download eerst in een nieuwe map en controleer of de remote gegevens volledig zijn hersteld. Verwijder of overschrijf de oude installatie pas nadat die controle is geslaagd.
 
 ## Incrementele analyse
 
@@ -18,7 +31,7 @@ Versie **0.19.36** herkent genummerde classificatievragen met drie of meer antwo
 
 Versie 0.19.34 verbetert stap 3 (vraagfragmenten opgaven). De normalisatie gebruikt absolute coördinaten van de volledige lange afbeelding en de bronpagina van elke vraagstart. Wanneer een afzonderlijk contextvoorstel op de volgende bronpagina aantoonbaar binnen de automatische uitsnede van de vorige vraag valt, wordt de ondergrens verplaatst naar de laatste volledig witte pixelrij vóór dat contextblok. Een eventuele voortzetting van de vraag vóór het contextblok blijft behouden. Zonder afzonderlijk contextbewijs wordt een vraag niet alleen vanwege een paginawissel afgekapt; echte meerpagina-vragen blijven mogelijk. Vraag- en contextfragmenten overlappen niet.
 
-De normale portable programmaupdate wordt na de geslaagde GitHub Actions-controle aangeboden als artifact **examenverwerker-0.19.38**. Dit is geen wegwerp-testbibliotheek: het pakket bevat de programmabestanden en `start.bat`, maar geen examens, gesynchroniseerde leerdata, lokale database of persoonlijke synchronisatie-instellingen.
+De normale portable programmaupdate wordt na de geslaagde GitHub Actions-controle aangeboden als artifact **examenverwerker-0.19.39**. Dit is geen wegwerp-testbibliotheek: het pakket bevat de programmabestanden en `start.bat`, maar geen examens, gesynchroniseerde leerdata, lokale database of persoonlijke synchronisatie-instellingen.
 
 Sluit de Examenverwerker voordat je de update uitpakt. Pak de inhoud uit in de bestaande programmamap en overschrijf de programmabestanden. Laat bestaande data- en synchronisatiebestanden ongemoeid. Start daarna zoals gebruikelijk met `start.bat`; de bestaande examenbibliotheek blijft buiten het updatepakket.
 
@@ -263,7 +276,7 @@ Bij een bestaande 0.19.22-installatie kan de eerste start de updater zelf vernie
 Gebruik de eenmalige herstelprocedure. Deze omzeilt de verouderde updater en de GitHub REST API, controleert eerst of je in de juiste programmamap staat, downloadt de benodigde programmabestanden rechtstreeks via HTTPS, controleert of template, JavaScript en backend bij elkaar passen en maakt terugvalkopieën voordat bestanden worden vervangen.
 
 1. Sluit de Examenverwerker volledig af.
-2. Download [repair-analysis-ui.ps1](https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.19-voorzichtig/examenverwerker/0.19/tools/repair-analysis-ui.ps1) naar de map `tools` van je bestaande installatie.
+2. Download [repair-analysis-ui.ps1](https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/examenverwerker/0.19/tools/repair-analysis-ui.ps1) naar de map `tools` van je bestaande installatie.
 3. Open PowerShell in de hoofdmap van Examenverwerker 0.19 (de map waarin `start.bat` staat) en voer uit: `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\repair-analysis-ui.ps1`.
 4. Ga alleen verder wanneer het script **HERSTEL GESLAAGD** en versie **0.19.35** meldt. Start daarna `start.bat`.
 
@@ -285,7 +298,7 @@ Een rollback wordt geweigerd wanneer geen passende herstelset bestaat of wanneer
 
 Een bestaande installatie waarvan de startbestanden nog geen updater bevatten, moet één keer worden geactiveerd:
 
-1. Download [enable-auto-updates.ps1](https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.19-voorzichtig/examenverwerker/0.19/enable-auto-updates.ps1) naar dezelfde map als `start.bat`.
+1. Download [enable-auto-updates.ps1](https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/examenverwerker/0.19/enable-auto-updates.ps1) naar dezelfde map als `start.bat`.
 2. Open PowerShell in die map en voer uit: `powershell -NoProfile -ExecutionPolicy Bypass -File .\enable-auto-updates.ps1`.
 3. Start de Examenverwerker daarna steeds met `start.bat`; controleren en bijwerken gebeurt voortaan automatisch.
 
