@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 
 const examOrder = { havo: 0, vwo: 1 };
@@ -40,7 +41,7 @@ export function calculatePublishedExamFingerprint(manifest, learning) {
   return { sourceExams, publishedExamKeys, publishedFingerprint };
 }
 
-if (process.argv[1] && import.meta.url === new URL("file://" + path.resolve(process.argv[1])).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const sourceRoot = path.resolve(process.argv[2] || "");
   if (!process.argv[2]) {
     console.error("Gebruik: node scripts/exam-publish-fingerprint.mjs <pad-naar-synced-data>");
