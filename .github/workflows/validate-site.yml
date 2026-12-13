@@ -290,7 +290,7 @@ jobs:
 
 
   preview-package:
-    if: github.event_name == 'push' && contains(fromJSON('["bouw/examenoefenen-v13-brondata-clean","ontwikkeling/bioscope-v11-geintegreerd"]'), github.ref_name)
+    if: github.event_name == 'push' && contains(fromJSON('["bouw/examenoefenen-v13-brondata-clean","ontwikkeling/bioscope-v11-geintegreerd","release/examenverwerker-0.19.39"]'), github.ref_name)
     runs-on: ubuntu-latest
     steps:
       - name: Check out preview branch
