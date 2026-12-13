@@ -1,3 +1,13 @@
+# Examenverwerker 0.19.39
+
+## 0.19.39 — syllabusgestuurde rubricering en publicatievoorbereiding
+- Voeg een verplichte workflowstap toe waarin iedere vraag wordt gekoppeld aan een Bioscope-thema, syllabusconcept en eindterm.
+- Gebruik een versiegebonden CvTE-taxonomie voor havo en vwo 2027; onbekende syllabusjaren worden niet gegokt en blokkeren publicatie totdat een gecontroleerde taxonomie is toegevoegd.
+- Migreer bestaande, volledig gematchte rubricering uit 2023–2026 automatisch naar de nieuwe stap, zonder eerdere docentbeslissingen te verliezen.
+- Blokkeer publicatie zolang één of meer vragen geen geldige rubricering hebben.
+- Maak de code-updater en Windows-bootstrap onafhankelijk van de synchronisatiebranch: programmaupdates komen van main, examen- en leerdatasets blijven op de vaste synchronisatiebranch.
+- Voeg een eerste-installatie-instructie toe voor het portable Windows-pakket; lokale database, examens en tokens blijven buiten het pakket.
+
 # Examenverwerker 0.19.38
 
 ## 0.19.38 — incrementele leeranalyse en visuele grenscontrole
