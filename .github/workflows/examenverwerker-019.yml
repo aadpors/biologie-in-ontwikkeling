@@ -121,6 +121,8 @@ jobs:
       # De testdata worden na afloop niet in het normale updatepakket opgenomen.
       - name: Run Windows startup smoke test
         shell: pwsh
+        env:
+          EXAMENVERWERKER_REPAIR_BRANCH: ${{ github.head_ref || github.ref_name }}
         run: ./tools/windows_smoke_test.ps1
 
       # Verwijder uitsluitend tijdelijke CI-bestanden voordat de normale update
