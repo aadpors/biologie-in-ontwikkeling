@@ -63,6 +63,11 @@ for (const question of sourceDataset.questions) {
     question.id + ': gepubliceerde vraag heeft geen volledige rubricering');
   assert.ok(question.classification.theme && question.classification.concept && question.classification.end,
     question.id + ': thema, concept of eindterm ontbreekt');
+  assert.ok([
+    'teacher-reviewed', 'legacy-curated-rubric',
+    'reviewed-rubric-2023', 'existing-rubric-2024-2026'
+  ].includes(question.classification.source),
+    question.id + ': rubricering heeft geen toegestane gecontroleerde herkomst');
   if (question.correctAnswerLetter) {
     assert.ok(question.interactionType === 'meerkeuze' && /^[A-F]$/.test(question.correctAnswerLetter),
       question.id + ': automatische nakijking mag alleen een eenduidige antwoordletter gebruiken');
