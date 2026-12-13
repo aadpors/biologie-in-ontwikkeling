@@ -1411,3 +1411,12 @@
     gap: .25rem;
   }
 }
+
+
+.rubric-suggestion {
+  margin: .65rem 0;
+  padding: .55rem .7rem;
+  border-left: 3px solid var(--accent, #64748b);
+  background: var(--surface-muted, #f8fafc);
+  border-radius: 0 .35rem .35rem 0;
+}
