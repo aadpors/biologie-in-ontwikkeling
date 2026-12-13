@@ -15,7 +15,7 @@ De lokale SQLite-database en examenbestanden staan in de gedeelde map `data` naa
 
 ## Thema- en eindtermrubricering
 
-Na de aanvullende controles krijgt iedere vraag een verplichte koppeling aan een Bioscope-thema, een concept en een eindterm uit de syllabus die bij niveau en examenjaar hoort. Voor 2023–2026 worden de bestaande gecontroleerde koppelingen bij de eerste start overgezet. Voor andere syllabusjaren wordt uitsluitend een expliciet vastgelegde, gecontroleerde taxonomie gebruikt. De docent controleert en bevestigt alle vragen; zonder volledige rubricering kan een examen niet worden gepubliceerd. Een ontbrekende taxonomie wordt niet automatisch ingevuld of gegokt.
+Na de aanvullende controles krijgt iedere vraag een verplichte koppeling aan een Bioscope-thema, een concept en een eindterm uit de syllabus die bij niveau en examenjaar hoort. Voor 2023–2026 worden de bestaande gecontroleerde koppelingen bij de eerste start overgezet. Voor andere syllabusjaren wordt uitsluitend een expliciet vastgelegde, gecontroleerde taxonomie gebruikt. Voor nieuwe examens doet de applicatie daarnaast een voorzichtige trefwoordsuggestie op basis van het antwoordmodel en de antwoordopties. Een suggestie wordt zichtbaar als voorstel, nooit als gecontroleerde rubricering. De docent controleert en bevestigt alle vragen; zonder volledige rubricering kan een examen niet worden gepubliceerd. Een ontbrekende taxonomie wordt niet automatisch ingevuld of gegokt.
 
 ## Incrementele analyse
 
