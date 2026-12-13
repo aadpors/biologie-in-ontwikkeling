@@ -835,3 +835,12 @@ Daarom is de testinstrumentatie uitgebreid zonder assertions te verwijderen:
 - na het openen van een andere contextgroep wordt dat expliciet gelogd.
 
 Diagnostische commit: `3c8f86415520bbd9de8a3ace08c8a33205e551f3`. De volgende run moet vaststellen of de blokkade optreedt bij het instellen van filters, het ophalen van de contextindex, het openen van de contextgroep of het uitlezen van de vraagkaart. Pas na die lokalisatie volgt een gerichte runtime- of testoptimalisatie. De bestaande inhoudelijke controles blijven behouden. PR #49 blijft draft; geen merge naar `main` en geen livepublicatie.
+
+
+### Lokalisatie timeout bij VWO 2026-II vraag 32 — 2026-12-13
+
+De per-vraag logging in run #3452 heeft de eerdere hypothese (contextwisseling naar VWO 2026-I) verworpen. De test navigeert zonder probleem naar VWO 2026-I vragen 06, 38, 39 en 41 en daarna naar VWO 2026-II vragen 09, 12, 18 en 26. De laatste logregel is dat voor VWO 2026-II vraag 32 de juiste contextgroep is geopend (index 3; huidige index 3). De browserjob wordt na circa 35 minuten afgebroken; de test is niet voltooid. De dataset bevestigt dat vraag 32 een gesloten vraag is met drie `juist / onjuist`-keuzes, een geselecteerd vraagfragment en zeven contextfragmenten in de groep 23–32.
+
+De precieze hang zit ná het selecteren van de contextgroep en vóór de volgende logregel. Om dit te isoleren zijn nu extra logregels toegevoegd na elke Playwright-stap (kaart gevonden, vraagtype gelezen, antwoordvelden geteld, antwoordopties uitgelezen en afbeelding gedecodeerd). De algemene Playwright-timeout is teruggebracht tot 15 seconden zodat een locator die niet kan worden gevonden niet de volledige workflowduur opslokt. Dit verandert geen functionele assertions of productcode.
+
+Diagnostische commit: `8c2eb1b48e142afef3d70d21d1b85ccce693847d`. De volgende run moet één concrete stap aanwijzen. Preview blijft beschikbaar; PR #49 blijft draft; geen merge naar `main` of livepublicatie.
