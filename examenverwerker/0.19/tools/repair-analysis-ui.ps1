@@ -148,7 +148,7 @@ try {
         $stagedBackend -notmatch '@app\.post\("/api/learning/analyse"\)') {
         throw 'De frontend en backend bevatten niet beide de analysefunctie. Er zijn geen programmabestanden gewijzigd.'
     }
-    $expectedBranchLine = 'BRANCH = "' + $branch + '"'
+    $expectedBranchLine = 'BRANCH = "main"'
     if ($stagedUpdater.IndexOf($expectedBranchLine, [System.StringComparison]::Ordinal) -lt 0 -or
         $stagedUpdater -notmatch '"static", "templates", "tools"') {
         throw 'De opgehaalde updater heeft niet de verwachte branch- en template-ondersteuning. Er zijn geen programmabestanden gewijzigd.'
