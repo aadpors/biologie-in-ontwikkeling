@@ -95,7 +95,7 @@ for (const group of sourceDataset.contextGroups) {
     if (expectedTitle) {
       assert.equal(group.title, expectedTitle, group.id + ': contexttitel wijkt af van de officiële opgavekop');
     } else {
-      assert.ok(group.title && !/^(?:automatisch contextvoorstel|context bij vragen|titel niet beschikbaar)/i.test(group.title),
+      assert.ok(group.title && !/^(?:automatisch contextvoorstel|context bij vragen|handmatig geselecteerde context|titel niet beschikbaar)/i.test(group.title) && group.title.toLowerCase() !== "context",
         group.id + ': nieuwe context heeft nog geen docentbevestigde inhoudelijke titel');
     }
     assert.equal(group.description, '', group.id + ': interne bronbeschrijving hoort niet in de leerlingdataset');
