@@ -1238,7 +1238,7 @@ async function renderSnippetsStage() {
     const validate = () => {
       for (const context of collect().contexts) {
         if (!context.title || context.title.trim().length < 4
-            || /^(?:automatisch contextvoorstel|context bij vragen|titel niet beschikbaar)/i.test(context.title.trim())) {
+            || /^(?:automatisch contextvoorstel|context bij vragen|handmatig geselecteerde context|titel niet beschikbaar)/i.test(context.title.trim()) || context.title.trim().toLowerCase() === "context") {
           return 'Geef iedere context een herkenbare inhoudelijke titel. Deze titel wordt ook online getoond.';
         }
         if (!Number.isInteger(context.from_question) || !Number.isInteger(context.to_question)
