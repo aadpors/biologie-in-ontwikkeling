@@ -369,6 +369,7 @@ for (const exam of sourceExams) {
     assert.ok(fileSet.has(relativePath), examId + ": contextafbeelding ontbreekt: " + relativePath);
     return {
       id: record.id,
+      title: String(record.title || "").trim(),
       questionNumbers: [...(selection.question_numbers || [])].sort((a, b) => a - b),
       pageNumber: selection.page_number ?? null,
       top: selection.top ?? null,
@@ -400,9 +401,10 @@ for (const exam of sourceExams) {
   })).sort((a, b) => a.questionNumbers[0] - b.questionNumbers[0]);
 
   const officialContextTitles = contextTitles[examId];
-  assert.ok(Array.isArray(officialContextTitles), examId + ": officiële contexttitels ontbreken");
-  assert.equal(officialContextTitles.length, groupedFragments.length,
-    examId + ": het aantal officiële contexttitels komt niet overeen met het aantal contextgroepen");
+  if (officialContextTitles) {
+    assert.equal(officialContextTitles.length, groupedFragments.length,
+      examId + ": het aantal officiële contexttitels komt niet overeen met het aantal contextgroepen");
+  }
 
   const groupIdByQuestion = new Map();
   const examGroups = groupedFragments.map((group, index) => {
@@ -411,6 +413,9 @@ for (const exam of sourceExams) {
       assert.ok(!groupIdByQuestion.has(number), examId + ": vraag " + number + " hoort bij meerdere contextgroepen");
       groupIdByQuestion.set(number, id);
     }
+    const title = officialContextTitles?.[index] || group.fragments[0]?.title || "";
+    assert.ok(title && !/^(?:automatisch contextvoorstel|context bij vragen|titel niet beschikbaar)/i.test(title),
+      examId + ": context " + (index + 1) + " heeft nog geen herkenbare inhoudelijke titel");
     return {
       id,
       examKey,
@@ -418,7 +423,7 @@ for (const exam of sourceExams) {
       level: metadata.level,
       year: metadata.year,
       period: metadata.period,
-      title: officialContextTitles[index],
+      title,
       description: "",
       questionNumbers: group.questionNumbers,
       questionIds: [],
