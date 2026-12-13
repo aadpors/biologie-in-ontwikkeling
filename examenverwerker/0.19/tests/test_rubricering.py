@@ -3,6 +3,7 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import fitz
@@ -171,6 +172,21 @@ class RubriceringTests(unittest.TestCase):
             }],
         })
         self.assertEqual(response.status_code, 422)
+
+    def test_first_remote_restore_reinitializes_store_for_migrations(self):
+        with (
+            patch.object(main, "save_github_sync_configuration"),
+            patch.object(main, "restore_remote_data", return_value={"status": "restored", "restored": True}),
+            patch.object(main, "get_github_sync_status", return_value={"remote_data_status": "restored"}),
+            patch.object(main, "Store", wraps=Store) as store_factory,
+        ):
+            response = self.client.post("/api/sync/config", json={
+                "repository": "aadpors/biologie-in-ontwikkeling",
+                "token": "test-token",
+                "branch": "bouw/examenverwerker-0.19-voorzichtig",
+            })
+        self.assertEqual(response.status_code, 200, response.text)
+        store_factory.assert_called_once_with(self.root)
 
     def test_publishing_is_blocked_without_completed_rubricering(self):
         exam_id = self.import_exam()
