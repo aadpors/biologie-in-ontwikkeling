@@ -1366,3 +1366,48 @@
 @media (max-width: 800px) {
   .learning-analysis-panel { padding: 18px; }
 }
+
+
+/* Thema-, concept- en eindtermkeuze bij de verplichte rubricering. */
+.rubric-question-list {
+  display: grid;
+  gap: 1rem;
+}
+.rubric-question-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: .85rem;
+}
+.rubric-question-heading h3 {
+  margin: 0;
+}
+.rubric-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.15fr);
+  gap: .8rem;
+}
+.rubric-fields label {
+  display: grid;
+  gap: .35rem;
+  min-width: 0;
+  font-weight: 600;
+}
+.rubric-fields select {
+  width: 100%;
+  min-width: 0;
+}
+.rubric-question .analysis-text {
+  margin-top: .75rem;
+}
+@media (max-width: 760px) {
+  .rubric-fields {
+    grid-template-columns: 1fr;
+  }
+  .rubric-question-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .25rem;
+  }
+}
