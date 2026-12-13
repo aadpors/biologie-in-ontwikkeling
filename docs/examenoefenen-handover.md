@@ -778,3 +778,12 @@ De nieuwe buildercorrectie is daarmee inhoudelijk en reproduceerbaar gevalideerd
 Workflowrun #3446 is afgerond: `validate`, `homepage-browser` en `preview-package` zijn geslaagd; `browser-practical` faalde opnieuw op dezelfde Playwright-selectie van `Ecologie en ecosystemen` (30 seconden, geen passende optie gevonden). De buildercorrectie is dus bevestigd, maar de volledige praktijktest blijft rood. Screenshotartifact: `16672814772`.
 
 De browserregressietest is nu uitgebreid met een expliciete controle die bij een ontbrekend ecologiethema alle werkelijk aanwezige `#theme`-optiewaarden in de foutmelding toont. Dit is diagnostiek, geen versoepeling van de filterassertie. Volgende stap: gebruik de nieuwe CI-uitvoer om vast te stellen of de pagina een afwijkende themalijst opbouwt of dat de filteropties op een later moment worden overschreven. Daarna pas de oorzaak in runtimecode of test corrigeren. PR #49 blijft draft; geen merge/livepublicatie.
+
+
+### Diagnose en correctie praktijktest themafilter — 2026-12-13
+
+De extra diagnose in run #3447 maakte duidelijk dat de ecologiefilter wél slaagt. De timeout zat op testregel 212 bij de daaropvolgende selectie van `__unclassified__`, niet bij `Ecologie en ecosystemen`. De browserregressietest was verouderd: hij verwachtte nog ongeclassificeerde 2023-vragen, terwijl de actuele gecontroleerde dataset alle 691 vragen uit 2023–2026 heeft geclassificeerd (`classifiedQuestionCount=691`, `unclassifiedQuestionCount=0`). De dataset is hier leidend; er zijn geen ongeclassificeerde vragen om via die filter te selecteren.
+
+De praktijktest is aangepast om dit actuele gegeven te controleren: de optie `__unclassified__` hoort afwezig te zijn, de datasettotalen moeten 691 geclassificeerde en 0 ongeclassificeerde vragen tonen, en er mogen geen ongeclassificeerd-tags in de getoonde context staan. De echte ecologiefilterasserties blijven ongewijzigd. Dit is een testcorrectie op basis van de actuele dataset, geen versoepeling van de functionaliteit.
+
+Commits: diagnostiek `adc55b3`; eerste testaanpassing `1f721e8`; gecorrigeerde datasetassertie `82a0b14`. De volgende CI-run moet nu de volledige praktijktest opnieuw doorlopen. PR #49 blijft draft; geen merge/livepublicatie.
