@@ -480,6 +480,7 @@ function renderWorkspace() {
   else if (next?.key === 'cv_aanvulling') renderCvSupplementStage();
   else if (next?.key === 'antwoorden') renderAnswersStage();
   else if (next?.key === 'relaties') renderRelationsStage();
+  else if (next?.key === 'rubricering') renderRubricStage();
   else if (next?.key === 'snippets') renderSnippetsStage();
   else if (next?.key === 'eindcontrole') renderFinalReviewStage();
   else if (next?.key === 'publicatie') renderPublicationStage();
@@ -949,6 +950,126 @@ async function renderRelationsStage() {
     });
   } catch(error) {
     panel.innerHTML=`<h2>Integriteitscontrole</h2><p class="form-error">${escapeHtml(error.message)}</p>`;
+  }
+}
+
+async function renderRubricStage() {
+  const panel = $('#stagePanel');
+  panel.innerHTML = '<p class="muted">Syllabus-taxonomie en vraagindeling laden…</p>';
+  try {
+    const result = await api(`/api/exams/${state.examId}/rubricering`);
+    const terms = result.endterms || [];
+    const termByLabel = new Map(terms.map(item => [item.label, item]));
+    const rows = result.questions || [];
+    const option = (value, label, selected) =>
+      `<option value="${escapeHtml(value)}" ${selected ? 'selected' : ''}>${escapeHtml(label)}</option>`;
+    const themeOptions = selected =>
+      '<option value="">— Kies thema —</option>' +
+      (result.themes || []).map(theme => option(theme, theme, theme === selected)).join('');
+    const endOptions = selected =>
+      '<option value="">— Kies eindterm —</option>' +
+      terms.map(term => option(term.label, term.label, term.label === selected)).join('');
+    const conceptOptions = (end, selected) => {
+      const term = termByLabel.get(end);
+      return '<option value="">— Kies concept —</option>' +
+        (term?.concepts || []).map(concept => option(concept, concept, concept === selected)).join('');
+    };
+    panel.innerHTML = `
+      <p class="eyebrow">FASE 8 · THEMA'S EN EINDTERMEN</p>
+      <h2>Rubriceer iedere examenvraag</h2>
+      <p class="lead">Koppel elke vraag aan een Bioscope-thema, een concept uit de syllabus en de bijbehorende eindterm. De voorgestelde themakeuze is een hulpmiddel; controleer de inhoudelijke koppeling voordat je afrondt.</p>
+      <div class="notice">${rows.length} vragen · ${escapeHtml(result.level)} ${escapeHtml(result.year)} · ${escapeHtml(result.source || 'Syllabus-taxonomie')}</div>
+      ${result.source_url ? `<p class="muted">Bron: <a href="${escapeHtml(result.source_url)}" target="_blank" rel="noopener">officiële CvTE-syllabus</a></p>` : ''}
+      <div class="rubric-question-list">
+        ${rows.map(question => {
+          const assignment = question.assignment || {};
+          const end = assignment.end || '';
+          return `<article class="analysis-card rubric-question" data-rubric-question="${question.question_number}">
+            <div class="rubric-question-heading">
+              <h3>Vraag ${question.question_number}</h3>
+              <span class="muted">${escapeHtml(question.question_type || 'Vraag')} · ${question.max_points == null ? 'score onbekend' : question.max_points + ' punten'}</span>
+            </div>
+            <div class="rubric-fields">
+              <label>Thema
+                <select data-rubric-field="theme">${themeOptions(assignment.theme || '')}</select>
+              </label>
+              <label>Eindterm
+                <select data-rubric-field="end">${endOptions(end)}</select>
+              </label>
+              <label>Concept
+                <select data-rubric-field="concept">${conceptOptions(end, assignment.concept || '')}</select>
+              </label>
+            </div>
+            ${question.answer_excerpt ? `<details class="analysis-text"><summary>Antwoordfragment als inhoudelijke aanwijzing</summary><p>${escapeHtml(question.answer_excerpt)}</p></details>` : ''}
+          </article>`;
+        }).join('')}
+      </div>
+      <div class="review-actions">
+        <button class="primary" id="completeRubricering" type="button" disabled>Rubricering bevestigen en doorgaan</button>
+      </div>
+      <p id="rubriceringMessage" class="form-error" role="status">Nog geen volledige rubricering opgeslagen.</p>
+      <p class="muted">Je wijzigingen worden automatisch opgeslagen. Publiceren blijft geblokkeerd zolang één of meer vragen geen geldige koppeling hebben.</p>`;
+    const cards = [...panel.querySelectorAll('[data-rubric-question]')];
+    const collect = () => cards.map(card => ({
+      question_number: Number(card.dataset.rubricQuestion),
+      theme: card.querySelector('[data-rubric-field="theme"]').value,
+      end: card.querySelector('[data-rubric-field="end"]').value,
+      concept: card.querySelector('[data-rubric-field="concept"]').value,
+    }));
+    const save = () => api(`/api/exams/${state.examId}/rubricering/review`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({questions: collect()}),
+    });
+    const refresh = () => {
+      const values = collect();
+      const complete = values.length === rows.length && values.every(item => item.theme && item.end && item.concept);
+      $('#completeRubricering').disabled = !complete;
+      const count = values.filter(item => item.theme && item.end && item.concept).length;
+      const status = $('#rubriceringMessage');
+      if (status) status.textContent = `${count} van ${rows.length} vragen volledig gekoppeld.`;
+    };
+    cards.forEach(card => {
+      const endSelect = card.querySelector('[data-rubric-field="end"]');
+      const themeSelect = card.querySelector('[data-rubric-field="theme"]');
+      const conceptSelect = card.querySelector('[data-rubric-field="concept"]');
+      endSelect.addEventListener('change', () => {
+        const previousConcept = conceptSelect.value;
+        const term = termByLabel.get(endSelect.value);
+        conceptSelect.innerHTML = conceptOptions(endSelect.value, previousConcept);
+        if (!term?.concepts?.includes(previousConcept)) conceptSelect.value = '';
+        if (!themeSelect.value && term?.suggestedTheme) themeSelect.value = term.suggestedTheme;
+        refresh();
+      });
+      card.querySelectorAll('select').forEach(select => select.addEventListener('change', refresh));
+    });
+    bindStageAutoSave(panel, save, '#rubriceringMessage');
+    refresh();
+    let completing = false;
+    $('#completeRubricering').addEventListener('click', async () => {
+      if (completing) return;
+      completing = true;
+      const button = $('#completeRubricering');
+      button.disabled = true;
+      button.textContent = 'Rubricering controleren…';
+      try {
+        const saved = panel._stageAutoSaveFlush ? await panel._stageAutoSaveFlush() : await save();
+        if (!saved.complete) throw new Error('Controleer of iedere vraag een thema, eindterm en concept heeft.');
+        await api(`/api/exams/${state.examId}/steps/rubricering/complete`, {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({reviewed:true, reviewed_all_questions:true}),
+        });
+        await openWorkspace(state.examId);
+      } catch (error) {
+        completing = false;
+        button.textContent = 'Rubricering bevestigen en doorgaan';
+        $('#rubriceringMessage').textContent = error.message;
+        refresh();
+      }
+    });
+  } catch (error) {
+    panel.innerHTML = `<h2>Rubricering</h2><p class="form-error">${escapeHtml(error.message)}</p><p class="muted">Publicatie is pas mogelijk wanneer voor dit examenjaar een gecontroleerde syllabus-taxonomie beschikbaar is.</p>`;
   }
 }
 
