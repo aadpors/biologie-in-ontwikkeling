@@ -44,6 +44,15 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Check out the current synchronized exam source data for regression fixtures
+        uses: actions/checkout@v4
+        with:
+          ref: bouw/examenverwerker-0.19-voorzichtig
+          path: _examenverwerker-source
+
+      - name: Restore source-image fixtures used by regression tests
+        run: cp -a ../../_examenverwerker-source/examenverwerker/0.19/synced-data ./synced-data
+
       # Gebruik dezelfde Python-hoofdversie als de Windows-startscripts.
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
