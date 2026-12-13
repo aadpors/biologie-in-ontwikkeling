@@ -4161,9 +4161,12 @@ def get_rubricering(exam_id: str):
             suggestion = _suggest_rubricering_assignment(item, answer, {
                 **taxonomy, "themes": all_themes,
             }, all_themes)
+        option_rows = item.get("options")
+        if not isinstance(option_rows, list):
+            option_rows = []
         option_excerpt = "\n".join(
             f"{option.get('letter', '')}. {option.get('text', '')}"
-            for option in item.get("options", []) if isinstance(option, dict)
+            for option in option_rows if isinstance(option, dict)
         )
         questions.append({
             "question_number": number,
