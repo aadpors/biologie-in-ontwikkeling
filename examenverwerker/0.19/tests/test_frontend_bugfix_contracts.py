@@ -186,7 +186,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("$stagedVisualAudit -notmatch 'def _visual_audit_input_signature'", repair_script)
         self.assertIn("$stagedLearning -notmatch 'def _exam_balanced_median'", repair_script)
         self.assertIn("$stagedLauncher -notmatch 'while not server\\.started'", repair_script)
-        self.assertEqual(repair_script.count("0\\.19\\.38"), 2)
+        self.assertEqual(repair_script.count("0\\.19\\.39"), 2)
         smoke_test = (root / "tools" / "windows_smoke_test.ps1").read_text(encoding="utf-8")
         self.assertIn("$expectedVersion = '0.19.39'", smoke_test)
         self.assertIn("[regex]::Escape($expectedVersion)", smoke_test)
@@ -284,9 +284,10 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertFalse(_is_managed_program_file("data/examenverwerker.sqlite3"))
 
 
-    def test_manual_analysis_repair_script_is_guarded_and_targets_fixed_branch(self):
+    def test_manual_analysis_repair_script_is_guarded_and_defaults_to_main(self):
         repair = (ROOT / "tools" / "repair-analysis-ui.ps1").read_text(encoding="utf-8")
-        self.assertIn("bouw/examenverwerker-0.19-voorzichtig", repair)
+        self.assertIn("EXAMENVERWERKER_REPAIR_BRANCH", repair)
+        self.assertIn("else { 'main' }", repair)
         self.assertIn(r"templates\index.html", repair)
         self.assertIn(r"examenverwerker\auto_update.py", repair)
         self.assertIn(r"examenverwerker/question_fragments.py", repair)
