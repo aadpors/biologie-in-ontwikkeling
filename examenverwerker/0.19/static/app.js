@@ -982,13 +982,15 @@ async function renderRubricStage() {
       ${result.source_url ? `<p class="muted">Bron: <a href="${escapeHtml(result.source_url)}" target="_blank" rel="noopener">officiële CvTE-syllabus</a></p>` : ''}
       <div class="rubric-question-list">
         ${rows.map(question => {
-          const assignment = question.assignment || {};
+          const suggestion = question.suggestion || {};
+          const assignment = {...suggestion, ...(question.assignment || {})};
           const end = assignment.end || '';
           return `<article class="analysis-card rubric-question" data-rubric-question="${question.question_number}">
             <div class="rubric-question-heading">
               <h3>Vraag ${question.question_number}</h3>
               <span class="muted">${escapeHtml(question.question_type || 'Vraag')} · ${question.max_points == null ? 'score onbekend' : question.max_points + ' punten'}</span>
             </div>
+            \${suggestion.end ? \`<p class="muted rubric-suggestion">Automatische suggestie (\${escapeHtml(suggestion.confidence || 'indicatief')}): \${escapeHtml(suggestion.reason || 'inhoudelijke trefwoordmatch')}. Controleer of deze koppeling inhoudelijk klopt.</p>\` : ''}
             <div class="rubric-fields">
               <label>Thema
                 <select data-rubric-field="theme">${themeOptions(assignment.theme || '')}</select>
@@ -1000,6 +1002,7 @@ async function renderRubricStage() {
                 <select data-rubric-field="concept">${conceptOptions(end, assignment.concept || '')}</select>
               </label>
             </div>
+            ${question.option_excerpt ? `<details class="analysis-text"><summary>Antwoordopties bekijken</summary><p>${escapeHtml(question.option_excerpt)}</p></details>` : ''}
             ${question.answer_excerpt ? `<details class="analysis-text"><summary>Antwoordfragment als inhoudelijke aanwijzing</summary><p>${escapeHtml(question.answer_excerpt)}</p></details>` : ''}
           </article>`;
         }).join('')}
