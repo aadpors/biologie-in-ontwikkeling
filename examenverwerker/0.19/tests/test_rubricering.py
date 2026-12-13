@@ -101,6 +101,37 @@ class RubriceringTests(unittest.TestCase):
         self.assertFalse(suggestion["reviewed"])
         self.assertEqual(suggestion["source"], "automatic-keyword-suggestion")
 
+    def test_legacy_rubricering_is_compatible_with_every_versioned_taxonomy(self):
+        base = Path(main.__file__).resolve().parent.parent
+        records = json.loads((base / "rubricering-legacy-2023-2026.json").read_text(encoding="utf-8"))
+        taxonomy_file = json.loads((base / "rubricering-taxonomy.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(records), 691)
+        seen = set()
+        for record in records:
+            match = __import__("re").fullmatch(r"(ha|vw)(\\d{2})t([12])-[^-]+-(\\d+)", record["id"])
+            self.assertIsNotNone(match, record["id"])
+            level = "havo" if match.group(1) == "ha" else "vwo"
+            year = 2000 + int(match.group(2))
+            key = (level, year, int(match.group(3)), int(match.group(4)))
+            self.assertNotIn(key, seen)
+            seen.add(key)
+            taxonomy = taxonomy_file["levels"][level][str(year)]
+            term = next((item for item in taxonomy["endterms"] if item["label"] == record["end"]), None)
+            self.assertIsNotNone(term, record["id"])
+            self.assertIn(record["concept"], term["concepts"], record["id"])
+            self.assertIn(record["theme"], taxonomy_file["themes"], record["id"])
+        self.assertEqual(len(seen), 691)
+
+    def test_ambiguous_homeostasis_keyword_does_not_create_a_false_positive(self):
+        taxonomy = main._load_rubricering_taxonomy("vwo", 2027)
+        suggestion = main._suggest_rubricering_assignment(
+            {"question_type": "open", "options": []},
+            {"answer_text": "Homeostase."},
+            taxonomy,
+            ["Stofwisseling en energie", "Regeling en homeostase"],
+        )
+        self.assertEqual(suggestion, {})
+
     def test_unknown_syllabus_year_is_not_guessed(self):
         response = self.client.get("/api/rubricering/taxonomy?level=vwo&year=2028")
         self.assertEqual(response.status_code, 404)
