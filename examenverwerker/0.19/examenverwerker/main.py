@@ -5590,6 +5590,7 @@ def github_sync_status():
 @app.post("/api/sync/config")
 def configure_github_sync(payload: dict):
     """Test de repository en sla het PAT uitsluitend in Windows Credential Manager op."""
+    global STORE
     try:
         # Een nieuwe installatie kan de lokale lege SQLite-tabellen al hebben
         # aangemaakt voordat GitHub wordt ingesteld. Haal daarom na het opslaan
@@ -5601,7 +5602,13 @@ def configure_github_sync(payload: dict):
             payload.get("token", ""),
             payload.get("branch", DEFAULT_BRANCH),
         )
-        restore_remote_data(DATA)
+        restore_result = restore_remote_data(DATA)
+        if restore_result.get("restored"):
+            # De eerste configuratie kan de lege database die Store bij
+            # appstart heeft aangemaakt vervangen door een oudere remote
+            # momentopname. Initialiseer Store opnieuw zodat schema- en
+            # rubriceringsmigraties direct op die herstelde database lopen.
+            STORE = Store(DATA)
         sync_status = get_github_sync_status(DATA)
         if sync_status.get("remote_data_status") == "unavailable":
             # De achtergrondtaak probeert eerst het herstel opnieuw. Zolang dat
