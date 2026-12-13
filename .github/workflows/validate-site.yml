@@ -230,7 +230,7 @@ jobs:
 
   browser-practical:
     needs: changes
-    if: always() && ((github.event_name == 'pull_request' && needs.changes.outputs.exam == 'true') || (github.event_name == 'workflow_dispatch' && inputs.run_browser_tests) || (github.event_name == 'push' && github.ref_name == 'bouw/examenoefenen-v13-brondata-clean'))
+    if: always() && ((github.event_name == 'pull_request' && needs.changes.outputs.exam == 'true') || (github.event_name == 'workflow_dispatch' && inputs.run_browser_tests) || (github.event_name == 'push' && contains(fromJSON('["bouw/examenoefenen-v13-brondata-clean","ontwikkeling/bioscope-v11-geintegreerd"]'), github.ref_name)))
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -291,7 +291,7 @@ jobs:
 
 
   preview-package:
-    if: github.event_name == 'push' && github.ref_name == 'bouw/examenoefenen-v13-brondata-clean'
+    if: github.event_name == 'push' && contains(fromJSON('["bouw/examenoefenen-v13-brondata-clean","ontwikkeling/bioscope-v11-geintegreerd"]'), github.ref_name)
     runs-on: ubuntu-latest
     steps:
       - name: Check out preview branch
