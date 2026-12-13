@@ -8,6 +8,7 @@ on:
     paths:
       - 'exam-data/bioscope-examenoefenen.json'
       - 'examenverwerker/0.19/synced-data/**'
+      - 'scripts/exam-context-titles.json'
       - '.github/workflows/publish-examenoefenen.yml'
   schedule:
     - cron: '*/15 * * * *'
@@ -53,7 +54,8 @@ jobs:
           SOURCE_SHA="$(git -C ../examenverwerker-source rev-parse HEAD)"
           node scripts/exam-publish-fingerprint.mjs \
             ../examenverwerker-source/examenverwerker/0.19/synced-data \
-            scripts/exam-rubricering.json > "$RUNNER_TEMP/current-published-fingerprint.json"
+            scripts/exam-rubricering.json \
+            scripts/exam-context-titles.json > "$RUNNER_TEMP/current-published-fingerprint.json"
           CURRENT="$(node -p "require('$RUNNER_TEMP/current-published-fingerprint.json').publishedFingerprint")"
           STORED=""
           if [ -f exam-data/bioscope-examenoefenen.json ]; then
