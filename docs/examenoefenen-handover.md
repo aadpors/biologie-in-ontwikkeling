@@ -805,3 +805,8 @@ De eerdere wachtrijdiagnose is aangescherpt op basis van de runmetadata:
 De actuele dataset op commit `82a0b14` bevestigt `questionCount=691`, `classifiedQuestionCount=691`, `unclassifiedQuestionCount=0` en `questionTypeMismatchCount=19`. De 19 antwoordtypeconflicten blijven bewust behouden en zijn geen ongeclassificeerde vragen. De browserasserties op 691/0 zijn inhoudelijk correct voor deze JSON-structuur (`totals`).
 
 PR #49 blijft draft. `main` en de livewebsite zijn niet gewijzigd. Geen extra codewijzigingen pushen voordat de opnieuw gestarte Chromium-praktijktest is afgerond.
+### Status herstart Chromium-job — 2026-12-13
+
+De afzonderlijke herstart van browser-practical job `151091646993` is door GitHub als `cancelled` teruggekomen voordat stap `Exercise the rebuilt exam practice module in Chromium` daadwerkelijk werd uitgevoerd. De setup (Node, Playwright/Chromium en lokale server) slaagde; de teststap zelf is niet uitgevoerd. Dit bevestigt dat de actuele blocker niet de datasetasserties is, maar het voortijdig annuleren van de praktische job/run.
+
+Daarom blijft de status: `validate`, `homepage-browser` en `preview-package` geslaagd op commit `82a0b14`; Chromium-praktijktest nog niet uitgevoerd. De previewbundel is beschikbaar als artifact `16678310080` (run #3449); screenshots/browser-review als artifact `16678044994`. Onderzoek eerst waarom de GitHub-job wordt geannuleerd of voer een volledige nieuwe workflowrun uit via Actions. Geen extra runtimewijzigingen op basis van deze geannuleerde test.
