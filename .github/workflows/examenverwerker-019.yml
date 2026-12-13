@@ -27,6 +27,10 @@ on:
       - '.github/workflows/examenverwerker-019.yml'
   workflow_dispatch:
 
+concurrency:
+  group: examenverwerker-019-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
