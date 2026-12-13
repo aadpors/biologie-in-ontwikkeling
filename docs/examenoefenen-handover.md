@@ -952,3 +952,62 @@ De integratiebranch blijft gescheiden van `main`. De vergelijking op dit moment 
 - Geen wijziging aan `main` of livewebsite.
 
 **Resterend aandachtspunt:** de automatische tests controleren alle afbeeldingslinks en representatieve visuele situaties, maar vormen geen menselijke visuele beoordeling van elke afzonderlijke contextgroep. De inhoudelijke rubricering en technische broninventaris zijn wel volledig gecontroleerd. De eerste Windows-preview is als artifact beschikbaar; een handmatige praktijktest op de eigen Windows-pc is niet door CI te simuleren.
+
+
+
+### Examenverwerker 0.19.39 en automatische exampublicatie — 2026-12-13
+
+Op branch `release/examenverwerker-0.19.39` is PR #53 geopend richting `main`:
+https://github.com/aadpors/biologie-in-ontwikkeling/pull/53
+
+De PR is nog niet samengevoegd. De live website en `main` zijn dus nog niet gewijzigd.
+
+**Examenverwerker**
+- Versie verhoogd naar 0.19.39.
+- Nieuwe verplichte workflowstap `rubricering` tussen aanvullende controles en definitieve snippets.
+- Iedere vraag moet een geldig Bioscope-thema, syllabusconcept en eindterm krijgen. Publicatie wordt geblokkeerd zolang één koppeling ontbreekt.
+- De bestaande docentgecontroleerde rubricering 2023–2026 wordt bij de eerste start exact overgezet; alleen volledige matches worden automatisch als bestaand gecontroleerd bewijs gemigreerd.
+- Voor nieuwe vragen worden voorzichtige trefwoordsuggesties gemaakt op basis van antwoordmodel en antwoordopties. Dit zijn voorstellen, geen goedkeuringen. De docent moet de koppelingen controleren en bevestigen.
+- Taxonomie is versiegebonden voor havo/vwo 2023–2027. Voor een onbekend syllabusjaar wordt geen indeling gegokt; publicatie blijft geblokkeerd.
+- De updater en Windows-startprocedure halen programmaversies van `main`; examenbestanden, database, leerdataset en synchronisatie blijven op `bouw/examenverwerker-0.19-voorzichtig`.
+
+**Windows-downloadpakket**
+- CI bouwt een portable artifact `examenverwerker-0.19.39-portable` na Linux-tests en Windows-startcontrole.
+- Het pakket bevat programmabestanden en startprocedure, maar geen lokale database, examens, tokens, synchronisatieconfiguratie of virtuele omgeving.
+- Bij eerste configuratie wordt de bestaande remote momentopname eerst hersteld; upload wordt niet gestart voordat herstel veilig is afgerond.
+- De lokale gegevensmap blijft buiten de programmamap en buiten de update. De eerste test hoort in een aparte map naast de bestaande installatie te gebeuren.
+
+**Online examenoefenmodule**
+- De dataset is omgezet naar `exam-data/bioscope-examenoefenen.json` en is niet langer gebonden aan vaste aantallen examens/vragen.
+- De builder neemt alleen examens op waarvan de Examenverwerker-publicatiestap volledig is afgerond en `published=true` bevat.
+- Iedere vraag moet een geldige thema-/concept-/eindtermkoppeling hebben. Een ontbrekende koppeling blokkeert de datasetbuild.
+- De browserregressietest en validator zijn dynamisch gemaakt voor het groeiende aantal examens, vragen, contextgroepen, afbeeldingen en PDF-bronnen.
+- Een nieuwe workflow `.github/workflows/publish-examenoefenen.yml` vergelijkt een fingerprint van gepubliceerde examinhoud. Bij nieuwe of gewijzigde publicaties bouwt en valideert de workflow de dataset, voert de Chromium-praktijktest uit en commit alleen de gecontroleerde dataset naar `main`. Er is ook een geplande controle iedere 15 minuten. Na merge moet dezelfde workflow ook op de vaste synchronisatiebranch worden geplaatst om publicatie direct bij een synchronisatiepush te starten.
+
+**CI-status op moment van overdracht**
+- PR #53: open, niet gemerged.
+- Laatste relevante runs op head `7e95af41b67a8bedbdbb176cfdbad451eb46761f`: Examenverwerker 0.19-run #49167338689 is bezig; Validate website-run #49167338698 is ingepland.
+- Eerdere testruns lieten concrete regressieproblemen zien die inmiddels zijn aangepakt: versiecontracttests, publicatietest die rubricering vereist, bronafbeeldingen die in CI vanuit de synchronisatiebranch moeten worden opgehaald en een ambigue homeostase-suggestietest.
+- Wacht op een volledige groene run van Python-tests, JavaScript-controles, Windows-startcontrole, portable artifact-build, websitevalidatie en Chromium-praktijktest voordat PR #53 wordt samengevoegd.
+
+**Volgende stappen**
+1. Laat de nieuwste PR-runs afronden en herstel alle resterende fouten.
+2. Controleer het portable artifact daadwerkelijk op inhoud: geen lokale data/tokenbestanden, wel startbestanden, taxonomie en updater.
+3. Voeg na merge de publicatieworkflow toe aan `bouw/examenverwerker-0.19-voorzichtig`, zodat synchronisatie van een nieuw gepubliceerd examen direct de online dataset triggert.
+4. Controleer de eerste automatische datasetbuild en de GitHub Pages-publicatie.
+5. Pas daarna de gevraagde opruimactie uit: inventariseer oude exports, ongebruikte workflows, branches en dubbele bronbestanden; verwijder niets uit de synchronisatiebron of bestaande lokale data zonder gecontroleerde vervangingsroute.
+
+
+## Leerlingweergave en inhoudelijke contextnamen — 13 december 2026
+
+- Alle 97 contextgroepen uit havo en vwo 2023–2026 hebben nu een inhoudelijke titel, gebaseerd op de opgavebenamingen in de officiële examenbundels.
+- De titels staan versiebeheerbaar in `scripts/exam-context-titles.json`. De datasetbuilder controleert per examen dat het aantal titels exact overeenkomt met het aantal contextgroepen; een ontbrekende titel blokkeert de build.
+- Voorbeeld: de eerste havo-opgave 2023 tijdvak 1 heet nu **Rivierdonderpad in de Leidse grachten**. De overige titels volgen dezelfde inhoudelijke benaming.
+- `exam-data/bioscope-examenoefenen.json` bevat de 97 bijgewerkte titels en geen interne bronbeschrijvingen meer.
+- De leerlingpagina toont geen Examenverwerker-verwijzingen, aantallen verwerkte examens, open rubriceringsstatussen of technische uitleg over de opbouw van de dataset meer. De bronlinks naar opgavenboekjes, correctievoorschriften, aanvullingen en uitwerkbijlagen blijven beschikbaar.
+- Navigatie en tooltips tonen voortaan examenopgave/context in plaats van technische contextgroep-ID's. De voortgangs- en filteraantallen zijn leerlinggericht geformuleerd.
+- Browserregressietest uitgebreid met controle op de voorbeeldtitel, inhoudelijke titels voor alle contexten en afwezigheid van procesinformatie. De sitevalidator controleert de titels tegen het vaste titelregister.
+- Een CI-run op de tussencommit faalde doordat de validator nog zocht naar tekst uit de verwijderde procesmatige uitleg om de beschikbaarheid van bijlagen te bewijzen. Dit is aangepast: de validator controleert nu de werkelijke documenttypen in de dataset en de bronlink-renderer. Nieuwe PR- en push-runs zijn gestart op de actuele head; wacht op groen voordat PR #53 wordt gemerged.
+
+**Huidige werkbranch:** `release/examenverwerker-0.19.39`  
+**PR:** #53 naar `main` — nog open; main en de live website zijn niet aangepast.

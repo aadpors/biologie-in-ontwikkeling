@@ -1,0 +1,1714 @@
+{
+  "schemaVersion": 1,
+  "themes": [
+    "Afweer en bescherming",
+    "Biologische vaardigheden",
+    "Cellen en celprocessen",
+    "Ecologie en ecosystemen",
+    "Erfelijkheid en cellen",
+    "Erfelijkheid en voortplanting",
+    "Evolutie en erfelijkheid",
+    "Regeling en homeostase",
+    "Stofwisseling en energie",
+    "Stofwisseling en transport",
+    "Voortplanting en erfelijkheid",
+    "Voortplanting en ontwikkeling"
+  ],
+  "systemConcepts": [
+    "Zelfregulatie",
+    "Zelforganisatie",
+    "Interactie",
+    "Reproductie",
+    "Evolutie",
+    "Vaardigheden"
+  ],
+  "levels": {
+    "havo": {
+      "2023": {
+        "source": "Bestaande, docentgecontroleerde BioScope-rubricering 2023–2026",
+        "endterms": [
+          {
+            "code": "A14",
+            "title": "Systeemdenken",
+            "label": "A14 · Systeemdenken",
+            "concepts": [
+              "Systeemdenken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A5",
+            "title": "Onderzoeken",
+            "label": "A5 · Onderzoeken",
+            "concepts": [
+              "Onderzoeken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A8",
+            "title": "Natuurwetenschappelijk instrumentarium",
+            "label": "A8 · Natuurwetenschappelijk instrumentarium",
+            "concepts": [
+              "Natuurwetenschappelijk instrumentarium"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A9",
+            "title": "Waarderen en oordelen",
+            "label": "A9 · Waarderen en oordelen",
+            "concepts": [
+              "Waarderen en oordelen"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "B2",
+            "title": "Stofwisseling van de cel",
+            "label": "B2 · Stofwisseling van de cel",
+            "concepts": [
+              "Stofwisseling van de cel"
+            ],
+            "suggestedTheme": "Stofwisseling en energie",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "B3",
+            "title": "Stofwisseling van het organisme",
+            "label": "B3 · Stofwisseling van het organisme",
+            "concepts": [
+              "Stofwisseling van het organisme"
+            ],
+            "suggestedTheme": "Stofwisseling en transport",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "B4",
+            "title": "Zelfregulatie van het organisme",
+            "label": "B4 · Zelfregulatie van het organisme",
+            "concepts": [
+              "Zelfregulatie van het organisme"
+            ],
+            "suggestedTheme": "Regeling en homeostase",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "B5",
+            "title": "Afweer van het organisme",
+            "label": "B5 · Afweer van het organisme",
+            "concepts": [
+              "Afweer van het organisme"
+            ],
+            "suggestedTheme": "Afweer en bescherming",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "B7",
+            "title": "Waarneming door het organisme",
+            "label": "B7 · Waarneming door het organisme",
+            "concepts": [
+              "Waarneming door het organisme"
+            ],
+            "suggestedTheme": "Regeling en homeostase",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "B8",
+            "title": "Regulatie van ecosystemen",
+            "label": "B8 · Regulatie van ecosystemen",
+            "concepts": [
+              "Regulatie van ecosystemen"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "C1",
+            "title": "Zelforganisatie van cellen",
+            "label": "C1 · Zelforganisatie van cellen",
+            "concepts": [
+              "Zelforganisatie van cellen"
+            ],
+            "suggestedTheme": "Cellen en celprocessen",
+            "systemConcept": "Zelforganisatie"
+          },
+          {
+            "code": "D4",
+            "title": "Interactie in ecosystemen",
+            "label": "D4 · Interactie in ecosystemen",
+            "concepts": [
+              "Interactie in ecosystemen",
+              "Regulatie van ecosystemen"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": "Interactie"
+          },
+          {
+            "code": "E4",
+            "title": "Erfelijke eigenschap",
+            "label": "E4 · Erfelijke eigenschap",
+            "concepts": [
+              "Erfelijke eigenschap"
+            ],
+            "suggestedTheme": "Erfelijkheid en voortplanting",
+            "systemConcept": "Reproductie"
+          },
+          {
+            "code": "F1",
+            "title": "Selectie",
+            "label": "F1 · Selectie",
+            "concepts": [
+              "Selectie"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": "Evolutie"
+          },
+          {
+            "code": "F2",
+            "title": "Soortvorming",
+            "label": "F2 · Soortvorming",
+            "concepts": [
+              "Soortvorming"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": "Evolutie"
+          }
+        ]
+      },
+      "2024": {
+        "source": "Bestaande, docentgecontroleerde BioScope-rubricering 2023–2026",
+        "endterms": [
+          {
+            "code": "A5",
+            "title": "Onderzoeken",
+            "label": "A5 · Onderzoeken",
+            "concepts": [
+              "Onderzoeken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A8",
+            "title": "Natuurwetenschappelijk instrumentarium",
+            "label": "A8 · Natuurwetenschappelijk instrumentarium",
+            "concepts": [
+              "Natuurwetenschappelijk instrumentarium"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "M2",
+            "title": "Stofwisseling van de cel",
+            "label": "M2 · Stofwisseling van de cel",
+            "concepts": [
+              "Stofwisseling van de cel"
+            ],
+            "suggestedTheme": "Stofwisseling en energie",
+            "systemConcept": ""
+          },
+          {
+            "code": "M3",
+            "title": "Zelforganisatie van cellen",
+            "label": "M3 · Zelforganisatie van cellen",
+            "concepts": [
+              "Zelforganisatie van cellen"
+            ],
+            "suggestedTheme": "Cellen en celprocessen",
+            "systemConcept": ""
+          },
+          {
+            "code": "M7",
+            "title": "Erfelijke eigenschap",
+            "label": "M7 · Erfelijke eigenschap",
+            "concepts": [
+              "Erfelijke eigenschap"
+            ],
+            "suggestedTheme": "Erfelijkheid en voortplanting",
+            "systemConcept": ""
+          },
+          {
+            "code": "M8",
+            "title": "Selectie",
+            "label": "M8 · Selectie",
+            "concepts": [
+              "Selectie"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": ""
+          },
+          {
+            "code": "O1",
+            "title": "Stofwisseling van het organisme",
+            "label": "O1 · Stofwisseling van het organisme",
+            "concepts": [
+              "Stofwisseling van het organisme"
+            ],
+            "suggestedTheme": "Stofwisseling en transport",
+            "systemConcept": ""
+          },
+          {
+            "code": "O2",
+            "title": "Zelfregulatie van het organisme",
+            "label": "O2 · Zelfregulatie van het organisme",
+            "concepts": [
+              "Zelfregulatie van het organisme"
+            ],
+            "suggestedTheme": "Regeling en homeostase",
+            "systemConcept": ""
+          },
+          {
+            "code": "O3",
+            "title": "Afweer van het organisme",
+            "label": "O3 · Afweer van het organisme",
+            "concepts": [
+              "Afweer van het organisme"
+            ],
+            "suggestedTheme": "Afweer en bescherming",
+            "systemConcept": ""
+          },
+          {
+            "code": "P1",
+            "title": "Regulatie van ecosystemen",
+            "label": "P1 · Regulatie van ecosystemen",
+            "concepts": [
+              "Regulatie van ecosystemen"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": ""
+          },
+          {
+            "code": "P3",
+            "title": "Interactie in ecosystemen",
+            "label": "P3 · Interactie in ecosystemen",
+            "concepts": [
+              "Interactie in ecosystemen"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": ""
+          },
+          {
+            "code": "P4",
+            "title": "Soortvorming",
+            "label": "P4 · Soortvorming",
+            "concepts": [
+              "Soortvorming"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": ""
+          }
+        ]
+      },
+      "2025": {
+        "source": "Bestaande, docentgecontroleerde BioScope-rubricering 2023–2026",
+        "endterms": [
+          {
+            "code": "A5",
+            "title": "Onderzoeken",
+            "label": "A5 · Onderzoeken",
+            "concepts": [
+              "Onderzoeken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "M2",
+            "title": "Stofwisseling van de cel",
+            "label": "M2 · Stofwisseling van de cel",
+            "concepts": [
+              "Stofwisseling van de cel"
+            ],
+            "suggestedTheme": "Stofwisseling en energie",
+            "systemConcept": ""
+          },
+          {
+            "code": "M3",
+            "title": "Zelforganisatie van cellen",
+            "label": "M3 · Zelforganisatie van cellen",
+            "concepts": [
+              "Zelforganisatie van cellen"
+            ],
+            "suggestedTheme": "Cellen en celprocessen",
+            "systemConcept": ""
+          },
+          {
+            "code": "M7",
+            "title": "Erfelijke eigenschap",
+            "label": "M7 · Erfelijke eigenschap",
+            "concepts": [
+              "Erfelijke eigenschap"
+            ],
+            "suggestedTheme": "Erfelijkheid en voortplanting",
+            "systemConcept": ""
+          },
+          {
+            "code": "M8",
+            "title": "Selectie",
+            "label": "M8 · Selectie",
+            "concepts": [
+              "Selectie"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": ""
+          },
+          {
+            "code": "O1",
+            "title": "Stofwisseling van het organisme",
+            "label": "O1 · Stofwisseling van het organisme",
+            "concepts": [
+              "Stofwisseling van het organisme"
+            ],
+            "suggestedTheme": "Stofwisseling en transport",
+            "systemConcept": ""
+          },
+          {
+            "code": "O2",
+            "title": "Zelfregulatie van het organisme",
+            "label": "O2 · Zelfregulatie van het organisme",
+            "concepts": [
+              "Zelfregulatie van het organisme"
+            ],
+            "suggestedTheme": "Regeling en homeostase",
+            "systemConcept": ""
+          },
+          {
+            "code": "O3",
+            "title": "Afweer van het organisme",
+            "label": "O3 · Afweer van het organisme",
+            "concepts": [
+              "Afweer van het organisme"
+            ],
+            "suggestedTheme": "Afweer en bescherming",
+            "systemConcept": ""
+          },
+          {
+            "code": "P1",
+            "title": "Regulatie van ecosystemen",
+            "label": "P1 · Regulatie van ecosystemen",
+            "concepts": [
+              "Regulatie van ecosystemen"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": ""
+          },
+          {
+            "code": "P3",
+            "title": "Interactie in ecosystemen",
+            "label": "P3 · Interactie in ecosystemen",
+            "concepts": [
+              "Interactie in ecosystemen"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": ""
+          },
+          {
+            "code": "P4",
+            "title": "Soortvorming",
+            "label": "P4 · Soortvorming",
+            "concepts": [
+              "Soortvorming"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": ""
+          }
+        ]
+      },
+      "2026": {
+        "source": "Bestaande, docentgecontroleerde BioScope-rubricering 2023–2026",
+        "endterms": [
+          {
+            "code": "A5",
+            "title": "Onderzoeken",
+            "label": "A5 · Onderzoeken",
+            "concepts": [
+              "Onderzoeken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "M2",
+            "title": "Stofwisseling van de cel",
+            "label": "M2 · Stofwisseling van de cel",
+            "concepts": [
+              "Stofwisseling van de cel"
+            ],
+            "suggestedTheme": "Stofwisseling en energie",
+            "systemConcept": ""
+          },
+          {
+            "code": "M3",
+            "title": "Zelforganisatie van cellen",
+            "label": "M3 · Zelforganisatie van cellen",
+            "concepts": [
+              "Zelforganisatie van cellen"
+            ],
+            "suggestedTheme": "Erfelijkheid en cellen",
+            "systemConcept": ""
+          },
+          {
+            "code": "M7",
+            "title": "Erfelijke eigenschap",
+            "label": "M7 · Erfelijke eigenschap",
+            "concepts": [
+              "Erfelijke eigenschap"
+            ],
+            "suggestedTheme": "Erfelijkheid en voortplanting",
+            "systemConcept": ""
+          },
+          {
+            "code": "M8",
+            "title": "Selectie",
+            "label": "M8 · Selectie",
+            "concepts": [
+              "Selectie"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": ""
+          },
+          {
+            "code": "O1",
+            "title": "Stofwisseling van het organisme",
+            "label": "O1 · Stofwisseling van het organisme",
+            "concepts": [
+              "Stofwisseling van het organisme"
+            ],
+            "suggestedTheme": "Stofwisseling en transport",
+            "systemConcept": ""
+          },
+          {
+            "code": "O2",
+            "title": "Zelfregulatie van het organisme",
+            "label": "O2 · Zelfregulatie van het organisme",
+            "concepts": [
+              "Zelfregulatie van het organisme"
+            ],
+            "suggestedTheme": "Regeling en homeostase",
+            "systemConcept": ""
+          },
+          {
+            "code": "O3",
+            "title": "Afweer van het organisme",
+            "label": "O3 · Afweer van het organisme",
+            "concepts": [
+              "Afweer van het organisme"
+            ],
+            "suggestedTheme": "Afweer en bescherming",
+            "systemConcept": ""
+          },
+          {
+            "code": "P1",
+            "title": "Regulatie van ecosystemen",
+            "label": "P1 · Regulatie van ecosystemen",
+            "concepts": [
+              "Regulatie van ecosystemen"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": ""
+          },
+          {
+            "code": "P3",
+            "title": "Interactie in ecosystemen",
+            "label": "P3 · Interactie in ecosystemen",
+            "concepts": [
+              "Interactie in ecosystemen"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": ""
+          },
+          {
+            "code": "P4",
+            "title": "Soortvorming",
+            "label": "P4 · Soortvorming",
+            "concepts": [
+              "Soortvorming"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": ""
+          }
+        ]
+      },
+      "2027": {
+        "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
+        "url": "https://www.examenblad.nl/system/files/exam-document/2025-07/syllabus-biologie-havo-2027-versie-2.pdf",
+        "endterms": [
+          {
+            "code": "A1",
+            "title": "Informatievaardigheden",
+            "label": "A1 · Informatievaardigheden",
+            "concepts": [
+              "Informatievaardigheden"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A2",
+            "title": "Communiceren",
+            "label": "A2 · Communiceren",
+            "concepts": [
+              "Communiceren"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A3",
+            "title": "Reflecteren op leren",
+            "label": "A3 · Reflecteren op leren",
+            "concepts": [
+              "Reflecteren op leren"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A4",
+            "title": "Studie en beroep",
+            "label": "A4 · Studie en beroep",
+            "concepts": [
+              "Studie en beroep"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A5",
+            "title": "Onderzoeken",
+            "label": "A5 · Onderzoeken",
+            "concepts": [
+              "Onderzoeken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A6",
+            "title": "Ontwerpen",
+            "label": "A6 · Ontwerpen",
+            "concepts": [
+              "Ontwerpen"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A7",
+            "title": "Modelvorming",
+            "label": "A7 · Modelvorming",
+            "concepts": [
+              "Modelvorming"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A8",
+            "title": "Natuurwetenschappelijk instrumentarium",
+            "label": "A8 · Natuurwetenschappelijk instrumentarium",
+            "concepts": [
+              "Natuurwetenschappelijk instrumentarium"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A9",
+            "title": "Waarderen en oordelen",
+            "label": "A9 · Waarderen en oordelen",
+            "concepts": [
+              "Waarderen en oordelen"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A11",
+            "title": "Vorm-functie denken",
+            "label": "A11 · Vorm-functie denken",
+            "concepts": [
+              "Vorm-functie denken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A12",
+            "title": "Ecologisch denken",
+            "label": "A12 · Ecologisch denken",
+            "concepts": [
+              "Ecologisch denken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A13",
+            "title": "Evolutionair denken",
+            "label": "A13 · Evolutionair denken",
+            "concepts": [
+              "Evolutionair denken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A14",
+            "title": "Systeemdenken",
+            "label": "A14 · Systeemdenken",
+            "concepts": [
+              "Systeemdenken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A15",
+            "title": "Contexten",
+            "label": "A15 · Contexten",
+            "concepts": [
+              "Contexten"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A16",
+            "title": "Kennisontwikkeling en -toepassing",
+            "label": "A16 · Kennisontwikkeling en -toepassing",
+            "concepts": [
+              "Kennisontwikkeling en -toepassing"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "M2",
+            "title": "Stofwisseling van de cel",
+            "label": "M2 · Stofwisseling van de cel",
+            "concepts": [
+              "M2.1 Homeostase",
+              "M2.2 Transport",
+              "M2.3 Assimilatie en dissimilatie"
+            ],
+            "suggestedTheme": "Stofwisseling en energie",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "M3",
+            "title": "Zelforganisatie van cellen",
+            "label": "M3 · Zelforganisatie van cellen",
+            "concepts": [
+              "M3.1 Genexpressie",
+              "M3.2 Celdifferentiatie"
+            ],
+            "suggestedTheme": "Cellen en celprocessen",
+            "systemConcept": "Zelforganisatie"
+          },
+          {
+            "code": "M7",
+            "title": "Erfelijke eigenschap",
+            "label": "M7 · Erfelijke eigenschap",
+            "concepts": [
+              "M7.1 Erfelijke eigenschap"
+            ],
+            "suggestedTheme": "Erfelijkheid en voortplanting",
+            "systemConcept": "Reproductie"
+          },
+          {
+            "code": "M8",
+            "title": "Selectie",
+            "label": "M8 · Selectie",
+            "concepts": [
+              "M8.1 DNA",
+              "M8.2 Mutatie",
+              "M8.3 Recombinatie",
+              "M8.4 Variatie"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": "Evolutie"
+          },
+          {
+            "code": "O1",
+            "title": "Stofwisseling van het organisme",
+            "label": "O1 · Stofwisseling van het organisme",
+            "concepts": [
+              "O1.1 Orgaan",
+              "O1.2 Fotosynthese",
+              "O1.3 Ademhaling",
+              "O1.4 Vertering",
+              "O1.5 Uitscheiding",
+              "O1.6 Transport"
+            ],
+            "suggestedTheme": "Stofwisseling en transport",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "O2",
+            "title": "Zelfregulatie van het organisme",
+            "label": "O2 · Zelfregulatie van het organisme",
+            "concepts": [
+              "O2.1 Homeostase",
+              "O2.2 Hormonale regulatie",
+              "O2.3 Neurale regulatie"
+            ],
+            "suggestedTheme": "Regeling en homeostase",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "O3",
+            "title": "Afweer van het organisme",
+            "label": "O3 · Afweer van het organisme",
+            "concepts": [
+              "O3.1 Afweer"
+            ],
+            "suggestedTheme": "Afweer en bescherming",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "P1",
+            "title": "Regulatie van ecosystemen",
+            "label": "P1 · Regulatie van ecosystemen",
+            "concepts": [
+              "P1.1 Energiestroom",
+              "P1.2 Kringloop",
+              "P1.3 Dynamiek en evenwicht"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "P3",
+            "title": "Interactie in ecosystemen",
+            "label": "P3 · Interactie in ecosystemen",
+            "concepts": [
+              "P3.1 Voedselrelatie",
+              "P3.2 Duurzame ontwikkeling"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": "Interactie"
+          },
+          {
+            "code": "P4",
+            "title": "Soortvorming",
+            "label": "P4 · Soortvorming",
+            "concepts": [
+              "P4.1 Populatie",
+              "P4.2 Variatie",
+              "P4.3 Selectie",
+              "P4.4 Soortvorming"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": "Evolutie"
+          }
+        ]
+      }
+    },
+    "vwo": {
+      "2023": {
+        "source": "Bestaande, docentgecontroleerde BioScope-rubricering 2023–2026",
+        "endterms": [
+          {
+            "code": "A5",
+            "title": "Onderzoeken",
+            "label": "A5 · Onderzoeken",
+            "concepts": [
+              "Onderzoeken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A8",
+            "title": "Natuurwetenschappelijk instrumentarium",
+            "label": "A8 · Natuurwetenschappelijk instrumentarium",
+            "concepts": [
+              "Natuurwetenschappelijk instrumentarium"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "B1",
+            "title": "Eiwitsynthese",
+            "label": "B1 · Eiwitsynthese",
+            "concepts": [
+              "Eiwitsynthese"
+            ],
+            "suggestedTheme": "Cellen en celprocessen",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "B2",
+            "title": "Stofwisseling van de cel",
+            "label": "B2 · Stofwisseling van de cel",
+            "concepts": [
+              "Stofwisseling van de cel"
+            ],
+            "suggestedTheme": "Stofwisseling en energie",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "B3",
+            "title": "Stofwisseling van het organisme",
+            "label": "B3 · Stofwisseling van het organisme",
+            "concepts": [
+              "Stofwisseling van het organisme"
+            ],
+            "suggestedTheme": "Stofwisseling en transport",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "B4",
+            "title": "Zelfregulatie van het organisme",
+            "label": "B4 · Zelfregulatie van het organisme",
+            "concepts": [
+              "Zelfregulatie van het organisme"
+            ],
+            "suggestedTheme": "Regeling en homeostase",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "B5",
+            "title": "Afweer van het organisme",
+            "label": "B5 · Afweer van het organisme",
+            "concepts": [
+              "Afweer van het organisme"
+            ],
+            "suggestedTheme": "Afweer en bescherming",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "B8",
+            "title": "Regulatie van ecosystemen",
+            "label": "B8 · Regulatie van ecosystemen",
+            "concepts": [
+              "Regulatie van ecosystemen"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "C1",
+            "title": "Zelforganisatie van cellen",
+            "label": "C1 · Zelforganisatie van cellen",
+            "concepts": [
+              "Zelforganisatie van cellen"
+            ],
+            "suggestedTheme": "Cellen en celprocessen",
+            "systemConcept": "Zelforganisatie"
+          },
+          {
+            "code": "C3",
+            "title": "Zelforganisatie van ecosystemen",
+            "label": "C3 · Zelforganisatie van ecosystemen",
+            "concepts": [
+              "Zelforganisatie van ecosystemen"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": "Zelforganisatie"
+          },
+          {
+            "code": "D1",
+            "title": "Moleculaire interactie",
+            "label": "D1 · Moleculaire interactie",
+            "concepts": [
+              "Moleculaire interactie"
+            ],
+            "suggestedTheme": "Cellen en celprocessen",
+            "systemConcept": "Interactie"
+          },
+          {
+            "code": "D2",
+            "title": "Cellulaire interactie",
+            "label": "D2 · Cellulaire interactie",
+            "concepts": [
+              "Cellulaire interactie"
+            ],
+            "suggestedTheme": "Cellen en celprocessen",
+            "systemConcept": "Interactie"
+          },
+          {
+            "code": "D5",
+            "title": "Interactie in ecosystemen",
+            "label": "D5 · Interactie in ecosystemen",
+            "concepts": [
+              "Interactie in ecosystemen"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": "Interactie"
+          },
+          {
+            "code": "E3",
+            "title": "Voortplanting van het organisme",
+            "label": "E3 · Voortplanting van het organisme",
+            "concepts": [
+              "Voortplanting van het organisme"
+            ],
+            "suggestedTheme": "Erfelijkheid en voortplanting",
+            "systemConcept": "Reproductie"
+          },
+          {
+            "code": "F1",
+            "title": "Selectie",
+            "label": "F1 · Selectie",
+            "concepts": [
+              "Selectie"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": "Evolutie"
+          },
+          {
+            "code": "F2",
+            "title": "Soortvorming",
+            "label": "F2 · Soortvorming",
+            "concepts": [
+              "Soortvorming"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": "Evolutie"
+          }
+        ]
+      },
+      "2024": {
+        "source": "Bestaande, docentgecontroleerde BioScope-rubricering 2023–2026",
+        "endterms": [
+          {
+            "code": "A5",
+            "title": "Onderzoeken",
+            "label": "A5 · Onderzoeken",
+            "concepts": [
+              "Onderzoeken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "M1",
+            "title": "Eiwitsynthese",
+            "label": "M1 · Eiwitsynthese",
+            "concepts": [
+              "Eiwitsynthese"
+            ],
+            "suggestedTheme": "Erfelijkheid en cellen",
+            "systemConcept": ""
+          },
+          {
+            "code": "M2",
+            "title": "Stofwisseling van de cel",
+            "label": "M2 · Stofwisseling van de cel",
+            "concepts": [
+              "Stofwisseling van de cel"
+            ],
+            "suggestedTheme": "Stofwisseling en energie",
+            "systemConcept": ""
+          },
+          {
+            "code": "M3",
+            "title": "Zelforganisatie van cellen",
+            "label": "M3 · Zelforganisatie van cellen",
+            "concepts": [
+              "Zelforganisatie van cellen"
+            ],
+            "suggestedTheme": "Cellen en celprocessen",
+            "systemConcept": ""
+          },
+          {
+            "code": "M4",
+            "title": "Moleculaire en cellulaire interactie",
+            "label": "M4 · Moleculaire en cellulaire interactie",
+            "concepts": [
+              "Moleculaire en cellulaire interactie"
+            ],
+            "suggestedTheme": "Regeling en homeostase",
+            "systemConcept": ""
+          },
+          {
+            "code": "M7",
+            "title": "Reproductie van het organisme",
+            "label": "M7 · Reproductie van het organisme",
+            "concepts": [
+              "Reproductie van het organisme"
+            ],
+            "suggestedTheme": "Erfelijkheid en voortplanting",
+            "systemConcept": ""
+          },
+          {
+            "code": "M8",
+            "title": "Selectie",
+            "label": "M8 · Selectie",
+            "concepts": [
+              "Selectie"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": ""
+          },
+          {
+            "code": "O1",
+            "title": "Stofwisseling van het organisme",
+            "label": "O1 · Stofwisseling van het organisme",
+            "concepts": [
+              "Stofwisseling van het organisme"
+            ],
+            "suggestedTheme": "Stofwisseling en transport",
+            "systemConcept": ""
+          },
+          {
+            "code": "O2",
+            "title": "Zelfregulatie van het organisme",
+            "label": "O2 · Zelfregulatie van het organisme",
+            "concepts": [
+              "Zelfregulatie van het organisme"
+            ],
+            "suggestedTheme": "Regeling en homeostase",
+            "systemConcept": ""
+          },
+          {
+            "code": "O3",
+            "title": "Afweer van het organisme",
+            "label": "O3 · Afweer van het organisme",
+            "concepts": [
+              "Afweer van het organisme"
+            ],
+            "suggestedTheme": "Afweer en bescherming",
+            "systemConcept": ""
+          },
+          {
+            "code": "O9",
+            "title": "Reproductie van het organisme",
+            "label": "O9 · Reproductie van het organisme",
+            "concepts": [
+              "Reproductie van het organisme"
+            ],
+            "suggestedTheme": "Voortplanting en ontwikkeling",
+            "systemConcept": ""
+          },
+          {
+            "code": "P1",
+            "title": "Regulatie van ecosystemen",
+            "label": "P1 · Regulatie van ecosystemen",
+            "concepts": [
+              "Regulatie van ecosystemen"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": ""
+          },
+          {
+            "code": "P2",
+            "title": "Zelforganisatie van ecosystemen",
+            "label": "P2 · Zelforganisatie van ecosystemen",
+            "concepts": [
+              "Zelforganisatie van ecosystemen"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": ""
+          },
+          {
+            "code": "P3",
+            "title": "Interactie in ecosystemen",
+            "label": "P3 · Interactie in ecosystemen",
+            "concepts": [
+              "Interactie in ecosystemen"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": ""
+          },
+          {
+            "code": "P4",
+            "title": "Soortvorming",
+            "label": "P4 · Soortvorming",
+            "concepts": [
+              "Soortvorming"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": ""
+          }
+        ]
+      },
+      "2025": {
+        "source": "Bestaande, docentgecontroleerde BioScope-rubricering 2023–2026",
+        "endterms": [
+          {
+            "code": "A5",
+            "title": "Onderzoeken",
+            "label": "A5 · Onderzoeken",
+            "concepts": [
+              "Onderzoeken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "M1",
+            "title": "Eiwitsynthese",
+            "label": "M1 · Eiwitsynthese",
+            "concepts": [
+              "Eiwitsynthese"
+            ],
+            "suggestedTheme": "Erfelijkheid en cellen",
+            "systemConcept": ""
+          },
+          {
+            "code": "M2",
+            "title": "Stofwisseling van de cel",
+            "label": "M2 · Stofwisseling van de cel",
+            "concepts": [
+              "Stofwisseling van de cel"
+            ],
+            "suggestedTheme": "Stofwisseling en energie",
+            "systemConcept": ""
+          },
+          {
+            "code": "M3",
+            "title": "Zelforganisatie van cellen",
+            "label": "M3 · Zelforganisatie van cellen",
+            "concepts": [
+              "Zelforganisatie van cellen"
+            ],
+            "suggestedTheme": "Cellen en celprocessen",
+            "systemConcept": ""
+          },
+          {
+            "code": "M4",
+            "title": "Moleculaire en cellulaire interactie",
+            "label": "M4 · Moleculaire en cellulaire interactie",
+            "concepts": [
+              "Moleculaire en cellulaire interactie"
+            ],
+            "suggestedTheme": "Afweer en bescherming",
+            "systemConcept": ""
+          },
+          {
+            "code": "M7",
+            "title": "Reproductie van het organisme",
+            "label": "M7 · Reproductie van het organisme",
+            "concepts": [
+              "Reproductie van het organisme"
+            ],
+            "suggestedTheme": "Erfelijkheid en voortplanting",
+            "systemConcept": ""
+          },
+          {
+            "code": "M8",
+            "title": "Selectie",
+            "label": "M8 · Selectie",
+            "concepts": [
+              "Selectie"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": ""
+          },
+          {
+            "code": "O1",
+            "title": "Stofwisseling van het organisme",
+            "label": "O1 · Stofwisseling van het organisme",
+            "concepts": [
+              "Stofwisseling van het organisme"
+            ],
+            "suggestedTheme": "Stofwisseling en transport",
+            "systemConcept": ""
+          },
+          {
+            "code": "O2",
+            "title": "Zelfregulatie van het organisme",
+            "label": "O2 · Zelfregulatie van het organisme",
+            "concepts": [
+              "Zelfregulatie van het organisme"
+            ],
+            "suggestedTheme": "Regeling en homeostase",
+            "systemConcept": ""
+          },
+          {
+            "code": "O3",
+            "title": "Afweer van het organisme",
+            "label": "O3 · Afweer van het organisme",
+            "concepts": [
+              "Afweer van het organisme"
+            ],
+            "suggestedTheme": "Afweer en bescherming",
+            "systemConcept": ""
+          },
+          {
+            "code": "O9",
+            "title": "Reproductie van het organisme",
+            "label": "O9 · Reproductie van het organisme",
+            "concepts": [
+              "Reproductie van het organisme"
+            ],
+            "suggestedTheme": "Voortplanting en ontwikkeling",
+            "systemConcept": ""
+          },
+          {
+            "code": "P1",
+            "title": "Regulatie van ecosystemen",
+            "label": "P1 · Regulatie van ecosystemen",
+            "concepts": [
+              "Regulatie van ecosystemen"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": ""
+          },
+          {
+            "code": "P2",
+            "title": "Zelforganisatie van ecosystemen",
+            "label": "P2 · Zelforganisatie van ecosystemen",
+            "concepts": [
+              "Zelforganisatie van ecosystemen"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": ""
+          },
+          {
+            "code": "P4",
+            "title": "Soortvorming",
+            "label": "P4 · Soortvorming",
+            "concepts": [
+              "Soortvorming"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": ""
+          }
+        ]
+      },
+      "2026": {
+        "source": "Bestaande, docentgecontroleerde BioScope-rubricering 2023–2026",
+        "endterms": [
+          {
+            "code": "A5",
+            "title": "Onderzoeken",
+            "label": "A5 · Onderzoeken",
+            "concepts": [
+              "Onderzoeken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "M2",
+            "title": "Stofwisseling van de cel",
+            "label": "M2 · Stofwisseling van de cel",
+            "concepts": [
+              "Stofwisseling van de cel"
+            ],
+            "suggestedTheme": "Stofwisseling en energie",
+            "systemConcept": ""
+          },
+          {
+            "code": "M4",
+            "title": "Moleculaire en cellulaire interactie",
+            "label": "M4 · Moleculaire en cellulaire interactie",
+            "concepts": [
+              "Moleculaire en cellulaire interactie"
+            ],
+            "suggestedTheme": "Afweer en bescherming",
+            "systemConcept": ""
+          },
+          {
+            "code": "M7",
+            "title": "Reproductie van het organisme",
+            "label": "M7 · Reproductie van het organisme",
+            "concepts": [
+              "Reproductie van het organisme"
+            ],
+            "suggestedTheme": "Erfelijkheid en voortplanting",
+            "systemConcept": ""
+          },
+          {
+            "code": "M8",
+            "title": "Selectie",
+            "label": "M8 · Selectie",
+            "concepts": [
+              "Selectie"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": ""
+          },
+          {
+            "code": "O1",
+            "title": "Stofwisseling van het organisme",
+            "label": "O1 · Stofwisseling van het organisme",
+            "concepts": [
+              "Stofwisseling van het organisme"
+            ],
+            "suggestedTheme": "Stofwisseling en transport",
+            "systemConcept": ""
+          },
+          {
+            "code": "O2",
+            "title": "Zelfregulatie van het organisme",
+            "label": "O2 · Zelfregulatie van het organisme",
+            "concepts": [
+              "Zelfregulatie van het organisme"
+            ],
+            "suggestedTheme": "Regeling en homeostase",
+            "systemConcept": ""
+          },
+          {
+            "code": "O3",
+            "title": "Afweer van het organisme",
+            "label": "O3 · Afweer van het organisme",
+            "concepts": [
+              "Afweer van het organisme"
+            ],
+            "suggestedTheme": "Afweer en bescherming",
+            "systemConcept": ""
+          },
+          {
+            "code": "O9",
+            "title": "Reproductie van het organisme",
+            "label": "O9 · Reproductie van het organisme",
+            "concepts": [
+              "Reproductie van het organisme"
+            ],
+            "suggestedTheme": "Voortplanting en ontwikkeling",
+            "systemConcept": ""
+          },
+          {
+            "code": "P1",
+            "title": "Regulatie van ecosystemen",
+            "label": "P1 · Regulatie van ecosystemen",
+            "concepts": [
+              "Regulatie van ecosystemen"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": ""
+          },
+          {
+            "code": "P4",
+            "title": "Soortvorming",
+            "label": "P4 · Soortvorming",
+            "concepts": [
+              "Soortvorming"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": ""
+          }
+        ]
+      },
+      "2027": {
+        "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+        "url": "https://www.examenblad.nl/system/files/exam-document/2025-07/syllabus-biologie-vwo-2027_versie-2.pdf",
+        "endterms": [
+          {
+            "code": "A1",
+            "title": "Informatievaardigheden",
+            "label": "A1 · Informatievaardigheden",
+            "concepts": [
+              "Informatievaardigheden"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A2",
+            "title": "Communiceren",
+            "label": "A2 · Communiceren",
+            "concepts": [
+              "Communiceren"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A3",
+            "title": "Reflecteren op leren",
+            "label": "A3 · Reflecteren op leren",
+            "concepts": [
+              "Reflecteren op leren"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A4",
+            "title": "Studie en beroep",
+            "label": "A4 · Studie en beroep",
+            "concepts": [
+              "Studie en beroep"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A5",
+            "title": "Onderzoeken",
+            "label": "A5 · Onderzoeken",
+            "concepts": [
+              "Onderzoeken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A6",
+            "title": "Ontwerpen",
+            "label": "A6 · Ontwerpen",
+            "concepts": [
+              "Ontwerpen"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A7",
+            "title": "Modelvorming",
+            "label": "A7 · Modelvorming",
+            "concepts": [
+              "Modelvorming"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A8",
+            "title": "Natuurwetenschappelijk instrumentarium",
+            "label": "A8 · Natuurwetenschappelijk instrumentarium",
+            "concepts": [
+              "Natuurwetenschappelijk instrumentarium"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A9",
+            "title": "Waarderen en oordelen",
+            "label": "A9 · Waarderen en oordelen",
+            "concepts": [
+              "Waarderen en oordelen"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A11",
+            "title": "Vorm-functie denken",
+            "label": "A11 · Vorm-functie denken",
+            "concepts": [
+              "Vorm-functie denken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A12",
+            "title": "Ecologisch denken",
+            "label": "A12 · Ecologisch denken",
+            "concepts": [
+              "Ecologisch denken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A13",
+            "title": "Evolutionair denken",
+            "label": "A13 · Evolutionair denken",
+            "concepts": [
+              "Evolutionair denken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A14",
+            "title": "Systeemdenken",
+            "label": "A14 · Systeemdenken",
+            "concepts": [
+              "Systeemdenken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A15",
+            "title": "Contexten",
+            "label": "A15 · Contexten",
+            "concepts": [
+              "Contexten"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A16",
+            "title": "Kennisontwikkeling en -toepassing",
+            "label": "A16 · Kennisontwikkeling en -toepassing",
+            "concepts": [
+              "Kennisontwikkeling en -toepassing"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "M1",
+            "title": "Eiwitsynthese",
+            "label": "M1 · Eiwitsynthese",
+            "concepts": [
+              "M1.1 DNA",
+              "M1.2 Eiwitsynthese"
+            ],
+            "suggestedTheme": "Erfelijkheid en cellen",
+            "systemConcept": "Reproductie"
+          },
+          {
+            "code": "M2",
+            "title": "Stofwisseling van de cel",
+            "label": "M2 · Stofwisseling van de cel",
+            "concepts": [
+              "M2.1 Homeostase",
+              "M2.2 Transport",
+              "M2.3 Assimilatie en dissimilatie"
+            ],
+            "suggestedTheme": "Stofwisseling en energie",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "M3",
+            "title": "Zelforganisatie van cellen",
+            "label": "M3 · Zelforganisatie van cellen",
+            "concepts": [
+              "M3.1 Genexpressie",
+              "M3.2 Celdifferentiatie"
+            ],
+            "suggestedTheme": "Cellen en celprocessen",
+            "systemConcept": "Zelforganisatie"
+          },
+          {
+            "code": "M4",
+            "title": "Moleculaire en cellulaire interactie",
+            "label": "M4 · Moleculaire en cellulaire interactie",
+            "concepts": [
+              "M4.1 Genregulatie",
+              "M4.2 Celcommunicatie"
+            ],
+            "suggestedTheme": "Cellen en celprocessen",
+            "systemConcept": "Interactie"
+          },
+          {
+            "code": "M7",
+            "title": "Reproductie van het organisme",
+            "label": "M7 · Reproductie van het organisme",
+            "concepts": [
+              "M7.1 Erfelijke eigenschap"
+            ],
+            "suggestedTheme": "Erfelijkheid en voortplanting",
+            "systemConcept": "Reproductie"
+          },
+          {
+            "code": "M8",
+            "title": "Selectie",
+            "label": "M8 · Selectie",
+            "concepts": [
+              "M8.1 DNA",
+              "M8.2 Mutatie",
+              "M8.3 Recombinatie",
+              "M8.4 Genetische variatie"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": "Evolutie"
+          },
+          {
+            "code": "O1",
+            "title": "Stofwisseling van het organisme",
+            "label": "O1 · Stofwisseling van het organisme",
+            "concepts": [
+              "O1.1 Orgaan",
+              "O1.2 Fotosynthese",
+              "O1.3 Ademhaling",
+              "O1.4 Vertering",
+              "O1.5 Uitscheiding",
+              "O1.6 Transport"
+            ],
+            "suggestedTheme": "Stofwisseling en transport",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "O2",
+            "title": "Zelfregulatie van het organisme",
+            "label": "O2 · Zelfregulatie van het organisme",
+            "concepts": [
+              "O2.1 Homeostase",
+              "O2.2 Hormonale regulatie",
+              "O2.3 Neurale regulatie"
+            ],
+            "suggestedTheme": "Regeling en homeostase",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "O3",
+            "title": "Afweer van het organisme",
+            "label": "O3 · Afweer van het organisme",
+            "concepts": [
+              "O3.1 Afweer"
+            ],
+            "suggestedTheme": "Afweer en bescherming",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "O9",
+            "title": "Reproductie van het organisme",
+            "label": "O9 · Reproductie van het organisme",
+            "concepts": [
+              "O9.1 Voortplanting"
+            ],
+            "suggestedTheme": "Voortplanting en ontwikkeling",
+            "systemConcept": "Reproductie"
+          },
+          {
+            "code": "P1",
+            "title": "Regulatie van ecosystemen",
+            "label": "P1 · Regulatie van ecosystemen",
+            "concepts": [
+              "P1.1 Energiestroom",
+              "P1.2 Kringloop",
+              "P1.3 Dynamiek en evenwicht"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "P2",
+            "title": "Zelforganisatie van ecosystemen",
+            "label": "P2 · Zelforganisatie van ecosystemen",
+            "concepts": [
+              "P2.1 Dynamiek en evenwicht"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": "Zelforganisatie"
+          },
+          {
+            "code": "P3",
+            "title": "Interactie in ecosystemen",
+            "label": "P3 · Interactie in ecosystemen",
+            "concepts": [
+              "P3.1 Voedselrelatie",
+              "P3.2 Duurzame ontwikkeling"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": "Interactie"
+          },
+          {
+            "code": "P4",
+            "title": "Soortvorming",
+            "label": "P4 · Soortvorming",
+            "concepts": [
+              "P4.1 Populatie",
+              "P4.2 Variatie",
+              "P4.3 Selectie",
+              "P4.4 Soortvorming"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": "Evolutie"
+          }
+        ]
+      }
+    }
+  }
+}

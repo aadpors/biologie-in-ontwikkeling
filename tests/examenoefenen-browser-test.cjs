@@ -16,33 +16,50 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
   });
   page.on("requestfailed", request => { const failure = request.failure()?.errorText || ""; if (!failure.includes("ERR_ABORTED")) pageErrors.push("request failed: " + request.url() + " (" + failure + ")"); });
 
+  let sourceDataset;
+  let sourceTotals;
   async function waitForDataset() {
-    await page.waitForFunction(() => window.BioScopeExam?.snapshot().totalQuestions === 691);
+    await page.waitForFunction(expected => window.BioScopeExam?.snapshot().totalQuestions === expected,
+      sourceTotals.questionCount);
   }
 
   try {
+    const datasetResponse = await page.request.get("http://127.0.0.1:8000/exam-data/bioscope-examenoefenen.json");
+    assert.equal(datasetResponse.status(), 200);
+    sourceDataset = await datasetResponse.json();
+    sourceTotals = sourceDataset.totals;
     await page.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
     await waitForDataset();
     progress("Dataset geladen; begin context- en afbeeldingscontroles.");
-    const datasetRequestUrl = await page.evaluate(() => performance.getEntriesByType("resource").map(entry => entry.name).find(url => url.includes("exam-data/bioscope-2023-2026.json")));
+    const datasetRequestUrl = await page.evaluate(() => performance.getEntriesByType("resource").map(entry => entry.name).find(url => url.includes("exam-data/bioscope-examenoefenen.json")));
     assert.ok(datasetRequestUrl, "De nieuwe examendatabase moet als resource worden geladen");
-    assert.equal(new URL(datasetRequestUrl).searchParams.get("v"), "2026-12-12-v26", "De cachekey moet overeenkomen met de dataversie");
-    await page.waitForFunction(() => document.querySelectorAll("#groupDots .context-dot").length === 97);
+    assert.match(new URL(datasetRequestUrl).searchParams.get("v") || "", /^\d+$/, "De cachekey moet een dynamische versie bevatten");
+    await page.waitForFunction(expected => document.querySelectorAll("#groupDots .context-dot").length === expected,
+      sourceTotals.contextGroupCount);
 
     const initial = await page.evaluate(() => window.BioScopeExam.snapshot());
     assert.deepEqual(initial, {
-      totalQuestions: 691,
-      totalGroups: 97,
-      filteredQuestions: 691,
-      filteredGroups: 97,
+      totalQuestions: sourceTotals.questionCount,
+      totalGroups: sourceTotals.contextGroupCount,
+      filteredQuestions: sourceTotals.questionCount,
+      filteredGroups: sourceTotals.contextGroupCount,
       currentIndex: 0
-    }, "De volledige nieuwe database moet met contextgroepen worden geladen");
-    assert.match(await page.locator("#filterCount").innerText(), /97 contextgroepen · 691 vragen/);
-    assert.equal(await page.locator("#groupDots .context-dot").count(), 97,
-      "Elk bolletje moet precies één logische contextgroep voorstellen");
+    }, "De volledige oefenmodule moet met examencontexten worden geladen");
+    assert.match(await page.locator("#filterCount").innerText(),
+      new RegExp(sourceTotals.contextGroupCount + " contexten · " + sourceTotals.questionCount + " vragen"));
+    assert.equal(await page.locator("#groupDots .context-dot").count(), sourceTotals.contextGroupCount,
+      "Elk bolletje moet precies één examenopgave voorstellen");
 
     const firstGroup = page.locator(".context-group");
     assert.match(await firstGroup.getAttribute("data-context-id"), /^02bc2c7b77e88f1a4a02-context-01$/);
+    assert.equal(await firstGroup.locator("h2").innerText(), "Rivierdonderpad in de Leidse grachten",
+      "De context moet de inhoudelijke opgavetitel tonen");
+    const visibleStudentText = await page.locator("body").innerText();
+    assert.doesNotMatch(visibleStudentText, /Examenverwerker|database|contextgroep|rubricering|niet ingedeeld|verwerkt/i,
+      "De leerlingweergave mag geen interne verwerkingsinformatie bevatten");
+    assert.ok(sourceDataset.contextGroups.every(group =>
+      typeof group.title === "string" && group.title.trim() && !/^Context bij vragen/i.test(group.title)),
+      "Alle contextgroepen moeten een inhoudelijke titel hebben");
     assert.equal(await firstGroup.locator(".context-fragment").count(), 2,
       "De eerste contextgroep moet beide afzonderlijke contextfragmenten tonen");
     assert.equal(await firstGroup.locator(".question-item").count(), 4,
@@ -67,7 +84,8 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       width: img.naturalWidth,
       height: img.naturalHeight
     }));
-    assert.match(contextImageState.src, /^https:\/\/raw\.githubusercontent\.com\/aadpors\/biologie-in-ontwikkeling\/5d97a346/);
+    assert.ok(contextImageState.src.includes("/" + sourceDataset.source.commit + "/"),
+      "Contextafbeelding moet uit de vastgelegde broncommit komen");
     assert.ok(contextImageState.complete && contextImageState.width > 0 && contextImageState.height > 0,
       JSON.stringify(contextImageState));
     const contextImageLayout = await contextImage.evaluate(img => ({
@@ -166,12 +184,8 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     await page.locator("#groupDots .context-dot").first().click();
     progress("Compacte contextgroep en mobiele overflow gecontroleerd.");
 
-    // Check every original PDF reference in all 16 exam records, not just the current sample.
-    const datasetResponse = await page.request.get("http://127.0.0.1:8000/exam-data/bioscope-2023-2026.json");
-    assert.equal(datasetResponse.status(), 200);
-    const sourceDataset = await datasetResponse.json();
-
-    // Audit every selected image in all 97 context groups and all 691 questions.
+    // Check every original PDF reference in all currently published exam records.
+    // Audit every selected image in every context group and every question.
     // Keep this inventory audit in the practical browser job so source-link regressions block integration.
     // This verifies the complete source inventory, not only the visual samples below.
     const contextImageUrls = sourceDataset.contextGroups.flatMap(group =>
@@ -179,12 +193,14 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     const questionImageUrls = sourceDataset.questions.flatMap(question =>
       (question.questionImages || []).map(image => image.url));
     const allImageUrls = [...contextImageUrls, ...questionImageUrls];
-    assert.equal(contextImageUrls.length, 346, "Alle 346 contextfragmenten moeten een geselecteerde afbeelding hebben");
-    assert.equal(questionImageUrls.length, 691, "Alle 691 vragen moeten een geselecteerde afbeelding hebben");
-    assert.equal(new Set(allImageUrls).size, 1037, "Elke context- en vraagafbeelding moet een unieke bron-URL hebben");
-    assert.ok(allImageUrls.every(url =>
-      url.startsWith("https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/")),
-      "Alle afbeeldingen moeten uit de vastgezette Examenverwerker-broncommit komen");
+    assert.equal(contextImageUrls.length, sourceTotals.contextFragmentCount,
+      "Alle contextfragmenten moeten een geselecteerde afbeelding hebben");
+    assert.equal(questionImageUrls.length, sourceTotals.questionImageCount,
+      "Alle vragen moeten een geselecteerde afbeelding hebben");
+    assert.equal(new Set(allImageUrls).size, allImageUrls.length,
+      "Elke context- en vraagafbeelding moet een unieke bron-URL hebben");
+    assert.ok(allImageUrls.every(url => url.includes("/" + sourceDataset.source.commit + "/")),
+      "Alle afbeeldingen moeten uit de vastgelegde Examenverwerker-broncommit komen");
     const inaccessibleImages = [];
     for (let offset = 0; offset < allImageUrls.length; offset += 24) {
       const batch = await Promise.all(allImageUrls.slice(offset, offset + 24).map(async url => {
@@ -204,27 +220,26 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     }
     assert.deepEqual(inaccessibleImages, [],
       "Alle geselecteerde context- en vraagafbeeldingen moeten bereikbaar zijn: " + JSON.stringify(inaccessibleImages.slice(0, 20)));
-    progress("Alle 1.037 geselecteerde context- en vraagafbeeldingen gecontroleerd.");
+    progress("Alle " + allImageUrls.length + " geselecteerde context- en vraagafbeeldingen gecontroleerd.");
 
     const allDocuments = sourceDataset.exams.flatMap(exam => exam.sourceDocuments || []);
-    assert.equal(allDocuments.length, 36, "Alle 36 originele examen-PDF's moeten in de broninventaris staan");
     const documentTypes = allDocuments.reduce((counts, doc) => {
       counts[doc.type] = (counts[doc.type] || 0) + 1;
       return counts;
     }, {});
-    assert.deepEqual(documentTypes, {
-      opgaven: 16,
-      correctievoorschrift: 16,
-      uitwerkbijlage: 2,
-      aanvulling_correctievoorschrift: 2
-    });
+    assert.equal(documentTypes.opgaven, sourceTotals.examCount,
+      "Voor ieder gepubliceerd examen moet het originele opgavenboekje beschikbaar zijn");
+    assert.equal(documentTypes.correctievoorschrift, sourceTotals.examCount,
+      "Voor ieder gepubliceerd examen moet het correctievoorschrift beschikbaar zijn");
+    assert.ok(allDocuments.every(doc => doc.url.includes("/" + sourceDataset.source.commit + "/")),
+      "Alle PDF's moeten uit de vastgelegde broncommit komen");
     const documentChecks = await Promise.all(allDocuments.map(async doc => {
       const response = await page.request.head(doc.url);
       return { filename: doc.filename, type: doc.type, status: response.status() };
     }));
     const inaccessibleDocuments = documentChecks.filter(doc => doc.status !== 200);
     assert.deepEqual(inaccessibleDocuments, [], "Alle originele PDF-koppelingen moeten bereikbaar zijn: " + JSON.stringify(inaccessibleDocuments));
-    progress("Alle 36 bron-PDF-koppelingen gecontroleerd.");
+    progress("Alle " + allDocuments.length + " bron-PDF-koppelingen gecontroleerd.");
 
     // The theme filter is applied to questions within context groups.
     const availableThemes = await page.locator("#theme option").evaluateAll(options => options.map(option => option.value));
@@ -232,8 +247,8 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       "Het ecologiethema moet in de filteropties staan; gevonden opties: " + JSON.stringify(availableThemes));
     await page.locator("#theme").selectOption("Ecologie en ecosystemen");
     let filtered = await page.evaluate(() => window.BioScopeExam.snapshot());
-    assert.ok(filtered.filteredGroups > 0 && filtered.filteredGroups < 97);
-    assert.ok(filtered.filteredQuestions > 0 && filtered.filteredQuestions < 691);
+    assert.ok(filtered.filteredGroups > 0 && filtered.filteredGroups < sourceTotals.contextGroupCount);
+    assert.ok(filtered.filteredQuestions > 0 && filtered.filteredQuestions < sourceTotals.questionCount);
     let groups = await page.evaluate(() => window.BioScopeExam.getFilteredGroups());
     assert.ok(groups.every(group => group.themes.every(theme => theme === "Ecologie en ecosystemen")));
     assert.equal(await page.locator(".question-item").evaluateAll(items =>
@@ -256,11 +271,11 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       options.some(option => option.value === "__unclassified__"));
     assert.equal(unclassifiedOption, false, "Er zijn geen ongeclassificeerde vragen meer; de filteroptie mag daarom ontbreken");
     const classificationTotals = await page.evaluate(async () => {
-      const response = await fetch("exam-data/bioscope-2023-2026.json");
+      const response = await fetch("exam-data/bioscope-examenoefenen.json");
       return (await response.json()).totals;
     });
     assert.equal(classificationTotals.unclassifiedQuestionCount, 0);
-    assert.equal(classificationTotals.classifiedQuestionCount, 691);
+    assert.equal(classificationTotals.classifiedQuestionCount, sourceTotals.questionCount);
     assert.equal(await page.locator(".question-tag.unclassified").count(), 0);
 
     // Context navigation moves between groups and returns the new context heading to the viewport top.
@@ -270,7 +285,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     await page.locator("#nextContext").click();
     const secondId = await page.locator(".context-group").getAttribute("data-context-id");
     assert.notEqual(secondId, firstId);
-    assert.match(await page.locator("#contextNavLabel").innerText(), /^Contextgroep 2 \//);
+    assert.match(await page.locator("#contextNavLabel").innerText(), /^Context 2 \//);
     await page.waitForFunction(() => Math.abs(document.querySelector("#contextStage").getBoundingClientRect().top - 18) < 70);
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.locator("#previousContext").click();
@@ -456,7 +471,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     // Source-verified edge cases: three closed VWO 2026 questions, one open VWO response, and image-based HAVO MCQ.
     // Keep the selected exam filters while checking several questions from the same exam.
     // Resetting all filters for every question caused the CI browser run to spend most of
-    // its time rebuilding the same 97-group view repeatedly.
+    // its time rebuilding the current published context-group view repeatedly.
     async function openQuestionById(questionId, level, year, period) {
       const nextExamFilter = [level, year, period].join("-");
       if (activeExamFilter !== nextExamFilter) {
@@ -637,10 +652,11 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.deepEqual(pageErrors, [], "Browserconsole bevat fouten: " + pageErrors.join(" | "));
     console.log(JSON.stringify({
       result: "PASS",
-      totalQuestions: 691,
-      totalContextGroups: 97,
-      contextFragments: 346,
-      classifiedQuestions: 691,
+      totalExams: sourceTotals.examCount,
+      totalQuestions: sourceTotals.questionCount,
+      totalContextGroups: sourceTotals.contextGroupCount,
+      contextFragments: sourceTotals.contextFragmentCount,
+      classifiedQuestions: sourceTotals.classifiedQuestionCount,
       unclassified2023Questions: 0,
       contextImage: contextImageState,
       questionImage: questionImageState,

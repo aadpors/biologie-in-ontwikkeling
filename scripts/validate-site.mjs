@@ -31,24 +31,20 @@ assert.ok(discoveredExamYears.size > 0, 'Geen examen-PDF’s gevonden');
 for (const year of discoveredExamYears) {
   assert.ok(examYears.has(year), `Meerkeuzevragen voor beschikbaar examenjaar ${year} ontbreken`);
 }
-// BioScope v13: validate the normalized dataset built from Examenverwerker 0.19.
-const sourceDataset = JSON.parse(fs.readFileSync('exam-data/bioscope-2023-2026.json', 'utf8'));
-const sourceTotals = sourceDataset.totals;
+// BioScope: validate the growing normalized dataset built from published Examenverwerker exams.
+const sourceDataset = JSON.parse(fs.readFileSync('exam-data/bioscope-examenoefenen.json', 'utf8'));
+const sourceTotals = sourceDataset.totals || {};
+const officialContextTitles = JSON.parse(fs.readFileSync('scripts/exam-context-titles.json', 'utf8'));
 assert.equal(sourceDataset.schemaVersion, '1.0', 'Onbekende schema-versie van de oefendatabase');
-assert.equal(sourceDataset.source.branch, 'bouw/examenverwerker-0.19-voorzichtig', 'De oefendatabase moet uit de actieve Examenverwerker-bron komen');
-assert.equal(sourceDataset.source.commit, '5d97a346394848f0079e6dd48cc83abf8022c629', 'De gebruikte bronversie moet reproduceerbaar zijn');
-assert.equal(sourceDataset.source.manifestFileCount, 4772, 'Het bronmanifest wijkt af van de gecontroleerde inventaris');
-assert.deepEqual(sourceTotals, {
-  examCount: 16,
-  questionCount: 691,
-  contextFragmentCount: 346,
-  contextGroupCount: 97,
-  questionImageCount: 691,
-  classifiedQuestionCount: 691,
-  unclassifiedQuestionCount: 0,
-  questionTypeMismatchCount: 19
-}, 'De omvang van de nieuwe oefendatabase wijkt af van de gecontroleerde inventaris');
+assert.equal(sourceDataset.source.branch, 'bouw/examenverwerker-0.19-voorzichtig', 'De oefendatabase moet uit de vaste Examenverwerker-synchronisatiebranch komen');
+assert.match(sourceDataset.source.commit || '', /^[0-9a-f]{40}$/i, 'De broncommit moet exact vastgelegd zijn');
+assert.ok(Number.isInteger(sourceDataset.source.manifestFileCount) && sourceDataset.source.manifestFileCount > 0,
+  'Het bronmanifest moet een positieve, gecontroleerde bestandsinventaris bevatten');
+assert.equal(sourceTotals.examCount, sourceDataset.exams.length, 'Het examenaantal in de totalen wijkt af');
+assert.equal(sourceTotals.questionCount, sourceDataset.questions.length, 'Het vraagaantal in de totalen wijkt af');
+assert.equal(sourceTotals.contextGroupCount, sourceDataset.contextGroups.length, 'Het aantal contextgroepen in de totalen wijkt af');
 
+const sourceCommitPath = '/' + sourceDataset.source.commit + '/';
 const sourceQuestionById = new Map();
 for (const question of sourceDataset.questions) {
   assert.ok(question.id && !sourceQuestionById.has(question.id), 'Ontbrekend of dubbel vraag-ID: ' + question.id);
@@ -61,47 +57,64 @@ for (const question of sourceDataset.questions) {
     question.id + ': maximumscore ontbreekt');
   assert.ok(Array.isArray(question.questionImages) && question.questionImages.length === 1,
     question.id + ': definitief vraagfragment ontbreekt');
-  assert.ok(question.questionImages[0].url.startsWith('https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/'),
-    question.id + ': vraagafbeelding verwijst niet naar de vastgelegde bron');
+  assert.ok(question.questionImages[0].url.includes(sourceCommitPath),
+    question.id + ': vraagafbeelding verwijst niet naar de vastgelegde broncommit');
   assert.ok(question.contextGroupId, question.id + ': contextgroep ontbreekt');
-  assert.ok(question.classification && ['classified', 'not_classified'].includes(question.classification.status),
-    question.id + ': classificatiestatus ontbreekt');
+  assert.ok(question.classification && question.classification.status === 'classified',
+    question.id + ': gepubliceerde vraag heeft geen volledige rubricering');
+  assert.ok(question.classification.theme && question.classification.concept && question.classification.end,
+    question.id + ': thema, concept of eindterm ontbreekt');
+  assert.ok([
+    'teacher-reviewed', 'legacy-curated-rubric',
+    'reviewed-rubric-2023', 'existing-rubric-2024-2026'
+  ].includes(question.classification.source),
+    question.id + ': rubricering heeft geen toegestane gecontroleerde herkomst');
   if (question.correctAnswerLetter) {
     assert.ok(question.interactionType === 'meerkeuze' && /^[A-F]$/.test(question.correctAnswerLetter),
       question.id + ': automatische nakijking mag alleen een eenduidige antwoordletter gebruiken');
   }
 }
-assert.equal(sourceQuestionById.size, 691, 'Niet alle 691 vragen hebben een uniek ID');
+assert.equal(sourceQuestionById.size, sourceDataset.questions.length, 'Niet alle vragen hebben een uniek ID');
 
-// Closed-answer forms are source evidence, not something to infer from the answer model.
+// Gesloten antwoordvormen moeten expliciet uit de bron of de docentcontrole komen.
 const closedQuestions = sourceDataset.questions.filter(question => question.interactionType === 'gesloten');
-const explicitClosedForms = closedQuestions.filter(question =>
-  typeof question.closedAnswerForm === 'string' && question.closedAnswerForm.trim());
-const unspecifiedClosedForms = closedQuestions.filter(question => !question.closedAnswerForm);
-assert.equal(closedQuestions.length, 93, 'Het aantal gesloten interacties wijkt af van de gecontroleerde inventaris');
-assert.equal(explicitClosedForms.length, 93, 'Het aantal expliciet vastgelegde gesloten antwoordvormen wijkt af');
-assert.equal(explicitClosedForms.filter(question => Number.isInteger(question.closedAnswerItemCount )).length, 93, 'Alle brongecontroleerde gesloten antwoordvormen moeten een bevestigd aantal onderdelen hebben');
-assert.ok(explicitClosedForms.every(question => question.closedAnswerItemCount >= 2 && question.closedAnswerItemCount <= 4), 'Het aantal onderdelen van een gesloten antwoordvorm moet brongecontroleerd tussen twee en vier liggen');
-assert.equal(unspecifiedClosedForms.length, 0, 'Alle gesloten antwoordvormen moeten brongecontroleerd zijn');
-assert.ok(explicitClosedForms.every(question => question.closedAnswerForm.trim()),
-  'Een expliciete gesloten antwoordvorm mag niet leeg zijn');
-const vwo2025t2q24 = sourceQuestionById.get('vwo-2025-t2-q24');
-assert.equal(vwo2025t2q24.questionType, 'gesloten', 'De oorspronkelijke vraagtypebron moet behouden blijven');
-assert.equal(vwo2025t2q24.answerKind, 'open', 'De oorspronkelijke antwoordtypebron moet behouden blijven');
-assert.equal(vwo2025t2q24.interactionType, 'open', 'Een vraag met verplichte inhoudelijke toelichting moet als open respons worden aangeboden');
+const unspecifiedClosedForms = closedQuestions.filter(question =>
+  typeof question.closedAnswerForm !== 'string' || !question.closedAnswerForm.trim() ||
+  !Number.isInteger(question.closedAnswerItemCount) || question.closedAnswerItemCount < 1
+);
+assert.equal(unspecifiedClosedForms.length, 0, 'Alle gesloten antwoordvormen en aantallen onderdelen moeten zijn gecontroleerd');
 
 const sourceGroupById = new Map();
 const groupMembership = [];
 let sourceFragmentCount = 0;
 for (const group of sourceDataset.contextGroups) {
   assert.ok(group.id && !sourceGroupById.has(group.id), 'Ontbrekend of dubbel contextgroep-ID: ' + group.id);
+  if (!group.standalone) {
+    const contextNumber = Number((group.id.match(/-context-(\d+)$/) || [])[1] || 0);
+    const expectedTitle = officialContextTitles[group.examId]?.[contextNumber - 1];
+    if (expectedTitle) {
+      assert.equal(group.title, expectedTitle, group.id + ': contexttitel wijkt af van de officiële opgavekop');
+    } else {
+      assert.ok(group.title && !/^(?:automatisch contextvoorstel|context bij vragen|handmatig geselecteerde context|titel niet beschikbaar)/i.test(group.title) && group.title.toLowerCase() !== "context",
+        group.id + ': nieuwe context heeft nog geen docentbevestigde inhoudelijke titel');
+    }
+    assert.equal(group.description, '', group.id + ': interne bronbeschrijving hoort niet in de leerlingdataset');
+  } else {
+    assert.match(group.title || '', /^Losse vraag \d+$/, group.id + ': zelfstandige vraag heeft geen leerlingvriendelijke titel');
+  }
   sourceGroupById.set(group.id, group);
-  assert.ok(Array.isArray(group.fragments) && group.fragments.length > 0, group.id + ': contextfragmenten ontbreken');
+  assert.ok(Array.isArray(group.fragments), group.id + ': fragmentlijst ontbreekt');
   assert.ok(Array.isArray(group.questionIds) && group.questionIds.length > 0, group.id + ': vragen ontbreken');
+  if (group.standalone) {
+    assert.equal(group.fragments.length, 0, group.id + ': zelfstandige vragen mogen geen contextfragmenten claimen');
+    assert.equal(group.questionIds.length, 1, group.id + ': zelfstandige groep moet precies één vraag bevatten');
+  } else {
+    assert.ok(group.fragments.length > 0, group.id + ': contextfragmenten ontbreken');
+  }
   sourceFragmentCount += group.fragments.length;
   for (const fragment of group.fragments) {
-    assert.ok(fragment.imageUrl.startsWith('https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/'),
-      group.id + ': contextafbeelding verwijst niet naar de vastgelegde bron');
+    assert.ok(fragment.imageUrl.includes(sourceCommitPath),
+      group.id + ': contextafbeelding verwijst niet naar de vastgelegde broncommit');
   }
   for (const questionId of group.questionIds) {
     const question = sourceQuestionById.get(questionId);
@@ -110,39 +123,23 @@ for (const group of sourceDataset.contextGroups) {
     groupMembership.push(questionId);
   }
 }
-assert.equal(sourceGroupById.size, 97, 'De contextindeling moet 97 groepen bevatten');
-assert.equal(sourceFragmentCount, 346, 'Alle 346 beoordeelde contextfragmenten moeten behouden blijven');
-assert.equal(groupMembership.length, 691, 'Iedere vraag moet aan een contextgroep zijn gekoppeld');
-assert.equal(new Set(groupMembership).size, 691, 'Een vraag mag niet dubbel in meerdere contextgroepen voorkomen');
+assert.equal(sourceGroupById.size, sourceDataset.contextGroups.length, 'Contextgroep-ID’s zijn niet uniek');
+assert.equal(sourceTotals.contextFragmentCount, sourceFragmentCount, 'Het aantal contextfragmenten wijkt af');
+assert.equal(groupMembership.length, sourceDataset.questions.length, 'Iedere vraag moet aan een contextgroep zijn gekoppeld');
+assert.equal(new Set(groupMembership).size, sourceDataset.questions.length, 'Een vraag mag niet dubbel in meerdere contextgroepen voorkomen');
 assert.deepEqual(new Set(groupMembership), new Set(sourceQuestionById.keys()), 'Niet alle vragen zijn in de contextgroepen opgenomen');
 
 const classifiedQuestions = sourceDataset.questions.filter(question => question.classification.status === 'classified');
-const unclassifiedQuestions = sourceDataset.questions.filter(question => question.classification.status === 'not_classified');
-assert.equal(classifiedQuestions.length, 691, 'De brongecontroleerde rubricering moet 691 vragen bevatten');
-assert.equal(unclassifiedQuestions.length, 0, 'De 0 nog niet thematisch ingedeelde vragen uit 2023 moeten expliciet open blijven');
-assert.ok(unclassifiedQuestions.every(question => question.year === 2023), 'Alleen vragen uit 2023 mogen nog niet thematisch ingedeeld zijn');
-assert.ok(classifiedQuestions.every(question => question.year >= 2024 || (question.year === 2023 && question.classification.source === 'reviewed-rubric-2023')), 'Rubriceringen uit 2023 moeten expliciet brongecontroleerd zijn');
-assert.equal(sourceDataset.questions.filter(question => question.classificationConflict).length, 19,
-  'De 19 verschillen tussen vraagtype- en antwoordtypevelden moeten zichtbaar in de brondata-audit blijven');
+const unclassifiedQuestions = sourceDataset.questions.filter(question => question.classification.status !== 'classified');
+assert.equal(classifiedQuestions.length, sourceDataset.questions.length, 'Iedere gepubliceerde vraag moet gerubriceerd zijn');
+assert.equal(unclassifiedQuestions.length, 0, 'Een ongeclassificeerde vraag mag niet online worden gepubliceerd');
+assert.equal(sourceTotals.classifiedQuestionCount, classifiedQuestions.length, 'Het aantal rubriceringen in de totalen wijkt af');
+assert.equal(sourceTotals.unclassifiedQuestionCount, unclassifiedQuestions.length, 'Het aantal ongeclassificeerde vragen in de totalen wijkt af');
+assert.equal(sourceTotals.questionImageCount, sourceDataset.questions.length, 'Niet iedere vraag heeft precies één afbeelding');
+assert.equal(sourceTotals.questionTypeMismatchCount,
+  sourceDataset.questions.filter(question => question.classificationConflict).length,
+  'De brondata-audit van vraagtypeverschillen wijkt af');
 
-const sourceDocumentCounts = {};
-for (const exam of sourceDataset.exams) {
-  const types = new Set((exam.sourceDocuments || []).map(document => document.type));
-  assert.ok(types.has('opgaven') && types.has('correctievoorschrift'),
-    exam.examId + ': origineel examen of correctievoorschrift ontbreekt');
-  for (const document of exam.sourceDocuments || []) {
-    assert.ok(document.url.startsWith('https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/'),
-      exam.examId + ': PDF-link verwijst niet naar de vastgelegde bron');
-    sourceDocumentCounts[document.type] = (sourceDocumentCounts[document.type] || 0) + 1;
-  }
-}
-assert.equal(sourceDocumentCounts.opgaven, 16, 'Alle originele opgaven-PDF’s moeten behouden blijven');
-assert.equal(sourceDocumentCounts.correctievoorschrift, 16, 'Alle correctievoorschriften moeten behouden blijven');
-assert.equal(sourceDocumentCounts.aanvulling_correctievoorschrift, 2, 'De twee aanvullingen op correctievoorschriften moeten behouden blijven');
-assert.equal(sourceDocumentCounts.uitwerkbijlage, 2, 'De twee uitwerkbijlagen moeten behouden blijven');
-
-assert.ok(examPage.includes('exam-data/bioscope-2023-2026.json'), 'De oefenmodule moet de nieuwe genormaliseerde database laden');
-assert.ok(!examPage.includes('exam-data/claude-2024-2026/'), 'De oefenmodule mag de afgekeurde Claude-export niet meer laden');
 assert.ok(!/<iframe\b/i.test(examPage), 'De oefenmodule mag geen iframe/frame-in-frame gebruiken');
 assert.ok(examPage.includes('id="groupDots"') && examPage.includes('context-fragments'),
   'De oefenmodule moet contextgroepen met hun afzonderlijke contextfragmenten tonen');
@@ -152,8 +149,13 @@ assert.ok(examPage.includes('value="2023"') && examPage.includes('value="geslote
   'De filters moeten 2023 en gesloten vragen ondersteunen');
 assert.ok(examPage.includes('questionImages') && examPage.includes('answerText') && examPage.includes('sourceDocuments'),
   'De module moet de nieuwe vraagafbeeldingen, antwoordmodellen en brondocumenten gebruiken');
-assert.ok(examPage.includes('Volledige uitwerkbijlage (PDF)') && examPage.includes('Aanvulling correctievoorschrift (PDF)'),
-  'De module moet aanwezige uitwerkbijlagen en aanvullingen kunnen aanbieden');
+const sourceDocumentTypes = new Set(sourceDataset.exams.flatMap(exam =>
+  (exam.sourceDocuments || []).map(document => document.type)
+));
+assert.ok(sourceDocumentTypes.has('uitwerkbijlage') && sourceDocumentTypes.has('aanvulling_correctievoorschrift'),
+  'De bronset moet aanwezige uitwerkbijlagen en aanvullingen bevatten');
+assert.ok(examPage.includes('function sourceLinks(q)') && examPage.includes('const docs=q.sourceDocuments||[]'),
+  'De leerlingmodule moet beschikbare brondocumenten bij de vragen kunnen aanbieden');
 
 const sortKey = question => [Number(question.year), Number(question.period), Number(question.n), question.level].join("|");
 const sortedExamQuestions = [...examQuestions].sort((a, b) =>
@@ -194,7 +196,7 @@ const allQuestionKeys = [...examQuestions, ...openExamQuestions].map(q => [q.lev
 assert.equal(new Set(allQuestionKeys).size, allQuestionKeys.length, 'Een examenvraag staat dubbel als open en/of meerkeuzevraag');
 assert.ok(openExamQuestions.length > 0, 'Geen open vragen uit de volledige examenextractie gevonden');
 
-assert.ok(examPage.includes('Volledige uitwerkbijlage'), 'Frontend biedt geen link naar de volledige uitwerkbijlage');
+assert.ok(sourceDocumentTypes.has('uitwerkbijlage') && examPage.includes('doc.label'), 'De leerlingmodule moet beschikbare uitwerkbijlagen via de documentlinks kunnen aanbieden');
 for (const [index, question] of [...examQuestions, ...openExamQuestions].entries()) {
   for (const attachment of question.attachmentPdfs || []) {
     assert.equal(typeof attachment, 'string', `examenvraag ${index + 1}: ongeldige uitwerkbijlageverwijzing`);

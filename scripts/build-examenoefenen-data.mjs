@@ -10,19 +10,22 @@ if (!sourceRootArg || !sourceCommit) {
 }
 
 const sourceRoot = path.resolve(sourceRootArg);
-const outputPath = path.resolve(outputArg || "exam-data/bioscope-2023-2026.json");
+const outputPath = path.resolve(outputArg || "exam-data/bioscope-examenoefenen.json");
 const repository = process.env.EXAM_DATA_REPOSITORY || "aadpors/biologie-in-ontwikkeling";
 const sourceBranch = process.env.EXAM_DATA_SOURCE_BRANCH || "bouw/examenverwerker-0.19-voorzichtig";
 const rubricPath = path.resolve("scripts/exam-rubricering.json");
+const contextTitlesPath = path.resolve("scripts/exam-context-titles.json");
 const manifestPath = path.join(sourceRoot, "sync-manifest.json");
 const learningPath = path.join(sourceRoot, "learning", "examenverwerker-leerdataset.json");
 
 const manifestText = fs.readFileSync(manifestPath, "utf8");
 const learningText = fs.readFileSync(learningPath, "utf8");
 const rubricText = fs.readFileSync(rubricPath, "utf8");
+const contextTitlesText = fs.readFileSync(contextTitlesPath, "utf8");
 const manifest = JSON.parse(manifestText);
 const learning = JSON.parse(learningText);
 const rubric = JSON.parse(rubricText);
+const contextTitles = JSON.parse(contextTitlesText);
 
 function gitBlobSha(content) {
   const bytes = Buffer.from(content, "utf8");
@@ -277,15 +280,43 @@ const closedAnswerItemCountOverrides = {
   }
 };
 const examOrder = { havo: 0, vwo: 1 };
-const sourceExams = [...learning.exams].sort((a, b) =>
-  examOrder[a.metadata.level] - examOrder[b.metadata.level] ||
-  a.metadata.year - b.metadata.year ||
-  a.metadata.period - b.metadata.period
-);
-assert.equal(manifest.file_count, 4772, "De gebruikte broninventaris wijkt af; controleer of de volledige synchronisatiebranch is uitgecheckt");
+const sourceExams = [...learning.exams]
+  .filter(exam =>
+    exam.steps?.publicatie?.status === "complete" &&
+    exam.steps?.publicatie?.evidence?.published === true
+  )
+  .sort((a, b) =>
+    examOrder[a.metadata.level] - examOrder[b.metadata.level] ||
+    a.metadata.year - b.metadata.year ||
+    a.metadata.period - b.metadata.period
+  );
+assert.ok(sourceExams.length > 0, "Er zijn geen volledig gepubliceerde examens in de leerdataset");
+assert.ok(Number.isInteger(manifest.file_count) && manifest.file_count > 0, "Het bronmanifest heeft geen geldige bestandsinventaris");
 assert.equal(manifest.files.length, manifest.file_count, "Het bronmanifest bevat niet het opgegeven aantal bestanden");
-assert.equal(sourceExams.length, 16, "De gepubliceerde bronset moet zestien volledig verwerkte examens bevatten");
-assert.equal(rubricByKey.size, 691, "De rubricering moet 691 unieke vraagkoppelingen bevatten");
+assert.equal(new Set(manifest.files.map(file => file.path)).size, manifest.files.length,
+  "Het bronmanifest bevat dubbele bestandspaden");
+
+const publishedExamKeys = [...new Set(sourceExams.map(exam => exam.exam_key))].sort();
+const publishedKeySet = new Set(publishedExamKeys);
+const publishedFiles = manifest.files
+  .filter(file => {
+    const match = file.path.match(/\/exams\/([^/]+)\//);
+    return match && publishedKeySet.has(match[1]);
+  })
+  .map(file => ({ path: file.path, sha256: file.sha256 }))
+  .sort((a, b) => a.path.localeCompare(b.path));
+const publishedExamContent = sourceExams.map(exam => ({
+  exam_key: exam.exam_key,
+  metadata: exam.metadata,
+  documents: exam.documents,
+  steps: Object.fromEntries([
+    "opgaven_analyse", "antwoorden", "relaties", "rubricering",
+    "opgaven_fragments", "snippets"
+  ].map(key => [key, exam.steps?.[key]?.evidence || null]))
+}));
+const publishedFingerprint = createHash("sha256")
+  .update(JSON.stringify({ exams: publishedExamContent, files: publishedFiles, rubricSha: gitBlobSha(rubricText), contextTitlesSha: gitBlobSha(contextTitlesText) }))
+  .digest("hex");
 
 const exams = [];
 const contextGroups = [];
@@ -326,8 +357,8 @@ for (const exam of sourceExams) {
     return (order[a.type] ?? 9) - (order[b.type] ?? 9);
   });
 
-  const contextRecords = exam.steps.snippets.evidence.contexts || [];
-  const contextSelections = exam.steps.opgaven_fragments.evidence.stitched_selections
+  const contextRecords = exam.steps?.snippets?.evidence?.contexts || [];
+  const contextSelections = (exam.steps?.opgaven_fragments?.evidence?.stitched_selections || [])
     .filter(selection => selection.type === "context");
   assert.equal(contextRecords.length, contextSelections.length, examId + ": contextrecords en contextselecties verschillen");
 
@@ -338,6 +369,7 @@ for (const exam of sourceExams) {
     assert.ok(fileSet.has(relativePath), examId + ": contextafbeelding ontbreekt: " + relativePath);
     return {
       id: record.id,
+      title: String(record.title || "").trim(),
       questionNumbers: [...(selection.question_numbers || [])].sort((a, b) => a - b),
       pageNumber: selection.page_number ?? null,
       top: selection.top ?? null,
@@ -368,6 +400,12 @@ for (const exam of sourceExams) {
     questionNumbers: [...new Set(items.flatMap(item => item.questionNumbers))].sort((a, b) => a - b)
   })).sort((a, b) => a.questionNumbers[0] - b.questionNumbers[0]);
 
+  const officialContextTitles = contextTitles[examId];
+  if (officialContextTitles) {
+    assert.equal(officialContextTitles.length, groupedFragments.length,
+      examId + ": het aantal officiële contexttitels komt niet overeen met het aantal contextgroepen");
+  }
+
   const groupIdByQuestion = new Map();
   const examGroups = groupedFragments.map((group, index) => {
     const id = examKey + "-context-" + pad(index + 1);
@@ -375,6 +413,9 @@ for (const exam of sourceExams) {
       assert.ok(!groupIdByQuestion.has(number), examId + ": vraag " + number + " hoort bij meerdere contextgroepen");
       groupIdByQuestion.set(number, id);
     }
+    const title = officialContextTitles?.[index] || group.fragments[0]?.title || "";
+    assert.ok(title && !/^(?:automatisch contextvoorstel|context bij vragen|handmatig geselecteerde context|titel niet beschikbaar)/i.test(title) && title.toLowerCase() !== "context",
+      examId + ": context " + (index + 1) + " heeft nog geen herkenbare inhoudelijke titel");
     return {
       id,
       examKey,
@@ -382,9 +423,8 @@ for (const exam of sourceExams) {
       level: metadata.level,
       year: metadata.year,
       period: metadata.period,
-      title: "Context bij vragen " + rangeLabel(group.questionNumbers),
-      description: "Oorspronkelijke examencontext · " + group.fragments.length +
-        " contextfragment" + (group.fragments.length === 1 ? "" : "en"),
+      title,
+      description: "",
       questionNumbers: group.questionNumbers,
       questionIds: [],
       sourcePages: [...new Set(group.fragments.map(fragment => fragment.pageNumber)
@@ -393,9 +433,31 @@ for (const exam of sourceExams) {
     };
   });
 
-  const analyses = new Map(exam.steps.opgaven_analyse.evidence.questions
+  const analyses = new Map((exam.steps?.opgaven_analyse?.evidence?.questions || [])
     .map(question => [question.question_number, question]));
-  const answerQuestions = exam.steps.antwoorden.evidence.questions || [];
+  const answerQuestions = exam.steps?.antwoorden?.evidence?.questions || [];
+  const rubricAssignments = new Map(
+    (exam.steps?.rubricering?.evidence?.questions || [])
+      .map(item => [Number(item.question_number), item])
+  );
+  // Niet iedere examenvraag heeft een afzonderlijk contextfragment. Houd ook
+  // die vragen oefenbaar door ze in een expliciete zelfstandige groep te plaatsen.
+  for (const answer of answerQuestions) {
+    const number = Number(answer.question_number);
+    if (!groupIdByQuestion.has(number)) {
+      const id = examKey + "-standalone-" + pad(number);
+      groupIdByQuestion.set(number, id);
+      examGroups.push({
+        id, examKey, examId,
+        level: metadata.level, year: metadata.year, period: metadata.period,
+        title: "Losse vraag " + number,
+        description: "",
+        questionNumbers: [number], questionIds: [], sourcePages: [], fragments: [],
+        standalone: true
+      });
+    }
+  }
+  examGroups.sort((a, b) => a.questionNumbers[0] - b.questionNumbers[0]);
   for (const answer of answerQuestions) {
     const number = answer.question_number;
     const analysis = analyses.get(number);
@@ -438,7 +500,24 @@ for (const exam of sourceExams) {
 
     const rubricKey = (metadata.level === "havo" ? "ha" : "vw") +
       String(metadata.year).slice(-2) + "t" + metadata.period + "-" + number;
-    const rubricItem = rubricByKey.get(rubricKey);
+    const rubricItem = rubricAssignments.get(Number(number)) || rubricByKey.get(rubricKey);
+    if (!rubricItem || !rubricItem.theme || !rubricItem.concept || !rubricItem.end) {
+      throw new Error(examId + ": vraag " + number + " is gepubliceerd zonder volledige thema-/eindtermrubricering");
+    }
+    if (["docent-review", "legacy-curated-rubric"].includes(rubricItem.source) && rubricItem.reviewed !== true) {
+      throw new Error(examId + ": vraag " + number + " heeft een rubricering die nog niet is bevestigd");
+    }
+    if (rubricItem.source && !["docent-review", "legacy-curated-rubric"].includes(rubricItem.source)) {
+      throw new Error(examId + ": vraag " + number + " heeft een onbekende rubriceringsherkomst");
+    }
+    if (rubricItem.source === "automatic-keyword-suggestion") {
+      throw new Error(examId + ": vraag " + number + " bevat alleen een automatische suggestie en is niet docentbevestigd");
+    }
+    const classificationSource = rubricItem.source === "docent-review"
+      ? "teacher-reviewed"
+      : rubricItem.source === "legacy-curated-rubric"
+        ? "legacy-curated-rubric"
+        : metadata.year === 2023 ? "reviewed-rubric-2023" : "existing-rubric-2024-2026";
     const questionId = examId + "-q" + pad(number);
     const contextGroupId = groupIdByQuestion.get(number);
     assert.ok(contextGroupId, examId + ": vraag " + number + " heeft geen contextgroep");
@@ -470,7 +549,7 @@ for (const exam of sourceExams) {
         theme: rubricItem.theme,
         concept: rubricItem.concept,
         end: rubricItem.end || null,
-        source: metadata.year === 2023 ? "reviewed-rubric-2023" : "existing-rubric-2024-2026"
+        source: classificationSource
       } : {
         status: "not_classified",
         theme: null,
@@ -510,32 +589,27 @@ for (const exam of sourceExams) {
   });
 }
 
-assert.equal(questions.length, 691, "Verwacht 691 vragen");
-assert.equal(contextFragmentCount, 346, "Verwacht 346 contextfragmenten");
-assert.equal(contextGroups.length, 97, "Verwacht 97 logische contextgroepen");
-assert.equal(questions.filter(question => question.classification.status === "classified").length, 691);
-assert.equal(questions.filter(question => question.classification.status === "not_classified").length, 0);
+assert.ok(questions.length > 0, "De gepubliceerde dataset bevat geen vragen");
+const classifiedQuestionCount = questions.filter(question => question.classification.status === "classified").length;
+const unclassifiedQuestionCount = questions.filter(question => question.classification.status !== "classified").length;
+assert.equal(unclassifiedQuestionCount, 0, "Een gepubliceerd examen bevat vragen zonder rubricering");
 const closedInteractions = questions.filter(question => question.interactionType === "gesloten");
-assert.equal(closedInteractions.filter(question => question.closedAnswerForm).length, 93,
-  "Verwacht 93 brongecontroleerde gesloten antwoordvormen");
-assert.equal(closedInteractions.filter(question => !question.closedAnswerForm).length, 0,
+assert.equal(closedInteractions.filter(question => question.closedAnswerForm).length, closedInteractions.length,
   "Alle gesloten antwoordvormen moeten brongecontroleerd zijn");
-assert.equal(questionTypeMismatchCount, 19);
-assert.equal(questions.filter(question => question.questionImages.length === 1).length, 691);
+assert.equal(questions.filter(question => question.questionImages.length === 1).length, questions.length,
+  "Iedere vraag moet precies één geselecteerde vraagafbeelding hebben");
 const groupedQuestionIds = contextGroups.flatMap(group => group.questionIds);
 assert.equal(groupedQuestionIds.length, questions.length, "Niet iedere vraag is aan een contextgroep gekoppeld");
 assert.equal(new Set(groupedQuestionIds).size, questions.length, "Een vraag is dubbel in contextgroepen opgenomen");
 assert.deepEqual(new Set(groupedQuestionIds), new Set(questions.map(question => question.id)), "Contextgroepen en vraaginventaris zijn niet gelijk");
 const documentCounts = {};
 for (const exam of exams) for (const document of exam.sourceDocuments) documentCounts[document.type] = (documentCounts[document.type] || 0) + 1;
-assert.equal(documentCounts.opgaven, 16, "Niet alle originele opgavenbestanden zijn gekoppeld");
-assert.equal(documentCounts.correctievoorschrift, 16, "Niet alle correctievoorschriften zijn gekoppeld");
-assert.equal(documentCounts.aanvulling_correctievoorschrift, 2, "De twee aanvullingen op correctievoorschriften ontbreken");
-assert.equal(documentCounts.uitwerkbijlage, 2, "De twee uitwerkbijlagen ontbreken");
+assert.equal(documentCounts.opgaven, exams.length, "Niet ieder gepubliceerd examen heeft een origineel opgavenbestand");
+assert.equal(documentCounts.correctievoorschrift, exams.length, "Niet ieder gepubliceerd examen heeft een correctievoorschrift");
 
 const bundle = {
   schemaVersion: "1.0",
-  dataVersion: process.env.EXAM_DATA_VERSION || "2026-12-12-v26",
+  dataVersion: process.env.EXAM_DATA_VERSION || (new Date().toISOString().slice(0, 10) + "-" + sourceCommit.slice(0, 7)),
   source: {
     repository,
     branch: sourceBranch,
@@ -543,10 +617,15 @@ const bundle = {
     manifestPath: "examenverwerker/0.19/synced-data/sync-manifest.json",
     manifestSha: gitBlobSha(manifestText),
     manifestFileCount: manifest.file_count,
+    publishedFingerprint,
+    publishedExamKeys,
     learningDatasetPath: "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
     learningDatasetSha: gitBlobSha(learningText),
     rubricPath: "scripts/exam-rubricering.json",
-    rubricSha: gitBlobSha(rubricText)
+    rubricSha: gitBlobSha(rubricText),
+    contextTitlesPath: "scripts/exam-context-titles.json",
+    contextTitlesSha: gitBlobSha(contextTitlesText),
+    rubricStepPath: "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json"
   },
   totals: {
     examCount: exams.length,
@@ -554,8 +633,8 @@ const bundle = {
     contextFragmentCount,
     contextGroupCount: contextGroups.length,
     questionImageCount: questions.reduce((sum, question) => sum + question.questionImages.length, 0),
-    classifiedQuestionCount: questions.filter(question => question.classification.status === "classified").length,
-    unclassifiedQuestionCount: questions.filter(question => question.classification.status === "not_classified").length,
+    classifiedQuestionCount,
+    unclassifiedQuestionCount,
     questionTypeMismatchCount
   },
   audit: {
@@ -565,8 +644,10 @@ const bundle = {
     contextFragmentIdsMatchReviewedContextRecords: true,
     questionAndAnswerRecordsJoinedByQuestionNumber: true,
     allQuestionNumbersBelongToExactlyOneContextGroup: true,
-    themeRubricExactMatches: 691,
-    unclassified2023Questions: 0,
+    themeRubricExactMatches: classifiedQuestionCount,
+    unclassified2023Questions: questions.filter(question =>
+      question.year === 2023 && question.classification.status !== "classified"
+    ).length,
     answerTypeConflictsPreserved: true,
     automaticGradingOnlyForSingleLetterAnswers: true,
     questionImageOverrides: {
