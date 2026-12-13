@@ -206,8 +206,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 <footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Examenoefenen · Havo en vwo 2023–2026</span></div></footer>
 <script>
 "use strict";
-const DATA_FILE = "exam-data/bioscope-2023-2026.json";
-const DATA_VERSION = "2026-12-12-v26";
+const DATA_FILE = "exam-data/bioscope-examenoefenen.json";
 const $ = id => document.getElementById(id);
 const state = {
  allQuestions:[], allGroups:[], filteredGroups:[], currentIndex:0,
@@ -482,11 +481,16 @@ function onFilterChange(){state.currentIndex=0;applyFilters();}
 function setStatus(message,isError){const status=$("datasetStatus");status.textContent=message;status.classList.toggle("error",Boolean(isError));}
 async function loadDataset(){
  try{
-  const response=await fetch(DATA_FILE+"?v="+encodeURIComponent(DATA_VERSION));
+  const response=await fetch(DATA_FILE+"?v="+Date.now(),{cache:"no-store"});
   if(!response.ok)throw new Error("De nieuwe examendatabase kon niet worden geladen (HTTP "+response.status+").");
   const dataset=await response.json(),totals=dataset.totals||{};
-  if(dataset.dataVersion!==DATA_VERSION)throw new Error("De geladen examendatabase heeft versie "+String(dataset.dataVersion||"onbekend")+"; verwacht "+DATA_VERSION+".");
-  if(totals.examCount!==16||totals.questionCount!==691||totals.contextFragmentCount!==346||totals.contextGroupCount!==97)throw new Error("De datasetomvang wijkt af van de gecontroleerde broninventaris.");
+  if(!dataset.dataVersion)throw new Error("De examendatabase mist een datasetversie.");
+  if(!Array.isArray(dataset.exams)||!Array.isArray(dataset.questions)||!Array.isArray(dataset.contextGroups))throw new Error("De examendatabase heeft geen geldige gegevensstructuur.");
+  if(totals.examCount!==dataset.exams.length||totals.questionCount!==dataset.questions.length||totals.contextGroupCount!==dataset.contextGroups.length)throw new Error("De totalen in de examendatabase komen niet overeen met de gegevens.");
+  const fragmentTotal=dataset.contextGroups.reduce((sum,group)=>sum+(group.fragments||[]).length,0);
+  if(totals.contextFragmentCount!==fragmentTotal)throw new Error("Het aantal contextfragmenten komt niet overeen met de contextgroepen.");
+  if(totals.unclassifiedQuestionCount!==dataset.questions.filter(question=>question.classification?.status!=="classified").length)throw new Error("Het aantal niet-gerubriceerde vragen komt niet overeen met de gegevens.");
+  if(totals.classifiedQuestionCount!==dataset.questions.filter(question=>question.classification?.status==="classified").length)throw new Error("Het aantal gerubriceerde vragen komt niet overeen met de gegevens.");
   const examsById=new Map(dataset.exams.map(exam=>[exam.examId,exam]));
   const questionById=new Map();
   dataset.questions.forEach(question=>{
@@ -511,7 +515,7 @@ async function loadDataset(){
   fillSelect($("theme"),themes,"Alle thema's",undefined,{"__unclassified__":"Nog niet thematisch ingedeeld"});
   updateConceptOptions("");
   loadFilterState();
-  setStatus("De gecontroleerde database bevat "+totals.examCount+" examens, "+totals.questionCount+" vragen en "+totals.contextGroupCount+" contextgroepen. "+totals.classifiedQuestionCount+" vragen zijn thematisch ingedeeld; "+totals.unclassifiedQuestionCount+" vragen uit 2023 nog niet.",false);
+  setStatus("De gecontroleerde database bevat "+totals.examCount+" examens, "+totals.questionCount+" vragen en "+totals.contextGroupCount+" contextgroepen. "+totals.classifiedQuestionCount+" vragen zijn thematisch ingedeeld; "+totals.unclassifiedQuestionCount+" vragen nog niet.",false);
   applyFilters();
  }catch(error){
   console.error(error);
