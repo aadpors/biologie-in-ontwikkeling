@@ -44,14 +44,22 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       filteredQuestions: sourceTotals.questionCount,
       filteredGroups: sourceTotals.contextGroupCount,
       currentIndex: 0
-    }, "De volledige nieuwe database moet met contextgroepen worden geladen");
+    }, "De volledige oefenmodule moet met examencontexten worden geladen");
     assert.match(await page.locator("#filterCount").innerText(),
-      new RegExp(sourceTotals.contextGroupCount + " contextgroepen · " + sourceTotals.questionCount + " vragen"));
+      new RegExp(sourceTotals.contextGroupCount + " contexten · " + sourceTotals.questionCount + " vragen"));
     assert.equal(await page.locator("#groupDots .context-dot").count(), sourceTotals.contextGroupCount,
-      "Elk bolletje moet precies één logische contextgroep voorstellen");
+      "Elk bolletje moet precies één examenopgave voorstellen");
 
     const firstGroup = page.locator(".context-group");
     assert.match(await firstGroup.getAttribute("data-context-id"), /^02bc2c7b77e88f1a4a02-context-01$/);
+    assert.equal(await firstGroup.locator("h2").innerText(), "Rivierdonderpad in de Leidse grachten",
+      "De context moet de inhoudelijke opgavetitel tonen");
+    const visibleStudentText = await page.locator("body").innerText();
+    assert.doesNotMatch(visibleStudentText, /Examenverwerker|database|contextgroep|rubricering|niet ingedeeld|verwerkt/i,
+      "De leerlingweergave mag geen interne verwerkingsinformatie bevatten");
+    assert.ok(sourceDataset.contextGroups.every(group =>
+      typeof group.title === "string" && group.title.trim() && !/^Context bij vragen/i.test(group.title)),
+      "Alle contextgroepen moeten een inhoudelijke titel hebben");
     assert.equal(await firstGroup.locator(".context-fragment").count(), 2,
       "De eerste contextgroep moet beide afzonderlijke contextfragmenten tonen");
     assert.equal(await firstGroup.locator(".question-item").count(), 4,
