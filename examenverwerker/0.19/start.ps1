@@ -1,4 +1,4 @@
-# Examenverwerker 0.19.38 — zelfstandige Windows-startprocedure.
+# Examenverwerker 0.19.39 — zelfstandige Windows-startprocedure.
 # Start de geïntegreerde Examenverwerker op Windows.
 # Python 3.12 wordt bewust gekozen omdat de lokale OCR-engine ONNX Runtime
 # nodig heeft en daarvoor op Windows stabiele Python 3.12-wheels beschikbaar
@@ -33,14 +33,14 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 # Controleer programmaupdates vóór de server start. De updater gebruikt
-# uitsluitend de openbare, vast ingestelde ontwikkelbranch en Python-stdlib.
+# uitsluitend de openbare, vast ingestelde main-branch en Python-stdlib.
 # Bij een oude installatie wordt de updater eerst eenmalig opgehaald.
 $Updater = Join-Path $PSScriptRoot 'examenverwerker\auto_update.py'
 if (-not (Test-Path $Updater)) {
     try {
         $UpdaterDirectory = Split-Path $Updater -Parent
         New-Item -ItemType Directory -Force -Path $UpdaterDirectory | Out-Null
-        $UpdaterUrl = 'https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.19-voorzichtig/examenverwerker/0.19/examenverwerker/auto_update.py?cache=' + [guid]::NewGuid().ToString('N')
+        $UpdaterUrl = 'https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/examenverwerker/0.19/examenverwerker/auto_update.py?cache=' + [guid]::NewGuid().ToString('N')
         Invoke-WebRequest -Uri $UpdaterUrl -OutFile $Updater -TimeoutSec 20 -UseBasicParsing
     }
     catch {
@@ -139,7 +139,7 @@ if (-not $Port) {
 }
 
 Write-Host ''
-Write-Host "Examenverwerker 0.19.38 initialiseren op http://127.0.0.1:$Port"
+Write-Host "Examenverwerker 0.19.39 initialiseren op http://127.0.0.1:$Port"
 Write-Host 'De webpagina opent zodra de server volledig gereed is.'
 Write-Host 'De server sluit automatisch wanneer het laatste browsertabblad wordt gesloten.'
 Write-Host 'Ctrl+C blijft beschikbaar als noodstop.'
