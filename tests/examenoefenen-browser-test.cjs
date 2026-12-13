@@ -184,6 +184,9 @@ fs.mkdirSync("artifacts", { recursive: true });
     assert.deepEqual(inaccessibleDocuments, [], "Alle originele PDF-koppelingen moeten bereikbaar zijn: " + JSON.stringify(inaccessibleDocuments));
 
     // The theme filter is applied to questions within context groups.
+    const availableThemes = await page.locator("#theme option").evaluateAll(options => options.map(option => option.value));
+    assert.ok(availableThemes.includes("Ecologie en ecosystemen"),
+      "Het ecologiethema moet in de filteropties staan; gevonden opties: " + JSON.stringify(availableThemes));
     await page.locator("#theme").selectOption("Ecologie en ecosystemen");
     let filtered = await page.evaluate(() => window.BioScopeExam.snapshot());
     assert.ok(filtered.filteredGroups > 0 && filtered.filteredGroups < 97);
