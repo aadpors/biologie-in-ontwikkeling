@@ -990,7 +990,7 @@ async function renderRubricStage() {
               <h3>Vraag ${question.question_number}</h3>
               <span class="muted">${escapeHtml(question.question_type || 'Vraag')} · ${question.max_points == null ? 'score onbekend' : question.max_points + ' punten'}</span>
             </div>
-            \${suggestion.end ? \`<p class="muted rubric-suggestion">Automatische suggestie (\${escapeHtml(suggestion.confidence || 'indicatief')}): \${escapeHtml(suggestion.reason || 'inhoudelijke trefwoordmatch')}. Controleer of deze koppeling inhoudelijk klopt.</p>\` : ''}
+            ${suggestion.end ? `<p class="muted rubric-suggestion">Automatische suggestie (${escapeHtml(suggestion.confidence || 'indicatief')}): ${escapeHtml(suggestion.reason || 'inhoudelijke trefwoordmatch')}. Controleer of deze koppeling inhoudelijk klopt.</p>` : ''}
             <div class="rubric-fields">
               <label>Thema
                 <select data-rubric-field="theme">${themeOptions(assignment.theme || '')}</select>
