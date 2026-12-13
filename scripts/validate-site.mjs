@@ -196,7 +196,7 @@ const allQuestionKeys = [...examQuestions, ...openExamQuestions].map(q => [q.lev
 assert.equal(new Set(allQuestionKeys).size, allQuestionKeys.length, 'Een examenvraag staat dubbel als open en/of meerkeuzevraag');
 assert.ok(openExamQuestions.length > 0, 'Geen open vragen uit de volledige examenextractie gevonden');
 
-assert.ok(examPage.includes('Volledige uitwerkbijlage'), 'Frontend biedt geen link naar de volledige uitwerkbijlage');
+assert.ok(sourceDocumentTypes.has('uitwerkbijlage') && examPage.includes('doc.label'), 'De leerlingmodule moet beschikbare uitwerkbijlagen via de documentlinks kunnen aanbieden');
 for (const [index, question] of [...examQuestions, ...openExamQuestions].entries()) {
   for (const attachment of question.attachmentPdfs || []) {
     assert.equal(typeof attachment, 'string', `examenvraag ${index + 1}: ongeldige uitwerkbijlageverwijzing`);
