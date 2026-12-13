@@ -72,6 +72,32 @@ from .github_sync import (DEFAULT_BRANCH, GitHubSyncError,
                           start_background_sync)
 
 ROOT = Path(__file__).resolve().parent.parent
+RUBRICERING_TAXONOMY_PATH = ROOT / "rubricering-taxonomy.json"
+
+
+def _load_rubricering_taxonomy(level: str, year: int) -> dict[str, Any] | None:
+    """Lees uitsluitend de syllabus-taxonomie die expliciet voor niveau/jaar is vastgelegd."""
+    try:
+        taxonomy = json.loads(RUBRICERING_TAXONOMY_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    return taxonomy.get("levels", {}).get(str(level).lower(), {}).get(str(int(year)))
+
+
+def _rubricering_assignment_error(assignment: dict[str, Any], taxonomy: dict[str, Any]) -> str | None:
+    themes = set(taxonomy.get("themes", []))
+    endterms = {item.get("label"): item for item in taxonomy.get("endterms", [])}
+    theme = str(assignment.get("theme", "")).strip()
+    end = str(assignment.get("end", "")).strip()
+    concept = str(assignment.get("concept", "")).strip()
+    if theme not in themes:
+        return "Kies een geldig thema."
+    endterm = endterms.get(end)
+    if not endterm:
+        return "Kies een geldige eindterm uit de syllabus."
+    if concept not in set(endterm.get("concepts", [])):
+        return "Kies een deelconcept dat bij de geselecteerde eindterm hoort."
+    return None
 # De opslag staat buiten de versie-map. Bij de eerste start van 0.17 wordt
 # een bestaande 0.13-opslag automatisch gekopieerd als er nog geen gedeelde
 # gegevensmap bestaat. Daardoor blijven eerder geïmporteerde examens behouden.
@@ -3997,6 +4023,140 @@ def save_answers_review(exam_id: str, payload: dict):
     return {"ok": True, **review, "complete": review["reviewed_all_questions"]}
 
 
+@app.get("/api/rubricering/taxonomy")
+def get_rubricering_taxonomy(level: str, year: int):
+    """Geef alleen de syllabus-taxonomie terug die bij dit examenjaar hoort."""
+    taxonomy = _load_rubricering_taxonomy(level, year)
+    if not taxonomy:
+        raise HTTPException(
+            404,
+            f"Er is nog geen gecontroleerde biologie-taxonomie voor {level} {year}.",
+        )
+    all_taxonomy = json.loads(RUBRICERING_TAXONOMY_PATH.read_text(encoding="utf-8"))
+    return {
+        "schemaVersion": all_taxonomy.get("schemaVersion", 1),
+        "level": level.lower(),
+        "year": year,
+        "themes": all_taxonomy.get("themes", []),
+        **taxonomy,
+    }
+
+
+@app.get("/api/exams/{exam_id}/rubricering")
+def get_rubricering(exam_id: str):
+    """Maak de vraaglijst met bestaande rubricering en syllabusopties."""
+    exam = STORE.get_exam(exam_id)
+    if not exam:
+        raise HTTPException(404, "Examen niet gevonden.")
+    metadata = exam.get("metadata", {})
+    taxonomy = _load_rubricering_taxonomy(metadata.get("level", ""), metadata.get("year", 0))
+    if not taxonomy:
+        raise HTTPException(
+            409,
+            f"Er is nog geen gecontroleerde biologie-taxonomie voor {metadata.get('level')} {metadata.get('year')}.",
+        )
+    analysis = exam["steps"].get("opgaven_analyse", {}).get("evidence", {}).get("questions", [])
+    answers = exam["steps"].get("antwoorden", {}).get("evidence", {}).get("questions", [])
+    saved = exam["steps"].get("rubricering", {}).get("evidence", {}).get("questions", [])
+    answer_by_number = {item.get("question_number"): item for item in answers}
+    saved_by_number = {item.get("question_number"): item for item in saved}
+    questions = []
+    for item in sorted(analysis, key=lambda row: int(row.get("question_number", 0))):
+        number = item.get("question_number")
+        answer = answer_by_number.get(number, {})
+        questions.append({
+            "question_number": number,
+            "question_type": item.get("question_type", "onbekend"),
+            "max_points": item.get("max_points"),
+            "answer_excerpt": str(answer.get("answer_text", ""))[:900],
+            "assignment": saved_by_number.get(number, {}),
+        })
+    return {
+        "level": metadata.get("level"),
+        "year": metadata.get("year"),
+        "period": metadata.get("period"),
+        "themes": json.loads(RUBRICERING_TAXONOMY_PATH.read_text(encoding="utf-8")).get("themes", []),
+        "endterms": taxonomy.get("endterms", []),
+        "source": taxonomy.get("source"),
+        "source_url": taxonomy.get("url"),
+        "questions": questions,
+        "reviewed_all_questions": bool(
+            exam["steps"].get("rubricering", {}).get("evidence", {}).get("reviewed_all_questions")
+        ),
+    }
+
+
+@app.post("/api/exams/{exam_id}/rubricering/review")
+def save_rubricering_review(exam_id: str, payload: dict):
+    """Sla de volledige rubricering als concept op; afronden blijft een aparte actie."""
+    exam = STORE.get_exam(exam_id)
+    if not exam:
+        raise HTTPException(404, "Examen niet gevonden.")
+    metadata = exam.get("metadata", {})
+    taxonomy = _load_rubricering_taxonomy(metadata.get("level", ""), metadata.get("year", 0))
+    if not taxonomy:
+        raise HTTPException(409, "Voor dit niveau en examenjaar ontbreekt een gevalideerde syllabus-taxonomie.")
+    analysis = exam["steps"].get("opgaven_analyse", {}).get("evidence", {}).get("questions", [])
+    expected = {
+        int(item["question_number"]) for item in analysis
+        if isinstance(item, dict) and isinstance(item.get("question_number"), int)
+    }
+    submitted = payload.get("questions")
+    if not isinstance(submitted, list) or not expected:
+        raise HTTPException(422, "De vraaglijst voor de rubricering ontbreekt.")
+    cleaned = []
+    seen = set()
+    for item in submitted:
+        if not isinstance(item, dict):
+            raise HTTPException(422, "Een rubricering heeft een ongeldig formaat.")
+        try:
+            number = int(item.get("question_number"))
+        except (TypeError, ValueError):
+            raise HTTPException(422, "Een vraagnummer bij de rubricering is ongeldig.")
+        if number not in expected or number in seen:
+            raise HTTPException(422, f"Vraag {number} ontbreekt in de opgave of komt dubbel voor.")
+        seen.add(number)
+        assignment = {
+            "question_number": number,
+            "theme": str(item.get("theme", "")).strip(),
+            "concept": str(item.get("concept", "")).strip(),
+            "end": str(item.get("end", "")).strip(),
+            "source": "docent-review",
+            "reviewed": False,
+        }
+        if any((assignment["theme"], assignment["concept"], assignment["end"])):
+            error = _rubricering_assignment_error(assignment, {
+                **taxonomy,
+                "themes": json.loads(RUBRICERING_TAXONOMY_PATH.read_text(encoding="utf-8")).get("themes", []),
+            })
+            if error and all((assignment["theme"], assignment["concept"], assignment["end"])):
+                raise HTTPException(422, f"Vraag {number}: {error}")
+        assignment["reviewed"] = not _rubricering_assignment_error(assignment, {
+            **taxonomy,
+            "themes": json.loads(RUBRICERING_TAXONOMY_PATH.read_text(encoding="utf-8")).get("themes", []),
+        })
+        cleaned.append(assignment)
+    if seen != expected:
+        missing = sorted(expected - seen)
+        raise HTTPException(422, "De rubricering moet alle vragen bevatten. Nog ontbrekend: " + ", ".join(map(str, missing)))
+    complete = all(item["reviewed"] for item in cleaned)
+    evidence = {
+        "questions": sorted(cleaned, key=lambda item: item["question_number"]),
+        "reviewed_count": sum(1 for item in cleaned if item["reviewed"]),
+        "reviewed_all_questions": complete,
+        "reviewed": complete,
+        "taxonomy_year": metadata.get("year"),
+        "taxonomy_level": metadata.get("level"),
+        "taxonomy_source": taxonomy.get("source"),
+        "source": "docent-review",
+    }
+    STORE.save_step_draft_preserving_identical_complete(
+        exam_id, "rubricering", evidence,
+        identity_fields=("questions", "reviewed_all_questions", "taxonomy_year", "taxonomy_level"),
+    )
+    return {"ok": True, **evidence, "complete": complete}
+
+
 @app.get("/api/exams/{exam_id}/relations")
 def get_relations(exam_id: str):
     """Maak een controlelijst voor de koppeling van vragen tussen documenten."""
@@ -5025,6 +5185,31 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
                 422,
                 "Licht de afwijkende maximumscore toe bij vraag/vraagvragen: " + ", ".join(unresolved)
             )
+    if step_key == "rubricering":
+        questions = previous.get("questions", [])
+        analysis = exam["steps"].get("opgaven_analyse", {}).get("evidence", {}).get("questions", [])
+        expected = {
+            int(item["question_number"]) for item in analysis
+            if isinstance(item, dict) and isinstance(item.get("question_number"), int)
+        }
+        numbers = [
+            item.get("question_number") for item in questions
+            if isinstance(item, dict)
+        ]
+        if (not previous.get("reviewed_all_questions") or not expected
+                or len(numbers) != len(expected) or set(numbers) != expected
+                or any(not item.get("reviewed") for item in questions)):
+            raise HTTPException(422, "Koppel en controleer een thema, concept en eindterm bij iedere vraag.")
+        metadata = exam.get("metadata", {})
+        taxonomy = _load_rubricering_taxonomy(metadata.get("level", ""), metadata.get("year", 0))
+        if not taxonomy:
+            raise HTTPException(422, "De syllabus-taxonomie voor dit examenjaar ontbreekt.")
+        taxonomy_all = json.loads(RUBRICERING_TAXONOMY_PATH.read_text(encoding="utf-8"))
+        validation_taxonomy = {**taxonomy, "themes": taxonomy_all.get("themes", [])}
+        for item in questions:
+            error = _rubricering_assignment_error(item, validation_taxonomy)
+            if error:
+                raise HTTPException(422, f"Vraag {item.get('question_number')}: {error}")
     if step_key == "snippets":
         if (not previous.get("reviewed_all_questions") or not previous.get("reviewed_all_contexts")
                 or not previous.get("reviewed_all_uitwerk") or not previous.get("reviewed_all_cv")
@@ -5240,6 +5425,8 @@ def publish_exam(exam_id: str):
         raise HTTPException(404, "Examen niet gevonden.")
     if exam["steps"].get("eindcontrole", {}).get("status") != "complete":
         raise HTTPException(409, "Rond eerst de integrale eindcontrole volledig af.")
+    if exam["steps"].get("rubricering", {}).get("status") != "complete":
+        raise HTTPException(409, "Rond eerst de rubricering van alle vragen af.")
     completed = [key for key, value in exam["steps"].items() if value["status"] == "complete"]
     missing = unmet_requirements("publicatie", completed)
     if missing:
