@@ -212,8 +212,12 @@ fs.mkdirSync("artifacts", { recursive: true });
     const unclassifiedOption = await page.locator("#theme option").evaluateAll(options =>
       options.some(option => option.value === "__unclassified__"));
     assert.equal(unclassifiedOption, false, "Er zijn geen ongeclassificeerde vragen meer; de filteroptie mag daarom ontbreken");
-    const classificationTotals = await page.evaluate(() => window.BioScopeExam.snapshot());
-    assert.equal(classificationTotals.unclassifiedQuestions, 0);
+    const classificationTotals = await page.evaluate(async () => {
+      const response = await fetch("exam-data/bioscope-2023-2026.json");
+      return (await response.json()).totals;
+    });
+    assert.equal(classificationTotals.unclassifiedQuestionCount, 0);
+    assert.equal(classificationTotals.classifiedQuestionCount, 691);
     assert.equal(await page.locator(".question-tag.unclassified").count(), 0);
 
     // Context navigation moves between groups and returns the new context heading to the viewport top.
