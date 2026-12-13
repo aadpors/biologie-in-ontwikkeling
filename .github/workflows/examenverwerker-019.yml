@@ -49,6 +49,9 @@ jobs:
         with:
           ref: bouw/examenverwerker-0.19-voorzichtig
           path: _examenverwerker-source
+          sparse-checkout: |
+            examenverwerker/0.19/synced-data
+          sparse-checkout-cone-mode: true
 
       - name: Restore source-image fixtures used by regression tests
         run: cp -a ../../_examenverwerker-source/examenverwerker/0.19/synced-data ./synced-data
