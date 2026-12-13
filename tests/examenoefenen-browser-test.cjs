@@ -385,8 +385,30 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
         const image = card.locator(".question-fragment img").first();
         assert.match(await image.getAttribute("src"), /selected-question-32-f9ffffbe536a\.png$/,
           "VWO 2026-II vraag 32 moet de visueel gecontroleerde volledige selectie gebruiken");
-        progress("VWO 2026-II vraag 32: controleer laden van het geselecteerde vraagfragment.");
-        await image.evaluate(img => img.decode());
+        progress("VWO 2026-II vraag 32: vraagafbeelding expliciet eager laden.");
+        await image.evaluate(img => { img.loading = "eager"; });
+        await image.scrollIntoViewIfNeeded({ timeout: 15000 });
+        progress("VWO 2026-II vraag 32: afbeelding in beeld; start decodering.");
+        await image.evaluate(async img => {
+          let timer;
+          try {
+            await Promise.race([
+              img.decode(),
+              new Promise((_, reject) => {
+                timer = setTimeout(() => reject(new Error(
+                  "Afbeeldingdecode timeout: " + JSON.stringify({
+                    src: img.currentSrc || img.src,
+                    complete: img.complete,
+                    naturalWidth: img.naturalWidth,
+                    naturalHeight: img.naturalHeight
+                  })
+                )), 15000);
+              })
+            ]);
+          } finally {
+            clearTimeout(timer);
+          }
+        });
         progress("VWO 2026-II vraag 32: afbeelding gedecodeerd.");
         const dimensions = await image.evaluate(img => ({ width: img.naturalWidth, height: img.naturalHeight }));
         progress("VWO 2026-II vraag 32: afmetingen gelezen " + JSON.stringify(dimensions) + ".");
