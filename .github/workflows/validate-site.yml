@@ -245,6 +245,20 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
+      - name: Check out the current Examenverwerker synchronization snapshot
+        uses: actions/checkout@v4
+        with:
+          ref: bouw/examenverwerker-0.19-voorzichtig
+          path: examenverwerker-source
+      - name: Build exam practice data from currently published local exams
+        run: |
+          SOURCE_SHA=$(git -C examenverwerker-source rev-parse HEAD)
+          EXAM_DATA_VERSION="$(date -u +%Y%m%d)-${SOURCE_SHA:0:7}" \
+            node scripts/build-examenoefenen-data.mjs \
+              examenverwerker-source/examenverwerker/0.19/synced-data \
+              "$SOURCE_SHA" \
+              exam-data/bioscope-examenoefenen.json
+          node scripts/validate-site.mjs
       - name: Set up Python for correction-scheme rendering
         if: needs.changes.outputs.exam_processing == 'true'
         uses: actions/setup-python@v5
