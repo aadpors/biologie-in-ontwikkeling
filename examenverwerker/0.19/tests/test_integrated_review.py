@@ -835,6 +835,8 @@ class IntegratedReviewTests(unittest.TestCase):
             }])
         with self.assertRaisesRegex(ValueError, "herkenbare inhoudelijke titel"):
             main._validate_context_titles([{"title": "Context bij vragen 1-4"}])
+        with self.assertRaisesRegex(ValueError, "herkenbare inhoudelijke titel"):
+            main._validate_context_titles([{"title": "Handmatig geselecteerde context"}])
         main._validate_context_titles([{
             "title": "Rivierdonderpad in de Leidse grachten"
         }])
