@@ -18,6 +18,7 @@ on:
       - 'exam-contexts.json'
       - 'exam-data/bioscope-examenoefenen.json'
       - 'scripts/build-examenoefenen-data.mjs'
+      - 'scripts/exam-context-titles.json'
       - 'docs/examenoefenen-brondata.md'
       - 'beheer-7f4d9b2c/**'
       - 'supabase/migrations/**'
