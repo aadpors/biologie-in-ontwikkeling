@@ -297,7 +297,7 @@ const publishedExamKeys = [...new Set(sourceExams.map(exam => exam.exam_key))].s
 const publishedKeySet = new Set(publishedExamKeys);
 const publishedFiles = manifest.files
   .filter(file => {
-    const match = file.path.match(/\\/exams\\/([^/]+)\\//);
+    const match = file.path.match(/\/exams\/([^/]+)\//);
     return match && publishedKeySet.has(match[1]);
   })
   .map(file => ({ path: file.path, sha256: file.sha256 }))
