@@ -4674,7 +4674,8 @@ def _validate_context_titles(contexts: list[dict[str, Any]]) -> None:
             "automatisch contextvoorstel",
             "context bij vragen",
             "titel niet beschikbaar",
-        ))):
+            "handmatig geselecteerde context",
+        )) or title.lower() == "context":
             raise ValueError(
                 "Geef iedere context een herkenbare inhoudelijke titel voordat je de snippetstap afrondt."
             )
