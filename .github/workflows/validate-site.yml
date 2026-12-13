@@ -6,7 +6,7 @@ concurrency:
 
 on:
   push:
-    branches: [main, 'bouw/examenoefenen-v13-brondata-clean']
+    branches: [main, 'bouw/examenoefenen-v13-brondata-clean', 'ontwikkeling/bioscope-v11-geintegreerd']
     paths:
       - 'index.html'
       - 'bibliotheek.html'
@@ -39,7 +39,7 @@ on:
       - 'docs/science-library-audit.md'
       - 'docs/curriculum-audit.md'
   pull_request:
-    branches: [main]
+    branches: [main, 'ontwikkeling/bioscope-v11-geintegreerd']
   workflow_run:
     workflows: ["Render exam snippets"]
     types: [completed]
