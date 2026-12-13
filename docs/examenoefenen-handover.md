@@ -817,3 +817,7 @@ De logs van run #3449 tonen dat de praktijktest daadwerkelijk startte om 15:07:3
 Daarom zijn twee beperkte diagnostische wijzigingen voorbereid: voortgangsregels met verstreken seconden op vaste testmijlpalen en elke tien gecontroleerde gesloten antwoordvormen; de job-timeout wordt verhoogd van 20 naar 35 minuten om de volledige bestaande audit te laten afronden. De inhoudelijke assertions en de omvang van de dekking blijven behouden. De eerstvolgende run moet aantonen waar de tijd wordt besteed en of de volledige suite binnen 35 minuten slaagt. Bij een volgende timeout is de laatste voortgangsregel het startpunt voor gerichte optimalisatie.
 
 Run #3449: `validate`, `homepage-browser` en `preview-package` geslaagd; `browser-practical` liep exact tegen 20 minuten aan. Screenshots-artifact: `16681354995`. PR #49 blijft draft; geen wijzigingen aan `main` of livewebsite.
+Diagnostische wijzigingen staan inmiddels op de branch:
+- Testinstrumentatie met voortgangstijdstempels: commit `7dfa1a8eac8afeb21ee01082e4c32b5f3f894697`.
+- Browserjob-timeout verhoogd naar 35 minuten: commit `22f9c53bfb2560dd23e9ca0c88962c687707a520`.
+- De opeenvolgende pushes hebben runs #3450 en #3451 gestart. Run #3450 wordt door de nieuwere commit ingehaald/geannuleerd; run #3451 staat nog pending en moet de uiteindelijke test op de gecombineerde actuele branch uitvoeren. Voeg geen extra codepush toe zolang deze runs niet zijn uitgewerkt.
