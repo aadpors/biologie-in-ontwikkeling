@@ -414,7 +414,7 @@ for (const exam of sourceExams) {
       groupIdByQuestion.set(number, id);
     }
     const title = officialContextTitles?.[index] || group.fragments[0]?.title || "";
-    assert.ok(title && !/^(?:automatisch contextvoorstel|context bij vragen|titel niet beschikbaar)/i.test(title),
+    assert.ok(title && !/^(?:automatisch contextvoorstel|context bij vragen|handmatig geselecteerde context|titel niet beschikbaar)/i.test(title) && title.toLowerCase() !== "context",
       examId + ": context " + (index + 1) + " heeft nog geen herkenbare inhoudelijke titel");
     return {
       id,
