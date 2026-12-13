@@ -15,6 +15,8 @@ REM data override set below.
 REM ================================================================
 
 set "EXAMENVERWERKER_DATA=%~dp0test-data"
+set "EXAMENVERWERKER_SKIP_AUTO_UPDATE=1"
 call "%~dp0start.bat"
+set "EXAMENVERWERKER_SKIP_AUTO_UPDATE="
 
 endlocal
