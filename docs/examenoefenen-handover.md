@@ -771,3 +771,10 @@ Workflowrun #3446 op buildercommit `35b1555f47b1a7ad72d6342188496ad64e7ccab4` he
 - `browser-practical`: nog in uitvoering bij de Chromium-regressietest. De eerder gevonden fout bij de themafilter (`Ecologie en ecosystemen`) is dus nog niet als opgelost beschouwd. Wacht de jobuitkomst af en inspecteer bij falen de volledige log en de actuele thema-opties.
 
 De nieuwe buildercorrectie is daarmee inhoudelijk en reproduceerbaar gevalideerd. De module is nog niet volledig automatisch getest en blijft niet vrijgegeven. PR #49 blijft draft; geen merge en geen livepublicatie.
+
+
+### Praktijktest v26 — themafilter nog niet opgelost (2026-12-13)
+
+Workflowrun #3446 is afgerond: `validate`, `homepage-browser` en `preview-package` zijn geslaagd; `browser-practical` faalde opnieuw op dezelfde Playwright-selectie van `Ecologie en ecosystemen` (30 seconden, geen passende optie gevonden). De buildercorrectie is dus bevestigd, maar de volledige praktijktest blijft rood. Screenshotartifact: `16672814772`.
+
+De browserregressietest is nu uitgebreid met een expliciete controle die bij een ontbrekend ecologiethema alle werkelijk aanwezige `#theme`-optiewaarden in de foutmelding toont. Dit is diagnostiek, geen versoepeling van de filterassertie. Volgende stap: gebruik de nieuwe CI-uitvoer om vast te stellen of de pagina een afwijkende themalijst opbouwt of dat de filteropties op een later moment worden overschreven. Daarna pas de oorzaak in runtimecode of test corrigeren. PR #49 blijft draft; geen merge/livepublicatie.
