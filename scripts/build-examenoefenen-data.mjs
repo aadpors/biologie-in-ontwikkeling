@@ -14,15 +14,18 @@ const outputPath = path.resolve(outputArg || "exam-data/bioscope-examenoefenen.j
 const repository = process.env.EXAM_DATA_REPOSITORY || "aadpors/biologie-in-ontwikkeling";
 const sourceBranch = process.env.EXAM_DATA_SOURCE_BRANCH || "bouw/examenverwerker-0.19-voorzichtig";
 const rubricPath = path.resolve("scripts/exam-rubricering.json");
+const contextTitlesPath = path.resolve("scripts/exam-context-titles.json");
 const manifestPath = path.join(sourceRoot, "sync-manifest.json");
 const learningPath = path.join(sourceRoot, "learning", "examenverwerker-leerdataset.json");
 
 const manifestText = fs.readFileSync(manifestPath, "utf8");
 const learningText = fs.readFileSync(learningPath, "utf8");
 const rubricText = fs.readFileSync(rubricPath, "utf8");
+const contextTitlesText = fs.readFileSync(contextTitlesPath, "utf8");
 const manifest = JSON.parse(manifestText);
 const learning = JSON.parse(learningText);
 const rubric = JSON.parse(rubricText);
+const contextTitles = JSON.parse(contextTitlesText);
 
 function gitBlobSha(content) {
   const bytes = Buffer.from(content, "utf8");
@@ -396,6 +399,11 @@ for (const exam of sourceExams) {
     questionNumbers: [...new Set(items.flatMap(item => item.questionNumbers))].sort((a, b) => a - b)
   })).sort((a, b) => a.questionNumbers[0] - b.questionNumbers[0]);
 
+  const officialContextTitles = contextTitles[examId];
+  assert.ok(Array.isArray(officialContextTitles), examId + ": officiële contexttitels ontbreken");
+  assert.equal(officialContextTitles.length, groupedFragments.length,
+    examId + ": het aantal officiële contexttitels komt niet overeen met het aantal contextgroepen");
+
   const groupIdByQuestion = new Map();
   const examGroups = groupedFragments.map((group, index) => {
     const id = examKey + "-context-" + pad(index + 1);
@@ -410,9 +418,8 @@ for (const exam of sourceExams) {
       level: metadata.level,
       year: metadata.year,
       period: metadata.period,
-      title: "Context bij vragen " + rangeLabel(group.questionNumbers),
-      description: "Oorspronkelijke examencontext · " + group.fragments.length +
-        " contextfragment" + (group.fragments.length === 1 ? "" : "en"),
+      title: officialContextTitles[index],
+      description: "",
       questionNumbers: group.questionNumbers,
       questionIds: [],
       sourcePages: [...new Set(group.fragments.map(fragment => fragment.pageNumber)
@@ -438,8 +445,8 @@ for (const exam of sourceExams) {
       examGroups.push({
         id, examKey, examId,
         level: metadata.level, year: metadata.year, period: metadata.period,
-        title: "Vraag " + number + " zonder afzonderlijke context",
-        description: "Deze vraag heeft geen apart contextfragment en wordt zelfstandig aangeboden.",
+        title: "Losse vraag " + number,
+        description: "",
         questionNumbers: [number], questionIds: [], sourcePages: [], fragments: [],
         standalone: true
       });
@@ -602,6 +609,8 @@ const bundle = {
     learningDatasetSha: gitBlobSha(learningText),
     rubricPath: "scripts/exam-rubricering.json",
     rubricSha: gitBlobSha(rubricText),
+    contextTitlesPath: "scripts/exam-context-titles.json",
+    contextTitlesSha: gitBlobSha(contextTitlesText),
     rubricStepPath: "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json"
   },
   totals: {
