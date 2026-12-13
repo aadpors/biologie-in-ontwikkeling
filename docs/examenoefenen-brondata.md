@@ -45,9 +45,9 @@ De module gebruikt de definitieve \`selected-question-XX\`-fragmenten. In vwo 20
 
 ### Thema's en concepten
 
-De bestaande rubricering bevat 519 records voor 2024–2026. De crosswalk op niveau, jaar, tijdvak en vraagnummer is exact gecontroleerd: 519 overeenkomsten, geen ontbrekende of dubbele koppelingen. Er worden geen vraagteksten, antwoordmodellen of vraagafbeeldingen uit de oude Claude-export hergebruikt.
+De definitieve rubricering bevat 691 brongecontroleerde records voor havo en vwo 2023–2026. De crosswalk op niveau, jaar, tijdvak en vraagnummer is exact gecontroleerd: 691 overeenkomsten, geen ontbrekende of dubbele koppelingen. De 2023-vragen gebruiken de afzonderlijke historische CvTE-syllabi havo 2023 en vwo 2023. Er worden geen vraagteksten, antwoordmodellen of vraagafbeeldingen uit de oude Claude-export hergebruikt.
 
-De 124 nog niet ingedeelde vragen uit 2023 blijven volledig oefenbaar, maar worden expliciet als nog niet thematisch ingedeeld getoond. Er wordt geen thema of concept gegokt.
+De eerdere tussenstand van 124 nog niet ingedeelde vragen is achterhaald: alle 172 vragen uit 2023 zijn inmiddels afzonderlijk gerubriceerd. De definitieve dataset bevat 0 ongeclassificeerde vragen; er zijn geen thema's of concepten op basis van vermoedens toegekend.
 
 ### Vraagtypen en nakijken
 
@@ -73,7 +73,7 @@ De builder controleert de context-ID's, bronafbeeldingen, vraagkoppelingen, rubr
 - laden van alle 691 vragen en 97 contextgroepen;
 - weergave van meerdere contextfragmenten en definitieve vraagfragmenten;
 - thema-, concept-, jaar- en vraagtypefilters;
-- de 124 niet-ingedeelde vragen uit 2023;
+- de rubricering van alle 691 vragen, inclusief de historische 2023-syllabi;
 - open, gesloten en meerkeuze-interacties;
 - opslag van antwoorden en zichtbaarheid van antwoordmodellen;
 - bereikbaarheid van opgaven, correctievoorschriften, aanvullingen en uitwerkbijlagen;
