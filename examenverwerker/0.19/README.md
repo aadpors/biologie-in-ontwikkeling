@@ -3,7 +3,7 @@
 ## Eerste installatie op Windows
 
 1. Download het artifact **examenverwerker-0.19.39-portable** uit de meest recente geslaagde workflowrun **Examenverwerker 0.19**.
-2. Synchroniseer eerst de bestaande installatie volledig en sluit die daarna af. Pak het ZIP-bestand voor de eerste test uit in een afzonderlijke map, bijvoorbeeld `C:\\Examenverwerker-test\\0.19.39`. Start de applicatie niet vanuit een tijdelijke downloadmap.
+2. Synchroniseer eerst de bestaande installatie volledig en sluit die daarna af. Pak het ZIP-bestand voor de eerste test uit in een afzonderlijke map, bijvoorbeeld `C:\Examenverwerker-test\0.19.39`. Start de applicatie niet vanuit een tijdelijke downloadmap.
 3. Dubbelklik op `start.bat`. De starter installeert zo nodig Python 3.12, maakt de lokale virtuele omgeving aan en start de webapp.
 4. Open in de examenbibliotheek het onderdeel **GitHub-synchronisatie**. Gebruik repository `aadpors/biologie-in-ontwikkeling`, branch `bouw/examenverwerker-0.19-voorzichtig` en een fine-grained token met Contents Read and write.
 5. Kies **Verbinding testen en opslaan**. De app controleert de remote momentopname en herstelt eerst de bestaande database en examenbestanden. Pas daarna kan een upload plaatsvinden.
