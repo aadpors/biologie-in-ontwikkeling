@@ -170,6 +170,41 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     const datasetResponse = await page.request.get("http://127.0.0.1:8000/exam-data/bioscope-2023-2026.json");
     assert.equal(datasetResponse.status(), 200);
     const sourceDataset = await datasetResponse.json();
+
+    // Audit every selected image in all 97 context groups and all 691 questions.
+    // This verifies the complete source inventory, not only the visual samples below.
+    const contextImageUrls = sourceDataset.contextGroups.flatMap(group =>
+      group.fragments.map(fragment => fragment.imageUrl));
+    const questionImageUrls = sourceDataset.questions.flatMap(question =>
+      (question.questionImages || []).map(image => image.url));
+    const allImageUrls = [...contextImageUrls, ...questionImageUrls];
+    assert.equal(contextImageUrls.length, 346, "Alle 346 contextfragmenten moeten een geselecteerde afbeelding hebben");
+    assert.equal(questionImageUrls.length, 691, "Alle 691 vragen moeten een geselecteerde afbeelding hebben");
+    assert.equal(new Set(allImageUrls).size, 1037, "Elke context- en vraagafbeelding moet een unieke bron-URL hebben");
+    assert.ok(allImageUrls.every(url =>
+      url.startsWith("https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/5d97a346394848f0079e6dd48cc83abf8022c629/")),
+      "Alle afbeeldingen moeten uit de vastgezette Examenverwerker-broncommit komen");
+    const inaccessibleImages = [];
+    for (let offset = 0; offset < allImageUrls.length; offset += 24) {
+      const batch = await Promise.all(allImageUrls.slice(offset, offset + 24).map(async url => {
+        try {
+          const response = await page.request.head(url, { timeout: 20000 });
+          const contentType = response.headers()["content-type"] || "";
+          return response.status() === 200 && /^image\//i.test(contentType)
+            ? null : { url, status: response.status(), contentType };
+        } catch (error) {
+          return { url, error: error.message };
+        }
+      }));
+      inaccessibleImages.push(...batch.filter(Boolean));
+      if ((offset + 24) % 240 === 0 || offset + 24 >= allImageUrls.length) {
+        progress("Afbeeldingsinventaris gecontroleerd: " + Math.min(offset + 24, allImageUrls.length) + "/" + allImageUrls.length);
+      }
+    }
+    assert.deepEqual(inaccessibleImages, [],
+      "Alle geselecteerde context- en vraagafbeeldingen moeten bereikbaar zijn: " + JSON.stringify(inaccessibleImages.slice(0, 20)));
+    progress("Alle 1.037 geselecteerde context- en vraagafbeeldingen gecontroleerd.");
+
     const allDocuments = sourceDataset.exams.flatMap(exam => exam.sourceDocuments || []);
     assert.equal(allDocuments.length, 36, "Alle 36 originele examen-PDF's moeten in de broninventaris staan");
     const documentTypes = allDocuments.reduce((counts, doc) => {
