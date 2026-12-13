@@ -366,10 +366,16 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     for (const [questionId, level, year, period, expectedForm, expectedCount] of additionalClosedForms) {
       progress(`Start antwoordvormcontrole: ${questionId}.`);
       const card = await openQuestionById(questionId, level, year, period);
-      assert.equal(await card.getAttribute("data-type"), "gesloten", questionId + " moet als gesloten vraag worden getoond");
-      assert.equal(await card.locator("[data-closed-response]").count(), expectedCount,
+      progress(`Kaart gevonden voor ${questionId}; controleer vraagtype.`);
+      const actualType = await card.getAttribute("data-type");
+      progress(`Vraagtype gelezen voor ${questionId}: ${actualType}.`);
+      assert.equal(actualType, "gesloten", questionId + " moet als gesloten vraag worden getoond");
+      const responseCount = await card.locator("[data-closed-response]").count();
+      progress(`Antwoordvelden geteld voor ${questionId}: ${responseCount}.`);
+      assert.equal(responseCount, expectedCount,
         questionId + ": ieder genummerd onderdeel krijgt een eigen keuzelijst");
       const optionTexts = await card.locator("[data-closed-response]").first().locator("option").allTextContents();
+      progress(`Antwoordopties gelezen voor ${questionId}: ${optionTexts.join(" / ")}.`);
       for (const part of expectedForm.split(" / ")) {
         assert.ok(optionTexts.includes(part), questionId + ": brongecontroleerde optie ontbreekt: " + part);
       }
@@ -379,8 +385,11 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
         const image = card.locator(".question-fragment img").first();
         assert.match(await image.getAttribute("src"), /selected-question-32-f9ffffbe536a\.png$/,
           "VWO 2026-II vraag 32 moet de visueel gecontroleerde volledige selectie gebruiken");
+        progress("VWO 2026-II vraag 32: controleer laden van het geselecteerde vraagfragment.");
         await image.evaluate(img => img.decode());
+        progress("VWO 2026-II vraag 32: afbeelding gedecodeerd.");
         const dimensions = await image.evaluate(img => ({ width: img.naturalWidth, height: img.naturalHeight }));
+        progress("VWO 2026-II vraag 32: afmetingen gelezen " + JSON.stringify(dimensions) + ".");
         assert.ok(dimensions.width > 500 && dimensions.height > 70,
           "VWO 2026-II vraag 32 moet de drie uitspraken tonen, niet alleen de instructieregel: " + JSON.stringify(dimensions));
       }
