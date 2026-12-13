@@ -115,12 +115,6 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .context-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:1px}
 .context-nav button:disabled{opacity:.35;cursor:default}
 .context-nav .nav-label{color:var(--bs-muted);font-size:11px;text-align:center}
-.dataset-status{padding:12px 15px;border:1px solid #dce7d7;border-radius:10px;background:#f6f9f2;color:#53634f;font-size:11px;line-height:1.55}
-.dataset-status.error{border-color:#e8caca;background:#fff4f3;color:#8b3540}
-.exam-method{padding:16px 18px}
-.exam-method h2{margin:0 0 5px;color:var(--bs-forest);font:750 16px Manrope,sans-serif}
-.exam-method p{margin:5px 0;color:var(--bs-muted);font-size:11px;line-height:1.6}
-.exam-method strong{color:var(--bs-forest)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:900px){.exam-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.exam-intro{grid-template-columns:1fr;gap:13px}.dataset-stat{justify-content:flex-start}.dataset-stat div{text-align:left}.exam-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.context-navigation{padding:13px}.answer-options{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}}
@@ -174,7 +168,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
   <span id="progressSummary">Nog geen voortgang</span>
  </section>
  <section class="context-navigation bs-panel" aria-label="Navigatie door contexten">
-  <div class="context-nav-top"><strong>Contexten</strong><span>Elk bolletje is één contextgroep</span></div>
+  <div class="context-nav-top"><strong>Contexten</strong><span>Elk bolletje is één examenopgave</span></div>
   <div id="groupDots" class="context-dots" aria-label="Contexten"></div>
   <div class="dot-legend" aria-label="Legenda">
    <span><i class="dot-key active"></i> Huidige context</span>
@@ -184,7 +178,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
   </div>
  </section>
  <section id="contextStage" class="context-stage" aria-live="polite">
-  <div class="bs-panel context-group"><p>De examendatabase wordt geladen…</p></div>
+  <div class="bs-panel context-group"><p>De oefenvragen worden geladen…</p></div>
  </section>
  <nav id="contextNavigation" class="context-nav" aria-label="Vorige of volgende context">
   <button id="previousContext" type="button" disabled>← Vorige context</button>
@@ -319,7 +313,8 @@ function renderDots(){
  const host=$("groupDots");host.innerHTML="";
  state.filteredGroups.forEach((group,index)=>{
   const dot=document.createElement("button");dot.type="button";dot.className="context-dot";
-  dot.title="Contextgroep "+(index+1)+": "+group.context.title+" · "+group.questions.length+" "+(group.questions.length===1?"vraag":"vragen");
+  const groupNumber=Number(group.id.split("-context-").pop())||index+1;
+  dot.title="Opgave "+groupNumber+": "+group.context.title+" · "+group.questions.length+" "+(group.questions.length===1?"vraag":"vragen");
   dot.setAttribute("aria-label",dot.title);
   dot.addEventListener("click",()=>{state.currentIndex=index;render();scrollToContextStart();});
   host.append(dot);
@@ -379,7 +374,7 @@ function renderQuestion(q,index){
  const pageText=q.sourcePages?.length?"Bronpagina"+(q.sourcePages.length===1?" ":"'s ")+q.sourcePages.join(", "):"Oorspronkelijk vraagfragment";
  return '<article class="question-item" data-question-id="'+esc(q.id)+'" data-type="'+esc(q.interactionType)+'" data-level="'+esc(q.level)+'" data-year="'+q.year+'" data-period="'+q.period+'" data-theme="'+esc(c.theme||"")+'" data-concept="'+esc(c.concept||"")+'">'+
   '<div class="question-heading"><h3>Vraag '+Number(q.number)+'</h3><span class="question-points">'+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+'</span></div>'+
-  tags+'<figure class="question-fragment">'+images+'<figcaption>Definitief vraagfragment · '+esc(q.examId)+' · '+esc(pageText)+(imageLinks?' · '+imageLinks:'')+'</figcaption></figure>'+
+  tags+'<figure class="question-fragment">'+images+'<figcaption>Examenopgave · '+esc(q.level.toUpperCase())+' '+q.year+' · tijdvak '+q.period+' · '+esc(pageText)+(imageLinks?' · '+imageLinks:'')+'</figcaption></figure>'+
   '<div class="question-source">'+sourceLinks(q)+'</div>'+answerUI+'</article>';
 }
 function render(){
@@ -399,7 +394,7 @@ function render(){
  const contextSourceLabel=pages.length?"Volledige contextpagina’s:":"Volledige examenbron:";
  const contextSourceMarkup=contextPageLinks?'<div class="context-source-links"><span>'+contextSourceLabel+'</span>'+contextPageLinks+'</div>':"";
  const questions=group.questions.map(renderQuestion).join("");
- const contextNumber=Number((group.id.match(/-context-(\\d+)$/)||[])[1]||index);
+ const contextNumber=Number((group.id.match(/-context-(\d+)$/)||[])[1]||index);
  const contextDescription=group.context.description?'<p class="context-description">'+esc(group.context.description)+'</p>':"";
  const contextKicker=group.level.toUpperCase()+" · "+group.year+" · Tijdvak "+group.period+" · Opgave "+contextNumber;
  $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'"><header class="context-group-heading"><div class="context-kicker">'+esc(contextKicker)+'</div><h2>'+esc(group.context.title)+'</h2>'+contextDescription+meta+'</header><div class="context-fragments">'+contextImages+'</div>'+contextSourceMarkup+'<div class="group-questions">'+questions+'</div></article>';
