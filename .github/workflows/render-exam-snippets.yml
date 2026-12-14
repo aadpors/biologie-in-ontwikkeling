@@ -13,9 +13,7 @@ on:
       - 'scripts/restore-exam-rubricering.py'
       - 'scripts/exam-rubricering.json'
       - 'scripts/trim-question-image-edges.py'
-      - 'scripts/validate-exam-snippets.py'
       - 'scripts/exam-snippets.json'
-      - '.github/workflows/render-exam-snippets.yml'
   push:
     branches: [main]
     paths:
@@ -26,7 +24,6 @@ on:
       - 'scripts/fix-ha25t1-q34.py'
       - 'scripts/restore-exam-rubricering.py'
       - 'scripts/exam-rubricering.json'
-      - 'scripts/validate-exam-snippets.py'
       - 'scripts/exam-snippets.json'
       - 'scripts/cv-snippets.json'
 permissions:
