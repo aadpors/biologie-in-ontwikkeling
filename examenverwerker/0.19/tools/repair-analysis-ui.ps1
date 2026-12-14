@@ -210,7 +210,7 @@ try {
         $installedLauncher -notmatch 'while not server\.started' -or
         $installedSessions -notmatch 'class BrowserSessionRegistry' -or
         $installedVisualAudit -notmatch 'def _visual_audit_input_signature' -or
-        $installedVersion -notmatch '__version__\s*=\s*"0\.19\.40"' -or
+        $installedVersion -notmatch '__version__\s*=\s*"0\.19\.41"' -or
         $installedFragments -notmatch '_serialize_fragment_generation_by_destination' -or
         $installedFragments -notmatch 'old_file\.unlink\(missing_ok=True\)' -or
         $installedTemplate -notmatch 'id="runLearningAnalysis"' -or
