@@ -1,33 +1,45 @@
 # BioScope-beheeromgeving
 
 ## Status
-De eerste beheerpoort staat op branch `ontwikkeling/bioscope-beheeromgeving-main` en wordt gevolgd in [PR #54](https://github.com/aadpors/biologie-in-ontwikkeling/pull/54). De PR staat open en is niet gemerged; de beheerroute is daarom nog niet live.
+De eerste beheerpoort staat op branch `ontwikkeling/bioscope-beheeromgeving-main` en wordt gevolgd in [PR #54](https://github.com/aadpors/biologie-in-ontwikkeling/pull/54). De PR staat open en is niet gemerged; de beheerroute is nog niet live.
 
 De pagina `beheer/index.html` bevat:
-- Supabase Auth-login met e-mailadres en wachtwoord;
-- controle van de server-beheerde `app_metadata.role === "admin"`;
+- Supabase Auth-login en controle op de server-beheerde adminrol;
 - geen openbare registratie;
-- een eerste dashboardstructuur voor Examenverwerker, examendatabase, rubricering en publicatie.
+- een overzicht van bestaande examenuploads uit Supabase;
+- status, voortgang, examenmetadata en ontvangstdatum per upload;
+- een opvraagbaar gebeurtenislogboek;
+- verversen van de actuele uploadstatus;
+- wissen van getoonde gegevens bij uitloggen.
 
-Supabase JS is vastgezet op versie 2.120.0. Alleen de publishable key staat in de browser; er is geen service-role key opgenomen.
+De beheerpagina gebruikt de gewone Supabase-client. De database- en Storage-policies blijven de autorisatie afdwingen. Er staat geen service-role key in de frontend.
 
-## Beveiliging die al is uitgevoerd
-Supabase-project: `xhlkjruauimxrjyvqiac`.
+## Supabase-beveiliging
+Project: `xhlkjruauimxrjyvqiac`.
 
-- Beheerdersaccount `pos@calvijncollege.nl` is uitgenodigd en bevestigd.
-- De rol `admin` is server-side in `raw_app_meta_data` gezet.
-- Edge Function `inventory-exam-upload` versie 3 is gedeployed en weigert anonieme sessies en niet-adminaccounts.
-- Migratie `secure_exam_ingest_admin_only` is toegepast.
-- Anonieme toegang tot `exam_ingest_jobs`, `exam_ingest_events` en de private Storage-bucket `exam-inbox` is verwijderd.
-- De bucket blijft privé en de betreffende policies vereisen de admin-claim.
+- Beheerdersaccount `pos@calvijncollege.nl` is bevestigd en heeft een server-beheerde `app_metadata.role = admin`.
+- Edge Function `inventory-exam-upload` versie 3 vereist een permanente adminsessie.
+- RLS en Storage-policies vereisen `is_anonymous = false) en de adminrol.
+- RLS-tests: admin ziet 28 jobs, 140 events en 56 opslagobjecten; gewone gebruiker en anonymous Auth-user zien niets.
+- Security Advisor heeft geen RLS-waarschuwingen; Performance Advisor geen waarschuwingen.
+- Alleen gelekte-wachtwoordbescherming staat nog uit. Deze functie is volgens Supabase beschikbaar op Pro en hoger.
 
-Deze beveiligingswijzigingen gelden voor de genoemde exam-invoerbronnen; niet alle andere applicatieonderdelen zijn daarmee automatisch afgedekt.
+## Relatie met Examenverwerker 0.19.39
+Examenverwerker 0.19.39 is al naar `main` gemerged via PR #53. Het portable pakket is beschikbaar als artifact in [workflowrun #3216](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49228537400).
 
-## Nog niet geïmplementeerd
-- De dashboardkaarten zijn placeholders; er zijn nog geen dashboardqueries of werkende beheeracties.
-- Er is nog geen Examenverwerker-downloadpakket aan de beheeromgeving gekoppeld.
-- Er is nog geen volledige end-to-end browser- en autorisatietest met anon, gewone gebruiker en admin uitgevoerd.
-- Automatische rubricering en publicatie van nieuwe examens zijn nog niet aangesloten.
+De lokale app synchroniseert alle benodigde examen- en workflowgegevens naar/van de vaste branch `bouw/examenverwerker-0.19-voorzichtig`. Bij eerste installatie stelt de gebruiker repository, branch en een fine-grained GitHub-token in. De app slaat het token op in Windows Credential Manager en herstelt daarna de remote database en bestanden.
 
-## Validatie
-De nieuwste websiteworkflow (#3584, commit `368fd6d5`) is geslaagd, inclusief centrale examendatasetvalidatie en Chromium-proeven van de homepage en examenoefenmodule. Zie `docs/beheeromgeving-handover.md` voor de volledige workflowstatus en vervolgstappen.
+PR #44 is bewust gesloten; de data-synchronisatiebranch moet blijven bestaan en mag niet naar `main` worden gemerged.
+
+## Automatische exampublicatie
+Na volledige docentcontrole, rubricering en expliciete publicatieactie synchroniseert de Examenverwerker de nieuwe gegevens. De publicatieworkflow controleert elke 15 minuten op wijzigingen, bouwt de centrale dataset `exam-data/bioscope-examenoefenen.json`, valideert en test de oefenmodule in Chromium, en publiceert daarna de dataset naar `main`.
+
+De eerste publicatierun na PR #53 is geslaagd. De actuele dataset bevat 16 examens, 691 vragen en 97 contextgroepen; alle 691 vragen zijn gerubriceerd.
+
+## Nog niet af
+- De beheerkaarten voor downloadpakket, examendatabase, rubricering en publicatiebewaking zijn nog niet volledig als aparte beheerfuncties gebouwd.
+- De bestaande 28 uploads hebben status `review_required`; de beheerpagina toont ze, maar verwerkt ze niet automatisch door tot examenvragen.
+- Browserlogin en autorisatie moeten na het mergen van PR #54 nog met echte accounts worden getest.
+- De oude renderworkflow bevat nog legacy-stappen.
+
+Zie `docs/beheeromgeving-handover.md` voor de volledige technische status, checks en vervolgstappen.
