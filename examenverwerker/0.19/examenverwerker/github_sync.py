@@ -2275,8 +2275,8 @@ def synchronise(root: Path, store: Any) -> dict:
     return result
 
 
-def _background(root: Path, store: Any) -> None:
-    """Synchroniseer op de achtergrond en probeer netwerkfouten automatisch opnieuw.
+def _background(root: Path, store: Any, restore_first: bool = False) -> None:
+    """Herstel zo nodig eerst de remote basis en synchroniseer daarna op de achtergrond.
 
     De lokale database is duurzaam opgeslagen. Daarom hoeft een offline wijziging
     niet in een aparte tijdelijke kopie te worden bijgehouden: iedere poging bouwt
@@ -2294,10 +2294,15 @@ def _background(root: Path, store: Any) -> None:
             # op. Pas na geslaagd herstel mag synchronisatie uploaden. Dit
             # voorkomt dat een lege tweede computer de remote back-up vervangt.
             startup_status = _read(root / STATUS, {})
-            if (
+            if restore_first or (
                 startup_status.get("restore_blocked")
                 and startup_status.get("remote_data_status") == "unavailable"
             ):
+                # Bij een nieuwe applicatiestart is een herstelcontrole altijd
+                # verplicht, ook als het statusbestand nog een eerdere geslaagde
+                # controle vermeldt. Een mislukte tijdelijke controle blijft
+                # geblokkeerd en wordt via de bestaande retrylus opnieuw geprobeerd.
+                restore_first = False
                 restore_remote_data(root)
                 refreshed_status = _read(root / STATUS, {})
                 if refreshed_status.get("restore_blocked"):
@@ -2370,8 +2375,10 @@ def _background(root: Path, store: Any) -> None:
                     _sync_requested_again = False
 
 
-def start_background_sync(root: Path, store: Any) -> bool:
-    """Start of plan maximaal één vervolgronde; zonder configuratie blijft alles lokaal."""
+def start_background_sync(
+    root: Path, store: Any, *, restore_first: bool = False
+) -> bool:
+    """Start synchronisatie; optioneel wordt eerst verplicht remote herstel uitgevoerd."""
     global _thread, _sync_requested_again
     if not _config(root).get("repository"):
         return False
@@ -2394,7 +2401,7 @@ def start_background_sync(root: Path, store: Any) -> bool:
         )
         _thread = threading.Thread(
             target=_background,
-            args=(root, store),
+            args=(root, store, restore_first),
             name="examenverwerker-github-sync",
             daemon=True,
         )

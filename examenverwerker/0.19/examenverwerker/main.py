@@ -194,20 +194,10 @@ def _rubricering_assignment_error(assignment: dict[str, Any], taxonomy: dict[str
 _data_override = __import__("os").environ.get("EXAMENVERWERKER_DATA")
 DATA = Path(_data_override).resolve() if _data_override else resolve_shared_data_root(ROOT)
 
-# Herstel remote gegevens vóórdat Store de SQLite-database initialiseert.
-# Zo kan een lege tweede computer eerst de laatst bevestigde database en
-# bijbehorende examenbestanden ophalen. Bij twijfel blokkeert de herstelfunctie
-# alleen synchronisatie; lokaal gebruik blijft beschikbaar en niets wordt
-# stilzwijgend overschreven.
-try:
-    if get_github_sync_status(DATA).get("configured"):
-        restore_remote_data(DATA)
-except Exception:
-    _performance_startup_logger = logging.getLogger("examenverwerker.startup")
-    _performance_startup_logger.exception(
-        "Remote gegevenscontrole kon niet worden afgerond; lokale gegevens blijven behouden."
-    )
-
+# Remote herstel wordt pas na het starten van de HTTP-server op de
+# achtergrond uitgevoerd. Zo blijft de lokale interface bereikbaar wanneer
+# GitHub traag of tijdelijk onbereikbaar is. De synchronisatiewerker herstelt
+# eerst de remote basis en mag pas daarna uploaden.
 STORE = Store(DATA)
 app = FastAPI(title="Examenverwerker", version=__version__)
 
@@ -1007,15 +997,16 @@ def _build_visual_stitched_detector_proposals(
 
 @app.on_event("startup")
 def synchronise_pending_changes_on_startup():
-    """Controleer bij iedere start automatisch op nog niet gesynchroniseerde wijzigingen."""
+    """Herstel eerst remote gegevens en synchroniseer daarna op de achtergrond."""
     try:
-        # Alleen een bestaande, geldige configuratie start de achtergrondtaak.
-        # Een ontbrekende verbinding of GitHub-storing blokkeert lokaal gebruik niet.
+        # De worker start direct, maar voert het netwerkherstel buiten de
+        # server-startprocedure uit. restore_first voorkomt dat een lege of
+        # verouderde installatie vóór herstel naar GitHub kan uploaden.
         if get_github_sync_status(DATA).get("configured"):
-            start_background_sync(DATA, STORE)
+            start_background_sync(DATA, STORE, restore_first=True)
     except Exception:
         _performance_logger.exception(
-            "Automatische synchronisatie bij opstarten kon niet worden gestart."
+            "Automatische herstelcontrole bij opstarten kon niet worden gestart."
         )
 
 
