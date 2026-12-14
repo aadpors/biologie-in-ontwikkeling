@@ -1,6 +1,6 @@
 # Examenverwerker 1.0 — vrijgavechecklist
 
-Deze checklist voorkomt dat een geslaagde code-test wordt verward met een bewezen veilige gegevensmigratie. De 1.0-vrijgave blijft geblokkeerd totdat de openstaande praktijktests zijn afgerond.
+Deze checklist voorkomt dat een geslaagde code-test wordt verward met een bewezen veilige gegevensmigratie. Examenverwerker 0.19.39 is als portable releasecandidate naar `main` gemerged en heeft een geslaagde Windows-start- en pakketcontrole. Dat is nadrukkelijk nog geen 1.0-vrijgave: de openstaande praktijktests voor gegevensherstel en synchronisatie blijven vereist.
 
 ## Gebouwd en in code getest
 
@@ -20,7 +20,8 @@ Deze checklist voorkomt dat een geslaagde code-test wordt verward met een beweze
 - [x] Historische audits en blauwdrukken gearchiveerd; ongebruikte lege leerdata-placeholders verwijderd.
 - [x] Geautomatiseerde tests voor portable database, ID-hernummering, previewsanering, lege tweede computer, herstel van PDF/workflowbewijs/feedback, offline retry, pending uploads, manifestvolgorde, chunkherstel en rollback.
 - [x] Python-, JavaScript- en echte-examendiagnostiek geslaagd in CI: 332 Python-tests (workflowrun #892, commit `b0dec41`).
-- [x] Windows-starttest en schoon testpakket 0.19.18 geslaagd in dezelfde CI-run #892.
+- [x] Windows-starttest en schoon portable pakket 0.19.39 geslaagd in workflowrun [#49171737703](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49171737703); pakketinhoud gecontroleerd op afwezigheid van database, examendata en persoonlijke tokens.
+- [x] Releasecandidate 0.19.39 gemerged naar `main` via PR #53; BioScope-examenoefendataset opnieuw opgebouwd en browsermatig gecontroleerd (691 vragen, 97 contextgroepen, 346 contextfragmenten, 36 bron-PDF's).
 
 ## Nog nodig voor 1.0
 
@@ -31,8 +32,9 @@ Deze checklist voorkomt dat een geslaagde code-test wordt verward met een beweze
 - [ ] De PowerShell-rollback en het hervatten van updates daadwerkelijk op Windows uitvoeren.
 - [ ] De inhoud van een handmatig analysepakket doorlopen en de voorgestelde verbeterpunten beoordelen.
 - [ ] Een volledige inventaris van eventuele resterende oude Claude-/fragmentgenerators afronden. Alleen aantoonbaar ongebruikte code verwijderen; examenbestanden en actuele fragmenten behouden.
-- [ ] Schone installatie, updater, synchronisatie, migratie en herstel als één end-to-end Windows-test doorlopen.
-- [ ] Release notes, documentatie en versieaanduidingen nalopen.
+- [ ] Schone tweede Windows-installatie daadwerkelijk starten vanuit het downloadpakket, volledige remote herstel controleren en een wijziging in beide richtingen synchroniseren.
+- [x] Release notes, eerste-installatie-instructies en scheiding tussen updatebranch (`main`) en synchronisatiebranch (`bouw/examenverwerker-0.19-voorzichtig`) bijgewerkt voor 0.19.39.
+- [ ] Definitieve 1.0-release notes, tag en vrijgave pas maken nadat de resterende gegevens- en conflictproeven zijn geslaagd.
 
 ## Vrijgavebeleid
 
