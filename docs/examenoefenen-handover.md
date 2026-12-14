@@ -189,3 +189,13 @@ De grotere weergave van stap 3 en automatische bibliotheekverversing na remote h
 - Codecommit: `fea5dc37e61a68531dee90ccc808d5d80cc0bd4d`; testcommit: `64aeb4c7e331d1ef38bc4ef33b8bcfffb3582483`.
 - De testworkflow moet nog volledig slagen. Daarna portable pakket opnieuw bouwen en inhoud controleren; pas dan gebruiker laten testen. Tot die tijd geen bestaande installatie overschrijven.
 - PR #55 blijft open; `main` is niet gewijzigd.
+
+
+## 14 december 2026 — correctie 20-tekens-ID in stap 3
+
+- De herstart van workflow 3325 heeft de regressietest uitgevoerd: 463/464 tests slaagden. De specifieke test voor examen-ID `04315bb45dd3ca224cf1` faalde met 404.
+- Oorzaak vastgesteld in `examenverwerker/0.19/examenverwerker/main.py`: de route valideerde nog steeds exact 12 hextekens. De eerdere vermelding dat de validatie was verruimd, bleek dus niet in de actuele PR-branch aanwezig.
+- Validatie nu daadwerkelijk gewijzigd naar 12–32 hextekens; geen opslag-, fragment-, review- of coördinatenlogica aangepast.
+- Correctiecommit: `464e4414c3edcde29be49db7fed7f023f0200dc7` op `fix/examenverwerker-vaste-github-verbinding`.
+- Nieuwe workflow moet nog volledig slagen, inclusief Windows-startcontrole en portable pakketbouw. Tot die tijd geen update via `start.bat` adviseren.
+- PR #55 blijft open; `main` is niet gewijzigd.
