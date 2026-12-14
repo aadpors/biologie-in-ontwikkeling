@@ -43,3 +43,10 @@ Laatst bijgewerkt: 14 december 2026
 - Geen service-role key in frontendcode, GitHub Pages of downloadpakket.
 - Geen admin-rol afleiden uit `user_metadata`.
 - Geen examen- of downloadgegevens in de nieuwe UI tonen zolang de backendpolicies nog anonieme toegang toestaan.
+
+
+## Workflowdiagnose — 14 december 2026
+- Run #3572 (`49235295847`) faalde in zowel `validate` als `browser-practical` doordat `scripts/validate-site.mjs` nog onvoorwaardelijk de verouderde exports `exam-mcq.json`, `exam-open.json` en `exam-contexts.json` inlas.
+- De actuele examenoefenmodule wordt inmiddels opgebouwd uit `exam-data/bioscope-examenoefenen.json`, gegenereerd vanuit de vaste Examenverwerker-synchronisatiebranch. In de browserjob leverde dat 16 examens en 691 vragen op; alle 691 waren gerubriceerd, maar de validatiestap stopte daarna op de oude exportbestanden.
+- In commit `e386c1f167b7ace8c5486a21e0233550713d1bbf` is de legacyvalidatie conditioneel gemaakt: alleen wanneer alle drie oude exports aanwezig zijn, worden de bijbehorende historische controles uitgevoerd. De controles op de centrale dataset en de website blijven actief.
+- Nieuwe workflowrun en volledige validatie moeten nog worden afgewacht. PR #54 blijft open; niet mergen zolang de controles niet groen zijn.
