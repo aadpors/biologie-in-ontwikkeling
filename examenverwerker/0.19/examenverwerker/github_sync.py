@@ -2303,7 +2303,13 @@ def _background(root: Path, store: Any, restore_first: bool = False) -> None:
                 # controle vermeldt. Een mislukte tijdelijke controle blijft
                 # geblokkeerd en wordt via de bestaande retrylus opnieuw geprobeerd.
                 restore_first = False
-                restore_remote_data(root)
+                restore_result = restore_remote_data(root)
+                if restore_result.get("restored"):
+                    # Store initialiseert schema-migraties. De database kan zojuist
+                    # zijn vervangen door de remote snapshot; initialiseer daarom
+                    # opnieuw vóór synchronisatie. Store opent verbindingen per
+                    # bewerking, dus bestaande requestreferenties blijven bruikbaar.
+                    store = store.__class__(root)
                 refreshed_status = _read(root / STATUS, {})
                 if refreshed_status.get("restore_blocked"):
                     raise GitHubSyncError(
