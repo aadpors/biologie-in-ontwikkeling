@@ -164,7 +164,7 @@ for filename in ("exam-mcq.json", "exam-open.json"):
 # Havo 2025-I question 26 is the original reported regression and must remain
 # correct after the generalized extraction pass.
 q26_regression = next(
-    (q for q in json.loads((ROOT / "exam-open.json").read_text(encoding="utf-8"))
+    (q for q in json.loads((ROOT / DATASET_PATHS["exam-open.json"]).read_text(encoding="utf-8"))
      if q.get("id") == "ha25t1-open-26"),
     None,
 )
@@ -179,7 +179,7 @@ if q26_regression:
 
 open_by_id = {
     record.get("id"): record
-    for record in json.loads((ROOT / "exam-open.json").read_text(encoding="utf-8"))
+    for record in json.loads((ROOT / DATASET_PATHS["exam-open.json"]).read_text(encoding="utf-8"))
 }
 
 # Havo 2025-I q34 shares q33's information framework, but not q33's question.
@@ -272,7 +272,7 @@ def audit_crop_height(rel, minimum, label, maximum=None):
 
 mcq_by_id = {
     record.get("id"): record
-    for record in json.loads((ROOT / "exam-mcq.json").read_text(encoding="utf-8"))
+    for record in json.loads((ROOT / DATASET_PATHS["exam-mcq.json"]).read_text(encoding="utf-8"))
 }
 q26 = open_by_id.get("ha25t1-open-26")
 if not q26 or len(q26.get("images", [])) < 2:
