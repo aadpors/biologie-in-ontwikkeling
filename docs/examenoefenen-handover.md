@@ -57,9 +57,9 @@ De repository is publiek. De gesynchroniseerde examenbestanden, fragmenten en da
 ## Downloadpakket Examenverwerker 0.19.39
 
 - Workflow: [Examenverwerker 0.19](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml).
-- Laatste pakketcontrole na documentatie-update: workflowrun [#49228537400](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49228537400). Controleer de eindstatus en download het artifact `examenverwerker-0.19.39-portable`.
+- Laatste pakketcontrole na documentatie-update: workflowrun [#49228537400](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49228537400), beide jobs geslaagd. Artifact-ID `16724965081`, 365.907 bytes, SHA-256 `76dac8071f991d631ac8019c7db4ff79cda04bf572b446fb2640e64e7de5fe80`.
 - Eerdere geslaagde pakketcontrole: run [#49171737703](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49171737703), artifact-ID `16700251861`.
-- De Windows-starttest voor 0.19.39 slaagde; het pakket bevat 36 programmabestanden.
+- De Windows-starttest voor 0.19.39 slaagde; het definitieve pakket bevat 36 programmabestanden en is na download inhoudelijk gecontroleerd.
 - Het pakket bevat geen lokale database, examens, gesynchroniseerde leerdata, persoonlijke tokens, testbibliotheek of Python-virtuele omgeving.
 - De ZIP is bedoeld voor een nieuwe installatie én voor het bijwerken van programmabestanden. De bestaande gegevensmap mag bij een update niet worden overschreven.
 
