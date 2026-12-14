@@ -22,6 +22,7 @@ from PIL import Image
 
 from examenverwerker.github_sync import (
     DEFAULT_BRANCH,
+    DEFAULT_REPOSITORY,
     MAX_PARALLEL_BLOBS,
     _branch_head,
     _commit_batch,
@@ -871,8 +872,16 @@ class FragmentRecoveryMappingTests(unittest.TestCase):
 
 
 class GitHubSyncValidationTests(unittest.TestCase):
-    def test_sync_default_is_the_explicit_development_branch(self):
+    def test_sync_defaults_are_the_fixed_repository_and_development_branch(self):
+        self.assertEqual(DEFAULT_REPOSITORY, "aadpors/biologie-in-ontwikkeling")
         self.assertEqual(DEFAULT_BRANCH, "bouw/examenverwerker-0.19-voorzichtig")
+
+    def test_empty_configuration_uses_the_fixed_repository_and_branch(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            result = get_status(Path(temporary))
+        self.assertEqual(result["repository"], DEFAULT_REPOSITORY)
+        self.assertEqual(result["branch"], DEFAULT_BRANCH)
+        self.assertFalse(result["configured"])
 
     def test_old_main_configuration_is_not_reported_as_sync_ready(self):
         with tempfile.TemporaryDirectory() as temporary:
