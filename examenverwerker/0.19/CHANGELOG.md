@@ -2,6 +2,7 @@
 
 ## 0.19.40 — lokale server start onafhankelijk van GitHub-herstel
 - Start de lokale webserver direct; de controle en het herstel van de GitHub-dataset lopen daarna op de achtergrond.
+- Initialiseer de opslaglaag opnieuw nadat een remote database is hersteld, zodat schema-migraties op de herstelde database worden uitgevoerd.
 - Voer bij iedere applicatiestart eerst een remote herstelcontrole uit voordat automatische synchronisatie mag uploaden.
 - Houd synchronisatie geblokkeerd zolang een tijdelijke herstelstoring niet is opgelost. Bij netwerkproblemen worden herstel en synchronisatie via de bestaande retryprocedure hervat.
 - Toon herstel- en synchronisatiestatus in de interface terwijl de achtergrondcontrole loopt; lokaal werken blijft beschikbaar.
