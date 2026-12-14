@@ -171,3 +171,12 @@ De grotere weergave van stap 3 en automatische bibliotheekverversing na remote h
 - Regressietests controleren de dynamische koppelingen en bewaken dat startbestanden geen handmatig versienummer bevatten.
 - De changelog en historische handoververmeldingen mogen oude versies blijven noemen; dat zijn historische gegevens, geen actieve configuratie.
 - Nog te valideren: volledige Examenverwerker CI, Windows-startcontrole en artifactbouw op deze branch. Pas daarna is de structurele wijziging bewezen. PR #55 blijft open; `main` is niet gewijzigd.
+
+### 2026-12-14 — centrale versiebron gevalideerd
+- Codecommit `24c40a359d94cc8bc545c4ec5c66287c4dfed658` bevat de versie-onafhankelijke releaseketen.
+- Examenverwerker-workflow `49377990095` is volledig geslaagd: Python-/JavaScript-tests, echte VWO-diagnose, Windows-startcontrole, portable pakketcontrole en artifactupload.
+- Snippet-rendering op dezelfde codecommit is geslaagd (`49377990179`).
+- Portable artifact: `examenverwerker-0.19.45-portable`, artifact ID `16802134572`, 370.940 bytes.
+- Download lokaal gecontroleerd: ZIP-test OK, 36 bestanden, applicatieversie `0.19.45`, `start.bat` en README aanwezig; geen data-, synced-data-, test-data-, `.venv`-mappen, SQLite-database of synchronisatietokens/configuratie.
+- SHA-256: `9c63fce280c360319a114871f20b6c1205d604ef7bdea0667966188049f128f2`.
+- PR #55 blijft open. `main` is niet gewijzigd.
