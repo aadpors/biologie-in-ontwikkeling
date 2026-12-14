@@ -4,7 +4,7 @@ Laatst bijgewerkt: 14 december 2026
 
 ## Hoofdstatus
 
-De nieuwe examenoefenmodule en Examenverwerker 0.19.39 zijn naar `main` gemerged. De GitHub Pages-deployment van de hoofdmerge is geslaagd. De publicatieworkflow heeft daarna de actuele examendatabase opnieuw opgebouwd en naar `main` geschreven.
+De nieuwe examenoefenmodule en Examenverwerker 0.19.39 zijn naar `main` gemerged. De actuele onderhoudsbranch is PR #55; deze bevat vervolgreparaties en is nog niet gemerged. De GitHub Pages-deployment van de hoofdmerge is geslaagd. De publicatieworkflow heeft daarna de actuele examendatabase opnieuw opgebouwd en naar `main` geschreven.
 
 - BioScope-integratie: PR [#51](https://github.com/aadpors/biologie-in-ontwikkeling/pull/51), mergecommit `d2f141cf87c96f54c92418f6a38cc07624adb750`.
 - Examenverwerker 0.19.39: PR [#53](https://github.com/aadpors/biologie-in-ontwikkeling/pull/53), mergecommit `f51c8968e010c0b334a4b966bfb0f6dff2106b10`.
@@ -54,7 +54,7 @@ De syncbranch is dus een blijvende gegevensbron en mag niet als gewone ontwikkel
 
 De repository is publiek. De gesynchroniseerde examenbestanden, fragmenten en databaseback-up op de syncbranch zijn daardoor openbaar zichtbaar. Tokens en computergebonden instellingen worden niet gesynchroniseerd en blijven lokaal in Windows Credential Manager.
 
-## Downloadpakket Examenverwerker 0.19.39
+## Historisch downloadpakket Examenverwerker 0.19.39
 
 - Workflow: [Examenverwerker 0.19](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml).
 - Laatste pakketcontrole na documentatie-update: workflowrun [#49228537400](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49228537400), beide jobs geslaagd. Artifact-ID `16724965081`, 365.907 bytes, SHA-256 `76dac8071f991d631ac8019c7db4ff79cda04bf572b446fb2640e64e7de5fe80`.
@@ -121,7 +121,12 @@ Nog uit te voeren:
 
 De actieve vervolgbranch is `fix/examenverwerker-vaste-github-verbinding`; PR [#55](https://github.com/aadpors/biologie-in-ontwikkeling/pull/55) blijft open en is niet naar `main` gemerged.
 
-- De releasecandidate wordt opgehoogd naar Examenverwerker **0.19.44**.
+- Versiebron `examenverwerker/0.19/examenverwerker/__init__.py` staat nu op **0.19.46**. Alle startbestanden en pakketmetadata lezen deze bron dynamisch.
+- Regressiecorrectie: endpoint accepteert bestaande hex-examen-ID's van 12 t/m 32 tekens. De test voor het concrete bestaande ID `04315bb45dd3ca224cf1` controleert nu de echte PNG-signatuur.
+- CI-run [#49399188715](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49399188715) is volledig geslaagd: Python-tests, JavaScript-syntax, echte VWO-diagnose, Windows-startcontrole en portable pakketbouw. Artifact van deze run is 0.19.45; deze is achterhaald door de versieophoging naar 0.19.46 en mag niet als nieuwste pakket worden gebruikt.
+- Na de versieophoging moet de volledige workflow opnieuw slagen en een nieuw artifact 0.19.46 opleveren.
+
+- De releasecandidate is opgehoogd naar Examenverwerker **0.19.46**.
 - Stap 3 (vraagfragmenten opgaven) krijgt een groter, scrollbaar leesvenster. De bronafbeelding, fragmentcoördinaten en selectielogica zijn niet aangepast.
 - Na afronding van remote herstel wordt de zichtbare examenbibliotheek automatisch opnieuw geladen; de verversing gebeurt één keer per herstelronde.
 - De snippet-renderworkflow gebruikt de gearchiveerde exports als bron en valideert de nieuw gegenereerde inventaris zodra die beschikbaar is. De gerichte controle op HAVO 2025-I vraag 34 is daarmee weer uitvoerbaar.
