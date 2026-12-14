@@ -2066,6 +2066,7 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
   // als de andere documenten. Geef deze stap een eigen klasse zodat het
   // afbeeldingsvenster hoog genoeg blijft en zelfstandig verticaal kan scrollen.
   panel.classList.toggle('supplement-fragments-stage', documentType === 'aanvulling_correctievoorschrift');
+  panel.classList.toggle('opgaven-fragments-stage', documentType === 'opgaven');
   panel.innerHTML = '<p class="muted">Het document wordt samengevoegd tot één lange afbeelding…</p>';
   // Dezelfde werkruimte wordt gebruikt voor opgaven en uitwerkbijlage.
   // Alleen de API-route en toegestane fragmentsoort verschillen.
