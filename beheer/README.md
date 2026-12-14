@@ -3,7 +3,7 @@
 ## Status
 Eerste implementatie op branch `ontwikkeling/bioscope-beheeromgeving-main`. De pagina `beheer/index.html` bevat:
 - een login met Supabase Auth (email/wachtwoord);
-- controle van de server-beheerde `app_metadata.role === "admin"` of `app_metadata.roles` met `admin`;
+- controle van de server-beheerde `app_metadata.role === "admin"`;
 - geen openbare registratie;
 - een eerste dashboardstructuur voor Examenverwerker, examendatabase, rubricering en publicatie.
 
@@ -18,12 +18,12 @@ Daarom leest de nieuwe pagina nog geen examengegevens en biedt zij nog geen down
 1. Een geregistreerd beheeraccount aanmaken via een vertrouwde Supabase Admin-route.
 2. De rol uitsluitend aan serverzijde in `raw_app_meta_data` / `app_metadata` zetten; nooit via `user_metadata`.
 3. Policies op examendata en `exam-inbox` beperken tot `authenticated` met expliciete admin-claim.
-4. `inventory-exam-upload` aanpassen: echte gebruiker valideren met `auth.getUser(token)` en `app_metadata.role` controleren; anonieme gebruikers weigeren.
+4. De aangepaste `inventory-exam-upload` uit deze branch gecontroleerd deployen: echte gebruiker valideren met `auth.getUser(token)` en `app_metadata.role` controleren; anonieme gebruikers weigeren.
 5. Privé-downloads via een geautoriseerde Edge Function en kortlevende signed URL's aanbieden.
 6. RLS-tests uitvoeren voor anon, gewone gebruiker en admin vóór de dashboarddata wordt aangesloten.
 
 ## Nog niet geïmplementeerd
 - Geen database- of Storage-policywijzigingen.
-- Geen Edge Function gewijzigd of gedeployed.
+- De Edge Function-bron is op deze branch aangepast, maar nog niet gedeployed.
 - Geen downloadpakket gekoppeld.
 - Geen dashboardqueries of publicatieacties.
