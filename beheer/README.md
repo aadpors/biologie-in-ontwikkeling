@@ -1,29 +1,33 @@
 # BioScope-beheeromgeving
 
 ## Status
-Eerste implementatie op branch `ontwikkeling/bioscope-beheeromgeving-main`. De pagina `beheer/index.html` bevat:
-- een login met Supabase Auth (email/wachtwoord);
+De eerste beheerpoort staat op branch `ontwikkeling/bioscope-beheeromgeving-main` en wordt gevolgd in [PR #54](https://github.com/aadpors/biologie-in-ontwikkeling/pull/54). De PR staat open en is niet gemerged; de beheerroute is daarom nog niet live.
+
+De pagina `beheer/index.html` bevat:
+- Supabase Auth-login met e-mailadres en wachtwoord;
 - controle van de server-beheerde `app_metadata.role === "admin"`;
 - geen openbare registratie;
 - een eerste dashboardstructuur voor Examenverwerker, examendatabase, rubricering en publicatie.
 
 Supabase JS is vastgezet op versie 2.120.0. Alleen de publishable key staat in de browser; er is geen service-role key opgenomen.
 
-## Belangrijke beveiligingsbevinding
-De huidige Supabase-projectdatabase heeft uitsluitend anonieme Auth-gebruikers (2.397 op 14-12-2026; 0 geregistreerde gebruikers en 0 beheerders). De tijdelijke policies voor `exam_ingest_jobs`, `exam_ingest_events` en Storage-bucket `exam-inbox` verlenen `anon` volledige toegang. De Edge Function `inventory-exam-upload` accepteert expliciet anonieme sessies. Dit is ontwikkeltoegang, geen afgeschermde beheeromgeving.
+## Beveiliging die al is uitgevoerd
+Supabase-project: `xhlkjruauimxrjyvqiac`.
 
-Daarom leest de nieuwe pagina nog geen examengegevens en biedt zij nog geen download aan. Eerst moet een echte beheerder worden uitgenodigd/geactiveerd, daarna moeten RLS, Storage en Edge Functions worden omgezet naar `app_metadata`-gebaseerde beheerdersautorisatie. Een frontend-check alleen is nooit voldoende.
+- Beheerdersaccount `pos@calvijncollege.nl` is uitgenodigd en bevestigd.
+- De rol `admin` is server-side in `raw_app_meta_data` gezet.
+- Edge Function `inventory-exam-upload` versie 3 is gedeployed en weigert anonieme sessies en niet-adminaccounts.
+- Migratie `secure_exam_ingest_admin_only` is toegepast.
+- Anonieme toegang tot `exam_ingest_jobs`, `exam_ingest_events` en de private Storage-bucket `exam-inbox` is verwijderd.
+- De bucket blijft privé en de betreffende policies vereisen de admin-claim.
 
-## Beoogde overgang
-1. Een geregistreerd beheeraccount aanmaken via een vertrouwde Supabase Admin-route.
-2. De rol uitsluitend aan serverzijde in `raw_app_meta_data` / `app_metadata` zetten; nooit via `user_metadata`.
-3. Policies op examendata en `exam-inbox` beperken tot `authenticated` met expliciete admin-claim.
-4. De aangepaste `inventory-exam-upload` uit deze branch gecontroleerd deployen: echte gebruiker valideren met `auth.getUser(token)` en `app_metadata.role` controleren; anonieme gebruikers weigeren.
-5. Privé-downloads via een geautoriseerde Edge Function en kortlevende signed URL's aanbieden.
-6. RLS-tests uitvoeren voor anon, gewone gebruiker en admin vóór de dashboarddata wordt aangesloten.
+Deze beveiligingswijzigingen gelden voor de genoemde exam-invoerbronnen; niet alle andere applicatieonderdelen zijn daarmee automatisch afgedekt.
 
 ## Nog niet geïmplementeerd
-- Geen database- of Storage-policywijzigingen.
-- De Edge Function-bron is op deze branch aangepast, maar nog niet gedeployed.
-- Geen downloadpakket gekoppeld.
-- Geen dashboardqueries of publicatieacties.
+- De dashboardkaarten zijn placeholders; er zijn nog geen dashboardqueries of werkende beheeracties.
+- Er is nog geen Examenverwerker-downloadpakket aan de beheeromgeving gekoppeld.
+- Er is nog geen volledige end-to-end browser- en autorisatietest met anon, gewone gebruiker en admin uitgevoerd.
+- Automatische rubricering en publicatie van nieuwe examens zijn nog niet aangesloten.
+
+## Validatie
+De nieuwste websiteworkflow (#3584, commit `368fd6d5`) is geslaagd, inclusief centrale examendatasetvalidatie en Chromium-proeven van de homepage en examenoefenmodule. Zie `docs/beheeromgeving-handover.md` voor de volledige workflowstatus en vervolgstappen.
