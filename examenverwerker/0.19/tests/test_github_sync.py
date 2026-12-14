@@ -9,6 +9,7 @@ from __future__ import annotations
 import base64
 import gzip
 import hashlib
+from io import BytesIO
 import json
 import sqlite3
 import tempfile
@@ -34,6 +35,7 @@ from examenverwerker.github_sync import (
     _source_markdown,
     _background,
     _download_manifest_file,
+    _download_blob,
     restore_remote_data,
     get_status,
     STATE,
@@ -460,6 +462,28 @@ class ChunkDownloadTests(unittest.TestCase):
 
         self.assertEqual(result, b"first-second")
         self.assertEqual(download.call_count, 2)
+
+
+class RawGitHubDownloadTests(unittest.TestCase):
+    def test_public_commit_blob_uses_raw_cdn_without_blob_api_call(self):
+        payload = b"herstelbestand"
+        commit = "a" * 40
+        entry = {
+            "sha": hashlib.sha1(b"blob " + str(len(payload)).encode() + b"\\0" + payload).hexdigest(),
+            "path": "examenverwerker/0.19/synced-data/exams/test/sources/test.pdf",
+            "size": len(payload),
+        }
+        with patch(
+            "examenverwerker.github_sync.urllib.request.urlopen",
+            return_value=BytesIO(payload),
+        ) as raw_download, patch(
+            "examenverwerker.github_sync._request"
+        ) as api_request:
+            result = _download_blob("token", DEFAULT_REPOSITORY, entry, ref=commit)
+
+        self.assertEqual(result, payload)
+        self.assertIn(commit, raw_download.call_args.args[0].full_url)
+        api_request.assert_not_called()
 
 
 class RemoteRestoreSafetyTests(unittest.TestCase):
