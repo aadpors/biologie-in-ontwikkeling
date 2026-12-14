@@ -1487,6 +1487,8 @@ def restore_remote_data(root: Path) -> dict:
 
     _status(
         root, running=True, last_status="restoring", restore_phase="remote_manifest",
+        restore_checked=False, restore_blocked=False,
+        remote_data_status="checking", remote_data_message="",
         last_message="GitHub-verbinding controleren en gegevenslijst ophalen.",
         completed_files=0, total_files=0, uploaded_bytes=0, total_bytes=0,
         progress_percent=0, current_file="",
