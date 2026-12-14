@@ -146,8 +146,8 @@ def _config(root: Path) -> dict[str, Any]:
     value = _read(root / CONFIG, {})
     if not isinstance(value, dict):
         value = {}
-    value.setdefault("repository", DEFAULT_REPOSITORY)
-    value.setdefault("branch", DEFAULT_BRANCH)
+    value["repository"] = DEFAULT_REPOSITORY
+    value["branch"] = DEFAULT_BRANCH
     return value
 
 
