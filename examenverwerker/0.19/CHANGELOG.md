@@ -1,3 +1,11 @@
+# Examenverwerker 0.19.42
+
+## 0.19.42 — betrouwbare statusopslag tijdens parallelle synchronisatie
+
+- Schrijf status- en checkpointbestanden met unieke tijdelijke bestanden in dezelfde map; voorkom botsingen op de vaste `.tmp`-naam.
+- Serialiseer lokale bestandsvervangingen en probeer tijdelijke Windows-toegangsfouten opnieuw voordat de fout wordt gemeld.
+- Voeg regressietests toe voor gelijktijdige statusupdates en tijdelijke `WinError 5`-blokkades.
+
 # Examenverwerker 0.19.41
 
 ## 0.19.41 — herstel van de bestaande examendataset zichtbaar en efficiënter
