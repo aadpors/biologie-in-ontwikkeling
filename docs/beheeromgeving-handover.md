@@ -13,6 +13,14 @@ Laatst bijgewerkt: 14 december 2026
 - Homepage-footer bevat een link naar `/beheer/` (alleen op deze PR-branch).
 - Dashboardkaarten voor Examenverwerker, examendatabase, rubricering en publicatie.
 
+
+## Validatie 14 december 2026
+- PR #54 staat open voor review, niet gemerged.
+- Websitevalidatie is gestart als workflowrun #3569 (run-ID `49230615951`); status bij laatste controle: pending, nog geen jobs beschikbaar.
+- De admin-only SQL is in Supabase getest binnen een expliciete transactie die met `ROLLBACK` eindigde. De SQL werd syntactisch geaccepteerd; daarna is gecontroleerd dat alle bestaande tijdelijke policies nog aanwezig zijn. Er zijn dus geen databasewijzigingen uitgevoerd.
+- De huidige Supabase policies blijven op dit moment onveilig voor productie. De overgang wordt pas uitgevoerd nadat het eerste geregistreerde admin-account is aangemaakt en de nieuwe Edge Function klaarstaat.
+- De Edge Function-bron in deze branch weigert anonieme gebruikers en vereist `app_metadata.role = 'admin'`; de functie is nog niet gedeployed.
+
 ## Kritieke beveiligingsbevinding — eerst oplossen
 Supabase-project `xhlkjruauimxrjyvqiac`:
 - 2.397 Auth-gebruikers, allemaal anoniem; 0 geregistreerde gebruikers en 0 app-admins (14-12-2026).
