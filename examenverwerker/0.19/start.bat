@@ -65,8 +65,8 @@ if errorlevel 1 (
 )
 
 REM Controleer programmaupdates voordat de webserver start.
-REM In de geïsoleerde CI-test wordt dit expliciet overgeslagen: de PR-code
-REM mag niet worden vervangen door de nog niet gemergde main-branch.
+REM In de geïsoleerde CI-test wordt dit expliciet overgeslagen.
+REM Normale programmaupdates worden veilig opgehaald van de vaste main-branch.
 if not "%EXAMENVERWERKER_SKIP_AUTO_UPDATE%"=="1" (
     REM Bij oudere installaties wordt de kleine updater eenmalig opgehaald.
     if not exist "examenverwerker\auto_update.py" (
