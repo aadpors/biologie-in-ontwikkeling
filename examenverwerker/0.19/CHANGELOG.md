@@ -1,6 +1,10 @@
 # Examenverwerker 0.19.39
 
-## 0.19.39 — syllabusgestuurde rubricering en publicatievoorbereiding
+## 0.19.39 — syllabusgestuurde rubricering en automatische BioScope-publicatie
+- Na volledige docentcontrole en expliciete publicatieactie wordt het examen via de synchronisatiebranch automatisch gevalideerd en aan de online BioScope-oefenmodule toegevoegd.
+- De publicatieworkflow draait bij nieuwe gesynchroniseerde data en controleert daarnaast periodiek op gemiste updates.
+- De Windows-download bevat alleen programmabestanden; examenbestanden, database, leermateriaal en persoonlijke tokens worden bij eerste installatie via de beveiligde synchronisatieprocedure hersteld.
+
 - Stel per nieuwe vraag een voorzichtige inhoudelijke rubricsuggestie voor op basis van antwoordmodel en antwoordopties; docentbevestiging blijft verplicht.
 - Voeg een verplichte workflowstap toe waarin iedere vraag wordt gekoppeld aan een Bioscope-thema, syllabusconcept en eindterm.
 - Laat de snippetcontrole per context een herkenbare inhoudelijke titel bevestigen; generieke automatische of handmatige labels blokkeren afronding. Deze docentbevestigde titel wordt gebruikt als kop in de online examenoefenmodule.
