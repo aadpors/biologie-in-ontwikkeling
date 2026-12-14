@@ -442,10 +442,14 @@ def get_status(root: Path) -> dict:
 
 
 def _status(root: Path, **updates: Any) -> None:
-    current = _read(root / STATUS, {})
-    current.update(updates)
-    current["updated_at"] = _now()
-    _write(root / STATUS, current)
+    # Houd lezen, samenvoegen en schrijven in één kritieke sectie. Alleen
+    # de atomische bestandsvervanging serialiseren zou nog steeds toestaan
+    # dat twee gelijktijdige statusupdates elkaars velden verliezen.
+    with _file_write_lock:
+        current = _read(root / STATUS, {})
+        current.update(updates)
+        current["updated_at"] = _now()
+        _write(root / STATUS, current)
 
 
 def _attribution(path: Path, document: dict) -> dict:
