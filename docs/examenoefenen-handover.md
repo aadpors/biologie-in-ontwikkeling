@@ -127,10 +127,15 @@ De actieve vervolgbranch is `fix/examenverwerker-vaste-github-verbinding`; PR [#
 - De snippet-renderworkflow gebruikt de gearchiveerde exports als bron en valideert de nieuw gegenereerde inventaris zodra die beschikbaar is. De gerichte controle op HAVO 2025-I vraag 34 is daarmee weer uitvoerbaar.
 - De oude 72 binaire antwoordcontroles stonden in een historische versie van `examenoefenen.html`. De antwoordfixtures zijn nu afzonderlijk bewaard in `scripts/legacy-binary-answer-keys.json`, zodat de officiële-CV-audit niet afhankelijk is van een oud HTML-scriptblok.
 
-Controle-status op de laatst volledig uitgevoerde relevante revisies:
-- 462 Python-tests, JavaScript-syntaxcontrole en echte-vwo-diagnostiek geslaagd.
-- Renderen en fragmentvalidatie van 1.038 vragen/records geslaagd.
-- Websitevalidatie geslaagd; de afzonderlijke binaire-CV-audit faalde nog door de verouderde HTML-koppeling. De audit is vervangen door de bewaarde JSON-fixtures en wordt opnieuw uitgevoerd.
-- De Windows-smoketest vond nog een achtergebleven versieregex in de herstelprocedure. Die regex en de bijbehorende testverwachting zijn aangepast naar 0.19.44; de nieuwe Windows-run moet dit nog bevestigen.
+Controle-status — laatste volledig geslaagde revisie `c8cfd79b45af131b49012f034414775a27542c32`:
+- **463 Python-tests** geslaagd; ook JavaScript-syntaxcontrole en echte-vwo-diagnostiek geslaagd.
+- Renderen en validatie van alle examenfragmenten en correctievoorschriften geslaagd.
+- De volledige herbouw controleerde 519 vragen uit 2024–2026; vraag 34 HAVO 2025-I, de gecontroleerde rubricering en alle beeld-/bijlagekoppelingen zijn gevalideerd.
+- De 72 historische binaire antwoordsets zijn tegen de officiële correctievoorschriften gecontroleerd en geslaagd.
+- Websitevalidatie en de Chromium-praktijktest van de examenoefenmodule geslaagd.
+- Windows-startcontrole, schone installatie-/updatecontrole en portable pakketbouw geslaagd.
+- Portable artifact: `examenverwerker-0.19.44-portable`, artifact-ID `16797766309`; ZIP-integriteit en inhoud gecontroleerd. SHA-256: `70c1e7cba32515e436bd2aefd2304698b7b05df8e2590b2055cb4fdf03c6ab34`.
 
-**Vrijgaveblokkade:** geen downloadpakket aanbieden voordat de nieuwste Windows-smoketest en portable pakketbouw slagen én de website-reprocess/browsercontroles groen zijn. `main` blijft onaangeroerd.
+De grotere weergave van stap 3 en automatische bibliotheekverversing na remote herstel hebben regressietests. De stap-3-weergave en herstelverversing zijn nog niet live met jouw lokale installatie visueel/praktisch bevestigd.
+
+**Status:** testpakket 0.19.44 is gebouwd en beschikbaar als workflowartifact. PR #55 blijft open; `main` is niet aangepast of gemerged.
