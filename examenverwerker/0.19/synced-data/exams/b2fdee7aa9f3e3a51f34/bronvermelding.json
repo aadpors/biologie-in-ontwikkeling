@@ -14,19 +14,6 @@
   },
   "sources": [
     {
-      "filename": "ha-1018-a-26-1-o.pdf",
-      "source_sha256": "a252f151fafa29bf906983bdc9ca34787d9516af820965228a79fcddb8b57745",
-      "page_count": 20,
-      "author": null,
-      "author_source": null,
-      "organisations_mentioned": [],
-      "pdf_title": null,
-      "pdf_creator": "PScript5.dll Version 5.2.2",
-      "pdf_producer": "Acrobat Distiller 25.0 (Windows)",
-      "source_url": null,
-      "attribution_status": "controle_nodig"
-    },
-    {
       "filename": "ha-1018-a-26-1-c-a1_0.pdf",
       "source_sha256": "0bc9f185898d28f7e51510ea2b05fb3e513d2a374e0b8d90596b929d7e9360da",
       "page_count": 1,
@@ -55,6 +42,19 @@
       "pdf_producer": "Acrobat Distiller 25.0 (Windows)",
       "source_url": null,
       "attribution_status": "instantie_vermeld_auteur_niet_bevestigd"
+    },
+    {
+      "filename": "ha-1018-a-26-1-o.pdf",
+      "source_sha256": "a252f151fafa29bf906983bdc9ca34787d9516af820965228a79fcddb8b57745",
+      "page_count": 20,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 25.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
     }
   ]
 }
