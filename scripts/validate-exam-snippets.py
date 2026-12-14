@@ -3,6 +3,120 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
+# The normalized Examenverwerker dataset is the current publication source.
+# Keep the historical crop regression suite below for repositories that still
+# contain the legacy exports; otherwise validate the normalized records here.
+LEGACY_FILES = ("exam-mcq.json", "exam-open.json", "exam-contexts.json")
+if not all((ROOT / name).is_file() for name in LEGACY_FILES):
+    import re
+    import sys
+    from urllib.parse import urlparse
+
+    dataset_path = ROOT / "exam-data" / "bioscope-examenoefenen.json"
+    data = json.loads(dataset_path.read_text(encoding="utf-8"))
+    errors = []
+    exams = data.get("exams", [])
+    questions = data.get("questions", [])
+    groups = data.get("contextGroups", [])
+    totals = data.get("totals", {})
+
+    def check(condition, message):
+        if not condition:
+            errors.append(message)
+
+    check(data.get("schemaVersion") == "1.0", "onbekende schemaVersion in centrale examendataset")
+    check(len({exam.get("examKey") for exam in exams}) == len(exams), "dubbele examKey in centrale examendataset")
+    check(len({question.get("id") for question in questions}) == len(questions), "dubbel vraag-ID in centrale examendataset")
+    check(len({group.get("id") for group in groups}) == len(groups), "dubbel contextgroep-ID in centrale examendataset")
+    check(totals.get("examCount") == len(exams), "examCount wijkt af van de examrecords")
+    check(totals.get("questionCount") == len(questions), "questionCount wijkt af van de vraagrecords")
+    check(totals.get("contextGroupCount") == len(groups), "contextGroupCount wijkt af van de contextgroepen")
+    check(totals.get("contextFragmentCount") == sum(len(group.get("fragments", [])) for group in groups), "contextFragmentCount wijkt af van de contextfragmenten")
+    check(totals.get("classifiedQuestionCount") == sum(1 for q in questions if q.get("classification", {}).get("status") == "classified"), "classifiedQuestionCount wijkt af van de vraagrecords")
+    check(totals.get("unclassifiedQuestionCount") == sum(1 for q in questions if q.get("classification", {}).get("status") != "classified"), "unclassifiedQuestionCount wijkt af van de vraagrecords")
+
+    exam_keys = {exam.get("examKey") for exam in exams}
+    question_by_id = {q.get("id"): q for q in questions}
+    group_by_id = {group.get("id"): group for group in groups}
+    question_image_urls = []
+    for question in questions:
+        qid = question.get("id", "<zonder ID>")
+        check(question.get("examKey") in exam_keys, f"{qid}: examKey verwijst niet naar een bestaand examen")
+        check(question.get("contextGroupId") in group_by_id, f"{qid}: contextGroupId ontbreekt of verwijst niet")
+        classification = question.get("classification") or {}
+        check(classification.get("status") == "classified", f"{qid}: vraag is niet gerubriceerd")
+        for field in ("theme", "concept", "end"):
+            check(bool(str(classification.get(field, "")).strip()), f"{qid}: rubricering {field} ontbreekt")
+        images = question.get("questionImages") or []
+        check(bool(images), f"{qid}: geen vraagafbeelding gekoppeld")
+        for image in images:
+            url = image.get("url", "")
+            parsed = urlparse(url)
+            check(parsed.scheme == "https" and parsed.netloc == "raw.githubusercontent.com" and "/derived/opgaven_fragments/selected-question-" in parsed.path,
+                  f"{qid}: ongeldige of onverwachte vraagafbeelding-URL")
+            if url:
+                question_image_urls.append(url)
+
+    group_question_ids = []
+    context_image_urls = []
+    for group in groups:
+        gid = group.get("id", "<zonder ID>")
+        check(group.get("examKey") in exam_keys, f"{gid}: examKey verwijst niet naar een bestaand examen")
+        members = group.get("questionIds") or []
+        check(bool(members), f"{gid}: contextgroep bevat geen vragen")
+        for qid in members:
+            group_question_ids.append(qid)
+            question = question_by_id.get(qid)
+            check(question is not None, f"{gid}: verwijst naar onbekende vraag {qid}")
+            if question:
+                check(question.get("contextGroupId") == gid, f"{qid}: contextgroepkoppeling is niet wederkerig")
+        for fragment in group.get("fragments") or []:
+            url = fragment.get("imageUrl", "")
+            parsed = urlparse(url)
+            check(parsed.scheme == "https" and parsed.netloc == "raw.githubusercontent.com" and "/derived/contexts/selected-context-" in parsed.path,
+                  f"{gid}/{fragment.get('id', 'fragment')}: ongeldige contextafbeelding-URL")
+            if url:
+                context_image_urls.append(url)
+    check(len(group_question_ids) == len(set(group_question_ids)), "een vraag is aan meerdere contextgroepen gekoppeld")
+    check(set(group_question_ids) == set(question_by_id), "niet alle vragen zijn exact aan één contextgroep gekoppeld")
+    check(len(question_image_urls) == len(set(question_image_urls)), "vraagafbeelding-URL wordt dubbel gebruikt")
+    check(len(context_image_urls) > 0, "centrale dataset bevat geen contextafbeeldingen")
+
+    for exam in exams:
+        key = exam.get("examKey")
+        actual_questions = sum(1 for q in questions if q.get("examKey") == key)
+        actual_groups = sum(1 for g in groups if g.get("examKey") == key)
+        check(exam.get("questionCount") == actual_questions, f"{exam.get('examId')}: questionCount wijkt af")
+        check(exam.get("contextGroupCount") == actual_groups, f"{exam.get('examId')}: contextGroupCount wijkt af")
+
+    # CV snippets remain a separately maintained, local visual asset set.
+    cv_manifest = json.loads((ROOT / "scripts" / "cv-snippets.json").read_text(encoding="utf-8"))
+    cv_count = 0
+    for item in cv_manifest:
+        for key in ("output", "amendment_output"):
+            rel = item.get(key)
+            if not rel:
+                continue
+            cv_count += 1
+            path = ROOT / "exam-snippets" / rel if not str(rel).startswith("exam-snippets/") else ROOT / rel
+            if not path.is_file():
+                errors.append(f"correctievoorschrift {item.get('id')}: ontbrekende snippet {path.relative_to(ROOT)}")
+                continue
+            try:
+                with Image.open(path) as image:
+                    image.verify()
+                with Image.open(path) as image:
+                    if image.width < 100 or image.height < 30:
+                        errors.append(f"correctievoorschrift {item.get('id')}: onwaarschijnlijk kleine snippet {rel} ({image.size})")
+            except Exception as exc:
+                errors.append(f"correctievoorschrift {item.get('id')}: ongeldige snippet {rel}: {exc}")
+
+    if errors:
+        print("\\n".join(errors))
+        raise SystemExit(f"Controle centrale examendataset mislukt: {len(errors)} fouten.")
+    print(f"Controle centrale examendataset geslaagd: {len(exams)} examens, {len(questions)} vragen, {len(groups)} contextgroepen, {len(context_image_urls)} contextfragmenten en {cv_count} CV-snippets.")
+    sys.exit(0)
+
 DATASETS = [
     ("exam-mcq.json", "meerkeuzevragen"),
     ("exam-open.json", "open vragen"),
