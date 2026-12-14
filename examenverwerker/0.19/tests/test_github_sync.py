@@ -469,7 +469,7 @@ class RawGitHubDownloadTests(unittest.TestCase):
         payload = b"herstelbestand"
         commit = "a" * 40
         entry = {
-            "sha": hashlib.sha1(b"blob " + str(len(payload)).encode() + b"\\0" + payload).hexdigest(),
+            "sha": "dummy-blob-sha",
             "path": "examenverwerker/0.19/synced-data/exams/test/sources/test.pdf",
             "size": len(payload),
         }
