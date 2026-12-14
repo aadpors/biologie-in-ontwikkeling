@@ -296,7 +296,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("repair-backups", repair)
         self.assertIn("HERSTEL GESLAAGD", repair)
         self.assertIn('id="runLearningAnalysis"', repair)
-        self.assertIn(r"0\.19\.40", repair)
+        self.assertIn(r"0\.19\.41", repair)
         # Het herstel raakt alleen geselecteerde programmabestanden.
         # Data- en synchronisatiemappen mogen nooit doelpad van een wijziging zijn.
         self.assertNotIn("Join-Path $appRoot 'data'", repair)
