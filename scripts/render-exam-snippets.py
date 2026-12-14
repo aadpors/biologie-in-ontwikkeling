@@ -8,6 +8,8 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "scripts" / "exam-snippets.json"
 OUT = ROOT / "exam-snippets"
+OPEN_DATA_PATH = ROOT / "archive" / "legacy-exam-exports" / "exam-open.json"
+CONTEXT_DATA_PATH = ROOT / "exam-contexts.json"
 OUT.mkdir(exist_ok=True)
 
 
@@ -184,7 +186,7 @@ def render_havo_2025_i_q26():
     # Keep the manifest paths stable; the open-question record already points
     # to these two images. The primary fallback should point to the question
     # crop rather than an obsolete combined crop.
-    open_path = ROOT / "exam-open.json"
+    open_path = OPEN_DATA_PATH
     records = json.loads(open_path.read_text(encoding="utf-8"))
     target = next((r for r in records if r.get("id") == "ha25t1-open-26"), None)
     if target is None:
@@ -247,7 +249,7 @@ def render_havo_2025_i_q34():
         pix.save(OUT / output)
         print(f"Rendered {output} from {pdf.name} page {page_index + 1}")
 
-    open_path = ROOT / "exam-open.json"
+    open_path = OPEN_DATA_PATH
     records = json.loads(open_path.read_text(encoding="utf-8"))
     by_id = {record.get("id"): record for record in records}
     q33, q34 = by_id.get("ha25t1-open-33"), by_id.get("ha25t1-open-34")
@@ -266,7 +268,7 @@ def render_havo_2025_i_q34():
     ]
     open_path.write_text(json.dumps(records, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    context_path = ROOT / "exam-contexts.json"
+    context_path = CONTEXT_DATA_PATH
     context_records = json.loads(context_path.read_text(encoding="utf-8"))
     context_q34 = next((
         record for record in context_records
