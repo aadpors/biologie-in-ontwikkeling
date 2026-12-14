@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import base64
 import gzip
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
 import logging
@@ -62,6 +62,7 @@ MAX_CHUNK_BYTES = 40 * 1024 * 1024
 MAX_BATCH_FILES = 10
 # GitHub-blobverzoeken zijn onafhankelijk; begrensde paralleliteit versnelt uploads.
 MAX_PARALLEL_BLOBS = 4
+MAX_PARALLEL_DOWNLOADS = 8
 MAX_BATCH_BYTES = 8 * 1024 * 1024
 MAX_REQUEST_ATTEMPTS = 5
 REQUEST_TIMEOUT_SECONDS = 180
@@ -1705,6 +1706,7 @@ def restore_remote_data(root: Path) -> dict:
                     + str(len(analysis_file_entries)) + " leerbestanden gevonden; herstel gestart."),
             )
             staged_files: list[tuple[Path, Path, str | None]] = []
+            exam_download_tasks: list[dict] = []
 
             def report_restore_progress(phase: str, current_file: str, byte_count: int = 0) -> None:
                 nonlocal restore_completed_files, restore_transferred_bytes
@@ -1766,22 +1768,49 @@ def restore_remote_data(root: Path) -> dict:
                 blob_entry = tree_entries.get(remote_path)
                 if not blob_entry:
                     raise GitHubSyncError(f"Het remote bestand '{relative.as_posix()}' ontbreekt in Git.")
-                data = _download_blob(token, repository, blob_entry, ref=head)
-                if _sha(data) != str(item.get("sha256") or ""):
-                    raise GitHubSyncError(f"De inhoudshash van '{relative.as_posix()}' klopt niet.")
-                if relative.name == "exam-long.jpg":
-                    try:
-                        with Image.open(BytesIO(data)) as image:
-                            converted = BytesIO()
-                            image.convert("RGB").save(converted, format="PNG")
-                            data = converted.getvalue()
-                    except Exception as exc:
-                        raise GitHubSyncError("Een gesynchroniseerde stitched afbeelding kon niet worden hersteld.") from exc
                 staged_path = staging / "files" / local_id / Path(*relative.parts)
-                staged_path.parent.mkdir(parents=True, exist_ok=True)
-                staged_path.write_bytes(data)
-                staged_files.append((staged_path, target, source_hash))
-                report_restore_progress("exam_files", remote_path, len(data))
+                exam_download_tasks.append({
+                    "remote_path": remote_path,
+                    "entry": blob_entry,
+                    "expected_sha256": str(item.get("sha256") or ""),
+                    "target": target,
+                    "source_hash": source_hash,
+                    "staged_path": staged_path,
+                    "convert_exam_long": relative.name == "exam-long.jpg",
+                })
+
+            # De ruwe GitHub-CDN kan veel bestanden tegelijk leveren. Houd het
+            # aantal verbindingen begrensd en verwerk resultaten zodra ze klaar
+            # zijn; zo blijft het geheugengebruik beperkt en blijft voortgang actueel.
+            _status(
+                root, running=True, last_status="restoring", restore_phase="exam_files",
+                last_message=(str(len(exam_download_tasks)) + " examenbestanden worden parallel opgehaald."),
+            )
+            with ThreadPoolExecutor(max_workers=MAX_PARALLEL_DOWNLOADS) as executor:
+                futures = {
+                    executor.submit(_download_blob, token, repository, task["entry"], head): task
+                    for task in exam_download_tasks
+                }
+                for future in as_completed(futures):
+                    task = futures[future]
+                    data = future.result()
+                    if _sha(data) != task["expected_sha256"]:
+                        raise GitHubSyncError(
+                            "De inhoudshash van '" + task["remote_path"] + "' klopt niet."
+                        )
+                    if task["convert_exam_long"]:
+                        try:
+                            with Image.open(BytesIO(data)) as image:
+                                converted = BytesIO()
+                                image.convert("RGB").save(converted, format="PNG")
+                                data = converted.getvalue()
+                        except Exception as exc:
+                            raise GitHubSyncError("Een gesynchroniseerde stitched afbeelding kon niet worden hersteld.") from exc
+                    staged_path = task["staged_path"]
+                    staged_path.parent.mkdir(parents=True, exist_ok=True)
+                    staged_path.write_bytes(data)
+                    staged_files.append((staged_path, task["target"], task["source_hash"]))
+                    report_restore_progress("exam_files", task["remote_path"], len(data))
 
             # Reconstructeer ook de oorspronkelijke bestanden die tijdens
             # upload in delen zijn opgeslagen. Elk deel en het samengestelde
