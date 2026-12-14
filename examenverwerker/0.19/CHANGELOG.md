@@ -1,4 +1,13 @@
-# Examenverwerker 0.19.44
+# Examenverwerker 0.19.45
+
+## 0.19.45 — ontbrekende lange examenafbeelding automatisch herstellen
+
+- Als de gegenereerde `exam-long.png` ontbreekt, bouwt de afbeeldingsroute deze opnieuw op vanuit het oorspronkelijke opgaven-PDF.
+- Controleer vóór herbouw de bronhash; bij een ontbrekend of gewijzigd bronbestand wordt geen oude of onjuiste afbeelding getoond.
+- De herstelactie wijzigt geen fragmentselecties, opgeslagen grenzen of reviewgegevens.
+- Voeg een regressiecontract toe voor deze herstelroute.
+
+## 0.19.44
 
 ## 0.19.44 — groter leesvenster voor vraagfragmenten opgaven
 
