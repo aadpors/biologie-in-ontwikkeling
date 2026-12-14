@@ -161,3 +161,13 @@ De grotere weergave van stap 3 en automatische bibliotheekverversing na remote h
 - De Windows-smoke-test, portable artifactnaam/-map, README en regressietests verwezen nog naar 0.19.44. Daardoor faalde de testworkflow na de eerste versieassertiecorrectie.
 - Alle releaseverwijzingen en twee testverwachtingen zijn bijgewerkt naar 0.19.45. De wijziging staat op de PR-branch; er is niets naar `main` geschreven.
 - Nieuwe volledige CI-run moet nu zowel de 463 Python-/JavaScript-/examendiagnosetests als de Windows-startcontrole en portable build afronden. Vrijgave blijft geblokkeerd totdat de run groen is en het ZIP-artifact inhoudelijk is gecontroleerd.
+
+### 2026-12-14 — structurele versiebron voor Examenverwerker
+- Oorzaak van terugkerende releasefouten: patchversies stonden handmatig dubbel in startbestanden, Windows-rooktest, herstelscript, README, regressietests en artifactpad/-naam.
+- `examenverwerker/__init__.py` met `__version__` is nu de enige gezaghebbende applicatieversie.
+- Windows-rooktest en herstelactie lezen de versie uit die bron; herstel valideert daarna dat de geïnstalleerde bestanden dezelfde versie hebben.
+- De GitHub Actions-portable build leest `__version__` via Python en gebruikt die waarde voor zowel de tijdelijke pakketmap als artifactnaam. De workflow deelt de waarde via een step-output.
+- Startbestanden bevatten geen hardgecodeerde applicatiepatchversie meer. De README verwijst naar het patroon `examenverwerker-<versie>-portable`, niet naar een vaste release.
+- Regressietests controleren de dynamische koppelingen en bewaken dat startbestanden geen handmatig versienummer bevatten.
+- De changelog en historische handoververmeldingen mogen oude versies blijven noemen; dat zijn historische gegevens, geen actieve configuratie.
+- Nog te valideren: volledige Examenverwerker CI, Windows-startcontrole en artifactbouw op deze branch. Pas daarna is de structurele wijziging bewezen. PR #55 blijft open; `main` is niet gewijzigd.
