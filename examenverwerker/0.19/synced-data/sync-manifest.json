@@ -4,9 +4,9 @@
   "files": [
     {
       "path": "examenverwerker/0.19/synced-data/BRONVERMELDINGEN.md",
-      "sha256": "47e05f479b32ca8d4a346e3e8c04a391e95391809109ac05bcd1f5d37008675d",
-      "source_sha256": "47e05f479b32ca8d4a346e3e8c04a391e95391809109ac05bcd1f5d37008675d",
-      "size_bytes": 878
+      "sha256": "8a945f6ff4f400710614a33015a6c805000518182910cc6d662911ff9bd8e2ee",
+      "source_sha256": "8a945f6ff4f400710614a33015a6c805000518182910cc6d662911ff9bd8e2ee",
+      "size_bytes": 920
     },
     {
       "path": "examenverwerker/0.19/synced-data/README.md",
@@ -16,15 +16,15 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/bronnenregister.json",
-      "sha256": "daac2b89d4a9dc1c205178f8498e4c5f74975ed92cae9dfb1cde043fde78c37d",
-      "source_sha256": "daac2b89d4a9dc1c205178f8498e4c5f74975ed92cae9dfb1cde043fde78c37d",
-      "size_bytes": 27773
+      "sha256": "fe61467a82a79bb74db2a9b8d01d251dfc2e13cdc64ea2a92eda1700b6e85c99",
+      "source_sha256": "fe61467a82a79bb74db2a9b8d01d251dfc2e13cdc64ea2a92eda1700b6e85c99",
+      "size_bytes": 29334
     },
     {
       "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-      "sha256": "4c945cf5aef05d56e9d23e265b2cac074b3faba2424695722b0271aea756226a",
-      "source_sha256": "4c945cf5aef05d56e9d23e265b2cac074b3faba2424695722b0271aea756226a",
-      "size_bytes": 1878861
+      "sha256": "9bbdb88f0f0018596d1d70a6d6dec02683ca91f44de074a2bbfa90d6c26457f5",
+      "source_sha256": "9bbdb88f0f0018596d1d70a6d6dec02683ca91f44de074a2bbfa90d6c26457f5",
+      "size_bytes": 1881336
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/BRONVERMELDING.md",
@@ -1834,9 +1834,9 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/bronvermelding.json",
-      "sha256": "812795050185dbf20c8015cb35101868958c0adacbfaf1267fb933117fcf1d96",
-      "source_sha256": "812795050185dbf20c8015cb35101868958c0adacbfaf1267fb933117fcf1d96",
-      "size_bytes": 1173
+      "sha256": "c385d8a27f1fe77599b0200351505a9b697db66f17f257c59d79aebc15ef0b0f",
+      "source_sha256": "c385d8a27f1fe77599b0200351505a9b697db66f17f257c59d79aebc15ef0b0f",
+      "size_bytes": 1383
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/sources/HA-1018-a-21-1-c.pdf",
@@ -28624,15 +28624,15 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/learning/diagnostics.json",
-      "sha256": "3fceb8cd0ee34d64aac3866e45d27e31c4925af8b3d15919a7e936566421b739",
-      "source_sha256": "3fceb8cd0ee34d64aac3866e45d27e31c4925af8b3d15919a7e936566421b739",
-      "size_bytes": 2037263
+      "sha256": "9d8bd025546fd36a0c3b1c6be9f25138b70b1ad500716a83dfa808d3e8386580",
+      "source_sha256": "9d8bd025546fd36a0c3b1c6be9f25138b70b1ad500716a83dfa808d3e8386580",
+      "size_bytes": 2038517
     },
     {
       "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
-      "sha256": "fec4b1cb218dc7c5c3ddbfb28d4b27823700c667ff86febd977c598f95df4e90",
-      "source_sha256": "fec4b1cb218dc7c5c3ddbfb28d4b27823700c667ff86febd977c598f95df4e90",
-      "size_bytes": 23375598
+      "sha256": "eae9e09bd3eb829fe2cee9eecceaf032f906334d543388d78231b574273d5806",
+      "source_sha256": "eae9e09bd3eb829fe2cee9eecceaf032f906334d543388d78231b574273d5806",
+      "size_bytes": 23378542
     }
   ],
   "learning_dataset_schema": "2.1",
@@ -28641,9 +28641,9 @@
     "format": "sqlite3+gzip",
     "schema_version": 1,
     "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-    "sha256": "135f3007ed5a2ea7a67e9fc741c60864a54b2b39d313d84582c2754ef900a51b",
-    "compressed_sha256": "4c945cf5aef05d56e9d23e265b2cac074b3faba2424695722b0271aea756226a",
+    "sha256": "4f5151900cbb8e4be2cf3a31c408991e3945d44544f6e7a6764acdee5d1c8040",
+    "compressed_sha256": "9bbdb88f0f0018596d1d70a6d6dec02683ca91f44de074a2bbfa90d6c26457f5",
     "size_bytes": 28246016,
-    "compressed_size_bytes": 1878861
+    "compressed_size_bytes": 1881336
   }
 }
