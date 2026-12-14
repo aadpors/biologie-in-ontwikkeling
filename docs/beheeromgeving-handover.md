@@ -14,37 +14,29 @@ Laatst bijgewerkt: 14 december 2026
 - Dashboardkaarten voor Examenverwerker, examendatabase, rubricering en publicatie.
 
 
-## Validatie 14 december 2026
-- PR #54 staat open voor review, niet gemerged.
-- Websitevalidatie is gestart als workflowrun #3569 (run-ID `49230615951`); status bij laatste controle: pending, nog geen jobs beschikbaar.
-- De admin-only SQL is in Supabase getest binnen een expliciete transactie die met `ROLLBACK` eindigde. De SQL werd syntactisch geaccepteerd; daarna is gecontroleerd dat alle bestaande tijdelijke policies nog aanwezig zijn. Er zijn dus geen databasewijzigingen uitgevoerd.
-- De huidige Supabase policies blijven op dit moment onveilig voor productie. De overgang wordt pas uitgevoerd nadat het eerste geregistreerde admin-account is aangemaakt en de nieuwe Edge Function klaarstaat.
-- De Edge Function-bron in deze branch weigert anonieme gebruikers en vereist `app_metadata.role = 'admin'`; de functie is nog niet gedeployed.
+## Validatie en beveiligingsstatus — 14 december 2026
+- PR #54 staat open voor review, niet gemerged. `main` en de livewebsite zijn niet gewijzigd.
+- Eerste account `pos@calvijncollege.nl` is via de Supabase-uitnodiging aangemaakt en het e-mailadres is bevestigd.
+- Server-beheerde `auth.users.raw_app_meta_data.role = 'admin'` is toegekend en gecontroleerd. De rol staat niet in `user_metadata`.
+- Edge Function `inventory-exam-upload` is bijgewerkt en gedeployed als versie 3. De functie controleert een geldige gebruiker en weigert anonieme sessies en accounts zonder `app_metadata.role = 'admin'`.
+- Migratie `secure_exam_ingest_admin_only` is succesvol toegepast op Supabase-project `xhlkjruauimxrjyvqiac`.
+- Verificatie: alleen de nieuwe admin-RLS-policies staan op `exam_ingest_jobs`, `exam_ingest_events` en Storage-objecten voor `exam-inbox`; de bucket blijft `public=false`.
+- De oude tijdelijke anonieme policies zijn verwijderd. Anonieme toegang tot deze exam-invoer is daarmee afgesloten.
+- De SQL was vooraf binnen een transactie met ROLLBACK getest; de daadwerkelijke migratie is daarna afzonderlijk toegepast.
 
-## Kritieke beveiligingsbevinding — eerst oplossen
-Supabase-project `xhlkjruauimxrjyvqiac`:
-- 2.397 Auth-gebruikers, allemaal anoniem; 0 geregistreerde gebruikers en 0 app-admins (14-12-2026).
-- Policies `Temporary hidden-admin access to exam jobs/events` geven `anon` volledige `ALL`-toegang op `public.exam_ingest_jobs` en `public.exam_ingest_events`.
-- Policies `Temporary hidden-admin ... exam inbox` geven `anon` volledige lees-/schrijf-/verwijdertoegang op Storage-bucket `exam-inbox`.
-- Edge Function `inventory-exam-upload` accepteert expliciet `is_anonymous === true`.
-- Bucket `exam-inbox` is als private gemarkeerd, maar de anon-policies omzeilen die privacy.
+## Huidige aandachtspunten
+- Na het toekennen van de rol moet de beheerder opnieuw aanmelden om een JWT met de nieuwe app_metadata-claim te krijgen.
+- De browserlogin en volledige end-to-end autorisatietest moeten nog worden uitgevoerd.
+- De beheerpagina is nog een eerste dashboardstructuur; de kaarten zijn nog geen volledig werkende modules. Er is nog geen gevalideerde download-/syncworkflow vanuit deze pagina.
+- De websiteworkflow #3569 (run-ID `49230615951`) was bij de eerdere controle pending; controleer de actuele workflowstatus voordat PR #54 wordt gemerged.
 
-Dit is niet geschikt voor de nieuwe beheeromgeving. De pagina toont daarom nog geen data en geeft geen downloadlinks.
-
-## Eerste beoogde beheeraccount
-- E-mailadres door gebruiker bevestigd: `pos@calvijncollege.nl`.
-- Er is nog geen uitnodiging verstuurd: de beschikbare Supabase-integratie biedt geen Auth Admin-invite-actie. Verstuur de uitnodiging via Supabase Dashboard → Authentication → Users → Invite user.
-- Na acceptatie: ken uitsluitend server-side `app_metadata.role = 'admin'` toe. Controleer daarna de login in `/beheer/` voordat policies of Edge Functions worden omgezet.
-
-## Volgende stappen
-1. Vraag de gebruiker om het e-mailadres waarmee het eerste persoonlijke beheeraccount moet worden uitgenodigd.
-2. Maak/inviteer dat account via een vertrouwde Supabase Admin-route en stel de rol server-side in `app_metadata` in.
-3. Maak een versiebeheerbare migratie voor het verwijderen van de tijdelijke `anon`-policies en het toevoegen van admin-only RLS- en Storage-policies.
-4. Deploy de in deze branch aangepaste `inventory-exam-upload` pas nadat de adminrol en RLS-migratie actief zijn.
-5. Test toegang als anon, gewone gebruiker en admin; controleer ook signed download URLs.
-6. Koppel daarna de dashboardlijst aan `exam_ingest_jobs` en events.
-7. Integreer het Windows-downloadpakket via private opslag / geautoriseerde signed URL.
-8. Valideer de volledige site en de beheerroute via de PR-workflows.
+## Resterende implementatie
+1. Meld opnieuw aan op `/beheer/` zodat de JWT de adminrol bevat en controleer de login.
+2. Test expliciet dat anon en een gewone authenticated gebruiker geen toegang hebben tot exam jobs, events of de private bucket; test admin-toegang.
+3. Koppel de dashboardlijst aan `exam_ingest_jobs` en events.
+4. Integreer het Windows-downloadpakket via private opslag en geautoriseerde download/signed URL.
+5. Bouw de verdere beheerfuncties voor rubricering, koppeling aan thema's/eindtermen en publicatie naar de examenoefenmodule.
+6. Valideer de volledige site en beheerroute via de PR-workflows.
 
 ## Grenzen
 - Niet mergen naar `main` en niet live publiceren zonder afzonderlijke afrondingsbeslissing.
