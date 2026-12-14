@@ -180,3 +180,12 @@ De grotere weergave van stap 3 en automatische bibliotheekverversing na remote h
 - Download lokaal gecontroleerd: ZIP-test OK, 36 bestanden, applicatieversie `0.19.45`, `start.bat` en README aanwezig; geen data-, synced-data-, test-data-, `.venv`-mappen, SQLite-database of synchronisatietokens/configuratie.
 - SHA-256: `9c63fce280c360319a114871f20b6c1205d604ef7bdea0667966188049f128f2`.
 - PR #55 blijft open. `main` is niet gewijzigd.
+
+### 2026-12-14 — definitieve oorzaak 404 stap-3-afbeelding
+- De eerdere herstelcode was niet bereikbaar: de route `/api/stitched-opgaven-images/{exam_id}/exam-long.png` valideerde examen-ID's uitsluitend met `[a-f0-9]{12}`.
+- Het betrokken bestaande examen gebruikt ID `04315bb45dd3ca224cf1` (20 hextekens). Daardoor antwoordde de route direct met 404, vóór controle van het bron-PDF of uitvoering van de afbeeldingsherbouw.
+- De route accepteert nu 12 t/m 32 hextekens. Nieuwe imports blijven hun bestaande 12-tekens-ID's gebruiken; de wijziging ondersteunt ook reeds bestaande langere ID's. Geen opslag-, PDF-, fragment- of coördinatengegevens gewijzigd.
+- Regressietest toegevoegd die exact het gemelde 20-tekens-ID gebruikt, een tweepagina-PDF opslaat, de afbeeldingsroute aanroept en controleert op HTTP 200 plus een geldige PNG-header.
+- Codecommit: `fea5dc37e61a68531dee90ccc808d5d80cc0bd4d`; testcommit: `64aeb4c7e331d1ef38bc4ef33b8bcfffb3582483`.
+- De testworkflow moet nog volledig slagen. Daarna portable pakket opnieuw bouwen en inhoud controleren; pas dan gebruiker laten testen. Tot die tijd geen bestaande installatie overschrijven.
+- PR #55 blijft open; `main` is niet gewijzigd.
