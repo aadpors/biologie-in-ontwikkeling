@@ -1682,7 +1682,44 @@ def restore_remote_data(root: Path) -> dict:
                 if isinstance(item, dict)
                 and str(item.get("path", "")).startswith(f"{SYNC_DATA_DIR}/exams/")
             ]
+            analysis_file_entries = [
+                item for item in manifest.get("files", [])
+                if isinstance(item, dict)
+                and str(item.get("path", "")).startswith(f"{SYNC_DATA_DIR}/learning-analysis/")
+            ]
+            restore_total_files = 1 + len(remote_file_entries) + len(analysis_file_entries) + len(manifest.get("chunked_files", []))
+            restore_total_bytes = int(database_info.get("compressed_size_bytes") or 0) + sum(
+                int(item.get("size_bytes") or 0)
+                for item in remote_file_entries + analysis_file_entries
+            )
+            restore_completed_files = 1
+            restore_transferred_bytes = len(compressed)
+            _status(
+                root, running=True, last_status="restoring", restore_phase="exam_files",
+                total_files=restore_total_files, completed_files=1,
+                remaining_files=max(0, restore_total_files - 1),
+                total_bytes=restore_total_bytes, uploaded_bytes=restore_transferred_bytes,
+                progress_percent=round(100 / max(1, restore_total_files)),
+                current_file=database_path,
+                last_message=(str(len(remote_file_entries)) + " examenbestanden en "
+                    + str(len(analysis_file_entries)) + " leerbestanden gevonden; herstel gestart."),
+            )
             staged_files: list[tuple[Path, Path, str | None]] = []
+
+            def report_restore_progress(phase: str, current_file: str, byte_count: int = 0) -> None:
+                nonlocal restore_completed_files, restore_transferred_bytes
+                restore_completed_files += 1
+                restore_transferred_bytes += max(0, int(byte_count))
+                _status(
+                    root, running=True, last_status="restoring", restore_phase=phase,
+                    completed_files=restore_completed_files,
+                    remaining_files=max(0, restore_total_files - restore_completed_files),
+                    total_files=restore_total_files, total_bytes=restore_total_bytes,
+                    uploaded_bytes=restore_transferred_bytes,
+                    progress_percent=round(100 * restore_completed_files / max(1, restore_total_files)),
+                    current_file=current_file,
+                    last_message=(str(restore_completed_files) + " van " + str(restore_total_files) + " bestanden hersteld."),
+                )
             for item in remote_file_entries:
                 remote_path = str(item.get("path") or "")
                 remote_parts = PurePosixPath(remote_path).parts
@@ -1713,11 +1750,13 @@ def restore_remote_data(root: Path) -> dict:
                     target = target.with_suffix(".png")
                 if target.is_file():
                     if source_hash and _sha(target.read_bytes()) == source_hash:
+                        report_restore_progress("exam_files", remote_path)
                         continue
                     if target.suffix.lower() == ".json":
                         # JSON-caches worden bij export opgeschoond. Bewaar een
                         # bestaande lokale cache als die lokaal afwijkt; de
                         # database blijft de gezaghebbende workflowopslag.
+                        report_restore_progress("exam_files", remote_path)
                         continue
                     raise GitHubSyncError(
                         f"Het lokale bestand '{relative.as_posix()}' bestaat al met andere inhoud."
@@ -1741,6 +1780,7 @@ def restore_remote_data(root: Path) -> dict:
                 staged_path.parent.mkdir(parents=True, exist_ok=True)
                 staged_path.write_bytes(data)
                 staged_files.append((staged_path, target, source_hash))
+                report_restore_progress("exam_files", remote_path, len(data))
 
             # Reconstructeer ook de oorspronkelijke bestanden die tijdens
             # upload in delen zijn opgeslagen. Elk deel en het samengestelde
@@ -1773,8 +1813,10 @@ def restore_remote_data(root: Path) -> dict:
                 source_hash = str(item.get("source_sha256") or item.get("sha256") or "")
                 if target.is_file():
                     if source_hash and _sha(target.read_bytes()) == source_hash:
+                        report_restore_progress("chunked_files", remote_path)
                         continue
                     if target.suffix.lower() == ".json":
+                        report_restore_progress("chunked_files", remote_path)
                         continue
                     raise GitHubSyncError(
                         f"Het lokale bestand '{relative.as_posix()}' bestaat al met andere inhoud."
@@ -1790,6 +1832,7 @@ def restore_remote_data(root: Path) -> dict:
                 staged_path.parent.mkdir(parents=True, exist_ok=True)
                 staged_path.write_bytes(data)
                 staged_files.append((staged_path, target, source_hash))
+                report_restore_progress("chunked_files", remote_path, len(data))
 
             # Herstel daarnaast handmatige analysepakketten. Deze bestanden
             # hebben een unieke tijdstempelnaam en worden nooit stilzwijgend
@@ -1822,6 +1865,7 @@ def restore_remote_data(root: Path) -> dict:
                 source_hash = str(item.get("source_sha256") or item.get("sha256") or "")
                 if target.is_file():
                     if _sha(target.read_bytes()) == source_hash:
+                        report_restore_progress("learning_analysis", remote_path)
                         continue
                     raise GitHubSyncError(
                         f"Het lokale analysebestand '{filename}' bestaat al met andere inhoud."
@@ -1836,6 +1880,7 @@ def restore_remote_data(root: Path) -> dict:
                 staged_path.parent.mkdir(parents=True, exist_ok=True)
                 staged_path.write_bytes(data)
                 staged_files.append((staged_path, target, source_hash))
+                report_restore_progress("learning_analysis", remote_path, len(data))
 
             # Controleer eerst of iedere in de database geregistreerde bron-PDF
             # na herstel beschikbaar is en exact overeenkomt met de bronhash.
@@ -1894,7 +1939,11 @@ def restore_remote_data(root: Path) -> dict:
             "database_snapshot_sha256": str(database_info.get("compressed_sha256") or ""),
         })
         _status(
-            root, restore_checked=True, restore_blocked=False,
+            root, running=False, restore_checked=True, restore_blocked=False,
+            restore_phase="complete", last_status="success",
+            total_files=restore_total_files, completed_files=restore_total_files,
+            remaining_files=0, total_bytes=restore_total_bytes,
+            uploaded_bytes=restore_transferred_bytes, progress_percent=100,
             remote_data_status="restored",
             remote_data_message=(
                 "De nieuwste remote examenbibliotheek, database en tussentijdse "
@@ -1916,7 +1965,8 @@ def restore_remote_data(root: Path) -> dict:
             if transient else message
         )
         _status(
-            root, restore_checked=True, restore_blocked=True,
+            root, running=False, restore_checked=True, restore_blocked=True,
+            restore_phase="error",
             remote_data_status="unavailable" if transient else "blocked",
             remote_data_message=status_message,
             last_status="retrying" if transient else "restore_blocked",
