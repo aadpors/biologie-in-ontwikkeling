@@ -899,8 +899,20 @@ def _download_blob(
         try:
             with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
                 data = response.read()
+        except urllib.error.HTTPError as exc:
+            if exc.code in {408, 429} or exc.code >= 500:
+                raise GitHubSyncError(
+                    "GitHub is tijdelijk niet bereikbaar tijdens raw-download "
+                    + "(HTTP " + str(exc.code) + ") van '" + str(entry.get("path")) + "'."
+                ) from exc
+            raise GitHubSyncError(
+                "GitHub raw gaf HTTP " + str(exc.code) + " voor '" + str(entry.get("path")) + "'."
+            ) from exc
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
-            raise GitHubSyncError("Download van '" + str(entry.get("path")) + "' via GitHub raw is mislukt: " + str(exc)) from exc
+            raise GitHubSyncError(
+                "GitHub is tijdelijk niet bereikbaar tijdens raw-download van '"
+                + str(entry.get("path")) + "': " + str(exc)
+            ) from exc
     if data is None:
         payload = _request(token, "GET", f"/repos/{repository}/git/blobs/{sha}")
         if payload.get("encoding") != "base64" or not isinstance(payload.get("content"), str):
