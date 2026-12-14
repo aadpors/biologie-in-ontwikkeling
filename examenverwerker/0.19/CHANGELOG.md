@@ -5,6 +5,7 @@
 - Vergroot uitsluitend het scrollvenster van stap 3 opgaven naar 80% van de schermhoogte, met een bruikbare minimumhoogte van 480 px.
 - Behoud de natuurlijke afbeeldingshoogte en de bestaande bronafbeelding, fragmentcoördinaten en selectielogica.
 - Voeg een regressietest toe voor de minimale en responsieve hoogte van het leesvenster.
+- Ververs de examenbibliotheek automatisch zodra remote herstel is afgerond; voeg een test toe die herhaald verversen voorkomt.
 
 ## 0.19.43 — herstel afbeeldingsweergave stap 3
 
