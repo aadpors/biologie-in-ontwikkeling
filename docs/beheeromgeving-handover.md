@@ -56,3 +56,10 @@ Laatst bijgewerkt: 14 december 2026
 - Bij het nalopen van de resterende validatiestappen bleek dat de workflow nog naar een oude beheerpagina `beheer-7f4d9b2c/index.html` verwees en daar oude tabellen verwachtte. De actuele PR bevat `beheer/index.html`; dit was een tweede, onafhankelijke workflowbreuk.
 - De workflow controleert nu de daadwerkelijke beheerpagina: module-script syntaxis, wachtwoordlogin, server-beheerde `app_metadata`-rolcontrole, sessie-instellingen en afwezigheid van een service-role key in frontendcode. Dit valideert de toegangspoort, niet de nog niet gebouwde dashboardmodules.
 - Laatste workflowcodecommit: `3953b3654f11802a29058f61de4bf6ec6e92171b`. Nieuwe PR-run moet de correcties nog volledig uitvoeren; PR #54 blijft open en wordt niet gemerged zolang alle relevante jobs niet slagen.
+
+
+## Validatie examendataset — 14 december 2026
+- Run #3578: de browsercontrole van de nieuwe oefenmodule is geslaagd. De actuele dataset is opgebouwd met 16 examens, 691 vragen en 97 contextgroepen; de browserjob is groen.
+- De sitevalidator slaagde ook voor de publicatiedata en de nieuwe frontend. De resterende fout zat in `scripts/validate-exam-snippets.py`, dat uitsluitend `exam-mcq.json`, `exam-open.json` en `exam-contexts.json` probeerde te lezen.
+- Commit `d428d616baea28e946860ff327aa996873052b09` voegt een validatorpad toe voor `exam-data/bioscope-examenoefenen.json`: aantallen, unieke IDs, examenkoppelingen, rubricering, wederkerige contextgroepkoppelingen en URL-vormen van vraag- en contextafbeeldingen worden gecontroleerd. De afzonderlijke lokale CV-snippetvalidatie blijft behouden. De volledige historische crop-regressiesuite blijft actief wanneer de oude exports aanwezig zijn.
+- Nieuwe workflowuitvoering moet nog aantonen dat de validator en alle overige jobs slagen. PR #54 blijft open en wordt niet gemerged voordat alle relevante controles groen zijn.
