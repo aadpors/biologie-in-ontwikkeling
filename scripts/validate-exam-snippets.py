@@ -4,8 +4,11 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 DATASET_PATHS = {
-    "exam-mcq.json": "archive/legacy-exam-exports/exam-mcq.json",
-    "exam-open.json": "archive/legacy-exam-exports/exam-open.json",
+    # This validator runs after extract-mcq-questions.py has generated the
+    # current inventories and after the targeted q26/q34 corrections. Validate
+    # those outputs, not the immutable legacy source exports.
+    "exam-mcq.json": "exam-mcq.json",
+    "exam-open.json": "exam-open.json",
     "exam-contexts.json": "exam-contexts.json",
 }
 DATASETS = [
