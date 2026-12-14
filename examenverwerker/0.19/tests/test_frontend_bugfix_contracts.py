@@ -384,6 +384,9 @@ class FrontendBugfixContractTests(unittest.TestCase):
         backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
         self.assertIn('@app.get("/api/stitched-opgaven-images/{exam_id}/{filename}")', backend)
         self.assertIn('path = DATA / "exams" / exam_id / "derived" / "opgaven_stitched" / filename', backend)
+        self.assertIn('if not path.is_file():', backend)
+        self.assertIn('_load_or_build_stitched_exam(source, path, document["sha256"])', backend)
+        self.assertIn('Bronbestand voor de examenafbeelding ontbreekt of is gewijzigd.', backend)
 
     def test_supplement_stitched_image_route_allows_fetching_png(self):
         # De review-API kan een afbeelding genereren, maar een aparte route-
