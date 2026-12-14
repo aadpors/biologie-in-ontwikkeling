@@ -3989,7 +3989,7 @@ async function refreshGithubSyncStatus() {
         : (status.restore_blocked
           ? 'Herstel geblokkeerd'
           : (status.running
-            ? 'Bezig'
+            ? (status.last_status === 'restoring' ? 'Herstellen' : 'Bezig')
             : (status.last_status === 'error' ? 'Fout' : (status.configured ? 'Verbonden' : 'Niet ingesteld'))));
       badge.classList.toggle('status-pill-success', Boolean(status.configured && !status.running && status.last_status !== 'error' && !status.restore_blocked));
     }
@@ -3997,7 +3997,7 @@ async function refreshGithubSyncStatus() {
 
     const details = [];
     if (status.repository) details.push(status.repository + '/' + status.branch);
-    if (status.running && status.last_status === 'retrying') details.push(status.last_message);
+    if (status.running && (status.last_status === 'retrying' || status.last_status === 'restoring')) details.push(status.last_message);
     else if (status.running) details.push('Synchronisatie loopt op de achtergrond.');
     else if (status.restore_blocked && status.remote_data_message) details.push(status.remote_data_message);
     else if (status.last_message) details.push(status.last_message);
@@ -4017,9 +4017,11 @@ async function refreshGithubSyncStatus() {
       progressBox.hidden = total <= 0;
       if (progressBar) progressBar.value = Number(status.progress_percent || 0);
       if (progressLabel) {
-        progressLabel.textContent = `${Number(status.completed_files || 0)} van ${total} bestanden (${Number(status.progress_percent || 0)}%)`;
+        const restoring = status.last_status === 'restoring';
+        progressLabel.textContent = `${Number(status.completed_files || 0)} van ${total} bestanden ${restoring ? 'hersteld' : 'gesynchroniseerd'} (${Number(status.progress_percent || 0)}%)`;
       }
       if (progressDetail) {
+        const restoring = status.last_status === 'restoring';
         const uploadedMb = (Number(status.uploaded_bytes || 0) / 1048576).toFixed(1);
         const totalMb = (Number(status.total_bytes || 0) / 1048576).toFixed(1);
         const remaining = Number(status.remaining_files || 0);
@@ -4030,7 +4032,7 @@ async function refreshGithubSyncStatus() {
           ? `Bezig met: ${String(status.current_file).split('/').pop()}`
           : '';
         progressDetail.textContent = [
-          `${uploadedMb} van ${totalMb} MB`,
+          `${uploadedMb} van ${totalMb} MB ${restoring ? 'opgehaald' : 'geüpload'}`,
           `${remaining} resterend`,
           batch,
           current,
