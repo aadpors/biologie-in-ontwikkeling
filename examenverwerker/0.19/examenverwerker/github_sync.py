@@ -146,8 +146,8 @@ def _config(root: Path) -> dict[str, Any]:
     value = _read(root / CONFIG, {})
     if not isinstance(value, dict):
         value = {}
-    value["repository"] = DEFAULT_REPOSITORY
-    value["branch"] = DEFAULT_BRANCH
+    value.setdefault("repository", DEFAULT_REPOSITORY)
+    value.setdefault("branch", DEFAULT_BRANCH)
     return value
 
 
@@ -273,10 +273,8 @@ def _request(token: str, method: str, endpoint: str, payload: dict | None = None
 def _repo_name(value: str) -> str:
     value = str(value or "").strip()
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", value):
-        raise GitHubSyncError("De vaste GitHub-repository is ongeldig.")
-    if value.lower() != DEFAULT_REPOSITORY.lower():
-        raise GitHubSyncError(f"Deze versie synchroniseert uitsluitend met {DEFAULT_REPOSITORY}.")
-    return DEFAULT_REPOSITORY
+        raise GitHubSyncError("Vul de repository in als eigenaar/repository.")
+    return value
 
 
 def save_configuration(root: Path, repository: str = DEFAULT_REPOSITORY, token: str = "", branch: str = DEFAULT_BRANCH) -> dict:
