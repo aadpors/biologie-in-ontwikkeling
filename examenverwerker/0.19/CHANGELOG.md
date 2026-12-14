@@ -1,4 +1,10 @@
-# Examenverwerker 0.19.43
+# Examenverwerker 0.19.44
+
+## 0.19.44 — groter leesvenster voor vraagfragmenten opgaven
+
+- Vergroot uitsluitend het scrollvenster van stap 3 opgaven naar 80% van de schermhoogte, met een bruikbare minimumhoogte van 480 px.
+- Behoud de natuurlijke afbeeldingshoogte en de bestaande bronafbeelding, fragmentcoördinaten en selectielogica.
+- Voeg een regressietest toe voor de minimale en responsieve hoogte van het leesvenster.
 
 ## 0.19.43 — herstel afbeeldingsweergave stap 3
 
