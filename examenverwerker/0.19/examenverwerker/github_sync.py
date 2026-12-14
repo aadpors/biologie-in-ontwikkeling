@@ -13,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
 import logging
+import os
 import re
 import shutil
 import sqlite3
@@ -67,6 +68,7 @@ MAX_BATCH_BYTES = 8 * 1024 * 1024
 MAX_REQUEST_ATTEMPTS = 5
 REQUEST_TIMEOUT_SECONDS = 180
 _lock = threading.Lock()
+_file_write_lock = threading.RLock()
 _thread: threading.Thread | None = None
 _sync_requested_again = False
 
@@ -137,10 +139,49 @@ def _read(path: Path, default: Any) -> Any:
 
 
 def _write(path: Path, value: Any) -> None:
+    """Schrijf atomisch met unieke tijdelijke bestanden en Windows-retry.
+
+    Meerdere achtergrondtaken kunnen tegelijk de status bijwerken. Een vaste
+    '.tmp'-naam liet die schrijvers elkaar overschrijven. Een uniek tijdelijk
+    bestand voorkomt die botsing; de lock ordent updates binnen dit proces.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    temporary.replace(path)
+    payload = json.dumps(value, ensure_ascii=False, indent=2) + "\n"
+    temporary_name = None
+    with _file_write_lock:
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode="w",
+                encoding="utf-8",
+                newline="\n",
+                prefix=f".{path.name}.",
+                suffix=".tmp",
+                dir=path.parent,
+                delete=False,
+            ) as temporary:
+                temporary_name = temporary.name
+                temporary.write(payload)
+                temporary.flush()
+                os.fsync(temporary.fileno())
+
+            # Windows kan een doelbestand tijdelijk vergrendelen (bijv.
+            # door antivirus of indexering). Probeer de atomische vervanging
+            # opnieuw; geef bij een blijvende blokkade de fout door.
+            for attempt in range(6):
+                try:
+                    os.replace(temporary_name, path)
+                    temporary_name = None
+                    return
+                except PermissionError:
+                    if attempt >= 5:
+                        raise
+                    time.sleep((0.1, 0.25, 0.5, 1.0, 2.0)[attempt])
+        finally:
+            if temporary_name:
+                try:
+                    Path(temporary_name).unlink(missing_ok=True)
+                except OSError:
+                    LOGGER.warning("Tijdelijk statusbestand kon niet worden verwijderd: %s", temporary_name)
 
 
 def _config(root: Path) -> dict[str, Any]:
