@@ -1739,6 +1739,7 @@ def restore_remote_data(root: Path) -> dict:
                         or "\\" in str(relative) or ":" in str(relative)):
                     raise GitHubSyncError("Een remote bestand bevat een onveilig relatief pad.")
                 if relative.suffix.lower() not in {".pdf", ".png", ".jpg", ".jpeg", ".webp", ".json"}:
+                    report_restore_progress("exam_files", remote_path)
                     continue
 
                 target = root / "exams" / local_id / Path(*relative.parts)
