@@ -139,32 +139,20 @@ jobs:
         run: python scripts/validate-exam-snippets.py
       - name: Run focused library relevance and discoverability audit
         run: node scripts/audit-library.mjs
-      - name: Validate hidden exam-management interface JavaScript
+      - name: Validate BioScope admin login and authorization gate
         run: |
           node <<'NODE'
           const fs = require('node:fs');
-          const html = fs.readFileSync('beheer-7f4d9b2c/index.html', 'utf8');
-          const openTag = '<script>';
-          const closeTag = '</script>';
-          const scripts = [];
-          let cursor = 0;
-          while (true) {
-            const start = html.indexOf(openTag, cursor);
-            if (start === -1) break;
-            const bodyStart = start + openTag.length;
-            const end = html.indexOf(closeTag, bodyStart);
-            if (end === -1) throw new Error('Niet-afgesloten script-tag');
-            scripts.push(html.slice(bodyStart, end));
-            cursor = end + closeTag.length;
+          const html = fs.readFileSync('beheer/index.html', 'utf8');
+          const match = html.match(/<script type="module">([\\s\\S]*?)<\\/script>/);
+          if (!match) throw new Error('Geen module-script in beheer/index.html gevonden');
+          const source = match[1].replace(/^import .*;\\s*/m, '');
+          new Function(source);
+          for (const required of ['signInWithPassword', 'app_metadata', 'meta.role==="admin"', 'persistSession']) {
+            if (!html.includes(required)) throw new Error(`Ontbrekende beheerbeveiliging: ${required}`);
           }
-          if (!scripts.length) throw new Error('Geen inline beheerscript gevonden');
-          for (const [index, source] of scripts.entries()) {
-            new Function(source);
-            console.log(`Beheerscript ${index + 1}: syntaxis OK`);
-          }
-          for (const required of ['exam-inbox', 'exam_ingest_jobs', 'exam_ingest_events']) {
-            if (!html.includes(required)) throw new Error(`Ontbrekende koppeling: ${required}`);
-          }
+          if (/service_role/i.test(html)) throw new Error('Service-role key mag niet in frontendcode staan');
+          console.log('Beheerlogin, admin-claim en frontend-syntaxis: OK');
           NODE
 
   reprocess:
