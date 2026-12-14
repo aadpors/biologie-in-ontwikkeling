@@ -212,27 +212,21 @@ Versies 0.18 en 0.19 gebruiken bewust dezelfde gegevensmap `examenverwerker/data
 - `test-data/` is uitgesloten van Git.
 
 
-## Normale Windows-update downloaden
+## Downloadpakket en normale Windows-update
 
-Na een volledig geslaagde GitHub Actions-controle bouwt de ontwikkelbranch
-automatisch de normale portable Windows-update. Open de
-[workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml),
-selecteer de meest recente geslaagde run voor branch
-`bouw/examenverwerker-0.19-voorzichtig` en download het artifact
-**examenverwerker-0.19.35**. Het artifact bevat de programmabestanden direct
-(geen tweede ZIP), inclusief `start.bat`; `start-test.bat` is niet opgenomen.
+De portable programmabestanden worden na een geslaagde Windows-startcontrole automatisch gebouwd vanuit `main`. Open de [workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml), kies de meest recente geslaagde run **Examenverwerker 0.19** en download artifact `examenverwerker-0.19.39-portable`. Het artifact bevat de programmabestanden en startbestanden, maar geen examenbibliotheek, SQLite-database, synchronisatiegegevens, tokens of lokale instellingen.
 
-Sluit de bestaande applicatie, pak de bestanden uit in de bestaande
-programmamap en overschrijf de programmabestanden. Laat de bestaande
-gegevensmap en synchronisatie-instellingen ongemoeid. Start daarna zoals
-gebruikelijk met `start.bat`. De examenbibliotheek en opgeslagen beoordelingen
-blijven buiten het updatepakket.
+**Eerste installatie:** pak het ZIP-bestand uit in een eigen, vaste map, bijvoorbeeld `C:\\Examenverwerker\\0.19.39`, en start `start.bat`. Volg daarna de stappen onder *Eerste installatie op Windows* bovenaan dit document. Laat de bestaande installatie en gegevensmap staan totdat de eerste synchronisatie op de nieuwe installatie aantoonbaar volledig is hersteld.
+
+**Bestaande installatie bijwerken:** sluit de Examenverwerker volledig af, pak de programmabestanden uit in de bestaande programmamap en overschrijf de programmabestanden. Verwijder of overschrijf de map `data` niet. Start daarna met `start.bat`.
+
+Programmaupdates worden opgehaald van `main`; examendata en leermateriaal worden uitsluitend gesynchroniseerd via `bouw/examenverwerker-0.19-voorzichtig`. Dit zijn bewust twee gescheiden kanalen.
 
 ## Lokale start en versies herkennen
 
 - Start de applicatie vanuit deze map met `start.bat` of `start.ps1`. De scripts tonen bij het starten de versie en de lokale URL.
-- De startprocedure zoekt een vrije poort vanaf 8000 tot en met 8010. Als bijvoorbeeld een oudere instantie nog op poort 8000 draait, wordt deze niet afgesloten; de nieuwe instantie start op 8001. De browser wordt naar de nieuwe instantie geleid.
-- Controleer na het starten de versievermelding rechts naast de applicatienaam. Voor deze iteratie moet daar **0.19.35** staan.
+- De startprocedure zoekt een vrije poort vanaf 8000 tot en met 8010. Een bestaande instantie wordt niet beëindigd; de nieuwe instantie gebruikt de eerstvolgende vrije poort.
+- Controleer na het starten de versievermelding rechts naast de applicatienaam. Het huidige pakket toont **0.19.39**.
 - Als geen vrije poort wordt gevonden, sluit dan een oude lokale examenverwerker en start opnieuw. Er worden nooit automatisch bestaande processen beëindigd.
 
 
@@ -269,7 +263,7 @@ De analyse is adviserend. Zij verandert geen detector, workflowregel of docentbe
 
 ## Automatische programmaupdates
 
-De Windows-startbestanden controleren automatisch op een nieuwere programmaversie op de vaste branch `bouw/examenverwerker-0.19-voorzichtig`. Daarvoor zijn Git, fetch en pull niet nodig. De updater haalt alleen gewijzigde programmabestanden op en controleert ieder bestand met de Git-blobhash voordat het wordt geïnstalleerd.
+De Windows-startbestanden controleren automatisch op een nieuwere programmaversie op de vaste branch `main`. Daarvoor zijn Git, fetch en pull niet nodig. De afzonderlijke gegevenssynchronisatie blijft uitsluitend op `bouw/examenverwerker-0.19-voorzichtig` gericht. De updater haalt alleen gewijzigde programmabestanden op en controleert ieder bestand met de Git-blobhash voordat het wordt geïnstalleerd.
 
 De updatecontrole wordt uitgevoerd voordat de lokale webserver start. De applicatie wordt dus niet tijdens een actieve examensessie overschreven. Als GitHub niet bereikbaar is, start de laatst geïnstalleerde versie gewoon door. De eerste keer wordt de kleine updater automatisch opgehaald vanuit de openbare repository.
 
@@ -282,7 +276,7 @@ Gebruik de eenmalige herstelprocedure. Deze omzeilt de verouderde updater en de 
 1. Sluit de Examenverwerker volledig af.
 2. Download [repair-analysis-ui.ps1](https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/examenverwerker/0.19/tools/repair-analysis-ui.ps1) naar de map `tools` van je bestaande installatie.
 3. Open PowerShell in de hoofdmap van Examenverwerker 0.19 (de map waarin `start.bat` staat) en voer uit: `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\repair-analysis-ui.ps1`.
-4. Ga alleen verder wanneer het script **HERSTEL GESLAAGD** en versie **0.19.35** meldt. Start daarna `start.bat`.
+4. Ga alleen verder wanneer het script **HERSTEL GESLAAGD** en de actuele pakketversie meldt. Start daarna `start.bat`.
 
 Het script stopt zonder wijzigingen wanneer het niet de juiste programmamap herkent of wanneer een bewuste rollbackpauze actief is. Het maakt terugvalkopieën in `%LOCALAPPDATA%\Examenverwerker\repair-backups\`. De SQLite-database, examenbestanden, synchronisatiegegevens en virtuele omgeving worden niet gewijzigd.
 
