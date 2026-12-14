@@ -63,3 +63,10 @@ Laatst bijgewerkt: 14 december 2026
 - De sitevalidator slaagde ook voor de publicatiedata en de nieuwe frontend. De resterende fout zat in `scripts/validate-exam-snippets.py`, dat uitsluitend `exam-mcq.json`, `exam-open.json` en `exam-contexts.json` probeerde te lezen.
 - Commit `d428d616baea28e946860ff327aa996873052b09` voegt een validatorpad toe voor `exam-data/bioscope-examenoefenen.json`: aantallen, unieke IDs, examenkoppelingen, rubricering, wederkerige contextgroepkoppelingen en URL-vormen van vraag- en contextafbeeldingen worden gecontroleerd. De afzonderlijke lokale CV-snippetvalidatie blijft behouden. De volledige historische crop-regressiesuite blijft actief wanneer de oude exports aanwezig zijn.
 - Nieuwe workflowuitvoering moet nog aantonen dat de validator en alle overige jobs slagen. PR #54 blijft open en wordt niet gemerged voordat alle relevante controles groen zijn.
+
+
+## Aanpassing renderworkflow — 14 december 2026
+- Run #3578 bevestigde dat de Chromium-browsercontrole van de nieuwe oefenmodule slaagt. De validatiejob faalde daarna in de historische afbeeldingsvalidator doordat de oude JSON-exportbestanden ontbreken; die validator is inmiddels uitgebreid met controles op de centrale dataset en CV-snippets.
+- Een afzonderlijke `Render exam snippets`-workflow startte onbedoeld mee doordat wijzigingen aan de validator deze legacy-renderworkflow activeerden. Die workflow probeert specifieke oude uitsneden voor Havo 2025-I te regenereren via `exam-open.json`. De renderworkflow is alleen bedoeld voor wijzigingen aan bron-PDF's en de legacy-render-/extractiescripts; wijzigingen aan de validator zelf hoeven geen bronafbeeldingen opnieuw te renderen.
+- Daarom zijn de triggerpaden voor `scripts/validate-exam-snippets.py` en de renderworkflow zelf verwijderd uit `.github/workflows/render-exam-snippets.yml`. De CV-snippetgenerator blijft onderdeel van de expliciete renderworkflow; de centrale datasetvalidator controleert de CV-snippets bij websitevalidatie.
+- De volgende volledige `Validate website`-run moet nog bevestigen dat de nieuwe centrale datasetvalidator slaagt. PR #54 blijft open en niet gemerged.
