@@ -139,3 +139,12 @@ Controle-status — laatste volledig geslaagde revisie `c8cfd79b45af131b49012f03
 De grotere weergave van stap 3 en automatische bibliotheekverversing na remote herstel hebben regressietests. De stap-3-weergave en herstelverversing zijn nog niet live met jouw lokale installatie visueel/praktisch bevestigd.
 
 **Status:** testpakket 0.19.44 is gebouwd en beschikbaar als workflowartifact. PR #55 blijft open; `main` is niet aangepast of gemerged.
+
+
+## Actuele herstelactie — ontbrekende stap-3-afbeelding (14 december 2026)
+
+- Gebruikersmelding: de route `/api/stitched-opgaven-images/{exam_id}/exam-long.png` kon de lange afbeelding niet leveren; de foutmelding bevestigde dat fragmentgegevens niet gewijzigd waren.
+- Oorzaak in code: de afbeeldingsroute gaf direct 404 wanneer de afgeleide PNG ontbrak, terwijl de aparte stap-3-API de afbeelding wel opnieuw kon genereren.
+- Fix op PR #55-branch: de afbeeldingsroute bouwt een ontbrekende PNG nu opnieuw op vanuit het oorspronkelijke opgaven-PDF. Eerst wordt de opgeslagen bronhash gecontroleerd; bij een ontbrekende/gewijzigde bron volgt een expliciete fout. Fragmentreview en coördinaten worden niet aangepast.
+- Regressiecontract toegevoegd. Nog uit te voeren: volledige workflowtests, Windows portable build en praktijktest met het betreffende examen-ID `04315bb45dd3ca224cf1`.
+- Versie opgehoogd naar 0.19.45. PR #55 blijft open; `main` is niet aangepast.
