@@ -50,3 +50,9 @@ Laatst bijgewerkt: 14 december 2026
 - De actuele examenoefenmodule wordt inmiddels opgebouwd uit `exam-data/bioscope-examenoefenen.json`, gegenereerd vanuit de vaste Examenverwerker-synchronisatiebranch. In de browserjob leverde dat 16 examens en 691 vragen op; alle 691 waren gerubriceerd, maar de validatiestap stopte daarna op de oude exportbestanden.
 - In commit `e386c1f167b7ace8c5486a21e0233550713d1bbf` is de legacyvalidatie conditioneel gemaakt: alleen wanneer alle drie oude exports aanwezig zijn, worden de bijbehorende historische controles uitgevoerd. De controles op de centrale dataset en de website blijven actief.
 - Nieuwe workflowrun en volledige validatie moeten nog worden afgewacht. PR #54 blijft open; niet mergen zolang de controles niet groen zijn.
+
+
+## Aanvullende workflowcorrectie — 14 december 2026
+- Bij het nalopen van de resterende validatiestappen bleek dat de workflow nog naar een oude beheerpagina `beheer-7f4d9b2c/index.html` verwees en daar oude tabellen verwachtte. De actuele PR bevat `beheer/index.html`; dit was een tweede, onafhankelijke workflowbreuk.
+- De workflow controleert nu de daadwerkelijke beheerpagina: module-script syntaxis, wachtwoordlogin, server-beheerde `app_metadata`-rolcontrole, sessie-instellingen en afwezigheid van een service-role key in frontendcode. Dit valideert de toegangspoort, niet de nog niet gebouwde dashboardmodules.
+- Laatste workflowcodecommit: `3953b3654f11802a29058f61de4bf6ec6e92171b`. Nieuwe PR-run moet de correcties nog volledig uitvoeren; PR #54 blijft open en wordt niet gemerged zolang alle relevante jobs niet slagen.
