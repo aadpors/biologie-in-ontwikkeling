@@ -5,6 +5,8 @@
  * verdwijnen metadata of voortgang niet wanneer de browser wordt vernieuwd.
  */
 const state = { examId: null, exam: null, workflow: [] };
+// Een afgerond remote herstel wordt één keer per herstelsessie zichtbaar gemaakt in de bibliotheek.
+let githubLibraryRefreshAfterRestore = false;
 // Houd de gekozen PDF-bestanden los van de native file-input bij; zo kan de gebruiker
 // meerdere selectierondes combineren en afzonderlijke bestanden weer verwijderen.
 let selectedImportFiles = [];
@@ -3991,6 +3993,17 @@ async function refreshGithubSyncStatus() {
   if (!statusTarget) return;
   try {
     const status = await api('/api/sync/status');
+    // De statuspoll kan de korte hersteltransitie missen. Het blijvende
+    // remote_data_status='restored' is daarom de bron voor de eenmalige
+    // bibliotheekverversing. Bij een volgende herstelpoging reset 'checking'
+    // deze vlag. Buiten de bibliotheek verversen we later via showLibrary().
+    if (status.remote_data_status !== 'restored') {
+      githubLibraryRefreshAfterRestore = false;
+    } else if (!githubLibraryRefreshAfterRestore) {
+      githubLibraryRefreshAfterRestore = true;
+      const libraryView = $('#libraryView');
+      if (libraryView && !libraryView.hidden) await loadLibrary();
+    }
     const badge = $('#githubSyncBadge');
     const nowButton = $('#githubSyncNow');
     const tokenField = $('#githubSyncTokenField');
