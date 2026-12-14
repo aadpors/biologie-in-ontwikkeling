@@ -4,7 +4,10 @@ from pathlib import Path
 import fitz
 
 ROOT = Path(__file__).resolve().parents[1]
-questions = json.loads((ROOT / "archive" / "legacy-exam-exports" / "exam-open.json").read_text(encoding="utf-8"))
+open_questions_path = ROOT / "exam-open.json"
+if not open_questions_path.is_file():
+    open_questions_path = ROOT / "archive" / "legacy-exam-exports" / "exam-open.json"
+questions = json.loads(open_questions_path.read_text(encoding="utf-8"))
 html = (ROOT / "examenoefenen.html").read_text(encoding="utf-8")
 match = re.search(r"const binaryAnswerKeys=(\{.*?\});\nbinaryAnswerKeys\[", html, re.S)
 if not match:
