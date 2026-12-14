@@ -3154,6 +3154,24 @@ def stitched_opgaven_image(exam_id: str, filename: str):
         raise HTTPException(404, "Examen niet gevonden.")
     path = DATA / "exams" / exam_id / "derived" / "opgaven_stitched" / filename
     if not path.is_file():
+        # Afgeleide afbeeldingen kunnen ontbreken na herstel van de databank,
+        # een schone installatie of lokale opschoning. Bouw uitsluitend deze
+        # cache opnieuw op vanuit het onveranderde bron-PDF; raak reviews niet aan.
+        try:
+            exam = STORE.get_exam(exam_id)
+            if not exam:
+                raise HTTPException(404, "Examen niet gevonden.")
+            document = _document_for_type(exam, "opgaven")
+            source = DATA / document["relative_path"]
+            if not source.is_file() or STORE.sha256(source) != document["sha256"]:
+                raise HTTPException(404, "Bronbestand voor de examenafbeelding ontbreekt of is gewijzigd.")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            _load_or_build_stitched_exam(source, path, document["sha256"])
+        except HTTPException:
+            raise
+        except (OSError, ValueError, RuntimeError, KeyError) as exc:
+            raise HTTPException(422, f"De examenafbeelding kon niet opnieuw worden opgebouwd: {exc}") from exc
+    if not path.is_file():
         raise HTTPException(404, "Afbeelding niet gevonden.")
     return FileResponse(path, media_type="image/png", headers={"Cache-Control": "no-store"})
 
