@@ -111,7 +111,7 @@ try {
     $stagedFragments = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\question_fragments.py') -Raw -Encoding UTF8
 
     if ($stagedVersion -notmatch '__version__\s*=\s*"0\.19\.39"') {
-        throw 'De opgehaalde bestanden hebben niet allemaal de verwachte versie 0.19.39. Er zijn geen programmabestanden gewijzigd.'
+        throw 'De opgehaalde bestanden hebben niet allemaal de verwachte versie 0.19.40. Er zijn geen programmabestanden gewijzigd.'
     }
     if ($stagedAnalysis -notmatch 'def _is_numbered_classification_instruction' -or
         $stagedAnalysis -notmatch 'shared_suffix_patterns') {
@@ -221,7 +221,7 @@ try {
 
     Write-Host ''
     Write-Host 'HERSTEL GESLAAGD' -ForegroundColor Green
-    Write-Host 'Versie: 0.19.39'
+    Write-Host 'Versie: 0.19.40'
     Write-Host 'De serverlauncher wacht op volledige startup.'
     Write-Host 'De browser-sessieregistratie en automatische afsluiting zijn aanwezig.'
     Write-Host 'De HTML-knop, JavaScript-handler en backend-API zijn aanwezig.'
