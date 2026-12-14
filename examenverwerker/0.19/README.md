@@ -5,7 +5,7 @@
 1. Download het artifact **examenverwerker-0.19.39-portable** uit de meest recente geslaagde workflowrun **Examenverwerker 0.19**.
 2. Synchroniseer eerst de bestaande installatie volledig en sluit die daarna af. Pak het ZIP-bestand voor de eerste test uit in een afzonderlijke map, bijvoorbeeld `C:\Examenverwerker-test\0.19.39`. Start de applicatie niet vanuit een tijdelijke downloadmap.
 3. Dubbelklik op `start.bat`. De starter installeert zo nodig Python 3.12, maakt de lokale virtuele omgeving aan en start de webapp.
-4. Open in de examenbibliotheek het onderdeel **GitHub-synchronisatie**. Gebruik repository `aadpors/biologie-in-ontwikkeling`, branch `bouw/examenverwerker-0.19-voorzichtig` en een fine-grained token met Contents Read and write.
+4. Open in de examenbibliotheek het onderdeel **GitHub-synchronisatie**. Repository `aadpors/biologie-in-ontwikkeling` en branch `bouw/examenverwerker-0.19-voorzichtig` zijn vast in de applicatie ingesteld. Het token wordt automatisch uit Windows Credential Manager opgehaald; alleen als daar geen bruikbaar token staat, vraagt de app om invoer.
 5. Kies **Verbinding testen en opslaan**. De app controleert de remote momentopname en herstelt eerst de bestaande database en examenbestanden. Pas daarna kan een upload plaatsvinden.
 6. Wacht tot de synchronisatiestatus aangeeft dat het herstel en de synchronisatie zijn afgerond. Controleer het aantal examens en documenten voordat je deze installatie als hoofdinstallatie gebruikt.
 
@@ -131,11 +131,11 @@ De examenverwerker blijft lokaal draaien en gebruikt de lokale SQLite-database a
 
 1. Gebruik een repository waartoe de app schrijfrechten heeft. In deze installatie is de toegestane branch vast ingesteld op `bouw/examenverwerker-0.19-voorzichtig`; synchronisatie naar `main` is geblokkeerd. Een publieke repository maakt de gesynchroniseerde examenbestanden en databaseback-up voor iedereen zichtbaar.
 2. Maak een fine-grained Personal Access Token aan met toegang tot uitsluitend deze repository en de Contents-rechten Read and write.
-3. Open de examenbibliotheek en vul bij GitHub-synchronisatie de repository in als eigenaar/repository, de vaste ontwikkelbranch `bouw/examenverwerker-0.19-voorzichtig` en het token.
-4. Kies Verbinding testen en opslaan. De app controleert eerst de repository en schrijfrechten en start daarna de eerste synchronisatie.
+3. Open de examenbibliotheek. De app gebruikt automatisch repository `aadpors/biologie-in-ontwikkeling` en branch `bouw/examenverwerker-0.19-voorzichtig`.
+4. Als Windows Credential Manager al een token voor deze repository bevat, gebruikt de app dat automatisch. Zo niet, voer een fine-grained token in met Contents Read and write en kies Verbinding testen en opslaan. Het token wordt daarna veilig in Windows Credential Manager bewaard.
 5. Als de repository privé is, moet deze ook toegankelijk zijn gemaakt voor de GitHub-koppeling in ChatGPT. Het lokale token geeft alleen de lokale examenverwerker toegang; het geeft ChatGPT niet automatisch leesrechten.
 
-Het token wordt uitsluitend opgeslagen in Windows Credential Manager via de keyring-bibliotheek. Het token wordt niet in SQLite, configuratiebestanden, logbestanden of GitHub opgeslagen. De configuratie bevat alleen de repositorynaam en branch.
+Het token wordt uitsluitend opgeslagen in Windows Credential Manager via de keyring-bibliotheek. Het token wordt niet in SQLite, configuratiebestanden, logbestanden of GitHub opgeslagen. De configuratie bevat alleen de repositorynaam en branch. In de huidige portable versie zijn deze waarden standaard in de code vastgelegd; de gebruiker hoeft ze niet meer in te vullen.
 
 ### Een tweede computer koppelen
 
