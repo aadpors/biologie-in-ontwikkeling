@@ -3148,7 +3148,7 @@ def save_stitched_document_review(exam_id: str, document_type: str, payload: dic
 @app.get("/api/stitched-opgaven-images/{exam_id}/{filename}")
 def stitched_opgaven_image(exam_id: str, filename: str):
     """Serveer uitsluitend de gegenereerde lange afbeelding van dit examen."""
-    if filename != "exam-long.png" or not re.fullmatch(r"[a-f0-9]{12}", exam_id):
+    if filename != "exam-long.png" or not re.fullmatch(r"[a-f0-9]{12,32}", exam_id):
         raise HTTPException(404, "Afbeelding niet gevonden.")
     if not STORE.get_exam(exam_id):
         raise HTTPException(404, "Examen niet gevonden.")
