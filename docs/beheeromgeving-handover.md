@@ -2,60 +2,88 @@
 
 Laatst bijgewerkt: 14 december 2026
 
-## Werkbranch en review
-- Branch: `ontwikkeling/bioscope-beheeromgeving-main`, gestart vanaf `main`.
+## Branch, PR en live-status
+- Werkbranch: `ontwikkeling/bioscope-beheeromgeving-main`.
 - PR #54: https://github.com/aadpors/biologie-in-ontwikkeling/pull/54
-- PR staat open, is geen draft en is niet gemerged.
-- Laatste gevalideerde commit: `368fd6d5b6568eb92d77f2f269e8cdd5e5ac225e`.
-- `main` en de livewebsite zijn niet gewijzigd.
+- PR staat open, is niet gemerged en is geen draft.
+- Laatste commit: `410a094e7cc151e93957c2eddae72542c07fb362`.
+- Validatierun #3591 (`49252257408`) op deze commit is volledig geslaagd.
+- `main` en de live beheerroute zijn niet gewijzigd door PR #54.
 
-## Wat is gebouwd
-- `beheer/index.html`: eerste beheerlogin via Supabase Auth en een startdashboard.
-- De frontend controleert `app_metadata.role === "admin"`; openbare registratie ontbreekt.
-- Alleen de Supabase publishable key staat in de browser; geen service-role key.
-- Homepage-footer bevat een link naar `/beheer/`, maar die route staat alleen op de PR-branch en is dus nog niet live.
-- Dashboardkaarten voor Examenverwerker, examendatabase, rubricering en publicatie zijn voorlopig alleen structuur/placeholder. Er is nog geen werkende download-, sync-, rubricerings- of publicatiemodule.
+## Wat de beheeromgeving nu doet
+- `beheer/index.html`: Supabase Auth-login, controle op server-beheerde adminrol en dashboard.
+- Na admin-login leest de pagina de examenuploads rechtstreeks uit Supabase.
+- Overzicht toont bestandsnaam, herkende examenmetadata, status, voortgang en ontvangstdatum.
+- Per upload is het gebeurtenislogboek opvraagbaar.
+- Verversen haalt de actuele status opnieuw op.
+- Bij uitloggen worden de getoonde gegevens uit de pagina gewist.
+- Queries gebruiken uitsluitend de ingelogde Supabase-client; RLS blijft de daadwerkelijke autorisatie afdwingen.
+- De kaarten voor downloadpakket, volledige examendatabase, rubricering en publicatie zijn nog niet als aparte beheerfuncties gebouwd.
 
-## Supabase-beveiliging — uitgevoerd
-Supabase-project: `xhlkjruauimxrjyvqiac`.
+## Supabase-beveiliging
+Project: `xhlkjruauimxrjyvqiac`.
 
-- Beheerdersaccount `pos@calvijncollege.nl` is uitgenodigd en e-mailadres bevestigd.
-- Server-beheerde `auth.users.raw_app_meta_data.role = 'admin'` is toegekend en gecontroleerd. De rol staat niet in `user_metadata`.
-- Edge Function `inventory-exam-upload` is gedeployed als versie 3. De functie valideert de gebruiker en weigert anonieme sessies en accounts zonder `app_metadata.role = 'admin'`.
+- Beheerdersaccount `pos@calvijncollege.nl` is uitgenodigd, bevestigd en heeft `auth.users.raw_app_meta_data.role = 'admin'`.
+- Edge Function `inventory-exam-upload` versie 3 weigert anonieme sessies en niet-adminaccounts.
 - Migratie `secure_exam_ingest_admin_only` is toegepast.
-- Tijdelijke anonieme policies zijn verwijderd voor `exam_ingest_jobs`, `exam_ingest_events` en Storage-bucket `exam-inbox`.
-- De bucket blijft privé (`public=false)); de betreffende RLS- en Storage-policies vereisen de admin-claim.
-- Dit dekt de genoemde exam-invoerbronnen. Het is geen bewijs dat alle overige tabellen, functies of applicatieonderdelen al volledig op dezelfde manier zijn beveiligd.
+- Aanvullende migratie `restrict_exam_ingest_to_permanent_admins` is toegepast en staat in `docs/security/admin-only-exam-ingest-permanent-users.sql`.
+- Policies voor `exam_ingest_jobs`, `exam_ingest_events` en Storage-bucket `exam-inbox` vereisen zowel `is_anonymous = false) als `app_metadata.role = admin`.
+- Bucket `exam-inbox` is privé.
+- RLS is met gesimuleerde JWT-claims getest: admin ziet 28 jobs, 140 events en 56 storage-objecten; gewone gebruiker en anonymous Auth-user zien 0.
+- Supabase Security Advisor geeft geen RLS-waarschuwingen meer. Performance Advisor geeft geen waarschuwingen.
+- Enige resterende Security Advisor-waarschuwing: gelekte-wachtwoordbescherming staat uit. Supabase documenteert dat deze functie alleen op Pro en hoger beschikbaar is. Er is geen projectinstellingstool beschikbaar in deze koppeling; dit vraagt zo nodig een keuze/handeling in Supabase Auth-instellingen.
 
-## CI en workflowstatus
-Laatste websitevalidatie: run #3584, ID `49241482545`, op commit `368fd6d5`.
+Dit beveiligt de genoemde exam-invoerbronnen. Het is geen bewijs dat alle overige tabellen, functies en applicatieonderdelen al volledig zijn afgedekt.
 
-Geslaagd:
-- `validate`: centrale publicatiedata, dataset-/snippetvalidatie, bibliotheekaudit en beheerlogincontrole.
-- `homepage-browser`: homepage-interactie en responsive controle in Chromium.
-- `browser-practical`: bouwt de oefendataset uit de actuele Examenverwerker-synchronisatiesnapshot en doorloopt de examenoefenmodule in Chromium.
-- Dataset in de browserproef: 16 examens, 691 vragen en 97 contextgroepen; alle 691 vragen waren gerubriceerd.
+## Bestaande examenuploads
+Op 14 december 2026 bevat Supabase:
+- 28 examenuploads, alle met status `review_required`;
+- 140 gebeurtenissen in de logboeken;
+- 56 objecten in de private `exam-inbox`-bucket.
 
-Overige jobs `changes` slaagde; `preview-package` en `reprocess` werden overgeslagen omdat deze PR geen bijbehorende bronwijziging bevatte. De actuele `Validate website`-run is groen.
+De Edge Function inventariseert bestanden en maakt metadata/logboekrecords. Hij voert geen volledige vraag-/contextanalyse, rubricering of publicatie uit. De nieuwe beheerpagina maakt de bestaande uploads en logs zichtbaar, maar voert die vervolgstappen nog niet uit.
 
-Historische workflowfouten:
-- Runs #380 en #381 van `Render exam snippets` faalden op de oude renderer die `exam-open.json` verwacht. Deze runs dateren van vóór de aanpassing van de triggerpaden. Validatiewijzigingen starten de renderworkflow nu niet meer.
-- De renderworkflow bevat nog legacy-stappen. Als die workflow handmatig wordt gestart of opnieuw door een relevante legacy-bronwijziging wordt geactiveerd, moet eerst worden vastgesteld of de oude renderer nog bij de centrale Examenverwerker-dataset past. Niet aannemen dat deze workflow al is gemigreerd.
+## Examenverwerker 0.19.39 en exampublicatie — al op main
+- PR #53 (`release/examenverwerker-0.19.39`) is op 13 december 2026 naar `main` gemerged; mergecommit `f51c8968e010c0b334a4b966bfb0f6dff2106b10`.
+- PR #44 is bewust gesloten zonder merge. De branch `bouw/examenverwerker-0.19-voorzichtig` blijft de vaste data-/synchronisatiebranch. Nooit naar `main` synchroniseren of PR #44 opnieuw mergen.
+- Portable Windows-artifact `examenverwerker-0.19.39-portable` is gebouwd in geslaagde workflowrun #3216: https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49228537400
+- Het pakket bevat programmabestanden, startprocedure en rubriceringstaxonomie; het bevat geen lokale database, examens, synchronisatieconfiguratie of tokens.
+- Eerste installatie: uitpakken in een aparte map, `start.bat` uitvoeren, in de app GitHub-synchronisatie instellen met repository `aadpors/biologie-in-ontwikkeling`, branch `bouw/examenverwerker-0.19-voorzichtig` en een fine-grained token met Contents Read and write. De token wordt in Windows Credential Manager opgeslagen. Daarna herstelt de app de remote SQLite-momentopname en examenbestanden.
+- De bestaande installatie en gegevensmap niet overschrijven voordat de testinstallatie volledig is hersteld en gecontroleerd.
 
-## Nog te doen — niet door gebruiker uitvoeren tenzij expliciet gevraagd
-1. Browserlogin testen op de uiteindelijk gepubliceerde beheerroute; na roltoekenning opnieuw aanmelden zodat de JWT de admin-claim bevat.
-2. Autorisatie end-to-end testen met anon, gewone authenticated gebruiker en admin voor jobs, events en de private bucket.
-3. Dashboard koppelen aan de ingest-jobs en events.
-4. Een reproduceerbaar Windows-downloadpakket voor Examenverwerker maken, met versiebeheer en geautoriseerde synchronisatie van alle benodigde data.
-5. Nieuwe examens vanuit de Examenverwerker automatisch laten registreren, valideren en koppelen aan thema's, concepten en officiële eindtermen.
-6. Pas na rubriceringscontrole de nieuwe examenvragen publiceren naar de examenoefenmodule.
-7. Resterende legacy-renderworkflow beoordelen en migreren of expliciet buiten gebruik stellen.
+### Automatische publicatie
+- Workflow `.github/workflows/publish-examenoefenen.yml` controleert elke 15 minuten en bij nieuwe synchronisatiecommits.
+- Alleen examens met afgeronde workflow, expliciete publicatiestatus en geldige rubricering worden meegenomen.
+- De builder koppelt vragen aan BioScope-thema's, syllabusconcepten en eindtermen; ontbrekende syllabus-taxonomie wordt niet geraden en blokkeert publicatie.
+- De workflow bouwt de centrale dataset `exam-data/bioscope-examenoefenen.json`, valideert de website en dataset, doorloopt de volledige Chromium-oefenproef en commit daarna alleen de gecontroleerde dataset naar `main`.
+- Eerste publicatierun #1 (`49171737727`) na PR #53 is volledig geslaagd.
+- Actuele gepubliceerde dataset: 16 examens, 691 vragen en 97 contextgroepen; alle 691 vragen zijn gerubriceerd.
+- De bron blijft de Examenverwerker-synchronisatiebranch. De oude exports `exam-open.json` en `exam-mcq.json` zijn geen zelfstandige bronbestanden.
 
-## Eerstvolgende veilige werkrichting
-Werk verder op deze branch. Bouw de dataketen voor Examenverwerker-sync en examenpublicatie vóór het uitbreiden van dashboardkaarten. Houd de centrale dataset `exam-data/bioscope-examenoefenen.json` leidend; maak oude `exam-open.json` en `exam-mcq.json` niet opnieuw tot zelfstandige bronbestanden.
+## CI voor PR #54
+Run #3591 (`49252257408`) op `410a094e`:
+- `validate`: geslaagd, inclusief centrale datasetvalidatie, snippetcontrole, bibliotheekaudit en beheerlogin-/JavaScriptcontrole.
+- `homepage-browser`: geslaagd.
+- `changes`: geslaagd.
+- `browser-practical`: overgeslagen omdat de PR geen examendata of examenoefenmodulecode wijzigt.
+- `preview-package` en `reprocess`: overgeslagen omdat de bijbehorende bronwijzigingen ontbreken.
 
-## Grenzen
-- Niet mergen naar `main` en niet live publiceren zonder afzonderlijke afrondingsbeslissing.
+De browserproef van de examenoefenmodule was eerder al volledig geslaagd in run #3584 (`49241482545`), met dezelfde centrale dataset. De path-filter is aangepast zodat wijzigingen aan beheerbackend en validator niet onnodig de lange Chromium-examenproef starten.
+
+Historische renderworkflowruns #380 en #381 faalden op de oude renderer die `exam-open.json` verwachtte. Validatiewijzigingen starten deze workflow niet meer; de resterende legacy-renderworkflow moet nog worden gemigreerd of buiten gebruik gesteld.
+
+## Nog te doen
+1. Gebruiker test het portable pakket 0.19.39 in een afzonderlijke map en controleert herstel van examens, documenten en voortgang.
+2. Gebruiker voert na publicatie van PR #54 de eerste browserlogin uit; na roltoekenning opnieuw aanmelden zodat de JWT de adminclaim bevat.
+3. End-to-end test met echte sessies: anoniem, gewone gebruiker en admin; controleer database- en Storage-toegang.
+4. Beheerpagina uitbreiden met werkelijke ingest-acties en koppeling naar het lokale download-/syncproces.
+5. Beheerfuncties bouwen voor inhoudelijke controle, rubricering en publicatiebewaking.
+6. Oude renderworkflow beoordelen en migreren of uitfaseren.
+7. Indien projectplan het ondersteunt: gelekte-wachtwoordbescherming in Supabase Auth activeren.
+
+## Veiligheidsgrenzen
+- PR #54 niet mergen of live publiceren voordat de gebruiker de eerste browserlogin en autorisatietest heeft uitgevoerd.
+- PR #44 niet opnieuw mergen; de vaste data-synchronisatiebranch blijft bestaan.
 - Geen service-role key in frontendcode, GitHub Pages of downloadpakket.
 - Adminrechten uitsluitend baseren op server-beheerde `app_metadata`.
-- Geen examen- of downloadgegevens in de UI tonen zonder passende backendautorisatie.
+- Geen examen online publiceren vóór volledige docentcontrole, rubricering en eindcontrole.
