@@ -1433,8 +1433,8 @@
   display: block;
   box-sizing: border-box;
   flex: 0 0 auto;
-  height: clamp(360px, 70vh, 900px) !important;
-  min-height: 360px !important;
+  height: clamp(480px, 80vh, 1000px) !important;
+  min-height: 480px !important;
   max-height: none !important;
   overflow-x: auto !important;
   overflow-y: scroll !important;
