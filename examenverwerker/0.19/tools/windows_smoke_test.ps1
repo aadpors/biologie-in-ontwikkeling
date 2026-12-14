@@ -11,10 +11,11 @@ $appRoot = Split-Path -Parent $PSScriptRoot
 # ongemerkt een verouderde controle achterlaat.
 $versionFile = Join-Path $appRoot 'examenverwerker\__init__.py'
 $versionSource = Get-Content -LiteralPath $versionFile -Raw -Encoding UTF8
-if ($versionSource -notmatch '__version__\s*=\s*"(?<version>\d+\.\d+\.\d+)"') {
+$versionMatch = [regex]::Match($versionSource, '__version__\s*=\s*"(?<version>\d+\.\d+\.\d+)"')
+if (-not $versionMatch.Success) {
     throw "Kan de canonieke applicatieversie niet lezen uit $versionFile"
 }
-$expectedVersion = $Matches.version
+$expectedVersion = $versionMatch.Groups['version'].Value
 $testData = Join-Path $appRoot 'test-data'
 $stdoutLog = Join-Path $env:RUNNER_TEMP 'examenverwerker-windows-smoke.stdout.log'
 $stderrLog = Join-Path $env:RUNNER_TEMP 'examenverwerker-windows-smoke.stderr.log'
