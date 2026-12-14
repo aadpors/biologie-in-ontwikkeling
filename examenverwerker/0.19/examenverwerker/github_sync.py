@@ -878,18 +878,35 @@ def _remote_manifest(token: str, repository: str, branch: str):
     return head, manifest, entries, manifest_bytes
 
 
-def _download_blob(token: str, repository: str, entry: dict) -> bytes:
-    """Download één onveranderlijke Git-blob en controleer de verwachte grootte."""
+def _download_blob(
+    token: str, repository: str, entry: dict, ref: str | None = None
+) -> bytes:
+    """Download een blob; gebruik voor de publieke dataset de onveranderlijke raw-CDN."""
     sha = str(entry.get("sha") or "")
     if not sha:
         raise GitHubSyncError("Een remote bestand heeft geen Git-blobhash.")
-    payload = _request(token, "GET", f"/repos/{repository}/git/blobs/{sha}")
-    if payload.get("encoding") != "base64" or not isinstance(payload.get("content"), str):
-        raise GitHubSyncError("GitHub gaf geen bruikbare bestandsinhoud terug.")
-    try:
-        data = base64.b64decode(payload["content"], validate=False)
-    except (ValueError, TypeError) as exc:
-        raise GitHubSyncError("Een remote bestand kon niet worden gedecodeerd.") from exc
+    data = None
+    if (
+        repository.lower() == DEFAULT_REPOSITORY.lower()
+        and ref and re.fullmatch(r"[0-9a-f]{40}", str(ref))
+        and isinstance(entry.get("path"), str)
+    ):
+        encoded_path = urllib.parse.quote(str(entry["path"]), safe="/")
+        url = "https://raw.githubusercontent.com/" + repository + "/" + str(ref) + "/" + encoded_path
+        request = urllib.request.Request(url, headers={"User-Agent": "Examenverwerker-GitHub-Synchronisatie"})
+        try:
+            with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+                data = response.read()
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            raise GitHubSyncError("Download van '" + str(entry.get("path")) + "' via GitHub raw is mislukt: " + str(exc)) from exc
+    if data is None:
+        payload = _request(token, "GET", f"/repos/{repository}/git/blobs/{sha}")
+        if payload.get("encoding") != "base64" or not isinstance(payload.get("content"), str):
+            raise GitHubSyncError("GitHub gaf geen bruikbare bestandsinhoud terug.")
+        try:
+            data = base64.b64decode(payload["content"], validate=False)
+        except (ValueError, TypeError) as exc:
+            raise GitHubSyncError("Een remote bestand kon niet worden gedecodeerd.") from exc
     expected_size = entry.get("size")
     if expected_size is not None and len(data) != int(expected_size):
         raise GitHubSyncError("Een remote bestand heeft een onverwachte bestandsgrootte.")
@@ -902,6 +919,7 @@ def _download_manifest_file(
     remote_path: str,
     tree_entries: dict[str, dict],
     manifest: dict,
+    ref: str | None = None,
 ) -> bytes:
     """Download één bestand, zo nodig door gecontroleerde delen samen te voegen."""
     # De manifestatie is leidend. Een oude, niet meer gebruikte blob kan nog
@@ -927,7 +945,7 @@ def _download_manifest_file(
             entry = tree_entries.get(chunk_path)
             if not entry:
                 raise GitHubSyncError(f"Een deel van '{remote_path}' ontbreekt op GitHub.")
-            part = _download_blob(token, repository, entry)
+            part = _download_blob(token, repository, entry, ref=ref)
             if _sha(part) != str(chunk.get("sha256") or ""):
                 raise GitHubSyncError(f"De hash van een deel van '{remote_path}' klopt niet.")
             parts.append(part)
@@ -941,7 +959,7 @@ def _download_manifest_file(
     direct_entry = tree_entries.get(remote_path)
     if not direct_entry:
         raise GitHubSyncError(f"Het remote bestand '{remote_path}' ontbreekt.")
-    return _download_blob(token, repository, direct_entry)
+    return _download_blob(token, repository, direct_entry, ref=ref)
 
 
 def _sqlite_snapshot(path: Path) -> bytes:
