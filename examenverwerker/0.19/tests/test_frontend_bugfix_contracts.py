@@ -191,7 +191,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("while not server.started", launcher)
         self.assertLess(launcher.index("while not server.started"), launcher.index("webbrowser.open"))
         package_version = (root / "examenverwerker" / "__init__.py").read_text(encoding="utf-8")
-        self.assertIn('__version__ = "0.19.44"', package_version)
+        self.assertIn('__version__ = "0.19.45"', package_version)
         readme = (root / "README.md").read_text(encoding="utf-8")
         workflow = (root.parent.parent / ".github" / "workflows" / "examenverwerker-019.yml").read_text(encoding="utf-8")
         self.assertIn("0.19.44", batch)
