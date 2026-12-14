@@ -136,7 +136,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           Remove-Item -Recurse -Force .venv, test-data -ErrorAction SilentlyContinue
-          $packageDirectory = Join-Path $env:RUNNER_TEMP 'examenverwerker-0.19.40'
+          $packageDirectory = Join-Path $env:RUNNER_TEMP 'examenverwerker-0.19.41'
           New-Item -ItemType Directory -Force -Path $packageDirectory | Out-Null
           Copy-Item -Path (Join-Path (Get-Location) '*') -Destination $packageDirectory -Recurse -Force
           # Examenbestanden en lokale runtime-informatie horen niet in het
@@ -192,7 +192,7 @@ jobs:
       - name: Upload portable Windows package
         uses: actions/upload-artifact@v4
         with:
-          name: examenverwerker-0.19.40-portable
-          path: ${{ runner.temp }}/examenverwerker-0.19.40/
+          name: examenverwerker-0.19.41-portable
+          path: ${{ runner.temp }}/examenverwerker-0.19.41/
           if-no-files-found: error
           retention-days: 30
