@@ -1,8 +1,8 @@
-# Examenverwerker 0.19.42
+# Examenverwerker 0.19.43
 
 ## Eerste installatie op Windows
 
-1. Download het artifact **examenverwerker-0.19.42-portable** uit de meest recente geslaagde workflowrun **Examenverwerker 0.19**.
+1. Download het artifact **examenverwerker-0.19.43-portable** uit de meest recente geslaagde workflowrun **Examenverwerker 0.19**.
 2. Synchroniseer eerst de bestaande installatie volledig en sluit die daarna af. Pak het ZIP-bestand voor de eerste test uit in een afzonderlijke map, bijvoorbeeld `C:\Examenverwerker-test\0.19.41`. Start de applicatie niet vanuit een tijdelijke downloadmap.
 3. Dubbelklik op `start.bat`. De starter installeert zo nodig Python 3.12, maakt de lokale virtuele omgeving aan en start de webapp.
 4. Open in de examenbibliotheek het onderdeel **GitHub-synchronisatie**. Repository `aadpors/biologie-in-ontwikkeling` en branch `bouw/examenverwerker-0.19-voorzichtig` zijn vast in de applicatie ingesteld. Het token wordt automatisch uit Windows Credential Manager opgehaald; alleen als daar geen bruikbaar token staat, vraagt de app om invoer.
@@ -52,7 +52,7 @@ Versie **0.19.41** herkent genummerde classificatievragen met drie of meer antwo
 
 Versie 0.19.34 verbetert stap 3 (vraagfragmenten opgaven). De normalisatie gebruikt absolute coördinaten van de volledige lange afbeelding en de bronpagina van elke vraagstart. Wanneer een afzonderlijk contextvoorstel op de volgende bronpagina aantoonbaar binnen de automatische uitsnede van de vorige vraag valt, wordt de ondergrens verplaatst naar de laatste volledig witte pixelrij vóór dat contextblok. Een eventuele voortzetting van de vraag vóór het contextblok blijft behouden. Zonder afzonderlijk contextbewijs wordt een vraag niet alleen vanwege een paginawissel afgekapt; echte meerpagina-vragen blijven mogelijk. Vraag- en contextfragmenten overlappen niet.
 
-De normale portable programmaupdate wordt na de geslaagde GitHub Actions-controle aangeboden als artifact **examenverwerker-0.19.42-portable**. Dit is geen wegwerp-testbibliotheek: het pakket bevat de programmabestanden en `start.bat`, maar geen examens, gesynchroniseerde leerdata, lokale database of persoonlijke synchronisatie-instellingen.
+De normale portable programmaupdate wordt na de geslaagde GitHub Actions-controle aangeboden als artifact **examenverwerker-0.19.43-portable**. Dit is geen wegwerp-testbibliotheek: het pakket bevat de programmabestanden en `start.bat`, maar geen examens, gesynchroniseerde leerdata, lokale database of persoonlijke synchronisatie-instellingen.
 
 Sluit de Examenverwerker voordat je de update uitpakt. Pak de inhoud uit in de bestaande programmamap en overschrijf de programmabestanden. Laat bestaande data- en synchronisatiebestanden ongemoeid. Start daarna zoals gebruikelijk met `start.bat`; de bestaande examenbibliotheek blijft buiten het updatepakket.
 
@@ -231,7 +231,7 @@ Versies 0.18 en 0.19 gebruiken bewust dezelfde gegevensmap `examenverwerker/data
 
 ## Downloadpakket en normale Windows-update
 
-De portable programmabestanden worden na een geslaagde Windows-startcontrole automatisch gebouwd vanuit `main`. Open de [workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml), kies de meest recente geslaagde run **Examenverwerker 0.19** en download artifact `examenverwerker-0.19.42-portable`. Het artifact bevat de programmabestanden en startbestanden, maar geen examenbibliotheek, SQLite-database, synchronisatiegegevens, tokens of lokale instellingen.
+De portable programmabestanden worden na een geslaagde Windows-startcontrole automatisch gebouwd vanuit `main`. Open de [workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml), kies de meest recente geslaagde run **Examenverwerker 0.19** en download artifact `examenverwerker-0.19.43-portable`. Het artifact bevat de programmabestanden en startbestanden, maar geen examenbibliotheek, SQLite-database, synchronisatiegegevens, tokens of lokale instellingen.
 
 **Eerste installatie:** pak het ZIP-bestand uit in een eigen, vaste map, bijvoorbeeld `C:\\Examenverwerker\\0.19.41`, en start `start.bat`. Volg daarna de stappen onder *Eerste installatie op Windows* bovenaan dit document. Laat de bestaande installatie en gegevensmap staan totdat de eerste synchronisatie op de nieuwe installatie aantoonbaar volledig is hersteld.
 
@@ -243,7 +243,7 @@ Programmaupdates worden opgehaald van `main`; examendata en leermateriaal worden
 
 - Start de applicatie vanuit deze map met `start.bat` of `start.ps1`. De scripts tonen bij het starten de versie en de lokale URL.
 - De startprocedure zoekt een vrije poort vanaf 8000 tot en met 8010. Een bestaande instantie wordt niet beëindigd; de nieuwe instantie gebruikt de eerstvolgende vrije poort.
-- Controleer na het starten de versievermelding rechts naast de applicatienaam. Het huidige pakket toont **0.19.42**.
+- Controleer na het starten de versievermelding rechts naast de applicatienaam. Het huidige pakket toont **0.19.43**.
 - Als geen vrije poort wordt gevonden, sluit dan een oude lokale examenverwerker en start opnieuw. Er worden nooit automatisch bestaande processen beëindigd.
 
 
