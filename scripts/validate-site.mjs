@@ -5,8 +5,8 @@ const html = fs.readFileSync('bibliotheek.html', 'utf8');
 const bioscopeHome = fs.readFileSync('index.html', 'utf8');
 const examPage = fs.readFileSync('examenoefenen.html', 'utf8');
 const publications = JSON.parse(fs.readFileSync('publicaties.json', 'utf8'));
-const examQuestions = JSON.parse(fs.readFileSync('exam-mcq.json', 'utf8'));
-const openExamQuestions = JSON.parse(fs.readFileSync('exam-open.json', 'utf8'));
+const examQuestions = JSON.parse(fs.readFileSync('archive/legacy-exam-exports/exam-mcq.json', 'utf8'));
+const openExamQuestions = JSON.parse(fs.readFileSync('archive/legacy-exam-exports/exam-open.json', 'utf8'));
 const examContexts = JSON.parse(fs.readFileSync('exam-contexts.json', 'utf8'));
 
 function assertSnippetExists(path, where) {
