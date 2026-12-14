@@ -148,3 +148,10 @@ De grotere weergave van stap 3 en automatische bibliotheekverversing na remote h
 - Fix op PR #55-branch: de afbeeldingsroute bouwt een ontbrekende PNG nu opnieuw op vanuit het oorspronkelijke opgaven-PDF. Eerst wordt de opgeslagen bronhash gecontroleerd; bij een ontbrekende/gewijzigde bron volgt een expliciete fout. Fragmentreview en coördinaten worden niet aangepast.
 - Regressiecontract toegevoegd. Eerste CI-run vond één verouderde testverwachting die nog versie 0.19.44 eiste; deze test is bijgewerkt naar 0.19.45. Nieuwe volledige workflowtests en Windows portable build lopen nog. Praktijktest met het betreffende examen-ID `04315bb45dd3ca224cf1`.
 - Versie opgehoogd naar 0.19.45. PR #55 blijft open; `main` is niet aangepast.
+
+
+### 2026-12-14 — herstelcontrole bijgewerkt voor 0.19.45
+- De Windows-startcontrole en portable-build faalden niet op de nieuwe afbeeldingsherstelcode, maar op een achtergebleven versieassertie in `tools/repair-analysis-ui.ps1` die nog uitsluitend `0.19.44` accepteerde.
+- De assertie en foutmelding zijn bijgewerkt naar `0.19.45` in commit `b64385167ea77437df96f033ce4c650e727a641e` op `fix/examenverwerker-vaste-github-verbinding`.
+- De Python-/JavaScript-/examendiagnose was succesvol; snippet-rendering was succesvol op de voorafgaande codecommit. De nieuwe Windows-smoke-test en portable-build moeten opnieuw slagen voordat 0.19.45 wordt vrijgegeven.
+- PR #55 blijft open; `main` is niet gewijzigd.
