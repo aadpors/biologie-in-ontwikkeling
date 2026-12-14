@@ -62,7 +62,24 @@ main{padding:42px 0 70px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:
 </div>
 </aside>
 </div>
-<div class="side-note" style="margin-top:20px">Deze eerste versie bevat de toegangspoort en de structuur van het dashboard. Er zijn nog geen downloadbestanden of examengegevens aan deze pagina gekoppeld. De bestaande tijdelijke anonieme toegang van de exameninvoer wordt eerst vervangen door echte beheerdersautorisatie.</div>
+<section id="ingest-panel" class="panel hidden" style="margin-top:20px" aria-labelledby="ingest-title">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap">
+    <div><h2 id="ingest-title">Exameninvoer</h2><p class="muted">Uploads die via de beveiligde invoer zijn ontvangen. De lijst en gebeurtenissen worden rechtstreeks en onder RLS-beveiliging uit Supabase gelezen.</p></div>
+    <button class="btn secondary" id="refresh-jobs" type="button">Verversen</button>
+  </div>
+  <div id="job-summary" class="muted" aria-live="polite" style="margin:12px 0">Laden…</div>
+  <div style="overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:12px;min-width:680px">
+      <thead><tr style="text-align:left;color:#66736b;border-bottom:1px solid #e2e8e0"><th style="padding:10px 8px">Bestand</th><th style="padding:10px 8px">Examen</th><th style="padding:10px 8px">Status</th><th style="padding:10px 8px">Voortgang</th><th style="padding:10px 8px">Ontvangen</th><th style="padding:10px 8px"></th></tr></thead>
+      <tbody id="job-rows"><tr><td colspan="6" style="padding:14px 8px;color:#66736b">Uploads worden geladen…</td></tr></tbody>
+    </table>
+  </div>
+  <div id="job-events" class="hidden" style="margin-top:18px;border-top:1px solid #e2e8e0;padding-top:16px">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><h3 id="events-title" style="margin:0;color:#123b32;font-size:15px">Gebeurtenissen</h3><button class="btn secondary" id="close-events" type="button">Sluiten</button></div>
+    <ol id="event-rows" style="padding-left:22px;margin:12px 0 0"></ol>
+  </div>
+  <p class="side-note">Status ‘Inventarisatie afgerond’ betekent dat de PDF’s en pagina’s zijn geïnventariseerd. Vraag-/contextanalyse, beeldfragmenten, rubricering en publicatie zijn nog afzonderlijke vervolgstappen.</p>
+</section>
 </main>
 <footer><div class="shell">BioScope · Beheeromgeving · Geen openbare registratie</div></footer>
 <script type="module">
@@ -74,14 +91,62 @@ const $ = (id) => document.getElementById(id);
 function message(text, kind="") { const el=$("message"); el.textContent=text; el.className="message show"+(kind?" "+kind:""); }
 function show(view) { ["login-view","denied-view","admin-view"].forEach(id=>$(id).classList.toggle("hidden",id!==view)); }
 function isAdmin(user) { const meta=user?.app_metadata||{}; return meta.role==="admin"; }
+const dateLabel = value => value ? new Date(value).toLocaleString("nl-NL",{dateStyle:"medium",timeStyle:"short"}) : "—";
+const statusLabel = value => ({uploaded:"Ontvangen",queued:"In wachtrij",processing:"Bezig",review_required:"Controle nodig",ready:"Gereed",failed:"Mislukt"}[value] || value || "Onbekend");
+function cell(text) { const el=document.createElement("td"); el.textContent=text ?? "—"; el.style.cssText="padding:10px 8px;border-bottom:1px solid #edf0ec;vertical-align:middle"; return el; }
+async function loadJobs() {
+  const summary=$("job-summary"), rows=$("job-rows");
+  summary.textContent="Uploads laden…";
+  rows.replaceChildren();
+  const {data,error}=await supabase.from("exam_ingest_jobs")
+    .select("id,original_filename,status,stage,progress,message,detected_metadata,created_at,updated_at,published_at")
+    .order("created_at",{ascending:false}).limit(100);
+  if(error) { summary.textContent="De uploads konden niet worden gelezen. Controleer de beheerderssessie en RLS."; rows.append(cell("Geen gegevens beschikbaar.")); return; }
+  const counts=data.reduce((acc,item)=>{acc[item.status]=(acc[item.status]||0)+1;return acc;},{});
+  summary.textContent=data.length+" uploads · "+Object.entries(counts).map(([key,count])=>count+" "+statusLabel(key).toLowerCase()).join(" · ");
+  if(!data.length) { const tr=document.createElement("tr"); const td=cell("Er zijn nog geen uploads ontvangen."); td.colSpan=6; tr.append(td); rows.append(tr); return; }
+  for(const item of data) {
+    const tr=document.createElement("tr");
+    tr.append(cell(item.original_filename));
+    const meta=item.detected_metadata||{};
+    const exam=[meta.level,meta.year,meta.period ? "tijdvak "+meta.period : null].filter(Boolean).join(" · ") || "Nog niet herkend";
+    tr.append(cell(exam));
+    tr.append(cell(statusLabel(item.status)+" · "+(item.stage||"")));
+    const progress=cell(Math.max(0,Math.min(100,Number(item.progress)||0))+"%");
+    tr.append(progress);
+    tr.append(cell(dateLabel(item.created_at)));
+    const action=document.createElement("td"); action.style.cssText="padding:8px;border-bottom:1px solid #edf0ec";
+    const button=document.createElement("button"); button.type="button"; button.className="btn secondary"; button.textContent="Logboek";
+    button.addEventListener("click",()=>loadEvents(item.id,item.original_filename));
+    action.append(button); tr.append(action); rows.append(tr);
+  }
+}
+async function loadEvents(jobId,filename) {
+  const panel=$("job-events"), list=$("event-rows");
+  panel.classList.remove("hidden"); $("events-title").textContent="Logboek · "+filename; list.replaceChildren();
+  const {data,error}=await supabase.from("exam_ingest_events").select("level,stage,message,created_at").eq("job_id",jobId).order("created_at",{ascending:true}).limit(200);
+  if(error) { const li=document.createElement("li"); li.textContent="Gebeurtenissen konden niet worden geladen."; list.append(li); return; }
+  if(!data.length) { const li=document.createElement("li"); li.textContent="Geen gebeurtenissen geregistreerd."; list.append(li); return; }
+  for(const event of data) {
+    const li=document.createElement("li"); li.style.cssText="margin:8px 0;padding-left:4px";
+    const strong=document.createElement("strong"); strong.textContent=[event.stage,event.level].filter(Boolean).join(" · ");
+    const detail=document.createElement("div"); detail.textContent=event.message; detail.style.color="#66736b";
+    const time=document.createElement("small"); time.textContent=dateLabel(event.created_at); time.style.color="#849087";
+    li.append(strong,detail,time); list.append(li);
+  }
+  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("refresh-jobs").addEventListener("click",loadJobs);
+$("close-events").addEventListener("click",()=>$("job-events").classList.add("hidden"));
 async function verify() {
   const { data, error } = await supabase.auth.getUser();
-  if (error || !data.user) { show("login-view"); return; }
+  if (error || !data.user) { show("login-view"); $("ingest-panel").classList.add("hidden"); return; }
   if (!isAdmin(data.user)) {
-    show("denied-view"); $("signed-in-user").textContent=data.user.email||"Aangemeld account";
+    show("denied-view"); $("ingest-panel").classList.add("hidden"); $("signed-in-user").textContent=data.user.email||"Aangemeld account";
     return;
   }
-  show("admin-view"); $("admin-user").textContent=data.user.email||"Beheerdersaccount";
+  show("admin-view"); $("ingest-panel").classList.remove("hidden"); $("admin-user").textContent=data.user.email||"Beheerdersaccount";
+  await loadJobs();
 }
 $("login-form").addEventListener("submit", async event => {
   event.preventDefault(); const button=$("login-button"); button.disabled=true; button.textContent="Controleren…";
