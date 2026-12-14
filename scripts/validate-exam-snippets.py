@@ -4,11 +4,11 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 DATASET_PATHS = {
-    # This validator runs after extract-mcq-questions.py has generated the
-    # current inventories and after the targeted q26/q34 corrections. Validate
-    # those outputs, not the immutable legacy source exports.
-    "exam-mcq.json": "exam-mcq.json",
-    "exam-open.json": "exam-open.json",
+    # The snippet workflow validates freshly generated root inventories;
+    # the website workflow validates the checked-in legacy exports. Prefer
+    # generated files when present, otherwise fall back to the archived source.
+    "exam-mcq.json": "exam-mcq.json" if (ROOT / "exam-mcq.json").is_file() else "archive/legacy-exam-exports/exam-mcq.json",
+    "exam-open.json": "exam-open.json" if (ROOT / "exam-open.json").is_file() else "archive/legacy-exam-exports/exam-open.json",
     "exam-contexts.json": "exam-contexts.json",
 }
 DATASETS = [
