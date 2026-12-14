@@ -5,17 +5,6 @@ Examenidentificatie: b8ef3f627c0d6e3f89a2
 Automatisch samengesteld uit PDF-metadata en de eerste drie pagina's. Een vermelding
 van CvTE of Cito is niet automatisch bewijs van de juridische auteursrol.
 
-## VW-1018-a-22-2-c.pdf
-
-- Auteur volgens PDF-metadata: Niet expliciet vermeld
-- Herkomst auteursvermelding: Geen expliciet auteursveld; instantie aangetroffen op eerste pagina's
-- Genoemde instanties: College voor Toetsen en Examens
-- Titel PDF: Niet vermeld
-- Pagina's: 14
-- SHA-256: 789ef2d3425df655436f6842d6cdb73420fea9bee5d44cbdc9f65256631221d8
-- Bron-URL: Niet vastgelegd
-- Status: instantie_vermeld_auteur_niet_bevestigd
-
 ## VW-1018-a-22-2-c-A.pdf
 
 - Auteur volgens PDF-metadata: Niet expliciet vermeld
@@ -24,6 +13,17 @@ van CvTE of Cito is niet automatisch bewijs van de juridische auteursrol.
 - Titel PDF: Niet vermeld
 - Pagina's: 1
 - SHA-256: ec6c86f7eb0edf67a6f126e598713f737309eed8035c285f7324ca4efd283c9f
+- Bron-URL: Niet vastgelegd
+- Status: instantie_vermeld_auteur_niet_bevestigd
+
+## VW-1018-a-22-2-c.pdf
+
+- Auteur volgens PDF-metadata: Niet expliciet vermeld
+- Herkomst auteursvermelding: Geen expliciet auteursveld; instantie aangetroffen op eerste pagina's
+- Genoemde instanties: College voor Toetsen en Examens
+- Titel PDF: Niet vermeld
+- Pagina's: 14
+- SHA-256: 789ef2d3425df655436f6842d6cdb73420fea9bee5d44cbdc9f65256631221d8
 - Bron-URL: Niet vastgelegd
 - Status: instantie_vermeld_auteur_niet_bevestigd
 
