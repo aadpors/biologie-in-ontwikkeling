@@ -5617,7 +5617,7 @@ def configure_github_sync(payload: dict):
         # upload vanaf een computer die nog geen synchronisatiebasis heeft.
         save_github_sync_configuration(
             DATA,
-            payload.get("repository", ""),
+            payload.get("repository", "aadpors/biologie-in-ontwikkeling"),
             payload.get("token", ""),
             payload.get("branch", DEFAULT_BRANCH),
         )
