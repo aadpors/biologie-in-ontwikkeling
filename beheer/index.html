@@ -166,9 +166,9 @@ $("reset-button").addEventListener("click", async () => {
   if(error) message("De herstelmail kon niet worden verstuurd.","error");
   else message("Als voor dit adres een account bestaat, wordt een herstelbericht verstuurd.");
 });
-async function signOut(){await supabase.auth.signOut();show("login-view");message("Je bent uitgelogd.");}
+async function signOut(){await supabase.auth.signOut();$("ingest-panel").classList.add("hidden");$("job-rows").replaceChildren();$("event-rows").replaceChildren();$("job-events").classList.add("hidden");show("login-view");message("Je bent uitgelogd.");}
 $("signout-button").addEventListener("click",signOut); $("denied-signout").addEventListener("click",signOut);
-supabase.auth.onAuthStateChange((_event)=>{verify().catch(()=>show("login-view"));});
+supabase.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){$("ingest-panel").classList.add("hidden");$("job-rows").replaceChildren();$("event-rows").replaceChildren();$("job-events").classList.add("hidden");show("login-view");}});
 verify().catch(()=>message("De aanmeldservice is tijdelijk niet bereikbaar.","error"));
 </script>
 </body>
