@@ -1,12 +1,17 @@
-# Examenverwerker 0.19.40
+# Examenverwerker 0.19.41
 
-## 0.19.40 — lokale server start onafhankelijk van GitHub-herstel
+## 0.19.41 — herstel van de bestaande examendataset zichtbaar en efficiënter
+- Download bestanden uit de openbare repository via commitvaste raw-URL's in plaats van voor ieder bestand de GitHub JSON-blob-API aan te roepen; dit vermijdt de API-limiet en onnodige Base64-overhead.
+- Toon tijdens remote herstel de fase, het aantal herstelde bestanden, percentage, overdracht en het actuele bestand in de synchronisatie-interface.
+- Houd de herstelstatus gescheiden van uploadstatus en blokkeer uploads totdat de remote database en bestanden veilig zijn gecontroleerd.
+
+## 0.19.41 — lokale server start onafhankelijk van GitHub-herstel
 - Start de lokale webserver direct; de controle en het herstel van de GitHub-dataset lopen daarna op de achtergrond.
 - Initialiseer de opslaglaag opnieuw nadat een remote database is hersteld, zodat schema-migraties op de herstelde database worden uitgevoerd.
 - Voer bij iedere applicatiestart eerst een remote herstelcontrole uit voordat automatische synchronisatie mag uploaden.
 - Houd synchronisatie geblokkeerd zolang een tijdelijke herstelstoring niet is opgelost. Bij netwerkproblemen worden herstel en synchronisatie via de bestaande retryprocedure hervat.
 - Toon herstel- en synchronisatiestatus in de interface terwijl de achtergrondcontrole loopt; lokaal werken blijft beschikbaar.
-- Werk de Windows-startcontrole, smoke-test, portable build en versiecontracttests bij naar 0.19.40.
+- Werk de Windows-startcontrole, smoke-test, portable build en versiecontracttests bij naar 0.19.41.
 - Houd de eenmalige hersteltool en haar versiecontrole gelijk aan de portable programmaversie.
 - Behoud de lokale database en examenbestanden bij conflicten of onbereikbare GitHub-data; er wordt niets stilzwijgend overschreven.
 
