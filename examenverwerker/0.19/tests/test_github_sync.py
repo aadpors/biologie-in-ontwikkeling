@@ -36,6 +36,7 @@ from examenverwerker.github_sync import (
     _background,
     _download_manifest_file,
     _download_blob,
+    _is_transient_github_error,
     restore_remote_data,
     get_status,
     STATE,
@@ -484,6 +485,21 @@ class RawGitHubDownloadTests(unittest.TestCase):
         self.assertEqual(result, payload)
         self.assertIn(commit, raw_download.call_args.args[0].full_url)
         api_request.assert_not_called()
+
+    def test_raw_network_failure_is_retryable(self):
+        entry = {
+            "sha": "dummy-blob-sha",
+            "path": "examenverwerker/0.19/synced-data/exams/test/sources/test.pdf",
+            "size": 14,
+        }
+        with patch(
+            "examenverwerker.github_sync.urllib.request.urlopen",
+            side_effect=urllib.error.URLError("offline"),
+        ):
+            with self.assertRaises(GitHubSyncError) as raised:
+                _download_blob("token", DEFAULT_REPOSITORY, entry, ref="a" * 40)
+
+        self.assertTrue(_is_transient_github_error(raised.exception))
 
 
 class RemoteRestoreSafetyTests(unittest.TestCase):
