@@ -110,7 +110,7 @@ try {
     $stagedVisualAudit = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\visual_boundary_audit.py') -Raw -Encoding UTF8
     $stagedFragments = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\question_fragments.py') -Raw -Encoding UTF8
 
-    if ($stagedVersion -notmatch '__version__\s*=\s*"0\.19\.39"') {
+    if ($stagedVersion -notmatch '__version__\s*=\s*"0\.19\.40"') {
         throw 'De opgehaalde bestanden hebben niet allemaal de verwachte versie 0.19.40. Er zijn geen programmabestanden gewijzigd.'
     }
     if ($stagedAnalysis -notmatch 'def _is_numbered_classification_instruction' -or
@@ -210,7 +210,7 @@ try {
         $installedLauncher -notmatch 'while not server\.started' -or
         $installedSessions -notmatch 'class BrowserSessionRegistry' -or
         $installedVisualAudit -notmatch 'def _visual_audit_input_signature' -or
-        $installedVersion -notmatch '__version__\s*=\s*"0\.19\.39"' -or
+        $installedVersion -notmatch '__version__\s*=\s*"0\.19\.40"' -or
         $installedFragments -notmatch '_serialize_fragment_generation_by_destination' -or
         $installedFragments -notmatch 'old_file\.unlink\(missing_ok=True\)' -or
         $installedTemplate -notmatch 'id="runLearningAnalysis"' -or
