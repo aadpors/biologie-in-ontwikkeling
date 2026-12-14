@@ -1,3 +1,11 @@
+# Examenverwerker 0.19.43
+
+## 0.19.43 — herstel afbeeldingsweergave stap 3
+
+- Laad de lange opgavenafbeelding opnieuw met een inhoudsvingerafdruk om verouderde browsercache te vermijden.
+- Toon een concrete foutmelding met afbeeldings-URL wanneer de PNG niet geladen kan worden.
+- Voeg regressietests toe voor de afbeeldingsroute en browserlaadfout.
+
 # Examenverwerker 0.19.42
 
 ## 0.19.42 — betrouwbare statusopslag tijdens parallelle synchronisatie
