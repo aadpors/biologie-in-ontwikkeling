@@ -347,6 +347,18 @@ class FrontendBugfixContractTests(unittest.TestCase):
         ]:
             self.assertIn(rule, css)
 
+    def test_opgaven_stitched_image_is_loaded_with_fingerprint_and_visible_error(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn('id="stitchedImageLoadError"', js)
+        self.assertIn("img.addEventListener('error'", js)
+        self.assertIn("new URL(result.image_url, window.location.href)", js)
+        self.assertIn("imageUrl.searchParams.set('image', result.stitched_image_sha256", js)
+
+    def test_opgaven_stitched_image_route_is_present(self):
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        self.assertIn('@app.get("/api/stitched-opgaven-images/{exam_id}/{filename}")', backend)
+        self.assertIn('path = DATA / "exams" / exam_id / "derived" / "opgaven_stitched" / filename', backend)
+
     def test_supplement_stitched_image_route_allows_fetching_png(self):
         # De review-API kan een afbeelding genereren, maar een aparte route-
         # whitelist moet diezelfde afbeelding ook aan de browser kunnen leveren.
