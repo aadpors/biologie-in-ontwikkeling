@@ -3,7 +3,7 @@
 Laatst bijgewerkt: 14 december 2026
 
 ## Werkbranch
-`ontwikkeling/bioscope-beheeromgeving`, gestart vanaf `ontwikkeling/bioscope-v11-geintegreerd`. `main` en de livewebsite zijn niet gewijzigd.
+`ontwikkeling/bioscope-beheeromgeving-main`, gestart vanaf `main`. `main` en de livewebsite zijn niet gewijzigd.
 
 ## Eerste implementatie
 - `beheer/index.html`: eerste beheerlogin en dashboardstructuur.
