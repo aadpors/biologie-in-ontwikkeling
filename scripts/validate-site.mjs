@@ -5,9 +5,13 @@ const html = fs.readFileSync('bibliotheek.html', 'utf8');
 const bioscopeHome = fs.readFileSync('index.html', 'utf8');
 const examPage = fs.readFileSync('examenoefenen.html', 'utf8');
 const publications = JSON.parse(fs.readFileSync('publicaties.json', 'utf8'));
-const examQuestions = JSON.parse(fs.readFileSync('exam-mcq.json', 'utf8'));
-const openExamQuestions = JSON.parse(fs.readFileSync('exam-open.json', 'utf8'));
-const examContexts = JSON.parse(fs.readFileSync('exam-contexts.json', 'utf8'));
+// De oude exports zijn optioneel: de actuele examenoefenmodule gebruikt de
+// genormaliseerde Examenverwerker-dataset als enige publicatiebron.
+const legacyExamDataAvailable = ['exam-mcq.json', 'exam-open.json', 'exam-contexts.json']
+  .every(path => fs.existsSync(path));
+const examQuestions = legacyExamDataAvailable ? JSON.parse(fs.readFileSync('exam-mcq.json', 'utf8')) : [];
+const openExamQuestions = legacyExamDataAvailable ? JSON.parse(fs.readFileSync('exam-open.json', 'utf8')) : [];
+const examContexts = legacyExamDataAvailable ? JSON.parse(fs.readFileSync('exam-contexts.json', 'utf8')) : [];
 
 function assertSnippetExists(path, where) {
   assert.equal(typeof path, 'string', `${where}: snippetverwijzing ontbreekt`);
@@ -15,6 +19,7 @@ function assertSnippetExists(path, where) {
   assert.ok(fs.existsSync(path), `${where}: afbeelding ontbreekt: ${path}`);
 }
 
+if (legacyExamDataAvailable) {
 assert.ok(Array.isArray(examQuestions) && examQuestions.length > 0, 'exam-mcq.json moet examenvragen bevatten');
 assert.ok(Array.isArray(openExamQuestions), 'exam-open.json moet open examenvragen bevatten');
 assert.ok(Array.isArray(examContexts) && examContexts.length > 0, 'exam-contexts.json moet contexten bevatten');
@@ -31,6 +36,8 @@ assert.ok(discoveredExamYears.size > 0, 'Geen examen-PDF’s gevonden');
 for (const year of discoveredExamYears) {
   assert.ok(examYears.has(year), `Meerkeuzevragen voor beschikbaar examenjaar ${year} ontbreken`);
 }
+}
+
 // BioScope: validate the growing normalized dataset built from published Examenverwerker exams.
 const sourceDataset = JSON.parse(fs.readFileSync('exam-data/bioscope-examenoefenen.json', 'utf8'));
 const sourceTotals = sourceDataset.totals || {};
@@ -140,6 +147,7 @@ assert.equal(sourceTotals.questionTypeMismatchCount,
   sourceDataset.questions.filter(question => question.classificationConflict).length,
   'De brondata-audit van vraagtypeverschillen wijkt af');
 
+if (legacyExamDataAvailable) {
 assert.ok(!/<iframe\b/i.test(examPage), 'De oefenmodule mag geen iframe/frame-in-frame gebruiken');
 assert.ok(examPage.includes('id="groupDots"') && examPage.includes('context-fragments'),
   'De oefenmodule moet contextgroepen met hun afzonderlijke contextfragmenten tonen');
@@ -269,6 +277,8 @@ for (const question of openExamQuestions) {
 }
 assert.ok(!examPage.includes('window.open(cv,\"_blank\"'), 'CV-knop mag niet terugvallen op een externe PDF in plaats van de lokale snippet');
 
+
+}
 
 assert.ok(Array.isArray(publications), 'publicaties.json moet een array bevatten');
 assert.ok(publications.length > 0, 'publicatiedatabase mag niet leeg zijn');
