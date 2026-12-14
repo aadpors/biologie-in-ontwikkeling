@@ -2,6 +2,7 @@
 
 ## 0.19.41 — herstel van de bestaande examendataset zichtbaar en efficiënter
 - Download bestanden uit de openbare repository via commitvaste raw-URL's in plaats van voor ieder bestand de GitHub JSON-blob-API aan te roepen; dit vermijdt de API-limiet en onnodige Base64-overhead.
+- Haal examenbestanden op met maximaal acht gelijktijdige downloads en bewaar per bestand een controleerbare SHA-256-validatie; tijdelijke netwerkfouten worden automatisch opnieuw geprobeerd.
 - Toon tijdens remote herstel de fase, het aantal herstelde bestanden, percentage, overdracht en het actuele bestand in de synchronisatie-interface.
 - Houd de herstelstatus gescheiden van uploadstatus en blokkeer uploads totdat de remote database en bestanden veilig zijn gecontroleerd.
 
