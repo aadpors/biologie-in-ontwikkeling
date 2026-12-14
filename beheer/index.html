@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Beheer · BioScope</title>
+<style>
+:root{--forest:#123b32;--forest2:#1c5143;--moss:#537b5b;--lime:#b8dc69;--paper:#f5f7f3;--ink:#182820;--muted:#66736b;--line:#e2e8e0;--white:#fff;--red:#9d3e42;--amber:#89651e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 'DM Sans',Arial,sans-serif}a{color:inherit}.shell{max-width:1120px;margin:auto;padding:0 26px}
+header{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center}.head{display:flex;align-items:center;justify-content:space-between;width:100%;gap:16px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--forest);font-weight:800;font-size:19px;letter-spacing:-.04em}.mark{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:var(--forest);color:var(--lime);font-size:12px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.13em;text-transform:uppercase}.back{font-size:12px;color:var(--muted);text-decoration:none}.back:hover{color:var(--forest)}
+main{padding:42px 0 70px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--moss)}h1{font-size:clamp(34px,5vw,48px);line-height:1.05;letter-spacing:-.055em;color:var(--forest);margin:9px 0 12px}.lead{max-width:720px;color:var(--muted);margin:0 0 28px}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:20px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:23px;box-shadow:0 12px 35px #17392a0a}.panel h2{font-size:19px;letter-spacing:-.03em;color:var(--forest);margin:0 0 7px}.muted{color:var(--muted);font-size:13px}.field{margin:15px 0}.field label{display:block;font-size:11px;font-weight:800;color:#526258;margin-bottom:6px}.field input{width:100%;border:1px solid #d6dfd5;border-radius:9px;padding:12px 13px;font:inherit;background:#fff;color:var(--ink)}.field input:focus{outline:3px solid #b8dc6955;border-color:#78965b}.btn{border:0;border-radius:9px;padding:12px 16px;font-weight:800;cursor:pointer}.primary{background:var(--forest);color:#fff}.primary:hover{background:var(--forest2)}.secondary{background:#edf2eb;color:var(--forest)}.btn:disabled{opacity:.55;cursor:wait}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.message{display:none;margin-top:15px;padding:12px 14px;border-radius:9px;font-size:13px;background:#edf3e9;color:#3d5d40}.message.show{display:block}.message.error{background:#f9eded;color:var(--red)}.message.warn{background:#f8f2e4;color:#70541b}.status{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#785b20;background:#f8f2e4;border-radius:30px;padding:6px 10px}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:#c59a3d}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.module{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;min-height:145px}.module .ico{font-size:20px;color:var(--moss)}.module h3{margin:9px 0 4px;color:var(--forest);font-size:14px}.module p{margin:0;color:var(--muted);font-size:12px}.module em{display:inline-block;margin-top:12px;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#7a6a44}.side-note{margin-top:14px;padding:14px 16px;border-left:3px solid #b8dc69;background:#f3f6ef;border-radius:0 9px 9px 0;color:#526258;font-size:12px}.hidden{display:none!important}.userline{font-size:12px;color:var(--muted);margin:12px 0 0;overflow-wrap:anywhere}footer{border-top:1px solid var(--line);background:#fff;padding:19px 0;color:var(--muted);font-size:11px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.shell{padding:0 18px}main{padding-top:30px}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}.panel{padding:19px}.head{align-items:flex-start}.back{padding-top:8px}}
+</style>
+</head>
+<body>
+<header><div class="shell head"><a class="brand" href="../index.html"><span class="mark">BS</span><span>BioScope<small>Beheeromgeving</small></span></a><a class="back" href="../index.html">← Terug naar BioScope</a></div></header>
+<main class="shell">
+<div class="eyebrow">Beveiligde toegang</div>
+<h1>Beheeromgeving</h1>
+<p class="lead">De centrale werkplek voor het beheren van examenmateriaal, de Examenverwerker, rubricering, kwaliteitscontrole en publicaties. Alleen accounts met een expliciete beheerdersrol krijgen toegang.</p>
+<div class="layout">
+<section class="panel" aria-labelledby="login-title">
+<div id="login-view">
+<span class="status">Beheerdersaccount vereist</span>
+<h2 id="login-title" style="margin-top:15px">Inloggen</h2>
+<p class="muted">Gebruik het persoonlijke beheerdersaccount. Er is geen openbare registratie.</p>
+<form id="login-form">
+<div class="field"><label for="email">E-mailadres</label><input id="email" name="email" type="email" autocomplete="username" required></div>
+<div class="field"><label for="password">Wachtwoord</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+<div class="actions"><button class="btn primary" id="login-button" type="submit">Inloggen</button><button class="btn secondary" id="reset-button" type="button">Wachtwoord vergeten</button></div>
+</form>
+</div>
+<div id="denied-view" class="hidden">
+<span class="status">Geen beheerrechten</span>
+<h2 style="margin-top:15px">Toegang geweigerd</h2>
+<p class="muted">Dit account is aangemeld, maar heeft geen beheerdersrol. Een rol wordt uitsluitend door een bevoegde beheerder aan de serverzijde toegekend.</p>
+<p id="signed-in-user" class="userline"></p>
+<div class="actions"><button class="btn secondary" id="denied-signout" type="button">Uitloggen</button></div>
+</div>
+<div id="admin-view" class="hidden">
+<span class="status" style="color:#315d3d;background:#edf3e9">Beheerder geverifieerd</span>
+<h2 style="margin-top:15px">Welkom bij het beheer</h2>
+<p class="muted">De identiteit is gecontroleerd via Supabase Auth. De onderdelen hieronder worden stapsgewijs aangesloten op afgeschermde serverfuncties en gegevens.</p>
+<p id="admin-user" class="userline"></p>
+<div class="side-note">Beheerdersrechten komen uit <code>app_metadata</code>, niet uit door gebruikers wijzigbare profielgegevens. De database en opslag moeten daarnaast zelfstandig toegang afdwingen via RLS en Edge Functions.</div>
+<div class="actions"><button class="btn secondary" id="signout-button" type="button">Uitloggen</button></div>
+</div>
+<div id="message" class="message" role="status" aria-live="polite"></div>
+</section>
+<aside>
+<div class="panel">
+<h2>Beheer in BioScope</h2>
+<p class="muted">De onderdelen vormen samen de productieketen van bronbestand tot oefenvraag.</p>
+<div class="grid">
+<div class="module"><div class="ico">↓</div><h3>Examenverwerker</h3><p>Windows-download, versies en synchronisatie.</p><em>Downloadkoppeling volgt</em></div>
+<div class="module"><div class="ico">▤</div><h3>Examendatabase</h3><p>Verwerkte examens, bestanden en synchronisatiestatus.</p><em>Datakoppeling volgt</em></div>
+<div class="module"><div class="ico">⌕</div><h3>Rubricering</h3><p>Thema's, concepten en officiële eindtermen controleren.</p><em>Workflow volgt</em></div>
+<div class="module"><div class="ico">↗</div><h3>Publicatie</h3><p>Goedgekeurde vragen beschikbaar maken voor leerlingen.</p><em>Publicatiecontrole volgt</em></div>
+</div>
+</div>
+</aside>
+</div>
+<div class="side-note" style="margin-top:20px">Deze eerste versie bevat de toegangspoort en de structuur van het dashboard. Er zijn nog geen downloadbestanden of examengegevens aan deze pagina gekoppeld. De bestaande tijdelijke anonieme toegang van de exameninvoer wordt eerst vervangen door echte beheerdersautorisatie.</div>
+</main>
+<footer><div class="shell">BioScope · Beheeromgeving · Geen openbare registratie</div></footer>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
+const SUPABASE_URL = "https://xhlkjruauimxrjyvqiac.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt";
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+const $ = (id) => document.getElementById(id);
+function message(text, kind="") { const el=$("message"); el.textContent=text; el.className="message show"+(kind?" "+kind:""); }
+function show(view) { ["login-view","denied-view","admin-view"].forEach(id=>$(id).classList.toggle("hidden",id!==view)); }
+function isAdmin(user) { const meta=user?.app_metadata||{}; return meta.role==="admin" || (Array.isArray(meta.roles)&&meta.roles.includes("admin")); }
+async function verify() {
+  const { data, error } = await supabase.auth.getUser();
+  if (error || !data.user) { show("login-view"); return; }
+  if (!isAdmin(data.user)) {
+    show("denied-view"); $("signed-in-user").textContent=data.user.email||"Aangemeld account";
+    return;
+  }
+  show("admin-view"); $("admin-user").textContent=data.user.email||"Beheerdersaccount";
+}
+$("login-form").addEventListener("submit", async event => {
+  event.preventDefault(); const button=$("login-button"); button.disabled=true; button.textContent="Controleren…";
+  try {
+    const { error }=await supabase.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+    if(error) throw error;
+    await verify();
+    if(!$("admin-view").classList.contains("hidden")) message("Beheerdersaccount geverifieerd.");
+    else message("Je account heeft nog geen beheerdersrol. Neem contact op met de platformbeheerder.","warn");
+  } catch(error) { message("Inloggen is niet gelukt. Controleer de gegevens of probeer het later opnieuw.","error"); }
+  finally {button.disabled=false;button.textContent="Inloggen";}
+});
+$("reset-button").addEventListener("click", async () => {
+  const email=$("email").value.trim(); if(!email){message("Vul eerst je e-mailadres in.","warn");return;}
+  const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  if(error) message("De herstelmail kon niet worden verstuurd.","error");
+  else message("Als voor dit adres een account bestaat, wordt een herstelbericht verstuurd.");
+});
+async function signOut(){await supabase.auth.signOut();show("login-view");message("Je bent uitgelogd.");}
+$("signout-button").addEventListener("click",signOut); $("denied-signout").addEventListener("click",signOut);
+supabase.auth.onAuthStateChange((_event)=>{verify().catch(()=>show("login-view"));});
+verify().catch(()=>message("De aanmeldservice is tijdelijk niet bereikbaar.","error"));
+</script>
+</body>
+</html>
