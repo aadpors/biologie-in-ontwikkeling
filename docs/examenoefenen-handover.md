@@ -93,7 +93,8 @@ Belangrijke runs:
 - Alle nog openstaande, achterhaalde ontwikkel-PR's zijn gesloten. De actieve syncbranch is behouden; PR #44 is gesloten om te voorkomen dat de gegevensbranch per ongeluk wordt gemerged.
 - De oude exports zijn naar `archive/legacy-exam-exports/` verplaatst en uit de actieve root verwijderd.
 - De historische ontwikkel- en back-upbranches zijn voorlopig behouden als herstelpunten. Ze zijn niet verwijderd.
-- De oude Examenverwerker-workflows 0.13–0.17 en historische documentatie zijn nog aanwezig. Verwijder deze pas na een afzonderlijke referentie-/afhankelijkhedencontrole.
+- De workflowdefinities 0.13–0.17 zijn uit de actieve Actions-lijst gehaald en ongewijzigd gearchiveerd in `archive/legacy-workflows/`. De historische versie-mappen zelf zijn behouden.
+- De actieve workflowset bestaat nu uit Examenverwerker 0.19, de BioScope-publicatieworkflow, de sitevalidatie en de snippet-renderworkflow.
 
 ## Nog open voor de gebruiker / 1.0-vrijgave
 
