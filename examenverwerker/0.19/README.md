@@ -1,9 +1,9 @@
-# Examenverwerker 0.19.39
+# Examenverwerker 0.19.40
 
 ## Eerste installatie op Windows
 
-1. Download het artifact **examenverwerker-0.19.39-portable** uit de meest recente geslaagde workflowrun **Examenverwerker 0.19**.
-2. Synchroniseer eerst de bestaande installatie volledig en sluit die daarna af. Pak het ZIP-bestand voor de eerste test uit in een afzonderlijke map, bijvoorbeeld `C:\Examenverwerker-test\0.19.39`. Start de applicatie niet vanuit een tijdelijke downloadmap.
+1. Download het artifact **examenverwerker-0.19.40-portable** uit de meest recente geslaagde workflowrun **Examenverwerker 0.19**.
+2. Synchroniseer eerst de bestaande installatie volledig en sluit die daarna af. Pak het ZIP-bestand voor de eerste test uit in een afzonderlijke map, bijvoorbeeld `C:\Examenverwerker-test\0.19.40`. Start de applicatie niet vanuit een tijdelijke downloadmap.
 3. Dubbelklik op `start.bat`. De starter installeert zo nodig Python 3.12, maakt de lokale virtuele omgeving aan en start de webapp.
 4. Open in de examenbibliotheek het onderdeel **GitHub-synchronisatie**. Repository `aadpors/biologie-in-ontwikkeling` en branch `bouw/examenverwerker-0.19-voorzichtig` zijn vast in de applicatie ingesteld. Het token wordt automatisch uit Windows Credential Manager opgehaald; alleen als daar geen bruikbaar token staat, vraagt de app om invoer.
 5. Kies **Verbinding testen en opslaan**. De app controleert de remote momentopname en herstelt eerst de bestaande database en examenbestanden. Pas daarna kan een upload plaatsvinden.
@@ -34,7 +34,7 @@ De huidige gecontroleerde set bevat havo en vwo 2023–2026. Voor nieuwe jaren w
 
 ## Incrementele analyse
 
-Versie **0.19.39** behoudt de volledige leerdataset en de totale analyse over alle bevestigde examens, maar hergebruikt de dure visuele grensberekeningen van ongewijzigde documenten uit het vorige volledige analysepakket. Per document vergelijkt de applicatie de bron-PDF, de gestitchte afbeelding, stitchmetadata, opgeslagen docentgrenzen en relevante feedback. Alleen een nieuw of gewijzigd onderdeel wordt opnieuw verwerkt. De cache staat in het analysepakket zelf; er worden geen kunstmatige feedbackrecords aan de leerdataset toegevoegd. Wanneer het vorige analysepakket ontbreekt of de invoerhandtekening niet overeenkomt, wordt de betreffende berekening volledig opnieuw uitgevoerd.
+Versie **0.19.40** behoudt de volledige leerdataset en de totale analyse over alle bevestigde examens, maar hergebruikt de dure visuele grensberekeningen van ongewijzigde documenten uit het vorige volledige analysepakket. Per document vergelijkt de applicatie de bron-PDF, de gestitchte afbeelding, stitchmetadata, opgeslagen docentgrenzen en relevante feedback. Alleen een nieuw of gewijzigd onderdeel wordt opnieuw verwerkt. De cache staat in het analysepakket zelf; er worden geen kunstmatige feedbackrecords aan de leerdataset toegevoegd. Wanneer het vorige analysepakket ontbreekt of de invoerhandtekening niet overeenkomt, wordt de betreffende berekening volledig opnieuw uitgevoerd.
 
 De interface vermeldt hoeveel afbeeldingen zijn hergebruikt en hoeveel opnieuw zijn berekend. De totaalanalyse blijft alle actuele feedback en examendekking meenemen: oudere examens verdwijnen dus niet uit het leerbewijs.
 
@@ -42,15 +42,17 @@ De GitHub-synchronisatie maakt daarnaast nog steeds een volledige vergelijking v
 
 ## Automatisch openen en afsluiten
 
-Versie **0.19.39** opent de browser pas nadat Uvicorn volledig gereed is. De server registreert elk geopend Examenverwerker-tabblad afzonderlijk. Na het sluiten van het laatste tabblad sluit de server na een herstelperiode van 15 seconden; het consolevenster sluit daarna vanzelf. Bij een browsercrash wordt een verdwenen tabblad via heartbeats na maximaal vijf minuten herkend. Meerdere geopende tabs houden de server actief. Een pagina vernieuwen binnen de herstelperiode beëindigt de server niet. Ctrl+C blijft beschikbaar als noodstop.
+De controle van de GitHub-dataset wordt niet meer uitgevoerd voordat de webserver start. De lokale interface is daardoor direct bereikbaar, ook als GitHub tijdelijk traag of onbereikbaar is. De herstelcontrole loopt op de achtergrond. Automatische synchronisatie blijft geblokkeerd totdat de remote basis veilig is gecontroleerd en zo nodig hersteld; een lege installatie kan dus niet vóór herstel de bestaande dataset overschrijven.
+
+Versie **0.19.40** opent de browser pas nadat Uvicorn volledig gereed is. De server registreert elk geopend Examenverwerker-tabblad afzonderlijk. Na het sluiten van het laatste tabblad sluit de server na een herstelperiode van 15 seconden; het consolevenster sluit daarna vanzelf. Bij een browsercrash wordt een verdwenen tabblad via heartbeats na maximaal vijf minuten herkend. Meerdere geopende tabs houden de server actief. Een pagina vernieuwen binnen de herstelperiode beëindigt de server niet. Ctrl+C blijft beschikbaar als noodstop.
 
 ## Normale Windows-update
 
-Versie **0.19.39** herkent genummerde classificatievragen met drie of meer antwoordcategorieën. Dit omvat onder meer volumes die groter, kleiner of gelijk gebleven zijn en samengestelde labels zoals molecuul-, cel-, orgaan- of organisme-niveau. Als de PDF-tekstlaag zulke categorieën (bijvoorbeeld vetgedrukte tekst) niet volledig bevat, probeert de verwerker aanvullende lokale OCR. Dezelfde herkenning wordt gebruikt wanneer de docent het vraagtype handmatig op 'gesloten' zet. Alle voorstellen blijven controleerbaar en de docentbeslissing blijft leidend.
+Versie **0.19.40** herkent genummerde classificatievragen met drie of meer antwoordcategorieën. Dit omvat onder meer volumes die groter, kleiner of gelijk gebleven zijn en samengestelde labels zoals molecuul-, cel-, orgaan- of organisme-niveau. Als de PDF-tekstlaag zulke categorieën (bijvoorbeeld vetgedrukte tekst) niet volledig bevat, probeert de verwerker aanvullende lokale OCR. Dezelfde herkenning wordt gebruikt wanneer de docent het vraagtype handmatig op 'gesloten' zet. Alle voorstellen blijven controleerbaar en de docentbeslissing blijft leidend.
 
 Versie 0.19.34 verbetert stap 3 (vraagfragmenten opgaven). De normalisatie gebruikt absolute coördinaten van de volledige lange afbeelding en de bronpagina van elke vraagstart. Wanneer een afzonderlijk contextvoorstel op de volgende bronpagina aantoonbaar binnen de automatische uitsnede van de vorige vraag valt, wordt de ondergrens verplaatst naar de laatste volledig witte pixelrij vóór dat contextblok. Een eventuele voortzetting van de vraag vóór het contextblok blijft behouden. Zonder afzonderlijk contextbewijs wordt een vraag niet alleen vanwege een paginawissel afgekapt; echte meerpagina-vragen blijven mogelijk. Vraag- en contextfragmenten overlappen niet.
 
-De normale portable programmaupdate wordt na de geslaagde GitHub Actions-controle aangeboden als artifact **examenverwerker-0.19.39-portable**. Dit is geen wegwerp-testbibliotheek: het pakket bevat de programmabestanden en `start.bat`, maar geen examens, gesynchroniseerde leerdata, lokale database of persoonlijke synchronisatie-instellingen.
+De normale portable programmaupdate wordt na de geslaagde GitHub Actions-controle aangeboden als artifact **examenverwerker-0.19.40-portable**. Dit is geen wegwerp-testbibliotheek: het pakket bevat de programmabestanden en `start.bat`, maar geen examens, gesynchroniseerde leerdata, lokale database of persoonlijke synchronisatie-instellingen.
 
 Sluit de Examenverwerker voordat je de update uitpakt. Pak de inhoud uit in de bestaande programmamap en overschrijf de programmabestanden. Laat bestaande data- en synchronisatiebestanden ongemoeid. Start daarna zoals gebruikelijk met `start.bat`; de bestaande examenbibliotheek blijft buiten het updatepakket.
 
@@ -229,9 +231,9 @@ Versies 0.18 en 0.19 gebruiken bewust dezelfde gegevensmap `examenverwerker/data
 
 ## Downloadpakket en normale Windows-update
 
-De portable programmabestanden worden na een geslaagde Windows-startcontrole automatisch gebouwd vanuit `main`. Open de [workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml), kies de meest recente geslaagde run **Examenverwerker 0.19** en download artifact `examenverwerker-0.19.39-portable`. Het artifact bevat de programmabestanden en startbestanden, maar geen examenbibliotheek, SQLite-database, synchronisatiegegevens, tokens of lokale instellingen.
+De portable programmabestanden worden na een geslaagde Windows-startcontrole automatisch gebouwd vanuit `main`. Open de [workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml), kies de meest recente geslaagde run **Examenverwerker 0.19** en download artifact `examenverwerker-0.19.40-portable`. Het artifact bevat de programmabestanden en startbestanden, maar geen examenbibliotheek, SQLite-database, synchronisatiegegevens, tokens of lokale instellingen.
 
-**Eerste installatie:** pak het ZIP-bestand uit in een eigen, vaste map, bijvoorbeeld `C:\\Examenverwerker\\0.19.39`, en start `start.bat`. Volg daarna de stappen onder *Eerste installatie op Windows* bovenaan dit document. Laat de bestaande installatie en gegevensmap staan totdat de eerste synchronisatie op de nieuwe installatie aantoonbaar volledig is hersteld.
+**Eerste installatie:** pak het ZIP-bestand uit in een eigen, vaste map, bijvoorbeeld `C:\\Examenverwerker\\0.19.40`, en start `start.bat`. Volg daarna de stappen onder *Eerste installatie op Windows* bovenaan dit document. Laat de bestaande installatie en gegevensmap staan totdat de eerste synchronisatie op de nieuwe installatie aantoonbaar volledig is hersteld.
 
 **Bestaande installatie bijwerken:** sluit de Examenverwerker volledig af, pak de programmabestanden uit in de bestaande programmamap en overschrijf de programmabestanden. Verwijder of overschrijf de map `data` niet. Start daarna met `start.bat`.
 
@@ -241,7 +243,7 @@ Programmaupdates worden opgehaald van `main`; examendata en leermateriaal worden
 
 - Start de applicatie vanuit deze map met `start.bat` of `start.ps1`. De scripts tonen bij het starten de versie en de lokale URL.
 - De startprocedure zoekt een vrije poort vanaf 8000 tot en met 8010. Een bestaande instantie wordt niet beëindigd; de nieuwe instantie gebruikt de eerstvolgende vrije poort.
-- Controleer na het starten de versievermelding rechts naast de applicatienaam. Het huidige pakket toont **0.19.39**.
+- Controleer na het starten de versievermelding rechts naast de applicatienaam. Het huidige pakket toont **0.19.40**.
 - Als geen vrije poort wordt gevonden, sluit dan een oude lokale examenverwerker en start opnieuw. Er worden nooit automatisch bestaande processen beëindigd.
 
 

@@ -1,4 +1,11 @@
-# Examenverwerker 0.19.39
+# Examenverwerker 0.19.40
+
+## 0.19.40 — lokale server start onafhankelijk van GitHub-herstel
+- Start de lokale webserver direct; de controle en het herstel van de GitHub-dataset lopen daarna op de achtergrond.
+- Voer bij iedere applicatiestart eerst een remote herstelcontrole uit voordat automatische synchronisatie mag uploaden.
+- Houd synchronisatie geblokkeerd zolang een tijdelijke herstelstoring niet is opgelost. Bij netwerkproblemen worden herstel en synchronisatie via de bestaande retryprocedure hervat.
+- Behoud de lokale database en examenbestanden bij conflicten of onbereikbare GitHub-data; er wordt niets stilzwijgend overschreven.
+
 
 ## 0.19.39 — syllabusgestuurde rubricering en automatische BioScope-publicatie
 - Na volledige docentcontrole en expliciete publicatieactie wordt het examen via de synchronisatiebranch automatisch gevalideerd en aan de online BioScope-oefenmodule toegevoegd.
