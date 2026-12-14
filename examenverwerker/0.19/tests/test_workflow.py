@@ -1152,7 +1152,7 @@ class WorkflowApplicationTests(unittest.TestCase):
             params={"image": "dcd9377d577e01639fb1fe8f83499d7a4c091f1bc5b74c5112781e7042a35614"},
         )
         self.assertEqual(response.status_code, 200, response.text)
-        self.assertTrue(response.content.startswith(b"\\x89PNG\\r\\n\\x1a\\n"))
+        self.assertTrue(response.content.startswith(b"\x89PNG\r\n\x1a\n"))
 
 
 if __name__ == "__main__":
