@@ -2965,7 +2965,7 @@ def stitched_document_image(exam_id: str, document_type: str, filename: str):
     # en in de reviewdata opgenomen, maar kan de browser haar niet ophalen.
     if document_type not in {"uitwerkbijlage", "correctievoorschrift", "aanvulling_correctievoorschrift"} or filename != "exam-long.png":
         raise HTTPException(404, "Afbeelding niet gevonden.")
-    if not re.fullmatch(r"[a-f0-9]{12}", exam_id) or not STORE.get_exam(exam_id):
+    if not re.fullmatch(r"[a-f0-9]{12,32}", exam_id) or not STORE.get_exam(exam_id):
         raise HTTPException(404, "Examen niet gevonden.")
     path = DATA / "exams" / exam_id / "derived" / f"{document_type}_stitched" / filename
     if not path.is_file():
