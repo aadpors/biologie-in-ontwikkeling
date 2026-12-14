@@ -393,6 +393,7 @@ def get_status(root: Path) -> dict:
         "restore_blocked": bool(status.get("restore_blocked", False)),
         "remote_data_status": str(status.get("remote_data_status") or "not_checked"),
         "remote_data_message": str(status.get("remote_data_message") or ""),
+        "restore_phase": str(status.get("restore_phase") or ""),
         "retry_attempt": int(status.get("retry_attempt", 0) or 0),
         "retry_in_seconds": int(status.get("retry_in_seconds", 0) or 0),
     }
@@ -1483,6 +1484,12 @@ def restore_remote_data(root: Path) -> dict:
         _status(root, restore_checked=False, restore_blocked=False)
         return {"status": "not_configured", "restored": False}
 
+    _status(
+        root, running=True, last_status="restoring", restore_phase="remote_manifest",
+        last_message="GitHub-verbinding controleren en gegevenslijst ophalen.",
+        completed_files=0, total_files=0, uploaded_bytes=0, total_bytes=0,
+        progress_percent=0, current_file="",
+    )
     try:
         repository = _repo_name(repository_value)
         token = _token(repository)
@@ -1625,7 +1632,7 @@ def restore_remote_data(root: Path) -> dict:
                 return {"status": "up_to_date", "restored": False}
 
         compressed = _download_manifest_file(
-            token, repository, database_path, tree_entries, manifest
+            token, repository, database_path, tree_entries, manifest, ref=head
         )
         if _sha(compressed) != str(database_info.get("compressed_sha256") or ""):
             raise GitHubSyncError("De hash van de gecomprimeerde databaseback-up klopt niet.")
@@ -1719,7 +1726,7 @@ def restore_remote_data(root: Path) -> dict:
                 blob_entry = tree_entries.get(remote_path)
                 if not blob_entry:
                     raise GitHubSyncError(f"Het remote bestand '{relative.as_posix()}' ontbreekt in Git.")
-                data = _download_blob(token, repository, blob_entry)
+                data = _download_blob(token, repository, blob_entry, ref=head)
                 if _sha(data) != str(item.get("sha256") or ""):
                     raise GitHubSyncError(f"De inhoudshash van '{relative.as_posix()}' klopt niet.")
                 if relative.name == "exam-long.jpg":
@@ -1773,7 +1780,7 @@ def restore_remote_data(root: Path) -> dict:
                         f"Het lokale bestand '{relative.as_posix()}' bestaat al met andere inhoud."
                     )
                 data = _download_manifest_file(
-                    token, repository, remote_path, tree_entries, manifest
+                    token, repository, remote_path, tree_entries, manifest, ref=head
                 )
                 if _sha(data) != str(item.get("sha256") or ""):
                     raise GitHubSyncError(
@@ -1822,7 +1829,7 @@ def restore_remote_data(root: Path) -> dict:
                 blob_entry = tree_entries.get(remote_path)
                 if not blob_entry:
                     raise GitHubSyncError(f"Het analysebestand '{filename}' ontbreekt in Git.")
-                data = _download_blob(token, repository, blob_entry)
+                data = _download_blob(token, repository, blob_entry, ref=head)
                 if _sha(data) != str(item.get("sha256") or ""):
                     raise GitHubSyncError(f"De inhoudshash van '{filename}' klopt niet.")
                 staged_path = staging / "learning-analysis" / filename
