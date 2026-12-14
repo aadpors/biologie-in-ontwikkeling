@@ -37,6 +37,7 @@ from examenverwerker.github_sync import (
     _download_manifest_file,
     _download_blob,
     _is_transient_github_error,
+    _write,
     restore_remote_data,
     get_status,
     STATE,
@@ -44,6 +45,40 @@ from examenverwerker.github_sync import (
     GitHubSyncError,
 )
 from examenverwerker.storage import Store
+
+
+class AtomicFileWriteTests(unittest.TestCase):
+    def test_write_retries_windows_permission_error(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / ".github-sync-status.json"
+            real_replace = __import__("os").replace
+            attempts = {"count": 0}
+
+            def replace_with_temporary_lock(source, destination):
+                attempts["count"] += 1
+                if attempts["count"] < 3:
+                    raise PermissionError(5, "Access is denied")
+                return real_replace(source, destination)
+
+            with patch("examenverwerker.github_sync.os.replace", side_effect=replace_with_temporary_lock):
+                _write(target, {"progress": 42})
+
+            self.assertEqual(json.loads(target.read_text(encoding="utf-8")), {"progress": 42})
+            self.assertEqual(attempts["count"], 3)
+            self.assertEqual(list(Path(temporary).glob("*.tmp")), [])
+
+    def test_concurrent_writes_use_unique_temporary_files(self):
+        import concurrent.futures
+
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / ".github-sync-status.json"
+            values = [{"writer": index, "payload": "x" * 1000} for index in range(24)]
+            with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+                list(pool.map(lambda value: _write(target, value), values))
+
+            saved = json.loads(target.read_text(encoding="utf-8"))
+            self.assertIn(saved, values)
+            self.assertEqual(list(Path(temporary).glob("*.tmp")), [])
 
 
 class GitHubSyncSnapshotTests(unittest.TestCase):
