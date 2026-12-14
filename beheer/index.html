@@ -73,7 +73,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { 
 const $ = (id) => document.getElementById(id);
 function message(text, kind="") { const el=$("message"); el.textContent=text; el.className="message show"+(kind?" "+kind:""); }
 function show(view) { ["login-view","denied-view","admin-view"].forEach(id=>$(id).classList.toggle("hidden",id!==view)); }
-function isAdmin(user) { const meta=user?.app_metadata||{}; return meta.role==="admin" || (Array.isArray(meta.roles)&&meta.roles.includes("admin")); }
+function isAdmin(user) { const meta=user?.app_metadata||{}; return meta.role==="admin"; }
 async function verify() {
   const { data, error } = await supabase.auth.getUser();
   if (error || !data.user) { show("login-view"); return; }
