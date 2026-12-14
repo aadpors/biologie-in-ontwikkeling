@@ -48,6 +48,7 @@ STATE = ".github-sync-state.json"
 STATUS = ".github-sync-status.json"
 # De standaardbestemming is de door de gebruiker aangewezen ontwikkelbranch.
 # Een ontbrekende branch wordt nooit stilzwijgend vervangen door main.
+DEFAULT_REPOSITORY = "aadpors/biologie-in-ontwikkeling"
 DEFAULT_BRANCH = "bouw/examenverwerker-0.19-voorzichtig"
 # Alle door de runtime gemaakte bestanden blijven buiten de Bioscope-site-root.
 SYNC_DATA_DIR = "examenverwerker/0.19/synced-data"
@@ -143,7 +144,11 @@ def _write(path: Path, value: Any) -> None:
 
 def _config(root: Path) -> dict[str, Any]:
     value = _read(root / CONFIG, {})
-    return value if isinstance(value, dict) else {}
+    if not isinstance(value, dict):
+        value = {}
+    value.setdefault("repository", DEFAULT_REPOSITORY)
+    value.setdefault("branch", DEFAULT_BRANCH)
+    return value
 
 
 def _secure_keyring(keyring: Any) -> bool:
@@ -268,11 +273,13 @@ def _request(token: str, method: str, endpoint: str, payload: dict | None = None
 def _repo_name(value: str) -> str:
     value = str(value or "").strip()
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", value):
-        raise GitHubSyncError("Vul de repository in als eigenaar/repository.")
-    return value
+        raise GitHubSyncError("De vaste GitHub-repository is ongeldig.")
+    if value.lower() != DEFAULT_REPOSITORY.lower():
+        raise GitHubSyncError(f"Deze versie synchroniseert uitsluitend met {DEFAULT_REPOSITORY}.")
+    return DEFAULT_REPOSITORY
 
 
-def save_configuration(root: Path, repository: str, token: str, branch: str = DEFAULT_BRANCH) -> dict:
+def save_configuration(root: Path, repository: str = DEFAULT_REPOSITORY, token: str = "", branch: str = DEFAULT_BRANCH) -> dict:
     """Test de verbinding en sla het geheim uitsluitend in de OS-kluis op."""
     repository = _repo_name(repository)
     branch = str(branch or DEFAULT_BRANCH).strip()
@@ -291,9 +298,13 @@ def save_configuration(root: Path, repository: str, token: str, branch: str = DE
         raise GitHubSyncError("De beveiligde sleutelkluis is niet geïnstalleerd.") from exc
     if not _secure_keyring(keyring):
         raise GitHubSyncError("Windows Credential Manager is niet beschikbaar; token niet opgeslagen.")
-    token = str(token or "").strip() or keyring.get_password(SERVICE_NAME, repository) or ""
+    try:
+        stored_token = keyring.get_password(SERVICE_NAME, repository) or ""
+    except Exception:
+        stored_token = ""
+    token = str(token or "").strip() or stored_token
     if not token:
-        raise GitHubSyncError("Vul een GitHub-token in om de verbinding te testen.")
+        raise GitHubSyncError("Geen token gevonden in Windows Credential Manager. Voer hieronder een GitHub-token in.")
     info = _request(token, "GET", "/repos/" + repository)
     if not (info.get("permissions") or {}).get("push", False):
         raise GitHubSyncError("Het GitHub-account heeft geen schrijfrechten op deze repository.")
@@ -344,7 +355,7 @@ def get_status(root: Path) -> dict:
                 ),
             })
             _write(root / STATUS, status)
-    repository = str(config.get("repository") or "")
+    repository = str(config.get("repository") or DEFAULT_REPOSITORY)
     stored_branch = str(config.get("branch") or DEFAULT_BRANCH)
     branch_is_allowed = stored_branch == DEFAULT_BRANCH
     available = False
