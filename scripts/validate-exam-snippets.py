@@ -3,6 +3,11 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
+DATASET_PATHS = {
+    "exam-mcq.json": "archive/legacy-exam-exports/exam-mcq.json",
+    "exam-open.json": "archive/legacy-exam-exports/exam-open.json",
+    "exam-contexts.json": "exam-contexts.json",
+}
 DATASETS = [
     ("exam-mcq.json", "meerkeuzevragen"),
     ("exam-open.json", "open vragen"),
@@ -12,7 +17,7 @@ DATASETS = [
 errors = []
 total = 0
 for filename, label in DATASETS:
-    records = json.loads((ROOT / filename).read_text(encoding="utf-8"))
+    records = json.loads((ROOT / DATASET_PATHS.get(filename, filename)).read_text(encoding="utf-8"))
     for record in records:
         total += 1
         qid = record.get("id") or f'{record.get("level")} {record.get("year")}-{record.get("period")} vraag {record.get("n")}'
@@ -134,7 +139,7 @@ list_heading_re = __import__("re").compile(
 )
 numbered_item_re = __import__("re").compile(r"^\\s*([1-4])(?:[.)]\\s+|\\s+\\S)")
 for filename in ("exam-mcq.json", "exam-open.json"):
-    records = json.loads((ROOT / filename).read_text(encoding="utf-8"))
+    records = json.loads((ROOT / DATASET_PATHS.get(filename, filename)).read_text(encoding="utf-8"))
     for record in records:
         source_lines = [line.strip() for line in str(record.get("source", "")).splitlines() if line.strip()]
         question_text = str(record.get("q", ""))
@@ -338,7 +343,7 @@ legacy_rubric_by_id = {
 }
 classified_ids = set()
 for filename in ("exam-open.json", "exam-mcq.json"):
-    records = json.loads((ROOT / filename).read_text(encoding="utf-8"))
+    records = json.loads((ROOT / DATASET_PATHS.get(filename, filename)).read_text(encoding="utf-8"))
     for record in records:
         qid = record.get("id")
         if qid in classified_ids:
