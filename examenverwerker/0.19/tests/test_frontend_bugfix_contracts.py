@@ -145,6 +145,17 @@ class FrontendBugfixContractTests(unittest.TestCase):
             form.index("api('/api/sync/run'"),
         )
 
+    def test_library_refreshes_once_when_remote_restore_finishes(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        refresh = js.split("async function refreshGithubSyncStatus()", 1)[1].split(
+            "function setupGithubSync()", 1
+        )[0]
+        self.assertIn("status.remote_data_status !== 'restored'", refresh)
+        self.assertIn("githubLibraryRefreshAfterRestore = false", refresh)
+        self.assertIn("else if (!githubLibraryRefreshAfterRestore)", refresh)
+        self.assertIn("if (libraryView && !libraryView.hidden) await loadLibrary();", refresh)
+        self.assertIn("let githubLibraryRefreshAfterRestore = false;", js)
+
     def test_launcher_avoids_an_already_running_old_server_and_marks_version(self):
         root = Path(__file__).parents[1]
         batch = (root / "start.bat").read_text(encoding="utf-8")
