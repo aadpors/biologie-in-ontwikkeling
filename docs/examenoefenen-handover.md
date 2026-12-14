@@ -115,3 +115,22 @@ Nog uit te voeren:
 - Geen publicatie van examens zonder docentbevestigde rubricering en geslaagde eindcontrole.
 - Geen automatische nakijking van open antwoorden; alleen eenduidige antwoordletters kunnen automatisch worden beoordeeld.
 - Geen ongecontroleerde syllabusjaren of eindtermen invullen.
+
+
+## Lopende vervolgcorrecties — PR #55 (14 december 2026)
+
+De actieve vervolgbranch is `fix/examenverwerker-vaste-github-verbinding`; PR [#55](https://github.com/aadpors/biologie-in-ontwikkeling/pull/55) blijft open en is niet naar `main` gemerged.
+
+- De releasecandidate wordt opgehoogd naar Examenverwerker **0.19.44**.
+- Stap 3 (vraagfragmenten opgaven) krijgt een groter, scrollbaar leesvenster. De bronafbeelding, fragmentcoördinaten en selectielogica zijn niet aangepast.
+- Na afronding van remote herstel wordt de zichtbare examenbibliotheek automatisch opnieuw geladen; de verversing gebeurt één keer per herstelronde.
+- De snippet-renderworkflow gebruikt de gearchiveerde exports als bron en valideert de nieuw gegenereerde inventaris zodra die beschikbaar is. De gerichte controle op HAVO 2025-I vraag 34 is daarmee weer uitvoerbaar.
+- De oude 72 binaire antwoordcontroles stonden in een historische versie van `examenoefenen.html`. De antwoordfixtures zijn nu afzonderlijk bewaard in `scripts/legacy-binary-answer-keys.json`, zodat de officiële-CV-audit niet afhankelijk is van een oud HTML-scriptblok.
+
+Controle-status op de laatst volledig uitgevoerde relevante revisies:
+- 462 Python-tests, JavaScript-syntaxcontrole en echte-vwo-diagnostiek geslaagd.
+- Renderen en fragmentvalidatie van 1.038 vragen/records geslaagd.
+- Websitevalidatie geslaagd; de afzonderlijke binaire-CV-audit faalde nog door de verouderde HTML-koppeling. De audit is vervangen door de bewaarde JSON-fixtures en wordt opnieuw uitgevoerd.
+- De Windows-smoketest vond nog een achtergebleven versieregex in de herstelprocedure. Die regex en de bijbehorende testverwachting zijn aangepast naar 0.19.44; de nieuwe Windows-run moet dit nog bevestigen.
+
+**Vrijgaveblokkade:** geen downloadpakket aanbieden voordat de nieuwste Windows-smoketest en portable pakketbouw slagen én de website-reprocess/browsercontroles groen zijn. `main` blijft onaangeroerd.
