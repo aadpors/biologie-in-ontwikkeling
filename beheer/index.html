@@ -94,6 +94,7 @@ function isAdmin(user) { const meta=user?.app_metadata||{}; return meta.role==="
 const dateLabel = value => value ? new Date(value).toLocaleString("nl-NL",{dateStyle:"medium",timeStyle:"short"}) : "—";
 const statusLabel = value => ({uploaded:"Ontvangen",queued:"In wachtrij",processing:"Bezig",review_required:"Controle nodig",ready:"Gereed",failed:"Mislukt"}[value] || value || "Onbekend");
 function cell(text) { const el=document.createElement("td"); el.textContent=text ?? "—"; el.style.cssText="padding:10px 8px;border-bottom:1px solid #edf0ec;vertical-align:middle"; return el; }
+function messageRow(text) { const tr=document.createElement("tr"); const td=cell(text); td.colSpan=6; tr.append(td); return tr; }
 async function loadJobs() {
   const summary=$("job-summary"), rows=$("job-rows");
   summary.textContent="Uploads laden…";
@@ -101,10 +102,10 @@ async function loadJobs() {
   const {data,error}=await supabase.from("exam_ingest_jobs")
     .select("id,original_filename,status,stage,progress,message,detected_metadata,created_at,updated_at,published_at")
     .order("created_at",{ascending:false}).limit(100);
-  if(error) { summary.textContent="De uploads konden niet worden gelezen. Controleer de beheerderssessie en RLS."; rows.append(cell("Geen gegevens beschikbaar.")); return; }
+  if(error) { summary.textContent="De uploads konden niet worden gelezen. Controleer de beheerderssessie en RLS."; rows.append(messageRow("Geen gegevens beschikbaar.")); return; }
   const counts=data.reduce((acc,item)=>{acc[item.status]=(acc[item.status]||0)+1;return acc;},{});
   summary.textContent=data.length+" uploads · "+Object.entries(counts).map(([key,count])=>count+" "+statusLabel(key).toLowerCase()).join(" · ");
-  if(!data.length) { const tr=document.createElement("tr"); const td=cell("Er zijn nog geen uploads ontvangen."); td.colSpan=6; tr.append(td); rows.append(tr); return; }
+  if(!data.length) { rows.append(messageRow("Er zijn nog geen uploads ontvangen.")); return; }
   for(const item of data) {
     const tr=document.createElement("tr");
     tr.append(cell(item.original_filename));
