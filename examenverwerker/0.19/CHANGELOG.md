@@ -7,6 +7,7 @@
 - Houd synchronisatie geblokkeerd zolang een tijdelijke herstelstoring niet is opgelost. Bij netwerkproblemen worden herstel en synchronisatie via de bestaande retryprocedure hervat.
 - Toon herstel- en synchronisatiestatus in de interface terwijl de achtergrondcontrole loopt; lokaal werken blijft beschikbaar.
 - Werk de Windows-startcontrole, smoke-test, portable build en versiecontracttests bij naar 0.19.40.
+- Houd de eenmalige hersteltool en haar versiecontrole gelijk aan de portable programmaversie.
 - Behoud de lokale database en examenbestanden bij conflicten of onbereikbare GitHub-data; er wordt niets stilzwijgend overschreven.
 
 
