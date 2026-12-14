@@ -145,6 +145,21 @@ class FrontendBugfixContractTests(unittest.TestCase):
             form.index("api('/api/sync/run'"),
         )
 
+    def test_step3_long_exam_image_source_and_api_route_remain_connected(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        start = js.index("const img = $('#stitchedImage');")
+        end = js.index("const wrap = $('#stitchedImageWrap');", start)
+        image_setup = js[start:end]
+        self.assertIn("img.addEventListener('load'", image_setup)
+        self.assertIn("img.addEventListener('error'", image_setup)
+        self.assertIn("new URL(result.image_url, window.location.href)", image_setup)
+        self.assertIn("img.src = imageUrl.toString();", image_setup)
+        self.assertIn('"image_url": f"/api/stitched-opgaven-images/{exam_id}/exam-long.png"', backend)
+        self.assertIn('@app.get("/api/stitched-opgaven-images/{exam_id}/{filename}")', backend)
+        self.assertIn('"opgaven_stitched" / filename', backend)
+        self.assertIn("return FileResponse(path, media_type=\"image/png\"", backend)
+
     def test_library_refreshes_once_when_remote_restore_finishes(self):
         js = APP_JS.read_text(encoding="utf-8")
         refresh = js.split("async function refreshGithubSyncStatus()", 1)[1].split(
