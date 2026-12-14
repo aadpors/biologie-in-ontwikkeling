@@ -31,6 +31,11 @@ Supabase-project `xhlkjruauimxrjyvqiac`:
 
 Dit is niet geschikt voor de nieuwe beheeromgeving. De pagina toont daarom nog geen data en geeft geen downloadlinks.
 
+## Eerste beoogde beheeraccount
+- E-mailadres door gebruiker bevestigd: `pos@calvijncollege.nl`.
+- Er is nog geen uitnodiging verstuurd: de beschikbare Supabase-integratie biedt geen Auth Admin-invite-actie. Verstuur de uitnodiging via Supabase Dashboard → Authentication → Users → Invite user.
+- Na acceptatie: ken uitsluitend server-side `app_metadata.role = 'admin'` toe. Controleer daarna de login in `/beheer/` voordat policies of Edge Functions worden omgezet.
+
 ## Volgende stappen
 1. Vraag de gebruiker om het e-mailadres waarmee het eerste persoonlijke beheeraccount moet worden uitgenodigd.
 2. Maak/inviteer dat account via een vertrouwde Supabase Admin-route en stel de rol server-side in `app_metadata` in.
