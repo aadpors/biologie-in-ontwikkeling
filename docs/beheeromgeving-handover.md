@@ -1,12 +1,12 @@
 # Handover — BioScope-beheeromgeving
 
-Laatst bijgewerkt: 14 december 2026
+Laatst bijgewerkt: 14 december 2026 (avond)
 
 ## Branch, PR en live-status
 - Werkbranch: `ontwikkeling/bioscope-beheeromgeving-main`.
 - PR #54: https://github.com/aadpors/biologie-in-ontwikkeling/pull/54
 - PR staat open, is niet gemerged en is geen draft.
-- Laatste commit: `410a094e7cc151e93957c2eddae72542c07fb362`.
+- Laatste commit vóór deze aanvulling: `41862b9510018582d75fe36b8eb877003114a569`.
 - Validatierun #3591 (`49252257408`) op deze commit is volledig geslaagd.
 - `main` en de live beheerroute zijn niet gewijzigd door PR #54.
 
@@ -18,7 +18,8 @@ Laatst bijgewerkt: 14 december 2026
 - Verversen haalt de actuele status opnieuw op.
 - Bij uitloggen worden de getoonde gegevens uit de pagina gewist.
 - Queries gebruiken uitsluitend de ingelogde Supabase-client; RLS blijft de daadwerkelijke autorisatie afdwingen.
-- De kaarten voor downloadpakket, volledige examendatabase, rubricering en publicatie zijn nog niet als aparte beheerfuncties gebouwd.
+- De beheerder ziet nu ook een concrete downloadverwijzing naar het portable Examenverwerker 0.19.45-artifact in GitHub Actions. GitHub-aanmelding is vereist; het artifact verloopt op 13 januari 2027.
+- De volledige examendatabase, rubricering en publicatiebewaking zijn nog niet als aparte beheerfuncties gebouwd.
 
 ## Supabase-beveiliging
 Project: `xhlkjruauimxrjyvqiac`.
@@ -87,3 +88,17 @@ Historische renderworkflowruns #380 en #381 faalden op de oude renderer die `exa
 - Geen service-role key in frontendcode, GitHub Pages of downloadpakket.
 - Adminrechten uitsluitend baseren op server-beheerde `app_metadata`.
 - Geen examen online publiceren vóór volledige docentcontrole, rubricering en eindcontrole.
+
+
+## Aanvulling 14 december 2026 — downloadkoppeling
+- Beheerpagina uitgebreid: na succesvolle admin-login verschijnt een downloadverwijzing voor `examenverwerker-0.19.45-portable`.
+- Gekoppelde workflowrun: https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49377990095 (run #3323, geslaagd).
+- Artifact-ID `16802134572`, SHA-256 `9c63fce280c360319a114871f20b6c1205d604ef7bdea0667966188049f128f2`, vervaldatum 13 januari 2027.
+- Het artifact is gebouwd op PR #55-branch `fix/examenverwerker-vaste-github-verbinding`, commit `24c40a359d94cc8bc545c4ec5c66287c4dfed658`; het is nog geen definitieve release en moet eerst op Windows worden getest.
+- De koppeling opent de GitHub Actions-run; downloaden vereist een GitHub-aanmelding. Geen ZIP of token wordt in de openbare website opgenomen.
+- Supabase Security Advisor is opnieuw gecontroleerd: geen RLS-waarschuwingen; alleen `auth_leaked_password_protection` staat nog op WARN. Dit vraagt een afzonderlijke instelling in Supabase Auth en is niet automatisch aangepast.
+
+## Eerstvolgende stappen
+1. Workflowvalidatie van deze beheeraanpassing afwachten.
+2. Gebruiker test de beheerlogin en opent de downloadlink; daarna de portable 0.19.45-build in een aparte Windows-map installeren en gegevensherstel controleren.
+3. Vervolgens de examendatabase-, rubricerings- en publicatiebewakingsschermen bouwen, zonder automatische publicatie van ongecontroleerde uploads.
