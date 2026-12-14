@@ -17,6 +17,21 @@ De lokale SQLite-database en examenbestanden staan in de gedeelde map `data` naa
 
 Na de aanvullende controles krijgt iedere vraag een verplichte koppeling aan een Bioscope-thema, een concept en een eindterm uit de syllabus die bij niveau en examenjaar hoort. Voor 2023–2026 worden de bestaande gecontroleerde koppelingen bij de eerste start overgezet. Voor andere syllabusjaren wordt uitsluitend een expliciet vastgelegde, gecontroleerde taxonomie gebruikt. Voor nieuwe examens doet de applicatie daarnaast een voorzichtige trefwoordsuggestie op basis van het antwoordmodel en de antwoordopties. Een suggestie wordt zichtbaar als voorstel, nooit als gecontroleerde rubricering. De docent controleert en bevestigt alle vragen; zonder volledige rubricering kan een examen niet worden gepubliceerd. Een ontbrekende taxonomie wordt niet automatisch ingevuld of gegokt.
 
+## Automatische publicatie naar de BioScope-examenoefenmodule
+
+Een nieuw examen wordt niet alleen lokaal verwerkt. Na afronding doorloopt het deze vaste route:
+
+1. De vraaganalyse, antwoorden, vraag/contextfragmenten en contexttitels worden gecontroleerd en afgerond.
+2. In de verplichte rubricering krijgt iedere vraag een thema, syllabusconcept en eindterm. De automatische suggestie is alleen een voorstel; de docent controleert en bevestigt iedere koppeling.
+3. De eindcontrole moet slagen. Daarna voert de docent de afzonderlijke publicatieactie uit. Een examen zonder volledige rubricering of afgeronde controles kan niet worden gepubliceerd.
+4. De lokale synchronisatie uploadt de gepubliceerde examenevidence, fragmenten, bron-PDF's en database-momentopname naar de vaste synchronisatiebranch.
+5. Een push naar die branch start de BioScope-publicatieworkflow. Die bouwt de oefendatabase opnieuw op, controleert de rubricering, bronbestanden, contextgroepen en vraagafbeeldingen en doorloopt de browserproeven.
+6. Alleen als alle controles slagen, wordt de nieuwe dataset naar `main` geschreven. GitHub Pages publiceert daarna de bijgewerkte examenoefenmodule.
+
+De publicatieworkflow controleert daarnaast iedere 15 minuten of er gewijzigde, volledig gepubliceerde examens klaarstaan. Daardoor wordt een tijdelijke gemiste push alsnog opgepakt. De workflow publiceert nooit onafgeronde of niet-gerubriceerde examens. De bestaande online examendatabase wordt pas vervangen nadat de nieuwe dataset volledig is gevalideerd.
+
+De huidige gecontroleerde set bevat havo en vwo 2023–2026. Voor nieuwe jaren wordt alleen gepubliceerd wanneer voor het betreffende niveau en examenjaar een expliciete syllabus-taxonomie beschikbaar is. De actuele taxonomie bevat 2027; voor een onbekend jaar wordt geen eindterm gegokt.
+
 ## Incrementele analyse
 
 Versie **0.19.39** behoudt de volledige leerdataset en de totale analyse over alle bevestigde examens, maar hergebruikt de dure visuele grensberekeningen van ongewijzigde documenten uit het vorige volledige analysepakket. Per document vergelijkt de applicatie de bron-PDF, de gestitchte afbeelding, stitchmetadata, opgeslagen docentgrenzen en relevante feedback. Alleen een nieuw of gewijzigd onderdeel wordt opnieuw verwerkt. De cache staat in het analysepakket zelf; er worden geen kunstmatige feedbackrecords aan de leerdataset toegevoegd. Wanneer het vorige analysepakket ontbreekt of de invoerhandtekening niet overeenkomt, wordt de betreffende berekening volledig opnieuw uitgevoerd.
