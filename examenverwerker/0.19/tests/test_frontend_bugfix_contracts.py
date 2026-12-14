@@ -186,7 +186,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("$stagedVisualAudit -notmatch 'def _visual_audit_input_signature'", repair_script)
         self.assertIn("$stagedLearning -notmatch 'def _exam_balanced_median'", repair_script)
         self.assertIn("$stagedLauncher -notmatch 'while not server\\.started'", repair_script)
-        self.assertEqual(repair_script.count("0\\.19\\.42"), 2)
+        self.assertEqual(repair_script.count("0\\.19\\.43"), 2)
         smoke_test = (root / "tools" / "windows_smoke_test.ps1").read_text(encoding="utf-8")
         self.assertIn("$expectedVersion = '0.19.43'", smoke_test)
         self.assertIn("[regex]::Escape($expectedVersion)", smoke_test)
