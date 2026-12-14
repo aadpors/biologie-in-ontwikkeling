@@ -144,9 +144,12 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const html = fs.readFileSync('beheer/index.html', 'utf8');
-          const match = html.match(/<script type="module">([\\s\\S]*?)<\\/script>/);
-          if (!match) throw new Error('Geen module-script in beheer/index.html gevonden');
-          const source = match[1].replace(/^import .*;\\s*/m, '');
+          const open = '<script type="module">';
+          const start = html.indexOf(open);
+          const end = html.indexOf('</script>', start + open.length);
+          if (start < 0 || end < 0) throw new Error('Geen afgesloten module-script in beheer/index.html gevonden');
+          const source = html.slice(start + open.length, end)
+            .split('\\n').filter(line => !line.trim().startsWith('import ')).join('\\n');
           new Function(source);
           for (const required of ['signInWithPassword', 'app_metadata', 'meta.role==="admin"', 'persistSession']) {
             if (!html.includes(required)) throw new Error(`Ontbrekende beheerbeveiliging: ${required}`);
