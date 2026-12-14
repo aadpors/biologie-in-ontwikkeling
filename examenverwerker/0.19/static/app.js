@@ -3976,10 +3976,13 @@ async function refreshGithubSyncStatus() {
     const status = await api('/api/sync/status');
     const badge = $('#githubSyncBadge');
     const nowButton = $('#githubSyncNow');
-    const repoInput = $('#githubSyncRepository');
-    const branchInput = $('#githubSyncBranch');
-    if (repoInput && status.repository && !repoInput.value) repoInput.value = status.repository;
-    if (branchInput && status.branch) branchInput.value = status.branch;
+    const tokenField = $('#githubSyncTokenField');
+    const tokenHelp = $('#githubSyncTokenHelp');
+    const tokenRejected = status.last_status === 'error'
+      && /token|toegang|401|403|credential/i.test(status.last_message || '');
+    const needsToken = !status.configured || tokenRejected;
+    if (tokenField) tokenField.hidden = !needsToken;
+    if (tokenHelp) tokenHelp.hidden = !needsToken;
     if (badge) {
       badge.textContent = status.remote_data_status === 'unavailable'
         ? 'Wacht op verbinding'
@@ -4062,8 +4065,8 @@ function setupGithubSync() {
         method: 'POST',
         headers: {'Content-Type':'application/json'},
         body: JSON.stringify({
-          repository: $('#githubSyncRepository').value.trim(),
-          branch: $('#githubSyncBranch').value.trim() || 'bouw/examenverwerker-0.19-voorzichtig',
+          repository: 'aadpors/biologie-in-ontwikkeling',
+          branch: 'bouw/examenverwerker-0.19-voorzichtig',
           token: $('#githubSyncToken').value
         })
       });
