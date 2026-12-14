@@ -1,7 +1,7 @@
 # BioScope-beheeromgeving
 
 ## Status
-Eerste implementatie op branch `ontwikkeling/bioscope-beheeromgeving`. De pagina `beheer/index.html` bevat:
+Eerste implementatie op branch `ontwikkeling/bioscope-beheeromgeving-main`. De pagina `beheer/index.html` bevat:
 - een login met Supabase Auth (email/wachtwoord);
 - controle van de server-beheerde `app_metadata.role === "admin"` of `app_metadata.roles` met `admin`;
 - geen openbare registratie;
