@@ -116,5 +116,17 @@ Historische renderworkflowruns #380 en #381 faalden op de oude renderer die `exa
 
 - De oorspronkelijke PR #54 liep achter op `main` en had conflicterende wijzigingen in de websitevalidatie en workflowbestanden. De beheerpagina en beveiligingswijzigingen worden daarom als schone wijzigingsset vanaf de actuele `main` opnieuw aangeboden.
 - Examenverwerker 0.19.46 is de actuele portable release; beheerpagina en README verwijzen naar workflowrun #49401752190 en SHA-256 `d39cd18469a4020ca4deb9d98a24105ba15db9f04e866f1a7b3386fba9711fcb`.
-- Geen productie-SQL of Edge Function is vanuit deze integratiebranch uitgerold. De admin-only SQL-bestanden zijn documentatie/migratiestappen en moeten pas worden uitgevoerd nadat het permanente beheerdersaccount aantoonbaar werkt.
+- De live Supabase-configuratie is gecontroleerd: Edge Function `inventory-exam-upload` v3 is actief en weigert anonieme en niet-adminaccounts. De RLS-policies voor exam jobs/events en Storage vereisen `is_anonymous=false` plus `app_metadata.role=admin`; de bucket `exam-inbox` is privé.
+- Er is één permanent adminaccount. Er zijn nog geen aparte docentrollen aangemaakt.
+- De admin-only SQL-bestanden zijn historische implementatie-/referentiebestanden. De eerste policyset bestaat al op productie en mag niet opnieuw worden uitgevoerd. De aanvullende permanent-user policy is in een transactie getest en teruggedraaid; de live policies zijn al correct.
 - Vereiste vrijgavecontrole: login met `pos@calvijncollege.nl`, server-side adminrol, gewone gebruiker geweigerd, anonymous Auth-user geweigerd, admin kan 28 jobs/140 events lezen, uitloggen wist het dashboard. Pas daarna SQL-/Storage-beveiliging toepassen en de beheerroute live zetten.
+
+
+## Live Supabase-controle — 15 december 2026
+
+- `inventory-exam-upload`: actief, versie 3, `verify_jwt=true`. De gedeployde code controleert een geldige gebruiker, weigert `is_anonymous=true` en eist `app_metadata.role=admin`.
+- `pg_policies`: `exam_ingest_jobs` en `exam_ingest_events` zijn alleen toegankelijk voor `authenticated` met `is_anonymous=false` en `app_metadata.role=admin`.
+- `storage.objects`: upload/read/update/delete voor bucket `exam-inbox` vereisen dezelfde claims.
+- `storage.buckets`: `exam-inbox` heeft `public=false`.
+- Er is één permanent account met rol `admin`; geen aparte teacher-rol.
+- De admin-only SQL is dus niet nogmaals op productie uitgevoerd. De eerste scriptset botste in een rollback-test op de al bestaande `BioScope admins manage exam jobs`-policy; de tweede scriptset is afzonderlijk in een rollback-transactie syntactisch gevalideerd. Geen policywijziging is door deze tests vastgelegd.
