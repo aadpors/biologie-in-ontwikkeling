@@ -37,7 +37,9 @@ Laatst bijgewerkt: 15 december 2026
 ## Validatie
 - `scripts/validate-teacher-assessments.mjs`: frontendsyntaxis, aanwezigheid RLS-tabellen, RPC-koppelingen, geen open docentregistratie en geen correctiesleutel in de publieke leesfunctie.
 - `scripts/validate-site.mjs` neemt de module mee in de algemene syntaxiscontrole.
-- PR-run #49482242370: websitevalidatie en gerichte toetsbeveiligings-/syntaxiscontrole zijn geslaagd. Browser- en overige jobs liepen bij deze handover-update nog.
+- De volledige SQL-migratie is op het gekoppelde Supabase-project in een expliciete transactie uitgevoerd en daarna teruggedraaid. De database accepteerde de DDL, functies, grants en policies; een controle daarna bevestigde dat geen van de drie toetstabellen is achtergebleven. Er is dus niets op productie geïnstalleerd.
+- PR-run #49482502254 op een eerdere iteratie: alle jobs geslaagd, inclusief algemene websitevalidatie, gerichte toetscontrole, homepagebrowserproef en Chromium-proef van de bestaande examenoefenmodule.
+- De daaropvolgende verbeteringen (concept heropenen, inzendingsreview en gesloten antwoordvormen) zijn lokaal statisch gecontroleerd; actuele PR-run #49483085852 was bij de laatste controle nog in de wachtrij.
 - Deze controles vervangen geen echte Supabase-integratietest.
 
 ## Nog verplicht vóór samenvoegen
