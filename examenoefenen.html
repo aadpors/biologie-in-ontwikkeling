@@ -479,7 +479,8 @@ async function loadDataset(){
   if(totals.unclassifiedQuestionCount!==dataset.questions.filter(question=>question.classification?.status!=="classified").length)throw new Error("Het aantal niet-gerubriceerde vragen komt niet overeen met de gegevens.");
   if(totals.classifiedQuestionCount!==dataset.questions.filter(question=>question.classification?.status==="classified").length)throw new Error("Het aantal gerubriceerde vragen komt niet overeen met de gegevens.");
   const examsById=new Map(dataset.exams.map(exam=>[exam.examId,exam]));
-  // Schema 2.0: meerkeuzeopties worden in de leerlingruntime uitsluitend als labels en aantal gebruikt.\n  const questionById=new Map();
+  // Schema 2.0: meerkeuzeopties worden in de leerlingruntime uitsluitend als labels en aantal gebruikt.
+  const questionById=new Map();
   dataset.questions.forEach(question=>{
    const exam=examsById.get(question.examId);
    if(!exam)throw new Error("Examenmetadata ontbreekt voor "+question.examId+".");
