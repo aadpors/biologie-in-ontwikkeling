@@ -3700,6 +3700,9 @@ def get_question_analysis(exam_id: str):
             extracted = question.get("extracted_text", "")
             bold_text = question.get("bold_text", "")
             closed_form = detect_closed_answer_form(extracted + "\n" + bold_text)
+            if not closed_form:
+                bold_options = _detect_bold_classification_options(extracted, bold_text)
+                closed_form = " / ".join(option["text"] for option in bold_options) or None
             if not closed_form and question.get("image_paths"):
                 ocr_text = _ocr_image_text(question["image_paths"])
                 if ocr_text:
