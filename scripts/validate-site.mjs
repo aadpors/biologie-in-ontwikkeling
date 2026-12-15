@@ -395,6 +395,8 @@ const shellCss = fs.readFileSync('assets/css/bioscope-shell.css', 'utf8');
 assert.ok(shellCss.includes('.bs-topbar') && shellCss.includes('.bs-page-hero') && shellCss.includes('.library-page'), 'Gedeelde BioScope-ontwerplaag ontbreekt of mist bibliotheekondersteuning');
 
 assert.ok(adminPage.includes('function isAdmin(user)') && adminPage.includes('meta.role==="admin"'), 'Beheeromgeving moet de server-beheerde adminrol controleren');
+const inventoryFunction = fs.readFileSync('supabase/functions/inventory-exam-upload/index.ts', 'utf8');
+assert.ok(inventoryFunction.includes('userData.user.is_anonymous === true') && inventoryFunction.includes('appRole !== "admin"'), 'Exameninventarisatie moet anonieme en niet-adminaccounts weigeren');
 assert.ok(adminPage.includes('signInWithPassword') && !adminPage.includes('signUp('), 'Beheeromgeving mag geen openbare registratie aanbieden');
 const adminStart = adminPage.indexOf('<script type="module">');
 const adminBodyStart = adminStart + '<script type="module">'.length;
