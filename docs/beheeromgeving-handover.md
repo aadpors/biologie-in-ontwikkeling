@@ -102,3 +102,11 @@ Historische renderworkflowruns #380 en #381 faalden op de oude renderer die `exa
 1. Workflowvalidatie van deze beheeraanpassing afwachten.
 2. Gebruiker test de beheerlogin en opent de downloadlink; daarna de portable 0.19.45-build in een aparte Windows-map installeren en gegevensherstel controleren.
 3. Vervolgens de examendatabase-, rubricerings- en publicatiebewakingsschermen bouwen, zonder automatische publicatie van ongecontroleerde uploads.
+
+
+## Statusupdate 15 december 2026
+
+- Examenverwerker PR #55 is met expliciete toestemming samengevoegd naar `main`; mergecommit `27eb8b67223eab59212e5700892284d30787e2b6`. De actuele programmaversie op `main` is 0.19.46.
+- De post-merge push-workflows op deze commit zijn alle drie geslaagd: websitevalidatie #49478326496, snippet-rendering #49478326484 en Examenverwerker #49478326532.
+- De actuele portable build 0.19.46 staat in workflowrun [#49401752190](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49401752190), artifact-ID `16811899317`, SHA-256 `d39cd18469a4020ca4deb9d98a24105ba15db9f04e866f1a7b3386fba9711fcb`.
+- PR #54 blijft open en niet gemerged. De branch loopt twee commits achter op `main`; de integratie en eventuele conflicten moeten eerst worden opgelost. De beheerlogin en autorisatie zijn nog niet door de gebruiker in een echte browser getest. Niet mergen of live publiceren voordat die test is afgerond.
