@@ -75,6 +75,11 @@ const interactionTypeOverrides = {
   // the correction model requires a reason, so this is an open response.
   "vwo-2025-t2-q24": "open"
 };
+const multipleChoiceOptionCountOverrides = {
+  // Visueel gecontroleerd: de afbeeldingsopties bij HAVO 2026-I vraag 41
+  // zijn gelabeld A-D, maar staan niet als tekst in de PDF-tekstlaag.
+  "b2fdee7aa9f3e3a51f34": { "41": 4 }
+};
 const closedAnswerFormOverrides = {
   "0f7289667395649db252": {
     11: "juist / onjuist",
@@ -506,7 +511,11 @@ for (const exam of sourceExams) {
       detectedLabels.join("") === "ABCDEFGHIJKLMNOPQRSTUVWXYZ".slice(0, detectedLabels.length)
         ? detectedLabels
         : [];
-    const optionCount = optionLabels.length;
+    const optionCount = optionLabels.length ||
+      Number(multipleChoiceOptionCountOverrides[examId]?.[number] || 0);
+    const publishedOptionLabels = Array.from({ length: optionCount }, (_, index) =>
+      String.fromCharCode(65 + index)
+    );
     const rubricKey = (metadata.level === "havo" ? "ha" : "vw") +
       String(metadata.year).slice(-2) + "t" + metadata.period + "-" + number;
     const rubricItem = rubricAssignments.get(Number(number)) || rubricByKey.get(rubricKey);
@@ -545,7 +554,7 @@ for (const exam of sourceExams) {
       closedAnswerForm: analysis.closed_answer_form || closedAnswerFormOverrides[examKey]?.[number] || null,
       closedAnswerItemCount: interactionType === "gesloten" ? (closedAnswerItemCountOverrides[examKey]?.[number] ?? null) : null,
       maxPoints: analysis.max_points ?? answer.opgaven_max_points ?? answer.cv_max_points ?? null,
-      optionLabels,
+      optionLabels: publishedOptionLabels,
       optionCount,
       answerText,
       cvMaxPoints: answer.cv_max_points ?? null,
