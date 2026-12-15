@@ -3451,24 +3451,20 @@ async function renderQuestionAnalysisStage() {
 
     const questionCards = result.questions.map(question => {
       const number = Number(question.question_number);
-      const optionRows = (question.options || []).map(option => `
-        <div class="analysis-option-row" data-option-row="${number}" data-option-letter="${option.letter}">
-          <strong class="analysis-option-letter">${option.letter}</strong>
-          <div class="analysis-option-content">
-            <textarea rows="3" data-option-text="${number}" data-option-letter="${option.letter}"
-              placeholder="Tekst (optioneel bij een afbeelding)"
-              aria-label="Tekst van antwoordoptie ${option.letter}">${escapeHtml(option.text || '')}</textarea>
-            ${option.image_data ? `<img class="analysis-option-preview" src="${option.image_data}" alt="Afbeelding bij antwoordoptie ${option.letter}">` : '<span class="analysis-option-no-image">Geen afbeelding toegevoegd</span>'}
-            <small>${option.image_data ? (option.text ? 'Combinatie van tekst en afbeelding' : 'Afbeeldingsoptie') : 'Tekstoptie'}</small>
-          </div>
-          <div class="analysis-option-actions">
-            <select class="analysis-option-source" data-option-crop-segment="${number}" data-option-letter="${option.letter}" aria-label="Bronpagina voor optie ${option.letter}">
-              ${question.segments.map((segment, index) => `<option value="${index}">Pagina ${segment.page_number}</option>`).join('')}
-            </select>
-            <button type="button" class="quiet analysis-option-crop-existing" data-option-crop-existing="${number}" data-option-letter="${option.letter}">Afbeelding toevoegen / vervangen</button>
-            <button type="button" class="quiet analysis-option-remove" data-option-remove="${number}" data-option-letter="${option.letter}" aria-label="Verwijder optie ${option.letter}">Verwijderen</button>
-          </div>
-        </div>`).join('');
+      const optionRows = question.question_type === 'gesloten'
+        ? (question.options || []).map(option => \`
+          <div class="analysis-option-row" data-option-row="\${number}" data-option-letter="\${option.letter}">
+            <strong class="analysis-option-letter">\${option.letter}</strong>
+            <div class="analysis-option-content">
+              <textarea rows="2" data-option-text="\${number}" data-option-letter="\${option.letter}"
+                placeholder="Antwoordcategorie"
+                aria-label="Gesloten antwoordcategorie \${option.letter}">\${escapeHtml(option.text || '')}</textarea>
+            </div>
+            <div class="analysis-option-actions">
+              <button type="button" class="quiet analysis-option-remove" data-option-remove="\${number}" data-option-letter="\${option.letter}" aria-label="Verwijder categorie \${option.letter}">Verwijderen</button>
+            </div>
+          </div>\`).join('')
+        : '';
       return `
         <article class="analysis-card" data-analysis-card="${number}">
           <div class="fragment-heading"><h3>Vraag ${number}</h3><span class="muted">Voorstel: ${escapeHtml(question.question_type)}</span></div>
