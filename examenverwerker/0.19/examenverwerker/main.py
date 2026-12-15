@@ -35,7 +35,7 @@ from .question_fragments import (generate_question_fragments, build_stitched_exa
                                   cv_content_end_page, cv_model_start,
                                   trim_bottom_whitespace, _scripted_pdf_bold_text)
 from .question_analysis import (analyse_questions, detect_closed_answer_form,
-                                detect_closed_answer_options, detect_visual_answer_options,
+                                detect_closed_answer_options, detect_visual_answer_options,\n                                _detect_bold_classification_options,
                                 _ocr_image_text, validate_question_analysis,
                                 build_question_analysis_feedback)
 from .answer_detection import (analyse_answers, detect_cv_max_points, validate_answer_review,
@@ -3696,7 +3696,9 @@ def get_question_analysis(exam_id: str):
         # gezet. Herstel dan ook de concrete antwoordvorm bij het heropenen,
         # zelfs wanneer die in een oudere review nog niet werd opgeslagen.
         if question.get("question_type") == "gesloten" and not question.get("closed_answer_form"):
-            closed_form = detect_closed_answer_form(question.get("extracted_text", ""))
+            extracted = question.get("extracted_text", "")
+            bold_text = question.get("bold_text", "")
+            closed_form = detect_closed_answer_form(extracted + "\n" + bold_text)
             if not closed_form and question.get("image_paths"):
                 ocr_text = _ocr_image_text(question["image_paths"])
                 if ocr_text:
@@ -3726,8 +3728,13 @@ def redetect_closed_question_options(exam_id: str, payload: dict):
     if question is None:
         raise HTTPException(404, "Vraagfragment niet gevonden.")
     text = question.get("extracted_text", "")
-    options = detect_closed_answer_options(text)
-    closed_form = detect_closed_answer_form(text)
+    bold_text = question.get("bold_text", "")
+    options = detect_closed_answer_options(text + "\n" + bold_text)
+    if not options:
+        options = _detect_bold_classification_options(text, bold_text)
+    closed_form = detect_closed_answer_form(text + "\n" + bold_text)
+    if not closed_form and options:
+        closed_form = " / ".join(option["text"] for option in options if option.get("text")) or None
     ocr_used = False
     if not options or not closed_form:
         image_dir = DATA / "exams" / exam_id / "derived" / "opgaven_fragments"
