@@ -47,19 +47,28 @@ alter table public.teacher_assessments enable row level security;
 alter table public.teacher_assessment_items enable row level security;
 alter table public.teacher_assessment_attempts enable row level security;
 
+create or replace function public.is_bioscope_teacher()
+returns boolean
+language sql stable set search_path = public, pg_temp
+as $
+  select coalesce((auth.jwt() -> 'app_metadata' ->> 'role') in ('admin','teacher'), false);
+$;
+revoke all on function public.is_bioscope_teacher() from public, anon;
+grant execute on function public.is_bioscope_teacher() to authenticated;
+
 drop policy if exists "Teachers manage their own assessments" on public.teacher_assessments;
 create policy "Teachers manage their own assessments" on public.teacher_assessments
-  for all to authenticated using (owner_id = auth.uid()) with check (owner_id = auth.uid());
+  for all to authenticated using (owner_id = auth.uid() and public.is_bioscope_teacher()) with check (owner_id = auth.uid() and public.is_bioscope_teacher());
 
 drop policy if exists "Teachers read their own assessment items" on public.teacher_assessment_items;
 create policy "Teachers read their own assessment items" on public.teacher_assessment_items
   for select to authenticated using (
-    exists (select 1 from public.teacher_assessments a where a.id = assessment_id and a.owner_id = auth.uid())
+    exists (select 1 from public.teacher_assessments a where a.id = assessment_id and a.owner_id = auth.uid() and public.is_bioscope_teacher())
   );
 drop policy if exists "Teachers manage items in their own drafts" on public.teacher_assessment_items;
 create policy "Teachers manage items in their own drafts" on public.teacher_assessment_items
   for all to authenticated using (
-    exists (select 1 from public.teacher_assessments a where a.id = assessment_id and a.owner_id = auth.uid() and a.status = 'draft')
+    exists (select 1 from public.teacher_assessments a where a.id = assessment_id and a.owner_id = auth.uid() and public.is_bioscope_teacher() and a.status = 'draft')
   ) with check (
     exists (select 1 from public.teacher_assessments a where a.id = assessment_id and a.owner_id = auth.uid() and a.status = 'draft')
   );
@@ -90,7 +99,7 @@ declare
   v_position integer := 0;
   v_count integer := 0;
 begin
-  if v_owner is null then raise exception 'Aanmelden als docent is vereist'; end if;
+  if v_owner is null or not public.is_bioscope_teacher() then raise exception 'Een bevoegd BioScope-docentenaccount is vereist'; end if;
   if coalesce(char_length(trim(p_title)),0) not between 1 and 180 then raise exception 'Geef de toets een titel'; end if;
   if jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) not between 1 and 100 then
     raise exception 'Een toets bevat minimaal 1 en maximaal 100 vragen';
@@ -122,7 +131,7 @@ declare
   v_code text;
   v_count integer;
 begin
-  if auth.uid() is null then raise exception 'Aanmelden als docent is vereist'; end if;
+  if auth.uid() is null or not public.is_bioscope_teacher() then raise exception 'Een bevoegd BioScope-docentenaccount is vereist'; end if;
   select count(*) into v_count from public.teacher_assessment_items i
   join public.teacher_assessments a on a.id=i.assessment_id
   where a.id=p_assessment_id and a.owner_id=auth.uid() and a.status='draft';
