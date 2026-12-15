@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 from examenverwerker.question_analysis import (
     analyse_questions,
+    _detect_bold_classification_options,
     detect_closed_answer_form,
     detect_closed_answer_options,
     detect_options,
