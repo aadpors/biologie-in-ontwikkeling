@@ -8,7 +8,10 @@ on:
     paths:
       - 'exam-data/bioscope-examenoefenen.json'
       - 'examenverwerker/0.19/synced-data/**'
-      - 'scripts/exam-context-titles.json'\n      - 'scripts/build-examenoefenen-data.mjs'\n      - 'examenoefenen.html'\n      - 'tests/examenoefenen-browser-test.cjs'
+      - 'scripts/exam-context-titles.json'
+      - 'scripts/build-examenoefenen-data.mjs'
+      - 'examenoefenen.html'
+      - 'tests/examenoefenen-browser-test.cjs'
       - '.github/workflows/publish-examenoefenen.yml'
   schedule:
     - cron: '*/15 * * * *'
