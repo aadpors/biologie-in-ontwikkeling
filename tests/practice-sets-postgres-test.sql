@@ -51,7 +51,7 @@ SELECT set_config('request.jwt.claims','{"sub":"22222222-2222-4222-8222-22222222
 DO $$
 DECLARE v jsonb;
 BEGIN
-  v := public.get_public_teacher_practice_set(:'access_code');
+  v := public.get_public_teacher_practice_set(current_setting('bioscope_test.access_code'));
   IF v->>'title' <> 'Test oefenset' THEN RAISE EXCEPTION 'Published set not returned to student'; END IF;
   IF jsonb_array_length(v->'items') <> 1 THEN RAISE EXCEPTION 'Question snapshot missing'; END IF;
   IF (SELECT count(*) FROM public.teacher_practice_sets) <> 0 THEN
