@@ -488,6 +488,7 @@ for (const exam of sourceExams) {
     const answerText = String(answer.answer_text ?? "");
     const answerLetter = /^[A-Z]$/i.test(answerText.trim()) ? answerText.trim().toUpperCase() : null;
     const options = analysis.options || [];
+    const interactionTypeKey = metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number);
     let interactionType;
     if (analysis.question_type === "meerkeuze" || (answer.answer_kind === "meerkeuze" && answerLetter)) {
       interactionType = "meerkeuze";
@@ -496,6 +497,7 @@ for (const exam of sourceExams) {
     } else {
       interactionType = "open";
     }
+    interactionType = interactionTypeOverrides[interactionTypeKey] || interactionType;
     const detectedLabels = interactionType === "meerkeuze"
       ? [...new Set(options.map(option => String(option.letter || "").toUpperCase())
           .filter(letter => /^[A-Z]$/.test(letter)))].sort()
@@ -505,8 +507,6 @@ for (const exam of sourceExams) {
         ? detectedLabels
         : [];
     const optionCount = optionLabels.length;
-    interactionType = interactionTypeOverrides[metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number)] || interactionType;
-
     const rubricKey = (metadata.level === "havo" ? "ha" : "vw") +
       String(metadata.year).slice(-2) + "t" + metadata.period + "-" + number;
     const rubricItem = rubricAssignments.get(Number(number)) || rubricByKey.get(rubricKey);
