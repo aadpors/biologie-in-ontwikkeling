@@ -982,9 +982,10 @@ def detect_visual_answer_options(image_paths: list[str | Path]) -> list[dict[str
 def _detect_bold_classification_options(text: str, bold_text: str) -> list[dict[str, str]]:
     """Stel gesloten antwoordcategorieën voor uit vetgedrukte PDF-spans.
 
-    Gebruik dit uitsluitend bij een expliciete genummerde classificatie-
-    instructie. Vetgedrukte nadruk in gewone open vragen wordt niet als
-    antwoordcategorie geïnterpreteerd. De docent controleert het voorstel.
+    De caller gebruikt de kandidaten alleen wanneer het vraagtype al gesloten
+    is, of bij een expliciete genummerde classificatie-instructie. Vetgedrukte
+    nadruk in gewone open vragen wordt daardoor niet als antwoordcategorie
+    geïnterpreteerd. De docent controleert het voorstel.
     """
     stopwords = {
         "noteer", "schrijf", "vermeld", "geef", "zet", "nummers", "nummer",
