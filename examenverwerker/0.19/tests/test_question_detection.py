@@ -68,7 +68,6 @@ class QuestionDetectionTests(unittest.TestCase):
         extracted = "Kies het juiste antwoord.\nA.\nDe celkern bevat DNA.\nB.\nHet celmembraan bevat cellulose."
         options = detect_options(extracted)
         self.assertEqual([item["letter"] for item in options], ["A", "B"])
-        self.assertEqual(options[0]["text"], "De celkern bevat DNA.")
         self.assertEqual(detect_question_type(extracted, options)[0], "meerkeuze")
 
     def test_multiple_choice_options_support_inline_and_parenthesised_markers(self):
@@ -77,9 +76,6 @@ class QuestionDetectionTests(unittest.TestCase):
         inline = "Kies het juiste antwoord. A. De celkern bevat DNA. B) Het membraan bevat cellulose. C: Ribosomen maken eiwitten."
         options = detect_options(inline)
         self.assertEqual([item["letter"] for item in options], ["A", "B", "C"])
-        self.assertIn("De celkern bevat DNA", options[0]["text"])
-        self.assertIn("Het membraan bevat cellulose", options[1]["text"])
-        self.assertIn("Ribosomen maken eiwitten", options[2]["text"])
 
     def test_multiple_choice_numeric_single_character_options_are_kept(self):
         # In VWO 2026-II vragen 2 en 25 zijn antwoordopties getallen.
@@ -88,12 +84,12 @@ class QuestionDetectionTests(unittest.TestCase):
         question_two = "A 9\nB 19\nC 24\nD 26"
         question_twenty_five = "A 0\nB 504\nC 1008\nD 95.247\nE 190.494"
         self.assertEqual(
-            [(item["letter"], item["text"]) for item in detect_options(question_two)],
-            [("A", "9"), ("B", "19"), ("C", "24"), ("D", "26")],
+            [item["letter"] for item in detect_options(question_two)],
+            list("ABCD"),
         )
         self.assertEqual(
-            [(item["letter"], item["text"]) for item in detect_options(question_twenty_five)],
-            [("A", "0"), ("B", "504"), ("C", "1008"), ("D", "95.247"), ("E", "190.494")],
+            [item["letter"] for item in detect_options(question_twenty_five)],
+            list("ABCDE"),
         )
 
     def test_multiple_choice_supports_six_options_through_f(self):
@@ -123,7 +119,7 @@ class QuestionDetectionTests(unittest.TestCase):
         # duidelijk open is en geen aanwijzingen voor meerkeuze bevat.
         from examenverwerker.question_analysis import _should_run_option_ocr
         self.assertFalse(_should_run_option_ocr("A 9\nB 19\nC 24", [
-            {"letter": "A", "text": "9"}, {"letter": "B", "text": "19"}
+            {"letter": "A"}, {"letter": "B"}
         ]))
         self.assertFalse(_should_run_option_ocr("Leg uit waarom dit gebeurt.", []))
         self.assertTrue(_should_run_option_ocr("A 9\nB 19", []))
@@ -190,8 +186,8 @@ class QuestionDetectionTests(unittest.TestCase):
         self.assertEqual(question["question_type"], "meerkeuze")
         self.assertEqual([item["letter"] for item in question["options"]], ["A", "B"])
 
-        # Een bestaande handmatige tekst blijft behouden, terwijl een optie
-        # die pas door de nieuwe OCR is gevonden alsnog wordt toegevoegd.
+        # Oude handmatig aangepaste optie-inhoud wordt niet meer gebruikt;
+        # de nieuwe analyse bewaart uitsluitend de letterlabels.
         question["options"] = [
             {"letter": "A", "text": "Nieuwe optie A"},
             {"letter": "B", "text": "Nieuwe optie B"},
@@ -206,10 +202,7 @@ class QuestionDetectionTests(unittest.TestCase):
         self.assertEqual(question["question_type"], "meerkeuze")
         self.assertEqual(
             question["options"],
-            [
-                {"letter": "A", "text": "Handmatig gecorrigeerde optie A"},
-                {"letter": "B", "text": "Nieuwe optie B"},
-            ],
+            [{"letter": "A"}, {"letter": "B"}],
         )
 
     def test_reviewed_question_analysis_is_never_overwritten_by_new_detection(self):
@@ -236,9 +229,8 @@ class QuestionDetectionTests(unittest.TestCase):
 
     def test_question_analysis_uses_visual_ocr_when_pdf_text_has_no_options(self):
         # De PDF-tekstlaag kan een meerkeuzevraag wel herkennen als tekst,
-        # maar de antwoordopties missen doordat ze als afbeelding of in aparte
-        # kolommen zijn opgeslagen. De zichtbare vraagafbeelding is dan de
-        # aanvullende bron voor de opties.
+        # maar de antwoordlabels missen doordat ze alleen in de afbeelding
+        # staan. OCR leest dan uitsluitend de labels, niet de optie-inhoud.
         question = {
             "question_number": 7,
             "extracted_text": "Welke uitspraak over fotosynthese is juist?",
@@ -1334,7 +1326,7 @@ class QuestionDetectionTests(unittest.TestCase):
 
 
 class ImageBasedAnswerOptionTests(unittest.TestCase):
-    """Regressietests voor antwoordopties die volledig uit beeld bestaan."""
+    """Regressietests voor de nieuwe labels-only meerkeuzeverwerking."""
 
     IMAGE = "data:image/jpeg;base64,/9j/2Q=="
 
@@ -1347,137 +1339,102 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
             "reviewed": reviewed,
         }]}
 
-    def test_image_only_and_mixed_options_are_accepted_and_normalised(self):
-        # Een respirogram of grafiek kan de volledige inhoud van een optie
-        # vormen. Een combinatie van tekst en beeld moet eveneens bewaard
-        # blijven, zonder dat er kunstmatig OCR-tekst wordt geëist.
+    def test_legacy_text_and_image_option_content_is_stripped(self):
         payload = self._payload([
             {"letter": "A", "text": "", "image_data": self.IMAGE},
-            {"letter": "B", "text": "De grafiek toont een stijging.", "image_data": "data:image/png;base64,iVBORw0KGgo="},
+            {"letter": "B", "text": "matrixcel", "image_data": "data:image/png;base64,iVBORw0KGgo="},
+            {"letter": "C", "text": "grafiek"},
         ])
         result = validate_question_analysis(payload, {12})
-        options = result["questions"][0]["options"]
-        self.assertEqual(options[0]["option_type"], "afbeelding")
-        self.assertEqual(options[0]["text"], "")
-        self.assertEqual(options[0]["image_data"], self.IMAGE)
-        self.assertEqual(options[1]["option_type"], "combinatie")
-        self.assertTrue(result["questions"][0]["options_reviewed"] is False)
-        self.assertTrue(options[1]["image_data"].startswith("data:image/png;base64,"))
+        self.assertEqual(result["questions"][0]["options"], [
+            {"letter": "A"}, {"letter": "B"}, {"letter": "C"}
+        ])
 
-    def test_reviewed_multiple_choice_requires_at_least_two_complete_options(self):
-        # Een vraag mag pas worden goedgekeurd als alle antwoordmogelijkheden
-        # daadwerkelijk zijn vastgelegd; lege regels zijn geen antwoordopties.
+    def test_reviewed_multiple_choice_requires_at_least_two_labels(self):
         with self.assertRaisesRegex(ValueError, "minder dan twee"):
             validate_question_analysis(self._payload([
                 {"letter": "A", "text": "", "image_data": self.IMAGE},
             ]), {12})
-        with self.assertRaisesRegex(ValueError, "bevat geen tekst of afbeelding"):
-            validate_question_analysis(self._payload([
-                {"letter": "A", "text": ""},
-                {"letter": "B", "text": "Antwoord B"},
-            ]), {12})
 
-    def test_image_option_data_is_strictly_validated(self):
-        # Alleen een lokale JPEG-data-URL is toegestaan. Onverwachte URL's,
-        # bestandspaden en extreem grote payloads worden geweigerd.
-        with self.assertRaisesRegex(ValueError, "ongeldig of te groot"):
-            validate_question_analysis(self._payload([
-                {"letter": "A", "text": "", "image_data": "https://example.com/image.png"},
-                {"letter": "B", "text": "Antwoord B"},
-            ]), {12})
-        with self.assertRaisesRegex(ValueError, "ongeldig of te groot"):
-            validate_question_analysis(self._payload([
-                {"letter": "A", "text": "", "image_data": "data:image/jpeg;base64," + ("A" * 2_000_001)},
-                {"letter": "B", "text": "Antwoord B"},
-            ]), {12})
+        # Twee labels zijn voldoende; er wordt geen optietekst of afbeelding
+        # geëist, omdat die in het oorspronkelijke vraagfragment blijft staan.
+        result = validate_question_analysis(self._payload([
+            {"letter": "A", "text": ""},
+            {"letter": "B", "text": ""},
+        ]), {12})
+        self.assertEqual(result["questions"][0]["options"], [
+            {"letter": "A"}, {"letter": "B"}
+        ])
 
-    def test_image_only_options_survive_reopening_analysis(self):
-        # Het opnieuw openen van stap 4 mag een afbeelding zonder begeleidende
-        # tekst niet wegfilteren uit de eerder opgeslagen docentcorrectie.
+    def test_image_payloads_are_never_retained_for_multiple_choice(self):
+        result = validate_question_analysis(self._payload([
+            {"letter": "A", "text": "", "image_data": "https://example.com/image.png"},
+            {"letter": "B", "text": "Antwoord B", "image_data": "data:image/jpeg;base64," + ("A" * 2_000_001)},
+        ]), {12})
+        self.assertEqual(result["questions"][0]["options"], [
+            {"letter": "A"}, {"letter": "B"}
+        ])
+        self.assertNotIn("image_data", str(result["questions"][0]["options"]))
+
+    def test_legacy_image_options_remain_stored_for_rollback_when_reopening_analysis(self):
         question = {"question_number": 12, "question_type": "meerkeuze",
                     "max_points": 1, "options": [], "reviewed": False}
+        saved_options = [
+            {"letter": "A", "text": "", "image_data": self.IMAGE},
+            {"letter": "B", "text": "Tekstoptie"},
+        ]
         saved = {"question_type": "meerkeuze", "max_points": 1,
-                 "options": [
-                     {"letter": "A", "text": "", "image_data": self.IMAGE},
-                     {"letter": "B", "text": "Tekstoptie"},
-                 ], "reviewed": False}
+                 "options": saved_options, "reviewed": False, "options_reviewed": True}
         main._merge_saved_question_analysis(question, saved)
-        self.assertEqual([item["letter"] for item in question["options"]], ["A", "B"])
-        self.assertEqual(question["options"][0]["image_data"], self.IMAGE)
+        self.assertEqual(question["options"], [{"letter": "A"}, {"letter": "B"}])
+        self.assertEqual(saved["options"], saved_options,
+            "Oude afbeeldings- en tekstopties blijven in de opgeslagen evidence beschikbaar voor rollback")
 
-    def test_step_four_contains_real_image_crop_and_explicit_review_controls(self):
-        # Controleer dat de UI daadwerkelijk een selectiekader over de
-        # PDF-afbeelding gebruikt en de crop als antwoordoptie kan opslaan.
+    def test_step_four_uses_labels_and_count_not_image_crops(self):
         static_dir = Path(main.__file__).resolve().parents[1] / "static"
         app_js = (static_dir / "app.js").read_text(encoding="utf-8")
         app_css = (static_dir / "app.css").read_text(encoding="utf-8")
-        self.assertIn("Afbeeldingsoptie uit deze pagina selecteren", app_js)
-        self.assertIn("drawImage(img", app_js)
-        self.assertIn("data-option-crop-existing", app_js)
-        self.assertIn("data-option-crop-segment", app_js)
-        self.assertIn("pointercancel", app_js)
-        self.assertIn("if (reviewed) reviewed.checked = false;", app_js)
+        self.assertIn("data-option-count", app_js)
+        self.assertNotIn("Afbeeldingsoptie uit deze pagina selecteren", app_js)
+        self.assertNotIn("data-option-crop-existing", app_js)
+        self.assertNotIn("data-option-crop-segment", app_js)
+        self.assertNotIn("detectAndAssignVisualOptions", app_js)
         self.assertIn("data-option-revision", app_js)
-        self.assertIn('<section class="analysis-options-editor" aria-label="Antwoordopties van vraag ', app_js)
-        self.assertIn("analysis-crop-selection", app_css)
-        self.assertIn("analysis-option-preview", app_css)
-        self.assertIn("final-answer-option-image", app_css)
-        self.assertIn("final-answer-option-image", app_js)
-        # Contextgroepkaarten in de rechter inspector moeten compact blijven.
+        self.assertIn("Gesloten antwoordcategorieën", app_js)
         self.assertIn(".stitched-inspector .context-group-card", app_css)
         self.assertIn("padding: 7px 9px !important;", app_css)
-        self.assertIn("question.question_type ===", app_js)
-        self.assertIn("hidden", app_js)
-        self.assertIn("editor.hidden = !['meerkeuze', 'gesloten'].includes(input.value)", app_js)
-        self.assertIn("Gesloten antwoordalternatieven", app_js)
-        self.assertIn("edgeZone = 48", app_js)
-        self.assertIn("imageScroll.scrollTop += Math.max(2, 14 * intensity)", app_js)
-        # De aanvullingreview gebruikte exam zonder het eerst op te halen.
         main_py = Path(main.__file__).read_text(encoding="utf-8")
         self.assertIn('exam = STORE.get_exam(exam_id)\n    if not exam:', main_py)
-        # De gecontroleerde CV-aanvulling moet als losse pagina-snippets
-        # beschikbaar worden in de definitieve snippetcontrole.
         self.assertIn('"cv_aanvulling": {"snippets": supplement_snippets}', main_py)
         self.assertIn("Snippets uit de CV-aanvulling", app_js)
         self.assertIn("result.cv_aanvulling?.snippets", app_js)
 
-
-    def test_image_option_data_round_trips_through_exam_storage(self):
-        # De uitsnede moet na een browservernieuwing of het opnieuw openen van
-        # de examenverwerker beschikbaar blijven. De bestaande JSON-evidence
-        # in SQLite bewaart de image-data zonder de bron-PDF te wijzigen.
+    def test_validated_multiple_choice_evidence_does_not_store_image_payloads(self):
         with tempfile.TemporaryDirectory() as tmp:
             store = Store(Path(tmp))
             store.create_exam("image-option-test", "Testexamen", [])
-            evidence = {"questions": [{
-                "question_number": 12,
-                "question_type": "meerkeuze",
-                "max_points": 1,
-                "options": [
-                    {"letter": "A", "text": "", "option_type": "afbeelding",
-                     "image_data": self.IMAGE},
-                ],
-                "reviewed": False,
-            }]}
+            evidence = validate_question_analysis(self._payload([
+                {"letter": "A", "text": "", "option_type": "afbeelding",
+                 "image_data": self.IMAGE},
+                {"letter": "B", "text": "oud"},
+            ]), {12})
             store.save_step_draft("image-option-test", "opgaven_analyse", evidence)
             restored = store.get_exam("image-option-test")["steps"]["opgaven_analyse"]["evidence"]
-        self.assertEqual(restored["questions"][0]["options"][0]["image_data"], self.IMAGE)
+        self.assertEqual(restored["questions"][0]["options"], [
+            {"letter": "A"}, {"letter": "B"}
+        ])
 
-    def test_removed_ocr_option_does_not_reappear_after_reopening(self):
-        # Een expliciet aangepaste optielijst is leidend. Anders zou een
-        # handmatig verwijderde OCR-hallucinatie bij heropenen terugkomen.
+    def test_removed_ocr_label_does_not_reappear_after_reopening(self):
         question = {"question_number": 12, "question_type": "meerkeuze",
                     "max_points": 1, "options": [
-                        {"letter": "A", "text": "OCR A"},
-                        {"letter": "B", "text": "OCR B"},
-                        {"letter": "C", "text": "OCR C"},
+                        {"letter": "A"}, {"letter": "B"}, {"letter": "C"},
                     ], "reviewed": False}
         saved = {"question_type": "meerkeuze", "max_points": 1,
-                 "options": [{"letter": "A", "text": "Handmatig behouden"}],
+                 "options": [{"letter": "A", "text": "oude inhoud"}],
                  "options_reviewed": True, "reviewed": False}
         main._merge_saved_question_analysis(question, saved)
-        self.assertEqual([item["letter"] for item in question["options"]], ["A"])
-        self.assertTrue(question["options_reviewed"])
+        self.assertEqual(question["options"], [{"letter": "A"}])
+        self.assertFalse(question["options_reviewed"])
 
 
 class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
@@ -1569,32 +1526,33 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
     def test_detect_unlabelled_wel_geen_pair(self):
         # Ongemarkeerde alternatieven zoals wel/geen conclusie moeten als
         # controleerbare opties worden voorgesteld, zonder antwoordlabel in PDF.
-        from examenverwerker.question_analysis import detect_options
-        options = detect_options("Onderbouw of er sprake is van wel een conclusie of geen conclusie.")
+        from examenverwerker.question_analysis import detect_closed_answer_options
+        options = detect_closed_answer_options("Onderbouw of er sprake is van wel een conclusie of geen conclusie.")
         self.assertEqual(options, [{"letter":"A", "text":"wel een conclusie"}, {"letter":"B", "text":"geen conclusie"}])
 
     def test_detect_unlabelled_ja_nee_and_juist_onjuist(self):
-        from examenverwerker.question_analysis import detect_options
-        self.assertEqual([o["text"] for o in detect_options("ja of nee")], ["ja", "nee"])
-        self.assertEqual([o["text"] for o in detect_options("juist of onjuist")], ["juist", "onjuist"])
+        from examenverwerker.question_analysis import detect_closed_answer_options
+        self.assertEqual([o["text"] for o in detect_closed_answer_options("ja of nee")], ["ja", "nee"])
+        self.assertEqual([o["text"] for o in detect_closed_answer_options("juist of onjuist")], ["juist", "onjuist"])
 
 
     def test_juist_onjuist_with_spaces_around_slash_is_closed_not_multiple_choice(self):
         # PDF-tekstextractie kan de slash met spaties weergeven. De gesloten
         # antwoordvorm moet prioriteit houden boven de twee optievoorstellen.
         text = "Is de uitspraak juist / onjuist?"
-        options = detect_options(text)
+        from examenverwerker.question_analysis import detect_closed_answer_options
+        options = detect_closed_answer_options(text)
         self.assertEqual([item["text"] for item in options], ["juist", "onjuist"])
-        question_type, reason = detect_question_type(text, options)
+        question_type, reason = detect_question_type(text, [])
         self.assertEqual(question_type, "gesloten")
         self.assertIn("juist/onjuist", reason)
         self.assertEqual(detect_closed_answer_form(text), "juist / onjuist")
 
     def test_detect_unlabelled_binary_options_with_whitespace_and_punctuation(self):
-        from examenverwerker.question_analysis import detect_options
+        from examenverwerker.question_analysis import detect_closed_answer_options
 
         # PDF-tekstextractie kan regeleinden en dubbele spaties invoegen.
-        options = detect_options("Kies de juiste uitspraak:\nwel een conclusie\n of geen conclusie")
+        options = detect_closed_answer_options("Kies de juiste uitspraak:\nwel een conclusie\n of geen conclusie")
         self.assertEqual([item["text"] for item in options],
                          ["wel een conclusie", "geen conclusie"])
 
@@ -1655,7 +1613,7 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
                 "zijn uit de resultaten in tabel 1.")
         expected = [{"letter":"A", "text":"wel een conclusie"},
                     {"letter":"B", "text":"geen conclusie"}]
-        self.assertEqual(detect_options(text), expected)
+        self.assertEqual(detect_options(text), [])
         from examenverwerker.question_analysis import detect_closed_answer_options
         self.assertEqual(detect_closed_answer_options(text), expected)
 
@@ -1663,8 +1621,8 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
         text = ("Noteer of de uitspraak wel een conclusie of geen conclusie "
                 "kan zijn uit de resultaten in tabel 1.")
         options = detect_options(text)
-        self.assertEqual(len(options), 2)
-        question_type, reason = detect_question_type(text, options)
+        self.assertEqual(options, [])
+        question_type, reason = detect_question_type(text, [])
         self.assertEqual(question_type, "gesloten")
         self.assertIn("wel/geen-paar", reason)
         self.assertEqual(detect_closed_answer_form(text), "wel een conclusie / geen conclusie")

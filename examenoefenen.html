@@ -57,6 +57,12 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .context-meta span,.question-tag{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:var(--bs-soft);color:#42664a;font-size:10px;font-weight:750}
 .context-meta span.context-count{background:#f2f4ee;color:#647163}
 .group-questions{display:grid;gap:15px;margin-top:17px}
+.context-question-flow{display:grid;gap:15px;margin-top:17px}
+fieldset.closed-response-row{display:block;min-width:0;margin:0;padding:10px;border:1px solid var(--bs-line);border-radius:8px;background:#fff}
+.closed-response-row legend{padding:0 4px;color:var(--bs-forest);font-size:12px;font-weight:750}
+.answer-options.closed-answer-options{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));margin-top:5px}
+.closed-answer-options .answer-option{justify-content:flex-start;min-height:38px}
+
 .question-item{padding:17px;border:1px solid var(--bs-line);border-radius:12px;background:#fff}
 .question-item:focus-within{border-color:#b9cda9;box-shadow:0 0 0 3px #b8dc6926}
 .question-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -215,7 +221,7 @@ function questionAnswered(q){
  return Boolean(String(value.response||"").trim());
 }
 function selectedQuestions(){return state.filteredGroups.flatMap(group=>group.questions);}
-function getCorrectChoice(q){return /^[A-F]$/.test(String(q.correctAnswerLetter||"").toUpperCase())?String(q.correctAnswerLetter).toUpperCase():"";}
+function getCorrectChoice(q){return /^[A-Z]$/.test(String(q.correctAnswerLetter||"").toUpperCase())?String(q.correctAnswerLetter).toUpperCase():"";}
 function pointsForQuestion(q){
  if(q.interactionType==="meerkeuze"&&q.correctAnswerLetter){
   const choice=state.answers[q.id]?.choice;
@@ -342,25 +348,28 @@ function renderQuestion(q,index){
  const answer=state.answers[q.id]||{},isMcq=q.interactionType==="meerkeuze",isClosed=q.interactionType==="gesloten";
  let answerUI="";
  if(isMcq){
+  const labels=Array.isArray(q.optionLabels)?q.optionLabels:[];
+  const count=Number(q.optionCount??labels.length);
   let choices="";
-  if(q.options&&q.options.length){
-   choices=q.options.map(option=>{
-    const letter=String(option.letter||"").toUpperCase();
-    const text=option.text|| (option.option_type==="afbeelding"?"Afbeelding in de opgave":"");
-    return '<label class="answer-option"><input type="radio" name="answer-'+esc(q.id)+'" value="'+esc(letter)+'" data-choice-radio '+(answer.choice===letter?"checked":"")+'><span class="answer-option-letter">'+esc(letter)+'</span><span class="answer-option-text">'+esc(text)+'</span></label>';
-   }).join("");
+  if(count>=2&&count<=26){
+   choices=Array.from({length:count},(_,index)=>String.fromCharCode(65+index)).map(letter=>
+    '<label class="answer-option"><input type="radio" name="answer-'+esc(q.id)+'" value="'+letter+'" data-choice-radio '+(answer.choice===letter?"checked":"")+'><span class="answer-option-letter">'+letter+'</span></label>'
+   ).join("");
   }else{
-   choices='<label class="answer-letter-entry">Antwoordletter <input type="text" maxlength="1" autocomplete="off" placeholder="A–F" value="'+esc(answer.choice||"")+'" data-choice-text></label>';
+   choices='<label class="answer-letter-entry">Antwoordletter <input type="text" maxlength="1" autocomplete="off" placeholder="A–Z" value="'+esc(answer.choice||"")+'" data-choice-text></label>';
   }
-  answerUI='<section class="answer-panel"><h4>Kies je antwoord</h4><div class="answer-options" role="group" aria-label="Antwoordmogelijkheden bij vraag '+Number(q.number)+'">'+choices+'</div><div class="answer-feedback" data-feedback '+(answer.choice?"":"hidden")+'></div><div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(answer.choice?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">'+(q.correctAnswerLetter?"Je keuze wordt automatisch gecontroleerd.":"Je keuze wordt opgeslagen; vergelijk met het antwoordmodel.")+'</span></div>'+answerModelMarkup(q)+'</section>';
+  answerUI='<section class="answer-panel"><h4>Kies je antwoord</h4><p class="answer-hint">Kies de letter die bij het juiste alternatief in de oorspronkelijke examenafbeelding hoort.</p><div class="answer-options" role="group" aria-label="Antwoordletters bij vraag '+Number(q.number)+'">'+choices+'</div><div class="answer-feedback" data-feedback '+(answer.choice?"":"hidden")+'></div><div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(answer.choice?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">'+(q.correctAnswerLetter?"Je keuze wordt automatisch gecontroleerd.":"Je keuze wordt opgeslagen; vergelijk met het antwoordmodel.")+'</span></div>'+answerModelMarkup(q)+'</section>';
  }else{
   const structuredClosed=isClosed&&q.closedAnswerForm&&Number.isInteger(q.closedAnswerItemCount)&&q.closedAnswerItemCount>0;
-  const choices=structuredClosed?q.closedAnswerForm.split(/\s\/\s/):[];
+  const choices=isClosed&&q.closedAnswerForm?q.closedAnswerForm.split(/\s\/\s/).map(value=>value.trim()).filter(Boolean):[];
   const saved=Array.isArray(answer.response)?answer.response:[];
+  const closedChoicesMarkup=(index,current)=>'<div class="answer-options closed-answer-options" role="radiogroup" aria-label="'+(index===null?"Antwoordcategorieën":"Antwoord voor nummer "+(index+1))+'">'+choices.map((choice,choiceIndex)=>'<label class="answer-option"><input type="radio" name="closed-'+esc(q.id)+'-'+(index===null?"single":index)+'" value="'+esc(choice)+'" data-closed-radio '+(index===null?'data-closed-single':'data-closed-index="'+index+'"')+' '+(current===choice?"checked":"")+'><span>'+esc(choice)+'</span></label>').join("")+'</div>';
   const responseMarkup=structuredClosed
-   ?'<div class="closed-response-list" role="group" aria-label="Antwoorden per genummerde uitspraak">'+Array.from({length:q.closedAnswerItemCount},(_,i)=>'<div class="closed-response-row"><label for="closed-'+esc(q.id)+'-'+(i+1)+'">Nummer '+(i+1)+'</label><select id="closed-'+esc(q.id)+'-'+(i+1)+'" data-closed-response aria-label="Antwoord voor nummer '+(i+1)+'"><option value="">Kies een antwoord</option>'+choices.map(choice=>'<option value="'+esc(choice)+'" '+(saved[i]===choice?"selected":"")+'>'+esc(choice)+'</option>').join("")+'</select></div>').join("")+'</div>'
-   :'<textarea data-response placeholder="'+esc(isClosed&&q.closedAnswerForm?"Antwoordvorm: "+q.closedAnswerForm:"Noteer hier je antwoord voordat je het antwoordmodel opent…")+'">'+esc(typeof answer.response==="string"?answer.response:"")+'</textarea>';
-  const hint=structuredClosed?'<p class="answer-hint">Kies voor ieder genummerd onderdeel één antwoord.</p>':(isClosed&&q.closedAnswerForm?'<p class="answer-hint">Antwoordvorm: '+esc(q.closedAnswerForm)+'</p>':"");
+   ?'<div class="closed-response-list" role="group" aria-label="Antwoorden per genummerde uitspraak">'+Array.from({length:q.closedAnswerItemCount},(_,i)=>'<fieldset class="closed-response-row"><legend>Nummer '+(i+1)+'</legend>'+closedChoicesMarkup(i,saved[i]||"")+'</fieldset>').join("")+'</div>'
+   :isClosed&&choices.length>=2
+    ?closedChoicesMarkup(null,typeof answer.response==="string"?answer.response:"")
+    :'<textarea data-response placeholder="'+esc(isClosed&&q.closedAnswerForm?"Antwoordvorm: "+q.closedAnswerForm:"Noteer hier je antwoord voordat je het antwoordmodel opent…")+'">'+esc(typeof answer.response==="string"?answer.response:"")+'</textarea>';
+  const hint=structuredClosed?'<p class="answer-hint">Kies voor ieder genummerd onderdeel één antwoord.</p>':(isClosed&&choices.length>=2?'<p class="answer-hint">Kies één van de antwoordcategorieën.</p>':(isClosed&&q.closedAnswerForm?'<p class="answer-hint">Antwoordvorm: '+esc(q.closedAnswerForm)+'</p>':""));
   answerUI='<section class="answer-panel"><h4>'+(isClosed?"Jouw antwoord · gesloten vraag":"Jouw antwoord")+'</h4>'+hint+responseMarkup+'<div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(questionAnswered(q)?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">Het antwoordmodel wordt zichtbaar nadat je alle onderdelen hebt ingevuld.</span></div>'+answerModelMarkup(q)+'</section>';
  }
  const typeLabel=isMcq?"Meerkeuzevraag":isClosed?"Gesloten vraag":"Open vraag";
@@ -372,7 +381,7 @@ function renderQuestion(q,index){
  const images=(q.questionImages||[]).map((item,i)=>'<a class="fragment-image-link" href="'+esc(item.url)+'" target="_blank" rel="noopener" aria-label="Open vraagfragment op ware grootte"><img src="'+esc(item.url)+'" alt="Origineel examenfragment bij '+esc(q.level.toUpperCase())+' '+q.year+' tijdvak '+q.period+', vraag '+q.number+(q.questionImages.length>1?", deel "+(i+1):"")+'" loading="lazy"></a>').join("");
  const imageLinks=(q.questionImages||[]).map(item=>'<a href="'+esc(item.url)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a>').join(" · ");
  const pageText=q.sourcePages?.length?"Bronpagina"+(q.sourcePages.length===1?" ":"'s ")+q.sourcePages.join(", "):"Oorspronkelijk vraagfragment";
- return '<article class="question-item" data-question-id="'+esc(q.id)+'" data-type="'+esc(q.interactionType)+'" data-level="'+esc(q.level)+'" data-year="'+q.year+'" data-period="'+q.period+'" data-theme="'+esc(c.theme||"")+'" data-concept="'+esc(c.concept||"")+'">'+
+ return '<article class="question-item" data-question-id="'+esc(q.id)+'" data-question-number="'+Number(q.number)+'" data-type="'+esc(q.interactionType)+'" data-level="'+esc(q.level)+'" data-year="'+q.year+'" data-period="'+q.period+'" data-theme="'+esc(c.theme||"")+'" data-concept="'+esc(c.concept||"")+'">'+
   '<div class="question-heading"><h3>Vraag '+Number(q.number)+'</h3><span class="question-points">'+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+'</span></div>'+
   tags+'<figure class="question-fragment">'+images+'<figcaption>Examenopgave · '+esc(q.level.toUpperCase())+' '+q.year+' · tijdvak '+q.period+' · '+esc(pageText)+(imageLinks?' · '+imageLinks:'')+'</figcaption></figure>'+
   '<div class="question-source">'+sourceLinks(q)+'</div>'+answerUI+'</article>';
@@ -388,16 +397,40 @@ function render(){
  const group=state.filteredGroups[state.currentIndex],index=state.currentIndex+1;
  const pages=unique(group.context.source_pages||[]);
  const meta='<div class="context-meta"><span>'+esc(group.level.toUpperCase())+'</span><span>'+group.year+'</span><span>Tijdvak '+group.period+'</span><span class="context-count">'+group.questions.length+' relevante '+(group.questions.length===1?"vraag":"vragen")+'</span>'+(pages.length?'<span>Bronpagina'+(pages.length===1?" ":"’s ")+pages.join(", ")+'</span>':"")+'</div>';
- const contextImages=(group.context.fragments||[]).map((fragment,i)=>'<figure class="context-fragment"><a class="fragment-image-link" href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener" aria-label="Open contextafbeelding op ware grootte"><img src="'+esc(fragment.imageUrl)+'" alt="Context bij '+esc(group.context.title)+'" loading="lazy"></a><figcaption>'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></figcaption></figure>').join("");
+ const selectedQuestionNumbers=new Set(group.questions.map(question=>Number(question.number)));
+ const contextFragments=(group.context.fragments||[]).filter(fragment=>{
+  const numbers=fragment.questionNumbers||fragment.question_numbers||[];
+  return !numbers.length||numbers.some(number=>selectedQuestionNumbers.has(Number(number)));
+ });
+ const contextImageMarkup=fragment=>'<figure class="context-fragment" data-context-question-numbers="'+esc((fragment.questionNumbers||fragment.question_numbers||[]).join(","))+'"><a class="fragment-image-link" href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener" aria-label="Open contextafbeelding op ware grootte"><img src="'+esc(fragment.imageUrl)+'" alt="Context bij '+esc(group.context.title)+'" loading="lazy"></a><figcaption>'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></figcaption></figure>';
+ const contextFlow=[];
+ const lastContextIndex=new Map();
+ contextFragments.forEach((fragment,index)=>{
+  const numbers=fragment.questionNumbers||fragment.question_numbers||[];
+  numbers.forEach(number=>lastContextIndex.set(Number(number),index));
+ });
+ const renderedQuestions=new Set();
+ contextFragments.forEach((fragment,index)=>{
+  contextFlow.push(contextImageMarkup(fragment));
+  group.questions.filter(question=>lastContextIndex.get(Number(question.number))===index)
+   .sort((a,b)=>Number(a.number)-Number(b.number))
+   .forEach(question=>{
+    contextFlow.push(renderQuestion(question));
+    renderedQuestions.add(question.id);
+   });
+ });
+ group.questions.filter(question=>!renderedQuestions.has(question.id))
+  .sort((a,b)=>Number(a.number)-Number(b.number))
+  .forEach(question=>contextFlow.push(renderQuestion(question)));
+ const contextQuestionFlow=contextFlow.join("");
  const opgavenDocument=(group.sourceDocuments||[]).find(document=>document.type==="opgaven");
  const contextPageLinks=opgavenDocument?(pages.length?pages.map(page=>'<a href="'+esc(opgavenDocument.url+"#page="+page)+'" target="_blank" rel="noopener">Volledige examenpagina '+page+' ↗</a>').join('<span aria-hidden="true">·</span>'):'<a href="'+esc(opgavenDocument.url)+'" target="_blank" rel="noopener">Volledig opgavenboekje (PDF) ↗</a>'):"";
  const contextSourceLabel=pages.length?"Volledige contextpagina’s:":"Volledige examenbron:";
  const contextSourceMarkup=contextPageLinks?'<div class="context-source-links"><span>'+contextSourceLabel+'</span>'+contextPageLinks+'</div>':"";
- const questions=group.questions.map(renderQuestion).join("");
  const contextNumber=Number((group.id.match(/-context-(\d+)$/)||[])[1]||index);
  const contextDescription=group.context.description?'<p class="context-description">'+esc(group.context.description)+'</p>':"";
  const contextKicker=group.level.toUpperCase()+" · "+group.year+" · Tijdvak "+group.period+" · Opgave "+contextNumber;
- $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'"><header class="context-group-heading"><div class="context-kicker">'+esc(contextKicker)+'</div><h2>'+esc(group.context.title)+'</h2>'+contextDescription+meta+'</header><div class="context-fragments">'+contextImages+'</div>'+contextSourceMarkup+'<div class="group-questions">'+questions+'</div></article>';
+ $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'"><header class="context-group-heading"><div class="context-kicker">'+esc(contextKicker)+'</div><h2>'+esc(group.context.title)+'</h2>'+contextDescription+meta+'</header>'+contextSourceMarkup+'<div class="context-question-flow">'+contextQuestionFlow+'</div></article>';
  bindQuestionControls(group);updateDotStates();
 }
 function scrollToContextStart(){
@@ -435,17 +468,31 @@ function bindQuestionControls(group){
    });
    setFeedback(q,card);
   }else{
-   const closedSelects=[...card.querySelectorAll("[data-closed-response]")];
-   if(closedSelects.length){
-    const collect=()=>closedSelects.map(select=>select.value);
-    closedSelects.forEach(select=>select.addEventListener("change",()=>{
-     saveAnswer(q.id,{type:"gesloten",response:collect()});updateModelButton(q,card);updateProgress();updateDotStates();
+   const closedRadios=[...card.querySelectorAll("[data-closed-radio]")];
+   if(closedRadios.length){
+    closedRadios.forEach(input=>input.addEventListener("change",()=>{
+     if(input.hasAttribute("data-closed-single")){
+      saveAnswer(q.id,{type:"gesloten",response:input.value});
+     }else{
+      const response=Array.isArray(state.answers[q.id]?.response)?[...state.answers[q.id].response]:Array(q.closedAnswerItemCount).fill("");
+      response[Number(input.dataset.closedIndex)]=input.value;
+      saveAnswer(q.id,{type:"gesloten",response});
+     }
+     updateModelButton(q,card);updateProgress();updateDotStates();
     }));
    }else{
-    const textarea=card.querySelector("[data-response]");
-    textarea.addEventListener("input",()=>{
-     saveAnswer(q.id,{type:q.interactionType,response:textarea.value});updateModelButton(q,card);updateProgress();updateDotStates();
-    });
+    const closedSelects=[...card.querySelectorAll("[data-closed-response]")];
+    if(closedSelects.length){
+     const collect=()=>closedSelects.map(select=>select.value);
+     closedSelects.forEach(select=>select.addEventListener("change",()=>{
+      saveAnswer(q.id,{type:"gesloten",response:collect()});updateModelButton(q,card);updateProgress();updateDotStates();
+     }));
+    }else{
+     const textarea=card.querySelector("[data-response]");
+     textarea.addEventListener("input",()=>{
+      saveAnswer(q.id,{type:q.interactionType,response:textarea.value});updateModelButton(q,card);updateProgress();updateDotStates();
+     });
+    }
    }
   }
   const modelButton=card.querySelector("[data-show-model]");
@@ -479,11 +526,25 @@ async function loadDataset(){
   if(totals.unclassifiedQuestionCount!==dataset.questions.filter(question=>question.classification?.status!=="classified").length)throw new Error("Het aantal niet-gerubriceerde vragen komt niet overeen met de gegevens.");
   if(totals.classifiedQuestionCount!==dataset.questions.filter(question=>question.classification?.status==="classified").length)throw new Error("Het aantal gerubriceerde vragen komt niet overeen met de gegevens.");
   const examsById=new Map(dataset.exams.map(exam=>[exam.examId,exam]));
+  // Schema 2.0: meerkeuzeopties worden in de leerlingruntime uitsluitend als labels en aantal gebruikt.
   const questionById=new Map();
   dataset.questions.forEach(question=>{
    const exam=examsById.get(question.examId);
    if(!exam)throw new Error("Examenmetadata ontbreekt voor "+question.examId+".");
-   questionById.set(question.id,{...question,sourceDocuments:exam.sourceDocuments||[],theme:question.classification.theme,concept:question.classification.concept,end:question.classification.end,type:question.interactionType});
+   const normalized={...question,sourceDocuments:exam.sourceDocuments||[],theme:question.classification.theme,concept:question.classification.concept,end:question.classification.end,type:question.interactionType};
+   if(question.interactionType==="meerkeuze"){
+    const legacyLabels=(question.options||[]).map(option=>String(option.letter||"").toUpperCase()).filter(letter=>/^[A-Z]$/.test(letter));
+    const labels=Array.isArray(question.optionLabels)?question.optionLabels:legacyLabels;
+    const count=Number(question.optionCount??labels.length);
+    if(!Number.isInteger(count)||count<0||count>26)throw new Error("Ongeldig aantal antwoordlabels bij "+question.id+".");
+    const validSequence=count>=2&&labels.length===count&&labels.join("")==="ABCDEFGHIJKLMNOPQRSTUVWXYZ".slice(0,count);
+    normalized.optionCount=validSequence?count:0;
+    normalized.optionLabels=validSequence?Array.from({length:count},(_,index)=>String.fromCharCode(65+index)):[];
+   }
+   // Antwoordoptieteksten en -afbeeldingen zijn geen aparte websitegegevens.
+   // De volledige oorspronkelijke vraagafbeelding blijft de bronweergave.
+   delete normalized.options;
+   questionById.set(question.id,normalized);
   });
   const groups=dataset.contextGroups.map(raw=>{
    const questions=raw.questionIds.map(id=>questionById.get(id));

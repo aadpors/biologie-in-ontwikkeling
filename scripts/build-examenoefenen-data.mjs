@@ -75,6 +75,11 @@ const interactionTypeOverrides = {
   // the correction model requires a reason, so this is an open response.
   "vwo-2025-t2-q24": "open"
 };
+const multipleChoiceOptionCountOverrides = {
+  // Visueel gecontroleerd: de afbeeldingsopties bij HAVO 2026-I vraag 41
+  // zijn gelabeld A-D, maar staan niet als tekst in de PDF-tekstlaag.
+  "b2fdee7aa9f3e3a51f34": { "41": 4 }
+};
 const closedAnswerFormOverrides = {
   "0f7289667395649db252": {
     11: "juist / onjuist",
@@ -315,7 +320,19 @@ const publishedExamContent = sourceExams.map(exam => ({
   ].map(key => [key, exam.steps?.[key]?.evidence || null]))
 }));
 const publishedFingerprint = createHash("sha256")
-  .update(JSON.stringify({ exams: publishedExamContent, files: publishedFiles, rubricSha: gitBlobSha(rubricText), contextTitlesSha: gitBlobSha(contextTitlesText) }))
+  .update(JSON.stringify({
+    exams: publishedExamContent,
+    files: publishedFiles,
+    rubricSha: gitBlobSha(rubricText),
+    contextTitlesSha: gitBlobSha(contextTitlesText),
+    manualOverridesSha: gitBlobSha(JSON.stringify({
+      selectedQuestionOverrides,
+      interactionTypeOverrides,
+      multipleChoiceOptionCountOverrides,
+      closedAnswerFormOverrides,
+      closedAnswerItemCountOverrides
+    }))
+  }))
   .digest("hex");
 
 const exams = [];
@@ -486,18 +503,35 @@ for (const exam of sourceExams) {
     }).filter(Number.isInteger).sort((a, b) => a - b);
 
     const answerText = String(answer.answer_text ?? "");
-    const answerLetter = /^[A-F]$/i.test(answerText.trim()) ? answerText.trim().toUpperCase() : null;
+    const answerLetter = /^[A-Z]$/i.test(answerText.trim()) ? answerText.trim().toUpperCase() : null;
     const options = analysis.options || [];
+    const detectedClosedForm = options
+      .map(option => String(option.text || "").trim())
+      .filter(Boolean)
+      .join(" / ");
+    const interactionTypeKey = metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number);
     let interactionType;
-    if (options.length >= 2 || (answer.answer_kind === "meerkeuze" && answerLetter)) {
+    if (analysis.question_type === "meerkeuze" || (answer.answer_kind === "meerkeuze" && answerLetter)) {
       interactionType = "meerkeuze";
     } else if (analysis.question_type === "gesloten" || answer.answer_kind === "gesloten" || analysis.closed_answer_form) {
       interactionType = "gesloten";
     } else {
       interactionType = "open";
     }
-    interactionType = interactionTypeOverrides[metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number)] || interactionType;
-
+    interactionType = interactionTypeOverrides[interactionTypeKey] || interactionType;
+    const detectedLabels = interactionType === "meerkeuze"
+      ? [...new Set(options.map(option => String(option.letter || "").toUpperCase())
+          .filter(letter => /^[A-Z]$/.test(letter)))].sort()
+      : [];
+    const optionLabels = detectedLabels.length >= 2 &&
+      detectedLabels.join("") === "ABCDEFGHIJKLMNOPQRSTUVWXYZ".slice(0, detectedLabels.length)
+        ? detectedLabels
+        : [];
+    const optionCount = optionLabels.length ||
+      Number(multipleChoiceOptionCountOverrides[examKey]?.[number] || 0);
+    const publishedOptionLabels = Array.from({ length: optionCount }, (_, index) =>
+      String.fromCharCode(65 + index)
+    );
     const rubricKey = (metadata.level === "havo" ? "ha" : "vw") +
       String(metadata.year).slice(-2) + "t" + metadata.period + "-" + number;
     const rubricItem = rubricAssignments.get(Number(number)) || rubricByKey.get(rubricKey);
@@ -533,11 +567,13 @@ for (const exam of sourceExams) {
       questionType: analysis.question_type || null,
       answerKind: answer.answer_kind || null,
       interactionType,
-      closedAnswerForm: analysis.closed_answer_form || closedAnswerFormOverrides[examKey]?.[number] || null,
+      closedAnswerForm: analysis.closed_answer_form ||
+        closedAnswerFormOverrides[examKey]?.[number] ||
+        (interactionType === "gesloten" ? detectedClosedForm || null : null),
       closedAnswerItemCount: interactionType === "gesloten" ? (closedAnswerItemCountOverrides[examKey]?.[number] ?? null) : null,
       maxPoints: analysis.max_points ?? answer.opgaven_max_points ?? answer.cv_max_points ?? null,
-      options,
-      optionsReviewed: Boolean(analysis.options_reviewed),
+      optionLabels: publishedOptionLabels,
+      optionCount,
       answerText,
       cvMaxPoints: answer.cv_max_points ?? null,
       opgavenMaxPoints: answer.opgaven_max_points ?? null,
@@ -608,7 +644,7 @@ assert.equal(documentCounts.opgaven, exams.length, "Niet ieder gepubliceerd exam
 assert.equal(documentCounts.correctievoorschrift, exams.length, "Niet ieder gepubliceerd examen heeft een correctievoorschrift");
 
 const bundle = {
-  schemaVersion: "1.0",
+  schemaVersion: "2.0",
   dataVersion: process.env.EXAM_DATA_VERSION || (new Date().toISOString().slice(0, 10) + "-" + sourceCommit.slice(0, 7)),
   source: {
     repository,

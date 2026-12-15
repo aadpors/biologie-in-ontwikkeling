@@ -36,7 +36,7 @@ for (const year of discoveredExamYears) {
 const sourceDataset = JSON.parse(fs.readFileSync('exam-data/bioscope-examenoefenen.json', 'utf8'));
 const sourceTotals = sourceDataset.totals || {};
 const officialContextTitles = JSON.parse(fs.readFileSync('scripts/exam-context-titles.json', 'utf8'));
-assert.equal(sourceDataset.schemaVersion, '1.0', 'Onbekende schema-versie van de oefendatabase');
+assert.ok(['1.0', '2.0'].includes(sourceDataset.schemaVersion), 'Onbekende schema-versie van de oefendatabase');
 assert.equal(sourceDataset.source.branch, 'bouw/examenverwerker-0.19-voorzichtig', 'De oefendatabase moet uit de vaste Examenverwerker-synchronisatiebranch komen');
 assert.match(sourceDataset.source.commit || '', /^[0-9a-f]{40}$/i, 'De broncommit moet exact vastgelegd zijn');
 assert.ok(Number.isInteger(sourceDataset.source.manifestFileCount) && sourceDataset.source.manifestFileCount > 0,
@@ -71,8 +71,20 @@ for (const question of sourceDataset.questions) {
   ].includes(question.classification.source),
     question.id + ': rubricering heeft geen toegestane gecontroleerde herkomst');
   if (question.correctAnswerLetter) {
-    assert.ok(question.interactionType === 'meerkeuze' && /^[A-F]$/.test(question.correctAnswerLetter),
+    assert.ok(question.interactionType === 'meerkeuze' && /^[A-Z]$/.test(question.correctAnswerLetter),
       question.id + ': automatische nakijking mag alleen een eenduidige antwoordletter gebruiken');
+  }
+}
+if (sourceDataset.schemaVersion === '2.0') {
+  for (const question of sourceDataset.questions.filter(item => item.interactionType === 'meerkeuze')) {
+    const count = question.optionCount;
+    const labels = question.optionLabels;
+    assert.ok(Number.isInteger(count) && (count === 0 || (count >= 2 && count <= 26)),
+      question.id + ': meerkeuzevraag mist een geldig aantal antwoordlabels');
+    assert.ok(Array.isArray(labels) && labels.join('') === 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.slice(0, count),
+      question.id + ': meerkeuzevraag moet een volledige letterreeks A-Z of een lege reeks bij onzekere detectie publiceren');
+    assert.ok(!Object.hasOwn(question, 'options'),
+      question.id + ': optie-inhoud mag niet in de nieuwe oefendatabase worden gepubliceerd');
   }
 }
 assert.equal(sourceQuestionById.size, sourceDataset.questions.length, 'Niet alle vragen hebben een uniek ID');

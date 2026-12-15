@@ -466,7 +466,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn('@app.post("/api/exams/{exam_id}/question-analysis/closed-options")', backend)
         # De route in main.py roept de herkenner aan; de helper zelf staat
         # in question_analysis.py. Controleer beide schakels op de juiste plek.
-        self.assertIn("detect_closed_answer_options(text)", backend)
+        self.assertIn('detect_closed_answer_options(text + "\\n" + bold_text)', backend)
         self.assertIn("def detect_closed_answer_options", analysis)
 
     def test_closed_question_options_are_visible_and_reviewed(self):
@@ -475,11 +475,12 @@ class FrontendBugfixContractTests(unittest.TestCase):
         # optiegegevens als meerkeuze, maar hebben een eigen uitleg in de UI.
         self.assertIn("['meerkeuze', 'gesloten'].includes(question.question_type)", js)
         self.assertIn("!['meerkeuze', 'gesloten'].includes(input.value)", js)
-        self.assertIn("Gesloten antwoordalternatieven", js)
-        self.assertIn("type === 'gesloten' && options.length > 0", js)
+        self.assertIn("Gesloten antwoordcategorieën", js)
+        self.assertIn("type === 'gesloten' && options.length", js)
         # De wijziging van vraagtype verbergt of vervangt geen bestaande opties.
         self.assertIn("optionState.get(number)", js)
-        self.assertIn("Bestaande, eventueel handmatig aangepaste opties blijven in optionState.", js)
+        self.assertIn("question.question_type === 'meerkeuze'", js)
+        self.assertIn("text:String(option.text || '')", js)
 
     def test_stitched_scroll_sync_uses_document_fragment_anchors_not_percentages(self):
         js = APP_JS.read_text(encoding="utf-8")

@@ -177,3 +177,34 @@ class StorageTests(unittest.TestCase):
             self.assertEqual(exam["steps"]["publicatie"]["status"], "pending")
             self.assertEqual(exam["published"], 0)
             self.assertIsNone(exam["published_at"])
+
+    def test_preserve_step_evidence_field_keeps_approval_and_existing_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Store(Path(tmp))
+            store.create_exam("012345abcdef", "Biologie vwo 2026 tv2", [])
+            original = {
+                "questions": [{"question_number": 4, "question_type": "meerkeuze",
+                               "options": [{"letter": "A", "text": "oude correctie"}]}],
+                "reviewed_count": 1,
+                "reviewed_all_questions": True,
+            }
+            store.complete_step("012345abcdef", "opgaven_analyse", original)
+
+            archived = {"4": [{"letter": "A", "text": "oude correctie"}]}
+            self.assertTrue(store.preserve_step_evidence_field(
+                "012345abcdef", "opgaven_analyse", "legacy_multiple_choice_options", archived
+            ))
+            exam = store.get_exam("012345abcdef")
+            step = exam["steps"]["opgaven_analyse"]
+            self.assertEqual(step["status"], "complete")
+            self.assertEqual(step["evidence"]["questions"], original["questions"])
+            self.assertEqual(step["evidence"]["legacy_multiple_choice_options"], archived)
+
+            self.assertFalse(store.preserve_step_evidence_field(
+                "012345abcdef", "opgaven_analyse", "legacy_multiple_choice_options",
+                {"4": [{"letter": "A", "text": "andere tekst"}]},
+            ))
+            self.assertEqual(
+                store.get_exam("012345abcdef")["steps"]["opgaven_analyse"]["evidence"]["legacy_multiple_choice_options"],
+                archived,
+            )

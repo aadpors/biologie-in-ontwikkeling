@@ -231,3 +231,82 @@ De grotere weergave van stap 3 en automatische bibliotheekverversing na remote h
 - Op de mergecommit is via de beschikbare workflow-runcontrole nog geen nieuwe push-workflowrun zichtbaar. De groene PR-controles gelden voor de exact gemergde headcommit; een nieuwe post-merge run is nog niet bevestigd.
 - `main` bevat nu dus 0.19.46. De gebruiker kan het pakket in een afzonderlijke map testen; behoud de bestaande installatie en databestanden totdat herstel en synchronisatie zijn bevestigd.
 - PR #54 (afgeschermde beheeromgeving) blijft afzonderlijk open en mag pas worden samengevoegd na de echte browserlogin- en autorisatietest door de gebruiker.
+
+
+
+### 2026-12-15 — PR #61: meerkeuze als labels, gesloten categorieën als tekst
+
+**Ontwikkelbranch:** `refactor/examenverwerker-0.19.49-option-labels`  
+**Versie:** Examenverwerker 0.19.49  
+**Basis:** PR #60-branch met de afzonderlijke correctie voor genummerde `stijgen/dalen`-vragen. PR #61 vervangt PR #60 en bundelt die correctie met de bredere herziening. `main` is nog niet gewijzigd.
+
+#### Vastgelegde ontwerpkeuzes
+- Meerkeuze: alleen een volledige opeenvolgende reeks labels A-Z en het aantal opties vastleggen. Geen OCR van optie-inhoud, geen afbeeldingsextractie en geen handmatige afbeeldingskoppeling per optie.
+- Matrixvragen, grafieken en gedeelde tijdassen blijven als één volledige vraagafbeelding behouden.
+- Stap 4 toont een aantalveld (2-26) als correctiemogelijkheid wanneer labels niet volledig zijn herkend.
+- Gesloten vragen: vraagstelling blijft leidend voor het vraagtype; vetgedrukte PDF-spans worden aanvullend uitgelezen voor gesloten antwoordcategorieën. Deze categorieën blijven tekstueel controleerbaar.
+- De eerdere herkenning van genummerde `stijgen/dalen`-opdrachten blijft onderdeel van de branch.
+- Oefenmodule: voor meerkeuze worden de letters A, B, C enzovoort als radio-/keuzeknoppen getoond; de volledige vraagafbeelding blijft erboven staan.
+- Publicatiedataset schema 2.0: meerkeuzevragen krijgen uitsluitend `optionLabels` en `optionCount`; oude `options`-velden worden bij het laden alleen als tijdelijke compatibiliteitsbron gebruikt en daarna uit het runtime-vraagobject verwijderd.
+- De publicatieworkflow wordt gedwongen opnieuw te bouwen bij een schemawijziging, ook als de onderliggende examendatafingerprint niet veranderde.
+
+#### Gewijzigde onderdelen
+- `question_analysis.py`: labeldetectie A-Z, meerkeuzevoorrang bij expliciete labels, label-only validatie, geen automatische visuele antwoorduitsneden.
+- `question_fragments.py`: aparte extractie van vetgedrukte PDF-spans.
+- `main.py`: geeft bold spans door bij gewone en gestitchte vraagselecties; gesloten-optiesherkenning gebruikt die aanvullende tekst.
+- `static/app.js`: stap 4 biedt alleen aantalbeheer voor meerkeuze en tekstcategoriebeheer voor gesloten vragen; oude uitsnijdingsbediening verwijderd.
+- `scripts/build-examenoefenen-data.mjs`, `examenoefenen.html` en de publicatieworkflow: label-/aantalstructuur en aanklikbare antwoordletters.
+- Regressietests voor A-G, matrixvragen, afbeelding- en grafiekvragen, vetgedrukte categorieën, open-vraagbescherming en websitebediening.
+
+#### Gegevensveiligheid en rollback
+- Geen database, bron-PDF, opgeslagen fragmentselectie, handmatige grens, reviewstatus of synchronisatiebranch gewijzigd.
+- Geen bestaande examenafbeeldingen aangepast of opnieuw uitgesneden.
+- PR blijft concept totdat de volledige Python-, JavaScript-, Windows-start-, portable-build-, website- en Chromium-controles slagen.
+- Vóór samenvoegen is rollback eenvoudig: PR sluiten; `main` is onaangeroerd.
+- Na een eventuele squash-merge: revert de squash-mergecommit via GitHub (of `git revert <merge-commit>`); de publicatieworkflow herbouwt de dataset op basis van de teruggezette code. De synchronisatiebranch en lokale examendata blijven buiten die rollback.
+- Bestaande dataset wordt pas na een geslaagde merge door de publicatieworkflow vervangen; schema 2.0 is expliciet in de workflowdetectie opgenomen.
+
+**Nog te valideren:** de tests en de echte browsercontrole moeten bevestigen dat meerkeuzevragen met A-C, A-D, A-G en beeldopties correct renderen, en dat vetgedrukte antwoordcategorieën geen gewone open vragen naar gesloten omzetten.
+
+ 
+#### Voortgangsnotitie 18:27 CET
+- De stap-4-herziening bewaart oude handmatige meerkeuzegegevens in de bestaande opslag, zodat rollback en historische correcties mogelijk blijven. De nieuwe interface gebruikt bij meerkeuze uitsluitend labels en aantallen; nieuwe validatie- en publicatiegegevens bevatten geen optie-inhoud of afbeeldingsuitsneden. De leerlingruntime verwijdert legacy-optie-inhoud uit het runtime-vraagobject.
+- De servervalidatie accepteert bij meerkeuze alleen labels A-Z in een aaneengesloten reeks vanaf A. Een onvolledige of niet-aaneengesloten reeks wordt niet stilzwijgend omgezet in een verkeerd aantal.
+- Bij grafiek-/diagramvragen wordt OCR zo nodig aanvullend gebruikt om labels te tellen, ook als de PDF-tekstlaag al een gedeeltelijke reeks bevat. OCR wordt niet gebruikt om afzonderlijke antwoordafbeeldingen te knippen.
+- Vetgedrukte PDF-spans worden gebruikt als categorievoorstel bij vraagtypen die al als gesloten zijn herkend; bij een gewone open vraag leiden vetgedrukte woorden niet automatisch tot een gesloten vraag. Bij een genummerde classificatie-instructie mogen de bold spans ook een gesloten voorstel ondersteunen.
+- Nieuwe regressies controleren het terugbrengen van oude opgeslagen beeld-/tekstopties tot labels, A-G, niet-aaneengesloten reeksen, vetgedrukte categorieën en open-vraagbescherming.
+- De website-runtime controleert ook oude schema-1.0-data op een volledige letterreeks voordat knoppen worden getoond; bij twijfel toont hij geen onjuiste A/B-reeks maar een handmatige antwoordletterinvoer.
+- Laatste commit op de branch op dit moment: 81998dfe9e254aeebf5154cba2f472dd8ed00155. PR #61 staat open en is niet samengevoegd. Main en de examen-synchronisatiebranch zijn ongewijzigd.
+- Volledige CI voor deze laatste commit is gestart maar staat nog in de wachtrij. Geen installatiepakket of publicatie is gemaakt.
+
+
+#### Voortgangsnotitie — oefenmodule: gesloten selectiebolletjes en contextvolgorde
+- Gesloten vragen met een gecontroleerde antwoordvorm tonen nu aanklikbare radioknoppen in plaats van een vrije tekstinvoer of keuzelijst.
+- Bij een gesloten vraag met meerdere genummerde onderdelen wordt per onderdeel een eigen radiogroep getoond. De antwoordcategorieën uit `closedAnswerForm` worden als labels gebruikt. Antwoorden blijven per onderdeel in de bestaande lokale voortgangsopslag bewaard; het antwoordmodel wordt pas ontgrendeld als alle onderdelen zijn ingevuld.
+- Voor gesloten vragen zonder bruikbare categorieën blijft de bestaande tekstinvoer als terugvaloptie beschikbaar.
+- De volgorde van context en vragen is aangepast. De publicatiedataset koppelt elk contextfragment al aan de vraag-/vraagnummers waarvoor het fragment geldt. De leerlingweergave gebruikt die bronkoppeling: contextfragment, bijbehorende vraag of vragen, volgend contextfragment, enzovoort. Een vraag die bij meerdere fragmenten hoort verschijnt pas na het laatste bijbehorende fragment.
+- Bij filters worden contextfragmenten zonder relatie met de zichtbare vragen niet onnodig getoond. Losse vragen zonder contextfragment blijven zichtbaar.
+- Browserregressies zijn aangepast voor radiogroepen, meerdelige gesloten vragen, bewaren/herstellen van antwoorden, mobiele weergave en de exacte DOM-volgorde uit de bronkoppelingen.
+- Laatste inhoudelijke wijzigingen staan op branch `refactor/examenverwerker-0.19.49-option-labels`; PR #61 is open, niet samengevoegd. `main`, de bestaande dataset op de live website en de synchronisatiebranch zijn niet gewijzigd.
+- CI voor de nieuwste commits moet nog volledig slagen. Geen portable installatiepakket gemaakt en geen live publicatie uitgevoerd.
+
+
+#### Gegevensbehoud bij de nieuwe meerkeuze-interface
+- De eerdere keuze om oude handmatige meerkeuzeopties bij het heropenen uit de database-/analyse-evidence te verwijderen is teruggedraaid. Bestaande handmatige tekst en afbeeldingsdata blijven opgeslagen; dit is belangrijk voor herstel en rollback.
+- De actuele stap-4-interface toont bij meerkeuze alleen labels en een aantalveld. De bestaande option-content wordt daar niet weergegeven of bewerkt.
+- Nieuwe gevalideerde meerkeuzeanalyses slaan alleen letterlabels op. De publicatiedataset en leerlingruntime bevatten uitsluitend `optionLabels` en `optionCount`; eventuele legacy-inhoud wordt niet gepubliceerd of gerenderd.
+- Laatste correctie: 9a4df9ade159df436795225d689b2be69a036272. De volledige CI voor deze commit loopt.
+
+
+#### Definitieve voortgangsnotitie — 15 december 2026
+- Actuele ontwikkelbranch: `refactor/examenverwerker-0.19.49-option-labels`; PR #61 tegen de actuele `main`-basis `908d58781eaafd6de33fb9eddf502d51950b1b9a`. PR blijft open en is niet samengevoegd. Geen live publicatie uitgevoerd.
+- Examenverwerker: versie 0.19.49. Python-testset, JavaScript-syntaxcontrole en diagnose op het bestaande VWO-examen geslaagd. Windows-startcontrole en portable build geslaagd.
+- Portable artifact: `examenverwerker-0.19.49-portable`, GitHub Actions run 49621676936, artifact 16919351185, SHA-256 `b8e36662a742a7bc3a891d01f7d745906cb4b95cc2ae1c59f584a2e84f9ae7c7`. Artifact verloopt op 14 januari 2027.
+- Oefenmodule: publicatiecontrole en Chromium-test voor de herbouwde examendataset geslaagd. De browserregressie bevestigt de context-/vraagvolgorde, gesloten radiogroepen en de beeldopties A-D bij HAVO 2026-I vraag 41. De volledige websiteworkflow heeft daarnaast nog de algemene homepage- en oefensetbrowserjobs lopen.
+- Gesloten antwoordvorm: als geen expliciet `closedAnswerForm` is opgeslagen, leidt de datasetbouwer de antwoordcategorieën af uit de gedetecteerde optie-/vetgedrukte tekst. Per genummerd onderdeel wordt een aparte radiogroep getoond.
+- Beeldopties: voor HAVO 2026-I vraag 41 is het aantal A-D expliciet visueel bevestigd omdat de letters niet in de PDF-tekstlaag staan. Deze override is opgenomen in de publicatiefingerprint, zodat een wijziging ervan een herbouw activeert.
+- Meerkeuze zonder betrouwbare detectie krijgt `optionCount=0` en een lege labelreeks. De leerlingmodule toont dan een antwoordletterinvoer in plaats van een onjuist aantal knoppen.
+- Legacy-gegevens: bij opslaan worden bestaande handmatige meerkeuzeopties met inhoud gearchiveerd in `legacy_multiple_choice_options`. De archiveerfunctie wijzigt de bestaande reviewstatus niet. De actuele analyse, stap-4-interface en publicatiedataset gebruiken uitsluitend labels/aantallen.
+- Huidige schema: de live dataset mag tijdelijk nog schema 1.0 zijn; de runtime en validatie blijven daarmee compatibel. De publicatieworkflow dwingt bij de volgende publicatie een rebuild naar schema 2.0 af.
+- Recente main-bestanden voor de bestaande docentfunctie voor formatieve oefensets zijn op de ontwikkelbranch gesynchroniseerd; PostgreSQL- en lokale Supabase Auth/PostgREST-integratietests zijn geslaagd.
+- Rollback: PR sluiten vóór merge laat `main` onaangeroerd. Na een eventuele squash-merge kan de mergecommit worden teruggedraaid. De examendatabase, bron-PDF's, handmatige fragmentgrenzen en synchronisatiebranch zijn niet gewijzigd.

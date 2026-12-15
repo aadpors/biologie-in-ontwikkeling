@@ -33,9 +33,10 @@ from .question_fragments import (generate_question_fragments, build_stitched_exa
                                   _map_cv_cleaned_row_to_source, _map_cv_source_row_to_cleaned,
                                   propose_stitched_question_selections, normalise_stitched_selections,
                                   cv_content_end_page, cv_model_start,
-                                  trim_bottom_whitespace)
+                                  trim_bottom_whitespace, _scripted_pdf_bold_text)
 from .question_analysis import (analyse_questions, detect_closed_answer_form,
                                 detect_closed_answer_options, detect_visual_answer_options,
+                                _detect_bold_classification_options,
                                 _ocr_image_text, validate_question_analysis,
                                 build_question_analysis_feedback)
 from .answer_detection import (analyse_answers, detect_cv_max_points, validate_answer_review,
@@ -2119,6 +2120,7 @@ def _extract_stitched_selection_text(
     bottom: float,
     *,
     render_scale: float = 1.25,
+    bold_only: bool = False,
 ) -> str:
     """Haal de tekst op uit exact het geselecteerde gebied van de stitchafbeelding.
 
@@ -2191,7 +2193,7 @@ def _extract_stitched_selection_text(
 
             page = pdf[page_number - 1]
             clip = fitz.Rect(0, pdf_y0, page.rect.width, pdf_y1)
-            extracted = page.get_text("text", clip=clip, sort=True).strip()
+            extracted = (_scripted_pdf_bold_text(page, clip) if bold_only else page.get_text("text", clip=clip, sort=True)).strip()
             if extracted:
                 text_parts.append(extracted)
 
@@ -2469,6 +2471,9 @@ def _load_document_fragments(exam_id: str, document_type: str):
                         # opgeschoonde pixels terug naar de juiste PDF-regels.
                         "extracted_text": _extract_stitched_selection_text(
                             source_path, stitched_metadata["pages"], top, bottom
+                        ),
+                        "bold_text": _extract_stitched_selection_text(
+                            source_path, stitched_metadata["pages"], top, bottom, bold_only=True
                         ),
                         "reviewed": True,
                         "selection_id": selection.get("id"),
@@ -3556,79 +3561,80 @@ def question_fragment_image(exam_id: str, document_type: str, filename: str):
 
 
 def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, Any]) -> None:
-    """Behoud docentcorrecties zonder nieuwe automatische herkenning te blokkeren.
-
-    Een eerdere versie bewaarde ook onvoltooide automatische voorstellen als
-    concept. Als die oude voorstellen bij het heropenen blind werden teruggezet,
-    kon een later verbeterde OCR-herkenning nooit zichtbaar worden. Definitief
-    beoordeelde vragen blijven volledig leidend; bij open concepten vullen we
-    ontbrekende gegevens aan met de actuele herkenning en behouden we bestaande
-    handmatige antwoordteksten per letter.
-    """
+    """Behoud docentcorrecties; meerkeuze wordt uitsluitend als labels bewaard."""
+    saved_type = saved.get("question_type")
     if saved.get("reviewed"):
-        # Een expliciet gecontroleerde vraag is een docentbeslissing en mag
-        # nooit door een nieuwe automatische analyse worden overschreven.
         question.update({
             key: saved[key]
-            for key in (
-                "question_type", "closed_answer_form", "max_points",
-                "options", "options_reviewed", "reviewed"
-            )
+            for key in ("question_type", "closed_answer_form", "max_points", "reviewed")
             if key in saved
         })
+        if question.get("question_type") == "meerkeuze":
+            source = (saved.get("options", []) or question.get("options", [])) if saved_type == "meerkeuze" else question.get("options", [])
+            letters = sorted({
+                str(item.get("letter", "")).upper()
+                for item in source if isinstance(item, dict)
+                and re.fullmatch(r"[A-Z]", str(item.get("letter", "")).upper())
+            })
+            if letters != list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")[:len(letters)]:
+                letters = []
+            question["options"] = [{"letter": letter} for letter in letters]
+            question["options_reviewed"] = False
+        else:
+            if "options" in saved:
+                question["options"] = saved.get("options", [])
+            question["options_reviewed"] = bool(saved.get("options_reviewed"))
+        question["reviewed"] = True
         return
 
-    saved_type = saved.get("question_type")
     detected_type = question.get("question_type")
     if saved_type:
-        # Een oud concept met type 'open' of 'onbekend' mag een nieuwe sterke
-        # meerkeuze-/gesloten herkenning niet blokkeren. Een eerder expliciet
-        # gekozen meerkeuze- of gesloten type blijft wel behouden.
         if saved_type in {"meerkeuze", "gesloten"} or detected_type not in {"meerkeuze", "gesloten"}:
             question["question_type"] = saved_type
 
-    # Een handmatig ingevulde score blijft behouden. Een leeg oud veld wordt
-    # aangevuld met de actuele PDF-/OCR-herkenning.
     if saved.get("max_points") is not None:
         question["max_points"] = saved["max_points"]
     if saved_type == "gesloten" and isinstance(saved.get("closed_answer_form"), str):
         question["closed_answer_form"] = saved["closed_answer_form"]
 
-    # Voeg de actuele OCR-opties samen met bestaande docentcorrecties. Een
-    # handmatig aangepaste tekst heeft voorrang; nieuwe letters die eerder
-    # ontbraken worden vanuit de actuele herkenning toegevoegd.
+    if question.get("question_type") == "meerkeuze":
+        # Oude versies konden handmatige optietekst en afbeeldingsuitsneden
+        # opslaan. Die blijven als historische bron in de database staan,
+        # maar worden niet opnieuw gebruikt of naar de nieuwe analyse gekopieerd.
+        source = (saved.get("options", []) or question.get("options", [])) if saved_type == "meerkeuze" else question.get("options", [])
+        letters = sorted({
+            str(item.get("letter", "")).upper()
+            for item in source if isinstance(item, dict)
+            and re.fullmatch(r"[A-Z]", str(item.get("letter", "")).upper())
+        })
+        if letters != list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")[:len(letters)]:
+            letters = []
+        question["options"] = [{"letter": letter} for letter in letters]
+        question["options_reviewed"] = False
+        return
+
     if saved.get("options_reviewed"):
-        # Zodra de docent de antwoordoptielijst zelf heeft aangepast, is die
-        # lijst expliciet leidend. Anders zou een verwijderde OCR-optie bij
-        # het opnieuw openen van stap 4 ongemerkt terug kunnen verschijnen.
         question["options"] = saved.get("options", [])
         question["options_reviewed"] = True
     else:
-        # Zolang de docent de optielijst nog niet heeft aangepast, vullen we
-        # actuele OCR-herkenning aan met eerder opgeslagen handmatige teksten
-        # en beelduitsneden. Een opgeslagen beeldoptie krijgt voorrang.
         current_options = {
             item.get("letter"): item
             for item in question.get("options", [])
-            if item.get("letter")
+            if isinstance(item, dict) and item.get("letter")
         }
         saved_options = {
             item.get("letter"): item
             for item in saved.get("options", [])
-            # Een optie met alleen een afbeelding heeft bewust geen tekst.
-            # Behoud daarom ook zulke opties bij het opnieuw openen van stap 4.
-            if item.get("letter") and (item.get("text", "").strip() or item.get("image_data"))
+            if isinstance(item, dict) and item.get("letter")
+            and (str(item.get("text", "")).strip() or item.get("image_data"))
         }
         if saved_options or current_options:
+            letters = sorted(set(saved_options) | set(current_options))
             question["options"] = [
                 saved_options.get(letter) or current_options[letter]
-                for letter in "ABCDEF"
-                if letter in saved_options or letter in current_options
+                for letter in letters
             ]
         question["options_reviewed"] = False
-
-    # Een concept blijft een concept totdat de docent de vraag expliciet
-    # heeft gecontroleerd; alleen de voorstellen worden hier bijgewerkt.
     question["reviewed"] = False
 
 
@@ -3673,15 +3679,14 @@ def get_question_analysis(exam_id: str):
             "question_type": question.get("question_type"),
             "closed_answer_form": question.get("closed_answer_form"),
             "max_points": question.get("max_points"),
-            "options": [
-                {
-                    "letter": option.get("letter"),
-                    "text": option.get("text", ""),
-                    "option_type": option.get("option_type"),
-                }
-                for option in question.get("options", [])
-                if isinstance(option, dict)
-            ],
+            "options": (
+                [{"letter": option.get("letter")} for option in question.get("options", []) if isinstance(option, dict)]
+                if question.get("question_type") == "meerkeuze"
+                else [
+                    {"letter": option.get("letter"), "text": option.get("text", "")}
+                    for option in question.get("options", []) if isinstance(option, dict)
+                ]
+            ),
         }
         question["automatic_analysis"] = saved_automatic.get(number, current_automatic)
         saved = saved_questions.get(number)
@@ -3692,7 +3697,12 @@ def get_question_analysis(exam_id: str):
         # gezet. Herstel dan ook de concrete antwoordvorm bij het heropenen,
         # zelfs wanneer die in een oudere review nog niet werd opgeslagen.
         if question.get("question_type") == "gesloten" and not question.get("closed_answer_form"):
-            closed_form = detect_closed_answer_form(question.get("extracted_text", ""))
+            extracted = question.get("extracted_text", "")
+            bold_text = question.get("bold_text", "")
+            closed_form = detect_closed_answer_form(extracted + "\n" + bold_text)
+            if not closed_form:
+                bold_options = _detect_bold_classification_options(extracted, bold_text)
+                closed_form = " / ".join(option["text"] for option in bold_options) or None
             if not closed_form and question.get("image_paths"):
                 ocr_text = _ocr_image_text(question["image_paths"])
                 if ocr_text:
@@ -3722,8 +3732,13 @@ def redetect_closed_question_options(exam_id: str, payload: dict):
     if question is None:
         raise HTTPException(404, "Vraagfragment niet gevonden.")
     text = question.get("extracted_text", "")
-    options = detect_closed_answer_options(text)
-    closed_form = detect_closed_answer_form(text)
+    bold_text = question.get("bold_text", "")
+    options = detect_closed_answer_options(text + "\n" + bold_text)
+    if not options:
+        options = _detect_bold_classification_options(text, bold_text)
+    closed_form = detect_closed_answer_form(text + "\n" + bold_text)
+    if not closed_form and options:
+        closed_form = " / ".join(option["text"] for option in options if option.get("text")) or None
     ocr_used = False
     if not options or not closed_form:
         image_dir = DATA / "exams" / exam_id / "derived" / "opgaven_fragments"
@@ -3800,6 +3815,30 @@ def save_question_analysis_review(exam_id: str, payload: dict):
         raise HTTPException(422, str(exc)) from exc
     review["document_sha256"] = fragments["document"]["sha256"]
 
+    # Bewaar oude handmatige meerkeuze-inhoud buiten de nieuwe labels-only
+    # analyse. Zo blijven eerdere docentcorrecties herstelbaar, ook wanneer
+    # de docent stap 4 nu opslaat en de actuele vraag alleen letters bevat.
+    previous_steps = exam.get("steps", {})
+    previous_step = previous_steps.get("opgaven_analyse", {}) if isinstance(previous_steps, dict) else {}
+    previous_evidence = previous_step.get("evidence", {}) if isinstance(previous_step, dict) else {}
+    if not isinstance(previous_evidence, dict):
+        previous_evidence = {}
+    existing_legacy_archive = previous_evidence.get("legacy_multiple_choice_options", {})
+    legacy_option_archive = dict(existing_legacy_archive) if isinstance(existing_legacy_archive, dict) else {}
+    for previous_question in previous_evidence.get("questions", []) or []:
+        if previous_question.get("question_type") != "meerkeuze":
+            continue
+        options = previous_question.get("options", []) or []
+        if any(
+            isinstance(option, dict) and (
+                str(option.get("text", "")).strip()
+                or option.get("image_data")
+                or set(option) - {"letter", "text"}
+            )
+            for option in options
+        ):
+            legacy_option_archive.setdefault(str(previous_question.get("question_number")), options)
+
     # De automatische baseline wordt apart bewaard van de docentuitkomst.
     # Alleen als voor alle vragen een baseline uit de getoonde review aanwezig
     # is, ontstaat een vergelijkbaar leerrecord. Onvolledige oude clients blijven
@@ -3823,6 +3862,11 @@ def save_question_analysis_review(exam_id: str, payload: dict):
             "questions", "document_sha256", "reviewed_count", "reviewed_all_questions"
         ),
     )
+    if legacy_option_archive:
+        STORE.preserve_step_evidence_field(
+            exam_id, "opgaven_analyse", "legacy_multiple_choice_options",
+            legacy_option_archive,
+        )
     if feedback and review["reviewed_all_questions"]:
         _record_learning_feedback_if_changed(
             exam_id,

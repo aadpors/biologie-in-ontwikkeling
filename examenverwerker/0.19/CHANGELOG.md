@@ -1,3 +1,22 @@
+# Examenverwerker 0.19.49
+
+## 0.19.49 — vereenvoudig meerkeuzeherkenning en scheid gesloten antwoordcategorieën
+- Herken bij meerkeuze uitsluitend opeenvolgende labels A-Z en het aantal antwoordmogelijkheden; reconstrueer of bewaar geen optie-inhoud of losse afbeeldingsuitsneden.
+- Laat de oorspronkelijke vraagafbeelding intact, zodat matrixvragen, gedeelde assen, grafieken en combinaties van tekst en beeld als één geheel zichtbaar blijven.
+- Stap 4 toont voor meerkeuze het gedetecteerde aantal en laat dit zo nodig corrigeren; gesloten antwoordcategorieën blijven afzonderlijk tekstueel controleerbaar.
+- Extraheer vetgedrukte PDF-tekstspans als aanvullende aanwijzing voor expliciet gesloten vraagtypen; bij genummerde classificatievragen kan dit ook het gesloten vraagtype ondersteunen.
+- Geef expliciete A/B/C-reeksen voorrang boven categorieparen in de vraagzin, zodat matrixvragen als meerkeuze worden herkend.
+- De oefenmodule toont aanklikbare antwoordletters; de publicatiedataset bewaart alleen `optionLabels` en `optionCount` voor meerkeuzevragen.
+- Verhoog het publicatieschema naar 2.0 en laat de gevalideerde publicatieworkflow de dataset opnieuw opbouwen.
+- Neem de eerdere correctie voor gesloten `stijgen/dalen`-vragen uit PR #60 op in deze gecombineerde wijziging.
+
+# Examenverwerker 0.19.48
+
+## 0.19.48 — herken stijgen/dalen bij genummerde classificatievragen
+- Herken de gesloten antwoordcategorieën `stijgen` en `dalen` wanneer leerlingen deze achter genummerde processen moeten noteren.
+- Ondersteun formuleringen zoals `zal laten stijgen of zal laten dalen`.
+- Voeg regressietests toe voor de volledige vraagvorm en bewaak dat gewone open vragen open blijven.
+
 # Examenverwerker 0.19.47
 
 ## 0.19.47 — herstel ontbrekende vraagfragmentafbeeldingen in stap 4

@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 from examenverwerker.question_analysis import (
     analyse_questions,
+    _detect_bold_classification_options,
     detect_closed_answer_form,
     detect_closed_answer_options,
     detect_options,
@@ -126,7 +127,7 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
                 "automatic_analysis": {
                     "question_type": "meerkeuze",
                     "max_points": 1,
-                    "options": [{"letter": "A", "text": ""}],
+                    "options": [{"letter": "A"}],
                 },
             }],
         }
@@ -267,6 +268,122 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
                 self.assertEqual(question["closed_answer_form"], "wel / niet")
                 self.assertEqual(question["options"], [])
 
+    def test_reopening_legacy_multiple_choice_reviews_preserves_stored_corrections(self):
+        from examenverwerker.main import _merge_saved_question_analysis
+
+        for reviewed in (False, True):
+            question = {
+                "question_type": "meerkeuze",
+                "options": [{"letter": "A"}, {"letter": "B"}],
+            }
+            saved_options = [
+                {"letter": "A", "text": "oude tekst", "image_data": "data:image/png;base64,AAAA"},
+                {"letter": "B", "text": "oude matrixcel"},
+            ]
+            saved = {
+                "reviewed": reviewed,
+                "question_type": "meerkeuze",
+                "options_reviewed": True,
+                "options": saved_options,
+            }
+            _merge_saved_question_analysis(question, saved)
+            self.assertEqual(question["options"], [{"letter": "A"}, {"letter": "B"}])
+            self.assertEqual(saved["options"], saved_options,
+                "Oude handmatige inhoud blijft in de opslag behouden voor rollback")
+            self.assertFalse(question.get("options_reviewed", False))
+
+    def test_multiple_choice_labels_support_a_to_g_without_option_content(self):
+        text = (
+            "Welke combinatie is juist?\n"
+            "A. eerste matrixrij\nB. tweede matrixrij\nC. derde matrixrij\n"
+            "D. vierde matrixrij\nE. vijfde matrixrij\nF. zesde matrixrij\nG. zevende matrixrij"
+        )
+        options = detect_options(text)
+        self.assertEqual(options, [{"letter": letter} for letter in "ABCDEFG"])
+        self.assertEqual(detect_question_type(text, options)[0], "meerkeuze")
+
+        validated = validate_question_analysis({
+            "questions": [{
+                "question_number": 1,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [
+                    {"letter": "A", "text": "matrixinhoud", "image_data": "data:image/png;base64,AAAA"},
+                    {"letter": "B", "text": "andere matrixinhoud"},
+                    *[{"letter": letter, "text": "oude inhoud"} for letter in "CDEFG"],
+                ],
+                "reviewed": True,
+            }]
+        }, {1})
+        self.assertEqual(validated["questions"][0]["options"], [
+            {"letter": letter} for letter in "ABCDEFG"
+        ])
+
+    def test_matrix_labels_take_precedence_over_comparison_categories(self):
+        matrix = (
+            "Noteer welke combinatie bij de concentratie hoort: hoger of lager.\n"
+            "A: van links naar rechts    hoger\n"
+            "B: van links naar rechts    lager\n"
+            "C: van rechts naar links   hoger\n"
+            "D: van rechts naar links   lager"
+        )
+        options = detect_options(matrix)
+        self.assertEqual(options, [{"letter": letter} for letter in "ABCD"])
+        self.assertEqual(detect_question_type(matrix, options)[0], "meerkeuze")
+
+        numbered_closed = (
+            "Schrijf de nummers 1 en 2 onder elkaar en noteer erachter "
+            "of de concentratie hoger of lager wordt."
+        )
+        self.assertEqual(detect_options(numbered_closed), [])
+        self.assertEqual(detect_question_type(numbered_closed, [])[0], "gesloten")
+
+    def test_multiple_choice_validation_rejects_nonconsecutive_labels(self):
+        with self.assertRaisesRegex(ValueError, "aaneengesloten reeks labels"):
+            validate_question_analysis({
+                "questions": [{
+                    "question_number": 8,
+                    "question_type": "meerkeuze",
+                    "max_points": 1,
+                    "options": [{"letter": "A"}, {"letter": "C"}],
+                    "reviewed": True,
+                }]
+            }, {8})
+
+    def test_bold_pdf_spans_supply_closed_categories_for_numbered_classification(self):
+        instruction = (
+            "Schrijf de nummers 1, 2 en 3 onder elkaar en noteer erachter "
+            "welk effect het proces heeft."
+        )
+        options = _detect_bold_classification_options(
+            instruction, "stijgen\ndalen"
+        )
+        self.assertEqual(options, [
+            {"letter": "A", "text": "stijgen"},
+            {"letter": "B", "text": "dalen"},
+        ])
+
+        analysed = analyse_questions({"questions": [{
+            "question_number": 4,
+            "extracted_text": instruction,
+            "bold_text": "stijgen\ndalen",
+            "segments": [],
+            "image_paths": [],
+        }]})["questions"][0]
+        self.assertEqual(analysed["question_type"], "gesloten")
+        self.assertEqual(analysed["closed_answer_form"], "stijgen / dalen")
+
+    def test_bold_emphasis_in_an_ordinary_open_question_does_not_create_categories(self):
+        analysed = analyse_questions({"questions": [{
+            "question_number": 5,
+            "extracted_text": "Leg uit waardoor de lichaamstemperatuur stijgt.",
+            "bold_text": "lichaamstemperatuur\nstijgt",
+            "segments": [],
+            "image_paths": [],
+        }]})["questions"][0]
+        self.assertEqual(analysed["question_type"], "open")
+        self.assertEqual(analysed["options"], [])
+
     def test_analysis_action_reports_automatic_github_sync_queue_state(self):
         root = Path(__file__).parents[1]
         main_py = root.joinpath("examenverwerker", "main.py").read_text(encoding="utf-8")
@@ -299,8 +416,10 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         )
         options = detect_options(text)
         self.assertEqual([item["letter"] for item in options], ["A", "B"])
-        self.assertIn("loopt door op de tweede regel", options[0]["text"])
-        self.assertIn("extra uitleg", options[0]["text"])
+        self.assertEqual(options, [
+            {"letter": "A"},
+            {"letter": "B"},
+        ])
 
     def test_step_four_sends_original_automatic_analysis_with_the_review(self):
         app_js = Path(__file__).parents[1].joinpath("static", "app.js").read_text(encoding="utf-8")
@@ -323,7 +442,7 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
 
     def test_step_four_editor_uses_multiline_textareas_for_both_render_paths(self):
         app_js = Path(__file__).parents[1].joinpath("static", "app.js").read_text(encoding="utf-8")
-        self.assertEqual(app_js.count('<textarea rows="3" data-option-text='), 2)
+        self.assertEqual(app_js.count('<textarea rows="2" data-option-text='), 2)
         self.assertNotIn('<input type="text" data-option-text=', app_js)
 
 
@@ -359,25 +478,15 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         self.assertIn(".analysis-option-content textarea", app_css)
         self.assertIn("resize: vertical;", app_css)
 
-    def test_step_four_supports_image_detection_crosshairs_and_nonwhite_crop(self):
+    def test_step_four_no_longer_offers_separate_multiple_choice_image_crops(self):
         root = Path(__file__).parents[1]
         app_js = root.joinpath("static", "app.js").read_text(encoding="utf-8")
-        app_css = root.joinpath("static", "app.css").read_text(encoding="utf-8")
-        main_py = root.joinpath("examenverwerker", "main.py").read_text(encoding="utf-8")
-        self.assertIn("/question-analysis/image-options", app_js)
-        self.assertIn("detectAndAssignVisualOptions(number, card)", app_js)
-        self.assertIn("analysis-crop-crosshair horizontal", app_js)
-        self.assertIn("analysis-crop-crosshair vertical", app_js)
-        self.assertIn("pixelData[offset] < 247", app_js)
-        self.assertIn("detect_visual_answer_options", main_py)
-        self.assertIn(".analysis-crop-crosshair.horizontal", app_css)
-        self.assertIn(".analysis-crop-crosshair.vertical", app_css)
+        self.assertNotIn("Afbeeldingen automatisch zoeken", app_js)
+        self.assertNotIn("Afbeeldingsoptie uit deze pagina selecteren", app_js)
+        self.assertNotIn("detectAndAssignVisualOptions(number, card)", app_js)
+        self.assertIn("data-option-count", app_js)
 
-
-    def test_closed_table_preserves_explicit_combination_options(self):
-        # HAVO 2024 tijdvak 2, vraag 26: the stem contains the closed pair
-        # "aangeboren / verworven", but the table has six explicit A-F
-        # combinations. The answer form is closed; the six choices must remain.
+    def test_matrix_question_is_multiple_choice_and_keeps_only_labels(self):
         text = (
             "Welke cellen produceren antistoffen? En behoren deze cellen tot de "
             "aangeboren (aspecifieke) afweer of tot de verworven (specifieke) afweer?\n"
@@ -389,22 +498,10 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
             "E   T-helpercellen            aangeboren\n"
             "F   T-helpercellen            verworven"
         )
-        expected = [
-            ("A", "cytotoxische T-cellen     aangeboren"),
-            ("B", "cytotoxische T-cellen     verworven"),
-            ("C", "plasmacellen              aangeboren"),
-            ("D", "plasmacellen              verworven"),
-            ("E", "T-helpercellen            aangeboren"),
-            ("F", "T-helpercellen            verworven"),
-        ]
-
+        expected = [{"letter": letter} for letter in "ABCDEF"]
         detected_options = detect_options(text)
-        self.assertEqual(
-            [(item["letter"], item["text"]) for item in detected_options],
-            expected,
-        )
-        question_type, _reason = detect_question_type(text, detected_options)
-        self.assertEqual(question_type, "gesloten")
+        self.assertEqual(detected_options, expected)
+        self.assertEqual(detect_question_type(text, detected_options)[0], "meerkeuze")
 
         analysed = analyse_questions({"questions": [{
             "question_number": 26,
@@ -412,15 +509,10 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
             "segments": [],
             "image_paths": [],
         }]})["questions"][0]
+        self.assertEqual(analysed["question_type"], "meerkeuze")
+        self.assertEqual(analysed["options"], expected)
+        self.assertIsNone(analysed["closed_answer_form"])
 
-        self.assertEqual(analysed["question_type"], "gesloten")
-        self.assertEqual(
-            [(item["letter"], item["text"]) for item in analysed["options"]],
-            expected,
-        )
-        self.assertEqual(
-            analysed["closed_answer_form"], "aangeboren / verworven"
-        )
 
     def test_vwo_2023_period_1_closed_answer_categories_are_detected(self):
         cases = [

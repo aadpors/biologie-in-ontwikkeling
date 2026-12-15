@@ -9,6 +9,9 @@ on:
       - 'exam-data/bioscope-examenoefenen.json'
       - 'examenverwerker/0.19/synced-data/**'
       - 'scripts/exam-context-titles.json'
+      - 'scripts/build-examenoefenen-data.mjs'
+      - 'examenoefenen.html'
+      - 'tests/examenoefenen-browser-test.cjs'
       - '.github/workflows/publish-examenoefenen.yml'
   schedule:
     - cron: '*/15 * * * *'
@@ -58,11 +61,13 @@ jobs:
             scripts/exam-context-titles.json > "$RUNNER_TEMP/current-published-fingerprint.json"
           CURRENT="$(node -p "require('$RUNNER_TEMP/current-published-fingerprint.json').publishedFingerprint")"
           STORED=""
+          STORED_SCHEMA=""
           if [ -f exam-data/bioscope-examenoefenen.json ]; then
             STORED="$(node -e "const d=require('./exam-data/bioscope-examenoefenen.json'); process.stdout.write(d.source?.publishedFingerprint || '')")"
+            STORED_SCHEMA="$(node -e "const d=require('./exam-data/bioscope-examenoefenen.json'); process.stdout.write(d.schemaVersion || '')")"
           fi
           echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
-          if [ "$CURRENT" = "$STORED" ] && [ -n "$STORED" ]; then
+          if [ "$CURRENT" = "$STORED" ] && [ "$STORED_SCHEMA" = "2.0" ] && [ -n "$STORED" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Geen nieuw of gewijzigd gepubliceerd examen; publicatie overgeslagen."
           else
