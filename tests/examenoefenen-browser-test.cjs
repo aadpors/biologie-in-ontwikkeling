@@ -307,12 +307,18 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.ok(filtered.filteredQuestions > 0);
     const closedCard = page.locator('.question-item[data-type="gesloten"]').first();
     assert.ok(await closedCard.count() === 1);
-    assert.ok((await closedCard.locator("textarea[data-response]").count()) + (await closedCard.locator("[data-closed-response]").count()) > 0);
+    assert.ok((await closedCard.locator("textarea[data-response]").count()) + (await closedCard.locator("[data-closed-radio]").count()) > 0);
     const closedId = await closedCard.getAttribute("data-question-id");
     const closedReveal = closedCard.locator(".show-model");
     assert.equal(await closedReveal.isDisabled(), true);
-    if (await closedCard.locator("[data-closed-response]").count()) {
-      for (const select of await closedCard.locator("[data-closed-response]").all()) await select.selectOption({ index: 1 });
+    if (await closedCard.locator("[data-closed-radio]").count()) {
+      for (const radio of await closedCard.locator("[data-closed-radio]").evaluateAll(inputs => {
+        const firstByName = new Map();
+        for (const input of inputs) if (!firstByName.has(input.name)) firstByName.set(input.name, input);
+        return [...firstByName.values()].map(input => input.value);
+      })) {
+        await closedCard.locator('[data-closed-radio][value="'+radio+'"]').first().check();
+      }
     } else {
       await closedCard.locator("textarea[data-response]").fill("Mijn gesloten antwoord.");
     }
@@ -341,9 +347,9 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     for (const [questionId, expectedForm] of Object.entries(expectedForms)) {
       const card = page.locator('.question-item[data-question-id="' + questionId + '"]');
       assert.equal(await card.count(), 1);
-      assert.equal(await card.locator("[data-closed-response]").count(), questionId.endsWith("q18") || questionId.endsWith("q20") ? 4 : 3,
-        questionId + ": aantal invoervelden moet overeenkomen met de bronopgave");
-      const optionTexts = await card.locator("[data-closed-response]").first().locator("option").allTextContents();
+      assert.equal(await card.locator("fieldset.closed-response-row").count(), questionId.endsWith("q18") || questionId.endsWith("q20") ? 4 : 3,
+        questionId + ": aantal antwoordrijen moet overeenkomen met de bronopgave");
+      const optionTexts = await card.locator("fieldset.closed-response-row").first().locator(".answer-option span").allTextContents();
       assert.ok(optionTexts.join(" / ").includes(expectedForm.split(" / ")[0]),
         questionId + ": antwoordopties uit de originele vraag ontbreken");
     }
@@ -430,11 +436,11 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       const actualType = await card.getAttribute("data-type");
       progress(`Vraagtype gelezen voor ${questionId}: ${actualType}.`);
       assert.equal(actualType, "gesloten", questionId + " moet als gesloten vraag worden getoond");
-      const responseCount = await card.locator("[data-closed-response]").count();
-      progress(`Antwoordvelden geteld voor ${questionId}: ${responseCount}.`);
+      const responseCount = await card.locator("fieldset.closed-response-row").count();
+      progress(`Antwoordrijen geteld voor ${questionId}: ${responseCount}.`);
       assert.equal(responseCount, expectedCount,
-        questionId + ": ieder genummerd onderdeel krijgt een eigen keuzelijst");
-      const optionTexts = await card.locator("[data-closed-response]").first().locator("option").allTextContents();
+        questionId + ": ieder genummerd onderdeel krijgt een eigen set selectiebolletjes");
+      const optionTexts = await card.locator("fieldset.closed-response-row").first().locator(".answer-option span").allTextContents();
       progress(`Antwoordopties gelezen voor ${questionId}: ${optionTexts.join(" / ")}.`);
       for (const part of expectedForm.split(" / ")) {
         assert.ok(optionTexts.includes(part), questionId + ": brongecontroleerde optie ontbreekt: " + part);
@@ -513,34 +519,34 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       const card = await openQuestionById(questionId, "vwo", year, period);
       assert.equal(await card.getAttribute("data-type"), "gesloten", questionId + " moet als gesloten interactie worden getoond");
       const expectedCount = questionId === "vwo-2026-t1-q27" ? 4 : 3;
-      assert.equal(await card.locator("[data-closed-response]").count(), expectedCount,
+      assert.equal(await card.locator("fieldset.closed-response-row").count(), expectedCount,
         questionId + ": ieder genummerd onderdeel moet een eigen antwoordkeuze hebben");
-      const optionTexts = await card.locator("[data-closed-response]").first().locator("option").allTextContents();
+      const optionTexts = await card.locator("fieldset.closed-response-row").first().locator(".answer-option span").allTextContents();
       assert.ok(optionTexts.includes("wel") && optionTexts.includes("geen"),
         questionId + ": de brongecontroleerde antwoordvorm wel / geen ontbreekt");
     }
 
     const structuredPersistenceCard = await openQuestionById("vwo-2026-t1-q27", "vwo", 2026, 1);
-    const structuredFields = structuredPersistenceCard.locator("[data-closed-response]");
+    const structuredFields = structuredPersistenceCard.locator("fieldset.closed-response-row");
     assert.equal(await structuredFields.count(), 4);
     const structuredReveal = structuredPersistenceCard.locator(".show-model");
     assert.equal(await structuredReveal.isDisabled(), true, "Het antwoordmodel blijft vergrendeld zolang niet alle onderdelen zijn ingevuld");
     for (let i = 0; i < await structuredFields.count(); i++) {
-      await structuredFields.nth(i).selectOption(i % 2 === 0 ? "wel" : "geen");
+      await structuredFields.nth(i).locator('[data-closed-radio][value="'+(i % 2 === 0 ? "wel" : "geen")+'"]').check();
     }
     assert.equal(await structuredReveal.isDisabled(), false, "Alle ingevulde onderdelen moeten het antwoordmodel ontgrendelen");
     await page.reload({ waitUntil: "domcontentloaded" });
     await waitForDataset();
     const restoredStructured = await openQuestionById("vwo-2026-t1-q27", "vwo", 2026, 1);
-    assert.deepEqual(await restoredStructured.locator("[data-closed-response]").evaluateAll(selects => selects.map(select => select.value)),
+    assert.deepEqual(await restoredStructured.locator("fieldset.closed-response-row").evaluateAll(rows => rows.map(row => row.querySelector("[data-closed-radio]:checked")?.value || "")),
       ["wel", "geen", "wel", "geen"], "De afzonderlijke antwoorden moeten na verversen behouden blijven");
 
     await page.setViewportSize({ width: 390, height: 844 });
     const havoThreePart = await openQuestionById("havo-2023-t2-q07", "havo", 2023, 2);
-    assert.equal(await havoThreePart.locator("[data-closed-response]").count(), 3,
-      "De drie genummerde HAVO-onderdelen krijgen elk een eigen invoerveld");
-    assert.equal(await havoThreePart.locator("[data-closed-response]").first().locator("option").count(), 4,
-      "De drie antwoordcategorieën plus de lege startoptie worden getoond");
+    assert.equal(await havoThreePart.locator("fieldset.closed-response-row").count(), 3,
+      "De drie genummerde HAVO-onderdelen krijgen elk een eigen antwoordrij");
+    assert.equal(await havoThreePart.locator("fieldset.closed-response-row").first().locator("[data-closed-radio]").count(), 3,
+      "De drie antwoordcategorieën worden als selectiebolletjes getoond");
     const threePartBounds = await havoThreePart.locator(".closed-response-list").boundingBox();
     assert.ok(threePartBounds && threePartBounds.x >= 0 && threePartBounds.x + threePartBounds.width <= 390,
       "De drieledige invoer blijft binnen de mobiele viewport");
@@ -548,7 +554,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.ok(mobileDocumentWidth <= 391, "Gestructureerde invoer veroorzaakt geen horizontale overflow op mobiel");
     await page.screenshot({ path: "artifacts/examenoefenen-gesloten-drie-onderdelen-mobiel.png", fullPage: true });
     const vwoFourPartMobile = await openQuestionById("vwo-2026-t1-q27", "vwo", 2026, 1);
-    assert.equal(await vwoFourPartMobile.locator("[data-closed-response]").count(), 4,
+    assert.equal(await vwoFourPartMobile.locator("[data-closed-radio]").count(), 4,
       "Ook de vierledige VWO-invoer blijft beschikbaar op mobiel");
     const fourPartBounds = await vwoFourPartMobile.locator(".closed-response-list").boundingBox();
     assert.ok(fourPartBounds && fourPartBounds.x >= 0 && fourPartBounds.x + fourPartBounds.width <= 390,
