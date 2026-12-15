@@ -637,6 +637,12 @@ def detect_question_type(text: str, options: list[dict[str, str]]) -> tuple[str,
     # trekken, terwijl de inhoud een gesloten juist/onjuist-vraag is.
     lowered = re.sub(r"\s*/\s*", "/", text.casefold())
     lowered = re.sub(r"\\s+", " ", lowered)
+    # Een expliciete reeks A–F-labels is doorslaggevend voor meerkeuze,
+    # ook wanneer de vraagzin woorden bevat als "wel/niet" of "juist/onjuist".
+    # Gesloten antwoordcategorieën zonder letterlabels worden hieronder apart herkend.
+    if len(options) >= 2:
+        return "meerkeuze", "Er is een aaneengesloten reeks expliciet gelabelde antwoordopties gevonden."
+
     closed_signals = (
         ("juist of onjuist", "juist/onjuist"),
         ("juist/onjuist", "juist/onjuist"),
