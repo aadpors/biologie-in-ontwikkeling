@@ -204,14 +204,23 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     const inaccessibleImages = [];
     for (let offset = 0; offset < allImageUrls.length; offset += 24) {
       const batch = await Promise.all(allImageUrls.slice(offset, offset + 24).map(async url => {
-        try {
-          const response = await page.request.head(url, { timeout: 20000 });
-          const contentType = response.headers()["content-type"] || "";
-          return response.status() === 200 && /^image\//i.test(contentType)
-            ? null : { url, status: response.status(), contentType };
-        } catch (error) {
-          return { url, error: error.message };
+        let lastError = null;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          try {
+            const response = await page.request.head(url, { timeout: 20000 });
+            const contentType = response.headers()["content-type"] || "";
+            if (response.status() === 200 && /^image\//i.test(contentType)) return null;
+            if ((response.status() === 429 || response.status() >= 500) && attempt < 2) {
+              await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
+              continue;
+            }
+            return { url, status: response.status(), contentType };
+          } catch (error) {
+            lastError = error.message;
+            if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
+          }
         }
+        return { url, error: lastError || "Image request failed after three attempts" };
       }));
       inaccessibleImages.push(...batch.filter(Boolean));
       if ((offset + 24) % 240 === 0 || offset + 24 >= allImageUrls.length) {
