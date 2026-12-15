@@ -35,7 +35,8 @@ from .question_fragments import (generate_question_fragments, build_stitched_exa
                                   cv_content_end_page, cv_model_start,
                                   trim_bottom_whitespace, _scripted_pdf_bold_text)
 from .question_analysis import (analyse_questions, detect_closed_answer_form,
-                                detect_closed_answer_options, detect_visual_answer_options,\n                                _detect_bold_classification_options,
+                                detect_closed_answer_options, detect_visual_answer_options,
+                                _detect_bold_classification_options,
                                 _ocr_image_text, validate_question_analysis,
                                 build_question_analysis_feedback)
 from .answer_detection import (analyse_answers, detect_cv_max_points, validate_answer_review,
