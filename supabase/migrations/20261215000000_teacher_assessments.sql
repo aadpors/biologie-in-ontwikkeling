@@ -127,7 +127,7 @@ begin
   join public.teacher_assessments a on a.id=i.assessment_id
   where a.id=p_assessment_id and a.owner_id=auth.uid() and a.status='draft';
   if v_count < 1 then raise exception 'Toets niet gevonden of bevat geen vragen'; end if;
-  v_code := upper(substr(encode(gen_random_bytes(8),'hex'),1,8));
+  v_code := upper(substr(encode(gen_random_bytes(8),'hex'),1,12));
   update public.teacher_assessments
   set status='published', access_code=v_code, published_at=now(), updated_at=now()
   where id=p_assessment_id and owner_id=auth.uid() and status='draft';
