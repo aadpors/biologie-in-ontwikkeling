@@ -1380,16 +1380,17 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
         ])
         self.assertNotIn("image_data", str(result["questions"][0]["options"]))
 
-    def test_legacy_image_options_are_discarded_when_reopening_analysis(self):
+    def test_legacy_image_options_remain_stored_for_rollback_when_reopening_analysis(self):
         question = {"question_number": 12, "question_type": "meerkeuze",
                     "max_points": 1, "options": [], "reviewed": False}
+        saved_options = [
+            {"letter": "A", "text": "", "image_data": self.IMAGE},
+            {"letter": "B", "text": "Tekstoptie"},
+        ]
         saved = {"question_type": "meerkeuze", "max_points": 1,
-                 "options": [
-                     {"letter": "A", "text": "", "image_data": self.IMAGE},
-                     {"letter": "B", "text": "Tekstoptie"},
-                 ], "reviewed": False}
+                 "options": saved_options, "reviewed": False, "options_reviewed": True}
         main._merge_saved_question_analysis(question, saved)
-        self.assertEqual(question["options"], [{"letter": "A"}, {"letter": "B"}])
+        self.assertEqual(question["options"], saved_options)
 
     def test_step_four_uses_labels_and_count_not_image_crops(self):
         static_dir = Path(main.__file__).resolve().parents[1] / "static"
