@@ -11,7 +11,7 @@ Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent 
 - Filters: niveau, examenjaar, vraagtype, thema, concept, eindterm en vrije zoekterm.
 - Vragen worden gegroepeerd per context; contextfragmenten en vraagafbeeldingen blijven behouden.
 - Docent kan een concept opslaan/heropenen, aanpassen en delen.
-- Gepubliceerde oefenset krijgt een willekeurige 12-hexadecimale code en een deelbare leerlinglink. Leerlingen kunnen de link openen of via de link in de leerlingomgeving naar de oefensetpagina gaan en daar de code handmatig invoeren.
+- Gepubliceerde oefenset krijgt een willekeurige 20-hexadecimale code en een deelbare leerlinglink. Leerlingen kunnen de link openen of via de link in de leerlingomgeving naar de oefensetpagina gaan en daar de code handmatig invoeren.
 - Vraagvolgorde kan per leerling willekeurig worden gemaakt.
 
 ## Leerlingervaring
@@ -79,3 +79,5 @@ Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent 
 - Extra regressietest toegevoegd: een reeds gepubliceerde oefenset mag niet meer via de concept-update-RPC worden gewijzigd. De PostgreSQL-test wordt opnieuw uitgevoerd.
 - In deze repository staat geen `supabase/config.toml`; een volledige lokale Supabase CLI-stack (GoTrue + PostgREST) is dus nog niet geconfigureerd. De huidige PostgreSQL-test simuleert alleen de relevante Auth-claims en controleert de echte migratie, RLS en databaseprivileges. De Auth/PostgREST-acceptatie blijft een expliciet vrijgavepunt.
 - Productieproject en `main` zijn niet gewijzigd.
+
+- De deelcode is aangescherpt van 48 naar 80 bits (20 hexadecimale tekens). De leerlingcode-invoer en browser-/PostgreSQL-tests controleren nu dezelfde lengte; de deelbare URL blijft de voorkeursroute.
