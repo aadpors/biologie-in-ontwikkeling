@@ -157,13 +157,15 @@ jobs:
           const end = html.indexOf(closeTag, bodyStart);
           if (end === -1) throw new Error('Niet-afgesloten module-script');
           const source = html.slice(bodyStart, end)
-            .replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";', '')
-            .replace('import JSZip from "https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm";', '');
+            .replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";', '');
           new Function(source);
-          for (const required of ['exam-inbox', 'exam_ingest_jobs', 'exam_ingest_events', 'inventory-exam-upload', 'signInWithPassword', 'app_metadata']) {
-            if (!html.includes(required)) throw new Error(`Ontbrekende beveiligde beheerfunctie: ${required}`);
+          for (const required of ['WORKFLOW_API', 'site_usage_events', 'signInWithPassword', 'app_metadata', 'function isAdmin(user)']) {
+            if (!html.includes(required)) throw new Error('Ontbrekende beheerfunctie: ' + required);
           }
-          console.log('Beveiligde beheeromgeving: syntaxis en koppelingen OK');
+          if (/exam_ingest_jobs|inventory-exam-upload|ChatGPT-verwerkingspakket|id="files"/i.test(html)) {
+            throw new Error('De beheerpagina bevat nog een tweede exameninvoerroute');
+          }
+          console.log('Beveiligde download- en dashboardomgeving: syntaxis en koppelingen OK');
           NODE
 
   reprocess:
