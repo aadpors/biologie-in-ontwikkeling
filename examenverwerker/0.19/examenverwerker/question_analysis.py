@@ -1290,6 +1290,7 @@ def build_question_analysis_feedback(
     point_corrections = 0
     option_corrections = 0
     closed_answer_form_corrections = 0
+    closed_answer_options_corrections = 0
 
     def option_texts(options: Any) -> list[str]:
         """Lees optie-inhoud alleen tijdelijk om een wijzigingsvlag te bepalen."""
@@ -1358,6 +1359,13 @@ def build_question_analysis_feedback(
         accepted_form = accepted.get("closed_answer_form")
         closed_form_changed = automatic_form != accepted_form
         closed_answer_form_corrections += int(closed_form_changed)
+        automatic_closed_count = automatic.get("closed_answer_options_count")
+        accepted_closed_count = len(accepted.get("closed_answer_options", []))
+        closed_options_changed = (
+            automatic_closed_count is not None
+            and automatic_closed_count != accepted_closed_count
+        )
+        closed_answer_options_corrections += int(closed_options_changed)
         option_text_changed = (
             option_texts(automatic.get("options")) != option_texts(accepted.get("options"))
         )
@@ -1376,6 +1384,7 @@ def build_question_analysis_feedback(
             "closed_answer_form_present": bool(
                 isinstance(automatic_form, str) and automatic_form.strip()
             ),
+            "closed_answer_options_count": automatic_closed_count,
         }
         accepted_questions[key] = {
             "question_type": accepted_type,
@@ -1385,6 +1394,8 @@ def build_question_analysis_feedback(
                 isinstance(accepted_form, str) and accepted_form.strip()
             ),
             "closed_answer_form_changed": closed_form_changed,
+            "closed_answer_options_count": accepted_closed_count,
+            "closed_answer_options_changed": closed_options_changed,
             "option_text_changed": option_text_changed,
             "options_reviewed": bool(accepted.get("options_reviewed")),
             "reviewed": bool(accepted.get("reviewed")),
@@ -1404,6 +1415,7 @@ def build_question_analysis_feedback(
             "point_corrections": point_corrections,
             "option_corrections": option_corrections,
             "closed_answer_form_corrections": closed_answer_form_corrections,
+            "closed_answer_options_corrections": closed_answer_options_corrections,
             "option_text_corrections": sum(
                 bool(item.get("option_text_changed"))
                 for item in accepted_questions.values()
