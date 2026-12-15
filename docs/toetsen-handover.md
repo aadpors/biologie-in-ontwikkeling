@@ -1,6 +1,6 @@
 # Handover — BioScope oefensets
 
-Laatst bijgewerkt: 15 december 2026 — productievoorcontrole en definitieve CI-status
+Laatst bijgewerkt: 15 december 2026 — navigatie docentomgeving aangepast
 
 ## Doel en afbakening
 Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent stelt oefensets samen rond een hoofdstuk, thema, concept, context of eindterm en deelt een link/code. Leerlingen oefenen zelfstandig en in hun eigen tempo. Er is geen inlevering, cijfer, puntenregistratie of docentbeoordeling.
@@ -12,6 +12,10 @@ Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent 
 - Docenten kunnen een oefenset benoemen, leerdoel/instructie toevoegen, vragen selecteren, een concept opslaan/heropenen/bewerken en de set publiceren.
 - Conceptupdates verlopen via één atomaire, afgeschermde SECURITY DEFINER-RPC (`update_teacher_practice_set`). De functie controleert de server-beheerde docentrol, eigenaar en conceptstatus; een mislukte update laat de bestaande vragen intact.
 - Gepubliceerde oefensets krijgen een willekeurige code van 20 hexadecimale tekens en een deelbare leerlinglink. De vraagvolgorde kan per leerling willekeurig worden gemaakt.
+
+## Navigatie docentomgeving
+- De docentomgeving (`bibliotheek.html`) biedt drie gelijkwaardige onderdelen naast elkaar: `Vakinhoudelijke wetenschap`, `Pedagogiek & didactiek` en `Examenopgaven samenstellen`.
+- De derde knop opent `toetsen.html`, waar docenten oefensets bouwen met vragen uit centrale examens. De aparte informatiekaart onder de tabnavigatie is verwijderd om de oefensetbouwer als volwaardig onderdeel van de docentomgeving te positioneren.
 
 ## Leerlingervaring
 - Geen naamveld, inleverknop, inzendingen of cijfers.
