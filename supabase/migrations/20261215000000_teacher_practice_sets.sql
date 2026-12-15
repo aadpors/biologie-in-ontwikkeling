@@ -105,7 +105,7 @@ begin
  join public.teacher_practice_sets s on s.id=i.practice_set_id
  where s.id=p_practice_set_id and s.owner_id=auth.uid() and s.status='draft';
  if v_count<1 then raise exception 'Oefenset niet gevonden of bevat geen vragen'; end if;
- v_code:=upper(substr(replace(gen_random_uuid()::text,'-',''),1,12));
+ v_code:=upper(substr(replace(gen_random_uuid()::text,'-',''),1,20));
  update public.teacher_practice_sets set status='published',access_code=v_code,published_at=now(),updated_at=now()
  where id=p_practice_set_id and owner_id=auth.uid() and status='draft';
  if not found then raise exception 'Oefenset kan niet worden gedeeld'; end if;
