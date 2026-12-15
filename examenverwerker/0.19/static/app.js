@@ -3367,8 +3367,7 @@ async function renderQuestionAnalysisStage() {
 
     const notifyOptionChange = card => {
       // De bestaande autosave luistert naar change-events op formuliervelden.
-      // Een verborgen revisieveld laat ook acties zonder tekstinvoer (zoals
-      // het toevoegen of uitsnijden van een afbeelding) direct opslaan.
+      // Een verborgen revisieveld laat ook wijzigingen aan het aantal opties direct opslaan.
       const questionNumber = Number(card.dataset.analysisCard);
       const reviewed = card.querySelector(`[data-analysis-reviewed="${questionNumber}"]`);
       if (reviewed) reviewed.checked = false;
@@ -3431,9 +3430,6 @@ async function renderQuestionAnalysisStage() {
                 <figcaption>Pagina ${segment.page_number}</figcaption>
                 <div class="analysis-source-image" data-question="${number}" data-segment-index="${segmentIndex}">
                   <img loading="eager" src="${segment.url}" alt="Vraag ${number}, pagina ${segment.page_number}">
-                  <div class="analysis-crop-selection" hidden></div>
-                  <div class="analysis-crop-crosshair horizontal" hidden></div>
-                  <div class="analysis-crop-crosshair vertical" hidden></div>
                 </div>
               </figure>`).join('')}
           </div>
@@ -3480,7 +3476,7 @@ async function renderQuestionAnalysisStage() {
 
     panel.innerHTML = `
       <p class="eyebrow">FASE 2 · OPGAVENDOCUMENT</p>
-      <h2>Vraagtype, punten en antwoordopties</h2>
+      <h2>Vraagtype, punten en antwoordvorm</h2>
       <p class="lead">Controleer het volledige vraagfragment. Bij meerkeuze worden alleen de opeenvolgende labels en het aantal antwoordmogelijkheden vastgelegd; de inhoud blijft in de oorspronkelijke vraagafbeelding. Gesloten antwoordcategorieën worden voorgesteld op basis van de vraagstelling en vetgedrukte PDF-tekst.</p>
       <div class="notice"><strong>${result.question_count} vragen</strong> klaar voor inhoudelijke controle. Als het puntenaantal niet expliciet uit de vraag blijkt, blijft het veld leeg in plaats van dat er een score wordt gegokt. De oorspronkelijke vraagafbeeldingen blijven ongewijzigd.</div>
       ${questionCards}
@@ -3491,8 +3487,7 @@ async function renderQuestionAnalysisStage() {
     // De docent beoordeelt iedere vraag bewust zelf; verberg deze controles
     // niet via prepareStageApproval zoals bij administratieve reviewstappen.
 
-    // Event delegation houdt de bediening intact wanneer een optiekaart
-    // opnieuw wordt opgebouwd na toevoegen, uitsnijden of verwijderen.
+    // Event delegation houdt de bediening intact wanneer gesloten categorieën worden toegevoegd of verwijderd.
     panel.addEventListener('click', event => {
       const addButton = event.target.closest('[data-option-add-text]');
       if (addButton) {
