@@ -996,7 +996,7 @@ def _detect_bold_classification_options(text: str, bold_text: str) -> list[dict[
     candidates: list[str] = []
     for line in _normalise_lines(str(bold_text or "")):
         value = re.sub(r"^[\W\d_]+|[\W\d_]+$", "", line).strip()
-        if not value:
+        if len(value) < 2:
             continue
         if value.casefold() in stopwords:
             continue
