@@ -617,5 +617,80 @@ class NumberedClassificationAnswerTests(unittest.TestCase):
                 self.assertEqual(detect_question_type(text, [])[0], "open")
 
 
+    def test_bold_text_becomes_closed_answer_options_without_becoming_mcq(self):
+        result = analyse_questions({
+            "questions": [{
+                "question_number": 17,
+                "extracted_text": (
+                    "Schrijf de nummers 1, 2 en 3 onder elkaar en noteer achter elk nummer "
+                    "of dit in periode a of periode b gebeurt."
+                ),
+                "bold_answer_options": ["periode a", "periode b"],
+                "segments": [],
+            }]
+        })
+
+        question = result["questions"][0]
+        self.assertEqual(question["question_type"], "gesloten")
+        self.assertEqual(question["closed_answer_form"], "periode a / periode b")
+        self.assertEqual(question["closed_answer_options"], ["periode a", "periode b"])
+        self.assertEqual(
+            question["options"],
+            [{"letter": "A", "text": "periode a"}, {"letter": "B", "text": "periode b"}],
+        )
+
+    def test_explicit_a_to_d_choices_override_closed_words_in_question_stem(self):
+        text = """Welke combinatie is juist als er wel of geen zwelling optreedt?
+A. Wel en wel
+B. Wel en niet
+C. Niet en wel
+D. Niet en niet"""
+        options = detect_options(text)
+
+        self.assertEqual([option["letter"] for option in options], list("ABCD"))
+        self.assertEqual(detect_question_type(text, options)[0], "meerkeuze")
+
+    def test_stijgen_dalen_are_closed_classification_categories(self):
+        text = (
+            "Schrijf de nummers 1, 2 en 3 onder elkaar en noteer achter elk nummer "
+            "of de waarde stijgt of daalt."
+        )
+
+        self.assertEqual(
+            detect_closed_answer_options(text),
+            [{"letter": "A", "text": "stijgen"}, {"letter": "B", "text": "dalen"}],
+        )
+        self.assertEqual(detect_question_type(text, detect_options(text))[0], "gesloten")
+
+    def test_review_validation_preserves_multiple_images_and_closed_options(self):
+        image = "data:image/png;base64,AAAA"
+        result = validate_question_analysis({
+            "questions": [
+                {
+                    "question_number": 1,
+                    "question_type": "meerkeuze",
+                    "max_points": 1,
+                    "options": [{
+                        "letter": "A", "text": "combinatie",
+                        "images": [image, image.replace("AAAA", "BBBB")],
+                    }],
+                    "reviewed": False,
+                },
+                {
+                    "question_number": 2,
+                    "question_type": "gesloten",
+                    "closed_answer_form": "wel / niet",
+                    "closed_answer_options": ["wel", "niet"],
+                    "max_points": 2,
+                    "options": [],
+                    "reviewed": False,
+                },
+            ]
+        }, {1, 2})
+
+        self.assertEqual(len(result["questions"][0]["options"][0]["images"]), 2)
+        self.assertEqual(result["questions"][1]["closed_answer_options"], ["wel", "niet"])
+
+
 if __name__ == "__main__":
     unittest.main()
