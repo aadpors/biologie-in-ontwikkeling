@@ -3,13 +3,13 @@
 Laatst bijgewerkt: 15 december 2026
 
 ## Branch, PR en live-status
-- Werkbranch voor herintegratie vanaf actuele main: `feature/bioscope-admin-mainline`.
-- Nieuwe integratie-PR: https://github.com/aadpors/biologie-in-ontwikkeling/pull/57 (wordt aangemaakt). Historische PR #54 is niet de mergebasis.
-- PR staat open, is niet gemerged en is geen draft.
-- Laatste commit vóór deze aanvulling: `41862b9510018582d75fe36b8eb877003114a569`.
-- Validatierun #3591 (`49252257408`) op deze commit is volledig geslaagd.
-- `main` en de live beheerroute zijn niet gewijzigd door PR #54.
-
+- Actuele werkbranch: `feature/bioscope-admin-mainline`.
+- Actuele integratie-PR: https://github.com/aadpors/biologie-in-ontwikkeling/pull/57.
+- PR #57 staat open als **draft**, is niet gemerged en richt zich op `main`; de beheerroute is nog niet live.
+- PR #54 is historisch en wordt niet gemerged.
+- De code-head `874d18cc2c5842c681ae1e3262d52a5ed0832dac` is volledig gevalideerd in workflowrun [#49483302417](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49483302417): validate, homepage-browser en browser-practical zijn geslaagd.
+- Latere commits corrigeren alleen documentatie; voor de nieuwste head loopt een afzonderlijke CI-run.
+- `main` en de live beheerroute zijn niet gewijzigd door PR #57.
 ## Wat de beheeromgeving nu doet
 - `beheer/index.html`: Supabase Auth-login, controle op server-beheerde adminrol en dashboard.
 - Na admin-login leest de pagina de examenuploads rechtstreeks uit Supabase.
@@ -18,7 +18,7 @@ Laatst bijgewerkt: 15 december 2026
 - Verversen haalt de actuele status opnieuw op.
 - Bij uitloggen worden de getoonde gegevens uit de pagina gewist.
 - Queries gebruiken uitsluitend de ingelogde Supabase-client; RLS blijft de daadwerkelijke autorisatie afdwingen.
-- De beheerder ziet nu ook een concrete downloadverwijzing naar het portable Examenverwerker 0.19.45-artifact in GitHub Actions. GitHub-aanmelding is vereist; het artifact verloopt op 13 januari 2027.
+- De beheerder ziet nu ook een concrete downloadverwijzing naar het portable Examenverwerker 0.19.46-artifact in GitHub Actions. GitHub-aanmelding is vereist; het artifact verloopt op 13 januari 2027.
 - De volledige examendatabase, rubricering en publicatiebewaking zijn nog niet als aparte beheerfuncties gebouwd.
 
 ## Supabase-beveiliging
@@ -28,7 +28,7 @@ Project: `xhlkjruauimxrjyvqiac`.
 - Edge Function `inventory-exam-upload` versie 3 weigert anonieme sessies en niet-adminaccounts.
 - Migratie `secure_exam_ingest_admin_only` is toegepast.
 - Aanvullende migratie `restrict_exam_ingest_to_permanent_admins` is toegepast en staat in `docs/security/admin-only-exam-ingest-permanent-users.sql`.
-- Policies voor `exam_ingest_jobs`, `exam_ingest_events` en Storage-bucket `exam-inbox` vereisen zowel `is_anonymous = false) als `app_metadata.role = admin`.
+- Policies voor `exam_ingest_jobs`, `exam_ingest_events` en Storage-bucket `exam-inbox` vereisen zowel `is_anonymous = false` als `app_metadata.role = admin`.
 - Bucket `exam-inbox` is privé.
 - RLS is met gesimuleerde JWT-claims getest: admin ziet 28 jobs, 140 events en 56 storage-objecten; gewone gebruiker en anonymous Auth-user zien 0.
 - Supabase Security Advisor geeft geen RLS-waarschuwingen meer. Performance Advisor geeft geen waarschuwingen.
@@ -100,7 +100,7 @@ Historische renderworkflowruns #380 en #381 faalden op de oude renderer die `exa
 
 ## Eerstvolgende stappen
 1. Workflowvalidatie van deze beheeraanpassing afwachten.
-2. Gebruiker test de beheerlogin en opent de downloadlink; daarna de portable 0.19.45-build in een aparte Windows-map installeren en gegevensherstel controleren.
+2. Gebruiker test de beheerlogin en opent de downloadlink; daarna de portable 0.19.46-build in een aparte Windows-map installeren en gegevensherstel controleren.
 3. Vervolgens de examendatabase-, rubricerings- en publicatiebewakingsschermen bouwen, zonder automatische publicatie van ongecontroleerde uploads.
 
 
