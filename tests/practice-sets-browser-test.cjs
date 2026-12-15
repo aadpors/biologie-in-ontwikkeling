@@ -32,10 +32,10 @@ export function createClient() {
       }
       if (name === "publish_teacher_practice_set") {
         const set = savedSets.find(x => x.id === args.p_practice_set_id);
-        if (set) { set.status = "published"; set.access_code = "ABCDEF123456"; }
-        return { data: { id: args.p_practice_set_id, access_code: "ABCDEF123456", status: "published" }, error: null };
+        if (set) { set.status = "published"; set.access_code = "ABCDEF1234567890ABCD"; }
+        return { data: { id: args.p_practice_set_id, access_code: "ABCDEF1234567890ABCD", status: "published" }, error: null };
       }
-      if (name === "get_public_teacher_practice_set" && args.p_access_code === "ABCDEF123456") return { data: {
+      if (name === "get_public_teacher_practice_set" && args.p_access_code === "ABCDEF1234567890ABCD") return { data: {
         title: "Oefenen: celbiologie", instructions: "Oefen met de basisbegrippen.", settings: { shuffle: false },
         items: [
           { question_id: "mcq-1", question: { number: 1, level: "vwo", year: 2025, period: 1, interactionType: "meerkeuze", options: [{ letter: "A", text: "Mitochondrium" }, { letter: "B", text: "Ribosoom" }], contextGroupId: "ctx-1", context: { title: "Een cel", fragments: [] }, questionImages: [] }, feedback: { correctAnswerLetter: "B", answerText: "Ribosomen maken eiwitten." } },
@@ -82,7 +82,7 @@ async function installMock(page) {
     const student = await studentContext.newPage();
     student.on("pageerror", e => errors.push("student: " + e.message));
     await installMock(student);
-    await student.goto("http://127.0.0.1:8000/toetsen.html?oefenen=ABCDEF123456", { waitUntil: "networkidle" });
+    await student.goto("http://127.0.0.1:8000/toetsen.html?oefenen=ABCDEF1234567890ABCD", { waitUntil: "networkidle" });
     await student.locator("#student-view").waitFor({ state: "visible" });
     await student.getByText("Zelfstandig oefenen").waitFor();
     assert.match(await student.locator("#student-content").innerText(), /niets ingeleverd of becijferd/i);
@@ -102,11 +102,11 @@ async function installMock(page) {
     await student.goto("http://127.0.0.1:8000/toetsen.html", { waitUntil: "networkidle" });
     await student.locator("#student-code").fill("ABC");
     await student.locator("#open-student-set").click();
-    assert.match(await student.locator("#student-code-status").innerText(), /12 tekens/);
-    await student.locator("#student-code").fill("ABCDEF123456");
+    assert.match(await student.locator("#student-code-status").innerText(), /20 tekens/);
+    await student.locator("#student-code").fill("ABCDEF1234567890ABCD");
     await student.locator("#open-student-set").click();
     await student.getByText("Zelfstandig oefenen").waitFor();
-    assert.match(student.url(), /oefenen=ABCDEF123456/);
+    assert.match(student.url(), /oefenen=ABCDEF1234567890ABCD/);
     assert.equal(await student.evaluate(() => window.__anonymousSignIn), 1, "Handmatige code-invoer moet een anonieme leerlingtoegang starten");
     const desktop = await student.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
     assert.ok(desktop.width <= desktop.viewport, "Desktop-layout heeft horizontale overflow");
@@ -150,7 +150,7 @@ async function installMock(page) {
     await teacher.locator("#set-title").fill("Oefenset voor leerlingen");
     await teacher.locator("#publish-set").click();
     await teacher.getByText("Oefenset is deelbaar.").waitFor();
-    assert.equal(await teacher.locator(".code-display").innerText(), "ABCDEF123456");
+    assert.equal(await teacher.locator(".code-display").innerText(), "ABCDEF1234567890ABCD");
     assert.match(await teacher.locator("#share-result").innerText(), /Open oefenset als leerling/);
     await teacher.screenshot({ path: "artifacts/practice-set-teacher-desktop.png" });
 
