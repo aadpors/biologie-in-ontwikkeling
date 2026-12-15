@@ -62,3 +62,9 @@ Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent 
 - Dit is vervangen door de nieuwe SECURITY INVOKER-RPC `update_teacher_practice_set`. Titel, instructie, instellingen en volledige vraagselectie worden nu in één PostgreSQL-transactie bijgewerkt. Alleen de eigenaar van een bewerkbaar concept met een server-beheerde docentrol kan dit uitvoeren.
 - De wegwerp-PostgreSQL-integratietest controleert nu ook dat een conceptvraag daadwerkelijk atomair wordt vervangen vóór publicatie.
 - Productiedatabase en productiepagina zijn niet aangepast. De nieuwe wijziging staat op een aparte branch en moet opnieuw door CI.
+
+
+## Supabase Data API-controle
+- Het gekoppelde project `xhlkjruauimxrjyvqiac` is aangemaakt op 16 november 2026, ná de Supabase-wijziging waarbij nieuwe tabellen niet meer automatisch aan de Data API worden blootgesteld.
+- De oefensetmigratie bevat daarom expliciete GRANTs: alleen `authenticated` krijgt tabelrechten; de docent-RPCs zijn alleen voor `authenticated`; de deelcode-RPC is voor `anon` en `authenticated` en controleert zelf op een actieve Auth-sessie. De private helper blijft buiten de Data API.
+- Dit volgt de actuele Supabase-richtlijn: GRANTs en RLS zijn afzonderlijke beveiligingslagen. De disposable PostgreSQL-test controleert de databaseprivileges en policies; de echte PostgREST-/Auth-koppeling moet nog in een lokale Supabase-stack of handmatige acceptatietest worden gecontroleerd.
