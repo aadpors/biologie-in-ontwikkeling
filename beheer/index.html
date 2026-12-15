@@ -237,34 +237,57 @@ async function retryJob(item) {
   uploadMessage("Upload opnieuw klaargezet."); await loadJobs();
 }
 async function deleteJob(item) {
-  if(!confirm("Deze upload en de bijbehorende logregels verwijderen?"))return;
-  const {error:storageError}=await supabase.storage.from(BUCKET).remove([item.storage_path]);
-  if(storageError){uploadMessage("Bestand kon niet worden verwijderd: "+storageError.message,"error");return;}
+  if(!confirm("Deze upload, eventuele uitgepakte PDF's en de bijbehorende logregels verwijderen?"))return;
+  const paths=[item.storage_path], meta=item.detected_metadata||{};
+  if(meta.inventoryPath) {
+    const {data:manifestBlob,error:manifestError}=await supabase.storage.from(BUCKET).download(meta.inventoryPath);
+    if(manifestError||!manifestBlob){uploadMessage("Verwijderen afgebroken: de inventarisatie kon niet worden gelezen, zodat bijbehorende bestanden niet veilig kunnen worden opgespoord.","error");return;}
+    try {
+      const inventory=JSON.parse(await manifestBlob.text());
+      for(const file of inventory.files||[]) if(file.storagePath) paths.push(file.storagePath);
+      paths.push(meta.inventoryPath);
+    } catch(error) { uploadMessage("Verwijderen afgebroken: inventarisatiebestand is ongeldig.","error"); return; }
+  }
+  const {error:storageError}=await supabase.storage.from(BUCKET).remove([...new Set(paths)]);
+  if(storageError){uploadMessage("Bestanden konden niet volledig worden verwijderd: "+storageError.message,"error");return;}
   const {error}=await supabase.from("exam_ingest_jobs").delete().eq("id",item.id);
-  if(error){uploadMessage("Bestand is verwijderd uit opslag, maar de databasevermelding kon niet worden verwijderd: "+error.message,"error");return;}
-  uploadMessage("Upload en bijbehorende logregels verwijderd."); await loadJobs();
+  if(error){uploadMessage("Bestanden zijn uit opslag verwijderd, maar de databasevermelding kon niet worden verwijderd: "+error.message,"error");return;}
+  uploadMessage("Upload, afgeleide bestanden en bijbehorende logregels verwijderd."); await loadJobs();
 }
 async function exportChatGPTPackage() {
-  const included=jobs.filter(item=>["opgaven","uitwerkbijlage"].includes(item.detected_metadata?.documentType));
-  if(!included.length){uploadMessage("Geen geïnventariseerde opgaven-PDF’s gevonden.","warn");return;}
-  const button=$("export-chatgpt"); button.disabled=true;
+  const button=$("export-chatgpt");
+  const eligibleTypes=new Set(["opgaven","uitwerkbijlage"]);
+  const sources=jobs.filter(item=>item.detected_metadata?.inventoryPath);
+  if(!sources.length){uploadMessage("Er zijn nog geen geïnventariseerde documenten beschikbaar.","warn");return;}
+  button.disabled=true;
   const zip=new JSZip(), manifest={createdAt:new Date().toISOString(),purpose:"Gratis ChatGPT-verwerking van biologie-examens",sourcePolicy:"Gebruik alleen opgaven en bijbehorende uitwerkbijlagen als bron. Correctievoorschriften zijn uitgesloten.",documents:[]};
-  const instructions=["# Verwerkingspakket BioScope","","Dit pakket bevat originele opgaven-PDF’s, eventuele uitwerkbijlagen en pagina-inventarisaties.","","## Verwerkingsregels","- Verwerk alle examenvragen: zowel open vragen als meerkeuzevragen, zonder uitzonderingen.","- Gebruik de originele PDF als enige bron voor vraagtekst, figuren, tabellen, bijschriften en afbeeldingen.","- Gebruik de inventarisatie als navigatiehulp; de PDF blijft leidend.","- Koppel contexten ook wanneer ze op eerdere pagina’s staan of tussen vragen van dezelfde groep voorkomen.","- Bewaar leesvolgorde en kolomstructuur; voeg alleen inhoudelijk bij elkaar horende fragmenten samen.","- Maak per vraag een overzicht van benodigde bronpagina’s en uitsneden. Neem bij twijfel liever te veel dan te weinig mee.","- Reconstructeer, herschrijf of genereer nooit exameninhoud of beeldmateriaal.","- Markeer twijfelgevallen met vraagnummer, PDF-pagina, reden en voorgestelde ruimere uitsnede.","- Controleer aantallen en nummering tegen de volledige PDF; sla geen open of meerkeuzevragen over.","- Publiceer niets. Lever conceptresultaten en onzekerheden op.","","Zie manifest.json voor bestanden en metadata."].join("\n");
+  const instructions=["# Verwerkingspakket BioScope","","Dit pakket bevat originele opgaven-PDF’s, eventuele uitwerkbijlagen en pagina-inventarisaties.","","## Verwerkingsregels","- Verwerk alle examenvragen: zowel open vragen als meerkeuzevragen, zonder uitzonderingen.","- Gebruik de originele PDF als enige bron voor vraagtekst, figuren, tabellen, bijschriften en afbeeldingen.","- Gebruik de inventarisatie als navigatiehulp; de PDF blijft leidend.","- Koppel contexten ook wanneer ze op eerdere pagina’s staan of tussen vragen van dezelfde groep voorkomen.","- Bewaar leesvolgorde en kolomstructuur; voeg alleen inhoudelijk bij elkaar horende fragmenten samen.","- Maak per vraag een overzicht van benodigde bronpagina’s en uitsneden. Neem bij twijfel liever te veel dan te weinig mee.","- Reconstructeer, herschrijf of genereer nooit exameninhoud of beeldmateriaal.","- Markeer twijfelgevallen met vraagnummer, PDF-pagina, reden en voorgestelde ruimere uitsnede.","- Controleer aantallen en nummering tegen de volledige PDF; sla geen open of meerkeuzevragen over.","- Publiceer niets. Lever conceptresultaten en onzekerheden op.","","Zie manifest.json voor bestanden en metadata."].join("\\n");
   zip.file("VERWERKINGSINSTRUCTIES.md",instructions);
   try {
-    for(let i=0;i<included.length;i++) {
-      const item=included[i], meta=item.detected_metadata||{}, folder=safeName(item.id+"-"+item.original_filename.replace(/\.pdf$/i,""));
-      $("selection-note").textContent="Pakket samenstellen: "+(i+1)+"/"+included.length+" · "+item.original_filename;
-      const {data:pdf,error:pdfError}=await supabase.storage.from(BUCKET).download(item.storage_path);
-      if(pdfError||!pdf)throw pdfError||new Error("PDF-download gaf geen bestand terug");
-      zip.file("pdf/"+folder+".pdf",pdf);
-      if(meta.inventoryPath) {
-        const {data:inventory,error:inventoryError}=await supabase.storage.from(BUCKET).download(meta.inventoryPath);
-        if(inventoryError||!inventory)throw inventoryError||new Error("Inventarisatiebestand ontbreekt");
-        zip.file("inventaris/"+folder+".inventory.json",inventory);
+    let exported=0;
+    for(const source of sources) {
+      const meta=source.detected_metadata||{};
+      $("selection-note").textContent="Inventarisatie lezen: "+source.original_filename;
+      const {data:manifestBlob,error:manifestError}=await supabase.storage.from(BUCKET).download(meta.inventoryPath);
+      if(manifestError||!manifestBlob)throw manifestError||new Error("Inventarisatie ontbreekt voor "+source.original_filename);
+      const inventoryManifest=JSON.parse(await manifestBlob.text());
+      const files=(inventoryManifest.files||[]).filter(file=>eligibleTypes.has(file.documentType));
+      for(let index=0;index<files.length;index++) {
+        const file=files[index];
+        const pdfPath=file.storagePath||(files.length===1?source.storage_path:null);
+        if(!pdfPath)throw new Error("PDF-opslagpad ontbreekt voor "+file.filename);
+        $("selection-note").textContent="PDF ophalen: "+file.filename;
+        const {data:pdf,error:pdfError}=await supabase.storage.from(BUCKET).download(pdfPath);
+        if(pdfError||!pdf)throw pdfError||new Error("PDF-download gaf geen bestand terug: "+file.filename);
+        const folder=safeName(source.id+"-"+index+"-"+String(file.filename||source.original_filename).replace(/\\.pdf$/i,""));
+        const pdfName="pdf/"+folder+".pdf", inventoryName="inventaris/"+folder+".inventory.json";
+        zip.file(pdfName,pdf);
+        zip.file(inventoryName,JSON.stringify(file,null,2));
+        manifest.documents.push({filename:file.filename||source.original_filename,sourceUpload:source.original_filename,documentType:file.documentType,level:file.level??null,year:file.year??null,period:file.period??null,pageCount:file.pageCount??null,pdfPath:pdfName,inventoryPath:inventoryName});
+        exported++;
       }
-      manifest.documents.push({filename:item.original_filename,documentType:meta.documentType,level:meta.level??null,year:meta.year??null,period:meta.period??null,pageCount:meta.pageCount??null,pdfPath:"pdf/"+folder+".pdf",inventoryPath:meta.inventoryPath?"inventaris/"+folder+".inventory.json":null});
     }
+    if(!exported)throw new Error("Geen geïnventariseerde opgaven of uitwerkbijlagen gevonden. Correctievoorschriften zijn bewust uitgesloten.");
     zip.file("manifest.json",JSON.stringify(manifest,null,2));
     $("selection-note").textContent="ZIP-bestand comprimeren…";
     const blob=await zip.generateAsync({type:"blob",compression:"STORE"},meta=>{$("selection-note").textContent="ZIP maken: "+Math.round(meta.percent)+"%";});
