@@ -144,32 +144,26 @@ jobs:
         run: python scripts/validate-exam-snippets.py
       - name: Run focused library relevance and discoverability audit
         run: node scripts/audit-library.mjs
-      - name: Validate hidden exam-management interface JavaScript
+      - name: Validate secure exam-management interface JavaScript
         run: |
           node <<'NODE'
           const fs = require('node:fs');
-          const html = fs.readFileSync('beheer-7f4d9b2c/index.html', 'utf8');
-          const openTag = '<script>';
+          const html = fs.readFileSync('beheer/index.html', 'utf8');
+          const openTag = '<script type="module">';
           const closeTag = '</script>';
-          const scripts = [];
-          let cursor = 0;
-          while (true) {
-            const start = html.indexOf(openTag, cursor);
-            if (start === -1) break;
-            const bodyStart = start + openTag.length;
-            const end = html.indexOf(closeTag, bodyStart);
-            if (end === -1) throw new Error('Niet-afgesloten script-tag');
-            scripts.push(html.slice(bodyStart, end));
-            cursor = end + closeTag.length;
+          const start = html.indexOf(openTag);
+          if (start === -1) throw new Error('Geen JavaScript-module voor de beveiligde beheeromgeving gevonden');
+          const bodyStart = start + openTag.length;
+          const end = html.indexOf(closeTag, bodyStart);
+          if (end === -1) throw new Error('Niet-afgesloten module-script');
+          const source = html.slice(bodyStart, end)
+            .replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";', '')
+            .replace('import JSZip from "https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm";', '');
+          new Function(source);
+          for (const required of ['exam-inbox', 'exam_ingest_jobs', 'exam_ingest_events', 'inventory-exam-upload', 'signInWithPassword', 'app_metadata']) {
+            if (!html.includes(required)) throw new Error(`Ontbrekende beveiligde beheerfunctie: ${required}`);
           }
-          if (!scripts.length) throw new Error('Geen inline beheerscript gevonden');
-          for (const [index, source] of scripts.entries()) {
-            new Function(source);
-            console.log(`Beheerscript ${index + 1}: syntaxis OK`);
-          }
-          for (const required of ['exam-inbox', 'exam_ingest_jobs', 'exam_ingest_events']) {
-            if (!html.includes(required)) throw new Error(`Ontbrekende koppeling: ${required}`);
-          }
+          console.log('Beveiligde beheeromgeving: syntaxis en koppelingen OK');
           NODE
 
   reprocess:
