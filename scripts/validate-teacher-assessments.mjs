@@ -10,6 +10,7 @@ for(const table of ['teacher_assessments','teacher_assessment_items','teacher_as
 const publicFn=sql.split('create or replace function public.get_public_teacher_assessment')[1]?.split('create or replace function public.submit_teacher_assessment')[0]||'';
 assert.ok(publicFn.includes('question_snapshot')&&!publicFn.includes('answer_key'),'Correctiesleutels lekken niet naar leerlingfunctie');
 assert.ok(page.includes('shouldCreateUser:false'),'Docentregistratie mag niet openbaar zijn');
+assert.ok(page.includes('q.interactionType==="gesloten"') && page.includes('closedAnswerItemCount'), 'Leerlingafname moet gestructureerde gesloten antwoordvormen ondersteunen');
 assert.ok(page.includes('session.user.app_metadata?.role') && sql.includes("in ('admin','teacher')"), 'Alleen accounts met een server-beheerde docent- of beheerdersrol mogen toetsen maken');
 const moduleStart=page.indexOf('<script type="module">');
 const moduleBodyStart=moduleStart+'<script type="module">'.length;
