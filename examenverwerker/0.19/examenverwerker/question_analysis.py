@@ -1220,6 +1220,8 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
             raw_closed_options = []
         if not isinstance(raw_closed_options, list) or len(raw_closed_options) > 6:
             raise ValueError(f"Ongeldige gesloten antwoordalternatieven bij vraag {number}.")
+        if raw_closed_options and len(raw_closed_options) < 2:
+            raise ValueError(f"Gesloten vraag {number} moet minimaal twee antwoordalternatieven bevatten.")
         closed_answer_options: list[str] = []
         for option_text in raw_closed_options:
             if not isinstance(option_text, str):
