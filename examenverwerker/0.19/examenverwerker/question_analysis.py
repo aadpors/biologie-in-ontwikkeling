@@ -667,7 +667,11 @@ def detect_closed_answer_options(text: str, bold_answer_options: Any = None) -> 
                 for index, label in enumerate(labels[:6])]
     return []
 
-def detect_question_type(text: str, options: list[dict[str, str]]) -> tuple[str, str]:
+def detect_question_type(
+    text: str,
+    options: list[dict[str, str]],
+    bold_answer_options: Any = None,
+) -> tuple[str, str]:
     """Bepaal een voorzichtig typevoorstel plus een leesbare reden."""
     # Normaliseer spaties rond schuine strepen en binnen de vraagzin.
     lowered = re.sub(r"\s*/\s*", "/", text.casefold())
@@ -726,7 +730,7 @@ def detect_question_type(text: str, options: list[dict[str, str]]) -> tuple[str,
     if binary_closed_pair:
         return "gesloten", "De tekst bevat een expliciet wel/geen-paar met hetzelfde kernbegrip."
 
-    closed_options = detect_closed_answer_options(text)
+    closed_options = detect_closed_answer_options(text, bold_answer_options)
     if len(closed_options) >= 2:
         labels = " / ".join(option["text"] for option in closed_options)
         return "gesloten", f"De tekst bevat gesloten antwoordalternatieven: {labels}."
@@ -1043,7 +1047,9 @@ def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
         # originele PDF-tekst blijft apart bewaard en wordt niet overschreven
         # door mogelijke OCR-fouten.
         analysis_text = "\n".join(part for part in (text, ocr_text) if part)
-        question_type, type_reason = detect_question_type(analysis_text, options)
+        question_type, type_reason = detect_question_type(
+            analysis_text, options, question.get("bold_answer_options")
+        )
         bold_answer_options = question.get("bold_answer_options", [])
         closed_answer_options: list[str] = []
         if question_type == "gesloten":
