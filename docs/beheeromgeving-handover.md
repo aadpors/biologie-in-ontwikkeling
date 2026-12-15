@@ -3,13 +3,13 @@
 Laatst bijgewerkt: 15 december 2026
 
 ## Branch, PR en live-status
-- Actuele werkbranch: `feature/bioscope-admin-mainline`.
-- Actuele integratie-PR: https://github.com/aadpors/biologie-in-ontwikkeling/pull/57.
-- PR #57 staat open als **draft**, is niet gemerged en richt zich op `main`; de beheerroute is nog niet live.
+- Actuele werkbranch: `feature/bioscope-admin-current-main`.
+- Actuele integratie-PR: https://github.com/aadpors/biologie-in-ontwikkeling/pull/63.
+- PR #63 staat open als **draft**, is niet gemerged en richt zich op de actuele `main`; de beheerroute is nog niet live.
 - PR #54 is historisch en wordt niet gemerged.
 - De code-head `874d18cc2c5842c681ae1e3262d52a5ed0832dac` is volledig gevalideerd in workflowrun [#49483302417](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49483302417): validate, homepage-browser en browser-practical zijn geslaagd.
 - Latere commits corrigeren alleen documentatie; voor de nieuwste head loopt een afzonderlijke CI-run.
-- `main` en de live beheerroute zijn niet gewijzigd door PR #57.
+- `main` en de live beheerroute zijn niet gewijzigd door PR #63.
 ## Wat de beheeromgeving nu doet
 - `beheer/index.html`: Supabase Auth-login, controle op server-beheerde adminrol en dashboard.
 - Na admin-login leest de pagina de examenuploads rechtstreeks uit Supabase.
@@ -153,3 +153,14 @@ Deze sectie vervangt eerdere historische vermeldingen hierboven over PR-status, 
 - Dit is een UI-/rolweergavetest met mocks, geen vervanging van de verplichte echte Supabase-login- en RLS-test met de drie accounttypen.
 - De beheermodulekaarten zijn bijgewerkt: de portable build 0.19.46 staat als beschikbaar en de upload-/logboekkoppeling als aangesloten.
 - Code-head vóór deze documentatiecorrectie: `4fb9d86c60d7415cb06ed0942c2107f4100258c4`. Workflowrun [#49489641681](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49489641681) is volledig geslaagd: `validate`, `homepage-browser` en `admin-browser`; `browser-practical` is terecht overgeslagen omdat geen examenbronbestanden zijn gewijzigd.
+
+
+## Correctie integratiestatus — 15 december 2026
+
+- PR #57 is verouderd: branch `feature/bioscope-admin-mainline` staat 148 commits achter op `main`, is diverged en GitHub rapporteert `mergeable_state=dirty`. Niet samenvoegen.
+- De beheeromgeving is daarom opnieuw opgebouwd op een schone branch vanaf de actuele `main`: `feature/bioscope-admin-current-main`.
+- Nieuwe integratie-PR: [#63](https://github.com/aadpors/biologie-in-ontwikkeling/pull/63), draft. De oorspronkelijke PR #54 blijft historisch.
+- De huidige PR #63 bevat de beheerpagina, README, handover, historische SQL-documentatie, admin-browserproef, aangepaste websitevalidator, beheerlink op de startpagina en de admin-only controle in de Edge Function.
+- De CI- en browsercontroles voor PR #63 moeten nog volledig slagen. De browserproef gebruikt mocks en vervangt geen echte login-/RLS-test.
+- De live Supabase-configuratie is niet gewijzigd; de bestaande productie-Edge Function versie 3 en admin-only policies blijven leidend. De broncodewijziging in deze PR is niet gedeployed.
+- Resterend voor vrijgave: echte browserlogin met adminaccount `pos@calvijncollege.nl`, gewone gebruiker geweigerd, anonieme sessie geweigerd, admin kan alleen de bedoelde uploads/logboeken zien; daarnaast portable 0.19.46 op Windows in aparte map testen. Niet mergen vóór deze controles.
