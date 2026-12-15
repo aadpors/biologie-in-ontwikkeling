@@ -3623,6 +3623,21 @@ async function renderQuestionAnalysisStage() {
     });
 
     panel.addEventListener('input', event => {
+      const countField = event.target.closest('[data-option-count]');
+      if (countField) {
+        const number = Number(countField.dataset.optionCount);
+        const rawCount = Number(countField.value);
+        if (!Number.isInteger(rawCount) || rawCount < 2 || rawCount > 26) return;
+        const labels = Array.from({length:rawCount}, (_, index) => ({letter:String.fromCharCode(65 + index)}));
+        optionState.set(number, labels);
+        const card = countField.closest('[data-analysis-card]');
+        const reviewed = card.querySelector(\`[data-analysis-reviewed="\${number}"]\`);
+        if (reviewed) reviewed.checked = false;
+        renderOptionRows(card, number);
+        notifyOptionChange(card);
+        refreshComplete();
+        return;
+      }
       const field = event.target.closest('[data-option-text]');
       if (!field) return;
       const number = Number(field.dataset.optionText);
@@ -3630,7 +3645,7 @@ async function renderQuestionAnalysisStage() {
       const option = (optionState.get(number) || []).find(item => item.letter === letter);
       if (option) option.text = field.value;
       optionReviewState.add(number);
-      const reviewed = panel.querySelector(`[data-analysis-reviewed="${number}"]`);
+      const reviewed = panel.querySelector(\`[data-analysis-reviewed="\${number}"]\`);
       if (reviewed) reviewed.checked = false;
       refreshComplete();
     });
@@ -3819,18 +3834,20 @@ async function renderQuestionAnalysisStage() {
       const issues = [];
       for (const card of cards) {
         const number = Number(card.dataset.analysisCard);
-        const type = card.querySelector(`[data-analysis-type="${number}"]`).value;
+        const type = card.querySelector(\`[data-analysis-type="\${number}"]\`).value;
         const options = optionState.get(number) || [];
-        if (type !== 'meerkeuze' && !(type === 'gesloten' && options.length > 0)) continue;
-        // Meerkeuze vereist altijd minimaal twee opties. Bij een gesloten
-        // vraag controleren we alleen opties wanneer de detector of docent
-        // daadwerkelijk alternatieven heeft vastgelegd.
-        if (options.length < 2) {
-          issues.push(`vraag ${number}: minder dan twee antwoordopties`);
+        if (type === 'meerkeuze' && options.length < 2) {
+          issues.push(\`vraag \${number}: geef minimaal twee antwoordmogelijkheden op\`);
           continue;
         }
-        const incomplete = options.filter(option => !String(option.text || '').trim() && !option.image_data);
-        if (incomplete.length) issues.push(`vraag ${number}: optie(s) ${incomplete.map(option=>option.letter).join(', ')} zijn leeg`);
+        if (type === 'gesloten' && options.length) {
+          if (options.length < 2) {
+            issues.push(\`vraag \${number}: minder dan twee gesloten antwoordcategorieën\`);
+            continue;
+          }
+          const incomplete = options.filter(option => !String(option.text || '').trim());
+          if (incomplete.length) issues.push(\`vraag \${number}: gesloten categorie(ën) \${incomplete.map(option=>option.letter).join(', ')} zijn leeg\`);
+        }
       }
       return issues;
     };
