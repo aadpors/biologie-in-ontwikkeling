@@ -361,13 +361,15 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         self.assertEqual(analysed["closed_answer_form"], "stijgen / dalen")
 
     def test_bold_emphasis_in_an_ordinary_open_question_does_not_create_categories(self):
-        self.assertEqual(
-            _detect_bold_classification_options(
-                "Leg uit waardoor de lichaamstemperatuur stijgt.",
-                "lichaamstemperatuur\nstijgt",
-            ),
-            [],
-        )
+        analysed = analyse_questions({"questions": [{
+            "question_number": 5,
+            "extracted_text": "Leg uit waardoor de lichaamstemperatuur stijgt.",
+            "bold_text": "lichaamstemperatuur\nstijgt",
+            "segments": [],
+            "image_paths": [],
+        }]})["questions"][0]
+        self.assertEqual(analysed["question_type"], "open")
+        self.assertEqual(analysed["options"], [])
 
     def test_analysis_action_reports_automatic_github_sync_queue_state(self):
         root = Path(__file__).parents[1]
