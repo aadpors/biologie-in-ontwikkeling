@@ -74,7 +74,7 @@ BEGIN
      OR NOT EXISTS(SELECT 1 FROM public.teacher_practice_set_items WHERE practice_set_id=v_id AND question_id='q-2') THEN
     RAISE EXCEPTION 'Failed update did not roll back atomically';
   END IF;
-END $;
+END $rollback$;
 
 SELECT public.publish_teacher_practice_set((:'set_id')::uuid) AS published \gset
 SELECT (:'published'::jsonb ->> 'access_code') AS access_code \gset
