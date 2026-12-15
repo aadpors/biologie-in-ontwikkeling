@@ -730,7 +730,15 @@ def detect_question_type(
     if binary_closed_pair:
         return "gesloten", "De tekst bevat een expliciet wel/geen-paar met hetzelfde kernbegrip."
 
-    closed_options = detect_closed_answer_options(text, bold_answer_options)
+    closed_instruction = (
+        _is_numbered_classification_instruction(text)
+        or any(phrase in lowered for phrase in (
+            "noteer achter", "schrijf achter", "noteer per", "schrijf per",
+            "geef per", "bepaal per", "kies per", "vul de tabel", "vul in de tabel",
+        ))
+    )
+    bold_options_for_type = bold_answer_options if closed_instruction else None
+    closed_options = detect_closed_answer_options(text, bold_options_for_type)
     if len(closed_options) >= 2:
         labels = " / ".join(option["text"] for option in closed_options)
         return "gesloten", f"De tekst bevat gesloten antwoordalternatieven: {labels}."
