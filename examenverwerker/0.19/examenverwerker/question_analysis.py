@@ -394,7 +394,23 @@ def _ocr_image_text(image_paths: list[str | Path]) -> str:
 
     return "\n".join(recognised_lines)
 
-def detect_closed_answer_form(text: str) -> str | None:
+def _normalise_bold_answer_options(values: Any) -> list[str]:
+    """Normaliseer expliciet vetgedrukte antwoordcategorieën uit het vraagfragment."""
+    if not isinstance(values, (list, tuple)):
+        return []
+    result: list[str] = []
+    for value in values:
+        if not isinstance(value, str):
+            continue
+        label = re.sub(r"\\s+", " ", value).strip(" \\t\\r\\n,;:")
+        if not label or len(label) > 80:
+            continue
+        if label.casefold() not in {item.casefold() for item in result}:
+            result.append(label)
+    return result if 2 <= len(result) <= 6 else []
+
+
+def detect_closed_answer_form(text: str, bold_answer_options: Any = None) -> str | None:
     """Benoem de concrete gesloten antwoordvorm die in de vraag wordt genoemd.
 
     Dit is aanvullende informatie naast het algemene vraagtype 'gesloten'.
@@ -462,6 +478,17 @@ def _detect_classification_answer_options(text: str) -> list[dict[str, str]]:
     # kleiner of gelijk gebleven. Herken dit alleen bij een genummerde
     # opdracht die expliciet vraagt het oordeel achter ieder nummer te noteren.
     if _is_numbered_classification_instruction(compact):
+        direction_change = re.search(
+            r"\\b(?:laten\\s+)?stijgen\\b.{0,120}\\b(?:laten\\s+)?dalen\\b",
+            compact,
+            re.IGNORECASE,
+        )
+        if direction_change:
+            return [
+                {"letter": "A", "text": "stijgen"},
+                {"letter": "B", "text": "dalen"},
+            ]
+
         volume_change = re.search(
             r"\bgroter\b.{0,180}\bkleiner\b.{0,220}"
             r"\bgelijk\b\s+(?:is\s+)?gebleven\b",
@@ -538,7 +565,7 @@ def _detect_classification_answer_options(text: str) -> list[dict[str, str]]:
     return []
 
 
-def detect_closed_answer_options(text: str) -> list[dict[str, str]]:
+def detect_closed_answer_options(text: str, bold_answer_options: Any = None) -> list[dict[str, str]]:
     """Herken de antwoordalternatieven van een gesloten vraag.
 
     De functie levert uitsluitend kandidaat-alternatieven op; zij bepaalt niet
@@ -1017,14 +1044,18 @@ def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
         # door mogelijke OCR-fouten.
         analysis_text = "\n".join(part for part in (text, ocr_text) if part)
         question_type, type_reason = detect_question_type(analysis_text, options)
-        if question_type == "gesloten" and not options:
-            # Alleen wanneer er geen expliciet gelabelde opties zijn, gebruiken
-            # we het antwoordpaar uit de vraagzin als weergave van de vorm.
-            # Bij combinatievragen (bijv. een tabel met A-F) mag het paar
-            # "aangeboren / verworven" de concrete antwoordcombinaties
-            # nooit vervangen.
-            closed_options = detect_closed_answer_options(analysis_text)
-            if closed_options:
+        bold_answer_options = question.get("bold_answer_options", [])
+        closed_answer_options: list[str] = []
+        if question_type == "gesloten":
+            # De vraagafbeelding/PDF-tekstlaag blijft leidend. Vetgedrukte
+            # antwoordcategorieën krijgen voorrang op algemene tekstpatronen.
+            closed_options = detect_closed_answer_options(
+                analysis_text, bold_answer_options
+            )
+            closed_answer_options = [option["text"] for option in closed_options]
+            if closed_options and not options:
+                # Bewaar deze categorieën in de bestaande controle-editor,
+                # maar onderscheid ze in de dataset van echte A–F-keuzes.
                 options = closed_options
 
         # Bij een expliciete vraag naar de juiste afbeelding/grafiek kan de
@@ -1061,7 +1092,17 @@ def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
             type_reason += " De antwoordopties zijn aanvullend herkend vanuit de vraagafbeelding."
         if visual_options_used:
             type_reason += " Mogelijke afbeeldingsopties zijn visueel uitgesneden; controleer de volgorde."
-        closed_answer_form = detect_closed_answer_form(analysis_text) if question_type == "gesloten" else None
+        closed_answer_form = (
+            detect_closed_answer_form(analysis_text, bold_answer_options)
+            if question_type == "gesloten" else None
+        )
+        if question_type == "gesloten" and not closed_answer_options and closed_answer_form:
+            closed_answer_options = [
+                part.strip() for part in re.split(r"\\s/\\s", closed_answer_form)
+                if part.strip()
+            ][:6]
+        if question_type == "gesloten" and len(_normalise_bold_answer_options(bold_answer_options)) >= 2:
+            type_reason += " Vetgedrukte antwoordcategorieën zijn uit het vraagfragment herkend."
         max_points, points_reason = detect_max_points(text)
         if max_points is None and ocr_text:
             ocr_points, ocr_reason = detect_max_points(ocr_text)
@@ -1071,6 +1112,7 @@ def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
             "question_number": question["question_number"],
             "question_type": question_type,
             "closed_answer_form": closed_answer_form,
+            "closed_answer_options": closed_answer_options,
             "max_points": max_points,
             "options": options,
             "type_reason": type_reason,
