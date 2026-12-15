@@ -613,7 +613,7 @@ assert.equal(documentCounts.opgaven, exams.length, "Niet ieder gepubliceerd exam
 assert.equal(documentCounts.correctievoorschrift, exams.length, "Niet ieder gepubliceerd examen heeft een correctievoorschrift");
 
 const bundle = {
-  schemaVersion: "1.0",
+  schemaVersion: "2.0",
   dataVersion: process.env.EXAM_DATA_VERSION || (new Date().toISOString().slice(0, 10) + "-" + sourceCommit.slice(0, 7)),
   source: {
     repository,
