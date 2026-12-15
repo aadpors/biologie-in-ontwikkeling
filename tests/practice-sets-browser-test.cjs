@@ -46,6 +46,7 @@ export function createClient() {
     },
     from(table) {
       let practiceSetId = null;
+      if (table === "site_usage_events") return { insert: async payload => { window.__siteAnalyticsEvents = (window.__siteAnalyticsEvents || []).concat(payload); return { data: null, error: null }; } };
       const query = {
         select() { return query; }, order() { return query; }, limit() { return query; },
         eq(column, value) { if (column === "practice_set_id") practiceSetId = value; return query; },
