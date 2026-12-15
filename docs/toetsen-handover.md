@@ -43,7 +43,7 @@ Op 15 december 2026 is de gekoppelde productie-Supabase via de read-only project
 - De projectbrede Security Advisor meldt dat bescherming tegen gelekte wachtwoorden uitstaat. Dit staat los van deze feature; er is niets aan gewijzigd.
 
 ## Tests en actuele CI-status
-Featurebranch: `feature/bioscope-toetsen`. PR #56 richt zich op `main` en blijft bewust draft. Laatste branchcommit bij deze handover: `1d154347ada9b6d8819d3a3f35b9271fd58a5b44`.
+Featurebranch: `feature/bioscope-toetsen`. PR #56 richt zich op `main` en blijft bewust draft. De gevalideerde functionele codecommit is `1d154347ada9b6d8819d3a3f35b9271fd58a5b44`; de daaropvolgende branchwijziging(en) betroffen uitsluitend deze documentatie. Er is sindsdien geen programmatuur gewijzigd.
 
 Alle drie workflows zijn op deze actuele commit geslaagd:
 - **Websitevalidatie** — run `49593164461`: websitevalidator, docent-/leerlingbrowserproef, homepagebrowserproef en praktische browsercontrole allemaal geslaagd.
