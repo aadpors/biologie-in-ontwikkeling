@@ -3410,15 +3410,15 @@ async function renderQuestionAnalysisStage() {
       const number = Number(question.question_number);
       const optionRows = question.question_type === 'gesloten'
         ? (question.options || []).map(option => `
-          <div class="analysis-option-row" data-option-row="\${number}" data-option-letter="\${option.letter}">
-            <strong class="analysis-option-letter">\${option.letter}</strong>
+          <div class="analysis-option-row" data-option-row="${number}" data-option-letter="${option.letter}">
+            <strong class="analysis-option-letter">${option.letter}</strong>
             <div class="analysis-option-content">
-              <textarea rows="2" data-option-text="\${number}" data-option-letter="\${option.letter}"
+              <textarea rows="2" data-option-text="${number}" data-option-letter="${option.letter}"
                 placeholder="Antwoordcategorie"
-                aria-label="Gesloten antwoordcategorie \${option.letter}">\${escapeHtml(option.text || '')}</textarea>
+                aria-label="Gesloten antwoordcategorie ${option.letter}">${escapeHtml(option.text || '')}</textarea>
             </div>
             <div class="analysis-option-actions">
-              <button type="button" class="quiet analysis-option-remove" data-option-remove="\${number}" data-option-letter="\${option.letter}" aria-label="Verwijder categorie \${option.letter}">Verwijderen</button>
+              <button type="button" class="quiet analysis-option-remove" data-option-remove="${number}" data-option-letter="${option.letter}" aria-label="Verwijder categorie ${option.letter}">Verwijderen</button>
             </div>
           </div>`).join('')
         : '';
@@ -3450,25 +3450,25 @@ async function renderQuestionAnalysisStage() {
               <input type="number" min="0" max="20" step="1" value="${question.max_points ?? ''}" placeholder="Nog bepalen" data-analysis-points="${number}">
             </label>
           </div>
-          <section class="analysis-options-editor" aria-label="Antwoordvorm van vraag \${number}" \${['meerkeuze', 'gesloten'].includes(question.question_type) ? '' : 'hidden'}>
-            <input type="hidden" data-option-revision="\${number}" value="0">
-            <div data-mcq-option-count-panel \${question.question_type === 'meerkeuze' ? '' : 'hidden'}>
+          <section class="analysis-options-editor" aria-label="Antwoordvorm van vraag ${number}" ${['meerkeuze', 'gesloten'].includes(question.question_type) ? '' : 'hidden'}>
+            <input type="hidden" data-option-revision="${number}" value="0">
+            <div data-mcq-option-count-panel ${question.question_type === 'meerkeuze' ? '' : 'hidden'}>
               <h4>Aantal antwoordmogelijkheden</h4>
-              <p class="muted" data-option-count-summary>\${(question.options || []).length >= 2 ? (question.options || []).length + ' antwoordmogelijkheden gedetecteerd (' + question.options[0].letter + '–' + question.options[question.options.length - 1].letter + ').' : 'Nog geen volledige reeks antwoordlabels herkend.'}</p>
+              <p class="muted" data-option-count-summary>${(question.options || []).length >= 2 ? (question.options || []).length + ' antwoordmogelijkheden gedetecteerd (' + question.options[0].letter + '–' + question.options[question.options.length - 1].letter + ').' : 'Nog geen volledige reeks antwoordlabels herkend.'}</p>
               <label>Aantal opties (A tot en met …)
-                <input type="number" min="2" max="26" step="1" value="\${(question.options || []).length >= 2 ? question.options.length : ''}" placeholder="Bijv. 4" data-option-count="\${number}">
+                <input type="number" min="2" max="26" step="1" value="${(question.options || []).length >= 2 ? question.options.length : ''}" placeholder="Bijv. 4" data-option-count="${number}">
               </label>
               <p class="muted">De inhoud van de antwoordmogelijkheden blijft in de oorspronkelijke vraagafbeelding staan. Alleen de letters worden gebruikt in de oefenmodule.</p>
             </div>
-            <div data-closed-option-panel \${question.question_type === 'gesloten' ? '' : 'hidden'}>
-              <p class="muted" data-closed-detection-status="\${number}">\${question.closed_answer_form ? 'Herkenningsvoorstel: ' + escapeHtml(question.closed_answer_form) : ''}</p>
+            <div data-closed-option-panel ${question.question_type === 'gesloten' ? '' : 'hidden'}>
+              <p class="muted" data-closed-detection-status="${number}">${question.closed_answer_form ? 'Herkenningsvoorstel: ' + escapeHtml(question.closed_answer_form) : ''}</p>
               <div class="analysis-options-heading">
                 <div><h4>Gesloten antwoordcategorieën</h4><p>Controleer de herkende antwoordcategorieën, bijvoorbeeld juist/onjuist of stijgen/dalen. De categorieën worden uit de vraagtekst herkend; er worden geen afbeeldingen uitgesneden.</p></div>
                 <div class="analysis-option-heading-actions">
-                  <button type="button" class="quiet" data-option-add-text="\${number}" \${(question.options || []).length >= 26 ? 'disabled' : ''}>Categorie toevoegen</button>
+                  <button type="button" class="quiet" data-option-add-text="${number}" ${(question.options || []).length >= 26 ? 'disabled' : ''}>Categorie toevoegen</button>
                 </div>
               </div>
-              <div data-option-list>\${optionRows || '<p class="muted">Nog geen gesloten antwoordcategorieën herkend.</p>'}</div>
+              <div data-option-list>${optionRows || '<p class="muted">Nog geen gesloten antwoordcategorieën herkend.</p>'}</div>
             </div>
           </section>
           <p class="analysis-reason">Type: ${escapeHtml(question.type_reason)} Score: ${escapeHtml(question.points_reason)}</p>
@@ -3559,19 +3559,19 @@ async function renderQuestionAnalysisStage() {
       const issues = [];
       for (const card of cards) {
         const number = Number(card.dataset.analysisCard);
-        const type = card.querySelector(`[data-analysis-type="\${number}"]`).value;
+        const type = card.querySelector(`[data-analysis-type="${number}"]`).value;
         const options = optionState.get(number) || [];
         if (type === 'meerkeuze' && options.length < 2) {
-          issues.push(`vraag \${number}: geef minimaal twee antwoordmogelijkheden op`);
+          issues.push(`vraag ${number}: geef minimaal twee antwoordmogelijkheden op`);
           continue;
         }
         if (type === 'gesloten' && options.length) {
           if (options.length < 2) {
-            issues.push(`vraag \${number}: minder dan twee gesloten antwoordcategorieën`);
+            issues.push(`vraag ${number}: minder dan twee gesloten antwoordcategorieën`);
             continue;
           }
           const incomplete = options.filter(option => !String(option.text || '').trim());
-          if (incomplete.length) issues.push(`vraag \${number}: gesloten categorie(ën) \${incomplete.map(option=>option.letter).join(', ')} zijn leeg`);
+          if (incomplete.length) issues.push(`vraag ${number}: gesloten categorie(ën) ${incomplete.map(option=>option.letter).join(', ')} zijn leeg`);
         }
       }
       return issues;
@@ -3658,12 +3658,12 @@ async function renderQuestionAnalysisStage() {
     const collect = () => cards.map(card => {
       const number = Number(card.dataset.analysisCard);
       const rawPoints = card.querySelector(`[data-analysis-points="${number}"]`).value.trim();
-      const questionType = card.querySelector(`[data-analysis-type="\${number}"]`).value;
+      const questionType = card.querySelector(`[data-analysis-type="${number}"]`).value;
       const options = questionType === 'meerkeuze'
         ? (optionState.get(number) || []).map(option => ({letter:option.letter}))
         : (optionState.get(number) || []).map(option => ({
             letter:option.letter,
-            text:String(card.querySelector(`[data-option-text="\${number}"][data-option-letter="\${option.letter}"]`)?.value ?? option.text ?? '').trim()
+            text:String(card.querySelector(`[data-option-text="${number}"][data-option-letter="${option.letter}"]`)?.value ?? option.text ?? '').trim()
           }));
       // Stuur ook de oorspronkelijke automatische herkenning mee. De server
       // kan zo het voorstel dat de docent werkelijk zag vergelijken met de
