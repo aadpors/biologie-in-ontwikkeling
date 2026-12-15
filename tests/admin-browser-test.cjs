@@ -18,13 +18,13 @@ const fs = require("node:fs");
           resetPasswordForEmail: async () => ({ error: null }),
           onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } })
         },
-        storage: { from() { return { upload: async () => ({ error: null }), remove: async () => ({ error: null }), download: async () => ({ data: new Blob(["pdf"]), error: null }) }; } },
+        storage: { from() { return { upload: async () => ({ error: null }), remove: async () => ({ error: null }), download: async path => ({ data: path.endsWith("inventory.json") ? new Blob([JSON.stringify({ files: [{ filename: "havo-2026-tv1-o.pdf", documentType: "opgaven", storagePath: "job-1/source.pdf", level: "havo", year: 2026, period: 1, pageCount: 4 }] })]) : new Blob(["pdf"]), error: null }) }; } },
         functions: { invoke: async () => ({ data: { ok: true }, error: null }) },
         from(table) {
           const rows = table === "exam_ingest_jobs" ? [{
-            id: "job-1", original_filename: "havo-2026-tv1.pdf", storage_path: "job-1/test.pdf", file_size_bytes: 100,
+            id: "job-1", original_filename: "havo-2026-tv1.pdf", storage_path: "job-1/source.pdf", file_size_bytes: 100,
             status: "review_required", stage: "inventory_complete", progress: 100, message: "Inventarisatie afgerond",
-            detected_metadata: { level: "havo", year: 2026, period: 1 }, created_at: "2026-12-14T10:00:00Z"
+            detected_metadata: { level: "havo", year: 2026, period: 1, inventoryPath: "job-1/inventory.json" }, created_at: "2026-12-14T10:00:00Z"
           }] : [{ level: "info", stage: "inventory", message: "Bestand ontvangen", created_at: "2026-12-14T10:01:00Z" }];
           let operation = "select", payload = null;
           const query = {
@@ -76,6 +76,10 @@ const fs = require("node:fs");
     await admin.page.getByRole("button", { name: "Upload geselecteerde bestanden" }).click();
     await admin.page.waitForFunction(() => document.querySelector("#job-summary").textContent.includes("2 uploads"));
     assert.match(await admin.page.locator("#upload-message").innerText(), /veilig opgeslagen/);
+    await admin.page.getByRole("button", { name: "Inventariseer", exact: true }).last().click();
+    await admin.page.waitForFunction(() => document.querySelector("#selection-note").textContent.includes("1 geslaagd"));
+    await admin.page.getByRole("button", { name: "Download ChatGPT-verwerkingspakket" }).click();
+    await admin.page.waitForFunction(() => document.querySelector("#upload-message").textContent.includes("Verwerkingspakket gemaakt"));
     await admin.page.getByRole("button", { name: "Logboek" }).click();
     assert.match(await admin.page.locator("#event-rows").innerText(), /Bestand ontvangen/);
     assert.match(await admin.page.locator("#admin-view").innerText(), /Portable Windows-pakket/);
@@ -90,7 +94,7 @@ const fs = require("node:fs");
     await anonymous.page.locator("#denied-view").waitFor({ state: "visible" });
     assert.equal(await anonymous.page.locator("#ingest-panel").isVisible(), false, "Anonieme sessie mag de uploadinventaris niet zien");
     assert.deepEqual(errors, [], "JavaScript-fouten: " + errors.join(" | "));
-    console.log(JSON.stringify({ result: "PASS", checks: ["admin dashboard", "job list", "secure PDF/ZIP upload", "inventory and export controls", "event log", "legacy route redirects to secure admin", "regular user denied", "anonymous user denied"], pageErrors: errors }, null, 2));
+    console.log(JSON.stringify({ result: "PASS", checks: ["admin dashboard", "job list", "secure PDF/ZIP upload", "inventory action", "ChatGPT package export", "event log", "legacy route redirects to secure admin", "regular user denied", "anonymous user denied"], pageErrors: errors }, null, 2));
     await admin.context.close(); await normal.context.close(); await anonymous.context.close();
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exit(1); });
