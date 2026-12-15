@@ -425,6 +425,7 @@ const usageScript = fs.readFileSync('assets/site-analytics.js', 'utf8').replace(
 new Function(usageScript);
 const usageMigration = fs.readFileSync('supabase/migrations/20261215195000_site_usage_analytics.sql', 'utf8');
 assert.ok(usageMigration.includes('enable row level security') && usageMigration.includes('Permanent BioScope admins can read usage events'), 'Gebruiksregistratie moet RLS en admin-only inzage afdwingen');
+assert.ok(usageMigration.includes('grant usage on sequence public.site_usage_events_id_seq to anon, authenticated'), 'Anonieme en aangemelde bezoekers moeten alleen de identity-sequence kunnen gebruiken voor toegestane events');
 assert.ok(!/user_id|session_id|ip_address|device_id/i.test(usageMigration), 'Gebruiksregistratie mag geen bezoekersidentificatoren opslaan');
 assert.ok(assessmentPage.includes('Er wordt niets ingeleverd of becijferd'), 'Leerlingervaring moet duidelijk maken dat het formatief oefenen is');
 assert.ok(!/teacher_assessment_attempts|submit_teacher_assessment|manual_points|teacher_feedback/i.test(assessmentPage), 'Oefensetomgeving mag geen summatieve inzendings- of beoordelingslogica bevatten');
