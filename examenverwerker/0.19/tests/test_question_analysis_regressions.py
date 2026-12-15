@@ -1,7 +1,12 @@
 """Regressietests voor gesloten antwoordvormen en meerregelige opties."""
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+
+import fitz
+
+from examenverwerker.main import _extract_stitched_selection_details
 
 from examenverwerker.question_analysis import (
     analyse_questions,
@@ -615,6 +620,38 @@ class NumberedClassificationAnswerTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(detect_closed_answer_options(text), [])
                 self.assertEqual(detect_question_type(text, [])[0], "open")
+
+
+    def test_bold_pdf_spans_are_extracted_from_the_final_selected_fragment(self):
+        with tempfile.TemporaryDirectory() as directory:
+            pdf_path = Path(directory) / "bold-options.pdf"
+            document = fitz.open()
+            page = document.new_page(width=595, height=842)
+            page.insert_text((50, 80), "Niet in de definitieve uitsnede", fontname="hebo", fontsize=12)
+            page.insert_text((50, 130), "wel", fontname="hebo", fontsize=12)
+            page.insert_text((92, 130), " of ", fontname="helv", fontsize=12)
+            page.insert_text((118, 130), "niet", fontname="hebo", fontsize=12)
+            document.save(pdf_path)
+            document.close()
+
+            details = _extract_stitched_selection_details(
+                pdf_path,
+                [{
+                    "page_number": 1,
+                    "top": 0,
+                    "bottom": 842,
+                    "crop_pixels": [0, 0, 0, 0],
+                    "render_width": 595,
+                    "stitched_width": 595,
+                    "source_width": 595,
+                    "source_height": 842,
+                }],
+                100,
+                160,
+            )
+
+        self.assertEqual(details["bold_answer_options"], ["wel", "niet"])
+        self.assertNotIn("Niet in de definitieve uitsnede", details["bold_answer_options"])
 
 
     def test_bold_text_becomes_closed_answer_options_without_becoming_mcq(self):
