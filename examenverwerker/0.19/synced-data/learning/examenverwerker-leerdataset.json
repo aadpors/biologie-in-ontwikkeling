@@ -31815,6 +31815,9 @@
             "confirmed": true
           }
         },
+        "opgaven_fragments": {
+          "status": "pending"
+        },
         "opgaven_starts": {
           "status": "complete",
           "evidence": {
