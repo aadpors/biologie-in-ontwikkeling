@@ -391,16 +391,36 @@ function render(){
  const group=state.filteredGroups[state.currentIndex],index=state.currentIndex+1;
  const pages=unique(group.context.source_pages||[]);
  const meta='<div class="context-meta"><span>'+esc(group.level.toUpperCase())+'</span><span>'+group.year+'</span><span>Tijdvak '+group.period+'</span><span class="context-count">'+group.questions.length+' relevante '+(group.questions.length===1?"vraag":"vragen")+'</span>'+(pages.length?'<span>Bronpagina'+(pages.length===1?" ":"’s ")+pages.join(", ")+'</span>':"")+'</div>';
- const contextImages=(group.context.fragments||[]).map((fragment,i)=>'<figure class="context-fragment"><a class="fragment-image-link" href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener" aria-label="Open contextafbeelding op ware grootte"><img src="'+esc(fragment.imageUrl)+'" alt="Context bij '+esc(group.context.title)+'" loading="lazy"></a><figcaption>'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></figcaption></figure>').join("");
+ const contextFragments=group.context.fragments||[];
+ const contextImageMarkup=fragment=>'<figure class="context-fragment"><a class="fragment-image-link" href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener" aria-label="Open contextafbeelding op ware grootte"><img src="'+esc(fragment.imageUrl)+'" alt="Context bij '+esc(group.context.title)+'" loading="lazy"></a><figcaption>'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></figcaption></figure>';
+ const contextFlow=[];
+ const lastContextIndex=new Map();
+ contextFragments.forEach((fragment,index)=>{
+  const numbers=fragment.questionNumbers||fragment.question_numbers||[];
+  numbers.forEach(number=>lastContextIndex.set(Number(number),index));
+ });
+ const renderedQuestions=new Set();
+ contextFragments.forEach((fragment,index)=>{
+  contextFlow.push(contextImageMarkup(fragment));
+  group.questions.filter(question=>lastContextIndex.get(Number(question.number))===index)
+   .sort((a,b)=>Number(a.number)-Number(b.number))
+   .forEach(question=>{
+    contextFlow.push(renderQuestion(question));
+    renderedQuestions.add(question.id);
+   });
+ });
+ group.questions.filter(question=>!renderedQuestions.has(question.id))
+  .sort((a,b)=>Number(a.number)-Number(b.number))
+  .forEach(question=>contextFlow.push(renderQuestion(question)));
+ const contextQuestionFlow=contextFlow.join("");
  const opgavenDocument=(group.sourceDocuments||[]).find(document=>document.type==="opgaven");
  const contextPageLinks=opgavenDocument?(pages.length?pages.map(page=>'<a href="'+esc(opgavenDocument.url+"#page="+page)+'" target="_blank" rel="noopener">Volledige examenpagina '+page+' ↗</a>').join('<span aria-hidden="true">·</span>'):'<a href="'+esc(opgavenDocument.url)+'" target="_blank" rel="noopener">Volledig opgavenboekje (PDF) ↗</a>'):"";
  const contextSourceLabel=pages.length?"Volledige contextpagina’s:":"Volledige examenbron:";
  const contextSourceMarkup=contextPageLinks?'<div class="context-source-links"><span>'+contextSourceLabel+'</span>'+contextPageLinks+'</div>':"";
- const questions=group.questions.map(renderQuestion).join("");
  const contextNumber=Number((group.id.match(/-context-(\d+)$/)||[])[1]||index);
  const contextDescription=group.context.description?'<p class="context-description">'+esc(group.context.description)+'</p>':"";
  const contextKicker=group.level.toUpperCase()+" · "+group.year+" · Tijdvak "+group.period+" · Opgave "+contextNumber;
- $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'"><header class="context-group-heading"><div class="context-kicker">'+esc(contextKicker)+'</div><h2>'+esc(group.context.title)+'</h2>'+contextDescription+meta+'</header><div class="context-fragments">'+contextImages+'</div>'+contextSourceMarkup+'<div class="group-questions">'+questions+'</div></article>';
+ $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'"><header class="context-group-heading"><div class="context-kicker">'+esc(contextKicker)+'</div><h2>'+esc(group.context.title)+'</h2>'+contextDescription+meta+'</header>'+contextSourceMarkup+'<div class="context-question-flow">'+contextQuestionFlow+'</div></article>';
  bindQuestionControls(group);updateDotStates();
 }
 function scrollToContextStart(){
