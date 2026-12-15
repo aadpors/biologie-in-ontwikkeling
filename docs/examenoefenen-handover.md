@@ -217,3 +217,17 @@ De grotere weergave van stap 3 en automatische bibliotheekverversing na remote h
 **Blokker vóór gebruik:** de automatische programmaupdateketen haalt bestanden van `main`. Omdat PR #55 nog niet is samengevoegd, kan het starten van het 0.19.46-pakket de programmabestanden terugzetten naar de oudere versie op `main`. De gebruiker moet `start.bat` nog niet starten voordat PR #55 expliciet is samengevoegd en de updateketen op de nieuwe `main`-basis is gecontroleerd.
 
 **Volgende stappen:** vraag expliciete toestemming voor samenvoegen van PR #55; na toestemming merge uitvoeren, workflows op de nieuwe `main`-basis controleren en een definitief pakket bouwen. Daarna test de gebruiker het pakket in een afzonderlijke Windows-map. PR #54 blijft apart open en onderworpen aan de eerder afgesproken echte browserlogin- en autorisatietest.
+
+
+### 2026-12-15 — PR #55 samengevoegd
+
+- De gebruiker heeft expliciet toestemming gegeven om PR #55 samen te voegen.
+- PR [#55](https://github.com/aadpors/biologie-in-ontwikkeling/pull/55) is met squash-merge samengevoegd.
+- Mergecommit op `main`: `27eb8b67223eab59212e5700892284d30787e2b6`.
+- De versiebron op `main` is gecontroleerd en bevat `__version__ = "0.19.46"`.
+- De PR-branch bevat de vaste repository/branchconfiguratie, ophalen van tokens uit Windows Credential Manager, achtergrondherstel, hash-gecontroleerde remote downloads met retries en de canonieke dynamische versiebron.
+- Alle PR-validaties op de gepinde headcommit `168e4ee971a2ddec63bf5d8a0aa5e7239a646dae` waren geslaagd: Examenverwerker-tests, Windows-startcontrole, portable pakketbouw, websitevalidatie en browser-/snippetcontroles.
+- Portable pakket `examenverwerker-0.19.46-portable` is artifact-ID `16811899317`, 370.948 bytes; ZIP-integriteit en inhoud gecontroleerd. SHA-256 `d39cd18469a4020ca4deb9d98a24105ba15db9f04e866f1a7b3386fba9711fcb`.
+- Op de mergecommit is via de beschikbare workflow-runcontrole nog geen nieuwe push-workflowrun zichtbaar. De groene PR-controles gelden voor de exact gemergde headcommit; een nieuwe post-merge run is nog niet bevestigd.
+- `main` bevat nu dus 0.19.46. De gebruiker kan het pakket in een afzonderlijke map testen; behoud de bestaande installatie en databestanden totdat herstel en synchronisatie zijn bevestigd.
+- PR #54 (afgeschermde beheeromgeving) blijft afzonderlijk open en mag pas worden samengevoegd na de echte browserlogin- en autorisatietest door de gebruiker.
