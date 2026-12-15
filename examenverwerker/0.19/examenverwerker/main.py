@@ -3570,7 +3570,7 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
             if key in saved
         })
         if question.get("question_type") == "meerkeuze":
-            source = saved.get("options", []) or question.get("options", [])
+            source = (saved.get("options", []) or question.get("options", [])) if saved_type == "meerkeuze" else question.get("options", [])
             letters = sorted({
                 str(item.get("letter", "")).upper()
                 for item in source if isinstance(item, dict)
@@ -3601,7 +3601,7 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
         # Oude versies konden handmatige optietekst en afbeeldingsuitsneden
         # opslaan. Die blijven als historische bron in de database staan,
         # maar worden niet opnieuw gebruikt of naar de nieuwe analyse gekopieerd.
-        source = saved.get("options", []) or question.get("options", [])
+        source = (saved.get("options", []) or question.get("options", [])) if saved_type == "meerkeuze" else question.get("options", [])
         letters = sorted({
             str(item.get("letter", "")).upper()
             for item in source if isinstance(item, dict)
