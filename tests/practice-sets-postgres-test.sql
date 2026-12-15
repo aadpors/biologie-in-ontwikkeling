@@ -1,0 +1,101 @@
+-- PostgreSQL integration test for the BioScope formative practice-set migration.
+-- This runs against a disposable PostgreSQL service, not the production Supabase project.
+\set ON_ERROR_STOP on
+
+DO $$
+BEGIN
+  CREATE ROLE anon NOLOGIN;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+DO $$
+BEGIN
+  CREATE ROLE authenticated NOLOGIN;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+CREATE SCHEMA auth;
+CREATE TABLE auth.users (id uuid PRIMARY KEY);
+CREATE OR REPLACE FUNCTION auth.uid()
+RETURNS uuid LANGUAGE sql STABLE
+AS $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+CREATE OR REPLACE FUNCTION auth.jwt()
+RETURNS jsonb LANGUAGE sql STABLE
+AS $$ SELECT coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb, '{}'::jsonb) $$;
+GRANT USAGE ON SCHEMA auth TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION auth.uid(), auth.jwt() TO anon, authenticated;
+
+INSERT INTO auth.users(id) VALUES
+ ('11111111-1111-4111-8111-111111111111'),
+ ('22222222-2222-4222-8222-222222222222');
+
+\echo 'Applying migration to disposable PostgreSQL'
+\i supabase/migrations/20261215000000_teacher_practice_sets.sql
+
+\echo 'Teacher creates and publishes a practice set'
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
+SELECT set_config('request.jwt.claims','{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated","app_metadata":{"role":"teacher"}}',false);
+SELECT public.create_teacher_practice_set(
+ 'Test oefenset','Formatief oefenen','{"shuffle":false}'::jsonb,
+ '[{"question_id":"q-1","question":{"number":1},"feedback":{"answerText":"Antwoordmodel"}}]'::jsonb
+) AS created \gset
+SELECT (:'created'::jsonb ->> 'id') AS set_id \gset
+SELECT public.publish_teacher_practice_set((:'set_id')::uuid) AS published \gset
+SELECT (:'published'::jsonb ->> 'access_code') AS access_code \gset
+RESET ROLE;
+
+\echo 'Student reads published set only through share-code RPC'
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',false);
+SELECT set_config('request.jwt.claims','{"sub":"22222222-2222-4222-8222-222222222222","role":"authenticated","is_anonymous":true,"app_metadata":{}}',false);
+DO $$
+DECLARE v jsonb;
+BEGIN
+  v := public.get_public_teacher_practice_set(:'access_code');
+  IF v->>'title' <> 'Test oefenset' THEN RAISE EXCEPTION 'Published set not returned to student'; END IF;
+  IF jsonb_array_length(v->'items') <> 1 THEN RAISE EXCEPTION 'Question snapshot missing'; END IF;
+  IF (SELECT count(*) FROM public.teacher_practice_sets) <> 0 THEN
+    RAISE EXCEPTION 'Student can read teacher table directly';
+  END IF;
+  IF (SELECT count(*) FROM public.teacher_practice_set_items) <> 0 THEN
+    RAISE EXCEPTION 'Student can read item table directly';
+  END IF;
+  IF public.get_public_teacher_practice_set('NOT-A-REAL-CODE') IS NOT NULL THEN
+    RAISE EXCEPTION 'Unknown share code returned a set';
+  END IF;
+END $$;
+DO $$
+BEGIN
+  PERFORM public.create_teacher_practice_set('Not allowed','','{}','[{"question_id":"x"}]');
+  RAISE EXCEPTION 'Student unexpectedly created a practice set';
+EXCEPTION WHEN raise_exception THEN
+  IF SQLERRM = 'Student unexpectedly created a practice set' THEN RAISE; END IF;
+END $$;
+RESET ROLE;
+
+\echo 'Different teacher cannot see another teacher\'s set'
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',false);
+SELECT set_config('request.jwt.claims','{"sub":"22222222-2222-4222-8222-222222222222","role":"authenticated","app_metadata":{"role":"teacher"}}',false);
+DO $$
+BEGIN
+  IF (SELECT count(*) FROM public.teacher_practice_sets) <> 0 THEN
+    RAISE EXCEPTION 'Teacher can see another owner\'s set';
+  END IF;
+END $$;
+RESET ROLE;
+
+\echo 'Anonymous database role cannot use share-code RPC without an Auth session'
+SET ROLE anon;
+SELECT set_config('request.jwt.claim.sub','',false);
+SELECT set_config('request.jwt.claims','{"role":"anon","app_metadata":{}}',false);
+DO $$
+BEGIN
+  PERFORM public.get_public_teacher_practice_set('ANY-CODE');
+  RAISE EXCEPTION 'Unauthenticated anon role unexpectedly retrieved a set';
+EXCEPTION WHEN raise_exception THEN
+  IF SQLERRM = 'Unauthenticated anon role unexpectedly retrieved a set' THEN RAISE; END IF;
+END $$;
+RESET ROLE;
+
+\echo 'PASS: migration, teacher ownership, student share-code access, RLS and role boundaries'
