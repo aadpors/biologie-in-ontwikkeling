@@ -1,0 +1,42 @@
+name: Practice-set PostgreSQL integration
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'supabase/migrations/20261215183155_teacher_practice_sets.sql'
+      - 'tests/practice-sets-postgres-test.sql'
+      - '.github/workflows/practice-sets-postgres.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: bioscope_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d bioscope_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Check out migration and test
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Apply migration and verify database permissions
+        env:
+          PGPASSWORD: postgres
+        run: psql -h localhost -U postgres -d bioscope_test -v ON_ERROR_STOP=1 -f tests/practice-sets-postgres-test.sql
