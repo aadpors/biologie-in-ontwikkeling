@@ -391,7 +391,7 @@ assert.ok(bioscopeHome.includes('href="./examenoefenen.html"') && bioscopeHome.i
 assert.ok(!/<iframe\b/i.test(bioscopeHome + html), 'Startpagina en docentbibliotheek mogen niet met iframes worden ingebed');
 assert.ok(!bioscopeHome.includes('bioscope-frame-height'), 'De BioScope-startpagina mag geen iframe-hoogtekoppeling bevatten');
 assert.ok(html.includes('class="bs-topbar"') && html.includes('class="bs-page-hero"') && html.includes('id="tab-science"') && html.includes('id="tab-education"'), 'Docentomgeving moet de gedeelde navigatie en beide publicatieonderdelen bevatten');
-assert.ok(html.includes('>Examenvragen samenstellen</a>') && html.includes('href="./toetsen.html"'), 'Docentomgeving moet examenvragen samenstellen als derde onderdeel aanbieden');
+assert.ok(/<nav class="tabs" aria-label="Onderdelen van de docentomgeving">[\\s\\S]*?<a class="tab tab-link" href="\\.\\/toetsen\\.html"[^>]*>Examenvragen samenstellen<\\/a>[\\s\\S]*?<\\/nav>/.test(html), 'Docentomgeving moet Examenvragen samenstellen als derde onderdeel naast de twee bestaande onderdelen aanbieden');
 assert.ok(!html.includes('<a href="./toetsen.html">Oefensets samenstellen</a>'), 'De oefensetbouwer mag niet als los hoofdonderdeel in de bovenste navigatie staan');
 assert.ok(!html.includes('<h2>Oefensets samenstellen</h2>'), 'De losse oefenset-informatiekaart onder de docenttabs moet verwijderd blijven');
 const shellCss = fs.readFileSync('assets/css/bioscope-shell.css', 'utf8');
