@@ -3815,6 +3815,25 @@ def save_question_analysis_review(exam_id: str, payload: dict):
         raise HTTPException(422, str(exc)) from exc
     review["document_sha256"] = fragments["document"]["sha256"]
 
+    # Bewaar oude handmatige meerkeuze-inhoud buiten de nieuwe labels-only
+    # analyse. Zo blijven eerdere docentcorrecties herstelbaar, ook wanneer
+    # de docent stap 4 nu opslaat en de actuele vraag alleen letters bevat.
+    previous_evidence = exam.get("steps", {}).get("opgaven_analyse", {}).get("evidence", {})
+    legacy_option_archive = dict(previous_evidence.get("legacy_multiple_choice_options", {}) or {})
+    for previous_question in previous_evidence.get("questions", []) or []:
+        if previous_question.get("question_type") != "meerkeuze":
+            continue
+        options = previous_question.get("options", []) or []
+        if any(
+            isinstance(option, dict) and (
+                str(option.get("text", "")).strip()
+                or option.get("image_data")
+                or set(option) - {"letter"}
+            )
+            for option in options
+        ):
+            legacy_option_archive.setdefault(str(previous_question.get("question_number")), options)
+
     # De automatische baseline wordt apart bewaard van de docentuitkomst.
     # Alleen als voor alle vragen een baseline uit de getoonde review aanwezig
     # is, ontstaat een vergelijkbaar leerrecord. Onvolledige oude clients blijven
@@ -3838,6 +3857,11 @@ def save_question_analysis_review(exam_id: str, payload: dict):
             "questions", "document_sha256", "reviewed_count", "reviewed_all_questions"
         ),
     )
+    if legacy_option_archive:
+        STORE.preserve_step_evidence_field(
+            exam_id, "opgaven_analyse", "legacy_multiple_choice_options",
+            legacy_option_archive,
+        )
     if feedback and review["reviewed_all_questions"]:
         _record_learning_feedback_if_changed(
             exam_id,
