@@ -9,20 +9,20 @@ const fs = require("node:fs");
   const mockModule = [
     "export function createClient() {",
     "  const role = localStorage.getItem('mockRole') || 'admin';",
-    "  const user = { id: 'mock-user', email: role === 'admin' ? 'admin@example.test' : role === 'anonymous' ? null : 'user@example.test', app_metadata: role === 'admin' ? { role: 'admin' } : {}, is_anonymous: role === 'anonymous' };",
+    "  const user = role === 'signedout' ? null : { id: 'mock-user', email: role === 'admin' ? 'admin@example.test' : role === 'anonymous' ? null : 'user@example.test', app_metadata: role === 'admin' ? { role: 'admin' } : {}, is_anonymous: role === 'anonymous' };",
     "  const events = [",
     "    { event_type: 'page_view', page_key: 'home', created_at: new Date().toISOString() },",
     "    { event_type: 'page_view', page_key: 'practice', created_at: new Date().toISOString() },",
     "    { event_type: 'module_open', page_key: 'home', created_at: new Date().toISOString() }",
     "  ];",
     "  return {",
-    "    auth: { getUser: async () => ({ data: { user }, error: null }), signOut: async () => ({ error: null }), signInWithPassword: async () => ({ error: null }), resetPasswordForEmail: async () => ({ error: null }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) },",
+    "    auth: { getUser: async () => ({ data: { user }, error: null }), signOut: async () => { window.__signedOut = true; return { error: null }; }, signInWithPassword: async () => ({ error: null }), resetPasswordForEmail: async (email, options) => { window.__resetEmail = { email, ...options }; return { error: null }; }, updateUser: async ({ password }) => { window.__updatedPassword = password; return { data: { user }, error: null }; }, onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) },"
     "    from() { const query = { select() { return query; }, gte() { return query; }, order() { return query; }, limit() { return query; }, then(resolve) { return Promise.resolve({ data: events, error: null }).then(resolve); } }; return query; }",
     "  };",
     "}"
   ].join("\n");
 
-  async function openRole(role) {
+  async function openRole(role, recovery = false) {
     const context = await browser.newContext({ viewport: { width: 1365, height: 900 } });
     await context.addInitScript(value => localStorage.setItem("mockRole", value), role);
     const page = await context.newPage();
@@ -45,7 +45,8 @@ const fs = require("node:fs");
       }
       return route.fulfill({ status: 404, contentType: "application/json", body: "{}" });
     });
-    await page.goto("http://127.0.0.1:8000/beheer/", { waitUntil: "networkidle" });
+    const target = recovery ? "http://127.0.0.1:8000/beheer/#access_token=mock&type=recovery" : "http://127.0.0.1:8000/beheer/";
+    await page.goto(target, { waitUntil: "networkidle" });
     return { context, page };
   }
 
@@ -66,6 +67,31 @@ const fs = require("node:fs");
     assert.match(await admin.page.locator("#package-link").getAttribute("href"), /actions\/runs\/101/);
     await admin.page.screenshot({ path: "artifacts/admin-dashboard-desktop.png", fullPage: true });
 
+    // Password reset must return to this page and expose a working password-update form.
+    const resetUser = await openRole("signedout");
+    await resetUser.page.locator("#email").fill("admin@example.test");
+    await resetUser.page.locator("#reset-button").click();
+    assert.deepEqual(await resetUser.page.evaluate(() => window.__resetEmail), {
+      email: "admin@example.test",
+      redirectTo: "http://127.0.0.1:8000/beheer/"
+    }, "Herstelmail moet naar de huidige beheerpagina terugkeren");
+
+    const recovery = await openRole("signedout", true);
+    await recovery.page.locator("#recovery-view").waitFor({ state: "visible" });
+    await recovery.page.locator("#new-password").fill("BioScope!Test123");
+    await recovery.page.locator("#confirm-password").fill("BioScope!Test124");
+    await recovery.page.locator("#recovery-form button[type=submit]").click();
+    assert.match(await recovery.page.locator("#message").innerText(), /komen niet overeen/);
+    assert.equal(await recovery.page.evaluate(() => window.__updatedPassword), undefined,
+      "Een niet-bevestigd wachtwoord mag niet worden opgeslagen");
+    await recovery.page.locator("#confirm-password").fill("BioScope!Test123");
+    await recovery.page.locator("#recovery-form button[type=submit]").click();
+    await recovery.page.locator("#login-view").waitFor({ state: "visible" });
+    assert.match(await recovery.page.locator("#message").innerText(), /Wachtwoord bijgewerkt/);
+    assert.equal(await recovery.page.evaluate(() => window.__updatedPassword), "BioScope!Test123");
+    assert.equal(await recovery.page.evaluate(() => window.__signedOut), true,
+      "Na wachtwoordwijziging moet de herstelsessie worden beëindigd");
+
     await admin.page.goto("http://127.0.0.1:8000/beheer-7f4d9b2c/", { waitUntil: "networkidle" });
     await admin.page.waitForURL("**/beheer/");
     assert.match(admin.page.url(), /\/beheer\/$/, "Oude beheerroute moet naar de beveiligde beheeromgeving verwijzen");
@@ -83,6 +109,7 @@ const fs = require("node:fs");
       result: "PASS",
       checks: [
         "admin login and role gate",
+        "password reset redirect and recovery form",
         "latest portable package discovery",
         "published exam dataset statistics",
         "30-day pageview chart",
@@ -94,5 +121,6 @@ const fs = require("node:fs");
       pageErrors: errors
     }, null, 2));
     await admin.context.close(); await normal.context.close(); await anonymous.context.close();
+    await resetUser.context.close(); await recovery.context.close();
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exit(1); });
