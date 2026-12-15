@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 const html = fs.readFileSync('bibliotheek.html', 'utf8');
 const bioscopeHome = fs.readFileSync('index.html', 'utf8');
 const examPage = fs.readFileSync('examenoefenen.html', 'utf8');
+const assessmentPage = fs.readFileSync('toetsen.html', 'utf8');
 const publications = JSON.parse(fs.readFileSync('publicaties.json', 'utf8'));
 const examQuestions = JSON.parse(fs.readFileSync('archive/legacy-exam-exports/exam-mcq.json', 'utf8'));
 const openExamQuestions = JSON.parse(fs.readFileSync('archive/legacy-exam-exports/exam-open.json', 'utf8'));
@@ -403,6 +404,18 @@ for (const [index, source] of inlineScripts.entries()) {
   catch (error) { throw new Error(`JavaScript-blok ${index + 1} bevat een syntaxfout: ${error.message}`); }
 }
 
+assert.ok(assessmentPage.includes('create_teacher_assessment') && assessmentPage.includes('publish_teacher_assessment'), 'Docenttoetsen moeten via de beveiligde toets-RPCs worden opgeslagen en gepubliceerd');
+assert.ok(assessmentPage.includes('get_public_teacher_assessment') && assessmentPage.includes('submit_teacher_assessment'), 'Leerlingafname moet de openbare code-RPCs gebruiken');
+assert.ok(assessmentPage.includes('shouldCreateUser:false'), 'Toetsomgeving mag geen openbare docentregistratie toestaan');
+const assessmentMigration = fs.readFileSync('supabase/migrations/20261215000000_teacher_assessments.sql', 'utf8');
+for (const table of ['teacher_assessments', 'teacher_assessment_items', 'teacher_assessment_attempts']) {
+  assert.ok(assessmentMigration.includes('create table if not exists public.' + table), 'Migratie mist tabel ' + table);
+}
+for (const table of ['teacher_assessments', 'teacher_assessment_items', 'teacher_assessment_attempts']) {
+  assert.ok(new RegExp('alter table public\\\\.' + table + ' enable row level security').test(assessmentMigration), 'RLS ontbreekt voor ' + table);
+}
+const publicAssessmentFunction = assessmentMigration.split('create or replace function public.get_public_teacher_assessment')[1]?.split('create or replace function public.submit_teacher_assessment')[0] || '';
+assert.ok(publicAssessmentFunction.includes('question_snapshot') && !publicAssessmentFunction.includes('answer_key'), 'Openbare toetsfunctie mag geen correctiesleutels teruggeven');
 assert.ok(html.includes('publication_feedback'), 'Supabase-feedbacktabel ontbreekt in frontend');
 assert.ok(html.includes('publication_feedback_totals'), 'Supabase-totalenfunctie ontbreekt in frontend');
 assert.ok(html.includes('signInAnonymously'), 'Anonieme authenticatie ontbreekt in frontend');
