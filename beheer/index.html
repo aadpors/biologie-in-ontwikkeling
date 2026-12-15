@@ -32,6 +32,15 @@ main{padding:38px 0 70px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:
 <div class="actions"><button class="btn primary" id="login-button" type="submit">Inloggen</button><button class="btn secondary" id="reset-button" type="button">Wachtwoord vergeten</button></div>
 </form>
 </div>
+<div id="recovery-view" class="hidden">
+<h2 id="recovery-title" style="margin-top:15px">Nieuw wachtwoord instellen</h2>
+<p class="muted">Kies een nieuw wachtwoord voor je beheerdersaccount. Gebruik minimaal 12 tekens.</p>
+<form id="recovery-form">
+<div class="field"><label for="new-password">Nieuw wachtwoord</label><input id="new-password" name="new-password" type="password" autocomplete="new-password" minlength="12" required></div>
+<div class="field"><label for="confirm-password">Bevestig nieuw wachtwoord</label><input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" minlength="12" required></div>
+<div class="actions"><button class="btn primary" id="recovery-button" type="submit">Wachtwoord opslaan</button><button class="btn secondary" id="cancel-recovery" type="button">Annuleren</button></div>
+</form>
+</div>
 <div id="denied-view" class="hidden">
 <span class="status">Geen beheerrechten</span><h2 style="margin-top:15px">Toegang geweigerd</h2>
 <p class="muted">Dit account is aangemeld, maar heeft geen beheerdersrol. Een rol wordt uitsluitend door een bevoegde beheerder aan de serverzijde toegekend.</p>
@@ -84,7 +93,7 @@ const WORKFLOW_API = "https://api.github.com/repos/aadpors/biologie-in-ontwikkel
 const WORKFLOW_PAGE = "https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml";
 function message(text,kind=""){const el=$("message");el.textContent=text;el.className="message show"+(kind?" "+kind:"");}
 function dashboardMessage(text,kind=""){const el=$("dashboard-message");el.textContent=text;el.className="message show"+(kind?" "+kind:"");}
-function show(view){["login-view","denied-view","admin-view"].forEach(id=>$(id).classList.toggle("hidden",id!==view));}
+function show(view){["login-view","recovery-view","denied-view","admin-view"].forEach(id=>$(id).classList.toggle("hidden",id!==view));}
 function isAdmin(user){return user?.app_metadata?.role==="admin";}
 const number = value => Number(value||0).toLocaleString("nl-NL");
 const localDayKey = value => {const d=new Date(value);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
@@ -203,13 +212,41 @@ $("reset-button").addEventListener("click",async()=>{
   const email=$("email").value.trim();if(!email){message("Vul eerst je e-mailadres in.","warn");return;}
   const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
   if(error)message("De herstelmail kon niet worden verstuurd.","error");
-  else message("Als voor dit adres een account bestaat, wordt een herstelbericht verstuurd.");
+  else message("Als voor dit adres een account bestaat, wordt een herstelbericht verstuurd. De link opent deze beheerpagina.");
+});
+$("recovery-form").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const password=$("new-password").value;
+  if(password!==$("confirm-password").value){message("De wachtwoorden komen niet overeen.","warn");return;}
+  if(password.length<12){message("Gebruik minimaal 12 tekens voor je nieuwe wachtwoord.","warn");return;}
+  const button=$("recovery-button");button.disabled=true;button.textContent="Opslaan…";
+  try{
+    const {error}=await supabase.auth.updateUser({password});
+    if(error)throw error;
+    await supabase.auth.signOut();
+    history.replaceState(null,document.title,location.pathname+location.search);
+    $("password").value="";$("new-password").value="";$("confirm-password").value="";
+    show("login-view");
+    message("Wachtwoord bijgewerkt. Log in met het nieuwe wachtwoord.");
+  }catch(error){
+    message("Het nieuwe wachtwoord kon niet worden ingesteld. Vraag zo nodig een nieuwe herstelmail aan.","error");
+  }finally{button.disabled=false;button.textContent="Wachtwoord opslaan";}
+});
+$("cancel-recovery").addEventListener("click",async()=>{
+  await supabase.auth.signOut();
+  history.replaceState(null,document.title,location.pathname+location.search);
+  show("login-view");message("Wachtwoordherstel geannuleerd.");
 });
 async function signOut(){await supabase.auth.signOut();show("login-view");message("Je bent uitgelogd.");}
 $("signout-button").addEventListener("click",signOut);$("denied-signout").addEventListener("click",signOut);
 $("refresh-dashboard").addEventListener("click",()=>Promise.all([loadPackage(),loadDashboard()]));
-supabase.auth.onAuthStateChange(event=>{if(event==="SIGNED_OUT")show("login-view");});
-verify().catch(()=>message("De aanmeldservice is tijdelijk niet bereikbaar.","error"));
+supabase.auth.onAuthStateChange(event=>{
+  if(event==="PASSWORD_RECOVERY"){show("recovery-view");message("Stel een nieuw wachtwoord in.");}
+  else if(event==="SIGNED_OUT")show("login-view");
+});
+const recoveryRequested=new URLSearchParams(location.hash.slice(1)).get("type")==="recovery";
+if(recoveryRequested){show("recovery-view");message("Stel een nieuw wachtwoord in.");}
+else verify().catch(()=>message("De aanmeldservice is tijdelijk niet bereikbaar.","error"));
 </script>
 </body>
 </html>
