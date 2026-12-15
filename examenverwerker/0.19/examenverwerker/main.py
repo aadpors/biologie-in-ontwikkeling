@@ -3619,7 +3619,7 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
         question.update({
             key: saved[key]
             for key in (
-                "question_type", "closed_answer_form", "max_points",
+                "question_type", "closed_answer_form", "closed_answer_options", "max_points",
                 "options", "options_reviewed", "reviewed"
             )
             if key in saved
@@ -3641,6 +3641,8 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
         question["max_points"] = saved["max_points"]
     if saved_type == "gesloten" and isinstance(saved.get("closed_answer_form"), str):
         question["closed_answer_form"] = saved["closed_answer_form"]
+    if saved_type == "gesloten" and isinstance(saved.get("closed_answer_options"), list):
+        question["closed_answer_options"] = saved["closed_answer_options"]
 
     # Voeg de actuele OCR-opties samen met bestaande docentcorrecties. Een
     # handmatig aangepaste tekst heeft voorrang; nieuwe letters die eerder
@@ -3665,7 +3667,7 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
             for item in saved.get("options", [])
             # Een optie met alleen een afbeelding heeft bewust geen tekst.
             # Behoud daarom ook zulke opties bij het opnieuw openen van stap 4.
-            if item.get("letter") and (item.get("text", "").strip() or item.get("image_data"))
+            if item.get("letter") and (item.get("text", "").strip() or item.get("image_data") or item.get("images"))
         }
         if saved_options or current_options:
             question["options"] = [
@@ -3789,11 +3791,17 @@ def redetect_closed_question_options(exam_id: str, payload: dict):
                 if not closed_form:
                     closed_form = detect_closed_answer_form(ocr_text)
                 ocr_used = True
+    closed_answer_options = [option["text"] for option in options]
+    if not closed_answer_options and closed_form:
+        closed_answer_options = [
+            part.strip() for part in re.split(r"\\s/\\s", closed_form)
+            if part.strip()
+        ][:6]
     return {
         "question_number": number,
         "options": options,
-        "closed_answer_options": [option["text"] for option in options],
-        "detected": bool(options),
+        "closed_answer_options": closed_answer_options,
+        "detected": bool(closed_answer_options),
         "closed_answer_form": closed_form,
         "form_detected": bool(closed_form),
         "source": "lokale OCR" if ocr_used else "PDF-tekst",
