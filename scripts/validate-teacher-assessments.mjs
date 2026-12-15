@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const page=fs.readFileSync('toetsen.html','utf8');
-const sql=fs.readFileSync('supabase/migrations/20261215000000_teacher_practice_sets.sql','utf8');
+const sql=fs.readFileSync('supabase/migrations/20261215183155_teacher_practice_sets.sql','utf8');
 for(const rpc of ['create_teacher_practice_set','update_teacher_practice_set','publish_teacher_practice_set','get_public_teacher_practice_set']) assert.ok(page.includes(rpc),'Frontend mist RPC '+rpc);
 for(const table of ['teacher_practice_sets','teacher_practice_set_items']) {
  assert.ok(sql.includes('create table if not exists public.'+table),'Migratie mist tabel '+table);
