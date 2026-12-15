@@ -50,12 +50,11 @@ alter table public.teacher_assessment_attempts enable row level security;
 create or replace function public.is_bioscope_teacher()
 returns boolean
 language sql stable set search_path = public, pg_temp
-as $
+as $$
   select coalesce((auth.jwt() -> 'app_metadata' ->> 'role') in ('admin','teacher'), false);
-$;
+$$;
 revoke all on function public.is_bioscope_teacher() from public, anon;
 grant execute on function public.is_bioscope_teacher() to authenticated;
-
 drop policy if exists "Teachers manage their own assessments" on public.teacher_assessments;
 create policy "Teachers manage their own assessments" on public.teacher_assessments
   for all to authenticated using (owner_id = auth.uid() and public.is_bioscope_teacher()) with check (owner_id = auth.uid() and public.is_bioscope_teacher());
