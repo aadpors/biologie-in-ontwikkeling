@@ -3531,7 +3531,7 @@ def question_fragment_image(exam_id: str, document_type: str, filename: str):
         raise HTTPException(400, "Ongeldige bestandsnaam.")
     if document_type not in {"opgaven", "uitwerkbijlage", "correctievoorschrift", "aanvulling_correctievoorschrift"}:
         raise HTTPException(404, "Documenttype niet gevonden.")
-    if not re.fullmatch(r"[a-f0-9]{12}", exam_id) or not STORE.get_exam(exam_id):
+    if not re.fullmatch(r"[a-f0-9]{12,32}", exam_id) or not STORE.get_exam(exam_id):
         raise HTTPException(404, "Examen niet gevonden.")
     path = DATA / "exams" / exam_id / "derived" / f"{document_type}_fragments" / filename
     if not path.is_file():
