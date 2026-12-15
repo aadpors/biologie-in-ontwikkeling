@@ -267,6 +267,65 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
                 self.assertEqual(question["closed_answer_form"], "wel / niet")
                 self.assertEqual(question["options"], [])
 
+    def test_multiple_choice_labels_support_a_to_g_without_option_content(self):
+        text = (
+            "Welke combinatie is juist?\n"
+            "A. eerste matrixrij\nB. tweede matrixrij\nC. derde matrixrij\n"
+            "D. vierde matrixrij\nE. vijfde matrixrij\nF. zesde matrixrij\nG. zevende matrixrij"
+        )
+        options = detect_options(text)
+        self.assertEqual(options, [{"letter": letter, "text": ""} for letter in "ABCDEFG"])
+        self.assertEqual(detect_question_type(text, options)[0], "meerkeuze")
+
+        validated = validate_question_analysis({
+            "questions": [{
+                "question_number": 1,
+                "question_type": "meerkeuze",
+                "max_points": 1,
+                "options": [
+                    {"letter": "A", "text": "matrixinhoud", "image_data": "data:image/png;base64,AAAA"},
+                    {"letter": "B", "text": "andere matrixinhoud"},
+                    *[{"letter": letter, "text": "oude inhoud"} for letter in "CDEFG"],
+                ],
+                "reviewed": True,
+            }]
+        }, {1})
+        self.assertEqual(validated["questions"][0]["options"], [
+            {"letter": letter} for letter in "ABCDEFG"
+        ])
+
+    def test_bold_pdf_spans_supply_closed_categories_for_numbered_classification(self):
+        instruction = (
+            "Schrijf de nummers 1, 2 en 3 onder elkaar en noteer erachter "
+            "welk effect het proces heeft."
+        )
+        options = _detect_bold_classification_options(
+            instruction, "stijgen\ndalen"
+        )
+        self.assertEqual(options, [
+            {"letter": "A", "text": "stijgen"},
+            {"letter": "B", "text": "dalen"},
+        ])
+
+        analysed = analyse_questions({"questions": [{
+            "question_number": 4,
+            "extracted_text": instruction,
+            "bold_text": "stijgen\ndalen",
+            "segments": [],
+            "image_paths": [],
+        }]})["questions"][0]
+        self.assertEqual(analysed["question_type"], "gesloten")
+        self.assertEqual(analysed["closed_answer_form"], "stijgen / dalen")
+
+    def test_bold_emphasis_in_an_ordinary_open_question_does_not_create_categories(self):
+        self.assertEqual(
+            _detect_bold_classification_options(
+                "Leg uit waardoor de lichaamstemperatuur stijgt.",
+                "lichaamstemperatuur\nstijgt",
+            ),
+            [],
+        )
+
     def test_analysis_action_reports_automatic_github_sync_queue_state(self):
         root = Path(__file__).parents[1]
         main_py = root.joinpath("examenverwerker", "main.py").read_text(encoding="utf-8")
