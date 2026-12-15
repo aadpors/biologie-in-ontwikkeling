@@ -268,35 +268,27 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
                 self.assertEqual(question["closed_answer_form"], "wel / niet")
                 self.assertEqual(question["options"], [])
 
-    def test_reopening_legacy_multiple_choice_reviews_discards_option_content(self):
+    def test_reopening_legacy_multiple_choice_reviews_preserves_stored_corrections(self):
         from examenverwerker.main import _merge_saved_question_analysis
 
         for reviewed in (False, True):
             question = {
                 "question_type": "meerkeuze",
-                "options": [
-                    {"letter": "A"},
-                    {"letter": "B"},
-                    {"letter": "C"},
-                    {"letter": "D"},
-                ],
+                "options": [{"letter": "A"}, {"letter": "B"}],
             }
+            saved_options = [
+                {"letter": "A", "text": "oude tekst", "image_data": "data:image/png;base64,AAAA"},
+                {"letter": "B", "text": "oude matrixcel"},
+            ]
             saved = {
                 "reviewed": reviewed,
                 "question_type": "meerkeuze",
                 "options_reviewed": True,
-                "options": [
-                    {"letter": "A", "text": "oude tekst", "image_data": "data:image/png;base64,AAAA"},
-                    {"letter": "B", "text": "oude matrixcel"},
-                    {"letter": "C", "text": "oude grafiek"},
-                    {"letter": "D", "text": "oude tekst"},
-                ],
+                "options": saved_options,
             }
             _merge_saved_question_analysis(question, saved)
-            self.assertEqual(question["options"], [
-                {"letter": "A"}, {"letter": "B"}, {"letter": "C"}, {"letter": "D"}
-            ])
-            self.assertFalse(question.get("options_reviewed", False))
+            self.assertEqual(question["options"], saved_options)
+            self.assertTrue(question.get("options_reviewed", False))
 
     def test_multiple_choice_labels_support_a_to_g_without_option_content(self):
         text = (
