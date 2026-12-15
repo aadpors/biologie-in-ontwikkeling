@@ -108,7 +108,7 @@ async function installMock(page) {
     await teacher.getByText("Oefenset is deelbaar.").waitFor();
     assert.equal(await teacher.locator(".code-display").innerText(), "ABCDEF123456");
     assert.match(await teacher.locator("#share-result").innerText(), /Open oefenset als leerling/);
-    await teacher.screenshot({ path: "artifacts/practice-set-teacher-desktop.png", fullPage: true });
+    await teacher.screenshot({ path: "artifacts/practice-set-teacher-desktop.png" });
 
     assert.deepEqual(errors, [], "JavaScript-fouten: " + errors.join(" | "));
     console.log(JSON.stringify({ result: "PASS", checks: ["student feedback", "anonymous access", "manual code entry", "learner navigation", "teacher filters", "draft save", "publish and share"], desktop, mobile, pageErrors: errors }, null, 2));
