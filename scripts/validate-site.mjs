@@ -408,9 +408,8 @@ for (const [index, source] of inlineScripts.entries()) {
 assert.ok(assessmentPage.includes('create_teacher_assessment') && assessmentPage.includes('publish_teacher_assessment'), 'Docenttoetsen moeten via de beveiligde toets-RPCs worden opgeslagen en gepubliceerd');
 assert.ok(assessmentPage.includes('get_public_teacher_assessment') && assessmentPage.includes('submit_teacher_assessment'), 'Leerlingafname moet de openbare code-RPCs gebruiken');
 assert.ok(assessmentPage.includes('shouldCreateUser:false'), 'Toetsomgeving mag geen openbare docentregistratie toestaan');
-assert.ok(assessmentPage.includes('session.user.app_metadata?.role') && assessmentMigrationRoleCheck(assessmentPage), 'Docentinterface moet een server-beheerde docentrol controleren');
+assert.ok(assessmentPage.includes('session.user.app_metadata?.role'), 'Docentinterface moet een server-beheerde docentrol controleren');
 const assessmentMigration = fs.readFileSync('supabase/migrations/20261215000000_teacher_assessments.sql', 'utf8');
-function assessmentMigrationRoleCheck(page) { return page.includes('session.user.app_metadata?.role'); }
 assert.ok(assessmentMigration.includes("in ('admin','teacher')"), 'Migratie moet server-beheerde docent- en beheerdersrollen afdwingen');
 for (const table of ['teacher_assessments', 'teacher_assessment_items', 'teacher_assessment_attempts']) {
   assert.ok(assessmentMigration.includes('create table if not exists public.' + table), 'Migratie mist tabel ' + table);
