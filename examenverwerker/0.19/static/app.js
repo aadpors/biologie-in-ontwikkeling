@@ -3965,7 +3965,7 @@ async function renderQuestionAnalysisStage() {
         closed_answer_options:questionType === 'gesloten'
           ? (options.map(option => option.text).filter(Boolean).length
               ? options.map(option => option.text).filter(Boolean)
-              : formText.split(/\\s\/\\s/).map(value => value.trim()).filter(Boolean))
+              : formText.split(/\s\/\s/).map(value => value.trim()).filter(Boolean))
           : [],
         max_points:rawPoints === '' ? null : Number(rawPoints),
         options,
