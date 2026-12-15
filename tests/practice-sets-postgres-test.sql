@@ -81,7 +81,7 @@ SELECT set_config('request.jwt.claims','{"sub":"22222222-2222-4222-8222-22222222
 DO $$
 BEGIN
   IF (SELECT count(*) FROM public.teacher_practice_sets) <> 0 THEN
-    RAISE EXCEPTION 'Teacher can see another owner\'s set';
+    RAISE EXCEPTION 'Teacher can see another owner''s set';
   END IF;
 END $$;
 RESET ROLE;
