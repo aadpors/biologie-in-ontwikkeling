@@ -512,7 +512,7 @@ for (const exam of sourceExams) {
         ? detectedLabels
         : [];
     const optionCount = optionLabels.length ||
-      Number(multipleChoiceOptionCountOverrides[examId]?.[number] || 0);
+      Number(multipleChoiceOptionCountOverrides[examKey]?.[number] || 0);
     const publishedOptionLabels = Array.from({ length: optionCount }, (_, index) =>
       String.fromCharCode(65 + index)
     );
