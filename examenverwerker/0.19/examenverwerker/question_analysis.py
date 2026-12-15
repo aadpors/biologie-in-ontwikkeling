@@ -965,6 +965,38 @@ def detect_visual_answer_options(image_paths: list[str | Path]) -> list[dict[str
     return best
 
 
+def _detect_bold_classification_options(text: str, bold_text: str) -> list[dict[str, str]]:
+    """Stel gesloten antwoordcategorieën voor uit vetgedrukte PDF-spans.
+
+    Gebruik dit uitsluitend bij een expliciete genummerde classificatie-
+    instructie. Vetgedrukte nadruk in gewone open vragen wordt niet als
+    antwoordcategorie geïnterpreteerd. De docent controleert het voorstel.
+    """
+    if not _is_numbered_classification_instruction(text):
+        return []
+    stopwords = {
+        "noteer", "schrijf", "vermeld", "geef", "zet", "nummers", "nummer",
+        "onder", "elkaar", "erachter", "betreffende", "bijbehorende",
+        "proces", "processen", "kenmerk", "kenmerken", "de", "het", "een",
+        "of", "en", "bij", "per", "zal", "laten", "wordt", "zijn", "is",
+    }
+    candidates: list[str] = []
+    for line in _normalise_lines(str(bold_text or "")):
+        value = re.sub(r"^[\W\d_]+|[\W\d_]+$", "", line).strip()
+        if not value:
+            continue
+        if value.casefold() in stopwords:
+            continue
+        if value.casefold() not in {item.casefold() for item in candidates}:
+            candidates.append(value)
+    if not 2 <= len(candidates) <= 6:
+        return []
+    return [
+        {"letter": chr(65 + index), "text": value}
+        for index, value in enumerate(candidates)
+    ]
+
+
 def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
     """Maak per vraag een bewerkbaar voorstel, gekoppeld aan de afbeelding."""
     questions = []
@@ -994,18 +1026,19 @@ def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
         analysis_text = "\n".join(part for part in (text, ocr_text, bold_text) if part)
         question_type, type_reason = detect_question_type(analysis_text, options)
         if question_type == "gesloten" and not options:
-            # Alleen wanneer er geen expliciet gelabelde opties zijn, gebruiken
-            # we het antwoordpaar uit de vraagzin als weergave van de vorm.
-            # Bij combinatievragen (bijv. een tabel met A-F) mag het paar
-            # "aangeboren / verworven" de concrete antwoordcombinaties
-            # nooit vervangen.
+            # Alleen wanneer er geen expliciet gelabelde meerkeuzeopties zijn,
+            # gebruiken we gesloten antwoordcategorieën uit de vraagtekst.
             closed_options = detect_closed_answer_options(analysis_text)
+            if not closed_options:
+                closed_options = _detect_bold_classification_options(text, bold_text)
             if closed_options:
                 options = closed_options
 
         if ocr_text and len(options) >= 2:
             type_reason += " De antwoordlabels zijn aanvullend herkend vanuit de vraagafbeelding."
         closed_answer_form = detect_closed_answer_form(analysis_text) if question_type == "gesloten" else None
+        if question_type == "gesloten" and not closed_answer_form and options:
+            closed_answer_form = " / ".join(option["text"] for option in options if option.get("text")) or None
         max_points, points_reason = detect_max_points(text)
         if max_points is None and ocr_text:
             ocr_points, ocr_reason = detect_max_points(ocr_text)
