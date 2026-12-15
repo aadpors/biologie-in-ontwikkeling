@@ -186,8 +186,8 @@ class QuestionDetectionTests(unittest.TestCase):
         self.assertEqual(question["question_type"], "meerkeuze")
         self.assertEqual([item["letter"] for item in question["options"]], ["A", "B"])
 
-        # Een bestaande handmatige tekst blijft behouden, terwijl een optie
-        # die pas door de nieuwe OCR is gevonden alsnog wordt toegevoegd.
+        # Oude handmatig aangepaste optie-inhoud wordt niet meer gebruikt;
+        # de nieuwe analyse bewaart uitsluitend de letterlabels.
         question["options"] = [
             {"letter": "A", "text": "Nieuwe optie A"},
             {"letter": "B", "text": "Nieuwe optie B"},
@@ -202,10 +202,7 @@ class QuestionDetectionTests(unittest.TestCase):
         self.assertEqual(question["question_type"], "meerkeuze")
         self.assertEqual(
             question["options"],
-            [
-                {"letter": "A", "text": "Handmatig gecorrigeerde optie A"},
-                {"letter": "B", "text": "Nieuwe optie B"},
-            ],
+            [{"letter": "A"}, {"letter": "B"}],
         )
 
     def test_reviewed_question_analysis_is_never_overwritten_by_new_detection(self):
@@ -232,9 +229,8 @@ class QuestionDetectionTests(unittest.TestCase):
 
     def test_question_analysis_uses_visual_ocr_when_pdf_text_has_no_options(self):
         # De PDF-tekstlaag kan een meerkeuzevraag wel herkennen als tekst,
-        # maar de antwoordopties missen doordat ze als afbeelding of in aparte
-        # kolommen zijn opgeslagen. De zichtbare vraagafbeelding is dan de
-        # aanvullende bron voor de opties.
+        # maar de antwoordlabels missen doordat ze alleen in de afbeelding
+        # staan. OCR leest dan uitsluitend de labels, niet de optie-inhoud.
         question = {
             "question_number": 7,
             "extracted_text": "Welke uitspraak over fotosynthese is juist?",
