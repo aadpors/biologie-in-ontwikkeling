@@ -1178,24 +1178,36 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
 
             text_value = option.get("text", "")
             image_data = option.get("image_data")
+            image_values = option.get("images", [])
             if not isinstance(text_value, str):
                 raise ValueError(f"Ongeldige antwoordtekst bij optie {letter} van vraag {number}.")
             text_value = text_value.strip()
-            if image_data is not None:
-                if (not isinstance(image_data, str)
-                        or not image_data.startswith(("data:image/jpeg;base64,", "data:image/png;base64,"))
-                        or len(image_data) > 2_000_000
-                        or not re.fullmatch(r"data:image/(?:jpeg|png);base64,[A-Za-z0-9+/]+={0,2}", image_data)):
-                    raise ValueError(f"De afbeelding van optie {letter} bij vraag {number} is ongeldig of te groot.")
-            if not text_value and not image_data:
+            if image_values is None:
+                image_values = []
+            if not isinstance(image_values, list) or len(image_values) > 6:
+                raise ValueError(f"Optie {letter} bij vraag {number} bevat te veel afbeeldingen.")
+            if image_data is not None and not image_values:
+                image_values = [image_data]
+            elif image_data is not None and image_data not in image_values:
+                image_values = [image_data, *image_values]
+            cleaned_images: list[str] = []
+            for image_value in image_values:
+                if (not isinstance(image_value, str)
+                        or not image_value.startswith(("data:image/jpeg;base64,", "data:image/png;base64,"))
+                        or len(image_value) > 2_000_000
+                        or not re.fullmatch(r"data:image/(?:jpeg|png);base64,[A-Za-z0-9+/]+={0,2}", image_value)):
+                    raise ValueError(f"Een afbeelding van optie {letter} bij vraag {number} is ongeldig of te groot.")
+                if image_value not in cleaned_images:
+                    cleaned_images.append(image_value)
+            if not text_value and not cleaned_images:
                 raise ValueError(f"Optie {letter} bij vraag {number} bevat geen tekst of afbeelding.")
 
-            option_type = "combinatie" if text_value and image_data else "afbeelding" if image_data else "tekst"
+            option_type = "combinatie" if text_value and cleaned_images else "afbeelding" if cleaned_images else "tekst"
             cleaned_options.append({
                 "letter": letter,
                 "text": text_value,
                 "option_type": option_type,
-                **({"image_data": image_data} if image_data else {}),
+                **({"image_data": cleaned_images[0], "images": cleaned_images} if cleaned_images else {}),
             })
 
         closed_answer_form = item.get("closed_answer_form")
@@ -1208,11 +1220,36 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
         if question_type != "gesloten" or not closed_answer_form:
             closed_answer_form = None
 
+        raw_closed_options = item.get("closed_answer_options", [])
+        if raw_closed_options is None:
+            raw_closed_options = []
+        if not isinstance(raw_closed_options, list) or len(raw_closed_options) > 6:
+            raise ValueError(f"Ongeldige gesloten antwoordalternatieven bij vraag {number}.")
+        closed_answer_options: list[str] = []
+        for option_text in raw_closed_options:
+            if not isinstance(option_text, str):
+                raise ValueError(f"Ongeldig gesloten antwoordalternatief bij vraag {number}.")
+            option_text = option_text.strip()
+            if not option_text or len(option_text) > 80:
+                raise ValueError(f"Leeg of te lang gesloten antwoordalternatief bij vraag {number}.")
+            if option_text.casefold() not in {value.casefold() for value in closed_answer_options}:
+                closed_answer_options.append(option_text)
+        if question_type != "gesloten":
+            closed_answer_options = []
+        if not closed_answer_options and question_type == "gesloten" and closed_answer_form:
+            closed_answer_options = [
+                part.strip() for part in re.split(r"\\s/\\s", closed_answer_form)
+                if part.strip()
+            ][:6]
+        if closed_answer_options and not closed_answer_form:
+            closed_answer_form = " / ".join(closed_answer_options)
+
         reviewed = bool(item.get("reviewed"))
         if reviewed and question_type == "meerkeuze" and len(cleaned_options) < 2:
             raise ValueError(f"Meerkeuzevraag {number} heeft minder dan twee vastgelegde antwoordopties.")
         cleaned.append({"question_number": number, "question_type": question_type,
                         "closed_answer_form": closed_answer_form,
+                        "closed_answer_options": closed_answer_options,
                         "max_points": points, "options": cleaned_options,
                         "options_reviewed": bool(item.get("options_reviewed")), "reviewed": reviewed})
     if seen != expected_numbers:
