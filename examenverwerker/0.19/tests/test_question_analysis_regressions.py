@@ -127,7 +127,7 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
                 "automatic_analysis": {
                     "question_type": "meerkeuze",
                     "max_points": 1,
-                    "options": [{"letter": "A", "text": ""}],
+                    "options": [{"letter": "A"}],
                 },
             }],
         }
@@ -275,7 +275,7 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
             "D. vierde matrixrij\nE. vijfde matrixrij\nF. zesde matrixrij\nG. zevende matrixrij"
         )
         options = detect_options(text)
-        self.assertEqual(options, [{"letter": letter, "text": ""} for letter in "ABCDEFG"])
+        self.assertEqual(options, [{"letter": letter} for letter in "ABCDEFG"])
         self.assertEqual(detect_question_type(text, options)[0], "meerkeuze")
 
         validated = validate_question_analysis({
@@ -360,8 +360,8 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         options = detect_options(text)
         self.assertEqual([item["letter"] for item in options], ["A", "B"])
         self.assertEqual(options, [
-            {"letter": "A", "text": ""},
-            {"letter": "B", "text": ""},
+            {"letter": "A"},
+            {"letter": "B"},
         ])
 
     def test_step_four_sends_original_automatic_analysis_with_the_review(self):
@@ -441,7 +441,7 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
             "E   T-helpercellen            aangeboren\n"
             "F   T-helpercellen            verworven"
         )
-        expected = [{"letter": letter, "text": ""} for letter in "ABCDEF"]
+        expected = [{"letter": letter} for letter in "ABCDEF"]
         detected_options = detect_options(text)
         self.assertEqual(detected_options, expected)
         self.assertEqual(detect_question_type(text, detected_options)[0], "meerkeuze")
