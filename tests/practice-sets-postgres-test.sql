@@ -79,6 +79,7 @@ END $rollback$;
 SELECT public.publish_teacher_practice_set((:'set_id')::uuid) AS published \gset
 SELECT (:'published'::jsonb ->> 'access_code') AS access_code \gset
 SELECT set_config('bioscope_test.access_code', :'access_code', false);
+DO $ BEGIN IF char_length(current_setting('bioscope_test.access_code')) <> 20 THEN RAISE EXCEPTION 'Share code must contain 20 characters'; END IF; END $;
 
 \echo 'Published practice sets can no longer be edited'
 DO $published$
