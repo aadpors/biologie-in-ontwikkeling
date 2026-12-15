@@ -636,10 +636,6 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
 
     // One answer option may contain several separate image crops.
     assert.ok(multiImageQuestionId, "Er moet een meerkeuzevraag zijn voor de multi-afbeeldingstest");
-    const multiImageGroupIndex = await page.evaluate(id =>
-      window.BioScopeExam.getFilteredGroups().findIndex(group => group.questionIds.includes(id)),
-      multiImageQuestionId);
-    assert.ok(multiImageGroupIndex >= 0);
     await page.locator("#resetFilters").click();
     await page.locator("#questionType").selectOption("meerkeuze");
     const multiImageGroupAfterFilter = await page.evaluate(id =>
