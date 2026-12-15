@@ -713,8 +713,16 @@ def _should_run_option_ocr(text: str, options: list[dict[str, str]]) -> bool:
     Een volledig lege tekstlaag kan wijzen op een gescand fragment en krijgt
     daarom eveneens een OCR-poging.
     """
+    visual_choice_question = bool(re.search(
+        r"\\bwelke\\s+(?:afbeelding|grafiek|tekening)\\b|\\bwelk\\s+(?:schema|diagram)\\b",
+        text,
+        re.IGNORECASE,
+    ))
     if len(options) >= 2:
-        return False
+        # Bij een grafiek-/diagramvraag kunnen de letters in de PDF-tekstlaag
+        # onvolledig zijn doordat sommige labels alleen in de afbeelding staan.
+        # OCR leest dan uitsluitend de labels opnieuw; er worden geen opties uitgesneden.
+        return visual_choice_question
     if not text.strip():
         return True
 
