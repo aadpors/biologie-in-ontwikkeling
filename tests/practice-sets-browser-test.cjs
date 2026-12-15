@@ -39,6 +39,7 @@ const fs = require("node:fs");
   try {
     await page.goto("http://127.0.0.1:8000/toetsen.html?oefenen=ABCDEF123456", { waitUntil: "networkidle" });
     await page.locator("#student-view").waitFor({ state: "visible" });
+    await page.getByText("Zelfstandig oefenen").waitFor();
     assert.match(await page.locator("#student-content").innerText(), /Zelfstandig oefenen/);
     assert.match(await page.locator("#student-content").innerText(), /zonder cijfer|niet ingeleverd|niets ingeleverd|niet becijferd/i);
     assert.equal(await page.locator("#participant").count(), 0, "Leerling mag geen naam hoeven in te vullen");
