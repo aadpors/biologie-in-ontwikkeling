@@ -1386,7 +1386,9 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
         saved = {"question_type": "meerkeuze", "max_points": 1,
                  "options": saved_options, "reviewed": False, "options_reviewed": True}
         main._merge_saved_question_analysis(question, saved)
-        self.assertEqual(question["options"], saved_options)
+        self.assertEqual(question["options"], [{"letter": "A"}, {"letter": "B"}])
+        self.assertEqual(saved["options"], saved_options,
+            "Oude afbeeldings- en tekstopties blijven in de opgeslagen evidence beschikbaar voor rollback")
 
     def test_step_four_uses_labels_and_count_not_image_crops(self):
         static_dir = Path(main.__file__).resolve().parents[1] / "static"
