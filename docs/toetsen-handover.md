@@ -71,3 +71,11 @@ Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent 
 
 
 - De Chromium-browserproef controleert nu ook het heropenen en bijwerken van een opgeslagen concept via `update_teacher_practice_set`, inclusief het opnieuw tonen van de bijgewerkte set in de docentlijst.
+
+
+## Aanvullende vrijgavecontrole 15 december 2026
+- De nieuwste volledige GitHub Actions-run op commit `63a64f5a8f35512c14476d5f4a6479fcd3af2579` is groen: websitevalidatie, docent-/leerlingbrowserproef, homepagebrowserproef en PostgreSQL 16-integratietest zijn geslaagd.
+- De browserproef test ook concept heropenen en bijwerken, feedback, delen, leerlingcode en desktop-/mobiele weergave.
+- Extra regressietest toegevoegd: een reeds gepubliceerde oefenset mag niet meer via de concept-update-RPC worden gewijzigd. De PostgreSQL-test wordt opnieuw uitgevoerd.
+- In deze repository staat geen `supabase/config.toml`; een volledige lokale Supabase CLI-stack (GoTrue + PostgREST) is dus nog niet geconfigureerd. De huidige PostgreSQL-test simuleert alleen de relevante Auth-claims en controleert de echte migratie, RLS en databaseprivileges. De Auth/PostgREST-acceptatie blijft een expliciet vrijgavepunt.
+- Productieproject en `main` zijn niet gewijzigd.
