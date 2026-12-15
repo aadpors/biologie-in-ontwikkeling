@@ -40,6 +40,22 @@ SELECT public.create_teacher_practice_set(
  '[{"question_id":"q-1","question":{"number":1},"feedback":{"answerText":"Antwoordmodel"}}]'::jsonb
 ) AS created \gset
 SELECT (:'created'::jsonb ->> 'id') AS set_id \gset
+DO $direct_dml$
+BEGIN
+  BEGIN
+    INSERT INTO public.teacher_practice_sets(owner_id,title) VALUES(auth.uid(),'Directe insert mag niet');
+    RAISE EXCEPTION 'Direct teacher table insert was unexpectedly allowed';
+  EXCEPTION WHEN insufficient_privilege THEN
+    NULL;
+  END;
+  BEGIN
+    UPDATE public.teacher_practice_sets SET title='Directe update mag niet'
+    WHERE owner_id=auth.uid();
+    RAISE EXCEPTION 'Direct teacher table update was unexpectedly allowed';
+  EXCEPTION WHEN insufficient_privilege THEN
+    NULL;
+  END;
+END $direct_dml$;
 SELECT public.update_teacher_practice_set(
  (:'set_id')::uuid,
  'Test oefenset bijgewerkt',
