@@ -6,4 +6,5 @@ verwerkingsschermen dezelfde gegevens en dezelfde voortgangsadministratie
 gebruiken in plaats van eigen, losstaande projectbestanden te maken.
 """
 
-__version__ = "0.19.46"
+# Houd deze versie gelijk aan de portable build en de changelog.
+__version__ = "0.19.47"

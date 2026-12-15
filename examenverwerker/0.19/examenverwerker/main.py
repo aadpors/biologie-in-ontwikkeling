@@ -17,6 +17,7 @@ import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
+from threading import Lock
 from typing import Any
 
 import fitz
@@ -200,6 +201,9 @@ DATA = Path(_data_override).resolve() if _data_override else resolve_shared_data
 # eerst de remote basis en mag pas daarna uploaden.
 STORE = Store(DATA)
 app = FastAPI(title="Examenverwerker", version=__version__)
+
+# Serialiseer herstel van ontbrekende afgeleide fragment-PNG's.
+_fragment_image_rebuild_lock = Lock()
 
 # Houd langlopende workflowverzoeken zichtbaar in het lokale serverlog.
 # Dit meet geen inhoud en verandert de verwerking niet; het maakt wel duidelijk
@@ -3527,11 +3531,27 @@ def question_fragment_image(exam_id: str, document_type: str, filename: str):
         raise HTTPException(400, "Ongeldige bestandsnaam.")
     if document_type not in {"opgaven", "uitwerkbijlage", "correctievoorschrift", "aanvulling_correctievoorschrift"}:
         raise HTTPException(404, "Documenttype niet gevonden.")
-    if not re.fullmatch(r"[a-f0-9]{12}", exam_id) or not STORE.get_exam(exam_id):
+    if not re.fullmatch(r"[a-f0-9]{12,32}", exam_id) or not STORE.get_exam(exam_id):
         raise HTTPException(404, "Examen niet gevonden.")
     path = DATA / "exams" / exam_id / "derived" / f"{document_type}_fragments" / filename
     if not path.is_file():
-        raise HTTPException(404, "Fragmentafbeelding niet gevonden.")
+        # Afgeleide PNG's kunnen ontbreken na herstel/synchronisatie of een
+        # onderbroken lokale sessie, terwijl de goedgekeurde bronselecties nog
+        # wel bestaan. Herbouw daarom één keer vanuit de opgeslagen gegevens.
+        # De lock voorkomt dat tientallen gelijktijdige <img>-requests dezelfde
+        # volledige fragmentset parallel opnieuw gaan genereren.
+        with _fragment_image_rebuild_lock:
+            if not path.is_file():
+                logging.getLogger(__name__).warning(
+                    "Ontbrekende vraagfragmentafbeelding; herstel gestart: %s", path
+                )
+                _load_document_fragments(exam_id, document_type)
+        if not path.is_file():
+            raise HTTPException(
+                404,
+                "Fragmentafbeelding ontbreekt ook na herstel. Heropen de fragmentstap; "
+                "de opgeslagen grenzen en bron-PDF zijn niet gewijzigd."
+            )
     return FileResponse(path, media_type="image/png", headers={"Cache-Control": "no-store"})
 
 
