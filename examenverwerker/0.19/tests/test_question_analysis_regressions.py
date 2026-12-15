@@ -287,8 +287,10 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
                 "options": saved_options,
             }
             _merge_saved_question_analysis(question, saved)
-            self.assertEqual(question["options"], saved_options)
-            self.assertTrue(question.get("options_reviewed", False))
+            self.assertEqual(question["options"], [{"letter": "A"}, {"letter": "B"}])
+            self.assertEqual(saved["options"], saved_options,
+                "Oude handmatige inhoud blijft in de opslag behouden voor rollback")
+            self.assertFalse(question.get("options_reviewed", False))
 
     def test_multiple_choice_labels_support_a_to_g_without_option_content(self):
         text = (
