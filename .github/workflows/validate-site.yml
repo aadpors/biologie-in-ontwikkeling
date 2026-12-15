@@ -22,6 +22,8 @@ on:
       - 'scripts/exam-context-titles.json'
       - 'docs/examenoefenen-brondata.md'
       - 'beheer-7f4d9b2c/**'
+      - 'beheer/**'
+      - 'tests/admin-browser-test.cjs'
       - 'scripts/validate-teacher-assessments.mjs'
       - 'supabase/migrations/**'
       - 'supabase/functions/**'
@@ -96,7 +98,6 @@ jobs:
               - 'scripts/exam-snippets.json'
               - 'scripts/cv-snippets.json'
               - 'tests/examenoefenen-browser-test.cjs'
-              - 'supabase/functions/inventory-exam-upload/**'
             exam_processing:
               - 'examens/**'
               # Examenverwerker-bronbestanden voeden de genormaliseerde v13-dataset;
@@ -143,32 +144,26 @@ jobs:
         run: python scripts/validate-exam-snippets.py
       - name: Run focused library relevance and discoverability audit
         run: node scripts/audit-library.mjs
-      - name: Validate hidden exam-management interface JavaScript
+      - name: Validate secure exam-management interface JavaScript
         run: |
           node <<'NODE'
           const fs = require('node:fs');
-          const html = fs.readFileSync('beheer-7f4d9b2c/index.html', 'utf8');
-          const openTag = '<script>';
+          const html = fs.readFileSync('beheer/index.html', 'utf8');
+          const openTag = '<script type="module">';
           const closeTag = '</script>';
-          const scripts = [];
-          let cursor = 0;
-          while (true) {
-            const start = html.indexOf(openTag, cursor);
-            if (start === -1) break;
-            const bodyStart = start + openTag.length;
-            const end = html.indexOf(closeTag, bodyStart);
-            if (end === -1) throw new Error('Niet-afgesloten script-tag');
-            scripts.push(html.slice(bodyStart, end));
-            cursor = end + closeTag.length;
+          const start = html.indexOf(openTag);
+          if (start === -1) throw new Error('Geen JavaScript-module voor de beveiligde beheeromgeving gevonden');
+          const bodyStart = start + openTag.length;
+          const end = html.indexOf(closeTag, bodyStart);
+          if (end === -1) throw new Error('Niet-afgesloten module-script');
+          const source = html.slice(bodyStart, end)
+            .replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";', '')
+            .replace('import JSZip from "https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm";', '');
+          new Function(source);
+          for (const required of ['exam-inbox', 'exam_ingest_jobs', 'exam_ingest_events', 'inventory-exam-upload', 'signInWithPassword', 'app_metadata']) {
+            if (!html.includes(required)) throw new Error(`Ontbrekende beveiligde beheerfunctie: ${required}`);
           }
-          if (!scripts.length) throw new Error('Geen inline beheerscript gevonden');
-          for (const [index, source] of scripts.entries()) {
-            new Function(source);
-            console.log(`Beheerscript ${index + 1}: syntaxis OK`);
-          }
-          for (const required of ['exam-inbox', 'exam_ingest_jobs', 'exam_ingest_events']) {
-            if (!html.includes(required)) throw new Error(`Ontbrekende koppeling: ${required}`);
-          }
+          console.log('Beveiligde beheeromgeving: syntaxis en koppelingen OK');
           NODE
 
   reprocess:
@@ -407,5 +402,42 @@ jobs:
         with:
           name: bioscope-practice-set-browser-review
           path: artifacts/practice-set-*.png
+          if-no-files-found: warn
+          retention-days: 7
+
+  admin-browser:
+    if: github.event_name == 'pull_request' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out admin environment
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Serve the admin environment
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/admin-site.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:8000/beheer/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/admin-site.log
+          exit 1
+      - name: Test admin dashboard and role gating in Chromium
+        run: node tests/admin-browser-test.cjs
+      - name: Upload admin dashboard screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bioscope-admin-browser-review
+          path: artifacts/admin-dashboard-desktop.png
           if-no-files-found: warn
           retention-days: 7

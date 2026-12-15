@@ -5,6 +5,7 @@ const html = fs.readFileSync('bibliotheek.html', 'utf8');
 const bioscopeHome = fs.readFileSync('index.html', 'utf8');
 const examPage = fs.readFileSync('examenoefenen.html', 'utf8');
 const assessmentPage = fs.readFileSync('toetsen.html', 'utf8');
+const adminPage = fs.readFileSync('beheer/index.html', 'utf8');
 const publications = JSON.parse(fs.readFileSync('publicaties.json', 'utf8'));
 const examQuestions = JSON.parse(fs.readFileSync('archive/legacy-exam-exports/exam-mcq.json', 'utf8'));
 const openExamQuestions = JSON.parse(fs.readFileSync('archive/legacy-exam-exports/exam-open.json', 'utf8'));
@@ -401,9 +402,9 @@ assert.ok(!html.includes('<h2>Oefensets samenstellen</h2>'), 'De losse oefenset-
 const shellCss = fs.readFileSync('assets/css/bioscope-shell.css', 'utf8');
 assert.ok(shellCss.includes('.bs-topbar') && shellCss.includes('.bs-page-hero') && shellCss.includes('.library-page'), 'Gedeelde BioScope-ontwerplaag ontbreekt of mist bibliotheekondersteuning');
 
-const inlineScripts = [html, examPage, assessmentPage]
+const inlineScripts = [html, examPage, assessmentPage, adminPage]
   .flatMap(page => [...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(match => match[1]))
-  .map(source => source.replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";', ''))
+  .map(source => source.replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";', '').replace('import JSZip from "https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm";', ''))
   .filter(source => source.trim());
 assert.ok(inlineScripts.length, 'Geen inline JavaScript gevonden');
 for (const [index, source] of inlineScripts.entries()) {
@@ -416,6 +417,10 @@ assert.ok(assessmentPage.includes('create_teacher_practice_set') && assessmentPa
 assert.ok(assessmentPage.includes('get_public_teacher_practice_set') && assessmentPage.includes('Bekijk feedback'), 'Leerlingen moeten gedeelde oefensets kunnen ophalen en feedback kunnen bekijken');
 assert.ok(assessmentPage.includes('shouldCreateUser:false'), 'Oefensetomgeving mag geen openbare docentregistratie toestaan');
 assert.ok(assessmentPage.includes('app_metadata?.role'), 'Docentinterface moet een server-beheerde docentrol controleren');
+assert.ok(adminPage.includes('function isAdmin(user)') && adminPage.includes('meta.role==="admin"'), 'Beheeromgeving moet de server-beheerde adminrol controleren');
+assert.ok(adminPage.includes('signInWithPassword') && !adminPage.includes('signUp('), 'Beheeromgeving mag geen openbare registratie aanbieden');
+const inventoryFunction = fs.readFileSync('supabase/functions/inventory-exam-upload/index.ts', 'utf8');
+assert.ok(inventoryFunction.includes('userData.user.is_anonymous === true') && inventoryFunction.includes('appRole !== "admin"'), 'Exameninventarisatie moet anonieme en niet-adminaccounts weigeren');
 assert.ok(assessmentPage.includes('Er wordt niets ingeleverd of becijferd'), 'Leerlingervaring moet duidelijk maken dat het formatief oefenen is');
 assert.ok(!/teacher_assessment_attempts|submit_teacher_assessment|manual_points|teacher_feedback/i.test(assessmentPage), 'Oefensetomgeving mag geen summatieve inzendings- of beoordelingslogica bevatten');
 const practiceMigration = fs.readFileSync('supabase/migrations/20261215183155_teacher_practice_sets.sql', 'utf8');
