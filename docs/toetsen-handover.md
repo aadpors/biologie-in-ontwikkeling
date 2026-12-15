@@ -1,6 +1,6 @@
 # Handover — BioScope oefensets
 
-Laatst bijgewerkt: 15 december 2026
+Laatst bijgewerkt: 15 december 2026 — productievoorcontrole en definitieve CI-status
 
 ## Doel en afbakening
 Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent stelt oefensets samen rond een hoofdstuk, thema, concept, context of eindterm en deelt een link/code. Leerlingen oefenen zelfstandig en in hun eigen tempo. Er is geen inlevering, cijfer, puntenregistratie of docentbeoordeling.
@@ -32,17 +32,25 @@ Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent 
 - Geen leerlingprofielen, inzendingen, punten of beoordelingsdata. Geen service-role key in frontendcode.
 - De migratie is niet op productie toegepast en de gekoppelde productieomgeving is niet aangepast.
 
+## Productievoorcontrole (alleen-lezen)
+Op 15 december 2026 is de gekoppelde productie-Supabase via de read-only projectverbinding gecontroleerd. Er zijn geen wijzigingen aangebracht.
+- Projectstatus: actief en gezond.
+- De tabellen `teacher_practice_sets` en `teacher_practice_set_items` bestaan nog niet.
+- Het schema `bioscope_private` bestaat nog niet.
+- De bestaande migratiehistorie bevat zeven migraties; de laatste is `20261214091415`. De oefensetmigratie is dus niet op productie toegepast.
+- Er bestaan al anonieme Auth-accounts. Dat toont dat anonieme Auth eerder is gebruikt, maar bewijst niet dat de schakelaar nu nog aanstaat.
+- Er bestaat daarnaast een afzonderlijk schema `private`; dit is niet hetzelfde als `bioscope_private`. De Data API-lijst met exposed schemas is niet uitleesbaar via de beschikbare databaseverbinding. Controle in Dashboard blijft daarom nodig.
+- De projectbrede Security Advisor meldt dat bescherming tegen gelekte wachtwoorden uitstaat. Dit staat los van deze feature; er is niets aan gewijzigd.
+
 ## Tests en actuele CI-status
-Featurebranch: `feature/bioscope-toetsen`. PR #56 richt zich op `main` en blijft bewust draft.
+Featurebranch: `feature/bioscope-toetsen`. PR #56 richt zich op `main` en blijft bewust draft. Laatste branchcommit bij deze handover: `1d154347ada9b6d8819d3a3f35b9271fd58a5b44`.
 
-Op actuele codecommit `d3583432990a6e331263c218c96efbb8d738fdc9`:
-- PostgreSQL 16-integratie geslaagd — run `49592657022`. Dit controleert migratie, RLS, privileges, eigenaarschap, atomaire conceptupdates, geweigerde directe tabelschrijfacties en deelcodegedrag.
-- Echte lokale Supabase Auth/PostgREST-integratie geslaagd — run `49592657017`. Dit controleert docentlogin, set aanmaken/publiceren, anonieme leerlingauthenticatie, ophalen via deelcode, directe tabelafscherming, geweigerde directe INSERT/UPDATE, private-schema-exposure en weigering om gepubliceerde sets via de concept-RPC te wijzigen.
-- Websitevalidator, docent-/leerlingbrowserproef en homepagebrowserproef geslaagd op de voorafgaande codecommit `1aeb4db5b31fada9114c9ebf97f3072171aec52f` (run `49591650055`), inclusief de aanvullende assertions voor SECURITY DEFINER-schrijffuncties, SECURITY INVOKER-deelcode-wrapper en ingetrokken directe schrijftoegang. De enige codewijziging daarna versterkt de Supabase-testfixture; de PostgreSQL- en Supabase-integratietests zijn op de actuele codecommit opnieuw geslaagd.
+Alle drie workflows zijn op deze actuele commit geslaagd:
+- **Websitevalidatie** — run `49593164461`: websitevalidator, docent-/leerlingbrowserproef, homepagebrowserproef en praktische browsercontrole allemaal geslaagd.
+- **PostgreSQL-integratie** — run `49593164330`: geslaagd.
+- **Supabase Auth/PostgREST-integratie** — run `49593164992`: geslaagd, inclusief echte docentlogin, publiceren, anonieme leerlingauthenticatie, ophalen via deelcode, directe tabelschrijfweigering en private-schema-afscherming.
 
-Op de voorgaande functioneel identieke codecommit `36d2944a5f500c838855bad3df13663f2c15b4ef` zijn ook alle browserproeven geslaagd — run `49591414298`: homepage, docent-/leerling-oefensetflow, bestaande examenmodule en Chromium-browsercontrole van de opnieuw opgebouwde examendataset.
-
-De tijdelijke PostgreSQL- en Supabase-testdiensten worden na afloop verwijderd/gestopt. Er wordt geen betaalde Supabase-branch gebruikt en de workflows gebruiken geen productiecredentials.
+De PostgreSQL- en Supabase-testdiensten worden na afloop gestopt/verwijderd. Er wordt geen betaalde Supabase-branch gebruikt en de workflows gebruiken geen productiecredentials.
 
 ## Productievrijgave — nog niet uitgevoerd
 Voor een eventuele uitrol zijn nog expliciete handmatige controles nodig:
