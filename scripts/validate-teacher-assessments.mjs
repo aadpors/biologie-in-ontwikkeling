@@ -12,5 +12,5 @@ assert.ok(publicFn.includes('question_snapshot')&&!publicFn.includes('answer_key
 assert.ok(page.includes('shouldCreateUser:false'),'Docentregistratie mag niet openbaar zijn');
 const moduleSource=[...page.matchAll(/<script type="module">([\\s\\S]*?)<\\/script>/g)][0]?.[1]||'';
 assert.ok(moduleSource,'Module-script ontbreekt');
-new Function(moduleSource.replace(/^import\\s+.*?;\\s*/s,''));
+new Function(moduleSource.replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";',''));
 console.log('Toetsomgeving: frontendsyntax, RLS-tabellen, RPC-koppelingen en afscherming van antwoordmodellen gecontroleerd.');
