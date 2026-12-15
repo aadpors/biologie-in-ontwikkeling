@@ -50,11 +50,12 @@ create policy "Teachers manage their own draft practice items" on public.teacher
  using(exists(select 1 from public.teacher_practice_sets s where s.id=practice_set_id and s.owner_id=auth.uid() and public.is_bioscope_teacher() and s.status='draft'))
  with check(exists(select 1 from public.teacher_practice_sets s where s.id=practice_set_id and s.owner_id=auth.uid() and public.is_bioscope_teacher() and s.status='draft'));
 
-grant select,insert,update,delete on public.teacher_practice_sets,public.teacher_practice_set_items to authenticated;
 revoke all on public.teacher_practice_sets,public.teacher_practice_set_items from anon,public;
+revoke insert,update,delete on public.teacher_practice_sets,public.teacher_practice_set_items from authenticated;
+grant select on public.teacher_practice_sets,public.teacher_practice_set_items to authenticated;
 
 create or replace function public.create_teacher_practice_set(p_title text,p_instructions text,p_settings jsonb,p_items jsonb)
-returns jsonb language plpgsql security invoker set search_path='' as $fn$
+returns jsonb language plpgsql security definer set search_path='' as $fn$
 declare v_owner uuid:=auth.uid();v_id uuid;v_item jsonb;v_pos integer:=0;v_count integer:=0;
 begin
  if v_owner is null or not public.is_bioscope_teacher() then raise exception 'Een bevoegd BioScope-docentenaccount is vereist'; end if;
@@ -74,7 +75,7 @@ begin
 end; $fn$;
 
 create or replace function public.update_teacher_practice_set(p_practice_set_id uuid,p_title text,p_instructions text,p_settings jsonb,p_items jsonb)
-returns jsonb language plpgsql security invoker set search_path='' as $fn$
+returns jsonb language plpgsql security definer set search_path='' as $fn$
 declare v_owner uuid:=auth.uid();v_item jsonb;v_pos integer:=0;v_count integer:=0;
 begin
  if v_owner is null or not public.is_bioscope_teacher() then raise exception 'Een bevoegd BioScope-docentenaccount is vereist'; end if;
@@ -97,7 +98,7 @@ begin
 end; $fn$;
 
 create or replace function public.publish_teacher_practice_set(p_practice_set_id uuid)
-returns jsonb language plpgsql security invoker set search_path='' as $fn$
+returns jsonb language plpgsql security definer set search_path='' as $fn$
 declare v_code text;v_count integer;
 begin
  if auth.uid() is null or not public.is_bioscope_teacher() then raise exception 'Een bevoegd BioScope-docentenaccount is vereist'; end if;
