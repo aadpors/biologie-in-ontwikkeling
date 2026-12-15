@@ -3794,7 +3794,7 @@ def redetect_closed_question_options(exam_id: str, payload: dict):
     closed_answer_options = [option["text"] for option in options]
     if not closed_answer_options and closed_form:
         closed_answer_options = [
-            part.strip() for part in re.split(r"\\s/\\s", closed_form)
+            part.strip() for part in re.split(r"\s/\s", closed_form)
             if part.strip()
         ][:6]
     return {
