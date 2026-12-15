@@ -467,7 +467,7 @@ def _detect_classification_answer_options(text: str) -> list[dict[str, str]]:
         # De werkwoorden kunnen door hulpwerkwoorden en 'laten' gescheiden
         # zijn, zoals in 'zal laten stijgen of zal laten dalen'.
         direction_change = re.search(
-            r"\\b(?:laten\\s+)?stijgen\\b.{0,120}\\b(?:laten\\s+)?dalen\\b",
+            r"\b(?:laten\s+)?stijgen\b.{0,120}\b(?:laten\s+)?dalen\b",
             compact,
             re.IGNORECASE,
         )
