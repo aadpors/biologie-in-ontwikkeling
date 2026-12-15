@@ -1024,7 +1024,11 @@ def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
         # blijft apart bewaard; bold_text wordt alleen als aanvullende aanwijzing gebruikt.
         bold_text = str(question.get("bold_text") or "")
         analysis_text = "\n".join(part for part in (text, ocr_text, bold_text) if part)
+        bold_classification_options = _detect_bold_classification_options(text, bold_text)
         question_type, type_reason = detect_question_type(analysis_text, options)
+        if question_type in {"open", "onbekend"} and bold_classification_options and not options:
+            question_type = "gesloten"
+            type_reason = "De genummerde opdracht bevat afzonderlijke vetgedrukte antwoordcategorieën."
         if question_type == "gesloten" and not options:
             # Alleen wanneer er geen expliciet gelabelde meerkeuzeopties zijn,
             # gebruiken we gesloten antwoordcategorieën uit de vraagtekst.
