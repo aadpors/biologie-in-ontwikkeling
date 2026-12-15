@@ -52,7 +52,7 @@ De startpagina, leerlingomgeving en docentomgeving registreren beperkte events:
 - answer_model_open;
 - library_tab_open.
 
-Er worden geen account-ID's, sessie-ID's, IP-adressen, cookies of apparaat-ID's vastgelegd. De cijfers zijn paginaweergaven en interacties, geen unieke bezoekers. Herhaald openen en verversen telt opnieuw. De beheerpagina zelf wordt niet meegeteld.
+De eventtabel bevat geen account-ID's, sessie-ID's, IP-adressen, cookies of apparaat-ID's. De registratie verstuurt alleen eventtype en paginacategorie. De cijfers zijn paginaweergaven en interacties, geen unieke bezoekers. Herhaald openen en verversen telt opnieuw. De beheerpagina zelf wordt niet meegeteld.
 
 Nieuw SQL-bestand: supabase/migrations/20261215195000_site_usage_analytics.sql.
 
@@ -107,7 +107,12 @@ De websitevalidator controleert daarnaast:
 - syntax van de gebruiksmeting;
 - RLS- en privacy-eigenschappen van de nieuwe migratie.
 
-CI moet op de uiteindelijke branch-head volledig slagen. De browserproef gebruikt mocks; zij vervangt niet de echte Supabase-login-/RLS-test en de Windows-praktijktest.
+Laatste gecontroleerde branch-head: e30f65e1b3f62252ec50531ceb7fa45151a79e14.
+
+- Validate website — run 49639470939: geslaagd (publicatie-/frontendvalidatie, admin-browser, homepage-browser, practice-browser en browser-practical).
+- Examenverwerker 0.19 — run 49639470926: geslaagd (Python-/JavaScript-tests, examendiagnose, echte Windows-startprocedure, geïsoleerde analysecontrole en portable pakketbouw).
+- De browserproef onderschept de analytics-API; CI schrijft geen gebruiksevents naar productie zolang de migratie nog niet is toegepast.
+- De browserproeven gebruiken mocks; zij vervangen niet de echte Supabase-login-/RLS-test of de Windows-praktijktest op de eigen computer.
 
 ## Vrijgavevoorwaarden
 
