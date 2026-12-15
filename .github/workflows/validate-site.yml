@@ -128,7 +128,7 @@ jobs:
           node-version: 22
       - name: Validate publication data and frontend
         run: node scripts/validate-site.mjs
-      - name: Validate secure teacher assessment flow
+      - name: Validate formative teacher practice-set flow
         run: node scripts/validate-teacher-assessments.mjs
       - name: Check reproducible exam dataset builder syntax
         run: node --check scripts/build-examenoefenen-data.mjs
