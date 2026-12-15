@@ -986,8 +986,6 @@ def _detect_bold_classification_options(text: str, bold_text: str) -> list[dict[
     instructie. Vetgedrukte nadruk in gewone open vragen wordt niet als
     antwoordcategorie geïnterpreteerd. De docent controleert het voorstel.
     """
-    if not _is_numbered_classification_instruction(text):
-        return []
     stopwords = {
         "noteer", "schrijf", "vermeld", "geef", "zet", "nummers", "nummer",
         "onder", "elkaar", "erachter", "betreffende", "bijbehorende",
@@ -1040,15 +1038,21 @@ def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
         analysis_text = "\n".join(part for part in (text, ocr_text, bold_text) if part)
         bold_classification_options = _detect_bold_classification_options(text, bold_text)
         question_type, type_reason = detect_question_type(analysis_text, options)
-        if question_type in {"open", "onbekend"} and bold_classification_options and not options:
+        if (
+            question_type in {"open", "onbekend"}
+            and _is_numbered_classification_instruction(text)
+            and bold_classification_options
+            and not options
+        ):
             question_type = "gesloten"
             type_reason = "De genummerde opdracht bevat afzonderlijke vetgedrukte antwoordcategorieën."
         if question_type == "gesloten" and not options:
-            # Alleen wanneer er geen expliciet gelabelde meerkeuzeopties zijn,
-            # gebruiken we gesloten antwoordcategorieën uit de vraagtekst.
+            # Bij gesloten vragen kunnen de categorieën expliciet vetgedrukt
+            # staan. Gebruik die spans als voorstel als de vraagzin zelf geen
+            # bekende antwoordvorm oplevert.
             closed_options = detect_closed_answer_options(analysis_text)
             if not closed_options:
-                closed_options = _detect_bold_classification_options(text, bold_text)
+                closed_options = bold_classification_options
             if closed_options:
                 options = closed_options
 
