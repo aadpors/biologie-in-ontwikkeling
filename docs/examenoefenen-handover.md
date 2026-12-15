@@ -247,3 +247,12 @@ Werkbranch: `fix/oefenmodule-antwoordbediening-fragmentvolgorde`. De wijzigingen
 - Browserregressietests zijn bijgewerkt voor matrixrijen, antwoordcategorieën, antwoordopslag na verversen, letter-only meerkeuze en de volgorde van een context met fragmenten op twee examenpagina's.
 
 **Validatie nog open:** de volledige GitHub Actions-controles en Chromium-browserproef moeten op de PR-commit slagen voordat samenvoegen of publiceren wordt overwogen.
+
+
+### 15 december 2026 — mobiele matrixcorrectie
+
+- De eerste volledige Chromium-praktijktest controleerde 70/70 gesloten antwoordvormen succesvol en slaagde voor de opslag-/herstelcontrole tot aan de mobiele viewporttest.
+- De test vond dat de container van de drieledige antwoordmatrix buiten de mobiele viewport kon vallen. Dit is een echte layoutfout, geen fout in de antwoordkeuze zelf.
+- CSS van `.closed-response-list` aangepast met expliciete `width:100%`, `min-width:0`, `max-width:100%` en `box-sizing:border-box`. De inhoud behoudt horizontaal scrollen als de kolommen meer ruimte nodig hebben; de container zelf hoort niet breder te worden dan de beschikbare kolom.
+- Correctiecommit: `7396f6c4f8d64dc1286114e9d8916432d0aaf077`.
+- Nieuwe CI/Chromium-run op deze commit moet nog slagen. PR #67 blijft open; niet samenvoegen zolang de volledige mobiele en desktopbrowserproef niet groen is.
