@@ -1,3 +1,10 @@
+# Examenverwerker 0.19.48
+
+## 0.19.48 — één verwerkingsroute voor BioScope
+- Maak in de examenbibliotheek expliciet dat alle examenimport, analyse, correctie en synchronisatie uitsluitend via de Examenverwerker lopen.
+- Verduidelijk dat de BioScope-beheerpagina alleen het portable downloadpakket en geaggregeerde sitecijfers aanbiedt.
+- Geen wijziging aan bestaande verwerkingsstappen, lokale examendata, synchronisatiebranch of leerdata.
+
 # Examenverwerker 0.19.47
 
 ## 0.19.47 — herstel ontbrekende vraagfragmentafbeeldingen in stap 4
