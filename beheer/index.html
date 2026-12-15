@@ -54,7 +54,7 @@ main{padding:38px 0 70px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:
 <div><strong id="package-version">Actuele Examenverwerker</strong><small id="package-status">Nieuwste gecontroleerde portable build wordt opgezocht…</small><small>Windows · portable · geen examendata of synchronisatietokens inbegrepen</small></div>
 <a id="package-link" class="module-link" href="https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml" target="_blank" rel="noopener noreferrer">Open downloadpagina</a>
 </div>
-<div class="side-note">Het downloadpakket bevat alleen de programmabestanden. Je bestaande installatie, lokale database, examens en synchronisatiegegevens worden niet vervangen door het downloaden. GitHub-aanmelding is nodig om het workflow-artifact te downloaden.</div>
+<div class="side-note">Het downloadpakket bevat alleen de programmabestanden. Je bestaande installatie, lokale database, examens en synchronisatiegegevens worden niet vervangen door het downloaden. De download wordt rechtstreeks als ZIP-bestand aangeboden. Het artifact is tijdelijk beschikbaar via GitHub Actions.</div>
 <div class="actions"><button class="btn secondary" id="refresh-dashboard" type="button">Dashboard verversen</button><button class="btn secondary" id="signout-button" type="button">Uitloggen</button></div>
 <div id="dashboard" class="dashboard">
 <div class="dashboard-head"><div><h2>BioScope in cijfers</h2><p>Gebruiksactiviteit over de afgelopen 30 dagen en de actuele omvang van de oefendatabase.</p></div><span id="dashboard-updated" class="muted"></span></div>
@@ -115,7 +115,7 @@ async function loadPackage(){
       const version=artifact.name.replace(/^examenverwerker-/,"").replace(/-portable$/,"");
       $("package-version").textContent="Examenverwerker "+version;
       $("package-status").textContent="Laatste geslaagde build · "+new Date(run.updated_at).toLocaleString("nl-NL",{dateStyle:"medium",timeStyle:"short"})+" · artifact beschikbaar tot "+new Date(artifact.expires_at).toLocaleDateString("nl-NL");
-      $("package-link").href=run.html_url;
+      $("package-link").href=artifact.archive_download_url;
       $("package-link").textContent="Download "+version;
       return;
     }

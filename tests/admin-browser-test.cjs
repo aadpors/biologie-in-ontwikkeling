@@ -40,7 +40,7 @@ const fs = require("node:fs");
       }
       if (url.includes("/actions/runs/101/artifacts")) {
         return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
-          artifacts: [{ name: "examenverwerker-0.19.48-portable", expired: false, expires_at: "2027-01-15T00:00:00Z" }]
+          artifacts: [{ id: 202, name: "examenverwerker-0.19.48-portable", expired: false, expires_at: "2027-01-15T00:00:00Z", archive_download_url: "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/artifacts/202/zip" }]
         }) });
       }
       return route.fulfill({ status: 404, contentType: "application/json", body: "{}" });
@@ -64,7 +64,7 @@ const fs = require("node:fs");
     assert.equal(await admin.page.locator('input[type="file"]').count(), 0, "De beheerpagina mag geen examenbestanden uploaden");
     assert.equal(await admin.page.getByText(/ChatGPT-verwerkingspakket/i).count(), 0, "Het dubbele ChatGPT-verwerkingspakket mag niet aanwezig zijn");
     assert.match(await admin.page.locator("#admin-view").innerText(), /enige verwerkingsroute/);
-    assert.match(await admin.page.locator("#package-link").getAttribute("href"), /actions\/runs\/101/);
+    assert.equal(await admin.page.locator("#package-link").getAttribute("href"), "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/artifacts/202/zip", "Downloadknop moet rechtstreeks naar het ZIP-artifact verwijzen");
     await admin.page.screenshot({ path: "artifacts/admin-dashboard-desktop.png", fullPage: true });
 
     // Password reset must return to this page and expose a working password-update form.
