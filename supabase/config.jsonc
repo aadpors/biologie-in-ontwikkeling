@@ -1,5 +1,5 @@
 {
-  "$schema": "https://supabase.com/schema.json",
+  "$schema": "https://supabase.com/schemas/config/v1.json",
   "project_id": "bioscope-practice-sets-test",
   "api": {
     "enabled": true,
