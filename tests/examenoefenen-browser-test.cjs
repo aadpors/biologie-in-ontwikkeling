@@ -317,6 +317,20 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await page.locator(".context-group").getAttribute("data-context-id"), firstId);
     await page.waitForFunction(() => Math.abs(document.querySelector("#contextStage").getBoundingClientRect().top - 18) < 70);
 
+    // Context fragments are inserted immediately before the first question they accompany.
+    await page.locator("#resetFilters").click();
+    await page.locator("#level").selectOption("havo");
+    await page.locator("#year").selectOption("2023");
+    await page.locator("#period").selectOption("1");
+    const orderedGroupIndex = await page.evaluate(() =>
+      window.BioScopeExam.getFilteredGroups().findIndex(group => group.id === "02bc2c7b77e88f1a4a02-context-01"));
+    assert.ok(orderedGroupIndex >= 0, "De bekende HAVO 2023-I-contextgroep moet beschikbaar zijn");
+    await page.locator("#groupDots .context-dot").nth(orderedGroupIndex).click();
+    const fragmentSequence = await page.locator(".group-content-sequence [data-sequence-kind]").evaluateAll(items =>
+      items.map(item => item.dataset.sequenceKind + (item.dataset.sequenceKind === "question" ? ":" + item.querySelector(".question-heading h3").textContent : "")));
+    assert.deepEqual(fragmentSequence, ["context", "question:Vraag 1", "question:Vraag 2", "context", "question:Vraag 3", "question:Vraag 4"],
+      "Contextfragment van een volgende examenpagina hoort tussen de voorafgaande en bijbehorende vraagfragmenten");
+
     // Closed questions are a separate interaction type and retain their answer form.
     await page.locator("#questionType").selectOption("gesloten");
     filtered = await page.evaluate(() => window.BioScopeExam.snapshot());
@@ -599,11 +613,14 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     await page.locator("#groupDots .context-dot").nth(mcqGroupIndex).click();
     const mcqCard = page.locator('.question-item[data-type="meerkeuze"]').first();
     const mcqId = await mcqCard.getAttribute("data-question-id");
-    if (await mcqCard.locator('input[type="radio"][data-choice-radio]').count()) {
-      await mcqCard.locator('input[type="radio"][data-choice-radio]').first().check();
-    } else {
-      await mcqCard.locator("[data-choice-text]").fill("A");
-    }
+    assert.equal(await mcqCard.locator(".answer-option-text").count(), 0,
+      "Meerkeuzeopties tonen geen antwoordteksten naast de examenafbeelding");
+    assert.ok(await mcqCard.locator('input[type="radio"][data-choice-radio]').count() >= 3,
+      "Meerkeuzevragen bieden uitsluitend letterknoppen als antwoordbediening");
+    const visibleChoiceLabels = await mcqCard.locator(".answer-option").allTextContents();
+    assert.ok(visibleChoiceLabels.every(label => /^[A-F]$/.test(label.trim())),
+      "De antwoordknoppen bevatten uitsluitend letters A–F");
+    await mcqCard.locator('input[type="radio"][data-choice-radio]').first().check();
     assert.equal(await mcqCard.locator("[data-feedback]").isVisible(), true);
     assert.ok(await mcqCard.locator("[data-feedback]").innerText());
     await page.reload({ waitUntil: "domcontentloaded" });
@@ -611,9 +628,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     await page.locator("#groupDots .context-dot").nth(mcqGroupIndex).click();
     const restoredMcq = page.locator('.question-item[data-type="meerkeuze"][data-question-id="' + mcqId + '"]');
     assert.equal(await restoredMcq.count(), 1);
-    const restoredChoice = await restoredMcq.locator('input[data-choice-radio]:checked').count()
-      ? await restoredMcq.locator('input[data-choice-radio]:checked').getAttribute("value")
-      : await restoredMcq.locator("[data-choice-text]").inputValue();
+    const restoredChoice = await restoredMcq.locator('input[data-choice-radio]:checked').getAttribute("value");
     assert.ok(restoredChoice, "De gekozen meerkeuzeletter moet bewaard blijven na verversen");
 
     // Open answers unlock their model answer only after a response is entered.
