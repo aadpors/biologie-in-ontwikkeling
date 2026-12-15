@@ -80,6 +80,9 @@ const fs = require("node:fs");
     assert.match(await admin.page.locator("#event-rows").innerText(), /Bestand ontvangen/);
     assert.match(await admin.page.locator("#admin-view").innerText(), /Portable Windows-pakket/);
     await admin.page.screenshot({ path: "artifacts/admin-dashboard-desktop.png", fullPage: true });
+    await admin.page.goto("http://127.0.0.1:8000/beheer-7f4d9b2c/", { waitUntil: "networkidle" });
+    await admin.page.waitForURL("**/beheer/");
+    assert.match(admin.page.url(), /\/beheer\/$/, "Oude beheerroute moet naar de beveiligde beheeromgeving verwijzen");
     const normal = await openRole("user");
     await normal.page.locator("#denied-view").waitFor({ state: "visible" });
     assert.equal(await normal.page.locator("#ingest-panel").isVisible(), false, "Gewone gebruiker mag de uploadinventaris niet zien");
@@ -87,7 +90,7 @@ const fs = require("node:fs");
     await anonymous.page.locator("#denied-view").waitFor({ state: "visible" });
     assert.equal(await anonymous.page.locator("#ingest-panel").isVisible(), false, "Anonieme sessie mag de uploadinventaris niet zien");
     assert.deepEqual(errors, [], "JavaScript-fouten: " + errors.join(" | "));
-    console.log(JSON.stringify({ result: "PASS", checks: ["admin dashboard", "job list", "secure PDF/ZIP upload", "inventory and export controls", "event log", "regular user denied", "anonymous user denied"], pageErrors: errors }, null, 2));
+    console.log(JSON.stringify({ result: "PASS", checks: ["admin dashboard", "job list", "secure PDF/ZIP upload", "inventory and export controls", "event log", "legacy route redirects to secure admin", "regular user denied", "anonymous user denied"], pageErrors: errors }, null, 2));
     await admin.context.close(); await normal.context.close(); await anonymous.context.close();
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exit(1); });
