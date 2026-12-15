@@ -215,7 +215,6 @@ async function uploadAll() {
   selected=[]; renderSelected();
   $("selection-note").textContent=succeeded+" van "+files.length+" bestand(en) succesvol geüpload";
   if(succeeded)uploadMessage(succeeded+" bestand(en) veilig opgeslagen. Ze staan klaar voor inventarisatie.");
-  $("upload").disabled=false; $("clear").disabled=false;
 }
 async function runInventory(job=null) {
   const pending=job?[job]:jobs.filter(item=>["uploaded","failed"].includes(item.status));
