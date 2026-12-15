@@ -28,6 +28,15 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(datasetResponse.status(), 200);
     sourceDataset = await datasetResponse.json();
     sourceTotals = sourceDataset.totals;
+    if (sourceDataset.schemaVersion === "2.0") {
+      const multipleChoice = sourceDataset.questions.filter(question => question.interactionType === "meerkeuze");
+      assert.ok(multipleChoice.every(question =>
+        !Object.hasOwn(question, "options")
+        && Number.isInteger(question.optionCount)
+        && question.optionCount === (question.optionLabels || []).length
+        && (question.optionLabels || []).join("") === "ABCDEFGHIJKLMNOPQRSTUVWXYZ".slice(0, question.optionCount)
+      ), "Schema 2.0 bewaart bij meerkeuze uitsluitend opeenvolgende labels en het aantal");
+    }
     await page.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
     await waitForDataset();
     progress("Dataset geladen; begin context- en afbeeldingscontroles.");
