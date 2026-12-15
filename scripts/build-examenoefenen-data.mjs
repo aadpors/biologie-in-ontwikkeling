@@ -505,6 +505,10 @@ for (const exam of sourceExams) {
     const answerText = String(answer.answer_text ?? "");
     const answerLetter = /^[A-Z]$/i.test(answerText.trim()) ? answerText.trim().toUpperCase() : null;
     const options = analysis.options || [];
+    const detectedClosedForm = options
+      .map(option => String(option.text || "").trim())
+      .filter(Boolean)
+      .join(" / ");
     const interactionTypeKey = metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number);
     let interactionType;
     if (analysis.question_type === "meerkeuze" || (answer.answer_kind === "meerkeuze" && answerLetter)) {
@@ -563,7 +567,9 @@ for (const exam of sourceExams) {
       questionType: analysis.question_type || null,
       answerKind: answer.answer_kind || null,
       interactionType,
-      closedAnswerForm: analysis.closed_answer_form || closedAnswerFormOverrides[examKey]?.[number] || null,
+      closedAnswerForm: analysis.closed_answer_form ||
+        closedAnswerFormOverrides[examKey]?.[number] ||
+        (interactionType === "gesloten" ? detectedClosedForm || null : null),
       closedAnswerItemCount: interactionType === "gesloten" ? (closedAnswerItemCountOverrides[examKey]?.[number] ?? null) : null,
       maxPoints: analysis.max_points ?? answer.opgaven_max_points ?? answer.cv_max_points ?? null,
       optionLabels: publishedOptionLabels,
