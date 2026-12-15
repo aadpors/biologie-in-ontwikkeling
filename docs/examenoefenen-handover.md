@@ -1,6 +1,6 @@
 # Handover — BioScope examenoefenen en Examenverwerker
 
-Laatst bijgewerkt: 14 december 2026
+Laatst bijgewerkt: 15 december 2026
 
 ## Hoofdstatus
 
@@ -110,12 +110,11 @@ Nog uit te voeren:
 
 ## Veiligheidsgrenzen
 
-- Geen database, bron-PDF's, examenevidence of leerdataset verwijderen bij programmaupdates.
+- Geen database, bron-PDF's, examenevidence of leerdataset verwijderen bij programmupdates.
 - Geen syncbranch mergen naar `main`.
 - Geen publicatie van examens zonder docentbevestigde rubricering en geslaagde eindcontrole.
 - Geen automatische nakijking van open antwoorden; alleen eenduidige antwoordletters kunnen automatisch worden beoordeeld.
 - Geen ongecontroleerde syllabusjaren of eindtermen invullen.
-
 
 ## Lopende vervolgcorrecties — PR #55 (14 december 2026)
 
@@ -123,84 +122,21 @@ De actieve vervolgbranch is `fix/examenverwerker-vaste-github-verbinding`; PR [#
 
 - Versiebron `examenverwerker/0.19/examenverwerker/__init__.py` staat nu op **0.19.46**. Alle startbestanden en pakketmetadata lezen deze bron dynamisch.
 - Regressiecorrectie: endpoint accepteert bestaande hex-examen-ID's van 12 t/m 32 tekens. De test voor het concrete bestaande ID `04315bb45dd3ca224cf1` controleert nu de echte PNG-signatuur.
-- CI-run [#49399188715](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49399188715) is volledig geslaagd: Python-tests, JavaScript-syntax, echte VWO-diagnose, Windows-startcontrole en portable pakketbouw. Artifact van deze run is 0.19.45; deze is achterhaald door de versieophoging naar 0.19.46 en mag niet als nieuwste pakket worden gebruikt.
-- Na de versieophoging moet de volledige workflow opnieuw slagen en een nieuw artifact 0.19.46 opleveren.
+- De portable release is gebouwd uit commit `5e0402b0a87ac10d002be53812d53abd6bd8c181` op de PR-branch. De ZIP bevat 36 bestanden, heeft een geldige ZIP-integriteit en bevat in `examenverwerker/__init__.py` expliciet `__version__ = "0.19.46"`.
+- Portable artifact: [workflowrun #49401752190](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49401752190), artifact-ID `16811899317`, naam `examenverwerker-0.19.46-portable`, 370.948 bytes. SHA-256: `d39cd18469a4020ca4deb9d98a24105ba15db9f04e866f1a7b3386fba9711fcb`.
+- De volledige Examenverwerker-workflow is geslaagd: Python-tests, JavaScript-syntax, echte VWO-diagnose, Windows-startcontrole en portable pakketbouw.
+- Websitevalidatie is volledig geslaagd, inclusief publicatiedata, dataset-/afbeeldings-/bijlagevalidatie, bibliotheekrelevantie-audit, verborgen beheerinterface en Chromium-homepageproef.
+- De volledige praktische Chromium-proef van de herbouwde examenoefenmodule is eveneens geslaagd; de examendata is opnieuw opgebouwd en alle vraag-, context-, CV- en bijlagekoppelingen zijn gecontroleerd. De snippet-renderworkflow is ook geslaagd.
+- De workflowstatus is daarmee groen. Er is geen fout of lopende CI-controle meer op deze commit.
+- PR #55 blijft open en niet gemerged. `main` is niet gewijzigd.
 
-- De releasecandidate is opgehoogd naar Examenverwerker **0.19.46**.
-- Stap 3 (vraagfragmenten opgaven) krijgt een groter, scrollbaar leesvenster. De bronafbeelding, fragmentcoördinaten en selectielogica zijn niet aangepast.
-- Na afronding van remote herstel wordt de zichtbare examenbibliotheek automatisch opnieuw geladen; de verversing gebeurt één keer per herstelronde.
-- De snippet-renderworkflow gebruikt de gearchiveerde exports als bron en valideert de nieuw gegenereerde inventaris zodra die beschikbaar is. De gerichte controle op HAVO 2025-I vraag 34 is daarmee weer uitvoerbaar.
-- De oude 72 binaire antwoordcontroles stonden in een historische versie van `examenoefenen.html`. De antwoordfixtures zijn nu afzonderlijk bewaard in `scripts/legacy-binary-answer-keys.json`, zodat de officiële-CV-audit niet afhankelijk is van een oud HTML-scriptblok.
+### Belangrijke gebruiksbeperking vóór samenvoegen
 
-Controle-status — laatste volledig geslaagde revisie `c8cfd79b45af131b49012f034414775a27542c32`:
-- **463 Python-tests** geslaagd; ook JavaScript-syntaxcontrole en echte-vwo-diagnostiek geslaagd.
-- Renderen en validatie van alle examenfragmenten en correctievoorschriften geslaagd.
-- De volledige herbouw controleerde 519 vragen uit 2024–2026; vraag 34 HAVO 2025-I, de gecontroleerde rubricering en alle beeld-/bijlagekoppelingen zijn gevalideerd.
-- De 72 historische binaire antwoordsets zijn tegen de officiële correctievoorschriften gecontroleerd en geslaagd.
-- Websitevalidatie en de Chromium-praktijktest van de examenoefenmodule geslaagd.
-- Windows-startcontrole, schone installatie-/updatecontrole en portable pakketbouw geslaagd.
-- Portable artifact: `examenverwerker-0.19.44-portable`, artifact-ID `16797766309`; ZIP-integriteit en inhoud gecontroleerd. SHA-256: `70c1e7cba32515e436bd2aefd2304698b7b05df8e2590b2055cb4fdf03c6ab34`.
+Het portable pakket is technisch gebouwd en gecontroleerd, maar nog niet veilig te starten zolang de PR niet is samengevoegd: de bestaande automatische programmaupdateketen haalt bestanden van `main`. Bij direct starten kan de oudere versie op `main` de 0.19.46-programmabestanden terugzetten. De gebruiker moet daarom wachten met `start.bat` totdat PR #55 bewust is samengevoegd en de eerste updateketen opnieuw is gecontroleerd.
 
-De grotere weergave van stap 3 en automatische bibliotheekverversing na remote herstel hebben regressietests. De stap-3-weergave en herstelverversing zijn nog niet live met jouw lokale installatie visueel/praktisch bevestigd.
+### Nog open
 
-**Status:** testpakket 0.19.44 is gebouwd en beschikbaar als workflowartifact. PR #55 blijft open; `main` is niet aangepast of gemerged.
-
-
-## Actuele herstelactie — ontbrekende stap-3-afbeelding (14 december 2026)
-
-- Gebruikersmelding: de route `/api/stitched-opgaven-images/{exam_id}/exam-long.png` kon de lange afbeelding niet leveren; de foutmelding bevestigde dat fragmentgegevens niet gewijzigd waren.
-- Oorzaak in code: de afbeeldingsroute gaf direct 404 wanneer de afgeleide PNG ontbrak, terwijl de aparte stap-3-API de afbeelding wel opnieuw kon genereren.
-- Fix op PR #55-branch: de afbeeldingsroute bouwt een ontbrekende PNG nu opnieuw op vanuit het oorspronkelijke opgaven-PDF. Eerst wordt de opgeslagen bronhash gecontroleerd; bij een ontbrekende/gewijzigde bron volgt een expliciete fout. Fragmentreview en coördinaten worden niet aangepast.
-- Regressiecontract toegevoegd. Eerste CI-run vond één verouderde testverwachting die nog versie 0.19.44 eiste; deze test is bijgewerkt naar 0.19.45. Nieuwe volledige workflowtests en Windows portable build lopen nog. Praktijktest met het betreffende examen-ID `04315bb45dd3ca224cf1`.
-- Versie opgehoogd naar 0.19.45. PR #55 blijft open; `main` is niet aangepast.
-
-
-### 2026-12-14 — herstelcontrole bijgewerkt voor 0.19.45
-- De Windows-startcontrole en portable-build faalden niet op de nieuwe afbeeldingsherstelcode, maar op een achtergebleven versieassertie in `tools/repair-analysis-ui.ps1` die nog uitsluitend `0.19.44` accepteerde.
-- De assertie en foutmelding zijn bijgewerkt naar `0.19.45` in commit `b64385167ea77437df96f033ce4c650e727a641e` op `fix/examenverwerker-vaste-github-verbinding`.
-- De Python-/JavaScript-/examendiagnose was succesvol; snippet-rendering was succesvol op de voorafgaande codecommit. De nieuwe Windows-smoke-test en portable-build moeten opnieuw slagen voordat 0.19.45 wordt vrijgegeven.
-- PR #55 blijft open; `main` is niet gewijzigd.
-
-
-### 2026-12-14 — portable releaseversie 0.19.45 gelijkgetrokken
-- De Windows-smoke-test, portable artifactnaam/-map, README en regressietests verwezen nog naar 0.19.44. Daardoor faalde de testworkflow na de eerste versieassertiecorrectie.
-- Alle releaseverwijzingen en twee testverwachtingen zijn bijgewerkt naar 0.19.45. De wijziging staat op de PR-branch; er is niets naar `main` geschreven.
-- Nieuwe volledige CI-run moet nu zowel de 463 Python-/JavaScript-/examendiagnosetests als de Windows-startcontrole en portable build afronden. Vrijgave blijft geblokkeerd totdat de run groen is en het ZIP-artifact inhoudelijk is gecontroleerd.
-
-### 2026-12-14 — structurele versiebron voor Examenverwerker
-- Oorzaak van terugkerende releasefouten: patchversies stonden handmatig dubbel in startbestanden, Windows-rooktest, herstelscript, README, regressietests en artifactpad/-naam.
-- `examenverwerker/__init__.py` met `__version__` is nu de enige gezaghebbende applicatieversie.
-- Windows-rooktest en herstelactie lezen de versie uit die bron; herstel valideert daarna dat de geïnstalleerde bestanden dezelfde versie hebben.
-- De GitHub Actions-portable build leest `__version__` via Python en gebruikt die waarde voor zowel de tijdelijke pakketmap als artifactnaam. De workflow deelt de waarde via een step-output.
-- Startbestanden bevatten geen hardgecodeerde applicatiepatchversie meer. De README verwijst naar het patroon `examenverwerker-<versie>-portable`, niet naar een vaste release.
-- Regressietests controleren de dynamische koppelingen en bewaken dat startbestanden geen handmatig versienummer bevatten.
-- De changelog en historische handoververmeldingen mogen oude versies blijven noemen; dat zijn historische gegevens, geen actieve configuratie.
-- Nog te valideren: volledige Examenverwerker CI, Windows-startcontrole en artifactbouw op deze branch. Pas daarna is de structurele wijziging bewezen. PR #55 blijft open; `main` is niet gewijzigd.
-
-### 2026-12-14 — centrale versiebron gevalideerd
-- Codecommit `24c40a359d94cc8bc545c4ec5c66287c4dfed658` bevat de versie-onafhankelijke releaseketen.
-- Examenverwerker-workflow `49377990095` is volledig geslaagd: Python-/JavaScript-tests, echte VWO-diagnose, Windows-startcontrole, portable pakketcontrole en artifactupload.
-- Snippet-rendering op dezelfde codecommit is geslaagd (`49377990179`).
-- Portable artifact: `examenverwerker-0.19.45-portable`, artifact ID `16802134572`, 370.940 bytes.
-- Download lokaal gecontroleerd: ZIP-test OK, 36 bestanden, applicatieversie `0.19.45`, `start.bat` en README aanwezig; geen data-, synced-data-, test-data-, `.venv`-mappen, SQLite-database of synchronisatietokens/configuratie.
-- SHA-256: `9c63fce280c360319a114871f20b6c1205d604ef7bdea0667966188049f128f2`.
-- PR #55 blijft open. `main` is niet gewijzigd.
-
-### 2026-12-14 — definitieve oorzaak 404 stap-3-afbeelding
-- De eerdere herstelcode was niet bereikbaar: de route `/api/stitched-opgaven-images/{exam_id}/exam-long.png` valideerde examen-ID's uitsluitend met `[a-f0-9]{12}`.
-- Het betrokken bestaande examen gebruikt ID `04315bb45dd3ca224cf1` (20 hextekens). Daardoor antwoordde de route direct met 404, vóór controle van het bron-PDF of uitvoering van de afbeeldingsherbouw.
-- De route accepteert nu 12 t/m 32 hextekens. Nieuwe imports blijven hun bestaande 12-tekens-ID's gebruiken; de wijziging ondersteunt ook reeds bestaande langere ID's. Geen opslag-, PDF-, fragment- of coördinatengegevens gewijzigd.
-- Regressietest toegevoegd die exact het gemelde 20-tekens-ID gebruikt, een tweepagina-PDF opslaat, de afbeeldingsroute aanroept en controleert op HTTP 200 plus een geldige PNG-header.
-- Codecommit: `fea5dc37e61a68531dee90ccc808d5d80cc0bd4d`; testcommit: `64aeb4c7e331d1ef38bc4ef33b8bcfffb3582483`.
-- De testworkflow moet nog volledig slagen. Daarna portable pakket opnieuw bouwen en inhoud controleren; pas dan gebruiker laten testen. Tot die tijd geen bestaande installatie overschrijven.
-- PR #55 blijft open; `main` is niet gewijzigd.
-
-
-## 14 december 2026 — correctie 20-tekens-ID in stap 3
-
-- De herstart van workflow 3325 heeft de regressietest uitgevoerd: 463/464 tests slaagden. De specifieke test voor examen-ID `04315bb45dd3ca224cf1` faalde met 404.
-- Oorzaak vastgesteld in `examenverwerker/0.19/examenverwerker/main.py`: de route valideerde nog steeds exact 12 hextekens. De eerdere vermelding dat de validatie was verruimd, bleek dus niet in de actuele PR-branch aanwezig.
-- Validatie nu daadwerkelijk gewijzigd naar 12–32 hextekens; geen opslag-, fragment-, review- of coördinatenlogica aangepast.
-- Correctiecommit: `464e4414c3edcde29be49db7fed7f023f0200dc7` op `fix/examenverwerker-vaste-github-verbinding`.
-- Nieuwe workflow moet nog volledig slagen, inclusief Windows-startcontrole en portable pakketbouw. Tot die tijd geen update via `start.bat` adviseren.
-- PR #55 blijft open; `main` is niet gewijzigd.
+1. Gebruiker beslist expliciet of PR #55 naar `main` mag worden samengevoegd. Geen merge zonder die toestemming.
+2. Na eventuele merge: controleer de mergecommit, start de volledige CI opnieuw op de nieuwe `main`-basis en bouw/controleer het definitieve pakket.
+3. Laat de gebruiker de nieuwe installatie in een aparte Windows-map testen; controleer daarna herstel, synchronisatie en behoud van bestaande data.
+4. PR #54 (afgeschermde beheeromgeving) blijft afzonderlijk open en mag pas worden gemerged na de echte browserlogin- en autorisatietest door de gebruiker.
