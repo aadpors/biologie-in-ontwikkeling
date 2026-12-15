@@ -84,3 +84,24 @@ Dit statusblok is leidend en actualiseert de oudere statusvermeldingen hierboven
 
 ### Resterende vrijgavehandeling
 De volgende afzonderlijke stap is het expliciet goedgekeurd toepassen van de oefensetmigratie op productie, gevolgd door een productie-smoketest en publicatiecontrole. Die handeling is niet inbegrepen in de toestemming om PR #56 te mergen en mag pas plaatsvinden na afzonderlijke expliciete toestemming.
+
+
+## Productiemigratie en verificatie — 15 december 2026
+
+De eigenaar gaf op 15 december 2026 opdracht om de noodzakelijke vrijgavehandelingen uit te voeren. De oefensetmigratie is daarna toegepast op het productieproject `xhlkjruauimxrjyvqiac`.
+
+- Toegepaste migratie: `teacher_practice_sets`.
+- Door Supabase geregistreerde migratieversie: `20261215183155`.
+- De migratie is in GitHub op `main` hernoemd naar `supabase/migrations/20261215183155_teacher_practice_sets.sql`, zodat de bestandsversie exact overeenkomt met de productiegeschiedenis. De SQL-inhoud is ongewijzigd gebleven.
+- Productietabellen `public.teacher_practice_sets` en `public.teacher_practice_set_items` bestaan en hebben beide RLS ingeschakeld.
+- De tabellen geven `authenticated` uitsluitend SELECT-rechten; directe INSERT/UPDATE/DELETE-rechten zijn niet verleend. `anon` heeft geen directe SELECT-rechten.
+- Het interne schema `bioscope_private` bestaat en blijft buiten de door de eigenaar bevestigde exposed schemas. De deelcode-helper staat uitsluitend in dat schema; de publieke wrapper is SECURITY INVOKER.
+- De tijdelijke productie-smoketest heeft binnen één SQL-transactie een oefenset aangemaakt en gepubliceerd, de set met een tweede Auth-identiteit via de deelcode opgehaald, en gecontroleerd dat leerlingtoegang tot de onderliggende tabellen ontbreekt. De transactie is volledig teruggedraaid; er zijn geen testsets of testvragen achtergebleven.
+- Nacontrole: 0 oefensets en 0 oefensetitems in productie na rollback.
+- De bestaande Supabase Auth/PostgREST CI-integratietest op de featurebranch was geslaagd. De productie-smoketest via SQL controleerde de database-autorisatielogica; een echte browserlogin met een nieuw leerlingaccount is niet via de beschikbare productieverbinding uitgevoerd.
+- Na de merge zijn de websitevalidatie op `main` (validator, docent-/leerlingbrowserproef en homepagebrowserproef) en GitHub Pages build/deploy geslaagd.
+
+### Supabase Advisor-waarschuwingen
+Na de migratie rapporteert de Advisor waarschuwingen voor (1) RLS-policies op `authenticated`-rollen terwijl anonieme Auth-sessies eveneens die database-rol gebruiken, (2) de drie SECURITY DEFINER-docent-RPC's die bewust voor ingelogde docenten beschikbaar zijn en binnen de functie server-beheerde `app_metadata.role`, eigenaar en conceptstatus controleren, en (3) enkele RLS-performance-optimalisaties/overlappende SELECT-policy. De directe tabelschrijfrechten blijven ingetrokken en de leerlingrol zonder docentclaim krijgt via de policies geen toegang tot docentdata. De waarschuwingen zijn vastgelegd; de bestaande instelling voor gelekte-wachtwoordbescherming blijft een afzonderlijke, reeds bestaande projectwaarschuwing. Geen van deze Advisor-waarschuwingen is genegeerd als bewijs van een geslaagde functionele test.
+
+**Huidige status:** PR #56 is gemerged; productiemigratie is toegepast; GitHub Pages-deployment is geslaagd. De database bevat nog geen oefensets. Een echte end-to-end-controle met een docentaccount en een leerlingbrowser blijft de laatste praktische acceptatietest.
