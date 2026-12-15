@@ -41,6 +41,7 @@ Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent 
 ## Aanvullende controle 15 december 2026
 - Visuele browserreview van docent- en leerlingweergave uitgevoerd via de CI-screenshots (desktop en mobiel); geen horizontale overflow in de geteste studentweergave.
 - Review van de actuele examendataset bracht een schema-afwijking aan het licht: meerkeuzeopties gebruiken `letter`, niet `key`. De leerlingweergave ondersteunt nu beide veldnamen en de browserfixture gebruikt het echte veld `letter`.
+- De actuele dataset bevat veel meerkeuze-antwoorden die nog niet expliciet zijn nagekeken. De oefenset bewaart bij die vragen daarom geen antwoordletter of losse letter uit `answerText` als feedback; de browserproef controleert dit met een echte vraag uit de dataset.
 - De brede examen-oefenmodulebrowserproef faalde één keer door een tijdelijke `ECONNRESET` bij een GitHub Raw HEAD-request, niet door een ontbrekend bestand. De afbeeldingsinventariscontrole probeert tijdelijke netwerkfouten en HTTP 429/5xx nu maximaal drie keer opnieuw.
 - De SQL-RPC valideert nu expliciet eerst dat de itempayload een JSON-array is voordat de arraylengte wordt gelezen.
 - De nieuwste volledige CI-run moet opnieuw groen worden na deze wijzigingen. De productiemigratie is niet toegepast; er is nog geen afzonderlijke Supabase-testomgeving beschikbaar in het gekoppelde account.
