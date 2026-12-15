@@ -647,6 +647,13 @@ def detect_question_type(text: str, options: list[dict[str, str]]) -> tuple[str,
     if binary_closed_pair:
         return "gesloten", "De tekst bevat een expliciet wel/geen-paar met hetzelfde kernbegrip."
 
+    # Een volledige reeks A/B/C... is leidend voor meerkeuze, ook wanneer
+    # de vraagzin daarnaast begrippen als "aangeboren/verworven" noemt.
+    # Bij genummerde juist/onjuist- of classificatieopdrachten ontbreken zulke
+    # labels en blijft de gesloten vraagherkenning hieronder leidend.
+    if len(options) >= 2:
+        return "meerkeuze", "Er is een aaneengesloten reeks antwoordlabels gevonden; de antwoordinhoud blijft in het vraagfragment."
+
     closed_options = detect_closed_answer_options(text)
     if len(closed_options) >= 2:
         labels = " / ".join(option["text"] for option in closed_options)
