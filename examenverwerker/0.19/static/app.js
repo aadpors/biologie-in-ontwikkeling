@@ -1419,7 +1419,7 @@ async function renderFinalReviewStage() {
           <ul class="final-answer-options">${question.options.map(option => `
             <li class="final-answer-option">
               <div><strong>${escapeHtml(option.letter)}.</strong> ${escapeHtml(option.text || '')}</div>
-              ${option.image_data ? `<img class="final-answer-option-image" src="${option.image_data}" alt="Afbeelding bij antwoordoptie ${escapeHtml(option.letter)}">` : ''}
+              ${(Array.isArray(option.images) ? option.images : option.image_data ? [option.image_data] : []).map((src, imageIndex) => `<img class="final-answer-option-image" src="${src}" alt="Afbeelding ${imageIndex + 1} bij antwoordoptie ${escapeHtml(option.letter)}">`).join('')}
             </li>`).join('')}</ul>
         ` : ''}
 
@@ -3350,7 +3350,10 @@ async function renderQuestionAnalysisStage() {
     // tekstopties bestaan zonder OCR als verplichte tussenstap.
     const optionState = new Map(result.questions.map(question => [
       Number(question.question_number),
-      (question.options || []).map(option => ({...option})).sort((a, b) => a.letter.localeCompare(b.letter))
+      (question.options || []).map(option => ({
+        ...option,
+        images: Array.isArray(option.images) ? [...option.images] : option.image_data ? [option.image_data] : []
+      })).sort((a, b) => a.letter.localeCompare(b.letter))
     ]));
     // Zodra de docent de antwoordoptielijst zelf wijzigt, bewaren we die
     // lijst als expliciete keuze. Anders kan een verwijderde OCR-optie bij
@@ -3362,6 +3365,9 @@ async function renderQuestionAnalysisStage() {
       result.questions.filter(question => question.options_reviewed).map(question => Number(question.question_number))
     );
     let activeCrop = null;
+    const getOptionImages = option => Array.isArray(option?.images)
+      ? option.images.filter(Boolean)
+      : option?.image_data ? [option.image_data] : [];
 
     const notifyOptionChange = card => {
       // De bestaande autosave luistert naar change-events op formuliervelden.
@@ -3402,10 +3408,11 @@ async function renderQuestionAnalysisStage() {
           if (!letter) return;
           const existing = options.find(option => option.letter === letter);
           if (existing) {
+            existing.images = [candidate.image_data];
             existing.image_data = candidate.image_data;
             existing.option_type = existing.text ? 'combinatie' : 'afbeelding';
           } else {
-            options.push({letter, text:'', option_type:'afbeelding', image_data:candidate.image_data});
+            options.push({letter, text:'', option_type:'afbeelding', image_data:candidate.image_data, images:[candidate.image_data]});
           }
         });
         optionState.set(number, options);
@@ -3430,14 +3437,14 @@ async function renderQuestionAnalysisStage() {
             <textarea rows="3" data-option-text="${questionNumber}" data-option-letter="${option.letter}"
               placeholder="Tekst (optioneel bij een afbeelding)"
               aria-label="Tekst van antwoordoptie ${option.letter}">${escapeHtml(option.text || '')}</textarea>
-            ${option.image_data ? `<img class="analysis-option-preview" src="${option.image_data}" alt="Afbeelding bij antwoordoptie ${option.letter}">` : '<span class="analysis-option-no-image">Geen afbeelding toegevoegd</span>'}
-            <small>${option.image_data ? (option.text ? 'Combinatie van tekst en afbeelding' : 'Afbeeldingsoptie') : 'Tekstoptie'}</small>
+            ${getOptionImages(option).map((src, imageIndex) => `<div class="analysis-option-image-item"><img class="analysis-option-preview" src="${src}" alt="Afbeelding ${imageIndex + 1} bij antwoordoptie ${option.letter}"><button type="button" class="quiet analysis-option-image-remove" data-option-image-remove="${questionNumber}" data-option-letter="${option.letter}" data-image-index="${imageIndex}">Verwijder afbeelding</button></div>`).join('') || '<span class="analysis-option-no-image">Nog geen afbeelding toegevoegd</span>'}
+            <small>${getOptionImages(option).length ? (option.text ? 'Combinatie van tekst en afbeelding(en)' : getOptionImages(option).length + ' afbeeldingsdeel/deeldelen') : 'Tekstoptie'}</small>
           </div>
           <div class="analysis-option-actions">
             <select class="analysis-option-source" data-option-crop-segment="${questionNumber}" data-option-letter="${option.letter}" aria-label="Bronpagina voor optie ${option.letter}">
               ${(sourceQuestion?.segments || []).map((segment, index) => `<option value="${index}">Pagina ${segment.page_number}</option>`).join('')}
             </select>
-            <button type="button" class="quiet analysis-option-crop-existing" data-option-crop-existing="${questionNumber}" data-option-letter="${option.letter}">Afbeelding toevoegen / vervangen</button>
+            <button type="button" class="quiet analysis-option-crop-existing" data-option-crop-existing="${questionNumber}" data-option-letter="${option.letter}">Afbeelding toevoegen</button>
             <button type="button" class="quiet analysis-option-remove" data-option-remove="${questionNumber}" data-option-letter="${option.letter}" aria-label="Verwijder optie ${option.letter}">Verwijderen</button>
           </div>
         </div>`).join('') || '<p class="muted">Nog geen antwoordopties vastgelegd. Voeg tekstopties toe of snijd de opties uit de afbeelding.</p>';
@@ -3454,14 +3461,14 @@ async function renderQuestionAnalysisStage() {
             <textarea rows="3" data-option-text="${number}" data-option-letter="${option.letter}"
               placeholder="Tekst (optioneel bij een afbeelding)"
               aria-label="Tekst van antwoordoptie ${option.letter}">${escapeHtml(option.text || '')}</textarea>
-            ${option.image_data ? `<img class="analysis-option-preview" src="${option.image_data}" alt="Afbeelding bij antwoordoptie ${option.letter}">` : '<span class="analysis-option-no-image">Geen afbeelding toegevoegd</span>'}
-            <small>${option.image_data ? (option.text ? 'Combinatie van tekst en afbeelding' : 'Afbeeldingsoptie') : 'Tekstoptie'}</small>
+            ${(Array.isArray(option.images) ? option.images : option.image_data ? [option.image_data] : []).map((src, imageIndex) => `<div class="analysis-option-image-item"><img class="analysis-option-preview" src="${src}" alt="Afbeelding ${imageIndex + 1} bij antwoordoptie ${option.letter}"></div>`).join('') || '<span class="analysis-option-no-image">Nog geen afbeelding toegevoegd</span>'}
+            <small>${(option.images || (option.image_data ? [option.image_data] : [])).length ? (option.text ? 'Combinatie van tekst en afbeelding(en)' : 'Afbeeldingsoptie') : 'Tekstoptie'}</small>
           </div>
           <div class="analysis-option-actions">
             <select class="analysis-option-source" data-option-crop-segment="${number}" data-option-letter="${option.letter}" aria-label="Bronpagina voor optie ${option.letter}">
               ${question.segments.map((segment, index) => `<option value="${index}">Pagina ${segment.page_number}</option>`).join('')}
             </select>
-            <button type="button" class="quiet analysis-option-crop-existing" data-option-crop-existing="${number}" data-option-letter="${option.letter}">Afbeelding toevoegen / vervangen</button>
+            <button type="button" class="quiet analysis-option-crop-existing" data-option-crop-existing="${number}" data-option-letter="${option.letter}">Afbeelding toevoegen</button>
             <button type="button" class="quiet analysis-option-remove" data-option-remove="${number}" data-option-letter="${option.letter}" aria-label="Verwijder optie ${option.letter}">Verwijderen</button>
           </div>
         </div>`).join('');
@@ -3548,6 +3555,30 @@ async function renderQuestionAnalysisStage() {
         optionState.set(number, options);
         optionReviewState.add(number);
         const card = addButton.closest('[data-analysis-card]');
+        renderOptionRows(card, number);
+        notifyOptionChange(card);
+        refreshComplete();
+        return;
+      }
+
+      const removeImageButton = event.target.closest('[data-option-image-remove]');
+      if (removeImageButton) {
+        const number = Number(removeImageButton.dataset.optionImageRemove);
+        const letter = removeImageButton.dataset.optionLetter;
+        const imageIndex = Number(removeImageButton.dataset.imageIndex);
+        const options = optionState.get(number) || [];
+        const option = options.find(item => item.letter === letter);
+        if (option) {
+          const images = getOptionImages(option);
+          images.splice(imageIndex, 1);
+          option.images = images;
+          if (images.length) option.image_data = images[0];
+          else delete option.image_data;
+          option.option_type = option.text ? (images.length ? 'combinatie' : 'tekst') : 'afbeelding';
+        }
+        optionState.set(number, options);
+        optionReviewState.add(number);
+        const card = removeImageButton.closest('[data-analysis-card]');
         renderOptionRows(card, number);
         notifyOptionChange(card);
         refreshComplete();
@@ -3788,10 +3819,11 @@ async function renderQuestionAnalysisStage() {
         if (existingOption) {
           // Koppel de uitsnede aan de gekozen bestaande letter. Dit is nodig
           // wanneer OCR de labels A-D al als tekstopties heeft voorgesteld.
-          existingOption.image_data = imageData;
+          existingOption.images = [...getOptionImages(existingOption), imageData];
+          existingOption.image_data = existingOption.images[0];
           existingOption.option_type = existingOption.text ? 'combinatie' : 'afbeelding';
         } else {
-          options.push({letter, text:'', option_type:'afbeelding', image_data:imageData});
+          options.push({letter, text:'', option_type:'afbeelding', image_data:imageData, images:[imageData]});
         }
         optionState.set(number, options);
         optionReviewState.add(number);
@@ -3822,7 +3854,7 @@ async function renderQuestionAnalysisStage() {
           issues.push(`vraag ${number}: minder dan twee antwoordopties`);
           continue;
         }
-        const incomplete = options.filter(option => !String(option.text || '').trim() && !option.image_data);
+        const incomplete = options.filter(option => !String(option.text || '').trim() && !getOptionImages(option).length);
         if (incomplete.length) issues.push(`vraag ${number}: optie(s) ${incomplete.map(option=>option.letter).join(', ')} zijn leeg`);
       }
       return issues;
@@ -3912,11 +3944,14 @@ async function renderQuestionAnalysisStage() {
     const collect = () => cards.map(card => {
       const number = Number(card.dataset.analysisCard);
       const rawPoints = card.querySelector(`[data-analysis-points="${number}"]`).value.trim();
-      const options = (optionState.get(number) || []).map(option => ({
-        letter:option.letter,
-        text:String(card.querySelector(`[data-option-text="${number}"][data-option-letter="${option.letter}"]`)?.value ?? option.text ?? '').trim(),
-        ...(option.image_data ? {image_data:option.image_data} : {})
-      }));
+      const options = (optionState.get(number) || []).map(option => {
+        const images = getOptionImages(option);
+        return {
+          letter:option.letter,
+          text:String(card.querySelector(`[data-option-text="${number}"][data-option-letter="${option.letter}"]`)?.value ?? option.text ?? '').trim(),
+          ...(images.length ? {image_data:images[0], images} : {})
+        };
+      });
       // Stuur ook de oorspronkelijke automatische herkenning mee. De server
       // kan zo het voorstel dat de docent werkelijk zag vergelijken met de
       // definitieve correctie, zonder de analyse achteraf opnieuw uit te voeren.
@@ -3927,6 +3962,11 @@ async function renderQuestionAnalysisStage() {
         question_number:number,
         question_type:questionType,
         closed_answer_form:questionType === 'gesloten' && formText ? formText : null,
+        closed_answer_options:questionType === 'gesloten'
+          ? (options.map(option => option.text).filter(Boolean).length
+              ? options.map(option => option.text).filter(Boolean)
+              : formText.split(/\\s\/\\s/).map(value => value.trim()).filter(Boolean))
+          : [],
         max_points:rawPoints === '' ? null : Number(rawPoints),
         options,
         automatic_analysis:automatic || null,
