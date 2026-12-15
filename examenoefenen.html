@@ -397,6 +397,7 @@ function render(){
   const contextFragments=group.context.fragments||[];
   const emittedFragments=new Set();
   const sequence=[];
+  const leadingFragments=[];
   for(const question of group.questions){
    for(const [fragmentIndex,fragment] of contextFragments.entries()){
     if(emittedFragments.has(fragmentIndex))continue;
@@ -409,8 +410,9 @@ function render(){
   }
   for(const [fragmentIndex,fragment] of contextFragments.entries()){
    if(emittedFragments.has(fragmentIndex))continue;
-   sequence.unshift('<figure class="context-fragment" data-sequence-kind="context" data-fragment-id="'+esc(fragment.id||fragmentIndex)+'"><a class="fragment-image-link" href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener" aria-label="Open contextafbeelding op ware grootte"><img src="'+esc(fragment.imageUrl)+'" alt="Context bij '+esc(group.context.title)+'" loading="lazy"></a><figcaption>'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></figcaption></figure>');
+   leadingFragments.push('<figure class="context-fragment" data-sequence-kind="context" data-fragment-id="'+esc(fragment.id||fragmentIndex)+'"><a class="fragment-image-link" href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener" aria-label="Open contextafbeelding op ware grootte"><img src="'+esc(fragment.imageUrl)+'" alt="Context bij '+esc(group.context.title)+'" loading="lazy"></a><figcaption>'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></figcaption></figure>');
   }
+  sequence.unshift(...leadingFragments);
   const contentSequence=sequence.join("");
  const opgavenDocument=(group.sourceDocuments||[]).find(document=>document.type==="opgaven");
  const contextPageLinks=opgavenDocument?(pages.length?pages.map(page=>'<a href="'+esc(opgavenDocument.url+"#page="+page)+'" target="_blank" rel="noopener">Volledige examenpagina '+page+' ↗</a>').join('<span aria-hidden="true">·</span>'):'<a href="'+esc(opgavenDocument.url)+'" target="_blank" rel="noopener">Volledig opgavenboekje (PDF) ↗</a>'):"";
