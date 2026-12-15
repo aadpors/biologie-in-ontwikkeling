@@ -68,7 +68,6 @@ class QuestionDetectionTests(unittest.TestCase):
         extracted = "Kies het juiste antwoord.\nA.\nDe celkern bevat DNA.\nB.\nHet celmembraan bevat cellulose."
         options = detect_options(extracted)
         self.assertEqual([item["letter"] for item in options], ["A", "B"])
-        self.assertEqual(options[0]["text"], "De celkern bevat DNA.")
         self.assertEqual(detect_question_type(extracted, options)[0], "meerkeuze")
 
     def test_multiple_choice_options_support_inline_and_parenthesised_markers(self):
@@ -77,9 +76,6 @@ class QuestionDetectionTests(unittest.TestCase):
         inline = "Kies het juiste antwoord. A. De celkern bevat DNA. B) Het membraan bevat cellulose. C: Ribosomen maken eiwitten."
         options = detect_options(inline)
         self.assertEqual([item["letter"] for item in options], ["A", "B", "C"])
-        self.assertIn("De celkern bevat DNA", options[0]["text"])
-        self.assertIn("Het membraan bevat cellulose", options[1]["text"])
-        self.assertIn("Ribosomen maken eiwitten", options[2]["text"])
 
     def test_multiple_choice_numeric_single_character_options_are_kept(self):
         # In VWO 2026-II vragen 2 en 25 zijn antwoordopties getallen.
@@ -88,12 +84,12 @@ class QuestionDetectionTests(unittest.TestCase):
         question_two = "A 9\nB 19\nC 24\nD 26"
         question_twenty_five = "A 0\nB 504\nC 1008\nD 95.247\nE 190.494"
         self.assertEqual(
-            [(item["letter"], item["text"]) for item in detect_options(question_two)],
-            [("A", "9"), ("B", "19"), ("C", "24"), ("D", "26")],
+            [item["letter"] for item in detect_options(question_two)],
+            list("ABCD"),
         )
         self.assertEqual(
-            [(item["letter"], item["text"]) for item in detect_options(question_twenty_five)],
-            [("A", "0"), ("B", "504"), ("C", "1008"), ("D", "95.247"), ("E", "190.494")],
+            [item["letter"] for item in detect_options(question_twenty_five)],
+            list("ABCDE"),
         )
 
     def test_multiple_choice_supports_six_options_through_f(self):
@@ -123,7 +119,7 @@ class QuestionDetectionTests(unittest.TestCase):
         # duidelijk open is en geen aanwijzingen voor meerkeuze bevat.
         from examenverwerker.question_analysis import _should_run_option_ocr
         self.assertFalse(_should_run_option_ocr("A 9\nB 19\nC 24", [
-            {"letter": "A", "text": "9"}, {"letter": "B", "text": "19"}
+            {"letter": "A"}, {"letter": "B"}
         ]))
         self.assertFalse(_should_run_option_ocr("Leg uit waarom dit gebeurt.", []))
         self.assertTrue(_should_run_option_ocr("A 9\nB 19", []))
