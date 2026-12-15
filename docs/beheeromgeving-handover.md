@@ -190,3 +190,15 @@ Deze sectie vervangt eerdere historische vermeldingen hierboven over PR-status, 
 - De oude route `beheer-7f4d9b2c/` is vervangen door een vaste redirect naar `beheer/`; de oude pagina met anonieme toegangscode en anonieme sessie is verwijderd.
 - Chromium-test uitgebreid om de uploadinterface, gesimuleerde PDF-upload, inventarisatie-/exportknoppen, logboek en oude-route-redirect te testen. Gewone en anonieme accounts blijven geweigerd.
 - Dit is uitsluitend branchcode. Geen SQL-migratie, productie-RLS, Storage-policy, Auth-instelling of Edge Function deployment uitgevoerd.
+
+
+## Gecontroleerde afronding — 15 december 2026
+
+- Actuele branch-head: `5da6c5b216220f59597cdc8428f5d6521f047c44`.
+- CI-run [#49628525952](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49628525952) volledig geslaagd: `validate`, `homepage-browser`, `practice-browser`, `admin-browser` en `changes`.
+- De Chromium-proef doorloopt nu ook een gesimuleerde PDF-upload, de inventarisatieactie, het maken van het ChatGPT-verwerkingspakket, het gebeurtenislogboek en de redirect van de oude beheerroute. Gewone en anonieme accounts krijgen geen toegang. Screenshot-artifact: `bioscope-admin-browser-review` (run #49628525952).
+- De browserproef gebruikt een gemockte Supabase-client; dit is geen echte productie-auth-/RLS-acceptatietest.
+- Productie is uitsluitend read-only gecontroleerd: `exam_ingest_jobs` en `exam_ingest_events` hebben geen table privileges voor `anon`; de actieve RLS-policies beperken reads/writes tot permanente `authenticated` gebruikers met `app_metadata.role=admin`; de Storage-bucket `exam-inbox` is privé en heeft een limiet van 500 MiB; `inventory-exam-upload` is actief op versie 3 en controleert eveneens `is_anonymous` en `app_metadata.role=admin`.
+- De bestaande Examenverwerker 0.19.46 portable artifact is aanwezig in workflowrun [#49401752190](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49401752190), SHA-256 `d39cd18469a4020ca4deb9d98a24105ba15db9f04e866f1a7b3386fba9711fcb`.
+- PR [#63](https://github.com/aadpors/biologie-in-ontwikkeling/pull/63) blijft **draft** en is niet samengevoegd. `main` heeft inmiddels twee commits extra (docentnavigatie + handover); GitHub rapporteert de PR als mergeable. Geen productie-SQL, Storage-policy, Auth-instelling of Edge Function deployment uitgevoerd.
+- Nog nodig vóór vrijgave: echte browserlogin met het adminaccount, weigering van een gewoon account en anonieme sessie op echte Supabase, plus installatie-/hersteltest van portable 0.19.46 in een aparte Windows-map. Pas daarna PR #63 uit draft halen en samenvoegen.
