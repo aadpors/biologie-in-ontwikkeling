@@ -61,6 +61,7 @@ Nieuw SQL-bestand: supabase/migrations/20261215195000_site_usage_analytics.sql.
 - Publieke clients kunnen alleen toegestane eventtypen en paginacategorieën toevoegen.
 - Alleen een permanente gebruiker met app_metadata.role=admin kan events lezen.
 - Er zijn geen update- of delete-rechten voor clients.
+- De identity-sequence heeft afzonderlijke least-privilege rechten: bestaande rechten worden ingetrokken en `anon`/`authenticated` krijgen alleen `USAGE`, zodat event-ID's kunnen worden gegenereerd zonder lees- of wijzigrechten op de sequence.
 - De migratie is nog niet op productie-Supabase toegepast. Tot toepassing zijn de gebruiksgrafieken leeg/niet beschikbaar; de inhoudsstatistieken uit de publieke examendataset blijven wel zichtbaar.
 - De migratie moet vóór livegang gecontroleerd en toegepast worden. Geen bestaande productie-instellingen of tabellen zijn door deze branch gewijzigd.
 
