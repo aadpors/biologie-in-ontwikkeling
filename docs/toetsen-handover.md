@@ -54,3 +54,11 @@ Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent 
 - De eerste twee runs vonden fouten in het testscript zelf (psql-variabele binnen DO-blok; daarna een verkeerd gequote apostrof). Deze zijn hersteld. De PostgreSQL-integratierun is inmiddels geslaagd op commit `35224d9cba3eedbecb07c0914932b330c62194a5` (run 49525210736).
 - Deze PostgreSQL-test is nadrukkelijk geen volledige Supabase-integratietest: GoTrue, PostgREST-schema-exposure en de echte JWT-claimsconfiguratie worden hiermee niet nagebootst. Daarvoor is later een gratis lokale Supabase CLI-stack of een aparte handmatige acceptatietest nodig.
 - PR #56 blijft draft; niets is samengevoegd en de migratie staat niet op productie.
+
+
+## Aanvullende verbetering 15 december 2026 — concepten veilig bijwerken
+- Visuele review van de CI-screenshots: docentbouwer en leerlingweergave zijn bruikbaar op desktop en mobiel; geen horizontale overflow in de geteste leerlingweergave.
+- Bij code-review bleek dat het bijwerken van een bestaand concept drie losse databasebewerkingen uitvoerde (set bijwerken, oude vragen verwijderen, nieuwe vragen invoegen). Bij een netwerkfout tussen verwijderen en invoegen kon een concept zonder vragen achterblijven.
+- Dit is vervangen door de nieuwe SECURITY INVOKER-RPC `update_teacher_practice_set`. Titel, instructie, instellingen en volledige vraagselectie worden nu in één PostgreSQL-transactie bijgewerkt. Alleen de eigenaar van een bewerkbaar concept met een server-beheerde docentrol kan dit uitvoeren.
+- De wegwerp-PostgreSQL-integratietest controleert nu ook dat een conceptvraag daadwerkelijk atomair wordt vervangen vóór publicatie.
+- Productiedatabase en productiepagina zijn niet aangepast. De nieuwe wijziging staat op een aparte branch en moet opnieuw door CI.
