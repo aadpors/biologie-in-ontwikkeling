@@ -3873,14 +3873,13 @@ async function renderQuestionAnalysisStage() {
         if (input.dataset.analysisType) {
           const editor = panel.querySelector(`[data-analysis-card="${number}"] .analysis-options-editor`);
           if (editor) editor.hidden = !['meerkeuze', 'gesloten'].includes(input.value);
-          // Dezelfde editor ondersteunt nu ook expliciete binaire alternatieven.
-          // Bestaande, eventueel handmatig aangepaste opties blijven in optionState.
-          const heading = editor?.querySelector('[data-option-heading]');
-          const description = editor?.querySelector('[data-option-description]');
-          if (heading) heading.textContent = input.value === 'gesloten' ? 'Gesloten antwoordalternatieven' : 'Antwoordopties';
-          if (description) description.textContent = input.value === 'gesloten'
-            ? 'De antwoordvorm wordt opnieuw uit het vraagfragment herkend. Controleer en corrigeer de voorgestelde alternatieven.'
-            : 'Een optie kan tekst, een afbeelding of beide bevatten.';
+          // Meerkeuze gebruikt uitsluitend de reeks antwoordlabels en het aantal.
+          // Gesloten vragen behouden de tekstuele antwoordcategorieën.
+          const mcqCountPanel = editor?.querySelector('[data-mcq-option-count-panel]');
+          const closedOptionPanel = editor?.querySelector('[data-closed-option-panel]');
+          if (mcqCountPanel) mcqCountPanel.hidden = input.value !== 'meerkeuze';
+          if (closedOptionPanel) closedOptionPanel.hidden = input.value !== 'gesloten';
+          if (input.value === 'meerkeuze' || input.value === 'gesloten') renderOptionRows(card, number);
           const formElement = card.querySelector(`[data-closed-answer-form="${number}"]`);
           if (formElement) {
             const formText = formElement.querySelector('span');
@@ -3924,8 +3923,6 @@ async function renderQuestionAnalysisStage() {
             } catch (error) {
               if (status) status.textContent = `Herkenning niet gelukt: ${error.message}. Voeg de alternatieven zo nodig handmatig toe.`;
             }
-          } else if (input.value === 'meerkeuze' && !optionReviewState.has(number)) {
-            detectAndAssignVisualOptions(number, card);
           }
         }
         refreshComplete();
@@ -3936,11 +3933,13 @@ async function renderQuestionAnalysisStage() {
     const collect = () => cards.map(card => {
       const number = Number(card.dataset.analysisCard);
       const rawPoints = card.querySelector(`[data-analysis-points="${number}"]`).value.trim();
-      const options = (optionState.get(number) || []).map(option => ({
-        letter:option.letter,
-        text:String(card.querySelector(`[data-option-text="${number}"][data-option-letter="${option.letter}"]`)?.value ?? option.text ?? '').trim(),
-        ...(option.image_data ? {image_data:option.image_data} : {})
-      }));
+      const questionType = card.querySelector(\`[data-analysis-type="\${number}"]\`).value;
+      const options = questionType === 'meerkeuze'
+        ? (optionState.get(number) || []).map(option => ({letter:option.letter}))
+        : (optionState.get(number) || []).map(option => ({
+            letter:option.letter,
+            text:String(card.querySelector(\`[data-option-text="\${number}"][data-option-letter="\${option.letter}"]\`)?.value ?? option.text ?? '').trim()
+          }));
       // Stuur ook de oorspronkelijke automatische herkenning mee. De server
       // kan zo het voorstel dat de docent werkelijk zag vergelijken met de
       // definitieve correctie, zonder de analyse achteraf opnieuw uit te voeren.
