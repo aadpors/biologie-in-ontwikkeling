@@ -1,4 +1,13 @@
-# Examenverwerker 0.19.48
+# Examenverwerker 0.19.49
+
+## 0.19.49 — gesloten antwoordopties en vraagvolgorde
+- Haal vetgedrukte antwoordcategorieën uit de exacte, definitief geselecteerde PDF-fragmenten; handmatige grenscorrecties worden dus opnieuw meegenomen in stap 4.
+- Houd gesloten antwoordcategorieën gescheiden van expliciete A–F-meerkeuzeopties. Een reeks letterlabels heeft voorrang bij matrix- en combinatievragen.
+- Herstel de herkenning van gesloten categorieën zoals stijgen/dalen.
+- Ondersteun meerdere afzonderlijke afbeeldingsuitsneden per meerkeuzeoptie, met behoud van bestaande enkelvoudige afbeeldingen.
+- Toon gesloten antwoordalternatieven in de oefenmodule als radioselecties en plaats contextfragmenten direct vóór de vragen die erbij horen.
+- Behoud de bestaande bescherming tegen overlap tussen automatische context- en vraagfragmenten; de regressietests voor paginaovergangen blijven onderdeel van de controle.
+- Geen wijziging aan de verwerkingsroute, lokale examendata, synchronisatiebranch of Supabase. Terugdraaien kan door deze wijziging te reverten.
 
 ## 0.19.48 — één verwerkingsroute voor BioScope
 - Maak in de examenbibliotheek expliciet dat alle examenimport, analyse, correctie en synchronisatie uitsluitend via de Examenverwerker lopen.
