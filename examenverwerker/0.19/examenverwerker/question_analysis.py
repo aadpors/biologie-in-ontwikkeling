@@ -402,7 +402,7 @@ def _normalise_bold_answer_options(values: Any) -> list[str]:
     for value in values:
         if not isinstance(value, str):
             continue
-        label = re.sub(r"\\s+", " ", value).strip(" \\t\\r\\n,;:")
+        label = re.sub(r"\s+", " ", value).strip(" \t\r\n,;:")
         if not label or len(label) > 80:
             continue
         if label.casefold() not in {item.casefold() for item in result}:
@@ -417,6 +417,10 @@ def detect_closed_answer_form(text: str, bold_answer_options: Any = None) -> str
     De functie doet geen uitspraak over welk antwoord inhoudelijk juist is;
     zij benoemt uitsluitend de antwoordcategorieën die de vraag zelf noemt.
     """
+    bold_options = _normalise_bold_answer_options(bold_answer_options)
+    if bold_options:
+        return " / ".join(bold_options)
+
     lowered = re.sub(r"\s+", " ", text.casefold())
     detected_options = detect_closed_answer_options(lowered)
     if len(detected_options) >= 2:
@@ -479,7 +483,7 @@ def _detect_classification_answer_options(text: str) -> list[dict[str, str]]:
     # opdracht die expliciet vraagt het oordeel achter ieder nummer te noteren.
     if _is_numbered_classification_instruction(compact):
         direction_change = re.search(
-            r"\\b(?:laten\\s+)?stijgen\\b.{0,120}\\b(?:laten\\s+)?dalen\\b",
+            r"\b(?:laten\s+)?stijgen\b.{0,120}\b(?:laten\s+)?dalen\b",
             compact,
             re.IGNORECASE,
         )
@@ -574,6 +578,13 @@ def detect_closed_answer_options(text: str, bold_answer_options: Any = None) -> 
     generieke herkenning van paren in de vorm 'wel [begrip] / geen [begrip]'.
     De docent blijft verantwoordelijk voor de visuele controle.
     """
+    bold_options = _normalise_bold_answer_options(bold_answer_options)
+    if bold_options:
+        return [
+            {"letter": chr(65 + index), "text": label}
+            for index, label in enumerate(bold_options)
+        ]
+
     if _is_repeated_binary_judgement(text):
         return []
     compact = re.sub(r"\s+", " ", text.casefold()).strip()
@@ -1098,7 +1109,7 @@ def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
         )
         if question_type == "gesloten" and not closed_answer_options and closed_answer_form:
             closed_answer_options = [
-                part.strip() for part in re.split(r"\\s/\\s", closed_answer_form)
+                part.strip() for part in re.split(r"\s/\s", closed_answer_form)
                 if part.strip()
             ][:6]
         if question_type == "gesloten" and len(_normalise_bold_answer_options(bold_answer_options)) >= 2:
