@@ -142,3 +142,14 @@ Deze sectie vervangt eerdere historische vermeldingen hierboven over PR-status, 
 - De CI-run voor de voorafgaande code-head `874d18cc2c5842c681ae1e3262d52a5ed0832dac`, run [#49483302417](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49483302417), is volledig geslaagd: `validate`, `homepage-browser` en `browser-practical`.
 - De README is bijgewerkt om oude releaseverwijzingen en de onjuiste PR-status te corrigeren.
 - Productie-Supabase is al afgeschermd; de SQL-bestanden niet opnieuw uitvoeren. Nog verplicht vóór samenvoegen: echte browserlogin- en autorisatietest met admin, gewone gebruiker en anonieme sessie, plus Windows-praktijktest van de download.
+
+
+## Browsercontrole toegevoegd — 15 december 2026
+
+- Er is een geïsoleerde Playwright-browserproef toegevoegd in `tests/admin-browser-test.cjs`.
+- De test gebruikt een gemockte Supabase-client en controleert dat een admin het dashboard, uploadlijst en gebeurtenislogboek ziet.
+- Dezelfde proef controleert dat een gewone gebruiker en een anonieme gebruiker de ingest-gegevens niet te zien krijgen.
+- Workflowjob `admin-browser` draait deze proef in Chromium en bewaart een screenshot als artifact.
+- Dit is een UI-/rolweergavetest met mocks, geen vervanging van de verplichte echte Supabase-login- en RLS-test met de drie accounttypen.
+- De beheermodulekaarten zijn bijgewerkt: de portable build 0.19.46 staat als beschikbaar en de upload-/logboekkoppeling als aangesloten.
+- Actuele branch-head na deze browserproef: `2e77cb150ed13ef92fdee2fac8a740e2233bacc6`; de bijbehorende CI-run moet nog afronden.
