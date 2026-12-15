@@ -1,5 +1,5 @@
 -- Privacyvriendelijke, geaggregeerde gebruiksstatistieken voor het BioScope-dashboard.
--- Geen account-, sessie-, IP-, cookie- of apparaatidentificatie wordt opgeslagen.
+-- De eventtabel slaat geen account-, sessie-, IP-, cookie- of apparaatidentificatie op.
 
 create table if not exists public.site_usage_events (
   id bigint generated always as identity primary key,
