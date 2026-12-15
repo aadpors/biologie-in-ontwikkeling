@@ -1,0 +1,162 @@
+const { chromium } = require("playwright");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+
+const mockModule = `
+const savedSets = [];
+const savedItems = new Map();
+let nextSetId = 0;
+export function createClient() {
+  const role = localStorage.getItem("mockRole") || "student";
+  const isTeacher = role === "teacher";
+  return {
+    auth: {
+      getSession: async () => ({ data: { session: isTeacher ? { user: { id: "practice-teacher", email: "docent@example.test", app_metadata: { role: "teacher" } } } : null } }),
+      signInAnonymously: async () => { window.__anonymousSignIn = (window.__anonymousSignIn || 0) + 1; return { data: { session: { user: { id: "practice-student", is_anonymous: true } } }, error: null }; }
+    },
+    rpc: async (name, args) => {
+      if (name === "create_teacher_practice_set") {
+        window.__practiceCreateArgs = args;
+        const id = "practice-set-" + (++nextSetId);
+        savedSets.push({ id, title: args.p_title, instructions: args.p_instructions, settings: args.p_settings, status: "draft", access_code: null });
+        savedItems.set(id, args.p_items);
+        return { data: { id, status: "draft" }, error: null };
+      }
+      if (name === "update_teacher_practice_set") {
+        window.__practiceUpdateArgs = args;
+        const set = savedSets.find(x => x.id === args.p_practice_set_id);
+        if (!set || set.status !== "draft") return { data: null, error: { message: "Draft not found" } };
+        Object.assign(set, { title: args.p_title, instructions: args.p_instructions, settings: args.p_settings });
+        savedItems.set(set.id, args.p_items);
+        return { data: { id: set.id, status: "draft", question_count: args.p_items.length }, error: null };
+      }
+      if (name === "publish_teacher_practice_set") {
+        const set = savedSets.find(x => x.id === args.p_practice_set_id);
+        if (set) { set.status = "published"; set.access_code = "ABCDEF1234567890ABCD"; }
+        return { data: { id: args.p_practice_set_id, access_code: "ABCDEF1234567890ABCD", status: "published" }, error: null };
+      }
+      if (name === "get_public_teacher_practice_set" && args.p_access_code === "ABCDEF1234567890ABCD") return { data: {
+        title: "Oefenen: celbiologie", instructions: "Oefen met de basisbegrippen.", settings: { shuffle: false },
+        items: [
+          { question_id: "mcq-1", question: { number: 1, level: "vwo", year: 2025, period: 1, interactionType: "meerkeuze", options: [{ letter: "A", text: "Mitochondrium" }, { letter: "B", text: "Ribosoom" }], contextGroupId: "ctx-1", context: { title: "Een cel", fragments: [] }, questionImages: [] }, feedback: { correctAnswerLetter: "B", answerText: "Ribosomen maken eiwitten." } },
+          { question_id: "open-2", question: { number: 2, level: "vwo", year: 2025, period: 1, interactionType: "open", contextGroupId: "ctx-1", context: { title: "Een cel", fragments: [] }, questionImages: [] }, feedback: { answerText: "Het celmembraan begrenst de cel en regelt transport." } }
+        ]
+      }, error: null };
+      return { data: null, error: { message: "Invalid test request: " + name } };
+    },
+    from(table) {
+      let practiceSetId = null;
+      const query = {
+        select() { return query; }, order() { return query; }, limit() { return query; },
+        eq(column, value) { if (column === "practice_set_id") practiceSetId = value; return query; },
+        then(resolve, reject) {
+          let data = [];
+          if (table === "teacher_practice_sets") {
+            data = savedSets.map(set => ({ ...set, teacher_practice_set_items: (savedItems.get(set.id) || []).map(item => ({ question_id: item.question_id })) }));
+          } else if (table === "teacher_practice_set_items") {
+            data = (savedItems.get(practiceSetId) || []).map(item => ({ question_id: item.question_id }));
+          }
+          return Promise.resolve({ data, error: null }).then(resolve, reject);
+        }
+      };
+      return query;
+    }
+  };
+}
+`;
+
+async function installMock(page) {
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm", route => route.fulfill({
+    status: 200, contentType: "application/javascript",
+    headers: { "Access-Control-Allow-Origin": "*" }, body: mockModule
+  }));
+}
+
+(async () => {
+  fs.mkdirSync("artifacts", { recursive: true });
+  const browser = await chromium.launch({ headless: true });
+  const errors = [];
+  try {
+    // Learner opens a shared set directly and checks feedback.
+    const studentContext = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const student = await studentContext.newPage();
+    student.on("pageerror", e => errors.push("student: " + e.message));
+    await installMock(student);
+    await student.goto("http://127.0.0.1:8000/toetsen.html?oefenen=ABCDEF1234567890ABCD", { waitUntil: "networkidle" });
+    await student.locator("#student-view").waitFor({ state: "visible" });
+    await student.getByText("Zelfstandig oefenen").waitFor();
+    assert.match(await student.locator("#student-content").innerText(), /niets ingeleverd of becijferd/i);
+    assert.equal(await student.locator("#participant").count(), 0, "Leerling mag geen naam hoeven in te vullen");
+    assert.equal(await student.locator("#submit-answers").count(), 0, "Er mag geen inleverknop zijn");
+    assert.equal(await student.locator(".student-question").count(), 2, "Beide oefenvragen moeten worden getoond");
+    assert.equal(await student.locator(".context-image").count(), 1, "Een gedeelde context moet één keer worden getoond");
+    assert.equal(await student.locator('input[name="q_mcq-1"][value="A"]').count(), 1, "Meerkeuzeopties uit de echte dataset gebruiken letter-velden");
+    await student.locator('input[name="q_mcq-1"][value="A"]').check();
+    await student.locator(".student-question").nth(0).getByRole("button", { name: "Bekijk feedback" }).click();
+    assert.match(await student.locator(".student-question").nth(0).locator(".feedback").innerText(), /Nog niet goed.*Juiste antwoord: B/s);
+    assert.match(await student.locator(".student-question").nth(0).locator(".feedback").innerText(), /Ribosomen maken eiwitten/);
+    await student.locator(".student-question").nth(1).locator("textarea").fill("Mijn antwoord");
+    await student.locator(".student-question").nth(1).getByRole("button", { name: "Bekijk feedback" }).click();
+    assert.match(await student.locator(".student-question").nth(1).locator(".feedback").innerText(), /celmembraan begrenst de cel/);
+    assert.equal(await student.evaluate(() => window.__anonymousSignIn), 1, "Leerlingroute moet een anonieme Supabase-sessie starten");
+    await student.goto("http://127.0.0.1:8000/toetsen.html", { waitUntil: "networkidle" });
+    await student.locator("#student-code").fill("ABC");
+    await student.locator("#open-student-set").click();
+    assert.match(await student.locator("#student-code-status").innerText(), /20 tekens/);
+    await student.locator("#student-code").fill("ABCDEF1234567890ABCD");
+    await student.locator("#open-student-set").click();
+    await student.getByText("Zelfstandig oefenen").waitFor();
+    assert.match(student.url(), /oefenen=ABCDEF1234567890ABCD/);
+    assert.equal(await student.evaluate(() => window.__anonymousSignIn), 1, "Handmatige code-invoer moet een anonieme leerlingtoegang starten");
+    const desktop = await student.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
+    assert.ok(desktop.width <= desktop.viewport, "Desktop-layout heeft horizontale overflow");
+    await student.screenshot({ path: "artifacts/practice-set-student-desktop.png", fullPage: true });
+    await student.setViewportSize({ width: 390, height: 844 });
+    const mobile = await student.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
+    assert.ok(mobile.width <= mobile.viewport, "Mobiele layout heeft horizontale overflow");
+    await student.screenshot({ path: "artifacts/practice-set-student-mobile.png", fullPage: true });
+    await student.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
+    assert.equal(await student.locator(".practice-set-entry").getAttribute("href"), "./toetsen.html", "Leerlingomgeving moet naar de invoer van gedeelde oefencodes verwijzen");
+
+    // Teacher composes, saves and publishes a set using the current exam dataset.
+    const teacherContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    await teacherContext.addInitScript(() => localStorage.setItem("mockRole", "teacher"));
+    const teacher = await teacherContext.newPage();
+    teacher.on("pageerror", e => errors.push("teacher: " + e.message));
+    await installMock(teacher);
+    await teacher.goto("http://127.0.0.1:8000/toetsen.html", { waitUntil: "networkidle" });
+    await teacher.locator("#teacher-view").waitFor({ state: "visible" });
+    await teacher.locator("#source-count").filter({ hasText: "691 vragen" }).waitFor({ state: "visible" });
+    assert.equal(await teacher.locator("#login-panel").isVisible(), false, "Docentlogin moet verdwijnen na aanmelding");
+    assert.ok(await teacher.locator("#filter-end option").count() > 1, "Eindtermfilter moet worden gevuld");
+    await teacher.locator("#filter-type").selectOption("meerkeuze");
+    await teacher.locator("#question-groups .qrow input").first().check();
+    await teacher.locator("#set-title").fill("Oefenen: testconcept");
+    await teacher.locator("#set-instructions").fill("Oefen en bekijk na iedere vraag de feedback.");
+    await teacher.locator("#save-draft").click();
+    await teacher.getByText("Concept opgeslagen.").waitFor();
+    const storedFeedback = await teacher.evaluate(() => window.__practiceCreateArgs.p_items[0].feedback);
+    assert.deepEqual(storedFeedback, { correctAnswerLetter: null, answerText: "" }, "Ongecontroleerde meerkeuze-antwoorden mogen niet als feedback worden gedeeld");
+    await teacher.locator("#my-sets").getByRole("button", { name: "Concept bewerken" }).click();
+    await teacher.locator("#set-title").fill("Oefenset bijgewerkt");
+    await teacher.locator("#save-draft").click();
+    await teacher.getByText("Concept opgeslagen.").waitFor();
+    const updateCall = await teacher.evaluate(() => window.__practiceUpdateArgs);
+    assert.equal(updateCall.p_title, "Oefenset bijgewerkt", "Concepttitel moet via de update-RPC worden opgeslagen");
+    assert.equal(updateCall.p_items.length, 1, "De bijgewerkte vraagselectie moet via de update-RPC worden opgeslagen");
+    assert.match(await teacher.locator("#my-sets").innerText(), /Oefenset bijgewerkt/, "Bijgewerkt concept moet opnieuw in Mijn oefensets verschijnen");
+    await teacher.locator("#filter-type").selectOption("");
+    await teacher.locator("#question-groups .qrow input").first().check();
+    await teacher.locator("#set-title").fill("Oefenset voor leerlingen");
+    await teacher.locator("#publish-set").click();
+    await teacher.getByText("Oefenset is deelbaar.").waitFor();
+    assert.equal(await teacher.locator(".code-display").innerText(), "ABCDEF1234567890ABCD");
+    assert.match(await teacher.locator("#share-result").innerText(), /Open oefenset als leerling/);
+    await teacher.screenshot({ path: "artifacts/practice-set-teacher-desktop.png" });
+
+    assert.deepEqual(errors, [], "JavaScript-fouten: " + errors.join(" | "));
+    console.log(JSON.stringify({ result: "PASS", checks: ["student feedback", "anonymous access", "manual code entry", "learner navigation", "teacher filters", "draft save", "publish and share"], desktop, mobile, pageErrors: errors }, null, 2));
+    await studentContext.close();
+    await teacherContext.close();
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exit(1); });

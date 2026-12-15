@@ -13,6 +13,7 @@ on:
       - 'assets/css/bioscope-shell.css'
       - 'publicaties.json'
       - 'examenoefenen.html'
+      - 'toetsen.html'
       - 'exam-mcq.json'
       - 'exam-open.json'
       - 'exam-contexts.json'
@@ -21,6 +22,7 @@ on:
       - 'scripts/exam-context-titles.json'
       - 'docs/examenoefenen-brondata.md'
       - 'beheer-7f4d9b2c/**'
+      - 'scripts/validate-teacher-assessments.mjs'
       - 'supabase/migrations/**'
       - 'supabase/functions/**'
       - 'docs/exam-management.md'
@@ -30,6 +32,7 @@ on:
       - 'scripts/fix-open-question-crops.py'
       - 'scripts/validate-exam-snippets.py'
       - 'scripts/validate-site.mjs'
+      - 'scripts/validate-teacher-assessments.mjs'
       - 'tests/examenoefenen-browser-test.cjs'
       - 'tests/homepage-browser-test.cjs'
       - 'preview/**'
@@ -94,7 +97,6 @@ jobs:
               - 'scripts/cv-snippets.json'
               - 'tests/examenoefenen-browser-test.cjs'
               - 'supabase/functions/inventory-exam-upload/**'
-              - 'supabase/migrations/**'
             exam_processing:
               - 'examens/**'
               # Examenverwerker-bronbestanden voeden de genormaliseerde v13-dataset;
@@ -125,6 +127,8 @@ jobs:
           node-version: 22
       - name: Validate publication data and frontend
         run: node scripts/validate-site.mjs
+      - name: Validate formative teacher practice-set flow
+        run: node scripts/validate-teacher-assessments.mjs
       - name: Check reproducible exam dataset builder syntax
         run: node --check scripts/build-examenoefenen-data.mjs
       - name: Check reproducible publication fingerprint syntax
@@ -366,5 +370,42 @@ jobs:
         with:
           name: homepage-search-filter-browser-review
           path: artifacts/
+          if-no-files-found: warn
+          retention-days: 7
+
+  practice-browser:
+    if: github.event_name == 'pull_request' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out practice-set implementation
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Serve the practice-set page
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/practice-site.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:8000/toetsen.html >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/practice-site.log
+          exit 1
+      - name: Test formative student practice flow in Chromium
+        run: node tests/practice-sets-browser-test.cjs
+      - name: Upload practice-set screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bioscope-practice-set-browser-review
+          path: artifacts/practice-set-*.png
           if-no-files-found: warn
           retention-days: 7
