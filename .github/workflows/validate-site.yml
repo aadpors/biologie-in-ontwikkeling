@@ -406,6 +406,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: bioscope-practice-set-browser-review
-          path: artifacts/practice-set-student-*.png
+          path: artifacts/practice-set-*.png
           if-no-files-found: warn
           retention-days: 7
