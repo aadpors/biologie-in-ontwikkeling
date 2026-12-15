@@ -16,7 +16,7 @@ const fs = require("node:fs");
     "    { event_type: 'module_open', page_key: 'home', created_at: new Date().toISOString() }",
     "  ];",
     "  return {",
-    "    auth: { getUser: async () => ({ data: { user }, error: null }), signOut: async () => { window.__signedOut = true; return { error: null }; }, signInWithPassword: async () => ({ error: null }), resetPasswordForEmail: async (email, options) => { window.__resetEmail = { email, ...options }; return { error: null }; }, updateUser: async ({ password }) => { window.__updatedPassword = password; return { data: { user }, error: null }; }, onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) },"
+    "    auth: { getUser: async () => ({ data: { user }, error: null }), signOut: async () => { window.__signedOut = true; return { error: null }; }, signInWithPassword: async () => ({ error: null }), resetPasswordForEmail: async (email, options) => { window.__resetEmail = { email, ...options }; return { error: null }; }, updateUser: async ({ password }) => { window.__updatedPassword = password; return { data: { user }, error: null }; }, onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) },",
     "    from() { const query = { select() { return query; }, gte() { return query; }, order() { return query; }, limit() { return query; }, then(resolve) { return Promise.resolve({ data: events, error: null }).then(resolve); } }; return query; }",
     "  };",
     "}"
