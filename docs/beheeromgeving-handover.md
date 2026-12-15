@@ -181,3 +181,12 @@ Deze sectie vervangt eerdere historische vermeldingen hierboven over PR-status, 
 - Er zit nog geen bestandsuploadformulier in de beheerpagina. Ook opnieuw starten/herstellen van mislukte uploads, verwijderen, handmatige herverwerking, rubricering en publicatie zijn nog niet geïmplementeerd.
 - De statuszin in het dashboard is daarom aangescherpt: alleen reeds ontvangen uploads worden weergegeven. Uploadbeheer volgt.
 - De Edge Function is in deze PR-bron aangescherpt tot permanente, niet-anonieme `app_metadata.role=admin`; dit is nog niet naar productie gedeployed. Productie blijft ongewijzigd.
+
+
+### Uploadbeheer opnieuw aangesloten — 15 december 2026
+- De upload- en inventarisatieworkflow uit de oude beheerpagina is overgezet naar de beveiligde `beheer/`-omgeving: PDF/ZIP-selectie en drag/drop, maximaal 500 MB per bestand, opslag in privébucket `exam-inbox`, jobregistratie, inventarisatie, opnieuw klaarzetten van mislukte jobs, verwijderen en export van opgaven/uitwerkbijlagen plus inventarisaties als ChatGPT-verwerkingspakket.
+- De nieuwe UI gebruikt alleen de bestaande ingelogde Supabase Auth-sessie. Er is geen `signInAnonymously()` meer in de beheerinterface; de bestaande productie-RLS en Storage policies beperken toegang tot permanente `app_metadata.role=admin`-accounts. De Edge Function versie 3 valideert die adminrol ook server-side.
+- `exam_ingest_events` is client-side alleen-lezen; de UI schrijft daarom geen browser-events. De inventarisatie-Edge Function blijft de verwerkingsgebeurtenissen met service role schrijven.
+- De oude route `beheer-7f4d9b2c/` is vervangen door een vaste redirect naar `beheer/`; de oude pagina met anonieme toegangscode en anonieme sessie is verwijderd.
+- Chromium-test uitgebreid om de uploadinterface, gesimuleerde PDF-upload, inventarisatie-/exportknoppen, logboek en oude-route-redirect te testen. Gewone en anonieme accounts blijven geweigerd.
+- Dit is uitsluitend branchcode. Geen SQL-migratie, productie-RLS, Storage-policy, Auth-instelling of Edge Function deployment uitgevoerd.
