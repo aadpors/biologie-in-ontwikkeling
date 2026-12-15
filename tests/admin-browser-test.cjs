@@ -10,6 +10,12 @@ const fs = require("node:fs");
     export function createClient() {
       const role = localStorage.getItem("mockRole") || "admin";
       const user = { id: "mock-user", email: role === "admin" ? "admin@example.test" : role === "anonymous" ? null : "user@example.test", app_metadata: role === "admin" ? { role: "admin" } : {}, is_anonymous: role === "anonymous" };
+      const jobs = [{
+        id: "job-1", original_filename: "havo-2026-tv1.pdf", storage_path: "job-1/source.pdf", file_size_bytes: 100,
+        status: "review_required", stage: "inventory_complete", progress: 100, message: "Inventarisatie afgerond",
+        detected_metadata: { level: "havo", year: 2026, period: 1, inventoryPath: "job-1/inventory.json" }, created_at: "2026-12-14T10:00:00Z"
+      }];
+      const events = [{ level: "info", stage: "inventory", message: "Bestand ontvangen", created_at: "2026-12-14T10:01:00Z" }];
       return {
         auth: {
           getUser: async () => ({ data: { user }, error: null }),
@@ -21,11 +27,7 @@ const fs = require("node:fs");
         storage: { from() { return { upload: async () => ({ error: null }), remove: async () => ({ error: null }), download: async path => ({ data: path.endsWith("inventory.json") ? new Blob([JSON.stringify({ files: [{ filename: "havo-2026-tv1-o.pdf", documentType: "opgaven", storagePath: "job-1/source.pdf", level: "havo", year: 2026, period: 1, pageCount: 4 }] })]) : new Blob(["pdf"]), error: null }) }; } },
         functions: { invoke: async () => ({ data: { ok: true }, error: null }) },
         from(table) {
-          const rows = table === "exam_ingest_jobs" ? [{
-            id: "job-1", original_filename: "havo-2026-tv1.pdf", storage_path: "job-1/source.pdf", file_size_bytes: 100,
-            status: "review_required", stage: "inventory_complete", progress: 100, message: "Inventarisatie afgerond",
-            detected_metadata: { level: "havo", year: 2026, period: 1, inventoryPath: "job-1/inventory.json" }, created_at: "2026-12-14T10:00:00Z"
-          }] : [{ level: "info", stage: "inventory", message: "Bestand ontvangen", created_at: "2026-12-14T10:01:00Z" }];
+          const rows = table === "exam_ingest_jobs" ? jobs : events;
           let operation = "select", payload = null;
           const query = {
             select() { operation = "select"; return query; }, order() { return query; }, limit() { return query; }, eq() { return query; },
