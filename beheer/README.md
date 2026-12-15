@@ -59,3 +59,9 @@ Niet samenvoegen of live zetten voordat de browserlogin en toegangscontrole met 
 - De code is opnieuw geïntegreerd op de actuele dataset, validator en workflowbestanden. De Edge Function-bron vereist nu een permanente adminrol; productie is niet opnieuw gedeployed.
 - Geen productie-SQL of Supabase-instellingen gewijzigd. De SQL-bestanden zijn alleen documentatie en mogen niet opnieuw worden uitgevoerd.
 - Vrijgave blijft geblokkeerd totdat CI slaagt, echte browserlogin/autorisatie met admin, gewone gebruiker en anonieme sessie is getest, en de portable download op Windows in een aparte map is gecontroleerd.
+
+
+### CI PR #63 — 15 december 2026
+- Workflowrun [#49625551809](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49625551809) is volledig geslaagd op de actuele integratiebranch: `validate`, `homepage-browser`, `practice-browser` en `admin-browser`.
+- De Chromium-proef bevestigt dat de beheerder het dashboard, de uploadlijst en het gebeurtenislogboek ziet; een gewone gebruiker en anonieme gebruiker worden geweigerd. De test gebruikt mocks en is geen echte productie-auth/RLS-test.
+- De beheerroute is nog niet gepubliceerd. De echte accounttest en Windows-downloadtest blijven vereist.
