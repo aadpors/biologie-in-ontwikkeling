@@ -63,6 +63,22 @@ const createdSet = await expectOk("/rest/v1/rpc/create_teacher_practice_set", {
 }, "Create practice set through PostgREST");
 assert(createdSet.id, "Create RPC returned no set ID.");
 
+const directInsert = await request("/rest/v1/teacher_practice_sets", {
+  token: login.access_token,
+  method: "POST",
+  body: { title: "Directe insert mag niet" }
+});
+assert(!directInsert.response.ok,
+  "Teacher unexpectedly has direct INSERT privileges on practice-set tables.");
+
+const directUpdate = await request(`/rest/v1/teacher_practice_sets?id=eq.${createdSet.id}`, {
+  token: login.access_token,
+  method: "PATCH",
+  body: { title: "Directe update mag niet" }
+});
+assert(!directUpdate.response.ok,
+  "Teacher unexpectedly has direct UPDATE privileges on practice-set tables.");
+
 const published = await expectOk("/rest/v1/rpc/publish_teacher_practice_set", {
   token: login.access_token,
   method: "POST",
