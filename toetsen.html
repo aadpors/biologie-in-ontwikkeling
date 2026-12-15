@@ -151,7 +151,6 @@ function renderAssessments(){
    const detail=document.createElement("details");detail.style.marginTop="9px";
    const summary=document.createElement("summary");summary.textContent=attempt.participant_name+" · "+attempt.automatic_points+"/"+attempt.max_automatic_points+" automatisch · "+new Date(attempt.submitted_at).toLocaleString("nl-NL");
    const body=document.createElement("div");body.style.padding="9px 0";
-   const items=(awaitlessItems(a.id));
    for(const [qid,answer] of Object.entries(attempt.answers||{})){const line=document.createElement("p");line.style.fontSize="12px";line.textContent=qid+": "+(typeof answer==="string"?answer:JSON.stringify(answer));body.append(line);}
    const grade=document.createElement("div");grade.className="grid";
    const score=document.createElement("div");score.className="field";score.innerHTML='<label>Handmatige punten</label><input type="number" min="0" step="0.5" value="'+Number(attempt.manual_points||0)+'">';
