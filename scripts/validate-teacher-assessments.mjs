@@ -17,7 +17,14 @@ assert.ok(page.includes('shouldCreateUser:false'),'Docentregistratie mag niet op
 assert.ok(page.includes('signInAnonymously()'),'Leerling moet een anonieme sessie starten voor de deelcode-RPC');
 assert.ok(page.includes('id="student-code"') && page.includes('id="open-student-set"'),'Leerling moet een oefencode handmatig kunnen invoeren');
 assert.ok(sql.includes('bioscope_private.get_public_teacher_practice_set') && sql.includes('security definer set search_path=\'\''),'De beperkte deelcode-opvraag moet via een private, afgeschermde helper lopen');
-assert.ok(sql.includes('security invoker set search_path=\'\''),'Docent-RPCs moeten SECURITY INVOKER gebruiken');
+for(const rpc of ['create_teacher_practice_set','update_teacher_practice_set','publish_teacher_practice_set']) {
+ const start=sql.indexOf('create or replace function public.'+rpc);
+ const end=sql.indexOf('$fn$;',start);
+ assert.ok(start>=0&&end>start&&sql.slice(start,end).includes('security definer set search_path=\\'\\''),'RPC '+rpc+' moet als SECURITY DEFINER met lege search_path draaien');
+}
+assert.ok(sql.includes('returns jsonb language sql stable security invoker set search_path=\\'\\''),'De publieke deelcode-wrapper moet SECURITY INVOKER blijven');
+assert.ok(sql.includes('revoke insert,update,delete on public.teacher_practice_sets,public.teacher_practice_set_items from authenticated'),'Docenten mogen tabellen niet rechtstreeks wijzigen; schrijfacties lopen via gecontroleerde RPCs');
+assert.ok(sql.includes('grant select on public.teacher_practice_sets,public.teacher_practice_set_items to authenticated'),'Docenten moeten hun eigen oefensets via RLS kunnen uitlezen');
 assert.ok(page.includes('app_metadata?.role')&&sql.includes("in ('admin','teacher')"),'Alleen server-beheerde docentrollen mogen sets maken');
 const start=page.indexOf('<script type="module">')+'<script type="module">'.length,end=page.indexOf('</script>',start);
 assert.ok(end>start,'Module-script ontbreekt');
