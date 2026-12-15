@@ -3722,6 +3722,7 @@ def get_question_analysis(exam_id: str):
             "question_number": number,
             "question_type": question.get("question_type"),
             "closed_answer_form": question.get("closed_answer_form"),
+            "closed_answer_options_count": len(question.get("closed_answer_options", [])),
             "max_points": question.get("max_points"),
             "options": [
                 {
@@ -3742,12 +3743,18 @@ def get_question_analysis(exam_id: str):
         # gezet. Herstel dan ook de concrete antwoordvorm bij het heropenen,
         # zelfs wanneer die in een oudere review nog niet werd opgeslagen.
         if question.get("question_type") == "gesloten" and not question.get("closed_answer_form"):
-            closed_form = detect_closed_answer_form(question.get("extracted_text", ""))
+            bold_options = question.get("bold_answer_options", [])
+            closed_form = detect_closed_answer_form(question.get("extracted_text", ""), bold_options)
             if not closed_form and question.get("image_paths"):
                 ocr_text = _ocr_image_text(question["image_paths"])
                 if ocr_text:
-                    closed_form = detect_closed_answer_form(ocr_text)
+                    closed_form = detect_closed_answer_form(ocr_text, bold_options)
             question["closed_answer_form"] = closed_form
+            if not question.get("closed_answer_options") and closed_form:
+                question["closed_answer_options"] = [
+                    part.strip() for part in re.split(r"\s/\s", closed_form)
+                    if part.strip()
+                ][:6]
     return result
 
 
