@@ -7,11 +7,12 @@
 <title>Beheer · BioScope</title>
 <style>
 :root{--forest:#123b32;--forest2:#1c5143;--moss:#537b5b;--lime:#b8dc69;--paper:#f5f7f3;--ink:#182820;--muted:#66736b;--line:#e2e8e0;--white:#fff;--red:#9d3e42;--amber:#89651e}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 'DM Sans',Arial,sans-serif}a{color:inherit}.shell{max-width:1120px;margin:auto;padding:0 26px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 'DM Sans',Arial,sans-serif}a{color:inherit}.shell{max-width:1160px;margin:auto;padding:0 26px}
 header{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center}.head{display:flex;align-items:center;justify-content:space-between;width:100%;gap:16px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--forest);font-weight:800;font-size:19px;letter-spacing:-.04em}.mark{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:var(--forest);color:var(--lime);font-size:12px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.13em;text-transform:uppercase}.back{font-size:12px;color:var(--muted);text-decoration:none}.back:hover{color:var(--forest)}
-main{padding:42px 0 70px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--moss)}h1{font-size:clamp(34px,5vw,48px);line-height:1.05;letter-spacing:-.055em;color:var(--forest);margin:9px 0 12px}.lead{max-width:720px;color:var(--muted);margin:0 0 28px}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:20px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:23px;box-shadow:0 12px 35px #17392a0a}.panel h2{font-size:19px;letter-spacing:-.03em;color:var(--forest);margin:0 0 7px}.muted{color:var(--muted);font-size:13px}.field{margin:15px 0}.field label{display:block;font-size:11px;font-weight:800;color:#526258;margin-bottom:6px}.field input{width:100%;border:1px solid #d6dfd5;border-radius:9px;padding:12px 13px;font:inherit;background:#fff;color:var(--ink)}.field input:focus{outline:3px solid #b8dc6955;border-color:#78965b}.btn{border:0;border-radius:9px;padding:12px 16px;font-weight:800;cursor:pointer}.primary{background:var(--forest);color:#fff}.primary:hover{background:var(--forest2)}.secondary{background:#edf2eb;color:var(--forest)}.btn:disabled{opacity:.55;cursor:wait}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.message{display:none;margin-top:15px;padding:12px 14px;border-radius:9px;font-size:13px;background:#edf3e9;color:#3d5d40}.message.show{display:block}.message.error{background:#f9eded;color:var(--red)}.message.warn{background:#f8f2e4;color:#70541b}.status{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#785b20;background:#f8f2e4;border-radius:30px;padding:6px 10px}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:#c59a3d}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.module{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;min-height:145px}.module .ico{font-size:20px;color:var(--moss)}.module h3{margin:9px 0 4px;color:var(--forest);font-size:14px}.module p{margin:0;color:var(--muted);font-size:12px}.module em{display:inline-block;margin-top:12px;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#7a6a44}.module-link{display:inline-block;margin-top:12px;padding:8px 10px;border-radius:8px;background:var(--forest);color:#fff;text-decoration:none;font-size:11px;font-weight:800}.module-link:hover{background:var(--forest2)}.side-note{margin-top:14px;padding:14px 16px;border-left:3px solid #b8dc69;background:#f3f6ef;border-radius:0 9px 9px 0;color:#526258;font-size:12px}.hidden{display:none!important}.userline{font-size:12px;color:var(--muted);margin:12px 0 0;overflow-wrap:anywhere}footer{border-top:1px solid var(--line);background:#fff;padding:19px 0;color:var(--muted);font-size:11px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.shell{padding:0 18px}main{padding-top:30px}}
-@media(max-width:460px){.grid{grid-template-columns:1fr}.panel{padding:19px}.head{align-items:flex-start}.back{padding-top:8px}}
+main{padding:38px 0 70px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--moss)}h1{font-size:clamp(34px,5vw,48px);line-height:1.05;letter-spacing:-.055em;color:var(--forest);margin:9px 0 12px}.lead{max-width:760px;color:var(--muted);margin:0 0 25px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:23px;box-shadow:0 12px 35px #17392a0a}.panel h2{font-size:19px;letter-spacing:-.03em;color:var(--forest);margin:0 0 7px}.muted{color:var(--muted);font-size:13px}.field{margin:15px 0}.field label{display:block;font-size:11px;font-weight:800;color:#526258;margin-bottom:6px}.field input{width:100%;border:1px solid #d6dfd5;border-radius:9px;padding:12px 13px;font:inherit;background:#fff;color:var(--ink)}.field input:focus{outline:3px solid #b8dc6955;border-color:#78965b}.btn{border:0;border-radius:9px;padding:12px 16px;font-weight:800;cursor:pointer}.primary{background:var(--forest);color:#fff}.primary:hover{background:var(--forest2)}.secondary{background:#edf2eb;color:var(--forest)}.btn:disabled{opacity:.55;cursor:wait}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.message{display:none;margin-top:15px;padding:12px 14px;border-radius:9px;font-size:13px;background:#edf3e9;color:#3d5d40}.message.show{display:block}.message.error{background:#f9eded;color:var(--red)}.message.warn{background:#f8f2e4;color:#70541b}.status{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#785b20;background:#f8f2e4;border-radius:30px;padding:6px 10px}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:#c59a3d}.hidden{display:none!important}.userline{font-size:12px;color:var(--muted);margin:12px 0 0;overflow-wrap:anywhere}.side-note{margin-top:14px;padding:13px 15px;border-left:3px solid #b8dc69;background:#f3f6ef;border-radius:0 9px 9px 0;color:#526258;font-size:12px}.download-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:14px;padding:17px;border:1px solid var(--line);border-radius:12px;background:#fbfcfa}.download-row strong{display:block;color:var(--forest);font-size:16px}.download-row small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.module-link{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border-radius:8px;background:var(--forest);color:#fff;text-decoration:none;font-size:12px;font-weight:800}.module-link:hover{background:var(--forest2)}
+.dashboard{margin-top:20px}.dashboard-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:15px}.dashboard-head h2{margin:0;color:var(--forest);font-size:23px}.dashboard-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px}.stat span{display:block;color:var(--muted);font-size:11px;font-weight:700}.stat strong{display:block;color:var(--forest);font-size:30px;line-height:1.15;letter-spacing:-.05em;margin-top:7px;font-variant-numeric:tabular-nums}.stat small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.charts{display:grid;grid-template-columns:1.35fr .85fr;gap:14px;margin-top:14px}.chart-panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;min-width:0}.chart-panel h3{margin:0;color:var(--forest);font-size:15px}.chart-panel>p{margin:4px 0 14px;color:var(--muted);font-size:11px}.bars{height:160px;display:grid;grid-template-columns:repeat(30,minmax(0,1fr));align-items:end;gap:4px;border-bottom:1px solid var(--line);padding:0 1px}.bar-col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}.bar{width:100%;max-width:17px;min-height:2px;background:#8eaa76;border-radius:4px 4px 0 0}.bar-col span{font-size:8px;color:var(--muted);height:15px;margin-top:4px}.page-bars{display:grid;gap:13px}.page-row{display:grid;grid-template-columns:95px 1fr 38px;align-items:center;gap:8px;font-size:11px}.page-track{height:9px;border-radius:20px;background:#edf1eb;overflow:hidden}.page-fill{height:100%;border-radius:20px;background:#789b62}.page-count{text-align:right;font-variant-numeric:tabular-nums;color:var(--forest);font-weight:800}.chart-empty{font-size:12px;color:var(--muted);padding:20px 0}.section-label{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--moss);margin:24px 0 10px}.content-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.content-stat{padding:15px 17px;border:1px solid var(--line);border-radius:12px;background:#fff}.content-stat strong{display:block;font-size:23px;color:var(--forest);font-variant-numeric:tabular-nums}.content-stat span{font-size:11px;color:var(--muted)}footer{border-top:1px solid var(--line);background:#fff;padding:19px 0;color:var(--muted);font-size:11px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:1fr}.content-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.shell{padding:0 17px}main{padding-top:27px}.panel{padding:18px}.head{align-items:flex-start}.back{padding-top:8px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:25px}.content-stats{grid-template-columns:1fr 1fr}.page-row{grid-template-columns:82px 1fr 30px}.bars{gap:2px}}
 </style>
 </head>
 <body>
@@ -19,8 +20,7 @@ main{padding:42px 0 70px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:
 <main class="shell">
 <div class="eyebrow">Beveiligde toegang</div>
 <h1>Beheeromgeving</h1>
-<p class="lead">De centrale werkplek voor het beheren van examenmateriaal, de Examenverwerker, rubricering, kwaliteitscontrole en publicaties. Alleen accounts met een expliciete beheerdersrol krijgen toegang.</p>
-<div class="layout">
+<p class="lead">Download hier de actuele Examenverwerker. Het dashboard geeft inzicht in het gebruik en de inhoud van BioScope. Examenbestanden worden uitsluitend in de Examenverwerker verwerkt en via de bestaande synchronisatie aangeleverd.</p>
 <section class="panel" aria-labelledby="login-title">
 <div id="login-view">
 <span class="status">Beheerdersaccount vereist</span>
@@ -33,311 +33,180 @@ main{padding:42px 0 70px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:
 </form>
 </div>
 <div id="denied-view" class="hidden">
-<span class="status">Geen beheerrechten</span>
-<h2 style="margin-top:15px">Toegang geweigerd</h2>
+<span class="status">Geen beheerrechten</span><h2 style="margin-top:15px">Toegang geweigerd</h2>
 <p class="muted">Dit account is aangemeld, maar heeft geen beheerdersrol. Een rol wordt uitsluitend door een bevoegde beheerder aan de serverzijde toegekend.</p>
-<p id="signed-in-user" class="userline"></p>
-<div class="actions"><button class="btn secondary" id="denied-signout" type="button">Uitloggen</button></div>
+<p id="signed-in-user" class="userline"></p><div class="actions"><button class="btn secondary" id="denied-signout" type="button">Uitloggen</button></div>
 </div>
 <div id="admin-view" class="hidden">
 <span class="status" style="color:#315d3d;background:#edf3e9">Beheerder geverifieerd</span>
-<h2 style="margin-top:15px">Welkom bij het beheer</h2>
-<p class="muted">De identiteit is gecontroleerd via Supabase Auth. Upload PDF- en ZIP-bestanden, inventariseer de documenten en volg de verwerking. Rubricering, volledige databasecontrole en publicatiebewaking worden daarna toegevoegd.</p>
-<p id="admin-user" class="userline"></p>
-<div class="side-note" style="margin-top:16px"><strong>Examenverwerker 0.19.46</strong><br>Portable Windows-pakket · gecontroleerde build · geen examendata of tokens inbegrepen.<br><a class="module-link" href="https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49401752190" target="_blank" rel="noopener noreferrer">Open downloadpakket in GitHub</a><br><span style="display:block;margin-top:8px;font-size:11px">GitHub-aanmelding vereist. SHA-256: d39cd18469a4020ca4deb9d98a24105ba15db9f04e866f1a7b3386fba9711fcb.</span></div>
-<div class="side-note">Beheerdersrechten komen uit <code>app_metadata</code>, niet uit door gebruikers wijzigbare profielgegevens. De database en opslag moeten daarnaast zelfstandig toegang afdwingen via RLS en Edge Functions.</div>
-<div class="actions"><button class="btn secondary" id="signout-button" type="button">Uitloggen</button></div>
+<h2 style="margin-top:15px">Beheer van BioScope</h2>
+<p class="muted">Aangemeld als <span id="admin-user"></span>. De Examenverwerker blijft de enige verwerkingsroute; de beheerpagina heeft geen upload-, inventarisatie- of verwerkingsfuncties.</p>
+<div class="download-row">
+<div><strong id="package-version">Actuele Examenverwerker</strong><small id="package-status">Nieuwste gecontroleerde portable build wordt opgezocht…</small><small>Windows · portable · geen examendata of synchronisatietokens inbegrepen</small></div>
+<a id="package-link" class="module-link" href="https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml" target="_blank" rel="noopener noreferrer">Open downloadpagina</a>
+</div>
+<div class="side-note">Het downloadpakket bevat alleen de programmabestanden. Je bestaande installatie, lokale database, examens en synchronisatiegegevens worden niet vervangen door het downloaden. GitHub-aanmelding is nodig om het workflow-artifact te downloaden.</div>
+<div class="actions"><button class="btn secondary" id="refresh-dashboard" type="button">Dashboard verversen</button><button class="btn secondary" id="signout-button" type="button">Uitloggen</button></div>
+<div id="dashboard" class="dashboard">
+<div class="dashboard-head"><div><h2>BioScope in cijfers</h2><p>Gebruiksactiviteit over de afgelopen 30 dagen en de actuele omvang van de oefendatabase.</p></div><span id="dashboard-updated" class="muted"></span></div>
+<div class="stats">
+<div class="stat"><span>Paginaweergaven · 30 dagen</span><strong id="views-30">—</strong><small>Geregistreerde paginaweergaven</small></div>
+<div class="stat"><span>Paginaweergaven · vandaag</span><strong id="views-today">—</strong><small>Volgens lokale datum</small></div>
+<div class="stat"><span>Examens beschikbaar</span><strong id="exam-count">—</strong><small>In de gepubliceerde oefendatabase</small></div>
+<div class="stat"><span>Examen-vragen</span><strong id="question-count">—</strong><small>Gepubliceerd in BioScope</small></div>
+</div>
+<div class="charts">
+<section class="chart-panel"><h3>Gebruik per dag</h3><p>Paginaweergaven per dag · laatste 30 dagen</p><div id="daily-chart" class="bars" aria-label="Grafiek paginaweergaven per dag"><div class="chart-empty">Gebruiksgegevens worden geladen…</div></div></section>
+<section class="chart-panel"><h3>Waar wordt BioScope gebruikt?</h3><p>Verdeling van paginaweergaven over de drie onderdelen</p><div id="page-chart" class="page-bars"><div class="chart-empty">Gebruiksgegevens worden geladen…</div></div></section>
+</div>
+<div class="section-label">Omvang van de oefendatabase</div>
+<div class="content-stats">
+<div class="content-stat"><strong id="context-count">—</strong><span>Examencontexten</span></div>
+<div class="content-stat"><strong id="classified-count">—</strong><span>Gerubriceerde vragen</span></div>
+<div class="content-stat"><strong id="image-count">—</strong><span>Vraagafbeeldingen</span></div>
+</div>
+<div class="side-note">BioScope telt paginaweergaven en enkele functionele interacties. Er worden geen unieke bezoekers, namen, e-mailadressen, IP-adressen, cookies of apparaat-ID's vastgelegd. Een paginaweergave is dus geen afzonderlijke bezoeker; herhaald openen of verversen telt opnieuw.</div>
+<div id="dashboard-message" class="message" role="status" aria-live="polite"></div>
+</div>
 </div>
 <div id="message" class="message" role="status" aria-live="polite"></div>
 </section>
-<aside>
-<div class="panel">
-<h2>Beheer in BioScope</h2>
-<p class="muted">De onderdelen vormen samen de productieketen van bronbestand tot oefenvraag.</p>
-<div class="grid">
-<div class="module"><div class="ico">↓</div><h3>Examenverwerker</h3><p>Windows-download, versies en synchronisatie.</p><em>Portable build 0.19.46 beschikbaar</em></div>
-<div class="module"><div class="ico">▤</div><h3>Examendatabase</h3><p>Verwerkte examens, bestanden en synchronisatiestatus.</p><em>Uploaden en inventariseren</em></div>
-<div class="module"><div class="ico">⌕</div><h3>Rubricering</h3><p>Thema's, concepten en officiële eindtermen controleren.</p><em>Workflow volgt</em></div>
-<div class="module"><div class="ico">↗</div><h3>Publicatie</h3><p>Goedgekeurde vragen beschikbaar maken voor leerlingen.</p><em>Publicatiecontrole volgt</em></div>
-</div>
-</div>
-</aside>
-</div>
-<section id="ingest-panel" class="panel hidden" style="margin-top:20px" aria-labelledby="ingest-title">
-  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap">
-    <div><h2 id="ingest-title">Exameninvoer</h2><p class="muted">Uploads die via de beveiligde invoer zijn ontvangen. De lijst en gebeurtenissen worden rechtstreeks en onder RLS-beveiliging uit Supabase gelezen.</p></div>
-    <div class="actions" style="margin:12px 0 16px"><button class="btn primary" id="inventory" type="button">Inventariseer wachtende uploads</button><button class="btn secondary" id="export-chatgpt" type="button">Download ChatGPT-verwerkingspakket</button><button class="btn secondary" id="refresh-jobs" type="button">Verversen</button></div>
-  </div>
-  <section class="panel" style="margin:18px 0;background:#f8faf6" aria-labelledby="upload-title">
-    <h3 id="upload-title" style="margin:0 0 6px;color:#123b32">Nieuwe examens toevoegen</h3>
-    <p class="muted">Selecteer PDF- of ZIP-bestanden tot 500 MB per bestand. Bestanden worden in de privéopslag geplaatst.</p>
-    <div id="drop" tabindex="0" role="button" aria-label="Selecteer PDF- of ZIP-bestanden" style="border:2px dashed #b9c9b8;border-radius:12px;padding:22px;text-align:center;background:#fff;cursor:pointer">
-      <strong>Bestanden hier neerzetten of klikken om te selecteren</strong>
-      <div class="muted">PDF en ZIP · maximaal 500 MB per bestand</div>
-    </div>
-    <input id="files" type="file" accept=".pdf,.zip,application/pdf,application/zip,application/x-zip-compressed" multiple hidden>
-    <ul id="file-list" style="padding-left:20px;margin:12px 0"></ul>
-    <div class="actions" style="margin-top:10px">
-      <button class="btn primary" id="upload" type="button" disabled>Upload geselecteerde bestanden</button>
-      <button class="btn secondary" id="clear" type="button" disabled>Wissen</button>
-      <span id="selection-note" class="muted">Nog geen bestanden geselecteerd</span>
-    </div>
-    <div id="upload-message" class="message" role="status" aria-live="polite"></div>
-  </section>
-  <div id="job-summary" class="muted" aria-live="polite" style="margin:12px 0">Laden…</div>
-  <div style="overflow-x:auto">
-    <table style="width:100%;border-collapse:collapse;font-size:12px;min-width:680px">
-      <thead><tr style="text-align:left;color:#66736b;border-bottom:1px solid #e2e8e0"><th style="padding:10px 8px">Bestand</th><th style="padding:10px 8px">Examen</th><th style="padding:10px 8px">Status</th><th style="padding:10px 8px">Voortgang</th><th style="padding:10px 8px">Ontvangen</th><th style="padding:10px 8px"></th></tr></thead>
-      <tbody id="job-rows"><tr><td colspan="6" style="padding:14px 8px;color:#66736b">Uploads worden geladen…</td></tr></tbody>
-    </table>
-  </div>
-  <div id="job-events" class="hidden" style="margin-top:18px;border-top:1px solid #e2e8e0;padding-top:16px">
-    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><h3 id="events-title" style="margin:0;color:#123b32;font-size:15px">Gebeurtenissen</h3><button class="btn secondary" id="close-events" type="button">Sluiten</button></div>
-    <ol id="event-rows" style="padding-left:22px;margin:12px 0 0"></ol>
-  </div>
-  <p class="side-note">Status ‘Inventarisatie afgerond’ betekent dat de PDF’s en pagina’s zijn geïnventariseerd. Vraag-/contextanalyse, beeldfragmenten, rubricering en publicatie zijn nog afzonderlijke vervolgstappen.</p>
-</section>
 </main>
-<footer><div class="shell">BioScope · Beheeromgeving · Geen openbare registratie</div></footer>
+<footer><div class="shell">BioScope · Beheeromgeving · Alleen toegankelijk voor beheerders</div></footer>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
-import JSZip from "https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm";
 const SUPABASE_URL = "https://xhlkjruauimxrjyvqiac.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt";
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
-const $ = (id) => document.getElementById(id);
-const BUCKET = "exam-inbox";
-const MAX_BYTES = 500 * 1024 * 1024;
-let jobs = [];
-let selected = [];
-function message(text, kind="") { const el=$("message"); el.textContent=text; el.className="message show"+(kind?" "+kind:""); }
-function uploadMessage(text, kind="") { const el=$("upload-message"); el.textContent=text; el.className="message show"+(kind?" "+kind:""); }
-function show(view) { ["login-view","denied-view","admin-view"].forEach(id=>$(id).classList.toggle("hidden",id!==view)); }
-function isAdmin(user) { const meta=user?.app_metadata||{}; return meta.role==="admin"; }
-const dateLabel = value => value ? new Date(value).toLocaleString("nl-NL",{dateStyle:"medium",timeStyle:"short"}) : "—";
-const statusLabel = value => ({uploaded:"Ontvangen",queued:"In wachtrij",processing:"Bezig",review_required:"Controle nodig",ready:"Gereed",failed:"Mislukt"}[value] || value || "Onbekend");
-function formatBytes(bytes) { if(bytes<1024*1024)return Math.round(bytes/1024)+" KB"; return (bytes/1024/1024).toFixed(bytes<100*1024*1024?1:0)+" MB"; }
-function safeName(name) { return name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g,"-").replace(/^-+|-+$/g,"").slice(-120)||"upload"; }
-function cell(text) { const el=document.createElement("td"); el.textContent=text??"—"; el.style.cssText="padding:10px 8px;border-bottom:1px solid #edf0ec;vertical-align:middle"; return el; }
-function messageRow(text) { const tr=document.createElement("tr"); const td=cell(text); td.colSpan=6; tr.append(td); return tr; }
-function renderSelected() {
-  const list=$("file-list"); list.replaceChildren();
-  selected.forEach((file,index)=>{
-    const li=document.createElement("li"); li.style.margin="6px 0";
-    const name=document.createElement("span"); name.textContent=file.name+" · "+formatBytes(file.size)+" ";
-    const remove=document.createElement("button"); remove.type="button"; remove.className="btn secondary"; remove.style.padding="3px 8px"; remove.textContent="Verwijderen";
-    remove.addEventListener("click",()=>{selected.splice(index,1);renderSelected();});
-    li.append(name,remove); list.append(li);
+const $ = id => document.getElementById(id);
+const WORKFLOW_API = "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml/runs?per_page=12&branch=main";
+const WORKFLOW_PAGE = "https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml";
+function message(text,kind=""){const el=$("message");el.textContent=text;el.className="message show"+(kind?" "+kind:"");}
+function dashboardMessage(text,kind=""){const el=$("dashboard-message");el.textContent=text;el.className="message show"+(kind?" "+kind:"");}
+function show(view){["login-view","denied-view","admin-view"].forEach(id=>$(id).classList.toggle("hidden",id!==view));}
+function isAdmin(user){return user?.app_metadata?.role==="admin";}
+const number = value => Number(value||0).toLocaleString("nl-NL");
+const localDayKey = value => {const d=new Date(value);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+const dateLabel = value => new Date(value).toLocaleDateString("nl-NL",{day:"numeric",month:"short"});
+async function loadPackage(){
+  $("package-status").textContent="Nieuwste gecontroleerde portable build wordt opgezocht…";
+  $("package-link").href=WORKFLOW_PAGE;
+  try{
+    const response=await fetch(WORKFLOW_API,{headers:{Accept:"application/vnd.github+json"}});
+    if(!response.ok)throw new Error("GitHub API "+response.status);
+    const payload=await response.json();
+    const runs=(payload.workflow_runs||[]).filter(run=>run.status==="completed"&&run.conclusion==="success"&&run.head_branch==="main");
+    for(const run of runs){
+      const artifactResponse=await fetch("https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/runs/"+run.id+"/artifacts",{headers:{Accept:"application/vnd.github+json"}});
+      if(!artifactResponse.ok)continue;
+      const artifactPayload=await artifactResponse.json();
+      const artifact=(artifactPayload.artifacts||[]).find(item=>!item.expired&&/^examenverwerker-\d+\.\d+\.\d+-portable$/.test(item.name));
+      if(!artifact)continue;
+      const version=artifact.name.replace(/^examenverwerker-/,"").replace(/-portable$/,"");
+      $("package-version").textContent="Examenverwerker "+version;
+      $("package-status").textContent="Laatste geslaagde build · "+new Date(run.updated_at).toLocaleString("nl-NL",{dateStyle:"medium",timeStyle:"short"})+" · artifact beschikbaar tot "+new Date(artifact.expires_at).toLocaleDateString("nl-NL");
+      $("package-link").href=run.html_url;
+      $("package-link").textContent="Download "+version;
+      return;
+    }
+    $("package-version").textContent="Examenverwerker-download";
+    $("package-status").textContent="Geen niet-verlopen portable build gevonden. Open de workflow voor de actuele status.";
+  }catch(error){
+    $("package-version").textContent="Examenverwerker-download";
+    $("package-status").textContent="De buildstatus kon niet automatisch worden opgehaald. Open de workflow om de nieuwste geslaagde build te kiezen.";
+  }
+}
+function renderDaily(events){
+  const counts=new Map();
+  const todayKey=localDayKey(new Date());
+  for(const event of events){if(event.event_type==="page_view"){const key=localDayKey(event.created_at);counts.set(key,(counts.get(key)||0)+1);}}
+  const days=[];
+  for(let offset=29;offset>=0;offset--){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-offset);const key=localDayKey(d);days.push({key,label:dateLabel(d),count:counts.get(key)||0});}
+  const max=Math.max(1,...days.map(day=>day.count));
+  $("daily-chart").replaceChildren();
+  days.forEach((day,index)=>{
+    const col=document.createElement("div");col.className="bar-col";col.title=day.label+": "+day.count+" paginaweergaven";
+    const bar=document.createElement("div");bar.className="bar";bar.style.height=Math.max(2,day.count/max*100)+"%";
+    const label=document.createElement("span");label.textContent=(index%5===0||index===29)?String(new Date(day.key+"T12:00:00").getDate()):"";
+    col.append(bar,label);$("daily-chart").append(col);
   });
-  $("upload").disabled=!selected.length; $("clear").disabled=!selected.length;
-  $("selection-note").textContent=selected.length?selected.length+" bestand(en) geselecteerd":"Nog geen bestanden geselecteerd";
+  const total=events.filter(event=>event.event_type==="page_view").length;
+  $("views-30").textContent=number(total);
+  $("views-today").textContent=number(counts.get(todayKey)||0);
 }
-function addFiles(files) {
-  const existing=new Set(selected.map(f=>f.name+"|"+f.size+"|"+f.lastModified));
-  for(const file of files) {
-    const ext=file.name.toLowerCase().split(".").pop();
-    if(!["pdf","zip"].includes(ext)||file.size<=0||file.size>MAX_BYTES) { uploadMessage("Overgeslagen: "+file.name+". Alleen PDF/ZIP tot 500 MB toegestaan.","warn"); continue; }
-    const key=file.name+"|"+file.size+"|"+file.lastModified;
-    if(!existing.has(key)){selected.push(file);existing.add(key);}
+function renderPages(events){
+  const labels={home:"Startpagina",practice:"Leerling",library:"Docent"};
+  const counts={home:0,practice:0,library:0};
+  for(const event of events)if(event.event_type==="page_view"&&Object.hasOwn(counts,event.page_key))counts[event.page_key]++;
+  const max=Math.max(1,...Object.values(counts));
+  const root=$("page-chart");root.replaceChildren();
+  ["home","practice","library"].forEach(key=>{
+    const row=document.createElement("div");row.className="page-row";
+    const label=document.createElement("span");label.textContent=labels[key];
+    const track=document.createElement("div");track.className="page-track";
+    const fill=document.createElement("div");fill.className="page-fill";fill.style.width=(counts[key]/max*100)+"%";track.append(fill);
+    const count=document.createElement("span");count.className="page-count";count.textContent=number(counts[key]);
+    row.append(label,track,count);root.append(row);
+  });
+}
+async function loadDashboard(){
+  dashboardMessage("Dashboardgegevens laden…");
+  const since=new Date();since.setDate(since.getDate()-29);since.setHours(0,0,0,0);
+  const {data,error}=await supabase.from("site_usage_events").select("event_type,page_key,created_at").gte("created_at",since.toISOString()).order("created_at",{ascending:true}).limit(5000);
+  if(error){
+    $("views-30").textContent="—";$("views-today").textContent="—";
+    $("daily-chart").innerHTML='<div class="chart-empty">Gebruiksregistratie is nog niet geactiveerd.</div>';
+    $("page-chart").innerHTML='<div class="chart-empty">Na activering verschijnen hier de gebruikscijfers.</div>';
+    dashboardMessage("De inhoudsstatistieken worden wel geladen. De gebruiksgrafieken verschijnen zodra de privacyvriendelijke gebruiksregistratie is geactiveerd.","warn");
+  }else{
+    const events=data||[];renderDaily(events);renderPages(events);
+    dashboardMessage("Gebruiksgegevens bijgewerkt. "+number(events.length)+" gebeurtenissen ontvangen.");
   }
-  renderSelected();
-}
-function renderJobs() {
-  const rows=$("job-rows"); rows.replaceChildren();
-  const counts=jobs.reduce((acc,item)=>{acc[item.status]=(acc[item.status]||0)+1;return acc;},{});
-  $("job-summary").textContent=jobs.length+" uploads · "+Object.entries(counts).map(([key,count])=>count+" "+statusLabel(key).toLowerCase()).join(" · ");
-  if(!jobs.length){rows.append(messageRow("Er zijn nog geen uploads ontvangen."));return;}
-  for(const item of jobs) {
-    const tr=document.createElement("tr");
-    tr.append(cell(item.original_filename));
-    const meta=item.detected_metadata||{};
-    tr.append(cell([meta.level,meta.year,meta.period?"tijdvak "+meta.period:null].filter(Boolean).join(" · ")||"Nog niet herkend"));
-    tr.append(cell(statusLabel(item.status)+" · "+(item.stage||"")));
-    tr.append(cell(Math.max(0,Math.min(100,Number(item.progress)||0))+"%"));
-    tr.append(cell(dateLabel(item.created_at)));
-    const action=document.createElement("td"); action.style.cssText="padding:8px;border-bottom:1px solid #edf0ec;white-space:nowrap";
-    const log=document.createElement("button"); log.type="button"; log.className="btn secondary"; log.style.padding="7px 9px"; log.textContent="Logboek";
-    log.addEventListener("click",()=>loadEvents(item.id,item.original_filename)); action.append(log);
-    if(["uploaded","failed"].includes(item.status)) {
-      const inventory=document.createElement("button"); inventory.type="button"; inventory.className="btn secondary"; inventory.style.cssText="padding:7px 9px;margin-left:5px"; inventory.textContent="Inventariseer";
-      inventory.addEventListener("click",()=>runInventory(item)); action.append(inventory);
-    }
-    if(item.status==="failed") {
-      const retry=document.createElement("button"); retry.type="button"; retry.className="btn secondary"; retry.style.cssText="padding:7px 9px;margin-left:5px"; retry.textContent="Opnieuw klaarzetten";
-      retry.addEventListener("click",()=>retryJob(item)); action.append(retry);
-    }
-    const del=document.createElement("button"); del.type="button"; del.className="btn secondary"; del.style.cssText="padding:7px 9px;margin-left:5px;color:#9d3e42"; del.textContent="Verwijderen"; del.disabled=item.status==="processing"||Boolean(item.published_at); del.title=del.disabled?"Verwijderen is geblokkeerd tijdens verwerking of na publicatie.":"";
-    del.addEventListener("click",()=>deleteJob(item)); action.append(del);
-    tr.append(action); rows.append(tr);
+  try{
+    const response=await fetch("../exam-data/bioscope-examenoefenen.json",{cache:"no-store"});
+    if(!response.ok)throw new Error("Dataset HTTP "+response.status);
+    const dataset=await response.json();const totals=dataset.totals||{};
+    $("exam-count").textContent=number(totals.examCount);
+    $("question-count").textContent=number(totals.questionCount);
+    $("context-count").textContent=number(totals.contextGroupCount);
+    $("classified-count").textContent=number(totals.classifiedQuestionCount);
+    $("image-count").textContent=number(totals.questionImageCount);
+  }catch(error){
+    ["exam-count","question-count","context-count","classified-count","image-count"].forEach(id=>$(id).textContent="—");
+    dashboardMessage("De gepubliceerde examendataset kon niet worden geladen.","warn");
   }
+  $("dashboard-updated").textContent="Bijgewerkt "+new Date().toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"});
 }
-async function loadJobs() {
-  $("job-summary").textContent="Uploads laden…";
-  const {data,error}=await supabase.from("exam_ingest_jobs").select("*").order("created_at",{ascending:false}).limit(100);
-  if(error) { $("job-summary").textContent="De uploads konden niet worden gelezen. Controleer de beheerderssessie en RLS."; $("job-rows").replaceChildren(messageRow("Geen gegevens beschikbaar.")); return; }
-  jobs=data||[]; renderJobs();
-}
-async function loadEvents(jobId,filename) {
-  const panel=$("job-events"), list=$("event-rows");
-  panel.classList.remove("hidden"); $("events-title").textContent="Logboek · "+filename; list.replaceChildren();
-  const {data,error}=await supabase.from("exam_ingest_events").select("level,stage,message,created_at").eq("job_id",jobId).order("created_at",{ascending:true}).limit(200);
-  if(error) { const li=document.createElement("li"); li.textContent="Gebeurtenissen konden niet worden geladen."; list.append(li); return; }
-  if(!data.length) { const li=document.createElement("li"); li.textContent="Geen gebeurtenissen geregistreerd."; list.append(li); return; }
-  for(const event of data) {
-    const li=document.createElement("li"); li.style.cssText="margin:8px 0;padding-left:4px";
-    const strong=document.createElement("strong"); strong.textContent=[event.stage,event.level].filter(Boolean).join(" · ");
-    const detail=document.createElement("div"); detail.textContent=event.message; detail.style.color="#66736b";
-    const time=document.createElement("small"); time.textContent=dateLabel(event.created_at); time.style.color="#849087";
-    li.append(strong,detail,time); list.append(li);
+async function verify(){
+  const {data,error}=await supabase.auth.getUser();
+  if(error||!data.user){show("login-view");return;}
+  if(!isAdmin(data.user)){
+    show("denied-view");$("signed-in-user").textContent=data.user.email||"Aangemeld account";return;
   }
-  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+  show("admin-view");$("admin-user").textContent=data.user.email||"Beheerdersaccount";
+  await Promise.all([loadPackage(),loadDashboard()]);
 }
-async function uploadAll() {
-  const files=[...selected]; if(!files.length)return;
-  $("upload").disabled=true; $("clear").disabled=true;
-  let succeeded=0;
-  for(const file of files) {
-    $("selection-note").textContent="Uploaden: "+file.name;
-    const id=crypto.randomUUID(), path=id+"/"+safeName(file.name);
-    const mime=file.type||(file.name.toLowerCase().endsWith(".pdf")?"application/pdf":"application/zip");
-    try {
-      const {error:uploadError}=await supabase.storage.from(BUCKET).upload(path,file,{contentType:mime,upsert:false,cacheControl:"3600"});
-      if(uploadError)throw uploadError;
-      const {error:rowError}=await supabase.from("exam_ingest_jobs").insert({id,original_filename:file.name,storage_path:path,file_size_bytes:file.size,mime_type:mime,status:"uploaded",stage:"Upload ontvangen",progress:0,message:"Bestand staat in de beveiligde wachtruimte. Klaar voor inventarisatie."});
-      if(rowError) { await supabase.storage.from(BUCKET).remove([path]); throw rowError; }
-      succeeded++;
-    } catch(error) {
-      console.error("Upload mislukt",file.name,error);
-      uploadMessage("Upload mislukt voor "+file.name+": "+(error.message||"onbekende fout"),"error");
-    }
-    await loadJobs();
-  }
-  selected=[]; renderSelected();
-  $("selection-note").textContent=succeeded+" van "+files.length+" bestand(en) succesvol geüpload";
-  if(succeeded)uploadMessage(succeeded+" bestand(en) veilig opgeslagen. Ze staan klaar voor inventarisatie.");
-}
-async function runInventory(job=null) {
-  const pending=job?[job]:jobs.filter(item=>["uploaded","failed"].includes(item.status));
-  if(!pending.length){uploadMessage("Er staan geen uploads klaar voor inventarisatie.","warn");return;}
-  const button=$("inventory"); button.disabled=true; let done=0,failed=0;
-  try {
-    for(const item of pending) {
-      $("selection-note").textContent="Inventariseren: "+item.original_filename;
-      const {data,error}=await supabase.functions.invoke("inventory-exam-upload",{body:{job_id:item.id}});
-      if(error||!data?.ok) { failed++; uploadMessage("Inventarisatie mislukt voor "+item.original_filename+": "+(data?.error||error?.message||"onbekende fout"),"error"); }
-      else done++;
-      await loadJobs();
-    }
-  } finally { button.disabled=false; $("selection-note").textContent="Inventarisatie afgerond: "+done+" geslaagd, "+failed+" mislukt."; }
-}
-async function retryJob(item) {
-  const {error}=await supabase.from("exam_ingest_jobs").update({status:"uploaded",stage:"Opnieuw aangeboden",progress:0,message:"Wacht op de verwerkingsmotor.",error_details:null,updated_at:new Date().toISOString()}).eq("id",item.id);
-  if(error){uploadMessage("Opnieuw klaarzetten mislukt: "+error.message,"error");return;}
-  uploadMessage("Upload opnieuw klaargezet."); await loadJobs();
-}
-async function deleteJob(item) {
-  if(!confirm("Deze upload, eventuele uitgepakte PDF's en de bijbehorende logregels verwijderen?"))return;
-  const paths=[item.storage_path], meta=item.detected_metadata||{};
-  if(meta.inventoryPath) {
-    const {data:manifestBlob,error:manifestError}=await supabase.storage.from(BUCKET).download(meta.inventoryPath);
-    if(manifestError||!manifestBlob){uploadMessage("Verwijderen afgebroken: de inventarisatie kon niet worden gelezen, zodat bijbehorende bestanden niet veilig kunnen worden opgespoord.","error");return;}
-    try {
-      const inventory=JSON.parse(await manifestBlob.text());
-      for(const file of inventory.files||[]) if(file.storagePath) paths.push(file.storagePath);
-      paths.push(meta.inventoryPath);
-    } catch(error) { uploadMessage("Verwijderen afgebroken: inventarisatiebestand is ongeldig.","error"); return; }
-  }
-  const {error:storageError}=await supabase.storage.from(BUCKET).remove([...new Set(paths)]);
-  if(storageError){uploadMessage("Bestanden konden niet volledig worden verwijderd: "+storageError.message,"error");return;}
-  const {error}=await supabase.from("exam_ingest_jobs").delete().eq("id",item.id);
-  if(error){uploadMessage("Bestanden zijn uit opslag verwijderd, maar de databasevermelding kon niet worden verwijderd: "+error.message,"error");return;}
-  uploadMessage("Upload, afgeleide bestanden en bijbehorende logregels verwijderd."); await loadJobs();
-}
-async function exportChatGPTPackage() {
-  const button=$("export-chatgpt");
-  const eligibleTypes=new Set(["opgaven","uitwerkbijlage"]);
-  const sources=jobs.filter(item=>item.detected_metadata?.inventoryPath);
-  if(!sources.length){uploadMessage("Er zijn nog geen geïnventariseerde documenten beschikbaar.","warn");return;}
-  button.disabled=true;
-  const zip=new JSZip(), manifest={createdAt:new Date().toISOString(),purpose:"Gratis ChatGPT-verwerking van biologie-examens",sourcePolicy:"Gebruik alleen opgaven en bijbehorende uitwerkbijlagen als bron. Correctievoorschriften zijn uitgesloten.",documents:[]};
-  const instructions=["# Verwerkingspakket BioScope","","Dit pakket bevat originele opgaven-PDF’s, eventuele uitwerkbijlagen en pagina-inventarisaties.","","## Verwerkingsregels","- Verwerk alle examenvragen: zowel open vragen als meerkeuzevragen, zonder uitzonderingen.","- Gebruik de originele PDF als enige bron voor vraagtekst, figuren, tabellen, bijschriften en afbeeldingen.","- Gebruik de inventarisatie als navigatiehulp; de PDF blijft leidend.","- Koppel contexten ook wanneer ze op eerdere pagina’s staan of tussen vragen van dezelfde groep voorkomen.","- Bewaar leesvolgorde en kolomstructuur; voeg alleen inhoudelijk bij elkaar horende fragmenten samen.","- Maak per vraag een overzicht van benodigde bronpagina’s en uitsneden. Neem bij twijfel liever te veel dan te weinig mee.","- Reconstructeer, herschrijf of genereer nooit exameninhoud of beeldmateriaal.","- Markeer twijfelgevallen met vraagnummer, PDF-pagina, reden en voorgestelde ruimere uitsnede.","- Controleer aantallen en nummering tegen de volledige PDF; sla geen open of meerkeuzevragen over.","- Publiceer niets. Lever conceptresultaten en onzekerheden op.","","Zie manifest.json voor bestanden en metadata."].join("\n");
-  zip.file("VERWERKINGSINSTRUCTIES.md",instructions);
-  try {
-    let exported=0;
-    for(const source of sources) {
-      const meta=source.detected_metadata||{};
-      $("selection-note").textContent="Inventarisatie lezen: "+source.original_filename;
-      const {data:manifestBlob,error:manifestError}=await supabase.storage.from(BUCKET).download(meta.inventoryPath);
-      if(manifestError||!manifestBlob)throw manifestError||new Error("Inventarisatie ontbreekt voor "+source.original_filename);
-      const inventoryManifest=JSON.parse(await manifestBlob.text());
-      const files=(inventoryManifest.files||[]).filter(file=>eligibleTypes.has(file.documentType));
-      for(let index=0;index<files.length;index++) {
-        const file=files[index];
-        const pdfPath=file.storagePath||(files.length===1?source.storage_path:null);
-        if(!pdfPath)throw new Error("PDF-opslagpad ontbreekt voor "+file.filename);
-        $("selection-note").textContent="PDF ophalen: "+file.filename;
-        const {data:pdf,error:pdfError}=await supabase.storage.from(BUCKET).download(pdfPath);
-        if(pdfError||!pdf)throw pdfError||new Error("PDF-download gaf geen bestand terug: "+file.filename);
-        const folder=safeName(source.id+"-"+index+"-"+String(file.filename||source.original_filename).replace(/\.pdf$/i,""));
-        const pdfName="pdf/"+folder+".pdf", inventoryName="inventaris/"+folder+".inventory.json";
-        zip.file(pdfName,pdf);
-        zip.file(inventoryName,JSON.stringify(file,null,2));
-        manifest.documents.push({filename:file.filename||source.original_filename,sourceUpload:source.original_filename,documentType:file.documentType,level:file.level??null,year:file.year??null,period:file.period??null,pageCount:file.pageCount??null,pdfPath:pdfName,inventoryPath:inventoryName});
-        exported++;
-      }
-    }
-    if(!exported)throw new Error("Geen geïnventariseerde opgaven of uitwerkbijlagen gevonden. Correctievoorschriften zijn bewust uitgesloten.");
-    zip.file("manifest.json",JSON.stringify(manifest,null,2));
-    $("selection-note").textContent="ZIP-bestand comprimeren…";
-    const blob=await zip.generateAsync({type:"blob",compression:"STORE"},meta=>{$("selection-note").textContent="ZIP maken: "+Math.round(meta.percent)+"%";});
-    const url=URL.createObjectURL(blob),a=document.createElement("a"); a.href=url; a.download="bioscope-chatgpt-verwerkingspakket.zip"; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),60000);
-    uploadMessage("Verwerkingspakket gemaakt: "+manifest.documents.length+" PDF-bestanden. Geen AI-API gebruikt.");
-  } catch(error) { console.error(error); uploadMessage("Verwerkingspakket niet compleet: "+error.message,"error"); }
-  finally {button.disabled=false;}
-}
-$("refresh-jobs").addEventListener("click",loadJobs);
-$("close-events").addEventListener("click",()=>$("job-events").classList.add("hidden"));
-$("upload").addEventListener("click",uploadAll);
-$("clear").addEventListener("click",()=>{selected=[];renderSelected();});
-$("inventory").addEventListener("click",()=>runInventory());
-$("export-chatgpt").addEventListener("click",exportChatGPTPackage);
-const drop=$("drop");
-drop.addEventListener("click",()=>$("files").click());
-drop.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();$("files").click();}});
-$("files").addEventListener("change",event=>{addFiles(event.target.files);event.target.value="";});
-["dragenter","dragover"].forEach(name=>drop.addEventListener(name,event=>{event.preventDefault();drop.style.borderColor="#537b5b";}));
-["dragleave","drop"].forEach(name=>drop.addEventListener(name,event=>{event.preventDefault();drop.style.borderColor="#b9c9b8";}));
-drop.addEventListener("drop",event=>addFiles(event.dataTransfer.files));
-async function verify() {
-  const { data, error } = await supabase.auth.getUser();
-  if (error || !data.user) { show("login-view"); $("ingest-panel").classList.add("hidden"); return; }
-  if (!isAdmin(data.user)) {
-    show("denied-view"); $("ingest-panel").classList.add("hidden"); $("signed-in-user").textContent=data.user.email||"Aangemeld account";
-    return;
-  }
-  show("admin-view"); $("ingest-panel").classList.remove("hidden"); $("admin-user").textContent=data.user.email||"Beheerdersaccount";
-  await loadJobs();
-}
-$("login-form").addEventListener("submit", async event => {
-  event.preventDefault(); const button=$("login-button"); button.disabled=true; button.textContent="Controleren…";
-  try {
-    const { error }=await supabase.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
-    if(error) throw error;
+$("login-form").addEventListener("submit",async event=>{
+  event.preventDefault();const button=$("login-button");button.disabled=true;button.textContent="Controleren…";
+  try{
+    const {error}=await supabase.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+    if(error)throw error;
     await verify();
-    if(!$("admin-view").classList.contains("hidden")) message("Beheerdersaccount geverifieerd.");
+    if(!$("admin-view").classList.contains("hidden"))message("Beheerdersaccount geverifieerd.");
     else message("Je account heeft nog geen beheerdersrol. Neem contact op met de platformbeheerder.","warn");
-  } catch(error) { message("Inloggen is niet gelukt. Controleer de gegevens of probeer het later opnieuw.","error"); }
-  finally {button.disabled=false;button.textContent="Inloggen";}
+  }catch(error){message("Inloggen is niet gelukt. Controleer de gegevens of probeer het later opnieuw.","error");}
+  finally{button.disabled=false;button.textContent="Inloggen";}
 });
-$("reset-button").addEventListener("click", async () => {
-  const email=$("email").value.trim(); if(!email){message("Vul eerst je e-mailadres in.","warn");return;}
+$("reset-button").addEventListener("click",async()=>{
+  const email=$("email").value.trim();if(!email){message("Vul eerst je e-mailadres in.","warn");return;}
   const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
-  if(error) message("De herstelmail kon niet worden verstuurd.","error");
+  if(error)message("De herstelmail kon niet worden verstuurd.","error");
   else message("Als voor dit adres een account bestaat, wordt een herstelbericht verstuurd.");
 });
-async function signOut(){await supabase.auth.signOut();$("ingest-panel").classList.add("hidden");$("job-rows").replaceChildren();$("event-rows").replaceChildren();$("job-events").classList.add("hidden");$("upload-message").className="message";$("upload-message").textContent="";jobs=[];selected=[];renderSelected();show("login-view");message("Je bent uitgelogd.");}
-$("signout-button").addEventListener("click",signOut); $("denied-signout").addEventListener("click",signOut);
-supabase.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){$("ingest-panel").classList.add("hidden");$("job-rows").replaceChildren();$("event-rows").replaceChildren();$("job-events").classList.add("hidden");show("login-view");}});
+async function signOut(){await supabase.auth.signOut();show("login-view");message("Je bent uitgelogd.");}
+$("signout-button").addEventListener("click",signOut);$("denied-signout").addEventListener("click",signOut);
+$("refresh-dashboard").addEventListener("click",()=>Promise.all([loadPackage(),loadDashboard()]));
+supabase.auth.onAuthStateChange(event=>{if(event==="SIGNED_OUT")show("login-view");});
 verify().catch(()=>message("De aanmeldservice is tijdelijk niet bereikbaar.","error"));
 </script>
 </body>
