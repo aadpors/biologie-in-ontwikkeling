@@ -1002,40 +1002,8 @@ def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
             if closed_options:
                 options = closed_options
 
-        # Bij een expliciete vraag naar de juiste afbeelding/grafiek kan de
-        # antwoordset volledig uit tekeningen bestaan en daardoor ontbreken
-        # in zowel de PDF-tekstlaag als OCR. Gebruik dan de bestaande visuele
-        # optiedetectie als voorzichtig voorstel. De docent controleert en
-        # bevestigt de volgorde; willekeurige figuren bij open vragen worden
-        # niet als antwoordopties geïnterpreteerd.
-        visual_options_used = False
-        if (
-            len(options) < 2
-            and question.get("image_paths")
-            and re.search(
-                r"\bwelke\s+(?:afbeelding|grafiek|tekening)\b|\bwelk\s+(?:schema|diagram)\b",
-                analysis_text,
-                re.IGNORECASE,
-            )
-        ):
-            visual_candidates = detect_visual_answer_options(question["image_paths"])
-            if 2 <= len(visual_candidates) <= 6:
-                options = [
-                    {
-                        "letter": chr(65 + index),
-                        "text": "",
-                        "image_data": candidate["image_data"],
-                        "option_type": "afbeelding",
-                    }
-                    for index, candidate in enumerate(visual_candidates)
-                    if isinstance(candidate, dict) and candidate.get("image_data")
-                ]
-                visual_options_used = len(options) >= 2
-
         if ocr_text and len(options) >= 2:
-            type_reason += " De antwoordopties zijn aanvullend herkend vanuit de vraagafbeelding."
-        if visual_options_used:
-            type_reason += " Mogelijke afbeeldingsopties zijn visueel uitgesneden; controleer de volgorde."
+            type_reason += " De antwoordlabels zijn aanvullend herkend vanuit de vraagafbeelding."
         closed_answer_form = detect_closed_answer_form(analysis_text) if question_type == "gesloten" else None
         max_points, points_reason = detect_max_points(text)
         if max_points is None and ocr_text:
