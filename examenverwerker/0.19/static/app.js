@@ -3348,13 +3348,15 @@ async function renderQuestionAnalysisStage() {
     // Een optie heeft een letter, optionele tekst en optioneel een afbeelding.
     // Daardoor kunnen grafieken, schema's en andere beeldopties naast gewone
     // tekstopties bestaan zonder OCR als verplichte tussenstap.
-    const optionState = new Map(result.questions.map(question => [
-      Number(question.question_number),
-      (question.options || []).map(option => question.question_type === 'meerkeuze'
+    const optionState = new Map(result.questions.map(question => {
+      const options = (question.options || []).map(option => question.question_type === 'meerkeuze'
         ? ({letter:String(option.letter || '').toUpperCase()})
         : ({letter:String(option.letter || '').toUpperCase(), text:String(option.text || '')}))
-        .sort((a, b) => a.letter.localeCompare(b.letter))
-    ]));
+        .sort((a, b) => a.letter.localeCompare(b.letter));
+      const labels = options.map(option => option.letter).join('');
+      const isConsecutive = labels === 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.slice(0, labels.length);
+      return [Number(question.question_number), question.question_type === 'meerkeuze' && !isConsecutive ? [] : options];
+    }));
     // Zodra de docent de antwoordoptielijst zelf wijzigt, bewaren we die
     // lijst als expliciete keuze. Anders kan een verwijderde OCR-optie bij
     // het heropenen ongemerkt opnieuw verschijnen.
@@ -3517,15 +3519,15 @@ async function renderQuestionAnalysisStage() {
           <p class="analysis-reason">Type: ${escapeHtml(question.type_reason)} Score: ${escapeHtml(question.points_reason)}</p>
           <p class="analysis-reason closed-answer-form" data-closed-answer-form="${number}" ${question.closed_answer_form ? '' : 'hidden'}><strong>Gesloten antwoordvorm:</strong> <span>${escapeHtml(question.closed_answer_form || '')}</span></p>
           <details class="analysis-text"><summary>Tekstlaag uit dit fragment (hulpmiddel, niet leidend)</summary><pre>${escapeHtml(question.extracted_text || 'Geen selecteerbare tekstlaag aangetroffen. Controleer de afbeelding.')}</pre></details>
-          <label class="review-warning"><input type="checkbox" data-analysis-reviewed="${number}" ${question.reviewed ? 'checked' : ''}> Ik heb vraag ${number}, het vraagtype, de maximumscore en alle antwoordopties visueel gecontroleerd.</label>
+          <label class="review-warning"><input type="checkbox" data-analysis-reviewed="${number}" ${question.reviewed ? 'checked' : ''}> Ik heb vraag ${number}, het vraagtype, de maximumscore en de antwoordvorm visueel gecontroleerd.</label>
         </article>`;
     }).join('');
 
     panel.innerHTML = `
       <p class="eyebrow">FASE 2 · OPGAVENDOCUMENT</p>
       <h2>Vraagtype, punten en antwoordopties</h2>
-      <p class="lead">Controleer het volledige vraagfragment. Antwoordopties mogen ook uitsluitend uit afbeeldingen bestaan. Snijd zulke opties rechtstreeks uit de zichtbare PDF-afbeelding; OCR is daarvoor niet nodig.</p>
-      <div class="notice"><strong>${result.question_count} vragen</strong> klaar voor inhoudelijke controle. Als het puntenaantal niet expliciet uit de vraag blijkt, blijft het veld leeg in plaats van dat er een score wordt gegokt. Afbeeldingsuitsneden worden lokaal in de examenevidence bewaard.</div>
+      <p class="lead">Controleer het volledige vraagfragment. Bij meerkeuze worden alleen de opeenvolgende labels en het aantal antwoordmogelijkheden vastgelegd; de inhoud blijft in de oorspronkelijke vraagafbeelding. Gesloten antwoordcategorieën worden voorgesteld op basis van de vraagstelling en vetgedrukte PDF-tekst.</p>
+      <div class="notice"><strong>${result.question_count} vragen</strong> klaar voor inhoudelijke controle. Als het puntenaantal niet expliciet uit de vraag blijkt, blijft het veld leeg in plaats van dat er een score wordt gegokt. De oorspronkelijke vraagafbeeldingen blijven ongewijzigd.</div>
       ${questionCards}
       <div class="review-actions"><button class="primary" id="saveQuestionAnalysis" type="button">Controle opslaan</button><button class="primary" id="completeQuestionAnalysis" type="button" disabled>Vraaganalyse goedkeuren en doorgaan</button></div>
       <p id="questionAnalysisMessage" class="form-error" role="status"></p>`;
