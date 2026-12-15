@@ -113,6 +113,7 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 import JSZip from "https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm";
 const SUPABASE_URL = "https://xhlkjruauimxrjyvqiac.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt";
+const recoveryRequestedAtLoad=new URLSearchParams(location.hash.slice(1)).get("type")==="recovery";
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
 const $ = (id) => document.getElementById(id);
 const BUCKET = "exam-inbox";
@@ -319,8 +320,7 @@ $("files").addEventListener("change",event=>{addFiles(event.target.files);event.
 ["dragleave","drop"].forEach(name=>drop.addEventListener(name,event=>{event.preventDefault();drop.style.borderColor="#b9c9b8";}));
 drop.addEventListener("drop",event=>addFiles(event.dataTransfer.files));
 async function verify() {
-  const recoveryPending=new URLSearchParams(location.hash.slice(1)).get("type")==="recovery";
-  if(recoveryPending){show("recovery-view");$("ingest-panel").classList.add("hidden");return;}
+  if(recoveryRequestedAtLoad){show("recovery-view");$("ingest-panel").classList.add("hidden");return;}
   const { data, error } = await supabase.auth.getUser();
   if (error || !data.user) { show("login-view"); $("ingest-panel").classList.add("hidden"); return; }
   if (!isAdmin(data.user)) {
