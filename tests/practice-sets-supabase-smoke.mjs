@@ -66,7 +66,7 @@ assert(createdSet.id, "Create RPC returned no set ID.");
 const directInsert = await request("/rest/v1/teacher_practice_sets", {
   token: login.access_token,
   method: "POST",
-  body: { title: "Directe insert mag niet" }
+  body: { owner_id: createdUser.id, title: "Directe insert mag niet" }
 });
 assert(!directInsert.response.ok,
   "Teacher unexpectedly has direct INSERT privileges on practice-set tables.");
