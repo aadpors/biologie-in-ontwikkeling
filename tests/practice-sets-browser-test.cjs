@@ -17,7 +17,7 @@ export function createClient() {
       if (name === "get_public_teacher_practice_set" && args.p_access_code === "ABCDEF123456") return { data: {
         title: "Oefenen: celbiologie", instructions: "Oefen met de basisbegrippen.", settings: { shuffle: false },
         items: [
-          { question_id: "mcq-1", question: { number: 1, level: "vwo", year: 2025, period: 1, interactionType: "meerkeuze", options: [{ key: "A", text: "Mitochondrium" }, { key: "B", text: "Ribosoom" }], contextGroupId: "ctx-1", context: { title: "Een cel", fragments: [] }, questionImages: [] }, feedback: { correctAnswerLetter: "B", answerText: "Ribosomen maken eiwitten." } },
+          { question_id: "mcq-1", question: { number: 1, level: "vwo", year: 2025, period: 1, interactionType: "meerkeuze", options: [{ letter: "A", text: "Mitochondrium" }, { letter: "B", text: "Ribosoom" }], contextGroupId: "ctx-1", context: { title: "Een cel", fragments: [] }, questionImages: [] }, feedback: { correctAnswerLetter: "B", answerText: "Ribosomen maken eiwitten." } },
           { question_id: "open-2", question: { number: 2, level: "vwo", year: 2025, period: 1, interactionType: "open", contextGroupId: "ctx-1", context: { title: "Een cel", fragments: [] }, questionImages: [] }, feedback: { answerText: "Het celmembraan begrenst de cel en regelt transport." } }
         ]
       }, error: null };
@@ -59,6 +59,7 @@ async function installMock(page) {
     assert.equal(await student.locator("#submit-answers").count(), 0, "Er mag geen inleverknop zijn");
     assert.equal(await student.locator(".student-question").count(), 2, "Beide oefenvragen moeten worden getoond");
     assert.equal(await student.locator(".context-image").count(), 1, "Een gedeelde context moet één keer worden getoond");
+    assert.equal(await student.locator('input[name="q_mcq-1"][value="A"]').count(), 1, "Meerkeuzeopties uit de echte dataset gebruiken letter-velden");
     await student.locator('input[name="q_mcq-1"][value="A"]').check();
     await student.locator(".student-question").nth(0).getByRole("button", { name: "Bekijk feedback" }).click();
     assert.match(await student.locator(".student-question").nth(0).locator(".feedback").innerText(), /Nog niet goed.*Juiste antwoord: B/s);
