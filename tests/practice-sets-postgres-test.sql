@@ -40,6 +40,14 @@ SELECT public.create_teacher_practice_set(
  '[{"question_id":"q-1","question":{"number":1},"feedback":{"answerText":"Antwoordmodel"}}]'::jsonb
 ) AS created \gset
 SELECT (:'created'::jsonb ->> 'id') AS set_id \gset
+SELECT public.update_teacher_practice_set(
+ (:'set_id')::uuid,
+ 'Test oefenset bijgewerkt',
+ 'Instructie bijgewerkt',
+ '{"shuffle":true}'::jsonb,
+ '[{"question_id":"q-2","question":{"number":2},"feedback":{"answerText":"Bijgewerkt antwoordmodel"}}]'::jsonb
+);
+SELECT (:'set_id') AS keep_set_id \gset
 SELECT public.publish_teacher_practice_set((:'set_id')::uuid) AS published \gset
 SELECT (:'published'::jsonb ->> 'access_code') AS access_code \gset
 SELECT set_config('bioscope_test.access_code', :'access_code', false);
@@ -53,8 +61,10 @@ DO $$
 DECLARE v jsonb;
 BEGIN
   v := public.get_public_teacher_practice_set(current_setting('bioscope_test.access_code'));
-  IF v->>'title' <> 'Test oefenset' THEN RAISE EXCEPTION 'Published set not returned to student'; END IF;
+  IF v->>'title' <> 'Test oefenset bijgewerkt' THEN RAISE EXCEPTION 'Updated published set not returned to student'; END IF;
+  IF v->>'instructions' <> 'Instructie bijgewerkt' THEN RAISE EXCEPTION 'Updated instructions missing'; END IF;
   IF jsonb_array_length(v->'items') <> 1 THEN RAISE EXCEPTION 'Question snapshot missing'; END IF;
+  IF v->'items'->0->>'question_id' <> 'q-2' THEN RAISE EXCEPTION 'Atomic draft update did not replace the old question'; END IF;
   IF (SELECT count(*) FROM public.teacher_practice_sets) <> 0 THEN
     RAISE EXCEPTION 'Student can read teacher table directly';
   END IF;
