@@ -53,7 +53,7 @@ const supabase=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const afnameCode=(params.get("afname")||"").trim().toUpperCase();
-let session=null,dataset=null,selected=new Set(),assessments=[];
+let session=null,dataset=null,selected=new Set(),assessments=[],editingId=null;
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const setStatus=(id,msg,error=false)=>{$(id).textContent=msg;$(id).classList.toggle("error",error);};
 const groupById=()=>new Map((dataset?.contextGroups||[]).map(g=>[g.id,g]));
@@ -108,8 +108,18 @@ async function saveAssessment(publish){
  const title=$("test-title").value.trim();if(!title){setStatus("builder-status","Vul een toetstitel in.",true);$("test-title").focus();return;}
  $("save-draft").disabled=$("publish-test").disabled=true;setStatus("builder-status","Toets veilig opslaan…");
  try{
-  const {data,error}=await supabase.rpc("create_teacher_assessment",{p_title:title,p_instructions:$("test-instructions").value,p_settings:{shuffle:$("shuffle").checked},p_items:items});
-  if(error)throw error;
+  let data;
+  if(editingId){
+   const upd=await supabase.from("teacher_assessments").update({title,instructions:$("test-instructions").value,settings:{shuffle:$("shuffle").checked},updated_at:new Date().toISOString()}).eq("id",editingId);
+   if(upd.error)throw upd.error;
+   const del=await supabase.from("teacher_assessment_items").delete().eq("assessment_id",editingId);if(del.error)throw del.error;
+   const ins=await supabase.from("teacher_assessment_items").insert(items.map((item,index)=>({assessment_id:editingId,position:index+1,question_id:item.question_id,question_snapshot:item.question,answer_key:item.answer_key,max_points:item.max_points})));
+   if(ins.error)throw ins.error;
+   data={id:editingId};
+  }else{
+   const created=await supabase.rpc("create_teacher_assessment",{p_title:title,p_instructions:$("test-instructions").value,p_settings:{shuffle:$("shuffle").checked},p_items:items});
+   if(created.error)throw created.error;data=created.data;
+  }
   if(publish){
    const result=await supabase.rpc("publish_teacher_assessment",{p_assessment_id:data.id});if(result.error)throw result.error;
    const code=result.data.access_code,url=new URL("./toetsen.html?afname="+encodeURIComponent(code),location.href).href;
@@ -117,7 +127,7 @@ async function saveAssessment(publish){
    $("copy-link").onclick=()=>navigator.clipboard.writeText(url).then(()=>setStatus("builder-status","Leerlinglink gekopieerd."));
    setStatus("builder-status","Toets gepubliceerd; afnamecode aangemaakt.");
   }else{setStatus("builder-status","Concept opgeslagen. Je kunt later verdergaan en publiceren.");}
-  selected.clear();updateSelection();await loadAssessments();
+  selected.clear();editingId=null;$("save-draft").textContent="Concept opslaan";$("test-title").value="";updateSelection();await loadAssessments();
  }catch(e){setStatus("builder-status",e.message||String(e),true);}
  finally{$("save-draft").disabled=$("publish-test").disabled=false;}
 }
@@ -134,6 +144,9 @@ function renderAssessments(){
   const h=document.createElement("h3");h.textContent=a.title;
   const p=document.createElement("p");p.textContent=(a.status==="published"?"Gepubliceerd · code "+a.access_code:"Concept")+" · "+(a.teacher_assessment_attempts||[]).length+" inzendingen";
   card.append(h,p);
+  if(a.status==="draft"){
+   const edit=document.createElement("button");edit.className="btn secondary";edit.textContent="Concept bewerken";edit.onclick=()=>editDraft(a);card.append(edit);
+  }
   for(const attempt of a.teacher_assessment_attempts||[]){
    const detail=document.createElement("details");detail.style.marginTop="9px";
    const summary=document.createElement("summary");summary.textContent=attempt.participant_name+" · "+attempt.automatic_points+"/"+attempt.max_automatic_points+" automatisch · "+new Date(attempt.submitted_at).toLocaleString("nl-NL");
@@ -150,7 +163,14 @@ function renderAssessments(){
   root.append(card);
  }
 }
-function awaitlessItems(){return [];}
+async function editDraft(a){
+ const {data,error}=await supabase.from("teacher_assessment_items").select("question_id").eq("assessment_id",a.id).order("position");
+ if(error){setStatus("builder-status","Concept kon niet worden geopend: "+error.message,true);return;}
+ editingId=a.id;selected=new Set((data||[]).map(x=>x.question_id));
+ $("test-title").value=a.title;$("test-instructions").value=a.instructions||"";$("shuffle").checked=a.settings?.shuffle!==false;
+ $("save-draft").textContent="Concept bijwerken";renderGroups();updateSelection();$("test-title").scrollIntoView({behavior:"smooth",block:"center"});
+ setStatus("builder-status","Concept geladen. Pas de selectie aan en sla opnieuw op of publiceer.");
+}
 async function startStudent(){
  $("student-view").classList.remove("hidden");
  const root=$("student-content");root.innerHTML="<p>Toets laden…</p>";
