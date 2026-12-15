@@ -42,7 +42,7 @@ main{padding:42px 0 70px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:
 <div id="admin-view" class="hidden">
 <span class="status" style="color:#315d3d;background:#edf3e9">Beheerder geverifieerd</span>
 <h2 style="margin-top:15px">Welkom bij het beheer</h2>
-<p class="muted">De identiteit is gecontroleerd via Supabase Auth. Ontvangen examenuploads en hun verwerkingsstatus zijn hier zichtbaar. Uploaden, opnieuw verwerken, databasebeheer, rubricering en publicatiecontrole worden nog stapsgewijs toegevoegd.</p>
+<p class="muted">De identiteit is gecontroleerd via Supabase Auth. Upload PDF- en ZIP-bestanden, inventariseer de documenten en volg de verwerking. Rubricering, volledige databasecontrole en publicatiebewaking worden daarna toegevoegd.</p>
 <p id="admin-user" class="userline"></p>
 <div class="side-note" style="margin-top:16px"><strong>Examenverwerker 0.19.46</strong><br>Portable Windows-pakket · gecontroleerde build · geen examendata of tokens inbegrepen.<br><a class="module-link" href="https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49401752190" target="_blank" rel="noopener noreferrer">Open downloadpakket in GitHub</a><br><span style="display:block;margin-top:8px;font-size:11px">GitHub-aanmelding vereist. SHA-256: d39cd18469a4020ca4deb9d98a24105ba15db9f04e866f1a7b3386fba9711fcb.</span></div>
 <div class="side-note">Beheerdersrechten komen uit <code>app_metadata</code>, niet uit door gebruikers wijzigbare profielgegevens. De database en opslag moeten daarnaast zelfstandig toegang afdwingen via RLS en Edge Functions.</div>
@@ -56,7 +56,7 @@ main{padding:42px 0 70px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:
 <p class="muted">De onderdelen vormen samen de productieketen van bronbestand tot oefenvraag.</p>
 <div class="grid">
 <div class="module"><div class="ico">↓</div><h3>Examenverwerker</h3><p>Windows-download, versies en synchronisatie.</p><em>Portable build 0.19.46 beschikbaar</em></div>
-<div class="module"><div class="ico">▤</div><h3>Examendatabase</h3><p>Verwerkte examens, bestanden en synchronisatiestatus.</p><em>Uploads en logboeken zichtbaar</em></div>
+<div class="module"><div class="ico">▤</div><h3>Examendatabase</h3><p>Verwerkte examens, bestanden en synchronisatiestatus.</p><em>Uploaden en inventariseren</em></div>
 <div class="module"><div class="ico">⌕</div><h3>Rubricering</h3><p>Thema's, concepten en officiële eindtermen controleren.</p><em>Workflow volgt</em></div>
 <div class="module"><div class="ico">↗</div><h3>Publicatie</h3><p>Goedgekeurde vragen beschikbaar maken voor leerlingen.</p><em>Publicatiecontrole volgt</em></div>
 </div>
@@ -66,8 +66,24 @@ main{padding:42px 0 70px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:
 <section id="ingest-panel" class="panel hidden" style="margin-top:20px" aria-labelledby="ingest-title">
   <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap">
     <div><h2 id="ingest-title">Exameninvoer</h2><p class="muted">Uploads die via de beveiligde invoer zijn ontvangen. De lijst en gebeurtenissen worden rechtstreeks en onder RLS-beveiliging uit Supabase gelezen.</p></div>
-    <button class="btn secondary" id="refresh-jobs" type="button">Verversen</button>
+    <div class="actions" style="margin:12px 0 16px"><button class="btn primary" id="inventory" type="button">Inventariseer wachtende uploads</button><button class="btn secondary" id="export-chatgpt" type="button">Download ChatGPT-verwerkingspakket</button><button class="btn secondary" id="refresh-jobs" type="button">Verversen</button></div>
   </div>
+  <section class="panel" style="margin:18px 0;background:#f8faf6" aria-labelledby="upload-title">
+    <h3 id="upload-title" style="margin:0 0 6px;color:#123b32">Nieuwe examens toevoegen</h3>
+    <p class="muted">Selecteer PDF- of ZIP-bestanden tot 500 MB per bestand. Bestanden worden in de privéopslag geplaatst.</p>
+    <div id="drop" tabindex="0" role="button" aria-label="Selecteer PDF- of ZIP-bestanden" style="border:2px dashed #b9c9b8;border-radius:12px;padding:22px;text-align:center;background:#fff;cursor:pointer">
+      <strong>Bestanden hier neerzetten of klikken om te selecteren</strong>
+      <div class="muted">PDF en ZIP · maximaal 500 MB per bestand</div>
+    </div>
+    <input id="files" type="file" accept=".pdf,.zip,application/pdf,application/zip,application/x-zip-compressed" multiple hidden>
+    <ul id="file-list" style="padding-left:20px;margin:12px 0"></ul>
+    <div class="actions" style="margin-top:10px">
+      <button class="btn primary" id="upload" type="button" disabled>Upload geselecteerde bestanden</button>
+      <button class="btn secondary" id="clear" type="button" disabled>Wissen</button>
+      <span id="selection-note" class="muted">Nog geen bestanden geselecteerd</span>
+    </div>
+    <div id="upload-message" class="message" role="status" aria-live="polite"></div>
+  </section>
   <div id="job-summary" class="muted" aria-live="polite" style="margin:12px 0">Laden…</div>
   <div style="overflow-x:auto">
     <table style="width:100%;border-collapse:collapse;font-size:12px;min-width:680px">
@@ -85,43 +101,81 @@ main{padding:42px 0 70px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:
 <footer><div class="shell">BioScope · Beheeromgeving · Geen openbare registratie</div></footer>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
+import JSZip from "https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm";
 const SUPABASE_URL = "https://xhlkjruauimxrjyvqiac.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt";
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
 const $ = (id) => document.getElementById(id);
+const BUCKET = "exam-inbox";
+const MAX_BYTES = 500 * 1024 * 1024;
+let jobs = [];
+let selected = [];
 function message(text, kind="") { const el=$("message"); el.textContent=text; el.className="message show"+(kind?" "+kind:""); }
+function uploadMessage(text, kind="") { const el=$("upload-message"); el.textContent=text; el.className="message show"+(kind?" "+kind:""); }
 function show(view) { ["login-view","denied-view","admin-view"].forEach(id=>$(id).classList.toggle("hidden",id!==view)); }
 function isAdmin(user) { const meta=user?.app_metadata||{}; return meta.role==="admin"; }
 const dateLabel = value => value ? new Date(value).toLocaleString("nl-NL",{dateStyle:"medium",timeStyle:"short"}) : "—";
 const statusLabel = value => ({uploaded:"Ontvangen",queued:"In wachtrij",processing:"Bezig",review_required:"Controle nodig",ready:"Gereed",failed:"Mislukt"}[value] || value || "Onbekend");
-function cell(text) { const el=document.createElement("td"); el.textContent=text ?? "—"; el.style.cssText="padding:10px 8px;border-bottom:1px solid #edf0ec;vertical-align:middle"; return el; }
+function formatBytes(bytes) { if(bytes<1024*1024)return Math.round(bytes/1024)+" KB"; return (bytes/1024/1024).toFixed(bytes<100*1024*1024?1:0)+" MB"; }
+function safeName(name) { return name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g,"-").replace(/^-+|-+$/g,"").slice(-120)||"upload"; }
+function cell(text) { const el=document.createElement("td"); el.textContent=text??"—"; el.style.cssText="padding:10px 8px;border-bottom:1px solid #edf0ec;vertical-align:middle"; return el; }
 function messageRow(text) { const tr=document.createElement("tr"); const td=cell(text); td.colSpan=6; tr.append(td); return tr; }
-async function loadJobs() {
-  const summary=$("job-summary"), rows=$("job-rows");
-  summary.textContent="Uploads laden…";
-  rows.replaceChildren();
-  const {data,error}=await supabase.from("exam_ingest_jobs")
-    .select("id,original_filename,status,stage,progress,message,detected_metadata,created_at,updated_at,published_at")
-    .order("created_at",{ascending:false}).limit(100);
-  if(error) { summary.textContent="De uploads konden niet worden gelezen. Controleer de beheerderssessie en RLS."; rows.append(messageRow("Geen gegevens beschikbaar.")); return; }
-  const counts=data.reduce((acc,item)=>{acc[item.status]=(acc[item.status]||0)+1;return acc;},{});
-  summary.textContent=data.length+" uploads · "+Object.entries(counts).map(([key,count])=>count+" "+statusLabel(key).toLowerCase()).join(" · ");
-  if(!data.length) { rows.append(messageRow("Er zijn nog geen uploads ontvangen.")); return; }
-  for(const item of data) {
+function renderSelected() {
+  const list=$("file-list"); list.replaceChildren();
+  selected.forEach((file,index)=>{
+    const li=document.createElement("li"); li.style.margin="6px 0";
+    const name=document.createElement("span"); name.textContent=file.name+" · "+formatBytes(file.size)+" ";
+    const remove=document.createElement("button"); remove.type="button"; remove.className="btn secondary"; remove.style.padding="3px 8px"; remove.textContent="Verwijderen";
+    remove.addEventListener("click",()=>{selected.splice(index,1);renderSelected();});
+    li.append(name,remove); list.append(li);
+  });
+  $("upload").disabled=!selected.length; $("clear").disabled=!selected.length;
+  $("selection-note").textContent=selected.length?selected.length+" bestand(en) geselecteerd":"Nog geen bestanden geselecteerd";
+}
+function addFiles(files) {
+  const existing=new Set(selected.map(f=>f.name+"|"+f.size+"|"+f.lastModified));
+  for(const file of files) {
+    const ext=file.name.toLowerCase().split(".").pop();
+    if(!["pdf","zip"].includes(ext)||file.size<=0||file.size>MAX_BYTES) { uploadMessage("Overgeslagen: "+file.name+". Alleen PDF/ZIP tot 500 MB toegestaan.","warn"); continue; }
+    const key=file.name+"|"+file.size+"|"+file.lastModified;
+    if(!existing.has(key)){selected.push(file);existing.add(key);}
+  }
+  renderSelected();
+}
+function renderJobs() {
+  const rows=$("job-rows"); rows.replaceChildren();
+  const counts=jobs.reduce((acc,item)=>{acc[item.status]=(acc[item.status]||0)+1;return acc;},{});
+  $("job-summary").textContent=jobs.length+" uploads · "+Object.entries(counts).map(([key,count])=>count+" "+statusLabel(key).toLowerCase()).join(" · ");
+  if(!jobs.length){rows.append(messageRow("Er zijn nog geen uploads ontvangen."));return;}
+  for(const item of jobs) {
     const tr=document.createElement("tr");
     tr.append(cell(item.original_filename));
     const meta=item.detected_metadata||{};
-    const exam=[meta.level,meta.year,meta.period ? "tijdvak "+meta.period : null].filter(Boolean).join(" · ") || "Nog niet herkend";
-    tr.append(cell(exam));
+    tr.append(cell([meta.level,meta.year,meta.period?"tijdvak "+meta.period:null].filter(Boolean).join(" · ")||"Nog niet herkend"));
     tr.append(cell(statusLabel(item.status)+" · "+(item.stage||"")));
-    const progress=cell(Math.max(0,Math.min(100,Number(item.progress)||0))+"%");
-    tr.append(progress);
+    tr.append(cell(Math.max(0,Math.min(100,Number(item.progress)||0))+"%"));
     tr.append(cell(dateLabel(item.created_at)));
-    const action=document.createElement("td"); action.style.cssText="padding:8px;border-bottom:1px solid #edf0ec";
-    const button=document.createElement("button"); button.type="button"; button.className="btn secondary"; button.textContent="Logboek";
-    button.addEventListener("click",()=>loadEvents(item.id,item.original_filename));
-    action.append(button); tr.append(action); rows.append(tr);
+    const action=document.createElement("td"); action.style.cssText="padding:8px;border-bottom:1px solid #edf0ec;white-space:nowrap";
+    const log=document.createElement("button"); log.type="button"; log.className="btn secondary"; log.style.padding="7px 9px"; log.textContent="Logboek";
+    log.addEventListener("click",()=>loadEvents(item.id,item.original_filename)); action.append(log);
+    if(["uploaded","failed"].includes(item.status)) {
+      const inventory=document.createElement("button"); inventory.type="button"; inventory.className="btn secondary"; inventory.style.cssText="padding:7px 9px;margin-left:5px"; inventory.textContent="Inventariseer";
+      inventory.addEventListener("click",()=>runInventory(item)); action.append(inventory);
+    }
+    if(item.status==="failed") {
+      const retry=document.createElement("button"); retry.type="button"; retry.className="btn secondary"; retry.style.cssText="padding:7px 9px;margin-left:5px"; retry.textContent="Opnieuw klaarzetten";
+      retry.addEventListener("click",()=>retryJob(item)); action.append(retry);
+    }
+    const del=document.createElement("button"); del.type="button"; del.className="btn secondary"; del.style.cssText="padding:7px 9px;margin-left:5px;color:#9d3e42"; del.textContent="Verwijderen";
+    del.addEventListener("click",()=>deleteJob(item)); action.append(del);
+    tr.append(action); rows.append(tr);
   }
+}
+async function loadJobs() {
+  $("job-summary").textContent="Uploads laden…";
+  const {data,error}=await supabase.from("exam_ingest_jobs").select("*").order("created_at",{ascending:false}).limit(100);
+  if(error) { $("job-summary").textContent="De uploads konden niet worden gelezen. Controleer de beheerderssessie en RLS."; $("job-rows").replaceChildren(messageRow("Geen gegevens beschikbaar.")); return; }
+  jobs=data||[]; renderJobs();
 }
 async function loadEvents(jobId,filename) {
   const panel=$("job-events"), list=$("event-rows");
@@ -138,8 +192,100 @@ async function loadEvents(jobId,filename) {
   }
   panel.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
+async function uploadAll() {
+  const files=[...selected]; if(!files.length)return;
+  $("upload").disabled=true; $("clear").disabled=true;
+  let succeeded=0;
+  for(const file of files) {
+    $("selection-note").textContent="Uploaden: "+file.name;
+    const id=crypto.randomUUID(), path=id+"/"+safeName(file.name);
+    const mime=file.type||(file.name.toLowerCase().endsWith(".pdf")?"application/pdf":"application/zip");
+    try {
+      const {error:uploadError}=await supabase.storage.from(BUCKET).upload(path,file,{contentType:mime,upsert:false,cacheControl:"3600"});
+      if(uploadError)throw uploadError;
+      const {error:rowError}=await supabase.from("exam_ingest_jobs").insert({id,original_filename:file.name,storage_path:path,file_size_bytes:file.size,mime_type:mime,status:"uploaded",stage:"Upload ontvangen",progress:0,message:"Bestand staat in de beveiligde wachtruimte. Klaar voor inventarisatie."});
+      if(rowError) { await supabase.storage.from(BUCKET).remove([path]); throw rowError; }
+      succeeded++;
+    } catch(error) {
+      console.error("Upload mislukt",file.name,error);
+      uploadMessage("Upload mislukt voor "+file.name+": "+(error.message||"onbekende fout"),"error");
+    }
+    await loadJobs();
+  }
+  selected=[]; renderSelected();
+  $("selection-note").textContent=succeeded+" van "+files.length+" bestand(en) succesvol geüpload";
+  if(succeeded)uploadMessage(succeeded+" bestand(en) veilig opgeslagen. Ze staan klaar voor inventarisatie.");
+  $("upload").disabled=false; $("clear").disabled=false;
+}
+async function runInventory(job=null) {
+  const pending=job?[job]:jobs.filter(item=>["uploaded","failed"].includes(item.status));
+  if(!pending.length){uploadMessage("Er staan geen uploads klaar voor inventarisatie.","warn");return;}
+  const button=$("inventory"); button.disabled=true; let done=0,failed=0;
+  try {
+    for(const item of pending) {
+      $("selection-note").textContent="Inventariseren: "+item.original_filename;
+      const {data,error}=await supabase.functions.invoke("inventory-exam-upload",{body:{job_id:item.id}});
+      if(error||!data?.ok) { failed++; uploadMessage("Inventarisatie mislukt voor "+item.original_filename+": "+(data?.error||error?.message||"onbekende fout"),"error"); }
+      else done++;
+      await loadJobs();
+    }
+  } finally { button.disabled=false; $("selection-note").textContent="Inventarisatie afgerond: "+done+" geslaagd, "+failed+" mislukt."; }
+}
+async function retryJob(item) {
+  const {error}=await supabase.from("exam_ingest_jobs").update({status:"uploaded",stage:"Opnieuw aangeboden",progress:0,message:"Wacht op de verwerkingsmotor.",error_details:null,updated_at:new Date().toISOString()}).eq("id",item.id);
+  if(error){uploadMessage("Opnieuw klaarzetten mislukt: "+error.message,"error");return;}
+  uploadMessage("Upload opnieuw klaargezet."); await loadJobs();
+}
+async function deleteJob(item) {
+  if(!confirm("Deze upload en de bijbehorende logregels verwijderen?"))return;
+  const {error:storageError}=await supabase.storage.from(BUCKET).remove([item.storage_path]);
+  if(storageError){uploadMessage("Bestand kon niet worden verwijderd: "+storageError.message,"error");return;}
+  const {error}=await supabase.from("exam_ingest_jobs").delete().eq("id",item.id);
+  if(error){uploadMessage("Bestand is verwijderd uit opslag, maar de databasevermelding kon niet worden verwijderd: "+error.message,"error");return;}
+  uploadMessage("Upload en bijbehorende logregels verwijderd."); await loadJobs();
+}
+async function exportChatGPTPackage() {
+  const included=jobs.filter(item=>["opgaven","uitwerkbijlage"].includes(item.detected_metadata?.documentType));
+  if(!included.length){uploadMessage("Geen geïnventariseerde opgaven-PDF’s gevonden.","warn");return;}
+  const button=$("export-chatgpt"); button.disabled=true;
+  const zip=new JSZip(), manifest={createdAt:new Date().toISOString(),purpose:"Gratis ChatGPT-verwerking van biologie-examens",sourcePolicy:"Gebruik alleen opgaven en bijbehorende uitwerkbijlagen als bron. Correctievoorschriften zijn uitgesloten.",documents:[]};
+  const instructions=["# Verwerkingspakket BioScope","","Dit pakket bevat originele opgaven-PDF’s, eventuele uitwerkbijlagen en pagina-inventarisaties.","","## Verwerkingsregels","- Verwerk alle examenvragen: zowel open vragen als meerkeuzevragen, zonder uitzonderingen.","- Gebruik de originele PDF als enige bron voor vraagtekst, figuren, tabellen, bijschriften en afbeeldingen.","- Gebruik de inventarisatie als navigatiehulp; de PDF blijft leidend.","- Koppel contexten ook wanneer ze op eerdere pagina’s staan of tussen vragen van dezelfde groep voorkomen.","- Bewaar leesvolgorde en kolomstructuur; voeg alleen inhoudelijk bij elkaar horende fragmenten samen.","- Maak per vraag een overzicht van benodigde bronpagina’s en uitsneden. Neem bij twijfel liever te veel dan te weinig mee.","- Reconstructeer, herschrijf of genereer nooit exameninhoud of beeldmateriaal.","- Markeer twijfelgevallen met vraagnummer, PDF-pagina, reden en voorgestelde ruimere uitsnede.","- Controleer aantallen en nummering tegen de volledige PDF; sla geen open of meerkeuzevragen over.","- Publiceer niets. Lever conceptresultaten en onzekerheden op.","","Zie manifest.json voor bestanden en metadata."].join("\n");
+  zip.file("VERWERKINGSINSTRUCTIES.md",instructions);
+  try {
+    for(let i=0;i<included.length;i++) {
+      const item=included[i], meta=item.detected_metadata||{}, folder=safeName(item.original_filename.replace(/\.pdf$/i,""));
+      $("selection-note").textContent="Pakket samenstellen: "+(i+1)+"/"+included.length+" · "+item.original_filename;
+      const {data:pdf,error:pdfError}=await supabase.storage.from(BUCKET).download(item.storage_path);
+      if(pdfError||!pdf)throw pdfError||new Error("PDF-download gaf geen bestand terug");
+      zip.file("pdf/"+folder+".pdf",pdf);
+      if(meta.inventoryPath) {
+        const {data:inventory,error:inventoryError}=await supabase.storage.from(BUCKET).download(meta.inventoryPath);
+        if(inventoryError||!inventory)throw inventoryError||new Error("Inventarisatiebestand ontbreekt");
+        zip.file("inventaris/"+folder+".inventory.json",inventory);
+      }
+      manifest.documents.push({filename:item.original_filename,documentType:meta.documentType,level:meta.level??null,year:meta.year??null,period:meta.period??null,pageCount:meta.pageCount??null,pdfPath:"pdf/"+folder+".pdf",inventoryPath:meta.inventoryPath?"inventaris/"+folder+".inventory.json":null});
+    }
+    zip.file("manifest.json",JSON.stringify(manifest,null,2));
+    $("selection-note").textContent="ZIP-bestand comprimeren…";
+    const blob=await zip.generateAsync({type:"blob",compression:"STORE"},meta=>{$("selection-note").textContent="ZIP maken: "+Math.round(meta.percent)+"%";});
+    const url=URL.createObjectURL(blob),a=document.createElement("a"); a.href=url; a.download="bioscope-chatgpt-verwerkingspakket.zip"; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),60000);
+    uploadMessage("Verwerkingspakket gemaakt: "+manifest.documents.length+" PDF-bestanden. Geen AI-API gebruikt.");
+  } catch(error) { console.error(error); uploadMessage("Verwerkingspakket niet compleet: "+error.message,"error"); }
+  finally {button.disabled=false;}
+}
 $("refresh-jobs").addEventListener("click",loadJobs);
 $("close-events").addEventListener("click",()=>$("job-events").classList.add("hidden"));
+$("upload").addEventListener("click",uploadAll);
+$("clear").addEventListener("click",()=>{selected=[];renderSelected();});
+$("inventory").addEventListener("click",()=>runInventory());
+$("export-chatgpt").addEventListener("click",exportChatGPTPackage);
+const drop=$("drop");
+drop.addEventListener("click",()=>$("files").click());
+drop.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();$("files").click();}});
+$("files").addEventListener("change",event=>{addFiles(event.target.files);event.target.value="";});
+["dragenter","dragover"].forEach(name=>drop.addEventListener(name,event=>{event.preventDefault();drop.style.borderColor="#537b5b";}));
+["dragleave","drop"].forEach(name=>drop.addEventListener(name,event=>{event.preventDefault();drop.style.borderColor="#b9c9b8";}));
+drop.addEventListener("drop",event=>addFiles(event.dataTransfer.files));
 async function verify() {
   const { data, error } = await supabase.auth.getUser();
   if (error || !data.user) { show("login-view"); $("ingest-panel").classList.add("hidden"); return; }
@@ -167,7 +313,7 @@ $("reset-button").addEventListener("click", async () => {
   if(error) message("De herstelmail kon niet worden verstuurd.","error");
   else message("Als voor dit adres een account bestaat, wordt een herstelbericht verstuurd.");
 });
-async function signOut(){await supabase.auth.signOut();$("ingest-panel").classList.add("hidden");$("job-rows").replaceChildren();$("event-rows").replaceChildren();$("job-events").classList.add("hidden");show("login-view");message("Je bent uitgelogd.");}
+async function signOut(){await supabase.auth.signOut();$("ingest-panel").classList.add("hidden");$("job-rows").replaceChildren();$("event-rows").replaceChildren();$("job-events").classList.add("hidden");$("upload-message").className="message";$("upload-message").textContent="";jobs=[];selected=[];renderSelected();show("login-view");message("Je bent uitgelogd.");}
 $("signout-button").addEventListener("click",signOut); $("denied-signout").addEventListener("click",signOut);
 supabase.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){$("ingest-panel").classList.add("hidden");$("job-rows").replaceChildren();$("event-rows").replaceChildren();$("job-events").classList.add("hidden");show("login-view");}});
 verify().catch(()=>message("De aanmeldservice is tijdelijk niet bereikbaar.","error"));
