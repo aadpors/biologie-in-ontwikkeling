@@ -205,8 +205,10 @@ async function init(){
  if(afnameCode){$("login-panel").classList.add("hidden");$("teacher-view").classList.add("hidden");await startStudent();return;}
  $("login-panel").classList.remove("hidden");
  const {data}=await supabase.auth.getSession();session=data.session;
- if(session){$("teacher-view").classList.remove("hidden");$("logout").classList.remove("hidden");$("login-panel").querySelector("p").textContent="Aangemeld als "+session.user.email;await loadDatabase();await loadAssessments();}
- else setStatus("login-status","Meld je aan met het bestaande docentenaccount.");
+ if(session){
+  if(!["admin","teacher"].includes(session.user.app_metadata?.role)){setStatus("login-status","Dit account heeft geen BioScope-docentenrol. Vraag een beheerder om toegang.");return;}
+  $("teacher-view").classList.remove("hidden");$("logout").classList.remove("hidden");$("login-panel").querySelector("p").textContent="Aangemeld als "+session.user.email;await loadDatabase();await loadAssessments();
+ }else setStatus("login-status","Meld je aan met het bestaande docentenaccount.");
 }
 async function loadDatabase(){
  const response=await fetch(DATA_URL,{cache:"no-store"});if(!response.ok)throw new Error("Vraagdatabase niet beschikbaar ("+response.status+")");
