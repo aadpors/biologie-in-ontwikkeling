@@ -2382,7 +2382,8 @@ def generate_question_fragments(
                 cv_last_content_page
             )
             segments = []
-            extracted_text_parts: list[str] = []\n            bold_text_parts: list[str] = []
+            extracted_text_parts: list[str] = []
+            bold_text_parts: list[str] = []
 
             # Een CV-vraagstart mag nooit buiten het afgebakende
             # beoordelingsmodel vallen. Als een start door een verouderde
