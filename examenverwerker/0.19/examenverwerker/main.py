@@ -194,20 +194,10 @@ def _rubricering_assignment_error(assignment: dict[str, Any], taxonomy: dict[str
 _data_override = __import__("os").environ.get("EXAMENVERWERKER_DATA")
 DATA = Path(_data_override).resolve() if _data_override else resolve_shared_data_root(ROOT)
 
-# Herstel remote gegevens vóórdat Store de SQLite-database initialiseert.
-# Zo kan een lege tweede computer eerst de laatst bevestigde database en
-# bijbehorende examenbestanden ophalen. Bij twijfel blokkeert de herstelfunctie
-# alleen synchronisatie; lokaal gebruik blijft beschikbaar en niets wordt
-# stilzwijgend overschreven.
-try:
-    if get_github_sync_status(DATA).get("configured"):
-        restore_remote_data(DATA)
-except Exception:
-    _performance_startup_logger = logging.getLogger("examenverwerker.startup")
-    _performance_startup_logger.exception(
-        "Remote gegevenscontrole kon niet worden afgerond; lokale gegevens blijven behouden."
-    )
-
+# Remote herstel wordt pas na het starten van de HTTP-server op de
+# achtergrond uitgevoerd. Zo blijft de lokale interface bereikbaar wanneer
+# GitHub traag of tijdelijk onbereikbaar is. De synchronisatiewerker herstelt
+# eerst de remote basis en mag pas daarna uploaden.
 STORE = Store(DATA)
 app = FastAPI(title="Examenverwerker", version=__version__)
 
@@ -1007,15 +997,16 @@ def _build_visual_stitched_detector_proposals(
 
 @app.on_event("startup")
 def synchronise_pending_changes_on_startup():
-    """Controleer bij iedere start automatisch op nog niet gesynchroniseerde wijzigingen."""
+    """Herstel eerst remote gegevens en synchroniseer daarna op de achtergrond."""
     try:
-        # Alleen een bestaande, geldige configuratie start de achtergrondtaak.
-        # Een ontbrekende verbinding of GitHub-storing blokkeert lokaal gebruik niet.
+        # De worker start direct, maar voert het netwerkherstel buiten de
+        # server-startprocedure uit. restore_first voorkomt dat een lege of
+        # verouderde installatie vóór herstel naar GitHub kan uploaden.
         if get_github_sync_status(DATA).get("configured"):
-            start_background_sync(DATA, STORE)
+            start_background_sync(DATA, STORE, restore_first=True)
     except Exception:
         _performance_logger.exception(
-            "Automatische synchronisatie bij opstarten kon niet worden gestart."
+            "Automatische herstelcontrole bij opstarten kon niet worden gestart."
         )
 
 
@@ -2974,7 +2965,7 @@ def stitched_document_image(exam_id: str, document_type: str, filename: str):
     # en in de reviewdata opgenomen, maar kan de browser haar niet ophalen.
     if document_type not in {"uitwerkbijlage", "correctievoorschrift", "aanvulling_correctievoorschrift"} or filename != "exam-long.png":
         raise HTTPException(404, "Afbeelding niet gevonden.")
-    if not re.fullmatch(r"[a-f0-9]{12}", exam_id) or not STORE.get_exam(exam_id):
+    if not re.fullmatch(r"[a-f0-9]{12,32}", exam_id) or not STORE.get_exam(exam_id):
         raise HTTPException(404, "Examen niet gevonden.")
     path = DATA / "exams" / exam_id / "derived" / f"{document_type}_stitched" / filename
     if not path.is_file():
@@ -3157,11 +3148,29 @@ def save_stitched_document_review(exam_id: str, document_type: str, payload: dic
 @app.get("/api/stitched-opgaven-images/{exam_id}/{filename}")
 def stitched_opgaven_image(exam_id: str, filename: str):
     """Serveer uitsluitend de gegenereerde lange afbeelding van dit examen."""
-    if filename != "exam-long.png" or not re.fullmatch(r"[a-f0-9]{12}", exam_id):
+    if filename != "exam-long.png" or not re.fullmatch(r"[a-f0-9]{12,32}", exam_id):
         raise HTTPException(404, "Afbeelding niet gevonden.")
     if not STORE.get_exam(exam_id):
         raise HTTPException(404, "Examen niet gevonden.")
     path = DATA / "exams" / exam_id / "derived" / "opgaven_stitched" / filename
+    if not path.is_file():
+        # Afgeleide afbeeldingen kunnen ontbreken na herstel van de databank,
+        # een schone installatie of lokale opschoning. Bouw uitsluitend deze
+        # cache opnieuw op vanuit het onveranderde bron-PDF; raak reviews niet aan.
+        try:
+            exam = STORE.get_exam(exam_id)
+            if not exam:
+                raise HTTPException(404, "Examen niet gevonden.")
+            document = _document_for_type(exam, "opgaven")
+            source = DATA / document["relative_path"]
+            if not source.is_file() or STORE.sha256(source) != document["sha256"]:
+                raise HTTPException(404, "Bronbestand voor de examenafbeelding ontbreekt of is gewijzigd.")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            _load_or_build_stitched_exam(source, path, document["sha256"])
+        except HTTPException:
+            raise
+        except (OSError, ValueError, RuntimeError, KeyError) as exc:
+            raise HTTPException(422, f"De examenafbeelding kon niet opnieuw worden opgebouwd: {exc}") from exc
     if not path.is_file():
         raise HTTPException(404, "Afbeelding niet gevonden.")
     return FileResponse(path, media_type="image/png", headers={"Cache-Control": "no-store"})
@@ -5617,7 +5626,7 @@ def configure_github_sync(payload: dict):
         # upload vanaf een computer die nog geen synchronisatiebasis heeft.
         save_github_sync_configuration(
             DATA,
-            payload.get("repository", ""),
+            payload.get("repository", "aadpors/biologie-in-ontwikkeling"),
             payload.get("token", ""),
             payload.get("branch", DEFAULT_BRANCH),
         )

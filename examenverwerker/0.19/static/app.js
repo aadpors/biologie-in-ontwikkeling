@@ -5,6 +5,8 @@
  * verdwijnen metadata of voortgang niet wanneer de browser wordt vernieuwd.
  */
 const state = { examId: null, exam: null, workflow: [] };
+// Een afgerond remote herstel wordt één keer per herstelsessie zichtbaar gemaakt in de bibliotheek.
+let githubLibraryRefreshAfterRestore = false;
 // Houd de gekozen PDF-bestanden los van de native file-input bij; zo kan de gebruiker
 // meerdere selectierondes combineren en afzonderlijke bestanden weer verwijderen.
 let selectedImportFiles = [];
@@ -2066,6 +2068,7 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
   // als de andere documenten. Geef deze stap een eigen klasse zodat het
   // afbeeldingsvenster hoog genoeg blijft en zelfstandig verticaal kan scrollen.
   panel.classList.toggle('supplement-fragments-stage', documentType === 'aanvulling_correctievoorschrift');
+  panel.classList.toggle('opgaven-fragments-stage', documentType === 'opgaven');
   panel.innerHTML = '<p class="muted">Het document wordt samengevoegd tot één lange afbeelding…</p>';
   // Dezelfde werkruimte wordt gebruikt voor opgaven en uitwerkbijlage.
   // Alleen de API-route en toegestane fragmentsoort verschillen.
@@ -2135,7 +2138,7 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
       ${result.selection_warning ? `<div class="selection-recovery-block"><p id="selectionRecoveryWarning" class="form-error">${escapeHtml(result.selection_warning)}</p>${result.selections?.length ? '<div class="review-actions"><button class="quiet" id="resetStitchedSelections" type="button">Oude grenzen wissen en opnieuw detecteren</button></div>' : ''} </div>` : ''}
       <div class="stitched-workspace">
         <section class="stitched-view"><div class="stitched-toolbar"><button class="quiet" id="beginFragment">Nieuw fragment selecteren</button><span id="selectionHint" class="muted">Kies ‘Nieuw fragment selecteren’.</span><span id="stitchedSaveStatus" class="muted" role="status">Opgeslagen versie geladen</span></div>
-          <div class="stitched-image-scroll" id="stitchedImageScroll"><div class="stitched-image-wrap" id="stitchedImageWrap"><img id="stitchedImage" src="${result.image_url}" alt="Samengevoegd examen"><div id="stitchedOverlay" class="stitched-overlay"></div></div></div>
+          <div class="stitched-image-scroll" id="stitchedImageScroll"><div class="stitched-image-wrap" id="stitchedImageWrap"><img id="stitchedImage" alt="Samengevoegd examen"><div id="stitchedOverlay" class="stitched-overlay"></div></div><p id="stitchedImageLoadError" class="form-error" role="status" hidden>De lange examenafbeelding kon niet worden geladen. Vernieuw de stap; als dit blijft gebeuren, controleer dan de afbeeldingsroute.</p></div>
         </section>
         <aside class="stitched-inspector">
             <div class="stitched-inspector-heading">
@@ -2162,6 +2165,22 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
         : `Leerlaag: ${learning.question_start_examples} vraagstartvoorbeelden, ${learning.fragment_boundary_examples} grenscorrecties en ${learning.context_group_examples} contextcorrecties opgeslagen. Nog geen leerregel actief (minimaal 5 voorbeelden per kenmerk).`;
     }).catch(() => { const badge = $('#fragmentLearningStatus'); if (badge) badge.textContent = 'Leerstatus tijdelijk niet beschikbaar.'; });
     const img = $('#stitchedImage');
+    const imageLoadError = $('#stitchedImageLoadError');
+    // Laad de gegenereerde PNG expliciet ná het opbouwen van de review.
+    // Een fingerprint voorkomt dat een eerder mislukte of verouderde URL uit
+    // de browsercache wordt hergebruikt. Toon een concrete melding bij 404/netwerkfout.
+    img.addEventListener('load', () => {
+      if (imageLoadError) imageLoadError.hidden = true;
+    }, {once: true});
+    img.addEventListener('error', () => {
+      if (imageLoadError) {
+        imageLoadError.hidden = false;
+        imageLoadError.textContent = 'De examenafbeelding kon niet worden geladen (' + img.currentSrc + '). De fragmentgegevens zijn niet gewijzigd. Vernieuw de stap en probeer opnieuw.';
+      }
+    });
+    const imageUrl = new URL(result.image_url, window.location.href);
+    imageUrl.searchParams.set('image', result.stitched_image_sha256 || result.document_sha256 || 'refresh');
+    img.src = imageUrl.toString();
     const wrap = $('#stitchedImageWrap');
     const imageScroll = $('#stitchedImageScroll');
     const overlay = $('#stitchedOverlay');
@@ -3974,19 +3993,33 @@ async function refreshGithubSyncStatus() {
   if (!statusTarget) return;
   try {
     const status = await api('/api/sync/status');
+    // De statuspoll kan de korte hersteltransitie missen. Het blijvende
+    // remote_data_status='restored' is daarom de bron voor de eenmalige
+    // bibliotheekverversing. Bij een volgende herstelpoging reset 'checking'
+    // deze vlag. Buiten de bibliotheek verversen we later via showLibrary().
+    if (status.remote_data_status !== 'restored') {
+      githubLibraryRefreshAfterRestore = false;
+    } else if (!githubLibraryRefreshAfterRestore) {
+      githubLibraryRefreshAfterRestore = true;
+      const libraryView = $('#libraryView');
+      if (libraryView && !libraryView.hidden) await loadLibrary();
+    }
     const badge = $('#githubSyncBadge');
     const nowButton = $('#githubSyncNow');
-    const repoInput = $('#githubSyncRepository');
-    const branchInput = $('#githubSyncBranch');
-    if (repoInput && status.repository && !repoInput.value) repoInput.value = status.repository;
-    if (branchInput && status.branch) branchInput.value = status.branch;
+    const tokenField = $('#githubSyncTokenField');
+    const tokenHelp = $('#githubSyncTokenHelp');
+    const tokenRejected = status.last_status === 'error'
+      && /token|toegang|401|403|credential/i.test(status.last_message || '');
+    const needsToken = !status.configured || tokenRejected;
+    if (tokenField) tokenField.hidden = !needsToken;
+    if (tokenHelp) tokenHelp.hidden = !needsToken;
     if (badge) {
       badge.textContent = status.remote_data_status === 'unavailable'
         ? 'Wacht op verbinding'
         : (status.restore_blocked
           ? 'Herstel geblokkeerd'
           : (status.running
-            ? 'Bezig'
+            ? (status.last_status === 'restoring' ? 'Herstellen' : 'Bezig')
             : (status.last_status === 'error' ? 'Fout' : (status.configured ? 'Verbonden' : 'Niet ingesteld'))));
       badge.classList.toggle('status-pill-success', Boolean(status.configured && !status.running && status.last_status !== 'error' && !status.restore_blocked));
     }
@@ -3994,7 +4027,7 @@ async function refreshGithubSyncStatus() {
 
     const details = [];
     if (status.repository) details.push(status.repository + '/' + status.branch);
-    if (status.running && status.last_status === 'retrying') details.push(status.last_message);
+    if (status.running && (status.last_status === 'retrying' || status.last_status === 'restoring')) details.push(status.last_message);
     else if (status.running) details.push('Synchronisatie loopt op de achtergrond.');
     else if (status.restore_blocked && status.remote_data_message) details.push(status.remote_data_message);
     else if (status.last_message) details.push(status.last_message);
@@ -4014,9 +4047,11 @@ async function refreshGithubSyncStatus() {
       progressBox.hidden = total <= 0;
       if (progressBar) progressBar.value = Number(status.progress_percent || 0);
       if (progressLabel) {
-        progressLabel.textContent = `${Number(status.completed_files || 0)} van ${total} bestanden (${Number(status.progress_percent || 0)}%)`;
+        const restoring = status.last_status === 'restoring';
+        progressLabel.textContent = `${Number(status.completed_files || 0)} van ${total} bestanden ${restoring ? 'hersteld' : 'gesynchroniseerd'} (${Number(status.progress_percent || 0)}%)`;
       }
       if (progressDetail) {
+        const restoring = status.last_status === 'restoring';
         const uploadedMb = (Number(status.uploaded_bytes || 0) / 1048576).toFixed(1);
         const totalMb = (Number(status.total_bytes || 0) / 1048576).toFixed(1);
         const remaining = Number(status.remaining_files || 0);
@@ -4027,7 +4062,7 @@ async function refreshGithubSyncStatus() {
           ? `Bezig met: ${String(status.current_file).split('/').pop()}`
           : '';
         progressDetail.textContent = [
-          `${uploadedMb} van ${totalMb} MB`,
+          `${uploadedMb} van ${totalMb} MB ${restoring ? 'opgehaald' : 'geüpload'}`,
           `${remaining} resterend`,
           batch,
           current,
@@ -4062,8 +4097,8 @@ function setupGithubSync() {
         method: 'POST',
         headers: {'Content-Type':'application/json'},
         body: JSON.stringify({
-          repository: $('#githubSyncRepository').value.trim(),
-          branch: $('#githubSyncBranch').value.trim() || 'bouw/examenverwerker-0.19-voorzichtig',
+          repository: 'aadpors/biologie-in-ontwikkeling',
+          branch: 'bouw/examenverwerker-0.19-voorzichtig',
           token: $('#githubSyncToken').value
         })
       });

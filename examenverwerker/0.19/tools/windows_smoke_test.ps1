@@ -9,7 +9,13 @@ $ErrorActionPreference = 'Stop'
 $appRoot = Split-Path -Parent $PSScriptRoot
 # Houd de verwachte pakketversie op één plek, zodat een versie-update niet
 # ongemerkt een verouderde controle achterlaat.
-$expectedVersion = '0.19.39'
+$versionFile = Join-Path $appRoot 'examenverwerker\__init__.py'
+$versionSource = Get-Content -LiteralPath $versionFile -Raw -Encoding UTF8
+$versionMatch = [regex]::Match($versionSource, '__version__\s*=\s*"(?<version>\d+\.\d+\.\d+)"')
+if (-not $versionMatch.Success) {
+    throw "Kan de canonieke applicatieversie niet lezen uit $versionFile"
+}
+$expectedVersion = $versionMatch.Groups['version'].Value
 $testData = Join-Path $appRoot 'test-data'
 $stdoutLog = Join-Path $env:RUNNER_TEMP 'examenverwerker-windows-smoke.stdout.log'
 $stderrLog = Join-Path $env:RUNNER_TEMP 'examenverwerker-windows-smoke.stderr.log'

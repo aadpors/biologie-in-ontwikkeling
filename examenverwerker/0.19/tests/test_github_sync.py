@@ -9,6 +9,7 @@ from __future__ import annotations
 import base64
 import gzip
 import hashlib
+from io import BytesIO
 import json
 import sqlite3
 import tempfile
@@ -22,6 +23,7 @@ from PIL import Image
 
 from examenverwerker.github_sync import (
     DEFAULT_BRANCH,
+    DEFAULT_REPOSITORY,
     MAX_PARALLEL_BLOBS,
     _branch_head,
     _commit_batch,
@@ -33,6 +35,9 @@ from examenverwerker.github_sync import (
     _source_markdown,
     _background,
     _download_manifest_file,
+    _download_blob,
+    _is_transient_github_error,
+    _write,
     restore_remote_data,
     get_status,
     STATE,
@@ -40,6 +45,40 @@ from examenverwerker.github_sync import (
     GitHubSyncError,
 )
 from examenverwerker.storage import Store
+
+
+class AtomicFileWriteTests(unittest.TestCase):
+    def test_write_retries_windows_permission_error(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / ".github-sync-status.json"
+            real_replace = __import__("os").replace
+            attempts = {"count": 0}
+
+            def replace_with_temporary_lock(source, destination):
+                attempts["count"] += 1
+                if attempts["count"] < 3:
+                    raise PermissionError(5, "Access is denied")
+                return real_replace(source, destination)
+
+            with patch("examenverwerker.github_sync.os.replace", side_effect=replace_with_temporary_lock):
+                _write(target, {"progress": 42})
+
+            self.assertEqual(json.loads(target.read_text(encoding="utf-8")), {"progress": 42})
+            self.assertEqual(attempts["count"], 3)
+            self.assertEqual(list(Path(temporary).glob("*.tmp")), [])
+
+    def test_concurrent_writes_use_unique_temporary_files(self):
+        import concurrent.futures
+
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / ".github-sync-status.json"
+            values = [{"writer": index, "payload": "x" * 1000} for index in range(24)]
+            with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+                list(pool.map(lambda value: _write(target, value), values))
+
+            saved = json.loads(target.read_text(encoding="utf-8"))
+            self.assertIn(saved, values)
+            self.assertEqual(list(Path(temporary).glob("*.tmp")), [])
 
 
 class GitHubSyncSnapshotTests(unittest.TestCase):
@@ -461,6 +500,43 @@ class ChunkDownloadTests(unittest.TestCase):
         self.assertEqual(download.call_count, 2)
 
 
+class RawGitHubDownloadTests(unittest.TestCase):
+    def test_public_commit_blob_uses_raw_cdn_without_blob_api_call(self):
+        payload = b"herstelbestand"
+        commit = "a" * 40
+        entry = {
+            "sha": "dummy-blob-sha",
+            "path": "examenverwerker/0.19/synced-data/exams/test/sources/test.pdf",
+            "size": len(payload),
+        }
+        with patch(
+            "examenverwerker.github_sync.urllib.request.urlopen",
+            return_value=BytesIO(payload),
+        ) as raw_download, patch(
+            "examenverwerker.github_sync._request"
+        ) as api_request:
+            result = _download_blob("token", DEFAULT_REPOSITORY, entry, ref=commit)
+
+        self.assertEqual(result, payload)
+        self.assertIn(commit, raw_download.call_args.args[0].full_url)
+        api_request.assert_not_called()
+
+    def test_raw_network_failure_is_retryable(self):
+        entry = {
+            "sha": "dummy-blob-sha",
+            "path": "examenverwerker/0.19/synced-data/exams/test/sources/test.pdf",
+            "size": 14,
+        }
+        with patch(
+            "examenverwerker.github_sync.urllib.request.urlopen",
+            side_effect=urllib.error.URLError("offline"),
+        ):
+            with self.assertRaises(GitHubSyncError) as raised:
+                _download_blob("token", DEFAULT_REPOSITORY, entry, ref="a" * 40)
+
+        self.assertTrue(_is_transient_github_error(raised.exception))
+
+
 class RemoteRestoreSafetyTests(unittest.TestCase):
     def _legacy_manifest(self):
         return {"schema_version": "1.0", "files": []}
@@ -871,8 +947,16 @@ class FragmentRecoveryMappingTests(unittest.TestCase):
 
 
 class GitHubSyncValidationTests(unittest.TestCase):
-    def test_sync_default_is_the_explicit_development_branch(self):
+    def test_sync_defaults_are_the_fixed_repository_and_development_branch(self):
+        self.assertEqual(DEFAULT_REPOSITORY, "aadpors/biologie-in-ontwikkeling")
         self.assertEqual(DEFAULT_BRANCH, "bouw/examenverwerker-0.19-voorzichtig")
+
+    def test_empty_configuration_uses_the_fixed_repository_and_branch(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            result = get_status(Path(temporary))
+        self.assertEqual(result["repository"], DEFAULT_REPOSITORY)
+        self.assertEqual(result["branch"], DEFAULT_BRANCH)
+        self.assertFalse(result["configured"])
 
     def test_old_main_configuration_is_not_reported_as_sync_ready(self):
         with tempfile.TemporaryDirectory() as temporary:

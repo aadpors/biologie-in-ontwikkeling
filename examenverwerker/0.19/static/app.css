@@ -1420,3 +1420,29 @@
   background: var(--surface-muted, #f8fafc);
   border-radius: 0 .35rem .35rem 0;
 }
+
+
+/* Stap 3 opgaven: behoud een volwaardig leesvenster voor de lange stitch.
+   Deze regel is uitsluitend actief bij het opgavenboekje; andere documentstappen
+   en de bestaande fragment-/selectielogica blijven onaangeroerd. */
+.stage-panel.opgaven-fragments-stage .stitched-view {
+  min-height: 0;
+  height: auto;
+}
+.stage-panel.opgaven-fragments-stage .stitched-image-scroll {
+  display: block;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  height: clamp(480px, 80vh, 1000px) !important;
+  min-height: 480px !important;
+  max-height: none !important;
+  overflow-x: auto !important;
+  overflow-y: scroll !important;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.stage-panel.opgaven-fragments-stage .stitched-image-wrap,
+.stage-panel.opgaven-fragments-stage .stitched-image-wrap img {
+  height: auto !important;
+  max-height: none !important;
+}

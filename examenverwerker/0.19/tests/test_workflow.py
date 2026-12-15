@@ -1117,5 +1117,43 @@ class WorkflowApplicationTests(unittest.TestCase):
         self.assertEqual(self.client.delete("/api/exams/aaaaaaaaaaaa").status_code, 404)
 
 
+    def test_stitched_opgaven_image_route_accepts_legacy_20_character_exam_id(self):
+        """Bestaande examens met een 20-tekens-ID moeten hun stitchafbeelding kunnen herstellen."""
+        exam_id = "04315bb45dd3ca224cf1"
+        exam_dir = main.DATA / "exams" / exam_id / "sources"
+        exam_dir.mkdir(parents=True)
+        pdf_path = exam_dir / "opgaven.pdf"
+
+        document = fitz.open()
+        document.new_page()  # Voorblad
+        page = document.new_page()
+        page.insert_text((70, 100), "Vraag 1: beschrijf de functie van het celmembraan.")
+        document.save(pdf_path)
+        document.close()
+
+        relative_path = str(pdf_path.relative_to(main.DATA)).replace("\\\\", "/")
+        main.STORE.create_exam(exam_id, "VWO 2026 test", [{
+            "filename": "opgaven.pdf",
+            "relative_path": relative_path,
+            "sha256": main.STORE.sha256(pdf_path),
+            "metadata": {},
+            "page_count": 2,
+        }])
+        main.STORE.confirm_metadata(exam_id, {
+            "subject": "biologie",
+            "level": "vwo",
+            "year": 2026,
+            "period": 2,
+            "document_types": {"opgaven.pdf": "opgaven"},
+        })
+
+        response = self.client.get(
+            f"/api/stitched-opgaven-images/{exam_id}/exam-long.png",
+            params={"image": "dcd9377d577e01639fb1fe8f83499d7a4c091f1bc5b74c5112781e7042a35614"},
+        )
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertTrue(response.content.startswith(b"\x89PNG\r\n\x1a\n"))
+
+
 if __name__ == "__main__":
     unittest.main()

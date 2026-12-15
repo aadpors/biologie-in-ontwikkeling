@@ -1,0 +1,1038 @@
+{
+  "source_commit": "6557e7d4b8d6d91501695779030fb8d61216757a",
+  "source_file": "examenoefenen.html",
+  "keys": {
+    "vw24t1-open-1": {
+      "correct": [
+        "right",
+        "right",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw24t1-open-7": {
+      "correct": [
+        "left",
+        "right",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha24t1-open-8": {
+      "correct": [
+        "right",
+        "left",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha24t1-open-11": {
+      "correct": [
+        "left",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw24t1-open-12": {
+      "correct": [
+        "right",
+        "left",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw24t1-open-14": {
+      "correct": [
+        "right",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw24t1-open-16": {
+      "correct": [
+        "right",
+        "right",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw24t1-open-21": {
+      "correct": [
+        "right",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha24t1-open-25": {
+      "correct": [
+        "left",
+        "right",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw24t1-open-31": {
+      "correct": [
+        "left",
+        "right",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha24t1-open-44": {
+      "correct": [
+        "right",
+        "left",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw24t2-open-2": {
+      "correct": [
+        "right",
+        "right",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw24t2-open-4": {
+      "correct": [
+        "right",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha24t2-open-8": {
+      "correct": [
+        "right",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw24t2-open-12": {
+      "correct": [
+        "right",
+        "right",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha24t2-open-14": {
+      "correct": [
+        "right",
+        "left",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw24t2-open-15": {
+      "correct": [
+        "right",
+        "right",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha24t2-open-17": {
+      "correct": [
+        "left",
+        "right",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw24t2-open-21": {
+      "correct": [
+        "left",
+        "right",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw24t2-open-26": {
+      "correct": [
+        "left",
+        "right",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha24t2-open-28": {
+      "correct": [
+        "left",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw24t2-open-30": {
+      "correct": [
+        "right",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw25t1-open-1": {
+      "correct": [
+        "left",
+        "right",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha25t1-open-4": {
+      "correct": [
+        "right",
+        "right",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw25t1-open-7": {
+      "correct": [
+        "left",
+        "right",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw25t1-open-12": {
+      "correct": [
+        "left",
+        "right",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw25t1-open-14": {
+      "correct": [
+        "right",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha25t1-open-21": {
+      "correct": [
+        "right",
+        "left",
+        "left",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw25t1-open-23": {
+      "correct": [
+        "right",
+        "left",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw25t1-open-25": {
+      "correct": [
+        "left",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha25t1-open-26": {
+      "correct": [
+        "right",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha25t1-open-33": {
+      "correct": [
+        "left",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw25t1-open-36": {
+      "correct": [
+        "right",
+        "right",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha25t2-open-5": {
+      "correct": [
+        "right",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw25t2-open-8": {
+      "correct": [
+        "right",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw25t2-open-18": {
+      "correct": [
+        "left",
+        "right",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw25t2-open-26": {
+      "correct": [
+        "right",
+        "right",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha25t2-open-29": {
+      "correct": [
+        "right",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw25t2-open-30": {
+      "correct": [
+        "left",
+        "right",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw25t2-open-31": {
+      "correct": [
+        "right",
+        "right",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha25t2-open-32": {
+      "correct": [
+        "right",
+        "right",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw25t2-open-32": {
+      "correct": [
+        "left",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha25t2-open-36": {
+      "correct": [
+        "left",
+        "right",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw25t2-open-38": {
+      "correct": [
+        "left",
+        "right",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha25t2-open-39": {
+      "correct": [
+        "right",
+        "right",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha26t1-open-2": {
+      "correct": [
+        "left",
+        "right",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw26t1-open-6": {
+      "correct": [
+        "right",
+        "right",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha26t1-open-12": {
+      "correct": [
+        "right",
+        "right",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw26t1-open-27": {
+      "correct": [
+        "left",
+        "right",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha26t1-open-36": {
+      "correct": [
+        "left",
+        "right",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw26t1-open-38": {
+      "correct": [
+        "left",
+        "left",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw26t1-open-39": {
+      "correct": [
+        "right",
+        "right",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw26t1-open-41": {
+      "correct": [
+        "left",
+        "right",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha26t2-open-6": {
+      "correct": [
+        "left",
+        "right",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw26t2-open-9": {
+      "correct": [
+        "right",
+        "left",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw26t2-open-12": {
+      "correct": [
+        "left",
+        "right",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha26t2-open-15": {
+      "correct": [
+        "left",
+        "right",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw26t2-open-18": {
+      "correct": [
+        "right",
+        "left",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha26t2-open-19": {
+      "correct": [
+        "right",
+        "left",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw26t2-open-19": {
+      "correct": [
+        "right",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha26t2-open-22": {
+      "correct": [
+        "left",
+        "right",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw26t2-open-23": {
+      "correct": [
+        "right",
+        "right",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha26t2-open-24": {
+      "correct": [
+        "right",
+        "right",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw26t2-open-26": {
+      "correct": [
+        "left",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha26t2-open-30": {
+      "correct": [
+        "left",
+        "right",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw26t2-open-32": {
+      "correct": [
+        "left",
+        "right",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "vw26t2-open-36": {
+      "correct": [
+        "left",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha26t2-open-38": {
+      "correct": [
+        "left",
+        "right",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha26t2-open-40": {
+      "correct": [
+        "right",
+        "left",
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha26t2-open-45": {
+      "correct": [
+        "right",
+        "left",
+        "right"
+      ],
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    },
+    "ha26t2-open-28": {
+      "correct": [
+        "left"
+      ],
+      "scoreMap": [
+        0,
+        1
+      ],
+      "requiresExplanation": true,
+      "source": "CvTE correction scheme"
+    },
+    "ha26t1-open-29": {
+      "correct": [
+        "left",
+        "right",
+        "left",
+        "left"
+      ],
+      "scoreGroups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "scoreMap": [
+        0,
+        1,
+        2
+      ],
+      "source": "CvTE correction scheme"
+    }
+  },
+  "aliases": {
+    "vw25-14": "vw25t1-open-14",
+    "vw25t2-8": "vw25t2-open-8",
+    "ha24-8": "ha24t1-open-8",
+    "vw24-1": "vw24t1-open-1",
+    "vw24t2-2": "vw24t2-open-2"
+  }
+}

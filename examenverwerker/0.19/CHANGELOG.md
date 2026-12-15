@@ -1,4 +1,53 @@
-# Examenverwerker 0.19.39
+# Examenverwerker 0.19.45
+
+## 0.19.45 — ontbrekende lange examenafbeelding automatisch herstellen
+
+- Als de gegenereerde `exam-long.png` ontbreekt, bouwt de afbeeldingsroute deze opnieuw op vanuit het oorspronkelijke opgaven-PDF.
+- Controleer vóór herbouw de bronhash; bij een ontbrekend of gewijzigd bronbestand wordt geen oude of onjuiste afbeelding getoond.
+- De herstelactie wijzigt geen fragmentselecties, opgeslagen grenzen of reviewgegevens.
+- Voeg een regressiecontract toe voor deze herstelroute.
+
+## 0.19.44
+
+## 0.19.44 — groter leesvenster voor vraagfragmenten opgaven
+
+- Vergroot uitsluitend het scrollvenster van stap 3 opgaven naar 80% van de schermhoogte, met een bruikbare minimumhoogte van 480 px.
+- Behoud de natuurlijke afbeeldingshoogte en de bestaande bronafbeelding, fragmentcoördinaten en selectielogica.
+- Voeg een regressietest toe voor de minimale en responsieve hoogte van het leesvenster.
+- Ververs de examenbibliotheek automatisch zodra remote herstel is afgerond; voeg een test toe die herhaald verversen voorkomt.
+
+## 0.19.43 — herstel afbeeldingsweergave stap 3
+
+- Laad de lange opgavenafbeelding opnieuw met een inhoudsvingerafdruk om verouderde browsercache te vermijden.
+- Toon een concrete foutmelding met afbeeldings-URL wanneer de PNG niet geladen kan worden.
+- Voeg regressietests toe voor de afbeeldingsroute en browserlaadfout.
+
+# Examenverwerker 0.19.42
+
+## 0.19.42 — betrouwbare statusopslag tijdens parallelle synchronisatie
+
+- Schrijf status- en checkpointbestanden met unieke tijdelijke bestanden in dezelfde map; voorkom botsingen op de vaste `.tmp`-naam.
+- Serialiseer lokale bestandsvervangingen en probeer tijdelijke Windows-toegangsfouten opnieuw voordat de fout wordt gemeld.
+- Voeg regressietests toe voor gelijktijdige statusupdates en tijdelijke `WinError 5`-blokkades.
+
+# Examenverwerker 0.19.41
+
+## 0.19.41 — herstel van de bestaande examendataset zichtbaar en efficiënter
+- Download bestanden uit de openbare repository via commitvaste raw-URL's in plaats van voor ieder bestand de GitHub JSON-blob-API aan te roepen; dit vermijdt de API-limiet en onnodige Base64-overhead.
+- Haal examenbestanden op met maximaal acht gelijktijdige downloads en bewaar per bestand een controleerbare SHA-256-validatie; tijdelijke netwerkfouten worden automatisch opnieuw geprobeerd.
+- Toon tijdens remote herstel de fase, het aantal herstelde bestanden, percentage, overdracht en het actuele bestand in de synchronisatie-interface.
+- Houd de herstelstatus gescheiden van uploadstatus en blokkeer uploads totdat de remote database en bestanden veilig zijn gecontroleerd.
+
+## 0.19.41 — lokale server start onafhankelijk van GitHub-herstel
+- Start de lokale webserver direct; de controle en het herstel van de GitHub-dataset lopen daarna op de achtergrond.
+- Initialiseer de opslaglaag opnieuw nadat een remote database is hersteld, zodat schema-migraties op de herstelde database worden uitgevoerd.
+- Voer bij iedere applicatiestart eerst een remote herstelcontrole uit voordat automatische synchronisatie mag uploaden.
+- Houd synchronisatie geblokkeerd zolang een tijdelijke herstelstoring niet is opgelost. Bij netwerkproblemen worden herstel en synchronisatie via de bestaande retryprocedure hervat.
+- Toon herstel- en synchronisatiestatus in de interface terwijl de achtergrondcontrole loopt; lokaal werken blijft beschikbaar.
+- Werk de Windows-startcontrole, smoke-test, portable build en versiecontracttests bij naar 0.19.41.
+- Houd de eenmalige hersteltool en haar versiecontrole gelijk aan de portable programmaversie.
+- Behoud de lokale database en examenbestanden bij conflicten of onbereikbare GitHub-data; er wordt niets stilzwijgend overschreven.
+
 
 ## 0.19.39 — syllabusgestuurde rubricering en automatische BioScope-publicatie
 - Na volledige docentcontrole en expliciete publicatieactie wordt het examen via de synchronisatiebranch automatisch gevalideerd en aan de online BioScope-oefenmodule toegevoegd.

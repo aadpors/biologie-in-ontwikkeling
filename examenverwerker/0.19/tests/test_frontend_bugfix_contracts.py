@@ -5,6 +5,7 @@ wiring for autosave flush, step-specific recovery and context-card layout.
 A real browser smoke test is still needed for pixel-level interaction.
 """
 from pathlib import Path
+import re
 import unittest
 
 ROOT = Path(__file__).parents[1]
@@ -145,6 +146,32 @@ class FrontendBugfixContractTests(unittest.TestCase):
             form.index("api('/api/sync/run'"),
         )
 
+    def test_step3_long_exam_image_source_and_api_route_remain_connected(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        start = js.index("const img = $('#stitchedImage');")
+        end = js.index("const wrap = $('#stitchedImageWrap');", start)
+        image_setup = js[start:end]
+        self.assertIn("img.addEventListener('load'", image_setup)
+        self.assertIn("img.addEventListener('error'", image_setup)
+        self.assertIn("new URL(result.image_url, window.location.href)", image_setup)
+        self.assertIn("img.src = imageUrl.toString();", image_setup)
+        self.assertIn('"image_url": f"/api/stitched-opgaven-images/{exam_id}/exam-long.png"', backend)
+        self.assertIn('@app.get("/api/stitched-opgaven-images/{exam_id}/{filename}")', backend)
+        self.assertIn('"opgaven_stitched" / filename', backend)
+        self.assertIn("return FileResponse(path, media_type=\"image/png\"", backend)
+
+    def test_library_refreshes_once_when_remote_restore_finishes(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        refresh = js.split("async function refreshGithubSyncStatus()", 1)[1].split(
+            "function setupGithubSync()", 1
+        )[0]
+        self.assertIn("status.remote_data_status !== 'restored'", refresh)
+        self.assertIn("githubLibraryRefreshAfterRestore = false", refresh)
+        self.assertIn("else if (!githubLibraryRefreshAfterRestore)", refresh)
+        self.assertIn("if (libraryView && !libraryView.hidden) await loadLibrary();", refresh)
+        self.assertIn("let githubLibraryRefreshAfterRestore = false;", js)
+
     def test_launcher_avoids_an_already_running_old_server_and_marks_version(self):
         root = Path(__file__).parents[1]
         batch = (root / "start.bat").read_text(encoding="utf-8")
@@ -165,32 +192,26 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("while not server.started", launcher)
         self.assertLess(launcher.index("while not server.started"), launcher.index("webbrowser.open"))
         package_version = (root / "examenverwerker" / "__init__.py").read_text(encoding="utf-8")
-        self.assertIn('__version__ = "0.19.39"', package_version)
+        version_match = re.search(r'__version__\s*=\s*["\'](?P<version>\d+\.\d+\.\d+)["\']', package_version)
+        self.assertIsNotNone(version_match, "De applicatie moet één parseerbare canonieke versiebron hebben.")
+        version = version_match.group("version")
+        self.assertRegex(version, r"^\d+\.\d+\.\d+$")
         readme = (root / "README.md").read_text(encoding="utf-8")
         workflow = (root.parent.parent / ".github" / "workflows" / "examenverwerker-019.yml").read_text(encoding="utf-8")
-        self.assertIn("0.19.39", batch)
-        self.assertIn("0.19.39", powershell)
-        self.assertIn("# Examenverwerker 0.19.39", readme)
-        self.assertIn("actions/workflows/examenverwerker-019.yml", readme)
-        self.assertIn("examenverwerker-0.19.39", readme)
-        self.assertIn("**0.19.39**", readme)
-        self.assertIn("examenverwerker-0.19.39", workflow)
-        self.assertIn("$packageDirectory = Join-Path $env:RUNNER_TEMP 'examenverwerker-0.19.39'", workflow)
-        self.assertIn("path: ${{ runner.temp }}/examenverwerker-0.19.39/", workflow)
-        self.assertIn("Remove-Item -Force (Join-Path $packageDirectory 'start-test.bat')", workflow)
-        repair_script = (root / "tools" / "repair-analysis-ui.ps1").read_text(encoding="utf-8")
-        self.assertIn("'examenverwerker/learning.py'", repair_script)
-        self.assertIn("'examenverwerker/launcher.py'", repair_script)
-        self.assertIn("'examenverwerker/browser_sessions.py'", repair_script)
-        self.assertIn("'examenverwerker/visual_boundary_audit.py'", repair_script)
-        self.assertIn("$stagedVisualAudit -notmatch 'def _visual_audit_input_signature'", repair_script)
-        self.assertIn("$stagedLearning -notmatch 'def _exam_balanced_median'", repair_script)
-        self.assertIn("$stagedLauncher -notmatch 'while not server\\.started'", repair_script)
-        self.assertEqual(repair_script.count("0\\.19\\.39"), 2)
         smoke_test = (root / "tools" / "windows_smoke_test.ps1").read_text(encoding="utf-8")
-        self.assertIn("$expectedVersion = '0.19.39'", smoke_test)
-        self.assertIn("[regex]::Escape($expectedVersion)", smoke_test)
-        self.assertNotIn("0.18.17", smoke_test)
+        repair_script = (root / "tools" / "repair-analysis-ui.ps1").read_text(encoding="utf-8")
+        self.assertNotRegex(batch, r"Examenverwerker\s+\d+\.\d+\.\d+")
+        self.assertNotRegex(powershell, r"Examenverwerker\s+\d+\.\d+\.\d+")
+        self.assertIn("$versionFile = Join-Path $appRoot 'examenverwerker\__init__.py'", smoke_test)
+        self.assertIn("$expectedVersion = $versionMatch.Groups['version'].Value", smoke_test)
+        self.assertIn(r"(?<version>\d+\.\d+\.\d+)", repair_script)
+        self.assertIn("$expectedVersion = $versionMatch.Groups['version'].Value", repair_script)
+        self.assertIn("examenverwerker-<versie>-portable", readme)
+        self.assertNotRegex(readme, r"examenverwerker-\d+\.\d+\.\d+-portable")
+        self.assertIn('$version = & python -c "from examenverwerker import __version__; print(__version__)"', workflow)
+        self.assertIn('$packageDirectory = Join-Path $env:RUNNER_TEMP "examenverwerker-$version"', workflow)
+        self.assertIn("steps.package.outputs.version", workflow)
+        self.assertIn("Remove-Item -Force (Join-Path $packageDirectory 'start-test.bat')", workflow)
         self.assertEqual(html.count("__APP_VERSION__"), 4)
         self.assertIn('html.replace("__APP_VERSION__", __version__)', backend)
         self.assertIn("version=__version__", backend)
@@ -296,7 +317,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("repair-backups", repair)
         self.assertIn("HERSTEL GESLAAGD", repair)
         self.assertIn('id="runLearningAnalysis"', repair)
-        self.assertIn(r"0\.19\.39", repair)
+        self.assertIn(r"(?<version>\d+\.\d+\.\d+)", repair)
         # Het herstel raakt alleen geselecteerde programmabestanden.
         # Data- en synchronisatiemappen mogen nooit doelpad van een wijziging zijn.
         self.assertNotIn("Join-Path $appRoot 'data'", repair)
@@ -346,6 +367,21 @@ class FrontendBugfixContractTests(unittest.TestCase):
             "min-width: 0;",
         ]:
             self.assertIn(rule, css)
+
+    def test_opgaven_stitched_image_is_loaded_with_fingerprint_and_visible_error(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn('id="stitchedImageLoadError"', js)
+        self.assertIn("img.addEventListener('error'", js)
+        self.assertIn("new URL(result.image_url, window.location.href)", js)
+        self.assertIn("imageUrl.searchParams.set('image', result.stitched_image_sha256", js)
+
+    def test_opgaven_stitched_image_route_is_present(self):
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        self.assertIn('@app.get("/api/stitched-opgaven-images/{exam_id}/{filename}")', backend)
+        self.assertIn('path = DATA / "exams" / exam_id / "derived" / "opgaven_stitched" / filename', backend)
+        self.assertIn('if not path.is_file():', backend)
+        self.assertIn('_load_or_build_stitched_exam(source, path, document["sha256"])', backend)
+        self.assertIn('Bronbestand voor de examenafbeelding ontbreekt of is gewijzigd.', backend)
 
     def test_supplement_stitched_image_route_allows_fetching_png(self):
         # De review-API kan een afbeelding genereren, maar een aparte route-

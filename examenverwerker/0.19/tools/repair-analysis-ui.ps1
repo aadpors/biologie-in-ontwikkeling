@@ -110,9 +110,11 @@ try {
     $stagedVisualAudit = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\visual_boundary_audit.py') -Raw -Encoding UTF8
     $stagedFragments = Get-Content -LiteralPath (Join-Path $stageRoot 'examenverwerker\question_fragments.py') -Raw -Encoding UTF8
 
-    if ($stagedVersion -notmatch '__version__\s*=\s*"0\.19\.39"') {
-        throw 'De opgehaalde bestanden hebben niet allemaal de verwachte versie 0.19.39. Er zijn geen programmabestanden gewijzigd.'
+    $versionMatch = [regex]::Match($stagedVersion, '__version__\s*=\s*"(?<version>\d+\.\d+\.\d+)"')
+    if (-not $versionMatch.Success) {
+        throw 'De opgehaalde bestanden bevatten geen geldige canonieke applicatieversie. Er zijn geen programmabestanden gewijzigd.'
     }
+    $expectedVersion = $versionMatch.Groups['version'].Value
     if ($stagedAnalysis -notmatch 'def _is_numbered_classification_instruction' -or
         $stagedAnalysis -notmatch 'shared_suffix_patterns') {
         throw 'De vraaganalyse bevat niet de herkenning van meerledige gesloten classificatievragen. Er zijn geen programmabestanden gewijzigd.'
@@ -210,7 +212,7 @@ try {
         $installedLauncher -notmatch 'while not server\.started' -or
         $installedSessions -notmatch 'class BrowserSessionRegistry' -or
         $installedVisualAudit -notmatch 'def _visual_audit_input_signature' -or
-        $installedVersion -notmatch '__version__\s*=\s*"0\.19\.39"' -or
+        $installedVersion -notmatch ('__version__\s*=\s*"' + [regex]::Escape($expectedVersion) + '"') -or
         $installedFragments -notmatch '_serialize_fragment_generation_by_destination' -or
         $installedFragments -notmatch 'old_file\.unlink\(missing_ok=True\)' -or
         $installedTemplate -notmatch 'id="runLearningAnalysis"' -or
@@ -221,7 +223,7 @@ try {
 
     Write-Host ''
     Write-Host 'HERSTEL GESLAAGD' -ForegroundColor Green
-    Write-Host 'Versie: 0.19.39'
+    Write-Host "Versie: $expectedVersion"
     Write-Host 'De serverlauncher wacht op volledige startup.'
     Write-Host 'De browser-sessieregistratie en automatische afsluiting zijn aanwezig.'
     Write-Host 'De HTML-knop, JavaScript-handler en backend-API zijn aanwezig.'

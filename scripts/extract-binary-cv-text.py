@@ -4,12 +4,13 @@ from pathlib import Path
 import fitz
 
 ROOT = Path(__file__).resolve().parents[1]
-questions = json.loads((ROOT / "exam-open.json").read_text(encoding="utf-8"))
-html = (ROOT / "examenoefenen.html").read_text(encoding="utf-8")
-match = re.search(r"const binaryAnswerKeys=(\{.*?\});\nbinaryAnswerKeys\[", html, re.S)
-if not match:
-    raise SystemExit("Embedded binary answer-key object not found")
-keys = json.loads(match.group(1))
+open_questions_path = ROOT / "exam-open.json"
+if not open_questions_path.is_file():
+    open_questions_path = ROOT / "archive" / "legacy-exam-exports" / "exam-open.json"
+questions = json.loads(open_questions_path.read_text(encoding="utf-8"))
+audit_data = json.loads((ROOT / "scripts" / "legacy-binary-answer-keys.json").read_text(encoding="utf-8"))
+keys = audit_data["keys"]
+aliases = audit_data.get("aliases", {})
 
 def is_binary(question):
     prompt = question.get("q", "")
@@ -102,9 +103,10 @@ aliases = {
     "vw24-1": "vw24t1-open-1",
     "vw24t2-2": "vw24t2-open-2",
 }
+if len(aliases) != 5:
+    raise SystemExit(f"Expected 5 preserved legacy key aliases, found {len(aliases)}")
 for alias, source in aliases.items():
-    declaration = rf'binaryAnswerKeys\["{re.escape(alias)}"\]\s*=\s*binaryAnswerKeys\["{re.escape(source)}"\]'
-    if not re.search(declaration, html):
-        raise SystemExit(f"Legacy key alias missing: {alias} -> {source}")
+    if source not in keys:
+        raise SystemExit(f"Legacy key alias points to an unknown source: {alias} -> {source}")
 
 print(f"Verified {len(binary)} binary-question answer keys against the official CvTE correction-scheme PDFs; all answer rows and maximum scores match.")

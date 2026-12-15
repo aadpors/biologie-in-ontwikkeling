@@ -132,16 +132,19 @@ jobs:
       # Verwijder uitsluitend tijdelijke CI-bestanden voordat de normale update
       # wordt samengesteld. De lokale database wordt niet meegeleverd.
       - name: Prepare clean first-install and update package
+        id: package
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           Remove-Item -Recurse -Force .venv, test-data -ErrorAction SilentlyContinue
-          $packageDirectory = Join-Path $env:RUNNER_TEMP 'examenverwerker-0.19.39'
+          $version = & python -c "from examenverwerker import __version__; print(__version__)"
+          if ($LASTEXITCODE -ne 0 -or $version -notmatch '^\d+\.\d+\.\d+$') {
+            throw "Kan geen geldige applicatieversie uit examenverwerker.__version__ lezen: $version"
+          }
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          $packageDirectory = Join-Path $env:RUNNER_TEMP "examenverwerker-$version"
           New-Item -ItemType Directory -Force -Path $packageDirectory | Out-Null
           Copy-Item -Path (Join-Path (Get-Location) '*') -Destination $packageDirectory -Recurse -Force
-          # Examenbestanden en lokale runtime-informatie horen niet in het
-          # downloadbare programmaupdatepakket. De bestaande lokale bibliotheek
-          # blijft buiten het pakket en wordt dus niet vervangen.
           Remove-Item -Recurse -Force (Join-Path $packageDirectory 'synced-data') -ErrorAction SilentlyContinue
           Remove-Item -Recurse -Force (Join-Path $packageDirectory 'data') -ErrorAction SilentlyContinue
           Remove-Item -Recurse -Force (Join-Path $packageDirectory 'tests') -ErrorAction SilentlyContinue
@@ -155,8 +158,6 @@ jobs:
           Remove-Item -Force (Join-Path $packageDirectory '.github-sync-status.json') -ErrorAction SilentlyContinue
           Remove-Item -Force (Join-Path $packageDirectory '.auto-update-state.json') -ErrorAction SilentlyContinue
           Remove-Item -Recurse -Force (Join-Path $packageDirectory '.auto-update-backup') -ErrorAction SilentlyContinue
-          # De normale update gebruikt start.bat; de geïsoleerde teststarter
-          # hoort niet bij de gebruikersupdate.
           Remove-Item -Force (Join-Path $packageDirectory 'start-test.bat') -ErrorAction SilentlyContinue
           $requiredFiles = @(
             'start.bat',
@@ -187,12 +188,10 @@ jobs:
           }
           Write-Host "Portable programmabestand gecontroleerd: $packageDirectory"
 
-      # Dit artifact is het portable Windows-downloadpakket voor eerste installatie en updates. Het bevat
-      # start.bat en programmabestanden, maar geen examen- of lokale runtime-data.
       - name: Upload portable Windows package
         uses: actions/upload-artifact@v4
         with:
-          name: examenverwerker-0.19.39-portable
-          path: ${{ runner.temp }}/examenverwerker-0.19.39/
+          name: examenverwerker-${{ steps.package.outputs.version }}-portable
+          path: ${{ runner.temp }}/examenverwerker-${{ steps.package.outputs.version }}/
           if-no-files-found: error
           retention-days: 30

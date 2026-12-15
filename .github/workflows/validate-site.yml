@@ -193,6 +193,8 @@ jobs:
           python scripts/render-exam-snippets.py
           python scripts/render-cv-snippets.py
           python scripts/extract-mcq-questions.py
+          python scripts/fix-ha25t1-q34.py
+          python scripts/restore-exam-rubricering.py
           python scripts/fix-mcq-options.py
           python scripts/fix-open-question-crops.py
           python scripts/trim-question-image-edges.py
@@ -259,6 +261,8 @@ jobs:
           mkdir -p exam-snippets
           python scripts/render-exam-snippets.py
           python scripts/extract-mcq-questions.py
+          python scripts/fix-ha25t1-q34.py
+          python scripts/restore-exam-rubricering.py
           python scripts/fix-mcq-options.py
           python scripts/fix-open-question-crops.py
           python scripts/trim-question-image-edges.py

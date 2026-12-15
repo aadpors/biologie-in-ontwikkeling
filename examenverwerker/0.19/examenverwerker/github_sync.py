@@ -9,10 +9,11 @@ from __future__ import annotations
 
 import base64
 import gzip
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
 import logging
+import os
 import re
 import shutil
 import sqlite3
@@ -48,6 +49,7 @@ STATE = ".github-sync-state.json"
 STATUS = ".github-sync-status.json"
 # De standaardbestemming is de door de gebruiker aangewezen ontwikkelbranch.
 # Een ontbrekende branch wordt nooit stilzwijgend vervangen door main.
+DEFAULT_REPOSITORY = "aadpors/biologie-in-ontwikkeling"
 DEFAULT_BRANCH = "bouw/examenverwerker-0.19-voorzichtig"
 # Alle door de runtime gemaakte bestanden blijven buiten de Bioscope-site-root.
 SYNC_DATA_DIR = "examenverwerker/0.19/synced-data"
@@ -61,10 +63,12 @@ MAX_CHUNK_BYTES = 40 * 1024 * 1024
 MAX_BATCH_FILES = 10
 # GitHub-blobverzoeken zijn onafhankelijk; begrensde paralleliteit versnelt uploads.
 MAX_PARALLEL_BLOBS = 4
+MAX_PARALLEL_DOWNLOADS = 8
 MAX_BATCH_BYTES = 8 * 1024 * 1024
 MAX_REQUEST_ATTEMPTS = 5
 REQUEST_TIMEOUT_SECONDS = 180
 _lock = threading.Lock()
+_file_write_lock = threading.RLock()
 _thread: threading.Thread | None = None
 _sync_requested_again = False
 
@@ -135,15 +139,58 @@ def _read(path: Path, default: Any) -> Any:
 
 
 def _write(path: Path, value: Any) -> None:
+    """Schrijf atomisch met unieke tijdelijke bestanden en Windows-retry.
+
+    Meerdere achtergrondtaken kunnen tegelijk de status bijwerken. Een vaste
+    '.tmp'-naam liet die schrijvers elkaar overschrijven. Een uniek tijdelijk
+    bestand voorkomt die botsing; de lock ordent updates binnen dit proces.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    temporary.replace(path)
+    payload = json.dumps(value, ensure_ascii=False, indent=2) + "\n"
+    temporary_name = None
+    with _file_write_lock:
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode="w",
+                encoding="utf-8",
+                newline="\n",
+                prefix=f".{path.name}.",
+                suffix=".tmp",
+                dir=path.parent,
+                delete=False,
+            ) as temporary:
+                temporary_name = temporary.name
+                temporary.write(payload)
+                temporary.flush()
+                os.fsync(temporary.fileno())
+
+            # Windows kan een doelbestand tijdelijk vergrendelen (bijv.
+            # door antivirus of indexering). Probeer de atomische vervanging
+            # opnieuw; geef bij een blijvende blokkade de fout door.
+            for attempt in range(6):
+                try:
+                    os.replace(temporary_name, path)
+                    temporary_name = None
+                    return
+                except PermissionError:
+                    if attempt >= 5:
+                        raise
+                    time.sleep((0.1, 0.25, 0.5, 1.0, 2.0)[attempt])
+        finally:
+            if temporary_name:
+                try:
+                    Path(temporary_name).unlink(missing_ok=True)
+                except OSError:
+                    LOGGER.warning("Tijdelijk statusbestand kon niet worden verwijderd: %s", temporary_name)
 
 
 def _config(root: Path) -> dict[str, Any]:
     value = _read(root / CONFIG, {})
-    return value if isinstance(value, dict) else {}
+    if not isinstance(value, dict):
+        value = {}
+    value.setdefault("repository", DEFAULT_REPOSITORY)
+    value.setdefault("branch", DEFAULT_BRANCH)
+    return value
 
 
 def _secure_keyring(keyring: Any) -> bool:
@@ -272,7 +319,7 @@ def _repo_name(value: str) -> str:
     return value
 
 
-def save_configuration(root: Path, repository: str, token: str, branch: str = DEFAULT_BRANCH) -> dict:
+def save_configuration(root: Path, repository: str = DEFAULT_REPOSITORY, token: str = "", branch: str = DEFAULT_BRANCH) -> dict:
     """Test de verbinding en sla het geheim uitsluitend in de OS-kluis op."""
     repository = _repo_name(repository)
     branch = str(branch or DEFAULT_BRANCH).strip()
@@ -291,9 +338,13 @@ def save_configuration(root: Path, repository: str, token: str, branch: str = DE
         raise GitHubSyncError("De beveiligde sleutelkluis is niet geïnstalleerd.") from exc
     if not _secure_keyring(keyring):
         raise GitHubSyncError("Windows Credential Manager is niet beschikbaar; token niet opgeslagen.")
-    token = str(token or "").strip() or keyring.get_password(SERVICE_NAME, repository) or ""
+    try:
+        stored_token = keyring.get_password(SERVICE_NAME, repository) or ""
+    except Exception:
+        stored_token = ""
+    token = str(token or "").strip() or stored_token
     if not token:
-        raise GitHubSyncError("Vul een GitHub-token in om de verbinding te testen.")
+        raise GitHubSyncError("Geen token gevonden in Windows Credential Manager. Voer hieronder een GitHub-token in.")
     info = _request(token, "GET", "/repos/" + repository)
     if not (info.get("permissions") or {}).get("push", False):
         raise GitHubSyncError("Het GitHub-account heeft geen schrijfrechten op deze repository.")
@@ -344,7 +395,7 @@ def get_status(root: Path) -> dict:
                 ),
             })
             _write(root / STATUS, status)
-    repository = str(config.get("repository") or "")
+    repository = str(config.get("repository") or DEFAULT_REPOSITORY)
     stored_branch = str(config.get("branch") or DEFAULT_BRANCH)
     branch_is_allowed = stored_branch == DEFAULT_BRANCH
     available = False
@@ -384,16 +435,21 @@ def get_status(root: Path) -> dict:
         "restore_blocked": bool(status.get("restore_blocked", False)),
         "remote_data_status": str(status.get("remote_data_status") or "not_checked"),
         "remote_data_message": str(status.get("remote_data_message") or ""),
+        "restore_phase": str(status.get("restore_phase") or ""),
         "retry_attempt": int(status.get("retry_attempt", 0) or 0),
         "retry_in_seconds": int(status.get("retry_in_seconds", 0) or 0),
     }
 
 
 def _status(root: Path, **updates: Any) -> None:
-    current = _read(root / STATUS, {})
-    current.update(updates)
-    current["updated_at"] = _now()
-    _write(root / STATUS, current)
+    # Houd lezen, samenvoegen en schrijven in één kritieke sectie. Alleen
+    # de atomische bestandsvervanging serialiseren zou nog steeds toestaan
+    # dat twee gelijktijdige statusupdates elkaars velden verliezen.
+    with _file_write_lock:
+        current = _read(root / STATUS, {})
+        current.update(updates)
+        current["updated_at"] = _now()
+        _write(root / STATUS, current)
 
 
 def _attribution(path: Path, document: dict) -> dict:
@@ -869,18 +925,47 @@ def _remote_manifest(token: str, repository: str, branch: str):
     return head, manifest, entries, manifest_bytes
 
 
-def _download_blob(token: str, repository: str, entry: dict) -> bytes:
-    """Download één onveranderlijke Git-blob en controleer de verwachte grootte."""
+def _download_blob(
+    token: str, repository: str, entry: dict, ref: str | None = None
+) -> bytes:
+    """Download een blob; gebruik voor de publieke dataset de onveranderlijke raw-CDN."""
     sha = str(entry.get("sha") or "")
     if not sha:
         raise GitHubSyncError("Een remote bestand heeft geen Git-blobhash.")
-    payload = _request(token, "GET", f"/repos/{repository}/git/blobs/{sha}")
-    if payload.get("encoding") != "base64" or not isinstance(payload.get("content"), str):
-        raise GitHubSyncError("GitHub gaf geen bruikbare bestandsinhoud terug.")
-    try:
-        data = base64.b64decode(payload["content"], validate=False)
-    except (ValueError, TypeError) as exc:
-        raise GitHubSyncError("Een remote bestand kon niet worden gedecodeerd.") from exc
+    data = None
+    if (
+        repository.lower() == DEFAULT_REPOSITORY.lower()
+        and ref and re.fullmatch(r"[0-9a-f]{40}", str(ref))
+        and isinstance(entry.get("path"), str)
+    ):
+        encoded_path = urllib.parse.quote(str(entry["path"]), safe="/")
+        url = "https://raw.githubusercontent.com/" + repository + "/" + str(ref) + "/" + encoded_path
+        request = urllib.request.Request(url, headers={"User-Agent": "Examenverwerker-GitHub-Synchronisatie"})
+        try:
+            with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+                data = response.read()
+        except urllib.error.HTTPError as exc:
+            if exc.code in {408, 429} or exc.code >= 500:
+                raise GitHubSyncError(
+                    "GitHub is tijdelijk niet bereikbaar tijdens raw-download "
+                    + "(HTTP " + str(exc.code) + ") van '" + str(entry.get("path")) + "'."
+                ) from exc
+            raise GitHubSyncError(
+                "GitHub raw gaf HTTP " + str(exc.code) + " voor '" + str(entry.get("path")) + "'."
+            ) from exc
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            raise GitHubSyncError(
+                "GitHub is tijdelijk niet bereikbaar tijdens raw-download van '"
+                + str(entry.get("path")) + "': " + str(exc)
+            ) from exc
+    if data is None:
+        payload = _request(token, "GET", f"/repos/{repository}/git/blobs/{sha}")
+        if payload.get("encoding") != "base64" or not isinstance(payload.get("content"), str):
+            raise GitHubSyncError("GitHub gaf geen bruikbare bestandsinhoud terug.")
+        try:
+            data = base64.b64decode(payload["content"], validate=False)
+        except (ValueError, TypeError) as exc:
+            raise GitHubSyncError("Een remote bestand kon niet worden gedecodeerd.") from exc
     expected_size = entry.get("size")
     if expected_size is not None and len(data) != int(expected_size):
         raise GitHubSyncError("Een remote bestand heeft een onverwachte bestandsgrootte.")
@@ -893,6 +978,7 @@ def _download_manifest_file(
     remote_path: str,
     tree_entries: dict[str, dict],
     manifest: dict,
+    ref: str | None = None,
 ) -> bytes:
     """Download één bestand, zo nodig door gecontroleerde delen samen te voegen."""
     # De manifestatie is leidend. Een oude, niet meer gebruikte blob kan nog
@@ -918,7 +1004,7 @@ def _download_manifest_file(
             entry = tree_entries.get(chunk_path)
             if not entry:
                 raise GitHubSyncError(f"Een deel van '{remote_path}' ontbreekt op GitHub.")
-            part = _download_blob(token, repository, entry)
+            part = _download_blob(token, repository, entry, ref=ref)
             if _sha(part) != str(chunk.get("sha256") or ""):
                 raise GitHubSyncError(f"De hash van een deel van '{remote_path}' klopt niet.")
             parts.append(part)
@@ -932,7 +1018,7 @@ def _download_manifest_file(
     direct_entry = tree_entries.get(remote_path)
     if not direct_entry:
         raise GitHubSyncError(f"Het remote bestand '{remote_path}' ontbreekt.")
-    return _download_blob(token, repository, direct_entry)
+    return _download_blob(token, repository, direct_entry, ref=ref)
 
 
 def _sqlite_snapshot(path: Path) -> bytes:
@@ -1456,6 +1542,14 @@ def restore_remote_data(root: Path) -> dict:
         _status(root, restore_checked=False, restore_blocked=False)
         return {"status": "not_configured", "restored": False}
 
+    _status(
+        root, running=True, last_status="restoring", restore_phase="remote_manifest",
+        restore_checked=False, restore_blocked=False,
+        remote_data_status="checking", remote_data_message="",
+        last_message="GitHub-verbinding controleren en gegevenslijst ophalen.",
+        completed_files=0, total_files=0, uploaded_bytes=0, total_bytes=0,
+        progress_percent=0, current_file="",
+    )
     try:
         repository = _repo_name(repository_value)
         token = _token(repository)
@@ -1598,7 +1692,7 @@ def restore_remote_data(root: Path) -> dict:
                 return {"status": "up_to_date", "restored": False}
 
         compressed = _download_manifest_file(
-            token, repository, database_path, tree_entries, manifest
+            token, repository, database_path, tree_entries, manifest, ref=head
         )
         if _sha(compressed) != str(database_info.get("compressed_sha256") or ""):
             raise GitHubSyncError("De hash van de gecomprimeerde databaseback-up klopt niet.")
@@ -1648,7 +1742,45 @@ def restore_remote_data(root: Path) -> dict:
                 if isinstance(item, dict)
                 and str(item.get("path", "")).startswith(f"{SYNC_DATA_DIR}/exams/")
             ]
+            analysis_file_entries = [
+                item for item in manifest.get("files", [])
+                if isinstance(item, dict)
+                and str(item.get("path", "")).startswith(f"{SYNC_DATA_DIR}/learning-analysis/")
+            ]
+            restore_total_files = 1 + len(remote_file_entries) + len(analysis_file_entries) + len(manifest.get("chunked_files", []))
+            restore_total_bytes = int(database_info.get("compressed_size_bytes") or 0) + sum(
+                int(item.get("size_bytes") or 0)
+                for item in remote_file_entries + analysis_file_entries
+            )
+            restore_completed_files = 1
+            restore_transferred_bytes = len(compressed)
+            _status(
+                root, running=True, last_status="restoring", restore_phase="exam_files",
+                total_files=restore_total_files, completed_files=1,
+                remaining_files=max(0, restore_total_files - 1),
+                total_bytes=restore_total_bytes, uploaded_bytes=restore_transferred_bytes,
+                progress_percent=round(100 / max(1, restore_total_files)),
+                current_file=database_path,
+                last_message=(str(len(remote_file_entries)) + " examenbestanden en "
+                    + str(len(analysis_file_entries)) + " leerbestanden gevonden; herstel gestart."),
+            )
             staged_files: list[tuple[Path, Path, str | None]] = []
+            exam_download_tasks: list[dict] = []
+
+            def report_restore_progress(phase: str, current_file: str, byte_count: int = 0) -> None:
+                nonlocal restore_completed_files, restore_transferred_bytes
+                restore_completed_files += 1
+                restore_transferred_bytes += max(0, int(byte_count))
+                _status(
+                    root, running=True, last_status="restoring", restore_phase=phase,
+                    completed_files=restore_completed_files,
+                    remaining_files=max(0, restore_total_files - restore_completed_files),
+                    total_files=restore_total_files, total_bytes=restore_total_bytes,
+                    uploaded_bytes=restore_transferred_bytes,
+                    progress_percent=round(100 * restore_completed_files / max(1, restore_total_files)),
+                    current_file=current_file,
+                    last_message=(str(restore_completed_files) + " van " + str(restore_total_files) + " bestanden hersteld."),
+                )
             for item in remote_file_entries:
                 remote_path = str(item.get("path") or "")
                 remote_parts = PurePosixPath(remote_path).parts
@@ -1668,6 +1800,7 @@ def restore_remote_data(root: Path) -> dict:
                         or "\\" in str(relative) or ":" in str(relative)):
                     raise GitHubSyncError("Een remote bestand bevat een onveilig relatief pad.")
                 if relative.suffix.lower() not in {".pdf", ".png", ".jpg", ".jpeg", ".webp", ".json"}:
+                    report_restore_progress("exam_files", remote_path)
                     continue
 
                 target = root / "exams" / local_id / Path(*relative.parts)
@@ -1679,11 +1812,13 @@ def restore_remote_data(root: Path) -> dict:
                     target = target.with_suffix(".png")
                 if target.is_file():
                     if source_hash and _sha(target.read_bytes()) == source_hash:
+                        report_restore_progress("exam_files", remote_path)
                         continue
                     if target.suffix.lower() == ".json":
                         # JSON-caches worden bij export opgeschoond. Bewaar een
                         # bestaande lokale cache als die lokaal afwijkt; de
                         # database blijft de gezaghebbende workflowopslag.
+                        report_restore_progress("exam_files", remote_path)
                         continue
                     raise GitHubSyncError(
                         f"Het lokale bestand '{relative.as_posix()}' bestaat al met andere inhoud."
@@ -1692,21 +1827,49 @@ def restore_remote_data(root: Path) -> dict:
                 blob_entry = tree_entries.get(remote_path)
                 if not blob_entry:
                     raise GitHubSyncError(f"Het remote bestand '{relative.as_posix()}' ontbreekt in Git.")
-                data = _download_blob(token, repository, blob_entry)
-                if _sha(data) != str(item.get("sha256") or ""):
-                    raise GitHubSyncError(f"De inhoudshash van '{relative.as_posix()}' klopt niet.")
-                if relative.name == "exam-long.jpg":
-                    try:
-                        with Image.open(BytesIO(data)) as image:
-                            converted = BytesIO()
-                            image.convert("RGB").save(converted, format="PNG")
-                            data = converted.getvalue()
-                    except Exception as exc:
-                        raise GitHubSyncError("Een gesynchroniseerde stitched afbeelding kon niet worden hersteld.") from exc
                 staged_path = staging / "files" / local_id / Path(*relative.parts)
-                staged_path.parent.mkdir(parents=True, exist_ok=True)
-                staged_path.write_bytes(data)
-                staged_files.append((staged_path, target, source_hash))
+                exam_download_tasks.append({
+                    "remote_path": remote_path,
+                    "entry": blob_entry,
+                    "expected_sha256": str(item.get("sha256") or ""),
+                    "target": target,
+                    "source_hash": source_hash,
+                    "staged_path": staged_path,
+                    "convert_exam_long": relative.name == "exam-long.jpg",
+                })
+
+            # De ruwe GitHub-CDN kan veel bestanden tegelijk leveren. Houd het
+            # aantal verbindingen begrensd en verwerk resultaten zodra ze klaar
+            # zijn; zo blijft het geheugengebruik beperkt en blijft voortgang actueel.
+            _status(
+                root, running=True, last_status="restoring", restore_phase="exam_files",
+                last_message=(str(len(exam_download_tasks)) + " examenbestanden worden parallel opgehaald."),
+            )
+            with ThreadPoolExecutor(max_workers=MAX_PARALLEL_DOWNLOADS) as executor:
+                futures = {
+                    executor.submit(_download_blob, token, repository, task["entry"], head): task
+                    for task in exam_download_tasks
+                }
+                for future in as_completed(futures):
+                    task = futures[future]
+                    data = future.result()
+                    if _sha(data) != task["expected_sha256"]:
+                        raise GitHubSyncError(
+                            "De inhoudshash van '" + task["remote_path"] + "' klopt niet."
+                        )
+                    if task["convert_exam_long"]:
+                        try:
+                            with Image.open(BytesIO(data)) as image:
+                                converted = BytesIO()
+                                image.convert("RGB").save(converted, format="PNG")
+                                data = converted.getvalue()
+                        except Exception as exc:
+                            raise GitHubSyncError("Een gesynchroniseerde stitched afbeelding kon niet worden hersteld.") from exc
+                    staged_path = task["staged_path"]
+                    staged_path.parent.mkdir(parents=True, exist_ok=True)
+                    staged_path.write_bytes(data)
+                    staged_files.append((staged_path, task["target"], task["source_hash"]))
+                    report_restore_progress("exam_files", task["remote_path"], len(data))
 
             # Reconstructeer ook de oorspronkelijke bestanden die tijdens
             # upload in delen zijn opgeslagen. Elk deel en het samengestelde
@@ -1739,14 +1902,16 @@ def restore_remote_data(root: Path) -> dict:
                 source_hash = str(item.get("source_sha256") or item.get("sha256") or "")
                 if target.is_file():
                     if source_hash and _sha(target.read_bytes()) == source_hash:
+                        report_restore_progress("chunked_files", remote_path)
                         continue
                     if target.suffix.lower() == ".json":
+                        report_restore_progress("chunked_files", remote_path)
                         continue
                     raise GitHubSyncError(
                         f"Het lokale bestand '{relative.as_posix()}' bestaat al met andere inhoud."
                     )
                 data = _download_manifest_file(
-                    token, repository, remote_path, tree_entries, manifest
+                    token, repository, remote_path, tree_entries, manifest, ref=head
                 )
                 if _sha(data) != str(item.get("sha256") or ""):
                     raise GitHubSyncError(
@@ -1756,6 +1921,7 @@ def restore_remote_data(root: Path) -> dict:
                 staged_path.parent.mkdir(parents=True, exist_ok=True)
                 staged_path.write_bytes(data)
                 staged_files.append((staged_path, target, source_hash))
+                report_restore_progress("chunked_files", remote_path, len(data))
 
             # Herstel daarnaast handmatige analysepakketten. Deze bestanden
             # hebben een unieke tijdstempelnaam en worden nooit stilzwijgend
@@ -1788,6 +1954,7 @@ def restore_remote_data(root: Path) -> dict:
                 source_hash = str(item.get("source_sha256") or item.get("sha256") or "")
                 if target.is_file():
                     if _sha(target.read_bytes()) == source_hash:
+                        report_restore_progress("learning_analysis", remote_path)
                         continue
                     raise GitHubSyncError(
                         f"Het lokale analysebestand '{filename}' bestaat al met andere inhoud."
@@ -1795,13 +1962,14 @@ def restore_remote_data(root: Path) -> dict:
                 blob_entry = tree_entries.get(remote_path)
                 if not blob_entry:
                     raise GitHubSyncError(f"Het analysebestand '{filename}' ontbreekt in Git.")
-                data = _download_blob(token, repository, blob_entry)
+                data = _download_blob(token, repository, blob_entry, ref=head)
                 if _sha(data) != str(item.get("sha256") or ""):
                     raise GitHubSyncError(f"De inhoudshash van '{filename}' klopt niet.")
                 staged_path = staging / "learning-analysis" / filename
                 staged_path.parent.mkdir(parents=True, exist_ok=True)
                 staged_path.write_bytes(data)
                 staged_files.append((staged_path, target, source_hash))
+                report_restore_progress("learning_analysis", remote_path, len(data))
 
             # Controleer eerst of iedere in de database geregistreerde bron-PDF
             # na herstel beschikbaar is en exact overeenkomt met de bronhash.
@@ -1860,7 +2028,11 @@ def restore_remote_data(root: Path) -> dict:
             "database_snapshot_sha256": str(database_info.get("compressed_sha256") or ""),
         })
         _status(
-            root, restore_checked=True, restore_blocked=False,
+            root, running=False, restore_checked=True, restore_blocked=False,
+            restore_phase="complete", last_status="success",
+            total_files=restore_total_files, completed_files=restore_total_files,
+            remaining_files=0, total_bytes=restore_total_bytes,
+            uploaded_bytes=restore_transferred_bytes, progress_percent=100,
             remote_data_status="restored",
             remote_data_message=(
                 "De nieuwste remote examenbibliotheek, database en tussentijdse "
@@ -1882,7 +2054,8 @@ def restore_remote_data(root: Path) -> dict:
             if transient else message
         )
         _status(
-            root, restore_checked=True, restore_blocked=True,
+            root, running=False, restore_checked=True, restore_blocked=True,
+            restore_phase="error",
             remote_data_status="unavailable" if transient else "blocked",
             remote_data_message=status_message,
             last_status="retrying" if transient else "restore_blocked",
@@ -2266,8 +2439,8 @@ def synchronise(root: Path, store: Any) -> dict:
     return result
 
 
-def _background(root: Path, store: Any) -> None:
-    """Synchroniseer op de achtergrond en probeer netwerkfouten automatisch opnieuw.
+def _background(root: Path, store: Any, restore_first: bool = False) -> None:
+    """Herstel zo nodig eerst de remote basis en synchroniseer daarna op de achtergrond.
 
     De lokale database is duurzaam opgeslagen. Daarom hoeft een offline wijziging
     niet in een aparte tijdelijke kopie te worden bijgehouden: iedere poging bouwt
@@ -2285,11 +2458,22 @@ def _background(root: Path, store: Any) -> None:
             # op. Pas na geslaagd herstel mag synchronisatie uploaden. Dit
             # voorkomt dat een lege tweede computer de remote back-up vervangt.
             startup_status = _read(root / STATUS, {})
-            if (
+            if restore_first or (
                 startup_status.get("restore_blocked")
                 and startup_status.get("remote_data_status") == "unavailable"
             ):
-                restore_remote_data(root)
+                # Bij een nieuwe applicatiestart is een herstelcontrole altijd
+                # verplicht, ook als het statusbestand nog een eerdere geslaagde
+                # controle vermeldt. Een mislukte tijdelijke controle blijft
+                # geblokkeerd en wordt via de bestaande retrylus opnieuw geprobeerd.
+                restore_first = False
+                restore_result = restore_remote_data(root)
+                if restore_result.get("restored"):
+                    # Store initialiseert schema-migraties. De database kan zojuist
+                    # zijn vervangen door de remote snapshot; initialiseer daarom
+                    # opnieuw vóór synchronisatie. Store opent verbindingen per
+                    # bewerking, dus bestaande requestreferenties blijven bruikbaar.
+                    store = store.__class__(root)
                 refreshed_status = _read(root / STATUS, {})
                 if refreshed_status.get("restore_blocked"):
                     raise GitHubSyncError(
@@ -2361,8 +2545,10 @@ def _background(root: Path, store: Any) -> None:
                     _sync_requested_again = False
 
 
-def start_background_sync(root: Path, store: Any) -> bool:
-    """Start of plan maximaal één vervolgronde; zonder configuratie blijft alles lokaal."""
+def start_background_sync(
+    root: Path, store: Any, *, restore_first: bool = False
+) -> bool:
+    """Start synchronisatie; optioneel wordt eerst verplicht remote herstel uitgevoerd."""
     global _thread, _sync_requested_again
     if not _config(root).get("repository"):
         return False
@@ -2385,7 +2571,7 @@ def start_background_sync(root: Path, store: Any) -> bool:
         )
         _thread = threading.Thread(
             target=_background,
-            args=(root, store),
+            args=(root, store, restore_first),
             name="examenverwerker-github-sync",
             daemon=True,
         )

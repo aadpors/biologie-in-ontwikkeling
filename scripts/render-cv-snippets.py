@@ -88,7 +88,7 @@ def render_amendment(pdf_path, output):
 # question gets an official, local answer-key fragment.
 old_items = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else []
 old_by_id = {item["id"]: item for item in old_items}
-records = json.loads((ROOT / "exam-open.json").read_text(encoding="utf-8"))
+records = json.loads((ROOT / "archive" / "legacy-exam-exports" / "exam-open.json").read_text(encoding="utf-8"))
 # Retain previously selected open-question snippets and add every open question
 # from the generated inventory. MCQs are auto-graded and have no CV reveal UI.
 items_by_id = {item["id"]: dict(item) for item in old_items}

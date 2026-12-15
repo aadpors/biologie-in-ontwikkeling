@@ -3,6 +3,14 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
+DATASET_PATHS = {
+    # The snippet workflow validates freshly generated root inventories;
+    # the website workflow validates the checked-in legacy exports. Prefer
+    # generated files when present, otherwise fall back to the archived source.
+    "exam-mcq.json": "exam-mcq.json" if (ROOT / "exam-mcq.json").is_file() else "archive/legacy-exam-exports/exam-mcq.json",
+    "exam-open.json": "exam-open.json" if (ROOT / "exam-open.json").is_file() else "archive/legacy-exam-exports/exam-open.json",
+    "exam-contexts.json": "exam-contexts.json",
+}
 DATASETS = [
     ("exam-mcq.json", "meerkeuzevragen"),
     ("exam-open.json", "open vragen"),
@@ -12,7 +20,7 @@ DATASETS = [
 errors = []
 total = 0
 for filename, label in DATASETS:
-    records = json.loads((ROOT / filename).read_text(encoding="utf-8"))
+    records = json.loads((ROOT / DATASET_PATHS.get(filename, filename)).read_text(encoding="utf-8"))
     for record in records:
         total += 1
         qid = record.get("id") or f'{record.get("level")} {record.get("year")}-{record.get("period")} vraag {record.get("n")}'
@@ -134,7 +142,7 @@ list_heading_re = __import__("re").compile(
 )
 numbered_item_re = __import__("re").compile(r"^\\s*([1-4])(?:[.)]\\s+|\\s+\\S)")
 for filename in ("exam-mcq.json", "exam-open.json"):
-    records = json.loads((ROOT / filename).read_text(encoding="utf-8"))
+    records = json.loads((ROOT / DATASET_PATHS.get(filename, filename)).read_text(encoding="utf-8"))
     for record in records:
         source_lines = [line.strip() for line in str(record.get("source", "")).splitlines() if line.strip()]
         question_text = str(record.get("q", ""))
@@ -159,7 +167,7 @@ for filename in ("exam-mcq.json", "exam-open.json"):
 # Havo 2025-I question 26 is the original reported regression and must remain
 # correct after the generalized extraction pass.
 q26_regression = next(
-    (q for q in json.loads((ROOT / "exam-open.json").read_text(encoding="utf-8"))
+    (q for q in json.loads((ROOT / DATASET_PATHS["exam-open.json"]).read_text(encoding="utf-8"))
      if q.get("id") == "ha25t1-open-26"),
     None,
 )
@@ -174,7 +182,7 @@ if q26_regression:
 
 open_by_id = {
     record.get("id"): record
-    for record in json.loads((ROOT / "exam-open.json").read_text(encoding="utf-8"))
+    for record in json.loads((ROOT / DATASET_PATHS["exam-open.json"]).read_text(encoding="utf-8"))
 }
 
 # Havo 2025-I q34 shares q33's information framework, but not q33's question.
@@ -267,7 +275,7 @@ def audit_crop_height(rel, minimum, label, maximum=None):
 
 mcq_by_id = {
     record.get("id"): record
-    for record in json.loads((ROOT / "exam-mcq.json").read_text(encoding="utf-8"))
+    for record in json.loads((ROOT / DATASET_PATHS["exam-mcq.json"]).read_text(encoding="utf-8"))
 }
 q26 = open_by_id.get("ha25t1-open-26")
 if not q26 or len(q26.get("images", [])) < 2:
@@ -338,7 +346,7 @@ legacy_rubric_by_id = {
 }
 classified_ids = set()
 for filename in ("exam-open.json", "exam-mcq.json"):
-    records = json.loads((ROOT / filename).read_text(encoding="utf-8"))
+    records = json.loads((ROOT / DATASET_PATHS.get(filename, filename)).read_text(encoding="utf-8"))
     for record in records:
         qid = record.get("id")
         if qid in classified_ids:

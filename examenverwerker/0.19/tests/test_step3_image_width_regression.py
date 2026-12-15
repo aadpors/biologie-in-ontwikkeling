@@ -25,6 +25,15 @@ class Step3ImageWidthRegressionTests(unittest.TestCase):
         self.assertIn("max-width: none;", css)
         self.assertIn(".stitched-overlay", css)
 
+    def test_opgaven_stage_keeps_a_large_scrollable_reading_pane(self):
+        css = CSS_PATH.read_text(encoding="utf-8")
+        self.assertIn(".stage-panel.opgaven-fragments-stage .stitched-image-scroll", css)
+        self.assertIn("height: clamp(480px, 80vh, 1000px) !important;", css)
+        self.assertIn("min-height: 480px !important;", css)
+        self.assertIn("overflow-y: scroll !important;", css)
+        self.assertIn(".stage-panel.opgaven-fragments-stage .stitched-image-wrap img", css)
+        self.assertIn("height: auto !important;", css)
+
 
 if __name__ == "__main__":
     unittest.main()
