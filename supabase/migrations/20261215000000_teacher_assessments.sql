@@ -83,7 +83,7 @@ create policy "Teachers grade attempts for their assessments" on public.teacher_
     exists (select 1 from public.teacher_assessments a where a.id = assessment_id and a.owner_id = auth.uid() and public.is_bioscope_teacher())
   ) with check (
     exists (select 1 from public.teacher_assessments a where a.id = assessment_id and a.owner_id = auth.uid() and public.is_bioscope_teacher())
-    and manual_points <= max_points - automatic_points
+    and manual_points <= max_points - max_automatic_points
   );
 
 create or replace function public.create_teacher_assessment(
