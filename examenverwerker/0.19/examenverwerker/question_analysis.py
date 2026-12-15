@@ -1136,6 +1136,11 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
         if question_type != "gesloten" or not closed_answer_form:
             closed_answer_form = None
 
+        if question_type == "meerkeuze" and cleaned_options:
+            letters = [option["letter"] for option in cleaned_options]
+            if letters != list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")[:len(letters)]:
+                raise ValueError(f"Meerkeuzevraag {number} moet een aaneengesloten reeks labels vanaf A hebben.")
+
         reviewed = bool(item.get("reviewed"))
         if reviewed and question_type == "meerkeuze" and len(cleaned_options) < 2:
             raise ValueError(f"Meerkeuzevraag {number} heeft minder dan twee herkende antwoordlabels.")
