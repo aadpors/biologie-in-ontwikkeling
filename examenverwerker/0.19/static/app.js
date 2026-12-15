@@ -3494,19 +3494,13 @@ async function renderQuestionAnalysisStage() {
     // Event delegation houdt de bediening intact wanneer een optiekaart
     // opnieuw wordt opgebouwd na toevoegen, uitsnijden of verwijderen.
     panel.addEventListener('click', event => {
-      const autoImageButton = event.target.closest('[data-option-auto-images]');
-      if (autoImageButton) {
-        const number = Number(autoImageButton.dataset.optionAutoImages);
-        detectAndAssignVisualOptions(number, autoImageButton.closest('[data-analysis-card]'), true);
-        return;
-      }
       const addButton = event.target.closest('[data-option-add-text]');
       if (addButton) {
         const number = Number(addButton.dataset.optionAddText);
         const options = optionState.get(number) || [];
-        if (options.length >= 6) return;
+        if (options.length >= 26) return;
         const used = new Set(options.map(option => option.letter));
-        const letter = [...'ABCDEF'].find(candidate => !used.has(candidate));
+        const letter = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].find(candidate => !used.has(candidate));
         if (!letter) return;
         options.push({letter, text:''});
         optionState.set(number, options);
@@ -3528,37 +3522,36 @@ async function renderQuestionAnalysisStage() {
         renderOptionRows(card, number);
         notifyOptionChange(card);
         refreshComplete();
+      }
+    });
+
+    panel.addEventListener('input', event => {
+      const countField = event.target.closest('[data-option-count]');
+      if (countField) {
+        const number = Number(countField.dataset.optionCount);
+        const rawCount = Number(countField.value);
+        if (!Number.isInteger(rawCount) || rawCount < 2 || rawCount > 26) return;
+        optionState.set(number, Array.from({length:rawCount}, (_, index) => ({
+          letter:String.fromCharCode(65 + index)
+        })));
+        const card = countField.closest('[data-analysis-card]');
+        const reviewed = card.querySelector('[data-analysis-reviewed="' + number + '"]');
+        if (reviewed) reviewed.checked = false;
+        renderOptionRows(card, number);
+        notifyOptionChange(card);
+        refreshComplete();
         return;
       }
-
-      const cropButton = event.target.closest('[data-option-crop], [data-option-crop-existing]');
-      if (cropButton) {
-        const number = Number(cropButton.dataset.optionCrop || cropButton.dataset.optionCropExisting);
-        const options = optionState.get(number) || [];
-        const targetLetter = cropButton.dataset.optionLetter || null;
-        const nextLetter = [...'ABCDEF'].find(candidate => !options.some(option => option.letter === candidate));
-        if (!targetLetter && (!nextLetter || options.length >= 6)) {
-          $('#questionAnalysisMessage').textContent = `Vraag ${number} heeft al zes antwoordopties. Verwijder eerst een optie als er een correctie nodig is.`;
-          return;
-        }
-        const card = cropButton.closest('[data-analysis-card]');
-        const sourceSelector = targetLetter
-          ? card.querySelector(`[data-option-crop-segment="${number}"][data-option-letter="${targetLetter}"]`)
-          : null;
-        const segmentIndex = Number(cropButton.dataset.segmentIndex ?? sourceSelector?.value ?? 0);
-        activeCrop = {questionNumber:number, segmentIndex, letter:targetLetter || nextLetter};
-        panel.querySelectorAll('.analysis-source-image').forEach(source => {
-          source.classList.toggle('is-cropping',
-            Number(source.dataset.question) === number && Number(source.dataset.segmentIndex) === activeCrop.segmentIndex);
-        });
-        const help = panel.querySelector(`[data-crop-help="${number}"]`);
-        help.textContent = targetLetter
-          ? `Selectiemodus actief voor optie ${targetLetter}: sleep een kader om de afbeelding. Druk op Escape om te annuleren.`
-          : `Selectiemodus actief voor de volgende vrije letter ${nextLetter}: sleep een kader om de antwoordoptie. Druk op Escape om te annuleren.`;
-        $('#questionAnalysisMessage').textContent = targetLetter
-          ? `Selecteer nu de afbeelding voor optie ${targetLetter} van vraag ${number}.`
-          : `Selecteer nu met de muis antwoordoptie ${nextLetter || ''} uit vraag ${number}.`;
-      }
+      const field = event.target.closest('[data-option-text]');
+      if (!field) return;
+      const number = Number(field.dataset.optionText);
+      const letter = field.dataset.optionLetter;
+      const option = (optionState.get(number) || []).find(item => item.letter === letter);
+      if (option) option.text = field.value;
+      optionReviewState.add(number);
+      const reviewed = panel.querySelector('[data-analysis-reviewed="' + number + '"]');
+      if (reviewed) reviewed.checked = false;
+      refreshComplete();
     });
 
     const reviewedInputs = () => [...panel.querySelectorAll('[data-analysis-reviewed]')];
