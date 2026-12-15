@@ -267,3 +267,14 @@ De grotere weergave van stap 3 en automatische bibliotheekverversing na remote h
 - Bestaande dataset wordt pas na een geslaagde merge door de publicatieworkflow vervangen; schema 2.0 is expliciet in de workflowdetectie opgenomen.
 
 **Nog te valideren:** de tests en de echte browsercontrole moeten bevestigen dat meerkeuzevragen met A-C, A-D, A-G en beeldopties correct renderen, en dat vetgedrukte antwoordcategorieën geen gewone open vragen naar gesloten omzetten.
+
+ 
+#### Voortgangsnotitie 18:27 CET
+- De stap-4-herziening is verder aangescherpt: ook eerder opgeslagen meerkeuzeopties uit oudere versies worden bij het heropenen teruggebracht tot een aaneengesloten reeks labels. Oude tekst- en afbeeldingsinhoud komt niet opnieuw in de nieuwe vraaganalyse of automatische baseline terecht.
+- De servervalidatie accepteert bij meerkeuze alleen labels A-Z in een aaneengesloten reeks vanaf A. Een onvolledige of niet-aaneengesloten reeks wordt niet stilzwijgend omgezet in een verkeerd aantal.
+- Bij grafiek-/diagramvragen wordt OCR zo nodig aanvullend gebruikt om labels te tellen, ook als de PDF-tekstlaag al een gedeeltelijke reeks bevat. OCR wordt niet gebruikt om afzonderlijke antwoordafbeeldingen te knippen.
+- Vetgedrukte PDF-spans worden gebruikt als categorievoorstel bij vraagtypen die al als gesloten zijn herkend; bij een gewone open vraag leiden vetgedrukte woorden niet automatisch tot een gesloten vraag. Bij een genummerde classificatie-instructie mogen de bold spans ook een gesloten voorstel ondersteunen.
+- Nieuwe regressies controleren het terugbrengen van oude opgeslagen beeld-/tekstopties tot labels, A-G, niet-aaneengesloten reeksen, vetgedrukte categorieën en open-vraagbescherming.
+- De website-runtime controleert ook oude schema-1.0-data op een volledige letterreeks voordat knoppen worden getoond; bij twijfel toont hij geen onjuiste A/B-reeks maar een handmatige antwoordletterinvoer.
+- Laatste commit op de branch op dit moment: 81998dfe9e254aeebf5154cba2f472dd8ed00155. PR #61 staat open en is niet samengevoegd. Main en de examen-synchronisatiebranch zijn ongewijzigd.
+- Volledige CI voor deze laatste commit is gestart maar staat nog in de wachtrij. Geen installatiepakket of publicatie is gemaakt.
