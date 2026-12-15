@@ -65,3 +65,10 @@ Niet samenvoegen of live zetten voordat de browserlogin en toegangscontrole met 
 - Workflowrun [#49625551809](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49625551809) is volledig geslaagd op de actuele integratiebranch: `validate`, `homepage-browser`, `practice-browser` en `admin-browser`.
 - De Chromium-proef bevestigt dat de beheerder het dashboard, de uploadlijst en het gebeurtenislogboek ziet; een gewone gebruiker en anonieme gebruiker worden geweigerd. De test gebruikt mocks en is geen echte productie-auth/RLS-test.
 - De beheerroute is nog niet gepubliceerd. De echte accounttest en Windows-downloadtest blijven vereist.
+
+
+### Beheerupload en oude route — 15 december 2026
+- De beveiligde beheerpagina bevat nu upload van PDF/ZIP (max. 500 MB per bestand), voortgang/status, inventarisatie via de admin-only Edge Function, opnieuw klaarzetten van mislukte uploads, verwijderen en export van een ChatGPT-verwerkingspakket.
+- Alle acties lopen via de aangemelde admin-sessie en de bestaande admin-only RLS-/Storage-policies; er is geen anonieme sessie of service-role key in de browser.
+- De oude route `beheer-7f4d9b2c/` verwijst nu direct door naar `beheer/` en biedt geen alternatieve toegang meer.
+- Chromium-test uitgebreid met uploadmock, zichtbaarheid van de beheeracties en redirect van de oude route. Productie is nog niet gewijzigd; de nieuwe Edge Function-bron is niet gedeployed.
