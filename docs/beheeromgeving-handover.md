@@ -81,7 +81,7 @@ De eerder gebouwde Supabase-invoerroute bestaat nog:
 - private Storage-bucket exam-inbox;
 - Edge Function inventory-exam-upload.
 
-De beheerpagina gebruikt deze route niet meer. Bestaande records, policies, bucket en Edge Function worden niet verwijderd of opnieuw uitgerold. Op 15 december waren 28 jobs, 140 events en 56 Storage-objecten aanwezig. Behoud dit materiaal voor herstel/audit totdat afzonderlijk is vastgesteld dat opruimen veilig is.
+De beheerpagina gebruikt deze route niet meer. Bestaande records, policies, bucket en Edge Function worden niet verwijderd of opnieuw uitgerold. Behoud bestaand materiaal voor herstel/audit totdat afzonderlijk is vastgesteld dat opruimen veilig is.
 
 De productiebeveiliging blijft zoals eerder gecontroleerd:
 - permanente beheerder pos@calvijncollege.nl heeft app_metadata.role=admin;
