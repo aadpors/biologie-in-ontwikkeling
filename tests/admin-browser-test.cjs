@@ -18,15 +18,26 @@ const fs = require("node:fs");
           resetPasswordForEmail: async () => ({ error: null }),
           onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } })
         },
+        storage: { from() { return { upload: async () => ({ error: null }), remove: async () => ({ error: null }), download: async () => ({ data: new Blob(["pdf"]), error: null }) }; } },
+        functions: { invoke: async () => ({ data: { ok: true }, error: null }) },
         from(table) {
           const rows = table === "exam_ingest_jobs" ? [{
-            id: "job-1", original_filename: "havo-2026-tv1.pdf", status: "review_required",
-            stage: "inventory_complete", progress: 100, message: "Inventarisatie afgerond",
+            id: "job-1", original_filename: "havo-2026-tv1.pdf", storage_path: "job-1/test.pdf", file_size_bytes: 100,
+            status: "review_required", stage: "inventory_complete", progress: 100, message: "Inventarisatie afgerond",
             detected_metadata: { level: "havo", year: 2026, period: 1 }, created_at: "2026-12-14T10:00:00Z"
           }] : [{ level: "info", stage: "inventory", message: "Bestand ontvangen", created_at: "2026-12-14T10:01:00Z" }];
+          let operation = "select", payload = null;
           const query = {
-            select() { return query; }, order() { return query; }, limit() { return query; }, eq() { return query; },
-            then(resolve) { return Promise.resolve({ data: rows, error: null }).then(resolve); }
+            select() { operation = "select"; return query; }, order() { return query; }, limit() { return query; }, eq() { return query; },
+            insert(value) { operation = "insert"; payload = value; return query; },
+            update(value) { operation = "update"; payload = value; return query; },
+            delete() { operation = "delete"; return query; },
+            then(resolve) {
+              let data = rows;
+              if (operation === "insert") data = payload;
+              if (operation === "update" || operation === "delete") data = null;
+              return Promise.resolve({ data, error: null }).then(resolve);
+            }
           };
           return query;
         }
@@ -42,6 +53,11 @@ const fs = require("node:fs");
       status: 200, contentType: "application/javascript",
       headers: { "Access-Control-Allow-Origin": "*" }, body: mockModule
     }));
+    await page.route("https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm", route => route.fulfill({
+      status: 200, contentType: "application/javascript",
+      headers: { "Access-Control-Allow-Origin": "*" },
+      body: 'export default class JSZip { file() {} async generateAsync() { return new Blob(["zip"]); } }'
+    }));
     await page.goto("http://127.0.0.1:8000/beheer/", { waitUntil: "networkidle" });
     return { context, page };
   }
@@ -53,6 +69,13 @@ const fs = require("node:fs");
     assert.match(await admin.page.locator("#job-summary").innerText(), /1 uploads/);
     assert.match(await admin.page.locator("#job-rows").innerText(), /havo-2026-tv1.pdf/);
     assert.match(await admin.page.locator("#job-rows").innerText(), /Controle nodig/);
+    assert.equal(await admin.page.locator("#files").count(), 1, "Beheerder moet PDF/ZIP-upload kunnen starten");
+    assert.equal(await admin.page.locator("#inventory").isVisible(), true, "Inventarisatieknop moet zichtbaar zijn voor beheerder");
+    assert.equal(await admin.page.locator("#export-chatgpt").isVisible(), true, "Verwerkingspakket moet beschikbaar zijn voor beheerder");
+    await admin.page.locator("#files").setInputFiles({ name: "vwo-2026-tv1-o.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-test") });
+    await admin.page.getByRole("button", { name: "Upload geselecteerde bestanden" }).click();
+    await admin.page.waitForFunction(() => document.querySelector("#job-summary").textContent.includes("2 uploads"));
+    assert.match(await admin.page.locator("#upload-message").innerText(), /veilig opgeslagen/);
     await admin.page.getByRole("button", { name: "Logboek" }).click();
     assert.match(await admin.page.locator("#event-rows").innerText(), /Bestand ontvangen/);
     assert.match(await admin.page.locator("#admin-view").innerText(), /Portable Windows-pakket/);
@@ -64,7 +87,7 @@ const fs = require("node:fs");
     await anonymous.page.locator("#denied-view").waitFor({ state: "visible" });
     assert.equal(await anonymous.page.locator("#ingest-panel").isVisible(), false, "Anonieme sessie mag de uploadinventaris niet zien");
     assert.deepEqual(errors, [], "JavaScript-fouten: " + errors.join(" | "));
-    console.log(JSON.stringify({ result: "PASS", checks: ["admin dashboard", "job list", "event log", "regular user denied", "anonymous user denied"], pageErrors: errors }, null, 2));
+    console.log(JSON.stringify({ result: "PASS", checks: ["admin dashboard", "job list", "secure PDF/ZIP upload", "inventory and export controls", "event log", "regular user denied", "anonymous user denied"], pageErrors: errors }, null, 2));
     await admin.context.close(); await normal.context.close(); await anonymous.context.close();
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exit(1); });
