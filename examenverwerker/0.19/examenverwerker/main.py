@@ -3611,7 +3611,7 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
         })
         if letters != list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")[:len(letters)]:
             letters = []
-        question["options"] = [{"letter": letter, "text": ""} for letter in letters]
+        question["options"] = [{"letter": letter} for letter in letters]
         question["options_reviewed"] = False
     elif saved.get("options_reviewed"):
         question["options"] = saved.get("options", [])
