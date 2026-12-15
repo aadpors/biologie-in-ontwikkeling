@@ -79,10 +79,10 @@ if (sourceDataset.schemaVersion === '2.0') {
   for (const question of sourceDataset.questions.filter(item => item.interactionType === 'meerkeuze')) {
     const count = question.optionCount;
     const labels = question.optionLabels;
-    assert.ok(Number.isInteger(count) && count >= 2 && count <= 26,
+    assert.ok(Number.isInteger(count) && (count === 0 || (count >= 2 && count <= 26)),
       question.id + ': meerkeuzevraag mist een geldig aantal antwoordlabels');
     assert.ok(Array.isArray(labels) && labels.join('') === 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.slice(0, count),
-      question.id + ': meerkeuzevraag moet uitsluitend een volledige letterreeks A-Z publiceren');
+      question.id + ': meerkeuzevraag moet een volledige letterreeks A-Z of een lege reeks bij onzekere detectie publiceren');
     assert.ok(!Object.hasOwn(question, 'options'),
       question.id + ': optie-inhoud mag niet in de nieuwe oefendatabase worden gepubliceerd');
   }
