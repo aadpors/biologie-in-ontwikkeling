@@ -32,6 +32,15 @@ main{padding:42px 0 70px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:
 <div class="actions"><button class="btn primary" id="login-button" type="submit">Inloggen</button><button class="btn secondary" id="reset-button" type="button">Wachtwoord vergeten</button></div>
 </form>
 </div>
+<div id="recovery-view" class="hidden">
+  <span class="status">Wachtwoord herstellen</span>
+  <h2 style="margin-top:15px">Nieuw wachtwoord instellen</h2>
+  <p class="muted">Kies een nieuw wachtwoord voor je beheerdersaccount.</p>
+  <form id="recovery-form">
+    <div class="field"><label for="new-password">Nieuw wachtwoord</label><input id="new-password" name="new-password" type="password" autocomplete="new-password" minlength="8" required></div>
+    <div class="actions"><button class="btn primary" id="recovery-button" type="submit">Wachtwoord opslaan</button></div>
+  </form>
+</div>
 <div id="denied-view" class="hidden">
 <span class="status">Geen beheerrechten</span>
 <h2 style="margin-top:15px">Toegang geweigerd</h2>
@@ -104,6 +113,7 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 import JSZip from "https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm";
 const SUPABASE_URL = "https://xhlkjruauimxrjyvqiac.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt";
+const recoveryRequestedAtLoad=new URLSearchParams(location.hash.slice(1)).get("type")==="recovery";
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
 const $ = (id) => document.getElementById(id);
 const BUCKET = "exam-inbox";
@@ -112,7 +122,8 @@ let jobs = [];
 let selected = [];
 function message(text, kind="") { const el=$("message"); el.textContent=text; el.className="message show"+(kind?" "+kind:""); }
 function uploadMessage(text, kind="") { const el=$("upload-message"); el.textContent=text; el.className="message show"+(kind?" "+kind:""); }
-function show(view) { ["login-view","denied-view","admin-view"].forEach(id=>$(id).classList.toggle("hidden",id!==view)); }
+function show(view) { ["login-view","recovery-view","denied-view","admin-view"].forEach(id=>$(id).classList.toggle("hidden",id!==view)); }
+const PRODUCTION_ADMIN_URL="https://aadpors.github.io/biologie-in-ontwikkeling/beheer/";
 function isAdmin(user) { const meta=user?.app_metadata||{}; return meta.role==="admin"; }
 const dateLabel = value => value ? new Date(value).toLocaleString("nl-NL",{dateStyle:"medium",timeStyle:"short"}) : "—";
 const statusLabel = value => ({uploaded:"Ontvangen",queued:"In wachtrij",processing:"Bezig",review_required:"Controle nodig",ready:"Gereed",failed:"Mislukt"}[value] || value || "Onbekend");
@@ -309,6 +320,7 @@ $("files").addEventListener("change",event=>{addFiles(event.target.files);event.
 ["dragleave","drop"].forEach(name=>drop.addEventListener(name,event=>{event.preventDefault();drop.style.borderColor="#b9c9b8";}));
 drop.addEventListener("drop",event=>addFiles(event.dataTransfer.files));
 async function verify() {
+  if(recoveryRequestedAtLoad){show("recovery-view");$("ingest-panel").classList.add("hidden");return;}
   const { data, error } = await supabase.auth.getUser();
   if (error || !data.user) { show("login-view"); $("ingest-panel").classList.add("hidden"); return; }
   if (!isAdmin(data.user)) {
@@ -331,9 +343,21 @@ $("login-form").addEventListener("submit", async event => {
 });
 $("reset-button").addEventListener("click", async () => {
   const email=$("email").value.trim(); if(!email){message("Vul eerst je e-mailadres in.","warn");return;}
-  const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:PRODUCTION_ADMIN_URL});
   if(error) message("De herstelmail kon niet worden verstuurd.","error");
   else message("Als voor dit adres een account bestaat, wordt een herstelbericht verstuurd.");
+});
+$("recovery-form").addEventListener("submit",async event=>{
+  event.preventDefault();const button=$("recovery-button");button.disabled=true;button.textContent="Opslaan…";
+  try{
+    const password=$("new-password").value;
+    const {error}=await supabase.auth.updateUser({password});
+    if(error)throw error;
+    history.replaceState(null,"",location.pathname+location.search);
+    message("Wachtwoord ingesteld. Je beheerdersaccount wordt gecontroleerd.");
+    await verify();
+  }catch(error){message("Het wachtwoord kon niet worden ingesteld. Vraag zo nodig een nieuwe herstelmail aan.","error");}
+  finally{button.disabled=false;button.textContent="Wachtwoord opslaan";}
 });
 async function signOut(){await supabase.auth.signOut();$("ingest-panel").classList.add("hidden");$("job-rows").replaceChildren();$("event-rows").replaceChildren();$("job-events").classList.add("hidden");$("upload-message").className="message";$("upload-message").textContent="";jobs=[];selected=[];renderSelected();show("login-view");message("Je bent uitgelogd.");}
 $("signout-button").addEventListener("click",signOut); $("denied-signout").addEventListener("click",signOut);

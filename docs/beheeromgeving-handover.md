@@ -209,3 +209,11 @@ Deze sectie vervangt eerdere historische vermeldingen hierboven over PR-status, 
 - CI-run [#49628947858](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49628947858) volledig geslaagd op deze head: `validate`, `homepage-browser`, `practice-browser`, `admin-browser` en `changes`.
 - Extra veiligheidsmaatregel: verwijderen is geblokkeerd zolang een upload wordt verwerkt of nadat deze is gepubliceerd.
 - PR #63 is open als draft en GitHub markeert de merge als mogelijk (`mergeable=true`); de branch loopt twee commits achter op `main`, zonder mergeconflict. Niet samenvoegen voordat de echte account- en Windows-acceptatietests zijn uitgevoerd.
+
+
+### Herstel beheerderswachtwoord — 15 december 2026
+- Probleem gemeld: herstelmail linkte naar `http://localhost:3000`, waardoor de link niet bereikbaar was vanaf de gepubliceerde beheeromgeving. De oorzaak in de code was `redirectTo: location.origin + location.pathname`; de URL hing dus af van de oorsprong waarop de beheerpagina werd geopend.
+- Featurebranch `fix/admin-password-recovery-redirect`: herstelmail verwijst nu expliciet naar `https://aadpors.github.io/biologie-in-ontwikkeling/beheer/`; de beheerpagina herkent een Supabase `type=recovery`-sessie en toont een formulier om een nieuw wachtwoord in te stellen via `auth.updateUser({password})`.
+- Vereiste Supabase-configuratie: voeg de exacte productie-URL `https://aadpors.github.io/biologie-in-ontwikkeling/beheer/` toe aan Authentication → URL Configuration → Redirect URLs. Zonder allowlist-vermelding kan Supabase terugvallen op de ingestelde Site URL. Deze dashboardinstelling is nog niet gewijzigd of geverifieerd.
+- De herstel-link die in de chat is gedeeld bevatte tijdelijke tokens; deze wordt als gecompromitteerd beschouwd en mag niet opnieuw worden gebruikt. Vraag pas na publicatie/configuratie een nieuwe herstelmail aan.
+- Nog uit te voeren: browser-/CI-test van recovery-hash en wachtwoordupdate, Supabase Redirect URL allowlist controleren, PR openen en productieacceptatietest uitvoeren. Geen productie-instelling of `main` gewijzigd.
