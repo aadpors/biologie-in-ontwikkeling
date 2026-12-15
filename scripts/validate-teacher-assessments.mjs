@@ -7,7 +7,7 @@ for(const table of ['teacher_practice_sets','teacher_practice_set_items']) {
  assert.ok(sql.includes('create table if not exists public.'+table),'Migratie mist tabel '+table);
  assert.ok(sql.includes('alter table public.'+table+' enable row level security'),'RLS ontbreekt voor '+table);
 }
-assert.ok(!/teacher_assessment_attempts|submit_teacher_assessment|manual_points|teacher_feedback|cijfer|beoordeling opslaan/i.test(page),'Oefenmodule bevat nog summatieve inlever- of beoordelingslogica');
+assert.ok(!/teacher_assessment_attempts|submit_teacher_assessment|manual_points|teacher_feedback|beoordeling opslaan/i.test(page),'Oefenmodule bevat nog summatieve inlever- of beoordelingslogica');
 assert.ok(page.includes('Er wordt niets ingeleverd of becijferd'),'Leerling moet weten dat het om oefenen gaat, zonder inlevering of cijfer');
 assert.ok(page.includes('Bekijk feedback')&&page.includes('answerText'),'Leerling moet feedback en antwoordmodel kunnen bekijken');
 assert.ok(page.includes('correctAnswerLetter'),'Meerkeuze-feedback moet het juiste antwoord kunnen tonen');
