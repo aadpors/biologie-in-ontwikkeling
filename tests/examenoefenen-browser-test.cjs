@@ -328,7 +328,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     const closedReveal = closedCard.locator(".show-model");
     assert.equal(await closedReveal.isDisabled(), true);
     if (await closedCard.locator("[data-closed-response]").count()) {
-      for (const select of await closedCard.locator("[data-closed-response]").all()) await select.selectOption({ index: 1 });
+      for (const row of await closedCard.locator("[data-closed-response]").all()) await row.locator("[data-closed-choice]").first().check();
     } else {
       await closedCard.locator("textarea[data-response]").fill("Mijn gesloten antwoord.");
     }
@@ -359,7 +359,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       assert.equal(await card.count(), 1);
       assert.equal(await card.locator("[data-closed-response]").count(), questionId.endsWith("q18") || questionId.endsWith("q20") ? 4 : 3,
         questionId + ": aantal invoervelden moet overeenkomen met de bronopgave");
-      const optionTexts = await card.locator("[data-closed-response]").first().locator("option").allTextContents();
+      const optionTexts = await card.locator(".closed-matrix-heading span").evaluateAll(items => items.slice(1).map(item => item.textContent.trim()));
       assert.ok(optionTexts.join(" / ").includes(expectedForm.split(" / ")[0]),
         questionId + ": antwoordopties uit de originele vraag ontbreken");
     }
@@ -449,11 +449,11 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       const responseCount = await card.locator("[data-closed-response]").count();
       progress(`Antwoordvelden geteld voor ${questionId}: ${responseCount}.`);
       assert.equal(responseCount, expectedCount,
-        questionId + ": ieder genummerd onderdeel krijgt een eigen keuzelijst");
-      const optionTexts = await card.locator("[data-closed-response]").first().locator("option").allTextContents();
+        questionId + ": ieder genummerd onderdeel krijgt een eigen matrixrij");
+      const optionTexts = await card.locator(".closed-matrix-heading span").evaluateAll(items => items.slice(1).map(item => item.textContent.trim()));
       progress(`Antwoordopties gelezen voor ${questionId}: ${optionTexts.join(" / ")}.`);
       for (const part of expectedForm.split(" / ")) {
-        assert.ok(optionTexts.includes(part), questionId + ": brongecontroleerde optie ontbreekt: " + part);
+        assert.ok(optionTexts.includes(part), questionId + ": brongecontroleerde matrixkolom ontbreekt: " + part);
       }
       auditedClosedForms++;
       if (auditedClosedForms % 10 === 0 || auditedClosedForms === additionalClosedForms.length) progress(`Gesloten antwoordvormen gecontroleerd: ${auditedClosedForms}/${additionalClosedForms.length}.`);
@@ -531,7 +531,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       const expectedCount = questionId === "vwo-2026-t1-q27" ? 4 : 3;
       assert.equal(await card.locator("[data-closed-response]").count(), expectedCount,
         questionId + ": ieder genummerd onderdeel moet een eigen antwoordkeuze hebben");
-      const optionTexts = await card.locator("[data-closed-response]").first().locator("option").allTextContents();
+      const optionTexts = await card.locator(".closed-matrix-heading span").evaluateAll(items => items.slice(1).map(item => item.textContent.trim()));
       assert.ok(optionTexts.includes("wel") && optionTexts.includes("geen"),
         questionId + ": de brongecontroleerde antwoordvorm wel / geen ontbreekt");
     }
@@ -542,20 +542,20 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     const structuredReveal = structuredPersistenceCard.locator(".show-model");
     assert.equal(await structuredReveal.isDisabled(), true, "Het antwoordmodel blijft vergrendeld zolang niet alle onderdelen zijn ingevuld");
     for (let i = 0; i < await structuredFields.count(); i++) {
-      await structuredFields.nth(i).selectOption(i % 2 === 0 ? "wel" : "geen");
+      await structuredFields.nth(i).locator('[data-closed-choice][value="'+(i % 2 === 0 ? "wel" : "geen")+'"]').check();
     }
     assert.equal(await structuredReveal.isDisabled(), false, "Alle ingevulde onderdelen moeten het antwoordmodel ontgrendelen");
     await page.reload({ waitUntil: "domcontentloaded" });
     await waitForDataset();
     const restoredStructured = await openQuestionById("vwo-2026-t1-q27", "vwo", 2026, 1);
-    assert.deepEqual(await restoredStructured.locator("[data-closed-response]").evaluateAll(selects => selects.map(select => select.value)),
+    assert.deepEqual(await restoredStructured.locator("[data-closed-response]").evaluateAll(rows => rows.map(row => row.querySelector("[data-closed-choice]:checked")?.value || "")),
       ["wel", "geen", "wel", "geen"], "De afzonderlijke antwoorden moeten na verversen behouden blijven");
 
     await page.setViewportSize({ width: 390, height: 844 });
     const havoThreePart = await openQuestionById("havo-2023-t2-q07", "havo", 2023, 2);
     assert.equal(await havoThreePart.locator("[data-closed-response]").count(), 3,
       "De drie genummerde HAVO-onderdelen krijgen elk een eigen invoerveld");
-    assert.equal(await havoThreePart.locator("[data-closed-response]").first().locator("option").count(), 4,
+    assert.equal(await havoThreePart.locator(".closed-matrix-heading span").count(), 4,
       "De drie antwoordcategorieën plus de lege startoptie worden getoond");
     const threePartBounds = await havoThreePart.locator(".closed-response-list").boundingBox();
     assert.ok(threePartBounds && threePartBounds.x >= 0 && threePartBounds.x + threePartBounds.width <= 390,
