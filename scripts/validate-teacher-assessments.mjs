@@ -10,7 +10,10 @@ for(const table of ['teacher_assessments','teacher_assessment_items','teacher_as
 const publicFn=sql.split('create or replace function public.get_public_teacher_assessment')[1]?.split('create or replace function public.submit_teacher_assessment')[0]||'';
 assert.ok(publicFn.includes('question_snapshot')&&!publicFn.includes('answer_key'),'Correctiesleutels lekken niet naar leerlingfunctie');
 assert.ok(page.includes('shouldCreateUser:false'),'Docentregistratie mag niet openbaar zijn');
-const moduleSource=[...page.matchAll(/<script type="module">([\\s\\S]*?)<\\/script>/g)][0]?.[1]||'';
+const moduleStart=page.indexOf('<script type="module">');
+const moduleBodyStart=moduleStart+'<script type="module">'.length;
+const moduleEnd=page.indexOf('</script>',moduleBodyStart);
+const moduleSource=moduleStart>=0&&moduleEnd>moduleBodyStart?page.slice(moduleBodyStart,moduleEnd):'';
 assert.ok(moduleSource,'Module-script ontbreekt');
 new Function(moduleSource.replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";',''));
 console.log('Toetsomgeving: frontendsyntax, RLS-tabellen, RPC-koppelingen en afscherming van antwoordmodellen gecontroleerd.');
