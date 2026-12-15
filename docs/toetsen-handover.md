@@ -33,9 +33,9 @@ Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent 
 
 ## Validatie en vrijgave
 - Gerichte validator controleert syntaxis, docentrol, RLS, anonieme leerlingauthenticatie, private deelcode-helper, feedback en afwezigheid van inlever-/cijferlogica.
-- Eerdere CI-runs betroffen de oude toetsimplementatie; na deze omzetting moet CI opnieuw volledig slagen.
-- Test in een aparte Supabase-omgeving: docentlogin, concept opslaan/heropenen, delen en leerlingoefening met contexten, afbeeldingen, meerkeuze-feedback en open antwoordmodellen.
-- Controleer desktop en mobiel en dat leerlingclients geen docentbeheer kunnen uitvoeren.
+- CI valideert de huidige oefensetimplementatie met Chromium-browserproeven, PostgreSQL 16 en een tijdelijke lokale Supabase-stack met echte GoTrue- en PostgREST-diensten.
+- De lokale integratietest controleert docentlogin, concept-/publicatie-RPC's, anonieme leerlingauthenticatie, deelcode-ophalen, RLS en private-schema-exposure.
+- Controleer desktop en mobiel en dat leerlingclients geen docentbeheer kunnen uitvoeren; deze routes worden in de browserproeven afgedekt.
 - Pas pas daarna de migratie toe op productie en publiceer de pagina.
 
 ## Aanvullende controle 15 december 2026
@@ -67,7 +67,7 @@ Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent 
 ## Supabase Data API-controle
 - Het gekoppelde project `xhlkjruauimxrjyvqiac` is aangemaakt op 16 november 2026, ná de Supabase-wijziging waarbij nieuwe tabellen niet meer automatisch aan de Data API worden blootgesteld.
 - De oefensetmigratie bevat daarom expliciete GRANTs: alleen `authenticated` krijgt tabelrechten; de docent-RPCs zijn alleen voor `authenticated`; de deelcode-RPC is voor `anon` en `authenticated` en controleert zelf op een actieve Auth-sessie. De private helper blijft buiten de Data API.
-- Dit volgt de actuele Supabase-richtlijn: GRANTs en RLS zijn afzonderlijke beveiligingslagen. De disposable PostgreSQL-test controleert de databaseprivileges en policies; de echte PostgREST-/Auth-koppeling moet nog in een lokale Supabase-stack of handmatige acceptatietest worden gecontroleerd.
+- Dit volgt de actuele Supabase-richtlijn: GRANTs en RLS zijn afzonderlijke beveiligingslagen. De disposable PostgreSQL-test controleert de databaseprivileges en policies; de echte PostgREST-/Auth-koppeling is inmiddels ook succesvol getest met de lokale Supabase-stack (zie de aanvullende vrijgavecontrole onderaan).
 
 
 - De Chromium-browserproef controleert nu ook het heropenen en bijwerken van een opgeslagen concept via `update_teacher_practice_set`, inclusief het opnieuw tonen van de bijgewerkte set in de docentlijst.
