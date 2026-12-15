@@ -94,8 +94,6 @@ jobs:
               - 'scripts/exam-snippets.json'
               - 'scripts/cv-snippets.json'
               - 'tests/examenoefenen-browser-test.cjs'
-              - 'supabase/functions/inventory-exam-upload/**'
-              - 'supabase/migrations/**'
             exam_processing:
               - 'examens/**'
               # Examenverwerker-bronbestanden voeden de genormaliseerde v13-dataset;
