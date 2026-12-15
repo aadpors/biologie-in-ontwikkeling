@@ -192,13 +192,20 @@ async function startStudent(){
   const field=document.createElement("div");
   if(q.interactionType==="meerkeuze"&&Array.isArray(q.options)&&q.options.length){
    for(const opt of q.options){const label=document.createElement("label"),radio=document.createElement("input");radio.type="radio";radio.name="q_"+item.question_id;radio.value=opt.key;label.append(radio,document.createTextNode(" "+opt.key+". "+opt.text));field.append(label);}
+  }else if(q.interactionType==="gesloten"&&q.closedAnswerForm){
+   const choices=String(q.closedAnswerForm).split("/").map(x=>x.trim()).filter(Boolean),count=Math.max(1,Number(q.closedAnswerItemCount)||1);
+   for(let n=1;n<=count;n++){const label=document.createElement("label");label.textContent="Onderdeel "+n;const select=document.createElement("select");select.name="q_"+item.question_id+"_"+n;const empty=document.createElement("option");empty.value="";empty.textContent="Kies een antwoord";select.append(empty);for(const choice of choices){const option=document.createElement("option");option.value=choice;option.textContent=choice;select.append(option);}label.append(select);field.append(label);}
   }else{const area=document.createElement("textarea");area.name="q_"+item.question_id;area.placeholder="Typ je antwoord…";field.append(area);}
   section.append(field);form.append(section);
  }
  $("submit-answers").onclick=async()=>{
   const name=$("participant").value.trim();if(!name){setStatus("student-status","Vul je naam of herkenbare code in.",true);return;}
   const answers={};
-  for(const item of items){const qid=item.question_id,chosen=form.querySelector('input[name="q_'+CSS.escape(qid)+'"]:checked'),area=form.querySelector('textarea[name="q_'+CSS.escape(qid)+'"]');answers[qid]=chosen?chosen.value:(area?.value||"");}
+  for(const item of items){
+   const qid=item.question_id,chosen=form.querySelector('input[name="q_'+CSS.escape(qid)+'"]:checked'),area=form.querySelector('textarea[name="q_'+CSS.escape(qid)+'"]');
+   const selects=[...form.querySelectorAll('select[name^="q_'+CSS.escape(qid)+'_"]')];
+   answers[qid]=chosen?chosen.value:(selects.length?selects.map(x=>x.value):(area?.value||""));
+  }
   $("submit-answers").disabled=true;setStatus("student-status","Antwoorden worden ingeleverd…");
   const result=await supabase.rpc("submit_teacher_assessment",{p_access_code:afnameCode,p_participant_name:name,p_answers:answers});
   if(result.error){setStatus("student-status",result.error.message,true);$("submit-answers").disabled=false;return;}
