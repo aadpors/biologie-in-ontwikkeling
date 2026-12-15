@@ -270,7 +270,7 @@ De grotere weergave van stap 3 en automatische bibliotheekverversing na remote h
 
  
 #### Voortgangsnotitie 18:27 CET
-- De stap-4-herziening is verder aangescherpt: ook eerder opgeslagen meerkeuzeopties uit oudere versies worden bij het heropenen teruggebracht tot een aaneengesloten reeks labels. Oude tekst- en afbeeldingsinhoud komt niet opnieuw in de nieuwe vraaganalyse of automatische baseline terecht.
+- De stap-4-herziening bewaart oude handmatige meerkeuzegegevens in de bestaande opslag, zodat rollback en historische correcties mogelijk blijven. De nieuwe interface gebruikt bij meerkeuze uitsluitend labels en aantallen; nieuwe validatie- en publicatiegegevens bevatten geen optie-inhoud of afbeeldingsuitsneden. De leerlingruntime verwijdert legacy-optie-inhoud uit het runtime-vraagobject.
 - De servervalidatie accepteert bij meerkeuze alleen labels A-Z in een aaneengesloten reeks vanaf A. Een onvolledige of niet-aaneengesloten reeks wordt niet stilzwijgend omgezet in een verkeerd aantal.
 - Bij grafiek-/diagramvragen wordt OCR zo nodig aanvullend gebruikt om labels te tellen, ook als de PDF-tekstlaag al een gedeeltelijke reeks bevat. OCR wordt niet gebruikt om afzonderlijke antwoordafbeeldingen te knippen.
 - Vetgedrukte PDF-spans worden gebruikt als categorievoorstel bij vraagtypen die al als gesloten zijn herkend; bij een gewone open vraag leiden vetgedrukte woorden niet automatisch tot een gesloten vraag. Bij een genummerde classificatie-instructie mogen de bold spans ook een gesloten voorstel ondersteunen.
@@ -289,3 +289,10 @@ De grotere weergave van stap 3 en automatische bibliotheekverversing na remote h
 - Browserregressies zijn aangepast voor radiogroepen, meerdelige gesloten vragen, bewaren/herstellen van antwoorden, mobiele weergave en de exacte DOM-volgorde uit de bronkoppelingen.
 - Laatste inhoudelijke wijzigingen staan op branch `refactor/examenverwerker-0.19.49-option-labels`; PR #61 is open, niet samengevoegd. `main`, de bestaande dataset op de live website en de synchronisatiebranch zijn niet gewijzigd.
 - CI voor de nieuwste commits moet nog volledig slagen. Geen portable installatiepakket gemaakt en geen live publicatie uitgevoerd.
+
+
+#### Gegevensbehoud bij de nieuwe meerkeuze-interface
+- De eerdere keuze om oude handmatige meerkeuzeopties bij het heropenen uit de database-/analyse-evidence te verwijderen is teruggedraaid. Bestaande handmatige tekst en afbeeldingsdata blijven opgeslagen; dit is belangrijk voor herstel en rollback.
+- De actuele stap-4-interface toont bij meerkeuze alleen labels en een aantalveld. De bestaande option-content wordt daar niet weergegeven of bewerkt.
+- Nieuwe gevalideerde meerkeuzeanalyses slaan alleen letterlabels op. De publicatiedataset en leerlingruntime bevatten uitsluitend `optionLabels` en `optionCount`; eventuele legacy-inhoud wordt niet gepubliceerd of gerenderd.
+- Laatste correctie: 9a4df9ade159df436795225d689b2be69a036272. De volledige CI voor deze commit loopt.
