@@ -48,7 +48,7 @@ SELECT public.update_teacher_practice_set(
  '[{"question_id":"q-2","question":{"number":2},"feedback":{"answerText":"Bijgewerkt antwoordmodel"}}]'::jsonb
 );
 SELECT (:'set_id') AS keep_set_id \gset
-DO $
+DO $rollback$
 DECLARE v_id uuid; v_title text; v_count integer;
 BEGIN
   SELECT id INTO v_id
