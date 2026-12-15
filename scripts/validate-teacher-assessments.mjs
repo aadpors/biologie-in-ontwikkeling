@@ -20,9 +20,9 @@ assert.ok(sql.includes('bioscope_private.get_public_teacher_practice_set') && sq
 for(const rpc of ['create_teacher_practice_set','update_teacher_practice_set','publish_teacher_practice_set']) {
  const start=sql.indexOf('create or replace function public.'+rpc);
  const end=sql.indexOf('$fn$;',start);
- assert.ok(start>=0&&end>start&&sql.slice(start,end).includes('security definer set search_path=\\'\\''),'RPC '+rpc+' moet als SECURITY DEFINER met lege search_path draaien');
+ assert.ok(start>=0&&end>start&&sql.slice(start,end).includes("security definer set search_path=''"),'RPC '+rpc+' moet als SECURITY DEFINER met lege search_path draaien');
 }
-assert.ok(sql.includes('returns jsonb language sql stable security invoker set search_path=\\'\\''),'De publieke deelcode-wrapper moet SECURITY INVOKER blijven');
+assert.ok(sql.includes("returns jsonb language sql stable security invoker set search_path=''"),'De publieke deelcode-wrapper moet SECURITY INVOKER blijven');
 assert.ok(sql.includes('revoke insert,update,delete on public.teacher_practice_sets,public.teacher_practice_set_items from authenticated'),'Docenten mogen tabellen niet rechtstreeks wijzigen; schrijfacties lopen via gecontroleerde RPCs');
 assert.ok(sql.includes('grant select on public.teacher_practice_sets,public.teacher_practice_set_items to authenticated'),'Docenten moeten hun eigen oefensets via RLS kunnen uitlezen');
 assert.ok(page.includes('app_metadata?.role')&&sql.includes("in ('admin','teacher')"),'Alleen server-beheerde docentrollen mogen sets maken');
