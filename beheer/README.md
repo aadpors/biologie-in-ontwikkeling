@@ -1,7 +1,7 @@
 # BioScope-beheeromgeving
 
 ## Status
-De beheeromgeving wordt opnieuw geïntegreerd vanaf de actuele `main` via [PR #57](https://github.com/aadpors/biologie-in-ontwikkeling/pull/57). Deze PR staat open als concept (draft) en is nog niet samengevoegd. De route `beheer/` is daarom nog niet live. De oude PR #54 is historisch en wordt niet gemerged.
+De beheeromgeving wordt opnieuw geïntegreerd vanaf de actuele `main` via [PR #63](https://github.com/aadpors/biologie-in-ontwikkeling/pull/63). Deze PR staat open als concept (draft) en is nog niet samengevoegd. De route `beheer/` is daarom nog niet live. PR #57 is verouderd (148 commits achter en mergeconflicten) en wordt vervangen; PR #54 is historisch en wordt niet gemerged.
 
 ## Wat de pagina bevat
 - Supabase Auth-login zonder openbare registratie.
@@ -34,7 +34,7 @@ De beheerpagina verwijst naar de portable build **0.19.46** in [GitHub Actions-r
 
 De lokale Examenverwerker synchroniseert gegevens via de vaste branch `bouw/examenverwerker-0.19-voorzichtig`. Deze branch mag nooit naar `main` worden gemerged.
 
-## Validatie PR #57
+## Historische validatie PR #57
 Actuele head: `874d18cc2c5842c681ae1e3262d52a5ed0832dac`.
 Workflowrun [#49483302417](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49483302417) is volledig geslaagd:
 - websitevalidatie;
@@ -50,3 +50,12 @@ De CI-controles bewijzen geen echte login of accountautorisatie. Dat moet nog me
 - Windows-praktijktest van de portable download.
 
 Niet samenvoegen of live zetten voordat de browserlogin en toegangscontrole met echte accounts zijn getest. De live Supabase-policies hoeven niet opnieuw te worden uitgerold.
+
+
+## Actuele integratie PR #63 — 15 december 2026
+
+- Schone werkbranch `feature/bioscope-admin-current-main`, rechtstreeks gebaseerd op `main` commit `908d58781eaafd6de33fb9eddf502d51950b1b9a`.
+- PR #63 staat open als draft; de beheerroute is nog niet live.
+- De code is opnieuw geïntegreerd op de actuele dataset, validator en workflowbestanden. De Edge Function-bron vereist nu een permanente adminrol; productie is niet opnieuw gedeployed.
+- Geen productie-SQL of Supabase-instellingen gewijzigd. De SQL-bestanden zijn alleen documentatie en mogen niet opnieuw worden uitgevoerd.
+- Vrijgave blijft geblokkeerd totdat CI slaagt, echte browserlogin/autorisatie met admin, gewone gebruiker en anonieme sessie is getest, en de portable download op Windows in een aparte map is gecontroleerd.
