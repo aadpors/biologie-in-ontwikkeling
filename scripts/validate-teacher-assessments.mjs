@@ -11,6 +11,7 @@ assert.ok(!/teacher_assessment_attempts|submit_teacher_assessment|manual_points|
 assert.ok(page.includes('Er wordt niets ingeleverd of becijferd'),'Leerling moet weten dat het om oefenen gaat, zonder inlevering of cijfer');
 assert.ok(page.includes('Bekijk feedback')&&page.includes('answerText'),'Leerling moet feedback en antwoordmodel kunnen bekijken');
 assert.ok(page.includes('correctAnswerLetter'),'Meerkeuze-feedback moet het juiste antwoord kunnen tonen');
+assert.ok(page.includes('q.optionsReviewed===false?null:'),'Niet-gecontroleerde meerkeuze-antwoorden mogen niet als correctiemodel worden getoond');
 assert.ok(page.includes('shouldCreateUser:false'),'Docentregistratie mag niet openbaar zijn');
 assert.ok(page.includes('signInAnonymously()'),'Leerling moet een anonieme sessie starten voor de deelcode-RPC');
 assert.ok(sql.includes('bioscope_private.get_public_teacher_practice_set') && sql.includes('security definer set search_path=\'\''),'De beperkte deelcode-opvraag moet via een private, afgeschermde helper lopen');
