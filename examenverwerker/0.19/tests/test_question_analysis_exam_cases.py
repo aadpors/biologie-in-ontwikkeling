@@ -46,7 +46,7 @@ E
 
         self.assertEqual(
             options,
-            [{"letter": letter, "text": ""} for letter in "ABCDE"],
+            [{"letter": letter} for letter in "ABCDE"],
         )
         self.assertEqual(detect_question_type(extracted, options)[0], "meerkeuze")
 
@@ -102,7 +102,7 @@ E"""
         question = result["questions"][0]
         self.assertEqual(question["question_type"], "meerkeuze")
         self.assertEqual(question["options"], [
-            {"letter": letter, "text": ""} for letter in "ABCD"
+            {"letter": letter} for letter in "ABCD"
         ])
         visual_detector.assert_not_called()
 
