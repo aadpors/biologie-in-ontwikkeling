@@ -3561,79 +3561,81 @@ def question_fragment_image(exam_id: str, document_type: str, filename: str):
 
 
 def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, Any]) -> None:
-    """Behoud docentcorrecties zonder nieuwe automatische herkenning te blokkeren.
-
-    Een eerdere versie bewaarde ook onvoltooide automatische voorstellen als
-    concept. Als die oude voorstellen bij het heropenen blind werden teruggezet,
-    kon een later verbeterde OCR-herkenning nooit zichtbaar worden. Definitief
-    beoordeelde vragen blijven volledig leidend; bij open concepten vullen we
-    ontbrekende gegevens aan met de actuele herkenning en behouden we bestaande
-    handmatige antwoordteksten per letter.
-    """
+    """Behoud docentcorrecties, maar behandel meerkeuze uitsluitend als labels."""
+    saved_type = saved.get("question_type")
     if saved.get("reviewed"):
-        # Een expliciet gecontroleerde vraag is een docentbeslissing en mag
-        # nooit door een nieuwe automatische analyse worden overschreven.
         question.update({
             key: saved[key]
-            for key in (
-                "question_type", "closed_answer_form", "max_points",
-                "options", "options_reviewed", "reviewed"
-            )
+            for key in ("question_type", "closed_answer_form", "max_points", "reviewed")
             if key in saved
         })
+        if question.get("question_type") == "meerkeuze":
+            source = saved.get("options", []) or question.get("options", [])
+            letters = sorted({
+                str(item.get("letter", "")).upper()
+                for item in source if isinstance(item, dict)
+                and re.fullmatch(r"[A-Z]", str(item.get("letter", "")).upper())
+            })
+            if letters == list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")[:len(letters)]:
+                question["options"] = [{"letter": letter, "text": ""} for letter in letters]
+            else:
+                question["options"] = []
+            question["options_reviewed"] = False
+        else:
+            if "options" in saved:
+                question["options"] = saved.get("options", [])
+            question["options_reviewed"] = bool(saved.get("options_reviewed"))
+        question["reviewed"] = True
         return
 
-    saved_type = saved.get("question_type")
     detected_type = question.get("question_type")
     if saved_type:
         # Een oud concept met type 'open' of 'onbekend' mag een nieuwe sterke
-        # meerkeuze-/gesloten herkenning niet blokkeren. Een eerder expliciet
-        # gekozen meerkeuze- of gesloten type blijft wel behouden.
+        # meerkeuze-/gesloten herkenning niet blokkeren.
         if saved_type in {"meerkeuze", "gesloten"} or detected_type not in {"meerkeuze", "gesloten"}:
             question["question_type"] = saved_type
 
-    # Een handmatig ingevulde score blijft behouden. Een leeg oud veld wordt
-    # aangevuld met de actuele PDF-/OCR-herkenning.
     if saved.get("max_points") is not None:
         question["max_points"] = saved["max_points"]
     if saved_type == "gesloten" and isinstance(saved.get("closed_answer_form"), str):
         question["closed_answer_form"] = saved["closed_answer_form"]
 
-    # Voeg de actuele OCR-opties samen met bestaande docentcorrecties. Een
-    # handmatig aangepaste tekst heeft voorrang; nieuwe letters die eerder
-    # ontbraken worden vanuit de actuele herkenning toegevoegd.
-    if saved.get("options_reviewed"):
-        # Zodra de docent de antwoordoptielijst zelf heeft aangepast, is die
-        # lijst expliciet leidend. Anders zou een verwijderde OCR-optie bij
-        # het opnieuw openen van stap 4 ongemerkt terug kunnen verschijnen.
+    if question.get("question_type") == "meerkeuze":
+        # Oude versies konden optie-inhoud en afbeeldingsuitsneden opslaan.
+        # Die informatie wordt bij heropenen niet meer teruggezet.
+        source = saved.get("options", []) or question.get("options", [])
+        letters = sorted({
+            str(item.get("letter", "")).upper()
+            for item in source if isinstance(item, dict)
+            and re.fullmatch(r"[A-Z]", str(item.get("letter", "")).upper())
+        })
+        if letters != list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")[:len(letters)]:
+            letters = []
+        question["options"] = [{"letter": letter, "text": ""} for letter in letters]
+        question["options_reviewed"] = False
+    elif saved.get("options_reviewed"):
         question["options"] = saved.get("options", [])
         question["options_reviewed"] = True
     else:
-        # Zolang de docent de optielijst nog niet heeft aangepast, vullen we
-        # actuele OCR-herkenning aan met eerder opgeslagen handmatige teksten
-        # en beelduitsneden. Een opgeslagen beeldoptie krijgt voorrang.
         current_options = {
             item.get("letter"): item
             for item in question.get("options", [])
-            if item.get("letter")
+            if isinstance(item, dict) and item.get("letter")
         }
         saved_options = {
             item.get("letter"): item
             for item in saved.get("options", [])
-            # Een optie met alleen een afbeelding heeft bewust geen tekst.
-            # Behoud daarom ook zulke opties bij het opnieuw openen van stap 4.
-            if item.get("letter") and (item.get("text", "").strip() or item.get("image_data"))
+            if isinstance(item, dict) and item.get("letter")
+            and str(item.get("text", "")).strip()
         }
         if saved_options or current_options:
+            letters = sorted(set(saved_options) | set(current_options))
             question["options"] = [
                 saved_options.get(letter) or current_options[letter]
-                for letter in "ABCDEF"
-                if letter in saved_options or letter in current_options
+                for letter in letters
             ]
         question["options_reviewed"] = False
 
-    # Een concept blijft een concept totdat de docent de vraag expliciet
-    # heeft gecontroleerd; alleen de voorstellen worden hier bijgewerkt.
     question["reviewed"] = False
 
 
