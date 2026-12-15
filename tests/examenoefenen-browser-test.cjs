@@ -9,6 +9,21 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const pageErrors = [];
+  // The production analytics migration is intentionally not applied by CI.
+  // Mock only its endpoint so this browser test never writes to the live project.
+  await page.route("https://xhlkjruauimxrjyvqiac.supabase.co/rest/v1/site_usage_events", async route => {
+    const headers = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "POST,OPTIONS",
+      "Access-Control-Allow-Headers": "apikey,authorization,content-type,prefer,x-client-info",
+      "Access-Control-Max-Age": "86400"
+    };
+    if (route.request().method() === "OPTIONS") {
+      await route.fulfill({ status: 204, headers });
+    } else {
+      await route.fulfill({ status: 201, headers, contentType: "application/json", body: "[]" });
+    }
+  });
   let activeExamFilter = null;
   page.on("pageerror", error => pageErrors.push(error.message));
   page.on("response", response => { if (response.status() >= 400) pageErrors.push("HTTP " + response.status() + ": " + response.url()); });
