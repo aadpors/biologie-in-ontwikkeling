@@ -11,6 +11,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
   const pageErrors = [];
   let activeExamFilter = null;
   page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("response", response => { if (response.status() >= 400) pageErrors.push("HTTP " + response.status() + ": " + response.url()); });
   page.on("console", message => {
     if (message.type() === "error") pageErrors.push(message.text());
   });
