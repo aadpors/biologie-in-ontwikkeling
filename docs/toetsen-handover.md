@@ -110,3 +110,12 @@ De eigenaar gaf op 15 december 2026 opdracht om de noodzakelijke vrijgavehandeli
 Na de migratie rapporteert de Advisor waarschuwingen voor (1) RLS-policies op `authenticated`-rollen terwijl anonieme Auth-sessies eveneens die database-rol gebruiken, (2) de drie SECURITY DEFINER-docent-RPC's die bewust voor ingelogde docenten beschikbaar zijn en binnen de functie server-beheerde `app_metadata.role`, eigenaar en conceptstatus controleren, en (3) enkele RLS-performance-optimalisaties/overlappende SELECT-policy. De directe tabelschrijfrechten blijven ingetrokken en de leerlingrol zonder docentclaim krijgt via de policies geen toegang tot docentdata. De waarschuwingen zijn vastgelegd; de bestaande instelling voor gelekte-wachtwoordbescherming blijft een afzonderlijke, reeds bestaande projectwaarschuwing. Geen van deze Advisor-waarschuwingen is genegeerd als bewijs van een geslaagde functionele test.
 
 **Huidige status:** PR #56 is gemerged; productiemigratie is toegepast; GitHub Pages-deployment is geslaagd. De database bevat nog geen oefensets. Een echte end-to-end-controle met een docentaccount en een leerlingbrowser blijft de laatste praktische acceptatietest.
+
+
+## Docentnavigatie examenvragen samenstellen — 15 december 2026
+
+- PR [#62](https://github.com/aadpors/biologie-in-ontwikkeling/pull/62) is samengevoegd naar `main` (squashcommit `98406817a9dad03ffb60fdaf66baa5e5ca2c6aa5`).
+- De derde knop heet **Examenvragen samenstellen** en staat in dezelfde navigatierij naast `Vakinhoudelijke wetenschap` en `Pedagogiek & didactiek`.
+- De losse informatiekaart onder de tabs en de afzonderlijke link in de bovenste hoofdnavigatie zijn verwijderd.
+- Regressiecontrole toegevoegd aan `scripts/validate-site.mjs`; PR-CI `49626102042` volledig geslaagd.
+- GitHub Pages-build/deployment `49626573535` en main-branch websitevalidatie `49626577373` zijn geslaagd. Geen Supabase- of databasewijzigingen.
