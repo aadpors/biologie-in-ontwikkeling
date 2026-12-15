@@ -18,7 +18,7 @@ alter table public.teacher_practice_sets enable row level security;
 alter table public.teacher_practice_set_items enable row level security;
 create or replace function public.is_bioscope_teacher()
 returns boolean language sql stable set search_path=public,pg_temp
-as $$ select coalesce((auth.jwt()->'app_metadata'->>'role') in ('admin','teacher'),false); $$;
+as $ select coalesce((auth.jwt()->'app_metadata'->>'role') in ('admin','teacher'),false); $;
 revoke all on function public.is_bioscope_teacher() from public,anon;
 grant execute on function public.is_bioscope_teacher() to authenticated;
 drop policy if exists "Teachers manage their own practice sets" on public.teacher_practice_sets;
@@ -32,7 +32,7 @@ create policy "Teachers manage their own draft practice items" on public.teacher
  using(exists(select 1 from public.teacher_practice_sets s where s.id=practice_set_id and s.owner_id=auth.uid() and public.is_bioscope_teacher() and s.status='draft'))
  with check(exists(select 1 from public.teacher_practice_sets s where s.id=practice_set_id and s.owner_id=auth.uid() and public.is_bioscope_teacher() and s.status='draft'));
 create or replace function public.create_teacher_practice_set(p_title text,p_instructions text,p_settings jsonb,p_items jsonb)
-returns jsonb language plpgsql security definer set search_path=public,pg_temp as $$
+returns jsonb language plpgsql security invoker set search_path='' as $
 declare v_owner uuid:=auth.uid();v_id uuid;v_item jsonb;v_pos integer:=0;v_count integer:=0;
 begin
  if v_owner is null or not public.is_bioscope_teacher() then raise exception 'Een bevoegd BioScope-docentenaccount is vereist'; end if;
@@ -62,12 +62,30 @@ begin
  if not found then raise exception 'Oefenset kan niet worden gedeeld'; end if;
  return jsonb_build_object('id',p_practice_set_id,'access_code',v_code,'status','published');
 end; $$;
-create or replace function public.get_public_teacher_practice_set(p_access_code text)
-returns jsonb language sql stable security definer set search_path=public,pg_temp as $$
+create schema if not exists private;
+revoke all on schema private from public;
+grant usage on schema private to anon,authenticated;
+grant select,insert,update,delete on public.teacher_practice_sets,public.teacher_practice_set_items to authenticated;
+revoke all on public.teacher_practice_sets,public.teacher_practice_set_items from anon,public;
+
+create or replace function private.get_public_teacher_practice_set(p_access_code text)
+returns jsonb language plpgsql stable security definer set search_path='' as $$
+declare v_result jsonb;
+begin
+ if auth.uid() is null then raise exception 'Een actieve leerling- of docentsessie is vereist'; end if;
  select jsonb_build_object('id',s.id,'title',s.title,'instructions',s.instructions,'settings',s.settings,
   'items',coalesce((select jsonb_agg(jsonb_build_object('question_id',i.question_id,'position',i.position,'question',i.question_snapshot,'feedback',i.feedback) order by i.position)
   from public.teacher_practice_set_items i where i.practice_set_id=s.id),'[]'::jsonb))
+ into v_result
  from public.teacher_practice_sets s where s.access_code=upper(trim(p_access_code)) and s.status='published' limit 1;
+ return v_result;
+end; $$;
+revoke all on function private.get_public_teacher_practice_set(text) from public;
+grant execute on function private.get_public_teacher_practice_set(text) to anon,authenticated;
+
+create or replace function public.get_public_teacher_practice_set(p_access_code text)
+returns jsonb language sql stable security invoker set search_path='' as $$
+ select private.get_public_teacher_practice_set($1);
 $$;
 revoke all on function public.create_teacher_practice_set(text,text,jsonb,jsonb) from public,anon;
 revoke all on function public.publish_teacher_practice_set(uuid) from public,anon;
