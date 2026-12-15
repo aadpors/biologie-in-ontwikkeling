@@ -1,0 +1,41 @@
+name: Practice-set Supabase Auth and PostgREST integration
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'supabase/config.jsonc'
+      - 'supabase/migrations/20261215183155_teacher_practice_sets.sql'
+      - 'tests/practice-sets-supabase-smoke.mjs'
+      - '.github/workflows/practice-sets-supabase.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  supabase-local-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out migration and test
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Set up Supabase CLI
+        uses: supabase/setup-cli@v3
+        with:
+          version: 3.4.0
+      - name: Validate local Supabase configuration
+        run: supabase config validate --output-format json
+      - name: Start disposable local Supabase Auth and PostgREST stack
+        run: supabase start -x studio,storage-api,realtime,imgproxy,mailpit,edge-runtime,logflare,vector,supavisor,postgres-meta
+      - name: Exercise real GoTrue and PostgREST integration
+        shell: bash
+        run: |
+          eval "$(supabase status -o env)"
+          export API_URL ANON_KEY SERVICE_ROLE_KEY
+          node tests/practice-sets-supabase-smoke.mjs
+      - name: Stop disposable Supabase stack
+        if: always()
+        run: supabase stop --no-backup
