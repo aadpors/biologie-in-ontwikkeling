@@ -12,7 +12,7 @@ export function createClient() {
       signInAnonymously: async () => { window.__anonymousSignIn = (window.__anonymousSignIn || 0) + 1; return { data: { session: { user: { id: "practice-student", is_anonymous: true } } }, error: null }; }
     },
     rpc: async (name, args) => {
-      if (name === "create_teacher_practice_set") return { data: { id: "practice-set-id", status: "draft" }, error: null };
+      if (name === "create_teacher_practice_set") { window.__practiceCreateArgs = args; return { data: { id: "practice-set-id", status: "draft" }, error: null }; }
       if (name === "publish_teacher_practice_set") return { data: { id: args.p_practice_set_id, access_code: "ABCDEF123456", status: "published" }, error: null };
       if (name === "get_public_teacher_practice_set" && args.p_access_code === "ABCDEF123456") return { data: {
         title: "Oefenen: celbiologie", instructions: "Oefen met de basisbegrippen.", settings: { shuffle: false },
@@ -98,11 +98,15 @@ async function installMock(page) {
     await teacher.locator("#source-count").filter({ hasText: "691 vragen" }).waitFor({ state: "visible" });
     assert.equal(await teacher.locator("#login-panel").isVisible(), false, "Docentlogin moet verdwijnen na aanmelding");
     assert.ok(await teacher.locator("#filter-end option").count() > 1, "Eindtermfilter moet worden gevuld");
+    await teacher.locator("#filter-type").selectOption("meerkeuze");
     await teacher.locator("#question-groups .qrow input").first().check();
     await teacher.locator("#set-title").fill("Oefenen: testconcept");
     await teacher.locator("#set-instructions").fill("Oefen en bekijk na iedere vraag de feedback.");
     await teacher.locator("#save-draft").click();
     await teacher.getByText("Concept opgeslagen.").waitFor();
+    const storedFeedback = await teacher.evaluate(() => window.__practiceCreateArgs.p_items[0].feedback);
+    assert.deepEqual(storedFeedback, { correctAnswerLetter: null, answerText: "" }, "Ongecontroleerde meerkeuze-antwoorden mogen niet als feedback worden gedeeld");
+    await teacher.locator("#filter-type").selectOption("");
     await teacher.locator("#question-groups .qrow input").first().check();
     await teacher.locator("#set-title").fill("Oefenset voor leerlingen");
     await teacher.locator("#publish-set").click();
