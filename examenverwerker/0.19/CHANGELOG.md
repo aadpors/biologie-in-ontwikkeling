@@ -1,3 +1,12 @@
+# Examenverwerker 0.19.47
+
+## 0.19.47 — herstel ontbrekende vraagfragmentafbeeldingen in stap 4
+- Herbouw ontbrekende `selected-question-*.png`-bestanden vanuit de oorspronkelijke PDF en de opgeslagen, goedgekeurde fragmentselecties.
+- Serialiseer gelijktijdige herstelverzoeken, zodat één ontbrekende afbeelding niet tientallen parallelle volledige regeneraties start.
+- Laat handmatige grenzen, selectiegegevens en reviewstatus leidend; herstel wijzigt deze gegevens niet.
+- Geef een gerichte foutmelding wanneer de afgeleide afbeelding na herstel nog ontbreekt.
+- Verhoog de programmaversie en houd changelog, portable build en versiecontrole gelijk op 0.19.47.
+
 # Examenverwerker 0.19.45
 
 ## 0.19.45 — ontbrekende lange examenafbeelding automatisch herstellen
