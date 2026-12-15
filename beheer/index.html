@@ -166,7 +166,7 @@ function renderJobs() {
       const retry=document.createElement("button"); retry.type="button"; retry.className="btn secondary"; retry.style.cssText="padding:7px 9px;margin-left:5px"; retry.textContent="Opnieuw klaarzetten";
       retry.addEventListener("click",()=>retryJob(item)); action.append(retry);
     }
-    const del=document.createElement("button"); del.type="button"; del.className="btn secondary"; del.style.cssText="padding:7px 9px;margin-left:5px;color:#9d3e42"; del.textContent="Verwijderen";
+    const del=document.createElement("button"); del.type="button"; del.className="btn secondary"; del.style.cssText="padding:7px 9px;margin-left:5px;color:#9d3e42"; del.textContent="Verwijderen"; del.disabled=item.status==="processing"||Boolean(item.published_at); del.title=del.disabled?"Verwijderen is geblokkeerd tijdens verwerking of na publicatie.":"";
     del.addEventListener("click",()=>deleteJob(item)); action.append(del);
     tr.append(action); rows.append(tr);
   }
