@@ -1238,7 +1238,7 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
             closed_answer_options = []
         if not closed_answer_options and question_type == "gesloten" and closed_answer_form:
             closed_answer_options = [
-                part.strip() for part in re.split(r"\\s/\\s", closed_answer_form)
+                part.strip() for part in re.split(r"\s/\s", closed_answer_form)
                 if part.strip()
             ][:6]
         if closed_answer_options and not closed_answer_form:
