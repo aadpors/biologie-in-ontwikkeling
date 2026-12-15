@@ -51,3 +51,13 @@ Laatst bijgewerkt: 15 december 2026
 - Test handmatige beoordeling en controleer dat punten niet boven het resterende maximum kunnen komen.
 - Test op desktop en mobiel.
 - Pas na deze tests de migratie toe op productie en publiceer de website; merge niet eerder.
+
+
+## Actuele CI-status — 15 december 2026
+
+- Actuele PR #56-head vóór deze documentatieaanvulling: `7320b8abe03992d99c407a596926945409fa7a7e`.
+- Workflowrun [#49483409087](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49483409087) is volledig geslaagd: `validate`, `homepage-browser` en `browser-practical`; wijzigingsdetectie eveneens geslaagd. Preview-package en reprocess zijn terecht overgeslagen.
+- PR #56 staat open als draft, is mergeable en is niet samengevoegd. De toetsomgeving is nog niet live.
+- De SQL-migratie is uitsluitend in een transactie op het gekoppelde Supabase-project gevalideerd en teruggedraaid. Geen toetstabellen zijn op productie aangemaakt.
+- Nog niet uitgevoerd: echte docentlogin, toets samenstellen/publiceren, leerlingafname en inzendingsbeoordeling in een geïsoleerde Supabase-testomgeving. Deze end-to-endtests blijven verplicht vóór samenvoegen en productie-uitrol.
+- De vragenbank is gebaseerd op de actuele dataset met 691 vragen uit 16 examens en 97 contextgroepen; bron is `exam-data/bioscope-examenoefenen.json`, niet de legacy exports.
