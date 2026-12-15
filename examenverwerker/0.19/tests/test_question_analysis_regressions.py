@@ -385,7 +385,7 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
 
     def test_step_four_editor_uses_multiline_textareas_for_both_render_paths(self):
         app_js = Path(__file__).parents[1].joinpath("static", "app.js").read_text(encoding="utf-8")
-        self.assertEqual(app_js.count('<textarea rows="3" data-option-text='), 2)
+        self.assertEqual(app_js.count('<textarea rows="2" data-option-text='), 2)
         self.assertNotIn('<input type="text" data-option-text=', app_js)
 
 
