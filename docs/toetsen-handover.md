@@ -10,7 +10,7 @@ Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent 
 - Filters: niveau, examenjaar, vraagtype, thema, concept, eindterm en vrije zoekterm.
 - Vragen zijn gegroepeerd per context; contextfragmenten en vraagafbeeldingen blijven behouden.
 - Docenten kunnen een oefenset benoemen, leerdoel/instructie toevoegen, vragen selecteren, een concept opslaan/heropenen/bewerken en de set publiceren.
-- Conceptupdates verlopen via één atomaire SECURITY INVOKER-RPC (`update_teacher_practice_set`); een mislukte update laat de bestaande vragen intact.
+- Conceptupdates verlopen via één atomaire, afgeschermde SECURITY DEFINER-RPC (`update_teacher_practice_set`). De functie controleert de server-beheerde docentrol, eigenaar en conceptstatus; een mislukte update laat de bestaande vragen intact.
 - Gepubliceerde oefensets krijgen een willekeurige code van 20 hexadecimale tekens en een deelbare leerlinglink. De vraagvolgorde kan per leerling willekeurig worden gemaakt.
 
 ## Leerlingervaring
@@ -24,21 +24,25 @@ Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent 
 ## Beveiliging en opslag
 - Tabellen: `teacher_practice_sets` en `teacher_practice_set_items`; beide hebben RLS.
 - Alleen bestaande accounts met server-beheerde `app_metadata.role = admin|teacher` kunnen sets maken en beheren.
+- Docenten hebben alleen directe leesrechten op de tabellen. Directe INSERT-, UPDATE- en DELETE-rechten zijn ingetrokken.
+- Aanmaken, bijwerken en publiceren lopen via SECURITY DEFINER-RPCs met expliciete controle van `auth.uid()`, de server-beheerde docentrol, eigenaarschap en conceptstatus. De functies hebben een lege `search_path`.
+- De publieke deelcode-RPC blijft SECURITY INVOKER en roept een SECURITY DEFINER-helper aan in het niet-blootgestelde schema `bioscope_private`. De helper vereist een actieve Auth-sessie en een geldige gepubliceerde deelcode.
 - Leerlingen starten bij openen een anonieme Supabase Auth-sessie en halen uitsluitend gepubliceerde sets op via de deelcode-RPC.
-- Docent-RPCs gebruiken SECURITY INVOKER en docent-RLS-policies. De openbare deelcode-RPC is een invoker-wrapper naar een SECURITY DEFINER-helper in `bioscope_private`; die helper eist `auth.uid()` en een geldige gepubliceerde deelcode.
 - Lokale Data API-configuratie exposeert uitsluitend `public` en `graphql_public`; `bioscope_private` is niet exposed.
 - Geen leerlingprofielen, inzendingen, punten of beoordelingsdata. Geen service-role key in frontendcode.
 - De migratie is niet op productie toegepast en de gekoppelde productieomgeving is niet aangepast.
 
 ## Tests en actuele CI-status
-De featurebranch is `feature/bioscope-toetsen`; PR #56 richt zich op `main` en blijft bewust draft. Actuele branchkop: `be2e1fa7220fcb0e8ddaea3c407e5ffce0718caf`.
+Featurebranch: `feature/bioscope-toetsen`. PR #56 richt zich op `main` en blijft bewust draft.
 
-Op deze exacte commit zijn de volgende GitHub Actions-runs volledig geslaagd:
-- Websitevalidatie — run `49588308134`: algemene validatie, homepagebrowserproef, docent-/leerlingbrowserproef en examenmodulebrowserproef (Chromium).
-- PostgreSQL 16-integratie — run `49588308157`: migratie, RLS, privileges, eigenaarschap, deelcode en veilige conceptupdates.
-- Lokale Supabase Auth/PostgREST-integratie — run `49588308101`: tijdelijke Supabase-stack, echte GoTrue-login, set aanmaken/publiceren, anonieme leerlingauthenticatie, ophalen via deelcode, directe tabelafscherming, private-schema-exposure en weigering om gepubliceerde sets te wijzigen.
+Op commit `1aeb4db5b31fada9114c9ebf97f3072171aec52f`:
+- PostgreSQL 16-integratie geslaagd — run `49591650084`. Dit controleert migratie, RLS, privileges, eigenaarschap, atomaire conceptupdates, geweigerde directe tabelschrijfacties en deelcodegedrag.
+- Echte lokale Supabase Auth/PostgREST-integratie geslaagd — run `49591649893`. Dit controleert docentlogin, set aanmaken/publiceren, anonieme leerlingauthenticatie, ophalen via deelcode, directe tabelafscherming, geweigerde directe INSERT/UPDATE, private-schema-exposure en weigering om gepubliceerde sets via de concept-RPC te wijzigen.
+- Websitevalidator geslaagd binnen run `49591650055`, inclusief de aanvullende assertions voor SECURITY DEFINER-schrijffuncties, SECURITY INVOKER-deelcode-wrapper en ingetrokken directe schrijftoegang.
 
-De tijdelijke PostgreSQL- en Supabase-testdiensten worden na afloop gestopt/verwijderd. Er wordt geen betaalde Supabase-branch gebruikt en de workflows gebruiken geen productiecredentials.
+Op de voorgaande functioneel identieke codecommit `36d2944a5f500c838855bad3df13663f2c15b4ef` zijn ook alle browserproeven geslaagd — run `49591414298`: homepage, docent-/leerling-oefensetflow, bestaande examenmodule en Chromium-browsercontrole van de opnieuw opgebouwde examendataset.
+
+De tijdelijke PostgreSQL- en Supabase-testdiensten worden na afloop verwijderd/gestopt. Er wordt geen betaalde Supabase-branch gebruikt en de workflows gebruiken geen productiecredentials.
 
 ## Productievrijgave — nog niet uitgevoerd
 Voor een eventuele uitrol zijn nog expliciete handmatige controles nodig:
