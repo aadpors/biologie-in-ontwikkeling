@@ -152,4 +152,4 @@ Deze sectie vervangt eerdere historische vermeldingen hierboven over PR-status, 
 - Workflowjob `admin-browser` draait deze proef in Chromium en bewaart een screenshot als artifact.
 - Dit is een UI-/rolweergavetest met mocks, geen vervanging van de verplichte echte Supabase-login- en RLS-test met de drie accounttypen.
 - De beheermodulekaarten zijn bijgewerkt: de portable build 0.19.46 staat als beschikbaar en de upload-/logboekkoppeling als aangesloten.
-- Actuele branch-head na deze browserproef: `2e77cb150ed13ef92fdee2fac8a740e2233bacc6`; de bijbehorende CI-run moet nog afronden.
+- Code-head vóór deze documentatiecorrectie: `4fb9d86c60d7415cb06ed0942c2107f4100258c4`. Workflowrun [#49489641681](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49489641681) is volledig geslaagd: `validate`, `homepage-browser` en `admin-browser`; `browser-practical` is terecht overgeslagen omdat geen examenbronbestanden zijn gewijzigd.
