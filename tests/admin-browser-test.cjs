@@ -57,6 +57,7 @@ const fs = require("node:fs");
     await admin.page.waitForFunction(() => document.querySelector("#exam-count").textContent === "16");
     assert.equal(await admin.page.locator("#question-count").innerText(), "691");
     assert.equal(await admin.page.locator("#views-30").innerText(), "2");
+    assert.equal(await admin.page.locator("#interaction-count").innerText(), "1");
     assert.equal(await admin.page.locator("#daily-chart .bar-col").count(), 30);
     assert.equal(await admin.page.locator("#ingest-panel").count(), 0, "De tweede exameninvoerroute moet verwijderd zijn");
     assert.equal(await admin.page.locator('input[type="file"]').count(), 0, "De beheerpagina mag geen examenbestanden uploaden");
