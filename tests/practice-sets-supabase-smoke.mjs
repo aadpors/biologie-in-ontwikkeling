@@ -46,6 +46,7 @@ const createdUser = await expectOk("/auth/v1/admin/users", {
 assert(createdUser.id, "Auth did not return a teacher user ID.");
 
 const login = await expectOk("/auth/v1/token?grant_type=password", {
+  method: "POST",
   body: { email, password }
 }, "Teacher password login");
 assert(login.access_token, "Teacher login did not return an access token.");
