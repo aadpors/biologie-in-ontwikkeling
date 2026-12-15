@@ -85,6 +85,25 @@ const unspecifiedClosedForms = closedQuestions.filter(question =>
   !Number.isInteger(question.closedAnswerItemCount) || question.closedAnswerItemCount < 1
 );
 assert.equal(unspecifiedClosedForms.length, 0, 'Alle gesloten antwoordvormen en aantallen onderdelen moeten zijn gecontroleerd');
+for (const question of closedQuestions) {
+  if (question.closedAnswerOptions !== undefined) {
+    assert.ok(Array.isArray(question.closedAnswerOptions) && question.closedAnswerOptions.length >= 2 &&
+      question.closedAnswerOptions.length <= 6 &&
+      question.closedAnswerOptions.every(option => typeof option === 'string' && option.trim()),
+      question.id + ': gesloten antwoordopties moeten als afzonderlijke tekstcategorieën zijn vastgelegd');
+  }
+}
+for (const question of sourceDataset.questions) {
+  for (const option of question.options || []) {
+    const images = Array.isArray(option.images) && option.images.length
+      ? option.images
+      : option.image_data ? [option.image_data] : [];
+    assert.ok(images.length <= 6, question.id + ': meer dan zes afbeeldingen bij één antwoordoptie');
+    assert.ok(images.every(image => typeof image === 'string' &&
+      /^data:image\/(?:jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/.test(image)),
+      question.id + ': ongeldige afbeelding bij antwoordoptie ' + option.letter);
+  }
+}
 
 const sourceGroupById = new Map();
 const groupMembership = [];
