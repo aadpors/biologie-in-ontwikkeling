@@ -33,7 +33,7 @@ De portable build bevat programmabestanden, maar geen lokale examendatabase, exa
 - Dagelijkse gebruiksgrafiek en verdeling over start-, leerling- en docentomgeving.
 - Aantallen examens, examenvragen, contextgroepen, gerubriceerde vragen en vraagafbeeldingen uit de gepubliceerde examendataset.
 
-De gebruiksmeting registreert alleen toegestane eventtypen en paginacategorieën. Er worden geen gebruikers-ID's, sessie-ID's, IP-adressen, cookies of apparaat-ID's opgeslagen. De statistiek telt paginaweergaven, geen unieke bezoekers. Herhaald openen of verversen telt opnieuw.
+De gebruiksmeting registreert alleen toegestane eventtypen en paginacategorieën. De eventtabel slaat geen gebruikers-ID's, sessie-ID's, IP-adressen, cookies of apparaat-ID's op; de registratie verstuurt alleen eventtype en paginacategorie. De statistiek telt paginaweergaven, geen unieke bezoekers. Herhaald openen of verversen telt opnieuw.
 
 De migratie 20261215195000_site_usage_analytics.sql moet nog gecontroleerd en toegepast worden voordat de gebruiksgrafieken gegevens ontvangen. Tot die tijd toont de beheerpagina de inhoudsstatistieken en een melding dat de gebruiksregistratie nog niet actief is.
 
