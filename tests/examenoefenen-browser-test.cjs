@@ -557,9 +557,9 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     const imageMcq = await openQuestionById("havo-2026-t1-q41", "havo", 2026, 1);
     assert.equal(await imageMcq.getAttribute("data-type"), "meerkeuze",
       "HAVO 2026-I vraag 41 bevat beeldopties A-D en moet meerkeuze blijven");
-    assert.equal(await imageMcq.locator('input[data-choice-text]').count(), 1,
-      "Beeld-meerkeuze zonder tekstopties moet een antwoordletterinvoer tonen");
-    await imageMcq.locator("input[data-choice-text]").fill("B");
+    assert.equal(await imageMcq.locator('input[type="radio"][data-choice-radio]').count(), 4,
+      "De vier labels A-D moeten als aanklikbare antwoordknoppen worden getoond; de afbeelding blijft bij de vraag");
+    await imageMcq.locator('input[type="radio"][data-choice-radio][value="B"]').check();
     assert.equal(await imageMcq.locator("[data-feedback]").isVisible(), true);
     assert.ok((await imageMcq.locator("[data-feedback]").innerText()).length > 0);
 
