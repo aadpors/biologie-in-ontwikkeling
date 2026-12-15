@@ -3819,7 +3819,8 @@ def save_question_analysis_review(exam_id: str, payload: dict):
     # analyse. Zo blijven eerdere docentcorrecties herstelbaar, ook wanneer
     # de docent stap 4 nu opslaat en de actuele vraag alleen letters bevat.
     previous_evidence = exam.get("steps", {}).get("opgaven_analyse", {}).get("evidence", {})
-    legacy_option_archive = dict(previous_evidence.get("legacy_multiple_choice_options", {}) or {})
+    existing_legacy_archive = previous_evidence.get("legacy_multiple_choice_options", {})
+    legacy_option_archive = dict(existing_legacy_archive) if isinstance(existing_legacy_archive, dict) else {}
     for previous_question in previous_evidence.get("questions", []) or []:
         if previous_question.get("question_type") != "meerkeuze":
             continue
