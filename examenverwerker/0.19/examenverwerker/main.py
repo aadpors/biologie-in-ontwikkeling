@@ -3818,7 +3818,11 @@ def save_question_analysis_review(exam_id: str, payload: dict):
     # Bewaar oude handmatige meerkeuze-inhoud buiten de nieuwe labels-only
     # analyse. Zo blijven eerdere docentcorrecties herstelbaar, ook wanneer
     # de docent stap 4 nu opslaat en de actuele vraag alleen letters bevat.
-    previous_evidence = exam.get("steps", {}).get("opgaven_analyse", {}).get("evidence", {})
+    previous_steps = exam.get("steps", {})
+    previous_step = previous_steps.get("opgaven_analyse", {}) if isinstance(previous_steps, dict) else {}
+    previous_evidence = previous_step.get("evidence", {}) if isinstance(previous_step, dict) else {}
+    if not isinstance(previous_evidence, dict):
+        previous_evidence = {}
     existing_legacy_archive = previous_evidence.get("legacy_multiple_choice_options", {})
     legacy_option_archive = dict(existing_legacy_archive) if isinstance(existing_legacy_archive, dict) else {}
     for previous_question in previous_evidence.get("questions", []) or []:
