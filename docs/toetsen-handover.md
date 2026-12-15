@@ -1,0 +1,107 @@
+# Handover — BioScope oefensets
+
+Laatst bijgewerkt: 15 december 2026 — productievoorcontrole en definitieve CI-status
+
+## Doel en afbakening
+Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent stelt oefensets samen rond een hoofdstuk, thema, concept, context of eindterm en deelt een link/code. Leerlingen oefenen zelfstandig en in hun eigen tempo. Er is geen inlevering, cijfer, puntenregistratie of docentbeoordeling.
+
+## Databron en docentfunctionaliteit
+- Bron: `exam-data/bioscope-examenoefenen.json`, de actuele Examenverwerker-dataset. Bij de start van deze bouw bevatte die 16 examens, 691 vragen en 97 contextgroepen.
+- Filters: niveau, examenjaar, vraagtype, thema, concept, eindterm en vrije zoekterm.
+- Vragen zijn gegroepeerd per context; contextfragmenten en vraagafbeeldingen blijven behouden.
+- Docenten kunnen een oefenset benoemen, leerdoel/instructie toevoegen, vragen selecteren, een concept opslaan/heropenen/bewerken en de set publiceren.
+- Conceptupdates verlopen via één atomaire, afgeschermde SECURITY DEFINER-RPC (`update_teacher_practice_set`). De functie controleert de server-beheerde docentrol, eigenaar en conceptstatus; een mislukte update laat de bestaande vragen intact.
+- Gepubliceerde oefensets krijgen een willekeurige code van 20 hexadecimale tekens en een deelbare leerlinglink. De vraagvolgorde kan per leerling willekeurig worden gemaakt.
+
+## Leerlingervaring
+- Geen naamveld, inleverknop, inzendingen of cijfers.
+- Meerkeuzevragen geven alleen juist/onjuist-feedback wanneer de antwoordletter betrouwbaar is nagekeken.
+- Bij open en gesloten vragen vergelijkt de leerling het eigen antwoord met het beschikbare antwoordmodel/de toelichting.
+- Feedback verschijnt na klikken op “Bekijk feedback”.
+- Leerlingantwoorden blijven in de browser en worden niet naar Supabase verstuurd of opgeslagen.
+- Antwoordmodellen zijn na de poging beschikbaar: dit is formatieve feedback, geen afgeschermde toetsuitslag.
+
+## Beveiliging en opslag
+- Tabellen: `teacher_practice_sets` en `teacher_practice_set_items`; beide hebben RLS.
+- Alleen bestaande accounts met server-beheerde `app_metadata.role = admin|teacher` kunnen sets maken en beheren.
+- Docenten hebben alleen directe leesrechten op de tabellen. Directe INSERT-, UPDATE- en DELETE-rechten zijn ingetrokken.
+- Aanmaken, bijwerken en publiceren lopen via SECURITY DEFINER-RPCs met expliciete controle van `auth.uid()`, de server-beheerde docentrol, eigenaarschap en conceptstatus. De functies hebben een lege `search_path`.
+- De publieke deelcode-RPC blijft SECURITY INVOKER en roept een SECURITY DEFINER-helper aan in het niet-blootgestelde schema `bioscope_private`. De helper vereist een actieve Auth-sessie en een geldige gepubliceerde deelcode.
+- Leerlingen starten bij openen een anonieme Supabase Auth-sessie en halen uitsluitend gepubliceerde sets op via de deelcode-RPC.
+- Lokale Data API-configuratie exposeert uitsluitend `public` en `graphql_public`; `bioscope_private` is niet exposed.
+- Geen leerlingprofielen, inzendingen, punten of beoordelingsdata. Geen service-role key in frontendcode.
+- De migratie is niet op productie toegepast en de gekoppelde productieomgeving is niet aangepast.
+
+## Productievoorcontrole (alleen-lezen)
+Op 15 december 2026 is de gekoppelde productie-Supabase via de read-only projectverbinding gecontroleerd. Er zijn geen wijzigingen aangebracht.
+- Projectstatus: actief en gezond.
+- De tabellen `teacher_practice_sets` en `teacher_practice_set_items` bestaan nog niet.
+- Het schema `bioscope_private` bestaat nog niet.
+- De bestaande migratiehistorie bevat zeven migraties; de laatste is `20261214091415`. De oefensetmigratie is dus niet op productie toegepast.
+- Er bestaan al anonieme Auth-accounts. Dat toont dat anonieme Auth eerder is gebruikt, maar bewijst niet dat de schakelaar nu nog aanstaat.
+- Er bestaat daarnaast een afzonderlijk schema `private`; dit is niet hetzelfde als `bioscope_private`. De Data API-lijst met exposed schemas is niet uitleesbaar via de beschikbare databaseverbinding. Controle in Dashboard blijft daarom nodig.
+- De projectbrede Security Advisor meldt dat bescherming tegen gelekte wachtwoorden uitstaat. Dit staat los van deze feature; er is niets aan gewijzigd.
+
+## Tests en actuele CI-status
+Featurebranch: `feature/bioscope-toetsen`. PR #56 richt zich op `main` en blijft bewust draft. De gevalideerde featurecodecommit is `1d154347ada9b6d8819d3a3f35b9271fd58a5b44`. Daarna is de featurebranch met mergecommit `15ef72ee52675669ca536f2b928d9fbd921373e2` bijgewerkt met de twee nieuwste commits van `main`, inclusief Examenverwerker 0.19.47 en de actuele examendataset. De featurebestanden overlapten niet met die upstreamwijzigingen; `main` zelf is niet gewijzigd.
+
+Alle drie workflows zijn op deze actuele commit geslaagd:
+- **Websitevalidatie** — run `49593164461`: websitevalidator, docent-/leerlingbrowserproef, homepagebrowserproef en praktische browsercontrole allemaal geslaagd.
+- **PostgreSQL-integratie** — run `49593164330`: geslaagd.
+- **Supabase Auth/PostgREST-integratie** — run `49593164992`: geslaagd, inclusief echte docentlogin, publiceren, anonieme leerlingauthenticatie, ophalen via deelcode, directe tabelschrijfweigering en private-schema-afscherming.
+
+De PostgreSQL- en Supabase-testdiensten worden na afloop gestopt/verwijderd. Er wordt geen betaalde Supabase-branch gebruikt en de workflows gebruiken geen productiecredentials.
+
+## Bevestiging productie-instellingen (15 december 2026)
+De projecteigenaar heeft in het Supabase-dashboard bevestigd:
+- Er staan precies twee schema's in de lijst **Exposed schemas**; `private` staat daar niet tussen.
+- **Allow anonymous sign-ins** staat aan.
+
+Daarmee zijn de twee resterende dashboardvoorwaarden voor de beoogde architectuur bevestigd: het interne schema `bioscope_private` wordt niet exposed (het bestaat op productie ook nog niet) en anonieme leerlingauthenticatie is ingeschakeld. De featuremigratie is nog niet op productie toegepast. Geen productie-instellingen, schema's of gegevens zijn door deze controle gewijzigd.
+
+## Productievrijgave — nog niet uitgevoerd
+Voor een eventuele uitrol zijn nog expliciete handmatige controles nodig:
+1. Controleer in de productie-Supabase-instellingen dat `bioscope_private` niet als exposed schema is toegevoegd.
+2. Controleer dat anonieme sign-ins zijn ingeschakeld.
+3. Beoordeel de migratie en PR-inhoud voordat de PR uit draft wordt gehaald of naar `main` wordt gemerged.
+4. Pas de migratie pas na expliciete toestemming toe op productie en publiceer daarna de pagina.
+
+**Huidige status:** PR #56 staat open als draft; niets is samengevoegd naar `main`; er is niets live gepubliceerd en de productiedatabase/configuratie is niet gewijzigd.
+
+
+## Definitieve status na vrijgavebesluit — 15 december 2026
+
+Dit statusblok is leidend en actualiseert de oudere statusvermeldingen hierboven.
+
+- De eigenaar heeft expliciet toestemming gegeven om PR #56 uit draft te halen en te mergen.
+- PR #56 is op 15 december 2026 om 18:29:58 UTC succesvol gemerged naar `main`.
+- Mergecommit: `00bf28c0e065ac07233851ef882dae7d52998031`.
+- De featurebranch-head was `fea43d181e3fc207d96de78a886ad65299748ca2`; GitHub heeft deze SHA als verwachte head gecontroleerd tijdens het mergen.
+- De PR is gesloten, `merged=true`, en de `main`-branch verwijst naar de mergecommit.
+- De actuele CI-checks op de gemergede feature-head waren allemaal geslaagd: websitevalidatie (validator, homepagebrowser, practice-browser en browser-practical), PostgreSQL-integratie en Supabase Auth/PostgREST-integratie. Overgeslagen optionele jobs waren niet vereist.
+- De twee productievoorwaarden zijn door de eigenaar bevestigd: er zijn twee exposed schemas en `private` staat daar niet tussen; anonymous sign-ins staat aan.
+- **De productiemigratie is NIET uitgevoerd.** Er zijn geen productie-Supabase-schema's, tabellen, instellingen of gegevens gewijzigd. De merge naar `main` is geen productiedeployment en maakt de feature nog niet actief in de gekoppelde productiedatabase.
+
+### Resterende vrijgavehandeling
+De volgende afzonderlijke stap is het expliciet goedgekeurd toepassen van de oefensetmigratie op productie, gevolgd door een productie-smoketest en publicatiecontrole. Die handeling is niet inbegrepen in de toestemming om PR #56 te mergen en mag pas plaatsvinden na afzonderlijke expliciete toestemming.
+
+
+## Productiemigratie en verificatie — 15 december 2026
+
+De eigenaar gaf op 15 december 2026 opdracht om de noodzakelijke vrijgavehandelingen uit te voeren. De oefensetmigratie is daarna toegepast op het productieproject `xhlkjruauimxrjyvqiac`.
+
+- Toegepaste migratie: `teacher_practice_sets`.
+- Door Supabase geregistreerde migratieversie: `20261215183155`.
+- De migratie is in GitHub op `main` hernoemd naar `supabase/migrations/20261215183155_teacher_practice_sets.sql`, zodat de bestandsversie exact overeenkomt met de productiegeschiedenis. De SQL-inhoud is ongewijzigd gebleven.
+- Productietabellen `public.teacher_practice_sets` en `public.teacher_practice_set_items` bestaan en hebben beide RLS ingeschakeld.
+- De tabellen geven `authenticated` uitsluitend SELECT-rechten; directe INSERT/UPDATE/DELETE-rechten zijn niet verleend. `anon` heeft geen directe SELECT-rechten.
+- Het interne schema `bioscope_private` bestaat en blijft buiten de door de eigenaar bevestigde exposed schemas. De deelcode-helper staat uitsluitend in dat schema; de publieke wrapper is SECURITY INVOKER.
+- De tijdelijke productie-smoketest heeft binnen één SQL-transactie een oefenset aangemaakt en gepubliceerd, de set met een tweede Auth-identiteit via de deelcode opgehaald, en gecontroleerd dat leerlingtoegang tot de onderliggende tabellen ontbreekt. De transactie is volledig teruggedraaid; er zijn geen testsets of testvragen achtergebleven.
+- Nacontrole: 0 oefensets en 0 oefensetitems in productie na rollback.
+- De bestaande Supabase Auth/PostgREST CI-integratietest op de featurebranch was geslaagd. De productie-smoketest via SQL controleerde de database-autorisatielogica; een echte browserlogin met een nieuw leerlingaccount is niet via de beschikbare productieverbinding uitgevoerd.
+- Na de merge zijn de websitevalidatie op `main` (validator, docent-/leerlingbrowserproef en homepagebrowserproef) en GitHub Pages build/deploy geslaagd.
+
+### Supabase Advisor-waarschuwingen
+Na de migratie rapporteert de Advisor waarschuwingen voor (1) RLS-policies op `authenticated`-rollen terwijl anonieme Auth-sessies eveneens die database-rol gebruiken, (2) de drie SECURITY DEFINER-docent-RPC's die bewust voor ingelogde docenten beschikbaar zijn en binnen de functie server-beheerde `app_metadata.role`, eigenaar en conceptstatus controleren, en (3) enkele RLS-performance-optimalisaties/overlappende SELECT-policy. De directe tabelschrijfrechten blijven ingetrokken en de leerlingrol zonder docentclaim krijgt via de policies geen toegang tot docentdata. De waarschuwingen zijn vastgelegd; de bestaande instelling voor gelekte-wachtwoordbescherming blijft een afzonderlijke, reeds bestaande projectwaarschuwing. Geen van deze Advisor-waarschuwingen is genegeerd als bewijs van een geslaagde functionele test.
+
+**Huidige status:** PR #56 is gemerged; productiemigratie is toegepast; GitHub Pages-deployment is geslaagd. De database bevat nog geen oefensets. Een echte end-to-end-controle met een docentaccount en een leerlingbrowser blijft de laatste praktische acceptatietest.
