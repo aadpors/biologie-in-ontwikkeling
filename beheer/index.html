@@ -253,7 +253,7 @@ async function exportChatGPTPackage() {
   zip.file("VERWERKINGSINSTRUCTIES.md",instructions);
   try {
     for(let i=0;i<included.length;i++) {
-      const item=included[i], meta=item.detected_metadata||{}, folder=safeName(item.original_filename.replace(/\.pdf$/i,""));
+      const item=included[i], meta=item.detected_metadata||{}, folder=safeName(item.id+"-"+item.original_filename.replace(/\.pdf$/i,""));
       $("selection-note").textContent="Pakket samenstellen: "+(i+1)+"/"+included.length+" · "+item.original_filename;
       const {data:pdf,error:pdfError}=await supabase.storage.from(BUCKET).download(item.storage_path);
       if(pdfError||!pdf)throw pdfError||new Error("PDF-download gaf geen bestand terug");
