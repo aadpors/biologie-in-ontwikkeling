@@ -82,7 +82,7 @@ const fs = require("node:fs");
     await admin.page.waitForFunction(() => document.querySelector("#selection-note").textContent.includes("1 geslaagd"));
     await admin.page.getByRole("button", { name: "Download ChatGPT-verwerkingspakket" }).click();
     await admin.page.waitForFunction(() => document.querySelector("#upload-message").textContent.includes("Verwerkingspakket gemaakt"));
-    await admin.page.getByRole("button", { name: "Logboek" }).click();
+    await admin.page.getByRole("button", { name: "Logboek" }).first().click();
     assert.match(await admin.page.locator("#event-rows").innerText(), /Bestand ontvangen/);
     assert.match(await admin.page.locator("#admin-view").innerText(), /Portable Windows-pakket/);
     await admin.page.screenshot({ path: "artifacts/admin-dashboard-desktop.png", fullPage: true });
