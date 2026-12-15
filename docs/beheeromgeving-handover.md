@@ -64,6 +64,7 @@ Nieuw SQL-bestand: supabase/migrations/20261215205158_site_usage_analytics.sql.
 - De identity-sequence heeft afzonderlijke least-privilege rechten: bestaande rechten worden ingetrokken en `anon`/`authenticated` krijgen alleen `USAGE`, zodat event-ID's kunnen worden gegenereerd zonder lees- of wijzigrechten op de sequence.
 - Productiemigratie is op 2026-12-15 toegepast en geregistreerd als versie `20261215205158` (`site_usage_analytics`). De repositorybestandsnaam is hierop gelijkgetrokken zodat latere `db push` de migratie niet opnieuw probeert uit te voeren.
 - Verificatie na toepassing: tabel bestaat, RLS staat aan, er zijn exact twee policies, tabel bevat 0 events, `anon` heeft geen tabelrechten, `authenticated` heeft alleen SELECT (RLS beperkt tot permanente admins), en beide clientrollen hebben alleen USAGE op de identity-sequence.
+- Tijdelijke transactietests zonder blijvende data: een goedgekeurde anonieme INSERT slaagt; een admin kan de testevent lezen; een niet-admin ziet dezelfde testevent niet. De testtransacties zijn teruggedraaid en de tabel bevat daarna nog steeds 0 events.
 - De dashboardgrafieken kunnen nu events ontvangen; historische data wordt niet teruggevuld. De inhoudsstatistieken uit de examendataset blijven onafhankelijk beschikbaar.
 
 ## Huidige examendataset
