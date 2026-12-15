@@ -394,8 +394,9 @@ assert.ok(html.includes('class="bs-topbar"') && html.includes('class="bs-page-he
 const shellCss = fs.readFileSync('assets/css/bioscope-shell.css', 'utf8');
 assert.ok(shellCss.includes('.bs-topbar') && shellCss.includes('.bs-page-hero') && shellCss.includes('.library-page'), 'Gedeelde BioScope-ontwerplaag ontbreekt of mist bibliotheekondersteuning');
 
-const inlineScripts = [html, examPage]
+const inlineScripts = [html, examPage, assessmentPage]
   .flatMap(page => [...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(match => match[1]))
+  .map(source => source.replace(/^import\\s+.*?;\\s*/s, ''))
   .filter(source => source.trim());
 assert.ok(inlineScripts.length, 'Geen inline JavaScript gevonden');
 for (const [index, source] of inlineScripts.entries()) {
@@ -412,7 +413,7 @@ for (const table of ['teacher_assessments', 'teacher_assessment_items', 'teacher
   assert.ok(assessmentMigration.includes('create table if not exists public.' + table), 'Migratie mist tabel ' + table);
 }
 for (const table of ['teacher_assessments', 'teacher_assessment_items', 'teacher_assessment_attempts']) {
-  assert.ok(new RegExp('alter table public\\\\.' + table + ' enable row level security').test(assessmentMigration), 'RLS ontbreekt voor ' + table);
+  assert.ok(assessmentMigration.includes('alter table public.' + table + ' enable row level security'), 'RLS ontbreekt voor ' + table);
 }
 const publicAssessmentFunction = assessmentMigration.split('create or replace function public.get_public_teacher_assessment')[1]?.split('create or replace function public.submit_teacher_assessment')[0] || '';
 assert.ok(publicAssessmentFunction.includes('question_snapshot') && !publicAssessmentFunction.includes('answer_key'), 'Openbare toetsfunctie mag geen correctiesleutels teruggeven');
