@@ -3365,7 +3365,7 @@ async function renderQuestionAnalysisStage() {
       result.questions.filter(question => question.options_reviewed).map(question => Number(question.question_number))
     );
     let activeCrop = null;
-    const getOptionImages = option => Array.isArray(option?.images)
+    const getOptionImages = option => Array.isArray(option?.images) && option.images.length
       ? option.images.filter(Boolean)
       : option?.image_data ? [option.image_data] : [];
 
