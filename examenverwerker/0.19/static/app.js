@@ -3452,7 +3452,7 @@ async function renderQuestionAnalysisStage() {
     const questionCards = result.questions.map(question => {
       const number = Number(question.question_number);
       const optionRows = question.question_type === 'gesloten'
-        ? (question.options || []).map(option => \`
+        ? (question.options || []).map(option => `
           <div class="analysis-option-row" data-option-row="\${number}" data-option-letter="\${option.letter}">
             <strong class="analysis-option-letter">\${option.letter}</strong>
             <div class="analysis-option-content">
@@ -3463,7 +3463,7 @@ async function renderQuestionAnalysisStage() {
             <div class="analysis-option-actions">
               <button type="button" class="quiet analysis-option-remove" data-option-remove="\${number}" data-option-letter="\${option.letter}" aria-label="Verwijder categorie \${option.letter}">Verwijderen</button>
             </div>
-          </div>\`).join('')
+          </div>`).join('')
         : '';
       return `
         <article class="analysis-card" data-analysis-card="${number}">
@@ -3631,7 +3631,7 @@ async function renderQuestionAnalysisStage() {
         const labels = Array.from({length:rawCount}, (_, index) => ({letter:String.fromCharCode(65 + index)}));
         optionState.set(number, labels);
         const card = countField.closest('[data-analysis-card]');
-        const reviewed = card.querySelector(\`[data-analysis-reviewed="\${number}"]\`);
+        const reviewed = card.querySelector(`[data-analysis-reviewed="\${number}"]`);
         if (reviewed) reviewed.checked = false;
         renderOptionRows(card, number);
         notifyOptionChange(card);
@@ -3645,7 +3645,7 @@ async function renderQuestionAnalysisStage() {
       const option = (optionState.get(number) || []).find(item => item.letter === letter);
       if (option) option.text = field.value;
       optionReviewState.add(number);
-      const reviewed = panel.querySelector(\`[data-analysis-reviewed="\${number}"]\`);
+      const reviewed = panel.querySelector(`[data-analysis-reviewed="\${number}"]`);
       if (reviewed) reviewed.checked = false;
       refreshComplete();
     });
@@ -3834,19 +3834,19 @@ async function renderQuestionAnalysisStage() {
       const issues = [];
       for (const card of cards) {
         const number = Number(card.dataset.analysisCard);
-        const type = card.querySelector(\`[data-analysis-type="\${number}"]\`).value;
+        const type = card.querySelector(`[data-analysis-type="\${number}"]`).value;
         const options = optionState.get(number) || [];
         if (type === 'meerkeuze' && options.length < 2) {
-          issues.push(\`vraag \${number}: geef minimaal twee antwoordmogelijkheden op\`);
+          issues.push(`vraag \${number}: geef minimaal twee antwoordmogelijkheden op`);
           continue;
         }
         if (type === 'gesloten' && options.length) {
           if (options.length < 2) {
-            issues.push(\`vraag \${number}: minder dan twee gesloten antwoordcategorieën\`);
+            issues.push(`vraag \${number}: minder dan twee gesloten antwoordcategorieën`);
             continue;
           }
           const incomplete = options.filter(option => !String(option.text || '').trim());
-          if (incomplete.length) issues.push(\`vraag \${number}: gesloten categorie(ën) \${incomplete.map(option=>option.letter).join(', ')} zijn leeg\`);
+          if (incomplete.length) issues.push(`vraag \${number}: gesloten categorie(ën) \${incomplete.map(option=>option.letter).join(', ')} zijn leeg`);
         }
       }
       return issues;
@@ -3933,18 +3933,17 @@ async function renderQuestionAnalysisStage() {
     const collect = () => cards.map(card => {
       const number = Number(card.dataset.analysisCard);
       const rawPoints = card.querySelector(`[data-analysis-points="${number}"]`).value.trim();
-      const questionType = card.querySelector(\`[data-analysis-type="\${number}"]\`).value;
+      const questionType = card.querySelector(`[data-analysis-type="\${number}"]`).value;
       const options = questionType === 'meerkeuze'
         ? (optionState.get(number) || []).map(option => ({letter:option.letter}))
         : (optionState.get(number) || []).map(option => ({
             letter:option.letter,
-            text:String(card.querySelector(\`[data-option-text="\${number}"][data-option-letter="\${option.letter}"]\`)?.value ?? option.text ?? '').trim()
+            text:String(card.querySelector(`[data-option-text="\${number}"][data-option-letter="\${option.letter}"]`)?.value ?? option.text ?? '').trim()
           }));
       // Stuur ook de oorspronkelijke automatische herkenning mee. De server
       // kan zo het voorstel dat de docent werkelijk zag vergelijken met de
       // definitieve correctie, zonder de analyse achteraf opnieuw uit te voeren.
       const automatic = result.questions.find(question => question.question_number === number)?.automatic_analysis;
-      const questionType = card.querySelector(`[data-analysis-type="${number}"]`).value;
       const formText = card.querySelector(`[data-closed-answer-form="${number}"] span`)?.textContent.trim() || '';
       return {
         question_number:number,
