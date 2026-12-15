@@ -1,3 +1,4 @@
+# Regression suite includes label-only multiple choice and bold closed categories.
 # CI voor de zelfstandige, versiegebonden Examenverwerker 0.19.
 #
 # De workflow draait bij wijzigingen aan deze versie-map en bewaakt zowel
