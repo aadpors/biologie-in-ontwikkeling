@@ -3,6 +3,9 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
 const mockModule = `
+const savedSets = [];
+const savedItems = new Map();
+let nextSetId = 0;
 export function createClient() {
   const role = localStorage.getItem("mockRole") || "student";
   const isTeacher = role === "teacher";
@@ -12,8 +15,26 @@ export function createClient() {
       signInAnonymously: async () => { window.__anonymousSignIn = (window.__anonymousSignIn || 0) + 1; return { data: { session: { user: { id: "practice-student", is_anonymous: true } } }, error: null }; }
     },
     rpc: async (name, args) => {
-      if (name === "create_teacher_practice_set") { window.__practiceCreateArgs = args; return { data: { id: "practice-set-id", status: "draft" }, error: null }; }
-      if (name === "publish_teacher_practice_set") return { data: { id: args.p_practice_set_id, access_code: "ABCDEF123456", status: "published" }, error: null };
+      if (name === "create_teacher_practice_set") {
+        window.__practiceCreateArgs = args;
+        const id = "practice-set-" + (++nextSetId);
+        savedSets.push({ id, title: args.p_title, instructions: args.p_instructions, settings: args.p_settings, status: "draft", access_code: null });
+        savedItems.set(id, args.p_items);
+        return { data: { id, status: "draft" }, error: null };
+      }
+      if (name === "update_teacher_practice_set") {
+        window.__practiceUpdateArgs = args;
+        const set = savedSets.find(x => x.id === args.p_practice_set_id);
+        if (!set || set.status !== "draft") return { data: null, error: { message: "Draft not found" } };
+        Object.assign(set, { title: args.p_title, instructions: args.p_instructions, settings: args.p_settings });
+        savedItems.set(set.id, args.p_items);
+        return { data: { id: set.id, status: "draft", question_count: args.p_items.length }, error: null };
+      }
+      if (name === "publish_teacher_practice_set") {
+        const set = savedSets.find(x => x.id === args.p_practice_set_id);
+        if (set) { set.status = "published"; set.access_code = "ABCDEF123456"; }
+        return { data: { id: args.p_practice_set_id, access_code: "ABCDEF123456", status: "published" }, error: null };
+      }
       if (name === "get_public_teacher_practice_set" && args.p_access_code === "ABCDEF123456") return { data: {
         title: "Oefenen: celbiologie", instructions: "Oefen met de basisbegrippen.", settings: { shuffle: false },
         items: [
@@ -23,10 +44,20 @@ export function createClient() {
       }, error: null };
       return { data: null, error: { message: "Invalid test request: " + name } };
     },
-    from() {
+    from(table) {
+      let practiceSetId = null;
       const query = {
-        select() { return query; }, order() { return query; }, limit() { return query; }, eq() { return query; },
-        then(resolve, reject) { return Promise.resolve({ data: [], error: null }).then(resolve, reject); }
+        select() { return query; }, order() { return query; }, limit() { return query; },
+        eq(column, value) { if (column === "practice_set_id") practiceSetId = value; return query; },
+        then(resolve, reject) {
+          let data = [];
+          if (table === "teacher_practice_sets") {
+            data = savedSets.map(set => ({ ...set, teacher_practice_set_items: (savedItems.get(set.id) || []).map(item => ({ question_id: item.question_id })) }));
+          } else if (table === "teacher_practice_set_items") {
+            data = (savedItems.get(practiceSetId) || []).map(item => ({ question_id: item.question_id }));
+          }
+          return Promise.resolve({ data, error: null }).then(resolve, reject);
+        }
       };
       return query;
     }
@@ -106,6 +137,14 @@ async function installMock(page) {
     await teacher.getByText("Concept opgeslagen.").waitFor();
     const storedFeedback = await teacher.evaluate(() => window.__practiceCreateArgs.p_items[0].feedback);
     assert.deepEqual(storedFeedback, { correctAnswerLetter: null, answerText: "" }, "Ongecontroleerde meerkeuze-antwoorden mogen niet als feedback worden gedeeld");
+    await teacher.locator("#my-sets").getByRole("button", { name: "Concept bewerken" }).click();
+    await teacher.locator("#set-title").fill("Oefenset bijgewerkt");
+    await teacher.locator("#save-draft").click();
+    await teacher.getByText("Concept opgeslagen.").waitFor();
+    const updateCall = await teacher.evaluate(() => window.__practiceUpdateArgs);
+    assert.equal(updateCall.p_title, "Oefenset bijgewerkt", "Concepttitel moet via de update-RPC worden opgeslagen");
+    assert.equal(updateCall.p_items.length, 1, "De bijgewerkte vraagselectie moet via de update-RPC worden opgeslagen");
+    assert.match(await teacher.locator("#my-sets").innerText(), /Oefenset bijgewerkt/, "Bijgewerkt concept moet opnieuw in Mijn oefensets verschijnen");
     await teacher.locator("#filter-type").selectOption("");
     await teacher.locator("#question-groups .qrow input").first().check();
     await teacher.locator("#set-title").fill("Oefenset voor leerlingen");
