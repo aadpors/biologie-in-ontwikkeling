@@ -404,7 +404,7 @@ assert.ok(shellCss.includes('.bs-topbar') && shellCss.includes('.bs-page-hero') 
 
 const inlineScripts = [html, examPage, assessmentPage, adminPage]
   .flatMap(page => [...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(match => match[1]))
-  .map(source => source.replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";', '').replace('import JSZip from "https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm";', ''))
+  .map(source => source.replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";', ''))
   .filter(source => source.trim());
 assert.ok(inlineScripts.length, 'Geen inline JavaScript gevonden');
 for (const [index, source] of inlineScripts.entries()) {
@@ -417,10 +417,15 @@ assert.ok(assessmentPage.includes('create_teacher_practice_set') && assessmentPa
 assert.ok(assessmentPage.includes('get_public_teacher_practice_set') && assessmentPage.includes('Bekijk feedback'), 'Leerlingen moeten gedeelde oefensets kunnen ophalen en feedback kunnen bekijken');
 assert.ok(assessmentPage.includes('shouldCreateUser:false'), 'Oefensetomgeving mag geen openbare docentregistratie toestaan');
 assert.ok(assessmentPage.includes('app_metadata?.role'), 'Docentinterface moet een server-beheerde docentrol controleren');
-assert.ok(adminPage.includes('function isAdmin(user)') && adminPage.includes('meta.role==="admin"'), 'Beheeromgeving moet de server-beheerde adminrol controleren');
+assert.ok(adminPage.includes('function isAdmin(user)') && adminPage.includes('user?.app_metadata?.role==="admin"'), 'Beheeromgeving moet de server-beheerde adminrol controleren');
 assert.ok(adminPage.includes('signInWithPassword') && !adminPage.includes('signUp('), 'Beheeromgeving mag geen openbare registratie aanbieden');
-const inventoryFunction = fs.readFileSync('supabase/functions/inventory-exam-upload/index.ts', 'utf8');
-assert.ok(inventoryFunction.includes('userData.user.is_anonymous === true') && inventoryFunction.includes('appRole !== "admin"'), 'Exameninventarisatie moet anonieme en niet-adminaccounts weigeren');
+assert.ok(adminPage.includes('WORKFLOW_API') && adminPage.includes('site_usage_events'), 'Beheeromgeving moet de actuele Examenverwerker-download en gebruiksstatistieken tonen');
+assert.ok(!/exam_ingest_jobs|inventory-exam-upload|ChatGPT-verwerkingspakket|id="files"/i.test(adminPage), 'Beheeromgeving mag geen tweede exameninvoerroute bevatten');
+const usageScript = fs.readFileSync('assets/site-analytics.js', 'utf8').replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";', '');
+new Function(usageScript);
+const usageMigration = fs.readFileSync('supabase/migrations/20261215195000_site_usage_analytics.sql', 'utf8');
+assert.ok(usageMigration.includes('enable row level security') && usageMigration.includes('Permanent BioScope admins can read usage events'), 'Gebruiksregistratie moet RLS en admin-only inzage afdwingen');
+assert.ok(!/user_id|session_id|ip_address|device_id/i.test(usageMigration), 'Gebruiksregistratie mag geen bezoekersidentificatoren opslaan');
 assert.ok(assessmentPage.includes('Er wordt niets ingeleverd of becijferd'), 'Leerlingervaring moet duidelijk maken dat het formatief oefenen is');
 assert.ok(!/teacher_assessment_attempts|submit_teacher_assessment|manual_points|teacher_feedback/i.test(assessmentPage), 'Oefensetomgeving mag geen summatieve inzendings- of beoordelingslogica bevatten');
 const practiceMigration = fs.readFileSync('supabase/migrations/20261215183155_teacher_practice_sets.sql', 'utf8');
