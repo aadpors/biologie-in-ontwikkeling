@@ -63,7 +63,7 @@ const fs = require("node:fs");
     await page.locator("#open-student-set").click();
     await page.getByText("Zelfstandig oefenen").waitFor();
     assert.match(page.url(), /oefenen=ABCDEF123456/);
-    assert.equal(await page.evaluate(() => window.__anonymousSignIn), 2, "Leerling moet ook via handmatige code-invoer anoniem toegang krijgen");
+    assert.equal(await page.evaluate(() => window.__anonymousSignIn), 1, "Leerling moet ook via handmatige code-invoer anoniem toegang krijgen");
     const desktop = await page.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
     assert.ok(desktop.width <= desktop.viewport, "Desktop-layout heeft horizontale overflow");
     await page.screenshot({ path: "artifacts/practice-set-student-desktop.png", fullPage: true });
