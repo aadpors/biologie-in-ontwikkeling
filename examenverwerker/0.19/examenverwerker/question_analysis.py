@@ -987,10 +987,11 @@ def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
             if len(ocr_options) > len(options):
                 options = ocr_options
 
-        # Combineer beide bronnen uitsluitend voor de typeherkenning. De
-        # originele PDF-tekst blijft apart bewaard en wordt niet overschreven
-        # door mogelijke OCR-fouten.
-        analysis_text = "\n".join(part for part in (text, ocr_text) if part)
+        # Combineer de gewone tekstlaag, OCR en expliciet vetgedrukte PDF-spans
+        # uitsluitend voor type-/antwoordvormherkenning. De originele tekst
+        # blijft apart bewaard; bold_text wordt alleen als aanvullende aanwijzing gebruikt.
+        bold_text = str(question.get("bold_text") or "")
+        analysis_text = "\n".join(part for part in (text, ocr_text, bold_text) if part)
         question_type, type_reason = detect_question_type(analysis_text, options)
         if question_type == "gesloten" and not options:
             # Alleen wanneer er geen expliciet gelabelde opties zijn, gebruiken
