@@ -32,6 +32,10 @@ create table if not exists public.teacher_assessment_attempts (
   answers jsonb not null default '{}'::jsonb,
   automatic_points numeric(7,2) not null default 0,
   max_automatic_points numeric(7,2) not null default 0,
+  max_points numeric(7,2) not null default 0,
+  manual_points numeric(7,2) not null default 0 check (manual_points >= 0),
+  teacher_feedback text not null default '',
+  reviewed_at timestamptz,
   submitted_at timestamptz not null default now(),
   started_at timestamptz not null default now()
 );
@@ -64,6 +68,14 @@ drop policy if exists "Teachers read attempts for their assessments" on public.t
 create policy "Teachers read attempts for their assessments" on public.teacher_assessment_attempts
   for select to authenticated using (
     exists (select 1 from public.teacher_assessments a where a.id = assessment_id and a.owner_id = auth.uid())
+  );
+drop policy if exists "Teachers grade attempts for their assessments" on public.teacher_assessment_attempts;
+create policy "Teachers grade attempts for their assessments" on public.teacher_assessment_attempts
+  for update to authenticated using (
+    exists (select 1 from public.teacher_assessments a where a.id = assessment_id and a.owner_id = auth.uid())
+  ) with check (
+    exists (select 1 from public.teacher_assessments a where a.id = assessment_id and a.owner_id = auth.uid())
+    and manual_points <= max_points - automatic_points
   );
 
 create or replace function public.create_teacher_assessment(
@@ -152,6 +164,7 @@ declare
   v_answer text;
   v_auto numeric(7,2) := 0;
   v_max_auto numeric(7,2) := 0;
+  v_total_max numeric(7,2) := 0;
   v_pending boolean := false;
 begin
   if coalesce(char_length(trim(p_participant_name)),0) not between 1 and 80 then raise exception 'Vul een naam of herkenbare code in'; end if;
@@ -163,6 +176,7 @@ begin
     select i.question_id,i.answer_key,i.max_points,i.question_snapshot
     from public.teacher_assessment_items i where i.assessment_id=v_assessment_id
   loop
+    v_total_max := v_total_max + v_item.max_points;
     if coalesce(v_item.question_snapshot->>'interactionType','')='meerkeuze'
       and coalesce(v_item.answer_key->>'correctAnswerLetter','') <> '' then
       v_max_auto := v_max_auto + v_item.max_points;
@@ -172,10 +186,10 @@ begin
       v_pending := true;
     end if;
   end loop;
-  insert into public.teacher_assessment_attempts(assessment_id,participant_name,answers,automatic_points,max_automatic_points)
-  values(v_assessment_id,trim(p_participant_name),p_answers,v_auto,v_max_auto)
+  insert into public.teacher_assessment_attempts(assessment_id,participant_name,answers,automatic_points,max_automatic_points,max_points)
+  values(v_assessment_id,trim(p_participant_name),p_answers,v_auto,v_max_auto,v_total_max)
   returning id into v_attempt_id;
-  return jsonb_build_object('attempt_id',v_attempt_id,'automatic_points',v_auto,'max_automatic_points',v_max_auto,'needs_teacher_review',v_pending);
+  return jsonb_build_object('attempt_id',v_attempt_id,'automatic_points',v_auto,'max_automatic_points',v_max_auto,'max_points',v_total_max,'needs_teacher_review',v_pending);
 end;
 $$;
 
