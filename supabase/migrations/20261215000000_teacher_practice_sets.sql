@@ -88,7 +88,7 @@ begin
  return jsonb_build_object('id',p_practice_set_id,'access_code',v_code,'status','published');
 end; $fn$;
 
-create schema if not exists private;
+create schema if not exists bioscope_private;
 revoke all on schema bioscope_private from public;
 grant usage on schema bioscope_private to anon,authenticated;
 
