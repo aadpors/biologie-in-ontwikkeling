@@ -610,7 +610,7 @@ def detect_question_type(text: str, options: list[dict[str, str]]) -> tuple[str,
     # normalisatie kan de optieherkenning A/B het vraagtype naar meerkeuze
     # trekken, terwijl de inhoud een gesloten juist/onjuist-vraag is.
     lowered = re.sub(r"\s*/\s*", "/", text.casefold())
-    lowered = re.sub(r"\\s+", " ", lowered)
+    lowered = re.sub(r"\s+", " ", lowered)
     closed_signals = (
         ("juist of onjuist", "juist/onjuist"),
         ("juist/onjuist", "juist/onjuist"),
