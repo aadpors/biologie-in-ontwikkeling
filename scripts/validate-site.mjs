@@ -396,7 +396,7 @@ assert.ok(shellCss.includes('.bs-topbar') && shellCss.includes('.bs-page-hero') 
 
 const inlineScripts = [html, examPage, assessmentPage]
   .flatMap(page => [...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(match => match[1]))
-  .map(source => source.replace(/^import\\s+.*?;\\s*/s, ''))
+  .map(source => source.replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";', ''))
   .filter(source => source.trim());
 assert.ok(inlineScripts.length, 'Geen inline JavaScript gevonden');
 for (const [index, source] of inlineScripts.entries()) {
