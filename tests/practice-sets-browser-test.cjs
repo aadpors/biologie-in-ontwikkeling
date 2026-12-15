@@ -94,7 +94,7 @@ async function installMock(page) {
     await installMock(teacher);
     await teacher.goto("http://127.0.0.1:8000/toetsen.html", { waitUntil: "networkidle" });
     await teacher.locator("#teacher-view").waitFor({ state: "visible" });
-    await teacher.getByText(/691 vragen/).waitFor();
+    await teacher.locator("#source-count").filter({ hasText: "691 vragen" }).waitFor({ state: "visible" });
     assert.equal(await teacher.locator("#login-panel").isVisible(), false, "Docentlogin moet verdwijnen na aanmelding");
     assert.ok(await teacher.locator("#filter-end option").count() > 1, "Eindtermfilter moet worden gevuld");
     await teacher.locator("#question-groups .qrow input").first().check();
