@@ -83,3 +83,13 @@ Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent 
 - De deelcode is aangescherpt van 48 naar 80 bits (20 hexadecimale tekens). De leerlingcode-invoer en browser-/PostgreSQL-tests controleren nu dezelfde lengte; de deelbare URL blijft de voorkeursroute.
 
 - De PostgreSQL-regressietest controleert expliciet dat nieuw gegenereerde deelcodes 20 tekens lang zijn en dat een gepubliceerde set niet meer via de concept-RPC kan worden gewijzigd. De CI draait opnieuw op de actuele branchkop.
+
+
+## Aanvullende vrijgavecontrole — echte Supabase Auth en PostgREST (15 december 2026)
+- Er is nu een lokale Supabase CLI-configuratie toegevoegd in `supabase/config.jsonc`. De exposed Data API-schemas zijn beperkt tot `public` en `graphql_public`; `bioscope_private` is dus niet blootgesteld.
+- Workflow `.github/workflows/practice-sets-supabase.yml` start een tijdelijke lokale Supabase-stack op GitHub Actions. De stack wordt na de test altijd gestopt en is niet gekoppeld aan het productieproject.
+- Testscript `tests/practice-sets-supabase-smoke.mjs` voert echte GoTrue- en PostgREST-verzoeken uit: docentaccount aanmaken en inloggen, oefenset aanmaken en publiceren, anonieme leerlingauthenticatie, ophalen via deelcode, directe tabeltoegang afwijzen, private-schema-exposure afwijzen en wijziging van gepubliceerde sets afwijzen.
+- De eerste uitvoering faalde door een ontbrekende `method: "POST"` bij de wachtwoordlogin in het testscript. Dit is hersteld; de daaropvolgende echte GoTrue/PostgREST-integratietest is geslaagd op commit `8f74dd9af063b6a75bacf361f697ed99cb0ee31e` (workflowrun 49587694239). De lokale stack is na afloop netjes gestopt.
+- Dezelfde commit heeft ook een geslaagde PostgreSQL-integratietest (workflowrun 49587694240) en geslaagde websitevalidatie, docent-/leerlingbrowserproeven, homepageproef en examenmodulebrowserproef (workflowrun 49587694232).
+- De eerdere vrijgaveopmerking dat een lokale Supabase-stack nog moest worden ingericht en dat Auth/PostgREST nog niet was getest, is hiermee achterhaald. De controle in het productie-dashboard blijft wel handmatig: vóór uitrol controleren dat `bioscope_private` niet als exposed schema is toegevoegd en dat anonieme sign-ins zijn ingeschakeld.
+- Nog steeds geen productieconfiguratie of productiedatabase aangepast. PR #56 blijft open als draft; `main` is ongemoeid.
