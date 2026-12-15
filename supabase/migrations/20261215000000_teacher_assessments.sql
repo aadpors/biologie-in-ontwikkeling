@@ -70,20 +70,20 @@ create policy "Teachers manage items in their own drafts" on public.teacher_asse
   for all to authenticated using (
     exists (select 1 from public.teacher_assessments a where a.id = assessment_id and a.owner_id = auth.uid() and public.is_bioscope_teacher() and a.status = 'draft')
   ) with check (
-    exists (select 1 from public.teacher_assessments a where a.id = assessment_id and a.owner_id = auth.uid() and a.status = 'draft')
+    exists (select 1 from public.teacher_assessments a where a.id = assessment_id and a.owner_id = auth.uid() and public.is_bioscope_teacher() and a.status = 'draft')
   );
 
 drop policy if exists "Teachers read attempts for their assessments" on public.teacher_assessment_attempts;
 create policy "Teachers read attempts for their assessments" on public.teacher_assessment_attempts
   for select to authenticated using (
-    exists (select 1 from public.teacher_assessments a where a.id = assessment_id and a.owner_id = auth.uid())
+    exists (select 1 from public.teacher_assessments a where a.id = assessment_id and a.owner_id = auth.uid() and public.is_bioscope_teacher())
   );
 drop policy if exists "Teachers grade attempts for their assessments" on public.teacher_assessment_attempts;
 create policy "Teachers grade attempts for their assessments" on public.teacher_assessment_attempts
   for update to authenticated using (
-    exists (select 1 from public.teacher_assessments a where a.id = assessment_id and a.owner_id = auth.uid())
+    exists (select 1 from public.teacher_assessments a where a.id = assessment_id and a.owner_id = auth.uid() and public.is_bioscope_teacher())
   ) with check (
-    exists (select 1 from public.teacher_assessments a where a.id = assessment_id and a.owner_id = auth.uid())
+    exists (select 1 from public.teacher_assessments a where a.id = assessment_id and a.owner_id = auth.uid() and public.is_bioscope_teacher())
     and manual_points <= max_points - automatic_points
   );
 
