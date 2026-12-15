@@ -8,7 +8,7 @@ Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent 
 ## Databron en samenstellen
 - Bron: `exam-data/bioscope-examenoefenen.json`, de actuele Examenverwerker-dataset.
 - Bij start van deze bouw: 16 examens, 691 vragen en 97 contextgroepen.
-- Filters: niveau, examenjaar, vraagtype, thema, concept en vrije zoekterm.
+- Filters: niveau, examenjaar, vraagtype, thema, concept, eindterm en vrije zoekterm.
 - Vragen worden gegroepeerd per context; contextfragmenten en vraagafbeeldingen blijven behouden.
 - Docent kan een concept opslaan/heropenen, aanpassen en delen.
 - Gepubliceerde oefenset krijgt een willekeurige 12-hexadecimale code en een deelbare leerlinglink.
