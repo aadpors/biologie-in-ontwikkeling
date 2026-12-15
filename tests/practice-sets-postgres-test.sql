@@ -48,6 +48,34 @@ SELECT public.update_teacher_practice_set(
  '[{"question_id":"q-2","question":{"number":2},"feedback":{"answerText":"Bijgewerkt antwoordmodel"}}]'::jsonb
 );
 SELECT (:'set_id') AS keep_set_id \gset
+DO $
+DECLARE v_id uuid; v_title text; v_count integer;
+BEGIN
+  SELECT id INTO v_id
+  FROM public.teacher_practice_sets
+  WHERE owner_id=auth.uid() AND title='Test oefenset bijgewerkt';
+
+  BEGIN
+    PERFORM public.update_teacher_practice_set(
+      v_id,
+      'Deze wijziging moet terugrollen',
+      'Ongeldige dubbele vragen',
+      '{"shuffle":false}'::jsonb,
+      '[{"question_id":"duplicate","question":{"number":3}},{"question_id":"duplicate","question":{"number":4}}]'::jsonb
+    );
+    RAISE EXCEPTION 'Duplicate question IDs were unexpectedly accepted';
+  EXCEPTION WHEN unique_violation THEN
+    NULL;
+  END;
+
+  SELECT title INTO v_title FROM public.teacher_practice_sets WHERE id=v_id;
+  SELECT count(*) INTO v_count FROM public.teacher_practice_set_items WHERE practice_set_id=v_id;
+  IF v_title <> 'Test oefenset bijgewerkt' OR v_count <> 1
+     OR NOT EXISTS(SELECT 1 FROM public.teacher_practice_set_items WHERE practice_set_id=v_id AND question_id='q-2') THEN
+    RAISE EXCEPTION 'Failed update did not roll back atomically';
+  END IF;
+END $;
+
 SELECT public.publish_teacher_practice_set((:'set_id')::uuid) AS published \gset
 SELECT (:'published'::jsonb ->> 'access_code') AS access_code \gset
 SELECT set_config('bioscope_test.access_code', :'access_code', false);
