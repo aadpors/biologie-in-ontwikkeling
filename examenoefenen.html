@@ -58,7 +58,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .context-meta span.context-count{background:#f2f4ee;color:#647163}
 .group-questions{display:grid;gap:15px;margin-top:17px}
 .context-question-flow{display:grid;gap:15px;margin-top:17px}
-.closed-response-row{min-width:0;margin:0;padding:10px;border:1px solid var(--bs-line);border-radius:8px;background:#fff}
+.closed-response-row{display:block;min-width:0;margin:0;padding:10px;border:1px solid var(--bs-line);border-radius:8px;background:#fff}
 .closed-response-row legend{padding:0 4px;color:var(--bs-forest);font-size:12px;font-weight:750}
 .closed-answer-options{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));margin-top:5px}
 .closed-answer-options .answer-option{justify-content:flex-start;min-height:38px}
@@ -397,7 +397,11 @@ function render(){
  const group=state.filteredGroups[state.currentIndex],index=state.currentIndex+1;
  const pages=unique(group.context.source_pages||[]);
  const meta='<div class="context-meta"><span>'+esc(group.level.toUpperCase())+'</span><span>'+group.year+'</span><span>Tijdvak '+group.period+'</span><span class="context-count">'+group.questions.length+' relevante '+(group.questions.length===1?"vraag":"vragen")+'</span>'+(pages.length?'<span>Bronpagina'+(pages.length===1?" ":"’s ")+pages.join(", ")+'</span>':"")+'</div>';
- const contextFragments=group.context.fragments||[];
+ const selectedQuestionNumbers=new Set(group.questions.map(question=>Number(question.number)));
+ const contextFragments=(group.context.fragments||[]).filter(fragment=>{
+  const numbers=fragment.questionNumbers||fragment.question_numbers||[];
+  return !numbers.length||numbers.some(number=>selectedQuestionNumbers.has(Number(number)));
+ });
  const contextImageMarkup=fragment=>'<figure class="context-fragment" data-context-question-numbers="'+esc((fragment.questionNumbers||fragment.question_numbers||[]).join(","))+'"><a class="fragment-image-link" href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener" aria-label="Open contextafbeelding op ware grootte"><img src="'+esc(fragment.imageUrl)+'" alt="Context bij '+esc(group.context.title)+'" loading="lazy"></a><figcaption>'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></figcaption></figure>';
  const contextFlow=[];
  const lastContextIndex=new Map();
