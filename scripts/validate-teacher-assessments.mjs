@@ -15,6 +15,7 @@ assert.ok(page.includes('filter-end') && page.includes('c.end===end'),'Docent mo
 assert.ok(page.includes('q.optionsReviewed===false?null:'),'Niet-gecontroleerde meerkeuze-antwoorden mogen niet als correctiemodel worden getoond');
 assert.ok(page.includes('shouldCreateUser:false'),'Docentregistratie mag niet openbaar zijn');
 assert.ok(page.includes('signInAnonymously()'),'Leerling moet een anonieme sessie starten voor de deelcode-RPC');
+assert.ok(page.includes('id="student-code"') && page.includes('id="open-student-set"'),'Leerling moet een oefencode handmatig kunnen invoeren');
 assert.ok(sql.includes('bioscope_private.get_public_teacher_practice_set') && sql.includes('security definer set search_path=\'\''),'De beperkte deelcode-opvraag moet via een private, afgeschermde helper lopen');
 assert.ok(sql.includes('security invoker set search_path=\'\''),'Docent-RPCs moeten SECURITY INVOKER gebruiken');
 assert.ok(page.includes('app_metadata?.role')&&sql.includes("in ('admin','teacher')"),'Alleen server-beheerde docentrollen mogen sets maken');
