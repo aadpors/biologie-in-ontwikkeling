@@ -16,6 +16,7 @@ Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent 
 ## Navigatie docentomgeving
 - De docentomgeving (`bibliotheek.html`) biedt drie gelijkwaardige onderdelen naast elkaar: `Vakinhoudelijke wetenschap`, `Pedagogiek & didactiek` en `Examenvragen samenstellen`.
 - De derde knop opent `toetsen.html`, waar docenten oefensets bouwen met vragen uit centrale examens. De aparte informatiekaart onder de tabnavigatie is verwijderd om de oefensetbouwer als volwaardig onderdeel van de docentomgeving te positioneren.
+- De losse link naar `toetsen.html` in de bovenste hoofdnavigatie is verwijderd; de ingang staat nu uitsluitend als onderdeel binnen de docentomgeving.
 
 ## Leerlingervaring
 - Geen naamveld, inleverknop, inzendingen of cijfers.
