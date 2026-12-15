@@ -79,6 +79,27 @@ END $rollback$;
 SELECT public.publish_teacher_practice_set((:'set_id')::uuid) AS published \gset
 SELECT (:'published'::jsonb ->> 'access_code') AS access_code \gset
 SELECT set_config('bioscope_test.access_code', :'access_code', false);
+
+\echo 'Published practice sets can no longer be edited'
+DO $published$
+DECLARE v_id uuid; v_title text;
+BEGIN
+  SELECT id,title INTO v_id,v_title FROM public.teacher_practice_sets
+  WHERE owner_id=auth.uid() AND access_code=current_setting('bioscope_test.access_code');
+  BEGIN
+    PERFORM public.update_teacher_practice_set(
+      v_id,'Wijziging na publicatie','Dit mag niet','{}'::jsonb,
+      '[{"question_id":"q-after-publish","question":{},"feedback":{}}]'::jsonb
+    );
+    RAISE EXCEPTION 'Published practice set was unexpectedly editable';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM='Published practice set was unexpectedly editable' THEN RAISE; END IF;
+  END;
+  SELECT title INTO v_title FROM public.teacher_practice_sets WHERE id=v_id;
+  IF v_title <> 'Test oefenset bijgewerkt' THEN
+    RAISE EXCEPTION 'Published practice set changed after attempted edit';
+  END IF;
+END $published$;
 RESET ROLE;
 
 \echo 'Student reads published set only through share-code RPC'
