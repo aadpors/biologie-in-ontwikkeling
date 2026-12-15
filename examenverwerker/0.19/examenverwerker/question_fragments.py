@@ -390,7 +390,10 @@ def _scripted_pdf_bold_text(page: fitz.Page, clip: fitz.Rect) -> str:
                 if (flags & 16) or any(token in font for token in ("bold", "demi", "semibold")):
                     spans.append((float(span.get("bbox", [0, 0, 0, 0])[0]), value))
             if spans:
-                lines.append(" ".join(value for _x, value in sorted(spans)))
+                # Bewaar iedere vetgedrukte span apart. Daardoor blijven
+                # antwoordcategorieën die visueel naast elkaar staan ook als
+                # afzonderlijke kandidaten herkenbaar.
+                lines.extend(value for _x, value in sorted(spans))
     return "\n".join(lines).strip()
 
 
