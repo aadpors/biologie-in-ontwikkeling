@@ -676,6 +676,13 @@ class NumberedClassificationAnswerTests(unittest.TestCase):
             [{"letter": "A", "text": "periode a"}, {"letter": "B", "text": "periode b"}],
         )
 
+    def test_bold_categories_and_closed_instruction_determine_closed_type(self):
+        question_text = "Vul de tabel in en noteer achter elk nummer de passende categorie."
+        self.assertEqual(
+            detect_question_type(question_text, [], ["stijgen", "dalen"])[0],
+            "gesloten",
+        )
+
     def test_explicit_a_to_d_choices_override_closed_words_in_question_stem(self):
         text = """Welke combinatie is juist als er wel of geen zwelling optreedt?
 A. Wel en wel
