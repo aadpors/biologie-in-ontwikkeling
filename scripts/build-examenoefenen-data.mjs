@@ -488,11 +488,21 @@ for (const exam of sourceExams) {
     const answerText = String(answer.answer_text ?? "");
     const answerLetter = /^[A-F]$/i.test(answerText.trim()) ? answerText.trim().toUpperCase() : null;
     const options = analysis.options || [];
+    const closedAnswerForm = analysis.closed_answer_form || closedAnswerFormOverrides[examKey]?.[number] || null;
+    const closedAnswerOptions = analysis.closed_answer_options?.length
+      ? analysis.closed_answer_options
+      : analysis.question_type === "gesloten"
+        ? (options.map(option => String(option.text ?? "").trim()).filter(Boolean).length
+            ? options.map(option => String(option.text ?? "").trim()).filter(Boolean)
+            : String(closedAnswerForm || "").split(/\\s\/\\s/).map(value => value.trim()).filter(Boolean))
+        : [];
     let interactionType;
-    if (options.length >= 2 || (answer.answer_kind === "meerkeuze" && answerLetter)) {
+    if (analysis.question_type === "meerkeuze") {
       interactionType = "meerkeuze";
-    } else if (analysis.question_type === "gesloten" || answer.answer_kind === "gesloten" || analysis.closed_answer_form) {
+    } else if (analysis.question_type === "gesloten" || answer.answer_kind === "gesloten" || closedAnswerForm) {
       interactionType = "gesloten";
+    } else if (options.length >= 2 || (answer.answer_kind === "meerkeuze" && answerLetter)) {
+      interactionType = "meerkeuze";
     } else {
       interactionType = "open";
     }
@@ -533,7 +543,8 @@ for (const exam of sourceExams) {
       questionType: analysis.question_type || null,
       answerKind: answer.answer_kind || null,
       interactionType,
-      closedAnswerForm: analysis.closed_answer_form || closedAnswerFormOverrides[examKey]?.[number] || null,
+      closedAnswerForm,
+      closedAnswerOptions: interactionType === "gesloten" ? closedAnswerOptions : [],
       closedAnswerItemCount: interactionType === "gesloten" ? (closedAnswerItemCountOverrides[examKey]?.[number] ?? null) : null,
       maxPoints: analysis.max_points ?? answer.opgaven_max_points ?? answer.cv_max_points ?? null,
       options,
