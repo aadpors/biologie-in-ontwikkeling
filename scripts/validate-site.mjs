@@ -405,20 +405,18 @@ for (const [index, source] of inlineScripts.entries()) {
   catch (error) { throw new Error(`JavaScript-blok ${index + 1} bevat een syntaxfout: ${error.message}`); }
 }
 
-assert.ok(assessmentPage.includes('create_teacher_assessment') && assessmentPage.includes('publish_teacher_assessment'), 'Docenttoetsen moeten via de beveiligde toets-RPCs worden opgeslagen en gepubliceerd');
-assert.ok(assessmentPage.includes('get_public_teacher_assessment') && assessmentPage.includes('submit_teacher_assessment'), 'Leerlingafname moet de openbare code-RPCs gebruiken');
-assert.ok(assessmentPage.includes('shouldCreateUser:false'), 'Toetsomgeving mag geen openbare docentregistratie toestaan');
-assert.ok(assessmentPage.includes('session.user.app_metadata?.role'), 'Docentinterface moet een server-beheerde docentrol controleren');
-const assessmentMigration = fs.readFileSync('supabase/migrations/20261215000000_teacher_assessments.sql', 'utf8');
-assert.ok(assessmentMigration.includes("in ('admin','teacher')"), 'Migratie moet server-beheerde docent- en beheerdersrollen afdwingen');
-for (const table of ['teacher_assessments', 'teacher_assessment_items', 'teacher_assessment_attempts']) {
-  assert.ok(assessmentMigration.includes('create table if not exists public.' + table), 'Migratie mist tabel ' + table);
+assert.ok(assessmentPage.includes('create_teacher_practice_set') && assessmentPage.includes('publish_teacher_practice_set'), 'Docent moet formatieve oefensets via beveiligde RPCs kunnen opslaan en delen');
+assert.ok(assessmentPage.includes('get_public_teacher_practice_set') && assessmentPage.includes('Bekijk feedback'), 'Leerlingen moeten gedeelde oefensets kunnen ophalen en feedback kunnen bekijken');
+assert.ok(assessmentPage.includes('shouldCreateUser:false'), 'Oefensetomgeving mag geen openbare docentregistratie toestaan');
+assert.ok(assessmentPage.includes('app_metadata?.role'), 'Docentinterface moet een server-beheerde docentrol controleren');
+assert.ok(assessmentPage.includes('Er wordt niets ingeleverd of becijferd'), 'Leerlingervaring moet duidelijk maken dat het formatief oefenen is');
+assert.ok(!/teacher_assessment_attempts|submit_teacher_assessment|manual_points|teacher_feedback/i.test(assessmentPage), 'Oefensetomgeving mag geen summatieve inzendings- of beoordelingslogica bevatten');
+const practiceMigration = fs.readFileSync('supabase/migrations/20261215000000_teacher_practice_sets.sql', 'utf8');
+assert.ok(practiceMigration.includes("in ('admin','teacher')"), 'Migratie moet server-beheerde docent- en beheerdersrollen afdwingen');
+for (const table of ['teacher_practice_sets', 'teacher_practice_set_items']) {
+  assert.ok(practiceMigration.includes('create table if not exists public.' + table), 'Migratie mist tabel ' + table);
+  assert.ok(practiceMigration.includes('alter table public.' + table + ' enable row level security'), 'RLS ontbreekt voor ' + table);
 }
-for (const table of ['teacher_assessments', 'teacher_assessment_items', 'teacher_assessment_attempts']) {
-  assert.ok(assessmentMigration.includes('alter table public.' + table + ' enable row level security'), 'RLS ontbreekt voor ' + table);
-}
-const publicAssessmentFunction = assessmentMigration.split('create or replace function public.get_public_teacher_assessment')[1]?.split('create or replace function public.submit_teacher_assessment')[0] || '';
-assert.ok(publicAssessmentFunction.includes('question_snapshot') && !publicAssessmentFunction.includes('answer_key'), 'Openbare toetsfunctie mag geen correctiesleutels teruggeven');
 assert.ok(html.includes('publication_feedback'), 'Supabase-feedbacktabel ontbreekt in frontend');
 assert.ok(html.includes('publication_feedback_totals'), 'Supabase-totalenfunctie ontbreekt in frontend');
 assert.ok(html.includes('signInAnonymously'), 'Anonieme authenticatie ontbreekt in frontend');
