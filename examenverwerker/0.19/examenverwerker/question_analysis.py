@@ -714,7 +714,7 @@ def _should_run_option_ocr(text: str, options: list[dict[str, str]]) -> bool:
     daarom eveneens een OCR-poging.
     """
     visual_choice_question = bool(re.search(
-        r"\\bwelke\\s+(?:afbeelding|grafiek|tekening)\\b|\\bwelk\\s+(?:schema|diagram)\\b",
+        r"\bwelke\s+(?:afbeelding|grafiek|tekening)\b|\bwelk\s+(?:schema|diagram)\b",
         text,
         re.IGNORECASE,
     ))
