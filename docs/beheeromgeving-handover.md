@@ -130,3 +130,15 @@ Historische renderworkflowruns #380 en #381 faalden op de oude renderer die `exa
 - `storage.buckets`: `exam-inbox` heeft `public=false`.
 - Er is één permanent account met rol `admin`; geen aparte teacher-rol.
 - De admin-only SQL is dus niet nogmaals op productie uitgevoerd. De eerste scriptset botste in een rollback-test op de al bestaande `BioScope admins manage exam jobs`-policy; de tweede scriptset is afzonderlijk in een rollback-transactie syntactisch gevalideerd. Geen policywijziging is door deze tests vastgelegd.
+
+
+## Correctie actuele integratiestatus — 15 december 2026
+
+Deze sectie vervangt eerdere historische vermeldingen hierboven over PR-status, releaseversie, artifact en workflowvalidatie:
+- Actuele integratie-PR is **#57**, branch `feature/bioscope-admin-mainline`, gericht op `main`. PR #54 is historisch en wordt niet gemerged.
+- PR #57 staat open als **draft**, is mergeable en is niet live.
+- Actuele head na de documentatiecorrectie: `1f8163b25f757c720e04d19099772c1bc8b9ab8a` (de daaropvolgende CI-run wordt door de push gestart).
+- De actuele Examenverwerker-release is **0.19.46**, niet 0.19.39 of 0.19.45. Portable artifact: [workflowrun #49401752190](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49401752190), SHA-256 `d39cd18469a4020ca4deb9d98a24105ba15db9f04e866f1a7b3386fba9711fcb`.
+- De CI-run voor de voorafgaande code-head `874d18cc2c5842c681ae1e3262d52a5ed0832dac`, run [#49483302417](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49483302417), is volledig geslaagd: `validate`, `homepage-browser` en `browser-practical`.
+- De README is bijgewerkt om oude releaseverwijzingen en de onjuiste PR-status te corrigeren.
+- Productie-Supabase is al afgeschermd; de SQL-bestanden niet opnieuw uitvoeren. Nog verplicht vóór samenvoegen: echte browserlogin- en autorisatietest met admin, gewone gebruiker en anonieme sessie, plus Windows-praktijktest van de download.
