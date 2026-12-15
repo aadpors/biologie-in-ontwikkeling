@@ -52,7 +52,7 @@ Deno.serve(async (req) => {
     const token = authHeader.slice(7);
     const authClient = createClient(SUPABASE_URL, ANON_KEY, { global: { headers: { Authorization: "Bearer " + token } } });
     const { data: userData, error: authError } = await authClient.auth.getUser(token);
-    if (authError || !userData.user || userData.user.is_anonymous !== true) return json({ error: "Alleen de tijdelijke anonieme beheerder mag verwerken." }, 403);
+    if (authError || !userData.user) return json({ error: "Ongeldige of verlopen aanmelding." }, 401);\n    const appRole = userData.user.app_metadata?.role;\n    if (userData.user.is_anonymous === true || appRole !== "admin") {\n      return json({ error: "Alleen een geauthenticeerde BioScope-beheerder mag examens verwerken." }, 403);\n    }
     const body = await req.json();
     jobId = body.job_id;
     if (typeof jobId !== "string") return json({ error: "job_id ontbreekt." }, 400);
