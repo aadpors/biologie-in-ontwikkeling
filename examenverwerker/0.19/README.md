@@ -1,5 +1,9 @@
 # Examenverwerker 0.19
 
+## Enige verwerkingsroute voor BioScope
+
+De Examenverwerker is de enige plek waar examens worden geïmporteerd, geanalyseerd, handmatig gecorrigeerd, gerubriceerd en gepubliceerd via de bestaande GitHub-synchronisatie. De BioScope-beheerpagina biedt uitsluitend het actuele portable downloadpakket en geaggregeerde gebruiksstatistieken. Examenbestanden worden niet via de beheerpagina aangeleverd of verwerkt. De bestaande synchronisatiebranch bouw/examenverwerker-0.19-voorzichtig blijft de bron voor de examendataset; synchroniseer deze branch nooit naar main.
+
 ## Eerste installatie op Windows
 
 1. Download het artifact **examenverwerker-<versie>-portable** uit de meest recente geslaagde workflowrun **Examenverwerker 0.19**.
