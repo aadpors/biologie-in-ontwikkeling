@@ -411,7 +411,7 @@ assert.ok(assessmentPage.includes('shouldCreateUser:false'), 'Oefensetomgeving m
 assert.ok(assessmentPage.includes('app_metadata?.role'), 'Docentinterface moet een server-beheerde docentrol controleren');
 assert.ok(assessmentPage.includes('Er wordt niets ingeleverd of becijferd'), 'Leerlingervaring moet duidelijk maken dat het formatief oefenen is');
 assert.ok(!/teacher_assessment_attempts|submit_teacher_assessment|manual_points|teacher_feedback/i.test(assessmentPage), 'Oefensetomgeving mag geen summatieve inzendings- of beoordelingslogica bevatten');
-const practiceMigration = fs.readFileSync('supabase/migrations/20261215000000_teacher_practice_sets.sql', 'utf8');
+const practiceMigration = fs.readFileSync('supabase/migrations/20261215183155_teacher_practice_sets.sql', 'utf8');
 assert.ok(practiceMigration.includes("in ('admin','teacher')"), 'Migratie moet server-beheerde docent- en beheerdersrollen afdwingen');
 for (const table of ['teacher_practice_sets', 'teacher_practice_set_items']) {
   assert.ok(practiceMigration.includes('create table if not exists public.' + table), 'Migratie mist tabel ' + table);
