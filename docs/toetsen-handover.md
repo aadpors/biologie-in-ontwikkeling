@@ -61,3 +61,12 @@ Laatst bijgewerkt: 15 december 2026
 - De SQL-migratie is uitsluitend in een transactie op het gekoppelde Supabase-project gevalideerd en teruggedraaid. Geen toetstabellen zijn op productie aangemaakt.
 - Nog niet uitgevoerd: echte docentlogin, toets samenstellen/publiceren, leerlingafname en inzendingsbeoordeling in een geïsoleerde Supabase-testomgeving. Deze end-to-endtests blijven verplicht vóór samenvoegen en productie-uitrol.
 - De vragenbank is gebaseerd op de actuele dataset met 691 vragen uit 16 examens en 97 contextgroepen; bron is `exam-data/bioscope-examenoefenen.json`, niet de legacy exports.
+
+
+## Aanvulling: antwoordmodellen in docentenbeoordeling — 15 december 2026
+
+- Bij de review van de eerste implementatie bleek dat het antwoordmodel wel uit de brondata werd verwijderd voordat de vraag naar leerlingen ging, maar nog niet beschikbaar was in het docentbeoordelingsscherm.
+- Dit is gecorrigeerd: de volledige antwoord-/beoordelingsinstructie (`answerText`) en bronpuntenvelden worden opgeslagen in de afgeschermde kolom `answer_key`. Het docentenscherm haalt deze kolom op en toont het correctiemodel naast de leerlingantwoorden.
+- De publieke leerling-RPC retourneert uitsluitend `question_snapshot` en nooit `answer_key`; de correctiesleutel blijft dus buiten de leerlingresponse.
+- De gerichte validator controleert nu expliciet dat het correctiemodel voor docenten wordt opgeslagen/getoond en niet via de publieke RPC uitlekt.
+- Statische controle op de nieuwste code: modulesyntaxis, aanwezigheid RLS en scheiding tussen docentcorrectiemodel en leerlingresponse geslaagd. CI voor de nieuwe commit moet nog afronden.
