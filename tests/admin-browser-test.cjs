@@ -29,7 +29,7 @@ const fs = require("node:fs");
           let operation = "select", payload = null;
           const query = {
             select() { operation = "select"; return query; }, order() { return query; }, limit() { return query; }, eq() { return query; },
-            insert(value) { operation = "insert"; payload = value; return query; },
+            insert(value) { operation = "insert"; payload = value; if (table === "exam_ingest_jobs") rows.push(value); return query; },
             update(value) { operation = "update"; payload = value; return query; },
             delete() { operation = "delete"; return query; },
             then(resolve) {
