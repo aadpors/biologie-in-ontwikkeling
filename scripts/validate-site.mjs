@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 const html = fs.readFileSync('bibliotheek.html', 'utf8');
 const bioscopeHome = fs.readFileSync('index.html', 'utf8');
 const examPage = fs.readFileSync('examenoefenen.html', 'utf8');
+const adminPage = fs.readFileSync('beheer/index.html', 'utf8');
 const publications = JSON.parse(fs.readFileSync('publicaties.json', 'utf8'));
 const examQuestions = JSON.parse(fs.readFileSync('archive/legacy-exam-exports/exam-mcq.json', 'utf8'));
 const openExamQuestions = JSON.parse(fs.readFileSync('archive/legacy-exam-exports/exam-open.json', 'utf8'));
@@ -392,6 +393,13 @@ assert.ok(!bioscopeHome.includes('bioscope-frame-height'), 'De BioScope-startpag
 assert.ok(html.includes('class="bs-topbar"') && html.includes('class="bs-page-hero"') && html.includes('id="tab-science"') && html.includes('id="tab-education"'), 'Docentomgeving moet de gedeelde navigatie en beide publicatieonderdelen bevatten');
 const shellCss = fs.readFileSync('assets/css/bioscope-shell.css', 'utf8');
 assert.ok(shellCss.includes('.bs-topbar') && shellCss.includes('.bs-page-hero') && shellCss.includes('.library-page'), 'Gedeelde BioScope-ontwerplaag ontbreekt of mist bibliotheekondersteuning');
+
+assert.ok(adminPage.includes('function isAdmin(user)') && adminPage.includes('meta.role==="admin"'), 'Beheeromgeving moet de server-beheerde adminrol controleren');
+assert.ok(adminPage.includes('signInWithPassword') && !adminPage.includes('signUp('), 'Beheeromgeving mag geen openbare registratie aanbieden');
+const adminModule = adminPage.match(/<script type="module">([\\s\\S]*?)<\\/script>/)?.[1] || '';
+assert.ok(adminModule, 'Beheeromgeving mist het authenticatiescript');
+try { new Function(adminModule.replace(/^import\\s+.*?;\\s*/s, '')); }
+catch (error) { throw new Error('Beheerscript bevat een syntaxfout: ' + error.message); }
 
 const inlineScripts = [html, examPage]
   .flatMap(page => [...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(match => match[1]))
