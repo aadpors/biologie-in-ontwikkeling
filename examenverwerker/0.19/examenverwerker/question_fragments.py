@@ -366,6 +366,34 @@ def _scripted_pdf_text(page: fitz.Page, clip: fitz.Rect) -> str:
     # standaardextractie als terugval in plaats van de vraagtekst te verliezen.
     return "\n".join(output_lines).strip() or page.get_text("text", clip=clip).strip()
 
+def _scripted_pdf_bold_text(page: fitz.Page, clip: fitz.Rect) -> str:
+    """Haal uitsluitend vetgedrukte tekstspans uit een PDF-fragment.
+
+    Dit is aanvullende informatie voor gesloten antwoordcategorieën. De
+    gewone tekstextractie blijft ongewijzigd en de visuele vraagafbeelding
+    blijft altijd leidend. Herkenning gebruikt zowel de bold-fontflag als
+    een expliciete 'bold'/'demi'/'semibold' aanduiding in de fontnaam.
+    """
+    text_dict = page.get_text("dict", clip=clip)
+    lines: list[str] = []
+    for block in text_dict.get("blocks", []):
+        if block.get("type") != 0:
+            continue
+        for line in block.get("lines", []):
+            spans = []
+            for span in line.get("spans", []):
+                value = str(span.get("text", "")).strip()
+                if not value:
+                    continue
+                flags = int(span.get("flags", 0) or 0)
+                font = str(span.get("font", "")).casefold()
+                if (flags & 16) or any(token in font for token in ("bold", "demi", "semibold")):
+                    spans.append((float(span.get("bbox", [0, 0, 0, 0])[0]), value))
+            if spans:
+                lines.append(" ".join(value for _x, value in sorted(spans)))
+    return "\n".join(lines).strip()
+
+
 def _trim_whitespace(image_path: Path, *, padding: int = 18) -> tuple[int, int]:
     """Snijd verticale witte marges van één CV-paginauitsnede af.
 
@@ -2351,7 +2379,7 @@ def generate_question_fragments(
                 cv_last_content_page
             )
             segments = []
-            extracted_text_parts: list[str] = []
+            extracted_text_parts: list[str] = []\n            bold_text_parts: list[str] = []
 
             # Een CV-vraagstart mag nooit buiten het afgebakende
             # beoordelingsmodel vallen. Als een start door een verouderde
@@ -2403,6 +2431,10 @@ def generate_question_fragments(
                     page_text = page.get_text("text", clip=clip).strip()
                 if page_text:
                     extracted_text_parts.append(page_text)
+                if document_type == "opgaven":
+                    bold_page_text = _scripted_pdf_bold_text(page, clip)
+                    if bold_page_text:
+                        bold_text_parts.append(bold_page_text)
                 pixmap = page.get_pixmap(matrix=fitz.Matrix(render_scale, render_scale),
                                           clip=clip, alpha=False, annots=True)
                 filename = f"question-{index + 1:02d}-{start['question_number']:02d}-page-{page_index + 1:03d}.png"
@@ -2483,6 +2515,7 @@ def generate_question_fragments(
                 "source_segments": source_segments if document_type == "correctievoorschrift" else None,
                 "stitched": document_type == "correctievoorschrift",
                 "extracted_text": "\n".join(extracted_text_parts),
+                "bold_text": "\n".join(bold_text_parts),
                 "reviewed": False,
             })
 
