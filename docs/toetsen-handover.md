@@ -37,3 +37,10 @@ Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent 
 - Test in een aparte Supabase-omgeving: docentlogin, concept opslaan/heropenen, delen en leerlingoefening met contexten, afbeeldingen, meerkeuze-feedback en open antwoordmodellen.
 - Controleer desktop en mobiel en dat leerlingclients geen docentbeheer kunnen uitvoeren.
 - Pas pas daarna de migratie toe op productie en publiceer de pagina.
+
+## Aanvullende controle 15 december 2026
+- Visuele browserreview van docent- en leerlingweergave uitgevoerd via de CI-screenshots (desktop en mobiel); geen horizontale overflow in de geteste studentweergave.
+- Review van de actuele examendataset bracht een schema-afwijking aan het licht: meerkeuzeopties gebruiken `letter`, niet `key`. De leerlingweergave ondersteunt nu beide veldnamen en de browserfixture gebruikt het echte veld `letter`.
+- De brede examen-oefenmodulebrowserproef faalde één keer door een tijdelijke `ECONNRESET` bij een GitHub Raw HEAD-request, niet door een ontbrekend bestand. De afbeeldingsinventariscontrole probeert tijdelijke netwerkfouten en HTTP 429/5xx nu maximaal drie keer opnieuw.
+- De SQL-RPC valideert nu expliciet eerst dat de itempayload een JSON-array is voordat de arraylengte wordt gelezen.
+- De nieuwste volledige CI-run moet opnieuw groen worden na deze wijzigingen. De productiemigratie is niet toegepast; er is nog geen afzonderlijke Supabase-testomgeving beschikbaar in het gekoppelde account.
