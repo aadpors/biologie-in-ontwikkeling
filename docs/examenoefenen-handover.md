@@ -278,3 +278,14 @@ De grotere weergave van stap 3 en automatische bibliotheekverversing na remote h
 - De website-runtime controleert ook oude schema-1.0-data op een volledige letterreeks voordat knoppen worden getoond; bij twijfel toont hij geen onjuiste A/B-reeks maar een handmatige antwoordletterinvoer.
 - Laatste commit op de branch op dit moment: 81998dfe9e254aeebf5154cba2f472dd8ed00155. PR #61 staat open en is niet samengevoegd. Main en de examen-synchronisatiebranch zijn ongewijzigd.
 - Volledige CI voor deze laatste commit is gestart maar staat nog in de wachtrij. Geen installatiepakket of publicatie is gemaakt.
+
+
+#### Voortgangsnotitie — oefenmodule: gesloten selectiebolletjes en contextvolgorde
+- Gesloten vragen met een gecontroleerde antwoordvorm tonen nu aanklikbare radioknoppen in plaats van een vrije tekstinvoer of keuzelijst.
+- Bij een gesloten vraag met meerdere genummerde onderdelen wordt per onderdeel een eigen radiogroep getoond. De antwoordcategorieën uit `closedAnswerForm` worden als labels gebruikt. Antwoorden blijven per onderdeel in de bestaande lokale voortgangsopslag bewaard; het antwoordmodel wordt pas ontgrendeld als alle onderdelen zijn ingevuld.
+- Voor gesloten vragen zonder bruikbare categorieën blijft de bestaande tekstinvoer als terugvaloptie beschikbaar.
+- De volgorde van context en vragen is aangepast. De publicatiedataset koppelt elk contextfragment al aan de vraag-/vraagnummers waarvoor het fragment geldt. De leerlingweergave gebruikt die bronkoppeling: contextfragment, bijbehorende vraag of vragen, volgend contextfragment, enzovoort. Een vraag die bij meerdere fragmenten hoort verschijnt pas na het laatste bijbehorende fragment.
+- Bij filters worden contextfragmenten zonder relatie met de zichtbare vragen niet onnodig getoond. Losse vragen zonder contextfragment blijven zichtbaar.
+- Browserregressies zijn aangepast voor radiogroepen, meerdelige gesloten vragen, bewaren/herstellen van antwoorden, mobiele weergave en de exacte DOM-volgorde uit de bronkoppelingen.
+- Laatste inhoudelijke wijzigingen staan op branch `refactor/examenverwerker-0.19.49-option-labels`; PR #61 is open, niet samengevoegd. `main`, de bestaande dataset op de live website en de synchronisatiebranch zijn niet gewijzigd.
+- CI voor de nieuwste commits moet nog volledig slagen. Geen portable installatiepakket gemaakt en geen live publicatie uitgevoerd.
