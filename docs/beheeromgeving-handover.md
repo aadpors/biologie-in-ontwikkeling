@@ -164,3 +164,13 @@ Deze sectie vervangt eerdere historische vermeldingen hierboven over PR-status, 
 - De CI- en browsercontroles voor PR #63 moeten nog volledig slagen. De browserproef gebruikt mocks en vervangt geen echte login-/RLS-test.
 - De live Supabase-configuratie is niet gewijzigd; de bestaande productie-Edge Function versie 3 en admin-only policies blijven leidend. De broncodewijziging in deze PR is niet gedeployed.
 - Resterend voor vrijgave: echte browserlogin met adminaccount `pos@calvijncollege.nl`, gewone gebruiker geweigerd, anonieme sessie geweigerd, admin kan alleen de bedoelde uploads/logboeken zien; daarnaast portable 0.19.46 op Windows in aparte map testen. Niet mergen vóór deze controles.
+
+
+### CI-resultaat actuele PR #63 — 15 december 2026
+- Actuele integratiebranch: `feature/bioscope-admin-current-main`.
+- Actuele head: `f550973f03acc94712ccd19a397c7e8926d91562`.
+- Workflowrun [#49625551809](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49625551809) volledig geslaagd: websitevalidator, homepage-browser, practice-browser en admin-browser.
+- Admin-browsercontrole: PASS voor dashboard, uploadlijst, gebeurtenislogboek, weigering gewone gebruiker en weigering anonieme gebruiker; geen JavaScript-paginafouten.
+- De test gebruikt een gemockte Supabase-client en bewijst niet dat echte productieaccounts via Auth/PostgREST correct zijn geautoriseerd.
+- PR #63 blijft draft en is niet samengevoegd. `main`, GitHub Pages en productie-Supabase zijn niet gewijzigd.
+- Nog nodig voor vrijgave: echte browserlogin met adminaccount `pos@calvijncollege.nl`, test dat gewone en anonieme gebruikers geen gegevens kunnen zien, controle van uitloggen/gegevens wissen, en een Windows-installatie-/hersteltest van portable Examenverwerker 0.19.46 in een aparte map.
