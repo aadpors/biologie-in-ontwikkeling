@@ -206,7 +206,7 @@ def detect_options(text: str) -> list[dict[str, str]]:
         labels.append(letter)
     if len(labels) < 2:
         return []
-    return [{"letter": letter, "text": ""} for letter in labels]
+    return [{"letter": letter} for letter in labels]
 
 
 
