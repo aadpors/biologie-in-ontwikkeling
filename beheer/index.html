@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Beheer · BioScope</title>
+<style>
+:root{--forest:#123b32;--forest2:#1c5143;--moss:#537b5b;--lime:#b8dc69;--paper:#f5f7f3;--ink:#182820;--muted:#66736b;--line:#e2e8e0;--white:#fff;--red:#9d3e42;--amber:#89651e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 'DM Sans',Arial,sans-serif}a{color:inherit}.shell{max-width:1120px;margin:auto;padding:0 26px}
+header{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center}.head{display:flex;align-items:center;justify-content:space-between;width:100%;gap:16px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--forest);font-weight:800;font-size:19px;letter-spacing:-.04em}.mark{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:var(--forest);color:var(--lime);font-size:12px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.13em;text-transform:uppercase}.back{font-size:12px;color:var(--muted);text-decoration:none}.back:hover{color:var(--forest)}
+main{padding:42px 0 70px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--moss)}h1{font-size:clamp(34px,5vw,48px);line-height:1.05;letter-spacing:-.055em;color:var(--forest);margin:9px 0 12px}.lead{max-width:720px;color:var(--muted);margin:0 0 28px}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:20px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:23px;box-shadow:0 12px 35px #17392a0a}.panel h2{font-size:19px;letter-spacing:-.03em;color:var(--forest);margin:0 0 7px}.muted{color:var(--muted);font-size:13px}.field{margin:15px 0}.field label{display:block;font-size:11px;font-weight:800;color:#526258;margin-bottom:6px}.field input{width:100%;border:1px solid #d6dfd5;border-radius:9px;padding:12px 13px;font:inherit;background:#fff;color:var(--ink)}.field input:focus{outline:3px solid #b8dc6955;border-color:#78965b}.btn{border:0;border-radius:9px;padding:12px 16px;font-weight:800;cursor:pointer}.primary{background:var(--forest);color:#fff}.primary:hover{background:var(--forest2)}.secondary{background:#edf2eb;color:var(--forest)}.btn:disabled{opacity:.55;cursor:wait}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.message{display:none;margin-top:15px;padding:12px 14px;border-radius:9px;font-size:13px;background:#edf3e9;color:#3d5d40}.message.show{display:block}.message.error{background:#f9eded;color:var(--red)}.message.warn{background:#f8f2e4;color:#70541b}.status{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#785b20;background:#f8f2e4;border-radius:30px;padding:6px 10px}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:#c59a3d}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.module{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;min-height:145px}.module .ico{font-size:20px;color:var(--moss)}.module h3{margin:9px 0 4px;color:var(--forest);font-size:14px}.module p{margin:0;color:var(--muted);font-size:12px}.module em{display:inline-block;margin-top:12px;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#7a6a44}.module-link{display:inline-block;margin-top:12px;padding:8px 10px;border-radius:8px;background:var(--forest);color:#fff;text-decoration:none;font-size:11px;font-weight:800}.module-link:hover{background:var(--forest2)}.side-note{margin-top:14px;padding:14px 16px;border-left:3px solid #b8dc69;background:#f3f6ef;border-radius:0 9px 9px 0;color:#526258;font-size:12px}.hidden{display:none!important}.userline{font-size:12px;color:var(--muted);margin:12px 0 0;overflow-wrap:anywhere}footer{border-top:1px solid var(--line);background:#fff;padding:19px 0;color:var(--muted);font-size:11px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.shell{padding:0 18px}main{padding-top:30px}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}.panel{padding:19px}.head{align-items:flex-start}.back{padding-top:8px}}
+</style>
+</head>
+<body>
+<header><div class="shell head"><a class="brand" href="../index.html"><span class="mark">BS</span><span>BioScope<small>Beheeromgeving</small></span></a><a class="back" href="../index.html">← Terug naar BioScope</a></div></header>
+<main class="shell">
+<div class="eyebrow">Beveiligde toegang</div>
+<h1>Beheeromgeving</h1>
+<p class="lead">De centrale werkplek voor het beheren van examenmateriaal, de Examenverwerker, rubricering, kwaliteitscontrole en publicaties. Alleen accounts met een expliciete beheerdersrol krijgen toegang.</p>
+<div class="layout">
+<section class="panel" aria-labelledby="login-title">
+<div id="login-view">
+<span class="status">Beheerdersaccount vereist</span>
+<h2 id="login-title" style="margin-top:15px">Inloggen</h2>
+<p class="muted">Gebruik het persoonlijke beheerdersaccount. Er is geen openbare registratie.</p>
+<form id="login-form">
+<div class="field"><label for="email">E-mailadres</label><input id="email" name="email" type="email" autocomplete="username" required></div>
+<div class="field"><label for="password">Wachtwoord</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+<div class="actions"><button class="btn primary" id="login-button" type="submit">Inloggen</button><button class="btn secondary" id="reset-button" type="button">Wachtwoord vergeten</button></div>
+</form>
+</div>
+<div id="denied-view" class="hidden">
+<span class="status">Geen beheerrechten</span>
+<h2 style="margin-top:15px">Toegang geweigerd</h2>
+<p class="muted">Dit account is aangemeld, maar heeft geen beheerdersrol. Een rol wordt uitsluitend door een bevoegde beheerder aan de serverzijde toegekend.</p>
+<p id="signed-in-user" class="userline"></p>
+<div class="actions"><button class="btn secondary" id="denied-signout" type="button">Uitloggen</button></div>
+</div>
+<div id="admin-view" class="hidden">
+<span class="status" style="color:#315d3d;background:#edf3e9">Beheerder geverifieerd</span>
+<h2 style="margin-top:15px">Welkom bij het beheer</h2>
+<p class="muted">De identiteit is gecontroleerd via Supabase Auth. De examenuploads zijn aangesloten. Het volledige databasebeheer, de rubricering en de publicatiecontrole worden nog stapsgewijs toegevoegd.</p>
+<p id="admin-user" class="userline"></p>
+<div class="side-note" style="margin-top:16px"><strong>Examenverwerker 0.19.46</strong><br>Portable Windows-pakket · gecontroleerde build · geen examendata of tokens inbegrepen.<br><a class="module-link" href="https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49401752190" target="_blank" rel="noopener noreferrer">Open downloadpakket in GitHub</a><br><span style="display:block;margin-top:8px;font-size:11px">GitHub-aanmelding vereist. SHA-256: d39cd18469a4020ca4deb9d98a24105ba15db9f04e866f1a7b3386fba9711fcb.</span></div>
+<div class="side-note">Beheerdersrechten komen uit <code>app_metadata</code>, niet uit door gebruikers wijzigbare profielgegevens. De database en opslag moeten daarnaast zelfstandig toegang afdwingen via RLS en Edge Functions.</div>
+<div class="actions"><button class="btn secondary" id="signout-button" type="button">Uitloggen</button></div>
+</div>
+<div id="message" class="message" role="status" aria-live="polite"></div>
+</section>
+<aside>
+<div class="panel">
+<h2>Beheer in BioScope</h2>
+<p class="muted">De onderdelen vormen samen de productieketen van bronbestand tot oefenvraag.</p>
+<div class="grid">
+<div class="module"><div class="ico">↓</div><h3>Examenverwerker</h3><p>Windows-download, versies en synchronisatie.</p><em>Portable build 0.19.46 beschikbaar</em></div>
+<div class="module"><div class="ico">▤</div><h3>Examendatabase</h3><p>Verwerkte examens, bestanden en synchronisatiestatus.</p><em>Uploads en logboeken zichtbaar</em></div>
+<div class="module"><div class="ico">⌕</div><h3>Rubricering</h3><p>Thema's, concepten en officiële eindtermen controleren.</p><em>Workflow volgt</em></div>
+<div class="module"><div class="ico">↗</div><h3>Publicatie</h3><p>Goedgekeurde vragen beschikbaar maken voor leerlingen.</p><em>Publicatiecontrole volgt</em></div>
+</div>
+</div>
+</aside>
+</div>
+<section id="ingest-panel" class="panel hidden" style="margin-top:20px" aria-labelledby="ingest-title">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap">
+    <div><h2 id="ingest-title">Exameninvoer</h2><p class="muted">Uploads die via de beveiligde invoer zijn ontvangen. De lijst en gebeurtenissen worden rechtstreeks en onder RLS-beveiliging uit Supabase gelezen.</p></div>
+    <button class="btn secondary" id="refresh-jobs" type="button">Verversen</button>
+  </div>
+  <div id="job-summary" class="muted" aria-live="polite" style="margin:12px 0">Laden…</div>
+  <div style="overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:12px;min-width:680px">
+      <thead><tr style="text-align:left;color:#66736b;border-bottom:1px solid #e2e8e0"><th style="padding:10px 8px">Bestand</th><th style="padding:10px 8px">Examen</th><th style="padding:10px 8px">Status</th><th style="padding:10px 8px">Voortgang</th><th style="padding:10px 8px">Ontvangen</th><th style="padding:10px 8px"></th></tr></thead>
+      <tbody id="job-rows"><tr><td colspan="6" style="padding:14px 8px;color:#66736b">Uploads worden geladen…</td></tr></tbody>
+    </table>
+  </div>
+  <div id="job-events" class="hidden" style="margin-top:18px;border-top:1px solid #e2e8e0;padding-top:16px">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><h3 id="events-title" style="margin:0;color:#123b32;font-size:15px">Gebeurtenissen</h3><button class="btn secondary" id="close-events" type="button">Sluiten</button></div>
+    <ol id="event-rows" style="padding-left:22px;margin:12px 0 0"></ol>
+  </div>
+  <p class="side-note">Status ‘Inventarisatie afgerond’ betekent dat de PDF’s en pagina’s zijn geïnventariseerd. Vraag-/contextanalyse, beeldfragmenten, rubricering en publicatie zijn nog afzonderlijke vervolgstappen.</p>
+</section>
+</main>
+<footer><div class="shell">BioScope · Beheeromgeving · Geen openbare registratie</div></footer>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
+const SUPABASE_URL = "https://xhlkjruauimxrjyvqiac.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt";
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+const $ = (id) => document.getElementById(id);
+function message(text, kind="") { const el=$("message"); el.textContent=text; el.className="message show"+(kind?" "+kind:""); }
+function show(view) { ["login-view","denied-view","admin-view"].forEach(id=>$(id).classList.toggle("hidden",id!==view)); }
+function isAdmin(user) { const meta=user?.app_metadata||{}; return meta.role==="admin"; }
+const dateLabel = value => value ? new Date(value).toLocaleString("nl-NL",{dateStyle:"medium",timeStyle:"short"}) : "—";
+const statusLabel = value => ({uploaded:"Ontvangen",queued:"In wachtrij",processing:"Bezig",review_required:"Controle nodig",ready:"Gereed",failed:"Mislukt"}[value] || value || "Onbekend");
+function cell(text) { const el=document.createElement("td"); el.textContent=text ?? "—"; el.style.cssText="padding:10px 8px;border-bottom:1px solid #edf0ec;vertical-align:middle"; return el; }
+function messageRow(text) { const tr=document.createElement("tr"); const td=cell(text); td.colSpan=6; tr.append(td); return tr; }
+async function loadJobs() {
+  const summary=$("job-summary"), rows=$("job-rows");
+  summary.textContent="Uploads laden…";
+  rows.replaceChildren();
+  const {data,error}=await supabase.from("exam_ingest_jobs")
+    .select("id,original_filename,status,stage,progress,message,detected_metadata,created_at,updated_at,published_at")
+    .order("created_at",{ascending:false}).limit(100);
+  if(error) { summary.textContent="De uploads konden niet worden gelezen. Controleer de beheerderssessie en RLS."; rows.append(messageRow("Geen gegevens beschikbaar.")); return; }
+  const counts=data.reduce((acc,item)=>{acc[item.status]=(acc[item.status]||0)+1;return acc;},{});
+  summary.textContent=data.length+" uploads · "+Object.entries(counts).map(([key,count])=>count+" "+statusLabel(key).toLowerCase()).join(" · ");
+  if(!data.length) { rows.append(messageRow("Er zijn nog geen uploads ontvangen.")); return; }
+  for(const item of data) {
+    const tr=document.createElement("tr");
+    tr.append(cell(item.original_filename));
+    const meta=item.detected_metadata||{};
+    const exam=[meta.level,meta.year,meta.period ? "tijdvak "+meta.period : null].filter(Boolean).join(" · ") || "Nog niet herkend";
+    tr.append(cell(exam));
+    tr.append(cell(statusLabel(item.status)+" · "+(item.stage||"")));
+    const progress=cell(Math.max(0,Math.min(100,Number(item.progress)||0))+"%");
+    tr.append(progress);
+    tr.append(cell(dateLabel(item.created_at)));
+    const action=document.createElement("td"); action.style.cssText="padding:8px;border-bottom:1px solid #edf0ec";
+    const button=document.createElement("button"); button.type="button"; button.className="btn secondary"; button.textContent="Logboek";
+    button.addEventListener("click",()=>loadEvents(item.id,item.original_filename));
+    action.append(button); tr.append(action); rows.append(tr);
+  }
+}
+async function loadEvents(jobId,filename) {
+  const panel=$("job-events"), list=$("event-rows");
+  panel.classList.remove("hidden"); $("events-title").textContent="Logboek · "+filename; list.replaceChildren();
+  const {data,error}=await supabase.from("exam_ingest_events").select("level,stage,message,created_at").eq("job_id",jobId).order("created_at",{ascending:true}).limit(200);
+  if(error) { const li=document.createElement("li"); li.textContent="Gebeurtenissen konden niet worden geladen."; list.append(li); return; }
+  if(!data.length) { const li=document.createElement("li"); li.textContent="Geen gebeurtenissen geregistreerd."; list.append(li); return; }
+  for(const event of data) {
+    const li=document.createElement("li"); li.style.cssText="margin:8px 0;padding-left:4px";
+    const strong=document.createElement("strong"); strong.textContent=[event.stage,event.level].filter(Boolean).join(" · ");
+    const detail=document.createElement("div"); detail.textContent=event.message; detail.style.color="#66736b";
+    const time=document.createElement("small"); time.textContent=dateLabel(event.created_at); time.style.color="#849087";
+    li.append(strong,detail,time); list.append(li);
+  }
+  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("refresh-jobs").addEventListener("click",loadJobs);
+$("close-events").addEventListener("click",()=>$("job-events").classList.add("hidden"));
+async function verify() {
+  const { data, error } = await supabase.auth.getUser();
+  if (error || !data.user) { show("login-view"); $("ingest-panel").classList.add("hidden"); return; }
+  if (!isAdmin(data.user)) {
+    show("denied-view"); $("ingest-panel").classList.add("hidden"); $("signed-in-user").textContent=data.user.email||"Aangemeld account";
+    return;
+  }
+  show("admin-view"); $("ingest-panel").classList.remove("hidden"); $("admin-user").textContent=data.user.email||"Beheerdersaccount";
+  await loadJobs();
+}
+$("login-form").addEventListener("submit", async event => {
+  event.preventDefault(); const button=$("login-button"); button.disabled=true; button.textContent="Controleren…";
+  try {
+    const { error }=await supabase.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+    if(error) throw error;
+    await verify();
+    if(!$("admin-view").classList.contains("hidden")) message("Beheerdersaccount geverifieerd.");
+    else message("Je account heeft nog geen beheerdersrol. Neem contact op met de platformbeheerder.","warn");
+  } catch(error) { message("Inloggen is niet gelukt. Controleer de gegevens of probeer het later opnieuw.","error"); }
+  finally {button.disabled=false;button.textContent="Inloggen";}
+});
+$("reset-button").addEventListener("click", async () => {
+  const email=$("email").value.trim(); if(!email){message("Vul eerst je e-mailadres in.","warn");return;}
+  const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  if(error) message("De herstelmail kon niet worden verstuurd.","error");
+  else message("Als voor dit adres een account bestaat, wordt een herstelbericht verstuurd.");
+});
+async function signOut(){await supabase.auth.signOut();$("ingest-panel").classList.add("hidden");$("job-rows").replaceChildren();$("event-rows").replaceChildren();$("job-events").classList.add("hidden");show("login-view");message("Je bent uitgelogd.");}
+$("signout-button").addEventListener("click",signOut); $("denied-signout").addEventListener("click",signOut);
+supabase.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){$("ingest-panel").classList.add("hidden");$("job-rows").replaceChildren();$("event-rows").replaceChildren();$("job-events").classList.add("hidden");show("login-view");}});
+verify().catch(()=>message("De aanmeldservice is tijdelijk niet bereikbaar.","error"));
+</script>
+</body>
+</html>
