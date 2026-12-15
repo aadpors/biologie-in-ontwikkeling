@@ -31,6 +31,7 @@ De Examenverwerker-functie Analyseer en synchroniseer automatisch blijft bestaan
 - Verwijderd uit de interface: upload, ingest-overzicht, inventarisatie, retry/verwijderen, gebeurtenislogboeken en ChatGPT-verwerkingspakket.
 - Toegevoegd: dynamisch zoeken naar de nieuwste geslaagde portable Examenverwerker-build op main via de openbare GitHub Actions API. De link opent de bijbehorende workflowrun en toont de buildversie en vervaldatum van het artifact.
 - Toegevoegd: dashboard met paginaweergaven per dag, verdeling over start-, leerling- en docentomgeving en de actuele omvang van de examendatabase.
+- Wachtwoordherstel: de herstelmail verwijst expliciet terug naar de huidige beheerpagina. Bij een Supabase PASSWORD_RECOVERY-sessie verschijnt een formulier voor een nieuw wachtwoord (minimaal 12 tekens en bevestiging). Na wijziging wordt de herstelsessie beëindigd en de tokenhash uit de adresbalk verwijderd.
 - De download is een programmabestandspakket. Het bevat geen lokale examendata, database, synchronisatietokens of gebruikersinstellingen. GitHub-aanmelding is vereist voor het workflow-artifact.
 
 ### Examenverwerker
@@ -107,7 +108,7 @@ De websitevalidator controleert daarnaast:
 - syntax van de gebruiksmeting;
 - RLS- en privacy-eigenschappen van de nieuwe migratie.
 
-Laatste gecontroleerde branch-head: e30f65e1b3f62252ec50531ceb7fa45151a79e14.
+De inhoudelijke beheer-/dashboardimplementatie is volledig door CI gecontroleerd op commit e30f65e1b3f62252ec50531ceb7fa45151a79e14. Daarna zijn uitsluitend privacycommentaar/documentatie en de aanvullende wachtwoordherstelstap aangepast. De actuele branch-head wordt door de PR-controles opnieuw gevalideerd; gebruik de meest recente checks van PR #65 als definitieve CI-status.
 
 - Validate website — run 49639470939: geslaagd (publicatie-/frontendvalidatie, admin-browser, homepage-browser, practice-browser en browser-practical).
 - Examenverwerker 0.19 — run 49639470926: geslaagd (Python-/JavaScript-tests, examendiagnose, echte Windows-startprocedure, geïsoleerde analysecontrole en portable pakketbouw).
@@ -118,10 +119,11 @@ Laatste gecontroleerde branch-head: e30f65e1b3f62252ec50531ceb7fa45151a79e14.
 
 1. Volledige CI op de uiteindelijke branch-head geslaagd.
 2. Screenshots van de nieuwe beheerpagina en dashboard gecontroleerd.
-3. Echte login met adminaccount getest; gewone en anonieme toegang geweigerd.
-4. Nieuwste portable artifact na merge op main beschikbaar en download getest.
-5. Migratie voor site_usage_events gecontroleerd en toegepast; daarna controleren dat alleen admin de events kan lezen en publieke bezoekers alleen toegestane events kunnen toevoegen.
-6. Windows-test van Examenverwerker 0.19.48 in een aparte map. Bestaande installatie en gegevensmap niet overschrijven voordat herstel en synchronisatie zijn gecontroleerd.
+3. Supabase Auth URL Configuration bevat de exacte redirect-URL `https://aadpors.github.io/biologie-in-ontwikkeling/beheer/`; anders kan Supabase terugvallen op de Site URL (eerder localhost:3000).
+4. Echte login en wachtwoordherstel met adminaccount getest; gewone en anonieme toegang geweigerd.
+5. Nieuwste portable artifact na merge op main beschikbaar en download getest.
+6. Migratie voor site_usage_events gecontroleerd en toegepast; daarna controleren dat alleen admin de events kan lezen en publieke bezoekers alleen toegestane events kunnen toevoegen.
+7. Windows-test van Examenverwerker 0.19.48 in een aparte map. Bestaande installatie en gegevensmap niet overschrijven voordat herstel en synchronisatie zijn gecontroleerd.
 
 Niet samenvoegen of publiceren voordat de controles zijn afgerond.
 
