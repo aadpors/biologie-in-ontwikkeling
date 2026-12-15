@@ -3461,8 +3461,8 @@ async function renderQuestionAnalysisStage() {
             <textarea rows="3" data-option-text="${number}" data-option-letter="${option.letter}"
               placeholder="Tekst (optioneel bij een afbeelding)"
               aria-label="Tekst van antwoordoptie ${option.letter}">${escapeHtml(option.text || '')}</textarea>
-            ${(Array.isArray(option.images) ? option.images : option.image_data ? [option.image_data] : []).map((src, imageIndex) => `<div class="analysis-option-image-item"><img class="analysis-option-preview" src="${src}" alt="Afbeelding ${imageIndex + 1} bij antwoordoptie ${option.letter}"></div>`).join('') || '<span class="analysis-option-no-image">Nog geen afbeelding toegevoegd</span>'}
-            <small>${(option.images || (option.image_data ? [option.image_data] : [])).length ? (option.text ? 'Combinatie van tekst en afbeelding(en)' : 'Afbeeldingsoptie') : 'Tekstoptie'}</small>
+            ${getOptionImages(option).map((src, imageIndex) => `<div class="analysis-option-image-item"><img class="analysis-option-preview" src="${src}" alt="Afbeelding ${imageIndex + 1} bij antwoordoptie ${option.letter}"><button type="button" class="quiet analysis-option-image-remove" data-option-image-remove="${number}" data-option-letter="${option.letter}" data-image-index="${imageIndex}">Verwijder afbeelding</button></div>`).join('') || '<span class="analysis-option-no-image">Nog geen afbeelding toegevoegd</span>'}
+            <small>${getOptionImages(option).length ? (option.text ? 'Combinatie van tekst en afbeelding(en)' : getOptionImages(option).length + ' afbeelding(en)') : 'Tekstoptie'}</small>
           </div>
           <div class="analysis-option-actions">
             <select class="analysis-option-source" data-option-crop-segment="${number}" data-option-letter="${option.letter}" aria-label="Bronpagina voor optie ${option.letter}">
