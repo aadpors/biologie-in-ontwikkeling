@@ -42,6 +42,7 @@ SELECT public.create_teacher_practice_set(
 SELECT (:'created'::jsonb ->> 'id') AS set_id \gset
 SELECT public.publish_teacher_practice_set((:'set_id')::uuid) AS published \gset
 SELECT (:'published'::jsonb ->> 'access_code') AS access_code \gset
+SELECT set_config('bioscope_test.access_code', :'access_code', false);
 RESET ROLE;
 
 \echo 'Student reads published set only through share-code RPC'
