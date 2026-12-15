@@ -3577,7 +3577,7 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
                 and re.fullmatch(r"[A-Z]", str(item.get("letter", "")).upper())
             })
             if letters == list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")[:len(letters)]:
-                question["options"] = [{"letter": letter, "text": ""} for letter in letters]
+                question["options"] = [{"letter": letter} for letter in letters]
             else:
                 question["options"] = []
             question["options_reviewed"] = False
@@ -3680,17 +3680,30 @@ def get_question_analysis(exam_id: str):
             "question_type": question.get("question_type"),
             "closed_answer_form": question.get("closed_answer_form"),
             "max_points": question.get("max_points"),
-            "options": [
-                {
-                    "letter": option.get("letter"),
-                    "text": option.get("text", ""),
-                    "option_type": option.get("option_type"),
-                }
-                for option in question.get("options", [])
-                if isinstance(option, dict)
-            ],
+            "options": (
+                [{"letter": option.get("letter")} for option in question.get("options", []) if isinstance(option, dict)]
+                if question.get("question_type") == "meerkeuze"
+                else [
+                    {"letter": option.get("letter"), "text": option.get("text", "")}
+                    for option in question.get("options", []) if isinstance(option, dict)
+                ]
+            ),
         }
-        question["automatic_analysis"] = saved_automatic.get(number, current_automatic)
+        automatic_analysis = saved_automatic.get(number, current_automatic)
+        if isinstance(automatic_analysis, dict) and automatic_analysis.get("question_type") == "meerkeuze":
+            old_labels = automatic_analysis.get("options", [])
+            labels = sorted({
+                str(option.get("letter", "")).upper()
+                for option in old_labels if isinstance(option, dict)
+                and re.fullmatch(r"[A-Z]", str(option.get("letter", "")).upper())
+            })
+            if labels != list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")[:len(labels)]:
+                labels = []
+            automatic_analysis = {
+                **automatic_analysis,
+                "options": [{"letter": letter} for letter in labels],
+            }
+        question["automatic_analysis"] = automatic_analysis
         saved = saved_questions.get(number)
         if saved:
             _merge_saved_question_analysis(question, saved)
