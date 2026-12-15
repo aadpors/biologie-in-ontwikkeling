@@ -89,12 +89,12 @@ begin
 end; $fn$;
 
 create schema if not exists private;
-revoke all on schema private from public;
-grant usage on schema private to anon,authenticated;
+revoke all on schema bioscope_private from public;
+grant usage on schema bioscope_private to anon,authenticated;
 
 -- Alleen deze niet via PostgREST blootgestelde helper omzeilt RLS voor de
 -- gepubliceerde, met een willekeurige deelcode ontsloten oefenset.
-create or replace function private.get_public_teacher_practice_set(p_access_code text)
+create or replace function bioscope_private.get_public_teacher_practice_set(p_access_code text)
 returns jsonb language plpgsql stable security definer set search_path='' as $fn$
 declare v_result jsonb;
 begin
@@ -109,12 +109,12 @@ begin
  limit 1;
  return v_result;
 end; $fn$;
-revoke all on function private.get_public_teacher_practice_set(text) from public;
-grant execute on function private.get_public_teacher_practice_set(text) to anon,authenticated;
+revoke all on function bioscope_private.get_public_teacher_practice_set(text) from public;
+grant execute on function bioscope_private.get_public_teacher_practice_set(text) to anon,authenticated;
 
 create or replace function public.get_public_teacher_practice_set(p_access_code text)
 returns jsonb language sql stable security invoker set search_path='' as $fn$
- select private.get_public_teacher_practice_set($1);
+ select bioscope_private.get_public_teacher_practice_set($1);
 $fn$;
 revoke all on function public.create_teacher_practice_set(text,text,jsonb,jsonb) from public,anon;
 revoke all on function public.publish_teacher_practice_set(uuid) from public,anon;
