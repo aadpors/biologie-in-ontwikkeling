@@ -71,6 +71,8 @@ const fs = require("node:fs");
     const mobile = await page.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
     assert.ok(mobile.width <= mobile.viewport, "Mobiele layout heeft horizontale overflow");
     await page.screenshot({ path: "artifacts/practice-set-student-mobile.png", fullPage: true });
+    await page.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
+    assert.equal(await page.locator(".practice-set-entry").getAttribute("href"), "./toetsen.html", "Leerlingomgeving moet naar de invoer van gedeelde oefencodes verwijzen");
     assert.deepEqual(errors, [], "JavaScript-fouten: " + errors.join(" | "));
     console.log(JSON.stringify({ result: "PASS", desktop, mobile, anonymousSignIn, pageErrors: errors }, null, 2));
   } finally {
