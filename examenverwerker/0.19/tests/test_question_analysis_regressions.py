@@ -325,6 +325,25 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
             {"letter": letter} for letter in "ABCDEFG"
         ])
 
+    def test_matrix_labels_take_precedence_over_comparison_categories(self):
+        matrix = (
+            "Noteer welke combinatie bij de concentratie hoort: hoger of lager.\n"
+            "A: van links naar rechts    hoger\n"
+            "B: van links naar rechts    lager\n"
+            "C: van rechts naar links   hoger\n"
+            "D: van rechts naar links   lager"
+        )
+        options = detect_options(matrix)
+        self.assertEqual(options, [{"letter": letter} for letter in "ABCD"])
+        self.assertEqual(detect_question_type(matrix, options)[0], "meerkeuze")
+
+        numbered_closed = (
+            "Schrijf de nummers 1 en 2 onder elkaar en noteer erachter "
+            "of de concentratie hoger of lager wordt."
+        )
+        self.assertEqual(detect_options(numbered_closed), [])
+        self.assertEqual(detect_question_type(numbered_closed, [])[0], "gesloten")
+
     def test_multiple_choice_validation_rejects_nonconsecutive_labels(self):
         with self.assertRaisesRegex(ValueError, "aaneengesloten reeks labels"):
             validate_question_analysis({
