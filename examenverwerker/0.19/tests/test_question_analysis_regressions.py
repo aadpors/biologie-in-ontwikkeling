@@ -325,6 +325,18 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
             {"letter": letter} for letter in "ABCDEFG"
         ])
 
+    def test_multiple_choice_validation_rejects_nonconsecutive_labels(self):
+        with self.assertRaisesRegex(ValueError, "aaneengesloten reeks labels"):
+            validate_question_analysis({
+                "questions": [{
+                    "question_number": 8,
+                    "question_type": "meerkeuze",
+                    "max_points": 1,
+                    "options": [{"letter": "A"}, {"letter": "C"}],
+                    "reviewed": True,
+                }]
+            }, {8})
+
     def test_bold_pdf_spans_supply_closed_categories_for_numbered_classification(self):
         instruction = (
             "Schrijf de nummers 1, 2 en 3 onder elkaar en noteer erachter "
