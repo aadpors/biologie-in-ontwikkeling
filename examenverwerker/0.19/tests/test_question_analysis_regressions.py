@@ -299,8 +299,10 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         )
         options = detect_options(text)
         self.assertEqual([item["letter"] for item in options], ["A", "B"])
-        self.assertIn("loopt door op de tweede regel", options[0]["text"])
-        self.assertIn("extra uitleg", options[0]["text"])
+        self.assertEqual(options, [
+            {"letter": "A", "text": ""},
+            {"letter": "B", "text": ""},
+        ])
 
     def test_step_four_sends_original_automatic_analysis_with_the_review(self):
         app_js = Path(__file__).parents[1].joinpath("static", "app.js").read_text(encoding="utf-8")
@@ -359,25 +361,15 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         self.assertIn(".analysis-option-content textarea", app_css)
         self.assertIn("resize: vertical;", app_css)
 
-    def test_step_four_supports_image_detection_crosshairs_and_nonwhite_crop(self):
+    def test_step_four_no_longer_offers_separate_multiple_choice_image_crops(self):
         root = Path(__file__).parents[1]
         app_js = root.joinpath("static", "app.js").read_text(encoding="utf-8")
-        app_css = root.joinpath("static", "app.css").read_text(encoding="utf-8")
-        main_py = root.joinpath("examenverwerker", "main.py").read_text(encoding="utf-8")
-        self.assertIn("/question-analysis/image-options", app_js)
-        self.assertIn("detectAndAssignVisualOptions(number, card)", app_js)
-        self.assertIn("analysis-crop-crosshair horizontal", app_js)
-        self.assertIn("analysis-crop-crosshair vertical", app_js)
-        self.assertIn("pixelData[offset] < 247", app_js)
-        self.assertIn("detect_visual_answer_options", main_py)
-        self.assertIn(".analysis-crop-crosshair.horizontal", app_css)
-        self.assertIn(".analysis-crop-crosshair.vertical", app_css)
+        self.assertNotIn("Afbeeldingen automatisch zoeken", app_js)
+        self.assertNotIn("Afbeeldingsoptie uit deze pagina selecteren", app_js)
+        self.assertNotIn("detectAndAssignVisualOptions(number, card)", app_js)
+        self.assertIn("data-option-count", app_js)
 
-
-    def test_closed_table_preserves_explicit_combination_options(self):
-        # HAVO 2024 tijdvak 2, vraag 26: the stem contains the closed pair
-        # "aangeboren / verworven", but the table has six explicit A-F
-        # combinations. The answer form is closed; the six choices must remain.
+    def test_matrix_question_is_multiple_choice_and_keeps_only_labels(self):
         text = (
             "Welke cellen produceren antistoffen? En behoren deze cellen tot de "
             "aangeboren (aspecifieke) afweer of tot de verworven (specifieke) afweer?\n"
@@ -389,22 +381,10 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
             "E   T-helpercellen            aangeboren\n"
             "F   T-helpercellen            verworven"
         )
-        expected = [
-            ("A", "cytotoxische T-cellen     aangeboren"),
-            ("B", "cytotoxische T-cellen     verworven"),
-            ("C", "plasmacellen              aangeboren"),
-            ("D", "plasmacellen              verworven"),
-            ("E", "T-helpercellen            aangeboren"),
-            ("F", "T-helpercellen            verworven"),
-        ]
-
+        expected = [{"letter": letter, "text": ""} for letter in "ABCDEF"]
         detected_options = detect_options(text)
-        self.assertEqual(
-            [(item["letter"], item["text"]) for item in detected_options],
-            expected,
-        )
-        question_type, _reason = detect_question_type(text, detected_options)
-        self.assertEqual(question_type, "gesloten")
+        self.assertEqual(detected_options, expected)
+        self.assertEqual(detect_question_type(text, detected_options)[0], "meerkeuze")
 
         analysed = analyse_questions({"questions": [{
             "question_number": 26,
@@ -412,15 +392,10 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
             "segments": [],
             "image_paths": [],
         }]})["questions"][0]
+        self.assertEqual(analysed["question_type"], "meerkeuze")
+        self.assertEqual(analysed["options"], expected)
+        self.assertIsNone(analysed["closed_answer_form"])
 
-        self.assertEqual(analysed["question_type"], "gesloten")
-        self.assertEqual(
-            [(item["letter"], item["text"]) for item in analysed["options"]],
-            expected,
-        )
-        self.assertEqual(
-            analysed["closed_answer_form"], "aangeboren / verworven"
-        )
 
     def test_vwo_2023_period_1_closed_answer_categories_are_detected(self):
         cases = [
