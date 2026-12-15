@@ -13,6 +13,7 @@ Laatst bijgewerkt: 15 december 2026
 - Op dat moment bevatte de dataset 16 examens, 691 vragen en 97 contextgroepen.
 - Filters: niveau, examenjaar, vraagtype, thema, concept en vrije zoekterm.
 - Vragen worden in de vraagbank per contextgroep getoond.
+- Leerlinginvoer ondersteunt meerkeuze, gesloten antwoordvormen (zoals juist/onjuist en wel/niet, met meerdere onderdelen) en open tekstantwoorden.
 - Bij opslag worden vraagafbeeldingen en contextfragmenten als snapshot meegenomen, zodat een gepubliceerde toets niet ongemerkt verandert wanneer de bron later wordt bijgewerkt.
 
 ## Workflow
