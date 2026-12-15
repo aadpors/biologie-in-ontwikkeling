@@ -669,17 +669,28 @@ def detect_closed_answer_options(text: str, bold_answer_options: Any = None) -> 
 
 def detect_question_type(text: str, options: list[dict[str, str]]) -> tuple[str, str]:
     """Bepaal een voorzichtig typevoorstel plus een leesbare reden."""
-    # Normaliseer spaties rond schuine strepen. PDF-tekstextractie zet
-    # bijvoorbeeld "juist / onjuist" vaak met spaties uiteen; zonder deze
-    # normalisatie kan de optieherkenning A/B het vraagtype naar meerkeuze
-    # trekken, terwijl de inhoud een gesloten juist/onjuist-vraag is.
+    # Normaliseer spaties rond schuine strepen en binnen de vraagzin.
     lowered = re.sub(r"\s*/\s*", "/", text.casefold())
-    lowered = re.sub(r"\\s+", " ", lowered)
-    # Een expliciete reeks A–F-labels is doorslaggevend voor meerkeuze,
-    # ook wanneer de vraagzin woorden bevat als "wel/niet" of "juist/onjuist".
-    # Gesloten antwoordcategorieën zonder letterlabels worden hieronder apart herkend.
+    lowered = re.sub(r"\s+", " ", lowered)
+    # Expliciete A–F-labels zijn de sterkste aanwijzing voor meerkeuze,
+    # ook wanneer de vraagzin daarnaast gesloten termen zoals wel/niet noemt.
     if len(options) >= 2:
         return "meerkeuze", "Er is een aaneengesloten reeks expliciet gelabelde antwoordopties gevonden."
+
+    multiple_choice_signals = (
+        "kies het juiste antwoord", "kies de juiste optie",
+        "welke afbeelding", "welke grafiek", "welke tekening",
+        "welk schema", "welk diagram",
+        "welke van de volgende", "welke van onderstaande",
+        "welke uitspraak is juist", "welke uitspraak is onjuist",
+        "welke bewering is juist", "welke bewering is onjuist",
+        "welke combinatie is juist", "welke combinatie is correct",
+        "welke volgorde is juist", "wat is de juiste volgorde",
+        "wat is het juiste antwoord", "welk antwoord is juist",
+        "welke optie is juist", "welke letter hoort",
+    )
+    if any(signal in lowered for signal in multiple_choice_signals):
+        return "meerkeuze", "De vraagformulering wijst op een meerkeuzevraag."
 
     closed_signals = (
         ("juist of onjuist", "juist/onjuist"),
@@ -704,10 +715,8 @@ def detect_question_type(text: str, options: list[dict[str, str]]) -> tuple[str,
             return "gesloten", f"De tekst bevat de gesloten antwoordvorm {label}."
 
     # Een gesloten antwoordpaar met een gedeeld kernbegrip (bijvoorbeeld
-    # "wel een conclusie of geen conclusie") wordt door detect_options ook
-    # als twee kandidaten A/B teruggegeven. Dat zijn geen meerkeuzeopties:
-    # herken deze semantische antwoordvorm vóór de algemene regel die twee
-    # opties als meerkeuze classificeert.
+    # "wel een conclusie of geen conclusie") is een antwoordcategorie,
+    # geen lettergelabelde A/B-meerkeuzelijst.
     binary_closed_pair = re.search(
         r"\bwel\s+(?:een\s+)?(?P<term>[\w-]+)\s+of\s+geen\s+(?P=term)\b"
         r"|\bgeen\s+(?:een\s+)?(?P<term_alt>[\w-]+)\s+of\s+wel\s+(?P=term_alt)\b",
@@ -722,26 +731,6 @@ def detect_question_type(text: str, options: list[dict[str, str]]) -> tuple[str,
         labels = " / ".join(option["text"] for option in closed_options)
         return "gesloten", f"De tekst bevat gesloten antwoordalternatieven: {labels}."
 
-    # Een vraag kan expliciet meerkeuze zijn zonder dat de antwoordopties als
-    # losse tekstregels zijn geëxtraheerd. De vraagformulering is dan genoeg
-    # voor een voorstel; het ontbreken van opties verhindert de classificatie niet.
-    multiple_choice_signals = (
-        "kies het juiste antwoord", "kies de juiste optie",
-        "welke afbeelding", "welke grafiek", "welke tekening",
-        "welk schema", "welk diagram",
-        "welke van de volgende", "welke van onderstaande",
-        "welke uitspraak is juist", "welke uitspraak is onjuist",
-        "welke bewering is juist", "welke bewering is onjuist",
-        "welke combinatie is juist", "welke combinatie is correct",
-        "welke volgorde is juist", "wat is de juiste volgorde",
-        "wat is het juiste antwoord", "welk antwoord is juist",
-        "welke optie is juist", "welke letter hoort",
-    )
-    if len(options) >= 2 or any(signal in lowered for signal in multiple_choice_signals):
-        reason = ("Er is een aaneengesloten reeks van minimaal twee antwoordopties gevonden."
-                  if len(options) >= 2 else
-                  "De vraagformulering wijst op een meerkeuzevraag; opties hoeven niet herkend te zijn.")
-        return "meerkeuze", reason
     if options:
         return "onbekend", "Er zijn enkele optieachtige regels gevonden, maar geen volledige herkenbare set."
     return "open", "Geen herkenbare meerkeuzeopties of gesloten antwoordvorm gevonden; controleer de afbeelding."
