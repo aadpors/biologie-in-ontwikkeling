@@ -25,6 +25,18 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     }
   });
   let activeExamFilter = null;
+  let multiImageQuestionId = null;
+  const testImage = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jXioAAAAASUVORK5CYII=";
+  await page.route("**/exam-data/bioscope-examenoefenen.json*", async route => {
+    const response = await route.fetch();
+    const dataset = await response.json();
+    const question = dataset.questions.find(item => item.interactionType === "meerkeuze" && Array.isArray(item.options) && item.options.length);
+    if (question) {
+      question.options[0].images = [testImage, testImage];
+      multiImageQuestionId = question.id;
+    }
+    await route.fulfill({ response, body: JSON.stringify(dataset) });
+  });
   page.on("pageerror", error => pageErrors.push(error.message));
   page.on("response", response => { if (response.status() >= 400) pageErrors.push("HTTP " + response.status() + ": " + response.url()); });
   page.on("console", message => {
@@ -80,6 +92,12 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       "De eerste contextgroep moet beide afzonderlijke contextfragmenten tonen");
     assert.equal(await firstGroup.locator(".question-item").count(), 4,
       "De eerste contextgroep moet de vier gekoppelde vragen bevatten");
+    const firstTimeline = await firstGroup.locator(".context-timeline").evaluate(element =>
+      [...element.children].map(item => item.dataset.sequenceKind === "context"
+        ? "context"
+        : "question:" + item.dataset.questionNumber));
+    assert.deepEqual(firstTimeline, ["context", "question:1", "question:2", "context", "question:3", "question:4"],
+      "Contextfragmenten moeten direct vóór de bijbehorende vragen staan, niet allemaal bovenaan");
     const fullPageLinks = firstGroup.locator(".context-source-links a");
     assert.equal(await fullPageLinks.count(), 2, "De oorspronkelijke volledige contextpagina’s moeten rechtstreeks vanuit de contextgroep bereikbaar zijn");
     const fullPageHrefs = await fullPageLinks.evaluateAll(links => links.map(link => link.getAttribute("href")));
@@ -323,15 +341,15 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.ok(filtered.filteredQuestions > 0);
     const closedCard = page.locator('.question-item[data-type="gesloten"]').first();
     assert.ok(await closedCard.count() === 1);
-    assert.ok((await closedCard.locator("textarea[data-response]").count()) + (await closedCard.locator("[data-closed-response]").count()) > 0);
+    const closedRadios = closedCard.locator('input[type="radio"][data-closed-response]');
+    assert.ok(await closedRadios.count() >= 2, "Gesloten antwoordalternatieven moeten als radioselectie worden aangeboden");
+    assert.equal(await closedCard.locator("select[data-closed-response]").count(), 0,
+      "Gesloten antwoorden mogen niet meer als keuzelijst worden weergegeven");
     const closedId = await closedCard.getAttribute("data-question-id");
     const closedReveal = closedCard.locator(".show-model");
     assert.equal(await closedReveal.isDisabled(), true);
-    if (await closedCard.locator("[data-closed-response]").count()) {
-      for (const select of await closedCard.locator("[data-closed-response]").all()) await select.selectOption({ index: 1 });
-    } else {
-      await closedCard.locator("textarea[data-response]").fill("Mijn gesloten antwoord.");
-    }
+    const closedRadioGroups = await closedRadios.evaluateAll(inputs => [...new Set(inputs.map(input => input.name))]);
+    for (const name of closedRadioGroups) await closedCard.locator('input[name="' + name + '"]').first().check();
     assert.equal(await closedReveal.isDisabled(), false);
     await closedReveal.click();
     assert.equal(await closedCard.locator(".answer-model").isVisible(), true);
@@ -615,6 +633,23 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       ? await restoredMcq.locator('input[data-choice-radio]:checked').getAttribute("value")
       : await restoredMcq.locator("[data-choice-text]").inputValue();
     assert.ok(restoredChoice, "De gekozen meerkeuzeletter moet bewaard blijven na verversen");
+
+    // One answer option may contain several separate image crops.
+    assert.ok(multiImageQuestionId, "Er moet een meerkeuzevraag zijn voor de multi-afbeeldingstest");
+    const multiImageGroupIndex = await page.evaluate(id =>
+      window.BioScopeExam.getFilteredGroups().findIndex(group => group.questionIds.includes(id)),
+      multiImageQuestionId);
+    assert.ok(multiImageGroupIndex >= 0);
+    await page.locator("#resetFilters").click();
+    await page.locator("#questionType").selectOption("meerkeuze");
+    const multiImageGroupAfterFilter = await page.evaluate(id =>
+      window.BioScopeExam.getFilteredGroups().findIndex(group => group.questionIds.includes(id)),
+      multiImageQuestionId);
+    assert.ok(multiImageGroupAfterFilter >= 0);
+    await page.locator("#groupDots .context-dot").nth(multiImageGroupAfterFilter).click();
+    const multiImageCard = page.locator('.question-item[data-question-id="' + multiImageQuestionId + '"]');
+    assert.equal(await multiImageCard.locator(".answer-option-image").count(), 2,
+      "Meerdere afbeeldingen bij één A–F-antwoordoptie moeten zichtbaar blijven");
 
     // Open answers unlock their model answer only after a response is entered.
     await page.locator("#resetFilters").click();
