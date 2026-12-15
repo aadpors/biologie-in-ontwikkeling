@@ -174,3 +174,10 @@ Deze sectie vervangt eerdere historische vermeldingen hierboven over PR-status, 
 - De test gebruikt een gemockte Supabase-client en bewijst niet dat echte productieaccounts via Auth/PostgREST correct zijn geautoriseerd.
 - PR #63 blijft draft en is niet samengevoegd. `main`, GitHub Pages en productie-Supabase zijn niet gewijzigd.
 - Nog nodig voor vrijgave: echte browserlogin met adminaccount `pos@calvijncollege.nl`, test dat gewone en anonieme gebruikers geen gegevens kunnen zien, controle van uitloggen/gegevens wissen, en een Windows-installatie-/hersteltest van portable Examenverwerker 0.19.46 in een aparte map.
+
+
+### Afbakening functionaliteit — 15 december 2026
+- De huidige beheerpagina is een beveiligd monitoringsdashboard: login, adminrolcontrole, lijst van reeds ontvangen `exam_ingest_jobs`, voortgang/status en bijbehorende `exam_ingest_events`.
+- Er zit nog geen bestandsuploadformulier in de beheerpagina. Ook opnieuw starten/herstellen van mislukte uploads, verwijderen, handmatige herverwerking, rubricering en publicatie zijn nog niet geïmplementeerd.
+- De statuszin in het dashboard is daarom aangescherpt: alleen reeds ontvangen uploads worden weergegeven. Uploadbeheer volgt.
+- De Edge Function is in deze PR-bron aangescherpt tot permanente, niet-anonieme `app_metadata.role=admin`; dit is nog niet naar productie gedeployed. Productie blijft ongewijzigd.
