@@ -26,7 +26,7 @@ Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent 
 - Tabellen: `teacher_practice_sets` en `teacher_practice_set_items`; beide hebben RLS.
 - Alleen bestaande accounts met server-beheerde `app_metadata.role = admin|teacher` kunnen sets maken en beheren.
 - Leerlingen starten bij openen een anonieme Supabase Auth-sessie en halen uitsluitend gepubliceerde sets op via de deelcode-RPC.
-- Docent-RPCs gebruiken SECURITY INVOKER en de docent-RLS-policies. De openbare deelcode-RPC is een invoker-wrapper naar een SECURITY DEFINER-helper in het niet-blootgestelde schema `private`; die helper eist `auth.uid()` en een geldige gepubliceerde deelcode. Controleer vóór uitrol dat `private` niet is opgenomen in de exposed schemas van de Data API.
+- Docent-RPCs gebruiken SECURITY INVOKER en de docent-RLS-policies. De openbare deelcode-RPC is een invoker-wrapper naar een SECURITY DEFINER-helper in het niet-blootgestelde schema `bioscope_private`; die helper eist `auth.uid()` en een geldige gepubliceerde deelcode. Controleer vóór uitrol dat `private` niet is opgenomen in de exposed schemas van de Data API.
 - Geen leerlingprofielen, inzendingen, punten of beoordelingsdata worden bijgehouden.
 - Geen service-role key in frontendcode.
 - Migratie is nog niet op productie toegepast.
