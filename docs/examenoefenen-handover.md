@@ -231,3 +231,19 @@ De grotere weergave van stap 3 en automatische bibliotheekverversing na remote h
 - Op de mergecommit is via de beschikbare workflow-runcontrole nog geen nieuwe push-workflowrun zichtbaar. De groene PR-controles gelden voor de exact gemergde headcommit; een nieuwe post-merge run is nog niet bevestigd.
 - `main` bevat nu dus 0.19.46. De gebruiker kan het pakket in een afzonderlijke map testen; behoud de bestaande installatie en databestanden totdat herstel en synchronisatie zijn bevestigd.
 - PR #54 (afgeschermde beheeromgeving) blijft afzonderlijk open en mag pas worden samengevoegd na de echte browserlogin- en autorisatietest door de gebruiker.
+
+
+## 15 december 2026 — oefenmodule: antwoordbediening en fragmentvolgorde
+
+Werkbranch: `fix/oefenmodule-antwoordbediening-fragmentvolgorde`. De wijzigingen staan in een afzonderlijke PR; `main` is nog niet aangepast.
+
+- Meerkeuzevragen tonen als antwoordbediening alleen de letters A, B, C enzovoort. De antwoordtekst blijft in de originele examenafbeelding en wordt niet dubbel naast de afbeelding getoond.
+- Als bij een meerkeuzevraag geen antwoordopties uit de analyse beschikbaar zijn, toont de module vier letterknoppen A–D in plaats van een vrij tekstveld.
+- Gesloten vragen met een gestructureerde antwoordvorm gebruiken een matrix: genummerde onderdelen als rijen, antwoordcategorieën als kolommen en radioknoppen per cel. Per rij kan precies één keuze worden gemaakt.
+- De matrix bewaart dezelfde antwoordarray als de bestaande keuzelijst. Bestaande lokaal opgeslagen antwoorden blijven daardoor compatibel; de voortgangsindicator en ontgrendeling van het antwoordmodel gebruiken dezelfde ingevulde onderdelen.
+- Contextfragmenten worden niet langer allemaal vóór alle vragen geplaatst. Elk contextfragment wordt vóór de eerste vraag ingevoegd waarvan het fragment volgens `questionNumbers` deel uitmaakt. Zo wordt bij een context die over meerdere examenpagina's loopt de bronvolgorde zichtbaar: contextfragment, bijbehorende vragen, volgend contextfragment, volgende vragen.
+- Fragmenten zonder expliciete vraagkoppeling blijven behouden en worden vóór de vraagreeks getoond.
+- De wijziging raakt niet de herkenning of classificatie van vraagtypen, de automatische vraagdetectie, de bronafbeeldingen of de Examenverwerker. Die detectieaanpassingen zijn afzonderlijk beschikbaar en moeten nog door de gebruiker praktisch worden getest.
+- Browserregressietests zijn bijgewerkt voor matrixrijen, antwoordcategorieën, antwoordopslag na verversen, letter-only meerkeuze en de volgorde van een context met fragmenten op twee examenpagina's.
+
+**Validatie nog open:** de volledige GitHub Actions-controles en Chromium-browserproef moeten op de PR-commit slagen voordat samenvoegen of publiceren wordt overwogen.
