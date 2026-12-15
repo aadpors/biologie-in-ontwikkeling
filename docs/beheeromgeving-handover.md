@@ -55,15 +55,16 @@ De startpagina, leerlingomgeving en docentomgeving registreren beperkte events:
 
 De eventtabel bevat geen account-ID's, sessie-ID's, IP-adressen, cookies of apparaat-ID's. De registratie verstuurt alleen eventtype en paginacategorie. De cijfers zijn paginaweergaven en interacties, geen unieke bezoekers. Herhaald openen en verversen telt opnieuw. De beheerpagina zelf wordt niet meegeteld.
 
-Nieuw SQL-bestand: supabase/migrations/20261215195000_site_usage_analytics.sql.
+Nieuw SQL-bestand: supabase/migrations/20261215205158_site_usage_analytics.sql.
 
 - RLS is ingeschakeld.
 - Publieke clients kunnen alleen toegestane eventtypen en paginacategorieën toevoegen.
 - Alleen een permanente gebruiker met app_metadata.role=admin kan events lezen.
 - Er zijn geen update- of delete-rechten voor clients.
 - De identity-sequence heeft afzonderlijke least-privilege rechten: bestaande rechten worden ingetrokken en `anon`/`authenticated` krijgen alleen `USAGE`, zodat event-ID's kunnen worden gegenereerd zonder lees- of wijzigrechten op de sequence.
-- De migratie is nog niet op productie-Supabase toegepast. Tot toepassing zijn de gebruiksgrafieken leeg/niet beschikbaar; de inhoudsstatistieken uit de publieke examendataset blijven wel zichtbaar.
-- De migratie moet vóór livegang gecontroleerd en toegepast worden. Geen bestaande productie-instellingen of tabellen zijn door deze branch gewijzigd.
+- Productiemigratie is op 2026-12-15 toegepast en geregistreerd als versie `20261215205158` (`site_usage_analytics`). De repositorybestandsnaam is hierop gelijkgetrokken zodat latere `db push` de migratie niet opnieuw probeert uit te voeren.
+- Verificatie na toepassing: tabel bestaat, RLS staat aan, er zijn exact twee policies, tabel bevat 0 events, `anon` heeft geen tabelrechten, `authenticated` heeft alleen SELECT (RLS beperkt tot permanente admins), en beide clientrollen hebben alleen USAGE op de identity-sequence.
+- De dashboardgrafieken kunnen nu events ontvangen; historische data wordt niet teruggevuld. De inhoudsstatistieken uit de examendataset blijven onafhankelijk beschikbaar.
 
 ## Huidige examendataset
 
@@ -113,7 +114,7 @@ De inhoudelijke beheer-/dashboardimplementatie is volledig door CI gecontroleerd
 
 - Validate website — run 49639470939: geslaagd (publicatie-/frontendvalidatie, admin-browser, homepage-browser, practice-browser en browser-practical).
 - Examenverwerker 0.19 — run 49639470926: geslaagd (Python-/JavaScript-tests, examendiagnose, echte Windows-startprocedure, geïsoleerde analysecontrole en portable pakketbouw).
-- De browserproef onderschept de analytics-API; CI schrijft geen gebruiksevents naar productie zolang de migratie nog niet is toegepast.
+- De browserproef onderschept de analytics-API; CI schrijft geen gebruiksevents naar productie. De productievalidatie van de migratie is afzonderlijk via Supabase gecontroleerd.
 - De browserproeven gebruiken mocks; zij vervangen niet de echte Supabase-login-/RLS-test of de Windows-praktijktest op de eigen computer.
 
 ## Vrijgavevoorwaarden
@@ -123,7 +124,7 @@ De inhoudelijke beheer-/dashboardimplementatie is volledig door CI gecontroleerd
 3. Supabase Auth URL Configuration bevat de exacte redirect-URL `https://aadpors.github.io/biologie-in-ontwikkeling/beheer/`; anders kan Supabase terugvallen op de Site URL (eerder localhost:3000).
 4. Echte login en wachtwoordherstel met adminaccount getest; gewone en anonieme toegang geweigerd.
 5. Nieuwste portable artifact na merge op main beschikbaar en download getest.
-6. Migratie voor site_usage_events gecontroleerd en toegepast; daarna controleren dat alleen admin de events kan lezen en publieke bezoekers alleen toegestane events kunnen toevoegen.
+6. Migratie `20261215205158_site_usage_analytics` is toegepast; schema, RLS, policies en minimale rechten zijn via SQL gecontroleerd. Nog uit te voeren: praktijktest met echte anon- en admin-sessies.
 7. Windows-test van Examenverwerker 0.19.48 in een aparte map. Bestaande installatie en gegevensmap niet overschrijven voordat herstel en synchronisatie zijn gecontroleerd.
 
 Niet samenvoegen of publiceren voordat de controles zijn afgerond.
@@ -131,7 +132,7 @@ Niet samenvoegen of publiceren voordat de controles zijn afgerond.
 ## Rollback
 
 - De volledige wijziging staat op feature/beheer-download-dashboard; sluit de PR of revert de branchcommits als de wijzigingen niet worden geaccepteerd. Main is tot merge onaangeroerd.
-- De Supabase-migratie is nog niet toegepast; er is dus geen productieschema terug te draaien.
+- De analyticsmigratie is toegepast. Rollback uitsluitend door een afzonderlijke, gecontroleerde vervolg-/down-migratie: verwijder niet handmatig de eventtabel zolang de beheerpagina of dashboards nog in gebruik zijn.
 - De bestaande exam-invoerdata en -beveiliging zijn niet verwijderd of gewijzigd.
 - Examenverwerker 0.19.48 bevat alleen interface-/documentatiewijzigingen boven op 0.19.47. Bij een onverwacht probleem kan de bestaande rollbackvoorziening van de Examenverwerker worden gebruikt.
 - Synchroniseer nooit naar main vanuit de branch bouw/examenverwerker-0.19-voorzichtig.
