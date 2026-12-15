@@ -1527,32 +1527,33 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
     def test_detect_unlabelled_wel_geen_pair(self):
         # Ongemarkeerde alternatieven zoals wel/geen conclusie moeten als
         # controleerbare opties worden voorgesteld, zonder antwoordlabel in PDF.
-        from examenverwerker.question_analysis import detect_options
-        options = detect_options("Onderbouw of er sprake is van wel een conclusie of geen conclusie.")
+        from examenverwerker.question_analysis import detect_closed_answer_options
+        options = detect_closed_answer_options("Onderbouw of er sprake is van wel een conclusie of geen conclusie.")
         self.assertEqual(options, [{"letter":"A", "text":"wel een conclusie"}, {"letter":"B", "text":"geen conclusie"}])
 
     def test_detect_unlabelled_ja_nee_and_juist_onjuist(self):
-        from examenverwerker.question_analysis import detect_options
-        self.assertEqual([o["text"] for o in detect_options("ja of nee")], ["ja", "nee"])
-        self.assertEqual([o["text"] for o in detect_options("juist of onjuist")], ["juist", "onjuist"])
+        from examenverwerker.question_analysis import detect_closed_answer_options
+        self.assertEqual([o["text"] for o in detect_closed_answer_options("ja of nee")], ["ja", "nee"])
+        self.assertEqual([o["text"] for o in detect_closed_answer_options("juist of onjuist")], ["juist", "onjuist"])
 
 
     def test_juist_onjuist_with_spaces_around_slash_is_closed_not_multiple_choice(self):
         # PDF-tekstextractie kan de slash met spaties weergeven. De gesloten
         # antwoordvorm moet prioriteit houden boven de twee optievoorstellen.
         text = "Is de uitspraak juist / onjuist?"
-        options = detect_options(text)
+        from examenverwerker.question_analysis import detect_closed_answer_options
+        options = detect_closed_answer_options(text)
         self.assertEqual([item["text"] for item in options], ["juist", "onjuist"])
-        question_type, reason = detect_question_type(text, options)
+        question_type, reason = detect_question_type(text, [])
         self.assertEqual(question_type, "gesloten")
         self.assertIn("juist/onjuist", reason)
         self.assertEqual(detect_closed_answer_form(text), "juist / onjuist")
 
     def test_detect_unlabelled_binary_options_with_whitespace_and_punctuation(self):
-        from examenverwerker.question_analysis import detect_options
+        from examenverwerker.question_analysis import detect_closed_answer_options
 
         # PDF-tekstextractie kan regeleinden en dubbele spaties invoegen.
-        options = detect_options("Kies de juiste uitspraak:\nwel een conclusie\n of geen conclusie")
+        options = detect_closed_answer_options("Kies de juiste uitspraak:\nwel een conclusie\n of geen conclusie")
         self.assertEqual([item["text"] for item in options],
                          ["wel een conclusie", "geen conclusie"])
 
@@ -1613,7 +1614,7 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
                 "zijn uit de resultaten in tabel 1.")
         expected = [{"letter":"A", "text":"wel een conclusie"},
                     {"letter":"B", "text":"geen conclusie"}]
-        self.assertEqual(detect_options(text), expected)
+        self.assertEqual(detect_options(text), [])
         from examenverwerker.question_analysis import detect_closed_answer_options
         self.assertEqual(detect_closed_answer_options(text), expected)
 
@@ -1621,8 +1622,8 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
         text = ("Noteer of de uitspraak wel een conclusie of geen conclusie "
                 "kan zijn uit de resultaten in tabel 1.")
         options = detect_options(text)
-        self.assertEqual(len(options), 2)
-        question_type, reason = detect_question_type(text, options)
+        self.assertEqual(options, [])
+        question_type, reason = detect_question_type(text, [])
         self.assertEqual(question_type, "gesloten")
         self.assertIn("wel/geen-paar", reason)
         self.assertEqual(detect_closed_answer_form(text), "wel een conclusie / geen conclusie")
