@@ -2112,33 +2112,31 @@ def _white_row_ranges(image_path: str | Path) -> list[list[int]]:
     return ranges
 
 
-def _extract_stitched_selection_text(
+def _extract_stitched_selection_details(
     pdf_path: str | Path,
     page_metadata: list[dict[str, Any]],
     top: float,
     bottom: float,
     *,
     render_scale: float = 1.25,
-) -> str:
-    """Haal de tekst op uit exact het geselecteerde gebied van de stitchafbeelding.
+) -> dict[str, Any]:
+    """Haal tekst en vetgedrukte antwoordcategorieën uit exact de geselecteerde uitsnede.
 
-    De vraagafbeelding is leidend voor de grenzen. Voor de automatische
-    type-/puntenvoorstellen halen we daarnaast de selecteerbare PDF-tekst op
-    uit precies hetzelfde verticale bereik. De coördinaten worden teruggezet
-    via de crop-, render- en stitchmetadata; zo wordt niet per ongeluk de tekst
-    van de volledige pagina of van de volgende vraag meegenomen.
+    De coördinaten worden via dezelfde crop-, render- en stitchmetadata
+    teruggerekend. Daardoor komen ook na een handmatige grenscorrectie alleen
+    de tekst en opmaak uit het definitieve vraagfragment in stap 4 terecht.
     """
     if bottom <= top:
-        return ""
+        return {"text": "", "bold_answer_options": []}
 
     text_parts: list[str] = []
+    bold_options: list[str] = []
     with fitz.open(pdf_path) as pdf:
         for page_info in page_metadata:
             page_number = int(page_info["page_number"])
             if page_number < 1 or page_number > pdf.page_count:
                 continue
 
-            # Alleen het overlappende deel van deze bronpagina wordt uitgelezen.
             page_top = float(page_info["top"])
             page_bottom = float(page_info["bottom"])
             overlap_top = max(float(top), page_top)
@@ -2146,9 +2144,6 @@ def _extract_stitched_selection_text(
             if overlap_bottom <= overlap_top:
                 continue
 
-            # De lange afbeelding is per pagina eerst gecropt en daarna
-            # eventueel proportioneel geschaald naar de gemeenschappelijke
-            # stitchbreedte. Draai beide stappen in omgekeerde volgorde terug.
             crop_pixels = page_info.get("crop_pixels", [0, 0, 0, 0])
             crop_top = float(crop_pixels[1])
             rendered_width = max(1.0, float(page_info.get("render_width", 1)))
@@ -2159,9 +2154,6 @@ def _extract_stitched_selection_text(
             local_output_y0 = (overlap_top - page_top) / resize_factor
             local_output_y1 = (overlap_bottom - page_top) / resize_factor
             if page_info.get("cv_cleaned"):
-                # De CV-werkafbeelding is vóór het stitchen ingekort. Zet de
-                # geselecteerde pixels eerst terug via de segmentkaart naar
-                # de oorspronkelijke render; pas daarna naar PDF-punten.
                 local_source_y0 = _map_cv_cleaned_row_to_source(
                     page_info.get("row_map", []), local_output_y0
                 )
@@ -2173,14 +2165,6 @@ def _extract_stitched_selection_text(
             render_y0 = local_source_y0 + crop_top
             render_y1 = local_source_y1 + crop_top
 
-            # Gebruik de feitelijke renderfactor uit de paginametadata, in
-            # plaats van een vaste 1.25. Dat is belangrijk bij PDF's met
-            # afwijkende paginagrootte, rendererinstellingen of toekomstige
-            # wijzigingen aan de stitch. render_width/source_width is de
-            # schaal van de oorspronkelijke pagina naar renderpixels; crop- en
-            # stitch-resizing worden hierboven al in omgekeerde volgorde
-            # teruggedraaid. De parameter render_scale blijft als fallback
-            # voor oude metadata die geen bronbreedte bevatten.
             actual_render_scale = rendered_width / source_width
             if actual_render_scale <= 0:
                 actual_render_scale = render_scale
@@ -2195,7 +2179,69 @@ def _extract_stitched_selection_text(
             if extracted:
                 text_parts.append(extracted)
 
-    return "\n".join(text_parts)
+            # PyMuPDF markeert vetgedrukte spans met flag 16. De fontnaam is
+            # een aanvullende controle voor PDF's die de flags niet invullen.
+            page_dict = page.get_text("dict", clip=clip, sort=True)
+            for block in page_dict.get("blocks", []):
+                if block.get("type") != 0:
+                    continue
+                for line in block.get("lines", []):
+                    spans = sorted(
+                        line.get("spans", []),
+                        key=lambda span: float((span.get("bbox") or [0])[0]),
+                    )
+                    current_parts: list[str] = []
+                    previous_right: float | None = None
+
+                    def flush_bold_group() -> None:
+                        nonlocal current_parts, previous_right
+                        value = re.sub(r"\s+", " ", " ".join(current_parts)).strip(" \t\r\n,;:")
+                        if value and len(value) <= 80 and value.casefold() not in {
+                            item.casefold() for item in bold_options
+                        }:
+                            bold_options.append(value)
+                        current_parts = []
+                        previous_right = None
+
+                    for span in spans:
+                        value = str(span.get("text", "")).strip()
+                        if not value:
+                            continue
+                        font_name = str(span.get("font", "")).casefold()
+                        flags = int(span.get("flags", 0) or 0)
+                        is_bold = bool(flags & 16) or "bold" in font_name or "black" in font_name
+                        bbox = span.get("bbox") or [0, 0, 0, 0]
+                        left = float(bbox[0]) if len(bbox) >= 4 else 0.0
+                        right = float(bbox[2]) if len(bbox) >= 4 else left
+                        if not is_bold:
+                            flush_bold_group()
+                            continue
+                        if previous_right is not None and left - previous_right > 6.0:
+                            flush_bold_group()
+                        current_parts.append(value)
+                        previous_right = right
+                    flush_bold_group()
+
+    if len(bold_options) > 6:
+        bold_options = []
+    return {
+        "text": "\n".join(text_parts),
+        "bold_answer_options": bold_options,
+    }
+
+
+def _extract_stitched_selection_text(
+    pdf_path: str | Path,
+    page_metadata: list[dict[str, Any]],
+    top: float,
+    bottom: float,
+    *,
+    render_scale: float = 1.25,
+) -> str:
+    """Compatibele teksthelper voor bestaande context- en analyseaanroepen."""
+    return _extract_stitched_selection_details(
+        pdf_path, page_metadata, top, bottom, render_scale=render_scale
+    )["text"]
 
 
 def _first_nonempty_text_line(text: str) -> str:
@@ -2439,6 +2485,9 @@ def _load_document_fragments(exam_id: str, document_type: str):
                 # Sla een ontbrekende koppeling niet stilzwijgend over: dan lijkt
                 # de CV-verwerking compleet terwijl bijvoorbeeld vraag 28 of 30
                 # volledig uit de fragmenten verdwenen is.
+                selection_text_details = _extract_stitched_selection_details(
+                    source_path, stitched_metadata["pages"], top, bottom
+                )
                 for number in selection.get("question_numbers", []):
                     normalised_number = int(number)
                     start = question_map.get(normalised_number)
@@ -2467,9 +2516,8 @@ def _load_document_fragments(exam_id: str, document_type: str):
                         # Analyseer uitsluitend de tekst binnen de goedgekeurde
                         # visuele selectie. De segmentkaart vertaalt deze
                         # opgeschoonde pixels terug naar de juiste PDF-regels.
-                        "extracted_text": _extract_stitched_selection_text(
-                            source_path, stitched_metadata["pages"], top, bottom
-                        ),
+                        "extracted_text": selection_text_details["text"],
+                        "bold_answer_options": selection_text_details["bold_answer_options"],
                         "reviewed": True,
                         "selection_id": selection.get("id"),
                     })
@@ -3722,8 +3770,9 @@ def redetect_closed_question_options(exam_id: str, payload: dict):
     if question is None:
         raise HTTPException(404, "Vraagfragment niet gevonden.")
     text = question.get("extracted_text", "")
-    options = detect_closed_answer_options(text)
-    closed_form = detect_closed_answer_form(text)
+    bold_options = question.get("bold_answer_options", [])
+    options = detect_closed_answer_options(text, bold_options)
+    closed_form = detect_closed_answer_form(text, bold_options)
     ocr_used = False
     if not options or not closed_form:
         image_dir = DATA / "exams" / exam_id / "derived" / "opgaven_fragments"
@@ -3743,6 +3792,7 @@ def redetect_closed_question_options(exam_id: str, payload: dict):
     return {
         "question_number": number,
         "options": options,
+        "closed_answer_options": [option["text"] for option in options],
         "detected": bool(options),
         "closed_answer_form": closed_form,
         "form_detected": bool(closed_form),
