@@ -342,9 +342,8 @@ function renderQuestion(q,index){
  const answer=state.answers[q.id]||{},isMcq=q.interactionType==="meerkeuze",isClosed=q.interactionType==="gesloten";
  let answerUI="";
  if(isMcq){
-  const legacyLabels=(q.options||[]).map(option=>String(option.letter||"").toUpperCase()).filter(letter=>/^[A-Z]$/.test(letter));
-  const labels=Array.isArray(q.optionLabels)&&q.optionLabels.length?q.optionLabels:legacyLabels;
-  const count=Number(q.optionCount||labels.length||0);
+  const labels=Array.isArray(q.optionLabels)?q.optionLabels:[];
+  const count=Number(q.optionCount??labels.length);
   let choices="";
   if(count>=2&&count<=26){
    choices=Array.from({length:count},(_,index)=>String.fromCharCode(65+index)).map(letter=>
@@ -484,7 +483,19 @@ async function loadDataset(){
   dataset.questions.forEach(question=>{
    const exam=examsById.get(question.examId);
    if(!exam)throw new Error("Examenmetadata ontbreekt voor "+question.examId+".");
-   questionById.set(question.id,{...question,sourceDocuments:exam.sourceDocuments||[],theme:question.classification.theme,concept:question.classification.concept,end:question.classification.end,type:question.interactionType});
+   const normalized={...question,sourceDocuments:exam.sourceDocuments||[],theme:question.classification.theme,concept:question.classification.concept,end:question.classification.end,type:question.interactionType};
+   if(question.interactionType==="meerkeuze"){
+    const legacyLabels=(question.options||[]).map(option=>String(option.letter||"").toUpperCase()).filter(letter=>/^[A-Z]$/.test(letter));
+    const labels=Array.isArray(question.optionLabels)?question.optionLabels:legacyLabels;
+    const count=Number(question.optionCount??labels.length);
+    if(!Number.isInteger(count)||count<0||count>26)throw new Error("Ongeldig aantal antwoordlabels bij "+question.id+".");
+    normalized.optionCount=count;
+    normalized.optionLabels=Array.from({length:count},(_,index)=>String.fromCharCode(65+index));
+   }
+   // Antwoordoptieteksten en -afbeeldingen zijn geen aparte websitegegevens.
+   // De volledige oorspronkelijke vraagafbeelding blijft de bronweergave.
+   delete normalized.options;
+   questionById.set(question.id,normalized);
   });
   const groups=dataset.contextGroups.map(raw=>{
    const questions=raw.questionIds.map(id=>questionById.get(id));
