@@ -153,7 +153,7 @@ function renderAssessments(){
    const body=document.createElement("div");body.style.padding="9px 0";
    for(const [qid,answer] of Object.entries(attempt.answers||{})){const line=document.createElement("p");line.style.fontSize="12px";line.textContent=qid+": "+(typeof answer==="string"?answer:JSON.stringify(answer));body.append(line);}
    const grade=document.createElement("div");grade.className="grid";
-   const score=document.createElement("div");score.className="field";score.innerHTML='<label>Handmatige punten</label><input type="number" min="0" step="0.5" value="'+Number(attempt.manual_points||0)+'">';
+   const score=document.createElement("div");score.className="field";score.innerHTML='<label>Handmatige punten (max. '+Math.max(0,Number(attempt.max_points||0)-Number(attempt.max_automatic_points||0))+' punten)</label><input type="number" min="0" max="'+Math.max(0,Number(attempt.max_points||0)-Number(attempt.max_automatic_points||0))+'" step="0.5" value="'+Number(attempt.manual_points||0)+'">';
    const feedback=document.createElement("div");feedback.className="field";feedback.innerHTML='<label>Feedback</label><input type="text" value="'+esc(attempt.teacher_feedback||"")+'">';
    const save=document.createElement("button");save.className="btn secondary";save.textContent="Beoordeling opslaan";
    save.onclick=async()=>{const {error}=await supabase.from("teacher_assessment_attempts").update({manual_points:Number(score.querySelector("input").value||0),teacher_feedback:feedback.querySelector("input").value,reviewed_at:new Date().toISOString()}).eq("id",attempt.id);if(error)alert("Beoordeling niet opgeslagen: "+error.message);else{save.textContent="Opgeslagen";await loadAssessments();}};
