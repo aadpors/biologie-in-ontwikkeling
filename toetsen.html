@@ -98,13 +98,13 @@ function fillFilters(){
 function questionForSnapshot(q){
  const g=groupById().get(q.contextGroupId);
  const context=g?{title:g.title,description:g.description,fragments:(g.fragments||[]).map(f=>({title:f.title,imageUrl:f.imageUrl,order:f.order}))}:null;
- return {id:q.id,level:q.level,year:q.year,period:q.period,number:q.number,examId:q.examId,interactionType:q.interactionType,questionType:q.questionType,closedAnswerForm:q.closedAnswerForm,closedAnswerItemCount:q.closedAnswerItemCount,maxPoints:q.maxPoints,options:q.options||[],questionImages:q.questionImages||[],classification:q.classification||{},context};
+ return {id:q.id,contextGroupId:q.contextGroupId,level:q.level,year:q.year,period:q.period,number:q.number,examId:q.examId,interactionType:q.interactionType,questionType:q.questionType,closedAnswerForm:q.closedAnswerForm,closedAnswerItemCount:q.closedAnswerItemCount,maxPoints:q.maxPoints,options:q.options||[],questionImages:q.questionImages||[],classification:q.classification||{},context};
 }
 function payloadItems(){
  return dataset.questions.filter(q=>selected.has(q.id)).map(q=>({question_id:q.id,question:questionForSnapshot(q),answer_key:{correctAnswerLetter:q.correctAnswerLetter||null},max_points:Number(q.maxPoints||0)}));
 }
 async function saveAssessment(publish){
- const items=payloadItems();if(!items.length){setStatus("builder-status","Selecteer eerst minimaal één vraag.",true);return;}
+ const items=payloadItems();if(!items.length){setStatus("builder-status","Selecteer eerst minimaal één vraag.",true);return;}if(items.length>100){setStatus("builder-status","Een toets kan maximaal 100 vragen bevatten. Verwijder eerst enkele vragen.",true);return;}
  const title=$("test-title").value.trim();if(!title){setStatus("builder-status","Vul een toetstitel in.",true);$("test-title").focus();return;}
  $("save-draft").disabled=$("publish-test").disabled=true;setStatus("builder-status","Toets veilig opslaan…");
  try{
@@ -132,7 +132,7 @@ async function saveAssessment(publish){
  finally{$("save-draft").disabled=$("publish-test").disabled=false;}
 }
 async function loadAssessments(){
- const {data,error}=await supabase.from("teacher_assessments").select("id,title,status,access_code,created_at,published_at,teacher_assessment_attempts(id,participant_name,answers,automatic_points,max_automatic_points,max_points,manual_points,teacher_feedback,reviewed_at,submitted_at)").order("created_at",{ascending:false});
+ const {data,error}=await supabase.from("teacher_assessments").select("id,title,instructions,settings,status,access_code,created_at,published_at,teacher_assessment_items(question_id,question_snapshot,max_points),teacher_assessment_attempts(id,participant_name,answers,automatic_points,max_automatic_points,max_points,manual_points,teacher_feedback,reviewed_at,submitted_at)").order("created_at",{ascending:false});
  if(error){$("my-assessments").textContent="Toetsen konden niet worden geladen: "+error.message;return;}
  assessments=data||[];renderAssessments();
 }
@@ -151,7 +151,11 @@ function renderAssessments(){
    const detail=document.createElement("details");detail.style.marginTop="9px";
    const summary=document.createElement("summary");summary.textContent=attempt.participant_name+" · "+attempt.automatic_points+"/"+attempt.max_automatic_points+" automatisch · "+new Date(attempt.submitted_at).toLocaleString("nl-NL");
    const body=document.createElement("div");body.style.padding="9px 0";
-   for(const [qid,answer] of Object.entries(attempt.answers||{})){const line=document.createElement("p");line.style.fontSize="12px";line.textContent=qid+": "+(typeof answer==="string"?answer:JSON.stringify(answer));body.append(line);}
+   for(const [qid,answer] of Object.entries(attempt.answers||{})){
+    const item=(a.teacher_assessment_items||[]).find(x=>x.question_id===qid),question=item?.question_snapshot||{};
+    const line=document.createElement("p");line.style.fontSize="12px";line.textContent=(question.number?"Vraag "+question.number:qid)+" ("+Number(item?.max_points||0)+" punten): "+(typeof answer==="string"?answer:JSON.stringify(answer));body.append(line);
+    for(const im of question.questionImages||[]){const link=document.createElement("a");link.href=im.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Bronafbeelding vraag "+question.number;link.style.display="block";link.style.fontSize="11px";body.append(link);}
+   }
    const grade=document.createElement("div");grade.className="grid";
    const score=document.createElement("div");score.className="field";score.innerHTML='<label>Handmatige punten (max. '+Math.max(0,Number(attempt.max_points||0)-Number(attempt.max_automatic_points||0))+' punten)</label><input type="number" min="0" max="'+Math.max(0,Number(attempt.max_points||0)-Number(attempt.max_automatic_points||0))+'" step="0.5" value="'+Number(attempt.manual_points||0)+'">';
    const feedback=document.createElement("div");feedback.className="field";feedback.innerHTML='<label>Feedback</label><input type="text" value="'+esc(attempt.teacher_feedback||"")+'">';
@@ -181,8 +185,8 @@ async function startStudent(){
  const form=$("answer-form"),shownContexts=new Set();
  for(const item of items){
   const q=item.question||{},section=document.createElement("section");section.className="student-question";
-  const context=q.context;
-  if(context&&!shownContexts.has(context.title)){shownContexts.add(context.title);const ctx=document.createElement("div");ctx.className="context-image";ctx.innerHTML='<strong>Context · '+esc(context.title)+'</strong>';for(const f of context.fragments||[]){if(!f.imageUrl)continue;const img=document.createElement("img");img.src=f.imageUrl;img.alt="Contextafbeelding";img.loading="lazy";ctx.append(img);}section.append(ctx);}
+  const context=q.context,contextKey=q.contextGroupId||context?.title;
+  if(context&&!shownContexts.has(contextKey)){shownContexts.add(contextKey);const ctx=document.createElement("div");ctx.className="context-image";ctx.innerHTML='<strong>Context · '+esc(context.title)+'</strong>';for(const f of context.fragments||[]){if(!f.imageUrl)continue;const img=document.createElement("img");img.src=f.imageUrl;img.alt="Contextafbeelding";img.loading="lazy";ctx.append(img);}section.append(ctx);}
   const heading=document.createElement("h3");heading.textContent="Vraag "+q.number+" · "+q.maxPoints+" punten";section.append(heading);
   for(const im of q.questionImages||[]){const img=document.createElement("img");img.src=im.url;img.alt="Bronafbeelding vraag "+q.number;img.loading="lazy";section.append(img);}
   const field=document.createElement("div");
