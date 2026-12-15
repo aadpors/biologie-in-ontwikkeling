@@ -494,10 +494,13 @@ for (const exam of sourceExams) {
       : analysis.question_type === "gesloten"
         ? (options.map(option => String(option.text ?? "").trim()).filter(Boolean).length
             ? options.map(option => String(option.text ?? "").trim()).filter(Boolean)
-            : String(closedAnswerForm || "").split(/\\s\/\\s/).map(value => value.trim()).filter(Boolean))
+            : String(closedAnswerForm || "").split(/\s\/\s/).map(value => value.trim()).filter(Boolean))
         : [];
     let interactionType;
-    if (analysis.question_type === "meerkeuze") {
+    const answerKeyConfirmsMcq = options.length >= 2 && answer.answer_kind === "meerkeuze" && Boolean(answerLetter);
+    if (analysis.question_type === "meerkeuze" || answerKeyConfirmsMcq) {
+      // Expliciete A–F-keuzes (ook combinatietabellen) blijven meerkeuze,
+      // ook wanneer een oudere analyse de vraagzin als gesloten classificeerde.
       interactionType = "meerkeuze";
     } else if (analysis.question_type === "gesloten" || answer.answer_kind === "gesloten" || closedAnswerForm) {
       interactionType = "gesloten";
@@ -540,10 +543,10 @@ for (const exam of sourceExams) {
       year: metadata.year,
       period: metadata.period,
       number,
-      questionType: analysis.question_type || null,
+      questionType: interactionType,
       answerKind: answer.answer_kind || null,
       interactionType,
-      closedAnswerForm,
+      closedAnswerForm: interactionType === "gesloten" ? closedAnswerForm : null,
       closedAnswerOptions: interactionType === "gesloten" ? closedAnswerOptions : [],
       closedAnswerItemCount: interactionType === "gesloten" ? (closedAnswerItemCountOverrides[examKey]?.[number] ?? null) : null,
       maxPoints: analysis.max_points ?? answer.opgaven_max_points ?? answer.cv_max_points ?? null,
