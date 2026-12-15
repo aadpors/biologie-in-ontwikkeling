@@ -81,3 +81,5 @@ Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent 
 - Productieproject en `main` zijn niet gewijzigd.
 
 - De deelcode is aangescherpt van 48 naar 80 bits (20 hexadecimale tekens). De leerlingcode-invoer en browser-/PostgreSQL-tests controleren nu dezelfde lengte; de deelbare URL blijft de voorkeursroute.
+
+- De PostgreSQL-regressietest controleert expliciet dat nieuw gegenereerde deelcodes 20 tekens lang zijn en dat een gepubliceerde set niet meer via de concept-RPC kan worden gewijzigd. De CI draait opnieuw op de actuele branchkop.
