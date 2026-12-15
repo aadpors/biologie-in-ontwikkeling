@@ -312,12 +312,13 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     const closedReveal = closedCard.locator(".show-model");
     assert.equal(await closedReveal.isDisabled(), true);
     if (await closedCard.locator("[data-closed-radio]").count()) {
-      for (const radio of await closedCard.locator("[data-closed-radio]").evaluateAll(inputs => {
+      const closedRadioGroups = await closedCard.locator("[data-closed-radio]").evaluateAll(inputs => {
         const firstByName = new Map();
-        for (const input of inputs) if (!firstByName.has(input.name)) firstByName.set(input.name, input);
-        return [...firstByName.values()].map(input => input.value);
-      })) {
-        await closedCard.locator('[data-closed-radio][value="'+radio+'"]').first().check();
+        for (const input of inputs) if (!firstByName.has(input.name)) firstByName.set(input.name, { name: input.name, value: input.value });
+        return [...firstByName.values()];
+      });
+      for (const group of closedRadioGroups) {
+        await closedCard.locator('[data-closed-radio][name="'+group.name+'"][value="'+group.value+'"]').check();
       }
     } else {
       await closedCard.locator("textarea[data-response]").fill("Mijn gesloten antwoord.");
