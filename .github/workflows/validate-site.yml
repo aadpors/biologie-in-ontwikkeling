@@ -11,6 +11,7 @@ on:
       - 'index.html'
       - 'bibliotheek.html'
       - 'assets/css/bioscope-shell.css'
+      - 'assets/site-analytics.js'
       - 'publicaties.json'
       - 'examenoefenen.html'
       - 'toetsen.html'
