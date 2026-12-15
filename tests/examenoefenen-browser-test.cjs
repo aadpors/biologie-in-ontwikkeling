@@ -631,6 +631,10 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     const restoredChoice = await restoredMcq.locator('input[data-choice-radio]:checked').getAttribute("value");
     assert.ok(restoredChoice, "De gekozen meerkeuzeletter moet bewaard blijven na verversen");
 
+    const mcqWithoutExtractedOptions = await openQuestionById("havo-2026-t1-q41", "havo", 2026, 1);
+    assert.equal(await mcqWithoutExtractedOptions.locator('input[data-choice-radio]').count(), 4,
+      "Een meerkeuzevraag zonder uitgelezen opties toont vier letterknoppen en geen tekstveld");
+
     // Open answers unlock their model answer only after a response is entered.
     await page.locator("#resetFilters").click();
     await page.locator("#questionType").selectOption("open");
