@@ -231,3 +231,39 @@ De grotere weergave van stap 3 en automatische bibliotheekverversing na remote h
 - Op de mergecommit is via de beschikbare workflow-runcontrole nog geen nieuwe push-workflowrun zichtbaar. De groene PR-controles gelden voor de exact gemergde headcommit; een nieuwe post-merge run is nog niet bevestigd.
 - `main` bevat nu dus 0.19.46. De gebruiker kan het pakket in een afzonderlijke map testen; behoud de bestaande installatie en databestanden totdat herstel en synchronisatie zijn bevestigd.
 - PR #54 (afgeschermde beheeromgeving) blijft afzonderlijk open en mag pas worden samengevoegd na de echte browserlogin- en autorisatietest door de gebruiker.
+
+
+
+### 2026-12-15 — PR #61: meerkeuze als labels, gesloten categorieën als tekst
+
+**Ontwikkelbranch:** `refactor/examenverwerker-0.19.49-option-labels`  
+**Versie:** Examenverwerker 0.19.49  
+**Basis:** PR #60-branch met de afzonderlijke correctie voor genummerde `stijgen/dalen`-vragen. PR #61 vervangt PR #60 en bundelt die correctie met de bredere herziening. `main` is nog niet gewijzigd.
+
+#### Vastgelegde ontwerpkeuzes
+- Meerkeuze: alleen een volledige opeenvolgende reeks labels A-Z en het aantal opties vastleggen. Geen OCR van optie-inhoud, geen afbeeldingsextractie en geen handmatige afbeeldingskoppeling per optie.
+- Matrixvragen, grafieken en gedeelde tijdassen blijven als één volledige vraagafbeelding behouden.
+- Stap 4 toont een aantalveld (2-26) als correctiemogelijkheid wanneer labels niet volledig zijn herkend.
+- Gesloten vragen: vraagstelling blijft leidend voor het vraagtype; vetgedrukte PDF-spans worden aanvullend uitgelezen voor gesloten antwoordcategorieën. Deze categorieën blijven tekstueel controleerbaar.
+- De eerdere herkenning van genummerde `stijgen/dalen`-opdrachten blijft onderdeel van de branch.
+- Oefenmodule: voor meerkeuze worden de letters A, B, C enzovoort als radio-/keuzeknoppen getoond; de volledige vraagafbeelding blijft erboven staan.
+- Publicatiedataset schema 2.0: meerkeuzevragen krijgen uitsluitend `optionLabels` en `optionCount`; oude `options`-velden worden bij het laden alleen als tijdelijke compatibiliteitsbron gebruikt en daarna uit het runtime-vraagobject verwijderd.
+- De publicatieworkflow wordt gedwongen opnieuw te bouwen bij een schemawijziging, ook als de onderliggende examendatafingerprint niet veranderde.
+
+#### Gewijzigde onderdelen
+- `question_analysis.py`: labeldetectie A-Z, meerkeuzevoorrang bij expliciete labels, label-only validatie, geen automatische visuele antwoorduitsneden.
+- `question_fragments.py`: aparte extractie van vetgedrukte PDF-spans.
+- `main.py`: geeft bold spans door bij gewone en gestitchte vraagselecties; gesloten-optiesherkenning gebruikt die aanvullende tekst.
+- `static/app.js`: stap 4 biedt alleen aantalbeheer voor meerkeuze en tekstcategoriebeheer voor gesloten vragen; oude uitsnijdingsbediening verwijderd.
+- `scripts/build-examenoefenen-data.mjs`, `examenoefenen.html` en de publicatieworkflow: label-/aantalstructuur en aanklikbare antwoordletters.
+- Regressietests voor A-G, matrixvragen, afbeelding- en grafiekvragen, vetgedrukte categorieën, open-vraagbescherming en websitebediening.
+
+#### Gegevensveiligheid en rollback
+- Geen database, bron-PDF, opgeslagen fragmentselectie, handmatige grens, reviewstatus of synchronisatiebranch gewijzigd.
+- Geen bestaande examenafbeeldingen aangepast of opnieuw uitgesneden.
+- PR blijft concept totdat de volledige Python-, JavaScript-, Windows-start-, portable-build-, website- en Chromium-controles slagen.
+- Vóór samenvoegen is rollback eenvoudig: PR sluiten; `main` is onaangeroerd.
+- Na een eventuele squash-merge: revert de squash-mergecommit via GitHub (of `git revert <merge-commit>`); de publicatieworkflow herbouwt de dataset op basis van de teruggezette code. De synchronisatiebranch en lokale examendata blijven buiten die rollback.
+- Bestaande dataset wordt pas na een geslaagde merge door de publicatieworkflow vervangen; schema 2.0 is expliciet in de workflowdetectie opgenomen.
+
+**Nog te valideren:** de tests en de echte browsercontrole moeten bevestigen dat meerkeuzevragen met A-C, A-D, A-G en beeldopties correct renderen, en dat vetgedrukte antwoordcategorieën geen gewone open vragen naar gesloten omzetten.
