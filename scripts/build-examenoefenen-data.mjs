@@ -486,16 +486,21 @@ for (const exam of sourceExams) {
     }).filter(Number.isInteger).sort((a, b) => a - b);
 
     const answerText = String(answer.answer_text ?? "");
-    const answerLetter = /^[A-F]$/i.test(answerText.trim()) ? answerText.trim().toUpperCase() : null;
+    const answerLetter = /^[A-Z]$/i.test(answerText.trim()) ? answerText.trim().toUpperCase() : null;
     const options = analysis.options || [];
     let interactionType;
-    if (options.length >= 2 || (answer.answer_kind === "meerkeuze" && answerLetter)) {
+    if (analysis.question_type === "meerkeuze" || (answer.answer_kind === "meerkeuze" && answerLetter)) {
       interactionType = "meerkeuze";
     } else if (analysis.question_type === "gesloten" || answer.answer_kind === "gesloten" || analysis.closed_answer_form) {
       interactionType = "gesloten";
     } else {
       interactionType = "open";
     }
+    const optionLabels = interactionType === "meerkeuze"
+      ? [...new Set(options.map(option => String(option.letter || "").toUpperCase())
+          .filter(letter => /^[A-Z]$/.test(letter)))].sort()
+      : [];
+    const optionCount = optionLabels.length;
     interactionType = interactionTypeOverrides[metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number)] || interactionType;
 
     const rubricKey = (metadata.level === "havo" ? "ha" : "vw") +
@@ -536,8 +541,8 @@ for (const exam of sourceExams) {
       closedAnswerForm: analysis.closed_answer_form || closedAnswerFormOverrides[examKey]?.[number] || null,
       closedAnswerItemCount: interactionType === "gesloten" ? (closedAnswerItemCountOverrides[examKey]?.[number] ?? null) : null,
       maxPoints: analysis.max_points ?? answer.opgaven_max_points ?? answer.cv_max_points ?? null,
-      options,
-      optionsReviewed: Boolean(analysis.options_reviewed),
+      optionLabels,
+      optionCount,
       answerText,
       cvMaxPoints: answer.cv_max_points ?? null,
       opgavenMaxPoints: answer.opgaven_max_points ?? null,
