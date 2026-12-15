@@ -496,10 +496,14 @@ for (const exam of sourceExams) {
     } else {
       interactionType = "open";
     }
-    const optionLabels = interactionType === "meerkeuze"
+    const detectedLabels = interactionType === "meerkeuze"
       ? [...new Set(options.map(option => String(option.letter || "").toUpperCase())
           .filter(letter => /^[A-Z]$/.test(letter)))].sort()
       : [];
+    const optionLabels = detectedLabels.length >= 2 &&
+      detectedLabels.join("") === "ABCDEFGHIJKLMNOPQRSTUVWXYZ".slice(0, detectedLabels.length)
+        ? detectedLabels
+        : [];
     const optionCount = optionLabels.length;
     interactionType = interactionTypeOverrides[metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number)] || interactionType;
 
