@@ -22,7 +22,7 @@ on:
       - 'scripts/exam-context-titles.json'
       - 'docs/examenoefenen-brondata.md'
       - 'beheer-7f4d9b2c/**'
-      - 'toetsen.html'
+      - 'scripts/validate-teacher-assessments.mjs'
       - 'supabase/migrations/**'
       - 'supabase/functions/**'
       - 'docs/exam-management.md'
@@ -32,6 +32,7 @@ on:
       - 'scripts/fix-open-question-crops.py'
       - 'scripts/validate-exam-snippets.py'
       - 'scripts/validate-site.mjs'
+      - 'scripts/validate-teacher-assessments.mjs'
       - 'tests/examenoefenen-browser-test.cjs'
       - 'tests/homepage-browser-test.cjs'
       - 'preview/**'
@@ -127,6 +128,8 @@ jobs:
           node-version: 22
       - name: Validate publication data and frontend
         run: node scripts/validate-site.mjs
+      - name: Validate secure teacher assessment flow
+        run: node scripts/validate-teacher-assessments.mjs
       - name: Check reproducible exam dataset builder syntax
         run: node --check scripts/build-examenoefenen-data.mjs
       - name: Check reproducible publication fingerprint syntax
