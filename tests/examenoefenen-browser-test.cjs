@@ -73,6 +73,28 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       "De eerste contextgroep moet beide afzonderlijke contextfragmenten tonen");
     assert.equal(await firstGroup.locator(".question-item").count(), 4,
       "De eerste contextgroep moet de vier gekoppelde vragen bevatten");
+    const firstGroupId = await firstGroup.getAttribute("data-context-id");
+    const firstGroupSource = sourceDataset.contextGroups.find(group => group.id === firstGroupId);
+    const questionNumberById = new Map(sourceDataset.questions.map(question => [question.id, Number(question.number)]));
+    const lastFragmentByQuestion = new Map();
+    firstGroupSource.fragments.forEach((fragment, fragmentIndex) =>
+      (fragment.questionNumbers || []).forEach(number => lastFragmentByQuestion.set(Number(number), fragmentIndex)));
+    const expectedFlow = [];
+    firstGroupSource.fragments.forEach((fragment, fragmentIndex) => {
+      expectedFlow.push("c:" + (fragment.questionNumbers || []).join(","));
+      firstGroupSource.questionIds.map(id => questionNumberById.get(id))
+        .filter(number => lastFragmentByQuestion.get(number) === fragmentIndex)
+        .sort((a,b) => a-b).forEach(number => expectedFlow.push("q:" + number));
+    });
+    firstGroupSource.questionIds.map(id => questionNumberById.get(id))
+      .filter(number => !lastFragmentByQuestion.has(number))
+      .sort((a,b) => a-b).forEach(number => expectedFlow.push("q:" + number));
+    const actualFlow = await firstGroup.locator(".context-question-flow").evaluate(flow =>
+      [...flow.children].map(element => element.classList.contains("context-fragment")
+        ? "c:" + element.dataset.contextQuestionNumbers
+        : "q:" + element.dataset.questionNumber));
+    assert.deepEqual(actualFlow, expectedFlow,
+      "Contextfragmenten en vragen moeten volgens hun bronkoppeling door elkaar worden getoond");
     const fullPageLinks = firstGroup.locator(".context-source-links a");
     assert.equal(await fullPageLinks.count(), 2, "De oorspronkelijke volledige contextpagina’s moeten rechtstreeks vanuit de contextgroep bereikbaar zijn");
     const fullPageHrefs = await fullPageLinks.evaluateAll(links => links.map(link => link.getAttribute("href")));
@@ -555,7 +577,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.ok(mobileDocumentWidth <= 391, "Gestructureerde invoer veroorzaakt geen horizontale overflow op mobiel");
     await page.screenshot({ path: "artifacts/examenoefenen-gesloten-drie-onderdelen-mobiel.png", fullPage: true });
     const vwoFourPartMobile = await openQuestionById("vwo-2026-t1-q27", "vwo", 2026, 1);
-    assert.equal(await vwoFourPartMobile.locator("[data-closed-radio]").count(), 4,
+    assert.equal(await vwoFourPartMobile.locator("fieldset.closed-response-row").count(), 4,
       "Ook de vierledige VWO-invoer blijft beschikbaar op mobiel");
     const fourPartBounds = await vwoFourPartMobile.locator(".closed-response-list").boundingBox();
     assert.ok(fourPartBounds && fourPartBounds.x >= 0 && fourPartBounds.x + fourPartBounds.width <= 390,
