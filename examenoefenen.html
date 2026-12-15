@@ -355,10 +355,6 @@ function renderQuestion(q,index){
   }
   answerUI='<section class="answer-panel"><h4>Kies je antwoord</h4><p class="answer-hint">Kies de letter die bij het juiste alternatief in de oorspronkelijke examenafbeelding hoort.</p><div class="answer-options" role="group" aria-label="Antwoordletters bij vraag '+Number(q.number)+'">'+choices+'</div><div class="answer-feedback" data-feedback '+(answer.choice?"":"hidden")+'></div><div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(answer.choice?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">'+(q.correctAnswerLetter?"Je keuze wordt automatisch gecontroleerd.":"Je keuze wordt opgeslagen; vergelijk met het antwoordmodel.")+'</span></div>'+answerModelMarkup(q)+'</section>';
  }else{
-   choices='<label class="answer-letter-entry">Antwoordletter <input type="text" maxlength="1" autocomplete="off" placeholder="A–F" value="'+esc(answer.choice||"")+'" data-choice-text></label>';
-  }
-  answerUI='<section class="answer-panel"><h4>Kies je antwoord</h4><div class="answer-options" role="group" aria-label="Antwoordmogelijkheden bij vraag '+Number(q.number)+'">'+choices+'</div><div class="answer-feedback" data-feedback '+(answer.choice?"":"hidden")+'></div><div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(answer.choice?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">'+(q.correctAnswerLetter?"Je keuze wordt automatisch gecontroleerd.":"Je keuze wordt opgeslagen; vergelijk met het antwoordmodel.")+'</span></div>'+answerModelMarkup(q)+'</section>';
- }else{
   const structuredClosed=isClosed&&q.closedAnswerForm&&Number.isInteger(q.closedAnswerItemCount)&&q.closedAnswerItemCount>0;
   const choices=structuredClosed?q.closedAnswerForm.split(/\s\/\s/):[];
   const saved=Array.isArray(answer.response)?answer.response:[];
