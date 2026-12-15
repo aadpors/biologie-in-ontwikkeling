@@ -358,7 +358,7 @@ function renderQuestion(q,index){
    choices=q.options.map(option=>{
     const letter=String(option.letter||"").toUpperCase();
     const text=option.text||"";
-    const optionImages=Array.isArray(option.images)?option.images:(option.image_data?[option.image_data]:[]);
+    const optionImages=Array.isArray(option.images)&&option.images.length?option.images:(option.image_data?[option.image_data]:[]);
     const imageMarkup=optionImages.map((src,imageIndex)=>'<img class="answer-option-image" src="'+esc(src)+'" alt="Afbeelding '+(imageIndex+1)+' bij antwoordoptie '+esc(letter)+'">').join("");
     return '<label class="answer-option"><input type="radio" name="answer-'+esc(q.id)+'" value="'+esc(letter)+'" data-choice-radio '+(answer.choice===letter?"checked":"")+'><span class="answer-option-letter">'+esc(letter)+'</span><span class="answer-option-content">'+(text?'<span class="answer-option-text">'+esc(text)+'</span>':"")+imageMarkup+'</span></label>';
    }).join("");
@@ -388,7 +388,7 @@ function renderQuestion(q,index){
  const images=(q.questionImages||[]).map((item,i)=>'<a class="fragment-image-link" href="'+esc(item.url)+'" target="_blank" rel="noopener" aria-label="Open vraagfragment op ware grootte"><img src="'+esc(item.url)+'" alt="Origineel examenfragment bij '+esc(q.level.toUpperCase())+' '+q.year+' tijdvak '+q.period+', vraag '+q.number+(q.questionImages.length>1?", deel "+(i+1):"")+'" loading="lazy"></a>').join("");
  const imageLinks=(q.questionImages||[]).map(item=>'<a href="'+esc(item.url)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a>').join(" · ");
  const pageText=q.sourcePages?.length?"Bronpagina"+(q.sourcePages.length===1?" ":"'s ")+q.sourcePages.join(", "):"Oorspronkelijk vraagfragment";
- return '<article class="question-item" data-question-id="'+esc(q.id)+'" data-type="'+esc(q.interactionType)+'" data-level="'+esc(q.level)+'" data-year="'+q.year+'" data-period="'+q.period+'" data-theme="'+esc(c.theme||"")+'" data-concept="'+esc(c.concept||"")+'">'+
+ return '<article class="question-item" data-sequence-kind="question" data-question-number="'+Number(q.number)+'" data-question-id="'+esc(q.id)+'" data-type="'+esc(q.interactionType)+'" data-level="'+esc(q.level)+'" data-year="'+q.year+'" data-period="'+q.period+'" data-theme="'+esc(c.theme||"")+'" data-concept="'+esc(c.concept||"")+'">'+
   '<div class="question-heading"><h3>Vraag '+Number(q.number)+'</h3><span class="question-points">'+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+'</span></div>'+
   tags+'<figure class="question-fragment">'+images+'<figcaption>Examenopgave · '+esc(q.level.toUpperCase())+' '+q.year+' · tijdvak '+q.period+' · '+esc(pageText)+(imageLinks?' · '+imageLinks:'')+'</figcaption></figure>'+
   '<div class="question-source">'+sourceLinks(q)+'</div>'+answerUI+'</article>';
