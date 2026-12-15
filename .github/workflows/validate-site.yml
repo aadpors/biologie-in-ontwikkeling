@@ -1,3 +1,4 @@
+# Validates the current learner module and schema-2.0 multiple-choice labels.
 name: Validate website
 
 concurrency:
