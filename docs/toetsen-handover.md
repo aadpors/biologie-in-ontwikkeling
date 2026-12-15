@@ -67,3 +67,20 @@ Voor een eventuele uitrol zijn nog expliciete handmatige controles nodig:
 4. Pas de migratie pas na expliciete toestemming toe op productie en publiceer daarna de pagina.
 
 **Huidige status:** PR #56 staat open als draft; niets is samengevoegd naar `main`; er is niets live gepubliceerd en de productiedatabase/configuratie is niet gewijzigd.
+
+
+## Definitieve status na vrijgavebesluit — 15 december 2026
+
+Dit statusblok is leidend en actualiseert de oudere statusvermeldingen hierboven.
+
+- De eigenaar heeft expliciet toestemming gegeven om PR #56 uit draft te halen en te mergen.
+- PR #56 is op 15 december 2026 om 18:29:58 UTC succesvol gemerged naar `main`.
+- Mergecommit: `00bf28c0e065ac07233851ef882dae7d52998031`.
+- De featurebranch-head was `fea43d181e3fc207d96de78a886ad65299748ca2`; GitHub heeft deze SHA als verwachte head gecontroleerd tijdens het mergen.
+- De PR is gesloten, `merged=true`, en de `main`-branch verwijst naar de mergecommit.
+- De actuele CI-checks op de gemergede feature-head waren allemaal geslaagd: websitevalidatie (validator, homepagebrowser, practice-browser en browser-practical), PostgreSQL-integratie en Supabase Auth/PostgREST-integratie. Overgeslagen optionele jobs waren niet vereist.
+- De twee productievoorwaarden zijn door de eigenaar bevestigd: er zijn twee exposed schemas en `private` staat daar niet tussen; anonymous sign-ins staat aan.
+- **De productiemigratie is NIET uitgevoerd.** Er zijn geen productie-Supabase-schema's, tabellen, instellingen of gegevens gewijzigd. De merge naar `main` is geen productiedeployment en maakt de feature nog niet actief in de gekoppelde productiedatabase.
+
+### Resterende vrijgavehandeling
+De volgende afzonderlijke stap is het expliciet goedgekeurd toepassen van de oefensetmigratie op productie, gevolgd door een productie-smoketest en publicatiecontrole. Die handeling is niet inbegrepen in de toestemming om PR #56 te mergen en mag pas plaatsvinden na afzonderlijke expliciete toestemming.
