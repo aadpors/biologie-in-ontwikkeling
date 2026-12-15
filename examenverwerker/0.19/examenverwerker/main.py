@@ -3833,7 +3833,7 @@ def save_question_analysis_review(exam_id: str, payload: dict):
             isinstance(option, dict) and (
                 str(option.get("text", "")).strip()
                 or option.get("image_data")
-                or set(option) - {"letter"}
+                or set(option) - {"letter", "text"}
             )
             for option in options
         ):
