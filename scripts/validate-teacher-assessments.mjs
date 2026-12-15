@@ -9,6 +9,10 @@ for(const table of ['teacher_assessments','teacher_assessment_items','teacher_as
 }
 const publicFn=sql.split('create or replace function public.get_public_teacher_assessment')[1]?.split('create or replace function public.submit_teacher_assessment')[0]||'';
 assert.ok(publicFn.includes('question_snapshot')&&!publicFn.includes('answer_key'),'Correctiesleutels lekken niet naar leerlingfunctie');
+assert.ok(page.includes('answer_key:{correctAnswerLetter:q.correctAnswerLetter||null,answerText:q.answerText||""'), 'Docentinzending moet het officiële antwoordmodel bewaren');
+assert.ok(page.includes('teacher_assessment_items(question_id,question_snapshot,answer_key,max_points)'), 'Beoordelingsscherm moet het antwoordmodel ophalen');
+assert.ok(page.includes('Correctiemodel: ') && page.includes('item?.answer_key?.answerText'), 'Docent moet het correctiemodel bij leerlingantwoorden kunnen raadplegen');
+assert.ok(!publicFn.includes('answer_key'), 'Publieke leerling-RPC mag geen antwoordmodel teruggeven');
 assert.ok(page.includes('shouldCreateUser:false'),'Docentregistratie mag niet openbaar zijn');
 assert.ok(page.includes('q.interactionType==="gesloten"') && page.includes('closedAnswerItemCount'), 'Leerlingafname moet gestructureerde gesloten antwoordvormen ondersteunen');
 assert.ok(page.includes('session.user.app_metadata?.role') && sql.includes("in ('admin','teacher')"), 'Alleen accounts met een server-beheerde docent- of beheerdersrol mogen toetsen maken');
