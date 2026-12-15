@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - 'supabase/config.jsonc'
-      - 'supabase/migrations/20261215000000_teacher_practice_sets.sql'
+      - 'supabase/migrations/20261215183155_teacher_practice_sets.sql'
       - 'tests/practice-sets-supabase-smoke.mjs'
       - '.github/workflows/practice-sets-supabase.yml'
   workflow_dispatch:
