@@ -396,9 +396,12 @@ assert.ok(shellCss.includes('.bs-topbar') && shellCss.includes('.bs-page-hero') 
 
 assert.ok(adminPage.includes('function isAdmin(user)') && adminPage.includes('meta.role==="admin"'), 'Beheeromgeving moet de server-beheerde adminrol controleren');
 assert.ok(adminPage.includes('signInWithPassword') && !adminPage.includes('signUp('), 'Beheeromgeving mag geen openbare registratie aanbieden');
-const adminModule = adminPage.match(/<script type="module">([\\s\\S]*?)<\\/script>/)?.[1] || '';
+const adminStart = adminPage.indexOf('<script type="module">');
+const adminBodyStart = adminStart + '<script type="module">'.length;
+const adminEnd = adminPage.indexOf('</script>', adminBodyStart);
+const adminModule = adminStart >= 0 && adminEnd > adminBodyStart ? adminPage.slice(adminBodyStart, adminEnd) : '';
 assert.ok(adminModule, 'Beheeromgeving mist het authenticatiescript');
-try { new Function(adminModule.replace(/^import\\s+.*?;\\s*/s, '')); }
+try { new Function(adminModule.replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";', '')); }
 catch (error) { throw new Error('Beheerscript bevat een syntaxfout: ' + error.message); }
 
 const inlineScripts = [html, examPage]
