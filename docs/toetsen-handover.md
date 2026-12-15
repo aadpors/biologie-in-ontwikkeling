@@ -11,7 +11,7 @@ Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent 
 - Filters: niveau, examenjaar, vraagtype, thema, concept, eindterm en vrije zoekterm.
 - Vragen worden gegroepeerd per context; contextfragmenten en vraagafbeeldingen blijven behouden.
 - Docent kan een concept opslaan/heropenen, aanpassen en delen.
-- Gepubliceerde oefenset krijgt een willekeurige 12-hexadecimale code en een deelbare leerlinglink. Leerlingen kunnen de link openen of de code handmatig invoeren op de oefensetpagina.
+- Gepubliceerde oefenset krijgt een willekeurige 12-hexadecimale code en een deelbare leerlinglink. Leerlingen kunnen de link openen of via de link in de leerlingomgeving naar de oefensetpagina gaan en daar de code handmatig invoeren.
 - Vraagvolgorde kan per leerling willekeurig worden gemaakt.
 
 ## Leerlingervaring
