@@ -45,3 +45,12 @@ Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent 
 - De brede examen-oefenmodulebrowserproef faalde één keer door een tijdelijke `ECONNRESET` bij een GitHub Raw HEAD-request, niet door een ontbrekend bestand. De afbeeldingsinventariscontrole probeert tijdelijke netwerkfouten en HTTP 429/5xx nu maximaal drie keer opnieuw.
 - De SQL-RPC valideert nu expliciet eerst dat de itempayload een JSON-array is voordat de arraylengte wordt gelezen.
 - De nieuwste volledige CI-run moet opnieuw groen worden na deze wijzigingen. De productiemigratie is niet toegepast; er is nog geen afzonderlijke Supabase-testomgeving beschikbaar in het gekoppelde account.
+
+
+## Gratis PostgreSQL-integratietest 15 december 2026
+- Er wordt geen betaalde Supabase-branch aangemaakt. De gekoppelde Supabase-omgeving blijft productie en is niet aangepast.
+- Om de migratie toch echt door PostgreSQL te laten uitvoeren, is workflow `.github/workflows/practice-sets-postgres.yml` toegevoegd. GitHub Actions start hiervoor een wegwerp-PostgreSQL 16-service; deze wordt na de job verwijderd.
+- Testscript: `tests/practice-sets-postgres-test.sql`. Het maakt minimale `auth.uid()`/`auth.jwt()`-stubs en controleert migratie-uitvoering, docent aanmaken/publiceren, anonieme leerlingtoegang via deelcode, directe tabelafscherming, eigenaarsscheiding en weigering van een niet-geauthenticeerde anon-rol.
+- De eerste twee runs vonden fouten in het testscript zelf (psql-variabele binnen DO-blok; daarna een verkeerd gequote apostrof). Deze zijn hersteld. Laatste bekende commit: `0ab68cbad58c11a6ae82014d32541a54be91d875`; de nieuwe integratierun moet nog worden gecontroleerd.
+- Deze PostgreSQL-test is nadrukkelijk geen volledige Supabase-integratietest: GoTrue, PostgREST-schema-exposure en de echte JWT-claimsconfiguratie worden hiermee niet nagebootst. Daarvoor is later een gratis lokale Supabase CLI-stack of een aparte handmatige acceptatietest nodig.
+- PR #56 blijft draft; niets is samengevoegd en de migratie staat niet op productie.
