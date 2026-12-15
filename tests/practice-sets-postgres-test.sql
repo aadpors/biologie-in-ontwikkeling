@@ -29,7 +29,7 @@ INSERT INTO auth.users(id) VALUES
  ('22222222-2222-4222-8222-222222222222');
 
 \echo 'Applying migration to disposable PostgreSQL'
-\i supabase/migrations/20261215000000_teacher_practice_sets.sql
+\i supabase/migrations/20261215183155_teacher_practice_sets.sql
 
 \echo 'Teacher creates and publishes a practice set'
 SET ROLE authenticated;
