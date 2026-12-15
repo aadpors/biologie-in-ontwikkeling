@@ -202,3 +202,10 @@ Deze sectie vervangt eerdere historische vermeldingen hierboven over PR-status, 
 - De bestaande Examenverwerker 0.19.46 portable artifact is aanwezig in workflowrun [#49401752190](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49401752190), SHA-256 `d39cd18469a4020ca4deb9d98a24105ba15db9f04e866f1a7b3386fba9711fcb`.
 - PR [#63](https://github.com/aadpors/biologie-in-ontwikkeling/pull/63) blijft **draft** en is niet samengevoegd. `main` heeft inmiddels twee commits extra (docentnavigatie + handover); GitHub rapporteert de PR als mergeable. Geen productie-SQL, Storage-policy, Auth-instelling of Edge Function deployment uitgevoerd.
 - Nog nodig vóór vrijgave: echte browserlogin met het adminaccount, weigering van een gewoon account en anonieme sessie op echte Supabase, plus installatie-/hersteltest van portable 0.19.46 in een aparte Windows-map. Pas daarna PR #63 uit draft halen en samenvoegen.
+
+
+### Laatste codecontrole — 15 december 2026
+- Laatste branch-head: `dc40162a9b39cce2ef0234e60a38df37768384e6`.
+- CI-run [#49628947858](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49628947858) volledig geslaagd op deze head: `validate`, `homepage-browser`, `practice-browser`, `admin-browser` en `changes`.
+- Extra veiligheidsmaatregel: verwijderen is geblokkeerd zolang een upload wordt verwerkt of nadat deze is gepubliceerd.
+- PR #63 is open als draft en GitHub markeert de merge als mogelijk (`mergeable=true`); de branch loopt twee commits achter op `main`, zonder mergeconflict. Niet samenvoegen voordat de echte account- en Windows-acceptatietests zijn uitgevoerd.
