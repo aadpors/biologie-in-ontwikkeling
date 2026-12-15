@@ -356,7 +356,7 @@ function renderQuestion(q,index){
     return '<label class="answer-option"><input type="radio" name="answer-'+esc(q.id)+'" value="'+esc(letter)+'" data-choice-radio '+(answer.choice===letter?"checked":"")+'><span class="answer-option-letter">'+esc(letter)+'</span><span class="answer-option-text">'+esc(text)+'</span></label>';
    }).join("");
   }else{
-   choices='<label class="answer-letter-entry">Antwoordletter <input type="text" maxlength="1" autocomplete="off" placeholder="A–F" value="'+esc(answer.choice||"")+'" data-choice-text></label>';
+    choices=["A","B","C","D"].map(letter=>'<label class="answer-option" aria-label="Antwoord '+letter+'"><input type="radio" name="answer-'+esc(q.id)+'" value="'+letter+'" data-choice-radio '+(answer.choice===letter?"checked":"")+'><span class="answer-option-letter">'+letter+'</span></label>').join("");
   }
   answerUI='<section class="answer-panel"><h4>Kies je antwoord</h4><div class="answer-options" role="group" aria-label="Antwoordmogelijkheden bij vraag '+Number(q.number)+'">'+choices+'</div><div class="answer-feedback" data-feedback '+(answer.choice?"":"hidden")+'></div><div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(answer.choice?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">'+(q.correctAnswerLetter?"Je keuze wordt automatisch gecontroleerd.":"Je keuze wordt opgeslagen; vergelijk met het antwoordmodel.")+'</span></div>'+answerModelMarkup(q)+'</section>';
  }else{
