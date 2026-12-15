@@ -54,7 +54,8 @@ Deno.serve(async (req) => {
     const { data: userData, error: authError } = await authClient.auth.getUser(token);
     if (authError || !userData.user) return json({ error: "Ongeldige of verlopen aanmelding." }, 401);
     const appRole = userData.user.app_metadata?.role;
-    if (userData.user.is_anonymous === true || appRole !== "admin") {\n      return json({ error: "Alleen een geauthenticeerde BioScope-beheerder mag examens verwerken." }, 403);
+    if (userData.user.is_anonymous === true || appRole !== "admin") {
+      return json({ error: "Alleen een geauthenticeerde BioScope-beheerder mag examens verwerken." }, 403);
     }
     const body = await req.json();
     jobId = body.job_id;
