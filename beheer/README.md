@@ -46,4 +46,4 @@ Zie `docs/beheeromgeving-handover.md` voor de volledige technische status, check
 
 
 ## Download Examenverwerker
-Na een geslaagde admin-login staat de gecontroleerde portable build **0.19.45** beschikbaar via de GitHub Actions-run [Examenverwerker 0.19](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49377990095). De artifactnaam is `examenverwerker-0.19.45-portable`; SHA-256: `9c63fce280c360319a114871f20b6c1205d604ef7bdea0667966188049f128f2`. GitHub-aanmelding is vereist voor het downloaden. Het artifact verloopt op 13 januari 2027. Dit is een testbuild; de praktijktest op Windows moet nog worden uitgevoerd.
+Na een geslaagde admin-login staat de gecontroleerde portable build **0.19.46** beschikbaar via de GitHub Actions-run [Examenverwerker 0.19](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49401752190). De artifactnaam is `examenverwerker-0.19.46-portable`; SHA-256: `d39cd18469a4020ca4deb9d98a24105ba15db9f04e866f1a7b3386fba9711fcb`. GitHub-aanmelding is vereist voor het downloaden. Het artifact verloopt op 13 januari 2027. Dit is een testbuild; de praktijktest op Windows moet nog worden uitgevoerd.
