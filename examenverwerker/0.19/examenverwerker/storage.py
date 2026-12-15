@@ -519,6 +519,41 @@ class Store:
             return True
 
 
+    def preserve_step_evidence_field(
+        self,
+        exam_id: str,
+        step_key: str,
+        field_name: str,
+        values: dict[str, Any],
+    ) -> bool:
+        """Voeg een archiefveld toe zonder bestaande reviewstatus of evidence te wijzigen."""
+        if not isinstance(values, dict) or not values:
+            return False
+        with self.connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute(
+                "SELECT evidence_json FROM steps WHERE exam_id=? AND step_key=?",
+                (exam_id, step_key),
+            ).fetchone()
+            if not row:
+                return False
+            evidence = json.loads(row["evidence_json"])
+            existing = evidence.get(field_name, {})
+            if not isinstance(existing, dict):
+                existing = {}
+            merged = dict(values)
+            merged.update(existing)
+            if merged == existing:
+                return False
+            evidence[field_name] = merged
+            db.execute(
+                "UPDATE steps SET evidence_json=?, updated_at=CURRENT_TIMESTAMP "
+                "WHERE exam_id=? AND step_key=?",
+                (json.dumps(evidence, ensure_ascii=False), exam_id, step_key),
+            )
+            return True
+
+
     def record_fragment_feedback(self, exam_id: str, stage: str, source_hash: str,
                                  automatic: dict[str, Any], accepted: dict[str, Any],
                                  summary: dict[str, Any]):
