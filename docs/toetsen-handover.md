@@ -35,10 +35,10 @@ Dit is nadrukkelijk **geen summatief toets- of beoordelingssysteem**. De docent 
 ## Tests en actuele CI-status
 Featurebranch: `feature/bioscope-toetsen`. PR #56 richt zich op `main` en blijft bewust draft.
 
-Op commit `1aeb4db5b31fada9114c9ebf97f3072171aec52f`:
-- PostgreSQL 16-integratie geslaagd — run `49591650084`. Dit controleert migratie, RLS, privileges, eigenaarschap, atomaire conceptupdates, geweigerde directe tabelschrijfacties en deelcodegedrag.
-- Echte lokale Supabase Auth/PostgREST-integratie geslaagd — run `49591649893`. Dit controleert docentlogin, set aanmaken/publiceren, anonieme leerlingauthenticatie, ophalen via deelcode, directe tabelafscherming, geweigerde directe INSERT/UPDATE, private-schema-exposure en weigering om gepubliceerde sets via de concept-RPC te wijzigen.
-- Websitevalidator geslaagd binnen run `49591650055`, inclusief de aanvullende assertions voor SECURITY DEFINER-schrijffuncties, SECURITY INVOKER-deelcode-wrapper en ingetrokken directe schrijftoegang.
+Op actuele codecommit `d3583432990a6e331263c218c96efbb8d738fdc9`:
+- PostgreSQL 16-integratie geslaagd — run `49592657022`. Dit controleert migratie, RLS, privileges, eigenaarschap, atomaire conceptupdates, geweigerde directe tabelschrijfacties en deelcodegedrag.
+- Echte lokale Supabase Auth/PostgREST-integratie geslaagd — run `49592657017`. Dit controleert docentlogin, set aanmaken/publiceren, anonieme leerlingauthenticatie, ophalen via deelcode, directe tabelafscherming, geweigerde directe INSERT/UPDATE, private-schema-exposure en weigering om gepubliceerde sets via de concept-RPC te wijzigen.
+- Websitevalidator, docent-/leerlingbrowserproef en homepagebrowserproef geslaagd op de voorafgaande codecommit `1aeb4db5b31fada9114c9ebf97f3072171aec52f` (run `49591650055`), inclusief de aanvullende assertions voor SECURITY DEFINER-schrijffuncties, SECURITY INVOKER-deelcode-wrapper en ingetrokken directe schrijftoegang. De enige codewijziging daarna versterkt de Supabase-testfixture; de PostgreSQL- en Supabase-integratietests zijn op de actuele codecommit opnieuw geslaagd.
 
 Op de voorgaande functioneel identieke codecommit `36d2944a5f500c838855bad3df13663f2c15b4ef` zijn ook alle browserproeven geslaagd — run `49591414298`: homepage, docent-/leerling-oefensetflow, bestaande examenmodule en Chromium-browsercontrole van de opnieuw opgebouwde examendataset.
 
