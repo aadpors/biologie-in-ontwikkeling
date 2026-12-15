@@ -181,6 +181,12 @@ def detect_options(text: str) -> list[dict[str, str]]:
         match = re.fullmatch(r"\s*([A-Z])(?:[.)])?\s*", line, re.IGNORECASE)
         if match:
             found.add(match.group(1).upper())
+        else:
+            # Sommige examen-PDF's zetten het label zonder leesteken voor
+            # de optie-inhoud, bijvoorbeeld "A 9" en "B 19".
+            line_label = re.match(r"^\s*([A-Z])(?=\s+\S|[.):])", line, re.IGNORECASE)
+            if line_label:
+                found.add(line_label.group(1).upper())
 
     # Expliciete labels in tekstregels of kolommen. De inhoud na het label
     # wordt bewust niet uitgelezen.
@@ -723,15 +729,15 @@ def _should_run_option_ocr(text: str, options: list[dict[str, str]]) -> bool:
     option_lines = _normalise_lines(text)
     standalone_labels = []
     for line in option_lines:
-        match = re.fullmatch(r"\s*([A-F])(?:[.)])?\s*", line, re.IGNORECASE)
+        match = re.fullmatch(r"\s*([A-Z])(?:[.)])?\s*", line, re.IGNORECASE)
         if match:
             standalone_labels.append(match.group(1).upper())
     has_standalone_option_sequence = (
         len(standalone_labels) >= 2
-        and standalone_labels == list("ABCDEF")[:len(standalone_labels)]
+        and standalone_labels == list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")[:len(standalone_labels)]
     )
     has_option_label = bool(
-        re.search(r"(?m)^\s*[A-F](?:[.) :]\s*|\s+\S)", text, re.IGNORECASE)
+        re.search(r"(?m)^\s*[A-Z](?:[.) :]\s*|\s+\S)", text, re.IGNORECASE)
         or has_standalone_option_sequence
     )
     has_multiple_choice_wording = any(
