@@ -490,8 +490,9 @@ async function loadDataset(){
     const labels=Array.isArray(question.optionLabels)?question.optionLabels:legacyLabels;
     const count=Number(question.optionCount??labels.length);
     if(!Number.isInteger(count)||count<0||count>26)throw new Error("Ongeldig aantal antwoordlabels bij "+question.id+".");
-    normalized.optionCount=count;
-    normalized.optionLabels=Array.from({length:count},(_,index)=>String.fromCharCode(65+index));
+    const validSequence=count>=2&&labels.length===count&&labels.join("")==="ABCDEFGHIJKLMNOPQRSTUVWXYZ".slice(0,count);
+    normalized.optionCount=validSequence?count:0;
+    normalized.optionLabels=validSequence?Array.from({length:count},(_,index)=>String.fromCharCode(65+index)):[];
    }
    // Antwoordoptieteksten en -afbeeldingen zijn geen aparte websitegegevens.
    // De volledige oorspronkelijke vraagafbeelding blijft de bronweergave.
