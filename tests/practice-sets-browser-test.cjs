@@ -2,80 +2,117 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
+const mockModule = `
+export function createClient() {
+  const role = localStorage.getItem("mockRole") || "student";
+  const isTeacher = role === "teacher";
+  return {
+    auth: {
+      getSession: async () => ({ data: { session: isTeacher ? { user: { id: "practice-teacher", email: "docent@example.test", app_metadata: { role: "teacher" } } } : null } }),
+      signInAnonymously: async () => { window.__anonymousSignIn = (window.__anonymousSignIn || 0) + 1; return { data: { session: { user: { id: "practice-student", is_anonymous: true } } }, error: null }; }
+    },
+    rpc: async (name, args) => {
+      if (name === "create_teacher_practice_set") return { data: { id: "practice-set-id", status: "draft" }, error: null };
+      if (name === "publish_teacher_practice_set") return { data: { id: args.p_practice_set_id, access_code: "ABCDEF123456", status: "published" }, error: null };
+      if (name === "get_public_teacher_practice_set" && args.p_access_code === "ABCDEF123456") return { data: {
+        title: "Oefenen: celbiologie", instructions: "Oefen met de basisbegrippen.", settings: { shuffle: false },
+        items: [
+          { question_id: "mcq-1", question: { number: 1, level: "vwo", year: 2025, period: 1, interactionType: "meerkeuze", options: [{ key: "A", text: "Mitochondrium" }, { key: "B", text: "Ribosoom" }], contextGroupId: "ctx-1", context: { title: "Een cel", fragments: [] }, questionImages: [] }, feedback: { correctAnswerLetter: "B", answerText: "Ribosomen maken eiwitten." } },
+          { question_id: "open-2", question: { number: 2, level: "vwo", year: 2025, period: 1, interactionType: "open", contextGroupId: "ctx-1", context: { title: "Een cel", fragments: [] }, questionImages: [] }, feedback: { answerText: "Het celmembraan begrenst de cel en regelt transport." } }
+        ]
+      }, error: null };
+      return { data: null, error: { message: "Invalid test request: " + name } };
+    },
+    from() {
+      const query = {
+        select() { return query; }, order() { return query; }, limit() { return query; }, eq() { return query; },
+        then(resolve, reject) { return Promise.resolve({ data: [], error: null }).then(resolve, reject); }
+      };
+      return query;
+    }
+  };
+}
+`;
+
+async function installMock(page) {
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm", route => route.fulfill({
+    status: 200, contentType: "application/javascript",
+    headers: { "Access-Control-Allow-Origin": "*" }, body: mockModule
+  }));
+}
+
 (async () => {
   fs.mkdirSync("artifacts", { recursive: true });
   const browser = await chromium.launch({ headless: true });
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-  const page = await context.newPage();
   const errors = [];
-  let anonymousSignIn = 0;
-  page.on("pageerror", e => errors.push(e.message));
-  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm", route => route.fulfill({
-    status: 200,
-    contentType: "application/javascript",
-    headers: { "Access-Control-Allow-Origin": "*" },
-    body: `
-      export function createClient() {
-        return {
-          auth: {
-            getSession: async () => ({ data: { session: null } }),
-            signInAnonymously: async () => { window.__anonymousSignIn = (window.__anonymousSignIn || 0) + 1; return { data: { session: { user: { id: "practice-student", is_anonymous: true } } }, error: null }; }
-          },
-          rpc: async (name, args) => {
-            if (name !== "get_public_teacher_practice_set" || args.p_access_code !== "ABCDEF123456") return { data: null, error: { message: "Invalid test request" } };
-            return { data: {
-              title: "Oefenen: celbiologie",
-              instructions: "Oefen met de basisbegrippen.",
-              settings: { shuffle: false },
-              items: [
-                { question_id: "mcq-1", question: { number: 1, level: "vwo", year: 2025, period: 1, interactionType: "meerkeuze", options: [{ key: "A", text: "Mitochondrium" }, { key: "B", text: "Ribosoom" }], contextGroupId: "ctx-1", context: { title: "Een cel", fragments: [] }, questionImages: [] }, feedback: { correctAnswerLetter: "B", answerText: "Ribosomen maken eiwitten." } },
-                { question_id: "open-2", question: { number: 2, level: "vwo", year: 2025, period: 1, interactionType: "open", contextGroupId: "ctx-1", context: { title: "Een cel", fragments: [] }, questionImages: [] }, feedback: { answerText: "Het celmembraan begrenst de cel en regelt transport." } }
-              ]
-            }, error: null };
-          }
-        };
-      }
-    `
-  }));
   try {
-    await page.goto("http://127.0.0.1:8000/toetsen.html?oefenen=ABCDEF123456", { waitUntil: "networkidle" });
-    await page.locator("#student-view").waitFor({ state: "visible" });
-    await page.getByText("Zelfstandig oefenen").waitFor();
-    assert.match(await page.locator("#student-content").innerText(), /Zelfstandig oefenen/);
-    assert.match(await page.locator("#student-content").innerText(), /zonder cijfer|niet ingeleverd|niets ingeleverd|niet becijferd/i);
-    assert.equal(await page.locator("#participant").count(), 0, "Leerling mag geen naam hoeven in te vullen");
-    assert.equal(await page.locator("#submit-answers").count(), 0, "Er mag geen inleverknop zijn");
-    assert.equal(await page.locator(".student-question").count(), 2, "Beide oefenvragen moeten worden getoond");
-    assert.equal(await page.locator(".context-image").count(), 1, "Een gedeelde context moet één keer worden getoond");
-    await page.locator('input[name="q_mcq-1"][value="A"]').check();
-    await page.locator(".student-question").nth(0).getByRole("button", { name: "Bekijk feedback" }).click();
-    assert.match(await page.locator(".student-question").nth(0).locator(".feedback").innerText(), /Nog niet goed.*Juiste antwoord: B/s);
-    assert.match(await page.locator(".student-question").nth(0).locator(".feedback").innerText(), /Ribosomen maken eiwitten/);
-    await page.locator(".student-question").nth(1).locator("textarea").fill("Mijn antwoord");
-    await page.locator(".student-question").nth(1).getByRole("button", { name: "Bekijk feedback" }).click();
-    assert.match(await page.locator(".student-question").nth(1).locator(".feedback").innerText(), /celmembraan begrenst de cel/);
-    assert.equal(await page.evaluate(() => window.__anonymousSignIn), 1, "Leerlingroute moet een anonieme Supabase-sessie starten");
-    await page.goto("http://127.0.0.1:8000/toetsen.html", { waitUntil: "networkidle" });
-    await page.locator("#student-code").fill("ABC");
-    await page.locator("#open-student-set").click();
-    assert.match(await page.locator("#student-code-status").innerText(), /12 tekens/);
-    await page.locator("#student-code").fill("ABCDEF123456");
-    await page.locator("#open-student-set").click();
-    await page.getByText("Zelfstandig oefenen").waitFor();
-    assert.match(page.url(), /oefenen=ABCDEF123456/);
-    assert.equal(await page.evaluate(() => window.__anonymousSignIn), 1, "Leerling moet ook via handmatige code-invoer anoniem toegang krijgen");
-    const desktop = await page.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
+    // Learner opens a shared set directly and checks feedback.
+    const studentContext = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const student = await studentContext.newPage();
+    student.on("pageerror", e => errors.push("student: " + e.message));
+    await installMock(student);
+    await student.goto("http://127.0.0.1:8000/toetsen.html?oefenen=ABCDEF123456", { waitUntil: "networkidle" });
+    await student.locator("#student-view").waitFor({ state: "visible" });
+    await student.getByText("Zelfstandig oefenen").waitFor();
+    assert.match(await student.locator("#student-content").innerText(), /niets ingeleverd of becijferd/i);
+    assert.equal(await student.locator("#participant").count(), 0, "Leerling mag geen naam hoeven in te vullen");
+    assert.equal(await student.locator("#submit-answers").count(), 0, "Er mag geen inleverknop zijn");
+    assert.equal(await student.locator(".student-question").count(), 2, "Beide oefenvragen moeten worden getoond");
+    assert.equal(await student.locator(".context-image").count(), 1, "Een gedeelde context moet één keer worden getoond");
+    await student.locator('input[name="q_mcq-1"][value="A"]').check();
+    await student.locator(".student-question").nth(0).getByRole("button", { name: "Bekijk feedback" }).click();
+    assert.match(await student.locator(".student-question").nth(0).locator(".feedback").innerText(), /Nog niet goed.*Juiste antwoord: B/s);
+    assert.match(await student.locator(".student-question").nth(0).locator(".feedback").innerText(), /Ribosomen maken eiwitten/);
+    await student.locator(".student-question").nth(1).locator("textarea").fill("Mijn antwoord");
+    await student.locator(".student-question").nth(1).getByRole("button", { name: "Bekijk feedback" }).click();
+    assert.match(await student.locator(".student-question").nth(1).locator(".feedback").innerText(), /celmembraan begrenst de cel/);
+    assert.equal(await student.evaluate(() => window.__anonymousSignIn), 1, "Leerlingroute moet een anonieme Supabase-sessie starten");
+    await student.goto("http://127.0.0.1:8000/toetsen.html", { waitUntil: "networkidle" });
+    await student.locator("#student-code").fill("ABC");
+    await student.locator("#open-student-set").click();
+    assert.match(await student.locator("#student-code-status").innerText(), /12 tekens/);
+    await student.locator("#student-code").fill("ABCDEF123456");
+    await student.locator("#open-student-set").click();
+    await student.getByText("Zelfstandig oefenen").waitFor();
+    assert.match(student.url(), /oefenen=ABCDEF123456/);
+    assert.equal(await student.evaluate(() => window.__anonymousSignIn), 1, "Handmatige code-invoer moet een anonieme leerlingtoegang starten");
+    const desktop = await student.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
     assert.ok(desktop.width <= desktop.viewport, "Desktop-layout heeft horizontale overflow");
-    await page.screenshot({ path: "artifacts/practice-set-student-desktop.png", fullPage: true });
-    await page.setViewportSize({ width: 390, height: 844 });
-    const mobile = await page.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
+    await student.screenshot({ path: "artifacts/practice-set-student-desktop.png", fullPage: true });
+    await student.setViewportSize({ width: 390, height: 844 });
+    const mobile = await student.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth }));
     assert.ok(mobile.width <= mobile.viewport, "Mobiele layout heeft horizontale overflow");
-    await page.screenshot({ path: "artifacts/practice-set-student-mobile.png", fullPage: true });
-    await page.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
-    assert.equal(await page.locator(".practice-set-entry").getAttribute("href"), "./toetsen.html", "Leerlingomgeving moet naar de invoer van gedeelde oefencodes verwijzen");
+    await student.screenshot({ path: "artifacts/practice-set-student-mobile.png", fullPage: true });
+    await student.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
+    assert.equal(await student.locator(".practice-set-entry").getAttribute("href"), "./toetsen.html", "Leerlingomgeving moet naar de invoer van gedeelde oefencodes verwijzen");
+
+    // Teacher composes, saves and publishes a set using the current exam dataset.
+    const teacherContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    await teacherContext.addInitScript(() => localStorage.setItem("mockRole", "teacher"));
+    const teacher = await teacherContext.newPage();
+    teacher.on("pageerror", e => errors.push("teacher: " + e.message));
+    await installMock(teacher);
+    await teacher.goto("http://127.0.0.1:8000/toetsen.html", { waitUntil: "networkidle" });
+    await teacher.locator("#teacher-view").waitFor({ state: "visible" });
+    await teacher.getByText(/691 vragen/).waitFor();
+    assert.equal(await teacher.locator("#login-panel").isVisible(), false, "Docentlogin moet verdwijnen na aanmelding");
+    assert.ok(await teacher.locator("#filter-end option").count() > 1, "Eindtermfilter moet worden gevuld");
+    await teacher.locator("#question-groups .qrow input").first().check();
+    await teacher.locator("#set-title").fill("Oefenen: testconcept");
+    await teacher.locator("#set-instructions").fill("Oefen en bekijk na iedere vraag de feedback.");
+    await teacher.locator("#save-draft").click();
+    await teacher.getByText("Concept opgeslagen.").waitFor();
+    await teacher.locator("#question-groups .qrow input").first().check();
+    await teacher.locator("#set-title").fill("Oefenset voor leerlingen");
+    await teacher.locator("#publish-set").click();
+    await teacher.getByText("Oefenset is deelbaar.").waitFor();
+    assert.equal(await teacher.locator(".code-display").innerText(), "ABCDEF123456");
+    assert.match(await teacher.locator("#share-result").innerText(), /Open oefenset als leerling/);
+    await teacher.screenshot({ path: "artifacts/practice-set-teacher-desktop.png", fullPage: true });
+
     assert.deepEqual(errors, [], "JavaScript-fouten: " + errors.join(" | "));
-    console.log(JSON.stringify({ result: "PASS", desktop, mobile, anonymousSignIn, pageErrors: errors }, null, 2));
-  } finally {
-    await browser.close();
-  }
+    console.log(JSON.stringify({ result: "PASS", checks: ["student feedback", "anonymous access", "manual code entry", "learner navigation", "teacher filters", "draft save", "publish and share"], desktop, mobile, pageErrors: errors }, null, 2));
+    await studentContext.close();
+    await teacherContext.close();
+  } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exit(1); });
