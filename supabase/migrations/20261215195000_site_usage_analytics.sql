@@ -22,6 +22,8 @@ create index if not exists site_usage_events_page_created_idx
 alter table public.site_usage_events enable row level security;
 
 revoke all on table public.site_usage_events from public, anon, authenticated;
+revoke all on sequence public.site_usage_events_id_seq from public, anon, authenticated;
+grant usage on sequence public.site_usage_events_id_seq to anon, authenticated;
 grant insert (event_type, page_key) on public.site_usage_events to anon, authenticated;
 grant select on public.site_usage_events to authenticated;
 
