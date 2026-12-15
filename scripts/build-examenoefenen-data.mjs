@@ -489,7 +489,7 @@ for (const exam of sourceExams) {
     const answerLetter = /^[A-F]$/i.test(answerText.trim()) ? answerText.trim().toUpperCase() : null;
     const options = analysis.options || [];
     const closedAnswerForm = analysis.closed_answer_form || closedAnswerFormOverrides[examKey]?.[number] || null;
-    const closedAnswerOptions = analysis.closed_answer_options?.length
+    const closedAnswerOptions = analysis.closed_answer_options?.length >= 2
       ? analysis.closed_answer_options
       : analysis.question_type === "gesloten"
         ? (options.map(option => String(option.text ?? "").trim()).filter(Boolean).length
