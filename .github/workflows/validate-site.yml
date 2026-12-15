@@ -21,6 +21,7 @@ on:
       - 'scripts/exam-context-titles.json'
       - 'docs/examenoefenen-brondata.md'
       - 'beheer-7f4d9b2c/**'
+      - 'beheer/**'
       - 'supabase/migrations/**'
       - 'supabase/functions/**'
       - 'docs/exam-management.md'
