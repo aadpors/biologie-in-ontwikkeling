@@ -215,7 +215,7 @@ function questionAnswered(q){
  return Boolean(String(value.response||"").trim());
 }
 function selectedQuestions(){return state.filteredGroups.flatMap(group=>group.questions);}
-function getCorrectChoice(q){return /^[A-F]$/.test(String(q.correctAnswerLetter||"").toUpperCase())?String(q.correctAnswerLetter).toUpperCase():"";}
+function getCorrectChoice(q){return /^[A-Z]$/.test(String(q.correctAnswerLetter||"").toUpperCase())?String(q.correctAnswerLetter).toUpperCase():"";}
 function pointsForQuestion(q){
  if(q.interactionType==="meerkeuze"&&q.correctAnswerLetter){
   const choice=state.answers[q.id]?.choice;
@@ -342,14 +342,19 @@ function renderQuestion(q,index){
  const answer=state.answers[q.id]||{},isMcq=q.interactionType==="meerkeuze",isClosed=q.interactionType==="gesloten";
  let answerUI="";
  if(isMcq){
+  const legacyLabels=(q.options||[]).map(option=>String(option.letter||"").toUpperCase()).filter(letter=>/^[A-Z]$/.test(letter));
+  const labels=Array.isArray(q.optionLabels)&&q.optionLabels.length?q.optionLabels:legacyLabels;
+  const count=Number(q.optionCount||labels.length||0);
   let choices="";
-  if(q.options&&q.options.length){
-   choices=q.options.map(option=>{
-    const letter=String(option.letter||"").toUpperCase();
-    const text=option.text|| (option.option_type==="afbeelding"?"Afbeelding in de opgave":"");
-    return '<label class="answer-option"><input type="radio" name="answer-'+esc(q.id)+'" value="'+esc(letter)+'" data-choice-radio '+(answer.choice===letter?"checked":"")+'><span class="answer-option-letter">'+esc(letter)+'</span><span class="answer-option-text">'+esc(text)+'</span></label>';
-   }).join("");
+  if(count>=2&&count<=26){
+   choices=Array.from({length:count},(_,index)=>String.fromCharCode(65+index)).map(letter=>
+    '<label class="answer-option"><input type="radio" name="answer-'+esc(q.id)+'" value="'+letter+'" data-choice-radio '+(answer.choice===letter?"checked":"")+'><span class="answer-option-letter">'+letter+'</span></label>'
+   ).join("");
   }else{
+   choices='<label class="answer-letter-entry">Antwoordletter <input type="text" maxlength="1" autocomplete="off" placeholder="A–Z" value="'+esc(answer.choice||"")+'" data-choice-text></label>';
+  }
+  answerUI='<section class="answer-panel"><h4>Kies je antwoord</h4><p class="answer-hint">Kies de letter die bij het juiste alternatief in de oorspronkelijke examenafbeelding hoort.</p><div class="answer-options" role="group" aria-label="Antwoordletters bij vraag '+Number(q.number)+'">'+choices+'</div><div class="answer-feedback" data-feedback '+(answer.choice?"":"hidden")+'></div><div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(answer.choice?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">'+(q.correctAnswerLetter?"Je keuze wordt automatisch gecontroleerd.":"Je keuze wordt opgeslagen; vergelijk met het antwoordmodel.")+'</span></div>'+answerModelMarkup(q)+'</section>';
+ }else{
    choices='<label class="answer-letter-entry">Antwoordletter <input type="text" maxlength="1" autocomplete="off" placeholder="A–F" value="'+esc(answer.choice||"")+'" data-choice-text></label>';
   }
   answerUI='<section class="answer-panel"><h4>Kies je antwoord</h4><div class="answer-options" role="group" aria-label="Antwoordmogelijkheden bij vraag '+Number(q.number)+'">'+choices+'</div><div class="answer-feedback" data-feedback '+(answer.choice?"":"hidden")+'></div><div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(answer.choice?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">'+(q.correctAnswerLetter?"Je keuze wordt automatisch gecontroleerd.":"Je keuze wordt opgeslagen; vergelijk met het antwoordmodel.")+'</span></div>'+answerModelMarkup(q)+'</section>';
