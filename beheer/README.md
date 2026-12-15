@@ -18,8 +18,10 @@ De beheerpagina gebruikt de gewone Supabase-client. De database- en Storage-poli
 Project: `xhlkjruauimxrjyvqiac`.
 
 - Beheerdersaccount `pos@calvijncollege.nl` is bevestigd en heeft een server-beheerde `app_metadata.role = admin`.
-- Edge Function `inventory-exam-upload` versie 3 vereist een permanente adminsessie.
-- RLS en Storage-policies vereisen `is_anonymous = false) en de adminrol.
+- Live gecontroleerd op 15 december 2026: Edge Function `inventory-exam-upload` versie 3 is actief en vereist `is_anonymous = false` plus `app_metadata.role = admin`.
+- De RLS-policies voor `exam_ingest_jobs`, `exam_ingest_events` en de privébucket `exam-inbox` zijn al actief en controleren dezelfde twee claims. De bucket is `public=false`.
+- Er is één permanent account met de serverrol `admin`; de overige bestaande Auth-sessies zijn anoniem. Er zijn nog geen aparte docentrollen aangemaakt.
+- De SQL-bestanden in `docs/security/` zijn historische implementatie-/referentiebestanden. Voer `admin-only-exam-ingest.sql` niet opnieuw uit op productie: de policy bestaat al. De aanvullende permanent-user policy is in een rollback-transactie syntactisch gevalideerd; de live policies bevatten de juiste `is_anonymous`-controle.
 - RLS-tests: admin ziet 28 jobs, 140 events en 56 opslagobjecten; gewone gebruiker en anonymous Auth-user zien niets.
 - Security Advisor heeft geen RLS-waarschuwingen; Performance Advisor geen waarschuwingen.
 - Alleen gelekte-wachtwoordbescherming staat nog uit. Deze functie is volgens Supabase beschikbaar op Pro en hoger.
