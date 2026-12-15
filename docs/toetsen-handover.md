@@ -52,6 +52,13 @@ Alle drie workflows zijn op deze actuele commit geslaagd:
 
 De PostgreSQL- en Supabase-testdiensten worden na afloop gestopt/verwijderd. Er wordt geen betaalde Supabase-branch gebruikt en de workflows gebruiken geen productiecredentials.
 
+## Bevestiging productie-instellingen (15 december 2026)
+De projecteigenaar heeft in het Supabase-dashboard bevestigd:
+- Er staan precies twee schema's in de lijst **Exposed schemas**; `private` staat daar niet tussen.
+- **Allow anonymous sign-ins** staat aan.
+
+Daarmee zijn de twee resterende dashboardvoorwaarden voor de beoogde architectuur bevestigd: het interne schema `bioscope_private` wordt niet exposed (het bestaat op productie ook nog niet) en anonieme leerlingauthenticatie is ingeschakeld. De featuremigratie is nog niet op productie toegepast. Geen productie-instellingen, schema's of gegevens zijn door deze controle gewijzigd.
+
 ## Productievrijgave — nog niet uitgevoerd
 Voor een eventuele uitrol zijn nog expliciete handmatige controles nodig:
 1. Controleer in de productie-Supabase-instellingen dat `bioscope_private` niet als exposed schema is toegevoegd.
