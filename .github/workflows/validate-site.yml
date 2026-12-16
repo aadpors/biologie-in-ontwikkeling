@@ -131,6 +131,8 @@ jobs:
         run: node scripts/validate-site.mjs
       - name: Validate formative teacher practice-set flow
         run: node scripts/validate-teacher-assessments.mjs
+      - name: Validate learner profile security and progress integration
+        run: node tests/learner-profiles-test.mjs
       - name: Check reproducible exam dataset builder syntax
         run: |
           node --check scripts/build-examenoefenen-data.mjs
