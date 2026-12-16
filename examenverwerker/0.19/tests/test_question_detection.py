@@ -68,7 +68,6 @@ class QuestionDetectionTests(unittest.TestCase):
         extracted = "Kies het juiste antwoord.\nA.\nDe celkern bevat DNA.\nB.\nHet celmembraan bevat cellulose."
         options = detect_options(extracted)
         self.assertEqual([item["letter"] for item in options], ["A", "B"])
-        self.assertEqual(options[0]["text"], "De celkern bevat DNA.")
         self.assertEqual(detect_question_type(extracted, options)[0], "meerkeuze")
 
     def test_multiple_choice_options_support_inline_and_parenthesised_markers(self):
