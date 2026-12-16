@@ -13,9 +13,9 @@ import fitz
 
 
 _ACTION_PATTERNS = (
-    re.compile(r"\\b(?:vraag|opgave)\\s*(\\d{1,2})\\b.{0,100}\\b(?:vervalt|vervallen|moet\\s+worden\\s+overgeslagen|overslaan|doorstrepen|doorgestreept)\\b", re.I),
-    re.compile(r"\\b(?:vraag|opgave)\\s*(\\d{1,2})\\b.{0,100}\\b(?:niet\\s+beantwoorden|niet\\s+maken)\\b", re.I),
-    re.compile(r"\\b(?:vervalt|vervallen|moet\\s+worden\\s+overgeslagen|doorstrepen|doorgestreept)\\b.{0,100}\\b(?:vraag|opgave)\\s*(\\d{1,2})\\b", re.I),
+    re.compile(r"\b(?:vraag|opgave)\s*(\d{1,2})\b.{0,100}\b(?:vervalt|vervallen|moet\s+worden\s+overgeslagen|overslaan|doorstrepen|doorgestreept)\b", re.I),
+    re.compile(r"\b(?:vraag|opgave)\s*(\d{1,2})\b.{0,100}\b(?:niet\s+beantwoorden|niet\s+maken)\b", re.I),
+    re.compile(r"\b(?:vervalt|vervallen|moet\s+worden\s+overgeslagen|doorstrepen|doorgestreept)\b.{0,100}\b(?:vraag|opgave)\s*(\d{1,2})\b", re.I),
 )
 
 
@@ -24,8 +24,8 @@ def analyse_erratum_pdf(pdf_path: str | Path) -> dict:
     path = Path(pdf_path)
     with fitz.open(path) as document:
         pages = [page.get_text("text") or "" for page in document]
-    text = "\\n".join(pages).strip()
-    normalized = re.sub(r"\\s+", " ", text)
+    text = "\n".join(pages).strip()
+    normalized = re.sub(r"\s+", " ", text)
     directives = []
     seen = set()
     for pattern in _ACTION_PATTERNS:
