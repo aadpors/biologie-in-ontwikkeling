@@ -181,6 +181,8 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("/api/exams/${state.examId}/erratum-analysis", js)
         self.assertIn("excluded_question_numbers:excluded", js)
         self.assertIn('WorkflowStep("erratum"', domain)
+        self.assertLess(domain.index('WorkflowStep("opgaven_fragments"'), domain.index('WorkflowStep("erratum"'))
+        self.assertLess(domain.index('WorkflowStep("erratum"'), domain.index('WorkflowStep("opgaven_analyse"'))
         self.assertIn('("snippets", "erratum")', domain)
         self.assertIn('@app.get("/api/exams/{exam_id}/erratum-analysis")', backend)
         self.assertIn('if step_key == "erratum":', backend)
