@@ -28,6 +28,8 @@ assert.match(html,/writeLearnerPending/);
 assert.match(html,/const pending=readLearnerPending\(\);for\(const \[id,row\] of Object\.entries\(pending\)\)/);
 assert.match(html,/zonder leerlingcode en pincode kan je profiel niet worden hersteld/);
 assert.match(html,/queueLearnerProgressSync\(id\)/);
+assert.match(html,/const scheduledUserId=learnerUserId/,"Delayed sync must capture the account that scheduled it");
+assert.match(html,/learnerUserId!==scheduledUserId/,"Delayed sync must be cancelled after an account switch");
 assert.match(html,/const learnerPersistChains=new Map\(\)/,"Progress writes must be serialized per question");
 assert.match(html,/const targetUserId=learnerUserId/,"A queued write must remain bound to the account that started it");
 assert.match(html,/previous\.catch\(\(\)=>\{\}\)\.then\(async\(\)=>/,"A failed write must not block later queued updates");
