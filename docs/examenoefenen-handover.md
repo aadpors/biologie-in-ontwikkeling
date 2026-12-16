@@ -297,3 +297,11 @@ Werkbranch: `fix/oefenmodule-antwoordbediening-fragmentvolgorde`. De wijzigingen
 - Gewenste functionaliteit: (1) bredere, conservatieve herkenning van gesloten antwoordcategorieën, inclusief korte bold-lijsten zoals stijgen/dalen, met open-vraagbescherming; (2) meerkeuze alleen via volledige opeenvolgende labels en aantal opties (A-C, A-D, A-G enz.), zonder OCR van optie-inhoud of aparte optiebeelden; (3) bestaande vraagafbeelding behouden en docent kan het aantal corrigeren.
 - Nog uit te voeren: selectief overzetten van benodigde Examenverwerker- en oefenmodulebestanden op actuele main; tests/CI Python, browser/JS, Windows-start en portable pakket; controleren dat publicatiedataset alleen labels/aantal bevat en geen optie-inhoud; pas daarna nieuwe schone PR en kandidaatpakket.
 - Veiligheidsstatus: main, live website, examenbrondata, synchronisatiebranch, opgeslagen fragmentgrenzen, reviews, lokale database en leerdataset zijn niet gewijzigd. Rollback van de werkbranch is verwijderen/sluiten van de branch; bestaande PR #70 blijft ongemerged referentie tot een schone vervanging klaar is.
+
+
+### 2026-12-16 — vervolg veilig porteren
+
+- Actuele `main` is commit `2b36531d3392ed280692557455245c71ee9d2d19`; de schone werkbranch is daarvan afgeleid.
+- Bij vergelijking van PR #70 met actuele `main` blijkt dat de vraaganalyse op de PR-branch labels-only MC en bold-category code bevat, terwijl de actuele `main` de oudere detectie met antwoordoptietekst en visuele uitsneden heeft. De benodigde wijziging moet daarom bewust op functie-/API-niveau worden overgezet; hele modules of PR commits blind kopiëren is onveilig.
+- De relevante wijzigingen zijn geïdentificeerd: labelreeksdetectie A-Z, behoud van gesloten classificatieherkenning (incl. stijgen/dalen), bold-spanextractie uit PDF-fragmenten en aanvullende categorieherkenning voor genummerde opdrachten. Bij porteren moet ook de stap-4 opslagvalidatie, docentcorrectie en publicatie-runtime gecontroleerd worden.
+- In deze werkstap is nog geen functionele broncode naar de schone branch overgezet. Alleen de eerder vastgelegde handover staat op deze branch. Geen tests zijn als geslaagd gemeld.
