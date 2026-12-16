@@ -58,8 +58,8 @@ Deno.serve(async req => {
       return json({ error: "Kies een pincode van 8 tot 12 cijfers. Gebruik geen herhaling of eenvoudige telreeks." }, 400, origin);
     }
 
-    const forwarded = req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "";
-    const ip = forwarded.split(",")[0].trim();
+    // Cloudflare-provided client IP. Do not trust the first X-Forwarded-For value: callers may spoof it.
+    const ip = (req.headers.get("cf-connecting-ip") || "").trim();
     if (!ip) return json({ error: "Account aanmaken is tijdelijk niet beschikbaar." }, 503, origin);
     const ipHash = await hashIp(ip);
     const { data: allowed, error: limitError } = await ADMIN.rpc("consume_bioscope_learner_signup_slot", { p_ip_hash: ipHash });
