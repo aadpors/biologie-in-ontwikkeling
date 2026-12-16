@@ -11,6 +11,7 @@ assert.match(html,/<script type="module">[\s\S]*?createClient\(/);
 assert.match(html,/id="showCreateLearner"/);
 assert.match(html,/id="showLoginLearner"/);
 assert.match(html,/id="learnerCodeNotice"/);
+assert.match(html,/createdCode\?\$\("learnerCodeNotice"\)\.hidden=false/);
 assert.match(html,/id="deleteLearnerAccount"/);
 assert.match(html,/bioscope-delete-learner-account/);
 assert.match(html,/window\.confirm\(/);
