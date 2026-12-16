@@ -1,6 +1,6 @@
 # Handover — BioScope examenoefenen en Examenverwerker
 
-Laatst bijgewerkt: 14 december 2026
+Laatst bijgewerkt: 16 december 2026
 
 ## Hoofdstatus
 
@@ -310,3 +310,15 @@ De grotere weergave van stap 3 en automatische bibliotheekverversing na remote h
 - Huidige schema: de live dataset mag tijdelijk nog schema 1.0 zijn; de runtime en validatie blijven daarmee compatibel. De publicatieworkflow dwingt bij de volgende publicatie een rebuild naar schema 2.0 af.
 - Recente main-bestanden voor de bestaande docentfunctie voor formatieve oefensets zijn op de ontwikkelbranch gesynchroniseerd; PostgreSQL- en lokale Supabase Auth/PostgREST-integratietests zijn geslaagd.
 - Rollback: PR sluiten vóór merge laat `main` onaangeroerd. Na een eventuele squash-merge kan de mergecommit worden teruggedraaid. De examendatabase, bron-PDF's, handmatige fragmentgrenzen en synchronisatiebranch zijn niet gewijzigd.
+
+
+## Examenverwerker 0.20.0 — gesloten categorieën en labels-only meerkeuze (16 december 2026)
+
+- **Featurebranch:** `bouw/examenverwerker-0.20-gesloten-labels-only`, gestart vanaf de bestaande PR #61-head `16868a2436153f183c8942801e73ed589cc64d70`. PR #60 en #61 blijven onaangeroerd; `main` en de vaste synchronisatiebranch `bouw/examenverwerker-0.19-voorzichtig` zijn niet gewijzigd.
+- **Versiebron:** `examenverwerker/0.19/examenverwerker/__init__.py` is opgehoogd naar 0.20.0. De bestaande bronmap `0.19` is behouden om de gevestigde workflow-/portable-buildroute niet onnodig te dupliceren; de CI-workflow noemt het artifact en de run nu Examenverwerker 0.20.
+- **Meerkeuze:** de bestaande 0.19.49-implementatie blijft de basis. Alleen een opeenvolgende letterreeks en het aantal opties worden bewaard; antwoordteksten of aparte afbeeldingsuitsneden worden niet gedetecteerd of gepubliceerd. De volledige vraagafbeelding blijft behouden.
+- **Gesloten antwoordvormen:** de detectie van genummerde stijgen/dalen-vragen blijft ingebed in de algemene classificatiedetectie. Vetgedrukte categorieën kunnen nu ook als één compacte reeks worden uitgelezen, gescheiden door slash, puntkomma, verticale streep, bullet of het woord 'of', naast de bestaande losse spans. Maximum zes korte categorieën; volledige vetgedrukte instructiezinnen worden niet als opties gebruikt.
+- Bij handmatige wijziging naar vraagtype gesloten wordt de bestaande serverherdetectie gebruikt; vraagtekst en bold spans worden opnieuw bekeken. Suggesties blijven voorstellen die de docent moet controleren. Vetgedrukte woorden veranderen een gewone open vraag niet zelfstandig in een gesloten vraag.
+- **Nieuwe regressies:** slash-/'of'-scheiding, categorieën met meerdere woorden, gewone open-vraagbescherming en maximumaantal kandidaten. Bestaande stijgen/dalen-regressies en meerkeuze A-G/matrix/grafiekcases blijven onderdeel van de testset.
+- **Veiligheid/rollback:** geen examen-PDF's, lokale databases, fragmentselecties, handmatige grenzen, reviewstatussen of remote examendata gewijzigd. Rollback vóór merge: PR sluiten. Na merge: revert de mergecommit; data/synchronisatie blijven los van programmaversie.
+- **Validatie:** GitHub CI moet nog draaien op de actuele branch-head, inclusief Python-regressies, JS-check, echte examendiagnose, Windows-starttest en portable build. Geen pakketdownload of live-publicatie als geslaagd aangemerkt zolang die workflow niet klaar is.
