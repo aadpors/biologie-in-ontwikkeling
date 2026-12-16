@@ -165,25 +165,24 @@ def _detect_stacked_fraction_options(lines: list[str]) -> list[dict[str, str]]:
 
 
 def detect_options(text: str) -> list[dict[str, str]]:
-    """Herken gesloten antwoordcategorieën of MC-labels; MC-inhoud blijft in de afbeelding."""
-    source = str(text or "")
-    # Semantische gesloten antwoordvormen hebben voorrang op losse A/B-markers
-    # die toevallig in de vraagtekst voorkomen.
-    closed = detect_closed_answer_options(source)
-    if closed:
-        return closed
-    normalised = source.replace("\r", "\n")
+    """Herken MC-labels of expliciete gesloten antwoordcategorieën.
+
+    Meerkeuze-inhoud blijft in de originele vraagafbeelding. Bij echte
+    opeenvolgende letteropties (zoals een tabel met A-F-combinaties) winnen
+    de labels van een gesloten schaal die ook in de vraagtekst genoemd wordt.
+    """
+    normalised = str(text or "").replace("\\r", "\\n")
     lines = _normalise_lines(normalised)
     found: set[str] = set()
     for line in lines:
-        match = re.fullmatch(r"\s*([A-Z])(?:[.)])?\s*", line, re.IGNORECASE)
+        match = re.fullmatch(r"\\s*([A-Z])(?:[.)])?\\s*", line, re.IGNORECASE)
         if match:
             found.add(match.group(1).upper())
         else:
-            match = re.match(r"^\s*([A-Z])(?=\s+\S|[.):])", line, re.IGNORECASE)
+            match = re.match(r"^\\s*([A-Z])(?=\\s+\\S|[.):])", line, re.IGNORECASE)
             if match:
                 found.add(match.group(1).upper())
-    marker_pattern = re.compile(r"(?<![A-Za-z0-9])(?:\(([A-Z])\)|([A-Z])\s*[.):])", re.IGNORECASE)
+    marker_pattern = re.compile(r"(?<![A-Za-z0-9])(?:\\(([A-Z])\\)|([A-Z])\\s*[.):])", re.IGNORECASE)
     for match in marker_pattern.finditer(normalised):
         found.add((match.group(1) or match.group(2)).upper())
     labels = []
@@ -191,9 +190,12 @@ def detect_options(text: str) -> list[dict[str, str]]:
         if letter not in found:
             break
         labels.append(letter)
-    if len(labels) < 2:
-        return []
-    return [{"letter": letter} for letter in labels]
+    if len(labels) >= 2:
+        return [{"letter": letter} for letter in labels]
+
+    # Geen letteropties gevonden: herken bestaande semantische gesloten vormen
+    # (ja/nee, wel/geen, juist/onjuist, enz.) als concrete categorieën.
+    return detect_closed_answer_options(normalised)
 
 
 
