@@ -3672,6 +3672,18 @@ async function renderQuestionAnalysisStage() {
     });
 
     panel.addEventListener('input', event => {
+      const countField = event.target.closest('[data-option-count]');
+      if (countField) {
+        const number = Number(countField.dataset.optionCount);
+        const count = Number(countField.value);
+        if (!Number.isInteger(count) || count < 2 || count > 26) return;
+        optionState.set(number, Array.from({length:count}, (_, index) => ({letter:String.fromCharCode(65 + index)})));
+        const card = countField.closest('[data-analysis-card]');
+        renderOptionRows(card, number);
+        notifyOptionChange(card);
+        refreshComplete();
+        return;
+      }
       const field = event.target.closest('[data-option-text]');
       if (!field) return;
       const number = Number(field.dataset.optionText);
