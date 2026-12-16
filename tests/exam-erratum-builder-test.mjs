@@ -9,19 +9,20 @@ const exam = {
   steps: {
     erratum: {
       evidence: {
-        excluded_question_numbers: [22, 22, "23", 0, 61, -1]
+        excluded_question_numbers: [22, 22, "23", 0, -1, 61]
       }
     }
   }
 };
 const excluded = getExcludedQuestionNumbers(exam);
-assert.deepEqual([...excluded], [22]);
-assert.deepEqual(filterQuestionNumbers([21, 22, 23], excluded), [21, 23]);
+assert.deepEqual([...excluded], [22, 61]);
+assert.deepEqual(filterQuestionNumbers([21, 22, 23, 61], excluded), [21, 23]);
 assert.deepEqual(
   filterQuestionRecords([
     {question_number: 21},
     {question_number: 22},
-    {question_number: 23}
+    {question_number: 23},
+    {question_number: 61}
   ], excluded),
   [{question_number: 21}, {question_number: 23}]
 );
