@@ -44,16 +44,7 @@ E
 
         options = detect_options(extracted)
 
-        self.assertEqual(
-            options,
-            [
-                {"letter": "A", "text": "1/4"},
-                {"letter": "B", "text": "1/3"},
-                {"letter": "C", "text": "1/2"},
-                {"letter": "D", "text": "2/3"},
-                {"letter": "E", "text": "3/4"},
-            ],
-        )
+        self.assertEqual(options, [{"letter": letter} for letter in "ABCDE"])
         self.assertEqual(detect_question_type(extracted, options)[0], "meerkeuze")
 
     def test_standalone_a_to_e_labels_trigger_local_ocr_when_needed(self):
@@ -118,13 +109,10 @@ E"""
 
         question = result["questions"][0]
         self.assertEqual(question["question_type"], "meerkeuze")
-        self.assertEqual(
-            [(item["letter"], item["option_type"]) for item in question["options"]],
-            [("A", "afbeelding"), ("B", "afbeelding"), ("C", "afbeelding"), ("D", "afbeelding")],
-        )
-        self.assertTrue(all(item["image_data"] == image_data for item in question["options"]))
-        visual_detector.assert_called_once_with(["question-04.png"])
-        self.assertIn("controleer de volgorde", question["type_reason"])
+        self.assertEqual(question["options"], [{"letter":letter} for letter in "ABCD"])
+        self.assertNotIn("image_data", question["options"][0])
+        visual_detector.assert_not_called()
+        self.assertIn("antwoordmogelijkheden blijft zichtbaar", question["type_reason"])
 
     def test_wel_niet_remains_a_closed_form_without_artificial_ab_options(self):
         text = "Geef bij elke uitspraak aan of deze wel of niet juist is."
