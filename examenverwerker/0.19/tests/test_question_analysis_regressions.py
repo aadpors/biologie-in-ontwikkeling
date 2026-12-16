@@ -379,13 +379,13 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         # the complete row content for the student and teacher.
         text = (
             "Welke cellen produceren antistoffen? En behoren deze cellen tot de "
-            "aangeboren (aspecifieke) afweer of tot de verworven (specifieke) afweer?\\n"
-            "productie antistoffen        afweer\\n"
-            "A   cytotoxische T-cellen     aangeboren\\n"
-            "B   cytotoxische T-cellen     verworven\\n"
-            "C   plasmacellen              aangeboren\\n"
-            "D   plasmacellen              verworven\\n"
-            "E   T-helpercellen            aangeboren\\n"
+            "aangeboren (aspecifieke) afweer of tot de verworven (specifieke) afweer?\n"
+            "productie antistoffen        afweer\n"
+            "A   cytotoxische T-cellen     aangeboren\n"
+            "B   cytotoxische T-cellen     verworven\n"
+            "C   plasmacellen              aangeboren\n"
+            "D   plasmacellen              verworven\n"
+            "E   T-helpercellen            aangeboren\n"
             "F   T-helpercellen            verworven"
         )
         expected = [{"letter": letter} for letter in "ABCDEF"]
