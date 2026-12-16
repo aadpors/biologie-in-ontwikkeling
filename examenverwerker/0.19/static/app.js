@@ -3417,10 +3417,15 @@ async function renderQuestionAnalysisStage() {
     // Een optie heeft een letter, optionele tekst en optioneel een afbeelding.
     // Daardoor kunnen grafieken, schema's en andere beeldopties naast gewone
     // tekstopties bestaan zonder OCR als verplichte tussenstap.
-    const optionState = new Map(result.questions.map(question => [
-      Number(question.question_number),
-      (question.options || []).map(option => ({...option})).sort((a, b) => a.letter.localeCompare(b.letter))
-    ]));
+    const optionState = new Map(result.questions.map(question => {
+      const options = (question.options || []).map(option => question.question_type === 'meerkeuze'
+        ? ({letter:String(option.letter || '').toUpperCase()})
+        : ({letter:String(option.letter || '').toUpperCase(), text:String(option.text || '')}))
+        .sort((a, b) => a.letter.localeCompare(b.letter));
+      const labels = options.map(option => option.letter).join('');
+      const consecutive = labels === 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.slice(0, labels.length);
+      return [Number(question.question_number), question.question_type === 'meerkeuze' && !consecutive ? [] : options];
+    }));
     // Zodra de docent de antwoordoptielijst zelf wijzigt, bewaren we die
     // lijst als expliciete keuze. Anders kan een verwijderde OCR-optie bij
     // het heropenen ongemerkt opnieuw verschijnen.
