@@ -33,7 +33,7 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 - Leerlingen kunnen alleen hun eigen voortgang lezen en wijzigen.
 - Anonieme sessies en accounts met de app-rollen `admin` of `teacher` worden door de leerlingpolicies uitgesloten.
 - Profielrecords kunnen niet rechtstreeks door de browser worden aangemaakt; alleen de provisioningfunctie met service role doet dit.
-- `bioscope_private.learner_signup_attempts` en een security-definer RPC beperken accountaanmaak tot drie pogingen per uur per gehashte IP-identificatie. Het IP-adres zelf wordt niet opgeslagen.
+- `bioscope_private.learner_signup_attempts` en een security-definer RPC beperken accountaanmaak tot maximaal 100 profielen per uur per gehashte IP-identificatie. De limiet is bewust ruim genoeg voor een klas of schoolnetwerk met één gedeeld IP-adres. Het IP-adres zelf wordt niet opgeslagen.
 
 ### Edge Function
 
