@@ -1017,7 +1017,11 @@ class GitHubSyncValidationTests(unittest.TestCase):
                 "last_message": "Synchronisatie wordt uitgevoerd.",
             }), encoding="utf-8")
 
-            result = get_status(root)
+            # Andere tests kunnen een achtergrondthread starten. Een
+            # procesherstart betekent per definitie dat deze thread niet
+            # meer bestaat; isoleer dat scenario expliciet.
+            with patch("examenverwerker.github_sync._thread", None):
+                result = get_status(root)
 
             self.assertFalse(result["running"])
             self.assertEqual(result["last_status"], "interrupted")
