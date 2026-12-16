@@ -54,4 +54,10 @@ De eerste instructiezin is bepalend: vraag 22 moet worden overgeslagen. De tweed
 
 ## Status
 
-Implementatie en gerichte regressietests zijn toegevoegd. Volledige CI, browsercontroles en uiteindelijke PR-review moeten nog worden afgewacht. Niet samenvoegen zolang die controles niet groen zijn.
+- Pull request: [#68](https://github.com/aadpors/biologie-in-ontwikkeling/pull/68), nog als concept en niet samengevoegd.
+- Gevalideerde PR-head: \`e46118939e6067421b39dc7453269d7e8f09586c\`.
+- Examenverwerker-CI: run \`49784713769\` geslaagd. De volledige Python-testsuite, JavaScript-syntaxcontrole, diagnose op een bestaand vwo-examen, Windows-startcontrole en opbouw/upload van het portable pakket zijn geslaagd.
+- Websitevalidatie: run \`49784713636\` geslaagd. Validatie, oefenmodulebrowserproef, beheeromgeving, homepage en praktische Chromium-proef zijn geslaagd.
+- De gerichte parser-, import-, API- en publicatiefiltertests zijn onderdeel van de geslaagde controles.
+- De Windows-package-artifact is door de workflow aangemaakt; de wijziging is nog niet in \`main\` opgenomen en is dus nog geen reguliere update voor de lokale installatie.
+- Geen database-schemawijziging en geen directe wijziging aan \`main\`. Samenvoegen blijft wachten op expliciete toestemming.
