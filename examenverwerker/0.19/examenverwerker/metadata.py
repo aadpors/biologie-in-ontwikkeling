@@ -125,10 +125,17 @@ def _filename_metadata(stem: str) -> dict:
                     and re.fullmatch(r"a(?:\d+)?", tokens[document_index + 1])
                     is not None
                 )
+                # CvTE-errata bij het opgavenbestand gebruiken onder meer
+                # de officiële suffix "-o-E" (bijv. VW-1018-a-19-1-o-E).
+                is_erratum = (
+                    document_code == "o"
+                    and document_index + 1 < len(tokens)
+                    and tokens[document_index + 1] == "e"
+                )
                 result["document_type"] = (
-                    "aanvulling_correctievoorschrift"
-                    if is_cv_supplement
-                    else TYPE_CODES.get(document_code, "")
+                    "erratum" if is_erratum else
+                    "aanvulling_correctievoorschrift" if is_cv_supplement else
+                    TYPE_CODES.get(document_code, "")
                 )
 
     # Alternatieve, eenvoudigere namen zoals biologie-vwo-2024-2-o.pdf
