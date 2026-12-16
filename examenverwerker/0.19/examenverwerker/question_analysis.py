@@ -971,10 +971,11 @@ def detect_visual_answer_options(image_paths: list[str | Path]) -> list[dict[str
 def _detect_bold_classification_options(text: str, bold_text: str) -> list[dict[str, str]]:
     """Stel gesloten antwoordcategorieën voor uit vetgedrukte PDF-spans.
 
-    De caller gebruikt de kandidaten alleen wanneer het vraagtype al gesloten
-    is, of bij een expliciete genummerde classificatie-instructie. Vetgedrukte
-    nadruk in gewone open vragen wordt daardoor niet als antwoordcategorie
-    geïnterpreteerd. De docent controleert het voorstel.
+    De helper is bedoeld als aanvullende herkenningsbron voor gesloten vragen,
+    niet als zelfstandige vraagtype-classificatie. Vetgedrukte nadruk in gewone
+    open vragen verandert dus niet automatisch het vraagtype. PDF-extractie kan
+    categorieën als losse spans of als één korte, gescheiden reeks opleveren;
+    beide vormen worden voorzichtig genormaliseerd.
     """
     stopwords = {
         "noteer", "schrijf", "vermeld", "geef", "zet", "nummers", "nummer",
@@ -984,20 +985,26 @@ def _detect_bold_classification_options(text: str, bold_text: str) -> list[dict[
     }
     candidates: list[str] = []
     for line in _normalise_lines(str(bold_text or "")):
-        value = re.sub(r"^[\W\d_]+|[\W\d_]+$", "", line).strip()
-        if len(value) < 2:
-            continue
-        if value.casefold() in stopwords:
-            continue
-        if value.casefold() not in {item.casefold() for item in candidates}:
-            candidates.append(value)
+        # Sommige PDF's leveren meerdere categorieën in één vetgedrukte span.
+        # Splits alleen duidelijke scheidingstekens of het korte verbindingswoord
+        # 'of'; inhoudelijke samengestelde labels blijven verder intact.
+        pieces = re.split(r"\\s*(?:/|;|\\||•)\\s*|\\s+of\\s+", line, flags=re.IGNORECASE)
+        for piece in pieces:
+            value = re.sub(r"^[\\W\\d_]+|[\\W\\d_]+$", "", piece).strip()
+            if len(value) < 2 or len(value) > 60 or len(value.split()) > 6:
+                continue
+            if value.casefold() in stopwords:
+                continue
+            if value.casefold() not in {item.casefold() for item in candidates}:
+                candidates.append(value)
     if not 2 <= len(candidates) <= 6:
         return []
+    # Alleen korte antwoordcategorieën accepteren; geen complete vetgedrukte
+    # instructiezinnen als antwoordkeuze presenteren.
     return [
         {"letter": chr(65 + index), "text": value}
         for index, value in enumerate(candidates)
     ]
-
 
 def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
     """Maak per vraag een bewerkbaar voorstel, gekoppeld aan de afbeelding."""
