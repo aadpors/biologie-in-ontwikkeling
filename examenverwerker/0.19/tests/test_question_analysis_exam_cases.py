@@ -75,12 +75,7 @@ E"""
         self.assertEqual(len(options), 4, f"Gedetecteerde uitsneden: {[item.get('bbox') for item in options]}")
         self.assertTrue(all(item["image_data"].startswith("data:image/png;base64,") for item in options))
 
-    def test_which_image_question_uses_visual_options_as_a_reviewable_proposal(self):
-        image_data = "data:image/png;base64,aGVsbG8="
-        visual_candidates = [
-            {"image_data": image_data, "source_index": 0, "bbox": [10, 10, 80, 80]}
-            for _ in range(4)
-        ]
+    def test_which_image_question_does_not_create_separate_option_crops(self):
         fragment_result = {
             "questions": [
                 {
@@ -96,21 +91,15 @@ E"""
         }
 
         with (
-            patch(
-                "examenverwerker.question_analysis._ocr_image_text",
-                return_value="",
-            ),
-            patch(
-                "examenverwerker.question_analysis.detect_visual_answer_options",
-                return_value=visual_candidates,
-            ) as visual_detector,
+            patch("examenverwerker.question_analysis._ocr_image_text", return_value="") as ocr,
+            patch("examenverwerker.question_analysis.detect_visual_answer_options") as visual_detector,
         ):
             result = analyse_questions(fragment_result)
 
         question = result["questions"][0]
         self.assertEqual(question["question_type"], "meerkeuze")
-        self.assertEqual(question["options"], [{"letter":letter} for letter in "ABCD"])
-        self.assertNotIn("image_data", question["options"][0])
+        self.assertEqual(question["options"], [])
+        ocr.assert_not_called()
         visual_detector.assert_not_called()
 
     def test_wel_niet_remains_a_closed_form_without_artificial_ab_options(self):
