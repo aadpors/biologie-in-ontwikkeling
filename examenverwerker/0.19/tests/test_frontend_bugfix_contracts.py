@@ -172,6 +172,29 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("if (libraryView && !libraryView.hidden) await loadLibrary();", refresh)
         self.assertIn("let githubLibraryRefreshAfterRestore = false;", js)
 
+    def test_erratum_stage_follows_context_and_question_selection_and_persists_exclusions(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        domain = (ROOT / "examenverwerker" / "domain.py").read_text(encoding="utf-8")
+        self.assertIn("next?.key === 'erratum' && !examHasDocumentType('erratum')", js)
+        self.assertIn("else if (next?.key === 'erratum') renderErratumStage();", js)
+        self.assertIn("/api/exams/${state.examId}/erratum-analysis", js)
+        self.assertIn("excluded_question_numbers:excluded", js)
+        self.assertIn('WorkflowStep("erratum"', domain)
+        self.assertLess(domain.index('WorkflowStep("opgaven_fragments"'), domain.index('WorkflowStep("erratum"'))
+        self.assertLess(domain.index('WorkflowStep("erratum"'), domain.index('WorkflowStep("opgaven_analyse"'))
+        self.assertIn('("snippets", "erratum")', domain)
+        self.assertIn('@app.get("/api/exams/{exam_id}/erratum-analysis")', backend)
+        self.assertIn('if step_key == "erratum":', backend)
+
+    def test_exercise_dataset_builder_excludes_confirmed_erratum_questions(self):
+        builder = (ROOT.parents[1] / "scripts" / "build-examenoefenen-data.mjs").read_text(encoding="utf-8")
+        helper = (ROOT.parents[1] / "scripts" / "exam-erratum-utils.mjs").read_text(encoding="utf-8")
+        self.assertIn("getExcludedQuestionNumbers(exam)", builder)
+        self.assertIn("filterQuestionRecords(", builder)
+        self.assertIn("exam?.steps?.erratum?.evidence?.excluded_question_numbers", helper)
+        self.assertIn("filterQuestionNumbers", helper)
+
     def test_launcher_avoids_an_already_running_old_server_and_marks_version(self):
         root = Path(__file__).parents[1]
         batch = (root / "start.bat").read_text(encoding="utf-8")

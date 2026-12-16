@@ -395,6 +395,14 @@ async function openWorkspace(examId) {
       state.exam = await api(`/api/exams/${examId}`);
       next = state.workflow.find(step => state.exam.steps[step.key]?.status !== 'complete');
     }
+    if (next?.key === 'erratum' && !examHasDocumentType('erratum')) {
+      await api(`/api/exams/${examId}/steps/erratum/complete`, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({reviewed:true, not_required:true, excluded_question_numbers:[]})
+      });
+      state.exam = await api(`/api/exams/${examId}`);
+      next = state.workflow.find(step => state.exam.steps[step.key]?.status !== 'complete');
+    }
     if (next?.key === 'cv_aanvulling' && !examHasDocumentType('aanvulling_correctievoorschrift')) {
       await api(`/api/exams/${examId}/steps/cv_aanvulling/complete`, {
         method:'POST', headers:{'Content-Type':'application/json'},
@@ -471,6 +479,7 @@ function renderWorkspace() {
   if (!exam.confirmed) renderMetadataStage();
   else if (next?.key === 'opgaven_starts') renderQuestionStartsStage('opgaven_starts', 'opgaven', 'FASE 2 · OPGAVENDOCUMENT', 'Vraagstarts opgaven');
   else if (next?.key === 'opgaven_fragments') renderQuestionFragmentsStage('opgaven_fragments', 'opgaven', 'opgaven_starts', 'FASE 2 · OPGAVENDOCUMENT', 'Vraagfragmenten opgaven');
+  else if (next?.key === 'erratum') renderErratumStage();
   else if (next?.key === 'opgaven_analyse') renderQuestionAnalysisStage();
   else if (next?.key === 'uitwerk_starts' && !examHasDocumentType('uitwerkbijlage')) renderSkipWorkbookStage();
   else if (next?.key === 'uitwerk_starts') renderQuestionStartsStage('uitwerk_starts', 'uitwerkbijlage', 'FASE 3 · UITWERKBIJLAGE', 'Vraagstarts uitwerkbijlage');
@@ -506,7 +515,7 @@ function renderMetadataStage() {
   // een herstart niet betekent dat de gebruiker de invoer opnieuw moet doen.
   const draft = exam.steps.metadata_draft?.evidence || {};
   const common = (key) => draft[key] ?? exam.documents.map(doc => doc.metadata[key]).find(value => value !== '' && value != null) ?? '';
-  const types = {opgaven:'Opgaven',uitwerkbijlage:'Uitwerkbijlage',correctievoorschrift:'Correctievoorschrift',aanvulling_correctievoorschrift:'Aanvulling correctievoorschrift'};
+  const types = {opgaven:'Opgaven',uitwerkbijlage:'Uitwerkbijlage',correctievoorschrift:'Correctievoorschrift',aanvulling_correctievoorschrift:'Aanvulling correctievoorschrift',erratum:'Erratum'};
   $('#stagePanel').innerHTML = `
     <p class="eyebrow">FASE 1 · IMPORT EN DOCUMENTHERKENNING</p><h2>Documenteigenschappen bevestigen</h2>
     <p class="lead">Controleer de voorstellen en bevestig de eigenschappen in één keer. Daarna wordt deze stap niet opnieuw gevraagd.</p>
@@ -1342,6 +1351,66 @@ async function renderSnippetsStage() {
    worden niet verborgen: ontbrekende koppelingen en afwijkende scores blijven
    zichtbaar en vragen een toelichting voordat het examen kan worden afgerond.
    De afrondknop is de bevestiging; per vraag afvinken is overbodig. */
+
+
+async function renderErratumStage() {
+  const panel = $('#stagePanel');
+  const analysis = await api(`/api/exams/${state.examId}/erratum-analysis`);
+  const suggestions = new Set(analysis.suggested_excluded_question_numbers || []);
+  const known = analysis.known_question_numbers || [];
+  const evidence = state.exam.steps.erratum?.evidence || {};
+  const selected = new Set(
+    Array.isArray(evidence.excluded_question_numbers)
+      ? evidence.excluded_question_numbers
+      : [...suggestions].filter(number => known.includes(number))
+  );
+  panel.innerHTML = `
+    <p class="eyebrow">FASE 2 · OPGAVENDOCUMENT · ERRATUM</p>
+    <h2>Erratum verwerken</h2>
+    <p class="lead">De oorspronkelijke PDF blijft ongewijzigd. De tekst is uitgelezen en mogelijke correcties zijn aan bestaande vragen gekoppeld. Controleer de voorgestelde uitsluitingen.</p>
+    <div class="notice"><strong>${escapeHtml(analysis.filename)}</strong> · ${analysis.page_count} pagina('s') · ${analysis.text_available ? 'tekstlaag uitgelezen' : 'geen tekstlaag gevonden'}.</div>
+    ${analysis.directives?.length ? `
+      <h3>Herkenbare instructies</h3>
+      <ul>${analysis.directives.map(item => `<li><strong>Vraag ${item.question_number}</strong>: ${escapeHtml(item.evidence)}</li>`).join('')}</ul>
+    ` : '<p class="form-error">Er is geen eenduidige vraaguitsluiting automatisch herkend. Controleer de uitgelezen tekst en selecteer de betreffende vragen handmatig.</p>'}
+    ${analysis.unknown_detected_question_numbers?.length ? `<p class="form-error">Niet gekoppeld aan een bestaand vraagfragment: ${analysis.unknown_detected_question_numbers.join(', ')}. Deze nummers worden niet automatisch uitgesloten.</p>` : ''}
+    <div class="field"><label>Vragen die volgens het erratum niet in de oefenmodule mogen verschijnen</label>
+      <div class="type-list">
+        ${known.map(number => `
+          <label class="type-row"><span>Vraag ${number}${suggestions.has(number) ? ' · herkend in erratum' : ''}</span>
+            <input type="checkbox" data-erratum-question value="${number}" ${selected.has(number) ? 'checked' : ''}>
+          </label>`).join('')}
+      </div>
+    </div>
+    <details><summary>Uitgelezen tekst van het erratum</summary><pre class="notice" style="white-space:pre-wrap;max-height:260px;overflow:auto">${escapeHtml(analysis.text || 'Geen tekst uit de PDF kunnen lezen.')}</pre></details>
+    <p id="erratumStatus" class="muted" role="status">Controleer de selectie. Alleen aangevinkte vragen worden uitgesloten.</p>
+    <button class="primary" id="completeErratum">Erratum bevestigen en doorgaan</button>
+  `;
+  $('#completeErratum').addEventListener('click', async event => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    const excluded = [...panel.querySelectorAll('[data-erratum-question]:checked')]
+      .map(input => Number(input.value)).sort((a,b) => a-b);
+    try {
+      await api(`/api/exams/${state.examId}/steps/erratum/complete`, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          reviewed:true,
+          excluded_question_numbers:excluded,
+          directives:analysis.directives || [],
+          source_filename:analysis.filename,
+          source_document_sha256:analysis.sha256,
+          source_text_available:analysis.text_available
+        })
+      });
+      await openWorkspace(state.examId);
+    } catch (error) {
+      $('#erratumStatus').textContent = error.message;
+      button.disabled = false;
+    }
+  });
+}
+
 async function renderFinalReviewStage() {
   const panel = $('#stagePanel');
   panel.innerHTML = '<p class="muted">Integrale eindcontrole samenstellen…</p>';

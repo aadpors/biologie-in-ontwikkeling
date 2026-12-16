@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
+import { getExcludedQuestionNumbers, filterQuestionNumbers, filterQuestionRecords } from "./exam-erratum-utils.mjs";
 
 const [sourceRootArg, sourceCommit, outputArg] = process.argv.slice(2);
 if (!sourceRootArg || !sourceCommit) {
@@ -311,7 +312,7 @@ const publishedExamContent = sourceExams.map(exam => ({
   documents: exam.documents,
   steps: Object.fromEntries([
     "opgaven_analyse", "antwoorden", "relaties", "rubricering",
-    "opgaven_fragments", "snippets"
+    "opgaven_fragments", "snippets", "erratum"
   ].map(key => [key, exam.steps?.[key]?.evidence || null]))
 }));
 const publishedFingerprint = createHash("sha256")
@@ -344,7 +345,8 @@ for (const exam of sourceExams) {
       opgaven: "Opgavenboekje (PDF)",
       correctievoorschrift: "Correctievoorschrift (PDF)",
       aanvulling_correctievoorschrift: "Aanvulling correctievoorschrift (PDF)",
-      uitwerkbijlage: "Volledige uitwerkbijlage (PDF)"
+      uitwerkbijlage: "Volledige uitwerkbijlage (PDF)",
+      erratum: "Erratum (PDF)"
     };
     return {
       type,
@@ -357,6 +359,7 @@ for (const exam of sourceExams) {
     return (order[a.type] ?? 9) - (order[b.type] ?? 9);
   });
 
+  const excludedQuestionNumbers = getExcludedQuestionNumbers(exam);
   const contextRecords = exam.steps?.snippets?.evidence?.contexts || [];
   const contextSelections = (exam.steps?.opgaven_fragments?.evidence?.stitched_selections || [])
     .filter(selection => selection.type === "context");
@@ -370,7 +373,8 @@ for (const exam of sourceExams) {
     return {
       id: record.id,
       title: String(record.title || "").trim(),
-      questionNumbers: [...(selection.question_numbers || [])].sort((a, b) => a - b),
+      questionNumbers: filterQuestionNumbers(selection.question_numbers, excludedQuestionNumbers)
+        .sort((a, b) => a - b),
       pageNumber: selection.page_number ?? null,
       top: selection.top ?? null,
       bottom: selection.bottom ?? null,
@@ -378,7 +382,7 @@ for (const exam of sourceExams) {
       order: index + 1
     };
   });
-  contextFragmentCount += fragments.length;
+  contextFragmentCount += fragments.filter(fragment => fragment.questionNumbers.length > 0).length;
 
   const parent = fragments.map((_, index) => index);
   for (let left = 0; left < fragments.length; left++) {
@@ -395,15 +399,17 @@ for (const exam of sourceExams) {
     if (!components.has(component)) components.set(component, []);
     components.get(component).push(fragment);
   });
-  const groupedFragments = [...components.values()].map(items => ({
+  const groupedFragments = [...components.values()].map((items, originalIndex) => ({
+    originalIndex,
     fragments: items.sort((a, b) => a.order - b.order),
     questionNumbers: [...new Set(items.flatMap(item => item.questionNumbers))].sort((a, b) => a - b)
-  })).sort((a, b) => a.questionNumbers[0] - b.questionNumbers[0]);
+  })).filter(group => group.questionNumbers.length > 0)
+    .sort((a, b) => a.questionNumbers[0] - b.questionNumbers[0]);
 
   const officialContextTitles = contextTitles[examId];
   if (officialContextTitles) {
-    assert.equal(officialContextTitles.length, groupedFragments.length,
-      examId + ": het aantal officiële contexttitels komt niet overeen met het aantal contextgroepen");
+    assert.ok(officialContextTitles.length >= groupedFragments.length,
+      examId + ": er ontbreken officiële contexttitels voor de overgebleven contextgroepen");
   }
 
   const groupIdByQuestion = new Map();
@@ -413,7 +419,7 @@ for (const exam of sourceExams) {
       assert.ok(!groupIdByQuestion.has(number), examId + ": vraag " + number + " hoort bij meerdere contextgroepen");
       groupIdByQuestion.set(number, id);
     }
-    const title = officialContextTitles?.[index] || group.fragments[0]?.title || "";
+    const title = officialContextTitles?.[group.originalIndex] || group.fragments[0]?.title || "";
     assert.ok(title && !/^(?:automatisch contextvoorstel|context bij vragen|handmatig geselecteerde context|titel niet beschikbaar)/i.test(title) && title.toLowerCase() !== "context",
       examId + ": context " + (index + 1) + " heeft nog geen herkenbare inhoudelijke titel");
     return {
@@ -435,7 +441,9 @@ for (const exam of sourceExams) {
 
   const analyses = new Map((exam.steps?.opgaven_analyse?.evidence?.questions || [])
     .map(question => [question.question_number, question]));
-  const answerQuestions = exam.steps?.antwoorden?.evidence?.questions || [];
+  const answerQuestions = filterQuestionRecords(
+    exam.steps?.antwoorden?.evidence?.questions || [], excludedQuestionNumbers
+  );
   const rubricAssignments = new Map(
     (exam.steps?.rubricering?.evidence?.questions || [])
       .map(item => [Number(item.question_number), item])
@@ -583,7 +591,7 @@ for (const exam of sourceExams) {
     year: metadata.year,
     period: metadata.period,
     questionCount: answerQuestions.length,
-    contextFragmentCount: fragments.length,
+    contextFragmentCount: fragments.filter(fragment => fragment.questionNumbers.length > 0).length,
     contextGroupCount: examGroups.length,
     sourceDocuments
   });

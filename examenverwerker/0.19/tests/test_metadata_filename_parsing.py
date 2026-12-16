@@ -50,6 +50,14 @@ class FilenameMetadataTests(unittest.TestCase):
                 result = _filename_metadata(f"vw-1018-a-24-2-{code}-spr")
                 self.assertEqual(result["document_type"], document_type)
 
+    def test_official_opgaven_erratum_suffix_is_recognised(self):
+        result = _filename_metadata("VW-1018-a-19-1-o-E")
+
+        self.assertEqual(result["level"], "vwo")
+        self.assertEqual(result["year"], 2019)
+        self.assertEqual(result["period"], 1)
+        self.assertEqual(result["document_type"], "erratum")
+
     def test_official_cv_supplement_suffix_c_a_is_recognised(self):
         result = _filename_metadata("vw-1018-a-24-1-c-a")
 

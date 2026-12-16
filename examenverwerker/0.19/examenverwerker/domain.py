@@ -30,7 +30,8 @@ WORKFLOW: tuple[WorkflowStep, ...] = (
     WorkflowStep("metadata", "Import en documenteigenschappen", "Documenten groeperen en metadata eenmalig bevestigen."),
     WorkflowStep("opgaven_starts", "Vraagstarts opgaven", "Vraagstarts detecteren, toevoegen, verwijderen en verplaatsen.", ("metadata",)),
     WorkflowStep("opgaven_fragments", "Vraagfragmenten opgaven", "Fragmentgrenzen bepalen en visueel controleren.", ("opgaven_starts",)),
-    WorkflowStep("opgaven_analyse", "Vraagtype, punten en opties", "Vraagtype, maximumscore en antwoordopties controleren.", ("opgaven_fragments",)),
+    WorkflowStep("erratum", "Erratum verwerken", "Lees errata na de vraag- en contextselecties en bevestig eventuele vervallen vragen.", ("opgaven_fragments",)),
+    WorkflowStep("opgaven_analyse", "Vraagtype, punten en opties", "Vraagtype, maximumscore en antwoordopties controleren.", ("opgaven_fragments", "erratum")),
     WorkflowStep("uitwerk_starts", "Vraagstarts uitwerkbijlage", "De structuur van de uitwerkbijlage controleren.", ("metadata",)),
     WorkflowStep("uitwerk_fragments", "Fragmenten uitwerkbijlage", "Fragmenten maken en aan vragen koppelen.", ("uitwerk_starts",)),
     WorkflowStep("cv_starts", "Vraagstarts correctievoorschrift", "Vraagstarts in het correctievoorschrift controleren.", ("metadata",)),
@@ -45,7 +46,7 @@ WORKFLOW: tuple[WorkflowStep, ...] = (
     WorkflowStep("relaties", "Aanvullende controles", "Nummering, documentkoppelingen, maximumscores en volledigheid automatisch controleren; alleen afwijkingen vragen aandacht.", ("uitwerk_fragments", "cv_aanvulling", "antwoorden")),
     WorkflowStep("rubricering", "Thema's en eindtermen koppelen", "Koppel iedere vraag aan een thema, syllabusconcept en eindterm voordat het examen wordt gepubliceerd.", ("relaties",)),
     WorkflowStep("snippets", "Definitieve snippets genereren", "Pas na de controles alle definitieve afbeeldingen uitsnijden.", ("relaties", "rubricering")),
-    WorkflowStep("eindcontrole", "Integrale eindcontrole", "Per vraag alle bronnen en antwoorden in samenhang controleren.", ("snippets",)),
+    WorkflowStep("eindcontrole", "Integrale eindcontrole", "Per vraag alle bronnen en antwoorden in samenhang controleren.", ("snippets", "erratum")),
     WorkflowStep("publicatie", "Publiceren in examenbibliotheek", "Alleen een volledig, gerubriceerd en gecontroleerd examen publiceren.", ("eindcontrole", "rubricering")),
 )
 

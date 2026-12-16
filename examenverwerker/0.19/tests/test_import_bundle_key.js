@@ -47,6 +47,7 @@ assert.equal(groups.get(period1Base).length, 2, "tijdvak 1 moet twee documenten 
 
 // Bestaande, eenvoudigere bestandsnamen blijven ondersteund.
 assert.equal(importBundleKey("biologie-vwo-2026-tv2-o.pdf"), "biologie-vwo-2026-tv2");
+assert.equal(importBundleKey("VW-1018-a-19-1-o-E.pdf"), "vw-1018-a-19-1");
 assert.equal(importBundleKey("biologie-vwo-2026-tv2-c-a-aanvulling.pdf"), "biologie-vwo-2026-tv2");
 assert.equal(importBundleKey("Biologie-VWO-2026.pdf"), "biologie-vwo-2026");
 
