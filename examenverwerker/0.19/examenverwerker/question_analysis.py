@@ -193,8 +193,12 @@ def detect_options(text: str) -> list[dict[str, str]]:
     if len(labels) >= 2:
         return [{"letter": letter} for letter in labels]
 
-    # Geen letteropties gevonden: herken bestaande semantische gesloten vormen
-    # (ja/nee, wel/geen, juist/onjuist, enz.) als concrete categorieën.
+    # Een genummerde indeelopdracht gebruikt categorieën achter de nummers,
+    # niet letteropties. De categorieën worden pas na de typeclassificatie
+    # toegevoegd; zo worden ze nooit als meerkeuzeopties geïnterpreteerd.
+    if _is_numbered_classification_instruction(normalised):
+        return []
+    # Herken daarnaast expliciete, niet-lettergemarkeerde gesloten antwoordparen.
     return detect_closed_answer_options(normalised)
 
 
@@ -613,6 +617,14 @@ def detect_question_type(text: str, options: list[dict[str, str]]) -> tuple[str,
         ("ja of nee", "ja/nee"),
         ("ja/nee", "ja/nee"),
     )
+    # Een volledige reeks letterlabels (A-B, A-D, A-F, ...) duidt op
+    # een meerkeuzevraag, ook wanneer de vraagstam daarnaast een gesloten
+    # schaal noemt (bijvoorbeeld een tabel met aangeboren/verworven keuzes).
+    # Gesloten antwoordcategorieën bevatten tekst en vallen dus niet onder
+    # deze voorrang.
+    if len(options) >= 2 and all(not str(option.get("text") or "").strip() for option in options):
+        return "meerkeuze", "Er is een aaneengesloten reeks antwoordlabels gevonden; de antwoordinhoud blijft in de bronafbeelding."
+
     for phrase, label in closed_signals:
         if phrase in lowered:
             return "gesloten", f"De tekst bevat de gesloten antwoordvorm {label}."
