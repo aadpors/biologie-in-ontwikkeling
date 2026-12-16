@@ -33,7 +33,7 @@ begin
   select count(*) into v_count
     from bioscope_private.learner_signup_attempts
    where ip_hash = p_ip_hash and created_at > now() - interval '1 hour';
-  if v_count >= 3 then
+  if v_count >= 100 then
     return false;
   end if;
   insert into bioscope_private.learner_signup_attempts(ip_hash) values (p_ip_hash);
