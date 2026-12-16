@@ -5258,6 +5258,11 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
         raise HTTPException(409, "Gebruik de afzonderlijke publicatieactie nadat de eindcontrole is afgerond.")
     completed = [key for key, value in exam["steps"].items() if value["status"] == "complete"]
     missing = unmet_requirements(step_key, completed)
+    # Errata zijn optioneel. Wanneer er geen erratum-PDF is toegewezen, mag
+    # de server de nieuwe stap als niet van toepassing behandelen; zodra er
+    # wel een erratum is, blijft de bevestiging een harde voorwaarde.
+    if not _has_document_type(exam, "erratum"):
+        missing = [key for key in missing if key != "erratum"]
     # Zonder aanvullingsdocument zijn de twee documentverwerkingsstappen
     # expliciet niet van toepassing. De overige afhankelijkheden blijven gelden.
     if step_key == "cv_aanvulling":
