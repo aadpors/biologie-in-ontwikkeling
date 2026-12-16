@@ -1,6 +1,7 @@
 """Regression tests for label-only MC and bold closed answer categories."""
 from examenverwerker.question_analysis import (
     _detect_bold_classification_options,
+    _should_run_option_ocr,
     detect_options,
     validate_question_analysis,
 )
@@ -62,3 +63,7 @@ def test_mc_validation_rejects_nonconsecutive_labels():
             }]},
             {1},
         )
+
+
+def test_ocr_label_hint_supports_late_option_letters():
+    assert _should_run_option_ocr("G. antwoordmogelijkheid", []) is True
