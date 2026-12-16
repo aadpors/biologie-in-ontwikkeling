@@ -67,7 +67,7 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 
 ## Reviewbevindingen en nog te doen vóór productie
 
-- Code-review bevestigt dat de code/PIN-login direct Supabase Auth aanspreekt. Supabase documenteert standaard 30 verzoeken per 5 minuten voor de `/auth/v1/token`-sign-in route per IP, met token-bucket gedrag; de effectieve limiet van dit project moet nog in het Dashboard worden geverifieerd. De registratie-RPC limiet (100/uur per IP-hash) is géén loginlimiet. Test de actuele Auth-limiet en foutieve PIN-afhandeling in een geïsoleerde omgeving voordat dit als voldoende bescherming wordt aangemerkt.
+- Code-review bevestigt dat de code/PIN-login direct Supabase Auth aanspreekt. Supabase documenteert standaard 30 verzoeken per 5 minuten voor de `/auth/v1/token`-sign-in route per IP, met token-bucket gedrag; de effectieve limiet van dit project moet nog in het Dashboard worden geverifieerd. Dit kan bij een klas die gelijktijdig via één school-IP inlogt een praktische limiet worden. De registratie-RPC limiet (100/uur per IP-hash) is géén loginlimiet. Test de actuele Auth-limiet en foutieve PIN-afhandeling in een geïsoleerde omgeving voordat dit als voldoende bescherming wordt aangemerkt.
 - De accountaanmaak weigert nu ook herhaalde korte cijferpatronen en eenvoudige oplopende/aflopende cijferreeksen als PIN. Dit is alleen een minimale kwaliteitscontrole; een numerieke PIN blijft relatief zwak.
 - De succesvolle Actions-run is CI/repository-validatie; het bewijst geen Auth-, SQL/RLS- of cross-accountgedrag. De meest recente wijzigingen aan PIN-validatie en de bijbehorende test moeten nog een eigen actuele Actions-run hebben.
 
