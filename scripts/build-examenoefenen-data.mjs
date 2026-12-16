@@ -376,7 +376,7 @@ for (const exam of sourceExams) {
       id: record.id,
       title: String(record.title || "").trim(),
       questionNumbers: [...(selection.question_numbers || [])]
-        .filter(number => !excludedQuestionNumbers.has(number))
+        .filter(number => !excludedQuestionNumbers.has(Number(number)))
         .sort((a, b) => a - b),
       pageNumber: selection.page_number ?? null,
       top: selection.top ?? null,
@@ -385,7 +385,7 @@ for (const exam of sourceExams) {
       order: index + 1
     };
   });
-  contextFragmentCount += fragments.length;
+  contextFragmentCount += fragments.filter(fragment => fragment.questionNumbers.length > 0).length;
 
   const parent = fragments.map((_, index) => index);
   for (let left = 0; left < fragments.length; left++) {
