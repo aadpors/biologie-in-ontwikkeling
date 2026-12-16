@@ -3437,7 +3437,7 @@ async function renderQuestionAnalysisStage() {
       const type = card.querySelector(`[data-analysis-type]`)?.value;
       if (type === "meerkeuze") {
         const countField = card.querySelector(`[data-option-count="${questionNumber}"]`);
-        if (countField) countField.value = String(options.length);
+        if (countField) countField.value = options.length >= 2 ? String(options.length) : '';
         host.innerHTML = `<p class="muted">Alleen labels en aantal worden opgeslagen. De volledige vraag met antwoordmogelijkheden blijft zichtbaar in de bronafbeelding.</p>`;
       } else {
         host.innerHTML = options.map(option => `
