@@ -99,7 +99,7 @@ E"""
         question = result["questions"][0]
         self.assertEqual(question["question_type"], "meerkeuze")
         self.assertEqual(question["options"], [])
-        ocr.assert_not_called()
+        ocr.assert_called_once_with(["question-04.png"])
         visual_detector.assert_not_called()
 
     def test_wel_niet_remains_a_closed_form_without_artificial_ab_options(self):
