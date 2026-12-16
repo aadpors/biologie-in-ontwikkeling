@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
+import { getExcludedQuestionNumbers, filterQuestionNumbers, filterQuestionRecords } from "./exam-erratum-utils.mjs";
 
 const [sourceRootArg, sourceCommit, outputArg] = process.argv.slice(2);
 if (!sourceRootArg || !sourceCommit) {
@@ -358,10 +359,7 @@ for (const exam of sourceExams) {
     return (order[a.type] ?? 9) - (order[b.type] ?? 9);
   });
 
-  const excludedQuestionNumbers = new Set(
-    (exam.steps?.erratum?.evidence?.excluded_question_numbers || [])
-      .filter(number => Number.isInteger(number) && number > 0)
-  );
+  const excludedQuestionNumbers = getExcludedQuestionNumbers(exam);
   const contextRecords = exam.steps?.snippets?.evidence?.contexts || [];
   const contextSelections = (exam.steps?.opgaven_fragments?.evidence?.stitched_selections || [])
     .filter(selection => selection.type === "context");
@@ -375,8 +373,7 @@ for (const exam of sourceExams) {
     return {
       id: record.id,
       title: String(record.title || "").trim(),
-      questionNumbers: [...(selection.question_numbers || [])]
-        .filter(number => !excludedQuestionNumbers.has(Number(number)))
+      questionNumbers: filterQuestionNumbers(selection.question_numbers, excludedQuestionNumbers)
         .sort((a, b) => a - b),
       pageNumber: selection.page_number ?? null,
       top: selection.top ?? null,
@@ -444,7 +441,9 @@ for (const exam of sourceExams) {
 
   const analyses = new Map((exam.steps?.opgaven_analyse?.evidence?.questions || [])
     .map(question => [question.question_number, question]));
-  const answerQuestions = exam.steps?.antwoorden?.evidence?.questions || [];
+  const answerQuestions = filterQuestionRecords(
+    exam.steps?.antwoorden?.evidence?.questions || [], excludedQuestionNumbers
+  );
   const rubricAssignments = new Map(
     (exam.steps?.rubricering?.evidence?.questions || [])
       .map(item => [Number(item.question_number), item])
@@ -453,7 +452,6 @@ for (const exam of sourceExams) {
   // die vragen oefenbaar door ze in een expliciete zelfstandige groep te plaatsen.
   for (const answer of answerQuestions) {
     const number = Number(answer.question_number);
-    if (excludedQuestionNumbers.has(number)) continue;
     if (!groupIdByQuestion.has(number)) {
       const id = examKey + "-standalone-" + pad(number);
       groupIdByQuestion.set(number, id);
@@ -470,7 +468,6 @@ for (const exam of sourceExams) {
   examGroups.sort((a, b) => a.questionNumbers[0] - b.questionNumbers[0]);
   for (const answer of answerQuestions) {
     const number = answer.question_number;
-    if (excludedQuestionNumbers.has(Number(number))) continue;
     const analysis = analyses.get(number);
     assert.ok(analysis, examId + ": vraaganalyse ontbreekt voor vraag " + number);
     const imagePrefix = "selected-question-" + pad(number);
@@ -593,7 +590,7 @@ for (const exam of sourceExams) {
     level: metadata.level,
     year: metadata.year,
     period: metadata.period,
-    questionCount: answerQuestions.filter(answer => !excludedQuestionNumbers.has(Number(answer.question_number))).length,
+    questionCount: answerQuestions.length,
     contextFragmentCount: fragments.filter(fragment => fragment.questionNumbers.length > 0).length,
     contextGroupCount: examGroups.length,
     sourceDocuments
