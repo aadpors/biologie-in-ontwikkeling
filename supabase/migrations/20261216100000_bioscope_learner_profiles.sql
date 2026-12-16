@@ -59,6 +59,8 @@ create table if not exists public.bioscope_learner_progress (
 create index if not exists bioscope_learner_progress_updated_idx
   on public.bioscope_learner_progress(user_id, updated_at desc);
 
+grant all on public.bioscope_learner_profiles, public.bioscope_learner_progress to service_role;
+
 alter table public.bioscope_learner_profiles enable row level security;
 alter table public.bioscope_learner_progress enable row level security;
 revoke all on public.bioscope_learner_profiles, public.bioscope_learner_progress from public, anon;
