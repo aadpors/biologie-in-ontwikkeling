@@ -982,20 +982,17 @@ def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
         if question_type in {"open", "onbekend"} and _is_numbered_classification_instruction(text) and bold_categories and not options:
             question_type = "gesloten"
             type_reason = "Genummerde opdracht met vetgedrukte antwoordcategorieën."
-        if question_type == "gesloten" and not options:
-            # Alleen wanneer er geen expliciet gelabelde opties zijn, gebruiken
-            # we het antwoordpaar uit de vraagzin als weergave van de vorm.
-            # Bij combinatievragen (bijv. een tabel met A-F) mag het paar
-            # "aangeboren / verworven" de concrete antwoordcombinaties
-            # nooit vervangen.
+        if question_type == "gesloten":
+            # Gesloten antwoordcategorieën zijn inhoudelijke categorieën, niet
+            # de letterlabels die de algemene MC-detectie uit de PDF-tekst haalt.
+            # Gebruik expliciete categorieën eerst; behoud bestaande opties alleen
+            # als er geen gesloten antwoordvorm uit tekst/bold bewijs volgt.
             closed_options = detect_closed_answer_options(analysis_text) or bold_categories
             if closed_options:
                 options = closed_options
 
         if ocr_text and len(options) >= 2:
             type_reason += " De antwoordopties zijn aanvullend herkend vanuit de vraagafbeelding."
-        if visual_options_used:
-            type_reason += " Mogelijke afbeeldingsopties zijn visueel uitgesneden; controleer de volgorde."
         closed_answer_form = detect_closed_answer_form(analysis_text) if question_type == "gesloten" else None
         max_points, points_reason = detect_max_points(text)
         if max_points is None and ocr_text:
