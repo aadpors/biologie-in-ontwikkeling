@@ -3538,11 +3538,9 @@ async function renderQuestionAnalysisStage() {
                 <figcaption>Pagina ${segment.page_number}</figcaption>
                 <div class="analysis-source-image" data-question="${number}" data-segment-index="${segmentIndex}">
                   <img loading="eager" src="${segment.url}" alt="Vraag ${number}, pagina ${segment.page_number}">
-                  <div class="analysis-crop-selection" hidden></div>
-                  <div class="analysis-crop-crosshair horizontal" hidden></div>
-                  <div class="analysis-crop-crosshair vertical" hidden></div>
+                  
                 </div>
-                <button type="button" class="quiet analysis-crop-button" data-option-crop="${number}" data-segment-index="${segmentIndex}">Afbeeldingsoptie uit deze pagina selecteren</button>
+                
               </figure>`).join('')}
           </div>
           <div class="analysis-fields">
@@ -3561,13 +3559,7 @@ async function renderQuestionAnalysisStage() {
           <section class="analysis-options-editor" aria-label="Antwoordopties van vraag ${number}" ${['meerkeuze', 'gesloten'].includes(question.question_type) ? '' : 'hidden'}>
             <input type="hidden" data-option-revision="${number}" value="0">
             <p class="muted" data-closed-detection-status="${number}">${question.closed_answer_form ? 'Herkenningsvoorstel: ' + escapeHtml(question.closed_answer_form) : ''}</p>
-            <div class="analysis-options-heading">
-              <div><h4 data-option-heading="${number}">${question.question_type === 'gesloten' ? 'Gesloten antwoordalternatieven' : 'Antwoordopties'}</h4><p data-option-description="${number}">${question.question_type === 'gesloten' ? 'Automatisch herkende alternatieven zijn voorstellen. Controleer en corrigeer ze aan de hand van de vraagafbeelding.' : 'Een optie kan tekst, een afbeelding of beide bevatten.'}</p></div>
-              <div class="analysis-option-heading-actions">
-                <button type="button" class="quiet" data-option-auto-images="${number}">Afbeeldingen automatisch zoeken</button>
-                <button type="button" class="quiet" data-option-add-text="${number}" ${(question.options || []).length >= 6 ? 'disabled' : ''}>Tekstantwoord toevoegen</button>
-              </div>
-            </div>
+            ${question.question_type === 'meerkeuze' ? `<div class="analysis-mcq-count"><h4>Aantal antwoordmogelijkheden</h4><label>Aantal opties (A tot en met …)<input type="number" min="2" max="26" step="1" value="${(question.options || []).length >= 2 ? question.options.length : ''}" placeholder="Bijv. 4" data-option-count="${number}"></label><p class="muted">De inhoud blijft in de originele vraagafbeelding. Alleen de letters worden gebruikt in de oefenmodule.</p></div>` : `<div class="analysis-options-heading"><div><h4>Gesloten antwoordcategorieën</h4><p>Controleer de categorieën op basis van de vraagafbeelding.</p></div><div class="analysis-option-heading-actions"><button type="button" class="quiet" data-option-add-text="${number}" ${(question.options || []).length >= 26 ? 'disabled' : ''}>Categorie toevoegen</button></div></div>`}
             <div data-option-list>${optionRows || '<p class="muted">Nog geen antwoordopties vastgelegd. Voeg tekstopties toe of snijd de opties uit de afbeelding.</p>'}</div>
             <p class="analysis-crop-help" data-crop-help="${number}">Bij een meerkeuzevraag zoekt de verwerker automatisch naar afzonderlijke antwoordfiguren. Controleer de gevonden opties. Als automatische herkenning niet lukt, kies je een bronpagina en sleep je een kader; de uitsnede wordt daarna automatisch tot de buitenste niet-witte pixels bijgesneden. De cursor toont tijdens het selecteren horizontale en verticale hulplijnen.</p>
           </section>
