@@ -5396,6 +5396,20 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
         expected = set(
             exam.get("steps", {}).get("opgaven_fragments", {}).get("evidence", {}).get("expected_question_numbers", [])
         )
+        erratum_documents = [
+            document for document in exam.get("documents", [])
+            if exam.get("metadata", {}).get("document_types", {}).get(document["filename"]) == "erratum"
+        ]
+        if payload.get("not_required") is True:
+            if erratum_documents:
+                raise HTTPException(422, "Er is wel een erratum geüpload; verwerk dat document eerst.")
+            if numbers:
+                raise HTTPException(422, "Zonder erratum kunnen geen vragen worden uitgesloten.")
+        else:
+            if len(erratum_documents) != 1:
+                raise HTTPException(422, "Er moet precies één erratumdocument zijn toegewezen.")
+            if payload.get("source_document_sha256") != erratum_documents[0].get("sha256"):
+                raise HTTPException(409, "De bevestiging hoort niet bij het actuele erratumbronbestand.")
         if (not isinstance(numbers, list)
                 or any(not isinstance(number, int) or isinstance(number, bool) for number in numbers)
                 or len(numbers) != len(set(numbers))
