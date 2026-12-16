@@ -16,7 +16,7 @@ Laatst bijgewerkt: 16 december 2026
 - Oefenen zonder account blijft beschikbaar.
 - Leerlingen kunnen zelf een profiel aanmaken; er is geen vooraf aangemaakte klas of docentaccount nodig.
 - Bij registratie genereert de server een willekeurige code van 10 tekens. De leerling kiest een pincode van 8–12 cijfers.
-- De code wordt alleen na registratie getoond. Er is geen e-mailadres nodig.
+- De code wordt direct na succesvolle accountaanmaak getoond, ook als automatisch inloggen daarna mislukt. Er is geen e-mailadres nodig.
 - De combinatie leerlingcode + pincode werkt als inlogmethode op een ander apparaat.
 - Antwoorden, zelf scores en de status van het antwoordmodel worden per vraag opgeslagen.
 - Wijzigingen worden na een korte debounce gesynchroniseerd. Mislukte uploads blijven in een lokale wachtrij staan voor een volgende poging.
