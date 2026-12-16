@@ -193,11 +193,6 @@ def detect_options(text: str) -> list[dict[str, str]]:
     if len(labels) >= 2:
         return [{"letter": letter} for letter in labels]
 
-    # Een genummerde indeelopdracht gebruikt categorieën achter de nummers,
-    # niet letteropties. De categorieën worden pas na de typeclassificatie
-    # toegevoegd; zo worden ze nooit als meerkeuzeopties geïnterpreteerd.
-    if _is_numbered_classification_instruction(normalised):
-        return []
     # Herken daarnaast expliciete, niet-lettergemarkeerde gesloten antwoordparen.
     return detect_closed_answer_options(normalised)
 
@@ -1074,12 +1069,16 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
             if letter in option_letters:
                 raise ValueError(f"Dubbele antwoordletter {letter} bij vraag {number}.")
             option_letters.add(letter)
+            text_value = option.get("text", "")
+            image_data = option.get("image_data")
+            # Ook bij oude MC-payloads die we inhoudelijk weggooien, begrens
+            # een meegestuurde image-data-string vóór verdere verwerking.
+            if isinstance(image_data, str) and len(image_data) > 2_000_000:
+                raise ValueError(f"De afbeelding van optie {letter} bij vraag {number} is ongeldig of te groot.")
             if question_type == "meerkeuze":
                 cleaned_options.append({"letter": letter})
                 continue
 
-            text_value = option.get("text", "")
-            image_data = option.get("image_data")
             if not isinstance(text_value, str):
                 raise ValueError(f"Ongeldige antwoordtekst bij optie {letter} van vraag {number}.")
             text_value = text_value.strip()
