@@ -59,6 +59,8 @@ assert.match(edge,/SUPABASE_SERVICE_ROLE_KEY/);
 assert.match(edge,/auth\.admin\.createUser/);
 assert.match(edge,/email_confirm: true/);
 assert.match(edge,/consume_bioscope_learner_signup_slot/);
+assert.match(edge,/req\.headers\.get\("cf-connecting-ip"\)/);
+assert.doesNotMatch(edge,/req\.headers\.get\("x-forwarded-for"\)/);
 assert.match(edge,/^\s*if \(!ALLOWED_ORIGINS\.has\(origin\)\)/m);\nassert.match(edge,/function isWeakPin\(pin: string\)/);\nassert.match(edge,/isWeakPin\(pin\)/);
 assert.match(edge,/\^\\d\{8,12\}\$/);
 assert.match(edge,/learner_code: code/);
