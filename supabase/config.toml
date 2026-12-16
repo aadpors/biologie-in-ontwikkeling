@@ -13,3 +13,6 @@ enable_anonymous_sign_ins = true
 
 [functions.bioscope-learner-accounts]
 verify_jwt = false
+
+[functions.bioscope-delete-learner-account]
+verify_jwt = true
