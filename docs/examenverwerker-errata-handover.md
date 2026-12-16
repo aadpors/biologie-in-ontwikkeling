@@ -6,7 +6,7 @@ Een erratum kan samen met de overige PDF's van een nieuw examen worden geüpload
 
 ## Gecontroleerde broncasus
 
-Bronbestand: \`VW-1018-a-19-1-o-E.pdf\` (vwo biologie 2019, tijdvak 1).
+Bronbestand: `VW-1018-a-19-1-o-E.pdf` (vwo biologie 2019, tijdvak 1).
 
 De tekstlaag van het originele bestand bevat:
 > Op pagina 13 moet vraag 22 worden overgeslagen. Streep deze vraag door.
@@ -15,10 +15,10 @@ De eerste instructiezin is bepalend: vraag 22 moet worden overgeslagen. De tweed
 
 ## Implementatie in deze wijziging
 
-- Officiële suffix \`-o-E\` wordt als documenttype \`erratum\` herkend.
-- De importbundel herkent \`VW-1018-a-19-1-o-E.pdf\` als behorend bij hetzelfde examen als \`VW-1018-a-19-1-o.pdf\`.
+- Officiële suffix `-o-E` wordt als documenttype `erratum` herkend.
+- De importbundel herkent `VW-1018-a-19-1-o-E.pdf` als behorend bij hetzelfde examen als `VW-1018-a-19-1-o.pdf`.
 - De PDF blijft byte-voor-byte als bronbestand opgeslagen; het erratum wordt niet als tweede opgavenboekje verwerkt.
-- Na de definitieve vraag- en contextfragmentselecties (stap \`snippets\`) volgt een afzonderlijke stap **Erratum verwerken**.
+- Na de definitieve vraag- en contextfragmentselecties (stap `snippets`) volgt een afzonderlijke stap **Erratum verwerken**.
 - De applicatie leest de PDF-tekstlaag, herkent expliciete vraaguitsluitingen en toont de gevonden bronpassage. Herkende nummers worden vooraf geselecteerd, maar worden pas toegepast na expliciete bevestiging.
 - Als er geen eenduidige instructie wordt herkend, worden geen vragen automatisch uitgesloten; de docent kan de bestaande vraagfragmenten handmatig selecteren.
 - De bevestiging bewaart de uitgesloten vraagnummers, bronbestandsnaam, SHA-256 en de herkende bronpassages als workflowbewijs.
@@ -36,7 +36,7 @@ De eerste instructiezin is bepalend: vraag 22 moet worden overgeslagen. De tweed
 ## Testdekking
 
 - Officiële bestandsnaamherkenning.
-- Importbundeling van \`-o\` en \`-o-E\`.
+- Importbundeling van `-o` en `-o-E`.
 - Uitlezen van de exacte CvTE-formulering uit een PDF.
 - API-integratie voor import, metadata, uitlezing en bevestiging.
 - Afwijzing van uitsluiting van een niet-bestaande vraag.
@@ -45,10 +45,10 @@ De eerste instructiezin is bepalend: vraag 22 moet worden overgeslagen. De tweed
 
 ## Versie, branch en rollback
 
-- Pakketversie: \`0.19.49\`.
-- Werkbranch: \`feature/examenverwerker-errata\`.
-- Basis: \`main\`.
-- Geen directe wijziging aan \`main\`; integratie uitsluitend via pull request.
+- Pakketversie: `0.19.49`.
+- Werkbranch: `feature/examenverwerker-errata`.
+- Basis: `main`.
+- Geen directe wijziging aan `main`; integratie uitsluitend via pull request.
 - Geen database-schemawijziging en geen wijziging aan bestaande examenbestanden.
 - Rollback: revert de mergecommit van de pull request. De eerdere programmaversie negeert de nieuwe erratum-evidence; de bron-PDF blijft onaangetast.
 
