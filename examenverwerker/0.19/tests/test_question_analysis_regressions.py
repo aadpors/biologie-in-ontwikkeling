@@ -323,7 +323,8 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
 
     def test_step_four_editor_uses_multiline_textareas_for_both_render_paths(self):
         app_js = Path(__file__).parents[1].joinpath("static", "app.js").read_text(encoding="utf-8")
-        self.assertEqual(app_js.count('<textarea rows="3" data-option-text='), 2)
+        self.assertIn('data-option-count=', app_js)
+        self.assertIn('Alleen labels en aantal worden opgeslagen', app_js)
         self.assertNotIn('<input type="text" data-option-text=', app_js)
 
 
@@ -364,14 +365,14 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         app_js = root.joinpath("static", "app.js").read_text(encoding="utf-8")
         app_css = root.joinpath("static", "app.css").read_text(encoding="utf-8")
         main_py = root.joinpath("examenverwerker", "main.py").read_text(encoding="utf-8")
-        self.assertIn("/question-analysis/image-options", app_js)
-        self.assertIn("detectAndAssignVisualOptions(number, card)", app_js)
-        self.assertIn("analysis-crop-crosshair horizontal", app_js)
-        self.assertIn("analysis-crop-crosshair vertical", app_js)
-        self.assertIn("pixelData[offset] < 247", app_js)
-        self.assertIn("detect_visual_answer_options", main_py)
-        self.assertIn(".analysis-crop-crosshair.horizontal", app_css)
-        self.assertIn(".analysis-crop-crosshair.vertical", app_css)
+        self.assertNotIn("/question-analysis/image-options", app_js)
+        self.assertNotIn("detectAndAssignVisualOptions(number, card)", app_js)
+        self.assertNotIn("analysis-crop-crosshair horizontal", app_js)
+        self.assertNotIn("analysis-crop-crosshair vertical", app_js)
+        self.assertNotIn("pixelData[offset] < 247", app_js)
+        self.assertNotIn("detect_visual_answer_options", main_py)
+        self.assertNotIn(".analysis-crop-crosshair.horizontal", app_css)
+        self.assertNotIn(".analysis-crop-crosshair.vertical", app_css)
 
 
     def test_closed_table_preserves_explicit_combination_options(self):
