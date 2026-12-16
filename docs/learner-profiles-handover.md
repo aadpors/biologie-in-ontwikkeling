@@ -8,7 +8,7 @@ Laatst bijgewerkt: 16 december 2026
 - Basis: huidige `main`; hoofdbranch is niet aangepast.
 - PR #69 staat open als draft; nog niet gemerged.
 - Geen Supabase-migratie of Edge Function op productie uitgevoerd.
-- GitHub Actions-run voor head `bdc03b0a2420d2ae9b22fd6f5e3b45b5af80b554`, run `49864005657`: **completed / success**.
+- GitHub Actions-run voor head `9ec19a21d9daf141cd4459d107871f5822fd6255`, run `49907007504`: **completed / success**.
 - Dit bevestigt repositoryvalidatie en de aanwezige browsercontroles, maar is geen end-to-end bewijs voor Auth, SQL/RLS of cloud-synchronisatie. Daarvoor is een geïsoleerde Supabase-testomgeving nodig.
 
 ## Functioneel ontwerp
@@ -65,11 +65,16 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 - Supabase MCP toont momenteel alleen project `xhlkjruauimxrjyvqiac` (`biologie-in-ontwikkeling`), de actieve productieomgeving. Er is geen aparte testproject zichtbaar; daarom is de migratie niet uitgevoerd en zijn de Edge Functions niet uitgerold.
 - Security advisors op de bestaande productieomgeving melden bestaande waarschuwingen voor drie SECURITY DEFINER docent-oefenset-RPC's, enkele docent-oefenset-RLS-policies die ook anonieme sessies toelaten, en uitgeschakelde bescherming tegen gelekte wachtwoorden. Dit zijn bestaande projectwaarschuwingen, geen bevindingen op de nog niet uitgerolde leerlingprofieltabellen. Niet gewijzigd tijdens deze taak.
 
-## Nog te doen vóór productie
+## Reviewbevindingen en nog te doen vóór productie
+
+- Code-review bevestigt dat de code/PIN-login direct Supabase Auth aanspreekt. De registratie-RPC limiet (100/uur per IP-hash) is géén loginlimiet. Dit is een open beveiligingsrisico totdat Supabase Auth-limieten en eventueel aanvullende bescherming in een geïsoleerde omgeving aantoonbaar zijn gevalideerd.
+- De succesvolle Actions-run is CI/repository-validatie; het bewijst geen Auth-, SQL/RLS- of cross-accountgedrag.
+
+
 
 1. De echte Auth-, RLS- en synchronisatieflows tegen een geïsoleerde Supabase-testomgeving testen: registratie, foutieve pincode, login op tweede apparaat/browser, offline queue, accountwissel, verwijdering en cross-account-isolatie.
 2. SQL-migratie en beide Edge Functions op testproject uitvoeren; productieproject niet gebruiken voor tests.
-3. Beperking van PIN-loginpogingen controleren. Signup-rate-limiting is aanwezig; bescherming tegen gericht raden van codes/PINs moet aantoonbaar voldoende zijn via Supabase Auth-limieten of aanvullende server-side maatregelen.
+3. **Belangrijk beveiligingspunt:** login gaat in de huidige browser rechtstreeks via Supabase Auth (`signInWithPassword`); de eigen Edge Function rate-limit beschermt alleen registratie, niet PIN-login. Verifieer Auth-limieten en blokkering tegen herhaald raden van leerlingcode/PIN. Als dit onvoldoende is, voeg server-side login-throttling toe vóór productie. Test ook of de publieke leerlingcode niet bruikbaar is om accounts systematisch te enumereren.
 4. Privacytekst en bewaartermijn vaststellen. Leerlingcode is pseudoniem, maar voortgang blijft persoonsgegevens-gerelateerd.
 5. Zonder leerlingcode én pincode is er geen account-herstel; dit moet duidelijk worden uitgelegd vóór registratie.
 6. Pas na akkoord migratie en Edge Functions op productie toepassen.
