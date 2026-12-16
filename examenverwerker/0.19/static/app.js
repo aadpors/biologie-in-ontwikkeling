@@ -3510,11 +3510,14 @@ async function renderQuestionAnalysisStage() {
       <p id="questionAnalysisMessage" class="form-error" role="status"></p>`;
 
     const cards = [...panel.querySelectorAll('[data-analysis-card]')];
+    // Normaliseer ook de eerste render: oude opgeslagen MC-tekst/afbeeldingen
+    // worden direct vervangen door het labels-only aantalveld.
+    cards.forEach(card => renderOptionRows(card, Number(card.dataset.analysisCard)));
     // De docent beoordeelt iedere vraag bewust zelf; verberg deze controles
     // niet via prepareStageApproval zoals bij administratieve reviewstappen.
 
     // Event delegation houdt de bediening intact wanneer een optiekaart
-    // opnieuw wordt opgebouwd na toevoegen, uitsnijden of verwijderen.
+    // opnieuw wordt opgebouwd na toevoegen of verwijderen.
     panel.addEventListener('click', event => {
       const addButton = event.target.closest('[data-option-add-text]');
       if (addButton) {
