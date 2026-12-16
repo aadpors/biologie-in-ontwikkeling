@@ -1,7 +1,7 @@
 name: Validate website
 
 concurrency:
-  group: validate-site-${{ github.ref }}
+  group: validate-site-learner-profiles-${{ github.ref }}
   cancel-in-progress: true
 
 on:
