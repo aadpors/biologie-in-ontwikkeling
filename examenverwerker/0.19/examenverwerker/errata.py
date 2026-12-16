@@ -32,7 +32,7 @@ def analyse_erratum_pdf(pdf_path: str | Path) -> dict:
     for pattern in _ACTION_PATTERNS:
         for match in pattern.finditer(normalized):
             number = int(match.group(1))
-            if not 1 <= number <= 60 or number in seen:
+            if not 1 <= number <= 999 or number in seen:
                 continue
             seen.add(number)
             start, end = max(0, match.start() - 55), min(len(normalized), match.end() + 55)
