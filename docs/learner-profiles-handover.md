@@ -11,6 +11,9 @@ Laatst bijgewerkt: 16 december 2026
 - CI-run `49912373206` op commit `bd906006b0c32a0f0b2a31bda60afa90eeee2adc`: **completed / success**; alle validate-, homepage-, practice-set-, admin- en praktische browserjobs slaagden. De eerdere stale testassertie is daarmee verholpen.
 - Na de sync-serialisatie is CI-run `49914095967` op commit `9fadfa28e5765cdf114da23ea55cd8a5e90283da`: **completed / success**. Daarna zijn extra statische regressieasserties toegevoegd voor per-vraag serialisatie, accountbinding en pending-queuegedrag; CI op die nieuwste commit volgt nog.
 - Daarna is sync-serialisatie toegevoegd (commit `f6af4a77a47b0a162f902fc486fd2d9b2f6162ce`) en deze handover bijgewerkt (head `0b84b0a823eb467d913e4e7ec5318d08d2a9f0b8`). Voor die nieuwere head is nog geen Actions-run teruggekomen; CI moet dus opnieuw worden bevestigd.
+- CI-run `49915405349` op commit `a7d69e590b2fba39e52bd1fc4de46d29633e673f`: **completed / success**; aanvullende checks voor seriële voortgangswrites zijn geslaagd.
+- Verdere review vond dat een al geplande debounce-timer na een profielwissel opnieuw kon afgaan en dan de nieuwe sessiecontext gebruiken. In commit `74e36605ed6102018797e4d9cc39c28f431ded80` is de timer aan het oorspronkelijke profiel gebonden en wordt hij genegeerd zodra de actieve gebruiker verandert. Testasserties hiervoor toegevoegd in commit `f20a1e49c4c88202e8b88577ff7960d99e2bf795`; CI voor deze laatste commits moet nog terugkomen.
+
 - Dit bevestigt repositoryvalidatie en de aanwezige browsercontroles, maar is geen end-to-end bewijs voor Auth, SQL/RLS of cloud-synchronisatie. Daarvoor is een geïsoleerde Supabase-testomgeving nodig.
 
 ## Functioneel ontwerp
