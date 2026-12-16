@@ -59,6 +59,22 @@ create table if not exists public.bioscope_learner_progress (
 create index if not exists bioscope_learner_progress_updated_idx
   on public.bioscope_learner_progress(user_id, updated_at desc);
 
+create or replace function bioscope_private.touch_learner_progress_updated_at()
+returns trigger
+language plpgsql
+set search_path = ''
+as $
+begin
+  new.updated_at := pg_catalog.now();
+  return new;
+end;
+$;
+revoke all on function bioscope_private.touch_learner_progress_updated_at() from public, anon, authenticated;
+drop trigger if exists bioscope_learner_progress_touch_updated_at on public.bioscope_learner_progress;
+create trigger bioscope_learner_progress_touch_updated_at
+  before insert or update on public.bioscope_learner_progress
+  for each row execute function bioscope_private.touch_learner_progress_updated_at();
+
 grant all on public.bioscope_learner_profiles, public.bioscope_learner_progress to service_role;
 
 alter table public.bioscope_learner_profiles enable row level security;
