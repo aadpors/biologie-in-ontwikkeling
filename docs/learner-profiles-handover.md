@@ -6,8 +6,10 @@ Laatst bijgewerkt: 16 december 2026
 
 - Ontwikkelbranch: `feature/leerlingprofielen-voortgang`.
 - Basis: huidige `main`; hoofdbranch is niet aangepast.
-- Nog geen PR gemerged en geen Supabase-migratie of Edge Function op productie uitgevoerd.
-- Eerste implementatie staat in de branch en moet door CI en functionele tests worden gevalideerd.
+- PR #69 staat open als draft; nog niet gemerged.
+- Geen Supabase-migratie of Edge Function op productie uitgevoerd.
+- GitHub Actions-run voor head `bdc03b0a2420d2ae9b22fd6f5e3b45b5af80b554`, run `49864005657`: **completed / success**.
+- Dit bevestigt repositoryvalidatie en de aanwezige browsercontroles, maar is geen end-to-end bewijs voor Auth, SQL/RLS of cloud-synchronisatie. Daarvoor is een geïsoleerde Supabase-testomgeving nodig.
 
 ## Functioneel ontwerp
 
@@ -33,21 +35,17 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 - Leerlingen kunnen alleen hun eigen voortgang lezen en wijzigen.
 - Anonieme sessies en accounts met de app-rollen `admin` of `teacher` worden door de leerlingpolicies uitgesloten.
 - Profielrecords kunnen niet rechtstreeks door de browser worden aangemaakt; alleen de provisioningfunctie met service role doet dit.
-- `bioscope_private.learner_signup_attempts` en een security-definer RPC beperken accountaanmaak tot maximaal 100 profielen per uur per gehashte IP-identificatie. De limiet is bewust ruim genoeg voor een klas of schoolnetwerk met één gedeeld IP-adres. Het IP-adres zelf wordt niet opgeslagen.
+- `bioscope_private.learner_signup_attempts` en een security-definer RPC beperken accountaanmaak tot maximaal 100 profielen per uur per gehashte IP-identificatie. Het IP-adres zelf wordt niet opgeslagen.
 
-### Edge Function
+### Edge Functions
 
-`supabase/functions/bioscope-learner-accounts/index.ts`
-
-- `supabase/functions/bioscope-delete-learner-account/index.ts` verwerkt verwijderverzoeken alleen met een geldige JWT, controleert dat de gebruiker een leerlingaccount met profielrecord is en verwijdert daarna het Auth-account. De gekoppelde profiel- en voortgangsrecords worden door `ON DELETE CASCADE` verwijderd.
-
-- `supabase/config.toml` zet voor deze publieke registratie-endpoint expliciet `verify_jwt = false`: er is vóór registratie nog geen gebruikers-JWT. De functie controleert zelf de toegestane website-origin en hanteert server-side een aanmaaklimiet per IP. De origincontrole is CORS-bescherming, geen zelfstandige authenticatie.
-
-- Maakt via Supabase Auth een bevestigd account met een intern, niet-bezorgbaar e-mailadres aan.
-- De leerlingcode wordt cryptografisch willekeurig gegenereerd.
-- De pincode wordt door Supabase Auth gehasht opgeslagen; nooit als profielveld. Het accounttype `learner` staat in server-beheerde `app_metadata`, niet in door gebruikers wijzigbare `user_metadata`.
+- `supabase/functions/bioscope-learner-accounts/index.ts` maakt Auth-accounts aan via de service role.
+- `supabase/functions/bioscope-delete-learner-account/index.ts` verwerkt verwijderverzoeken alleen met een geldige JWT, controleert dat de gebruiker een leerlingaccount met profielrecord is en verwijdert daarna het Auth-account. Gekoppelde profiel- en voortgangsrecords worden door `ON DELETE CASCADE` verwijderd.
+- `supabase/config.toml` zet voor registratie `verify_jwt = false` (registratie vindt plaats vóór een gebruikers-JWT) en voor verwijderen `verify_jwt = true`.
+- De registratie-functie controleert de toegestane website-origin en hanteert server-side een aanmaaklimiet per IP. Origincontrole is CORS-bescherming, geen zelfstandige authenticatie.
+- De leerlingcode wordt cryptografisch willekeurig gegenereerd; de pincode wordt door Supabase Auth als wachtwoord verwerkt.
+- Het accounttype `learner` staat in server-beheerde `app_metadata`, niet in door gebruikers wijzigbare `user_metadata`.
 - Service-role secrets blijven uitsluitend server-side.
-- Alleen bekende BioScope- en lokale ontwikkelorigins worden toegelaten.
 
 ### Oefenmodule
 
@@ -56,22 +54,25 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 - Profiel aanmaken en inloggen via leerlingcode/pincode.
 - Afzonderlijke Supabase-authopslag voor de leerlingmodule.
 - Voortgang per vraag wordt gesynchroniseerd.
-- Offline wijzigingen blijven tijdelijk lokaal in een accountgebonden wachtrij staan. Bij opnieuw verbinden krijgen nog niet gesynchroniseerde lokale wijzigingen voorrang op de cloudversie; zo gaat een wijziging niet verloren door een afwijkende klok op het apparaat.
+- Offline wijzigingen blijven tijdelijk lokaal in een accountgebonden wachtrij staan.
 - Bij uitloggen wordt de lokale weergave leeggemaakt; cloudvoortgang blijft bij het profiel.
+- Bij registratie kan gastvoortgang worden overgezet; bij gewoon inloggen wordt gastdata niet automatisch vermengd.
 - Geen profiel is nodig om de bestaande oefenmodule te gebruiken.
+- Accountverwijderen is beschikbaar met bevestiging.
 
 ## Nog te doen vóór productie
 
-1. CI laten slagen; de browserproef controleert nu ook dat registratie en inloggen afzonderlijk openen/sluiten en dat gastgebruik beschikbaar blijft. De echte Auth-, RLS- en synchronisatieflows moeten nog tegen een geïsoleerde Supabase-testomgeving worden getest.
-2. Edge Function en migratie op een aparte testomgeving toepassen; registratie, verkeerde pincode, inloggen op tweede browser, RLS en cross-account-isolatie testen.
-3. Zelf verwijderen is inmiddels beschikbaar via een bevestigde actie in het leerlingprofiel; de Edge Function controleert de actieve Auth-sessie en het profielrecord en verwijdert het Auth-account (waarmee de gekoppelde voortgang door foreign-key-cascades verdwijnt). Zonder leerlingcode én pincode is er geen account-herstel; dit wordt vóór publicatie duidelijk vermeld.
+1. De echte Auth-, RLS- en synchronisatieflows tegen een geïsoleerde Supabase-testomgeving testen: registratie, foutieve pincode, login op tweede apparaat/browser, offline queue, accountwissel, verwijdering en cross-account-isolatie.
+2. SQL-migratie en beide Edge Functions op testproject uitvoeren; productieproject niet gebruiken voor tests.
+3. Beperking van PIN-loginpogingen controleren. Signup-rate-limiting is aanwezig; bescherming tegen gericht raden van codes/PINs moet aantoonbaar voldoende zijn via Supabase Auth-limieten of aanvullende server-side maatregelen.
 4. Privacytekst en bewaartermijn vaststellen. Leerlingcode is pseudoniem, maar voortgang blijft persoonsgegevens-gerelateerd.
-5. Pas na akkoord migratie en Edge Function op de productieomgeving toepassen.
-6. Daarna benchmarkfunctie ontwerpen: uitsluitend geaggregeerde resultaten, minimum groepsgrootte en geen individuele openbare ranglijst.
+5. Zonder leerlingcode én pincode is er geen account-herstel; dit moet duidelijk worden uitgelegd vóór registratie.
+6. Pas na akkoord migratie en Edge Functions op productie toepassen.
+7. Daarna benchmarkfunctie ontwerpen: uitsluitend geaggregeerde resultaten, minimum groepsgrootte en geen individuele openbare ranglijst.
 
 ## Rollback
 
 - De wijziging is geïsoleerd in deze featurebranch.
 - Voor productie is nog niets uitgerold.
 - Bij afwijzing kan de branch/PR worden gesloten; `main` en de productie-Supabase-database blijven ongewijzigd.
-- Na een eventuele testmigratie kan de migratie op de testomgeving worden teruggedraaid door de twee publieke tabellen, de RPC en de private rate-limit tabel/functie te verwijderen. Doe dit niet op productie zolang leerlingaccounts bestaan.
+- Na een eventuele testmigratie kan die op de testomgeving worden teruggedraaid door de twee publieke tabellen, RPC en private rate-limit tabel/functie te verwijderen. Doe dit niet op productie zolang leerlingaccounts bestaan.
