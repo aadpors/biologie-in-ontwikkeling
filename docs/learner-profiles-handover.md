@@ -9,6 +9,7 @@ Laatst bijgewerkt: 16 december 2026
 - PR #69 staat open als draft; nog niet gemerged.
 - Geen Supabase-migratie of Edge Function op productie uitgevoerd.
 - CI-run `49912373206` op commit `bd906006b0c32a0f0b2a31bda60afa90eeee2adc`: **completed / success**; alle validate-, homepage-, practice-set-, admin- en praktische browserjobs slaagden. De eerdere stale testassertie is daarmee verholpen.
+- Daarna is sync-serialisatie toegevoegd (commit `f6af4a77a47b0a162f902fc486fd2d9b2f6162ce`) en deze handover bijgewerkt (head `0b84b0a823eb467d913e4e7ec5318d08d2a9f0b8`). Voor die nieuwere head is nog geen Actions-run teruggekomen; CI moet dus opnieuw worden bevestigd.
 - Dit bevestigt repositoryvalidatie en de aanwezige browsercontroles, maar is geen end-to-end bewijs voor Auth, SQL/RLS of cloud-synchronisatie. Daarvoor is een geïsoleerde Supabase-testomgeving nodig.
 
 ## Functioneel ontwerp
