@@ -76,7 +76,7 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 1. De echte Auth-, RLS- en synchronisatieflows tegen een geïsoleerde Supabase-testomgeving testen: registratie, foutieve pincode, login op tweede apparaat/browser, offline queue, accountwissel, verwijdering en cross-account-isolatie.
 2. SQL-migratie en beide Edge Functions op testproject uitvoeren; productieproject niet gebruiken voor tests.
 3. **Belangrijk beveiligingspunt:** login gaat in de huidige browser rechtstreeks via Supabase Auth (`signInWithPassword`); de eigen Edge Function rate-limit beschermt alleen registratie, niet PIN-login. Verifieer Auth-limieten en blokkering tegen herhaald raden van leerlingcode/PIN. Als dit onvoldoende is, voeg server-side login-throttling toe vóór productie. Test ook of de publieke leerlingcode niet bruikbaar is om accounts systematisch te enumereren. De nieuwe registratiecontrole weert enkele veelvoorkomende eenvoudige PIN-patronen, maar vervangt deze bescherming niet.
-4. Privacytekst en bewaartermijn vaststellen. Leerlingcode is pseudoniem, maar voortgang blijft persoonsgegevens-gerelateerd.
+4. In de oefenmodule is een korte uitleg toegevoegd over welke voortgang wordt bewaard, het gebruik van een leerlingcode en de mogelijkheid tot definitief verwijderen. Een formele privacytekst en bewaartermijn moeten nog worden vastgesteld. Leerlingcode is pseudoniem, maar voortgang blijft persoonsgegevens-gerelateerd.
 5. Zonder leerlingcode én pincode is er geen account-herstel; dit moet duidelijk worden uitgelegd vóór registratie.
 6. Pas na akkoord migratie en Edge Functions op productie toepassen.
 7. Daarna benchmarkfunctie ontwerpen: uitsluitend geaggregeerde resultaten, minimum groepsgrootte en geen individuele openbare ranglijst.
