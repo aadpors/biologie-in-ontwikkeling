@@ -336,3 +336,13 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 - Genummerde `stijgen/dalen`-classificatie is als conservatieve gesloten antwoordvorm toegevoegd. Regex is gecontroleerd op correcte Python-escape.
 - CI is getriggerd via PR #71. Laatste geregistreerde runs (head `adf90b8…`) stonden nog queued/pending; nog geen groene resultaten. Iedere nieuwe commit annuleert oudere runs, dus alleen de nieuwste head-run telt.
 - Volgende aandachtspunten: review CI-errors; testen van oude saved option payloads/option_review_state; UI-vraagtypewissel; Python-API regression en website build; vervolgens portable Windows start/packaging. Niet mergen/releasen vóór groene checks en echte pakketcontrole.
+
+
+### 2026-12-16 — CI eerste foutenanalyse en correctie
+
+- Workflowrun [#49912711578](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49912711578) op head `fad284445d4b09aae4e2a68f69750ce027c98760` is mislukt: 474 tests uitgevoerd, 12 failures en 23 errors. Windows-start-/portable-build-job is daardoor overgeslagen. Website/browser validatie op dezelfde PR-head was afzonderlijk geslaagd.
+- Loginspectie vond een echte programmeerfout: `analyse_questions()` verwees nog naar de verwijderde variabele `visual_options_used`, waardoor een groot aantal bestaande vraaganalyse-/API-tests voortijdig faalde.
+- Ook bleek dat de nieuwe label-only detectie bij gesloten vragen generieke letters kon laten staan in plaats van de inhoudelijke gesloten categorieën. De analyse is aangepast: gesloten categorieën uit tekst/bold evidence krijgen nu voorrang op generieke letterlabels; de oude verwijzing naar visuele uitsnijdstatus is verwijderd.
+- Correctiecommit: `75ccc4256de623e076032992c93844818be28671`.
+- De resterende tests omvatten legacy verwachtingen die optie-inhoud/optiebeelden uit de oude MC-route eisen. Die moeten zorgvuldig worden herzien naar de afgesproken labels-only MC-behandeling, terwijl gesloten categorieën, bestaande opgeslagen data en API-validatie intact blijven. De exacte nieuwe CI-run moet eerst aantonen welke fouten nog resteren.
+- Geen merge, pakket, main/live wijziging, dataset- of docentreviewmutatie. Volgende stap: nieuwste CI-log lezen, alle test failures/error afzonderlijk beoordelen en test-/compatibiliteitswijzigingen gericht aanbrengen.
