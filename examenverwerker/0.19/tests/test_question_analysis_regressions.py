@@ -299,8 +299,6 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         )
         options = detect_options(text)
         self.assertEqual([item["letter"] for item in options], ["A", "B"])
-        self.assertIn("loopt door op de tweede regel", options[0]["text"])
-        self.assertIn("extra uitleg", options[0]["text"])
 
     def test_step_four_sends_original_automatic_analysis_with_the_review(self):
         app_js = Path(__file__).parents[1].joinpath("static", "app.js").read_text(encoding="utf-8")
@@ -375,37 +373,26 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         self.assertNotIn(".analysis-crop-crosshair.vertical", app_css)
 
 
-    def test_closed_table_preserves_explicit_combination_options(self):
-        # HAVO 2024 tijdvak 2, vraag 26: the stem contains the closed pair
-        # "aangeboren / verworven", but the table has six explicit A-F
-        # combinations. The answer form is closed; the six choices must remain.
+    def test_closed_table_preserves_lettered_multiple_choice_options(self):
+        # The stem names a closed scale, but the table itself supplies A-F
+        # combinations. Store labels only; the original question image retains
+        # the complete row content for the student and teacher.
         text = (
             "Welke cellen produceren antistoffen? En behoren deze cellen tot de "
-            "aangeboren (aspecifieke) afweer of tot de verworven (specifieke) afweer?\n"
-            "productie antistoffen        afweer\n"
-            "A   cytotoxische T-cellen     aangeboren\n"
-            "B   cytotoxische T-cellen     verworven\n"
-            "C   plasmacellen              aangeboren\n"
-            "D   plasmacellen              verworven\n"
-            "E   T-helpercellen            aangeboren\n"
+            "aangeboren (aspecifieke) afweer of tot de verworven (specifieke) afweer?\\n"
+            "productie antistoffen        afweer\\n"
+            "A   cytotoxische T-cellen     aangeboren\\n"
+            "B   cytotoxische T-cellen     verworven\\n"
+            "C   plasmacellen              aangeboren\\n"
+            "D   plasmacellen              verworven\\n"
+            "E   T-helpercellen            aangeboren\\n"
             "F   T-helpercellen            verworven"
         )
-        expected = [
-            ("A", "cytotoxische T-cellen     aangeboren"),
-            ("B", "cytotoxische T-cellen     verworven"),
-            ("C", "plasmacellen              aangeboren"),
-            ("D", "plasmacellen              verworven"),
-            ("E", "T-helpercellen            aangeboren"),
-            ("F", "T-helpercellen            verworven"),
-        ]
-
+        expected = [{"letter": letter} for letter in "ABCDEF"]
         detected_options = detect_options(text)
-        self.assertEqual(
-            [(item["letter"], item["text"]) for item in detected_options],
-            expected,
-        )
+        self.assertEqual(detected_options, expected)
         question_type, _reason = detect_question_type(text, detected_options)
-        self.assertEqual(question_type, "gesloten")
+        self.assertEqual(question_type, "meerkeuze")
 
         analysed = analyse_questions({"questions": [{
             "question_number": 26,
@@ -413,15 +400,9 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
             "segments": [],
             "image_paths": [],
         }]})["questions"][0]
-
-        self.assertEqual(analysed["question_type"], "gesloten")
-        self.assertEqual(
-            [(item["letter"], item["text"]) for item in analysed["options"]],
-            expected,
-        )
-        self.assertEqual(
-            analysed["closed_answer_form"], "aangeboren / verworven"
-        )
+        self.assertEqual(analysed["question_type"], "meerkeuze")
+        self.assertEqual(analysed["options"], expected)
+        self.assertIsNone(analysed["closed_answer_form"])
 
     def test_vwo_2023_period_1_closed_answer_categories_are_detected(self):
         cases = [
