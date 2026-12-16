@@ -4,12 +4,16 @@ import assert from "node:assert/strict";
 const html=fs.readFileSync("examenoefenen.html","utf8");
 const migration=fs.readFileSync("supabase/migrations/20261216100000_bioscope_learner_profiles.sql","utf8");
 const edge=fs.readFileSync("supabase/functions/bioscope-learner-accounts/index.ts","utf8");
+const deleteEdge=fs.readFileSync("supabase/functions/bioscope-delete-learner-account/index.ts","utf8");
 const config=fs.readFileSync("supabase/config.toml","utf8");
 
 assert.match(html,/<script type="module">[\s\S]*?createClient\(/);
 assert.match(html,/id="showCreateLearner"/);
 assert.match(html,/id="showLoginLearner"/);
 assert.match(html,/id="learnerCodeNotice"/);
+assert.match(html,/id="deleteLearnerAccount"/);
+assert.match(html,/bioscope-delete-learner-account/);
+assert.match(html,/window\.confirm\(/);
 assert.match(html,/bioscope_learner_progress/);
 assert.match(html,/clearLocalPracticeState\(\)/);
 assert.match(html,/saveGuestPracticeState/);
@@ -49,6 +53,8 @@ assert.doesNotMatch(migration,/grant .* to anon/i);
 
 assert.match(config,/\[functions\.bioscope-learner-accounts\]/);
 assert.match(config,/verify_jwt = false/);
+assert.match(config,/\[functions\.bioscope-delete-learner-account\]/);
+assert.match(config,/verify_jwt = true/);
 assert.match(edge,/SUPABASE_SERVICE_ROLE_KEY/);
 assert.match(edge,/auth\.admin\.createUser/);
 assert.match(edge,/email_confirm: true/);
@@ -57,5 +63,10 @@ assert.match(edge,/^\s*if \(!ALLOWED_ORIGINS\.has\(origin\)\)/m);
 assert.match(edge,/\^\\d\{8,12\}\$/);
 assert.match(edge,/learner_code: code/);
 assert.doesNotMatch(edge,/SERVICE_ROLE_KEY.{0,30}json\(/s);
+assert.match(deleteEdge,/auth\.admin\.deleteUser/);
+assert.match(deleteEdge,/auth\.getUser\(\)/);
+assert.match(deleteEdge,/bioscope_account_type !== "learner"/);
+assert.match(deleteEdge,/SUPABASE_SERVICE_ROLE_KEY/);
+assert.doesNotMatch(deleteEdge,/SERVICE_KEY.{0,50}json\(/s);
 
 console.log("Learner profiles: UI, module syntax, RLS isolation and account provisioning checks passed.");
