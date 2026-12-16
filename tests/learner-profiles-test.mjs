@@ -18,6 +18,9 @@ assert.match(html,/readLearnerPending/);
 assert.match(html,/writeLearnerPending/);
 assert.match(html,/zonder leerlingcode en pincode kan je profiel niet worden hersteld/);
 assert.match(html,/queueLearnerProgressSync\(id\)/);
+assert.match(html,/async function mergeGuestPracticeIntoLearner\(\)/);
+assert.match(html,/signInLearner\(code,pin,true\)/);
+assert.match(html,/signInLearner\(code,pin,preserveGuest=false\)/);
 assert.match(html,/async function startLearnerPractice\(\)/);
 assert.doesNotMatch(html,/student.?number.*password/i);
 
@@ -35,6 +38,7 @@ assert.match(migration,/\$learner_progress_timestamp\$;/);
 assert.match(migration,/before insert or update on public\.bioscope_learner_progress/);
 assert.match(migration,/enable row level security/i);
 assert.match(migration,/user_id = \(select auth\.uid\(\)\)/);
+assert.match(migration,/exists \(select 1 from public\.bioscope_learner_profiles p where p\.user_id = \(select auth\.uid\(\)\)\)/);
 assert.match(migration,/is_anonymous/);
 assert.match(migration,/app_metadata/);
 assert.match(migration,/revoke insert, update, delete on public\.bioscope_learner_profiles from authenticated/i);
