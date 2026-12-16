@@ -326,3 +326,13 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 - Bold-span extractie toegevoegd voor reguliere PDF-fragmenten en gestitchte selecties; categorieën zijn aanvullend en alleen bij genummerde classificatie-instructies kunnen ze type gesloten ondersteunen.
 - Nu eerst GitHub CI laten uitvoeren. Voor echte gereedmelding zijn daarnaast de relevante oude opgeslagen analyse-/reviewrecords, typewissel in stap 4, publicatiebuilder, oefenmodule, regressies en Windows portable package nodig. Er is nog geen pakket uitgebracht.
 - Branch bevat geen niet-gerelateerde homepage, beheeromgeving, leerlingaccount of oefensetfeatures; deze zijn bewust niet uit de oude PR overgenomen. PR #70 blijft ongemerged.
+
+
+### 2026-12-16 — extra bescherming en UI-correcties na eerste CI-trigger
+
+- Automatische visuele antwoordoptie-detectie en opslag van optie-afbeeldingsuitsneden is uit de analyseflow gehaald; de oorspronkelijke vraagafbeelding blijft het complete antwoordmateriaal.
+- Oude opgeslagen meerkeuzeopties worden bij het openen van stap 4 in de UI teruggebracht tot alleen letters. Bij het handmatig omzetten van een vraag naar meerkeuze wordt de optie-inhoud direct uit de UI-state verwijderd; backendvalidatie doet dit ook.
+- Stap 4 controleert voor MC alleen het aantal (minimaal 2), niet of optie-tekst/afbeelding bestaat. Gesloten categorieën blijven tekst verplicht stellen.
+- Genummerde `stijgen/dalen`-classificatie is als conservatieve gesloten antwoordvorm toegevoegd. Regex is gecontroleerd op correcte Python-escape.
+- CI is getriggerd via PR #71. Laatste geregistreerde runs (head `adf90b8…`) stonden nog queued/pending; nog geen groene resultaten. Iedere nieuwe commit annuleert oudere runs, dus alleen de nieuwste head-run telt.
+- Volgende aandachtspunten: review CI-errors; testen van oude saved option payloads/option_review_state; UI-vraagtypewissel; Python-API regression en website build; vervolgens portable Windows start/packaging. Niet mergen/releasen vóór groene checks en echte pakketcontrole.
