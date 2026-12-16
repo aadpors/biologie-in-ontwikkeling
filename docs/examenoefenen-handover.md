@@ -346,3 +346,12 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 - Correctiecommit: `75ccc4256de623e076032992c93844818be28671`.
 - De resterende tests omvatten legacy verwachtingen die optie-inhoud/optiebeelden uit de oude MC-route eisen. Die moeten zorgvuldig worden herzien naar de afgesproken labels-only MC-behandeling, terwijl gesloten categorieën, bestaande opgeslagen data en API-validatie intact blijven. De exacte nieuwe CI-run moet eerst aantonen welke fouten nog resteren.
 - Geen merge, pakket, main/live wijziging, dataset- of docentreviewmutatie. Volgende stap: nieuwste CI-log lezen, alle test failures/error afzonderlijk beoordelen en test-/compatibiliteitswijzigingen gericht aanbrengen.
+
+
+### 16 december 2026 — tweede CI-foutenronde en gesloten-vormherstel
+
+- Workflow [#49914172834](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49914172834) op commit `90e803a1eb83b5699409de7f90b567e9f84660ac` faalde nog: 474 tests, 13 failures en 6 errors. Websitevalidatie was groen. De foutlijst is uit de joblog gehaald; hoofdzakelijk tests die de oude MC-tekst-/afbeeldingsopties en crop-editor verwachten, plus gesloten-paarherkenning.
+- Regressies rond gesloten vormen ontstonden doordat de nieuwe label-only detector semantische categorieën zoals ja/nee en wel/geen vóór de letterreeks niet meer terugleverde. `detect_options()` roept nu eerst de bestaande gesloten-vormherkenning aan en valt daarna pas terug op opeenvolgende MC-labels. Daarmee blijft labels-only voor echte MC intact, terwijl gesloten categorieën en hun weergave behouden blijven.
+- Correctiecommit: `47ddd5ceca7d8c8b66a7e549912fb5107555e46a`.
+- Nog open: legacy tests/API die MC-optietekst en optiebeelden eisen moeten worden omgezet naar de afgesproken contracten; tests van crop-/crosshair-editor moeten toetsen dat deze controls uit de nieuwe MC-UI verdwenen zijn en dat het oorspronkelijke vraagbeeld met labels/aantal behouden blijft. Ook oude opslagpayloads, stap-4 typewissel en echte examendiagnose moeten worden gecontroleerd.
+- Nieuwe CI-run op de actuele branch-head afwachten; nog geen Windows-pakket of merge.
