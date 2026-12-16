@@ -8,7 +8,7 @@ Laatst bijgewerkt: 16 december 2026
 - Basis: huidige `main`; hoofdbranch is niet aangepast.
 - PR #69 staat open als draft; nog niet gemerged.
 - Geen Supabase-migratie of Edge Function op productie uitgevoerd.
-- GitHub Actions-run voor head `9ec19a21d9daf141cd4459d107871f5822fd6255`, run `49907007504`: **completed / success**.
+- Laatste CI-run vóór de recente testcorrectie: run `49911320914` faalde op een verouderde statische assert in `tests/learner-profiles-test.mjs` (`signInLearner(code,pin,true)`); andere validatie- en browserjobs slaagden. De assert is bijgewerkt in commit `e4898914c79e399b5d828682459f4efa5e205c82`; nieuwe CI-run moet nog worden gecontroleerd.
 - Dit bevestigt repositoryvalidatie en de aanwezige browsercontroles, maar is geen end-to-end bewijs voor Auth, SQL/RLS of cloud-synchronisatie. Daarvoor is een geïsoleerde Supabase-testomgeving nodig.
 
 ## Functioneel ontwerp
@@ -69,14 +69,14 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 
 - Code-review bevestigt dat de code/PIN-login direct Supabase Auth aanspreekt. Supabase documenteert standaard 30 verzoeken per 5 minuten voor de `/auth/v1/token`-sign-in route per IP, met token-bucket gedrag; de effectieve limiet van dit project moet nog in het Dashboard worden geverifieerd. Dit kan bij een klas die gelijktijdig via één school-IP inlogt een praktische limiet worden. De registratie-RPC limiet (100/uur per IP-hash) is géén loginlimiet. Test de actuele Auth-limiet en foutieve PIN-afhandeling in een geïsoleerde omgeving voordat dit als voldoende bescherming wordt aangemerkt.
 - De accountaanmaak weigert nu ook herhaalde korte cijferpatronen en eenvoudige oplopende/aflopende cijferreeksen als PIN. Dit is alleen een minimale kwaliteitscontrole; een numerieke PIN blijft relatief zwak.
-- De succesvolle Actions-run is CI/repository-validatie; het bewijst geen Auth-, SQL/RLS- of cross-accountgedrag. De meest recente wijzigingen aan PIN-validatie en de bijbehorende test moeten nog een eigen actuele Actions-run hebben.
+- Actions is repositoryvalidatie; het bewijst geen Auth-, SQL/RLS- of cross-accountgedrag. Na de testcorrectie in commit `e4898914c79e399b5d828682459f4efa5e205c82` moet de actuele run nog worden gecontroleerd.
 
 
 
 1. De echte Auth-, RLS- en synchronisatieflows tegen een geïsoleerde Supabase-testomgeving testen: registratie, foutieve pincode, login op tweede apparaat/browser, offline queue, accountwissel, verwijdering en cross-account-isolatie.
 2. SQL-migratie en beide Edge Functions op testproject uitvoeren; productieproject niet gebruiken voor tests.
 3. **Belangrijk beveiligingspunt:** login gaat in de huidige browser rechtstreeks via Supabase Auth (`signInWithPassword`); de eigen Edge Function rate-limit beschermt alleen registratie, niet PIN-login. Verifieer Auth-limieten en blokkering tegen herhaald raden van leerlingcode/PIN. Als dit onvoldoende is, voeg server-side login-throttling toe vóór productie. Test ook of de publieke leerlingcode niet bruikbaar is om accounts systematisch te enumereren. De nieuwe registratiecontrole weert enkele veelvoorkomende eenvoudige PIN-patronen, maar vervangt deze bescherming niet.
-4. In de oefenmodule is een korte uitleg toegevoegd over welke voortgang wordt bewaard, het gebruik van een leerlingcode en de mogelijkheid tot definitief verwijderen. Een formele privacytekst en bewaartermijn moeten nog worden vastgesteld. Leerlingcode is pseudoniem, maar voortgang blijft persoonsgegevens-gerelateerd.
+4. Houd de privacy-uitleg eenvoudig en proportioneel: geen naam, e-mail of leerlingnummer; profielcode is willekeurig en voortgang kan vanuit het profiel worden verwijderd. Geen uitgebreid privacytraject optuigen. Alleen praktische duidelijkheid over opgeslagen voortgang en accountverlies.
 5. Zonder leerlingcode én pincode is er geen account-herstel; dit praktisch en kort uitleggen vóór registratie.
 6. Pas na akkoord migratie en Edge Functions op productie toepassen.
 7. Daarna benchmarkfunctie ontwerpen: uitsluitend geaggregeerde resultaten, minimum groepsgrootte en geen individuele openbare ranglijst.
@@ -89,7 +89,7 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Een benchmark wordt pas getoond bij een voldoende grote groep. Voorlopig ontwerpcriterium: minimaal 10 profielen in de aggregate; dit is een technische startwaarde, geen definitief privacybeleid.
 - Toon een begrijpelijke referentie (bijvoorbeeld gemiddelde score en/of bandbreedte), met toelichting op aantal deelnemers en beperkte vergelijkbaarheid wanneer oefenstof of zelfbeoordeling verschilt.
 - Geen leerlingcode, account-ID, antwoorden van individuele deelnemers of exacte individuele posities aan anderen beschikbaar stellen.
-- Eerst bepalen hoe scores valide vergelijkbaar zijn (zelfbeoordeling versus automatisch beoordeelbare antwoorden) en welke bewaartermijn geldt.
+- Eerst bepalen hoe scores valide vergelijkbaar zijn (zelfbeoordeling versus automatisch beoordeelbare antwoorden) en een passende eenvoudige bewaartermijn.
 
 ## Rollback
 
