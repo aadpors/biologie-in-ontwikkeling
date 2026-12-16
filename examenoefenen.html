@@ -57,7 +57,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .context-meta span,.question-tag{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:var(--bs-soft);color:#42664a;font-size:10px;font-weight:750}
 .context-meta span.context-count{background:#f2f4ee;color:#647163}
 .group-questions{display:grid;gap:15px;margin-top:17px}
-.question-item{padding:17px;border:1px solid var(--bs-line);border-radius:12px;background:#fff}
+.question-item{min-width:0;max-width:100%;box-sizing:border-box;padding:17px;border:1px solid var(--bs-line);border-radius:12px;background:#fff}
 .question-item:focus-within{border-color:#b9cda9;box-shadow:0 0 0 3px #b8dc6926}
 .question-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .question-heading h3{margin:0;color:var(--bs-forest);font:750 17px/1.3 Manrope,sans-serif;letter-spacing:-.025em}
@@ -88,10 +88,17 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .answer-panel{padding:13px 14px;border:1px solid var(--bs-line);border-radius:10px;background:#fbfcf9}
 .answer-panel h4{margin:0 0 8px;color:var(--bs-forest);font:750 13px Manrope,sans-serif}
 .answer-panel textarea{width:100%;min-height:86px;padding:10px;border:1px solid #d5dfd4;border-radius:8px;background:#fff;color:var(--bs-ink);font:13px/1.55 'DM Sans',Arial,sans-serif;resize:vertical}
-.closed-response-list{display:grid;gap:7px;margin:9px 0}
-.closed-response-row{display:grid;grid-template-columns:minmax(78px,auto) minmax(0,1fr);align-items:center;gap:10px;padding:7px 9px;border:1px solid var(--bs-line);border-radius:8px;background:#fff}
-.closed-response-row label{color:var(--bs-forest);font-size:12px;font-weight:750}
-.closed-response-row select{width:100%;min-width:0;min-height:38px;padding:7px 9px;border:1px solid #d5dfd4;border-radius:7px;background:#fff;color:var(--bs-ink);font:12px 'DM Sans',Arial,sans-serif}
+.group-content-sequence{display:grid;gap:15px;margin-top:16px}
+.closed-response-list{display:grid;gap:0;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:9px 0;overflow-x:auto;border:1px solid var(--bs-line);border-radius:9px;background:#fff}
+.closed-response-row{display:grid;grid-template-columns:minmax(88px,1.2fr) repeat(var(--choice-count),minmax(58px,1fr));align-items:center;gap:0;min-width:max-content;border-bottom:1px solid var(--bs-line)}
+.closed-response-row:last-child{border-bottom:0}
+.closed-response-row .closed-row-label{padding:10px;color:var(--bs-forest);font-size:12px;font-weight:750}
+.closed-matrix-heading{display:grid;grid-template-columns:minmax(88px,1.2fr) repeat(var(--choice-count),minmax(58px,1fr));min-width:max-content;background:#f3f6f0;border-bottom:1px solid var(--bs-line)}
+.closed-matrix-heading span{padding:9px 5px;text-align:center;color:var(--bs-forest);font-size:11px;font-weight:750}
+.closed-matrix-heading span:first-child{text-align:left}
+.closed-choice-cell{display:flex;align-items:center;justify-content:center;min-height:42px;cursor:pointer}
+.closed-choice-cell input{width:19px;height:19px;accent-color:var(--bs-forest);cursor:pointer}
+.answer-option-text{display:none}
 .answer-options{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
 .answer-option{display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:7px;border:1px solid var(--bs-line);border-radius:8px;background:#fff;color:var(--bs-ink);font-size:12px;font-weight:750;cursor:pointer}
 .answer-option:has(input:checked){border-color:var(--bs-moss);background:#edf4e9;color:var(--bs-forest);box-shadow:inset 0 0 0 1px var(--bs-moss)}
@@ -118,7 +125,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:900px){.exam-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.exam-intro{grid-template-columns:1fr;gap:13px}.dataset-stat{justify-content:flex-start}.dataset-stat div{text-align:left}.exam-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.context-navigation{padding:13px}.answer-options{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}}
-@media(max-width:440px){.exam-filter-grid{grid-template-columns:1fr}.exam-filters{padding:14px}.question-item{padding:12px}.context-nav button{padding:7px 9px}.context-nav .nav-label{max-width:110px}.exam-field select,.exam-field input,.closed-response-row select,.answer-panel textarea,.answer-letter-entry input{font-size:16px}.closed-response-row select{min-height:44px}.answer-options .answer-option,.answer-actions button,.exam-filter-footer button,.context-nav button{min-height:44px}}
+@media(max-width:440px){.exam-filter-grid{grid-template-columns:1fr}.exam-filters{padding:14px}.question-item{padding:12px}.context-nav button{padding:7px 9px}.context-nav .nav-label{max-width:110px}.exam-field select,.exam-field input,.answer-panel textarea{font-size:16px}.answer-options .answer-option,.answer-actions button,.exam-filter-footer button,.context-nav button{min-height:44px}}
 </style>
 </head>
 <body class="exam-page">
@@ -343,23 +350,22 @@ function renderQuestion(q,index){
  let answerUI="";
  if(isMcq){
   let choices="";
-  if(q.options&&q.options.length){
-   choices=q.options.map(option=>{
-    const letter=String(option.letter||"").toUpperCase();
-    const text=option.text|| (option.option_type==="afbeelding"?"Afbeelding in de opgave":"");
-    return '<label class="answer-option"><input type="radio" name="answer-'+esc(q.id)+'" value="'+esc(letter)+'" data-choice-radio '+(answer.choice===letter?"checked":"")+'><span class="answer-option-letter">'+esc(letter)+'</span><span class="answer-option-text">'+esc(text)+'</span></label>';
-   }).join("");
-  }else{
-   choices='<label class="answer-letter-entry">Antwoordletter <input type="text" maxlength="1" autocomplete="off" placeholder="A–F" value="'+esc(answer.choice||"")+'" data-choice-text></label>';
+   if(q.options&&q.options.length){
+    choices=q.options.map(option=>{
+     const letter=String(option.letter||"").toUpperCase();
+     return '<label class="answer-option" aria-label="Antwoord '+esc(letter)+'"><input type="radio" name="answer-'+esc(q.id)+'" value="'+esc(letter)+'" data-choice-radio '+(answer.choice===letter?"checked":"")+'><span class="answer-option-letter">'+esc(letter)+'</span></label>';
+    }).join("");
+   }else{
+    choices=["A","B","C","D"].map(letter=>'<label class="answer-option" aria-label="Antwoord '+letter+'"><input type="radio" name="answer-'+esc(q.id)+'" value="'+letter+'" data-choice-radio '+(answer.choice===letter?"checked":"")+'><span class="answer-option-letter">'+letter+'</span></label>').join("");
   }
   answerUI='<section class="answer-panel"><h4>Kies je antwoord</h4><div class="answer-options" role="group" aria-label="Antwoordmogelijkheden bij vraag '+Number(q.number)+'">'+choices+'</div><div class="answer-feedback" data-feedback '+(answer.choice?"":"hidden")+'></div><div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(answer.choice?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">'+(q.correctAnswerLetter?"Je keuze wordt automatisch gecontroleerd.":"Je keuze wordt opgeslagen; vergelijk met het antwoordmodel.")+'</span></div>'+answerModelMarkup(q)+'</section>';
  }else{
   const structuredClosed=isClosed&&q.closedAnswerForm&&Number.isInteger(q.closedAnswerItemCount)&&q.closedAnswerItemCount>0;
   const choices=structuredClosed?q.closedAnswerForm.split(/\s\/\s/):[];
   const saved=Array.isArray(answer.response)?answer.response:[];
-  const responseMarkup=structuredClosed
-   ?'<div class="closed-response-list" role="group" aria-label="Antwoorden per genummerde uitspraak">'+Array.from({length:q.closedAnswerItemCount},(_,i)=>'<div class="closed-response-row"><label for="closed-'+esc(q.id)+'-'+(i+1)+'">Nummer '+(i+1)+'</label><select id="closed-'+esc(q.id)+'-'+(i+1)+'" data-closed-response aria-label="Antwoord voor nummer '+(i+1)+'"><option value="">Kies een antwoord</option>'+choices.map(choice=>'<option value="'+esc(choice)+'" '+(saved[i]===choice?"selected":"")+'>'+esc(choice)+'</option>').join("")+'</select></div>').join("")+'</div>'
-   :'<textarea data-response placeholder="'+esc(isClosed&&q.closedAnswerForm?"Antwoordvorm: "+q.closedAnswerForm:"Noteer hier je antwoord voordat je het antwoordmodel opent…")+'">'+esc(typeof answer.response==="string"?answer.response:"")+'</textarea>';
+   const responseMarkup=structuredClosed
+    ?'<div class="closed-response-list" role="group" aria-label="Antwoordmatrix" style="--choice-count:'+choices.length+'"><div class="closed-matrix-heading"><span>Onderdeel</span>'+choices.map(choice=>'<span>'+esc(choice)+'</span>').join("")+'</div>'+Array.from({length:q.closedAnswerItemCount},(_,i)=>'<div class="closed-response-row" data-closed-response data-row-index="'+i+'"><span class="closed-row-label">Nummer '+(i+1)+'</span>'+choices.map(choice=>'<label class="closed-choice-cell" aria-label="Nummer '+(i+1)+': '+esc(choice)+'"><input type="radio" name="closed-'+esc(q.id)+'-'+(i+1)+'" data-closed-choice value="'+esc(choice)+'" '+(saved[i]===choice?"checked":"")+'></label>').join("")+'</div>').join("")+'</div>'
+    :'<textarea data-response placeholder="'+esc(isClosed&&q.closedAnswerForm?"Antwoordvorm: "+q.closedAnswerForm:"Noteer hier je antwoord voordat je het antwoordmodel opent…")+'">'+esc(typeof answer.response==="string"?answer.response:"")+'</textarea>';
   const hint=structuredClosed?'<p class="answer-hint">Kies voor ieder genummerd onderdeel één antwoord.</p>':(isClosed&&q.closedAnswerForm?'<p class="answer-hint">Antwoordvorm: '+esc(q.closedAnswerForm)+'</p>':"");
   answerUI='<section class="answer-panel"><h4>'+(isClosed?"Jouw antwoord · gesloten vraag":"Jouw antwoord")+'</h4>'+hint+responseMarkup+'<div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(questionAnswered(q)?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">Het antwoordmodel wordt zichtbaar nadat je alle onderdelen hebt ingevuld.</span></div>'+answerModelMarkup(q)+'</section>';
  }
@@ -372,7 +378,7 @@ function renderQuestion(q,index){
  const images=(q.questionImages||[]).map((item,i)=>'<a class="fragment-image-link" href="'+esc(item.url)+'" target="_blank" rel="noopener" aria-label="Open vraagfragment op ware grootte"><img src="'+esc(item.url)+'" alt="Origineel examenfragment bij '+esc(q.level.toUpperCase())+' '+q.year+' tijdvak '+q.period+', vraag '+q.number+(q.questionImages.length>1?", deel "+(i+1):"")+'" loading="lazy"></a>').join("");
  const imageLinks=(q.questionImages||[]).map(item=>'<a href="'+esc(item.url)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a>').join(" · ");
  const pageText=q.sourcePages?.length?"Bronpagina"+(q.sourcePages.length===1?" ":"'s ")+q.sourcePages.join(", "):"Oorspronkelijk vraagfragment";
- return '<article class="question-item" data-question-id="'+esc(q.id)+'" data-type="'+esc(q.interactionType)+'" data-level="'+esc(q.level)+'" data-year="'+q.year+'" data-period="'+q.period+'" data-theme="'+esc(c.theme||"")+'" data-concept="'+esc(c.concept||"")+'">'+
+ return '<article class="question-item" data-sequence-kind="question" data-question-id="'+esc(q.id)+'" data-type="'+esc(q.interactionType)+'" data-level="'+esc(q.level)+'" data-year="'+q.year+'" data-period="'+q.period+'" data-theme="'+esc(c.theme||"")+'" data-concept="'+esc(c.concept||"")+'">'+
   '<div class="question-heading"><h3>Vraag '+Number(q.number)+'</h3><span class="question-points">'+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+'</span></div>'+
   tags+'<figure class="question-fragment">'+images+'<figcaption>Examenopgave · '+esc(q.level.toUpperCase())+' '+q.year+' · tijdvak '+q.period+' · '+esc(pageText)+(imageLinks?' · '+imageLinks:'')+'</figcaption></figure>'+
   '<div class="question-source">'+sourceLinks(q)+'</div>'+answerUI+'</article>';
@@ -388,16 +394,34 @@ function render(){
  const group=state.filteredGroups[state.currentIndex],index=state.currentIndex+1;
  const pages=unique(group.context.source_pages||[]);
  const meta='<div class="context-meta"><span>'+esc(group.level.toUpperCase())+'</span><span>'+group.year+'</span><span>Tijdvak '+group.period+'</span><span class="context-count">'+group.questions.length+' relevante '+(group.questions.length===1?"vraag":"vragen")+'</span>'+(pages.length?'<span>Bronpagina'+(pages.length===1?" ":"’s ")+pages.join(", ")+'</span>':"")+'</div>';
- const contextImages=(group.context.fragments||[]).map((fragment,i)=>'<figure class="context-fragment"><a class="fragment-image-link" href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener" aria-label="Open contextafbeelding op ware grootte"><img src="'+esc(fragment.imageUrl)+'" alt="Context bij '+esc(group.context.title)+'" loading="lazy"></a><figcaption>'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></figcaption></figure>').join("");
+  const contextFragments=group.context.fragments||[];
+  const emittedFragments=new Set();
+  const sequence=[];
+  const leadingFragments=[];
+  for(const question of group.questions){
+   for(const [fragmentIndex,fragment] of contextFragments.entries()){
+    if(emittedFragments.has(fragmentIndex))continue;
+    if((fragment.questionNumbers||[]).map(Number).includes(Number(question.number))){
+     emittedFragments.add(fragmentIndex);
+     sequence.push('<figure class="context-fragment" data-sequence-kind="context" data-fragment-id="'+esc(fragment.id||fragmentIndex)+'" data-before-question="'+Number(question.number)+'"><a class="fragment-image-link" href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener" aria-label="Open contextafbeelding op ware grootte"><img src="'+esc(fragment.imageUrl)+'" alt="Context bij '+esc(group.context.title)+'" loading="lazy"></a><figcaption>'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></figcaption></figure>');
+    }
+   }
+   sequence.push(renderQuestion(question));
+  }
+  for(const [fragmentIndex,fragment] of contextFragments.entries()){
+   if(emittedFragments.has(fragmentIndex))continue;
+   leadingFragments.push('<figure class="context-fragment" data-sequence-kind="context" data-fragment-id="'+esc(fragment.id||fragmentIndex)+'"><a class="fragment-image-link" href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener" aria-label="Open contextafbeelding op ware grootte"><img src="'+esc(fragment.imageUrl)+'" alt="Context bij '+esc(group.context.title)+'" loading="lazy"></a><figcaption>'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></figcaption></figure>');
+  }
+  sequence.unshift(...leadingFragments);
+  const contentSequence=sequence.join("");
  const opgavenDocument=(group.sourceDocuments||[]).find(document=>document.type==="opgaven");
  const contextPageLinks=opgavenDocument?(pages.length?pages.map(page=>'<a href="'+esc(opgavenDocument.url+"#page="+page)+'" target="_blank" rel="noopener">Volledige examenpagina '+page+' ↗</a>').join('<span aria-hidden="true">·</span>'):'<a href="'+esc(opgavenDocument.url)+'" target="_blank" rel="noopener">Volledig opgavenboekje (PDF) ↗</a>'):"";
  const contextSourceLabel=pages.length?"Volledige contextpagina’s:":"Volledige examenbron:";
  const contextSourceMarkup=contextPageLinks?'<div class="context-source-links"><span>'+contextSourceLabel+'</span>'+contextPageLinks+'</div>':"";
- const questions=group.questions.map(renderQuestion).join("");
  const contextNumber=Number((group.id.match(/-context-(\d+)$/)||[])[1]||index);
  const contextDescription=group.context.description?'<p class="context-description">'+esc(group.context.description)+'</p>':"";
  const contextKicker=group.level.toUpperCase()+" · "+group.year+" · Tijdvak "+group.period+" · Opgave "+contextNumber;
- $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'"><header class="context-group-heading"><div class="context-kicker">'+esc(contextKicker)+'</div><h2>'+esc(group.context.title)+'</h2>'+contextDescription+meta+'</header><div class="context-fragments">'+contextImages+'</div>'+contextSourceMarkup+'<div class="group-questions">'+questions+'</div></article>';
+  $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'"><header class="context-group-heading"><div class="context-kicker">'+esc(contextKicker)+'</div><h2>'+esc(group.context.title)+'</h2>'+contextDescription+meta+'</header>'+contextSourceMarkup+'<div class="group-content-sequence">'+contentSequence+'</div></article>';
  bindQuestionControls(group);updateDotStates();
 }
 function scrollToContextStart(){
@@ -435,12 +459,12 @@ function bindQuestionControls(group){
    });
    setFeedback(q,card);
   }else{
-   const closedSelects=[...card.querySelectorAll("[data-closed-response]")];
-   if(closedSelects.length){
-    const collect=()=>closedSelects.map(select=>select.value);
-    closedSelects.forEach(select=>select.addEventListener("change",()=>{
-     saveAnswer(q.id,{type:"gesloten",response:collect()});updateModelButton(q,card);updateProgress();updateDotStates();
-    }));
+    const closedRows=[...card.querySelectorAll("[data-closed-response]")];
+    if(closedRows.length){
+     const collect=()=>closedRows.map(row=>row.querySelector("[data-closed-choice]:checked")?.value||"");
+     closedRows.forEach(row=>row.querySelectorAll("[data-closed-choice]").forEach(input=>input.addEventListener("change",()=>{
+      saveAnswer(q.id,{type:"gesloten",response:collect()});updateModelButton(q,card);updateProgress();updateDotStates();
+     })));
    }else{
     const textarea=card.querySelector("[data-response]");
     textarea.addEventListener("input",()=>{
