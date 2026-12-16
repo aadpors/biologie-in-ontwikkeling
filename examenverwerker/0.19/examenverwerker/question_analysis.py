@@ -408,6 +408,10 @@ def _detect_classification_answer_options(text: str) -> list[dict[str, str]]:
     # kleiner of gelijk gebleven. Herken dit alleen bij een genummerde
     # opdracht die expliciet vraagt het oordeel achter ieder nummer te noteren.
     if _is_numbered_classification_instruction(compact):
+        direction_change = re.search(r"\\b(?:laten\\s+)?stijgen\\b.{0,120}\\b(?:laten\\s+)?dalen\\b", compact, re.IGNORECASE)
+        if direction_change:
+            return [{"letter": "A", "text": "stijgen"}, {"letter": "B", "text": "dalen"}]
+
         volume_change = re.search(
             r"\bgroter\b.{0,180}\bkleiner\b.{0,220}"
             r"\bgelijk\b\s+(?:is\s+)?gebleven\b",
