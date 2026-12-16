@@ -594,7 +594,7 @@ window.BioScopeExam={
  getCurrentGroup:()=>state.filteredGroups[state.currentIndex]||null,
  getFilteredGroups:()=>state.filteredGroups.map(group=>({id:group.id,examId:group.examId,title:group.context.title,contextFragmentCount:(group.context.fragments||[]).length,questionIds:group.questions.map(q=>q.id),questionNumbers:group.questions.map(q=>q.number),questionImageCounts:group.questions.map(q=>(q.questionImages||[]).length),types:group.questions.map(q=>q.interactionType),themes:group.questions.map(q=>q.classification.theme),concepts:group.questions.map(q=>q.classification.concept),sourcePages:group.context.source_pages||[]}))
 };
-async function startLearnerPractice(){await loadDataset();await initializeLearnerAccount();}
+async function startLearnerPractice(){await initializeLearnerAccount();await loadDataset();}
 startLearnerPractice();
 </script>
 <script type="module" src="./assets/site-analytics.js"></script>
