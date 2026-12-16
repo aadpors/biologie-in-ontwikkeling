@@ -1409,6 +1409,7 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
         self.assertNotIn("analysis-crop-selection", app_css)
         self.assertNotIn("analysis-crop-crosshair", app_css)
         self.assertIn("data-option-count", app_js)
+        self.assertIn("cards.forEach(card => renderOptionRows", app_js)
         self.assertIn("Alleen labels en aantal worden opgeslagen", app_js)
         self.assertIn("if (reviewed) reviewed.checked = false;", app_js)
         self.assertIn("data-option-revision", app_js)
