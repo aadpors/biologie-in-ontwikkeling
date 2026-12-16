@@ -30,8 +30,8 @@ assert.doesNotThrow(()=>new Function(script),"Oefenmodule-script moet syntactisc
 assert.match(migration,/create table if not exists public\.bioscope_learner_profiles/);
 assert.match(migration,/create table if not exists public\.bioscope_learner_progress/);
 assert.match(migration,/touch_learner_progress_updated_at/);
-assert.match(migration,/as \\$learner_progress_timestamp\\$/);
-assert.match(migration,/\\$learner_progress_timestamp\\$;/);
+assert.match(migration,/as \$learner_progress_timestamp\$/);
+assert.match(migration,/\$learner_progress_timestamp\$;/);
 assert.match(migration,/before insert or update on public\.bioscope_learner_progress/);
 assert.match(migration,/enable row level security/i);
 assert.match(migration,/user_id = \(select auth\.uid\(\)\)/);
