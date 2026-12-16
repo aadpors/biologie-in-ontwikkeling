@@ -1,3 +1,13 @@
+# Examenverwerker 0.19.49
+
+## 0.19.49 — errata als volwaardig examendocument
+- Ondersteun officiële erratumbestanden met suffix \`-o-E\` en groepeer ze met het bijbehorende opgavenbestand.
+- Lees de tekstlaag van het erratum na de context- en vraagfragmentselecties en herken expliciete instructies om vragen over te slaan of door te strepen.
+- Toon de bronpassage en voorgestelde uitsluitingen in een afzonderlijke controlefase; onduidelijke tekst wordt niet automatisch toegepast.
+- Bewaar de originele PDF en de oorspronkelijke vraagfragmenten ongewijzigd. Leg de bevestigde uitsluitingen met bronhash vast in de examenworkflow.
+- Sluit bevestigde vragen uit van de gepubliceerde oefendataset en verwijder ze ook uit contextgroepen die daardoor leeg worden.
+- Voeg regressietests toe voor officiële bestandsherkenning, PDF-uitlezing, bundeling, API-validatie en de publicatiebouwer.
+
 # Examenverwerker 0.19.48
 
 ## 0.19.48 — één verwerkingsroute voor BioScope
