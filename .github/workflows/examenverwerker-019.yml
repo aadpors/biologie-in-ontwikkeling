@@ -1,5 +1,5 @@
 # Regression suite includes label-only multiple choice and bold closed categories.
-# CI voor de zelfstandige, versiegebonden Examenverwerker 0.19.
+# CI voor de zelfstandige, versiegebonden Examenverwerker 0.20 (broncode-map 0.19 behouden).
 #
 # De workflow draait bij wijzigingen aan deze versie-map en bewaakt zowel
 # de vaste ontwikkelbranch als main; fouten in de ontwikkelbranch worden zo
@@ -9,7 +9,7 @@
 # de Python-backend als de browsercode. De Windows-job start bovendien de
 # echte start-test.bat, zodat niet alleen losse Python-tests maar ook de
 # portable Windows-startprocedure wordt gecontroleerd.
-name: Examenverwerker 0.19
+name: Examenverwerker 0.20
 
 on:
   pull_request:
@@ -97,7 +97,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: examenverwerker-019-diagnostics
+          name: examenverwerker-020-diagnostics
           path: ${{ runner.temp }}/exam-diagnostic/
           if-no-files-found: warn
           retention-days: 7
