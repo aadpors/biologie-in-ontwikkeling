@@ -930,6 +930,22 @@ def detect_visual_answer_options(image_paths: list[str | Path]) -> list[dict[str
     return best
 
 
+def _detect_bold_classification_options(text: str, bold_text: str) -> list[dict[str, str]]:
+    """Extract short, separated bold categories as a cautious supplementary signal."""
+    stopwords = {"noteer", "schrijf", "vermeld", "geef", "zet", "nummers", "nummer", "onder", "elkaar", "erachter", "betreffende", "bijbehorende", "proces", "processen", "kenmerk", "kenmerken", "de", "het", "een", "of", "en", "bij", "per", "zal", "laten", "wordt", "zijn", "is"}
+    candidates = []
+    for line in _normalise_lines(str(bold_text or "")):
+        pieces = re.split(r"\s*(?:/|;|\||•)\s*|\s+of\s+", line, flags=re.IGNORECASE)
+        for piece in pieces:
+            value = re.sub(r"^[\W\d_]+|[\W\d_]+$", "", piece).strip()
+            if 2 <= len(value) <= 60 and len(value.split()) <= 6 and value.casefold() not in stopwords:
+                if value.casefold() not in {item.casefold() for item in candidates}:
+                    candidates.append(value)
+    if not 2 <= len(candidates) <= 6:
+        return []
+    return [{"letter": chr(65 + i), "text": value} for i, value in enumerate(candidates)]
+
+
 def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
     """Maak per vraag een bewerkbaar voorstel, gekoppeld aan de afbeelding."""
     questions = []
