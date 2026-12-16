@@ -42,6 +42,10 @@ assert.doesNotThrow(()=>new Function(script),"Oefenmodule-script moet syntactisc
 
 assert.match(migration,/create table if not exists public\.bioscope_learner_profiles/);
 assert.match(migration,/create table if not exists public\.bioscope_learner_progress/);
+assert.match(migration,/user_id uuid primary key references auth\.users\(id\) on delete cascade/);
+assert.match(migration,/user_id uuid not null references auth\.users\(id\) on delete cascade/);
+assert.match(migration,/self_score between 0 and 100/);
+assert.match(migration,/char_length\(question_id\) between 1 and 180/);
 assert.match(migration,/touch_learner_progress_updated_at/);
 assert.match(migration,/as \$learner_progress_timestamp\$/);
 assert.match(migration,/\$learner_progress_timestamp\$;/);
