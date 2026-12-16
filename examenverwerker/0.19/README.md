@@ -1,4 +1,6 @@
-# Examenverwerker 0.19
+# Examenverwerker 0.20.0 kandidaat
+
+Deze kandidaat is nog niet vrijgegeven; zie de changelog en handover voor validatiestatus.
 
 ## Enige verwerkingsroute voor BioScope
 
