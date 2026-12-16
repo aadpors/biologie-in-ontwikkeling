@@ -29,7 +29,7 @@ assert.match(html,/const pending=readLearnerPending\(\);for\(const \[id,row\] of
 assert.match(html,/zonder leerlingcode en pincode kan je profiel niet worden hersteld/);
 assert.match(html,/queueLearnerProgressSync\(id\)/);
 assert.match(html,/async function mergeGuestPracticeIntoLearner\(\)/);
-assert.match(html,/signInLearner\(code,pin,true\)/);
+assert.match(html,/await signInLearner\(code,pin\);/);
 assert.match(html,/signInLearner\(code,pin,preserveGuest=false\)/);
 assert.match(html,/async function startLearnerPractice\(\)/);
 assert.doesNotMatch(html,/student.?number.*password/i);
