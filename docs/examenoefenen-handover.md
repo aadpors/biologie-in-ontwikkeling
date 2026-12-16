@@ -355,3 +355,14 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 - Correctiecommit: `47ddd5ceca7d8c8b66a7e549912fb5107555e46a`.
 - Nog open: legacy tests/API die MC-optietekst en optiebeelden eisen moeten worden omgezet naar de afgesproken contracten; tests van crop-/crosshair-editor moeten toetsen dat deze controls uit de nieuwe MC-UI verdwenen zijn en dat het oorspronkelijke vraagbeeld met labels/aantal behouden blijft. Ook oude opslagpayloads, stap-4 typewissel en echte examendiagnose moeten worden gecontroleerd.
 - Nieuwe CI-run op de actuele branch-head afwachten; nog geen Windows-pakket of merge.
+
+
+### 16 december 2026 — legacy tests aangepast aan 0.20 MC-contract
+
+- MC-detectietests aangepast: herkenning van inline/separate A-Z labels blijft, maar tests verwachten niet langer OCR-/PDF-antwoordtekst in option objects. Numerieke en gestapelde breukopties worden eveneens als labels geretourneerd; de volledige antwoordinhoud blijft in de originele vraagafbeelding.
+- Examencase voor beeld-MC aangepast: de analyse maakt geen automatische optie-crops meer en levert alleen A-D labels. De oude crop-helper mag als losse legacy functie in de codebase blijven, maar wordt niet meer door analyse of stap 4 aangeroepen.
+- Stap-4 regressietests toetsen nu het count/labels-only UI en de afwezigheid van crosshair-/crop-controls.
+- Backend-validatietests aangepast: legacy MC payloads met tekst, afbeelding of ongeldige externe image URL worden genormaliseerd naar alleen labels; lege optie-inhoud is geen fout meer voor MC. Het aantal opeenvolgende labels en de expliciete review blijven wel gevalideerd.
+- MC-labelreeks krijgt in `detect_options()` voorrang boven semantische categorieën wanneer de tekst ook echte letteropties bevat, zodat tabellen met A-F-combinaties niet worden teruggebracht tot een antwoordpaar uit de vraagstam. Zonder letterreeks blijven gesloten categorieën herkenbaar.
+- Commits op branch: `82ff5d960c957d277c4431654ca9350df5014663` (detectievoorrang), `0b4abb1be2f3619f04d624f791e8676e3613080b` (MC-detectietests), `8eb621a73e2388eab9e0624c96da74878e9e68d3` / `d0ba2fc6a1114ec53a9358b9ab17c46ea04b9c54` (examencase tests), `0b49fe2c7561a3450500a5aa82d2e746e2367560` (step-four UI tests), `fe0ad52106f6badc188afd8b96b202c26ea36752` (legacy payload tests).
+- De CI van deze laatste headcommit moet nog worden afgewacht. Geen release/merge; geen main/live of datasetwijziging.
