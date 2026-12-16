@@ -60,6 +60,11 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 - Geen profiel is nodig om de bestaande oefenmodule te gebruiken.
 - Accountverwijderen is beschikbaar met bevestiging.
 
+## Omgevingscontrole
+
+- Supabase MCP toont momenteel alleen project `xhlkjruauimxrjyvqiac` (`biologie-in-ontwikkeling`), de actieve productieomgeving. Er is geen aparte testproject zichtbaar; daarom is de migratie niet uitgevoerd en zijn de Edge Functions niet uitgerold.
+- Security advisors op de bestaande productieomgeving melden bestaande waarschuwingen voor drie SECURITY DEFINER docent-oefenset-RPC's, enkele docent-oefenset-RLS-policies die ook anonieme sessies toelaten, en uitgeschakelde bescherming tegen gelekte wachtwoorden. Dit zijn bestaande projectwaarschuwingen, geen bevindingen op de nog niet uitgerolde leerlingprofieltabellen. Niet gewijzigd tijdens deze taak.
+
 ## Nog te doen vóór productie
 
 1. De echte Auth-, RLS- en synchronisatieflows tegen een geïsoleerde Supabase-testomgeving testen: registratie, foutieve pincode, login op tweede apparaat/browser, offline queue, accountwissel, verwijdering en cross-account-isolatie.
