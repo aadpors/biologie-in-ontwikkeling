@@ -199,7 +199,7 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
             {"letter": "B", "text": "ongeslachtelijke voortplanting"},
         ]
 
-        self.assertEqual(detect_options(text), [])
+        self.assertEqual(detect_options(text), expected)
         self.assertEqual(detect_closed_answer_options(text), expected)
         self.assertEqual(
             detect_closed_answer_form(text),
