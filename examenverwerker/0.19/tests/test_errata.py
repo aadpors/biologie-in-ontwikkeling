@@ -121,8 +121,12 @@ class ErratumWorkflowTests(unittest.TestCase):
         })
         main.STORE.complete_step(exam_id, "opgaven_fragments", {"expected_question_numbers": [1]})
         main.STORE.complete_step(exam_id, "snippets", {"reviewed": True})
+        exam = main.STORE.get_exam(exam_id)
+        erratum_document = next(item for item in exam["documents"] if item["filename"] == "erratum.pdf")
         response = self.client.post(f"/api/exams/{exam_id}/steps/erratum/complete", json={
-            "reviewed": True, "excluded_question_numbers": [2]
+            "reviewed": True,
+            "excluded_question_numbers": [2],
+            "source_document_sha256": erratum_document["sha256"],
         })
         self.assertEqual(response.status_code, 422)
 
