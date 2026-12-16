@@ -1049,8 +1049,8 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
         if points is not None and (not isinstance(points, int) or not 0 <= points <= 20):
             raise ValueError(f"Ongeldig maximumaantal punten bij vraag {number}.")
         options = item.get("options", [])
-        if not isinstance(options, list) or len(options) > 6:
-            raise ValueError(f"Ongeldige of dubbel genummerde antwoordopties bij vraag {number}.")
+        if not isinstance(options, list) or len(options) > 26:
+            raise ValueError(f"Ongeldige of dubbel genummerde antwoordlabels bij vraag {number}.")
 
         # Een antwoordoptie kan uitsluitend uit een afbeelding bestaan
         # (bijvoorbeeld vier grafieken of respirogrammen), uitsluitend uit
@@ -1061,12 +1061,15 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
         cleaned_options: list[dict[str, Any]] = []
         option_letters: set[str] = set()
         for option in options:
-            if not isinstance(option, dict) or option.get("letter") not in list("ABCDEF"):
+            if not isinstance(option, dict) or option.get("letter") not in list("ABCDEFGHIJKLMNOPQRSTUVWXYZ"):
                 raise ValueError(f"Ongeldige antwoordoptie bij vraag {number}.")
             letter = option["letter"]
             if letter in option_letters:
                 raise ValueError(f"Dubbele antwoordletter {letter} bij vraag {number}.")
             option_letters.add(letter)
+            if question_type == "meerkeuze":
+                cleaned_options.append({"letter": letter})
+                continue
 
             text_value = option.get("text", "")
             image_data = option.get("image_data")
@@ -1089,6 +1092,11 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
                 "option_type": option_type,
                 **({"image_data": image_data} if image_data else {}),
             })
+
+        if question_type == "meerkeuze" and cleaned_options:
+            letters = [option["letter"] for option in cleaned_options]
+            if letters != list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")[:len(letters)]:
+                raise ValueError(f"Meerkeuzevraag {number} moet opeenvolgende labels vanaf A hebben.")
 
         closed_answer_form = item.get("closed_answer_form")
         if closed_answer_form is not None:
