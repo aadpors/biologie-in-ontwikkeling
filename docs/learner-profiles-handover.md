@@ -45,7 +45,7 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 
 - Maakt via Supabase Auth een bevestigd account met een intern, niet-bezorgbaar e-mailadres aan.
 - De leerlingcode wordt cryptografisch willekeurig gegenereerd.
-- De pincode wordt door Supabase Auth gehasht opgeslagen; nooit als profielveld.
+- De pincode wordt door Supabase Auth gehasht opgeslagen; nooit als profielveld. Het accounttype `learner` staat in server-beheerde `app_metadata`, niet in door gebruikers wijzigbare `user_metadata`.
 - Service-role secrets blijven uitsluitend server-side.
 - Alleen bekende BioScope- en lokale ontwikkelorigins worden toegelaten.
 
