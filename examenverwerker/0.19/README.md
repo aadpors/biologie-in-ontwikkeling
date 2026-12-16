@@ -17,6 +17,14 @@ De lokale SQLite-database en examenbestanden staan in de gedeelde map `data` naa
 
 **Veilige eerste test:** laat de bestaande installatie en de bestaande lokale gegevensmap onaangeroerd. Synchroniseer daarin eerst alle lokale wijzigingen naar GitHub en sluit de applicatie. Test daarna in een afzonderlijke hoofdmap, zodat ook de lokale SQLite-database gescheiden blijft. Controleer of alle examens, bron-PDF's en voortgang uit de remote momentopname zijn hersteld. Verwijder of overschrijf de oude installatie pas nadat die controle is geslaagd. Start nooit twee versies tegelijk wanneer zij dezelfde map `data` delen.
 
+## Errata bij examenopgaven
+
+Een erratum kan bij de overige PDF's van een nieuw examen worden geüpload. Het officiële suffix \`-o-E\` (bijvoorbeeld \`VW-1018-a-19-1-o-E.pdf\`) wordt als documenttype **Erratum** herkend en bij hetzelfde examen gegroepeerd; het wordt niet als tweede opgavenbestand verwerkt.
+
+Na de selectie en controle van de vraag- en contextfragmenten leest de applicatie de tekstlaag van het erratum. Herkenbare instructies, zoals een vraag die moet worden overgeslagen of doorgestreept, worden met de bijbehorende bronpassage voorgesteld. De docent bevestigt welke bestaande vragen vervallen. Als geen eenduidige instructie kan worden herkend, wordt niets automatisch uitgesloten en kan de selectie handmatig worden gecontroleerd.
+
+De oorspronkelijke erratum-PDF en de vraagfragmenten blijven ongewijzigd. De bevestigde uitsluitingen worden met de hash van het bronbestand in de workflow opgeslagen. De publicatiebouwer laat die vragen weg uit de oefenmodule en past ook de bijbehorende contextgroepen aan. De vraag blijft wel in de oorspronkelijke bron- en verwerkingsadministratie beschikbaar.
+
 ## Thema- en eindtermrubricering
 
 Na de aanvullende controles krijgt iedere vraag een verplichte koppeling aan een Bioscope-thema, een concept en een eindterm uit de syllabus die bij niveau en examenjaar hoort. Voor 2023–2026 worden de bestaande gecontroleerde koppelingen bij de eerste start overgezet. Voor andere syllabusjaren wordt uitsluitend een expliciet vastgelegde, gecontroleerde taxonomie gebruikt. Voor nieuwe examens doet de applicatie daarnaast een voorzichtige trefwoordsuggestie op basis van het antwoordmodel en de antwoordopties. Een suggestie wordt zichtbaar als voorstel, nooit als gecontroleerde rubricering. De docent controleert en bevestigt alle vragen; zonder volledige rubricering kan een examen niet worden gepubliceerd. Een ontbrekende taxonomie wordt niet automatisch ingevuld of gegokt.
