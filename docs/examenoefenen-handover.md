@@ -317,3 +317,12 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 - Nieuwe tests `test_020_label_only_and_bold_categories.py` dekken A-D/A-G labels-only, geen non-consecutive reeks, bold slash/of categorieën, open-instructiebescherming en validatie zonder MC-tekst.
 
 **Nog niet gevalideerd:** Python- en frontendtests, UI-interactie bij vraagtypewissel, oude opgeslagen analysegegevens / docentcorrecties, datasetbuild en Windows portable build. Version bump en changelog volgen pas na deze controles. Geen package of releaseclaim.
+
+
+### 2026-12-16 — 0.20 eerste implementatie klaar voor CI-review
+
+- Selectieve wijzigingen zijn nu daadwerkelijk op de schone `main`-afgeleide branch aangebracht in `question_analysis.py`, `question_fragments.py`, `main.py` en `static/app.js`. De testsuite `test_020_label_only_and_bold_categories.py`, versie `0.20.0`, changelog, README en workflowlabel zijn toegevoegd/ bijgewerkt.
+- MC-analyse geeft labelobjecten zonder `text`; servervalidatie accepteert labels A-Z en controleert een aaneengesloten reeks vanaf A. MC-optie-inhoud/afbeeldingsdata wordt in de validatie niet behouden. UI heeft een 2-26 aantalveld en houdt gesloten categorievelden apart.
+- Bold-span extractie toegevoegd voor reguliere PDF-fragmenten en gestitchte selecties; categorieën zijn aanvullend en alleen bij genummerde classificatie-instructies kunnen ze type gesloten ondersteunen.
+- Nu eerst GitHub CI laten uitvoeren. Voor echte gereedmelding zijn daarnaast de relevante oude opgeslagen analyse-/reviewrecords, typewissel in stap 4, publicatiebuilder, oefenmodule, regressies en Windows portable package nodig. Er is nog geen pakket uitgebracht.
+- Branch bevat geen niet-gerelateerde homepage, beheeromgeving, leerlingaccount of oefensetfeatures; deze zijn bewust niet uit de oude PR overgenomen. PR #70 blijft ongemerged.
