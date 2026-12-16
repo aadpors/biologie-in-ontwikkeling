@@ -34,7 +34,7 @@ from .question_fragments import (generate_question_fragments, build_stitched_exa
                                   _map_cv_cleaned_row_to_source, _map_cv_source_row_to_cleaned,
                                   propose_stitched_question_selections, normalise_stitched_selections,
                                   cv_content_end_page, cv_model_start,
-                                  trim_bottom_whitespace)
+                                  trim_bottom_whitespace, _scripted_pdf_bold_text)
 from .question_analysis import (analyse_questions, detect_closed_answer_form,
                                 detect_closed_answer_options, detect_visual_answer_options,
                                 _ocr_image_text, validate_question_analysis,
@@ -2150,6 +2150,7 @@ def _extract_stitched_selection_text(
     bottom: float,
     *,
     render_scale: float = 1.25,
+    bold_only: bool = False,
 ) -> str:
     """Haal de tekst op uit exact het geselecteerde gebied van de stitchafbeelding.
 
@@ -2222,7 +2223,7 @@ def _extract_stitched_selection_text(
 
             page = pdf[page_number - 1]
             clip = fitz.Rect(0, pdf_y0, page.rect.width, pdf_y1)
-            extracted = page.get_text("text", clip=clip, sort=True).strip()
+            extracted = (_scripted_pdf_bold_text(page, clip) if bold_only else page.get_text("text", clip=clip, sort=True)).strip()
             if extracted:
                 text_parts.append(extracted)
 
@@ -2500,6 +2501,9 @@ def _load_document_fragments(exam_id: str, document_type: str):
                         # opgeschoonde pixels terug naar de juiste PDF-regels.
                         "extracted_text": _extract_stitched_selection_text(
                             source_path, stitched_metadata["pages"], top, bottom
+                        ),
+                        "bold_text": _extract_stitched_selection_text(
+                            source_path, stitched_metadata["pages"], top, bottom, bold_only=True
                         ),
                         "reviewed": True,
                         "selection_id": selection.get("id"),
