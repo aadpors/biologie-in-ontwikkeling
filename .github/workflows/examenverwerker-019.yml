@@ -1,4 +1,4 @@
-# CI voor de zelfstandige, versiegebonden Examenverwerker 0.19.
+# CI voor Examenverwerker 0.20-kandidaat (bronmap 0.19 blijft voor portable compatibiliteit).
 #
 # De workflow draait bij wijzigingen aan deze versie-map en bewaakt zowel
 # de vaste ontwikkelbranch als main; fouten in de ontwikkelbranch worden zo
@@ -8,7 +8,7 @@
 # de Python-backend als de browsercode. De Windows-job start bovendien de
 # echte start-test.bat, zodat niet alleen losse Python-tests maar ook de
 # portable Windows-startprocedure wordt gecontroleerd.
-name: Examenverwerker 0.19
+name: Examenverwerker 0.20
 
 on:
   pull_request:
