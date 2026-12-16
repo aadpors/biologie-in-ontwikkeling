@@ -65,7 +65,7 @@ Deno.serve(async req => {
         email,
         password: pin,
         email_confirm: true,
-        user_metadata: { bioscope_account_type: "learner" }
+        app_metadata: { bioscope_account_type: "learner" }
       });
       if (!error && data.user) {
         createdUser = { id: data.user.id };
