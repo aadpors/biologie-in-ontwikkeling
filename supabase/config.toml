@@ -1,0 +1,4 @@
+project_id = "bioscope-practice-sets-test"
+
+[functions.bioscope-learner-accounts]
+verify_jwt = false
