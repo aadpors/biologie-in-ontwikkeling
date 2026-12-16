@@ -1398,22 +1398,21 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
         self.assertEqual([item["letter"] for item in question["options"]], ["A", "B"])
         self.assertEqual(question["options"][0]["image_data"], self.IMAGE)
 
-    def test_step_four_contains_real_image_crop_and_explicit_review_controls(self):
-        # Controleer dat de UI daadwerkelijk een selectiekader over de
-        # PDF-afbeelding gebruikt en de crop als antwoordoptie kan opslaan.
+    def test_step_four_uses_labels_only_for_mc_and_keeps_review_controls(self):
+        # MC-opties worden niet als losse afbeeldingen uitgesneden of opgeslagen.
+        # Het volledige vraagfragment blijft de bron voor de antwoordinhoud.
         static_dir = Path(main.__file__).resolve().parents[1] / "static"
         app_js = (static_dir / "app.js").read_text(encoding="utf-8")
         app_css = (static_dir / "app.css").read_text(encoding="utf-8")
-        self.assertIn("Afbeeldingsoptie uit deze pagina selecteren", app_js)
-        self.assertIn("drawImage(img", app_js)
-        self.assertIn("data-option-crop-existing", app_js)
-        self.assertIn("data-option-crop-segment", app_js)
-        self.assertIn("pointercancel", app_js)
+        self.assertNotIn("question-analysis/image-options", app_js)
+        self.assertNotIn("data-option-crop", app_js)
+        self.assertNotIn("analysis-crop-selection", app_css)
+        self.assertNotIn("analysis-crop-crosshair", app_css)
+        self.assertIn("data-option-count", app_js)
+        self.assertIn("Alleen labels en aantal worden opgeslagen", app_js)
         self.assertIn("if (reviewed) reviewed.checked = false;", app_js)
         self.assertIn("data-option-revision", app_js)
         self.assertIn('<section class="analysis-options-editor" aria-label="Antwoordopties van vraag ', app_js)
-        self.assertIn("analysis-crop-selection", app_css)
-        self.assertIn("analysis-option-preview", app_css)
         self.assertIn("final-answer-option-image", app_css)
         self.assertIn("final-answer-option-image", app_js)
         # Contextgroepkaarten in de rechter inspector moeten compact blijven.
@@ -1425,11 +1424,10 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
         self.assertIn("Gesloten antwoordalternatieven", app_js)
         self.assertIn("edgeZone = 48", app_js)
         self.assertIn("imageScroll.scrollTop += Math.max(2, 14 * intensity)", app_js)
-        # De aanvullingreview gebruikte exam zonder het eerst op te halen.
         main_py = Path(main.__file__).read_text(encoding="utf-8")
+        self.assertNotIn("question-analysis/image-options", main_py)
+        self.assertNotIn("detect_visual_answer_options", main_py)
         self.assertIn('exam = STORE.get_exam(exam_id)\n    if not exam:', main_py)
-        # De gecontroleerde CV-aanvulling moet als losse pagina-snippets
-        # beschikbaar worden in de definitieve snippetcontrole.
         self.assertIn('"cv_aanvulling": {"snippets": supplement_snippets}', main_py)
         self.assertIn("Snippets uit de CV-aanvulling", app_js)
         self.assertIn("result.cv_aanvulling?.snippets", app_js)
