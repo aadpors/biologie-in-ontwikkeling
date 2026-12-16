@@ -165,83 +165,29 @@ def _detect_stacked_fraction_options(lines: list[str]) -> list[dict[str, str]]:
 
 
 def detect_options(text: str) -> list[dict[str, str]]:
-    """Herken antwoordopties in de meest voorkomende PDF-tekstindelingen.
-
-    PDF-extractie is niet layoutvast: letters kunnen op een eigen regel
-    staan, opties kunnen achter elkaar op één regel staan of letters kunnen
-    tussen haakjes of met een dubbele punt zijn vormgegeven. Daarom combineren
-    we expliciete A-F-markeringen met een regelgerichte terugvaloptie. Een
-    voorstel wordt alleen geaccepteerd bij minimaal twee opeenvolgende opties
-    vanaf A.
-    """
-    if _is_repeated_binary_judgement(text):
+    """Herken opeenvolgende labels A-Z; antwoordinhoud blijft in de vraagafbeelding."""
+    normalised = str(text or "").replace("\r", "\n")
+    lines = _normalise_lines(normalised)
+    found: set[str] = set()
+    for line in lines:
+        match = re.fullmatch(r"\s*([A-Z])(?:[.)])?\s*", line, re.IGNORECASE)
+        if match:
+            found.add(match.group(1).upper())
+        else:
+            match = re.match(r"^\s*([A-Z])(?=\s+\S|[.):])", line, re.IGNORECASE)
+            if match:
+                found.add(match.group(1).upper())
+    marker_pattern = re.compile(r"(?<![A-Za-z0-9])(?:\(([A-Z])\)|([A-Z])\s*[.):])", re.IGNORECASE)
+    for match in marker_pattern.finditer(normalised):
+        found.add((match.group(1) or match.group(2)).upper())
+    labels = []
+    for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
+        if letter not in found:
+            break
+        labels.append(letter)
+    if len(labels) < 2:
         return []
-    normalised_text = text.replace("\r", "\n")
-    lines = _normalise_lines(normalised_text)
-    stacked_fractions = _detect_stacked_fraction_options(lines)
-    if stacked_fractions:
-        return stacked_fractions
-    found: dict[str, str] = {}
-
-    # Herken expliciete markeringen zoals 'A. tekst', '(A) tekst', 'A) tekst'
-    # en 'A: tekst'. Door tekst tussen opeenvolgende markeringen te nemen,
-    # blijven opties herkenbaar wanneer de PDF ze op één regel of in kolommen
-    # achter elkaar uitleest.
-    marker_pattern = re.compile(
-        r"(?<![A-Za-z0-9])(?:\(([A-F])\)|([A-F])\s*[.):])\s*",
-        re.IGNORECASE,
-    )
-    matches = list(marker_pattern.finditer(normalised_text))
-    for index, match in enumerate(matches):
-        letter = (match.group(1) or match.group(2)).upper()
-        if letter in found:
-            continue
-        content_start = match.end()
-        content_end = matches[index + 1].start() if index + 1 < len(matches) else len(normalised_text)
-        option_text = normalised_text[content_start:content_end].strip(" \t\r\n;|")
-        if len(option_text) >= 1:
-            found[letter] = option_text
-
-    # Regelgerichte fallback voor PDF's die alleen een letter op een regel
-    # zetten en de antwoordtekst op de volgende regel plaatsen. Deze route
-    # vult alleen ontbrekende letters aan en overschrijft geen expliciet
-    # herkende optie uit de tekststroom.
-    index = 0
-    while index < len(lines):
-        line = lines[index]
-        compact = re.match(r"^\s*([A-F])[.)]?\s+(.+?)\s*$", line, re.IGNORECASE)
-        if compact:
-            letter, option_text = compact.group(1).upper(), compact.group(2).strip()
-            if len(option_text) >= 1:
-                found.setdefault(letter, option_text)
-            index += 1
-            continue
-
-        standalone = re.fullmatch(r"\s*([A-F])[.)]?\s*", line, re.IGNORECASE)
-        if standalone and index + 1 < len(lines):
-            next_line = lines[index + 1]
-            next_is_option = bool(
-                re.match(r"^\s*[A-F](?:[.)]|:)\s*", next_line, re.IGNORECASE)
-                or re.fullmatch(r"\s*\(?[A-F]\)?[.)]?\s*", next_line, re.IGNORECASE)
-            )
-            if not next_is_option and len(next_line.strip()) >= 2:
-                found.setdefault(standalone.group(1).upper(), next_line.strip())
-                index += 2
-                continue
-        index += 1
-
-    # Een losse C of D in lopende tekst is geen meerkeuzereeks. Alleen een
-    # aaneengesloten prefix vanaf A wordt als betrouwbaar voorstel getoond.
-    ordered = [letter for letter in "ABCDEF" if letter in found]
-    if len(ordered) >= 2 and ordered == list("ABCDEF")[:len(ordered)]:
-        return [{"letter": letter, "text": found[letter]} for letter in ordered]
-    # Als er geen letterreeks gevonden is, herken bekende binaire vormen ook
-    # wanneer PDF-extractie spaties rond de slash heeft geplaatst.
-    binary_slash = re.search(r"\b(juist|waar|ja)\s*/\s*(onjuist|niet\s+waar|nee)\b", text, re.IGNORECASE)
-    if binary_slash:
-        return [{"letter": "A", "text": binary_slash.group(1).casefold()},
-                {"letter": "B", "text": re.sub(r"\s+", " ", binary_slash.group(2).casefold())}]
-    return detect_unlabelled_binary_options(text)
+    return [{"letter": letter} for letter in labels]
 
 
 
