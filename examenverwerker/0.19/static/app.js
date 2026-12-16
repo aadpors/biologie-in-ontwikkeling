@@ -396,11 +396,11 @@ async function openWorkspace(examId) {
       next = state.workflow.find(step => state.exam.steps[step.key]?.status !== 'complete');
     }
     if (next?.key === 'erratum' && !examHasDocumentType('erratum')) {
-      await api(\`/api/exams/\${examId}/steps/erratum/complete\`, {
+      await api(`/api/exams/${examId}/steps/erratum/complete`, {
         method:'POST', headers:{'Content-Type':'application/json'},
         body:JSON.stringify({reviewed:true, not_required:true, excluded_question_numbers:[]})
       });
-      state.exam = await api(\`/api/exams/\${examId}\`);
+      state.exam = await api(`/api/exams/${examId}`);
       next = state.workflow.find(step => state.exam.steps[step.key]?.status !== 'complete');
     }
     if (next?.key === 'cv_aanvulling' && !examHasDocumentType('aanvulling_correctievoorschrift')) {
@@ -1355,7 +1355,7 @@ async function renderSnippetsStage() {
 
 async function renderErratumStage() {
   const panel = $('#stagePanel');
-  const analysis = await api(\`/api/exams/\${state.examId}/erratum-analysis\`);
+  const analysis = await api(`/api/exams/${state.examId}/erratum-analysis`);
   const suggestions = new Set(analysis.suggested_excluded_question_numbers || []);
   const known = analysis.known_question_numbers || [];
   const evidence = state.exam.steps.erratum?.evidence || {};
@@ -1364,35 +1364,35 @@ async function renderErratumStage() {
       ? evidence.excluded_question_numbers
       : [...suggestions].filter(number => known.includes(number))
   );
-  panel.innerHTML = \`
+  panel.innerHTML = `
     <p class="eyebrow">LAATSTE BRONCONTROLE · ERRATUM</p>
     <h2>Erratum verwerken</h2>
     <p class="lead">De oorspronkelijke PDF blijft ongewijzigd. De tekst is uitgelezen en mogelijke correcties zijn aan bestaande vragen gekoppeld. Controleer de voorgestelde uitsluitingen.</p>
-    <div class="notice"><strong>\${escapeHtml(analysis.filename)}</strong> · \${analysis.page_count} pagina('s') · \${analysis.text_available ? 'tekstlaag uitgelezen' : 'geen tekstlaag gevonden'}.</div>
-    \${analysis.directives?.length ? \`
+    <div class="notice"><strong>${escapeHtml(analysis.filename)}</strong> · ${analysis.page_count} pagina('s') · ${analysis.text_available ? 'tekstlaag uitgelezen' : 'geen tekstlaag gevonden'}.</div>
+    ${analysis.directives?.length ? `
       <h3>Herkenbare instructies</h3>
-      <ul>\${analysis.directives.map(item => \`<li><strong>Vraag \${item.question_number}</strong>: \${escapeHtml(item.evidence)}</li>\`).join('')}</ul>
-    \` : '<p class="form-error">Er is geen eenduidige vraaguitsluiting automatisch herkend. Controleer de uitgelezen tekst en selecteer de betreffende vragen handmatig.</p>'}
-    \${analysis.unknown_detected_question_numbers?.length ? \`<p class="form-error">Niet gekoppeld aan een bestaand vraagfragment: \${analysis.unknown_detected_question_numbers.join(', ')}. Deze nummers worden niet automatisch uitgesloten.</p>\` : ''}
+      <ul>${analysis.directives.map(item => `<li><strong>Vraag ${item.question_number}</strong>: ${escapeHtml(item.evidence)}</li>`).join('')}</ul>
+    ` : '<p class="form-error">Er is geen eenduidige vraaguitsluiting automatisch herkend. Controleer de uitgelezen tekst en selecteer de betreffende vragen handmatig.</p>'}
+    ${analysis.unknown_detected_question_numbers?.length ? `<p class="form-error">Niet gekoppeld aan een bestaand vraagfragment: ${analysis.unknown_detected_question_numbers.join(', ')}. Deze nummers worden niet automatisch uitgesloten.</p>` : ''}
     <div class="field"><label>Vragen die volgens het erratum niet in de oefenmodule mogen verschijnen</label>
       <div class="type-list">
-        \${known.map(number => \`
-          <label class="type-row"><span>Vraag \${number}\${suggestions.has(number) ? ' · herkend in erratum' : ''}</span>
-            <input type="checkbox" data-erratum-question value="\${number}" \${selected.has(number) ? 'checked' : ''}>
-          </label>\`).join('')}
+        ${known.map(number => `
+          <label class="type-row"><span>Vraag ${number}${suggestions.has(number) ? ' · herkend in erratum' : ''}</span>
+            <input type="checkbox" data-erratum-question value="${number}" ${selected.has(number) ? 'checked' : ''}>
+          </label>`).join('')}
       </div>
     </div>
-    <details><summary>Uitgelezen tekst van het erratum</summary><pre class="notice" style="white-space:pre-wrap;max-height:260px;overflow:auto">\${escapeHtml(analysis.text || 'Geen tekst uit de PDF kunnen lezen.')}</pre></details>
+    <details><summary>Uitgelezen tekst van het erratum</summary><pre class="notice" style="white-space:pre-wrap;max-height:260px;overflow:auto">${escapeHtml(analysis.text || 'Geen tekst uit de PDF kunnen lezen.')}</pre></details>
     <p id="erratumStatus" class="muted" role="status">Controleer de selectie. Alleen aangevinkte vragen worden uitgesloten.</p>
     <button class="primary" id="completeErratum">Erratum bevestigen en doorgaan</button>
-  \`;
+  `;
   $('#completeErratum').addEventListener('click', async event => {
     const button = event.currentTarget;
     button.disabled = true;
     const excluded = [...panel.querySelectorAll('[data-erratum-question]:checked')]
       .map(input => Number(input.value)).sort((a,b) => a-b);
     try {
-      await api(\`/api/exams/\${state.examId}/steps/erratum/complete\`, {
+      await api(`/api/exams/${state.examId}/steps/erratum/complete`, {
         method:'POST', headers:{'Content-Type':'application/json'},
         body:JSON.stringify({
           reviewed:true,
