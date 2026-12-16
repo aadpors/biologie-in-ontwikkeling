@@ -53,6 +53,8 @@ class ErratumTests(unittest.TestCase):
 
 class ErratumWorkflowTests(unittest.TestCase):
     def setUp(self):
+        self.original_data = main.DATA
+        self.original_store = main.STORE
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         main.DATA = self.root
@@ -60,6 +62,8 @@ class ErratumWorkflowTests(unittest.TestCase):
         self.client = TestClient(main.app)
 
     def tearDown(self):
+        main.DATA = self.original_data
+        main.STORE = self.original_store
         self.temp.cleanup()
 
     @staticmethod
