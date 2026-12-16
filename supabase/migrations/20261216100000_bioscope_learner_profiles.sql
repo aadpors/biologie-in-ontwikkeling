@@ -63,12 +63,12 @@ create or replace function bioscope_private.touch_learner_progress_updated_at()
 returns trigger
 language plpgsql
 set search_path = ''
-as $
+as $learner_progress_timestamp$
 begin
   new.updated_at := pg_catalog.now();
   return new;
 end;
-$;
+$learner_progress_timestamp$;
 revoke all on function bioscope_private.touch_learner_progress_updated_at() from public, anon, authenticated;
 drop trigger if exists bioscope_learner_progress_touch_updated_at on public.bioscope_learner_progress;
 create trigger bioscope_learner_progress_touch_updated_at
