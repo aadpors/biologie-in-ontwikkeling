@@ -479,6 +479,7 @@ function renderWorkspace() {
   if (!exam.confirmed) renderMetadataStage();
   else if (next?.key === 'opgaven_starts') renderQuestionStartsStage('opgaven_starts', 'opgaven', 'FASE 2 · OPGAVENDOCUMENT', 'Vraagstarts opgaven');
   else if (next?.key === 'opgaven_fragments') renderQuestionFragmentsStage('opgaven_fragments', 'opgaven', 'opgaven_starts', 'FASE 2 · OPGAVENDOCUMENT', 'Vraagfragmenten opgaven');
+  else if (next?.key === 'erratum') renderErratumStage();
   else if (next?.key === 'opgaven_analyse') renderQuestionAnalysisStage();
   else if (next?.key === 'uitwerk_starts' && !examHasDocumentType('uitwerkbijlage')) renderSkipWorkbookStage();
   else if (next?.key === 'uitwerk_starts') renderQuestionStartsStage('uitwerk_starts', 'uitwerkbijlage', 'FASE 3 · UITWERKBIJLAGE', 'Vraagstarts uitwerkbijlage');
@@ -492,7 +493,6 @@ function renderWorkspace() {
   else if (next?.key === 'relaties') renderRelationsStage();
   else if (next?.key === 'rubricering') renderRubricStage();
   else if (next?.key === 'snippets') renderSnippetsStage();
-  else if (next?.key === 'erratum') renderErratumStage();
   else if (next?.key === 'eindcontrole') renderFinalReviewStage();
   else if (next?.key === 'publicatie') renderPublicationStage();
   else renderStageOverview(next, completed);
