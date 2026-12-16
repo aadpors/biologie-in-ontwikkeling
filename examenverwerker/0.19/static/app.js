@@ -1365,7 +1365,7 @@ async function renderErratumStage() {
       : [...suggestions].filter(number => known.includes(number))
   );
   panel.innerHTML = `
-    <p class="eyebrow">LAATSTE BRONCONTROLE · ERRATUM</p>
+    <p class="eyebrow">FASE 2 · OPGAVENDOCUMENT · ERRATUM</p>
     <h2>Erratum verwerken</h2>
     <p class="lead">De oorspronkelijke PDF blijft ongewijzigd. De tekst is uitgelezen en mogelijke correcties zijn aan bestaande vragen gekoppeld. Controleer de voorgestelde uitsluitingen.</p>
     <div class="notice"><strong>${escapeHtml(analysis.filename)}</strong> · ${analysis.page_count} pagina('s') · ${analysis.text_available ? 'tekstlaag uitgelezen' : 'geen tekstlaag gevonden'}.</div>
