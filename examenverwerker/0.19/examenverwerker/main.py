@@ -1644,7 +1644,7 @@ def original_document_file(exam_id: str, document_id: int):
 
 def _document_for_type(exam: dict, document_type: str):
     """Vind precies één bevestigd document van het gevraagde type."""
-    if document_type not in {"opgaven", "uitwerkbijlage", "correctievoorschrift", "aanvulling_correctievoorschrift", "erratum"}:
+    if document_type not in {"opgaven", "uitwerkbijlage", "correctievoorschrift", "aanvulling_correctievoorschrift"}:
         raise HTTPException(404, "Dit documenttype heeft geen vraagstartreview.")
     matches = [doc for doc in exam["documents"]
                if exam["metadata"].get("document_types", {}).get(doc["filename"]) == document_type]
