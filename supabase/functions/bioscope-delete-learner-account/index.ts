@@ -41,7 +41,7 @@ Deno.serve(async req => {
     });
     const { data: { user }, error: userError } = await userClient.auth.getUser();
     if (userError || !user) return json({ error: "Je aanmelding is verlopen. Log opnieuw in." }, 401, origin);
-    if (user.is_anonymous || user.user_metadata?.bioscope_account_type !== "learner" ||
+    if (user.is_anonymous || user.app_metadata?.bioscope_account_type !== "learner" ||
         ["admin", "teacher"].includes(String(user.app_metadata?.role || ""))) {
       return json({ error: "Dit account is geen verwijderbaar leerlingprofiel." }, 403, origin);
     }
