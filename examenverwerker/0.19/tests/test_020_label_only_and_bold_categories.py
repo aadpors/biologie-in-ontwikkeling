@@ -7,19 +7,19 @@ from examenverwerker.question_analysis import (
 
 
 def test_multiple_choice_labels_a_to_d_have_no_option_text():
-    assert detect_options("A. tekst 1\\nB. tekst 2\\nC. schema\\nD. afbeelding") == [
+    assert detect_options("A. tekst 1\nB. tekst 2\nC. schema\nD. afbeelding") == [
         {"letter": "A"}, {"letter": "B"}, {"letter": "C"}, {"letter": "D"}
     ]
 
 
 def test_multiple_choice_labels_a_to_g_and_longer_are_supported():
-    result = detect_options("A\\nB\\nC\\nD\\nE\\nF\\nG")
+    result = detect_options("A\nB\nC\nD\nE\nF\nG")
     assert [item["letter"] for item in result] == list("ABCDEFG")
     assert all("text" not in item for item in result)
 
 
 def test_partial_or_nonconsecutive_labels_are_not_a_full_option_set():
-    assert detect_options("A. optie\\nC. optie") == []
+    assert detect_options("A. optie\nC. optie") == []
 
 
 def test_bold_categories_separated_by_slash_are_detected():
