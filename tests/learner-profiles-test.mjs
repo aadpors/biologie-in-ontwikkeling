@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 const html=fs.readFileSync("examenoefenen.html","utf8");
 const migration=fs.readFileSync("supabase/migrations/20261216100000_bioscope_learner_profiles.sql","utf8");
 const edge=fs.readFileSync("supabase/functions/bioscope-learner-accounts/index.ts","utf8");
+const config=fs.readFileSync("supabase/config.toml","utf8");
 
 assert.match(html,/<script type="module">[\s\S]*?createClient\(/);
 assert.match(html,/id="showCreateLearner"/);
@@ -34,6 +35,8 @@ assert.match(migration,/revoke insert, update, delete on public\.bioscope_learne
 assert.match(migration,/consume_bioscope_learner_signup_slot/);
 assert.doesNotMatch(migration,/grant .* to anon/i);
 
+assert.match(config,/\[functions\.bioscope-learner-accounts\]/);
+assert.match(config,/verify_jwt = false/);
 assert.match(edge,/SUPABASE_SERVICE_ROLE_KEY/);
 assert.match(edge,/auth\.admin\.createUser/);
 assert.match(edge,/email_confirm: true/);
