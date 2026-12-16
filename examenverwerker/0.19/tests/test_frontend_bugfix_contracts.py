@@ -189,9 +189,11 @@ class FrontendBugfixContractTests(unittest.TestCase):
 
     def test_exercise_dataset_builder_excludes_confirmed_erratum_questions(self):
         builder = (ROOT.parents[1] / "scripts" / "build-examenoefenen-data.mjs").read_text(encoding="utf-8")
-        self.assertIn("exam.steps?.erratum?.evidence?.excluded_question_numbers", builder)
-        self.assertIn("if (excludedQuestionNumbers.has(Number(number))) continue;", builder)
-        self.assertIn("excludedQuestionNumbers.has(number)", builder)
+        helper = (ROOT.parents[1] / "scripts" / "exam-erratum-utils.mjs").read_text(encoding="utf-8")
+        self.assertIn("getExcludedQuestionNumbers(exam)", builder)
+        self.assertIn("filterQuestionRecords(", builder)
+        self.assertIn("exam?.steps?.erratum?.evidence?.excluded_question_numbers", helper)
+        self.assertIn("filterQuestionNumbers", helper)
 
     def test_launcher_avoids_an_already_running_old_server_and_marks_version(self):
         root = Path(__file__).parents[1]
