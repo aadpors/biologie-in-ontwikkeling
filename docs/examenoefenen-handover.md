@@ -256,3 +256,12 @@ Werkbranch: `fix/oefenmodule-antwoordbediening-fragmentvolgorde`. De wijzigingen
 - CSS van `.closed-response-list` aangepast met expliciete `width:100%`, `min-width:0`, `max-width:100%` en `box-sizing:border-box`. De inhoud behoudt horizontaal scrollen als de kolommen meer ruimte nodig hebben; de container zelf hoort niet breder te worden dan de beschikbare kolom.
 - Correctiecommit: `7396f6c4f8d64dc1286114e9d8916432d0aaf077`.
 - Nieuwe CI/Chromium-run op deze commit moet nog slagen. PR #67 blijft open; niet samenvoegen zolang de volledige mobiele en desktopbrowserproef niet groen is.
+
+
+### 16 december 2026 — oorzaak mobiele overflow nader begrensd
+
+- De herhaalde Chromium-run liet zien dat de eerste CSS-correctie de fout niet oploste: de test faalde nog steeds op de breedte van de drieledige matrixcontainer.
+- De waarschijnlijke oorzaak zit een niveau hoger: een vraagkaart als CSS-grid-item kan door de intrinsieke min-content-breedte van de matrix breder worden dan de mobiele kolom.
+- Daarom heeft `.question-item` nu expliciet `min-width:0`, `max-width:100%` en `box-sizing:border-box`. De matrix blijft zelf horizontaal scrollbaar binnen de kaart.
+- Correctiecommit: `87e8ae684c654604d0f97e1aea0f2d7c5183774a`.
+- De bestaande Chromium-viewportasserties moeten deze hypothese bevestigen; nog geen merge zolang de volledige praktijktest niet groen is.
