@@ -28,6 +28,7 @@ from PIL import Image
 
 from .domain import WORKFLOW, STEP_BY_KEY, unmet_requirements, invalidate_dependents
 from .metadata import suggest_metadata
+from .errata import analyse_erratum_pdf
 from .question_detection import detect_question_starts, validate_review
 from .question_fragments import (generate_question_fragments, build_stitched_exam,
                                   _map_cv_cleaned_row_to_source, _map_cv_source_row_to_cleaned,
@@ -1544,6 +1545,36 @@ async def import_exam(files: list[UploadFile] = File(...),
     return {"exam_id": exam_id, "title": title, "documents": docs}
 
 
+
+@app.get("/api/exams/{exam_id}/erratum-analysis")
+def get_erratum_analysis(exam_id: str):
+    """Lees het erratum na de vraag- en contextselecties, zonder de bron te wijzigen."""
+    exam = STORE.get_exam(exam_id)
+    if not exam:
+        raise HTTPException(404, "Examen niet gevonden.")
+    matches = [
+        document for document in exam.get("documents", [])
+        if exam.get("metadata", {}).get("document_types", {}).get(document["filename"]) == "erratum"
+    ]
+    if len(matches) != 1:
+        raise HTTPException(422, "Er moet precies één erratumdocument zijn toegewezen.")
+    document = matches[0]
+    source = DATA / document["relative_path"]
+    if not source.is_file() or STORE.sha256(source) != document["sha256"]:
+        raise HTTPException(409, "Het erratumbronbestand ontbreekt of is gewijzigd.")
+    result = analyse_erratum_pdf(source)
+    expected = set(
+        exam.get("steps", {}).get("opgaven_fragments", {}).get("evidence", {}).get("expected_question_numbers", [])
+    )
+    result["known_question_numbers"] = sorted(n for n in expected if isinstance(n, int))
+    result["unknown_detected_question_numbers"] = [
+        n for n in result["suggested_excluded_question_numbers"] if n not in expected
+    ]
+    result["document_id"] = document["id"]
+    result["sha256"] = document["sha256"]
+    return result
+
+
 @app.get("/api/exams/{exam_id}")
 def get_exam(exam_id: str):
     exam = STORE.get_exam(exam_id)
@@ -1613,7 +1644,7 @@ def original_document_file(exam_id: str, document_id: int):
 
 def _document_for_type(exam: dict, document_type: str):
     """Vind precies één bevestigd document van het gevraagde type."""
-    if document_type not in {"opgaven", "uitwerkbijlage", "correctievoorschrift", "aanvulling_correctievoorschrift"}:
+    if document_type not in {"opgaven", "uitwerkbijlage", "correctievoorschrift", "aanvulling_correctievoorschrift", "erratum"}:
         raise HTTPException(404, "Dit documenttype heeft geen vraagstartreview.")
     matches = [doc for doc in exam["documents"]
                if exam["metadata"].get("document_types", {}).get(doc["filename"]) == document_type]
@@ -5360,6 +5391,18 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
             error = _rubricering_assignment_error(item, validation_taxonomy)
             if error:
                 raise HTTPException(422, f"Vraag {item.get('question_number')}: {error}")
+    if step_key == "erratum":
+        numbers = payload.get("excluded_question_numbers", [])
+        expected = set(
+            exam.get("steps", {}).get("opgaven_fragments", {}).get("evidence", {}).get("expected_question_numbers", [])
+        )
+        if (not isinstance(numbers, list)
+                or any(not isinstance(number, int) or isinstance(number, bool) for number in numbers)
+                or len(numbers) != len(set(numbers))
+                or not set(numbers).issubset(expected)):
+            raise HTTPException(422, "De uitgesloten vraagnummers moeten unieke, bestaande vragen uit het opgavenbestand zijn.")
+        if not payload.get("reviewed"):
+            raise HTTPException(422, "Bevestig de verwerking van het erratum.")
     if step_key == "snippets":
         try:
             _validate_context_titles(previous.get("contexts", []))
