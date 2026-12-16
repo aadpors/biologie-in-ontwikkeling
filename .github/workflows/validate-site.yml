@@ -132,7 +132,11 @@ jobs:
       - name: Validate formative teacher practice-set flow
         run: node scripts/validate-teacher-assessments.mjs
       - name: Check reproducible exam dataset builder syntax
-        run: node --check scripts/build-examenoefenen-data.mjs
+        run: |
+          node --check scripts/build-examenoefenen-data.mjs
+          node --check scripts/exam-erratum-utils.mjs
+      - name: Test erratum exclusions in the published exercise dataset
+        run: node tests/exam-erratum-builder-test.mjs
       - name: Check reproducible publication fingerprint syntax
         run: node --check scripts/exam-publish-fingerprint.mjs
       - name: Set up Python for checked-in exam data validation
