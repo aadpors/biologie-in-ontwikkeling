@@ -171,18 +171,18 @@ def detect_options(text: str) -> list[dict[str, str]]:
     opeenvolgende letteropties (zoals een tabel met A-F-combinaties) winnen
     de labels van een gesloten schaal die ook in de vraagtekst genoemd wordt.
     """
-    normalised = str(text or "").replace("\\r", "\\n")
+    normalised = str(text or "").replace("\r", "\n")
     lines = _normalise_lines(normalised)
     found: set[str] = set()
     for line in lines:
-        match = re.fullmatch(r"\\s*([A-Z])(?:[.)])?\\s*", line, re.IGNORECASE)
+        match = re.fullmatch(r"\s*([A-Z])(?:[.)])?\s*", line, re.IGNORECASE)
         if match:
             found.add(match.group(1).upper())
         else:
-            match = re.match(r"^\\s*([A-Z])(?=\\s+\\S|[.):])", line, re.IGNORECASE)
+            match = re.match(r"^\s*([A-Z])(?=\s+\S|[.):])", line, re.IGNORECASE)
             if match:
                 found.add(match.group(1).upper())
-    marker_pattern = re.compile(r"(?<![A-Za-z0-9])(?:\\(([A-Z])\\)|([A-Z])\\s*[.):])", re.IGNORECASE)
+    marker_pattern = re.compile(r"(?<![A-Za-z0-9])(?:\(([A-Z])\)|([A-Z])\s*[.):])", re.IGNORECASE)
     for match in marker_pattern.finditer(normalised):
         found.add((match.group(1) or match.group(2)).upper())
     labels = []
@@ -594,7 +594,7 @@ def detect_question_type(text: str, options: list[dict[str, str]]) -> tuple[str,
     # normalisatie kan de optieherkenning A/B het vraagtype naar meerkeuze
     # trekken, terwijl de inhoud een gesloten juist/onjuist-vraag is.
     lowered = re.sub(r"\s*/\s*", "/", text.casefold())
-    lowered = re.sub(r"\\s+", " ", lowered)
+    lowered = re.sub(r"\s+", " ", lowered)
     closed_signals = (
         ("juist of onjuist", "juist/onjuist"),
         ("juist/onjuist", "juist/onjuist"),
