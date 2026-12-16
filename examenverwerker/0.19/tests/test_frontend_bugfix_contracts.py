@@ -178,7 +178,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         domain = (ROOT / "examenverwerker" / "domain.py").read_text(encoding="utf-8")
         self.assertIn("next?.key === 'erratum' && !examHasDocumentType('erratum')", js)
         self.assertIn("else if (next?.key === 'erratum') renderErratumStage();", js)
-        self.assertIn("/api/exams/\${state.examId}/erratum-analysis", js)
+        self.assertIn("/api/exams/${state.examId}/erratum-analysis", js)
         self.assertIn("excluded_question_numbers:excluded", js)
         self.assertIn('WorkflowStep("erratum"', domain)
         self.assertIn('("snippets", "erratum")', domain)
@@ -186,7 +186,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn('if step_key == "erratum":', backend)
 
     def test_exercise_dataset_builder_excludes_confirmed_erratum_questions(self):
-        builder = (ROOT.parents[2] / "scripts" / "build-examenoefenen-data.mjs").read_text(encoding="utf-8")
+        builder = (ROOT.parents[1] / "scripts" / "build-examenoefenen-data.mjs").read_text(encoding="utf-8")
         self.assertIn("exam.steps?.erratum?.evidence?.excluded_question_numbers", builder)
         self.assertIn("if (excludedQuestionNumbers.has(Number(number))) continue;", builder)
         self.assertIn("excludedQuestionNumbers.has(number)", builder)
