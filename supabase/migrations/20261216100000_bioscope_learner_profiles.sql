@@ -1,7 +1,7 @@
 -- BioScope leerlingprofielen en persoonlijke voortgang.
 -- Alleen permanente leerlingaccounts krijgen toegang; anonieme oefensessies blijven lokaal.
 create schema if not exists bioscope_private;
-revoke all on schema bioscope_private from public, anon, authenticated;
+-- Behoud bestaande schema-privileges: bioscope_private bevat ook de publieke docent-oefensetfunctie.
 grant usage on schema bioscope_private to service_role;
 
 create table if not exists bioscope_private.learner_signup_attempts (
