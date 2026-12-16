@@ -54,7 +54,7 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 - Profiel aanmaken en inloggen via leerlingcode/pincode.
 - Afzonderlijke Supabase-authopslag voor de leerlingmodule.
 - Voortgang per vraag wordt gesynchroniseerd.
-- Offline wijzigingen blijven tijdelijk lokaal in een accountgebonden wachtrij staan.
+- Offline wijzigingen blijven tijdelijk lokaal in een accountgebonden wachtrij staan. Bij opnieuw verbinden krijgen nog niet gesynchroniseerde lokale wijzigingen voorrang op de cloudversie; zo gaat een wijziging niet verloren door een afwijkende klok op het apparaat.
 - Bij uitloggen wordt de lokale weergave leeggemaakt; cloudvoortgang blijft bij het profiel.
 - Geen profiel is nodig om de bestaande oefenmodule te gebruiken.
 
