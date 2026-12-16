@@ -12,6 +12,8 @@ assert.match(html,/id="showLoginLearner"/);
 assert.match(html,/id="learnerCodeNotice"/);
 assert.match(html,/bioscope_learner_progress/);
 assert.match(html,/clearLocalPracticeState\(\)/);
+assert.match(html,/saveGuestPracticeState/);
+assert.match(html,/restoreGuestPracticeState/);
 assert.match(html,/readLearnerPending/);
 assert.match(html,/writeLearnerPending/);
 assert.match(html,/zonder leerlingcode en pincode kan je profiel niet worden hersteld/);
