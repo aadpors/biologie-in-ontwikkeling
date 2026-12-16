@@ -59,9 +59,16 @@ class ErratumWorkflowTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         main.DATA = self.root
         main.STORE = Store(self.root)
+        # API-wijzigingen starten normaal een achtergrondsynchronisatie.
+        # Deze tests gebruiken een tijdelijke database en mogen geen echte
+        # synchronisatiedraad achterlaten voor andere tests.
+        self.sync_patch = patch("examenverwerker.main.start_background_sync", return_value=False)
+        self.sync_patch.start()
         self.client = TestClient(main.app)
 
     def tearDown(self):
+        self.client.close()
+        self.sync_patch.stop()
         main.DATA = self.original_data
         main.STORE = self.original_store
         self.temp.cleanup()
