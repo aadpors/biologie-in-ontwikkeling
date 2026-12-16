@@ -1345,22 +1345,17 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
             "reviewed": reviewed,
         }]}
 
-    def test_image_only_and_mixed_options_are_accepted_and_normalised(self):
-        # Een respirogram of grafiek kan de volledige inhoud van een optie
-        # vormen. Een combinatie van tekst en beeld moet eveneens bewaard
-        # blijven, zonder dat er kunstmatig OCR-tekst wordt geëist.
+    def test_multiple_choice_payload_discards_option_text_and_image_data(self):
+        # 0.20 bewaart bij MC alleen letters/aantal; alle antwoordinhoud blijft
+        # in de volledige originele vraagafbeelding staan.
         payload = self._payload([
-            {"letter": "A", "text": "", "image_data": self.IMAGE},
-            {"letter": "B", "text": "De grafiek toont een stijging.", "image_data": "data:image/png;base64,iVBORw0KGgo="},
+            {"letter": "A", "text": "Option text", "image_data": self.IMAGE},
+            {"letter": "B", "text": "Option B", "image_data": "data:image/png;base64,iVBORw0KGgo="},
         ])
         result = validate_question_analysis(payload, {12})
         options = result["questions"][0]["options"]
-        self.assertEqual(options[0]["option_type"], "afbeelding")
-        self.assertEqual(options[0]["text"], "")
-        self.assertEqual(options[0]["image_data"], self.IMAGE)
-        self.assertEqual(options[1]["option_type"], "combinatie")
-        self.assertTrue(result["questions"][0]["options_reviewed"] is False)
-        self.assertTrue(options[1]["image_data"].startswith("data:image/png;base64,"))
+        self.assertEqual(options, [{"letter":"A"},{"letter":"B"}])
+        self.assertFalse(result["questions"][0]["options_reviewed"])
 
     def test_reviewed_multiple_choice_requires_at_least_two_complete_options(self):
         # Een vraag mag pas worden goedgekeurd als alle antwoordmogelijkheden
@@ -1369,20 +1364,21 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
             validate_question_analysis(self._payload([
                 {"letter": "A", "text": "", "image_data": self.IMAGE},
             ]), {12})
-        with self.assertRaisesRegex(ValueError, "bevat geen tekst of afbeelding"):
-            validate_question_analysis(self._payload([
-                {"letter": "A", "text": ""},
-                {"letter": "B", "text": "Antwoord B"},
-            ]), {12})
+        # MC-labels zijn geldig zonder aparte antwoordtekst of optieafbeelding.
+        result = validate_question_analysis(self._payload([
+            {"letter": "A", "text": ""},
+            {"letter": "B", "text": "Antwoord B"},
+        ]), {12})
+        self.assertEqual(result["questions"][0]["options"], [{"letter":"A"},{"letter":"B"}])
 
-    def test_image_option_data_is_strictly_validated(self):
-        # Alleen een lokale JPEG-data-URL is toegestaan. Onverwachte URL's,
-        # bestandspaden en extreem grote payloads worden geweigerd.
-        with self.assertRaisesRegex(ValueError, "ongeldig of te groot"):
-            validate_question_analysis(self._payload([
-                {"letter": "A", "text": "", "image_data": "https://example.com/image.png"},
-                {"letter": "B", "text": "Antwoord B"},
-            ]), {12})
+    def test_multiple_choice_ignores_legacy_option_image_payload(self):
+        # Oude reviews kunnen nog tekst-/beeldvelden bevatten. 0.20 normaliseert
+        # deze naar labels-only en slaat de oude optiebeelden niet opnieuw op.
+        result = validate_question_analysis(self._payload([
+            {"letter": "A", "text": "", "image_data": "https://example.com/image.png"},
+            {"letter": "B", "text": "Antwoord B"},
+        ]), {12})
+        self.assertEqual(result["questions"][0]["options"], [{"letter":"A"},{"letter":"B"}])
         with self.assertRaisesRegex(ValueError, "ongeldig of te groot"):
             validate_question_analysis(self._payload([
                 {"letter": "A", "text": "", "image_data": "data:image/jpeg;base64," + ("A" * 2_000_001)},
