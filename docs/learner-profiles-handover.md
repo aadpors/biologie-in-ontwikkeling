@@ -42,7 +42,7 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 - `supabase/functions/bioscope-learner-accounts/index.ts` maakt Auth-accounts aan via de service role.
 - `supabase/functions/bioscope-delete-learner-account/index.ts` verwerkt verwijderverzoeken alleen met een geldige JWT, controleert dat de gebruiker een leerlingaccount met profielrecord is en verwijdert daarna het Auth-account. Gekoppelde profiel- en voortgangsrecords worden door `ON DELETE CASCADE` verwijderd.
 - `supabase/config.toml` zet voor registratie `verify_jwt = false` (registratie vindt plaats vóór een gebruikers-JWT) en voor verwijderen `verify_jwt = true`.
-- De registratie-functie controleert de toegestane website-origin en hanteert server-side een aanmaaklimiet per IP. Origincontrole is CORS-bescherming, geen zelfstandige authenticatie.
+- De registratie-functie controleert de toegestane website-origin en hanteert server-side een aanmaaklimiet per IP. Voor de IP-identificatie wordt `cf-connecting-ip` gebruikt; de eerste waarde van `x-forwarded-for` wordt niet vertrouwd omdat die door de aanvrager kan zijn vervalst. Origincontrole is CORS-bescherming, geen zelfstandige authenticatie.
 - De leerlingcode wordt cryptografisch willekeurig gegenereerd; de pincode wordt door Supabase Auth als wachtwoord verwerkt.
 - Het accounttype `learner` staat in server-beheerde `app_metadata`, niet in door gebruikers wijzigbare `user_metadata`.
 - Service-role secrets blijven uitsluitend server-side.
@@ -67,7 +67,7 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 
 ## Reviewbevindingen en nog te doen vóór productie
 
-- Code-review bevestigt dat de code/PIN-login direct Supabase Auth aanspreekt. De registratie-RPC limiet (100/uur per IP-hash) is géén loginlimiet. Dit is een open beveiligingsrisico totdat Supabase Auth-limieten en eventueel aanvullende bescherming in een geïsoleerde omgeving aantoonbaar zijn gevalideerd.
+- Code-review bevestigt dat de code/PIN-login direct Supabase Auth aanspreekt. Supabase documenteert standaard 30 verzoeken per 5 minuten voor de `/auth/v1/token`-sign-in route per IP, met token-bucket gedrag; de effectieve limiet van dit project moet nog in het Dashboard worden geverifieerd. De registratie-RPC limiet (100/uur per IP-hash) is géén loginlimiet. Test de actuele Auth-limiet en foutieve PIN-afhandeling in een geïsoleerde omgeving voordat dit als voldoende bescherming wordt aangemerkt.
 - De accountaanmaak weigert nu ook herhaalde korte cijferpatronen en eenvoudige oplopende/aflopende cijferreeksen als PIN. Dit is alleen een minimale kwaliteitscontrole; een numerieke PIN blijft relatief zwak.
 - De succesvolle Actions-run is CI/repository-validatie; het bewijst geen Auth-, SQL/RLS- of cross-accountgedrag. De meest recente wijzigingen aan PIN-validatie en de bijbehorende test moeten nog een eigen actuele Actions-run hebben.
 
