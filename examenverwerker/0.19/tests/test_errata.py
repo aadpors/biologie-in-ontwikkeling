@@ -4,7 +4,10 @@ import unittest
 from pathlib import Path
 
 import fitz
+from fastapi.testclient import TestClient
 
+from examenverwerker import main
+from examenverwerker.storage import Store
 from examenverwerker.errata import analyse_erratum_pdf
 from examenverwerker.metadata import _filename_metadata
 
@@ -44,6 +47,85 @@ class ErratumTests(unittest.TestCase):
         result = analyse_erratum_pdf(path)
         self.assertEqual(result["suggested_excluded_question_numbers"], [])
         self.assertTrue(result["needs_manual_review"])
+
+
+
+
+class ErratumWorkflowTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        main.DATA = self.root
+        main.STORE = Store(self.root)
+        self.client = TestClient(main.app)
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    @staticmethod
+    def pdf_bytes(text):
+        document = fitz.open()
+        page = document.new_page()
+        page.insert_text((72, 72), text)
+        result = document.tobytes()
+        document.close()
+        return result
+
+    def test_import_analysis_and_confirmation_preserve_erratum_evidence(self):
+        imported = self.client.post("/api/exams/import", files=[
+            ("files", ("VW-1018-a-19-1-o.pdf", self.pdf_bytes("Vraag 22 en vraag 23"), "application/pdf")),
+            ("files", ("VW-1018-a-19-1-o-E.pdf", self.pdf_bytes("Erratum. Vraag 22 moet worden doorgestreept."), "application/pdf")),
+        ])
+        self.assertEqual(imported.status_code, 200, imported.text)
+        exam_id = imported.json()["exam_id"]
+        self.assertEqual(len(imported.json()["documents"]), 2)
+
+        confirmed = self.client.post(f"/api/exams/{exam_id}/metadata/confirm", json={
+            "subject": "biologie", "level": "vwo", "year": 2019, "period": 1,
+            "document_types": {
+                "VW-1018-a-19-1-o.pdf": "opgaven",
+                "VW-1018-a-19-1-o-E.pdf": "erratum",
+            },
+        })
+        self.assertEqual(confirmed.status_code, 200, confirmed.text)
+
+        # Simuleer dat de vraag- en contextselecties zijn afgerond.
+        main.STORE.complete_step(exam_id, "opgaven_fragments", {
+            "expected_question_numbers": [22, 23]
+        })
+        main.STORE.complete_step(exam_id, "snippets", {"reviewed": True})
+
+        analysis = self.client.get(f"/api/exams/{exam_id}/erratum-analysis")
+        self.assertEqual(analysis.status_code, 200, analysis.text)
+        self.assertEqual(analysis.json()["suggested_excluded_question_numbers"], [22])
+
+        completed = self.client.post(f"/api/exams/{exam_id}/steps/erratum/complete", json={
+            "reviewed": True,
+            "excluded_question_numbers": [22],
+            "source_document_sha256": analysis.json()["sha256"],
+        })
+        self.assertEqual(completed.status_code, 200, completed.text)
+        evidence = main.STORE.get_exam(exam_id)["steps"]["erratum"]["evidence"]
+        self.assertEqual(evidence["excluded_question_numbers"], [22])
+
+    def test_server_rejects_excluding_a_question_not_in_the_opgaven_fragments(self):
+        imported = self.client.post("/api/exams/import", files=[
+            ("files", ("opgaven.pdf", self.pdf_bytes("Vraag 1"), "application/pdf")),
+            ("files", ("erratum.pdf", self.pdf_bytes("Erratum: vraag 1 vervalt."), "application/pdf")),
+        ])
+        self.assertEqual(imported.status_code, 200, imported.text)
+        exam_id = imported.json()["exam_id"]
+        self.client.post(f"/api/exams/{exam_id}/metadata/confirm", json={
+            "subject": "biologie", "level": "vwo", "year": 2019, "period": 1,
+            "document_types": {"opgaven.pdf": "opgaven", "erratum.pdf": "erratum"},
+        })
+        main.STORE.complete_step(exam_id, "opgaven_fragments", {"expected_question_numbers": [1]})
+        main.STORE.complete_step(exam_id, "snippets", {"reviewed": True})
+        response = self.client.post(f"/api/exams/{exam_id}/steps/erratum/complete", json={
+            "reviewed": True, "excluded_question_numbers": [2]
+        })
+        self.assertEqual(response.status_code, 422)
+
 
 
 if __name__ == "__main__":
