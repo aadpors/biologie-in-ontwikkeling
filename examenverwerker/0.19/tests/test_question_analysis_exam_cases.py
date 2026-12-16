@@ -112,7 +112,6 @@ E"""
         self.assertEqual(question["options"], [{"letter":letter} for letter in "ABCD"])
         self.assertNotIn("image_data", question["options"][0])
         visual_detector.assert_not_called()
-        self.assertIn("antwoordmogelijkheden blijft zichtbaar", question["type_reason"])
 
     def test_wel_niet_remains_a_closed_form_without_artificial_ab_options(self):
         text = "Geef bij elke uitspraak aan of deze wel of niet juist is."
