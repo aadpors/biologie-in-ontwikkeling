@@ -3917,6 +3917,11 @@ async function renderQuestionAnalysisStage() {
         if (input.dataset.analysisType) {
           const editor = panel.querySelector(`[data-analysis-card="${number}"] .analysis-options-editor`);
           if (editor) editor.hidden = !['meerkeuze', 'gesloten'].includes(input.value);
+          const mcPanel = card.querySelector('.analysis-mcq-count');
+          const closedPanel = card.querySelector('.analysis-closed-count');
+          if (mcPanel) mcPanel.hidden = input.value !== 'meerkeuze';
+          if (closedPanel) closedPanel.hidden = input.value !== 'gesloten';
+          renderOptionRows(card, number);
           // Dezelfde editor ondersteunt nu ook expliciete binaire alternatieven.
           // Bestaande, eventueel handmatig aangepaste opties blijven in optionState.
           const heading = editor?.querySelector('[data-option-heading]');
