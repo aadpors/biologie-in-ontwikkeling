@@ -31809,6 +31809,14 @@
         }
       ],
       "steps": {
+        "erratum": {
+          "status": "complete",
+          "evidence": {
+            "reviewed": true,
+            "not_required": true,
+            "excluded_question_numbers": []
+          }
+        },
         "metadata": {
           "status": "complete",
           "evidence": {
@@ -45659,8 +45667,9 @@
           }
         }
       },
-      "reviewed_step_count": 2,
+      "reviewed_step_count": 3,
       "reviewed_steps": [
+        "erratum",
         "opgaven_fragments",
         "opgaven_starts"
       ],
