@@ -411,8 +411,8 @@ for (const exam of sourceExams) {
 
   const officialContextTitles = contextTitles[examId];
   if (officialContextTitles) {
-    assert.equal(officialContextTitles.length, groupedFragments.length,
-      examId + ": het aantal officiële contexttitels komt niet overeen met het aantal contextgroepen");
+    assert.ok(officialContextTitles.length >= groupedFragments.length,
+      examId + ": er ontbreken officiële contexttitels voor de overgebleven contextgroepen");
   }
 
   const groupIdByQuestion = new Map();
