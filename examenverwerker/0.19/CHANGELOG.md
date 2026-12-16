@@ -1,3 +1,13 @@
+# Examenverwerker 0.20.0
+
+## 0.20.0 — brede gesloten antwoordvormdetectie en labels-only meerkeuze
+- Breid detectie van gesloten antwoordcategorieën uit: vetgedrukte PDF-categorieën worden herkend als losse spans én als één korte reeks met duidelijke scheidingstekens zoals slash, puntkomma of 'of'.
+- Bij een handmatige wijziging naar gesloten vraag worden vraagtekst en vetgedrukte PDF-spans opnieuw geanalyseerd; de nieuwe categorieën blijven voorstel en docentcontrole is vereist.
+- Behoud de gerichte detectie van genummerde stijgen/dalen-classificatievragen als onderdeel van de bredere aanpak, niet als aparte verwerkingsroute.
+- Meerkeuze blijft beperkt tot opeenvolgende labels en het aantal (A-C, A-D, A-G enz.); inhoud van opties en uitsneden worden niet gedetecteerd of gepubliceerd.
+- Voeg regressies toe voor categorieën in spans en samengestelde reeksen, meerdelige categorieën, open-vraagbescherming en maximumaantal kandidaten.
+- Bestaande data, opgeslagen fragmentgrenzen, reviews, lokale database en synchronisatiebranch blijven behouden.
+
 # Examenverwerker 0.19.49
 
 ## 0.19.49 — vereenvoudig meerkeuzeherkenning en scheid gesloten antwoordcategorieën
