@@ -35,12 +35,12 @@ def test_multiple_bold_category_spans_keep_mult-word_labels():
 
 
 def test_bold_categories_do_not_make_an_open_question_closed_by_themselves():
-    options = _detect_question_type = detect_question_type(
+    question_type, _reason = detect_question_type(
         "Leg uit waarom de temperatuur stijgt of daalt.",
         [],
     )
 
-    assert options[0] == "open"
+    assert question_type == "open"
 
 
 def test_more_than_six_bold_items_are_not_automatically_used_as_categories():
