@@ -165,8 +165,14 @@ def _detect_stacked_fraction_options(lines: list[str]) -> list[dict[str, str]]:
 
 
 def detect_options(text: str) -> list[dict[str, str]]:
-    """Herken opeenvolgende labels A-Z; antwoordinhoud blijft in de vraagafbeelding."""
-    normalised = str(text or "").replace("\r", "\n")
+    """Herken gesloten antwoordcategorieën of MC-labels; MC-inhoud blijft in de afbeelding."""
+    source = str(text or "")
+    # Semantische gesloten antwoordvormen hebben voorrang op losse A/B-markers
+    # die toevallig in de vraagtekst voorkomen.
+    closed = detect_closed_answer_options(source)
+    if closed:
+        return closed
+    normalised = source.replace("\r", "\n")
     lines = _normalise_lines(normalised)
     found: set[str] = set()
     for line in lines:
