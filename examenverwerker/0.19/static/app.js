@@ -3927,6 +3927,9 @@ async function renderQuestionAnalysisStage() {
           const closedPanel = card.querySelector('.analysis-closed-count');
           if (mcPanel) mcPanel.hidden = input.value !== 'meerkeuze';
           if (closedPanel) closedPanel.hidden = input.value !== 'gesloten';
+          if (input.value === 'meerkeuze') {
+            optionState.set(number, (optionState.get(number) || []).map(option => ({letter:String(option.letter || '').toUpperCase()})));
+          }
           renderOptionRows(card, number);
           // Dezelfde editor ondersteunt nu ook expliciete binaire alternatieven.
           // Bestaande, eventueel handmatig aangepaste opties blijven in optionState.
