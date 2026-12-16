@@ -955,15 +955,20 @@ def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
         # Combineer beide bronnen uitsluitend voor de typeherkenning. De
         # originele PDF-tekst blijft apart bewaard en wordt niet overschreven
         # door mogelijke OCR-fouten.
-        analysis_text = "\n".join(part for part in (text, ocr_text) if part)
+        bold_text = str(question.get("bold_text") or "")
+        analysis_text = "\n".join(part for part in (text, ocr_text, bold_text) if part)
+        bold_categories = _detect_bold_classification_options(text, bold_text)
         question_type, type_reason = detect_question_type(analysis_text, options)
+        if question_type in {"open", "onbekend"} and _is_numbered_classification_instruction(text) and bold_categories and not options:
+            question_type = "gesloten"
+            type_reason = "Genummerde opdracht met vetgedrukte antwoordcategorieën."
         if question_type == "gesloten" and not options:
             # Alleen wanneer er geen expliciet gelabelde opties zijn, gebruiken
             # we het antwoordpaar uit de vraagzin als weergave van de vorm.
             # Bij combinatievragen (bijv. een tabel met A-F) mag het paar
             # "aangeboren / verworven" de concrete antwoordcombinaties
             # nooit vervangen.
-            closed_options = detect_closed_answer_options(analysis_text)
+            closed_options = detect_closed_answer_options(analysis_text) or bold_categories
             if closed_options:
                 options = closed_options
 
