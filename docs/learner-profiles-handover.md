@@ -103,3 +103,5 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Voor productie is nog niets uitgerold.
 - Bij afwijzing kan de branch/PR worden gesloten; `main` en de productie-Supabase-database blijven ongewijzigd.
 - Na een eventuele testmigratie kan die op de testomgeving worden teruggedraaid door de twee publieke tabellen, RPC en private rate-limit tabel/functie te verwijderen. Doe dit niet op productie zolang leerlingaccounts bestaan.
+
+- Extra accountisolatie-review: een vertraagde cloud-read tijdens het wisselen van profiel kon na terugkomst oude voortgang in de gedeelde lokale state plaatsen. In commit `65d7cb374268430f2edffe334627c94a1bdf2849` is herstel nu gebonden aan de oorspronkelijke user-id en stopt het na elke asynchrone stap zodra die sessie niet meer actief is. Regressieasserties toegevoegd in `def2cc4eb1dc404f2ce02ec8be3a038e3899c046`. CI voor deze commits moet nog worden bevestigd.
