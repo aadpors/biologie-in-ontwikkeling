@@ -24,6 +24,15 @@ function json(body: unknown, status = 200, origin = "") {
     }
   });
 }
+function isWeakPin(pin: string) {
+  if (/^(\d)\1+$/.test(pin) || /^(\d{1,4})\1+$/.test(pin)) return true;
+  if ("0123456789".includes(pin) || "9876543210".includes(pin)) return true;
+  const digits = [...pin].map(Number);
+  if (digits.every((digit, index) => digit === (digits[0] + index) % 10)) return true;
+  if (digits.every((digit, index) => digit === (digits[0] - index + 10) % 10)) return true;
+  if ([1, 2, 3].some(step => digits.every((digit, index) => index === 0 || digit === (digits[index - 1] + step) % 10))) return true;
+  return false;
+}
 function makeCode() {
   const bytes = new Uint8Array(10);
   crypto.getRandomValues(bytes);
@@ -45,7 +54,7 @@ Deno.serve(async req => {
   try {
     const body = await req.json();
     const pin = typeof body.pin === "string" ? body.pin : "";
-    if (!/^\d{8,12}$/.test(pin) || /^(\d)\1+$/.test(pin) || "0123456789".includes(pin) || "9876543210".includes(pin)) {
+    if (!/^\d{8,12}$/.test(pin) || isWeakPin(pin)) {
       return json({ error: "Kies een pincode van 8 tot 12 cijfers. Gebruik geen herhaling of eenvoudige telreeks." }, 400, origin);
     }
 
