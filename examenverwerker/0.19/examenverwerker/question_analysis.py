@@ -988,9 +988,9 @@ def _detect_bold_classification_options(text: str, bold_text: str) -> list[dict[
         # Sommige PDF's leveren meerdere categorieën in één vetgedrukte span.
         # Splits alleen duidelijke scheidingstekens of het korte verbindingswoord
         # 'of'; inhoudelijke samengestelde labels blijven verder intact.
-        pieces = re.split(r"\\s*(?:/|;|\\||•)\\s*|\\s+of\\s+", line, flags=re.IGNORECASE)
+        pieces = re.split(r"\s*(?:/|;|\||•)\s*|\s+of\s+", line, flags=re.IGNORECASE)
         for piece in pieces:
-            value = re.sub(r"^[\\W\\d_]+|[\\W\\d_]+$", "", piece).strip()
+            value = re.sub(r"^[\W\d_]+|[\W\d_]+$", "", piece).strip()
             if len(value) < 2 or len(value) > 60 or len(value.split()) > 6:
                 continue
             if value.casefold() in stopwords:
