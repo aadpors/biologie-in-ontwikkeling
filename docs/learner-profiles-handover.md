@@ -8,7 +8,7 @@ Laatst bijgewerkt: 16 december 2026
 - Basis: huidige `main`; hoofdbranch is niet aangepast.
 - PR #69 staat open als draft; nog niet gemerged.
 - Geen Supabase-migratie of Edge Function op productie uitgevoerd.
-- Laatste CI-run vóór de recente testcorrectie: run `49911320914` faalde op een verouderde statische assert in `tests/learner-profiles-test.mjs` (`signInLearner(code,pin,true)`); andere validatie- en browserjobs slaagden. De assert is bijgewerkt in commit `e4898914c79e399b5d828682459f4efa5e205c82`; nieuwe CI-run moet nog worden gecontroleerd.
+- CI-run `49912373206` op commit `bd906006b0c32a0f0b2a31bda60afa90eeee2adc`: **completed / success**; alle validate-, homepage-, practice-set-, admin- en praktische browserjobs slaagden. De eerdere stale testassertie is daarmee verholpen.
 - Dit bevestigt repositoryvalidatie en de aanwezige browsercontroles, maar is geen end-to-end bewijs voor Auth, SQL/RLS of cloud-synchronisatie. Daarvoor is een geïsoleerde Supabase-testomgeving nodig.
 
 ## Functioneel ontwerp
@@ -69,7 +69,8 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 
 - Code-review bevestigt dat de code/PIN-login direct Supabase Auth aanspreekt. Supabase documenteert standaard 30 verzoeken per 5 minuten voor de `/auth/v1/token`-sign-in route per IP, met token-bucket gedrag; de effectieve limiet van dit project moet nog in het Dashboard worden geverifieerd. Dit kan bij een klas die gelijktijdig via één school-IP inlogt een praktische limiet worden. De registratie-RPC limiet (100/uur per IP-hash) is géén loginlimiet. Test de actuele Auth-limiet en foutieve PIN-afhandeling in een geïsoleerde omgeving voordat dit als voldoende bescherming wordt aangemerkt.
 - De accountaanmaak weigert nu ook herhaalde korte cijferpatronen en eenvoudige oplopende/aflopende cijferreeksen als PIN. Dit is alleen een minimale kwaliteitscontrole; een numerieke PIN blijft relatief zwak.
-- Actions is repositoryvalidatie; het bewijst geen Auth-, SQL/RLS- of cross-accountgedrag. Na de testcorrectie in commit `e4898914c79e399b5d828682459f4efa5e205c82` moet de actuele run nog worden gecontroleerd.
+- Review vond een race-conditie: twee voortgangsupdates van dezelfde vraag konden tegelijk upserten, waardoor een oudere request later de nieuwere serverwaarde kon overschrijven. In commit `f6af4a77a47b0a162f902fc486fd2d9b2f6162ce` zijn writes per vraag geserialiseerd; nieuwe state-writes volgen elkaar nu per vraag op. Dit moet met CI en later een echte netwerk-/Supabase-test worden gevalideerd.
+- Actions is repositoryvalidatie; het bewijst geen Auth-, SQL/RLS- of cross-accountgedrag.
 
 
 
