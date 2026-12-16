@@ -34,6 +34,10 @@ assert.match(html,/const learnerPersistChains=new Map\(\)/,"Progress writes must
 assert.match(html,/const targetUserId=learnerUserId/,"A queued write must remain bound to the account that started it");
 assert.match(html,/previous\.catch\(\(\)=>\{\}\)\.then\(async\(\)=>/,"A failed write must not block later queued updates");
 assert.match(html,/learnerPersistChains\.set\(questionId,current\)/);
+assert.match(html,/const restoringUserId=learnerUserId/,"Progress restore must capture the initiating account");
+assert.match(html,/const isSameSession=\(\)=>learnerSession&&learnerUserId===restoringUserId/,"Late restore responses must be ignored after account switch");
+assert.match(html,/\.eq\("user_id",restoringUserId\)/,"Cloud restore must query only the captured account");
+assert.match(html,/await persistLearnerQuestion\(id\);if\(!isSameSession\(\)\)return/,"Pending writes must stop restoring after account switch");
 assert.match(html,/latest\[questionId\]\?\.updated_at===row\.updated_at/,"Only the matching successful write may clear its pending row");
 assert.match(html,/async function mergeGuestPracticeIntoLearner\(\)/);
 assert.match(html,/await signInLearner\(code,pin\);/);
