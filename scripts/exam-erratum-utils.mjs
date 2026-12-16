@@ -6,7 +6,7 @@
 export function getExcludedQuestionNumbers(exam) {
   const values = exam?.steps?.erratum?.evidence?.excluded_question_numbers || [];
   return new Set(values.filter(number =>
-    Number.isInteger(number) && number > 0 && number <= 60
+    Number.isInteger(number) && number > 0
   ));
 }
 
