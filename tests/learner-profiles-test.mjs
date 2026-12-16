@@ -43,6 +43,7 @@ assert.match(migration,/is_anonymous/);
 assert.match(migration,/app_metadata/);
 assert.match(migration,/revoke insert, update, delete on public\.bioscope_learner_profiles from authenticated/i);
 assert.match(migration,/consume_bioscope_learner_signup_slot/);
+assert.match(migration,/if v_count >= 100 then/);
 assert.doesNotMatch(migration,/grant .* to anon/i);
 
 assert.match(config,/\[functions\.bioscope-learner-accounts\]/);
