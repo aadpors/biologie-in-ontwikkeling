@@ -81,6 +81,14 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 6. Pas na akkoord migratie en Edge Functions op productie toepassen.
 7. Daarna benchmarkfunctie ontwerpen: uitsluitend geaggregeerde resultaten, minimum groepsgrootte en geen individuele openbare ranglijst.
 
+## Voorstel benchmark (nog niet geïmplementeerd)
+
+- Vergelijking uitsluitend met geaggregeerde scores voor dezelfde havo/vwo-categorie en dezelfde oefenstof; geen openbare individuele ranglijst.
+- Een benchmark wordt pas getoond bij een voldoende grote groep. Voorlopig ontwerpcriterium: minimaal 10 profielen in de aggregate; dit is een technische startwaarde, geen definitief privacybeleid.
+- Toon een begrijpelijke referentie (bijvoorbeeld gemiddelde score en/of bandbreedte), met toelichting op aantal deelnemers en beperkte vergelijkbaarheid wanneer oefenstof of zelfbeoordeling verschilt.
+- Geen leerlingcode, account-ID, antwoorden van individuele deelnemers of exacte individuele posities aan anderen beschikbaar stellen.
+- Eerst bepalen hoe scores valide vergelijkbaar zijn (zelfbeoordeling versus automatisch beoordeelbare antwoorden) en welke bewaartermijn geldt.
+
 ## Rollback
 
 - De wijziging is geïsoleerd in deze featurebranch.
