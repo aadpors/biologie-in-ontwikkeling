@@ -275,3 +275,16 @@ Werkbranch: `fix/oefenmodule-antwoordbediening-fragmentvolgorde`. De wijzigingen
 - Alleen de browserregressietest is aangepast; de productiecode, vraagdetectie en fragmentgegevens zijn niet gewijzigd.
 - Testcorrectiecommit: `518b5defe0068b8c95d26067ad0b2fe63f038157`.
 - Volledige CI/Chromium-validatie op deze nieuwe headcommit moet nog worden afgewacht. PR #67 blijft open en wordt niet samengevoegd zonder groene controles en expliciete toestemming.
+
+
+### 16 december 2026 — PR #67 samengevoegd: antwoordbediening en fragmentvolgorde
+
+- De gebruiker heeft expliciet toestemming gegeven voor samenvoegen.
+- PR [#67](https://github.com/aadpors/biologie-in-ontwikkeling/pull/67) is met squash-merge samengevoegd naar `main`.
+- Mergecommit: `04bd653b977999e17c2c375a382d0334c06fd841`.
+- De wijziging toont bij meerkeuzevragen uitsluitend de antwoordletters; gesloten vragen gebruiken een antwoordmatrix met één keuze per genummerd onderdeel.
+- Context- en vraagfragmenten worden in de bron-/examenvraagvolgorde geplaatst. Contextfragmenten zonder expliciete vraagkoppeling blijven behouden.
+- De Chromium-praktijktest en overige relevante PR-controles op de exacte PR-headcommit `fdc411e3b65542e67043c593adbf89011ea22945` zijn volledig geslaagd in workflowrun [#49737475394](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49737475394).
+- De wijziging omvatte drie bestanden: `examenoefenen.html`, `tests/examenoefenen-browser-test.cjs` en dit handoverdocument.
+- Vraagdetectie, vraagtypeherkenning en Examenverwerker zijn niet aangepast.
+- Post-merge websitevalidatie is gestart als workflowrun [#49763084670](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49763084670); bij het vastleggen van deze notitie stond deze run nog in de wachtrij. De post-merge validatie moet nog worden gecontroleerd.
