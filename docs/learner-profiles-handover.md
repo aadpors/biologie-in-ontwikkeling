@@ -39,6 +39,8 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 
 `supabase/functions/bioscope-learner-accounts/index.ts`
 
+- `supabase/config.toml` zet voor deze publieke registratie-endpoint expliciet `verify_jwt = false`: er is vóór registratie nog geen gebruikers-JWT. De functie controleert zelf de toegestane website-origin en hanteert server-side een aanmaaklimiet per IP. De origincontrole is CORS-bescherming, geen zelfstandige authenticatie.
+
 - Maakt via Supabase Auth een bevestigd account met een intern, niet-bezorgbaar e-mailadres aan.
 - De leerlingcode wordt cryptografisch willekeurig gegenereerd.
 - De pincode wordt door Supabase Auth gehasht opgeslagen; nooit als profielveld.
