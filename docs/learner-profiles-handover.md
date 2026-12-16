@@ -62,7 +62,7 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 
 ## Nog te doen vóór productie
 
-1. CI laten slagen; browserproef uitvoeren met Supabase-mocks en zonder productiegegevens te wijzigen.
+1. CI laten slagen; de browserproef controleert nu ook dat registratie en inloggen afzonderlijk openen/sluiten en dat gastgebruik beschikbaar blijft. De echte Auth-, RLS- en synchronisatieflows moeten nog tegen een geïsoleerde Supabase-testomgeving worden getest.
 2. Edge Function en migratie op een aparte testomgeving toepassen; registratie, verkeerde pincode, inloggen op tweede browser, RLS en cross-account-isolatie testen.
 3. Zelf verwijderen is inmiddels beschikbaar via een bevestigde actie in het leerlingprofiel; de Edge Function controleert de actieve Auth-sessie en het profielrecord en verwijdert het Auth-account (waarmee de gekoppelde voortgang door foreign-key-cascades verdwijnt). Zonder leerlingcode én pincode is er geen account-herstel; dit wordt vóór publicatie duidelijk vermeld.
 4. Privacytekst en bewaartermijn vaststellen. Leerlingcode is pseudoniem, maar voortgang blijft persoonsgegevens-gerelateerd.
