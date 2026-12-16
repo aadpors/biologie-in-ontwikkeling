@@ -288,3 +288,12 @@ Werkbranch: `fix/oefenmodule-antwoordbediening-fragmentvolgorde`. De wijzigingen
 - De wijziging omvatte drie bestanden: `examenoefenen.html`, `tests/examenoefenen-browser-test.cjs` en dit handoverdocument.
 - Vraagdetectie, vraagtypeherkenning en Examenverwerker zijn niet aangepast.
 - Post-merge websitevalidatie is gestart als workflowrun [#49763084670](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49763084670); bij het vastleggen van deze notitie stond deze run nog in de wachtrij. De post-merge validatie moet nog worden gecontroleerd.
+
+
+## 2026-12-16 — Examenverwerker 0.20 isolatie en PR #70
+
+- PR [#70](https://github.com/aadpors/biologie-in-ontwikkeling/pull/70) heeft de gevraagde 0.20-aanpassingen rond gesloten antwoordcategorieën en labels-only meerkeuze, maar bevat daarnaast meerdere niet-gerelateerde wijzigingen uit oudere trajecten (37 gewijzigde bestanden, 142 commits). GitHub rapporteert mergeable_state=dirty; er zijn voor de actuele PR-head geen Actions-runs gevonden. **Niet samenvoegen en geen pakket vrijgeven.**
+- Als veilige vervolgroute is branch `bouw/examenverwerker-0.20-clean-main` aangemaakt vanaf actuele main (`2b36531d3392ed280692557455245c71ee9d2d19`). Deze branch bevat op dit moment alleen deze handover-aanvulling; de functionaliteit moet nog selectief worden overgezet en opnieuw getest.
+- Gewenste functionaliteit: (1) bredere, conservatieve herkenning van gesloten antwoordcategorieën, inclusief korte bold-lijsten zoals stijgen/dalen, met open-vraagbescherming; (2) meerkeuze alleen via volledige opeenvolgende labels en aantal opties (A-C, A-D, A-G enz.), zonder OCR van optie-inhoud of aparte optiebeelden; (3) bestaande vraagafbeelding behouden en docent kan het aantal corrigeren.
+- Nog uit te voeren: selectief overzetten van benodigde Examenverwerker- en oefenmodulebestanden op actuele main; tests/CI Python, browser/JS, Windows-start en portable pakket; controleren dat publicatiedataset alleen labels/aantal bevat en geen optie-inhoud; pas daarna nieuwe schone PR en kandidaatpakket.
+- Veiligheidsstatus: main, live website, examenbrondata, synchronisatiebranch, opgeslagen fragmentgrenzen, reviews, lokale database en leerdataset zijn niet gewijzigd. Rollback van de werkbranch is verwijderen/sluiten van de branch; bestaande PR #70 blijft ongemerged referentie tot een schone vervanging klaar is.
