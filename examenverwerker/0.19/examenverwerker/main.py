@@ -5413,7 +5413,10 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
         else:
             if len(erratum_documents) != 1:
                 raise HTTPException(422, "Er moet precies één erratumdocument zijn toegewezen.")
-            if payload.get("source_document_sha256") != erratum_documents[0].get("sha256"):
+            erratum_path = DATA / erratum_documents[0]["relative_path"]
+            if (not erratum_path.is_file()
+                    or STORE.sha256(erratum_path) != erratum_documents[0].get("sha256")
+                    or payload.get("source_document_sha256") != erratum_documents[0].get("sha256")):
                 raise HTTPException(409, "De bevestiging hoort niet bij het actuele erratumbronbestand.")
         if (not isinstance(numbers, list)
                 or any(not isinstance(number, int) or isinstance(number, bool) for number in numbers)
