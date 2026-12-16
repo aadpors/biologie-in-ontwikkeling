@@ -209,6 +209,29 @@ class QuestionDetectionTests(unittest.TestCase):
             ],
         )
 
+    def test_unreviewed_legacy_multiple_choice_options_merge_through_letter_z(self):
+        question = {
+            "question_number": 8,
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [{"letter": letter} for letter in "ABCDEFG"],
+            "reviewed": False,
+        }
+        saved = {
+            "question_type": "meerkeuze",
+            "options_reviewed": False,
+            "options": [
+                {"letter": "A", "text": "Handmatig bewaard"},
+                {"letter": "G", "text": "Laatste oude optie", "image_data": "legacy-image"},
+            ],
+            "reviewed": False,
+        }
+        main._merge_saved_question_analysis(question, saved)
+        self.assertEqual([item["letter"] for item in question["options"]], list("ABCDEFG"))
+        self.assertEqual(question["options"][0]["text"], "Handmatig bewaard")
+        self.assertEqual(question["options"][-1]["text"], "Laatste oude optie")
+
+
     def test_reviewed_question_analysis_is_never_overwritten_by_new_detection(self):
         # Een expliciet door de docent gecontroleerde keuze blijft leidend,
         # ook wanneer de automatische analyse later andere signalen vindt.
