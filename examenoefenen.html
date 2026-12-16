@@ -29,6 +29,21 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .exam-filter-footer button,.context-nav button{min-height:38px;padding:8px 13px;border:1px solid var(--bs-line);border-radius:8px;background:#fff;color:var(--bs-forest);font-size:12px;font-weight:750}
 .exam-filter-footer button:hover,.context-nav button:hover:not(:disabled){background:var(--bs-soft)}
 .exam-filter-count{color:var(--bs-muted);font-size:12px;font-weight:650}
+.learner-account{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 22px;align-items:center;padding:17px 19px}
+.learner-account-copy strong{display:block;color:var(--bs-forest);font:750 15px Manrope,sans-serif}
+.learner-account-copy p,.learner-form p,.learner-signed-in p,.learner-code-notice p{margin:5px 0 0;color:var(--bs-muted);font-size:12px;line-height:1.55}
+.learner-account-actions,.learner-form-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.learner-account button{min-height:38px;padding:8px 12px;border:1px solid var(--bs-line);border-radius:8px;background:#fff;color:var(--bs-forest);font-size:12px;font-weight:750;cursor:pointer}
+.learner-account button.learner-primary{border-color:var(--bs-forest);background:var(--bs-forest);color:#fff}
+.learner-form,.learner-signed-in,.learner-code-notice{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding-top:12px;border-top:1px solid var(--bs-line)}
+.learner-form[hidden],.learner-signed-in[hidden],.learner-code-notice[hidden],.learner-account-actions[hidden]{display:none}
+.learner-form p,.learner-signed-in p,.learner-code-notice p,.learner-form-actions,.learner-signed-in button,.learner-code-notice code,.learner-code-notice button{grid-column:1/-1}
+.learner-form label{color:var(--bs-muted);font-size:11px;font-weight:750}
+.learner-form input{width:100%;min-height:40px;padding:8px 10px;border:1px solid #d5dfd4;border-radius:8px;background:#fff;color:var(--bs-ink);font:14px 'DM Sans',Arial,sans-serif}
+.learner-code-notice code{display:block;width:fit-content;padding:9px 13px;border:1px dashed #9bad91;border-radius:8px;background:#f6f9f3;color:var(--bs-forest);font:800 20px 'DM Mono',monospace;letter-spacing:.13em}
+.learner-account-status{grid-column:1/-1;margin:0;color:var(--bs-muted);font-size:11px;line-height:1.5}
+.learner-account-status.error{color:#8b3540}
+@media(max-width:620px){.learner-account{grid-template-columns:1fr}.learner-account-actions{justify-content:flex-start}.learner-form{grid-template-columns:1fr}}
 .exam-progress{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 2px}
 .exam-progress strong{color:var(--bs-forest);font:750 13px Manrope,sans-serif}
 .exam-progress span{color:var(--bs-muted);font-size:12px}
@@ -153,6 +168,15 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
    <p>Kies een niveau, jaar, tijdvak of thema. Je ziet steeds de context en de vragen die daarbij horen.</p><p><a class="practice-set-entry" href="./toetsen.html">Heb je een oefensetcode van je docent? Open hier je gedeelde oefenset →</a></p>
   </div>
  </section>
+ <section class="learner-account bs-panel" id="learnerAccount" aria-labelledby="learnerAccountTitle">
+  <div class="learner-account-copy"><strong id="learnerAccountTitle">Bewaar je voortgang</strong><p>Oefen zonder account, of maak een leerlingprofiel aan om je antwoorden en scores op verschillende apparaten terug te zien.</p></div>
+  <div id="learnerAccountActions" class="learner-account-actions"><button type="button" class="learner-secondary" id="showCreateLearner">Profiel aanmaken</button><button type="button" class="learner-secondary" id="showLoginLearner">Inloggen met leerlingcode</button></div>
+  <form id="createLearnerForm" class="learner-form" hidden><p>Kies een pincode van 8 tot 12 cijfers. BioScope maakt daarna een persoonlijke leerlingcode voor je aan.</p><label for="createLearnerPin">Pincode</label><input id="createLearnerPin" type="password" inputmode="numeric" pattern="[0-9]{8,12}" minlength="8" maxlength="12" autocomplete="new-password" required><label for="confirmLearnerPin">Pincode herhalen</label><input id="confirmLearnerPin" type="password" inputmode="numeric" pattern="[0-9]{8,12}" minlength="8" maxlength="12" autocomplete="new-password" required><div class="learner-form-actions"><button type="submit" class="learner-primary" id="createLearnerSubmit">Maak mijn profiel</button><button type="button" class="learner-secondary" data-cancel-learner>Annuleren</button></div></form>
+  <form id="loginLearnerForm" class="learner-form" hidden><p>Vul de leerlingcode en pincode in die je bij het aanmaken hebt gekregen.</p><label for="loginLearnerCode">Leerlingcode</label><input id="loginLearnerCode" type="text" minlength="10" maxlength="10" autocapitalize="characters" autocomplete="username" required><label for="loginLearnerPin">Pincode</label><input id="loginLearnerPin" type="password" inputmode="numeric" minlength="8" maxlength="12" autocomplete="current-password" required><div class="learner-form-actions"><button type="submit" class="learner-primary" id="loginLearnerSubmit">Inloggen</button><button type="button" class="learner-secondary" data-cancel-learner>Annuleren</button></div></form>
+  <div id="learnerSignedIn" class="learner-signed-in" hidden><strong>Je leerlingprofiel is actief.</strong><p>Antwoorden en zelf scores worden automatisch gesynchroniseerd. Gebruik je leerlingcode en pincode om op een ander apparaat verder te gaan.</p><button type="button" class="learner-secondary" id="signOutLearner">Uitloggen</button></div>
+  <div id="learnerCodeNotice" class="learner-code-notice" hidden><strong>Bewaar je leerlingcode</strong><p>Deze code wordt alleen bij het aanmaken getoond. Bewaar hem samen met je pincode.</p><code id="createdLearnerCode"></code><button type="button" class="learner-secondary" id="copyLearnerCode">Kopieer code</button></div>
+  <p id="learnerAccountStatus" class="learner-account-status" role="status" aria-live="polite">Je kunt ook zonder profiel blijven oefenen. Je voortgang blijft dan op dit apparaat.</p>
+ </section>
  <section class="exam-filters bs-panel" aria-labelledby="filtersTitle">
   <h2 id="filtersTitle">Selecteer je oefenstof</h2>
   <p class="filter-intro">Combineer filters. De contextnavigatie en de vragen binnen iedere context worden direct aangepast.</p>
@@ -195,8 +219,11 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 
 </main>
 <footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Examenoefenen · Havo en vwo 2023–2026</span><span>Gebruiksstatistieken zonder cookies of bezoekersidentificatie.</span></div></footer>
-<script>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
 "use strict";
+const supabase=createClient("https://xhlkjruauimxrjyvqiac.supabase.co","sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",{auth:{storageKey:"bioscope-learner-auth",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+let learnerSession=false,learnerUserId=null,learnerSyncTimers=new Map();
 const DATA_FILE = "exam-data/bioscope-examenoefenen.json";
 const $ = id => document.getElementById(id);
 const state = {
@@ -430,7 +457,7 @@ function scrollToContextStart(){
  const top=stage.getBoundingClientRect().top+window.scrollY-18;
  window.scrollTo({top:Math.max(0,top),behavior:"smooth"});
 }
-function saveAnswer(id,value){state.answers[id]=value;writeStore("bioScopeExamAnswersV3",state.answers);}
+function saveAnswer(id,value){state.answers[id]=value;writeStore("bioScopeExamAnswersV3",state.answers);queueLearnerProgressSync(id);}
 function setFeedback(q,card){
  const feedback=card.querySelector("[data-feedback]");if(!feedback)return;
  const choice=String(state.answers[q.id]?.choice||"").toUpperCase();
@@ -475,7 +502,7 @@ function bindQuestionControls(group){
   const modelButton=card.querySelector("[data-show-model]");
   modelButton.addEventListener("click",()=>{
    if(!questionAnswered(q))return;
-   state.revealed[q.id]=!state.revealed[q.id];writeStore("bioScopeExamRevealedV3",state.revealed);updateModelButton(q,card);
+   state.revealed[q.id]=!state.revealed[q.id];writeStore("bioScopeExamRevealedV3",state.revealed);queueLearnerProgressSync(q.id);updateModelButton(q,card);
   });
   const score=card.querySelector("[data-score]");
   if(score)score.addEventListener("change",()=>{
@@ -485,10 +512,29 @@ function bindQuestionControls(group){
     if(!Number.isInteger(number)||number<0||number>Number(q.maxPoints||0)){score.value=state.scores[q.id]??"";return;}
     state.scores[q.id]=number;
    }
-   writeStore("bioScopeExamScoresV3",state.scores);updateProgress();
+   writeStore("bioScopeExamScoresV3",state.scores);queueLearnerProgressSync(q.id);updateProgress();
   });
  }
 }
+
+function learnerStatus(message,isError=false){const el=$("learnerAccountStatus");el.textContent=message;el.classList.toggle("error",isError);}
+function setLearnerForm(mode){$("createLearnerForm").hidden=mode!=="create";$("loginLearnerForm").hidden=mode!=="login";$("learnerAccountActions").hidden=Boolean(mode)||learnerSession;}
+function updateLearnerAccountUI(){$("learnerAccountActions").hidden=learnerSession;$("learnerSignedIn").hidden=!learnerSession;if(learnerSession)setLearnerForm("");}
+function hasLocalQuestionProgress(id){return Object.prototype.hasOwnProperty.call(state.answers,id)||Object.prototype.hasOwnProperty.call(state.scores,id)||Object.prototype.hasOwnProperty.call(state.revealed,id);}
+function queueLearnerProgressSync(questionId){if(!learnerSession||!learnerUserId)return;clearTimeout(learnerSyncTimers.get(questionId));learnerSyncTimers.set(questionId,setTimeout(()=>{learnerSyncTimers.delete(questionId);persistLearnerQuestion(questionId);},500));}
+async function persistLearnerQuestion(questionId){if(!learnerSession||!learnerUserId)return;const row={user_id:learnerUserId,question_id:questionId,answer:state.answers[questionId]||{},self_score:Number.isInteger(state.scores[questionId])?state.scores[questionId]:null,answer_model_revealed:Boolean(state.revealed[questionId]),updated_at:new Date().toISOString()};const {error}=await supabase.from("bioscope_learner_progress").upsert(row,{onConflict:"user_id,question_id"});if(error)learnerStatus("Je voortgang is lokaal opgeslagen, maar synchroniseren is tijdelijk niet gelukt. Controleer je internetverbinding.",true);}
+async function restoreLearnerProgress(){if(!learnerSession||!learnerUserId)return;learnerStatus("Voortgang ophalen en synchroniseren…");const {data:rows,error}=await supabase.from("bioscope_learner_progress").select("question_id,answer,self_score,answer_model_revealed").eq("user_id",learnerUserId);if(error){learnerStatus("Je profiel is actief, maar de opgeslagen voortgang kon niet worden opgehaald.",true);return;}const remoteIds=new Set();for(const row of rows||[]){remoteIds.add(row.question_id);state.answers[row.question_id]=row.answer||{};if(row.self_score===null||row.self_score===undefined)delete state.scores[row.question_id];else state.scores[row.question_id]=Number(row.self_score);if(row.answer_model_revealed)state.revealed[row.question_id]=true;else delete state.revealed[row.question_id];}writeStore("bioScopeExamAnswersV3",state.answers);writeStore("bioScopeExamScoresV3",state.scores);writeStore("bioScopeExamRevealedV3",state.revealed);for(const id of Object.keys({...state.answers,...state.scores,...state.revealed})){if(!remoteIds.has(id)&&hasLocalQuestionProgress(id))await persistLearnerQuestion(id);}render();learnerStatus("Je voortgang is gesynchroniseerd. Je kunt op een ander apparaat verdergaan met je leerlingcode en pincode.");}
+async function activateLearnerSession(){const {data:{user},error}=await supabase.auth.getUser();if(error||!user||user.is_anonymous){learnerSession=false;learnerUserId=null;updateLearnerAccountUI();return false;}const {data:profile,error:profileError}=await supabase.from("bioscope_learner_profiles").select("user_id").eq("user_id",user.id).maybeSingle();if(profileError||!profile){learnerSession=false;learnerUserId=null;updateLearnerAccountUI();return false;}learnerSession=true;learnerUserId=user.id;updateLearnerAccountUI();await restoreLearnerProgress();return true;}
+async function initializeLearnerAccount(){const {data:{session}}=await supabase.auth.getSession();if(session){const active=await activateLearnerSession();if(!active)learnerStatus("Er is een andere BioScope-aanmelding actief. De leerlingvoortgang blijft gescheiden van docentaccounts.");}}
+async function signInLearner(code,pin){const email=code.toLowerCase()+"@learners.bioscope.invalid";const {error}=await supabase.auth.signInWithPassword({email,password:pin});if(error)throw new Error("Leerlingcode of pincode is niet juist.");if(!await activateLearnerSession()){await supabase.auth.signOut();throw new Error("Dit account is geen leerlingprofiel.");}}
+$("showCreateLearner").addEventListener("click",()=>setLearnerForm("create"));
+$("showLoginLearner").addEventListener("click",()=>setLearnerForm("login"));
+document.querySelectorAll("[data-cancel-learner]").forEach(button=>button.addEventListener("click",()=>setLearnerForm("")));
+$("createLearnerForm").addEventListener("submit",async event=>{event.preventDefault();const pin=$("createLearnerPin").value,confirm=$("confirmLearnerPin").value,button=$("createLearnerSubmit");if(pin!==confirm){learnerStatus("De pincodes zijn niet gelijk.",true);return;}button.disabled=true;learnerStatus("Leerlingprofiel aanmaken…");try{const {data,error}=await supabase.functions.invoke("bioscope-learner-accounts",{body:{pin}});if(error||!data?.learner_code)throw new Error(data?.error||error?.message||"Het profiel kon niet worden aangemaakt.");const code=data.learner_code;await signInLearner(code,pin);$("createdLearnerCode").textContent=code;$("learnerCodeNotice").hidden=false;$("createLearnerForm").reset();learnerStatus("Profiel aangemaakt. Bewaar je leerlingcode nu; deze wordt later niet opnieuw getoond.");}catch(error){learnerStatus(error.message||"Het profiel kon niet worden aangemaakt.",true);}finally{button.disabled=false;}});
+$("loginLearnerForm").addEventListener("submit",async event=>{event.preventDefault();const code=$("loginLearnerCode").value.trim().toUpperCase().replace(/\s/g,""),pin=$("loginLearnerPin").value,button=$("loginLearnerSubmit");if(!/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{10}$/.test(code)){learnerStatus("Controleer de leerlingcode. Deze bestaat uit 10 letters en cijfers.",true);return;}button.disabled=true;learnerStatus("Inloggen…");try{await signInLearner(code,pin);$("loginLearnerForm").reset();learnerStatus("Je voortgang wordt opgehaald.");}catch(error){learnerStatus(error.message||"Inloggen is niet gelukt.",true);}finally{button.disabled=false;}});
+$("signOutLearner").addEventListener("click",async()=>{await supabase.auth.signOut();learnerSession=false;learnerUserId=null;$("learnerCodeNotice").hidden=true;updateLearnerAccountUI();learnerStatus("Je bent uitgelogd. Je lokale voortgang blijft op dit apparaat beschikbaar.");});
+$("copyLearnerCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("createdLearnerCode").textContent);learnerStatus("Leerlingcode gekopieerd. Bewaar hem op een veilige plek.");}catch{learnerStatus("Kopiëren is niet gelukt. Noteer de code handmatig.",true);}});
+
 function onFilterChange(){state.currentIndex=0;applyFilters();}
 async function loadDataset(){
  try{
@@ -547,7 +593,8 @@ window.BioScopeExam={
  getCurrentGroup:()=>state.filteredGroups[state.currentIndex]||null,
  getFilteredGroups:()=>state.filteredGroups.map(group=>({id:group.id,examId:group.examId,title:group.context.title,contextFragmentCount:(group.context.fragments||[]).length,questionIds:group.questions.map(q=>q.id),questionNumbers:group.questions.map(q=>q.number),questionImageCounts:group.questions.map(q=>(q.questionImages||[]).length),types:group.questions.map(q=>q.interactionType),themes:group.questions.map(q=>q.classification.theme),concepts:group.questions.map(q=>q.classification.concept),sourcePages:group.context.source_pages||[]}))
 };
-loadDataset();
+async function startLearnerPractice(){await loadDataset();await initializeLearnerAccount();}
+startLearnerPractice();
 </script>
 <script type="module" src="./assets/site-analytics.js"></script>
 </body>
