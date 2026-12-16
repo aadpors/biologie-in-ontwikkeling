@@ -65,7 +65,8 @@ assert.match(edge,/learner_code: code/);
 assert.doesNotMatch(edge,/SERVICE_ROLE_KEY.{0,30}json\(/s);
 assert.match(deleteEdge,/auth\.admin\.deleteUser/);
 assert.match(deleteEdge,/auth\.getUser\(\)/);
-assert.match(deleteEdge,/bioscope_account_type !== "learner"/);
+assert.match(deleteEdge,/app_metadata\?\.bioscope_account_type !== "learner"/);
+assert.match(edge,/app_metadata: \{ bioscope_account_type: "learner" \}/);
 assert.match(deleteEdge,/SUPABASE_SERVICE_ROLE_KEY/);
 assert.doesNotMatch(deleteEdge,/SERVICE_KEY.{0,50}json\(/s);
 
