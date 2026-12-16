@@ -265,3 +265,13 @@ Werkbranch: `fix/oefenmodule-antwoordbediening-fragmentvolgorde`. De wijzigingen
 - Daarom heeft `.question-item` nu expliciet `min-width:0`, `max-width:100%` en `box-sizing:border-box`. De matrix blijft zelf horizontaal scrollbaar binnen de kaart.
 - Correctiecommit: `87e8ae684c654604d0f97e1aea0f2d7c5183774a`.
 - De bestaande Chromium-viewportasserties moeten deze hypothese bevestigen; nog geen merge zolang de volledige praktijktest niet groen is.
+
+
+### 16 december 2026 — beeld-meerkeuze browserassertie bijgewerkt
+
+- De Chromium-run op commit `3cb0e17d9d74b8e53205f0157dc384818c8010ed` slaagde voor de mobiele matrixbreedte, alle 70 gesloten antwoordvormen, en de overige workflowjobs.
+- De praktijktest stopte daarna bij HAVO 2026-I vraag 41 omdat de oude test nog een `data-choice-text`-invoerveld verwachtte. De actuele afgesproken bediening voor beeld-meerkeuze zonder tekstopties is echter vier afzonderlijke letterknoppen A–D.
+- De test controleert nu de vier radioknoppen, de zichtbare letters `ABCD`, en selecteert letter B via de radioknop. De controle op feedback blijft behouden.
+- Alleen de browserregressietest is aangepast; de productiecode, vraagdetectie en fragmentgegevens zijn niet gewijzigd.
+- Testcorrectiecommit: `518b5defe0068b8c95d26067ad0b2fe63f038157`.
+- Volledige CI/Chromium-validatie op deze nieuwe headcommit moet nog worden afgewacht. PR #67 blijft open en wordt niet samengevoegd zonder groene controles en expliciete toestemming.
