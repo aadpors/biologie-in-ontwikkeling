@@ -1,3 +1,13 @@
+# Examenverwerker 0.20.0 kandidaat
+
+## 0.20.0 — gesloten categorieën en labels-only meerkeuze
+- Lees vetgedrukte PDF-spans aanvullend uit vraagfragmenten en gestitchte selecties voor gesloten antwoordcategorieën; de gewone tekstlaag blijft apart en de originele vraagafbeelding blijft leidend.
+- Herken korte categorieparen/-reeksen uit losse bold-spans of duidelijke scheidingstekens zoals slash en `of`; alleen in genummerde classificatievragen mag dit als gesloten vraagtype worden voorgesteld, met open-vraagbescherming.
+- Meerkeuze: herken opeenvolgende antwoordlabels A-Z en aantal; sla geen optie-inhoud of afzonderlijke optiebeelden op. De docent kan het aantal corrigeren.
+- Stap 4 toont voor meerkeuze alleen labels en een aantalveld; gesloten categorieën blijven tekstueel controleerbaar.
+- Nieuwe regressietests voor labelreeksen, bold-categorieën en validatie van MC zonder antwoordtekst.
+- Kandidaat, nog niet gereleased; tests, datasetcompatibiliteit en Windows portable build moeten nog slagen.
+
 # Examenverwerker 0.19.49
 
 ## 0.19.49 — errata als volwaardig examendocument
