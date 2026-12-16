@@ -305,3 +305,15 @@ Werkbranch: `fix/oefenmodule-antwoordbediening-fragmentvolgorde`. De wijzigingen
 - Bij vergelijking van PR #70 met actuele `main` blijkt dat de vraaganalyse op de PR-branch labels-only MC en bold-category code bevat, terwijl de actuele `main` de oudere detectie met antwoordoptietekst en visuele uitsneden heeft. De benodigde wijziging moet daarom bewust op functie-/API-niveau worden overgezet; hele modules of PR commits blind kopiëren is onveilig.
 - De relevante wijzigingen zijn geïdentificeerd: labelreeksdetectie A-Z, behoud van gesloten classificatieherkenning (incl. stijgen/dalen), bold-spanextractie uit PDF-fragmenten en aanvullende categorieherkenning voor genummerde opdrachten. Bij porteren moet ook de stap-4 opslagvalidatie, docentcorrectie en publicatie-runtime gecontroleerd worden.
 - In deze werkstap is nog geen functionele broncode naar de schone branch overgezet. Alleen de eerder vastgelegde handover staat op deze branch. Geen tests zijn als geslaagd gemeld.
+
+
+### 2026-12-16 — 0.20 codeport, tussenstand
+
+Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste bestanden, geen merge van de oude PR:
+- `question_analysis.py`: meerkeuzeherkenning produceert alleen opeenvolgende labels A-Z; antwoordtekst en optiebeelden worden niet meer als aparte MC-opties opgeslagen. Bold-categorieën kunnen aanvullend uit gescheiden PDF-spans worden voorgesteld; ze wijzigen een open vraag niet zelfstandig in gesloten, behalve bij een genummerde classificatie-instructie met 2-6 korte categorieën.
+- `question_fragments.py`: extra extractie van bold PDF-spans als afzonderlijk bewijsveld, zonder gewone tekstlaag of originele vraagafbeelding te veranderen.
+- `main.py`: dezelfde bold-spans worden ook voor vraagselecties uit gestitchte bronafbeeldingen meegegeven.
+- `static/app.js`: MC-weergave toont een aantalveld (2-26) en labels, optie-inhoud blijft bij de originele vraagafbeelding; gesloten categorieën blijven tekstueel controleerbaar. De optie-uitsnijdknoppen en uitleg zijn uit de stap-4-presentatie gehaald. Bestaande crop-/OCR-functies kunnen nog in code/API staan, maar worden niet meer vanuit deze MC-editor aangeboden; later controleren of onbereikbare code veilig weg kan.
+- Nieuwe tests `test_020_label_only_and_bold_categories.py` dekken A-D/A-G labels-only, geen non-consecutive reeks, bold slash/of categorieën, open-instructiebescherming en validatie zonder MC-tekst.
+
+**Nog niet gevalideerd:** Python- en frontendtests, UI-interactie bij vraagtypewissel, oude opgeslagen analysegegevens / docentcorrecties, datasetbuild en Windows portable build. Version bump en changelog volgen pas na deze controles. Geen package of releaseclaim.
