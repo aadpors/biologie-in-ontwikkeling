@@ -97,11 +97,13 @@ create policy "Learners manage their own progress"
   on public.bioscope_learner_progress for all to authenticated
   using (
     user_id = (select auth.uid())
+    and exists (select 1 from public.bioscope_learner_profiles p where p.user_id = (select auth.uid()))
     and coalesce(((select auth.jwt())->>'is_anonymous')::boolean, true) = false
     and coalesce((select auth.jwt())->'app_metadata'->>'role','') not in ('admin','teacher')
   )
   with check (
     user_id = (select auth.uid())
+    and exists (select 1 from public.bioscope_learner_profiles p where p.user_id = (select auth.uid()))
     and coalesce(((select auth.jwt())->>'is_anonymous')::boolean, true) = false
     and coalesce((select auth.jwt())->'app_metadata'->>'role','') not in ('admin','teacher')
   );
