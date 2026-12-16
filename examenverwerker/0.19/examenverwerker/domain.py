@@ -45,7 +45,8 @@ WORKFLOW: tuple[WorkflowStep, ...] = (
     WorkflowStep("relaties", "Aanvullende controles", "Nummering, documentkoppelingen, maximumscores en volledigheid automatisch controleren; alleen afwijkingen vragen aandacht.", ("uitwerk_fragments", "cv_aanvulling", "antwoorden")),
     WorkflowStep("rubricering", "Thema's en eindtermen koppelen", "Koppel iedere vraag aan een thema, syllabusconcept en eindterm voordat het examen wordt gepubliceerd.", ("relaties",)),
     WorkflowStep("snippets", "Definitieve snippets genereren", "Pas na de controles alle definitieve afbeeldingen uitsnijden.", ("relaties", "rubricering")),
-    WorkflowStep("eindcontrole", "Integrale eindcontrole", "Per vraag alle bronnen en antwoorden in samenhang controleren.", ("snippets",)),
+    WorkflowStep("erratum", "Erratum verwerken", "Lees errata na de vraag- en contextselecties en bevestig eventuele vervallen vragen.", ("snippets",)),
+    WorkflowStep("eindcontrole", "Integrale eindcontrole", "Per vraag alle bronnen en antwoorden in samenhang controleren.", ("snippets", "erratum")),
     WorkflowStep("publicatie", "Publiceren in examenbibliotheek", "Alleen een volledig, gerubriceerd en gecontroleerd examen publiceren.", ("eindcontrole", "rubricering")),
 )
 
