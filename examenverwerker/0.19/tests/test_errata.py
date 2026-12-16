@@ -34,7 +34,7 @@ class ErratumTests(unittest.TestCase):
     def test_explicit_skip_instruction_is_detected_and_cited(self):
         path = self.make_pdf(
             "Erratum vwo biologie 2019 tijdvak 1. "
-            "Pagina 13, vraag 22 moet worden doorgestreept."
+            "Op pagina 13 moet vraag 22 worden overgeslagen. Streep deze vraag door."
         )
         result = analyse_erratum_pdf(path)
         self.assertEqual(result["suggested_excluded_question_numbers"], [22])
@@ -74,7 +74,7 @@ class ErratumWorkflowTests(unittest.TestCase):
     def test_import_analysis_and_confirmation_preserve_erratum_evidence(self):
         imported = self.client.post("/api/exams/import", files=[
             ("files", ("VW-1018-a-19-1-o.pdf", self.pdf_bytes("Vraag 22 en vraag 23"), "application/pdf")),
-            ("files", ("VW-1018-a-19-1-o-E.pdf", self.pdf_bytes("Erratum. Vraag 22 moet worden doorgestreept."), "application/pdf")),
+            ("files", ("VW-1018-a-19-1-o-E.pdf", self.pdf_bytes("Erratum. Op pagina 13 moet vraag 22 worden overgeslagen. Streep deze vraag door."), "application/pdf")),
         ])
         self.assertEqual(imported.status_code, 200, imported.text)
         exam_id = imported.json()["exam_id"]
