@@ -20,6 +20,17 @@ assert.equal(
 assert.equal(
   resolvePublishedInteractionType({
     analysis: {question_type: "gesloten"},
+    answer: {answer_kind: "meerkeuze", answer_text: "A"},
+    options: categoryOptions,
+    answerLetter: "A"
+  }),
+  "gesloten",
+  "The stijgen/dalen category pair is kept closed even when the answer form was not separately serialized."
+);
+
+assert.equal(
+  resolvePublishedInteractionType({
+    analysis: {question_type: "gesloten"},
     answer: {answer_kind: "meerkeuze", answer_text: "D"},
     options: ["A", "B", "C", "D"].map(letter => ({letter})),
     answerLetter: "D"
