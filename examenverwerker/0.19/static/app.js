@@ -3437,7 +3437,7 @@ async function renderQuestionAnalysisStage() {
       const type = card.querySelector(`[data-analysis-type]`)?.value;
       if (type === "meerkeuze") {
         const countField = card.querySelector(`[data-option-count="${questionNumber}"]`);
-        if (countField) countField.value = options.length >= 2 ? String(options.length) : '';
+        if (countField) countField.value = options.length >= 2 ? String.fromCharCode(64 + options.length) : '';
         host.innerHTML = `<p class="muted">Alleen labels en aantal worden opgeslagen. De volledige vraag met antwoordmogelijkheden blijft zichtbaar in de bronafbeelding.</p>`;
       } else {
         host.innerHTML = options.map(option => `
@@ -3489,7 +3489,7 @@ async function renderQuestionAnalysisStage() {
           <section class="analysis-options-editor" aria-label="Antwoordopties van vraag ${number}" ${['meerkeuze', 'gesloten'].includes(question.question_type) ? '' : 'hidden'}>
             <input type="hidden" data-option-revision="${number}" value="0">
             <p class="muted" data-closed-detection-status="${number}">${question.closed_answer_form ? 'Herkenningsvoorstel: ' + escapeHtml(question.closed_answer_form) : ''}</p>
-            <div class="analysis-mcq-count" ${question.question_type === 'meerkeuze' ? '' : 'hidden'}><h4>Aantal antwoordmogelijkheden</h4><label>Aantal opties (A tot en met …)<input type="number" min="2" max="26" step="1" value="${(question.options || []).length >= 2 ? question.options.length : ''}" placeholder="Bijv. 4" data-option-count="${number}"></label><p class="muted">De inhoud blijft in de originele vraagafbeelding. Alleen de letters worden gebruikt in de oefenmodule.</p></div><div class="analysis-closed-count" ${question.question_type === 'gesloten' ? '' : 'hidden'}><div class="analysis-options-heading"><div><h4>Gesloten antwoordcategorieën</h4><p>Controleer de categorieën op basis van de vraagafbeelding.</p></div><div class="analysis-option-heading-actions"><button type="button" class="quiet" data-option-add-text="${number}" ${(question.options || []).length >= 26 ? 'disabled' : ''}>Categorie toevoegen</button></div></div></div>
+            <div class="analysis-mcq-count" hidden style="display:${question.question_type === 'meerkeuze' ? 'block' : 'none'}"><h4>Aantal antwoordmogelijkheden</h4><label>Laatste optie (A–Z)<input type="text" maxlength="1" pattern="[A-Za-z]" value="${(question.options || []).length >= 2 ? String.fromCharCode(64 + (question.options || []).length) : ''}" placeholder="Bijv. D" data-option-count="${number}"></label><p class="muted">Vul de laatste antwoordletter in, bijvoorbeeld D voor opties A t/m D. De inhoud blijft in de originele vraagafbeelding.</p></div><div class="analysis-closed-count" ${question.question_type === 'gesloten' ? '' : 'hidden'}><div class="analysis-options-heading"><div><h4>Gesloten antwoordcategorieën</h4><p>Controleer de categorieën op basis van de vraagafbeelding.</p></div><div class="analysis-option-heading-actions"><button type="button" class="quiet" data-option-add-text="${number}" ${(question.options || []).length >= 26 ? 'disabled' : ''}>Categorie toevoegen</button></div></div></div>
             <div data-option-list>${optionRows || '<p class="muted">Nog geen antwoordcategorieën vastgelegd. Voeg ze zo nodig handmatig toe.</p>'}</div>
 
           </section>
@@ -3556,8 +3556,11 @@ async function renderQuestionAnalysisStage() {
       const countField = event.target.closest('[data-option-count]');
       if (countField) {
         const number = Number(countField.dataset.optionCount);
-        const count = Number(countField.value);
-        if (!Number.isInteger(count) || count < 2 || count > 26) return;
+        const lastLetter = String(countField.value || '').trim().toUpperCase();
+        if (!/^[A-Z]$/.test(lastLetter)) return;
+        const count = lastLetter.charCodeAt(0) - 64;
+        if (count < 2 || count > 26) return;
+        countField.value = lastLetter;
         optionState.set(number, Array.from({length:count}, (_, index) => ({letter:String.fromCharCode(65 + index)})));
         const card = countField.closest('[data-analysis-card]');
         renderOptionRows(card, number);
@@ -3622,8 +3625,14 @@ async function renderQuestionAnalysisStage() {
           if (editor) editor.hidden = !['meerkeuze', 'gesloten'].includes(input.value);
           const mcPanel = card.querySelector('.analysis-mcq-count');
           const closedPanel = card.querySelector('.analysis-closed-count');
-          if (mcPanel) mcPanel.hidden = input.value !== 'meerkeuze';
-          if (closedPanel) closedPanel.hidden = input.value !== 'gesloten';
+          if (mcPanel) {
+            mcPanel.hidden = input.value !== 'meerkeuze';
+            mcPanel.style.display = input.value === 'meerkeuze' ? 'block' : 'none';
+          }
+          if (closedPanel) {
+            closedPanel.hidden = input.value !== 'gesloten';
+            closedPanel.style.display = input.value === 'gesloten' ? 'block' : 'none';
+          }
           if (input.value === 'meerkeuze') {
             optionState.set(number, (optionState.get(number) || []).map(option => ({letter:String(option.letter || '').toUpperCase()})));
           }
