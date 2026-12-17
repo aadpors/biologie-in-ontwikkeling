@@ -102,7 +102,7 @@ assert.match(edge,/tijdelijke account kon niet automatisch worden opgeruimd/,"Ro
 assert.match(edge,/email_confirm: true/);
 assert.match(edge,/duplicateEmail = error\\?\\.code === "email_exists"/);
 assert.match(edge,/user already registered\\|email already exists/i);
-assert.match(edge,/error\\?\\.code === "email_exists" \\|\\| \/user already registered\\|email already exists\\/i\\.test/,"Only explicit duplicate-email Auth errors may trigger learner-code collision retries");
+assert.ok(edge.includes('const duplicateEmail = error?.code === "email_exists" || /user already registered|email already exists/i.test(String(error?.message || ""));'),"Only explicit duplicate-email Auth errors may trigger learner-code collision retries");
 assert.match(edge,/consume_bioscope_learner_signup_slot/);
 assert.match(edge,/req\.headers\.get\("cf-connecting-ip"\)/);
 assert.doesNotMatch(edge,/req\.headers\.get\("x-forwarded-for"\)/);
