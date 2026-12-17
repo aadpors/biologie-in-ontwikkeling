@@ -329,10 +329,11 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertFalse(_is_managed_program_file("data/examenverwerker.sqlite3"))
 
 
-    def test_manual_analysis_repair_script_is_guarded_and_defaults_to_main(self):
+    def test_manual_analysis_repair_script_is_guarded_and_defaults_to_021_release(self):
         repair = (ROOT / "tools" / "repair-analysis-ui.ps1").read_text(encoding="utf-8")
         self.assertIn("EXAMENVERWERKER_REPAIR_BRANCH", repair)
-        self.assertIn("else { 'main' }", repair)
+        self.assertIn("else { 'bouw/examenverwerker-0.21-erratum-score' }", repair)
+        self.assertIn("$expectedBranchLine = 'BRANCH = \"bouw/examenverwerker-0.21-erratum-score\"'", repair)
         self.assertIn(r"templates\index.html", repair)
         self.assertIn(r"examenverwerker\auto_update.py", repair)
         self.assertIn(r"examenverwerker/question_fragments.py", repair)
@@ -351,6 +352,17 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("raw.githubusercontent.com", repair)
         self.assertNotIn("api.github.com", repair)
 
+
+    def test_manual_update_recovery_scripts_never_bootstrap_from_main(self):
+        root = Path(__file__).parents[1]
+        branch = "bouw/examenverwerker-0.21-erratum-score"
+        enable = (root / "enable-auto-updates.ps1").read_text(encoding="utf-8")
+        resume = (root / "resume-auto-updates.ps1").read_text(encoding="utf-8")
+        for script in (enable, resume):
+            self.assertIn(branch, script)
+            self.assertIn("auto_update.bootstrap.tmp", script)
+            self.assertIn("_VERSION_PATTERN", script)
+            self.assertNotIn("raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/", script)
 
     def test_import_bundle_key_groups_document_suffixes_after_removing_pdf_extension(self):
         js = APP_JS.read_text(encoding="utf-8")
