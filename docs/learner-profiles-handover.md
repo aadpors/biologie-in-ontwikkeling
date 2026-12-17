@@ -211,3 +211,11 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - signInLearner() heeft nu een eenvoudige exclusieve aanmeldlock, zodat gelijktijdige password-login requests niet parallel de gedeelde Supabase Auth-sessie kunnen veranderen. De lock wordt via finally altijd vrijgegeven.
 - Statische regressieasserties toegevoegd voor tokeninvalidatie, check vóór sessie-mutatie en de loginlock. Geen dynamische Auth/E2E-test; hiervoor blijft een geïsoleerd Supabase-project nodig.
 - Codecommit: f840acdab40fca2fdf4cdcbd39f8cb3e7a325f61; testcommit: b8efe2324220efcc8bac64747ba5636177e57bd6. PR #69 blijft draft; main en productie-Supabase zijn niet gewijzigd.
+
+
+## Stale activatie en lokale Auth-signout — 17 december 2026
+
+- Vervolgcontrole vond een kleine maar relevante nevenrace: een profielactivatie die door een nieuwere activatie ongeldig was geworden, kon `false` teruggeven; de login-handler deed daarop onvoorwaardelijk lokale sign-out. Daardoor kon een oudere flow de nieuwere Auth-sessie opruimen.
+- De login-handler bewaart nu de activatiegeneratie vóór de profielcontrole en voert lokale sign-out alleen uit als precies die activatie zelf ongeldig werd en er geen nieuwere activatie is gestart. Bij een verouderde flow wordt de actuele sessie niet aangeraakt.
+- Statische regressiecheck toegevoegd. Geen dynamische Auth-test uitgevoerd.
+- Codecommit: 3334c166b08638417fe9d1cf48910b9d962bff31; testcommit: 45d2abbb0612569a3c6207458001e54dcc365aab.
