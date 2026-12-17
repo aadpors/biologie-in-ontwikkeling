@@ -3729,7 +3729,8 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
             key: saved[key]
             for key in (
                 "question_type", "closed_answer_form", "closed_answer_options",
-                "max_points", "options", "options_reviewed", "reviewed"
+                "closed_answer_options_reviewed", "max_points", "options",
+                "options_reviewed", "reviewed"
             )
             if key in saved
         })
@@ -3743,6 +3744,10 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
                     and option.get("text", "").strip()
                 ]
             question["closed_answer_options"] = [str(value or "").strip() for value in values]
+            question["closed_answer_options_reviewed"] = bool(
+                saved.get("closed_answer_options_reviewed", saved.get("options_reviewed", False))
+            )
+            question["options_reviewed"] = False
             question["options"] = []
             if not question.get("closed_answer_form"):
                 question["closed_answer_form"] = " / ".join(
@@ -3769,7 +3774,10 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
     # Meerkeuze-opties blijven lettergebonden. Gesloten antwoordwaarden zijn
     # gewone tekst en worden apart opgeslagen, zonder interne A/B-aanduidingen.
     if saved_type == "gesloten":
-        if saved.get("options_reviewed"):
+        closed_values_reviewed = saved.get(
+            "closed_answer_options_reviewed", saved.get("options_reviewed", False)
+        )
+        if closed_values_reviewed:
             values = saved.get("closed_answer_options")
             if not isinstance(values, list):
                 values = [
@@ -3779,10 +3787,11 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
                     and option.get("text", "").strip()
                 ]
             question["closed_answer_options"] = [str(value or "").strip() for value in values]
-            question["options_reviewed"] = True
+            question["closed_answer_options_reviewed"] = True
         else:
             question.setdefault("closed_answer_options", [])
-            question["options_reviewed"] = False
+            question["closed_answer_options_reviewed"] = False
+        question["options_reviewed"] = False
         question["options"] = []
         if not question.get("closed_answer_form"):
             question["closed_answer_form"] = " / ".join(
