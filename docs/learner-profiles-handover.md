@@ -157,3 +157,12 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Free-planoverzicht noemt 50.000 MAU en onbeperkt totaal aantal Auth-users, maar geen afzonderlijk Auth rate-limit maximum. Dat betekent niet dat onbeperkt hoge requestlimieten zonder misbruik- of stabiliteitsrisico zijn toegestaan. Bron: https://supabase.com/pricing
 - Gewenste aanpak: vóór productie, in Dashboard/API de hoogste door Supabase geaccepteerde limiet voor token/login bepalen en zo instellen als passend voor klassikaal gebruik. Geen limiet wijzigen op de enige zichtbare productieomgeving zolang leerlingprofielen nog niet uitgerold zijn.
 - Verhoogde globale IP-limiet lost klaslogin-burst-problemen op, maar verlaagt de drempel voor brute-force op leerlingcode/PIN. CAPTCHA op sign-in en een aanvullende accountgerichte throttling moeten worden beoordeeld; geen van beide is nu geconfigureerd of als getest te beschouwen.
+
+
+## CAPTCHA-implementatie nader onderzocht — 17 december 2026
+
+- Supabase ondersteunt CAPTCHA (hCaptcha of Cloudflare Turnstile) voor sign-in, signup en password reset. De projectinstelling wordt in Dashboard → Authentication → Bot and Abuse Protection aangezet en vereist de provider-secret.
+- De JavaScript Auth-client ondersteunt expliciet `options.captchaToken` bij `signInWithPassword`; dus CAPTCHA kan aan de huidige code/PIN-login worden toegevoegd zonder de leerlingcode-authflow om te bouwen.
+- Daarvoor zijn wel een zichtbare CAPTCHA-widget/sitekey, tokenstate, token meesturen en challenge reset/afhandeling nodig. De sitekey en secret zijn project-/providerconfiguratie en moeten nog door de eigenaar worden aangemaakt; geen sleutels of instelling zijn nu beschikbaar of geconfigureerd.
+- Belangrijke deployment-waarschuwing: zodra CAPTCHA op Supabase Auth wordt ingeschakeld, moeten alle getroffen Auth-flows worden getest en van tokens worden voorzien. Alleen login aanpassen kan registratie/reset of andere auth-flows blokkeren. De huidige leerlingregistratie maakt users server-side via Admin API, maar automatische login doet daarna direct `signInWithPassword`; die login moet dus CAPTCHA-token kunnen krijgen.
+- Geen codewijziging of productieconfiguratie uitgevoerd. Volgende veilige stap is eerst keuze van provider en sitekey/secret regelen, daarna widget + token in de learner login integreren en alle betrokken Auth-routes testen in een geïsoleerde omgeving. Bron: https://supabase.com/docs/guides/auth/auth-captcha en https://supabase.com/docs/reference/javascript/auth-signinwithpassword
