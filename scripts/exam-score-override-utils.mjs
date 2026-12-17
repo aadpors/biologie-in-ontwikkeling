@@ -23,6 +23,12 @@ export function getUnconditionalScoreOverride(value) {
   };
 }
 
+/** The effective CV maximum follows the confirmed unconditional supplement rule. */
+export function resolveEffectiveCvMaxPoints(answer, scoreOverride = null) {
+  if (scoreOverride?.award === "always") return scoreOverride.scorePoints;
+  return answer?.cv_max_points ?? null;
+}
+
 /**
  * The confirmed correction is the effective exam maximum score.
  * Without one, preserve the established opgaven/CV fallback order.
