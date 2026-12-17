@@ -34,8 +34,18 @@ assert.equal(
     answer: {answer_kind: "gesloten"},
     options: categoryOptions
   }),
+  "meerkeuze",
+  "Without an explicit closed analysis/form, two source options keep the established multiple-choice fallback."
+);
+
+assert.equal(
+  resolvePublishedInteractionType({
+    analysis: {},
+    answer: {answer_kind: "gesloten"},
+    options: []
+  }),
   "gesloten",
-  "An explicit closed answer kind takes priority over detected alternatives."
+  "A closed CV answer kind remains closed when there is no separate option list."
 );
 
 assert.equal(
