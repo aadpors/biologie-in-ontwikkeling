@@ -288,3 +288,126 @@ Werkbranch: `fix/oefenmodule-antwoordbediening-fragmentvolgorde`. De wijzigingen
 - De wijziging omvatte drie bestanden: `examenoefenen.html`, `tests/examenoefenen-browser-test.cjs` en dit handoverdocument.
 - Vraagdetectie, vraagtypeherkenning en Examenverwerker zijn niet aangepast.
 - Post-merge websitevalidatie is gestart als workflowrun [#49763084670](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49763084670); bij het vastleggen van deze notitie stond deze run nog in de wachtrij. De post-merge validatie moet nog worden gecontroleerd.
+
+
+## 2026-12-16 — Examenverwerker 0.20 isolatie en PR #70
+
+- PR [#70](https://github.com/aadpors/biologie-in-ontwikkeling/pull/70) heeft de gevraagde 0.20-aanpassingen rond gesloten antwoordcategorieën en labels-only meerkeuze, maar bevat daarnaast meerdere niet-gerelateerde wijzigingen uit oudere trajecten (37 gewijzigde bestanden, 142 commits). GitHub rapporteert mergeable_state=dirty; er zijn voor de actuele PR-head geen Actions-runs gevonden. **Niet samenvoegen en geen pakket vrijgeven.**
+- Als veilige vervolgroute is branch `bouw/examenverwerker-0.20-clean-main` aangemaakt vanaf actuele main (`2b36531d3392ed280692557455245c71ee9d2d19`). Deze branch bevat op dit moment alleen deze handover-aanvulling; de functionaliteit moet nog selectief worden overgezet en opnieuw getest.
+- Gewenste functionaliteit: (1) bredere, conservatieve herkenning van gesloten antwoordcategorieën, inclusief korte bold-lijsten zoals stijgen/dalen, met open-vraagbescherming; (2) meerkeuze alleen via volledige opeenvolgende labels en aantal opties (A-C, A-D, A-G enz.), zonder OCR van optie-inhoud of aparte optiebeelden; (3) bestaande vraagafbeelding behouden en docent kan het aantal corrigeren.
+- Nog uit te voeren: selectief overzetten van benodigde Examenverwerker- en oefenmodulebestanden op actuele main; tests/CI Python, browser/JS, Windows-start en portable pakket; controleren dat publicatiedataset alleen labels/aantal bevat en geen optie-inhoud; pas daarna nieuwe schone PR en kandidaatpakket.
+- Veiligheidsstatus: main, live website, examenbrondata, synchronisatiebranch, opgeslagen fragmentgrenzen, reviews, lokale database en leerdataset zijn niet gewijzigd. Rollback van de werkbranch is verwijderen/sluiten van de branch; bestaande PR #70 blijft ongemerged referentie tot een schone vervanging klaar is.
+
+
+### 2026-12-16 — vervolg veilig porteren
+
+- Actuele `main` is commit `2b36531d3392ed280692557455245c71ee9d2d19`; de schone werkbranch is daarvan afgeleid.
+- Bij vergelijking van PR #70 met actuele `main` blijkt dat de vraaganalyse op de PR-branch labels-only MC en bold-category code bevat, terwijl de actuele `main` de oudere detectie met antwoordoptietekst en visuele uitsneden heeft. De benodigde wijziging moet daarom bewust op functie-/API-niveau worden overgezet; hele modules of PR commits blind kopiëren is onveilig.
+- De relevante wijzigingen zijn geïdentificeerd: labelreeksdetectie A-Z, behoud van gesloten classificatieherkenning (incl. stijgen/dalen), bold-spanextractie uit PDF-fragmenten en aanvullende categorieherkenning voor genummerde opdrachten. Bij porteren moet ook de stap-4 opslagvalidatie, docentcorrectie en publicatie-runtime gecontroleerd worden.
+- In deze werkstap is nog geen functionele broncode naar de schone branch overgezet. Alleen de eerder vastgelegde handover staat op deze branch. Geen tests zijn als geslaagd gemeld.
+
+
+### 2026-12-16 — 0.20 codeport, tussenstand
+
+Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste bestanden, geen merge van de oude PR:
+- `question_analysis.py`: meerkeuzeherkenning produceert alleen opeenvolgende labels A-Z; antwoordtekst en optiebeelden worden niet meer als aparte MC-opties opgeslagen. Bold-categorieën kunnen aanvullend uit gescheiden PDF-spans worden voorgesteld; ze wijzigen een open vraag niet zelfstandig in gesloten, behalve bij een genummerde classificatie-instructie met 2-6 korte categorieën.
+- `question_fragments.py`: extra extractie van bold PDF-spans als afzonderlijk bewijsveld, zonder gewone tekstlaag of originele vraagafbeelding te veranderen.
+- `main.py`: dezelfde bold-spans worden ook voor vraagselecties uit gestitchte bronafbeeldingen meegegeven.
+- `static/app.js`: MC-weergave toont een aantalveld (2-26) en labels, optie-inhoud blijft bij de originele vraagafbeelding; gesloten categorieën blijven tekstueel controleerbaar. De optie-uitsnijdknoppen en uitleg zijn uit de stap-4-presentatie gehaald. Bestaande crop-/OCR-functies kunnen nog in code/API staan, maar worden niet meer vanuit deze MC-editor aangeboden; later controleren of onbereikbare code veilig weg kan.
+- Nieuwe tests `test_020_label_only_and_bold_categories.py` dekken A-D/A-G labels-only, geen non-consecutive reeks, bold slash/of categorieën, open-instructiebescherming en validatie zonder MC-tekst.
+
+**Nog niet gevalideerd:** Python- en frontendtests, UI-interactie bij vraagtypewissel, oude opgeslagen analysegegevens / docentcorrecties, datasetbuild en Windows portable build. Version bump en changelog volgen pas na deze controles. Geen package of releaseclaim.
+
+
+### 2026-12-16 — 0.20 eerste implementatie klaar voor CI-review
+
+- Selectieve wijzigingen zijn nu daadwerkelijk op de schone `main`-afgeleide branch aangebracht in `question_analysis.py`, `question_fragments.py`, `main.py` en `static/app.js`. De testsuite `test_020_label_only_and_bold_categories.py`, versie `0.20.0`, changelog, README en workflowlabel zijn toegevoegd/ bijgewerkt.
+- MC-analyse geeft labelobjecten zonder `text`; servervalidatie accepteert labels A-Z en controleert een aaneengesloten reeks vanaf A. MC-optie-inhoud/afbeeldingsdata wordt in de validatie niet behouden. UI heeft een 2-26 aantalveld en houdt gesloten categorievelden apart.
+- Bold-span extractie toegevoegd voor reguliere PDF-fragmenten en gestitchte selecties; categorieën zijn aanvullend en alleen bij genummerde classificatie-instructies kunnen ze type gesloten ondersteunen.
+- Nu eerst GitHub CI laten uitvoeren. Voor echte gereedmelding zijn daarnaast de relevante oude opgeslagen analyse-/reviewrecords, typewissel in stap 4, publicatiebuilder, oefenmodule, regressies en Windows portable package nodig. Er is nog geen pakket uitgebracht.
+- Branch bevat geen niet-gerelateerde homepage, beheeromgeving, leerlingaccount of oefensetfeatures; deze zijn bewust niet uit de oude PR overgenomen. PR #70 blijft ongemerged.
+
+
+### 2026-12-16 — extra bescherming en UI-correcties na eerste CI-trigger
+
+- Automatische visuele antwoordoptie-detectie en opslag van optie-afbeeldingsuitsneden is uit de analyseflow gehaald; de oorspronkelijke vraagafbeelding blijft het complete antwoordmateriaal.
+- Oude opgeslagen meerkeuzeopties worden bij het openen van stap 4 in de UI teruggebracht tot alleen letters. Bij het handmatig omzetten van een vraag naar meerkeuze wordt de optie-inhoud direct uit de UI-state verwijderd; backendvalidatie doet dit ook.
+- Stap 4 controleert voor MC alleen het aantal (minimaal 2), niet of optie-tekst/afbeelding bestaat. Gesloten categorieën blijven tekst verplicht stellen.
+- Genummerde `stijgen/dalen`-classificatie is als conservatieve gesloten antwoordvorm toegevoegd. Regex is gecontroleerd op correcte Python-escape.
+- CI is getriggerd via PR #71. Laatste geregistreerde runs (head `adf90b8…`) stonden nog queued/pending; nog geen groene resultaten. Iedere nieuwe commit annuleert oudere runs, dus alleen de nieuwste head-run telt.
+- Volgende aandachtspunten: review CI-errors; testen van oude saved option payloads/option_review_state; UI-vraagtypewissel; Python-API regression en website build; vervolgens portable Windows start/packaging. Niet mergen/releasen vóór groene checks en echte pakketcontrole.
+
+
+### 2026-12-16 — CI eerste foutenanalyse en correctie
+
+- Workflowrun [#49912711578](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49912711578) op head `fad284445d4b09aae4e2a68f69750ce027c98760` is mislukt: 474 tests uitgevoerd, 12 failures en 23 errors. Windows-start-/portable-build-job is daardoor overgeslagen. Website/browser validatie op dezelfde PR-head was afzonderlijk geslaagd.
+- Loginspectie vond een echte programmeerfout: `analyse_questions()` verwees nog naar de verwijderde variabele `visual_options_used`, waardoor een groot aantal bestaande vraaganalyse-/API-tests voortijdig faalde.
+- Ook bleek dat de nieuwe label-only detectie bij gesloten vragen generieke letters kon laten staan in plaats van de inhoudelijke gesloten categorieën. De analyse is aangepast: gesloten categorieën uit tekst/bold evidence krijgen nu voorrang op generieke letterlabels; de oude verwijzing naar visuele uitsnijdstatus is verwijderd.
+- Correctiecommit: `75ccc4256de623e076032992c93844818be28671`.
+- De resterende tests omvatten legacy verwachtingen die optie-inhoud/optiebeelden uit de oude MC-route eisen. Die moeten zorgvuldig worden herzien naar de afgesproken labels-only MC-behandeling, terwijl gesloten categorieën, bestaande opgeslagen data en API-validatie intact blijven. De exacte nieuwe CI-run moet eerst aantonen welke fouten nog resteren.
+- Geen merge, pakket, main/live wijziging, dataset- of docentreviewmutatie. Volgende stap: nieuwste CI-log lezen, alle test failures/error afzonderlijk beoordelen en test-/compatibiliteitswijzigingen gericht aanbrengen.
+
+
+### 16 december 2026 — tweede CI-foutenronde en gesloten-vormherstel
+
+- Workflow [#49914172834](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49914172834) op commit `90e803a1eb83b5699409de7f90b567e9f84660ac` faalde nog: 474 tests, 13 failures en 6 errors. Websitevalidatie was groen. De foutlijst is uit de joblog gehaald; hoofdzakelijk tests die de oude MC-tekst-/afbeeldingsopties en crop-editor verwachten, plus gesloten-paarherkenning.
+- Regressies rond gesloten vormen ontstonden doordat de nieuwe label-only detector semantische categorieën zoals ja/nee en wel/geen vóór de letterreeks niet meer terugleverde. `detect_options()` roept nu eerst de bestaande gesloten-vormherkenning aan en valt daarna pas terug op opeenvolgende MC-labels. Daarmee blijft labels-only voor echte MC intact, terwijl gesloten categorieën en hun weergave behouden blijven.
+- Correctiecommit: `47ddd5ceca7d8c8b66a7e549912fb5107555e46a`.
+- Nog open: legacy tests/API die MC-optietekst en optiebeelden eisen moeten worden omgezet naar de afgesproken contracten; tests van crop-/crosshair-editor moeten toetsen dat deze controls uit de nieuwe MC-UI verdwenen zijn en dat het oorspronkelijke vraagbeeld met labels/aantal behouden blijft. Ook oude opslagpayloads, stap-4 typewissel en echte examendiagnose moeten worden gecontroleerd.
+- Nieuwe CI-run op de actuele branch-head afwachten; nog geen Windows-pakket of merge.
+
+
+### 16 december 2026 — legacy tests aangepast aan 0.20 MC-contract
+
+- MC-detectietests aangepast: herkenning van inline/separate A-Z labels blijft, maar tests verwachten niet langer OCR-/PDF-antwoordtekst in option objects. Numerieke en gestapelde breukopties worden eveneens als labels geretourneerd; de volledige antwoordinhoud blijft in de originele vraagafbeelding.
+- Examencase voor beeld-MC aangepast: de vraagformulering kan het type meerkeuze bepalen; lokale OCR mag waar nodig alleen de letterreeks herkennen. Er worden geen aparte optie-crops gemaakt. Als geen labels uit tekstlaag/OCR blijken, blijft het aantal opties leeg voor handmatige controle.
+- Stap-4 regressietests toetsen nu het count/labels-only UI en de afwezigheid van crosshair-/crop-controls.
+- Backend-validatietests aangepast: legacy MC payloads met tekst, afbeelding of ongeldige externe image URL worden genormaliseerd naar alleen labels; lege optie-inhoud is geen fout meer voor MC. Het aantal opeenvolgende labels en de expliciete review blijven wel gevalideerd.
+- MC-labelreeks krijgt in `detect_options()` voorrang boven semantische categorieën wanneer de tekst ook echte letteropties bevat, zodat tabellen met A-F-combinaties niet worden teruggebracht tot een antwoordpaar uit de vraagstam. Zonder letterreeks blijven gesloten categorieën herkenbaar.
+- Commits op branch: `82ff5d960c957d277c4431654ca9350df5014663` (detectievoorrang), `0b4abb1be2f3619f04d624f791e8676e3613080b` (MC-detectietests), `8eb621a73e2388eab9e0624c96da74878e9e68d3` / `d0ba2fc6a1114ec53a9358b9ab17c46ea04b9c54` (examencase tests), `0b49fe2c7561a3450500a5aa82d2e746e2367560` (step-four UI tests), `fe0ad52106f6badc188afd8b96b202c26ea36752` (legacy payload tests).
+- De CI van deze laatste headcommit moet nog worden afgewacht. Geen release/merge; geen main/live of datasetwijziging.
+
+### 16 december 2026 — regexregressie hersteld en afbeeldingsroute volledig verwijderd
+
+- CI-run [#49915676627](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49915676627) op commit cc75dc8295fcf1e4a2ad0e7aacbd63cffbd25ee7 faalde met 15 tests. De belangrijkste oorzaak was dubbele escaping in detect_options(): \\s, \\r en \\n werden als letterlijke backslashpatronen geïnterpreteerd, waardoor letterlabels niet werden gevonden. Dit is gecorrigeerd in commit 8a5b9ede47c92cf54bf695775f1654acd3467ad0.
+- De typeherkenning is aangescherpt: een volledige A-B/A-D/A-F-labelreeks zonder categorie-inhoud krijgt voorrang boven een gesloten schaal die alleen in de vraagstam staat. Zo blijft een tabelvraag met A-F-combinaties meerkeuze; de inhoud staat in de bronafbeelding. Genummerde classificatievragen houden hun categorieën bij het gesloten vraagtype en worden niet als letter-MC geïnterpreteerd. Commit e6d2e9043bd39f057a0e5ba727241ebc0ffe53ba.
+- Oude testverwachtingen voor MC-antwoordtekst zijn verwijderd of omgezet naar labels-only; de A-F-tabelregressie is expliciet vastgelegd. Beeld-MC zonder uit tekstlaag/OCR herkende labels krijgt geen verzonnen aantal. Testcommits ab81fd6b105bc15dd5e7a7a2c0106476a9242a62, cb3926812011596aae4340b0a1cae23d8dab2580, d391dd3bada8dd738ba465c4771e643081471cbd en 56211c69abdc6d68763ea1cffb78ffe9bff6d28c.
+- De stap-4 UI is opgeschoond: automatische afbeeldingsoptiedetectie, handmatige cropselectie, crosshairs, afbeeldingsvelden en bijbehorende CSS zijn verwijderd. Meerkeuze gebruikt uitsluitend het aantal (2–26) en de opeenvolgende labels; gesloten antwoordcategorieën blijven afzonderlijk tekstueel bewerkbaar. UI-commit c72f2dee4508e7842160853d68807313774f73d4, CSS-commit 8fd9cb7f9cd97bdd53224906f61ce805ea1900d1.
+- Ook de ongebruikte API-route /question-analysis/image-options en de import van detect_visual_answer_options zijn verwijderd; de losse legacy helper/test blijft geïsoleerd en wordt niet door de applicatie aangeroepen. Commit dd9d9c8e148044d791e72dda6283b71e289d75c8.
+- De daaropvolgende CI-run op head 862004ed9d6dc6cfb036321e02d0c5bd085fcf0b is volledig geslaagd; zie de bijgewerkte test- en pakketstatus hieronder.
+- Nog niet vrijgegeven: Windows-startcontrole en portable pakket moeten na een groene Python-suite draaien. Daarna pas opgeslagen oude analyses, typewissels en een representatieve set echte examens controleren. Geen merge, release, main/live- of datasetwijziging.
+
+### 16 december 2026 — volledige CI- en Windows-pakketcontrole geslaagd
+
+- De actuele codehead vóór deze handover-update was `862004ed9d6dc6cfb036321e02d0c5bd085fcf0b`. Examenverwerker-run [#49919618554](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49919618554): **completed / success**. Websitevalidatie [#49919618427](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49919618427): **completed / success**.
+- Python-suite: **474 tests, OK**. JavaScript-syntaxcheck en importbundletests geslaagd. De diagnose op een echt vwo-examen is geslaagd; de bron-PDF leverde alle 39 verwachte vraagstartnummers op. Diagnose-artifact ID `17055920898`.
+- Windows-job: **geslaagd**. De echte `start-test.bat` is gestart op Windows, de herstelprocedure is uitgevoerd, de lokale server en analyse-API zijn gecontroleerd, de testbibliotheek bleef geïsoleerd en de server/console sloten na het afmelden van het laatste browsertabblad.
+- Het schone portable pakket is opgebouwd en de inhoudscontrole is geslaagd: versie `0.20.0`, verplichte programmabestanden aanwezig, geen database, examendata, synced-data, testdata, virtuele omgeving of ontwikkeltests in het pakket. Artifact: `examenverwerker-0.20.0-portable`, ID `17052879983`, 30 dagen bewaard.
+- Websitevalidatie: alle jobs geslaagd, inclusief homepage-, beheer- en oefenmodulebrowserproeven en de praktijktest van de opnieuw opgebouwde examenmodule.
+- Na de laatste CI-ronde is de eerste weergave van stap 4 extra gecontroleerd en verbeterd: bestaande MC-reviews worden direct bij openen van stap 4 genormaliseerd naar labels-only; bij minder dan twee herkende labels blijft het aantalveld leeg. Dit is vastgelegd in commits `12bd966654c9fb2d9b896f290d1a9f8df4d3f78e`, `b92dd2aa9a2a500ec88be29618bd0ed81e178da3` en `862004ed9d6dc6cfb036321e02d0c5bd085fcf0b`; deze actuele head is opnieuw volledig getest.
+- PR #71 blijft open en ongemerged; basis is de schone `main`-commit `2b36531d3392ed280692557455245c71ee9d2d19`. Geen merge, release, productie-uitrol, wijziging aan `main`, bronexamens of gebruikerscorrecties. Het portable pakket is een CI-artifact en geen gepubliceerde release.
+
+### 16 december 2026 — aanvullende A-Z-compatibiliteit en definitieve CI-run
+
+- Extra compatibiliteitsreview vond twee A-F-restanten terwijl de nieuwe UI en backend A-Z ondersteunen. De OCR-aanwijzing voor late labels is uitgebreid tot A-Z; ook de samenvoeging van niet-afgeronde oude MC-concepten bewaart nu label-only opties A-Z, inclusief G-Z zonder oude antwoordtekst of afbeelding. Regressietests toegevoegd voor G en label-only concept-heropening. Commits `1f45797a6cd3275f4ca89d4dabe25356d8975465`, `fe9b7689d60a10699a9c78ca9a053073265b84e8`, `d27e92c4eb2f1a2cafdc2ed3ff630dfecfcd3497`, `b80200601689bfbe4d0c238e93ac8b2fd7257469`, `4279bd4469e1a3a14fab0b9997d9d9ced3f32d92` en `70789f5356705c6e2f7a75c3f7296e327ff477ec`.
+- Definitieve codehead `70789f5356705c6e2f7a75c3f7296e327ff477ec`: Examenverwerker-run [#49921195574](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49921195574) **completed / success**; **475 tests, OK**, JavaScript-syntaxcheck en echte vwo-examendiagnose geslaagd. Windows-startcontrole met `start-test.bat`, herstelprocedure en automatische serverafsluiting geslaagd; clean portable pakket succesvol opgebouwd en geüpload.
+- Nieuw portable artifact: `examenverwerker-0.20.0-portable`, ID `17057135646`, 372.022 bytes, 30 dagen bewaard. Diagnostiek-artifact ID `17057140175`.
+- Website-run [#49921195421](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49921195421) **completed / success**: validatie, homepage-, beheer-, oefenmodulebrowser- en praktijktests allemaal geslaagd.
+- PR #71 blijft open en ongemerged; head `70789f5356705c6e2f7a75c3f7296e327ff477ec`, base `main` op `2b36531d3392ed280692557455245c71ee9d2d19`. Geen main/live-wijziging, release, productie-uitrol of wijziging van bronexamens/docentcorrecties. Het portable pakket blijft een CI-artifact, geen release.
+
+
+### 17 december 2026 — stap 4: gesloten categorieën en MC-letterveld
+
+- Screenshotfeedback verwerkt in branch `bouw/examenverwerker-0.20-clean-main`: MC-blok wordt bij gesloten vragen expliciet verborgen via zowel `hidden` als `display:none`, zodat eventuele CSS het niet per ongeluk toont. Bij openen en typewisselen wordt zichtbaarheid per vraagtype ingesteld.
+- MC-invoer gewijzigd van numeriek aantal naar tekstveld **Laatste optie (A–Z)**. Voorbeeld `D` genereert labels A, B, C, D; de opgeslagen data blijven labels-only. Bij her-renderen wordt de laatste letter getoond.
+- Commit: `27ea9db5046b3bb2109ead7c0d47860d854041b9`. Branchhead bijgewerkt. Nog geen nieuwe Actions-run op deze commit aangetroffen; deze wijziging is dus nog niet CI-geverifieerd. Geen merge/release/main/live-wijziging.
+- Nog uit te voeren: CI afwachten/controleren, eventuele regressies rond typewissel en legacy data testen, daarna nieuw portable artifact bouwen. Oude downloadartifact is niet bijgewerkt.
+
+
+### 17 december 2026 — geen automatische afsluiting bij inactiviteit van open tab
+
+- Gebruikersmelding: start.bat-console werd na een periode van inactiviteit gesloten terwijl het browser-tabblad nog open was. Oorzaak was de sessie-heartbeattimeout (standaard 300 s), die een vertraagde/gesuspendeerde heartbeat ten onrechte als tabbladsluiting behandelde.
+- Gewijzigd: standaard wordt een browsersessie niet meer verwijderd op basis van heartbeatleeftijd. De server blijft draaien zolang de sessie geregistreerd is; afsluiten gebeurt op expliciete tabblad-disconnect/pagehide en de bestaande grace-periode. Heartbeats blijven sessies bijwerken. Optionele timeout blijft beschikbaar voor expliciet ingestelde tests/configuraties.
+- Regressietest toegevoegd: een open tab blijft na een zeer lange inactiviteitsperiode geregistreerd en de server vraagt geen shutdown.
+- Dit kan betekenen dat de server bij een browsercrash of geforceerd beëindigde browser niet vanzelf sluit; dit is bewust gekozen om nooit een nog-open tab wegens inactiviteit af te sluiten. Ctrl+C blijft noodstop.
+- Nog CI te draaien en nieuw portable artifact te bouwen; wijziging nog niet vrijgegeven.

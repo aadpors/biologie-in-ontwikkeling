@@ -263,7 +263,8 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("setInterval(heartbeat, 15000)", js)
         self.assertIn('@app.post("/api/runtime/browser-session/connect")', backend)
         self.assertIn('@app.post("/api/runtime/browser-session/disconnect")', backend)
-        self.assertIn("heartbeat_timeout: float = 300.0", sessions)
+        self.assertIn("heartbeat_timeout: float | None = None", sessions)
+        self.assertIn("Heartbeat age is not proof that a browser tab has closed", sessions)
         self.assertIn("shutdown_grace: float = 15.0", sessions)
         self.assertIn("registry.should_shutdown()", launcher)
 
@@ -589,3 +590,9 @@ if __name__ == "__main__":
         self.assertIn('if not previous_page or previous_page != following_page:', fragments)
         self.assertIn('if int(item.get("page_number", 0) or 0) == gap["page_number"]', fragments)
         self.assertIn('"page_number": gap["page_number"],', fragments)
+
+
+    def test_multiple_choice_count_panel_is_not_forced_visible_when_hidden(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn('class="analysis-mcq-count" style="display:${question.question_type === \'meerkeuze\' ? \'block\' : \'none\'}"', js)
+        self.assertNotIn('analysis-mcq-count" hidden style="display:block', js)

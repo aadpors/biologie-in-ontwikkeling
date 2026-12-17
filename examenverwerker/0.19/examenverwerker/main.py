@@ -34,9 +34,9 @@ from .question_fragments import (generate_question_fragments, build_stitched_exa
                                   _map_cv_cleaned_row_to_source, _map_cv_source_row_to_cleaned,
                                   propose_stitched_question_selections, normalise_stitched_selections,
                                   cv_content_end_page, cv_model_start,
-                                  trim_bottom_whitespace)
+                                  trim_bottom_whitespace, _scripted_pdf_bold_text)
 from .question_analysis import (analyse_questions, detect_closed_answer_form,
-                                detect_closed_answer_options, detect_visual_answer_options,
+                                detect_closed_answer_options,
                                 _ocr_image_text, validate_question_analysis,
                                 build_question_analysis_feedback)
 from .answer_detection import (analyse_answers, detect_cv_max_points, validate_answer_review,
@@ -2150,6 +2150,7 @@ def _extract_stitched_selection_text(
     bottom: float,
     *,
     render_scale: float = 1.25,
+    bold_only: bool = False,
 ) -> str:
     """Haal de tekst op uit exact het geselecteerde gebied van de stitchafbeelding.
 
@@ -2222,7 +2223,7 @@ def _extract_stitched_selection_text(
 
             page = pdf[page_number - 1]
             clip = fitz.Rect(0, pdf_y0, page.rect.width, pdf_y1)
-            extracted = page.get_text("text", clip=clip, sort=True).strip()
+            extracted = (_scripted_pdf_bold_text(page, clip) if bold_only else page.get_text("text", clip=clip, sort=True)).strip()
             if extracted:
                 text_parts.append(extracted)
 
@@ -2500,6 +2501,9 @@ def _load_document_fragments(exam_id: str, document_type: str):
                         # opgeschoonde pixels terug naar de juiste PDF-regels.
                         "extracted_text": _extract_stitched_selection_text(
                             source_path, stitched_metadata["pages"], top, bottom
+                        ),
+                        "bold_text": _extract_stitched_selection_text(
+                            source_path, stitched_metadata["pages"], top, bottom, bold_only=True
                         ),
                         "reviewed": True,
                         "selection_id": selection.get("id"),
@@ -3648,12 +3652,16 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
             for item in saved.get("options", [])
             # Een optie met alleen een afbeelding heeft bewust geen tekst.
             # Behoud daarom ook zulke opties bij het opnieuw openen van stap 4.
-            if item.get("letter") and (item.get("text", "").strip() or item.get("image_data"))
+            if item.get("letter") and (
+                saved_type == "meerkeuze"
+                or item.get("text", "").strip()
+                or item.get("image_data")
+            )
         }
         if saved_options or current_options:
             question["options"] = [
                 saved_options.get(letter) or current_options[letter]
-                for letter in "ABCDEF"
+                for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
                 if letter in saved_options or letter in current_options
             ]
         question["options_reviewed"] = False
@@ -3781,39 +3789,6 @@ def redetect_closed_question_options(exam_id: str, payload: dict):
         "message": ("Antwoordalternatieven voorgesteld; controleer ze aan de hand van de vraagafbeelding."
                     if options else
                     "Geen afzonderlijke alternatieven gevonden; controleer de antwoordvorm en voeg zo nodig opties handmatig toe.")
-    }
-
-
-@app.post("/api/exams/{exam_id}/question-analysis/image-options")
-def detect_question_image_options(exam_id: str, payload: dict):
-    """Zoek mogelijke afbeeldingsopties op de bronpagina's van één vraag."""
-    exam = STORE.get_exam(exam_id)
-    if not exam:
-        raise HTTPException(404, "Examen niet gevonden.")
-    number = payload.get("question_number")
-    if not isinstance(number, int):
-        raise HTTPException(422, "Een geldig vraagnummer is vereist.")
-    fragments = get_question_fragments(exam_id)
-    question = next((item for item in fragments.get("questions", [])
-                     if item.get("question_number") == number), None)
-    if question is None:
-        raise HTTPException(404, "Vraagfragment niet gevonden.")
-    image_dir = DATA / "exams" / exam_id / "derived" / "opgaven_fragments"
-    image_paths = [
-        image_dir / segment["filename"]
-        for segment in question.get("segments", [])
-        if segment.get("filename") and (image_dir / segment["filename"]).is_file()
-    ]
-    options = detect_visual_answer_options(image_paths)
-    return {
-        "question_number": number,
-        "options": options,
-        "detected": len(options) >= 2,
-        "message": (
-            f"{len(options)} mogelijke afbeeldingsopties gevonden. Controleer de uitsneden en de volgorde."
-            if len(options) >= 2 else
-            "Geen betrouwbare reeks van meerdere afbeeldingsopties gevonden. Selecteer de afbeeldingen handmatig."
-        ),
     }
 
 

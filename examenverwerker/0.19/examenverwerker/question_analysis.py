@@ -165,83 +165,36 @@ def _detect_stacked_fraction_options(lines: list[str]) -> list[dict[str, str]]:
 
 
 def detect_options(text: str) -> list[dict[str, str]]:
-    """Herken antwoordopties in de meest voorkomende PDF-tekstindelingen.
+    """Herken MC-labels of expliciete gesloten antwoordcategorieën.
 
-    PDF-extractie is niet layoutvast: letters kunnen op een eigen regel
-    staan, opties kunnen achter elkaar op één regel staan of letters kunnen
-    tussen haakjes of met een dubbele punt zijn vormgegeven. Daarom combineren
-    we expliciete A-F-markeringen met een regelgerichte terugvaloptie. Een
-    voorstel wordt alleen geaccepteerd bij minimaal twee opeenvolgende opties
-    vanaf A.
+    Meerkeuze-inhoud blijft in de originele vraagafbeelding. Bij echte
+    opeenvolgende letteropties (zoals een tabel met A-F-combinaties) winnen
+    de labels van een gesloten schaal die ook in de vraagtekst genoemd wordt.
     """
-    if _is_repeated_binary_judgement(text):
-        return []
-    normalised_text = text.replace("\r", "\n")
-    lines = _normalise_lines(normalised_text)
-    stacked_fractions = _detect_stacked_fraction_options(lines)
-    if stacked_fractions:
-        return stacked_fractions
-    found: dict[str, str] = {}
+    normalised = str(text or "").replace("\r", "\n")
+    lines = _normalise_lines(normalised)
+    found: set[str] = set()
+    for line in lines:
+        match = re.fullmatch(r"\s*([A-Z])(?:[.)])?\s*", line, re.IGNORECASE)
+        if match:
+            found.add(match.group(1).upper())
+        else:
+            match = re.match(r"^\s*([A-Z])(?=\s+\S|[.):])", line, re.IGNORECASE)
+            if match:
+                found.add(match.group(1).upper())
+    marker_pattern = re.compile(r"(?<![A-Za-z0-9])(?:\(([A-Z])\)|([A-Z])\s*[.):])", re.IGNORECASE)
+    for match in marker_pattern.finditer(normalised):
+        found.add((match.group(1) or match.group(2)).upper())
+    labels = []
+    for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
+        if letter not in found:
+            break
+        labels.append(letter)
+    if len(labels) >= 2:
+        return [{"letter": letter} for letter in labels]
 
-    # Herken expliciete markeringen zoals 'A. tekst', '(A) tekst', 'A) tekst'
-    # en 'A: tekst'. Door tekst tussen opeenvolgende markeringen te nemen,
-    # blijven opties herkenbaar wanneer de PDF ze op één regel of in kolommen
-    # achter elkaar uitleest.
-    marker_pattern = re.compile(
-        r"(?<![A-Za-z0-9])(?:\(([A-F])\)|([A-F])\s*[.):])\s*",
-        re.IGNORECASE,
-    )
-    matches = list(marker_pattern.finditer(normalised_text))
-    for index, match in enumerate(matches):
-        letter = (match.group(1) or match.group(2)).upper()
-        if letter in found:
-            continue
-        content_start = match.end()
-        content_end = matches[index + 1].start() if index + 1 < len(matches) else len(normalised_text)
-        option_text = normalised_text[content_start:content_end].strip(" \t\r\n;|")
-        if len(option_text) >= 1:
-            found[letter] = option_text
-
-    # Regelgerichte fallback voor PDF's die alleen een letter op een regel
-    # zetten en de antwoordtekst op de volgende regel plaatsen. Deze route
-    # vult alleen ontbrekende letters aan en overschrijft geen expliciet
-    # herkende optie uit de tekststroom.
-    index = 0
-    while index < len(lines):
-        line = lines[index]
-        compact = re.match(r"^\s*([A-F])[.)]?\s+(.+?)\s*$", line, re.IGNORECASE)
-        if compact:
-            letter, option_text = compact.group(1).upper(), compact.group(2).strip()
-            if len(option_text) >= 1:
-                found.setdefault(letter, option_text)
-            index += 1
-            continue
-
-        standalone = re.fullmatch(r"\s*([A-F])[.)]?\s*", line, re.IGNORECASE)
-        if standalone and index + 1 < len(lines):
-            next_line = lines[index + 1]
-            next_is_option = bool(
-                re.match(r"^\s*[A-F](?:[.)]|:)\s*", next_line, re.IGNORECASE)
-                or re.fullmatch(r"\s*\(?[A-F]\)?[.)]?\s*", next_line, re.IGNORECASE)
-            )
-            if not next_is_option and len(next_line.strip()) >= 2:
-                found.setdefault(standalone.group(1).upper(), next_line.strip())
-                index += 2
-                continue
-        index += 1
-
-    # Een losse C of D in lopende tekst is geen meerkeuzereeks. Alleen een
-    # aaneengesloten prefix vanaf A wordt als betrouwbaar voorstel getoond.
-    ordered = [letter for letter in "ABCDEF" if letter in found]
-    if len(ordered) >= 2 and ordered == list("ABCDEF")[:len(ordered)]:
-        return [{"letter": letter, "text": found[letter]} for letter in ordered]
-    # Als er geen letterreeks gevonden is, herken bekende binaire vormen ook
-    # wanneer PDF-extractie spaties rond de slash heeft geplaatst.
-    binary_slash = re.search(r"\b(juist|waar|ja)\s*/\s*(onjuist|niet\s+waar|nee)\b", text, re.IGNORECASE)
-    if binary_slash:
-        return [{"letter": "A", "text": binary_slash.group(1).casefold()},
-                {"letter": "B", "text": re.sub(r"\s+", " ", binary_slash.group(2).casefold())}]
-    return detect_unlabelled_binary_options(text)
+    # Herken daarnaast expliciete, niet-lettergemarkeerde gesloten antwoordparen.
+    return detect_closed_answer_options(normalised)
 
 
 
@@ -462,6 +415,10 @@ def _detect_classification_answer_options(text: str) -> list[dict[str, str]]:
     # kleiner of gelijk gebleven. Herken dit alleen bij een genummerde
     # opdracht die expliciet vraagt het oordeel achter ieder nummer te noteren.
     if _is_numbered_classification_instruction(compact):
+        direction_change = re.search(r"\b(?:laten\s+)?stijgen\b.{0,120}\b(?:laten\s+)?dalen\b", compact, re.IGNORECASE)
+        if direction_change:
+            return [{"letter": "A", "text": "stijgen"}, {"letter": "B", "text": "dalen"}]
+
         volume_change = re.search(
             r"\bgroter\b.{0,180}\bkleiner\b.{0,220}"
             r"\bgelijk\b\s+(?:is\s+)?gebleven\b",
@@ -636,7 +593,7 @@ def detect_question_type(text: str, options: list[dict[str, str]]) -> tuple[str,
     # normalisatie kan de optieherkenning A/B het vraagtype naar meerkeuze
     # trekken, terwijl de inhoud een gesloten juist/onjuist-vraag is.
     lowered = re.sub(r"\s*/\s*", "/", text.casefold())
-    lowered = re.sub(r"\\s+", " ", lowered)
+    lowered = re.sub(r"\s+", " ", lowered)
     closed_signals = (
         ("juist of onjuist", "juist/onjuist"),
         ("juist/onjuist", "juist/onjuist"),
@@ -655,6 +612,14 @@ def detect_question_type(text: str, options: list[dict[str, str]]) -> tuple[str,
         ("ja of nee", "ja/nee"),
         ("ja/nee", "ja/nee"),
     )
+    # Een volledige reeks letterlabels (A-B, A-D, A-F, ...) duidt op
+    # een meerkeuzevraag, ook wanneer de vraagstam daarnaast een gesloten
+    # schaal noemt (bijvoorbeeld een tabel met aangeboren/verworven keuzes).
+    # Gesloten antwoordcategorieën bevatten tekst en vallen dus niet onder
+    # deze voorrang.
+    if len(options) >= 2 and all(not str(option.get("text") or "").strip() for option in options):
+        return "meerkeuze", "Er is een aaneengesloten reeks antwoordlabels gevonden; de antwoordinhoud blijft in de bronafbeelding."
+
     for phrase, label in closed_signals:
         if phrase in lowered:
             return "gesloten", f"De tekst bevat de gesloten antwoordvorm {label}."
@@ -742,15 +707,15 @@ def _should_run_option_ocr(text: str, options: list[dict[str, str]]) -> bool:
     option_lines = _normalise_lines(text)
     standalone_labels = []
     for line in option_lines:
-        match = re.fullmatch(r"\s*([A-F])(?:[.)])?\s*", line, re.IGNORECASE)
+        match = re.fullmatch(r"\s*([A-Z])(?:[.)])?\s*", line, re.IGNORECASE)
         if match:
             standalone_labels.append(match.group(1).upper())
     has_standalone_option_sequence = (
         len(standalone_labels) >= 2
-        and standalone_labels == list("ABCDEF")[:len(standalone_labels)]
+        and standalone_labels == list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")[:len(standalone_labels)]
     )
     has_option_label = bool(
-        re.search(r"(?m)^\s*[A-F](?:[.) :]\s*|\s+\S)", text, re.IGNORECASE)
+        re.search(r"(?m)^\s*[A-Z](?:[.) :]\s*|\s+\S)", text, re.IGNORECASE)
         or has_standalone_option_sequence
     )
     has_multiple_choice_wording = any(
@@ -984,6 +949,22 @@ def detect_visual_answer_options(image_paths: list[str | Path]) -> list[dict[str
     return best
 
 
+def _detect_bold_classification_options(text: str, bold_text: str) -> list[dict[str, str]]:
+    """Extract short, separated bold categories as a cautious supplementary signal."""
+    stopwords = {"noteer", "schrijf", "vermeld", "geef", "zet", "nummers", "nummer", "onder", "elkaar", "erachter", "betreffende", "bijbehorende", "proces", "processen", "kenmerk", "kenmerken", "de", "het", "een", "of", "en", "bij", "per", "zal", "laten", "wordt", "zijn", "is"}
+    candidates = []
+    for line in _normalise_lines(str(bold_text or "")):
+        pieces = re.split(r"\s*(?:/|;|\||•)\s*|\s+of\s+", line, flags=re.IGNORECASE)
+        for piece in pieces:
+            value = re.sub(r"^[\W\d_]+|[\W\d_]+$", "", piece).strip()
+            if 2 <= len(value) <= 60 and len(value.split()) <= 6 and value.casefold() not in stopwords:
+                if value.casefold() not in {item.casefold() for item in candidates}:
+                    candidates.append(value)
+    if not 2 <= len(candidates) <= 6:
+        return []
+    return [{"letter": chr(65 + i), "text": value} for i, value in enumerate(candidates)]
+
+
 def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
     """Maak per vraag een bewerkbaar voorstel, gekoppeld aan de afbeelding."""
     questions = []
@@ -1009,52 +990,24 @@ def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
         # Combineer beide bronnen uitsluitend voor de typeherkenning. De
         # originele PDF-tekst blijft apart bewaard en wordt niet overschreven
         # door mogelijke OCR-fouten.
-        analysis_text = "\n".join(part for part in (text, ocr_text) if part)
+        bold_text = str(question.get("bold_text") or "")
+        analysis_text = "\n".join(part for part in (text, ocr_text, bold_text) if part)
+        bold_categories = _detect_bold_classification_options(text, bold_text)
         question_type, type_reason = detect_question_type(analysis_text, options)
-        if question_type == "gesloten" and not options:
-            # Alleen wanneer er geen expliciet gelabelde opties zijn, gebruiken
-            # we het antwoordpaar uit de vraagzin als weergave van de vorm.
-            # Bij combinatievragen (bijv. een tabel met A-F) mag het paar
-            # "aangeboren / verworven" de concrete antwoordcombinaties
-            # nooit vervangen.
-            closed_options = detect_closed_answer_options(analysis_text)
+        if question_type in {"open", "onbekend"} and _is_numbered_classification_instruction(text) and bold_categories and not options:
+            question_type = "gesloten"
+            type_reason = "Genummerde opdracht met vetgedrukte antwoordcategorieën."
+        if question_type == "gesloten":
+            # Gesloten antwoordcategorieën zijn inhoudelijke categorieën, niet
+            # de letterlabels die de algemene MC-detectie uit de PDF-tekst haalt.
+            # Gebruik expliciete categorieën eerst; behoud bestaande opties alleen
+            # als er geen gesloten antwoordvorm uit tekst/bold bewijs volgt.
+            closed_options = detect_closed_answer_options(analysis_text) or bold_categories
             if closed_options:
                 options = closed_options
 
-        # Bij een expliciete vraag naar de juiste afbeelding/grafiek kan de
-        # antwoordset volledig uit tekeningen bestaan en daardoor ontbreken
-        # in zowel de PDF-tekstlaag als OCR. Gebruik dan de bestaande visuele
-        # optiedetectie als voorzichtig voorstel. De docent controleert en
-        # bevestigt de volgorde; willekeurige figuren bij open vragen worden
-        # niet als antwoordopties geïnterpreteerd.
-        visual_options_used = False
-        if (
-            len(options) < 2
-            and question.get("image_paths")
-            and re.search(
-                r"\bwelke\s+(?:afbeelding|grafiek|tekening)\b|\bwelk\s+(?:schema|diagram)\b",
-                analysis_text,
-                re.IGNORECASE,
-            )
-        ):
-            visual_candidates = detect_visual_answer_options(question["image_paths"])
-            if 2 <= len(visual_candidates) <= 6:
-                options = [
-                    {
-                        "letter": chr(65 + index),
-                        "text": "",
-                        "image_data": candidate["image_data"],
-                        "option_type": "afbeelding",
-                    }
-                    for index, candidate in enumerate(visual_candidates)
-                    if isinstance(candidate, dict) and candidate.get("image_data")
-                ]
-                visual_options_used = len(options) >= 2
-
         if ocr_text and len(options) >= 2:
             type_reason += " De antwoordopties zijn aanvullend herkend vanuit de vraagafbeelding."
-        if visual_options_used:
-            type_reason += " Mogelijke afbeeldingsopties zijn visueel uitgesneden; controleer de volgorde."
         closed_answer_form = detect_closed_answer_form(analysis_text) if question_type == "gesloten" else None
         max_points, points_reason = detect_max_points(text)
         if max_points is None and ocr_text:
@@ -1098,8 +1051,8 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
         if points is not None and (not isinstance(points, int) or not 0 <= points <= 20):
             raise ValueError(f"Ongeldig maximumaantal punten bij vraag {number}.")
         options = item.get("options", [])
-        if not isinstance(options, list) or len(options) > 6:
-            raise ValueError(f"Ongeldige of dubbel genummerde antwoordopties bij vraag {number}.")
+        if not isinstance(options, list) or len(options) > 26:
+            raise ValueError(f"Ongeldige of dubbel genummerde antwoordlabels bij vraag {number}.")
 
         # Een antwoordoptie kan uitsluitend uit een afbeelding bestaan
         # (bijvoorbeeld vier grafieken of respirogrammen), uitsluitend uit
@@ -1110,15 +1063,22 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
         cleaned_options: list[dict[str, Any]] = []
         option_letters: set[str] = set()
         for option in options:
-            if not isinstance(option, dict) or option.get("letter") not in list("ABCDEF"):
+            if not isinstance(option, dict) or option.get("letter") not in list("ABCDEFGHIJKLMNOPQRSTUVWXYZ"):
                 raise ValueError(f"Ongeldige antwoordoptie bij vraag {number}.")
             letter = option["letter"]
             if letter in option_letters:
                 raise ValueError(f"Dubbele antwoordletter {letter} bij vraag {number}.")
             option_letters.add(letter)
-
             text_value = option.get("text", "")
             image_data = option.get("image_data")
+            # Ook bij oude MC-payloads die we inhoudelijk weggooien, begrens
+            # een meegestuurde image-data-string vóór verdere verwerking.
+            if isinstance(image_data, str) and len(image_data) > 2_000_000:
+                raise ValueError(f"De afbeelding van optie {letter} bij vraag {number} is ongeldig of te groot.")
+            if question_type == "meerkeuze":
+                cleaned_options.append({"letter": letter})
+                continue
+
             if not isinstance(text_value, str):
                 raise ValueError(f"Ongeldige antwoordtekst bij optie {letter} van vraag {number}.")
             text_value = text_value.strip()
@@ -1138,6 +1098,11 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
                 "option_type": option_type,
                 **({"image_data": image_data} if image_data else {}),
             })
+
+        if question_type == "meerkeuze" and cleaned_options:
+            letters = [option["letter"] for option in cleaned_options]
+            if letters != list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")[:len(letters)]:
+                raise ValueError(f"Meerkeuzevraag {number} moet opeenvolgende labels vanaf A hebben.")
 
         closed_answer_form = item.get("closed_answer_form")
         if closed_answer_form is not None:
