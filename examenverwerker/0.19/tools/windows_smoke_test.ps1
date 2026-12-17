@@ -96,7 +96,7 @@ try {
     $baseUrl = $null
     while ((Get-Date) -lt $deadline) {
         if ($launcher.HasExited) {
-            throw "start-test.bat stopte voortijdig (exitcode $($launcher.ExitCode))."
+            throw "start.bat stopte voortijdig (exitcode $($launcher.ExitCode))."
         }
 
         # De launcher kiest de eerste vrije poort tussen 8000 en 8010.
@@ -125,14 +125,14 @@ try {
     }
 
     $installedVersionSource = Get-Content -LiteralPath $versionFile -Raw -Encoding UTF8
-    if ($installedVersionSource -notmatch ('__version__s*=s*"' + [regex]::Escape($expectedVersion) + '"')) {
+    if ($installedVersionSource -notmatch ('__version__\s*=\s*"' + [regex]::Escape($expectedVersion) + '"')) {
         throw "start.bat heeft de programmaversie niet bijgewerkt naar $expectedVersion."
     }
     $startupOutput = if (Test-Path $stdoutLog) { Get-Content $stdoutLog -Raw } else { '' }
     if ($startupOutput -notmatch 'Automatische update toegepast:') {
         throw "start.bat heeft de server gestart, maar de automatische upgrade van 0.20.0 naar $expectedVersion is niet aantoonbaar uitgevoerd. STDOUT:`n$startupOutput"
     }
-    $installedUpdater = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerkerauto_update.py') -Raw -Encoding UTF8
+    $installedUpdater = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\auto_update.py') -Raw -Encoding UTF8
     if ($installedUpdater -notmatch 'BRANCH = "bouw/examenverwerker-0.21-erratum-score"') {
         throw 'De geüpdatete lokale updater verwijst niet naar de vaste 0.21-releasebranch.'
     }
