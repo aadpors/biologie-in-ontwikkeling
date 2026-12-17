@@ -4219,10 +4219,21 @@ def save_answers_review(exam_id: str, payload: dict):
         exam_id, "antwoorden", review, identity_fields=tuple(review.keys())
     )
     if review["reviewed_all_questions"]:
-        automatic_questions = [
-            {"question_number": item["question_number"], **item.get("automatic_analysis", {})}
-            for item in result["questions"]
-        ]
+        score_overrides = _confirmed_erratum_score_overrides(STORE.get_exam(exam_id))
+        automatic_questions = []
+        for item in result["questions"]:
+            automatic = {"question_number": item["question_number"], **item.get("automatic_analysis", {})}
+            override = score_overrides.get(item["question_number"])
+            if override:
+                # De erratumregel is een externe beoordelingsregel, geen fout
+                # van de automatische CV-scoreherkenning. Laat deze correctie
+                # daarom niet als detectorfeedback in de leerlaag terechtkomen.
+                automatic["cv_max_points"] = override["score_points"]
+                automatic["points_match"] = (
+                    automatic.get("opgaven_max_points") == override["score_points"]
+                    if automatic.get("opgaven_max_points") is not None else None
+                )
+            automatic_questions.append(automatic)
         feedback = build_answer_review_feedback(
             automatic_questions, review["questions"]
         )
@@ -5157,7 +5168,11 @@ def save_final_review(exam_id: str, payload: dict):
     unverified_scores = sorted(
         number for number in expected
         if analysis_by.get(number, {}).get("max_points") is None
-        or answers_by.get(number, {}).get("cv_max_points") is None
+        or (
+            erratum_overrides.get(number, {}).get("score_points")
+            if number in erratum_overrides
+            else answers_by.get(number, {}).get("cv_max_points")
+        ) is None
     )
     return {"ok": True, **evidence,
             "unverified_scores": unverified_scores,
