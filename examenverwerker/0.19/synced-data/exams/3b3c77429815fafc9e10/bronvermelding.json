@@ -1,0 +1,78 @@
+{
+  "exam_key": "3b3c77429815fafc9e10",
+  "title": "VW-1018-a-19-1",
+  "metadata": {},
+  "sources": [
+    {
+      "filename": "VW-1018-a-19-1-c-A.pdf",
+      "source_sha256": "6c6d919b32a209aa4093fd4c2c01cd77cb33cfa49074108eb8c10728ce797a93",
+      "page_count": 1,
+      "author": null,
+      "author_source": "Geen expliciet auteursveld; instantie aangetroffen op eerste pagina's",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens"
+      ],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 17.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "instantie_vermeld_auteur_niet_bevestigd"
+    },
+    {
+      "filename": "VW-1018-a-19-1-c.pdf",
+      "source_sha256": "4af46a8a48af72c4a012a8150c61d3f7023986e3af53f79bbc7c5dd5fd0af66b",
+      "page_count": 15,
+      "author": "Leander van der Walle",
+      "author_source": "PDF-metadata (author)",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens"
+      ],
+      "pdf_title": null,
+      "pdf_creator": "Adobe Acrobat Pro DC 17.9.20058",
+      "pdf_producer": "Adobe Acrobat Pro DC 17.9.20058",
+      "source_url": null,
+      "attribution_status": "auteur_vermeld"
+    },
+    {
+      "filename": "VW-1018-a-19-1-o-E.pdf",
+      "source_sha256": "aecdc24d2cb91053bf10f35f56208cbc873f86df6a2cdcc2274580bfd98363cc",
+      "page_count": 1,
+      "author": null,
+      "author_source": "Geen expliciet auteursveld; instantie aangetroffen op eerste pagina's",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens"
+      ],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 11.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "instantie_vermeld_auteur_niet_bevestigd"
+    },
+    {
+      "filename": "VW-1018-a-19-1-u.pdf",
+      "source_sha256": "bcb3692215242677478a22159b488d45edb75a9845ba2b4750062a8e09eaf3ef",
+      "page_count": 1,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 11.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
+    },
+    {
+      "filename": "VW-1018-a-19-1-o.pdf",
+      "source_sha256": "311039a31cd62c47ac9bb9aa3157195f32912f3fb4049d07d38087d5c8ff93d4",
+      "page_count": 24,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 11.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
+    }
+  ]
+}

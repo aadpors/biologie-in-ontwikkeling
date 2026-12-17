@@ -1,0 +1,50 @@
+{
+  "exam_key": "4bb240691139a5500453",
+  "title": "VW-1018-a-19-2",
+  "metadata": {},
+  "sources": [
+    {
+      "filename": "VW-1018-a-19-2-o.pdf",
+      "source_sha256": "e2f2647d0990474410e61fdb7b89721f5bb75024f77dd80aa43bfa1c4ba6e075",
+      "page_count": 20,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 11.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
+    },
+    {
+      "filename": "VW-1018-a-19-2-c.pdf",
+      "source_sha256": "7bb12f45b4bf294c34e1d148e8c78abdd51e2f1fb9b3732cc81a25fa269bad56",
+      "page_count": 14,
+      "author": "Leander van der Walle",
+      "author_source": "PDF-metadata (author)",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens"
+      ],
+      "pdf_title": "Correctievoorschrift VMBO-BB/KB/GL en TL/HAVO/VWO",
+      "pdf_creator": "Acrobat PDFMaker 11 voor Word",
+      "pdf_producer": "Adobe PDF Library 11.0",
+      "source_url": null,
+      "attribution_status": "auteur_vermeld"
+    },
+    {
+      "filename": "VW-1018-a-19-2-c-A.pdf",
+      "source_sha256": "a19d00f2ac7d6631d5c9630917a8fb39641bab4281b0f695a11c7dee7d0cb34a",
+      "page_count": 1,
+      "author": "Mechelina",
+      "author_source": "PDF-metadata (author)",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens"
+      ],
+      "pdf_title": "Microsoft Word - VW-1018-a-19-2-c-A.doc",
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 17.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "auteur_vermeld"
+    }
+  ]
+}
