@@ -593,6 +593,25 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await vwo2025t2q24.locator("textarea[data-response]").count(), 1);
     assert.match(await vwo2025t2q24.locator(".answer-panel h4").innerText(), /^Jouw antwoord$/);
 
+    // Een onvoorwaardelijke CV-aanvullingscorrectie geldt onafhankelijk van
+    // een gegeven, goed of fout antwoord. Controleer de scoreberekening zelf.
+    const unconditionalScores = await page.evaluate(() => {
+      const question = {
+        id: "synthetic-score-override",
+        interactionType: "meerkeuze",
+        maxPoints: 1,
+        correctAnswerLetter: "A",
+        scoreOverride: {award: "always", scorePoints: 2}
+      };
+      return [
+        window.BioScopeExam.calculateQuestionPoints(question, undefined, undefined),
+        window.BioScopeExam.calculateQuestionPoints(question, {choice: "B"}, 0),
+        window.BioScopeExam.calculateQuestionPoints(question, {choice: "A"}, 1)
+      ];
+    });
+    assert.deepEqual(unconditionalScores, [2, 2, 2],
+      "Een bevestigde scorecorrectie levert altijd het vastgestelde aantal punten op, ongeacht het antwoord.");
+
     const imageMcq = await openQuestionById("havo-2026-t1-q41", "havo", 2026, 1);
     assert.equal(await imageMcq.getAttribute("data-type"), "meerkeuze",
       "HAVO 2026-I vraag 41 bevat beeldopties A-D en moet meerkeuze blijven");
