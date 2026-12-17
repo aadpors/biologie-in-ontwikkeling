@@ -345,3 +345,10 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - CI-run `50132495797` op branch-head `72dd80fd1add14be6db00df31c3aff069dbbe423` faalde nog steeds bij het parsen van `tests/learner-profiles-test.mjs`: de eerdere fixcommit had de letterlijk ingevoegde `\\n`-tekens niet omgezet naar echte regels. Site-/oefensetvalidatie en alle vier browser-/praktijktests slaagden; alleen de learner-test stopte vóór uitvoering.
 - Testbestand nu opnieuw gecorrigeerd in commit `643bc2ca10ee6a8e373533545c8d6354c0c4feba`; de vier duplicate-email assertions staan als afzonderlijke geldige JavaScript-regels. CI op deze commit moet nog worden gecontroleerd.
 - Geen applicatiecode gewijzigd; PR #69 blijft draft, `main` en productie-Supabase ongemoeid. Auth/RLS/cloud E2E blijft open.
+
+
+## Learner test regex assertion correction — 17 december 2026
+
+- CI-run `50136176869` op head `0f2a23b726b5aabb5a731bcea8e0618be5f02693`: site-/oefensetvalidatie en homepage-, admin-, practice- en praktische browserchecks slaagden. Learner-test faalde bij parsing van de nieuwe assert met `SyntaxError: Invalid regular expression flags`; dit was testregex-syntax, niet een falende account-runtimecheck.
+- De fragiele regexassertie is vervangen door een directe `edge.includes(...)`-controle op de exacte duplicate-email retry-regel in commit `9520907d8be21a5a58d3251558ff207909fe0efe`. CI op deze commit moet nog worden gecontroleerd.
+- Geen applicatiecode gewijzigd; PR #69 blijft draft, `main` en productie-Supabase ongemoeid. Auth/RLS/cloud E2E blijft open.
