@@ -109,7 +109,11 @@ class ErratumWorkflowTests(unittest.TestCase):
     def pdf_bytes(text):
         document = fitz.open()
         page = document.new_page()
-        page.insert_text((72, 72), text)
+        # Houd volledige testpassages in de PDF-tekstlaag; insert_text op één
+        # regel kapt lange officiële CvTE-formuleringen aan de rechterrand af.
+        overflow = page.insert_textbox(fitz.Rect(72, 72, 540, 760), text, fontsize=10)
+        if overflow < 0:
+            raise AssertionError("Testtekst past niet in de PDF-tekstbox.")
         result = document.tobytes()
         document.close()
         return result
