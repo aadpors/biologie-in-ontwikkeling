@@ -135,8 +135,11 @@ jobs:
         run: |
           node --check scripts/build-examenoefenen-data.mjs
           node --check scripts/exam-erratum-utils.mjs
+          node --check scripts/exam-score-override-utils.mjs
       - name: Test erratum exclusions in the published exercise dataset
         run: node tests/exam-erratum-builder-test.mjs
+      - name: Test confirmed CV supplement score overrides in publication
+        run: node tests/exam-score-override-builder-test.mjs
       - name: Check reproducible publication fingerprint syntax
         run: node --check scripts/exam-publish-fingerprint.mjs
       - name: Set up Python for checked-in exam data validation
