@@ -155,6 +155,17 @@ class ErratumWorkflowTests(unittest.TestCase):
         evidence = main.STORE.get_exam(exam_id)["steps"]["erratum"]["evidence"]
         self.assertEqual(evidence["excluded_question_numbers"], [22])
 
+    def test_exam_detail_route_remains_mounted_after_feedback_helper(self):
+        imported = self.client.post("/api/exams/import", files=[
+            ("files", ("opgaven.pdf", self.pdf_bytes("Vraag 1"), "application/pdf")),
+        ])
+        self.assertEqual(imported.status_code, 200, imported.text)
+        exam_id = imported.json()["exam_id"]
+        response = self.client.get(f"/api/exams/{exam_id}")
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertIn("documents", response.json())
+        self.assertIn("steps", response.json())
+
     def test_confirmed_score_override_is_not_recorded_as_detector_error(self):
         questions = [{
             "question_number": 5,
