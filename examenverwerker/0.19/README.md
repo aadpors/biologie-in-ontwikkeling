@@ -1,6 +1,6 @@
-# Examenverwerker 0.21.1 — releasekandidaat
+# Examenverwerker 0.21.2 — releasekandidaat
 
-Deze release brengt de labels-only meerkeuze-editor, veilige automatische updates en expliciete verwerking van onvoorwaardelijke scorecorrecties uit CV-aanvullingen samen. De volledige CI, Windows-startcontrole en portable build moeten slagen voordat 0.21.1 als vrijgegeven update wordt aangeboden. Zie de handover voor de actuele validatiestatus.
+Deze release brengt de labels-only meerkeuze-editor, veilige automatische updates en expliciete verwerking van onvoorwaardelijke scorecorrecties uit CV-aanvullingen samen. Stap 4 gebruikt voor gesloten vragen gewone bewerkbare antwoordwaarden, zonder A/B-labels. Meerkeuzevragen behouden de bestaande labels-only bediening. De volledige CI, Windows-startcontrole en portable build moeten slagen voordat 0.21.2 als vrijgegeven update wordt aangeboden. Zie de handover voor de actuele validatiestatus.
 
 ## Enige verwerkingsroute voor BioScope
 
