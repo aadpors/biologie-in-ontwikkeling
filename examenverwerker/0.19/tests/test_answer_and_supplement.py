@@ -9,6 +9,7 @@ from examenverwerker.answer_detection import (detect_cv_answer, detect_cv_max_po
 from examenverwerker.cv_supplement import (
     analyse_supplement, validate_supplement_review,
     build_supplement_fragment_feedback, detect_unconditional_score_overrides,
+    score_override_covers_fragment,
 )
 
 
@@ -161,6 +162,21 @@ class AnswerAndSupplementTests(unittest.TestCase):
             [{"selection_id": "id", "question_numbers": [5]}],
             [{"selection_id": "id", "action": "score_override", "reviewed": True}],
         )))
+
+    def test_score_override_must_cover_every_question_in_its_fragment(self):
+        override_5 = {
+            "question_number": 5, "action": "score_override",
+            "score_points": 2, "award": "always", "confidence": "explicit",
+        }
+        override_6 = {
+            "question_number": 6, "action": "score_override",
+            "score_points": 1, "award": "always", "confidence": "explicit",
+        }
+        self.assertTrue(score_override_covers_fragment([5], [override_5]))
+        self.assertFalse(score_override_covers_fragment([5, 6], [override_5]))
+        self.assertTrue(score_override_covers_fragment([5, 6], [override_5, override_6]))
+        self.assertFalse(score_override_covers_fragment([5, 6], [override_5, override_5]))
+        self.assertFalse(score_override_covers_fragment([5, True], [override_5]))
 
     def test_supplement_page_is_never_automatically_applied(self):
         with tempfile.TemporaryDirectory() as tmp:
