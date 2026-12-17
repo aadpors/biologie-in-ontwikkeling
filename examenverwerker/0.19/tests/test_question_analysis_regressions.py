@@ -642,7 +642,8 @@ class NumberedClassificationAnswerTests(unittest.TestCase):
                         "exam", {"question_number": number}
                     )
                 self.assertTrue(result["detected"])
-                self.assertEqual([item["text"] for item in result["options"]], expected)
+                self.assertEqual(result["closed_answer_options"], expected)
+                self.assertEqual(result["options"], [])
                 self.assertEqual(result["source"], "PDF-tekst")
 
     def test_classification_terms_without_numbered_per_item_instruction_remain_unclassified(self):
