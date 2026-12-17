@@ -31810,7 +31810,445 @@
       ],
       "steps": {
         "antwoorden": {
-          "status": "pending"
+          "status": "complete",
+          "evidence": {
+            "questions": [
+              {
+                "question_number": 1,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  weerhaken, daarmee kan de teek zich goed vasthechten\n   spits, zo kan de huid van de gastheer goed doorboord worden\n   lang, daardoor kunnen de bloedvaten worden bereikt",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 2,
+                "answer_kind": "open",
+                "answer_text": "voorbeeld van een juist antwoord:\nDe lengte van de zuigsnuit op de afbeelding is 22 mm.\n22mm\nDe werkelijke lengte is       = 0,22 mm = 220 micrometer.\n100\nDit is voldoende om de bloedvaten te bereiken die zich onder opperhuid\nmet een dikte van 30 micrometer bevinden.\n•   voor een juiste meting: 21/22/23 mm                             1\n•   voor een juiste berekening passend bij de gemeten lengte, met een\njuist antwoord in micrometers                                   1\n•   voor een toelichting waaruit blijkt dat bloedvaten zich (direct) onder de\n(dunne) opperhuid bevinden                                    1",
+                "cv_max_points": 3,
+                "opgaven_max_points": 3,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 3,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 4,
+                "answer_kind": "gesloten",
+                "answer_text": "1   stijgen\n2  dalen\n3   stijgen\nindien drie nummers correct                                       2\nindien twee nummers correct                                      1\nindien minder dan twee nummers correct                            0\nOpmerking\nAls de kandidaat symbolen (zoals pijlen, plussen of minnen) juist gebruikt,\nde scorepunten toekennen naar analogie met het correctievoorschrift.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 5,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 6,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat veranderde eiwitten niet herkend worden\ndoor de (aanwezige) geheugencellen/antistoffen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 7,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   er variatie is in resistentie tegen het antibioticum / door mutatie\nresistente bacteriën kunnen ontstaan                            1\n•   resistente bacteriën in leven blijven en zich voortplanten / een\nselectievoordeel hebben / een hogere fitness hebben (waardoor een\nresistente bacteriestam kan ontstaan)                            1\nOpmerking\nAls de kandidaat immuniteit gebruikt in plaats van resistentie, 1 scorepunt\nin mindering brengen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 8,
+                "answer_kind": "open",
+                "answer_text": "In de opzet van het experiment worden de volgende aspecten omschreven:\n•   Er worden twee (groepen) kweekbakken gebruikt: één met potgrond en\néén met marszand                                            1\n•   In beide groepen/kweekbakken worden meerdere bonen\ngezaaid/opgekweekt; het aantal is in de twee groepen/kweekbakken\ngelijk                                                       1\n•   Alle omstandigheden (behalve de grond) in de twee\ngroepen/kweekbakken zijn identiek                              1\n•  De bonenplanten worden gedroogd en (vervolgens) gewogen           1",
+                "cv_max_points": 4,
+                "opgaven_max_points": 4,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 9,
+                "answer_kind": "gesloten",
+                "answer_text": "1. onjuist\n2. onjuist\n3. juist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 10,
+                "answer_kind": "meerkeuze",
+                "answer_text": "E",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 11,
+                "answer_kind": "gesloten",
+                "answer_text": "1. niet\n2. wel\n3. wel",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 12,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  De N2-concentratie op Mars is lager, waardoor knolletjesbacteriën\nminder makkelijk stikstof kunnen binden.\n  De O2-concentratie is lager, waardoor in knolletjesbacteriën minder\nverbranding kan plaatsvinden.\n  De CO2-concentratie is hoger, waardoor de bodem verzuurt en de\nenzymen van knolletjesbacteriën minder goed werken.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 13,
+                "answer_kind": "open",
+                "answer_text": "(letter) Q",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 14,
+                "answer_kind": "open",
+                "answer_text": "(letter) P",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 15,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 16,
+                "answer_kind": "open",
+                "answer_text": "5 - 9 - 8 - 3 - 7 - 1\nindien alleen de zes juiste nummers in de juiste volgorde               2\nindien alleen de zes juiste nummers in een onjuiste volgorde           1\nindien alleen de zes juiste nummers in de juiste volgorde met één onjuist\nnummer                                                        1\nindien alleen vijf juiste nummers in de juiste volgorde                  1\nin alle andere gevallen                                           0",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 17,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 18,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  Door het tekort aan gal is het contactoppervlak tussen vet en\nspijsverteringssappen kleiner waardoor lipase minder goed vet kan\nafbreken.\n  Normaal zorgt gal voor emulgeren van vet. Door emulgeren kunnen\nenzymen het vet sneller verteren. Bij de patiënt wordt het vet dus niet\nvolledig verteerd.\n  Gal verdeelt vet in kleine druppels. Enzymen kunnen de vetten dan\ngoed afbreken. Bij de patiënt is dat dus niet het geval.\nUit het antwoord moet blijken dat\n•   (door een tekort aan gal bij de patiënt) vet minder geëmulgeerd wordt 1\n•   (waardoor) enzymen (uit de alvleesklier) vetten minder goed afbreken\n1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 19,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat (bij klassieke veredeling) moet worden\nvoorkómen dat planten kruisen met andere dan de geselecteerde planten /\ndat er alleen kruisingen mogen plaatsvinden tussen planten met de\ngewenste eigenschappen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 20,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 21,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 22,
+                "answer_kind": "gesloten",
+                "answer_text": "1. onjuist\n2. onjuist\n3. onjuist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 23,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat hierdoor wordt uitgesloten dat gevonden\nverschillen worden veroorzaakt door milieufactoren / door andere dan\ngenetische factoren.\nOpmerking\nAls de kandidaat antwoordt dat in een onderzoek maar één variabele\nanders mag zijn, het scorepunt toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 24,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 25,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 26,
+                "answer_kind": "open",
+                "answer_text": "(uit 17 x 3 =) 51 (nucleotiden)",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 27,
+                "answer_kind": "open",
+                "answer_text": "1  Conus stercusmuscarum\n2  Conus striatus\n3  Conus kinoshitai\nOpmerkingen\n   Als de kandidaat een spelfout maakt, dit niet fout rekenen.\n   Als de kandidaat de geslachtsnaam afkort, dit niet fout rekenen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 28,
+                "answer_kind": "open",
+                "answer_text": "2 - 3 - 1 - 4\n•   voor de juiste volgorde                                        1\n•   voor omcirkelen van stap 1                                     1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 29,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   er (met meer bladeren) meer fotosynthese is / meer\nenergierijke/organische voedingsstoffen gemaakt worden           1\n•   (waardoor) er meer energie is / er meer voedingsstoffen zijn / er meer\nvoedsel is voor fytoplasma’s (waardoor zij kunnen leven / groeien / zich\nkunnen voorplanten)                                          1\nof\n•   er bij de aanleg van bloemen/vruchten energierijke stoffen door de\nplant gebruikt worden                                         1\n•   (waardoor) energierijke stoffen dan niet meer beschikbaar zijn voor\n(leven/groei/voortplanting van) fytoplasma’s                      1\nOpmerking\nAls de kandidaat antwoordt dat er hierdoor meer weefsel is om te\ninfecteren, hiervoor 1 scorepunt toekennen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 30,
+                "answer_kind": "open",
+                "answer_text": "bastvaten",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 31,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•    (bij mutualisme) beide organismen voordeel hebben (van de relatie)  1\n•   fytoplasma wordt verspreid (door de dwergcicade)                 1\n•   de dwergcicade meer blad tot zijn beschikking heeft (als gevolg van de\nfytoplasma-infectie bij planten)                                 1",
+                "cv_max_points": 3,
+                "opgaven_max_points": 3,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 32,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat er meer dwergcicaden per besmette plant\nworden geteld (dan per niet-besmette plant) / dwergcicaden (relatief) meer\nvoorkomen op besmette planten.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 33,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 34,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 35,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 36,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat (in de maag) (speeksel)enzym/amylase\nwordt verteerd / de (speeksel)enzymen niet werken bij een lage pH.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 37,
+                "answer_kind": "open",
+                "answer_text": "producenten\nOpmerkingen\n  Aan het antwoord planten, geen scorepunt toekennen.\n  Aan het antwoord autotrofe organismen of aan het antwoord\nconsumenten van de 5e orde (of hoger), het scorepunt toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 38,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•    (bij wakkere vleermuizen) de activiteit / het energieverbruik / het\nstofwisselingsniveau / de lichaamstemperatuur hoger is             1\n•   er meer (vet)verbranding is (waardoor de vetreserves eerder opraken) 1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 39,
+                "answer_kind": "open",
+                "answer_text": "fysiologische zoutoplossing (zonder schimmel)",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 40,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 41,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•  EUPd niet verantwoordelijk kan zijn (voor de massale sterfte), want\ndeze komt niet voor in Noord-Amerika                           1\n•  NAPd wel verantwoordelijk kan zijn (voor de massale sterfte), want\ndeze leidt tot sterfte in het experiment (en komt voor in Noord-Amerika)\n1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 42,
+                "answer_kind": "gesloten",
+                "answer_text": "1. niet\n2. wel\n3. niet",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 43,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat immuniteit niet wordt doorgegeven aan\nhet nageslacht.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              }
+            ],
+            "reviewed_count": 43,
+            "reviewed_all_questions": true,
+            "cv_sha256": "5a2fba21a50a7078672a62abdeed74c7d3e8307c13149d8ed63d0dc07c68118e",
+            "reviewed": true
+          }
         },
         "cv_aanvulling": {
           "status": "complete",
@@ -56500,8 +56938,9 @@
           }
         }
       },
-      "reviewed_step_count": 11,
+      "reviewed_step_count": 12,
       "reviewed_steps": [
+        "antwoorden",
         "cv_aanvulling",
         "cv_fragments",
         "cv_starts",
