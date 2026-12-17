@@ -34,7 +34,6 @@ assert.notDeepEqual(
 assert.deepEqual(
   publishedExamContentFor({...base, steps: {}}).steps,
   {
-    publication_logic_revision: 2,
     opgaven_analyse: null,
     antwoorden: null,
     relaties: null,
