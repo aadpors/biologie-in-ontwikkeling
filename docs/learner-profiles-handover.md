@@ -259,3 +259,10 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Statische regressieasserties toegevoegd voor gecontroleerde cleanup, logging en veilige foutrespons.
 - Codecommit: `9d4cd66ebee1f75235a21ef2c2599c33ca50803c`; testcommit: `f7f52330ad88028e431ef24205229021a017882d`.
 - Branch-head gecontroleerd: `f7f52330ad88028e431ef24205229021a017882d`. Voor deze push is nog geen Actions-run teruggekomen. Geen productie-Supabase wijziging; PR #69 blijft draft/open en `main` blijft onaangeroerd.
+
+
+## Registratie rollback logging verfijnd — 17 december 2026
+
+- De regressietest controleert aanvullend dat een mislukte provisioning-rollback zowel de oorspronkelijke profielinsert-fout als de Auth-cleanup-fout server-side vastlegt, zodat beheerdiagnose mogelijk is zonder gevoelige PIN-informatie.
+- Testcommit: `bc14bd863fc022fbe5a1cb3caecc831dbcb29978`; handover bijgewerkt.
+- Branch-head: `bc14bd863fc022fbe5a1cb3caecc831dbcb29978`. CI-resultaat nog niet teruggekomen; geen productie- of main-wijziging.
