@@ -4470,6 +4470,22 @@ def get_answers(exam_id: str):
             # veld in de opgeslagen review ontbreekt. Dit voorkomt een KeyError
             # bij het openen van stap 12 na een upgrade.
             saved_question = saved[question["question_number"]]
+            # De vorige vervangingsroute kon een volledige instructie uit de
+            # CV-aanvulling als antwoordtekst opslaan. Als dat oude resultaat
+            # wordt aangetroffen bij een expliciete opmerkingenvervanging,
+            # herstel dan de oorspronkelijke CV-antwoordtekst uit de actuele
+            # bronanalyse in plaats van die instructie opnieuw te bewaren.
+            stale_full_replacement = (
+                isinstance(saved_question.get("answer_text"), str)
+                and "vervangen worden door" in saved_question["answer_text"].casefold()
+                and any(
+                    item.get("action") == "vervangen"
+                    and replace_cv_comment_block(
+                        question.get("answer_text", ""), item.get("text", "")
+                    ) is not None
+                    for item in question.get("supplement_fragments", [])
+                )
+            )
             # Zodra een maximumscore eerder is opgeslagen, is die waarde
             # mogelijk door de docent aangepast. Toon dan niet ten onrechte
             # de herkomst van de actuele automatische herkenning.
@@ -4482,6 +4498,8 @@ def get_answers(exam_id: str):
             for key in ("answer_kind", "answer_text", "cv_max_points",
                         "opgaven_max_points", "points_match",
                         "reviewed"):
+                if key == "answer_text" and stale_full_replacement:
+                    continue
                 saved_value = saved_question.get(key)
                 current_value = question.get(key)
                 if saved_value is not None or current_value is None:
