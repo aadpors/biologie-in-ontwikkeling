@@ -1,4 +1,13 @@
-# Examenverwerker 0.21.0 — releasekandidaat
+# Examenverwerker 0.21.1 — correcties op gesloten vragen en stap 5
+
+## 0.21.1 — gesloten categorieën en betrouwbare reviewopslag
+
+- Gesloten antwoordcategorieën, zoals **stijgen / dalen**, blijven bij publicatie gesloten. Twee of meer categorieën worden niet langer automatisch als A/B-meerkeuze behandeld wanneer de bronanalyse of de vastgelegde antwoordvorm expliciet aangeeft dat het om een gesloten vraag gaat.
+- De typekeuze voor de oefenmodule is uit de databouwer gehaald naar een afzonderlijk geteste functie. Expliciete docent-/bronclassificaties voor gesloten vragen hebben voorrang; echte meerkeuzevragen met opeenvolgende labels blijven meerkeuze.
+- In stap 5 wordt `optionReviewState` nu vooraf opgebouwd uit de opgeslagen review. Daarmee verdwijnt de JavaScript-fout bij opslaan en blijven eerder handmatig aangepaste antwoordopties beschermd tegen nieuwe automatische herkenning.
+- De publicatiefingerprint bevat een versienummer voor de opbouwlogica. Een wijziging in de regels triggert daardoor opnieuw opbouwen van de leerlingdataset, ook wanneer de onderliggende examendocumenten niet zijn veranderd.
+
+## 0.21.0 — labels-only meerkeuze, veilige updater en CV-aanvullingsregels
 
 ## 0.21.0 — labels-only meerkeuze, veilige updater en CV-aanvullingsregels
 
