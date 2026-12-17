@@ -4286,6 +4286,9 @@ def save_answers_review(exam_id: str, payload: dict):
                 item["opgaven_max_points"] == override["score_points"]
                 if item["opgaven_max_points"] is not None else None
             )
+            # Bewaar de bevestigde herkomst bij de uiteindelijke antwoordreview.
+            # De publicatiebouwer gebruikt dit om ook de oefenscore te corrigeren.
+            item["erratum_score_override"] = override
     review["cv_sha256"] = result.get("document", {}).get("sha256")
     # Antwoordvelden worden automatisch opgeslagen. Als een al gestarte
     # autosave pas na de afrondactie aankomt, mag identieke inhoud de status
