@@ -219,3 +219,11 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - De login-handler bewaart nu de activatiegeneratie vóór de profielcontrole en voert lokale sign-out alleen uit als precies die activatie zelf ongeldig werd en er geen nieuwere activatie is gestart. Bij een verouderde flow wordt de actuele sessie niet aangeraakt.
 - Statische regressiecheck toegevoegd. Geen dynamische Auth-test uitgevoerd.
 - Codecommit: 3334c166b08638417fe9d1cf48910b9d962bff31; testcommit: 45d2abbb0612569a3c6207458001e54dcc365aab.
+
+
+## Sync-status correctie (2026-12-17)
+- `persistLearnerQuestion()` geeft nu `false` terug bij een Supabase-upsertfout (pending lokale kopie blijft behouden) en `true` bij een geslaagde write.
+- `restoreLearnerProgress()` telt mislukte pending-queue writes en toont dan expliciet dat een deel lokaal bewaard is maar nog niet cloud-synced. Voorheen meldde de restore aan het eind onvoorwaardelijk dat alles gesynchroniseerd was, ook als een upsert faalde.
+- Regression assertions toegevoegd in `tests/learner-profiles-test.mjs`.
+- Commit(s): `9eb04c843a715b4b783e67fd9a2b88bff3e7764f` (app), `ad31ef7368d2b471dc629400ad455951df5fc81b` (test).
+- Nog uit te voeren: CI resultaat op deze branch-head controleren; echte Supabase/RLS/Auth- en multi-device tests blijven geblokkeerd totdat een geïsoleerde testomgeving beschikbaar is. Productieproject niet gewijzigd.
