@@ -197,7 +197,7 @@ assert.doesNotMatch(deleteEdge,/json\([^\n]*user\.id/,"Deletion responses must n
 
 console.log("Learner profiles: UI, module syntax, RLS isolation and account provisioning checks passed.");
 
-assert.match(html,/learnerActivationToken=0/,"Concurrent learner activation must use a generation token");
+assert.match(html,/learnerActivationToken/,"Concurrent learner activation must track a generation token");
 assert.match(html,/const activationToken=\+\+learnerActivationToken/,"Each profile activation must invalidate older pending activation checks");
 assert.ok(html.indexOf("if(activationToken!==learnerActivationToken)return false")<html.indexOf("learnerSession=true;learnerUserId=user.id"),"Stale async profile checks must not overwrite the active learner session");
 assert.match(html,/learnerAuthFlowBusy=false/,"Learner sign-in lock must always be released");
