@@ -374,3 +374,10 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Learner-test uitgebreid met statische checks voor numerieke 8–12-cijferige PIN-invoer en herhaling, password/autofill-attributen, vaste 10-karakter leerlingcode, toegankelijke live-status en verborgen one-time code notice.
 - Testcommit `7006a2cfb7e239f9697c99c4a8ca5bfc696ed110`. CI op deze wijziging nog controleren.
 - Geen productcode, Supabase-migratie of productieconfiguratie aangepast in deze stap.
+
+
+## CI vervolg: RLS assertion haakjes — 17 december 2026
+
+- Actions-run `50154141493` op head `722bb46d` faalde alleen in learner-test. De SQL-migratie bevatte de juiste RLS-expressie; de testregex miste de sluitende haak na `auth.jwt()` en matchte daardoor de geldige expressie niet.
+- Regex in `tests/learner-profiles-test.mjs` gecorrigeerd in commit `48ecd8efc9002c89ff8a1d694f1977680070f3cc`. Dit is opnieuw een testassertiecorrectie; geen applicatiecode of migratie gewijzigd.
+- Nieuwe CI op deze branch-head moet nog worden gecontroleerd. PR #69 blijft draft; `main` en productie-Supabase ongemoeid. Auth/RLS/cloud E2E blijft open.
