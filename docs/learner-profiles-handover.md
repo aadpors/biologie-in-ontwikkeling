@@ -305,3 +305,11 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Opgelost door het actieve learner-ID vóór de merge vast te leggen en daarna tegen die vastgelegde ID te controleren. Dit bewaart de sessie-isolatie en gebruikt geen Auth-user object buiten scope.
 - Appcommit: `da6df177d9606b87bc1d4d51c3dd5f7546f26ef9`; regressietestcommit: `0882331271c2aeae3e71115de92029792a6b9596`.
 - Nog niet door CI of een browser-E2E bevestigd; de statische assert controleert dat de foutieve referentie weg is en de ID-guard aanwezig blijft.
+
+
+## Delete-account endpoint: JWT target binding — 17 december 2026
+
+- Statische regressietests uitgebreid: delete endpoint moet eerst Bearer-token via Auth `getUser()` valideren, profiel lookup en Admin delete uitsluitend op het door Auth geleverde `user.id` uitvoeren, en anonieme/non-learner/admin/teacher accounts afwijzen.
+- Test controleert ook dat de endpoint geen request-body/user-ID accepteert en het user-ID niet terugstuurt in de response; zo blijft de delete-target uitsluitend de server geverifieerde sessie.
+- Testcommit: `73ed67fa7a3e3bc38734c5d9893c4ffdb679f7ab`. Source-level tests, geen daadwerkelijke tokenmanipulatie-/Auth E2E.
+- PR #69 blijft draft/open. Geen main, deployment of productie-Supabase-config aangepast.
