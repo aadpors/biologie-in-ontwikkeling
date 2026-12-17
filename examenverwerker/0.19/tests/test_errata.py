@@ -157,9 +157,10 @@ class ErratumWorkflowTests(unittest.TestCase):
 
     def test_cv_supplement_score_override_requires_explicit_review_and_completion(self):
         supplement_text = (
-            "Aanvulling op het correctievoorschrift. "
-            "Vraag 5: altijd 2 scorepunten toekennen, "
-            "ongeacht of er wel of geen antwoord gegeven is."
+            "Tweede aanvulling op het correctievoorschrift 2019-1, biologie havo. "
+            "Op pagina 5 van het correctievoorschrift, bij vraag 5 moeten altijd "
+            "2 scorepunten worden toegekend, ongeacht of er wel of geen antwoord "
+            "gegeven is, en ongeacht het gegeven antwoord."
         )
         imported = self.client.post("/api/exams/import", files=[
             ("files", ("HA-1018-a-19-1-o.pdf", self.pdf_bytes("Vraag 5"), "application/pdf")),
