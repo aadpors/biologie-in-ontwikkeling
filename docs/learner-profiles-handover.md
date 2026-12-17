@@ -395,3 +395,11 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Actions-run `50166466770` op `a6c1263d` heeft learner-regressietest en alle browser-/praktijktests groen. De validate-job faalt daarna bij `node --check` voor drie scriptpaden die niet bestaan in de huidige branch: `scripts/exam-score-override-utils.mjs`, `scripts/exam-interaction-type-utils.mjs` en `scripts/exam-publish-content.mjs`.
 - Huidige branch-workflow `.github/workflows/validate-site.yml` controleert de aanwezige scripts; de workflow die in de PR-run is uitgevoerd bevat nog de oude extra checks (lijkt de workflowversie van base/main te gebruiken). `main` is niet aangepast. Dit CI-configuratieprobleem moet apart op main worden opgelost of na expliciete toestemming.
 - Geen learner-appcode, migratie of Supabase-configuratie gewijzigd. PR #69 blijft draft. Auth/RLS/cloud E2E blijft open.
+
+
+## Delete endpoint request-boundary review — 17 december 2026
+
+- Vervolgreview van `bioscope-delete-learner-account`: de endpoint weigert niet-toegestane origins en methodes vóór privileged verwerking, accepteert alleen een Bearer-token als authenticatie, valideert de JWT via Supabase Auth `getUser()`, en bepaalt het deletetarget uitsluitend uit de geverifieerde `user.id`. Er is geen request-body of clientgestuurd target-account.
+- Regressietest uitgebreid met source-level checks voor Origin-allowlist, POST-only contract, Bearer-header, beperkte CORS-methodes, `Vary: Origin` en minimale succesvolle delete-response.
+- Testcommit: `6683da7200fa2c0c7ae93d080c639cdb7bf4b750`. Actions-resultaat op deze head moet nog worden gecontroleerd; dit zijn statische assertions, geen live JWT-/CORS-/delete-E2E.
+- PR #69 blijft draft/open. `main` en productie-Supabase zijn ongemoeid. Volgende grens blijft testen op een aparte Supabase-omgeving.
