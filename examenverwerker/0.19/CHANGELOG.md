@@ -1,4 +1,12 @@
-# Examenverwerker 0.20.0 kandidaat
+# Examenverwerker 0.21.0 kandidaat
+
+## 0.21.0 — erratum met onvoorwaardelijke scorecorrectie
+- Herken expliciete CvTE-instructies die een vraag ongeacht antwoord altijd een vast aantal scorepunten toekennen (zoals havo biologie 2019 tijdvak 1 vraag 5: altijd 2 scorepunten).
+- Leg zo'n instructie vast als `score_override` met vraagnummer, aantal punten, `award: always` en een geciteerde bronpassage; deze regel wordt niet als vraaguitsluiting geïnterpreteerd.
+- Toon scorecorrecties afzonderlijk in de erratumreview en bewaar de broninstructie mee in de bevestigde erratum-evidence.
+- Geen automatische wijziging van kandidaatantwoord of score-uitkomst: de docent moet de erratumregel expliciet controleren en de scorecorrectie in de beoordeling toepassen. De oorspronkelijke PDF en vraagfragmenten blijven ongewijzigd.
+- Regressietest toegevoegd voor de CvTE-formulering uit het aangeleverde erratum.
+- Versie verhoogd naar 0.21.0; portable build en volledige CI moeten nog slagen voordat dit een vrijgegeven update is.
 
 ## 0.20.0 — gesloten categorieën en labels-only meerkeuze
 - Lees vetgedrukte PDF-spans aanvullend uit vraagfragmenten en gestitchte selecties voor gesloten antwoordcategorieën; de gewone tekstlaag blijft apart en de originele vraagafbeelding blijft leidend.
