@@ -29,7 +29,7 @@ Bronnen:
 - Examenverwerker-run `50137281331`: volledig geslaagd, inclusief Python-tests, JavaScript-syntax en echte-vwo-examendiagnose.
 - Website-run `50137281487`: alle jobs geslaagd, inclusief validate, homepage-browser, admin-browser, practice-browser en browser-practical.
 - Mergecommit: `2ccc3c4e48b615c062f9b46dc8d7403baf3c3fa9`.
-- Status: code op `main` is geïntegreerd. Vaste releasebranch en Windows-portable build moeten nog worden gecontroleerd voordat 0.21.3 als download wordt aangeboden.
+- Status: code is geïntegreerd, releasebranch bijgewerkt en Windows-portable build afgerond. Het 0.21.3-pakket is gemaakt en inhoudelijk gecontroleerd.
 
 ## Doel en uitgangspunt
 
@@ -104,15 +104,19 @@ De oorspronkelijke PDF, het oorspronkelijke CV en de vraagfragmenten blijven ong
 - De workflow draait op pushes naar de releasebranch en op PR-controles. De Windows-job voert de bestaande start-smoke-test uit en bouwt daarna het portable pakket.
 - Het pakket haalt de versie rechtstreeks uit `examenverwerker.__version__`; verwachte artifactnaam voor deze patch is exact `examenverwerker-0.21.3-portable`.
 - Lokale databases, examendata, gesynchroniseerde leerdata, tests, tokens en gebruikersinstellingen worden niet in het portable pakket opgenomen.
-- `beheer/index.html` in deze werkbranch zoekt alleen naar geslaagde runs van `bouw/examenverwerker-0.21-erratum-score` en naar het versiegebonden portable artifact.
-- De adminpagina-code staat sinds PR #73 op `main`; de releasebranch moet de vastgepinde artifactversie naar 0.21.3 bijwerken. Controleer na de geslaagde build en merge de Pages-deployment en de openbare downloadknop.
+- `beheer/index.html` zoekt alleen naar geslaagde runs van `bouw/examenverwerker-0.21-erratum-score` en naar het versiegebonden portable artifact `examenverwerker-0.21.3-portable`.
+- De beheerpagina en de vaste releasebranch zijn vastgepind op 0.21.3. De broncode- en browserchecks zijn groen; de daadwerkelijke openbare Pages-deployment en downloadknop zijn nog niet onafhankelijk live gecontroleerd.
 
 ## Validatiestatus
 
 - PR #76 is volledig groen voor de geteste head `b0b7b56ec9636ec00f56a283805229660bf75c67`; de samengevoegde code staat in main-commit `2ccc3c4e48b615c062f9b46dc8d7403baf3c3fa9`.
-- De vaste releasebranch wordt naar de samengevoegde code bijgewerkt. Controleer daarna alle jobs op de exacte releasebranch-head, waaronder Python-tests, JavaScript-syntax, echte-examendiagnose en Windows-startcontrole.
-- Er mag pas een downloadlink als definitieve 0.21.3-release worden gegeven wanneer de Windows-build voor de exacte actuele releasebranch-head geslaagd is en artifact `examenverwerker-0.21.3-portable` aanwezig is.
-- Na build: download het artifact, inspecteer de ZIP-inhoud, controleer `examenverwerker/__init__.py` = 0.21.3, verifieer dat `start.bat`, `start.ps1` en de nieuwe updater aanwezig zijn en dat er geen database, examendata, synchronisatieconfiguratie of tokens in zitten.
+- Vaste releasebranch `bouw/examenverwerker-0.21-erratum-score` staat op `fedbbda5dd8b8c420386cf1bcd8547b1983741af`.
+- Releaseworkflowrun `50138852671` op die exacte branch-head is volledig geslaagd; de Python/JavaScript/diagnosejob en de Windows-startcontrole/portable-buildjob hebben beide `success`.
+- Windows-smoketest: succes. De test controleert de bestaande installatie-updater en bouwt daarna het portable pakket.
+- Artifact `examenverwerker-0.21.3-portable`, ID `17156185436`, grootte 392.956 bytes. Artifact-URL: https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50138852671/artifacts/17156185436.
+- Downloadpakket SHA-256: `343a6d50aef03f5b5a6885211900b01cf3da8541ac45842c63ae707eb4f9c813`.
+- Lokale ZIP-inspectie: 38 entries; ZIP-integriteit geslaagd; `examenverwerker/__init__.py` is 0.21.3; `start.bat`, `start.ps1`, `auto_update.py`, README en CHANGELOG aanwezig; updater wijst naar de vaste releasebranch; alle 21 Python-modules compileren; geen databases, examendata, synced-data, tests, tokens, syncconfiguratie of gebruikersinstellingen aanwezig.
+- De release is dus beschikbaar als portable pakket. De Windows-smoketest is automatisering, geen vervanging van een eigenaarstest met een echte bestaande installatie. Laat bij de eerste echte update de lokale database intact en controleer na start de weergegeven versie en de MC-editor.
 - De Windows-smoketest is automatisering, geen vervanging van een eigenaarstest met een echte bestaande installatie. Laat bij de eerste echte update de lokale database intact en controleer na start de weergegeven versie en de MC-editor.
 
 ## Veiligheidsgrenzen en vrijgave
