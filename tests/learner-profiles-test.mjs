@@ -125,6 +125,10 @@ assert.match(html,/if\(error\)\{learnerStatus\("Je voortgang is lokaal bewaard e
 assert.match(html,/const synced=await persistLearnerQuestion\(id\);if\(!isSameSession\(\)\)return;if\(synced!==true\)pendingSyncFailed=true/,"Restore must track pending sync failures instead of reporting success unconditionally");
 assert.match(html,/pendingSyncFailed\?"Je voortgang is lokaal bewaard, maar een deel kon nog niet worden gesynchroniseerd\./,"Restore status must distinguish complete sync from retained local-only progress");
 
+
+assert.match(html,/if\(!learnerSession\|\|learnerUserId!==targetUserId\)return false/,"A serialized pending write must re-check its captured account before sending the upsert");
+assert.match(html,/if\(!learnerSession\|\|learnerUserId!==targetUserId\)return false;if\(error\)/,"A late upsert response must not update UI or pending state after account switch");
+
 console.log("Learner profiles: UI, module syntax, RLS isolation and account provisioning checks passed.");
 
 assert.match(html,/learnerActivationToken=0/,"Concurrent learner activation must use a generation token");
