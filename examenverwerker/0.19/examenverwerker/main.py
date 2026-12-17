@@ -1572,7 +1572,68 @@ def get_erratum_analysis(exam_id: str):
     ]
     result["document_id"] = document["id"]
     result["sha256"] = document["sha256"]
+    result["unknown_score_override_question_numbers"] = [
+        item["question_number"] for item in result.get("suggested_score_overrides", [])
+        if item.get("question_number") not in expected
+    ]
     return result
+
+
+def _confirmed_erratum_score_overrides(exam: dict[str, Any]) -> dict[int, dict[str, Any]]:
+    """Geef alleen scorecorrecties terug die bij het bevestigde bronbestand horen."""
+    step = exam.get("steps", {}).get("erratum", {})
+    if step.get("status") != "complete":
+        return {}
+    evidence = step.get("evidence", {})
+    documents = [
+        document for document in exam.get("documents", [])
+        if exam.get("metadata", {}).get("document_types", {}).get(document.get("filename")) == "erratum"
+    ]
+    if len(documents) != 1:
+        return {}
+    document = documents[0]
+    source = DATA / document.get("relative_path", "")
+    if (
+        evidence.get("source_document_sha256") != document.get("sha256")
+        or not source.is_file()
+        or STORE.sha256(source) != document.get("sha256")
+    ):
+        return {}
+    expected = {
+        number for number in exam.get("steps", {}).get("opgaven_fragments", {})
+        .get("evidence", {}).get("expected_question_numbers", [])
+        if isinstance(number, int) and not isinstance(number, bool)
+    }
+    confirmed: dict[int, dict[str, Any]] = {}
+    raw_overrides = evidence.get("score_overrides", [])
+    if not isinstance(raw_overrides, list):
+        return {}
+    for item in raw_overrides:
+        if not isinstance(item, dict):
+            continue
+        number = item.get("question_number")
+        points = item.get("score_points")
+        if (
+            item.get("action") != "score_override"
+            or item.get("award") != "always"
+            or item.get("confidence") != "explicit"
+            or item.get("source") != document.get("filename")
+            or not isinstance(number, int) or isinstance(number, bool)
+            or number not in expected
+            or not isinstance(points, int) or isinstance(points, bool)
+            or not 0 <= points <= 20
+        ):
+            continue
+        confirmed[number] = {
+            "question_number": number,
+            "action": "score_override",
+            "score_points": points,
+            "award": "always",
+            "evidence": str(item.get("evidence", ""))[:2000],
+            "source": document["filename"],
+            "confidence": "explicit",
+        }
+    return confirmed
 
 
 @app.get("/api/exams/{exam_id}")
@@ -4079,6 +4140,24 @@ def get_answers(exam_id: str):
             # niet bevatte, maar de actuele CV-analyse inmiddels wel.
             if question.get("cv_max_points") is not None and question.get("opgaven_max_points") is not None:
                 question["points_match"] = question["cv_max_points"] == question["opgaven_max_points"]
+    # De bevestigde erratumregel heeft voorrang op een oude opgeslagen CV-score:
+    # de aangewezen vraag krijgt altijd het voorgeschreven aantal scorepunten.
+    erratum_overrides = _confirmed_erratum_score_overrides(exam)
+    for question in result["questions"]:
+        override = erratum_overrides.get(question["question_number"])
+        if not override:
+            continue
+        question["cv_max_points"] = override["score_points"]
+        opgaven_points = question.get("opgaven_max_points")
+        question["points_match"] = (
+            opgaven_points == override["score_points"]
+            if opgaven_points is not None else None
+        )
+        question["points_reason"] = (
+            f"Erratumcorrectie: altijd {override['score_points']} scorepunten toekennen, "
+            "ongeacht het antwoord."
+        )
+        question["erratum_score_override"] = override
     return result
 
 
@@ -4121,6 +4200,17 @@ def save_answers_review(exam_id: str, payload: dict):
         review = validate_answer_review(payload, expected)
     except (ValueError, TypeError) as exc:
         raise HTTPException(422, str(exc)) from exc
+    # Ook oudere browserclients of aangepaste requests kunnen de erratumscore
+    # niet overschrijven: de server houdt de bevestigde scorecorrectie leidend.
+    erratum_overrides = _confirmed_erratum_score_overrides(STORE.get_exam(exam_id))
+    for item in review["questions"]:
+        override = erratum_overrides.get(item["question_number"])
+        if override:
+            item["cv_max_points"] = override["score_points"]
+            item["points_match"] = (
+                item["opgaven_max_points"] == override["score_points"]
+                if item["opgaven_max_points"] is not None else None
+            )
     review["cv_sha256"] = result.get("document", {}).get("sha256")
     # Antwoordvelden worden automatisch opgeslagen. Als een al gestarte
     # autosave pas na de afrondactie aankomt, mag identieke inhoud de status
@@ -4316,17 +4406,23 @@ def get_relations(exam_id: str):
     analysis = exam["steps"].get("opgaven_analyse", {}).get("evidence", {}).get("questions", [])
     answer_evidence = exam["steps"].get("antwoorden", {}).get("evidence", {}).get("questions", [])
     cv_scores = {item["question_number"]: item for item in answer_evidence}
+    erratum_overrides = _confirmed_erratum_score_overrides(exam)
     saved = {item["question_number"]: item for item in
              exam["steps"].get("relaties", {}).get("evidence", {}).get("questions", [])}
     questions = []
     for number in sorted(opgaven):
         question_analysis = next((item for item in analysis if item["question_number"] == number), {})
-        cv_score = cv_scores.get(number, {}).get("cv_max_points")
+        override = erratum_overrides.get(number)
+        cv_score = (
+            override["score_points"] if override
+            else cv_scores.get(number, {}).get("cv_max_points")
+        )
         opgaven_score = question_analysis.get("max_points")
         questions.append({"question_number": number, "has_opgaven": True,
                           "has_cv": number in cv, "has_uitwerkbijlage": number in uitwerk,
                           "max_points": opgaven_score, "cv_max_points": cv_score,
                           "points_match": (cv_score == opgaven_score) if cv_score is not None and opgaven_score is not None else None,
+                          "erratum_score_override": override,
                           "reviewed": saved.get(number, {}).get("reviewed", False)})
     score_mismatches = [
         {"question_number": item["question_number"],
@@ -4917,13 +5013,18 @@ def get_final_review(exam_id: str):
     answers_by = {item["question_number"]: item for item in answers}
     relations_by = {item["question_number"]: item for item in relations}
     previous_by = {item["question_number"]: item for item in previous}
+    erratum_overrides = _confirmed_erratum_score_overrides(exam)
     questions = []
     for question in snippets["opgaven"]["questions"]:
         number = question["question_number"]
         answer = answers_by.get(number, {})
         relation = relations_by.get(number, {})
         points = analysis_by.get(number, {}).get("max_points")
-        cv_points = answer.get("cv_max_points")
+        score_override = erratum_overrides.get(number)
+        cv_points = (
+            score_override["score_points"] if score_override
+            else answer.get("cv_max_points")
+        )
         questions.append({
             "question_number": number,
             "context": [item for item in snippets["contexts"]
@@ -4937,6 +5038,11 @@ def get_final_review(exam_id: str):
             "options": analysis_by.get(number, {}).get("options", []),
             "max_points": points, "cv_max_points": cv_points,
             "points_match": (points == cv_points) if points is not None and cv_points is not None else None,
+            "erratum_score_override": score_override,
+            "points_reason": (
+                f"Erratumcorrectie: altijd {score_override['score_points']} scorepunten toekennen."
+                if score_override else answer.get("points_reason", "")
+            ),
             "answer_kind": answer.get("answer_kind", "handmatig"),
             "answer_text": answer.get("answer_text", ""),
             # De definitieve afbeeldingen komen uit de beoordeelde snippetset.
@@ -5001,10 +5107,15 @@ def save_final_review(exam_id: str, payload: dict):
     answers = exam["steps"].get("antwoorden", {}).get("evidence", {}).get("questions", [])
     analysis_by = {item.get("question_number"): item for item in analysis if isinstance(item, dict)}
     answers_by = {item.get("question_number"): item for item in answers if isinstance(item, dict)}
+    erratum_overrides = _confirmed_erratum_score_overrides(exam)
     mismatched_numbers = set()
     for number in expected:
         points = analysis_by.get(number, {}).get("max_points")
-        cv_points = answers_by.get(number, {}).get("cv_max_points")
+        override = erratum_overrides.get(number)
+        cv_points = (
+            override["score_points"] if override
+            else answers_by.get(number, {}).get("cv_max_points")
+        )
         if points is not None and cv_points is not None and points != cv_points:
             mismatched_numbers.add(number)
 
@@ -5385,6 +5496,8 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
                 raise HTTPException(422, "Er is wel een erratum geüpload; verwerk dat document eerst.")
             if numbers:
                 raise HTTPException(422, "Zonder erratum kunnen geen vragen worden uitgesloten.")
+            payload["directives"] = []
+            payload["score_overrides"] = []
         else:
             if len(erratum_documents) != 1:
                 raise HTTPException(422, "Er moet precies één erratumdocument zijn toegewezen.")
@@ -5393,6 +5506,23 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
                     or STORE.sha256(erratum_path) != erratum_documents[0].get("sha256")
                     or payload.get("source_document_sha256") != erratum_documents[0].get("sha256")):
                 raise HTTPException(409, "De bevestiging hoort niet bij het actuele erratumbronbestand.")
+            # Herlees de bron op de server. Directive-payloads van de browser
+            # worden nooit vertrouwd voor scorecorrecties of uitsluitingen.
+            parsed_erratum = analyse_erratum_pdf(erratum_path)
+            payload["directives"] = [
+                item for item in parsed_erratum.get("directives", [])
+                if item.get("question_number") in expected
+            ]
+            payload["score_overrides"] = [
+                item for item in parsed_erratum.get("suggested_score_overrides", [])
+                if item.get("question_number") in expected
+                and item.get("award") == "always"
+                and item.get("confidence") == "explicit"
+                and isinstance(item.get("score_points"), int)
+                and not isinstance(item.get("score_points"), bool)
+                and 0 <= item.get("score_points") <= 20
+            ]
+            payload["source_filename"] = erratum_documents[0]["filename"]
         if (not isinstance(numbers, list)
                 or any(not isinstance(number, int) or isinstance(number, bool) for number in numbers)
                 or len(numbers) != len(set(numbers))
@@ -5429,11 +5559,20 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
         answers = exam["steps"].get("antwoorden", {}).get("evidence", {}).get("questions", [])
         analysis_by = {item.get("question_number"): item for item in analysis if isinstance(item, dict)}
         answers_by = {item.get("question_number"): item for item in answers if isinstance(item, dict)}
+        erratum_overrides = _confirmed_erratum_score_overrides(exam)
         mismatched = {
             number for number in analysis_by.keys() & answers_by.keys()
             if analysis_by[number].get("max_points") is not None
-            and answers_by[number].get("cv_max_points") is not None
-            and analysis_by[number].get("max_points") != answers_by[number].get("cv_max_points")
+            and (
+                erratum_overrides.get(number, {}).get("score_points")
+                if number in erratum_overrides
+                else answers_by[number].get("cv_max_points")
+            ) is not None
+            and analysis_by[number].get("max_points") != (
+                erratum_overrides[number]["score_points"]
+                if number in erratum_overrides
+                else answers_by[number].get("cv_max_points")
+            )
         }
         # De vraaglijst komt hier uit de opgeslagen eindcontrole; de lokale
         # variabele 'expected' wordt alleen in de snippetstap gebruikt.
@@ -5444,7 +5583,11 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
         unverified = sorted(
             number for number in expected_question_numbers
             if analysis_by.get(number, {}).get("max_points") is None
-            or answers_by.get(number, {}).get("cv_max_points") is None
+            or (
+                erratum_overrides.get(number, {}).get("score_points")
+                if number in erratum_overrides
+                else answers_by.get(number, {}).get("cv_max_points")
+            ) is None
         )
         if unverified:
             raise HTTPException(
