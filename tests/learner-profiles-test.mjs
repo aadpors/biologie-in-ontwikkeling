@@ -100,7 +100,7 @@ assert.match(edge,/cleanupError: cleanupError\.message/,"Provisioning rollback l
 assert.doesNotMatch(edge,/console\.error\([^\n]*pin/i,"Server logs must not include learner PINs");
 assert.match(edge,/tijdelijke account kon niet automatisch worden opgeruimd/,"Rollback failure must return a safe actionable error without exposing backend details");
 assert.match(edge,/email_confirm: true/);
-assert.match(edge,/duplicateEmail = error\\?\\.code === "email_exists"/);
+// Exact source assertion below avoids regex escaping ambiguity for optional chaining.
 assert.match(edge,/user already registered\\|email already exists/i);
 assert.ok(edge.includes('const duplicateEmail = error?.code === "email_exists" || /user already registered|email already exists/i.test(String(error?.message || ""));'),"Only explicit duplicate-email Auth errors may trigger learner-code collision retries");
 assert.match(edge,/consume_bioscope_learner_signup_slot/);
