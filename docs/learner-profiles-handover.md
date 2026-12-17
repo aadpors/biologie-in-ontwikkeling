@@ -182,3 +182,10 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Review vond dat de definitieve verwijderactie bestaande debounce-timers of voortgangswrites niet eerst stopte. Een timer/write kon daardoor na accountverwijdering alsnog een lokale pending-rij aanmaken of een mislukte upload melden.
 - In de browserflow zijn nu alle uitgestelde sync-timers geannuleerd en actieve write-ketens afgewacht vóór de server-side accountverwijdering. De actieve user-ID wordt na het wachten opnieuw gecontroleerd; bij sessiewissel wordt de verwijderactie afgebroken. Lokale pending data blijft behouden als de serververwijdering mislukt.
 - Statische regressieasserties toegevoegd voor deze volgorde. Dit is code-/CI-validatie, geen echte Auth- of cloud-sync E2E-test.
+
+
+## Direct local queue durability — 17 december 2026
+
+- Review vond dat de cloud-sync 500 ms debounce pas daarna een accountgebonden pending-rij op localStorage zette. Bij tab sluiten/netwerkverlies vóór het aflopen van die timer kon een verse wijziging lokaal in de oefenstate staan, maar nog niet in de herstelqueue voor cloudsync.
+- `queueLearnerProgressSync` schrijft nu direct een snapshot van het antwoord, de zelfscore en het tonen van het antwoordmodel naar de pending queue van de actieve user-ID; alleen de netwerk-upsert blijft 500 ms gedebounced. Daardoor kan een volgende login de wijziging alsnog synchroniseren als de tab vroeg wordt gesloten of de verbinding uitvalt.
+- Statische regressieasserties controleren dat snapshot lokaal vóór de timer wordt gezet en accountgebonden is. Geen echte browser-close/offline E2E-test uitgevoerd.
