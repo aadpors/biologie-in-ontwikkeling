@@ -31809,6 +31809,9 @@
         }
       ],
       "steps": {
+        "cv_fragments": {
+          "status": "pending"
+        },
         "cv_starts": {
           "status": "complete",
           "evidence": {
