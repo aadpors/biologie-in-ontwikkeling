@@ -15,6 +15,7 @@
    - De eerste context van een groep koppelt alle vragen vanaf het einde van dat contextfragment tot de volgende als nieuwe contextgroeptitel herkende context.
    - Vervolgfragmenten zonder nieuwe typografische titel erven dezelfde vraagnummers, ook als zij op een volgende PDF-pagina staan.
    - De nieuwe logica is een afzonderlijke associatiestap in \`context_detection.py\`, aangeroepen vanuit \`get_stitched_opgaven\` in \`main.py\`.
+   - Ongewijzigde automatisch opgeslagen koppelingen uit oudere dossiers worden ook bij heropenen gemigreerd, maar alleen wanneer zij overeenkomen met de laatst getoonde automatische nulmeting (of met het expliciete legacy-herstelpatroon). Handmatig aangepaste koppelingen blijven behouden.
    - De bestaande context- en vraagfragmenten blijven fysiek op hun PDF-pagina begrensd. Alleen \`question_numbers\` wordt opnieuw gekoppeld.
 
 2. **Fragmentselectie-interface**
@@ -51,6 +52,7 @@ De nieuwe code voegt alleen de aparte contextgroep-associatie toe; hij verandert
 ### Regressietests toegevoegd
 
 - \`test_context_detection.py\`: contextfragmenten delen de vraagreeks over meerdere pagina's tot aan de volgende titel; de test controleert expliciet dat top/bottom ongewijzigd blijven.
+  - Extra test: doelgerichte migratie van automatische koppelingen laat handmatige contextkoppelingen intact.
 - \`test_cv_supplement.py\`: vervangende opmerkingen voor de structuur van VWO 2021-I vragen 22, 25 en 29; behoud van het oorspronkelijke antwoordmodel; fallback bij ontbrekende opmerkingenkop; herkenning van echte volledige vervangingen.
 - \`test_frontend_bugfix_contracts.py\`: geen ongebruikte omschrijvings- of numerieke grensvelden; visuele grensbediening blijft; CV en aanvulling worden als afzonderlijke brondocumenten gepresenteerd; contextgroepskoppeling blijft gescheiden van fysieke fragmentgeometrie.
 
