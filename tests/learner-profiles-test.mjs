@@ -166,7 +166,7 @@ assert.match(migration,/revoke all on public\.bioscope_learner_profiles, public\
 assert.match(migration,/revoke insert, update, delete on public\.bioscope_learner_profiles from authenticated/,"Clients must not be able to create or alter their own profile records");
 assert.match(migration,/user_id = \(select auth\.uid\(\)\)/,"RLS must scope access to the authenticated user ID");
 assert.match(migration,/exists \(select 1 from public\.bioscope_learner_profiles p where p\.user_id = \(select auth\.uid\(\)\)\)/,"Progress access must require a provisioned learner profile");
-assert.match(migration,/coalesce\(\(\(select auth\.jwt\(\)->>'is_anonymous'\)::boolean, true\) = false/,"RLS must deny anonymous Auth sessions");
+assert.match(migration,/coalesce\(\(\(select auth\.jwt\(\)\)->>'is_anonymous'\)::boolean, true\) = false/,"RLS must deny anonymous Auth sessions");
 assert.match(migration,/->'app_metadata'->>'role',''\) not in \('admin','teacher'\)/,"RLS must deny admin and teacher role accounts");
 assert.match(migration,/with check \([\s\S]*user_id = \(select auth\.uid\(\)\)/,"Progress inserts and updates must enforce ownership, not only reads");
 assert.match(migration,/revoke all on function public\.consume_bioscope_learner_signup_slot\(text\) from public, anon, authenticated/,"Signup rate-limit RPC must not be callable by browser roles");
