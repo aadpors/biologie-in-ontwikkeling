@@ -352,3 +352,11 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - CI-run `50136176869` op head `0f2a23b726b5aabb5a731bcea8e0618be5f02693`: site-/oefensetvalidatie en homepage-, admin-, practice- en praktische browserchecks slaagden. Learner-test faalde bij parsing van de nieuwe assert met `SyntaxError: Invalid regular expression flags`; dit was testregex-syntax, niet een falende account-runtimecheck.
 - De fragiele regexassertie is vervangen door een directe `edge.includes(...)`-controle op de exacte duplicate-email retry-regel in commit `9520907d8be21a5a58d3251558ff207909fe0efe`. CI op deze commit moet nog worden gecontroleerd.
 - Geen applicatiecode gewijzigd; PR #69 blijft draft, `main` en productie-Supabase ongemoeid. Auth/RLS/cloud E2E blijft open.
+
+
+## CI vervolg: verouderde sign-out regressieassertie — 17 december 2026
+
+- Actions-run `50138175926` op head `76617184620106fe18cec00253b14d4ce1b3a3a3`: alle sitevalidatie, oefensetvalidatie en vier browser-/praktijktests geslaagd. Alleen learner-regressietest faalde op een verouderde assertion die nog de eerdere onvoorwaardelijke lokale sign-out verwachtte.
+- De actuele loginflow gebruikt `activationBefore` en voert `signOut({scope:"local"})` alleen uit wanneer de mislukte activatie zelf de nieuwste generatie is; zo raakt een oudere concurrent niet de nieuwere sessie. Testassertie bijgewerkt naar de actuele guarded flow.
+- Testcommit `eb115ff1e76171d9ff18d19595bbcbd124bc49e4`. CI op deze commit moet nog worden gecontroleerd. Dit was test/assertion mismatch, geen bewezen Auth-runtimefout.
+- PR #69 blijft draft/open. `main` en productie-Supabase ongemoeid; Auth/RLS/cloud E2E blijft open.
