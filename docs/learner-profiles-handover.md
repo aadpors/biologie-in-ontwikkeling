@@ -410,3 +410,11 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Actions-run `50168724694` op commit `9f2cc7b791a165554a4d313cd1ae44f1699f17d8`: sitevalidatie, oefensetvalidatie en alle browser-/praktijktests slaagden. Learner-regressietest stopte vóór uitvoering op een ongeldige regexflagsyntax in de nieuwe Bearer-token assertion.
 - Assertion omgezet naar eenvoudige source-stringchecks in testcommit `d1e6b1c6dcd4430e018379381f52d1a6fbe51cac`. CI op deze fix-head opnieuw controleren.
 - Dit betreft uitsluitend de regressietestparser, niet een endpoint-runtimefout. Geen appcode, SQL, main of productie-Supabase gewijzigd; PR #69 blijft draft/open.
+
+
+## CI resultaat na Bearer-assertion fix — 17 december 2026
+
+- Run `50170374571` op commit `0fdd257477766719e7db5571254d4492238e9e98`: learner-regressietest slaagt nu volledig (`Learner profiles: UI, module syntax, RLS isolation and account provisioning checks passed.`). Websitevalidatie, oefensetvalidatie, homepage-, admin-, practice- en Examenverwerker-browserchecks zijn eveneens groen.
+- Totale workflow blijft rood door de eerder beschreven stale `node --check`-lijst uit de base-workflow: `scripts/exam-score-override-utils.mjs` ontbreekt in de branch en geeft `MODULE_NOT_FOUND`. Dit staat los van de leerlingprofielwijzigingen. Niet op main aangepast.
+- Aanvullende review: create/delete Edge Functions, SQL grants/RLS, PIN/code generatie, signup-IP-cap en voortgangsqueue gecontroleerd op source-niveau. Geen nieuwe concrete fout gevonden; echte Auth/JWT/RLS/database- en cross-device E2E blijven onbeproefd.
+- Geen productieconfiguratie of migratie uitgevoerd. PR #69 blijft draft/open.
