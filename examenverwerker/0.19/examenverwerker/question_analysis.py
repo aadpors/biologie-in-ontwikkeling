@@ -1093,6 +1093,16 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
                     if isinstance(option, dict) and isinstance(option.get("text", ""), str)
                     and option.get("text", "").strip()
                 ]
+            if not supplied_values:
+                # Ook oudere reviews die alleen het samengevoegde antwoordvormlabel
+                # bewaarden, worden veilig teruggezet als losse tekstwaarden.
+                legacy_form = item.get("closed_answer_form")
+                if isinstance(legacy_form, str) and legacy_form.strip():
+                    supplied_values = [
+                        value.strip()
+                        for value in re.split(r"\s*/\s*|\s+of\s+", legacy_form, flags=re.IGNORECASE)
+                        if value.strip()
+                    ]
             if not isinstance(supplied_values, list) or len(supplied_values) > 26:
                 raise ValueError(f"Ongeldige gesloten antwoordwaarden bij vraag {number}.")
             for value in supplied_values:
