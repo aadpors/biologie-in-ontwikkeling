@@ -99,7 +99,7 @@ assert.match(edge,/profileError: profileError\.message/,"Provisioning rollback l
 assert.match(edge,/cleanupError: cleanupError\.message/,"Provisioning rollback logs must retain the Auth cleanup failure cause");
 assert.doesNotMatch(edge,/console\.error\([^\n]*pin/i,"Server logs must not include learner PINs");
 assert.match(edge,/tijdelijke account kon niet automatisch worden opgeruimd/,"Rollback failure must return a safe actionable error without exposing backend details");
-assert.match(edge,/email_confirm: true/);\nassert.match(edge,/error\\?\\.code === "email_exists" \\|\\| \/user already registered\\|email already exists\\/i\\.test/,"Only explicit duplicate-email Auth errors may trigger learner-code collision retries");
+assert.match(edge,/email_confirm: true/);\nassert.match(edge,/duplicateEmail = error\\?\\.code === "email_exists"/);\nassert.match(edge,/user already registered\\|email already exists/i);\nassert.match(edge,/error\\?\\.code === "email_exists" \\|\\| \/user already registered\\|email already exists\\/i\\.test/,"Only explicit duplicate-email Auth errors may trigger learner-code collision retries");
 assert.match(edge,/consume_bioscope_learner_signup_slot/);
 assert.match(edge,/req\.headers\.get\("cf-connecting-ip"\)/);
 assert.doesNotMatch(edge,/req\.headers\.get\("x-forwarded-for"\)/);
