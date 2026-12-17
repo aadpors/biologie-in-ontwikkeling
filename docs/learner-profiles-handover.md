@@ -243,3 +243,10 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Na registratie met gastvoortgang toont de UI bij cloudfouten een duidelijke melding dat de voortgang lokaal is overgenomen en later opnieuw kan worden gesynchroniseerd. De gastback-up wordt niet automatisch verwijderd, zodat een mislukte sync geen herstelbron kwijtraakt.
 - Statische regressieasserties toegevoegd voor accountbinding, stop bij profielwissel, foutteller en de statusmelding. Dit is geen browser-/Supabase E2E-test.
 - Codecommit: `e9a2d2b7c6ce477ad6724fdc2a2b8ece20ec1764`; testcommit: `3d8639ad7a4d3b27b93107584de998873e107932`. Handover bijgewerkt; PR #69 blijft draft/open, `main` en productie-Supabase zijn ongemoeid.
+
+
+## Loginstatus na voortgangsherstel — 17 december 2026
+
+- Review vond dat de login-submit-handler na `signInLearner()` altijd de status “Je voortgang wordt opgehaald” zette. `activateLearnerSession()` had op dat moment het herstel al uitgevoerd en de eindstatus (volledig gesynchroniseerd of gedeeltelijk lokaal) ingesteld; de handler overschreef die juiste uitkomst dus met een verwarrende tussenstatus.
+- De onterechte statusoverride is verwijderd. De eindstatus van het voortgangsherstel blijft nu zichtbaar na login. Regressieassertie toegevoegd.
+- Appcommit: `00fcc79eb7f30fba4ae50bf089df28419a0b27aa`; testcommit: `b9f1b78b6784f59f499de64adeb727af2756708f`. Geen browser-/Supabase E2E-test uitgevoerd; PR #69 blijft draft, main en productie-Supabase ongemoeid.
