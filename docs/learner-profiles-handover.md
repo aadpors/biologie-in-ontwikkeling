@@ -1,6 +1,6 @@
 # Handover — leerlingprofielen en voortgang in BioScope
 
-Laatst bijgewerkt: 16 december 2026
+Laatst bijgewerkt: 17 december 2026
 
 ## Status
 
@@ -8,13 +8,14 @@ Laatst bijgewerkt: 16 december 2026
 - Basis: huidige `main`; hoofdbranch is niet aangepast.
 - PR #69 staat open als draft; nog niet gemerged.
 - Geen Supabase-migratie of Edge Function op productie uitgevoerd.
+- Huidige branch-head `1cf860f0d99f280b2ae35c4424f9f5d4c8573c45` is een handover/documentatiecommit na de laatste bevestigde volledige CI-run. Run `49917561358` slaagde op codecommit `d54e964c705e89faa2dbeb61691d4b4a619dcc24`; er is nog geen Actions-run voor de huidige documentatie-head. De recentste codechecks waren dus succesvol, maar de exacte huidige head is niet opnieuw door CI gelopen.
 - CI-run `49917561358` op commit `d54e964c705e89faa2dbeb61691d4b4a619dcc24`: **completed / success**; de volledige repository-workflow inclusief validate- en browserjobs slaagde. De eerdere stale testasserties en de latere sessie-isolatieasserties zijn hiermee gevalideerd.
 - Na de sync-serialisatie is CI-run `49914095967` op commit `9fadfa28e5765cdf114da23ea55cd8a5e90283da`: **completed / success**. Daarna zijn extra statische regressieasserties toegevoegd voor per-vraag serialisatie, accountbinding en pending-queuegedrag; CI op die nieuwste commit volgt nog.
 - Daarna is sync-serialisatie toegevoegd (commit `f6af4a77a47b0a162f902fc486fd2d9b2f6162ce`) en deze handover bijgewerkt (head `0b84b0a823eb467d913e4e7ec5318d08d2a9f0b8`). Voor die nieuwere head is nog geen Actions-run teruggekomen; CI moet dus opnieuw worden bevestigd.
 - CI-run `49915405349` op commit `a7d69e590b2fba39e52bd1fc4de46d29633e673f`: **completed / success**; aanvullende checks voor seriële voortgangswrites zijn geslaagd.
 - Verdere review vond dat een al geplande debounce-timer na een profielwissel opnieuw kon afgaan en dan de nieuwe sessiecontext gebruiken. In commit `74e36605ed6102018797e4d9cc39c28f431ded80` is de timer aan het oorspronkelijke profiel gebonden en wordt hij genegeerd zodra de actieve gebruiker verandert. Testasserties hiervoor toegevoegd in commit `f20a1e49c4c88202e8b88577ff7960d99e2bf795`; CI voor deze laatste commits moet nog terugkomen.
 
-- Dit bevestigt repositoryvalidatie en de aanwezige browsercontroles, maar is geen end-to-end bewijs voor Auth, SQL/RLS of cloud-synchronisatie. Daarvoor is een geïsoleerde Supabase-testomgeving nodig.
+- De huidige browserjob controleert de profielinterface, het openen/sluiten van registratie en login en expliciete gastmodus. Statische regressietests bewaken de accountbinding en race-condities. Dit is geen end-to-end bewijs voor Auth, SQL/RLS of cloud-synchronisatie; daarvoor is een geïsoleerde Supabase-testomgeving nodig.
 
 ## Functioneel ontwerp
 
