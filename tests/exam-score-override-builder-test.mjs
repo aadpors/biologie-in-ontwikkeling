@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {
   getUnconditionalScoreOverride,
+  resolveEffectiveCvMaxPoints,
   resolveQuestionMaxPoints
 } from "../scripts/exam-score-override-utils.mjs";
 
@@ -23,6 +24,16 @@ assert.equal(
   resolveQuestionMaxPoints({max_points: 1}, {opgaven_max_points: 1, cv_max_points: 1}, confirmed),
   2,
   "The confirmed CV supplement rule must override the source question's maximum score."
+);
+assert.equal(
+  resolveEffectiveCvMaxPoints({cv_max_points: 1}, confirmed),
+  2,
+  "The published CV maximum must also reflect the confirmed supplement rule."
+);
+assert.equal(
+  resolveEffectiveCvMaxPoints({cv_max_points: 1}, null),
+  1,
+  "Without a confirmed override, the original CV maximum remains unchanged."
 );
 assert.equal(
   resolveQuestionMaxPoints({max_points: 1}, {opgaven_max_points: 1, cv_max_points: 2}, null),
