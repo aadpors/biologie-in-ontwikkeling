@@ -4232,10 +4232,10 @@ def get_answers(exam_id: str):
             continue
         question["cv_max_points"] = override["score_points"]
         opgaven_points = question.get("opgaven_max_points")
-        question["points_match"] = (
-            opgaven_points == override["score_points"]
-            if opgaven_points is not None else None
-        )
+        # De correctie is een bevestigde officiële beoordelingsregel die
+        # de oorspronkelijke puntentoekenning vervangt. Dit is dus geen
+        # onopgelost verschil tussen twee onvolledige bronherkenningen.
+        question["points_match"] = True
         question["points_reason"] = (
             f"Officiële scorecorrectie: altijd {override['score_points']} scorepunten toekennen, "
             "ongeacht het antwoord."
@@ -4290,10 +4290,7 @@ def save_answers_review(exam_id: str, payload: dict):
         override = confirmed_score_overrides.get(item["question_number"])
         if override:
             item["cv_max_points"] = override["score_points"]
-            item["points_match"] = (
-                item["opgaven_max_points"] == override["score_points"]
-                if item["opgaven_max_points"] is not None else None
-            )
+            item["points_match"] = True
             # Bewaar de bevestigde herkomst bij de uiteindelijke antwoordreview.
             # De publicatiebouwer gebruikt dit om ook de oefenscore te corrigeren.
             item["score_override"] = override
@@ -4518,7 +4515,12 @@ def get_relations(exam_id: str):
         questions.append({"question_number": number, "has_opgaven": True,
                           "has_cv": number in cv, "has_uitwerkbijlage": number in uitwerk,
                           "max_points": opgaven_score, "cv_max_points": cv_score,
-                          "points_match": (cv_score == opgaven_score) if cv_score is not None and opgaven_score is not None else None,
+                          # Een expliciet bevestigde CV-A2- of erratumregel is
+                          # leidend boven de oorspronkelijke maximumscore.
+                          "points_match": (
+                              True if override else
+                              ((cv_score == opgaven_score) if cv_score is not None and opgaven_score is not None else None)
+                          ),
                           "score_override": override,
                           "reviewed": saved.get(number, {}).get("reviewed", False)})
     score_mismatches = [
@@ -4549,6 +4551,7 @@ def get_relations(exam_id: str):
         if item.get("answer_kind") == "handmatig" or not str(item.get("answer_text", "")).strip()
     )
     return {"question_count": len(questions), "questions": questions,
+            "score_override_count": sum(1 for item in questions if item.get("score_override")),
             "missing_cv": sorted(opgaven - cv), "extra_cv": sorted(cv - opgaven),
             "missing_answers": sorted((opgaven & cv) - answer_numbers),
             "extra_answers": sorted(answer_numbers - opgaven),
@@ -5134,7 +5137,10 @@ def get_final_review(exam_id: str):
             "question_type": analysis_by.get(number, {}).get("question_type", "onbekend"),
             "options": analysis_by.get(number, {}).get("options", []),
             "max_points": points, "cv_max_points": cv_points,
-            "points_match": (points == cv_points) if points is not None and cv_points is not None else None,
+            "points_match": (
+                True if score_override else
+                ((points == cv_points) if points is not None and cv_points is not None else None)
+            ),
             "score_override": score_override,
             "points_reason": (
                 f"Officiële scorecorrectie: altijd {score_override['score_points']} scorepunten toekennen."
@@ -5213,7 +5219,12 @@ def save_final_review(exam_id: str, payload: dict):
             override["score_points"] if override
             else answers_by.get(number, {}).get("cv_max_points")
         )
-        if points is not None and cv_points is not None and points != cv_points:
+        if (
+            not override
+            and points is not None
+            and cv_points is not None
+            and points != cv_points
+        ):
             mismatched_numbers.add(number)
 
     questions = payload.get("questions")
@@ -5669,11 +5680,8 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
                 if number in confirmed_score_overrides
                 else answers_by[number].get("cv_max_points")
             ) is not None
-            and analysis_by[number].get("max_points") != (
-                confirmed_score_overrides[number]["score_points"]
-                if number in confirmed_score_overrides
-                else answers_by[number].get("cv_max_points")
-            )
+            and number not in confirmed_score_overrides
+            and analysis_by[number].get("max_points") != answers_by[number].get("cv_max_points")
         }
         # De vraaglijst komt hier uit de opgeslagen eindcontrole; de lokale
         # variabele 'expected' wordt alleen in de snippetstap gebruikt.
