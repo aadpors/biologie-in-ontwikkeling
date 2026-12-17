@@ -320,3 +320,11 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Bij vervolgcontrole van `tests/learner-profiles-test.mjs` bleek `const signInSource` tweemaal in hetzelfde top-level script gedeclareerd. Dit veroorzaakt een JavaScript SyntaxError vóórdat de assertions worden uitgevoerd; eerdere beschrijvingen van die tests mogen dus niet als geslaagd uitvoeringsbewijs worden gelezen.
 - De dubbele declaratie is verwijderd; de aanvullende assertions voor de registratie-/gastvoortgangslogin zijn behouden.
 - Testfixcommit: `276c457dd05860d80eb3222b106dde0d33ca6e92`. CI op deze commit moet nog worden gecontroleerd. Geen applicatiecode, main of productie-Supabase gewijzigd.
+
+
+## CI vervolg: verouderde pending-queue assertie — 17 december 2026
+
+- Actions-run `50124979673` op handover-head `d9ec3488630ed9c7753bce035f46c71982bccd23` is afgerond. Browserjobs `practice-browser`, `admin-browser`, `homepage-browser` en `browser-practical` zijn **success**; job `validate` faalde in `tests/learner-profiles-test.mjs` op een verouderde regex die restore-code verwachtte zonder `pendingSyncFailed`-tracking.
+- De actuele implementatie bevat `const pending=readLearnerPending(); let pendingSyncFailed=false; for (...)` en is inhoudelijk uitgebreider dan de assertion. De test is bijgewerkt om die actuele vorm te controleren.
+- Testfixcommit `41f3315e626e505fc258230b36369db8a7dcce80`; CI op deze nieuwe head is nog niet teruggekomen. Geen appcode, `main`, PR-merge of productie-Supabase wijziging.
+- Eerstvolgende actie: CI op deze head controleren; bij volgende mismatch de assertion toetsen aan actuele implementatie, niet de functionaliteit terugzetten naar oude code om testregex te laten slagen.
