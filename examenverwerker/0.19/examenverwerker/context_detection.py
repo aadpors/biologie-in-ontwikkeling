@@ -222,6 +222,7 @@ def generate_context_candidates(
 def assign_context_group_question_numbers(
     selections: list[dict[str, Any]],
     new_context_group_ids: set[str] | None = None,
+    target_context_ids: set[str] | None = None,
 ) -> list[dict[str, Any]]:
     """Koppel contextfragmenten aan alle vragen tot de volgende contextgroeptitel.
 
@@ -276,7 +277,11 @@ def assign_context_group_question_numbers(
             # de docent kan die dan nog handmatig controleren.
             continue
         for context in contexts[start_index:end_index]:
-            context["question_numbers"] = numbers.copy()
+            if (
+                target_context_ids is None
+                or str(context.get("id") or "") in target_context_ids
+            ):
+                context["question_numbers"] = numbers.copy()
 
     return result
 
