@@ -18,6 +18,42 @@ REPLACE_SIGNALS = ("vervangt", "vervangen", "in plaats van", "komt te vervallen"
 ADD_SIGNALS = ("toevoegen", "toegevoegd", "extra", "aanvullend")
 
 
+
+_ALWAYS_SCORE_PATTERN = re.compile(
+    r"\\b(?:bij\\s+)?vraag\\s*(\\d{1,2})\\s+moeten\\s+altijd\\s+(\\d{1,2})\\s+scorepunten?\\s+worden\\s+toegekend\\b",
+    re.IGNORECASE,
+)
+_ALWAYS_SCORE_CONTEXT = re.compile(
+    r"\\bongeacht\\s+(?:of\\s+er\\s+wel\\s+of\\s+geen\\s+antwoord\\s+gegeven\\s+is|het\\s+gegeven\\s+antwoord)\\b",
+    re.IGNORECASE,
+)
+
+
+def detect_unconditional_score_overrides(text: str) -> list[dict[str, Any]]:
+    """Herken uitsluitend expliciete regels die onafhankelijk van het antwoord gelden."""
+    normalized = re.sub(r"\\s+", " ", str(text or "")).strip()
+    overrides = []
+    seen: set[int] = set()
+    for match in _ALWAYS_SCORE_PATTERN.finditer(normalized):
+        number, points = int(match.group(1)), int(match.group(2))
+        if not (1 <= number <= 60 and 0 <= points <= 20) or number in seen:
+            continue
+        context = normalized[match.start():min(len(normalized), match.end() + 220)]
+        if not _ALWAYS_SCORE_CONTEXT.search(context):
+            continue
+        seen.add(number)
+        start = max(0, match.start() - 50)
+        end = min(len(normalized), match.end() + 220)
+        overrides.append({
+            "question_number": number,
+            "action": "score_override",
+            "score_points": points,
+            "award": "always",
+            "evidence": normalized[start:end].strip(),
+            "confidence": "explicit",
+        })
+    return overrides
+
 def analyse_supplement(pdf_path: str) -> dict[str, Any]:
     """Lees alle pagina's en maak controle-items zonder iets samen te voegen."""
     items = []
@@ -83,7 +119,7 @@ def build_supplement_fragment_feedback(
     }
     if not automatic_by_id or set(automatic_by_id) != set(accepted_by_id):
         return None
-    allowed_actions = {"toevoegen", "vervangen", "handmatig", "negeren"}
+    allowed_actions = {"toevoegen", "vervangen", "handmatig", "negeren", "score_override"}
     automatic_records = []
     accepted_records = []
     action_counts = {action: 0 for action in sorted(allowed_actions)}
@@ -143,10 +179,13 @@ def validate_supplement_review(payload: dict[str, Any], expected_pages: set[int]
                 any(not isinstance(number, int) or not 1 <= number <= 60 for number in question_numbers) or
                 len(set(question_numbers)) != len(question_numbers)):
             raise ValueError(f"Ongeldige vraagkoppeling op supplementpagina {page}.")
-        if action in {"toevoegen", "vervangen"} and not question_numbers:
+        if action in {"toevoegen", "vervangen", "score_override"} and not question_numbers:
             raise ValueError(f"Koppel supplementpagina {page} aan ten minste één vraag.")
+        if action == "score_override" and not item.get("score_overrides"):
+            raise ValueError(f"Op supplementpagina {page} is geen expliciete onvoorwaardelijke scorecorrectie herkend.")
         cleaned.append({"page_number": page, "action": action,
                         "question_numbers": sorted(question_numbers),
+                        "score_overrides": item.get("score_overrides", []) if action == "score_override" else [],
                         "reviewed": bool(item.get("reviewed"))})
     if seen != expected_pages:
         raise ValueError("Controleer iedere pagina van de aanvulling.")
