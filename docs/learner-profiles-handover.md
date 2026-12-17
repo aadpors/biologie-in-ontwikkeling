@@ -132,3 +132,10 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Browsercode en statische tests bewaken de account-/sessiebinding bij sync, per-vraag serialisatie, pending writes en late restore. Dit blijft regressiedekking op code-niveau, geen echte Auth/RLS/cloud E2E.
 - Open risico's blijven: Supabase Auth rate-limit voor PIN-login vanaf gedeeld school-IP verifiëren; code-enumeratie en foutieve PIN-aanvallen in een geïsoleerde omgeving testen; SQL-migratie en Edge Functions daar werkelijk uitvoeren; cross-device/offline/accountwissel/deletion E2E testen.
 - Volgende stap: uitsluitend in een aparte Supabase-testproject de migratie en functions deployen en de genoemde flows testen. Productieproject `xhlkjruauimxrjyvqiac` blijft ongemoeid; PR #69 blijft draft/open en `main` ongewijzigd.
+
+
+## Auth-limieten nader gecontroleerd 17 december 2026
+
+- Supabase Auth-documentatie bijgewerkt 4 december 2026 noemt voor `/auth/v1/token` (password-login inbegrepen) standaard **150 verzoeken per 5 minuten per IP**, met burst-capaciteit tot 30; de instelling is aanpasbaar. Dit is dus niet de eerder genoteerde 30 per 5 minuten voor deze tokenroute. De effectieve productieprojectinstelling is nog niet uit het Dashboard geverifieerd. Bron: https://supabase.com/docs/guides/auth/rate-limits
+- Dit is een gedeelde IP-limiet voor directe browserlogin. Een klas met veel gelijktijdige loginpogingen kan de burst-limiet raken, en een aanvaller kan codes/PINs proberen binnen de projectlimiet. Supabase noemt ook CAPTCHA-ondersteuning voor signup/signin; dat kan worden onderzocht als mitigatie, maar is nog niet geconfigureerd. Bron: https://supabase.com/docs/guides/auth/auth-captcha
+- Dit verandert niets aan de registratie-Edge-Functionlimiet (100 accountaanmaken per uur per IP-hash); die beschermt de login niet.
