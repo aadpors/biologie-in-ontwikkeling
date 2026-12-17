@@ -44,7 +44,7 @@ WORKFLOW: tuple[WorkflowStep, ...] = (
     WorkflowStep("cv_aanvulling", "Aanvulling samenvoegen", "Per gecontroleerd fragment aanvullen, vervangen of negeren.", ("supplement_fragments",)),
     WorkflowStep("antwoorden", "Antwoorden herkennen", "Gesloten antwoordvormen en juiste antwoorden koppelen.", ("opgaven_analyse", "cv_fragments", "cv_aanvulling")),
     WorkflowStep("relaties", "Aanvullende controles", "Nummering, documentkoppelingen, maximumscores en volledigheid automatisch controleren; alleen afwijkingen vragen aandacht.", ("uitwerk_fragments", "cv_aanvulling", "antwoorden")),
-    WorkflowStep("rubricering", "Thema's en eindtermen koppelen", "Koppel iedere vraag aan een thema, syllabusconcept en eindterm voordat het examen wordt gepubliceerd.", ("relaties",)),
+    WorkflowStep("rubricering", "Curriculumkoppelingen controleren", "Koppel iedere vraag aan het toepasselijke examenprogramma; bij historische havo-examens worden zowel het huidige programma als het nieuwe conceptprogramma vanaf 2029 gecontroleerd.", ("relaties",)),
     WorkflowStep("snippets", "Definitieve snippets genereren", "Pas na de controles alle definitieve afbeeldingen uitsnijden.", ("relaties", "rubricering")),
     WorkflowStep("eindcontrole", "Integrale eindcontrole", "Per vraag alle bronnen en antwoorden in samenhang controleren.", ("snippets", "erratum")),
     WorkflowStep("publicatie", "Publiceren in examenbibliotheek", "Alleen een volledig, gerubriceerd en gecontroleerd examen publiceren.", ("eindcontrole", "rubricering")),

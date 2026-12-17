@@ -33,6 +33,9 @@ const contextTitlesText = fs.readFileSync(contextTitlesPath, "utf8");
 const manifest = JSON.parse(manifestText);
 const learning = JSON.parse(learningText);
 const rubric = JSON.parse(rubricText);
+const programmeTaxonomyPath = path.resolve("examenverwerker/0.19/rubricering-taxonomy.json");
+const programmeTaxonomyText = fs.readFileSync(programmeTaxonomyPath, "utf8");
+const programmeTaxonomies = JSON.parse(programmeTaxonomyText);
 const contextTitles = JSON.parse(contextTitlesText);
 
 function gitBlobSha(content) {
@@ -315,7 +318,7 @@ const publishedFiles = manifest.files
   .sort((a, b) => a.path.localeCompare(b.path));
 const publishedExamContent = sourceExams.map(publishedExamContentFor);
 const publishedFingerprint = createHash("sha256")
-  .update(JSON.stringify({ exams: publishedExamContent, files: publishedFiles, rubricSha: gitBlobSha(rubricText), contextTitlesSha: gitBlobSha(contextTitlesText) }))
+  .update(JSON.stringify({ exams: publishedExamContent, files: publishedFiles, rubricSha: gitBlobSha(rubricText), programmeTaxonomySha: gitBlobSha(programmeTaxonomyText), contextTitlesSha: gitBlobSha(contextTitlesText) }))
   .digest("hex");
 
 const exams = [];
@@ -526,6 +529,61 @@ for (const exam of sourceExams) {
       : rubricItem.source === "legacy-curated-rubric"
         ? "legacy-curated-rubric"
         : metadata.year === 2023 ? "reviewed-rubric-2023" : "existing-rubric-2024-2026";
+    let futureClassification = null;
+    const rubricEvidence = exam.steps?.rubricering?.evidence || {};
+    if (rubricEvidence.rubricering_mode === "dual_programme") {
+      const currentFramework = programmeTaxonomies.programmeFrameworks?.havo?.current;
+      const futureFramework = programmeTaxonomies.programmeFrameworks?.havo?.from2029;
+      const futureAssignment = rubricItem.future_programme;
+      assert.ok(metadata.level === "havo" && [2021, 2022].includes(Number(metadata.year)),
+        examId + ": dubbele rubricering is alleen toegestaan voor historische havo-examens 2021/2022");
+      assert.ok(currentFramework && futureFramework,
+        examId + ": curriculumbronnen voor de dubbele rubricering ontbreken");
+      assert.equal(rubricEvidence.current_programme_id, currentFramework.id,
+        examId + ": de huidige curriculumbron is veranderd");
+      assert.equal(rubricEvidence.future_programme_id, futureFramework.id,
+        examId + ": de SLO-curriculumbron is veranderd");
+      assert.ok(futureAssignment?.reviewed === true,
+        examId + ": vraag " + number + " heeft geen gecontroleerde koppeling aan het nieuwe programma");
+      assert.equal(futureAssignment.source, futureFramework.id,
+        examId + ": vraag " + number + " verwijst naar een onbekende curriculumbron");
+      if (futureAssignment.status === "mapped") {
+        const term = futureFramework.endterms.find(item => item.id === futureAssignment.endterm_id);
+        assert.ok(term, examId + ": vraag " + number + " verwijst naar een onbekende SLO-eindterm");
+        assert.equal(futureAssignment.endterm_label, term.label);
+        assert.equal(futureAssignment.subdomain_code, term.subdomain_code);
+        assert.equal(futureAssignment.subdomain, term.subdomain);
+        assert.equal(futureAssignment.allocation, term.allocation);
+        assert.ok(["CE", "SE-CE"].includes(term.allocation),
+          examId + ": een centrale examenvraag is gekoppeld aan een SE-only-eindterm");
+        futureClassification = {
+          status: "mapped",
+          endterm_id: term.id,
+          endterm_label: term.label,
+          subdomain_code: term.subdomain_code,
+          subdomain: term.subdomain,
+          allocation: term.allocation,
+          framework_id: futureFramework.id,
+          framework_label: futureFramework.label,
+          source: futureFramework.source,
+          reviewed: true
+        };
+      } else if (futureAssignment.status === "no_direct_match") {
+        const reason = String(futureAssignment.reason || "").trim();
+        assert.ok(reason && reason.length <= 1000,
+          examId + ": vraag " + number + " heeft geen onderbouwde reden voor een ontbrekende directe koppeling");
+        futureClassification = {
+          status: "no_direct_match",
+          reason,
+          framework_id: futureFramework.id,
+          framework_label: futureFramework.label,
+          source: futureFramework.source,
+          reviewed: true
+        };
+      } else {
+        throw new Error(examId + ": vraag " + number + " heeft geen geldige toekomstige programmakoppeling");
+      }
+    }
     const questionId = examId + "-q" + pad(number);
     const contextGroupId = groupIdByQuestion.get(number);
     assert.ok(contextGroupId, examId + ": vraag " + number + " heeft geen contextgroep");
@@ -558,7 +616,19 @@ for (const exam of sourceExams) {
         theme: rubricItem.theme,
         concept: rubricItem.concept,
         end: rubricItem.end || null,
-        source: classificationSource
+        source: classificationSource,
+        ...(futureClassification ? {
+          programmes: {
+            current: {
+              framework_id: programmeTaxonomies.programmeFrameworks.havo.current.id,
+              framework_label: programmeTaxonomies.programmeFrameworks.havo.current.label,
+              endterm: rubricItem.end,
+              concept: rubricItem.concept,
+              source: programmeTaxonomies.programmeFrameworks.havo.current.source
+            },
+            from2029: futureClassification
+          }
+        } : {})
       } : {
         status: "not_classified",
         theme: null,
