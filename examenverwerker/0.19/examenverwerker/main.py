@@ -4312,10 +4312,10 @@ def save_answers_review(exam_id: str, payload: dict):
                 # van de automatische CV-scoreherkenning. Laat deze correctie
                 # daarom niet als detectorfeedback in de leerlaag terechtkomen.
                 automatic["cv_max_points"] = override["score_points"]
-                automatic["points_match"] = (
-                    automatic.get("opgaven_max_points") == override["score_points"]
-                    if automatic.get("opgaven_max_points") is not None else None
-                )
+                # Een expliciet bevestigde CV-A2-regel is de officiële
+                # beoordelingsgrondslag. Het verschil met de oorspronkelijke
+                # opgavescore is daardoor geen detectorfout of leerfeedback.
+                automatic["points_match"] = True
             automatic_questions.append(automatic)
         feedback = build_answer_review_feedback(
             automatic_questions, review["questions"]
