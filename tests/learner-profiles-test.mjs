@@ -164,6 +164,12 @@ assert.match(migration,/grant execute on function public\.consume_bioscope_learn
 assert.match(migration,/pg_advisory_xact_lock/,"Concurrent signup-limit checks must be serialized to avoid race-based limit bypass");
 assert.match(migration,/v_count >= 100/,"Signup endpoint must enforce the configured hourly cap in the database");
 
+
+const signInSource=html.slice(html.indexOf("async function signInLearner"),html.indexOf('$("showCreateLearner").addEventListener'));
+assert.match(signInSource,/signInWithPassword\(\{email,password:pin\}\)/,"Learner login must authenticate using the generated internal email and chosen PIN");
+assert.match(signInSource,/if\(error\)throw new Error\("Leerlingcode of pincode is niet juist\."\)/,"Incorrect code and PIN must produce the same generic UI error to reduce account enumeration");
+assert.doesNotMatch(signInSource,/error\.message/,"Raw Auth error details must not be shown for learner login failures");
+
 console.log("Learner profiles: UI, module syntax, RLS isolation and account provisioning checks passed.");
 
 assert.match(html,/learnerActivationToken=0/,"Concurrent learner activation must use a generation token");
