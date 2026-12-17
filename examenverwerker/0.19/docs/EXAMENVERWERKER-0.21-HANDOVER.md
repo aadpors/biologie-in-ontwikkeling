@@ -56,14 +56,20 @@ De nieuwe code voegt alleen de aparte contextgroep-associatie toe; hij verandert
 - \`test_cv_supplement.py\`: vervangende opmerkingen voor de structuur van VWO 2021-I vragen 22, 25 en 29; behoud van het oorspronkelijke antwoordmodel; fallback bij ontbrekende opmerkingenkop; herkenning van echte volledige vervangingen.
 - \`test_frontend_bugfix_contracts.py\`: geen ongebruikte omschrijvings- of numerieke grensvelden; visuele grensbediening blijft; CV en aanvulling worden als afzonderlijke brondocumenten gepresenteerd; contextgroepskoppeling blijft gescheiden van fysieke fragmentgeometrie.
 
-### Nog te valideren voor vrijgave
+### Validatiestatus en vrijgave — 17 december 2026
 
-1. Volledige Python-suite: \`python -m unittest discover -s tests -v\`.
-2. JavaScript: \`node --check static/app.js\`, bundelcontrole en de bestaande importbundle-test.
-3. Repositorydiagnose op het echte VWO-regressie-examen.
-4. Windows-startcontrole en portable build op de exacte releasebranch-head.
-5. Portable ZIP-inhoud inspecteren: versie 0.21.3, startbestanden/updater aanwezig, geen database, examendata, lokale sync-configuratie of tokens.
-6. Handmatig de nieuwe contextgroepwerking en VWO 2021-I aanvulling controleren voordat de release als definitief wordt aangeboden.
+Alle automatische releasecontroles voor de 0.21.3-kandidaat zijn geslaagd:
+
+1. Python-suite: **513 tests geslaagd** (`python -m unittest discover -s tests -v`).
+2. JavaScript: `node --check static/app.js`, `node --check static/import-bundles.js` en de importbundle-test geslaagd.
+3. Regressiediagnose op het bestaande VWO-examen geslaagd.
+4. Windows-startcontrole geslaagd: een gesimuleerde 0.20.0-installatie is via de normale `start.bat` bijgewerkt naar 0.21.3; serverstart, analyse-API en afsluiten na het laatste browsertabblad zijn gecontroleerd.
+5. Portable pakket is gebouwd en inhoudelijk gecontroleerd: versie 0.21.3, vereiste startbestanden/updater aanwezig, 38 bestanden, ZIP-integriteit goed; geen database, examendata, testdata, lokale synchronisatieconfiguratie of tokens.
+6. Artifact: `examenverwerker-0.21.3-portable`, GitHub Actions artifact ID `17169864245`. Bewaartermijn tot en met 16 januari 2027.
+7. GitHub Actions-run 50173214061: beide jobs **completed / success** — https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50173214061.
+
+PR #72 staat klaar voor review: https://github.com/aadpors/biologie-in-ontwikkeling/pull/72. De PR is nog niet gemerged naar `bouw/examenverwerker-0.20-clean-main` of `main`; er is geen livewijziging gedaan. De 0.21.3-portable build is wel beschikbaar vanaf de releasebranch. Voer vóór een eventuele merge nog een inhoudelijke gebruikerscontrole uit op de nieuwe contextgroepkoppelingen, stap 8 en VWO 2021-I vragen 22, 25 en 29.
+
 
 
 ## 0.21.3 — dubbele curriculumrubricering havo 2021/2022
