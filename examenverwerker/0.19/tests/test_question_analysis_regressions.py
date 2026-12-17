@@ -114,6 +114,7 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
                 "question_number": 1,
                 "question_type": "gesloten",
                 "closed_answer_options": ["juist", "onjuist"],
+                "closed_answer_options_reviewed": True,
                 "closed_answer_form": "juist / onjuist",
                 "options": [],
                 "max_points": 2,
@@ -123,6 +124,8 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         saved = review["questions"][0]
         self.assertEqual(saved["closed_answer_options"], ["juist", "onjuist"])
         self.assertEqual(saved["closed_answer_form"], "juist / onjuist")
+        self.assertTrue(saved["closed_answer_options_reviewed"])
+        self.assertFalse(saved["options_reviewed"])
         self.assertEqual(saved["options"], [])
 
         # Bestaande 0.21.1-reviews met interne A/B-velden worden bij opslag
@@ -142,6 +145,7 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         }, {1})
         self.assertEqual(legacy["questions"][0]["closed_answer_options"], ["stijgen", "dalen"])
         self.assertEqual(legacy["questions"][0]["options"], [])
+        self.assertFalse(legacy["questions"][0]["closed_answer_options_reviewed"])
 
         # De bestaande A-D-editor voor echte meerkeuze blijft ongewijzigd.
         multiple_choice = validate_question_analysis({
