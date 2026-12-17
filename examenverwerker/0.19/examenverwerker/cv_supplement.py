@@ -88,6 +88,60 @@ def score_override_covers_fragment(
     )
 
 
+
+_REPLACEMENT_INTRO = re.compile(
+    r"\\bvervangen\\s+worden\\s+door\\s*:\\s*",
+    re.IGNORECASE,
+)
+_REPLACEMENT_END = re.compile(
+    r"(?im)^\\s*(?:en\\s*$|NB\\b.*$|(?:VW|HA)-\\d{3,4}\\S*\\s*$|Namens het College\\b.*$)"
+)
+_COMMENT_HEADING = re.compile(r"(?im)^\\s*opmerkingen?\\s*:?\\s*$")
+
+
+def extract_replacement_comments(supplement_text: str) -> str | None:
+    """Haal uitsluitend de nieuwe opmerkingen uit een CV-vervangingsinstructie.
+
+    De tekst vóór 'vervangen worden door:' is een instructie en hoort niet in
+    het antwoordmodel. Ook de volgende wijziging, 'en' of administratieve
+    slottekst blijft buiten het vervangende opmerkingenblok.
+    """
+    text = str(supplement_text or "").replace("\\r\\n", "\\n").replace("\\r", "\\n")
+    intro = _REPLACEMENT_INTRO.search(text)
+    if not intro:
+        return None
+    replacement = text[intro.end():]
+    end = _REPLACEMENT_END.search(replacement)
+    if end:
+        replacement = replacement[:end.start()]
+    replacement = replacement.strip()
+    if not replacement or not _COMMENT_HEADING.search(replacement):
+        return None
+    return replacement
+
+
+def replace_cv_comment_block(answer_text: str, supplement_text: str) -> str | None:
+    """Vervang alleen de bestaande Opmerking(en), behoud de rest van het CV.
+
+    Geeft None terug wanneer de aanvulling geen expliciet vervangend
+    opmerkingenblok bevat. Als het oorspronkelijke antwoord geen
+    opmerkingenkop bevat, blijft de originele tekst behouden en wordt het
+    vervangende blok als zichtbare toevoeging achteraan geplaatst.
+    """
+    replacement = extract_replacement_comments(supplement_text)
+    if replacement is None:
+        return None
+    original = str(answer_text or "").replace("\\r\\n", "\\n").replace("\\r", "\\n").rstrip()
+    headings = list(_COMMENT_HEADING.finditer(original))
+    if headings:
+        return original[:headings[-1].start()].rstrip() + "\\n\\n" + replacement
+    return (
+        original + "\\n\\n"
+        "Opmerkingen (vervangen volgens de CV-aanvulling):\\n"
+        + replacement
+    ).strip()
+
+
 def analyse_supplement(pdf_path: str) -> dict[str, Any]:
     """Lees alle pagina's en maak controle-items zonder iets samen te voegen."""
     items = []
