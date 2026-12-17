@@ -1677,6 +1677,27 @@ def _confirmed_score_overrides(exam: dict[str, Any]) -> dict[int, dict[str, Any]
     return confirmed
 
 @app.get("/api/exams/{exam_id}")
+def _automatic_answer_feedback_questions(
+    questions: list[dict[str, Any]],
+    score_overrides: dict[int, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Maak detector-feedbackbaselines zonder bevestigde externe scorecorrecties als detectorfout."""
+    automatic_questions = []
+    for item in questions:
+        automatic = {
+            "question_number": item["question_number"],
+            **item.get("automatic_analysis", {}),
+        }
+        override = score_overrides.get(item["question_number"])
+        if override:
+            automatic["cv_max_points"] = override["score_points"]
+            # Een bevestigde officiële correctieregel is de geldende
+            # beoordelingsgrondslag, geen fout van de automatische detector.
+            automatic["points_match"] = True
+        automatic_questions.append(automatic)
+    return automatic_questions
+
+
 def get_exam(exam_id: str):
     exam = STORE.get_exam(exam_id)
     if not exam:
@@ -4303,20 +4324,9 @@ def save_answers_review(exam_id: str, payload: dict):
     )
     if review["reviewed_all_questions"]:
         score_overrides = _confirmed_score_overrides(STORE.get_exam(exam_id))
-        automatic_questions = []
-        for item in result["questions"]:
-            automatic = {"question_number": item["question_number"], **item.get("automatic_analysis", {})}
-            override = score_overrides.get(item["question_number"])
-            if override:
-                # De scorecorrectieregel is een externe beoordelingsregel, geen fout
-                # van de automatische CV-scoreherkenning. Laat deze correctie
-                # daarom niet als detectorfeedback in de leerlaag terechtkomen.
-                automatic["cv_max_points"] = override["score_points"]
-                # Een expliciet bevestigde CV-A2-regel is de officiële
-                # beoordelingsgrondslag. Het verschil met de oorspronkelijke
-                # opgavescore is daardoor geen detectorfout of leerfeedback.
-                automatic["points_match"] = True
-            automatic_questions.append(automatic)
+        automatic_questions = _automatic_answer_feedback_questions(
+            result["questions"], score_overrides
+        )
         feedback = build_answer_review_feedback(
             automatic_questions, review["questions"]
         )
