@@ -411,3 +411,14 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 - Regressietest toegevoegd: een open tab blijft na een zeer lange inactiviteitsperiode geregistreerd en de server vraagt geen shutdown.
 - Dit kan betekenen dat de server bij een browsercrash of geforceerd beëindigde browser niet vanzelf sluit; dit is bewust gekozen om nooit een nog-open tab wegens inactiviteit af te sluiten. Ctrl+C blijft noodstop.
 - Nog CI te draaien en nieuw portable artifact te bouwen; wijziging nog niet vrijgegeven.
+
+
+### 17 december 2026 — publicatiecorrectie voor gesloten antwoordcategorieën (Examenverwerker 0.21.1)
+
+- Oorzaak A/B-weergave: `scripts/build-examenoefenen-data.mjs` stelde meerkeuze vast zodra er minimaal twee antwoordrecords waren. Daarmee konden gesloten categorieën zoals **stijgen / dalen** ondanks de gesloten analyse als MC in BioScope verschijnen.
+- De publicatiekeuze staat nu in `scripts/exam-interaction-type-utils.mjs`. Een expliciete gesloten antwoordvorm krijgt voorrang; herkenbare binaire categorieparen zoals stijgen/dalen blijven gesloten. Bij echte meerkeuzetabellen die door de vraaganalyse ten onrechte als gesloten zijn getagd, herstelt de bevestigde CV-meerkeuzeclassificatie met een aparte bronoptielijst het MC-type.
+- Drie bestaande misclassificaties uit de dataset werden zichtbaar bij de integrale herbouw: onder meer HAVO 2024 tijdvak 2 vraag 26 (zes bronopties) en VWO 2023 tijdvak 2 vraag 30 (vier bronopties). Deze zijn echte A–F/ A–D-meerkeuzevragen, geen gesloten antwoordmatrices.
+- De publicatiefingerprint heeft een `publication_logic_revision` zodat aanpassingen aan alleen de builderlogica ook opnieuw publiceren. De publicatieworkflow wordt op wijzigingen aan builder en helper getriggerd.
+- Stap 5 in de Examenverwerker kreeg daarnaast een runtimefout: `optionReviewState is not defined`. De set wordt voortaan hersteld uit `options_reviewed` voordat de editor zijn opslag- en typewisselhandlers registreert.
+- Regressietests toegevoegd voor de herkenningsprioriteit, de specifieke stijgen/dalen-categoriecombinatie en het herstellen van docentcorrecties in stap 5.
+- Vrijgaveversie is opgehoogd naar 0.21.1. Nog geen claim op live-publicatie of bijgewerkte download zolang de volledige Windows-packagebuild en PR-vrijgave niet aantoonbaar zijn afgerond.
