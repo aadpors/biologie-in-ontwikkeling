@@ -120,6 +120,11 @@ assert.match(edge,/app_metadata: \{ bioscope_account_type: "learner" \}/);
 assert.match(deleteEdge,/SUPABASE_SERVICE_ROLE_KEY/);
 assert.doesNotMatch(deleteEdge,/SERVICE_KEY.{0,50}json\(/s);
 
+
+assert.match(html,/if\(error\)\{learnerStatus\("Je voortgang is lokaal bewaard en wordt later opnieuw gesynchroniseerd\.",true\);return false;\}/,"Failed cloud upserts must return a failure signal while retaining local pending data");
+assert.match(html,/const synced=await persistLearnerQuestion\(id\);if\(!isSameSession\(\)\)return;if\(synced!==true\)pendingSyncFailed=true/,"Restore must track pending sync failures instead of reporting success unconditionally");
+assert.match(html,/pendingSyncFailed\?"Je voortgang is lokaal bewaard, maar een deel kon nog niet worden gesynchroniseerd\./,"Restore status must distinguish complete sync from retained local-only progress");
+
 console.log("Learner profiles: UI, module syntax, RLS isolation and account provisioning checks passed.");
 
 assert.match(html,/learnerActivationToken=0/,"Concurrent learner activation must use a generation token");
