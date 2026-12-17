@@ -1064,15 +1064,11 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
                 if letter in option_letters:
                     raise ValueError(f"Dubbele antwoordletter {letter} bij vraag {number}.")
                 option_letters.add(letter)
+                # Legacy-MC payloads kunnen nog losse tekst-/beeldinhoud bevatten.
+                # Die inhoud wordt nooit opgeslagen of gebruikt; alleen het label
+                # telt. Behoud uitsluitend de bestaande harde groottelimiet.
                 image_data = option.get("image_data")
                 if isinstance(image_data, str) and len(image_data) > 2_000_000:
-                    raise ValueError(f"De afbeelding van optie {letter} bij vraag {number} is ongeldig of te groot.")
-                if image_data is not None and (
-                    not isinstance(image_data, str)
-                    or not image_data.startswith(("data:image/jpeg;base64,", "data:image/png;base64,"))
-                    or len(image_data) > 2_000_000
-                    or not re.fullmatch(r"data:image/(?:jpeg|png);base64,[A-Za-z0-9+/]+={0,2}", image_data)
-                ):
                     raise ValueError(f"De afbeelding van optie {letter} bij vraag {number} is ongeldig of te groot.")
                 # Meerkeuze bewaart bewust alleen de opeenvolgende labels.
                 cleaned_options.append({"letter": letter})
