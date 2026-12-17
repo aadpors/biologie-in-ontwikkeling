@@ -8,7 +8,7 @@ $Branch = "bouw/examenverwerker-0.21-erratum-score"
 $UpdaterDirectory = Join-Path $PSScriptRoot "examenverwerker"
 New-Item -ItemType Directory -Force -Path $UpdaterDirectory | Out-Null
 $Updater = Join-Path $UpdaterDirectory "auto_update.py"
-$TemporaryUpdater = $Updater + ".bootstrap.tmp"
+$TemporaryUpdater = Join-Path $UpdaterDirectory "auto_update.bootstrap.tmp"
 $BootstrapUrl = "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/$Branch/examenverwerker/0.19/examenverwerker/auto_update.py"
 
 try {
