@@ -346,12 +346,9 @@ function sourceLinks(q){
 function answerModelMarkup(q){
  const model=q.answerText?'<h5>Officieel antwoordmodel</h5><pre>'+esc(q.answerText)+'</pre>':'<p>Geen uitgelezen antwoordtekst beschikbaar. Raadpleeg het officiële correctievoorschrift.</p>';
  const points='<p>Maximumscore: '+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+(q.cvMaxPoints!==null&&q.cvMaxPoints!==undefined?" · correctievoorschrift: "+Number(q.cvMaxPoints):"")+'</p>';
- const overrideNote=q.scoreOverride?.award==="always"
-  ? '<p class="answer-hint">Officiële correctie: altijd '+Number(q.scoreOverride.scorePoints)+' scorepunten, ongeacht of en welk antwoord wordt gegeven.</p>'
-  : "";
  const selfScore=q.scoreOverride?.award==="always"?"":(q.correctAnswerLetter&&q.interactionType==="meerkeuze"?"":'<div class="self-score"><label for="score-'+esc(q.id)+'">Mijn score</label><input id="score-'+esc(q.id)+'" type="number" min="0" max="'+Number(q.maxPoints||0)+'" step="1" value="'+(state.scores[q.id]??"")+'" data-score><span>van '+Number(q.maxPoints||0)+' punten</span></div>');
  const shown=Boolean(state.revealed[q.id])&&questionAnswered(q);
- return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+'>'+overrideNote+model+points+selfScore+'</div>';
+ return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+''+model+points+selfScore+'</div>';
 }
 function renderQuestion(q,index){
  const answer=state.answers[q.id]||{},isMcq=q.interactionType==="meerkeuze",isClosed=q.interactionType==="gesloten";
@@ -383,12 +380,15 @@ function renderQuestion(q,index){
   ?'<span class="question-tag">'+esc(c.theme)+'</span><span class="question-tag concept">'+esc(c.concept)+'</span>'+(c.end?'<span class="question-tag end">'+esc(c.end)+'</span>':"")
   :"";
  const tags='<div class="question-tags">'+classificationTags+'<span class="question-tag kind">'+typeLabel+'</span></div>';
+  const scoreRule=q.scoreOverride?.award==="always"
+   ? '<p class="answer-hint">Officiële correctie: altijd '+Number(q.scoreOverride.scorePoints)+' scorepunten, ongeacht of en welk antwoord wordt gegeven.</p>'
+   : "";
  const images=(q.questionImages||[]).map((item,i)=>'<a class="fragment-image-link" href="'+esc(item.url)+'" target="_blank" rel="noopener" aria-label="Open vraagfragment op ware grootte"><img src="'+esc(item.url)+'" alt="Origineel examenfragment bij '+esc(q.level.toUpperCase())+' '+q.year+' tijdvak '+q.period+', vraag '+q.number+(q.questionImages.length>1?", deel "+(i+1):"")+'" loading="lazy"></a>').join("");
  const imageLinks=(q.questionImages||[]).map(item=>'<a href="'+esc(item.url)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a>').join(" · ");
  const pageText=q.sourcePages?.length?"Bronpagina"+(q.sourcePages.length===1?" ":"'s ")+q.sourcePages.join(", "):"Oorspronkelijk vraagfragment";
  return '<article class="question-item" data-sequence-kind="question" data-question-id="'+esc(q.id)+'" data-type="'+esc(q.interactionType)+'" data-level="'+esc(q.level)+'" data-year="'+q.year+'" data-period="'+q.period+'" data-theme="'+esc(c.theme||"")+'" data-concept="'+esc(c.concept||"")+'">'+
   '<div class="question-heading"><h3>Vraag '+Number(q.number)+'</h3><span class="question-points">'+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+'</span></div>'+
-  tags+'<figure class="question-fragment">'+images+'<figcaption>Examenopgave · '+esc(q.level.toUpperCase())+' '+q.year+' · tijdvak '+q.period+' · '+esc(pageText)+(imageLinks?' · '+imageLinks:'')+'</figcaption></figure>'+
+  tags+scoreRule+'<figure class="question-fragment">'+images+'<figcaption>Examenopgave · '+esc(q.level.toUpperCase())+' '+q.year+' · tijdvak '+q.period+' · '+esc(pageText)+(imageLinks?' · '+imageLinks:'')+'</figcaption></figure>'+
   '<div class="question-source">'+sourceLinks(q)+'</div>'+answerUI+'</article>';
 }
 function render(){
