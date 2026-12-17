@@ -1,6 +1,6 @@
-# Examenverwerker 0.21.0 — releasekandidaat
+# Examenverwerker 0.21.1 — releasekandidaat
 
-Deze release brengt de labels-only meerkeuze-editor, veilige automatische updates en expliciete verwerking van onvoorwaardelijke scorecorrecties uit CV-aanvullingen samen. De volledige CI, Windows-startcontrole en portable build moeten slagen voordat 0.21.0 als vrijgegeven update wordt aangeboden. Zie de handover voor de actuele validatiestatus.
+Deze release brengt de labels-only meerkeuze-editor, veilige automatische updates en expliciete verwerking van onvoorwaardelijke scorecorrecties uit CV-aanvullingen samen. De volledige CI, Windows-startcontrole en portable build moeten slagen voordat 0.21.1 als vrijgegeven update wordt aangeboden. Zie de handover voor de actuele validatiestatus.
 
 ## Enige verwerkingsroute voor BioScope
 
@@ -259,11 +259,11 @@ Versies 0.18 en 0.19 gebruiken bewust dezelfde gegevensmap `examenverwerker/data
 
 De portable programmabestanden worden na een geslaagde Python-/JavaScript-controle en Windows-startcontrole gebouwd vanuit `bouw/examenverwerker-0.21-erratum-score`. Open de [workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml?query=branch%3Abouw%2Fexamenverwerker-0.21-erratum-score), kies de meest recente geslaagde run **Examenverwerker 0.21** en download exact artifact `examenverwerker-<versie>-portable`. Het artifact bevat de programmabestanden en startbestanden, maar geen examenbibliotheek, SQLite-database, synchronisatiegegevens, tokens of lokale instellingen.
 
-**Eerste installatie:** pak het ZIP-bestand uit in een eigen, vaste map, bijvoorbeeld `C:\\Examenverwerker\\0.21.0`, en start `start.bat`. Volg daarna de stappen onder *Eerste installatie op Windows* bovenaan dit document. Laat de bestaande installatie en gegevensmap staan totdat de eerste synchronisatie op de nieuwe installatie aantoonbaar volledig is hersteld.
+**Eerste installatie:** pak het ZIP-bestand uit in een eigen, vaste map, bijvoorbeeld `C:\\Examenverwerker\\0.21.1`, en start `start.bat`. Volg daarna de stappen onder *Eerste installatie op Windows* bovenaan dit document. Laat de bestaande installatie en gegevensmap staan totdat de eerste synchronisatie op de nieuwe installatie aantoonbaar volledig is hersteld.
 
 **Bestaande installatie bijwerken:** sluit de Examenverwerker volledig af, pak de programmabestanden uit in de bestaande programmamap en overschrijf de programmabestanden. Verwijder of overschrijf de map `data` niet. Start daarna met `start.bat`.
 
-Programmaupdates worden in 0.21.0 opgehaald van `bouw/examenverwerker-0.21-erratum-score`; examendata en leermateriaal worden uitsluitend gesynchroniseerd via `bouw/examenverwerker-0.19-voorzichtig`. Dit zijn bewust twee gescheiden kanalen.
+Programmaupdates worden in 0.21.1 opgehaald van `bouw/examenverwerker-0.21-erratum-score`; examendata en leermateriaal worden uitsluitend gesynchroniseerd via `bouw/examenverwerker-0.19-voorzichtig`. Dit zijn bewust twee gescheiden kanalen.
 
 ## Lokale start en versies herkennen
 
@@ -306,7 +306,7 @@ De analyse is adviserend. Zij verandert geen detector, workflowregel of docentbe
 
 ## Automatische programmaupdates
 
-De Windows-startbestanden halen vóór iedere updatecontrole eerst de actuele updater op van `bouw/examenverwerker-0.21-erratum-score`, ook wanneer er lokaal al een oudere updater aanwezig is. Bij een netwerkfout wordt de oude updater niet uitgevoerd en blijft de geïnstalleerde applicatie behouden. De updater vergelijkt de semantische programmaversie en weigert een downgrade (bijvoorbeeld lokaal 0.21.0 tegenover remote 0.19.49). Daarna worden alleen gewijzigde programmabestanden opgehaald en met Git-blobhashes gecontroleerd voordat ze als één transactie worden geïnstalleerd. De afzonderlijke gegevenssynchronisatie blijft uitsluitend op `bouw/examenverwerker-0.19-voorzichtig` gericht.
+De Windows-startbestanden halen vóór iedere updatecontrole eerst de actuele updater op van `bouw/examenverwerker-0.21-erratum-score`, ook wanneer er lokaal al een oudere updater aanwezig is. Bij een netwerkfout wordt de oude updater niet uitgevoerd en blijft de geïnstalleerde applicatie behouden. De updater vergelijkt de semantische programmaversie en weigert een downgrade (bijvoorbeeld lokaal 0.21.1 tegenover remote 0.19.49). Daarna worden alleen gewijzigde programmabestanden opgehaald en met Git-blobhashes gecontroleerd voordat ze als één transactie worden geïnstalleerd. De afzonderlijke gegevenssynchronisatie blijft uitsluitend op `bouw/examenverwerker-0.19-voorzichtig` gericht.
 
 De updatecontrole wordt uitgevoerd voordat de lokale webserver start. De applicatie wordt dus niet tijdens een actieve examensessie overschreven. Als GitHub niet bereikbaar is, start de laatst geïnstalleerde versie gewoon door. De eerste keer wordt de kleine updater automatisch opgehaald vanuit de openbare repository.
 
