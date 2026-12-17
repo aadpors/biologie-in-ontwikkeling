@@ -338,3 +338,10 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - PR #69 blijft open/draft. `main` en productie-Supabase zijn niet aangepast.
 
 - De CI op commit `3d4977f` haalde alle site-, oefenset- en vier browser/praktijkchecks, maar de learner-test stopte op een syntaxfout in de nieuw toegevoegde assert (literal `\\n` in testbron). Deze testregel is hersteld in `04b6f0d7359a9ea2bbdef3111204b3ce21f713e2`; opnieuw uitvoeren is noodzakelijk. De mislukking was in de regressietest zelf, niet een runtime- of Auth-integratiefout.
+
+
+## Learner-regressietest newlinefix — 17 december 2026
+
+- CI-run `50132495797` op branch-head `72dd80fd1add14be6db00df31c3aff069dbbe423` faalde nog steeds bij het parsen van `tests/learner-profiles-test.mjs`: de eerdere fixcommit had de letterlijk ingevoegde `\\n`-tekens niet omgezet naar echte regels. Site-/oefensetvalidatie en alle vier browser-/praktijktests slaagden; alleen de learner-test stopte vóór uitvoering.
+- Testbestand nu opnieuw gecorrigeerd in commit `643bc2ca10ee6a8e373533545c8d6354c0c4feba`; de vier duplicate-email assertions staan als afzonderlijke geldige JavaScript-regels. CI op deze commit moet nog worden gecontroleerd.
+- Geen applicatiecode gewijzigd; PR #69 blijft draft, `main` en productie-Supabase ongemoeid. Auth/RLS/cloud E2E blijft open.
