@@ -274,3 +274,10 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Statische regressieasserties toegevoegd voor de content-typecontrole en foutrespons.
 - Codecommit `f71f656b5dd5a28608440fd132cc3d4f5510da84`; testcommit `76dd856b49659041b5e0e6db197e6cf8c91b6fb7`. CI op deze nieuwe head nog niet bevestigd.
 - Geen productie-Supabase wijzigingen; PR #69 blijft draft/open en `main` blijft onaangeroerd. Dit is geen vervanging voor dynamische Auth-/RLS-tests in een aparte testomgeving.
+
+
+## Signup Content-Type regression assertion correction — 17 december 2026
+
+- Bij controle van de nieuwe testasserties bleek de regexnotatie voor `application/json` te complex/overescaped. De asserts zijn vereenvoudigd naar een directe controle op de `includes("application/json")`-guard en HTTP 415, zodat de testbron syntactisch robuust blijft.
+- Testcommit `8c83513c6c7b738a746022d3f142cd71dcedf2a6`. CI op deze head nog niet bevestigd.
+- Geen applicatiegedrag of productieconfig aangepast; PR #69 draft, `main` en productie-Supabase ongemoeid.
