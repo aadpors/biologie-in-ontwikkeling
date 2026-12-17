@@ -136,6 +136,10 @@ assert.match(html,/const synced=await persistLearnerQuestion\(id\);if\(!learnerS
 assert.match(html,/return !syncFailed/,"Guest merge must report partial cloud sync instead of unconditional success");
 assert.match(html,/if\(!merged\)learnerStatus\("Je gastvoortgang is overgenomen en lokaal bewaard, maar een deel kon nog niet online worden gesynchroniseerd\./,"Login after guest import must clearly report local-only pending progress");
 
+
+const loginHandler=html.slice(html.indexOf('$("loginLearnerForm").addEventListener'),html.indexOf('$("signOutLearner").addEventListener'));
+assert.doesNotMatch(loginHandler,/learnerStatus\("Je voortgang wordt opgehaald\."\)/,"Login handler must not overwrite the final sync status set by profile activation/restore");
+
 console.log("Learner profiles: UI, module syntax, RLS isolation and account provisioning checks passed.");
 
 assert.match(html,/learnerActivationToken=0/,"Concurrent learner activation must use a generation token");
