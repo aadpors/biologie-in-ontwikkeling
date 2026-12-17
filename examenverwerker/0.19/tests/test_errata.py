@@ -52,6 +52,26 @@ class ErratumTests(unittest.TestCase):
 
 
 
+    def test_cvte_unconditional_score_override_is_detected_not_excluded(self):
+        path = self.make_pdf(
+            "Bij het centraal examen biologie havo 2019 tijdvak 1: "
+            "bij vraag 5 moeten altijd 2 scorepunten worden toegekend, "
+            "ongeacht of er wel of geen antwoord gegeven is, en ongeacht het gegeven antwoord."
+        )
+        result = analyse_erratum_pdf(path)
+        self.assertEqual(result["suggested_excluded_question_numbers"], [])
+        self.assertEqual(result["suggested_score_overrides"], [{
+            "question_number": 5,
+            "action": "score_override",
+            "score_points": 2,
+            "award": "always",
+            "evidence": result["suggested_score_overrides"][0]["evidence"],
+            "source": "erratum.pdf",
+            "confidence": "explicit",
+        }])
+        self.assertFalse(result["needs_manual_review"])
+
+
 class ErratumWorkflowTests(unittest.TestCase):
     def setUp(self):
         self.original_data = main.DATA
