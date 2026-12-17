@@ -216,6 +216,9 @@ function esc(value){
 function unique(values){return [...new Set(values.filter(value=>value!==null&&value!==undefined&&value!==""))];}
 function sortNl(a,b){return String(a).localeCompare(String(b),"nl",{sensitivity:"base"});}
 function questionAnswered(q){
+ // Een expliciete officiële scorecorrectie die altijd punten toekent, ook
+ // zonder antwoord, geldt voor de oefenvoortgang als afgehandelde vraag.
+ if(q.scoreOverride?.award==="always"&&Number.isInteger(q.scoreOverride.scorePoints))return true;
  const value=state.answers[q.id]||{};
  if(q.interactionType==="meerkeuze")return Boolean(String(value.choice||"").trim());
  if(Array.isArray(value.response))return Number.isInteger(q.closedAnswerItemCount)&&value.response.length===q.closedAnswerItemCount&&value.response.every(item=>String(item||"").trim());
@@ -564,6 +567,7 @@ window.BioScopeExam={
  snapshot:()=>({totalQuestions:state.allQuestions.length,totalGroups:state.allGroups.length,filteredQuestions:selectedQuestions().length,filteredGroups:state.filteredGroups.length,currentIndex:state.currentIndex}),
  getCurrentGroup:()=>state.filteredGroups[state.currentIndex]||null,
  calculateQuestionPoints:(question,answer,manualScore)=>calculateQuestionPoints(question,answer,manualScore),
+ isQuestionAnswered:(question)=>questionAnswered(question),
  getFilteredGroups:()=>state.filteredGroups.map(group=>({id:group.id,examId:group.examId,title:group.context.title,contextFragmentCount:(group.context.fragments||[]).length,questionIds:group.questions.map(q=>q.id),questionNumbers:group.questions.map(q=>q.number),questionImageCounts:group.questions.map(q=>(q.questionImages||[]).length),types:group.questions.map(q=>q.interactionType),themes:group.questions.map(q=>q.classification.theme),concepts:group.questions.map(q=>q.classification.concept),sourcePages:group.context.source_pages||[]}))
 };
 loadDataset();
