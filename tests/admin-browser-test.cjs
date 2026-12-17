@@ -35,12 +35,12 @@ const fs = require("node:fs");
       const url = route.request().url();
       if (url.includes("/actions/workflows/")) {
         return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
-          workflow_runs: [{ id: 101, status: "completed", conclusion: "success", head_branch: "main", updated_at: new Date().toISOString(), html_url: "https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/101" }]
+          workflow_runs: [{ id: 101, status: "completed", conclusion: "success", head_branch: "bouw/examenverwerker-0.21-erratum-score", updated_at: new Date().toISOString(), html_url: "https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/101" }]
         }) });
       }
       if (url.includes("/actions/runs/101/artifacts")) {
         return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
-          artifacts: [{ id: 202, name: "examenverwerker-0.19.48-portable", expired: false, expires_at: "2027-01-15T00:00:00Z", archive_download_url: "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/artifacts/202/zip" }]
+          artifacts: [{ id: 202, name: "examenverwerker-0.21.0-portable", expired: false, expires_at: "2027-01-15T00:00:00Z", archive_download_url: "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/artifacts/202/zip" }]
         }) });
       }
       return route.fulfill({ status: 404, contentType: "application/json", body: "{}" });
@@ -53,7 +53,7 @@ const fs = require("node:fs");
   try {
     const admin = await openRole("admin");
     await admin.page.locator("#admin-view").waitFor({ state: "visible" });
-    await admin.page.getByText("Examenverwerker 0.19.48").waitFor();
+    await admin.page.getByText("Examenverwerker 0.21.0").waitFor();
     await admin.page.getByText("BioScope in cijfers").waitFor();
     await admin.page.waitForFunction(() => document.querySelector("#exam-count").textContent === "16");
     assert.equal(await admin.page.locator("#question-count").innerText(), "691");
