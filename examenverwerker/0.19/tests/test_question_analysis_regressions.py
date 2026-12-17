@@ -108,11 +108,65 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
         }, {1})
         self.assertIsNone(open_review["questions"][0]["closed_answer_form"])
 
+    def test_closed_values_are_saved_without_letters_and_legacy_ab_values_are_migrated(self):
+        review = validate_question_analysis({
+            "questions": [{
+                "question_number": 1,
+                "question_type": "gesloten",
+                "closed_answer_options": ["juist", "onjuist"],
+                "closed_answer_form": "juist / onjuist",
+                "options": [],
+                "max_points": 2,
+                "reviewed": True,
+            }],
+        }, {1})
+        saved = review["questions"][0]
+        self.assertEqual(saved["closed_answer_options"], ["juist", "onjuist"])
+        self.assertEqual(saved["closed_answer_form"], "juist / onjuist")
+        self.assertEqual(saved["options"], [])
+
+        # Bestaande 0.21.1-reviews met interne A/B-velden worden bij opslag
+        # omgezet naar gewone gesloten waarden; de letters verdwijnen.
+        legacy = validate_question_analysis({
+            "questions": [{
+                "question_number": 1,
+                "question_type": "gesloten",
+                "closed_answer_form": "stijgen / dalen",
+                "options": [
+                    {"letter": "A", "text": "stijgen"},
+                    {"letter": "B", "text": "dalen"},
+                ],
+                "max_points": 1,
+                "reviewed": True,
+            }],
+        }, {1})
+        self.assertEqual(legacy["questions"][0]["closed_answer_options"], ["stijgen", "dalen"])
+        self.assertEqual(legacy["questions"][0]["options"], [])
+
+        # De bestaande A-D-editor voor echte meerkeuze blijft ongewijzigd.
+        multiple_choice = validate_question_analysis({
+            "questions": [{
+                "question_number": 1,
+                "question_type": "meerkeuze",
+                "options": [{"letter": "A"}, {"letter": "B"}, {"letter": "C"}, {"letter": "D"}],
+                "closed_answer_options": [],
+                "max_points": 1,
+                "reviewed": True,
+            }],
+        }, {1})
+        self.assertEqual(
+            multiple_choice["questions"][0]["options"],
+            [{"letter": "A"}, {"letter": "B"}, {"letter": "C"}, {"letter": "D"}],
+        )
+        self.assertEqual(multiple_choice["questions"][0]["closed_answer_options"], [])
+
     def test_closed_answer_form_reaches_the_review_ui_and_reopen_endpoint(self):
         root = Path(__file__).parents[1]
         app_js = root.joinpath("static", "app.js").read_text(encoding="utf-8")
         main_py = root.joinpath("examenverwerker", "main.py").read_text(encoding="utf-8")
-        self.assertIn('data-closed-answer-form="${number}"', app_js)
+        self.assertIn('data-closed-answer-option="${questionNumber}"', app_js)
+        self.assertIn("Gesloten antwoordvorm:", app_js)
+        self.assertIn("closed_answer_options:closedAnswerOptions", app_js)
         self.assertIn("detected.closed_answer_form", app_js)
         self.assertIn("closed_answer_form:questionType", app_js)
         self.assertIn("detect_closed_answer_form", main_py)
