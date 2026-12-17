@@ -1582,61 +1582,94 @@ def get_erratum_analysis(exam_id: str):
 
 
 def _confirmed_erratum_score_overrides(exam: dict[str, Any]) -> dict[int, dict[str, Any]]:
-    """Geef alleen scorecorrecties terug die bij het bevestigde bronbestand horen."""
-    step = exam.get("steps", {}).get("erratum", {})
-    if step.get("status") != "complete":
-        return {}
-    evidence = step.get("evidence", {})
-    documents = [
-        document for document in exam.get("documents", [])
-        if exam.get("metadata", {}).get("document_types", {}).get(document.get("filename")) == "erratum"
-    ]
-    if len(documents) != 1:
-        return {}
-    document = documents[0]
-    source = DATA / document.get("relative_path", "")
-    if (
-        evidence.get("source_document_sha256") != document.get("sha256")
-        or not source.is_file()
-        or STORE.sha256(source) != document.get("sha256")
-    ):
-        return {}
+    """Geef alleen expliciet bevestigde scorecorrecties uit gehashte bronbestanden terug."""
     expected = {
         number for number in exam.get("steps", {}).get("opgaven_fragments", {})
         .get("evidence", {}).get("expected_question_numbers", [])
         if isinstance(number, int) and not isinstance(number, bool)
     }
     confirmed: dict[int, dict[str, Any]] = {}
-    raw_overrides = evidence.get("score_overrides", [])
-    if not isinstance(raw_overrides, list):
-        return {}
-    for item in raw_overrides:
+
+    def add_override(item: Any, source_name: str, allowed_numbers: set[int]) -> None:
         if not isinstance(item, dict):
-            continue
+            return
         number = item.get("question_number")
         points = item.get("score_points")
         if (
             item.get("action") != "score_override"
             or item.get("award") != "always"
             or item.get("confidence") != "explicit"
-            or item.get("source") != document.get("filename")
             or not isinstance(number, int) or isinstance(number, bool)
-            or number not in expected
+            or number not in expected or number not in allowed_numbers
             or not isinstance(points, int) or isinstance(points, bool)
             or not 0 <= points <= 20
         ):
-            continue
+            return
         confirmed[number] = {
             "question_number": number,
             "action": "score_override",
             "score_points": points,
             "award": "always",
             "evidence": str(item.get("evidence", ""))[:2000],
-            "source": document["filename"],
+            "source": source_name,
             "confidence": "explicit",
         }
-    return confirmed
 
+    # Opgaven-erratum (-o-E): de expliciete selectie is per brondocument
+    # opgeslagen en wordt alleen geldig zolang de bronhash overeenkomt.
+    erratum_step = exam.get("steps", {}).get("erratum", {})
+    if erratum_step.get("status") == "complete":
+        erratum_evidence = erratum_step.get("evidence", {})
+        erratum_documents = [
+            document for document in exam.get("documents", [])
+            if exam.get("metadata", {}).get("document_types", {}).get(document.get("filename")) == "erratum"
+            or document.get("metadata", {}).get("document_type") == "erratum"
+        ]
+        if len(erratum_documents) == 1:
+            document = erratum_documents[0]
+            source = DATA / document.get("relative_path", "")
+            if (
+                erratum_evidence.get("source_document_sha256") == document.get("sha256")
+                and source.is_file()
+                and STORE.sha256(source) == document.get("sha256")
+            ):
+                for item in erratum_evidence.get("score_overrides", []):
+                    add_override(item, document["filename"], expected)
+
+    # CV-aanvulling (-c-A2): een scorecorrectie wordt pas actief als de
+    # docent het specifieke fragment expliciet als scorecorrectie heeft
+    # beoordeeld en de volledige CV-aanvullingsstap is afgerond.
+    supplement_step = exam.get("steps", {}).get("cv_aanvulling", {})
+    if supplement_step.get("status") == "complete":
+        supplement_evidence = supplement_step.get("evidence", {})
+        supplement_documents = [
+            document for document in exam.get("documents", [])
+            if exam.get("metadata", {}).get("document_types", {}).get(document.get("filename")) == "aanvulling_correctievoorschrift"
+            or document.get("metadata", {}).get("document_type") == "aanvulling_correctievoorschrift"
+        ]
+        if len(supplement_documents) == 1:
+            document = supplement_documents[0]
+            source = DATA / document.get("relative_path", "")
+            if (
+                supplement_evidence.get("document_sha256") == document.get("sha256")
+                and source.is_file()
+                and STORE.sha256(source) == document.get("sha256")
+            ):
+                for fragment in supplement_evidence.get("fragments", []):
+                    if (
+                        not isinstance(fragment, dict)
+                        or fragment.get("action") != "score_override"
+                        or not fragment.get("reviewed")
+                    ):
+                        continue
+                    fragment_numbers = {
+                        number for number in fragment.get("question_numbers", [])
+                        if isinstance(number, int) and not isinstance(number, bool)
+                    }
+                    for item in fragment.get("score_overrides", []):
+                        add_override(item, document["filename"], fragment_numbers)
+
+    return confirmed
 
 @app.get("/api/exams/{exam_id}")
 def get_exam(exam_id: str):
