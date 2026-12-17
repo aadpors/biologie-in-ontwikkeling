@@ -40,6 +40,18 @@ assert.equal(
 
 assert.equal(
   resolvePublishedInteractionType({
+    analysis: {question_type: "open"},
+    answer: {answer_kind: "meerkeuze", answer_text: "A"},
+    options: categoryOptions,
+    closedAnswerForm: "stijgen / dalen",
+    answerLetter: "A"
+  }),
+  "gesloten",
+  "A reviewed closed-answer form also protects categories when another source field conflicts."
+);
+
+assert.equal(
+  resolvePublishedInteractionType({
     analysis: {question_type: "meerkeuze"},
     answer: {answer_kind: "meerkeuze", answer_text: "D"},
     options: ["A", "B", "C", "D"].map(letter => ({letter}))
