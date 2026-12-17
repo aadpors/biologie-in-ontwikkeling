@@ -10,6 +10,7 @@ from pathlib import Path
 from examenverwerker.auto_update import (
     ROLLBACK_BOOTSTRAP_FILES,
     STATE_FILE,
+    _download_commit_file,
     _git_blob_sha,
     _is_managed_program_file,
     _remote_files,
@@ -42,7 +43,7 @@ class AutomaticUpdateTests(unittest.TestCase):
                 "examenverwerker.auto_update._api_json",
                 side_effect=[commit_payload, tree_payload],
             ), patch(
-                "examenverwerker.auto_update._download_git_blob",
+                "examenverwerker.auto_update._download_commit_file",
                 return_value=old_remote,
             ) as download:
                 result = check_and_apply(root)
@@ -73,7 +74,7 @@ class AutomaticUpdateTests(unittest.TestCase):
                 "examenverwerker.auto_update._api_json",
                 side_effect=[commit_payload, tree_payload],
             ), patch(
-                "examenverwerker.auto_update._download_git_blob",
+                "examenverwerker.auto_update._download_commit_file",
                 return_value=new_remote,
             ) as download:
                 result = check_and_apply(root)
@@ -104,6 +105,29 @@ class AutomaticUpdateTests(unittest.TestCase):
     def test_browser_runtime_modules_survive_program_rollback(self):
         self.assertIn("examenverwerker/launcher.py", ROLLBACK_BOOTSTRAP_FILES)
         self.assertIn("examenverwerker/browser_sessions.py", ROLLBACK_BOOTSTRAP_FILES)
+
+    def test_update_file_download_uses_immutable_commit_raw_url(self):
+        from unittest.mock import patch
+        from examenverwerker.auto_update import UpdateError
+
+        commit_sha = "0123456789abcdef0123456789abcdef01234567"
+        expected = b"immutable file content"
+        with patch(
+            "examenverwerker.auto_update._download",
+            return_value=expected,
+        ) as download:
+            actual = _download_commit_file(commit_sha, "examenverwerker/main.py")
+        self.assertEqual(actual, expected)
+        download.assert_called_once_with(
+            "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/"
+            "0123456789abcdef0123456789abcdef01234567/"
+            "examenverwerker/0.19/examenverwerker/main.py"
+        )
+
+        with self.assertRaises(UpdateError):
+            _download_commit_file("main", "examenverwerker/main.py")
+        with self.assertRaises(UpdateError):
+            _download_commit_file(commit_sha, "../data/examenverwerker.sqlite3")
 
     def test_git_blob_hash_matches_git_object_format(self):
         data = b"voorbeeld"
@@ -203,7 +227,7 @@ class AutomaticUpdateTests(unittest.TestCase):
                 "examenverwerker.auto_update._api_json",
                 side_effect=[commit_payload, tree_payload],
             ), patch(
-                "examenverwerker.auto_update._download_git_blob",
+                "examenverwerker.auto_update._download_commit_file",
                 return_value=new_template,
             ):
                 result = check_and_apply(root)
@@ -283,7 +307,7 @@ class AutomaticUpdateTests(unittest.TestCase):
                 "examenverwerker.auto_update._api_json",
                 side_effect=[commit_payload, tree_payload],
             ), patch(
-                "examenverwerker.auto_update._download_git_blob",
+                "examenverwerker.auto_update._download_commit_file",
                 side_effect=[new_updater, new_main, new_module],
             ):
                 result = check_and_apply(root)
