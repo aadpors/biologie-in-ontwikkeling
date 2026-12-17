@@ -3581,6 +3581,8 @@ async function renderQuestionAnalysisStage() {
         closedAnswerOptionState.set(number, options);
         closedAnswerReviewState.add(number);
         const card = addButton.closest('[data-analysis-card]');
+        const reviewed = card.querySelector(`[data-analysis-reviewed="${number}"]`);
+        if (reviewed) reviewed.checked = false;
         renderOptionRows(card, number);
         notifyOptionChange();
         refreshComplete();
@@ -3597,6 +3599,8 @@ async function renderQuestionAnalysisStage() {
         closedAnswerOptionState.set(number, options);
         closedAnswerReviewState.add(number);
         const card = removeButton.closest('[data-analysis-card]');
+        const reviewed = card.querySelector(`[data-analysis-reviewed="${number}"]`);
+        if (reviewed) reviewed.checked = false;
         renderOptionRows(card, number);
         notifyOptionChange();
         refreshComplete();
