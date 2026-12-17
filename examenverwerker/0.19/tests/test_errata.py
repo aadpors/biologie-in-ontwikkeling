@@ -60,15 +60,15 @@ class ErratumTests(unittest.TestCase):
         )
         result = analyse_erratum_pdf(path)
         self.assertEqual(result["suggested_excluded_question_numbers"], [])
-        self.assertEqual(result["suggested_score_overrides"], [{
-            "question_number": 5,
-            "action": "score_override",
-            "score_points": 2,
-            "award": "always",
-            "evidence": result["suggested_score_overrides"][0]["evidence"],
-            "source": "erratum.pdf",
-            "confidence": "explicit",
-        }])
+        overrides = result["suggested_score_overrides"]
+        self.assertEqual(len(overrides), 1)
+        self.assertEqual(overrides[0]["question_number"], 5)
+        self.assertEqual(overrides[0]["action"], "score_override")
+        self.assertEqual(overrides[0]["score_points"], 2)
+        self.assertEqual(overrides[0]["award"], "always")
+        self.assertIn("ongeacht", overrides[0]["evidence"].lower())
+        self.assertEqual(overrides[0]["source"], "erratum.pdf")
+        self.assertEqual(overrides[0]["confidence"], "explicit")
         self.assertFalse(result["needs_manual_review"])
 
 
