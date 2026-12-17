@@ -1,15 +1,27 @@
-# Handover Examenverwerker 0.21.1 — releasekandidaat
+# Handover Examenverwerker 0.21.2 — gesloten antwoordvormen als tekstvelden
 
 ## Doel en uitgangspunt
 
-Deze release brengt de 0.20-functionaliteit voor gesloten antwoordcategorieën en labels-only meerkeuze samen met een veilige updateketen en correcte verwerking van expliciete onvoorwaardelijke scorecorrecties in CV-aanvullingen. Patch 0.21.1 herstelt bovendien de opslagstatus van stap 5 en de publicatieclassificatie van gesloten categorieën.
+Deze release bouwt voort op 0.21.1. In stap 4 worden gesloten antwoordwaarden nu als gewone, bewerkbare tekstvelden opgeslagen, volledig los van A–Z-meerkeuzelabels. De MC-editor blijft ongewijzigd. Bestaande 0.21.1-reviews worden bij het heropenen gemigreerd; de aparte reviewstatus voor gesloten antwoordwaarden voorkomt dat de MC-status automatische herkenning blokkeert.
 
-- Applicatieversie: `0.21.1` in `examenverwerker/__init__.py`.
+- Applicatieversie: `0.21.2` in `examenverwerker/__init__.py`.
 - Bronmap blijft `examenverwerker/0.19/` om de portable installatiestructuur en bestaande gegevensmap compatibel te houden.
 - Werkbranch: `bouw/examenverwerker-0.21-erratum-score`.
 - Examen-/leerdatasynchronisatie blijft uitsluitend op `bouw/examenverwerker-0.19-voorzichtig`.
-- `main`, de synchronisatiebranch en de live website zijn niet gewijzigd.
-- PR #73 is een open draft naar `main`; niet samenvoegen zonder expliciete vrijgave.
+- PR #73 is op 17 december 2026 samengevoegd naar `main` (mergecommit `dfd5228fdade3de5e4622bd5b0095ef4d6435b84`). De releasebranch blijft behouden.
+- De openbare beheerpagina bevat in de releasebranch de versiepin 0.21.2; daadwerkelijke deployment wordt pas bevestigd na controle van de websitepublicatieworkflow.
+
+## 0.21.2 — gesloten antwoordvormen zijn gewone tekstvelden
+
+De scheiding tussen gesloten vragen en meerkeuzevragen is nu ook in stap 4, de reviewopslag en de API volledig doorgevoerd.
+
+- Gesloten vragen gebruiken het veld `closed_answer_options`: een lijst gewone tekstwaarden, bijvoorbeeld `["juist", "onjuist"]` of `["stijgen", "dalen"]`.
+- De editor toont **Gesloten antwoordvorm:** met één bewerkbaar tekstveld per waarde. Er staat geen A/B-label, letterbadge of letterverwijderknop naast gesloten waarden.
+- Alle gesloten antwoordvormen gebruiken dezelfde bediening, tot zes waarden. Toevoegen en verwijderen slaan direct op; tekstwijzigingen vallen onder autosave.
+- Echte meerkeuzevragen gebruiken alleen `options` met aaneengesloten A–Z-labels en de bestaande invoer voor de laatste optieletter. De MC-reviewstatus en de gesloten-antwoordreviewstatus worden apart bewaard.
+- De server migreert oude 0.21.1-gesloten opties met A/B + tekst naar `closed_answer_options` en leegt `options`. Ook oude samengevoegde vormen worden gesplitst als terugval.
+- De leerlingpublicatie blijft de samengevoegde `closed_answer_form` gebruiken voor gesloten invulmatrices. De nieuwe aparte tekstwaarden worden daaruit opgebouwd; de bestaande leerlinginteractie verandert niet.
+- Regressietests controleren gewone gesloten waarden, migratie van oude A/B-tekst, gescheiden reviewstatus en behoud van echte MC A–D.
 
 ## Oorzaak van het eerdere 0.20-probleem
 
@@ -59,18 +71,17 @@ De oorspronkelijke PDF, het oorspronkelijke CV en de vraagfragmenten blijven ong
 
 - Workflow: `.github/workflows/examenverwerker-019.yml`, workflownaam **Examenverwerker 0.21**.
 - De workflow draait op pushes naar de releasebranch en op PR-controles. De Windows-job voert de bestaande start-smoke-test uit en bouwt daarna het portable pakket.
-- Het pakket haalt de versie rechtstreeks uit `examenverwerker.__version__`; verwachte artifactnaam is exact `examenverwerker-0.21.1-portable`.
+- Het pakket haalt de versie rechtstreeks uit `examenverwerker.__version__`; verwachte artifactnaam voor deze patch is exact `examenverwerker-0.21.2-portable`.
 - Lokale databases, examendata, gesynchroniseerde leerdata, tests, tokens en gebruikersinstellingen worden niet in het portable pakket opgenomen.
 - `beheer/index.html` in deze werkbranch zoekt alleen naar geslaagde runs van `bouw/examenverwerker-0.21-erratum-score` en naar het versiegebonden portable artifact.
-- De adminpaginawijziging staat nog op de draft PR. Zolang die niet wordt vrijgegeven en gedeployed, verandert de live beheerpagina niet.
+- De adminpagina-code staat sinds PR #73 op `main`; de releasebranch wijzigt de vastgepinde artifactversie naar 0.21.2. Controleer na de geslaagde build en merge de Pages-deployment en de openbare downloadknop.
 
 ## Validatiestatus
 
-- Laatste relevante branchcommit vóór deze handover: `e60537507583dfcbbcae8caba41be6868370df3a` (0.21 changelog) of de latere commit op deze branch; controleer de huidige branch-head en workflowrun vóór vrijgave.
-- Recente workflowrun `50074108994` (pull_request) en `50074096515` (push) zijn gestart op commit `370289194117b469365303d6ac52081a542ad134`, maar zijn door vervolgende commits ingehaald/geannuleerd. Deze runs zijn dus niet het definitieve bewijs voor de uiteindelijke broncode.
-- Nieuwe workflows worden na de laatste commit automatisch gestart. Controleer de laatste branch-head-run, alle jobs, de Python-tests, JavaScript-syntax, echte-examendiagnose en de Windows-job.
-- Er mag pas een pakketlink als definitieve 0.21-release worden gegeven wanneer een volledige Windows-build voor exact de actuele branch-head geslaagd is en het artifact `examenverwerker-0.21.0-portable` aanwezig is.
-- Na build: download het artifact, inspecteer de ZIP-inhoud, controleer `examenverwerker/__init__.py` = 0.21.0, verifieer dat `start.bat`, `start.ps1` en de nieuwe updater aanwezig zijn en dat er geen database, examendata, synchronisatieconfiguratie of tokens in zitten.
+- Branch-head voor deze validatieronde: `5e97a5025b0d2762611f1c6a3fee46e1b38f1ef3`; push-workflowrun `50121997473` is hierop gestart. Controleer of volgende commits na deze head de run hebben ingehaald.
+- Controleer de actuele head-run, alle jobs, Python-tests, JavaScript-syntax, echte-examendiagnose en de Windows-job.
+- Er mag pas een downloadlink als definitieve 0.21.2-release worden gegeven wanneer de Windows-build voor de exacte actuele branch-head geslaagd is en artifact `examenverwerker-0.21.2-portable` aanwezig is.
+- Na build: download het artifact, inspecteer de ZIP-inhoud, controleer `examenverwerker/__init__.py` = 0.21.2, verifieer dat `start.bat`, `start.ps1` en de nieuwe updater aanwezig zijn en dat er geen database, examendata, synchronisatieconfiguratie of tokens in zitten.
 - De Windows-smoketest is automatisering, geen vervanging van een eigenaarstest met een echte bestaande installatie. Laat bij de eerste echte update de lokale database intact en controleer na start de weergegeven versie en de MC-editor.
 
 ## Veiligheidsgrenzen en vrijgave
@@ -95,8 +106,8 @@ De oorspronkelijke PDF, het oorspronkelijke CV en de vraagfragmenten blijven ong
 - Regressietests dekken `stijgen / dalen`, echte MC-tabellen, A–F-labels en conflicterende CV-classificaties.
 - De publicatiefingerprint bevat een versienummer voor de opbouwlogica, zodat een codewijziging zonder wijziging van bron-PDF of reviewdata toch tot een nieuwe datasetopbouw leidt. De publicatieworkflow wordt ook door wijzigingen aan de builder/helper gestart.
 
-## Vrijgaveversie 0.21.1
-- De Windows-portable build moet voor exact de actuele branch-head slagen en artifact `examenverwerker-0.21.1-portable` opleveren.
-- Versie in `examenverwerker/__init__.py`, beheerpagina en README moeten alle `0.21.1` tonen.
+## Vrijgaveversie 0.21.2
+- De Windows-portable build moet voor exact de actuele branch-head slagen en artifact `examenverwerker-0.21.2-portable` opleveren.
+- Versie in `examenverwerker/__init__.py`, beheerpagina en README moeten alle `0.21.2` tonen.
 - Het ZIP-bestand moet na download worden gecontroleerd op startbestanden/updater en op afwezigheid van database, examendata, synchronisatieconfiguratie en tokens.
 - De beheerpagina en automatische updatewijzigingen blijven onderdeel van draft PR #73; dit zijn geen live-wijzigingen zolang de PR niet is gemerged en gedeployed.
