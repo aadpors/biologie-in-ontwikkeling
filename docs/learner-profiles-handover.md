@@ -123,3 +123,12 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Laatste handovercommit `c6de93e919b3ab5bd1932fe70179e5fa9c89f658` is gevalideerd door Actions-run `50014891620` (**completed / success**). De branch-head is na deze run documentatie-only; geen codewijzigingen sinds de laatst geslaagde codevalidatie `18f9db7fd0ccd3bba2a93b26350f37dee6d49843` / run `49991892220`.
 - Bij het aanvullen van dit document zijn oudere CI-notities niet verwijderd; de bovenste Status-sectie en dit laatste blok geven de actuele stand. Oudere regels over CI die nog “moet terugkomen” slaan op de toenmalige head en zijn historische context.
 - PR #69 blijft draft/open. `main` en productie-Supabase zijn niet aangepast.
+
+
+## CI en review 17 december 2026 — vervolg
+
+- Branch-head `6dcb8ee120064bb21f170934eb3bccd87748bc62` is door GitHub Actions-run `50016052787` gevalideerd: **completed / success** (`Validate website`).
+- Gecontroleerd: migratie-RLS policies, server-side profielprovisioning, learner-role in `app_metadata`, origin allowlist, signup-limiet en delete-flow. Geen productieconfiguratie of productie-Supabase aangepast.
+- Browsercode en statische tests bewaken de account-/sessiebinding bij sync, per-vraag serialisatie, pending writes en late restore. Dit blijft regressiedekking op code-niveau, geen echte Auth/RLS/cloud E2E.
+- Open risico's blijven: Supabase Auth rate-limit voor PIN-login vanaf gedeeld school-IP verifiëren; code-enumeratie en foutieve PIN-aanvallen in een geïsoleerde omgeving testen; SQL-migratie en Edge Functions daar werkelijk uitvoeren; cross-device/offline/accountwissel/deletion E2E testen.
+- Volgende stap: uitsluitend in een aparte Supabase-testproject de migratie en functions deployen en de genoemde flows testen. Productieproject `xhlkjruauimxrjyvqiac` blijft ongemoeid; PR #69 blijft draft/open en `main` ongewijzigd.
