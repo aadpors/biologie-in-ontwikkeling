@@ -546,6 +546,12 @@ for (const exam of sourceExams) {
         examId + ": curriculumbronnen voor de dubbele rubricering ontbreken");
       assert.equal(rubricEvidence.current_programme_id, currentFramework.id,
         examId + ": de huidige curriculumbron is veranderd");
+      const currentTerm = currentFramework.endterms.find(item => item.label === rubricItem.end);
+      assert.ok(currentTerm, examId + ": vraag " + number + " heeft geen geldige eindterm uit het huidige programma");
+      assert.ok(currentTerm.concepts?.includes(rubricItem.concept),
+        examId + ": vraag " + number + " heeft geen geldig concept uit de huidige syllabus");
+      assert.ok(programmeTaxonomies.themes?.includes(rubricItem.theme),
+        examId + ": vraag " + number + " heeft geen geldig BioScope-thema");
       assert.equal(rubricEvidence.future_programme_id, futureFramework.id,
         examId + ": de SLO-curriculumbron is veranderd");
       assert.ok(futureAssignment?.reviewed === true,
@@ -627,6 +633,7 @@ for (const exam of sourceExams) {
             current: {
               framework_id: programmeTaxonomies.programmeFrameworks.havo.current.id,
               framework_label: programmeTaxonomies.programmeFrameworks.havo.current.label,
+              endterm_code: currentTerm.code,
               endterm: rubricItem.end,
               concept: rubricItem.concept,
               source: programmeTaxonomies.programmeFrameworks.havo.current.source
