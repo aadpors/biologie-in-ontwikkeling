@@ -3728,11 +3728,26 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
         question.update({
             key: saved[key]
             for key in (
-                "question_type", "closed_answer_form", "max_points",
-                "options", "options_reviewed", "reviewed"
+                "question_type", "closed_answer_form", "closed_answer_options",
+                "max_points", "options", "options_reviewed", "reviewed"
             )
             if key in saved
         })
+        if question.get("question_type") == "gesloten":
+            values = question.get("closed_answer_options")
+            if not isinstance(values, list):
+                values = [
+                    option.get("text", "").strip()
+                    for option in saved.get("options", [])
+                    if isinstance(option, dict) and isinstance(option.get("text"), str)
+                    and option.get("text", "").strip()
+                ]
+            question["closed_answer_options"] = [str(value or "").strip() for value in values]
+            question["options"] = []
+            if not question.get("closed_answer_form"):
+                question["closed_answer_form"] = " / ".join(
+                    value for value in question["closed_answer_options"] if value
+                ) or None
         return
 
     saved_type = saved.get("question_type")
@@ -3751,42 +3766,58 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
     if saved_type == "gesloten" and isinstance(saved.get("closed_answer_form"), str):
         question["closed_answer_form"] = saved["closed_answer_form"]
 
-    # Voeg de actuele OCR-opties samen met bestaande docentcorrecties. Een
-    # handmatig aangepaste tekst heeft voorrang; nieuwe letters die eerder
-    # ontbraken worden vanuit de actuele herkenning toegevoegd.
-    if saved.get("options_reviewed"):
-        # Zodra de docent de antwoordoptielijst zelf heeft aangepast, is die
-        # lijst expliciet leidend. Anders zou een verwijderde OCR-optie bij
-        # het opnieuw openen van stap 4 ongemerkt terug kunnen verschijnen.
-        question["options"] = saved.get("options", [])
-        question["options_reviewed"] = True
+    # Meerkeuze-opties blijven lettergebonden. Gesloten antwoordwaarden zijn
+    # gewone tekst en worden apart opgeslagen, zonder interne A/B-aanduidingen.
+    if saved_type == "gesloten":
+        if saved.get("options_reviewed"):
+            values = saved.get("closed_answer_options")
+            if not isinstance(values, list):
+                values = [
+                    option.get("text", "").strip()
+                    for option in saved.get("options", [])
+                    if isinstance(option, dict) and isinstance(option.get("text"), str)
+                    and option.get("text", "").strip()
+                ]
+            question["closed_answer_options"] = [str(value or "").strip() for value in values]
+            question["options_reviewed"] = True
+        else:
+            question.setdefault("closed_answer_options", [])
+            question["options_reviewed"] = False
+        question["options"] = []
+        if not question.get("closed_answer_form"):
+            question["closed_answer_form"] = " / ".join(
+                value for value in question.get("closed_answer_options", []) if value
+            ) or None
     else:
-        # Zolang de docent de optielijst nog niet heeft aangepast, vullen we
-        # actuele OCR-herkenning aan met eerder opgeslagen handmatige teksten
-        # en beelduitsneden. Een opgeslagen beeldoptie krijgt voorrang.
-        current_options = {
-            item.get("letter"): item
-            for item in question.get("options", [])
-            if item.get("letter")
-        }
-        saved_options = {
-            item.get("letter"): item
-            for item in saved.get("options", [])
-            # Een optie met alleen een afbeelding heeft bewust geen tekst.
-            # Behoud daarom ook zulke opties bij het opnieuw openen van stap 4.
-            if item.get("letter") and (
-                saved_type == "meerkeuze"
-                or item.get("text", "").strip()
-                or item.get("image_data")
-            )
-        }
-        if saved_options or current_options:
-            question["options"] = [
-                saved_options.get(letter) or current_options[letter]
-                for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-                if letter in saved_options or letter in current_options
-            ]
-        question["options_reviewed"] = False
+        if saved.get("options_reviewed"):
+            # Zodra de docent de meerkeuzelijst zelf heeft aangepast, is die
+            # lijst expliciet leidend; een verwijderde optie mag niet terugkeren.
+            question["options"] = saved.get("options", [])
+            question["options_reviewed"] = True
+        else:
+            # Zolang de docent de meerkeuzelijst niet heeft aangepast, vullen
+            # we actuele herkenning aan met beelduitsneden uit de vorige review.
+            current_options = {
+                item.get("letter"): item
+                for item in question.get("options", [])
+                if item.get("letter")
+            }
+            saved_options = {
+                item.get("letter"): item
+                for item in saved.get("options", [])
+                if item.get("letter") and (
+                    saved_type == "meerkeuze"
+                    or item.get("text", "").strip()
+                    or item.get("image_data")
+                )
+            }
+            if saved_options or current_options:
+                question["options"] = [
+                    saved_options.get(letter) or current_options[letter]
+                    for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                    if letter in saved_options or letter in current_options
+                ]
+            question["options_reviewed"] = False
 
     # Een concept blijft een concept totdat de docent de vraag expliciet
     # heeft gecontroleerd; alleen de voorstellen worden hier bijgewerkt.
@@ -3829,10 +3860,20 @@ def get_question_analysis(exam_id: str):
         # review aan de docent werd getoond. Bewaar een eerdere baseline als
         # de review al als concept is opgeslagen; zo verandert de vergelijking
         # niet ongemerkt wanneer de detector later wordt aangepast.
+        # Verplaats gesloten categorieën vóór de baseline-opslag naar een
+        # eigen tekstlijst. Alleen echte meerkeuzeopties blijven onder options.
+        if question.get("question_type") == "gesloten":
+            question["closed_answer_options"] = [
+                str(option.get("text") or "").strip()
+                for option in question.get("options", [])
+                if isinstance(option, dict) and str(option.get("text") or "").strip()
+            ]
+            question["options"] = []
         current_automatic = {
             "question_number": number,
             "question_type": question.get("question_type"),
             "closed_answer_form": question.get("closed_answer_form"),
+            "closed_answer_options": question.get("closed_answer_options", []),
             "max_points": question.get("max_points"),
             "options": [
                 {
@@ -3901,10 +3942,20 @@ def redetect_closed_question_options(exam_id: str, payload: dict):
                 if not closed_form:
                     closed_form = detect_closed_answer_form(ocr_text)
                 ocr_used = True
+    closed_values = [
+        str(option.get("text") or "").strip()
+        for option in options
+        if isinstance(option, dict) and str(option.get("text") or "").strip()
+    ]
+    if not closed_values and closed_form:
+        closed_values = [
+            value.strip() for value in re.split(r"\s*/\s*|\s+of\s+", closed_form, flags=re.IGNORECASE)
+            if value.strip()
+        ]
     return {
         "question_number": number,
-        "options": options,
-        "detected": bool(options),
+        "closed_answer_options": closed_values,
+        "detected": len(closed_values) >= 2,
         "closed_answer_form": closed_form,
         "form_detected": bool(closed_form),
         "source": "lokale OCR" if ocr_used else "PDF-tekst",
