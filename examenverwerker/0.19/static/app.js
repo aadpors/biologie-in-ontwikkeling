@@ -818,8 +818,9 @@ async function renderRelationsStage() {
         <span>${result.extra_answers.length ? 'Antwoorden zonder opgave: '+result.extra_answers.join(', ') : 'Geen extra antwoordrecords'}</span>
         <span>${result.uncertain_analysis.length ? 'Onzekere vraaganalyse: '+result.uncertain_analysis.join(', ') : 'Vraagtypen en scores zijn bepaald'}</span>
         <span>${result.uncertain_answers.length ? 'Handmatige/onzekere antwoorden: '+result.uncertain_answers.join(', ') : 'Antwoorden zijn ingevuld'}</span>
-        <span>${mismatches.length ? mismatches.length+' afwijkende maximumscores' : 'Geen afwijkende maximumscores'}</span>
+        <span>${mismatches.length ? mismatches.length+' afwijkende maximumscores' : 'Geen onopgeloste afwijkende maximumscores'}</span>
         <span>${unverifiedScores.length ? unverifiedScores.length+' puntenscores nog niet vergelijkbaar' : 'Alle maximumscores zijn vergelijkbaar'}</span>
+        ${result.score_override_count ? `<span>${result.score_override_count} officiële scorecorrectie(s) uit erratum/CV-aanvulling toegepast</span>` : ''}
         <span>${result.uitwerk_questions.length} vragen in de uitwerkbijlage · gedeeltelijke dekking is toegestaan</span>
       </div>
       ${result.missing_cv.length ? `
@@ -875,7 +876,7 @@ async function renderRelationsStage() {
       <details class="analysis-text">
         <summary>Alle ${result.question_count} automatische vraagkoppelingen bekijken</summary>
         <div class="relation-audit-list">
-          ${result.questions.map(q=>`<div class="relation-audit-row"><strong>Vraag ${q.question_number}</strong><span>CV: ${q.has_cv?'gekoppeld':'ontbreekt'}</span><span>Uitwerkbijlage: ${q.has_uitwerkbijlage?'aanwezig':'niet van toepassing'}</span><span>Scores: ${q.points_match===true?'gelijk':q.points_match===false?'afwijkend':'niet vergelijkbaar'}</span></div>`).join('')}
+          ${result.questions.map(q=>`<div class="relation-audit-row"><strong>Vraag ${q.question_number}</strong><span>CV: ${q.has_cv?'gekoppeld':'ontbreekt'}</span><span>Uitwerkbijlage: ${q.has_uitwerkbijlage?'aanwezig':'niet van toepassing'}</span><span>Scores: ${q.score_override?'officiële correctie toegepast':q.points_match===true?'gelijk':q.points_match===false?'afwijkend':'niet vergelijkbaar'}</span></div>`).join('')}
         </div>
       </details>
       <div class="review-actions">
