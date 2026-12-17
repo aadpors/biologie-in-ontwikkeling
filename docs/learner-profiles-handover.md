@@ -289,3 +289,11 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Ook worden service-role-only rechten op de signup-limiter-RPC, de transactionele advisory lock en de databasegrens van 100 registratiepogingen per IP-hash per uur gecontroleerd.
 - Testcommit: `ed8af75c96444a31bc7a21dccbc15a45c23d2c7e`. Dit zijn source-level regressieasserties; geen live PostgreSQL/RLS exploit- of Auth-test.
 - Review blijft: globale Auth password-login limiter is gedeeld per IP; leerlingcode/PIN-login heeft geen aparte accountgerichte lockout of CAPTCHA. Dat vraagt om geïsoleerde Auth-tests en zorgvuldig afwegen van klassikale burst tegen PIN-raden. Geen production rate-limit instelling gewijzigd.
+
+
+## Loginfoutmelding en account-enumeratie — 17 december 2026
+
+- Statische regressietest bevestigt nu dat onjuiste leerlingcode en pincode dezelfde generieke foutmelding tonen, en dat ruwe Supabase Auth-foutdetails niet rechtstreeks aan leerlingen worden getoond.
+- Testcommit: `e6c8cbfe543cde06ee19c79cebe2d12006116032`.
+- GitHub Actions `Validate website` op handovercommit `451c924d5364172adeecffbe948979eed9c92f57` startte (run 50104957365) met jobs queued; bij laatste controle nog geen resultaat. Nieuwe testcommit heeft eigen CI-run nodig.
+- Deze asserties controleren UI-broncode, niet of Supabase Auth zelf dezelfde response-/timingkarakteristiek heeft voor onbekende code versus fout PIN. Dat blijft een testpunt in geïsoleerde Auth-omgeving.
