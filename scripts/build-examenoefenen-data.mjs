@@ -531,6 +531,11 @@ for (const exam of sourceExams) {
         : metadata.year === 2023 ? "reviewed-rubric-2023" : "existing-rubric-2024-2026";
     let futureClassification = null;
     const rubricEvidence = exam.steps?.rubricering?.evidence || {};
+    const requiresDualProgramme = metadata.level === "havo" && [2021, 2022].includes(Number(metadata.year));
+    if (requiresDualProgramme) {
+      assert.equal(rubricEvidence.rubricering_mode, "dual_programme",
+        examId + ": historisch havo-examen kan niet worden gepubliceerd zonder beide curriculumkoppelingen");
+    }
     if (rubricEvidence.rubricering_mode === "dual_programme") {
       const currentFramework = programmeTaxonomies.programmeFrameworks?.havo?.current;
       const futureFramework = programmeTaxonomies.programmeFrameworks?.havo?.from2029;
