@@ -148,3 +148,12 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - De limiet verhogen helpt gedeelde school-IP's, maar maakt PIN/code-raden ook makkelijker. De code is willekeurig en PIN's worden op eenvoudige patronen gecontroleerd, maar dit is geen volwaardige bescherming tegen brute force. Login-throttling per leerlingcode (naast de globale IP-limiet) en misbruiktests blijven aanbevolen.
 - Er is geen Supabase-instelling gewijzigd: de enige zichtbare omgeving is productieproject `xhlkjruauimxrjyvqiac`, terwijl leerlingprofielen/registratie nog niet zijn uitgerold. De wijziging wordt vóór productie in een testomgeving of via de projectconfiguratie gecontroleerd; productieconfig blijft onaangeroerd totdat de feature klaar is.
 - Gratis plan: op basis van de geraadpleegde documentatie is geen afzonderlijke Auth-rate-limit-toeslag genoemd. Wel moet de exacte toegestane waarde en eventuele planbeperking in het Dashboard worden bevestigd; geen ongedocumenteerd maximum aannemen.
+
+
+## Auth-rate-limit vervolgcheck 17 december 2026
+
+- De actuele Auth-rate-limit-tabel bevestigt: password login via `/auth/v1/token` staat standaard op 150 requests per 5 minuten per IP, burst tot 30; de limiet is instelbaar. Dit is niet de 30/5-minutenlimiet voor signup/OTP-gerelateerde routes. Bron: https://supabase.com/docs/guides/auth/rate-limits
+- Supabase beschrijft het wijzigen via Dashboard → Authentication → Rate Limits of Management API. De documentatie geeft geen algemeen maximum of gratis-plan cap voor deze instelling; de projectconfig/Dashboard moet de toegestane waarde bevestigen. Bron: https://supabase.com/docs/guides/auth/rate-limits/change
+- Free-planoverzicht noemt 50.000 MAU en onbeperkt totaal aantal Auth-users, maar geen afzonderlijk Auth rate-limit maximum. Dat betekent niet dat onbeperkt hoge requestlimieten zonder misbruik- of stabiliteitsrisico zijn toegestaan. Bron: https://supabase.com/pricing
+- Gewenste aanpak: vóór productie, in Dashboard/API de hoogste door Supabase geaccepteerde limiet voor token/login bepalen en zo instellen als passend voor klassikaal gebruik. Geen limiet wijzigen op de enige zichtbare productieomgeving zolang leerlingprofielen nog niet uitgerold zijn.
+- Verhoogde globale IP-limiet lost klaslogin-burst-problemen op, maar verlaagt de drempel voor brute-force op leerlingcode/PIN. CAPTCHA op sign-in en een aanvullende accountgerichte throttling moeten worden beoordeeld; geen van beide is nu geconfigureerd of als getest te beschouwen.
