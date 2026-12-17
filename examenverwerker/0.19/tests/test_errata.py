@@ -36,6 +36,13 @@ class ErratumTests(unittest.TestCase):
         self.assertEqual(result["period"], 1)
         self.assertEqual(result["document_type"], "erratum")
 
+    def test_official_c_a2_filename_is_cv_supplement_not_opgaven_erratum(self):
+        result = _filename_metadata("HA-1018-a-19-1-c-A2")
+        self.assertEqual(result["level"], "havo")
+        self.assertEqual(result["year"], 2019)
+        self.assertEqual(result["period"], 1)
+        self.assertEqual(result["document_type"], "aanvulling_correctievoorschrift")
+
     def test_explicit_skip_instruction_is_detected_and_cited(self):
         path = self.make_pdf(
             "Erratum vwo biologie 2019 tijdvak 1. "
@@ -143,6 +150,87 @@ class ErratumWorkflowTests(unittest.TestCase):
         self.assertEqual(completed.status_code, 200, completed.text)
         evidence = main.STORE.get_exam(exam_id)["steps"]["erratum"]["evidence"]
         self.assertEqual(evidence["excluded_question_numbers"], [22])
+
+    def test_cv_supplement_score_override_requires_explicit_review_and_completion(self):
+        supplement_text = (
+            "Aanvulling op het correctievoorschrift. "
+            "Vraag 5: altijd 2 scorepunten toekennen, "
+            "ongeacht of er wel of geen antwoord gegeven is."
+        )
+        imported = self.client.post("/api/exams/import", files=[
+            ("files", ("HA-1018-a-19-1-o.pdf", self.pdf_bytes("Vraag 5"), "application/pdf")),
+            ("files", ("HA-1018-a-19-1-c.pdf", self.pdf_bytes("Correctievoorschrift vraag 5"), "application/pdf")),
+            ("files", ("HA-1018-a-19-1-c-A2.pdf", self.pdf_bytes(supplement_text), "application/pdf")),
+        ])
+        self.assertEqual(imported.status_code, 200, imported.text)
+        exam_id = imported.json()["exam_id"]
+        confirmed = self.client.post(f"/api/exams/{exam_id}/metadata/confirm", json={
+            "subject": "biologie", "level": "havo", "year": 2019, "period": 1,
+            "document_types": {
+                "HA-1018-a-19-1-o.pdf": "opgaven",
+                "HA-1018-a-19-1-c.pdf": "correctievoorschrift",
+                "HA-1018-a-19-1-c-A2.pdf": "aanvulling_correctievoorschrift",
+            },
+        })
+        self.assertEqual(confirmed.status_code, 200, confirmed.text)
+        exam = main.STORE.get_exam(exam_id)
+        supplement = next(
+            item for item in exam["documents"]
+            if item["filename"] == "HA-1018-a-19-1-c-A2.pdf"
+        )
+        main.STORE.complete_step(exam_id, "opgaven_starts", {
+            "candidates": [{"question_number": 5, "accepted": True, "removed": False}]
+        })
+        main.STORE.complete_step(exam_id, "opgaven_fragments", {
+            "expected_question_numbers": [5]
+        })
+        main.STORE.complete_step(exam_id, "supplement_starts", {
+            "candidates": [{"question_number": 5, "accepted": True, "removed": False}]
+        })
+        main.STORE.complete_step(exam_id, "supplement_fragments", {
+            "expected_question_numbers": [5]
+        })
+        fragment = {
+            "selection_id": "trusted-fragment-5",
+            "question_number": 5,
+            "extracted_text": supplement_text,
+            "segments": [{"filename": "fragment-5.png", "url": "/fragment-5.png", "page_number": 1}],
+        }
+        with patch(
+            "examenverwerker.main._load_document_fragments",
+            return_value={"questions": [fragment]},
+        ):
+            proposal = self.client.get(f"/api/exams/{exam_id}/cv-supplement")
+            self.assertEqual(proposal.status_code, 200, proposal.text)
+            suggestions = proposal.json()["fragments"][0]["suggested_score_overrides"]
+            self.assertEqual(suggestions[0]["question_number"], 5)
+            self.assertEqual(suggestions[0]["score_points"], 2)
+
+            saved = self.client.post(f"/api/exams/{exam_id}/cv-supplement/review", json={
+                "fragments": [{
+                    "selection_id": "trusted-fragment-5",
+                    "action": "score_override",
+                    "reviewed": True,
+                }]
+            })
+        self.assertEqual(saved.status_code, 200, saved.text)
+        self.assertEqual(saved.json()["fragments"][0]["score_overrides"][0]["score_points"], 2)
+
+        # Een opgeslagen concept is nog geen actieve correctie.
+        exam = main.STORE.get_exam(exam_id)
+        self.assertEqual(main._confirmed_erratum_score_overrides(exam), {})
+
+        # Pas na expliciete afronding van de volledige aanvulling wordt de
+        # bevestigde regel onderdeel van de scorevergelijking.
+        main.STORE.complete_step(exam_id, "cv_aanvulling", {
+            "document_sha256": supplement["sha256"],
+            "fragments": saved.json()["fragments"],
+            "reviewed_all_fragments": True,
+        })
+        exam = main.STORE.get_exam(exam_id)
+        active = main._confirmed_erratum_score_overrides(exam)
+        self.assertEqual(active[5]["score_points"], 2)
+        self.assertEqual(active[5]["source"], "HA-1018-a-19-1-c-A2.pdf")
 
     def test_server_rejects_excluding_a_question_not_in_the_opgaven_fragments(self):
         imported = self.client.post("/api/exams/import", files=[
