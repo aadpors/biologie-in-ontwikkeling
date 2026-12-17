@@ -1,9 +1,9 @@
-# Rooktest voor de echte Windows-startprocedure van de examenverwerker.
+# Rooktest voor de echte Windows-start- én automatische updateprocedure.
 #
-# Deze test start start-test.bat, niet een handmatig aangeroepen uvicorn-
-# opdracht. Daarmee worden ook de Windows Python Launcher, de geïsoleerde
-# virtuele omgeving, pip-installatie, poortkeuze en EXAMENVERWERKER_DATA getest.
-# De test gebruikt uitsluitend test-data/ binnen deze versie-map.
+# Deze test simuleert een bestaande 0.20-installatie en start de normale
+# start.bat. Daarmee worden de updater-bootstrap, semantische versiecontrole,
+# update van 0.20.0 naar 0.21.0, Python-omgeving, server en EXAMENVERWERKER_DATA
+# gecontroleerd. De test gebruikt uitsluitend test-data/ binnen deze versie-map.
 
 $ErrorActionPreference = 'Stop'
 $appRoot = Split-Path -Parent $PSScriptRoot
@@ -64,12 +64,32 @@ Write-Host 'Test de eenmalige herstelprocedure op de geïsoleerde CI-installatie
 & $repairScript
 
 $launcher = $null
-# Voorkom dat de Windows-rooktest een browservenster opent. De gewone
-# start.bat blijft dit standaard wel doen voor de docent.
+$originalVersionSource = $versionSource
+# Voorkom dat de Windows-rooktest een browservenster opent en isoleer de
+# bibliotheek. Gebruik nadrukkelijk NIET start-test.bat: die schakelt updates
+# uit en zou de gevraagde start.bat-update niet testen.
 $env:EXAMENVERWERKER_NO_BROWSER = '1'
+$env:EXAMENVERWERKER_DATA = $testData
+Remove-Item Env:EXAMENVERWERKER_SKIP_AUTO_UPDATE -ErrorAction SilentlyContinue
 try {
-    Write-Host 'Start de echte start-test.bat en wacht op de lokale webserver...'
-    $launchArgs = @('/d', '/c', 'start-test.bat')
+    # Simuleer een al bestaande 0.20-installatie. start.bat moet vóór het
+    # starten van de server automatisch de 0.21-updater bootstrap ophalen,
+    # 0.21.0 installeren en pas daarna de nieuwe applicatie starten.
+    $olderVersionSource = $originalVersionSource.Replace(
+        '__version__ = "' + $expectedVersion + '"',
+        '__version__ = "0.20.0"'
+    )
+    if ($olderVersionSource -eq $originalVersionSource) {
+        throw 'Kon de geïsoleerde oude 0.20-versiemarker niet voorbereiden.'
+    }
+    [System.IO.File]::WriteAllText(
+        $versionFile,
+        $olderVersionSource,
+        [System.Text.UTF8Encoding]::new($false)
+    )
+
+    Write-Host 'Start de normale start.bat vanuit een gesimuleerde 0.20-installatie...'
+    $launchArgs = @('/d', '/c', 'start.bat')
     $launcher = Start-Process -FilePath $env:ComSpec -ArgumentList $launchArgs -WorkingDirectory $appRoot -PassThru -RedirectStandardOutput $stdoutLog -RedirectStandardError $stderrLog
 
     $deadline = (Get-Date).AddMinutes(12)
@@ -102,6 +122,19 @@ try {
         $stdout = if (Test-Path $stdoutLog) { Get-Content $stdoutLog -Raw } else { '(geen stdout)' }
         $stderr = if (Test-Path $stderrLog) { Get-Content $stderrLog -Raw } else { '(geen stderr)' }
         throw "De Windows-startprocedure leverde binnen 12 minuten geen versie $expectedVersion op.`nSTDOUT:`n$stdout`nSTDERR:`n$stderr"
+    }
+
+    $installedVersionSource = Get-Content -LiteralPath $versionFile -Raw -Encoding UTF8
+    if ($installedVersionSource -notmatch ('__version__s*=s*"' + [regex]::Escape($expectedVersion) + '"')) {
+        throw "start.bat heeft de programmaversie niet bijgewerkt naar $expectedVersion."
+    }
+    $startupOutput = if (Test-Path $stdoutLog) { Get-Content $stdoutLog -Raw } else { '' }
+    if ($startupOutput -notmatch 'Automatische update toegepast:') {
+        throw "start.bat heeft de server gestart, maar de automatische upgrade van 0.20.0 naar $expectedVersion is niet aantoonbaar uitgevoerd. STDOUT:`n$startupOutput"
+    }
+    $installedUpdater = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerkerauto_update.py') -Raw -Encoding UTF8
+    if ($installedUpdater -notmatch 'BRANCH = "bouw/examenverwerker-0.21-erratum-score"') {
+        throw 'De geüpdatete lokale updater verwijst niet naar de vaste 0.21-releasebranch.'
     }
 
     # Controleer ook dat de analyseknop in de werkelijk geserveerde
@@ -204,5 +237,18 @@ finally {
     # de door de batchfile gestarte Python-server. Andere processen blijven staan.
     if ($launcher -and -not $launcher.HasExited) {
         & taskkill.exe /PID $launcher.Id /T /F | Out-Null
+    }
+    Remove-Item Env:EXAMENVERWERKER_DATA -ErrorAction SilentlyContinue
+    Remove-Item Env:EXAMENVERWERKER_NO_BROWSER -ErrorAction SilentlyContinue
+    Remove-Item Env:EXAMENVERWERKER_SKIP_AUTO_UPDATE -ErrorAction SilentlyContinue
+    # Als de update zelf niet aan de versiemodule toekwam, herstel dan alleen
+    # deze wegwerp-checkout; productie-installaties/data worden nooit geraakt.
+    $finalVersionSource = Get-Content -LiteralPath $versionFile -Raw -Encoding UTF8
+    if ($finalVersionSource -match '__version__\s*=\s*"0\.20\.0"') {
+        [System.IO.File]::WriteAllText(
+            $versionFile,
+            $originalVersionSource,
+            [System.Text.UTF8Encoding]::new($false)
+        )
     }
 }
