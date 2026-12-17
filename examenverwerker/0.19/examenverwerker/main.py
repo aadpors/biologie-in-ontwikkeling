@@ -5213,6 +5213,7 @@ def get_snippets(exam_id: str):
     # fragmentselecties. Een pagina als geheel wordt nooit meer als snippet
     # opgenomen: de crop is dezelfde gecontroleerde uitsnede als in stap 9/10.
     supplement_snippets = []
+    supplement_document = None
     has_supplement = any(
         exam["metadata"].get("document_types", {}).get(doc["filename"]) == "aanvulling_correctievoorschrift"
         or doc.get("metadata", {}).get("document_type") == "aanvulling_correctievoorschrift"
@@ -5220,6 +5221,7 @@ def get_snippets(exam_id: str):
     )
     if has_supplement:
         supplement = get_cv_supplement(exam_id)
+        supplement_document = supplement.get("document")
         decisions = {
             item["selection_id"]: item
             for item in exam["steps"].get("cv_aanvulling", {}).get("evidence", {}).get("fragments", [])
@@ -5244,7 +5246,7 @@ def get_snippets(exam_id: str):
     return {"contexts": contexts["contexts"], "context_count": contexts["context_count"],
             "automatic_contexts": automatic_contexts,
             "opgaven": opgaven, "uitwerkbijlage": uitwerk, "correctievoorschrift": cv,
-            "cv_aanvulling": {"snippets": supplement_snippets},
+            "cv_aanvulling": {"document": supplement_document, "snippets": supplement_snippets},
             "question_count": opgaven["question_count"]}
 
 
