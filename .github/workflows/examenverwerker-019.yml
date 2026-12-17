@@ -20,12 +20,13 @@ on:
       - '!examenverwerker/0.19/data/**'
       - '.github/workflows/examenverwerker-019.yml'
   push:
+    # Iedere commit op de 0.21-releasebranch krijgt een build. De beheerpagina
+    # accepteert uitsluitend een geslaagde push-run voor exact de branch-head;
+    # een path-filter zou bij een wijziging aan tests/publicatiescripts anders
+    # geen actueel portable artifact opleveren.
     branches:
       - main
       - bouw/examenverwerker-0.21-erratum-score
-    paths:
-      - 'examenverwerker/0.19/**'
-      - '.github/workflows/examenverwerker-019.yml'
   workflow_dispatch:
 
 concurrency:
