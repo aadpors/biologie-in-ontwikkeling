@@ -674,7 +674,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn('data-source-document="correctievoorschrift"', js)
         self.assertIn('data-source-document="aanvulling_correctievoorschrift"', js)
         self.assertIn("result.correctievoorschrift.document?.filename", js)
-        self.assertIn("result.cv_aanvulling?.document?.filename", js)
+        self.assertIn("result.cv_aanvulling_document?.filename", js)
 
     def test_cross_page_context_group_association_is_separate_from_fragment_geometry(self):
         fragments = (
