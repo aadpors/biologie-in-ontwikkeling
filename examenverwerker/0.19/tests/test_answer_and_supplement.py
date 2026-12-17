@@ -6,7 +6,10 @@ from pathlib import Path
 import fitz
 
 from examenverwerker.answer_detection import (detect_cv_answer, detect_cv_max_points, validate_answer_review, build_answer_review_feedback)
-from examenverwerker.cv_supplement import (analyse_supplement, validate_supplement_review, build_supplement_fragment_feedback)
+from examenverwerker.cv_supplement import (
+    analyse_supplement, validate_supplement_review,
+    build_supplement_fragment_feedback, detect_unconditional_score_overrides,
+)
 
 
 class AnswerAndSupplementTests(unittest.TestCase):
@@ -123,6 +126,41 @@ class AnswerAndSupplementTests(unittest.TestCase):
             validate_answer_review({"questions":[
                 {"question_number":1,"answer_kind":"meerkeuze","answer_text":"B","reviewed":True}
             ]}, {1,2})
+
+    def test_unconditional_score_override_is_recognised_only_with_response_independent_wording(self):
+        text = (
+            "Bij vraag 5 moeten altijd 2 scorepunten worden toegekend, "
+            "ongeacht of er wel of geen antwoord gegeven is."
+        )
+        result = detect_unconditional_score_overrides(text)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["question_number"], 5)
+        self.assertEqual(result[0]["score_points"], 2)
+        self.assertEqual(result[0]["award"], "always")
+        self.assertEqual(result[0]["action"], "score_override")
+        self.assertEqual(result[0]["confidence"], "explicit")
+
+    def test_conditional_supplement_score_is_not_treated_as_unconditional_override(self):
+        text = "Bij vraag 5 worden 2 scorepunten toegekend als de kandidaat het juiste antwoord geeft."
+        self.assertEqual(detect_unconditional_score_overrides(text), [])
+
+    def test_score_override_requires_explicit_supplement_review(self):
+        override = {
+            "question_number": 5, "action": "score_override",
+            "score_points": 2, "award": "always",
+            "evidence": "PRIVATE SCORE TEXT", "confidence": "explicit",
+        }
+        review = validate_supplement_review({"items": [{
+            "page_number": 1, "action": "score_override",
+            "question_numbers": [5], "score_overrides": [override],
+            "reviewed": True,
+        }]}, {1})
+        self.assertTrue(review["reviewed_all_pages"])
+        self.assertEqual(review["items"][0]["score_overrides"][0]["score_points"], 2)
+        self.assertNotIn("PRIVATE SCORE TEXT", str(build_supplement_fragment_feedback(
+            [{"selection_id": "id", "question_numbers": [5]}],
+            [{"selection_id": "id", "action": "score_override", "reviewed": True}],
+        )))
 
     def test_supplement_page_is_never_automatically_applied(self):
         with tempfile.TemporaryDirectory() as tmp:
