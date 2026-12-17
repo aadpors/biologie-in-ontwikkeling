@@ -3440,8 +3440,13 @@ async function renderQuestionAnalysisStage() {
       if (type === "meerkeuze") {
         const countField = card.querySelector(`[data-option-count="${questionNumber}"]`);
         if (countField) countField.value = options.length >= 2 ? String.fromCharCode(64 + options.length) : '';
-        host.innerHTML = `<p class="muted">Alleen labels en aantal worden opgeslagen. De volledige vraag met antwoordmogelijkheden blijft zichtbaar in de bronafbeelding.</p>`;
-      } else {
+        // Een MC-vraag bewaart alleen de aaneengesloten labels. Verberg én
+        // leeg de teksteditor; verborgen antwoordtekstvelden mogen niet
+        // ongemerkt opnieuw onderdeel worden van deze vraag.
+        host.hidden = true;
+        host.replaceChildren();
+      } else if (type === "gesloten") {
+        host.hidden = false;
         host.innerHTML = options.map(option => `
           <div class="analysis-option-row" data-option-row="${questionNumber}" data-option-letter="${option.letter}">
             <strong class="analysis-option-letter">${option.letter}</strong>
@@ -3455,12 +3460,16 @@ async function renderQuestionAnalysisStage() {
 
     const questionCards = result.questions.map(question => {
       const number = Number(question.question_number);
-      const optionRows = (question.options || []).map(option => `
-        <div class="analysis-option-row" data-option-row="${number}" data-option-letter="${option.letter}">
-          <strong class="analysis-option-letter">${option.letter}</strong>
-          <div class="analysis-option-content"><textarea rows="2" data-option-text="${number}" data-option-letter="${option.letter}" placeholder="Antwoordcategorie">${escapeHtml(option.text || '')}</textarea></div>
-          <div class="analysis-option-actions"><button type="button" class="quiet analysis-option-remove" data-option-remove="${number}" data-option-letter="${option.letter}">Verwijderen</button></div>
-        </div>`).join('');
+      // Maak tekstvelden uitsluitend voor gesloten antwoordcategorieën.
+      // Voor meerkeuze volstaat het laatste-letterveld (bijv. D voor A–D).
+      const optionRows = question.question_type === 'gesloten'
+        ? (question.options || []).map(option => `
+          <div class="analysis-option-row" data-option-row="${number}" data-option-letter="${option.letter}">
+            <strong class="analysis-option-letter">${option.letter}</strong>
+            <div class="analysis-option-content"><textarea rows="2" data-option-text="${number}" data-option-letter="${option.letter}" placeholder="Antwoordcategorie">${escapeHtml(option.text || '')}</textarea></div>
+            <div class="analysis-option-actions"><button type="button" class="quiet analysis-option-remove" data-option-remove="${number}" data-option-letter="${option.letter}">Verwijderen</button></div>
+          </div>`).join('')
+        : '';
       return `
         <article class="analysis-card" data-analysis-card="${number}">
           <div class="fragment-heading"><h3>Vraag ${number}</h3><span class="muted">Voorstel: ${escapeHtml(question.question_type)}</span></div>
@@ -3492,7 +3501,7 @@ async function renderQuestionAnalysisStage() {
             <input type="hidden" data-option-revision="${number}" value="0">
             <p class="muted" data-closed-detection-status="${number}">${question.closed_answer_form ? 'Herkenningsvoorstel: ' + escapeHtml(question.closed_answer_form) : ''}</p>
             <div class="analysis-mcq-count" style="display:${question.question_type === 'meerkeuze' ? 'block' : 'none'}"><h4>Aantal antwoordmogelijkheden</h4><label>Laatste optie (A–Z)<input type="text" maxlength="1" pattern="[A-Za-z]" value="${(question.options || []).length >= 2 ? String.fromCharCode(64 + (question.options || []).length) : ''}" placeholder="Bijv. D" data-option-count="${number}"></label><p class="muted">Vul de laatste antwoordletter in, bijvoorbeeld D voor opties A t/m D. De inhoud blijft in de originele vraagafbeelding.</p></div><div class="analysis-closed-count" ${question.question_type === 'gesloten' ? '' : 'hidden'}><div class="analysis-options-heading"><div><h4>Gesloten antwoordcategorieën</h4><p>Controleer de categorieën op basis van de vraagafbeelding.</p></div><div class="analysis-option-heading-actions"><button type="button" class="quiet" data-option-add-text="${number}" ${(question.options || []).length >= 26 ? 'disabled' : ''}>Categorie toevoegen</button></div></div></div>
-            <div data-option-list>${optionRows || '<p class="muted">Nog geen antwoordcategorieën vastgelegd. Voeg ze zo nodig handmatig toe.</p>'}</div>
+            <div data-option-list ${question.question_type === 'gesloten' ? '' : 'hidden'}>${question.question_type === 'gesloten' ? (optionRows || '<p class="muted">Nog geen antwoordcategorieën vastgelegd. Voeg ze zo nodig handmatig toe.</p>') : ''}</div>
 
           </section>
           <p class="analysis-reason">Type: ${escapeHtml(question.type_reason)} Score: ${escapeHtml(question.points_reason)}</p>
