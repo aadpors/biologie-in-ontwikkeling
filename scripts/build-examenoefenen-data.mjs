@@ -489,7 +489,7 @@ for (const exam of sourceExams) {
 
     const answerText = String(answer.answer_text ?? "");
     const answerLetter = /^[A-F]$/i.test(answerText.trim()) ? answerText.trim().toUpperCase() : null;
-    const scoreOverride = getUnconditionalScoreOverride(answer.erratum_score_override);
+    const scoreOverride = getUnconditionalScoreOverride(answer.score_override ?? answer.erratum_score_override);
     const options = analysis.options || [];
     let interactionType;
     if (options.length >= 2 || (answer.answer_kind === "meerkeuze" && answerLetter)) {
