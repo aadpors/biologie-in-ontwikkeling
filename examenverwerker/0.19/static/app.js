@@ -3715,16 +3715,18 @@ async function renderQuestionAnalysisStage() {
     const collect = () => cards.map(card => {
       const number = Number(card.dataset.analysisCard);
       const rawPoints = card.querySelector(`[data-analysis-points="${number}"]`).value.trim();
-      const options = (optionState.get(number) || []).map(option => ({
-        letter:option.letter,
-        text:String(card.querySelector(`[data-option-text="${number}"][data-option-letter="${option.letter}"]`)?.value ?? option.text ?? '').trim(),
-        ...(option.image_data ? {image_data:option.image_data} : {})
-      }));
+      const questionType = card.querySelector(`[data-analysis-type="${number}"]`).value;
+      const options = (optionState.get(number) || []).map(option => questionType === 'meerkeuze'
+        ? ({letter:option.letter})
+        : ({
+            letter:option.letter,
+            text:String(card.querySelector(`[data-option-text="${number}"][data-option-letter="${option.letter}"]`)?.value ?? option.text ?? '').trim(),
+            ...(option.image_data ? {image_data:option.image_data} : {})
+          }));
       // Stuur ook de oorspronkelijke automatische herkenning mee. De server
       // kan zo het voorstel dat de docent werkelijk zag vergelijken met de
       // definitieve correctie, zonder de analyse achteraf opnieuw uit te voeren.
       const automatic = result.questions.find(question => question.question_number === number)?.automatic_analysis;
-      const questionType = card.querySelector(`[data-analysis-type="${number}"]`).value;
       const formText = card.querySelector(`[data-closed-answer-form="${number}"] span`)?.textContent.trim() || '';
       return {
         question_number:number,
