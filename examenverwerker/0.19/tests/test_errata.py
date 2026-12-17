@@ -237,6 +237,29 @@ class ErratumWorkflowTests(unittest.TestCase):
         self.assertEqual(active[5]["score_points"], 2)
         self.assertEqual(active[5]["source"], "HA-1018-a-19-1-c-A2.pdf")
 
+        # Een officiële, bevestigde correctie is geen onopgelost verschil
+        # dat de docent nog handmatig moet toelichten in stap 11 of de eindcontrole.
+        main.STORE.complete_step(exam_id, "cv_starts", {
+            "candidates": [{"question_number": 5, "accepted": True, "removed": False}]
+        })
+        main.STORE.complete_step(exam_id, "opgaven_analyse", {
+            "questions": [{"question_number": 5, "question_type": "meerkeuze", "max_points": 1}]
+        })
+        main.STORE.complete_step(exam_id, "antwoorden", {
+            "questions": [{
+                "question_number": 5, "answer_kind": "meerkeuze",
+                "answer_text": "B", "cv_max_points": 1,
+                "opgaven_max_points": 1, "reviewed": True,
+            }]
+        })
+        relations = main.get_relations(exam_id)
+        question = next(item for item in relations["questions"] if item["question_number"] == 5)
+        self.assertEqual(question["cv_max_points"], 2)
+        self.assertEqual(question["score_override"]["score_points"], 2)
+        self.assertTrue(question["points_match"])
+        self.assertEqual(relations["score_mismatches"], [])
+        self.assertEqual(relations["score_override_count"], 1)
+
     def test_server_rejects_excluding_a_question_not_in_the_opgaven_fragments(self):
         imported = self.client.post("/api/exams/import", files=[
             ("files", ("opgaven.pdf", self.pdf_bytes("Vraag 1"), "application/pdf")),
