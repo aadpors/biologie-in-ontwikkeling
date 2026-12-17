@@ -9,6 +9,7 @@ import {
   resolveQuestionMaxPoints
 } from "./exam-score-override-utils.mjs";
 import { publishedExamContentFor } from "./exam-publish-content.mjs";
+import { resolvePublishedInteractionType } from "./exam-interaction-type-utils.mjs";
 
 const [sourceRootArg, sourceCommit, outputArg] = process.argv.slice(2);
 if (!sourceRootArg || !sourceCommit) {
@@ -495,15 +496,15 @@ for (const exam of sourceExams) {
     const answerLetter = /^[A-F]$/i.test(answerText.trim()) ? answerText.trim().toUpperCase() : null;
     const scoreOverride = getUnconditionalScoreOverride(answer.score_override ?? answer.erratum_score_override);
     const options = analysis.options || [];
-    let interactionType;
-    if (options.length >= 2 || (answer.answer_kind === "meerkeuze" && answerLetter)) {
-      interactionType = "meerkeuze";
-    } else if (analysis.question_type === "gesloten" || answer.answer_kind === "gesloten" || analysis.closed_answer_form) {
-      interactionType = "gesloten";
-    } else {
-      interactionType = "open";
-    }
-    interactionType = interactionTypeOverrides[metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number)] || interactionType;
+    const closedAnswerForm = analysis.closed_answer_form || closedAnswerFormOverrides[examKey]?.[number] || null;
+    const interactionType = resolvePublishedInteractionType({
+      analysis,
+      answer,
+      options,
+      answerLetter,
+      closedAnswerForm,
+      override: interactionTypeOverrides[metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number)]
+    });
 
     const rubricKey = (metadata.level === "havo" ? "ha" : "vw") +
       String(metadata.year).slice(-2) + "t" + metadata.period + "-" + number;
@@ -540,7 +541,7 @@ for (const exam of sourceExams) {
       questionType: analysis.question_type || null,
       answerKind: answer.answer_kind || null,
       interactionType,
-      closedAnswerForm: analysis.closed_answer_form || closedAnswerFormOverrides[examKey]?.[number] || null,
+      closedAnswerForm,
       closedAnswerItemCount: interactionType === "gesloten" ? (closedAnswerItemCountOverrides[examKey]?.[number] ?? null) : null,
       maxPoints: resolveQuestionMaxPoints(analysis, answer, scoreOverride),
       options,
