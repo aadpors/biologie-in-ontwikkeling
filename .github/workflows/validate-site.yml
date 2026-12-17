@@ -136,6 +136,9 @@ jobs:
           node --check scripts/build-examenoefenen-data.mjs
           node --check scripts/exam-erratum-utils.mjs
           node --check scripts/exam-score-override-utils.mjs
+          node --check scripts/exam-publish-content.mjs
+      - name: Test canonical publication content projection
+        run: node tests/exam-publish-content-test.mjs
       - name: Test erratum exclusions in the published exercise dataset
         run: node tests/exam-erratum-builder-test.mjs
       - name: Test confirmed CV supplement score overrides in publication
