@@ -3,7 +3,11 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { getExcludedQuestionNumbers, filterQuestionNumbers, filterQuestionRecords } from "./exam-erratum-utils.mjs";
-import { getUnconditionalScoreOverride, resolveQuestionMaxPoints } from "./exam-score-override-utils.mjs";
+import {
+  getUnconditionalScoreOverride,
+  resolveEffectiveCvMaxPoints,
+  resolveQuestionMaxPoints
+} from "./exam-score-override-utils.mjs";
 import { publishedExamContentFor } from "./exam-publish-content.mjs";
 
 const [sourceRootArg, sourceCommit, outputArg] = process.argv.slice(2);
@@ -542,7 +546,7 @@ for (const exam of sourceExams) {
       options,
       optionsReviewed: Boolean(analysis.options_reviewed),
       answerText,
-      cvMaxPoints: answer.cv_max_points ?? null,
+      cvMaxPoints: resolveEffectiveCvMaxPoints(answer, scoreOverride),
       opgavenMaxPoints: answer.opgaven_max_points ?? null,
       pointsMatch: answer.points_match ?? null,
       scoreOverride,
