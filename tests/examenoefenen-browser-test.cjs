@@ -612,6 +612,30 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.deepEqual(unconditionalScores, [2, 2, 2],
       "Een bevestigde scorecorrectie levert altijd het vastgestelde aantal punten op, ongeacht het antwoord.");
 
+    const unconditionalMarkup = await page.evaluate(() => renderQuestion({
+      id: "synthetic-score-override-ui",
+      number: 5,
+      level: "havo",
+      year: 2019,
+      period: 1,
+      interactionType: "meerkeuze",
+      options: [{letter: "A"}, {letter: "B"}, {letter: "C"}, {letter: "D"}],
+      correctAnswerLetter: "B",
+      answerText: "B",
+      maxPoints: 2,
+      cvMaxPoints: 2,
+      scoreOverride: {award: "always", scorePoints: 2},
+      questionImages: [],
+      sourcePages: [],
+      sourceDocuments: [],
+      classification: {}
+    }, 0));
+    assert.match(unconditionalMarkup, /De officiële CV-aanvulling schrijft voor dat altijd 2 scorepunten worden toegekend/);
+    assert.doesNotMatch(unconditionalMarkup, /<h5>Officieel antwoordmodel<\/h5><pre>B<\/pre>/,
+      "De oude antwoordletter mag niet als juist antwoord worden gepresenteerd bij een onvoorwaardelijke scorecorrectie.");
+    assert.match(unconditionalMarkup, /data-show-model(?![^>]*disabled)/,
+      "Het scorecorrectie-antwoordmodel moet zonder ingevulde antwoordkeuze kunnen worden geopend.");
+
     const imageMcq = await openQuestionById("havo-2026-t1-q41", "havo", 2026, 1);
     assert.equal(await imageMcq.getAttribute("data-type"), "meerkeuze",
       "HAVO 2026-I vraag 41 bevat beeldopties A-D en moet meerkeuze blijven");
