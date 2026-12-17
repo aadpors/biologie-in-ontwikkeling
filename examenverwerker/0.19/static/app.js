@@ -3612,6 +3612,7 @@ async function renderQuestionAnalysisStage() {
         const lastLetter = String(countField.value || '').trim().toUpperCase();
         if (!lastLetter) {
           optionState.set(number, []);
+          optionReviewState.add(number);
           const card = countField.closest('[data-analysis-card]');
           renderOptionRows(card, number);
           notifyOptionChange(card);
@@ -3623,6 +3624,7 @@ async function renderQuestionAnalysisStage() {
         if (count < 2 || count > 26) return;
         countField.value = lastLetter;
         optionState.set(number, Array.from({length:count}, (_, index) => ({letter:String.fromCharCode(65 + index)})));
+        optionReviewState.add(number);
         const card = countField.closest('[data-analysis-card]');
         renderOptionRows(card, number);
         notifyOptionChange(card);
