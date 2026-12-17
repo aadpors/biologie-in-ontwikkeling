@@ -564,6 +564,14 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("status.uploaded_bytes", js)
         self.assertIn(".sync-progress progress", css)
 
+    def test_cv_supplement_requires_explicit_processing_choice_and_exact_override_mapping(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn("Kies een verwerking…", js)
+        self.assertIn("decision.action?'':'selected'", js)
+        self.assertIn("fragment.score_override_eligible", js)
+        self.assertIn("Splits de vraagfragmenten", js)
+
+
     def test_erratum_score_override_is_shown_as_scoring_rule_not_exclusion(self):
         js = APP_JS.read_text(encoding="utf-8")
         self.assertIn("item.action === 'score_override'", js)
