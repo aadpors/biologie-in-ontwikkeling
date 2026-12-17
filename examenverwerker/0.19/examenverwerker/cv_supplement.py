@@ -170,7 +170,7 @@ def validate_supplement_review(payload: dict[str, Any], expected_pages: set[int]
         raise ValueError("De controle van de aanvulling ontbreekt.")
     cleaned = []
     seen = set()
-    allowed = {"toevoegen", "vervangen", "handmatig", "negeren"}
+    allowed = {"toevoegen", "vervangen", "handmatig", "negeren", "score_override"}
     for item in items:
         if not isinstance(item, dict):
             raise ValueError("Een aanvulling-item heeft een ongeldig formaat.")
@@ -188,11 +188,27 @@ def validate_supplement_review(payload: dict[str, Any], expected_pages: set[int]
             raise ValueError(f"Ongeldige vraagkoppeling op supplementpagina {page}.")
         if action in {"toevoegen", "vervangen", "score_override"} and not question_numbers:
             raise ValueError(f"Koppel supplementpagina {page} aan ten minste één vraag.")
-        if action == "score_override" and not item.get("score_overrides"):
-            raise ValueError(f"Op supplementpagina {page} is geen expliciete onvoorwaardelijke scorecorrectie herkend.")
+        score_overrides = []
+        if action == "score_override":
+            submitted_overrides = item.get("score_overrides", [])
+            if not isinstance(submitted_overrides, list) or not submitted_overrides:
+                raise ValueError(f"Op supplementpagina {page} is geen expliciete onvoorwaardelijke scorecorrectie herkend.")
+            for override in submitted_overrides:
+                if (
+                    not isinstance(override, dict)
+                    or override.get("action") != "score_override"
+                    or override.get("award") != "always"
+                    or override.get("confidence") != "explicit"
+                    or override.get("question_number") not in question_numbers
+                    or not isinstance(override.get("score_points"), int)
+                    or isinstance(override.get("score_points"), bool)
+                    or not 0 <= override.get("score_points") <= 20
+                ):
+                    raise ValueError(f"Ongeldige scorecorrectie op supplementpagina {page}.")
+            score_overrides = submitted_overrides
         cleaned.append({"page_number": page, "action": action,
                         "question_numbers": sorted(question_numbers),
-                        "score_overrides": item.get("score_overrides", []) if action == "score_override" else [],
+                        "score_overrides": score_overrides,
                         "reviewed": bool(item.get("reviewed"))})
     if seen != expected_pages:
         raise ValueError("Controleer iedere pagina van de aanvulling.")
