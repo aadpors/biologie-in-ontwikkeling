@@ -571,6 +571,12 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("Dit is geen vraaguitsluiting.", js)
         self.assertIn("item.action === 'uitsluiten'", js)
 
+    def test_clearing_mc_last_letter_clears_previous_option_labels(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn("if (!lastLetter)", js)
+        self.assertIn("optionState.set(number, [])", js)
+        self.assertIn("notifyOptionChange(card)", js)
+
     def test_multiple_choice_save_payload_contains_only_the_option_letters(self):
         js = APP_JS.read_text(encoding="utf-8")
         self.assertIn("const questionType = card.querySelector", js)
