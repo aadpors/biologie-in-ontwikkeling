@@ -394,3 +394,11 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 - Nieuw portable artifact: `examenverwerker-0.20.0-portable`, ID `17057135646`, 372.022 bytes, 30 dagen bewaard. Diagnostiek-artifact ID `17057140175`.
 - Website-run [#49921195421](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/49921195421) **completed / success**: validatie, homepage-, beheer-, oefenmodulebrowser- en praktijktests allemaal geslaagd.
 - PR #71 blijft open en ongemerged; head `70789f5356705c6e2f7a75c3f7296e327ff477ec`, base `main` op `2b36531d3392ed280692557455245c71ee9d2d19`. Geen main/live-wijziging, release, productie-uitrol of wijziging van bronexamens/docentcorrecties. Het portable pakket blijft een CI-artifact, geen release.
+
+
+### 17 december 2026 — stap 4: gesloten categorieën en MC-letterveld
+
+- Screenshotfeedback verwerkt in branch `bouw/examenverwerker-0.20-clean-main`: MC-blok wordt bij gesloten vragen expliciet verborgen via zowel `hidden` als `display:none`, zodat eventuele CSS het niet per ongeluk toont. Bij openen en typewisselen wordt zichtbaarheid per vraagtype ingesteld.
+- MC-invoer gewijzigd van numeriek aantal naar tekstveld **Laatste optie (A–Z)**. Voorbeeld `D` genereert labels A, B, C, D; de opgeslagen data blijven labels-only. Bij her-renderen wordt de laatste letter getoond.
+- Commit: `27ea9db5046b3bb2109ead7c0d47860d854041b9`. Branchhead bijgewerkt. Nog geen nieuwe Actions-run op deze commit aangetroffen; deze wijziging is dus nog niet CI-geverifieerd. Geen merge/release/main/live-wijziging.
+- Nog uit te voeren: CI afwachten/controleren, eventuele regressies rond typewissel en legacy data testen, daarna nieuw portable artifact bouwen. Oude downloadartifact is niet bijgewerkt.
