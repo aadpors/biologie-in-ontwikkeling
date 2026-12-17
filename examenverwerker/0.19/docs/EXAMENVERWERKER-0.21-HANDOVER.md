@@ -1,5 +1,69 @@
 # Handover Examenverwerker 0.21.3 — dubbele curriculumrubricering havo 2021/2022
 
+## 0.21.3 vervolg — contextgroepen, fragmentselectie en CV-aanvullingen (17 december 2026)
+
+### Release-afspraak en uitgangspunt
+
+- De gebruiker stopt met werken in 0.21.2. **0.21.3 is de beoogde release** nadat alle hieronder genoemde wijzigingen en de volledige relevante validatie zijn afgerond.
+- Werkbranch: \`bouw/examenverwerker-0.21.3-contextgroepen-fragmentreview\`.
+- Releasebranch waarop de workflow de Windows-startcontrole en portable build uitvoert: \`bouw/examenverwerker-0.21-erratum-score\`. De werkbranch is een fast-forward-voortzetting van de releasebranch.
+- Een groene Linux-test alleen is niet voldoende voor vrijgave. Controleer de exacte releasebranch-head, Windows-startcontrole, portable artifact en inhoud van het pakket. Pas daarna kan 0.21.3 als vrijgegeven update worden aangeboden.
+
+### Uitgevoerde wijzigingen
+
+1. **Contextgroepen over pagina's heen**
+   - De eerste context van een groep koppelt alle vragen vanaf het einde van dat contextfragment tot de volgende als nieuwe contextgroeptitel herkende context.
+   - Vervolgfragmenten zonder nieuwe typografische titel erven dezelfde vraagnummers, ook als zij op een volgende PDF-pagina staan.
+   - De nieuwe logica is een afzonderlijke associatiestap in \`context_detection.py\`, aangeroepen vanuit \`get_stitched_opgaven\` in \`main.py\`.
+   - De bestaande context- en vraagfragmenten blijven fysiek op hun PDF-pagina begrensd. Alleen \`question_numbers\` wordt opnieuw gekoppeld.
+
+2. **Fragmentselectie-interface**
+   - Het veld Omschrijving en de numerieke velden Bovengrens en Ondergrens zijn uit de editor verwijderd.
+   - De bestaande visuele selectie, handmatige invoer van vraagnummers, verwijderen van fragmenten en het verslepen van grenzen blijven bestaan.
+   - Backendmetadata zoals labels en pixelgrenzen blijven beschikbaar waar de opslag of leermodule die nodig heeft.
+   - Er zijn geen automatische of handmatige \`top\`-/\`bottom\`-coördinaten gewijzigd.
+
+3. **Stap 8: CV en CV-aanvulling als afzonderlijke bronnen**
+   - De API geeft de metadata van het aanvullingsdocument afzonderlijk terug.
+   - De interface toont het oorspronkelijke correctievoorschrift en de aanvulling in afzonderlijke secties, met de eigen bestandsnaam van elk bronbestand.
+
+4. **VWO 2021 tijdvak 1 — vervangende opmerkingen**
+   - De aanvulling schrijft voor dat de opmerkingen bij vraag 22, 25 en 29 worden vervangen; het gaat niet om vervanging van het volledige antwoordmodel.
+   - \`cv_supplement.py\` haalt alleen de tekst na "vervangen worden door:" op en vervangt uitsluitend het bestaande blok Opmerking(en). De overige antwoordcriteria en scorepunten blijven staan.
+   - Als het oorspronkelijke antwoord geen opmerkingenkop bevat, blijft de originele tekst behouden en wordt het nieuwe opmerkingenblok toegevoegd.
+   - Een eerder opgeslagen antwoord dat door de vorige foutieve route de volledige vervangingsinstructie bevat, wordt niet opnieuw als antwoordtekst hersteld; de actuele oorspronkelijke CV-tekst wordt als basis gebruikt.
+   - Voor volledige vervangingen die geen expliciet opmerkingenblok zijn, blijft de bestaande volledige-vervangingsroute beschikbaar.
+
+### Analyse vermeende achteruitgang van automatische detectie
+
+De code is statisch vergeleken met de 0.21.2-basis. Vóór de wijzigingen in deze iteratie waren \`question_detection.py\`, \`question_fragments.py\`, \`context_detection.py\`, \`learning.py\`, \`stitched_visual_features.py\`, \`visual_boundary_audit.py\` en \`storage.py\` inhoudelijk identiek aan de 0.21.2-branch. De functies die vraagstarts, automatische fragmentvoorstellen en normalisatie berekenen, waren daarmee niet veranderd. De leerlaag en opslaglaag waren eveneens identiek.
+
+De nieuwe code voegt alleen de aparte contextgroep-associatie toe; hij verandert niet hoe de fragmenten worden gevonden of waar hun boven- en ondergrenzen liggen. Op basis van deze codevergelijking is dus geen detectorregressie aangetoond. Een verschil in zichtbare voorstellen kan nog samenhangen met eerder opgeslagen selecties, de actuele leervoorbeelden of het herstel/resetten van een bestaande werkruimte. Dat is nog niet empirisch vastgesteld op de lokale examendatabase en de handmatige correcties van de gebruiker. De CI-diagnose op de repositoryfixture is aanvullend bewijs, maar vervangt die vergelijking op de lokale werkruimte niet.
+
+### Strikte wijzigingsgrens — verplicht voor vervolgwerk
+
+- De gebruiker heeft expliciet aangegeven dat er tussen 19:49 en de melding over 21.3 geen opdracht was om fragmentgrenzen aan te passen. Dat had dus niet mogen gebeuren.
+- In deze iteratie zijn geen fragmentgrenzen aangepast. De contextgroeplogica mag uitsluitend vraagrelaties wijzigen; ze mag nooit \`top\`, \`bottom\`, uitsneden, witte-regelkeuzes of de automatische grensdetectie wijzigen.
+- Wijzig geen andere grensdetectie, PDF-crop, vraagfragment-, contextfragment- of leeralgoritmen zonder een afzonderlijke, expliciete opdracht.
+- Verwijder of reset geen bestaande handmatige selecties, grenscorrecties, reviewgegevens, leervoorbeelden of lokale examendata.
+- Als een volgende vraag een grensprobleem lijkt te tonen, onderzoek eerst dezelfde bronafbeelding en opgeslagen selectie. Pas pas na een concrete opdracht en een gerichte regressietest de grenslogica aan.
+
+### Regressietests toegevoegd
+
+- \`test_context_detection.py\`: contextfragmenten delen de vraagreeks over meerdere pagina's tot aan de volgende titel; de test controleert expliciet dat top/bottom ongewijzigd blijven.
+- \`test_cv_supplement.py\`: vervangende opmerkingen voor de structuur van VWO 2021-I vragen 22, 25 en 29; behoud van het oorspronkelijke antwoordmodel; fallback bij ontbrekende opmerkingenkop; herkenning van echte volledige vervangingen.
+- \`test_frontend_bugfix_contracts.py\`: geen ongebruikte omschrijvings- of numerieke grensvelden; visuele grensbediening blijft; CV en aanvulling worden als afzonderlijke brondocumenten gepresenteerd; contextgroepskoppeling blijft gescheiden van fysieke fragmentgeometrie.
+
+### Nog te valideren voor vrijgave
+
+1. Volledige Python-suite: \`python -m unittest discover -s tests -v\`.
+2. JavaScript: \`node --check static/app.js\`, bundelcontrole en de bestaande importbundle-test.
+3. Repositorydiagnose op het echte VWO-regressie-examen.
+4. Windows-startcontrole en portable build op de exacte releasebranch-head.
+5. Portable ZIP-inhoud inspecteren: versie 0.21.3, startbestanden/updater aanwezig, geen database, examendata, lokale sync-configuratie of tokens.
+6. Handmatig de nieuwe contextgroepwerking en VWO 2021-I aanvulling controleren voordat de release als definitief wordt aangeboden.
+
+
 ## 0.21.3 — dubbele curriculumrubricering havo 2021/2022
 
 De blokkade voor havo 2021 is opgelost door historische examenvragen niet aan een fictieve jaar-taxonomie te koppelen. Iedere vraag moet twee inhoudelijke koppelingen krijgen:
