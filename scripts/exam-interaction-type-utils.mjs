@@ -15,14 +15,26 @@ export function resolvePublishedInteractionType({
 } = {}) {
   if (["open", "gesloten", "meerkeuze"].includes(override)) return override;
 
-  const explicitClosed =
-    analysis.question_type === "gesloten" ||
+  const closedFormIsExplicit =
     Boolean(String(closedAnswerForm || analysis.closed_answer_form || "").trim());
-  if (explicitClosed) return "gesloten";
 
-  // Preserve the established option-list fallback when the CV answer-kind
-  // is merely "gesloten" but the source analysis supplies two or more
-  // separate options. An explicit closed analysis/form above still wins.
+  // A complete, reviewed closed answer form (for example stijgen / dalen)
+  // identifies response categories, even when the CV extractor has produced
+  // a stray A-F answer label.
+  if (closedFormIsExplicit) return "gesloten";
+
+  // The source question analysis can occasionally misclassify real MC tables
+  // as closed. A verified CV MC kind, a single-letter key and multiple source
+  // options together are stronger evidence for real A-F multiple choice.
+  if (
+    analysis.question_type === "gesloten" &&
+    answer.answer_kind === "meerkeuze" &&
+    /^[A-F]$/i.test(String(answerLetter || "")) &&
+    options.length >= 2
+  ) return "meerkeuze";
+
+  if (analysis.question_type === "gesloten") return "gesloten";
+
   const explicitMultipleChoice =
     analysis.question_type === "meerkeuze" ||
     answer.answer_kind === "meerkeuze" ||
