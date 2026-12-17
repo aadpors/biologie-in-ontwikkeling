@@ -227,3 +227,10 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Regression assertions toegevoegd in `tests/learner-profiles-test.mjs`.
 - Commit(s): `9eb04c843a715b4b783e67fd9a2b88bff3e7764f` (app), `ad31ef7368d2b471dc629400ad455951df5fc81b` (test).
 - Nog uit te voeren: CI resultaat op deze branch-head controleren; echte Supabase/RLS/Auth- en multi-device tests blijven geblokkeerd totdat een geïsoleerde testomgeving beschikbaar is. Productieproject niet gewijzigd.
+
+
+## Late queued write account-isolation guard (2026-12-17)
+- `persistLearnerQuestion()` now checks that its captured learner ID is still the active session immediately before a queued upsert and again after its response. A write that waited in the per-question chain can no longer accidentally send/update UI after an account switch.
+- Added static regression assertions in `tests/learner-profiles-test.mjs`.
+- Commits: app `8ce3ff097c38dac59942f1985449bc93cd95d10a`; tests `2c24a0c992c3dfdba533fc09f3bea57d1121a411`.
+- No production Supabase changes; isolated end-to-end account-switch and network-race tests still required.
