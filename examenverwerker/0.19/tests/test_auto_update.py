@@ -21,6 +21,66 @@ from examenverwerker.auto_update import (
 
 
 class AutomaticUpdateTests(unittest.TestCase):
+
+    def test_updater_refuses_to_downgrade_newer_local_program(self):
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            version_path = root / "examenverwerker" / "__init__.py"
+            version_path.parent.mkdir(parents=True)
+            version_path.write_text('__version__ = "0.21.0"\\n', encoding="utf-8")
+            old_remote = b'__version__ = "0.19.49"\\n'
+            commit_payload = {"sha": "remote-old", "commit": {"tree": {"sha": "tree-old"}}}
+            tree_payload = {"tree": [{
+                "path": "examenverwerker/0.19/examenverwerker/__init__.py",
+                "type": "blob", "sha": _git_blob_sha(old_remote), "size": len(old_remote),
+            }]}
+
+            with patch(
+                "examenverwerker.auto_update._api_json",
+                side_effect=[commit_payload, tree_payload],
+            ), patch(
+                "examenverwerker.auto_update._download_git_blob",
+                return_value=old_remote,
+            ) as download:
+                result = check_and_apply(root)
+
+            self.assertFalse(result["updated"])
+            self.assertTrue(result["version_downgrade_blocked"])
+            self.assertEqual(result["local_version"], "0.21.0")
+            self.assertEqual(result["remote_version"], "0.19.49")
+            self.assertEqual(version_path.read_text(encoding="utf-8"), '__version__ = "0.21.0"\\n')
+            download.assert_called_once()
+
+    def test_updater_accepts_newer_remote_version_and_reuses_verified_blob(self):
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            version_path = root / "examenverwerker" / "__init__.py"
+            version_path.parent.mkdir(parents=True)
+            version_path.write_text('__version__ = "0.20.0"\\n', encoding="utf-8")
+            new_remote = b'__version__ = "0.21.0"\\n'
+            commit_payload = {"sha": "remote-new", "commit": {"tree": {"sha": "tree-new"}}}
+            tree_payload = {"tree": [{
+                "path": "examenverwerker/0.19/examenverwerker/__init__.py",
+                "type": "blob", "sha": _git_blob_sha(new_remote), "size": len(new_remote),
+            }]}
+
+            with patch(
+                "examenverwerker.auto_update._api_json",
+                side_effect=[commit_payload, tree_payload],
+            ), patch(
+                "examenverwerker.auto_update._download_git_blob",
+                return_value=new_remote,
+            ) as download:
+                result = check_and_apply(root)
+
+            self.assertTrue(result["updated"])
+            self.assertEqual(version_path.read_bytes(), new_remote)
+            download.assert_called_once()
+
     def test_browser_runtime_modules_survive_program_rollback(self):
         self.assertIn("examenverwerker/launcher.py", ROLLBACK_BOOTSTRAP_FILES)
         self.assertIn("examenverwerker/browser_sessions.py", ROLLBACK_BOOTSTRAP_FILES)
