@@ -257,9 +257,9 @@ Versies 0.18 en 0.19 gebruiken bewust dezelfde gegevensmap `examenverwerker/data
 
 ## Downloadpakket en normale Windows-update
 
-De portable programmabestanden worden na een geslaagde Windows-startcontrole automatisch gebouwd vanuit `main`. Open de [workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml), kies de meest recente geslaagde run **Examenverwerker 0.19** en download artifact `examenverwerker-<versie>-portable`. Het artifact bevat de programmabestanden en startbestanden, maar geen examenbibliotheek, SQLite-database, synchronisatiegegevens, tokens of lokale instellingen.
+De portable programmabestanden worden na een geslaagde Python-/JavaScript-controle en Windows-startcontrole gebouwd vanuit `bouw/examenverwerker-0.21-erratum-score`. Open de [workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml?query=branch%3Abouw%2Fexamenverwerker-0.21-erratum-score), kies de meest recente geslaagde run **Examenverwerker 0.21** en download exact artifact `examenverwerker-0.21.0-portable`. Het artifact bevat de programmabestanden en startbestanden, maar geen examenbibliotheek, SQLite-database, synchronisatiegegevens, tokens of lokale instellingen.
 
-**Eerste installatie:** pak het ZIP-bestand uit in een eigen, vaste map, bijvoorbeeld `C:\\Examenverwerker\\0.19.41`, en start `start.bat`. Volg daarna de stappen onder *Eerste installatie op Windows* bovenaan dit document. Laat de bestaande installatie en gegevensmap staan totdat de eerste synchronisatie op de nieuwe installatie aantoonbaar volledig is hersteld.
+**Eerste installatie:** pak het ZIP-bestand uit in een eigen, vaste map, bijvoorbeeld `C:\\Examenverwerker\\0.21.0`, en start `start.bat`. Volg daarna de stappen onder *Eerste installatie op Windows* bovenaan dit document. Laat de bestaande installatie en gegevensmap staan totdat de eerste synchronisatie op de nieuwe installatie aantoonbaar volledig is hersteld.
 
 **Bestaande installatie bijwerken:** sluit de Examenverwerker volledig af, pak de programmabestanden uit in de bestaande programmamap en overschrijf de programmabestanden. Verwijder of overschrijf de map `data` niet. Start daarna met `start.bat`.
 
@@ -310,7 +310,7 @@ De Windows-startbestanden halen vóór iedere updatecontrole eerst de actuele up
 
 De updatecontrole wordt uitgevoerd voordat de lokale webserver start. De applicatie wordt dus niet tijdens een actieve examensessie overschreven. Als GitHub niet bereikbaar is, start de laatst geïnstalleerde versie gewoon door. De eerste keer wordt de kleine updater automatisch opgehaald vanuit de openbare repository.
 
-Bij een bestaande 0.19.22-installatie kan de eerste start de updater zelf vernieuwen. Start de app daarna nog een keer: de vernieuwde updater haalt dan ook de HTML-templates op. Bij latere updates worden templates direct meegenomen.
+Bij iedere start wordt eerst de actuele 0.21-updater naar een tijdelijk bestand opgehaald. Pas na een geslaagde download vervangt die de lokale updater. Als de download niet lukt, wordt de oude updater niet uitgevoerd en start de bestaande applicatie zonder update. De nieuwe updater bevat de downgradecontrole en werkt ook HTML-templates bij.
 
 ### Als de analyseknop op een bestaande installatie nog ontbreekt
 
