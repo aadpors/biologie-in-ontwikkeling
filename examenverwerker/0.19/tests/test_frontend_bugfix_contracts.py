@@ -590,3 +590,9 @@ if __name__ == "__main__":
         self.assertIn('if not previous_page or previous_page != following_page:', fragments)
         self.assertIn('if int(item.get("page_number", 0) or 0) == gap["page_number"]', fragments)
         self.assertIn('"page_number": gap["page_number"],', fragments)
+
+
+    def test_multiple_choice_count_panel_is_not_forced_visible_when_hidden(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn('class="analysis-mcq-count" style="display:${question.question_type === \'meerkeuze\' ? \'block\' : \'none\'}"', js)
+        self.assertNotIn('analysis-mcq-count" hidden style="display:block', js)
