@@ -1,4 +1,15 @@
-# Examenverwerker 0.21.2 — gesloten antwoordvormen als tekstvelden
+# Examenverwerker 0.21.3 — dubbele curriculumrubricering havo 2021/2022
+
+## 0.21.3 — huidige en toekomstige examenprogramma's afzonderlijk koppelen
+
+- Havo-examens 2021 en 2022 worden niet langer geblokkeerd door het ontbreken van een afzonderlijke historische taxonomie.
+- Iedere vraag in deze historische examens moet worden gekoppeld aan het huidige examenprogramma havo (CvTE, syllabus havo 2027 versie 2) én afzonderlijk aan het nieuwe SLO-conceptprogramma havo versie 2, met beoogde invoering vanaf schooljaar 2029–2030.
+- De toekomstige lijst bevat uitsluitend CE- en SE-CE-eindtermen uit de officiële SLO-toewijzing. SE-only-eindtermen zijn uitgesloten omdat het om centrale examenvragen gaat.
+- Een gemotiveerde keuze “geen directe koppeling” is toegestaan, maar een lege keuze of ontbrekende motivering blokkeert afronding.
+- De reviewopslag bewaart de twee programma's afzonderlijk. De publicatiebouwer valideert framework-ID's, eindterm, subdomein en CE/SE-toewijzing opnieuw.
+- De bestaande rubriceringen voor havo/vwo 2023–2027 en de historische crosswalk met 691 gecontroleerde records blijven intact.
+- De SLO-versie wordt als concept getoond en opgeslagen; de applicatie presenteert deze niet als definitief vastgesteld examenprogramma.
+
 
 ## 0.21.2 — gesloten antwoordvormen gescheiden van meerkeuze
 

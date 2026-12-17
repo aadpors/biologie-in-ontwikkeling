@@ -1,6 +1,6 @@
-# Examenverwerker 0.21.2 — releasekandidaat
+# Examenverwerker 0.21.3 — releasekandidaat
 
-Deze release brengt de labels-only meerkeuze-editor, veilige automatische updates en expliciete verwerking van onvoorwaardelijke scorecorrecties uit CV-aanvullingen samen. Stap 4 gebruikt voor gesloten vragen gewone bewerkbare antwoordwaarden, zonder A/B-labels. Meerkeuzevragen behouden de bestaande labels-only bediening. De volledige CI, Windows-startcontrole en portable build moeten slagen voordat 0.21.2 als vrijgegeven update wordt aangeboden. Zie de handover voor de actuele validatiestatus.
+Deze release brengt de labels-only meerkeuze-editor, veilige automatische updates en expliciete verwerking van onvoorwaardelijke scorecorrecties uit CV-aanvullingen samen. Stap 4 gebruikt voor gesloten vragen gewone bewerkbare antwoordwaarden, zonder A/B-labels. Meerkeuzevragen behouden de bestaande labels-only bediening. De volledige CI, Windows-startcontrole en portable build moeten slagen voordat 0.21.3 als vrijgegeven update wordt aangeboden. Zie de handover voor de actuele validatiestatus.
 
 ## Enige verwerkingsroute voor BioScope
 
@@ -39,9 +39,18 @@ De docent kiest bij dat fragment expliciet **Onvoorwaardelijke scorecorrectie to
 
 Bij een meerkeuzevraag wordt alleen de laatste antwoordletter vastgelegd, bijvoorbeeld **D** voor A–D. De applicatie vraagt niet om de antwoordtekst of losse inhoud van de opties; die blijft zichtbaar in de originele vraagafbeelding. Gesloten classificatievragen behouden hun afzonderlijke tekstuele antwoordcategorieën.
 
-## Thema- en eindtermrubricering
+## Thema- en curriculumrubricering
 
-Na de aanvullende controles krijgt iedere vraag een verplichte koppeling aan een Bioscope-thema, een concept en een eindterm uit de syllabus die bij niveau en examenjaar hoort. Voor 2023–2026 worden de bestaande gecontroleerde koppelingen bij de eerste start overgezet. Voor andere syllabusjaren wordt uitsluitend een expliciet vastgelegde, gecontroleerde taxonomie gebruikt. Voor nieuwe examens doet de applicatie daarnaast een voorzichtige trefwoordsuggestie op basis van het antwoordmodel en de antwoordopties. Een suggestie wordt zichtbaar als voorstel, nooit als gecontroleerde rubricering. De docent controleert en bevestigt alle vragen; zonder volledige rubricering kan een examen niet worden gepubliceerd. Een ontbrekende taxonomie wordt niet automatisch ingevuld of gegokt.
+Iedere examenvraag krijgt een verplichte, docentgecontroleerde koppeling aan een BioScope-thema en het toepasselijke examenprogramma. De bestaande, expliciete jaar-taxonomieën voor havo/vwo 2023–2027 en de 691 gecontroleerde historische koppelingen blijven ongewijzigd.
+
+Voor historische havo-examens 2021 en 2022 wordt niet langer een niet-bestaande historische taxonomie geëist. Elke vraag wordt afzonderlijk gekoppeld aan:
+
+1. **Het huidige examenprogramma havo vanaf CE 2024**, met de officiële CvTE-syllabus havo 2027, versie 2 (juli 2025), als actuele CE-specificatie.
+2. **Het nieuwe examenprogramma havo met beoogde invoering vanaf 2029**, aan de hand van het SLO-conceptexamenprogramma biologie havo, versie 2 (31 maart 2026).
+
+De SLO-versie is nadrukkelijk een concept en kan nog wijzigen. De keuzelijst voor de toekomstige koppeling bevat uitsluitend de in het raamwerk als CE of SE-CE aangewezen eindtermen. Wanneer een historische vraag niet rechtstreeks bij een van die eindtermen past, kan de docent “geen directe koppeling” kiezen, met een verplichte motivering. Een automatische trefwoordsuggestie is uitsluitend een voorstel voor de huidige syllabus; geen enkele curriculumkoppeling wordt automatisch als gecontroleerd opgeslagen.
+
+De opgeslagen rubricering bewaart beide koppelingen afzonderlijk. De publicatiebouwer controleert de bronidentiteit, eindtermcode, subdomein en CE/SE-toewijzing opnieuw. Zonder volledige controle van beide programma's — of een gemotiveerde keuze dat een directe koppeling ontbreekt — kan het examen niet worden gepubliceerd.
 
 ## Automatische publicatie naar de BioScope-examenoefenmodule
 
@@ -56,7 +65,7 @@ Een nieuw examen wordt niet alleen lokaal verwerkt. Na afronding doorloopt het d
 
 De publicatieworkflow controleert daarnaast iedere 15 minuten of er gewijzigde, volledig gepubliceerde examens klaarstaan. Daardoor wordt een tijdelijke gemiste push alsnog opgepakt. De workflow publiceert nooit onafgeronde of niet-gerubriceerde examens. De bestaande online examendatabase wordt pas vervangen nadat de nieuwe dataset volledig is gevalideerd.
 
-De huidige gecontroleerde set bevat havo en vwo 2023–2026. Voor nieuwe jaren wordt alleen gepubliceerd wanneer voor het betreffende niveau en examenjaar een expliciete syllabus-taxonomie beschikbaar is. De actuele taxonomie bevat 2027; voor een onbekend jaar wordt geen eindterm gegokt.
+De huidige gecontroleerde set bevat havo en vwo 2023–2026. De jaar-taxonomie bevat expliciete syllabi tot en met 2027. Voor historische havo-examens 2021/2022 geldt de afzonderlijke dubbele curriculumkoppeling zoals hierboven beschreven. Voor andere onbekende niveau/jaar-combinaties wordt geen eindterm gegokt.
 
 ## Incrementele analyse
 

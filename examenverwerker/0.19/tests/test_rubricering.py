@@ -134,6 +134,115 @@ class RubriceringTests(unittest.TestCase):
         )
         self.assertEqual(suggestion, {})
 
+    def test_havo_2021_has_dual_current_and_from_2029_programmes(self):
+        response = self.client.get("/api/rubricering/taxonomy?level=havo&year=2021")
+        self.assertEqual(response.status_code, 200, response.text)
+        payload = response.json()
+        self.assertEqual(payload["rubricering_mode"], "dual_programme")
+        self.assertEqual(payload["schemaVersion"], 2)
+        self.assertEqual(payload["current_programme"]["id"], "havo-current-ce-2024")
+        self.assertIn("CvTE", payload["current_programme"]["source"])
+        self.assertEqual(payload["future_programme"]["id"], "slo-havo-concept-v2-2029")
+        self.assertEqual(payload["future_programme"]["status"], "concept")
+        self.assertIn("SLO", payload["future_programme"]["source"])
+        future_terms = payload["future_programme"]["endterms"]
+        self.assertEqual(len(future_terms), 23)
+        self.assertEqual({term["allocation"] for term in future_terms}, {"CE", "SE-CE"})
+        self.assertTrue(all(term["id"].startswith("ET") for term in future_terms))
+
+    def test_havo_2021_question_requires_and_saves_both_programme_reviews(self):
+        exam_id = self.import_exam(year=2021, level="havo")
+        self.prepare_rubric_prerequisites(exam_id)
+        rubric = self.client.get(f"/api/exams/{exam_id}/rubricering")
+        self.assertEqual(rubric.status_code, 200, rubric.text)
+        payload = rubric.json()
+        self.assertEqual(payload["rubricering_mode"], "dual_programme")
+        current_term = next(
+            term for term in payload["endterms"] if term["code"] == "M2"
+        )
+        future_term = next(
+            term for term in payload["future_programme"]["endterms"] if term["id"] == "ET8"
+        )
+        saved = self.client.post(f"/api/exams/{exam_id}/rubricering/review", json={
+            "questions": [{
+                "question_number": 1,
+                "theme": "Stofwisseling en energie",
+                "end": current_term["label"],
+                "concept": current_term["concepts"][0],
+                "future_endterm_id": future_term["id"],
+            }],
+        })
+        self.assertEqual(saved.status_code, 200, saved.text)
+        self.assertTrue(saved.json()["complete"])
+        evidence = main.STORE.get_exam(exam_id)["steps"]["rubricering"]["evidence"]
+        self.assertEqual(evidence["rubricering_mode"], "dual_programme")
+        self.assertEqual(evidence["future_programme_id"], "slo-havo-concept-v2-2029")
+        future_assignment = evidence["questions"][0]["future_programme"]
+        self.assertEqual(future_assignment["status"], "mapped")
+        self.assertEqual(future_assignment["endterm_id"], "ET8")
+        self.assertTrue(future_assignment["reviewed"])
+        completed = self.client.post(f"/api/exams/{exam_id}/steps/rubricering/complete", json={
+            "reviewed": True, "reviewed_all_questions": True,
+        })
+        self.assertEqual(completed.status_code, 200, completed.text)
+
+    def test_havo_2021_allows_documented_no_direct_future_match(self):
+        exam_id = self.import_exam(year=2021, level="havo")
+        self.prepare_rubric_prerequisites(exam_id)
+        taxonomy = self.client.get("/api/rubricering/taxonomy?level=havo&year=2021").json()
+        current_term = next(term for term in taxonomy["endterms"] if term["code"] == "M2")
+        payload = {
+            "questions": [{
+                "question_number": 1,
+                "theme": "Stofwisseling en energie",
+                "end": current_term["label"],
+                "concept": current_term["concepts"][0],
+                "future_endterm_id": "__no_direct_match__",
+                "future_no_match_reason": "De historische opgave toetst een detail dat niet afzonderlijk terugkomt in de geselecteerde CE-eindtermen.",
+            }],
+        }
+        saved = self.client.post(f"/api/exams/{exam_id}/rubricering/review", json=payload)
+        self.assertEqual(saved.status_code, 200, saved.text)
+        self.assertTrue(saved.json()["complete"])
+        future = main.STORE.get_exam(exam_id)["steps"]["rubricering"]["evidence"]["questions"][0]["future_programme"]
+        self.assertEqual(future["status"], "no_direct_match")
+        self.assertTrue(future["reason"])
+
+    def test_havo_2021_no_direct_future_match_requires_a_reason(self):
+        exam_id = self.import_exam(year=2021, level="havo")
+        self.prepare_rubric_prerequisites(exam_id)
+        taxonomy = self.client.get("/api/rubricering/taxonomy?level=havo&year=2021").json()
+        current_term = next(term for term in taxonomy["endterms"] if term["code"] == "M2")
+        saved = self.client.post(f"/api/exams/{exam_id}/rubricering/review", json={
+            "questions": [{
+                "question_number": 1,
+                "theme": "Stofwisseling en energie",
+                "end": current_term["label"],
+                "concept": current_term["concepts"][0],
+                "future_endterm_id": "__no_direct_match__",
+                "future_no_match_reason": "",
+            }],
+        })
+        self.assertEqual(saved.status_code, 200, saved.text)
+        self.assertFalse(saved.json()["complete"])
+        self.assertFalse(saved.json()["questions"][0]["reviewed"])
+
+    def test_havo_2021_rejects_unknown_future_endterm(self):
+        exam_id = self.import_exam(year=2021, level="havo")
+        self.prepare_rubric_prerequisites(exam_id)
+        taxonomy = self.client.get("/api/rubricering/taxonomy?level=havo&year=2021").json()
+        current_term = next(term for term in taxonomy["endterms"] if term["code"] == "M2")
+        response = self.client.post(f"/api/exams/{exam_id}/rubricering/review", json={
+            "questions": [{
+                "question_number": 1,
+                "theme": "Stofwisseling en energie",
+                "end": current_term["label"],
+                "concept": current_term["concepts"][0],
+                "future_endterm_id": "ET999",
+            }],
+        })
+        self.assertEqual(response.status_code, 422)
+
     def test_unknown_syllabus_year_is_not_guessed(self):
         response = self.client.get("/api/rubricering/taxonomy?level=vwo&year=2028")
         self.assertEqual(response.status_code, 404)

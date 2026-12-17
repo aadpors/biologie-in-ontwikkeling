@@ -80,13 +80,46 @@ ROOT = Path(__file__).resolve().parent.parent
 RUBRICERING_TAXONOMY_PATH = ROOT / "rubricering-taxonomy.json"
 
 
-def _load_rubricering_taxonomy(level: str, year: int) -> dict[str, Any] | None:
-    """Lees uitsluitend de syllabus-taxonomie die expliciet voor niveau/jaar is vastgelegd."""
+def _load_rubricering_config(level: str, year: int) -> dict[str, Any] | None:
+    """Laad de gecontroleerde rubriceringsbasis voor niveau en examenjaar.
+
+    Oudere havo-examens (2021 en 2022) worden bewust niet aan een fictieve
+    historische taxonomie gekoppeld. Ze krijgen twee afzonderlijke mappings:
+    het huidige CE-programma en het SLO-conceptprogramma met beoogde invoering
+    vanaf 2029. Alle overige jaren blijven de bestaande jaar-taxonomie gebruiken.
+    """
     try:
-        taxonomy = json.loads(RUBRICERING_TAXONOMY_PATH.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+        data = json.loads(RUBRICERING_TAXONOMY_PATH.read_text(encoding="utf-8"))
+        year_number = int(year)
+    except (OSError, json.JSONDecodeError, TypeError, ValueError):
         return None
-    return taxonomy.get("levels", {}).get(str(level).lower(), {}).get(str(int(year)))
+    level_key = str(level).lower()
+    year_taxonomy = data.get("levels", {}).get(level_key, {}).get(str(year_number))
+    if year_taxonomy:
+        return {
+            "mode": "year_specific",
+            "themes": data.get("themes", []),
+            "current": year_taxonomy,
+            "future": None,
+        }
+    if level_key == "havo" and year_number in {2021, 2022}:
+        frameworks = data.get("programmeFrameworks", {}).get("havo", {})
+        current = frameworks.get("current")
+        future = frameworks.get("from2029")
+        if current and current.get("endterms") and future and future.get("endterms"):
+            return {
+                "mode": "dual_programme",
+                "themes": data.get("themes", []),
+                "current": current,
+                "future": future,
+            }
+    return None
+
+
+def _load_rubricering_taxonomy(level: str, year: int) -> dict[str, Any] | None:
+    """Compatibiliteitshelper voor de bestaande jaargebonden rubricering."""
+    config = _load_rubricering_config(level, year)
+    return config.get("current") if config else None
 
 
 def _suggest_rubricering_assignment(
@@ -193,6 +226,42 @@ def _rubricering_assignment_error(assignment: dict[str, Any], taxonomy: dict[str
     if concept not in set(endterm.get("concepts", [])):
         return "Kies een deelconcept dat bij de geselecteerde eindterm hoort."
     return None
+
+
+def _future_programme_assignment_error(
+    assignment: dict[str, Any] | None, framework: dict[str, Any]
+) -> str | None:
+    """Controleer een docentbevestigde koppeling aan het SLO-conceptprogramma."""
+    if not isinstance(assignment, dict) or assignment.get("reviewed") is not True:
+        return "Controleer ook de koppeling aan het nieuwe examenprogramma."
+    status = assignment.get("status")
+    if assignment.get("source") != framework.get("id"):
+        return "De bron van de koppeling aan het nieuwe programma klopt niet."
+    if status == "no_direct_match":
+        reason = str(assignment.get("reason", "")).strip()
+        if not reason:
+            return "Licht toe waarom er geen directe koppeling aan een nieuwe CE-eindterm is."
+        if len(reason) > 1000:
+            return "De toelichting bij geen directe koppeling is te lang."
+        return None
+    if status != "mapped":
+        return "Kies een nieuwe CE-eindterm of onderbouw dat er geen directe koppeling is."
+    term = next(
+        (item for item in framework.get("endterms", [])
+         if item.get("id") == assignment.get("endterm_id")),
+        None,
+    )
+    if not term:
+        return "De gekozen eindterm uit het nieuwe programma bestaat niet."
+    for field in ("label", "subdomain_code", "subdomain", "allocation"):
+        stored_key = "endterm_label" if field == "label" else field
+        if str(assignment.get(stored_key, "")) != str(term.get(field, "")):
+            return "De opgeslagen nieuwe-programmakoppeling wijkt af van de SLO-bron."
+    if term.get("allocation") not in {"CE", "SE-CE"}:
+        return "Een SE-only-eindterm kan niet als koppeling aan een centrale examenvraag worden gebruikt."
+    return None
+
+
 # De opslag staat buiten de versie-map. Bij de eerste start van 0.17 wordt
 # een bestaande 0.13-opslag automatisch gekopieerd als er nog geen gedeelde
 # gegevensmap bestaat. Daardoor blijven eerder geïmporteerde examens behouden.
@@ -4430,52 +4499,59 @@ def save_answers_review(exam_id: str, payload: dict):
 
 @app.get("/api/rubricering/taxonomy")
 def get_rubricering_taxonomy(level: str, year: int):
-    """Geef alleen de syllabus-taxonomie terug die bij dit examenjaar hoort."""
-    taxonomy = _load_rubricering_taxonomy(level, year)
-    if not taxonomy:
+    """Geef de juiste rubriceringsbasis terug, inclusief beide programma's waar nodig."""
+    config = _load_rubricering_config(level, year)
+    if not config:
         raise HTTPException(
             404,
             f"Er is nog geen gecontroleerde biologie-taxonomie voor {level} {year}.",
         )
-    all_taxonomy = json.loads(RUBRICERING_TAXONOMY_PATH.read_text(encoding="utf-8"))
-    return {
-        "schemaVersion": all_taxonomy.get("schemaVersion", 1),
+    payload = {
+        "schemaVersion": 2,
+        "rubricering_mode": config["mode"],
         "level": level.lower(),
         "year": year,
-        "themes": all_taxonomy.get("themes", []),
-        **taxonomy,
+        "themes": config["themes"],
+        "endterms": config["current"].get("endterms", []),
+        "source": config["current"].get("source"),
+        "source_url": config["current"].get("source_url", config["current"].get("url")),
+        "current_programme": config["current"],
     }
+    if config["future"]:
+        payload["future_programme"] = config["future"]
+    return payload
 
 
 @app.get("/api/exams/{exam_id}/rubricering")
 def get_rubricering(exam_id: str):
-    """Maak de vraaglijst met bestaande rubricering en syllabusopties."""
+    """Maak per vraag de huidige en, indien nodig, toekomstige programma-koppeling."""
     exam = STORE.get_exam(exam_id)
     if not exam:
         raise HTTPException(404, "Examen niet gevonden.")
     metadata = exam.get("metadata", {})
-    taxonomy = _load_rubricering_taxonomy(metadata.get("level", ""), metadata.get("year", 0))
-    if not taxonomy:
+    config = _load_rubricering_config(metadata.get("level", ""), metadata.get("year", 0))
+    if not config:
         raise HTTPException(
             409,
             f"Er is nog geen gecontroleerde biologie-taxonomie voor {metadata.get('level')} {metadata.get('year')}.",
         )
+    taxonomy = config["current"]
     analysis = exam["steps"].get("opgaven_analyse", {}).get("evidence", {}).get("questions", [])
     answers = exam["steps"].get("antwoorden", {}).get("evidence", {}).get("questions", [])
     saved = exam["steps"].get("rubricering", {}).get("evidence", {}).get("questions", [])
     answer_by_number = {item.get("question_number"): item for item in answers}
     saved_by_number = {item.get("question_number"): item for item in saved}
     questions = []
-    all_themes = json.loads(RUBRICERING_TAXONOMY_PATH.read_text(encoding="utf-8")).get("themes", [])
+    all_themes = config["themes"]
     for item in sorted(analysis, key=lambda row: int(row.get("question_number", 0))):
         number = item.get("question_number")
         answer = answer_by_number.get(number, {})
         assignment = saved_by_number.get(number, {})
         suggestion = {}
         if not all(assignment.get(key) for key in ("theme", "end", "concept")):
-            suggestion = _suggest_rubricering_assignment(item, answer, {
-                **taxonomy, "themes": all_themes,
-            }, all_themes)
+            suggestion = _suggest_rubricering_assignment(
+                item, answer, {**taxonomy, "themes": all_themes}, all_themes
+            )
         option_rows = item.get("options")
         if not isinstance(option_rows, list):
             option_rows = []
@@ -4491,40 +4567,52 @@ def get_rubricering(exam_id: str):
             "option_excerpt": option_excerpt[:500],
             "assignment": assignment,
             "suggestion": suggestion,
+            "future_assignment": assignment.get("future_programme", {}),
         })
-    return {
+    payload = {
         "level": metadata.get("level"),
         "year": metadata.get("year"),
         "period": metadata.get("period"),
-        "themes": json.loads(RUBRICERING_TAXONOMY_PATH.read_text(encoding="utf-8")).get("themes", []),
+        "rubricering_mode": config["mode"],
+        "themes": all_themes,
         "endterms": taxonomy.get("endterms", []),
         "source": taxonomy.get("source"),
-        "source_url": taxonomy.get("url"),
+        "source_url": taxonomy.get("source_url", taxonomy.get("url")),
+        "current_programme": taxonomy,
         "questions": questions,
         "reviewed_all_questions": bool(
             exam["steps"].get("rubricering", {}).get("evidence", {}).get("reviewed_all_questions")
         ),
     }
+    if config["future"]:
+        payload["future_programme"] = config["future"]
+    return payload
 
 
 @app.post("/api/exams/{exam_id}/rubricering/review")
 def save_rubricering_review(exam_id: str, payload: dict):
-    """Sla de volledige rubricering als concept op; afronden blijft een aparte actie."""
+    """Sla de huidige en toekomstige rubricering op als controleerbaar concept."""
     exam = STORE.get_exam(exam_id)
     if not exam:
         raise HTTPException(404, "Examen niet gevonden.")
     metadata = exam.get("metadata", {})
-    taxonomy = _load_rubricering_taxonomy(metadata.get("level", ""), metadata.get("year", 0))
-    if not taxonomy:
-        raise HTTPException(409, "Voor dit niveau en examenjaar ontbreekt een gevalideerde syllabus-taxonomie.")
-    analysis = exam["steps"].get("opgaven_analyse", {}).get("evidence", {}).get("questions", [])
+    config = _load_rubricering_config(metadata.get("level", ""), metadata.get("year", 0))
+    if not config:
+        raise HTTPException(409, "Voor dit niveau en examenjaar ontbreekt een gevalideerde rubriceringsbasis.")
+    taxonomy = config["current"]
+    future_framework = config["future"]
     expected = {
-        int(item["question_number"]) for item in analysis
+        int(item["question_number"])
+        for item in exam["steps"].get("opgaven_analyse", {}).get("evidence", {}).get("questions", [])
         if isinstance(item, dict) and isinstance(item.get("question_number"), int)
     }
     submitted = payload.get("questions")
     if not isinstance(submitted, list) or not expected:
         raise HTTPException(422, "De vraaglijst voor de rubricering ontbreekt.")
+    validation_taxonomy = {**taxonomy, "themes": config["themes"]}
+    future_terms = {
+        item.get("id"): item for item in (future_framework or {}).get("endterms", [])
+    }
     cleaned = []
     seen = set()
     for item in submitted:
@@ -4545,18 +4633,49 @@ def save_rubricering_review(exam_id: str, payload: dict):
             "source": "docent-review",
             "reviewed": False,
         }
-        if any((assignment["theme"], assignment["concept"], assignment["end"])):
-            error = _rubricering_assignment_error(assignment, {
-                **taxonomy,
-                "themes": json.loads(RUBRICERING_TAXONOMY_PATH.read_text(encoding="utf-8")).get("themes", []),
-            })
-            if error and all((assignment["theme"], assignment["concept"], assignment["end"])):
-                raise HTTPException(422, f"Vraag {number}: {error}")
-        assignment["reviewed"] = not _rubricering_assignment_error(assignment, {
-            **taxonomy,
-            "themes": json.loads(RUBRICERING_TAXONOMY_PATH.read_text(encoding="utf-8")).get("themes", []),
-        })
+        current_error = _rubricering_assignment_error(assignment, validation_taxonomy)
+        if all((assignment["theme"], assignment["concept"], assignment["end"])) and current_error:
+            raise HTTPException(422, f"Vraag {number}: {current_error}")
+
+        if future_framework:
+            future_id = str(item.get("future_endterm_id", "")).strip()
+            no_match_reason = str(item.get("future_no_match_reason", "")).strip()
+            future_assignment = None
+            if future_id == "__no_direct_match__":
+                future_assignment = {
+                    "status": "no_direct_match",
+                    "reason": no_match_reason,
+                    "source": future_framework["id"],
+                    "reviewed": bool(no_match_reason),
+                }
+            elif future_id:
+                term = future_terms.get(future_id)
+                if not term:
+                    raise HTTPException(422, f"Vraag {number}: onbekende eindterm voor het nieuwe examenprogramma.")
+                future_assignment = {
+                    "status": "mapped",
+                    "endterm_id": term["id"],
+                    "endterm_label": term["label"],
+                    "subdomain_code": term["subdomain_code"],
+                    "subdomain": term["subdomain"],
+                    "allocation": term["allocation"],
+                    "source": future_framework["id"],
+                    "reviewed": True,
+                }
+            else:
+                future_assignment = {
+                    "status": "pending",
+                    "source": future_framework["id"],
+                    "reviewed": False,
+                }
+            assignment["future_programme"] = future_assignment
+            future_error = _future_programme_assignment_error(future_assignment, future_framework)
+        else:
+            future_error = None
+
+        assignment["reviewed"] = current_error is None and future_error is None
         cleaned.append(assignment)
+
     if seen != expected:
         missing = sorted(expected - seen)
         raise HTTPException(422, "De rubricering moet alle vragen bevatten. Nog ontbrekend: " + ", ".join(map(str, missing)))
@@ -4569,11 +4688,19 @@ def save_rubricering_review(exam_id: str, payload: dict):
         "taxonomy_year": metadata.get("year"),
         "taxonomy_level": metadata.get("level"),
         "taxonomy_source": taxonomy.get("source"),
+        "rubricering_mode": config["mode"],
+        "current_programme_id": taxonomy.get("id"),
+        "future_programme_id": future_framework.get("id") if future_framework else None,
+        "future_programme_source": future_framework.get("source") if future_framework else None,
         "source": "docent-review",
     }
     STORE.save_step_draft_preserving_identical_complete(
         exam_id, "rubricering", evidence,
-        identity_fields=("questions", "reviewed_all_questions", "taxonomy_year", "taxonomy_level"),
+        identity_fields=(
+            "questions", "reviewed_all_questions", "taxonomy_year",
+            "taxonomy_level", "rubricering_mode", "current_programme_id",
+            "future_programme_id",
+        ),
     )
     return {"ok": True, **evidence, "complete": complete}
 
@@ -5679,17 +5806,28 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
         if (not previous.get("reviewed_all_questions") or not expected
                 or len(numbers) != len(expected) or set(numbers) != expected
                 or any(not item.get("reviewed") for item in questions)):
-            raise HTTPException(422, "Koppel en controleer een thema, concept en eindterm bij iedere vraag.")
+            raise HTTPException(422, "Controleer bij iedere vraag de huidige én, waar vereist, toekomstige programmakoppeling.")
         metadata = exam.get("metadata", {})
-        taxonomy = _load_rubricering_taxonomy(metadata.get("level", ""), metadata.get("year", 0))
-        if not taxonomy:
-            raise HTTPException(422, "De syllabus-taxonomie voor dit examenjaar ontbreekt.")
-        taxonomy_all = json.loads(RUBRICERING_TAXONOMY_PATH.read_text(encoding="utf-8"))
-        validation_taxonomy = {**taxonomy, "themes": taxonomy_all.get("themes", [])}
+        config = _load_rubricering_config(metadata.get("level", ""), metadata.get("year", 0))
+        if not config:
+            raise HTTPException(422, "De gecontroleerde rubriceringsbasis voor dit examenjaar ontbreekt.")
+        if previous.get("rubricering_mode") != config["mode"]:
+            raise HTTPException(409, "De rubriceringsbasis is gewijzigd; controleer de koppelingen opnieuw.")
+        taxonomy = config["current"]
+        validation_taxonomy = {**taxonomy, "themes": config["themes"]}
         for item in questions:
             error = _rubricering_assignment_error(item, validation_taxonomy)
             if error:
                 raise HTTPException(422, f"Vraag {item.get('question_number')}: {error}")
+        if config["future"]:
+            if previous.get("future_programme_id") != config["future"].get("id"):
+                raise HTTPException(409, "De bron van het nieuwe examenprogramma is gewijzigd; controleer de koppelingen opnieuw.")
+            for item in questions:
+                error = _future_programme_assignment_error(
+                    item.get("future_programme"), config["future"]
+                )
+                if error:
+                    raise HTTPException(422, f"Vraag {item.get('question_number')}: {error}")
     if step_key == "erratum":
         numbers = payload.get("excluded_question_numbers", [])
         expected = set(
