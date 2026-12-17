@@ -388,3 +388,10 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Run `50156974076` op commit `2746b4ea` faalde in learner-regressietest; de overige sitevalidatie, oefensetvalidatie en browser-/praktijktests slaagden.
 - De assertion eiste letterlijk `learnerActivationToken=0`, terwijl de bron de tokenincrement als `++learnerActivationToken` gebruikt. De test checkt nu alleen dat de generatie-token aanwezig is; de daaropvolgende assertions controleren de increment en stale-activation guards.
 - Testfix commit `33c7fa023f287801179b9ac3656fbe909b8dc807`. CI opnieuw controleren. Geen productcode, SQL of productieconfiguratie gewijzigd; PR #69 blijft draft en Auth/RLS/cloud E2E is nog niet uitgevoerd.
+
+
+## CI vervolg: verouderde repository scriptchecks — 17 december 2026
+
+- Actions-run `50166466770` op `a6c1263d` heeft learner-regressietest en alle browser-/praktijktests groen. De validate-job faalt daarna bij `node --check` voor drie scriptpaden die niet bestaan in de huidige branch: `scripts/exam-score-override-utils.mjs`, `scripts/exam-interaction-type-utils.mjs` en `scripts/exam-publish-content.mjs`.
+- Huidige branch-workflow `.github/workflows/validate-site.yml` controleert de aanwezige scripts; de workflow die in de PR-run is uitgevoerd bevat nog de oude extra checks (lijkt de workflowversie van base/main te gebruiken). `main` is niet aangepast. Dit CI-configuratieprobleem moet apart op main worden opgelost of na expliciete toestemming.
+- Geen learner-appcode, migratie of Supabase-configuratie gewijzigd. PR #69 blijft draft. Auth/RLS/cloud E2E blijft open.
