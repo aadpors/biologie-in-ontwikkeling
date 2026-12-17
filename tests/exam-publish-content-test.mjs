@@ -17,6 +17,7 @@ const base = {
 };
 
 const projection = publishedExamContentFor(base);
+assert.equal(projection.publication_logic_revision, 2, "Publication logic changes must invalidate the scheduled rebuild fingerprint.");
 assert.equal(projection.steps.cv_aanvulling?.document_sha256, "abc123");
 assert.equal(projection.steps.erratum?.excluded_question_numbers.length, 0);
 
@@ -33,6 +34,7 @@ assert.notDeepEqual(
 assert.deepEqual(
   publishedExamContentFor({...base, steps: {}}).steps,
   {
+    publication_logic_revision: 2,
     opgaven_analyse: null,
     antwoorden: null,
     relaties: null,
