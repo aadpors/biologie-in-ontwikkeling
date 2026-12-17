@@ -189,3 +189,10 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Review vond dat de cloud-sync 500 ms debounce pas daarna een accountgebonden pending-rij op localStorage zette. Bij tab sluiten/netwerkverlies vóór het aflopen van die timer kon een verse wijziging lokaal in de oefenstate staan, maar nog niet in de herstelqueue voor cloudsync.
 - `queueLearnerProgressSync` schrijft nu direct een snapshot van het antwoord, de zelfscore en het tonen van het antwoordmodel naar de pending queue van de actieve user-ID; alleen de netwerk-upsert blijft 500 ms gedebounced. Daardoor kan een volgende login de wijziging alsnog synchroniseren als de tab vroeg wordt gesloten of de verbinding uitvalt.
 - Statische regressieasserties controleren dat snapshot lokaal vóór de timer wordt gezet en accountgebonden is. Geen echte browser-close/offline E2E-test uitgevoerd.
+
+
+## Uitloggen en lopende sync — review 17 december 2026
+
+- Uitloggen cancelt nu de nog uitgestelde 500ms-sync timers en wacht de reeds gestarte voortgangswrites af voordat de lokale Auth-sessie wordt beëindigd. De lokale accountgebonden pending-queue blijft intact; mislukte of nog niet gesynchroniseerde wijzigingen kunnen dus bij een volgende login opnieuw worden aangeboden.
+- De handler controleert na het wachten of hetzelfde leerlingprofiel nog actief is, en gebruikt `signOut({scope:"local"})` zodat alleen de huidige browser-/apparaatsessie wordt beëindigd. Foutmeldingen tijdens uitloggen worden afgehandeld en de knop wordt altijd weer vrijgegeven.
+- Statische regressieasserties toegevoegd voor timerannulering, writes afwachten, sessie-ID-check en lokale sign-out. Dit is geen echte Supabase/Auth E2E-test.
