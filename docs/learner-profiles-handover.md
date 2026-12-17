@@ -418,3 +418,12 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Totale workflow blijft rood door de eerder beschreven stale `node --check`-lijst uit de base-workflow: `scripts/exam-score-override-utils.mjs` ontbreekt in de branch en geeft `MODULE_NOT_FOUND`. Dit staat los van de leerlingprofielwijzigingen. Niet op main aangepast.
 - Aanvullende review: create/delete Edge Functions, SQL grants/RLS, PIN/code generatie, signup-IP-cap en voortgangsqueue gecontroleerd op source-niveau. Geen nieuwe concrete fout gevonden; echte Auth/JWT/RLS/database- en cross-device E2E blijven onbeproefd.
 - Geen productieconfiguratie of migratie uitgevoerd. PR #69 blijft draft/open.
+
+
+## CI op handover-head 4376fd3 — 17 december 2026
+
+- Actions-run [50171349147](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50171349147) op exacte branch-head `4376fd3f04e5dcf0ba8bdeceac6495afd0a25b1f`: learner-regressietest **success**; websitevalidatie, oefensetvalidatie, homepage-, admin-, practice- en Examenverwerker-browserchecks **success**.
+- Totale workflow **failure** in stap `node --check scripts/exam-score-override-utils.mjs`: dat bestand ontbreekt in deze PR-branch. De daarna volgende checks werden overgeslagen.
+- De actuele branchversie van `.github/workflows/validate-site.yml` bevat alleen syntaxchecks op `scripts/build-examenoefenen-data.mjs` en `scripts/exam-erratum-utils.mjs`, niet de drie verouderde scriptpaden. De PR-run voert dus kennelijk de workflowdefinitie van de base-branch `main` uit. Dit is een workflow-/branchvalidatieprobleem, geen learner-test failure. `main` blijft onaangepast; fix pas na expliciete toestemming.
+- Huidige branch-head op dit moment: `4376fd3f04e5dcf0ba8bdeceac6495afd0a25b1f`. PR #69 open/draft; geen merge of productie-Supabase-wijziging.
+- Functionele beperking blijft: geen geïsoleerde Supabase-testomgeving beschikbaar, dus echte Auth-, JWT-, PostgreSQL/RLS- en cross-device/offline-sync-E2E zijn niet aangetoond.
