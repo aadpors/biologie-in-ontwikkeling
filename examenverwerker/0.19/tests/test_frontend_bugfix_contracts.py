@@ -511,17 +511,19 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("detect_closed_answer_options(text)", backend)
         self.assertIn("def detect_closed_answer_options", analysis)
 
-    def test_closed_question_options_are_visible_and_reviewed(self):
+    def test_closed_question_options_use_plain_editable_values_and_never_a_b_labels(self):
         js = APP_JS.read_text(encoding="utf-8")
-        # Gesloten antwoordalternatieven gebruiken dezelfde bewerkbare
-        # optiegegevens als meerkeuze, maar hebben een eigen uitleg in de UI.
-        self.assertIn("['meerkeuze', 'gesloten'].includes(question.question_type)", js)
-        self.assertIn("!['meerkeuze', 'gesloten'].includes(input.value)", js)
-        self.assertIn("Gesloten antwoordalternatieven", js)
-        self.assertIn("type === 'gesloten' && options.length > 0", js)
-        # De wijziging van vraagtype verbergt of vervangt geen bestaande opties.
-        self.assertIn("optionState.get(number)", js)
-        self.assertIn("Bestaande, eventueel handmatig aangepaste opties blijven in optionState.", js)
+        # Gesloten antwoordvormen hebben hun eigen tekstlijst, los van MC-labels.
+        self.assertIn("closedAnswerOptionState", js)
+        self.assertIn('data-closed-answer-option="${questionNumber}"', js)
+        self.assertIn("Gesloten antwoordvorm:", js)
+        self.assertIn("closed_answer_options:closedAnswerOptions", js)
+        self.assertNotIn('class="analysis-option-letter">${option.letter}', js)
+        self.assertNotIn("type === 'gesloten' && options.length > 0", js)
+        # Echte meerkeuze gebruikt nog steeds het bestaande A-Z-aantalveld.
+        self.assertIn("Laatste optie (A–Z)", js)
+        self.assertIn("questionType === 'meerkeuze'", js)
+        self.assertIn("({letter:option.letter})", js)
 
     def test_stitched_scroll_sync_uses_document_fragment_anchors_not_percentages(self):
         js = APP_JS.read_text(encoding="utf-8")
