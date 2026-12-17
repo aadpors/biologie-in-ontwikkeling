@@ -336,3 +336,5 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Statische regressieassertie toegevoegd in commit `80ad52a7333bb7d517f04955f5e9e53f9b500b69`.
 - De vorige learner CI-run `50126400128` was geannuleerd en valideerde de feature niet. De actuele branch-head na deze reviewwijzigingen moet opnieuw volledig door Actions worden gevalideerd; succes is nog niet vastgesteld.
 - PR #69 blijft open/draft. `main` en productie-Supabase zijn niet aangepast.
+
+- De CI op commit `3d4977f` haalde alle site-, oefenset- en vier browser/praktijkchecks, maar de learner-test stopte op een syntaxfout in de nieuw toegevoegde assert (literal `\\n` in testbron). Deze testregel is hersteld in `04b6f0d7359a9ea2bbdef3111204b3ce21f713e2`; opnieuw uitvoeren is noodzakelijk. De mislukking was in de regressietest zelf, niet een runtime- of Auth-integratiefout.
