@@ -52,7 +52,7 @@ main{padding:38px 0 70px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:
 <p class="muted">Aangemeld als <span id="admin-user"></span>. De Examenverwerker blijft de enige verwerkingsroute; de beheerpagina heeft geen upload-, inventarisatie- of verwerkingsfuncties.</p>
 <div class="download-row">
 <div><strong id="package-version">Actuele Examenverwerker</strong><small id="package-status">Nieuwste gecontroleerde portable build wordt opgezocht…</small><small>Windows · portable · geen examendata of synchronisatietokens inbegrepen</small></div>
-<a id="package-link" class="module-link" href="https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml" target="_blank" rel="noopener noreferrer">Open downloadpagina</a>
+<a id="package-link" class="module-link" href="https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml?query=branch%3Abouw%2Fexamenverwerker-0.21-erratum-score" target="_blank" rel="noopener noreferrer">Open downloadpagina</a>
 </div>
 <div class="side-note">Het downloadpakket bevat alleen de programmabestanden. Je bestaande installatie, lokale database, examens en synchronisatiegegevens worden niet vervangen door het downloaden. De download wordt rechtstreeks als ZIP-bestand aangeboden. Het artifact is tijdelijk beschikbaar via GitHub Actions.</div>
 <div class="actions"><button class="btn secondary" id="refresh-dashboard" type="button">Dashboard verversen</button><button class="btn secondary" id="signout-button" type="button">Uitloggen</button></div>
@@ -89,7 +89,7 @@ const SUPABASE_URL = "https://xhlkjruauimxrjyvqiac.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt";
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
 const $ = id => document.getElementById(id);
-const WORKFLOW_API = "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml/runs?per_page=12&branch=main";
+const WORKFLOW_API = "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml/runs?per_page=12&branch=bouw%2Fexamenverwerker-0.21-erratum-score";
 const WORKFLOW_PAGE = "https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml";
 function message(text,kind=""){const el=$("message");el.textContent=text;el.className="message show"+(kind?" "+kind:"");}
 function dashboardMessage(text,kind=""){const el=$("dashboard-message");el.textContent=text;el.className="message show"+(kind?" "+kind:"");}
@@ -105,7 +105,7 @@ async function loadPackage(){
     const response=await fetch(WORKFLOW_API,{headers:{Accept:"application/vnd.github+json"}});
     if(!response.ok)throw new Error("GitHub API "+response.status);
     const payload=await response.json();
-    const runs=(payload.workflow_runs||[]).filter(run=>run.status==="completed"&&run.conclusion==="success"&&run.head_branch==="main");
+    const runs=(payload.workflow_runs||[]).filter(run=>run.status==="completed"&&run.conclusion==="success"&&run.head_branch==="bouw/examenverwerker-0.21-erratum-score");
     for(const run of runs){
       const artifactResponse=await fetch("https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/runs/"+run.id+"/artifacts",{headers:{Accept:"application/vnd.github+json"}});
       if(!artifactResponse.ok)continue;
