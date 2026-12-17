@@ -628,6 +628,22 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("Laatste optie (A–Z)", js)
 
 
+    def test_option_review_state_is_initialized_and_restored_before_step_five_save(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("const optionState = new Map(result.questions.map")
+        end = js.index("const closedDetectionRequest", start)
+        setup = js[start:end]
+
+        # Stap 5 gebruikt deze set in de eventhandlers én in collect(). De
+        # set moet dus bij het openen bestaan en eerder opgeslagen handmatige
+        # correcties herstellen voordat een docent opnieuw opslaat.
+        self.assertIn("const optionReviewState = new Set(", setup)
+        self.assertIn("question.options_reviewed === true", setup)
+        self.assertIn("Number(question.question_number)", setup)
+        self.assertIn("options_reviewed:optionReviewState.has(number)", js)
+        self.assertLess(setup.index("const optionState"), setup.index("const optionReviewState"))
+
+
 if __name__ == "__main__":
     unittest.main()
 
