@@ -102,7 +102,7 @@ class CvSupplementReplacementTests(unittest.TestCase):
         )
         result = replace_cv_comment_block(original, supplement)
         self.assertTrue(result.startswith(original))
-        self.assertIn("Opmerkingen (vervangen volgens de CV-aanvulling)", result)
+        self.assertEqual(result.count("Opmerkingen"), 1)
         self.assertIn("Een alternatieve formulering ook goed rekenen.", result)
         self.assertNotIn("Administratieve tekst", result)
 
