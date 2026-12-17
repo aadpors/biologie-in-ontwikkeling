@@ -4,7 +4,7 @@
   "exam_count": 18,
   "reviewed_exam_count": 18,
   "holdout_candidate_count": 0,
-  "feedback_record_count": 250,
+  "feedback_record_count": 251,
   "exams": [
     {
       "exam_key": "02bc2c7b77e88f1a4a02",
@@ -288799,8 +288799,88 @@
             "reviewed_all_pages": true
           }
         },
-        "supplement_starts": {
+        "supplement_fragments": {
           "status": "pending"
+        },
+        "supplement_starts": {
+          "status": "complete",
+          "evidence": {
+            "candidates": [
+              {
+                "id": "manual-cb694808-d0fe-463c-9911-48f56b8a91c5",
+                "question_number": 25,
+                "page_index": 0,
+                "text": "25",
+                "pdf_bbox": [
+                  204.01,
+                  489.86,
+                  216.53,
+                  502.11
+                ],
+                "preview_bbox": [
+                  275.57,
+                  661.49,
+                  292.48,
+                  678.03
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false
+              },
+              {
+                "id": "manual-079c3d57-f8ec-4cbd-922b-269df90aba66",
+                "question_number": 29,
+                "page_index": 1,
+                "text": "29",
+                "pdf_bbox": [
+                  210.43,
+                  44.72,
+                  222.95,
+                  56.98
+                ],
+                "preview_bbox": [
+                  284.24,
+                  60.39,
+                  301.15,
+                  76.94
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false
+              },
+              {
+                "id": "manual-fa1a84a9-6fd5-4021-9402-3cf663d9e3f3",
+                "question_number": 22,
+                "page_index": 0,
+                "text": "22",
+                "pdf_bbox": [
+                  204.01,
+                  301.34,
+                  216.53,
+                  313.59
+                ],
+                "preview_bbox": [
+                  275.57,
+                  406.92,
+                  292.48,
+                  423.46
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false
+              }
+            ],
+            "accepted_count": 3,
+            "rejected_count": 0,
+            "duplicate_question_numbers": [],
+            "reviewed": true,
+            "document_sha256": "74f4c28a2c24502796a4a11d07f62d554c70a13135c9cd2f29d0604be574bb2c",
+            "detector_version": "0.18",
+            "reviewed_all_pages": true
+          }
         },
         "uitwerk_fragments": {
           "status": "complete",
@@ -288817,7 +288897,7 @@
           }
         }
       },
-      "reviewed_step_count": 8,
+      "reviewed_step_count": 9,
       "reviewed_steps": [
         "cv_fragments",
         "cv_starts",
@@ -288825,6 +288905,7 @@
         "opgaven_analyse",
         "opgaven_fragments",
         "opgaven_starts",
+        "supplement_starts",
         "uitwerk_fragments",
         "uitwerk_starts"
       ],
@@ -675116,6 +675197,61 @@
       },
       "record_key": "b59ca4f9a31f07cd3d71",
       "reviewed_at": "2026-12-17 21:00:23",
+      "revision": 1
+    },
+    {
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "stage": "question_starts:aanvulling_correctievoorschrift",
+      "source_sha256": "74f4c28a2c24502796a4a11d07f62d554c70a13135c9cd2f29d0604be574bb2c",
+      "automatic": {
+        "candidate_count": 3
+      },
+      "accepted": {
+        "examples": [
+          {
+            "accepted": true,
+            "features": {
+              "form": "manual",
+              "x_band": "0.35",
+              "y_zone": "body",
+              "font_band": "small",
+              "duplicate": "no"
+            },
+            "question_number": 25,
+            "source": "manual"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "manual",
+              "x_band": "0.35",
+              "y_zone": "top",
+              "font_band": "small",
+              "duplicate": "no"
+            },
+            "question_number": 29,
+            "source": "manual"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "manual",
+              "x_band": "0.35",
+              "y_zone": "body",
+              "font_band": "small",
+              "duplicate": "no"
+            },
+            "question_number": 22,
+            "source": "manual"
+          }
+        ]
+      },
+      "summary": {
+        "labelled_examples": 3,
+        "reviewed_by_user": true
+      },
+      "record_key": "719a9ef8ef598c74cdf9",
+      "reviewed_at": "2026-12-17 21:14:06",
       "revision": 1
     },
     {
