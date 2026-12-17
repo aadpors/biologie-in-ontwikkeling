@@ -30,7 +30,7 @@ class CvSupplementReplacementTests(unittest.TestCase):
         result = replace_cv_comment_block(original, supplement)
         self.assertIn("de CRISPR-Cas-locus op de juiste plaats aanwijzen 1", result)
         self.assertIn("de rol van het DNA benoemen 1", result)
-        self.assertNotIn("dit niet goed rekenen.\n\n", result)
+        self.assertEqual(result.count("dit niet goed rekenen."), 1)
         self.assertIn("Als de kandidaat bij 1 en/of 3 CRISPR-DNA noteert, dit goed rekenen.", result)
         self.assertEqual(result.count("Opmerkingen"), 1)
         self.assertNotIn("Op pagina 8", result)
@@ -42,16 +42,24 @@ class CvSupplementReplacementTests(unittest.TestCase):
             "een juiste berekening van het solaninegehalte 1\n"
             "een passende conclusie 1\n"
             "Opmerking\n"
-            "Als de kandidaat uitgaat van koken/bakken, het tweede scorepunt niet toekennen."
+            "Als de kandidaat uitgaat van het niet goed wegsnijden van groene delen of van het door "
+            "koken/bakken/frituren van de aardappels verminderen van het solaninegehalte, het "
+            "tweede scorepunt niet toekennen."
         )
         supplement = (
             "Op pagina 9, bij vraag 25 moet\n"
             "Opmerking\n"
-            "Als de kandidaat uitgaat van koken/bakken, het tweede scorepunt niet toekennen.\n"
+            "Als de kandidaat uitgaat van het niet goed wegsnijden van groene delen of van het door "
+            "koken/bakken/frituren van de aardappels verminderen van het solaninegehalte, het "
+            "tweede scorepunt niet toekennen.\n"
             "vervangen worden door:\n"
             "Opmerkingen\n"
-            "Als de kandidaat uitgaat van het niet goed wegsnijden van groene delen, het tweede scorepunt niet toekennen.\n"
-            "Als de kandidaat een juiste berekening maakt en een passende conclusie geeft, het tweede scorepunt toekennen.\n"
+            "Als de kandidaat uitgaat van het niet goed wegsnijden van groene delen of van het door "
+            "koken/bakken/frituren van de aardappels verminderen van het solaninegehalte, het "
+            "tweede scorepunt niet toekennen.\n"
+            "Als de kandidaat een juiste berekening maakt van de hoeveelheid solanine in een "
+            "bepaalde hoeveelheid aardappels, en een daarbij passende conclusie geeft, het "
+            "tweede scorepunt toekennen.\n"
             "en\n"
             "Op pagina 10, bij vraag 29 moet ..."
         )
@@ -59,7 +67,7 @@ class CvSupplementReplacementTests(unittest.TestCase):
         self.assertIn("een juiste berekening van het solaninegehalte 1", result)
         self.assertIn("een passende conclusie 1", result)
         self.assertIn("het tweede scorepunt toekennen.", result)
-        self.assertNotIn("het tweede scorepunt niet toekennen.\n\n", result)
+        self.assertEqual(result.count("het tweede scorepunt niet toekennen."), 1)
         self.assertNotIn("Op pagina 10", result)
 
     def test_vwo_2021_question_29_adds_third_comment_without_losing_rubric(self):
