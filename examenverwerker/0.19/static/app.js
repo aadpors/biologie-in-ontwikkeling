@@ -3437,6 +3437,15 @@ async function renderQuestionAnalysisStage() {
       const consecutive = labels === 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.slice(0, labels.length);
       return [Number(question.question_number), question.question_type === 'meerkeuze' && !consecutive ? [] : options];
     }));
+    // Herstel eerder expliciet aangepaste optielijsten uit de opgeslagen
+    // review. Zo kan een nieuwe herkenningsaanroep ze na heropenen niet
+    // ongemerkt vervangen. De set wordt verder gevuld bij handmatige edits.
+    const optionReviewState = new Set(
+      result.questions
+        .filter(question => question.options_reviewed === true)
+        .map(question => Number(question.question_number))
+        .filter(Number.isInteger)
+    );
     // Zodra de docent de antwoordoptielijst zelf wijzigt, bewaren we die
     // lijst als expliciete keuze. Anders kan een verwijderde OCR-optie bij
     // het heropenen ongemerkt opnieuw verschijnen.
