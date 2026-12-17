@@ -6,7 +6,7 @@ concurrency:
 
 on:
   push:
-    branches: [main, 'bouw/examenoefenen-v13-brondata-clean', 'ontwikkeling/bioscope-v11-geintegreerd', 'release/examenverwerker-0.19.39']
+    branches: [main, 'bouw/examenoefenen-v13-brondata-clean', 'ontwikkeling/bioscope-v11-geintegreerd', 'release/examenverwerker-0.19.39', 'feature/leerlingprofielen-voortgang']
     paths:
       - 'index.html'
       - 'bibliotheek.html'
@@ -28,6 +28,9 @@ on:
       - 'scripts/validate-teacher-assessments.mjs'
       - 'supabase/migrations/**'
       - 'supabase/functions/**'
+      - 'supabase/config.toml'
+      - 'tests/learner-profiles-test.mjs'
+      - 'docs/learner-profiles-handover.md'
       - 'docs/exam-management.md'
       - 'scripts/extract-mcq-questions.py'
       - 'scripts/trim-question-image-edges.py'
