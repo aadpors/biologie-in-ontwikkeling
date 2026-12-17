@@ -657,7 +657,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
     def test_fragment_review_hides_unused_description_and_numeric_boundary_fields(self):
         js = APP_JS.read_text(encoding="utf-8")
         start = js.index("async function renderStitchedOpgavenStage")
-        end = js.index("async function renderCvSupplementStage", start)
+        end = js.index("async function renderQuestionFragmentsStage", start)
         editor = js[start:end]
         self.assertNotIn('id="fragmentLabel"', editor)
         self.assertNotIn('id="fragmentTop"', editor)
