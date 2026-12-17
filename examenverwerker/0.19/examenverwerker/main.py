@@ -46,7 +46,8 @@ from .cv_supplement import (
     build_supplement_fragment_feedback, detect_unconditional_score_overrides,
     score_override_covers_fragment,
 )
-from .context_detection import generate_context_candidates, validate_context_review
+from .context_detection import (generate_context_candidates, validate_context_review,
+                                 _page_starts_new_context, assign_context_group_question_numbers)
 from .storage import Store, resolve_shared_data_root
 from .visual_boundary_audit import (
     build_visual_boundary_audit,
@@ -2820,6 +2821,62 @@ def save_question_fragment_review(exam_id: str, payload: dict):
     return _save_document_fragment_review(exam_id, "opgaven", payload)
 
 
+
+def _stitched_context_selection_starts_new_group(
+    pdf: fitz.Document,
+    page_metadata: list[dict[str, Any]],
+    selection: dict[str, Any],
+) -> bool:
+    """Herken een nieuwe contextgroeptitel in de bronpagina van een stitchfragment.
+
+    De coördinaten worden op exact dezelfde manier terugvertaald als bij
+    tekstextractie uit de lange afbeelding. Dit is alleen een inhoudelijk
+    groepsanker; de opgeslagen pixelgrenzen worden hier nooit aangepast.
+    """
+    top = float(selection.get("top", 0))
+    bottom = float(selection.get("bottom", 0))
+    page_info = next(
+        (
+            item for item in page_metadata
+            if min(bottom, float(item.get("bottom", 0)))
+            > max(top, float(item.get("top", 0)))
+        ),
+        None,
+    )
+    if page_info is None:
+        return False
+
+    page_number = int(page_info.get("page_number", 0) or 0)
+    if not 1 <= page_number <= pdf.page_count:
+        return False
+    overlap_top = max(top, float(page_info["top"]))
+    overlap_bottom = min(bottom, float(page_info["bottom"]))
+    if overlap_bottom <= overlap_top:
+        return False
+
+    rendered_width = max(1.0, float(page_info.get("render_width", 1)))
+    stitched_width = max(1.0, float(page_info.get("stitched_width", rendered_width)))
+    resize_factor = stitched_width / rendered_width
+    local_y0 = (overlap_top - float(page_info["top"])) / resize_factor
+    local_y1 = (overlap_bottom - float(page_info["top"])) / resize_factor
+    crop_pixels = page_info.get("crop_pixels", [0, 0, 0, 0])
+    crop_top = float(crop_pixels[1])
+    render_y0 = local_y0 + crop_top
+    render_y1 = local_y1 + crop_top
+    source_width = max(1.0, float(page_info.get("source_width", 1)))
+    actual_render_scale = rendered_width / source_width
+    source_height = float(page_info.get("source_height", 0))
+    pdf_y0 = max(0.0, render_y0 / actual_render_scale)
+    pdf_y1 = min(source_height, render_y1 / actual_render_scale)
+    if pdf_y1 <= pdf_y0:
+        return False
+
+    page = pdf[page_number - 1]
+    clip = fitz.Rect(0, pdf_y0, page.rect.width, pdf_y1)
+    extracted = page.get_text("text", clip=clip, sort=True).strip()
+    return _page_starts_new_context(page, clip, extracted)
+
+
 def _repair_automatic_context_links(selections: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Herstel oude automatische contextkoppelingen bij het laden van stap 3.
 
@@ -3035,6 +3092,25 @@ def get_stitched_opgaven(exam_id: str):
             selection["context_title"] = _context_title_for_selection(
                 source, metadata.get("pages", []), selection
             )
+
+    # Bepaal contextgroepgrenzen aan de hand van echte koppen in de
+    # oorspronkelijke PDF. Een vervolgfragment zonder nieuwe kop erft de
+    # vraagreeks van de eerste context, ook wanneer het op een volgende
+    # pagina staat. Alleen de vraagkoppelingen veranderen; top/bottom blijven
+    # exact de door de detector of docent vastgelegde pixelgrenzen.
+    if displayed_baseline:
+        with fitz.open(source) as source_pdf:
+            new_context_group_ids = {
+                str(item.get("id") or "")
+                for item in displayed_baseline
+                if item.get("type") == "context"
+                and _stitched_context_selection_starts_new_group(
+                    source_pdf, metadata.get("pages", []), item
+                )
+            }
+        displayed_baseline = assign_context_group_question_numbers(
+            displayed_baseline, new_context_group_ids
+        )
 
     if not saved_selections:
         proposed_for_screen = [dict(item) for item in displayed_baseline]
