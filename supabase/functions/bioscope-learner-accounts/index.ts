@@ -83,7 +83,8 @@ Deno.serve(async req => {
         createdUser = { id: data.user.id };
         break;
       }
-      if (!String(error?.message || "").toLowerCase().includes("already")) {
+      const duplicateEmail = error?.code === "email_exists" || /user already registered|email already exists/i.test(String(error?.message || ""));
+      if (!duplicateEmail) {
         return json({ error: "Het leerlingprofiel kon niet worden aangemaakt. Probeer het opnieuw." }, 500, origin);
       }
     }
