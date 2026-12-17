@@ -1,5 +1,14 @@
 # Examenverwerker 0.21.3 — dubbele curriculumrubricering havo 2021/2022
 
+## 0.21.3 — contextgroepen, fragmentselectie en CV-aanvullingen
+
+- Contextfragmenten die dezelfde context voortzetten delen voortaan de vraagnummers van de eerste context tot de volgende daadwerkelijk herkende contextgroeptitel. De koppeling loopt ook door over PDF-paginagrenzen.
+- De fysieke uitsneden blijven per bronpagina begrensd. De nieuwe groepslogica wijzigt uitsluitend question_numbers; top en bottom blijven ongewijzigd.
+- In de fragmenteditor zijn de ongebruikte velden Omschrijving, Bovengrens en Ondergrens verwijderd. De bestaande visuele selectie en het verslepen van fragmentgrenzen blijven beschikbaar; technische grensgegevens blijven server-side beschikbaar.
+- Stap 8 toont het oorspronkelijke correctievoorschrift en een eventuele CV-aanvulling als afzonderlijke brondocumenten, inclusief eigen bestandsnaam.
+- CV-aanvullingen met een expliciete instructie om Opmerking(en) te vervangen, vervangen alleen het opmerkingenblok. De oorspronkelijke beoordelingscriteria en scorepunten blijven behouden. Voor VWO 2021 tijdvak 1 zijn vraag 22, 25 en 29 afgedekt met regressietests.
+- De detectie- en leerbestanden zijn vergeleken met de 0.21.2-basis. De automatische grensalgoritmen zijn niet aangepast in deze wijziging.
+
 ## 0.21.3 — huidige en toekomstige examenprogramma's afzonderlijk koppelen
 
 - Havo-examens 2021 en 2022 worden niet langer geblokkeerd door het ontbreken van een afzonderlijke historische taxonomie.
