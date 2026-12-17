@@ -176,6 +176,15 @@ assert.match(signInSource,/const signedInUserId=learnerUserId/,"Guest merge afte
 assert.match(signInSource,/learnerUserId!==signedInUserId/,"Guest merge completion must not use an undefined or stale user variable when validating the active session");
 assert.doesNotMatch(signInSource,/learnerUserId!==user\.id/,"Sign-in flow must not reference the out-of-scope user variable after activation");
 
+
+assert.match(deleteEdge,/\.eq\("user_id", user\.id\)/,"Deletion must look up the profile belonging to the JWT-authenticated user");
+assert.match(deleteEdge,/ADMIN\.auth\.admin\.deleteUser\(user\.id\)/,"Deletion must target only the authenticated user resolved by Auth getUser");
+assert.match(deleteEdge,/if \(userError \|\| !user\)/,"Deletion must reject invalid or expired bearer tokens before privileged actions");
+assert.match(deleteEdge,/user\.is_anonymous \|\| user\.app_metadata\?\.bioscope_account_type !== "learner"/,"Deletion must reject anonymous sessions and non-learner account types");
+assert.match(deleteEdge,/\["admin", "teacher"\]\.includes/,"Deletion must reject admin and teacher accounts even if a learner marker is present");
+assert.doesNotMatch(deleteEdge,/req\.json\(\)/,"Deletion must not accept a client-supplied user ID or target account payload");
+assert.doesNotMatch(deleteEdge,/json\([^\n]*user\.id/,"Deletion responses must not disclose the authenticated user ID");
+
 console.log("Learner profiles: UI, module syntax, RLS isolation and account provisioning checks passed.");
 
 assert.match(html,/learnerActivationToken=0/,"Concurrent learner activation must use a generation token");
