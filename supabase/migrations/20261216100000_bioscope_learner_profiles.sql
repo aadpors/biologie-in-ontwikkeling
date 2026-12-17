@@ -50,7 +50,7 @@ create table if not exists public.bioscope_learner_profiles (
 create table if not exists public.bioscope_learner_progress (
   user_id uuid not null references auth.users(id) on delete cascade,
   question_id text not null check (char_length(question_id) between 1 and 180),
-  answer jsonb not null default '{}'::jsonb,
+  answer jsonb not null default '{}'::jsonb check (pg_catalog.jsonb_typeof(answer) = 'object' and pg_catalog.octet_length(answer::text) <= 16384),
   self_score smallint check (self_score is null or self_score between 0 and 100),
   answer_model_revealed boolean not null default false,
   updated_at timestamptz not null default now(),
