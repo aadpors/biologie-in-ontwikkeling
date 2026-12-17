@@ -41,8 +41,10 @@ from .question_analysis import (analyse_questions, detect_closed_answer_form,
                                 build_question_analysis_feedback)
 from .answer_detection import (analyse_answers, detect_cv_max_points, validate_answer_review,
                                build_answer_review_feedback)
-from .cv_supplement import (analyse_supplement, validate_supplement_review,
-                           build_supplement_fragment_feedback)
+from .cv_supplement import (
+    analyse_supplement, validate_supplement_review,
+    build_supplement_fragment_feedback, detect_unconditional_score_overrides,
+)
 from .context_detection import generate_context_candidates, validate_context_review
 from .storage import Store, resolve_shared_data_root
 from .visual_boundary_audit import (
@@ -3945,8 +3947,22 @@ def get_cv_supplement(exam_id: str):
         by_id = {item.get("selection_id"): item for item in decisions}
         for fragment in result["fragments"]:
             fragment["question_numbers"] = sorted(set(fragment["question_numbers"]))
+            # Herken de correctieregel uitsluitend binnen het goedgekeurde
+            # vraagfragment. Een regel op dezelfde pagina voor een andere
+            # vraag mag nooit aan deze vraag worden gekoppeld.
+            candidates = detect_unconditional_score_overrides(
+                fragment.get("extracted_text", "")
+            )
+            valid_numbers = set(fragment["question_numbers"])
+            fragment["suggested_score_overrides"] = [
+                item for item in candidates if item["question_number"] in valid_numbers
+            ]
             decision = by_id.get(fragment.get("selection_id"), {})
-            fragment.update({key: decision[key] for key in ("action", "reviewed") if key in decision})
+            fragment.update({
+                key: decision[key]
+                for key in ("action", "reviewed", "score_overrides")
+                if key in decision
+            })
     else:
         result["fragments"] = []
     return result
@@ -3982,16 +3998,38 @@ def save_cv_supplement_review(exam_id: str, payload: dict):
             raise HTTPException(422, "Een beslissing verwijst naar een onbekend aanvullingsfragment.")
         source = expected_by_id[item["selection_id"]]
         action = item.get("action")
-        if action not in {"toevoegen", "vervangen", "handmatig", "negeren"}:
+        if action not in {"toevoegen", "vervangen", "handmatig", "negeren", "score_override"}:
             raise HTTPException(422, "Kies per fragment een geldige verwerkingsactie.")
         numbers = source.get("question_numbers", [])
         unknown_numbers = set(numbers) - opgaven_numbers
         if unknown_numbers:
             raise HTTPException(422, "CV-aanvullingsfragment verwijst naar onbekende examenvragen: " + str(sorted(unknown_numbers)))
+        score_overrides = []
+        if action == "score_override":
+            # De browser stuurt alleen de gekozen actie. De scorebedragen en
+            # vraagkoppeling worden opnieuw uit de gehashte bronuitsnede gelezen.
+            candidates = source.get("suggested_score_overrides", [])
+            score_overrides = [
+                candidate for candidate in candidates
+                if candidate.get("question_number") in numbers
+                and candidate.get("question_number") in opgaven_numbers
+                and candidate.get("award") == "always"
+                and candidate.get("confidence") == "explicit"
+                and isinstance(candidate.get("score_points"), int)
+                and not isinstance(candidate.get("score_points"), bool)
+                and 0 <= candidate.get("score_points") <= 20
+            ]
+            if not score_overrides:
+                raise HTTPException(
+                    422,
+                    "Deze aanvulling bevat geen eenduidige onvoorwaardelijke scorecorrectie. "
+                    "Kies handmatig beoordelen of controleer het bronfragment.",
+                )
         clean.append({
             "selection_id": item["selection_id"],
             "question_numbers": numbers,
             "action": action,
+            "score_overrides": score_overrides,
             "reviewed": bool(item.get("reviewed")),
         })
     if len(clean) != len(expected_by_id) or {item["selection_id"] for item in clean} != set(expected_by_id):
@@ -4093,6 +4131,10 @@ def get_answers(exam_id: str):
                 if action == "handmatig":
                     question["answer_kind"] = "handmatig"
                     question["confidence"] = "laag"
+            elif action == "score_override":
+                # De supplementtekst wordt als bron getoond, maar blijft een
+                # score-instructie en wordt niet tot antwoordtekst vermengd.
+                matched_fragments[-1]["score_overrides"] = decision.get("score_overrides", [])
         question["supplement_fragments"] = matched_fragments
 
     # Bewaar de automatische baseline die de docent nu werkelijk ziet, vóórdat
