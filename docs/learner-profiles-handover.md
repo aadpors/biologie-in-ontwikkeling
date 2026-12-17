@@ -328,3 +328,11 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - De actuele implementatie bevat `const pending=readLearnerPending(); let pendingSyncFailed=false; for (...)` en is inhoudelijk uitgebreider dan de assertion. De test is bijgewerkt om die actuele vorm te controleren.
 - Testfixcommit `41f3315e626e505fc258230b36369db8a7dcce80`; CI op deze nieuwe head is nog niet teruggekomen. Geen appcode, `main`, PR-merge of productie-Supabase wijziging.
 - Eerstvolgende actie: CI op deze head controleren; bij volgende mismatch de assertion toetsen aan actuele implementatie, niet de functionaliteit terugzetten naar oude code om testregex te laten slagen.
+
+
+## Extra review — registratiecode-collision en actuele CI (17 december 2026)
+
+- Extra review ontdekte dat registratiecode-collision retry eerder op een breed tekstfragment `already` vertrouwde. Dat kon een andere Auth-fout ten onrechte als codebotsing classificeren en vier keer opnieuw proberen. Dit is aangescherpt in commit `73762b965c3a3159593617e69c2c7e72276f00d4`: alleen Auth-code `email_exists` of expliciete duplicate-email foutteksten triggeren nu een retry; overige Auth-fouten geven direct een generieke provisioningfout.
+- Statische regressieassertie toegevoegd in commit `80ad52a7333bb7d517f04955f5e9e53f9b500b69`.
+- De vorige learner CI-run `50126400128` was geannuleerd en valideerde de feature niet. De actuele branch-head na deze reviewwijzigingen moet opnieuw volledig door Actions worden gevalideerd; succes is nog niet vastgesteld.
+- PR #69 blijft open/draft. `main` en productie-Supabase zijn niet aangepast.
