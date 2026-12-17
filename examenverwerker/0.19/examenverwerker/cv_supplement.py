@@ -19,9 +19,15 @@ ADD_SIGNALS = ("toevoegen", "toegevoegd", "extra", "aanvullend")
 
 
 
-_ALWAYS_SCORE_PATTERN = re.compile(
-    r"\\b(?:bij\\s+)?vraag\\s*(\\d{1,2})\\s+moeten\\s+altijd\\s+(\\d{1,2})\\s+scorepunten?\\s+worden\\s+toegekend\\b",
-    re.IGNORECASE,
+_ALWAYS_SCORE_PATTERNS = (
+    re.compile(
+        r"\b(?:bij\s+)?vraag\s*(\d{1,2})\s+moeten\s+altijd\s+(\d{1,2})\s+scorepunten?\s+worden\s+toegekend\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:bij\s+)?vraag\s*(\d{1,2})\s*[:,-]?\s*altijd\s+(\d{1,2})\s+scorepunten?\s+toekennen\b",
+        re.IGNORECASE,
+    ),
 )
 _ALWAYS_SCORE_CONTEXT = re.compile(
     r"\\bongeacht\\s+(?:of\\s+er\\s+wel\\s+of\\s+geen\\s+antwoord\\s+gegeven\\s+is|het\\s+gegeven\\s+antwoord)\\b",
@@ -34,24 +40,25 @@ def detect_unconditional_score_overrides(text: str) -> list[dict[str, Any]]:
     normalized = re.sub(r"\\s+", " ", str(text or "")).strip()
     overrides = []
     seen: set[int] = set()
-    for match in _ALWAYS_SCORE_PATTERN.finditer(normalized):
-        number, points = int(match.group(1)), int(match.group(2))
-        if not (1 <= number <= 60 and 0 <= points <= 20) or number in seen:
-            continue
-        context = normalized[match.start():min(len(normalized), match.end() + 220)]
-        if not _ALWAYS_SCORE_CONTEXT.search(context):
-            continue
-        seen.add(number)
-        start = max(0, match.start() - 50)
-        end = min(len(normalized), match.end() + 220)
-        overrides.append({
-            "question_number": number,
-            "action": "score_override",
-            "score_points": points,
-            "award": "always",
-            "evidence": normalized[start:end].strip(),
-            "confidence": "explicit",
-        })
+    for pattern in _ALWAYS_SCORE_PATTERNS:
+        for match in pattern.finditer(normalized):
+            number, points = int(match.group(1)), int(match.group(2))
+            if not (1 <= number <= 60 and 0 <= points <= 20) or number in seen:
+                continue
+            context = normalized[match.start():min(len(normalized), match.end() + 220)]
+            if not _ALWAYS_SCORE_CONTEXT.search(context):
+                continue
+            seen.add(number)
+            start = max(0, match.start() - 50)
+            end = min(len(normalized), match.end() + 220)
+            overrides.append({
+                "question_number": number,
+                "action": "score_override",
+                "score_points": points,
+                "award": "always",
+                "evidence": normalized[start:end].strip(),
+                "confidence": "explicit",
+            })
     return overrides
 
 def analyse_supplement(pdf_path: str) -> dict[str, Any]:
