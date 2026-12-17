@@ -4,7 +4,7 @@
   "exam_count": 18,
   "reviewed_exam_count": 18,
   "holdout_candidate_count": 0,
-  "feedback_record_count": 253,
+  "feedback_record_count": 254,
   "exams": [
     {
       "exam_key": "02bc2c7b77e88f1a4a02",
@@ -267576,6 +267576,9 @@
         }
       ],
       "steps": {
+        "antwoorden": {
+          "status": "pending"
+        },
         "cv_aanvulling": {
           "status": "complete",
           "evidence": {
@@ -659589,6 +659592,654 @@
       },
       "record_key": "000d3e44aed1bfa7cb02",
       "reviewed_at": "2026-11-26 11:21:40",
+      "revision": 1
+    },
+    {
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "stage": "answer_analysis:correctievoorschrift",
+      "source_sha256": "fd29d19996d559781def0eebbb2142be0e74a8770ed63b48b96e37804f0a98e7",
+      "automatic": {
+        "questions": {
+          "1": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "2": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "3": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "4": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "5": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "6": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "7": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "8": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "9": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "10": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "11": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 3,
+            "opgaven_max_points": 3,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "12": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "13": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "14": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "15": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "16": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "17": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "18": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "19": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "20": {
+            "answer_kind": "gesloten",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "gesloten"
+          },
+          "21": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "22": {
+            "answer_kind": "handmatig",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "23": {
+            "answer_kind": "gesloten",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "gesloten"
+          },
+          "24": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "25": {
+            "answer_kind": "handmatig",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "26": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "27": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "28": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "29": {
+            "answer_kind": "handmatig",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "30": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "31": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "32": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "33": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "34": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "35": {
+            "answer_kind": "gesloten",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "gesloten"
+          },
+          "36": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "37": {
+            "answer_kind": "meerkeuze",
+            "confidence": "middel",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "meerkeuze"
+          },
+          "38": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "expected_question_type": "open"
+          },
+          "39": {
+            "answer_kind": "open",
+            "confidence": "laag",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "expected_question_type": "open"
+          }
+        }
+      },
+      "accepted": {
+        "questions": {
+          "1": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "2": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "3": {
+            "answer_kind": "open",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "4": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "5": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "6": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "7": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "8": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "9": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "10": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "11": {
+            "answer_kind": "open",
+            "cv_max_points": 3,
+            "opgaven_max_points": 3,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "12": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "13": {
+            "answer_kind": "open",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "14": {
+            "answer_kind": "open",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "15": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "16": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "17": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "18": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "19": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "20": {
+            "answer_kind": "gesloten",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "21": {
+            "answer_kind": "open",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "22": {
+            "answer_kind": "open",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "23": {
+            "answer_kind": "gesloten",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "24": {
+            "answer_kind": "open",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "25": {
+            "answer_kind": "handmatig",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "26": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "27": {
+            "answer_kind": "open",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "28": {
+            "answer_kind": "open",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "29": {
+            "answer_kind": "handmatig",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "30": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "31": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "32": {
+            "answer_kind": "open",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "33": {
+            "answer_kind": "open",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "34": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "35": {
+            "answer_kind": "gesloten",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "36": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "37": {
+            "answer_kind": "meerkeuze",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "38": {
+            "answer_kind": "open",
+            "cv_max_points": 2,
+            "opgaven_max_points": 2,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          },
+          "39": {
+            "answer_kind": "open",
+            "cv_max_points": 1,
+            "opgaven_max_points": 1,
+            "points_match": true,
+            "answer_text_changed": false,
+            "reviewed": true
+          }
+        }
+      },
+      "summary": {
+        "question_count": 39,
+        "answer_kind_changes": 1,
+        "cv_score_changes": 0,
+        "opgaven_score_changes": 0,
+        "answer_text_changes": 0,
+        "reviewed_by_user": true
+      },
+      "record_key": "e6cf5dad8034849cda35",
+      "reviewed_at": "2026-12-17 21:20:02",
       "revision": 1
     },
     {
