@@ -116,3 +116,10 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - GitHub Actions-run `49994118005` op de huidige head: **completed / success**. Hiermee is ook de laatste handover-update door de repository-workflow gevalideerd.
 - Extra code-review van accountgebonden sync: per-vraag writes blijven geserialiseerd, offline queue-items zijn aan de oorspronkelijke user-ID gekoppeld en late restore-responses worden na profielwissel genegeerd. De test bewaakt deze invarianten statisch; netwerk-/Supabase-E2E blijft open.
 - Geen productie-Supabase migratie of function deployment uitgevoerd. Volgende belangrijke grens blijft echte Auth/RLS/synchronisatietests in een afzonderlijk Supabase-testproject, plus toetsing van login-throttling bij gelijktijdige klaslogins.
+
+
+## Handover opschoning 17 december 2026
+
+- Laatste handovercommit `c6de93e919b3ab5bd1932fe70179e5fa9c89f658` is gevalideerd door Actions-run `50014891620` (**completed / success**). De branch-head is na deze run documentatie-only; geen codewijzigingen sinds de laatst geslaagde codevalidatie `18f9db7fd0ccd3bba2a93b26350f37dee6d49843` / run `49991892220`.
+- Bij het aanvullen van dit document zijn oudere CI-notities niet verwijderd; de bovenste Status-sectie en dit laatste blok geven de actuele stand. Oudere regels over CI die nog “moet terugkomen” slaan op de toenmalige head en zijn historische context.
+- PR #69 blijft draft/open. `main` en productie-Supabase zijn niet aangepast.
