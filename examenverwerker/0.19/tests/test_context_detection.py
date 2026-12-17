@@ -204,3 +204,25 @@ class ContextDetectionTests(unittest.TestCase):
             self.assertEqual(by_id[original["id"]]["top"], original["top"])
             self.assertEqual(by_id[original["id"]]["bottom"], original["bottom"])
 
+
+
+    def test_targeted_context_group_update_preserves_manual_context_links(self):
+        from examenverwerker.context_detection import assign_context_group_question_numbers
+
+        selections = [
+            {"id":"auto-context-between-1-2","type":"context","top":0,"bottom":10,"question_numbers":[1]},
+            {"id":"question-1","type":"vraag","top":11,"bottom":20,"question_numbers":[1]},
+            {"id":"question-2","type":"vraag","top":30,"bottom":40,"question_numbers":[2]},
+            {"id":"manual-context-2","type":"context","top":50,"bottom":60,"question_numbers":[99]},
+            {"id":"question-3","type":"vraag","top":61,"bottom":70,"question_numbers":[3]},
+        ]
+        result = assign_context_group_question_numbers(
+            selections,
+            new_context_group_ids={"manual-context-2"},
+            target_context_ids={"auto-context-between-1-2"},
+        )
+        by_id = {item["id"]: item for item in result}
+        self.assertEqual(by_id["auto-context-between-1-2"]["question_numbers"], [1, 2])
+        self.assertEqual(by_id["manual-context-2"]["question_numbers"], [99])
+        self.assertEqual(by_id["auto-context-between-1-2"]["top"], 0)
+        self.assertEqual(by_id["auto-context-between-1-2"]["bottom"], 10)
