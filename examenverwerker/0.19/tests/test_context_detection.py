@@ -172,3 +172,35 @@ class ContextDetectionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "niet-bestaand vraagnummer"):
             validate_context_review({"contexts":[{"id":"context-p1","from_question":1,"to_question":5,"reviewed":True}]},
                                     {"context-p1"}, {1,2,3,4})
+
+
+    def test_context_group_links_following_questions_across_pages_until_next_title(self):
+        from examenverwerker.context_detection import assign_context_group_question_numbers
+
+        selections = [
+            {"id":"context-1","type":"context","top":0,"bottom":10,"question_numbers":[1]},
+            {"id":"question-1","type":"vraag","top":11,"bottom":30,"question_numbers":[1]},
+            {"id":"question-2","type":"vraag","top":40,"bottom":60,"question_numbers":[2]},
+            # Vervolg van dezelfde context op de volgende pagina; geen kop.
+            {"id":"context-2","type":"context","top":70,"bottom":80,"question_numbers":[3]},
+            {"id":"question-3","type":"vraag","top":81,"bottom":100,"question_numbers":[3]},
+            # Deze context bevat een nieuwe typografische titel.
+            {"id":"context-3","type":"context","top":110,"bottom":120,"question_numbers":[4]},
+            {"id":"question-4","type":"vraag","top":121,"bottom":140,"question_numbers":[4]},
+            {"id":"context-4","type":"context","top":150,"bottom":160,"question_numbers":[5]},
+            {"id":"question-5","type":"vraag","top":161,"bottom":180,"question_numbers":[5]},
+        ]
+        result = assign_context_group_question_numbers(
+            selections, new_context_group_ids={"context-3"}
+        )
+        by_id = {item["id"]: item for item in result}
+
+        self.assertEqual(by_id["context-1"]["question_numbers"], [1, 2, 3])
+        self.assertEqual(by_id["context-2"]["question_numbers"], [1, 2, 3])
+        self.assertEqual(by_id["context-3"]["question_numbers"], [4, 5])
+        self.assertEqual(by_id["context-4"]["question_numbers"], [4, 5])
+        # De associatiehelper mag nooit de zorgvuldig bepaalde uitsneden wijzigen.
+        for original in selections:
+            self.assertEqual(by_id[original["id"]]["top"], original["top"])
+            self.assertEqual(by_id[original["id"]]["bottom"], original["bottom"])
+
