@@ -3574,6 +3574,14 @@ async function renderQuestionAnalysisStage() {
       if (countField) {
         const number = Number(countField.dataset.optionCount);
         const lastLetter = String(countField.value || '').trim().toUpperCase();
+        if (!lastLetter) {
+          optionState.set(number, []);
+          const card = countField.closest('[data-analysis-card]');
+          renderOptionRows(card, number);
+          notifyOptionChange(card);
+          refreshComplete();
+          return;
+        }
         if (!/^[A-Z]$/.test(lastLetter)) return;
         const count = lastLetter.charCodeAt(0) - 64;
         if (count < 2 || count > 26) return;
