@@ -1290,16 +1290,22 @@ async function renderSnippetsStage() {
       <h3>Uitwerkbijlagefragmenten</h3>
       ${renderFragmentCards(result.uitwerkbijlage.questions, 'Uitwerkbijlage', 'Uitwerkbijlage')}
       ${result.uitwerkbijlage.questions.length ? '' : '<p class="muted">Geen uitwerkbijlagefragmenten van toepassing.</p>'}
-      <h3>Correctievoorschriftfragmenten</h3>
-      ${renderFragmentCards(result.correctievoorschrift.questions, 'Correctievoorschrift', 'Correctievoorschrift')}
-      <h3>Snippets uit de CV-aanvulling</h3>
-      ${(result.cv_aanvulling?.snippets || []).map(fragment => `
-        <article class="analysis-card">
-          <h3>CV-aanvulling · vraag ${fragment.question_numbers.join(', ')}</h3>
-          <p class="analysis-reason">${escapeHtml(fragment.action)} · gecontroleerde uitsnede</p>
-          ${(fragment.urls || []).map(url => `<img class="fragment-image" loading="lazy" src="${escapeHtml(url)}" alt="Vraagfragment uit de CV-aanvulling">`).join('')}
-        </article>`).join('')}
-      ${(result.cv_aanvulling?.snippets || []).length ? '' : '<p class="muted">Geen beoordeelde fragmenten uit een CV-aanvulling.</p>'}
+      <section class="snippet-source-section" data-source-document="correctievoorschrift">
+        <h3>Correctievoorschrift · afzonderlijk bronbestand</h3>
+        <p class="muted">Bronbestand: ${escapeHtml(result.correctievoorschrift.document?.filename || 'Correctievoorschrift')}</p>
+        ${renderFragmentCards(result.correctievoorschrift.questions, 'Correctievoorschrift', 'Correctievoorschrift')}
+      </section>
+      <section class="snippet-source-section" data-source-document="aanvulling_correctievoorschrift">
+        <h3>Aanvulling op het correctievoorschrift · afzonderlijk bronbestand</h3>
+        <p class="muted">Bronbestand: ${escapeHtml(result.cv_aanvulling?.document?.filename || 'Geen afzonderlijk aanvullingsdocument aanwezig')}</p>
+        ${(result.cv_aanvulling?.snippets || []).map(fragment => \`
+          <article class="analysis-card">
+            <h3>CV-aanvulling · vraag ${fragment.question_numbers.join(', ')}</h3>
+            <p class="analysis-reason">${escapeHtml(fragment.action)} · gecontroleerde uitsnede</p>
+            ${(fragment.urls || []).map(url => \`<img class="fragment-image" loading="lazy" src="${escapeHtml(url)}" alt="Afzonderlijke uitsnede uit de CV-aanvulling">\`).join('')}
+          </article>\`).join('')}
+        ${(result.cv_aanvulling?.snippets || []).length ? '' : '<p class="muted">Geen beoordeelde fragmenten uit een afzonderlijke CV-aanvulling.</p>'}
+      </section>
       <div class="review-actions">
         <button class="primary" id="saveSnippets" type="button">Controle opslaan</button>
         <button class="primary" id="completeSnippets" type="button">Snippets goedkeuren en doorgaan</button>
