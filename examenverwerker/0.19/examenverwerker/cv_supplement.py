@@ -30,14 +30,14 @@ _ALWAYS_SCORE_PATTERNS = (
     ),
 )
 _ALWAYS_SCORE_CONTEXT = re.compile(
-    r"\\bongeacht\\s+(?:of\\s+er\\s+wel\\s+of\\s+geen\\s+antwoord\\s+gegeven\\s+is|het\\s+gegeven\\s+antwoord)\\b",
+    r"\bongeacht\s+(?:of\s+er\s+wel\s+of\s+geen\s+antwoord\s+gegeven\s+is|het\s+gegeven\s+antwoord)\b",
     re.IGNORECASE,
 )
 
 
 def detect_unconditional_score_overrides(text: str) -> list[dict[str, Any]]:
     """Herken uitsluitend expliciete regels die onafhankelijk van het antwoord gelden."""
-    normalized = re.sub(r"\\s+", " ", str(text or "")).strip()
+    normalized = re.sub(r"\s+", " ", str(text or "")).strip()
     overrides = []
     seen: set[int] = set()
     for pattern in _ALWAYS_SCORE_PATTERNS:
