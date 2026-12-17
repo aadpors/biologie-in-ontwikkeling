@@ -1,0 +1,48 @@
+{
+  "exam_key": "914712df72bffa32bde9",
+  "title": "HA-1018-a-19-2",
+  "metadata": {},
+  "sources": [
+    {
+      "filename": "HA-1018-a-19-2-c.pdf",
+      "source_sha256": "99701df2ab15e67bdac690bf945f24754ffbb0b40864cf541222c89f1dad7d5a",
+      "page_count": 14,
+      "author": "Rieneke van der Wal",
+      "author_source": "PDF-metadata (author)",
+      "organisations_mentioned": [
+        "College voor Toetsen en Examens"
+      ],
+      "pdf_title": "Correctievoorschrift VMBO-BB/KB/GL en TL/HAVO/VWO",
+      "pdf_creator": "Acrobat PDFMaker 11 voor Word",
+      "pdf_producer": "Adobe PDF Library 11.0",
+      "source_url": null,
+      "attribution_status": "auteur_vermeld"
+    },
+    {
+      "filename": "HA-1018-a-19-2-u.pdf",
+      "source_sha256": "685a6e27d2c09d286f98b9adb07424da3f4e71d571a08a90124a4af0873405c9",
+      "page_count": 1,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 17.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
+    },
+    {
+      "filename": "HA-1018-a-19-2-o.pdf",
+      "source_sha256": "b48e9f307484dedcc79563d659fb1b22d0cc90b1fac37c2e85809131f58d7ec9",
+      "page_count": 24,
+      "author": null,
+      "author_source": null,
+      "organisations_mentioned": [],
+      "pdf_title": null,
+      "pdf_creator": "PScript5.dll Version 5.2.2",
+      "pdf_producer": "Acrobat Distiller 17.0 (Windows)",
+      "source_url": null,
+      "attribution_status": "controle_nodig"
+    }
+  ]
+}
