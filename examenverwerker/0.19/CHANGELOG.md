@@ -9,8 +9,6 @@
 
 ## 0.21.0 — labels-only meerkeuze, veilige updater en CV-aanvullingsregels
 
-## 0.21.0 — labels-only meerkeuze, veilige updater en CV-aanvullingsregels
-
 - Stap 4 maakt bij meerkeuzevragen uitsluitend opeenvolgende labels aan. Het enige correctieveld is de laatste optieletter (bijvoorbeeld D voor A–D); optie-tekstvelden worden niet opgebouwd en de opslagpayload bevat uitsluitend labels. Gesloten classificatievragen behouden hun afzonderlijke tekstuele antwoordcategorieën.
 - De automatische updater gebruikt expliciet de releasebranch `bouw/examenverwerker-0.21-erratum-score`. De updater leest de semantische applicatieversie uit `examenverwerker/__init__.py`, weigert een downgrade (zoals 0.21.0 → 0.19.49), controleert ieder opgehaald bestand met Git-blobhash en vervangt programmabestanden transactioneel.
 - `start.bat` en `start.ps1` halen bij iedere start eerst de actuele 0.21-updater op naar een tijdelijk bestand. Een oude updater wordt niet uitgevoerd als de bootstrapdownload mislukt; de bestaande applicatie blijft dan behouden en start zonder update.
