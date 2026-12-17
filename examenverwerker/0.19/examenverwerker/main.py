@@ -1676,7 +1676,6 @@ def _confirmed_score_overrides(exam: dict[str, Any]) -> dict[int, dict[str, Any]
 
     return confirmed
 
-@app.get("/api/exams/{exam_id}")
 def _automatic_answer_feedback_questions(
     questions: list[dict[str, Any]],
     score_overrides: dict[int, dict[str, Any]],
@@ -1698,6 +1697,7 @@ def _automatic_answer_feedback_questions(
     return automatic_questions
 
 
+@app.get("/api/exams/{exam_id}")
 def get_exam(exam_id: str):
     exam = STORE.get_exam(exam_id)
     if not exam:
