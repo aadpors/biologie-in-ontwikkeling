@@ -263,7 +263,8 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("setInterval(heartbeat, 15000)", js)
         self.assertIn('@app.post("/api/runtime/browser-session/connect")', backend)
         self.assertIn('@app.post("/api/runtime/browser-session/disconnect")', backend)
-        self.assertIn("heartbeat_timeout: float | None = None", sessions)\n        self.assertIn("Heartbeat age is not proof that a browser tab has closed", sessions)
+        self.assertIn("heartbeat_timeout: float | None = None", sessions)
+        self.assertIn("Heartbeat age is not proof that a browser tab has closed", sessions)
         self.assertIn("shutdown_grace: float = 15.0", sessions)
         self.assertIn("registry.should_shutdown()", launcher)
 
