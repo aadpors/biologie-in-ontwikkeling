@@ -84,21 +84,6 @@ const unspecifiedClosedForms = closedQuestions.filter(question =>
   typeof question.closedAnswerForm !== 'string' || !question.closedAnswerForm.trim() ||
   !Number.isInteger(question.closedAnswerItemCount) || question.closedAnswerItemCount < 1
 );
-if (unspecifiedClosedForms.length) {
-  console.error("Gesloten vragen zonder volledig vastgelegde antwoordmatrix:", JSON.stringify(
-    unspecifiedClosedForms.map(question => ({
-      id: question.id,
-      examKey: question.examKey,
-      number: question.number,
-      form: question.closedAnswerForm,
-      itemCount: question.closedAnswerItemCount,
-      questionType: question.questionType,
-      options: (question.options || []).map(option => ({letter: option.letter, text: option.text || ""}))
-    })),
-    null,
-    2
-  ));
-}
 assert.equal(unspecifiedClosedForms.length, 0, 'Alle gesloten antwoordvormen en aantallen onderdelen moeten zijn gecontroleerd');
 
 const sourceGroupById = new Map();
