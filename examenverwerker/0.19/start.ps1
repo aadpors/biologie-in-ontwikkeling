@@ -33,14 +33,14 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 # Controleer programmaupdates vóór de server start. De updater gebruikt
-# uitsluitend de openbare, vast ingestelde main-branch en Python-stdlib.
+# uitsluitend de openbare, vast ingestelde 0.21-releasebranch en Python-stdlib.
 # Bij een oude installatie wordt de updater eerst eenmalig opgehaald.
 $Updater = Join-Path $PSScriptRoot 'examenverwerker\auto_update.py'
 if (-not (Test-Path $Updater)) {
     try {
         $UpdaterDirectory = Split-Path $Updater -Parent
         New-Item -ItemType Directory -Force -Path $UpdaterDirectory | Out-Null
-        $UpdaterUrl = 'https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/examenverwerker/0.19/examenverwerker/auto_update.py?cache=' + [guid]::NewGuid().ToString('N')
+        $UpdaterUrl = 'https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.21-erratum-score/examenverwerker/0.19/examenverwerker/auto_update.py?cache=' + [guid]::NewGuid().ToString('N')
         Invoke-WebRequest -Uri $UpdaterUrl -OutFile $Updater -TimeoutSec 20 -UseBasicParsing
     }
     catch {
