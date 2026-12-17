@@ -34,7 +34,7 @@ assert.match(html,/saveGuestPracticeState/);
 assert.match(html,/restoreGuestPracticeState/);
 assert.match(html,/readLearnerPending/);
 assert.match(html,/writeLearnerPending/);
-assert.match(html,/const pending=readLearnerPending\(\);for\(const \[id,row\] of Object\.entries\(pending\)\)/);
+assert.match(html,/const pending=readLearnerPending\(\);\s*let pendingSyncFailed=false;\s*for\(const \[id,row\] of Object\.entries\(pending\)\)/,"Restore must process account-specific queued progress and track incomplete sync");
 assert.match(html,/zonder leerlingcode en pincode kan je profiel niet worden hersteld/);
 assert.match(html,/queueLearnerProgressSync\(id\)/);
 assert.match(html,/const pendingKey="bioscopeLearnerPending:"\+scheduledUserId/,"Progress must be written to the account-specific local pending queue immediately when changed");
