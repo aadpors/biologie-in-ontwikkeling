@@ -313,3 +313,10 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Test controleert ook dat de endpoint geen request-body/user-ID accepteert en het user-ID niet terugstuurt in de response; zo blijft de delete-target uitsluitend de server geverifieerde sessie.
 - Testcommit: `73ed67fa7a3e3bc38734c5d9893c4ffdb679f7ab`. Source-level tests, geen daadwerkelijke tokenmanipulatie-/Auth E2E.
 - PR #69 blijft draft/open. Geen main, deployment of productie-Supabase-config aangepast.
+
+
+## Regressietest syntaxfix — 17 december 2026
+
+- Bij vervolgcontrole van `tests/learner-profiles-test.mjs` bleek `const signInSource` tweemaal in hetzelfde top-level script gedeclareerd. Dit veroorzaakt een JavaScript SyntaxError vóórdat de assertions worden uitgevoerd; eerdere beschrijvingen van die tests mogen dus niet als geslaagd uitvoeringsbewijs worden gelezen.
+- De dubbele declaratie is verwijderd; de aanvullende assertions voor de registratie-/gastvoortgangslogin zijn behouden.
+- Testfixcommit: `276c457dd05860d80eb3222b106dde0d33ca6e92`. CI op deze commit moet nog worden gecontroleerd. Geen applicatiecode, main of productie-Supabase gewijzigd.
