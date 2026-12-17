@@ -3789,7 +3789,33 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
             question["closed_answer_options"] = [str(value or "").strip() for value in values]
             question["closed_answer_options_reviewed"] = True
         else:
-            question.setdefault("closed_answer_options", [])
+            # Bij een oud concept of een typecorrectie kan de actuele analyse
+            # de vraag anders hebben getypeerd. Haal de categorieën daarom eerst
+            # uit de huidige detectie en gebruik opgeslagen tekst als terugval.
+            current_values = question.get("closed_answer_options")
+            if not isinstance(current_values, list) or not current_values:
+                current_values = [
+                    option.get("text", "").strip()
+                    for option in question.get("options", [])
+                    if isinstance(option, dict) and isinstance(option.get("text"), str)
+                    and option.get("text", "").strip()
+                ]
+            saved_values = saved.get("closed_answer_options")
+            if not isinstance(saved_values, list) or not saved_values:
+                saved_values = [
+                    option.get("text", "").strip()
+                    for option in saved.get("options", [])
+                    if isinstance(option, dict) and isinstance(option.get("text"), str)
+                    and option.get("text", "").strip()
+                ]
+            question["closed_answer_options"] = current_values or saved_values or []
+            if not question["closed_answer_options"] and saved.get("closed_answer_form"):
+                question["closed_answer_options"] = [
+                    value.strip()
+                    for value in re.split(r"\\s*/\\s*|\\s+of\\s+",
+                                          str(saved["closed_answer_form"]), flags=re.IGNORECASE)
+                    if value.strip()
+                ]
             question["closed_answer_options_reviewed"] = False
         question["options_reviewed"] = False
         question["options"] = []
