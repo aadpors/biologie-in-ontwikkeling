@@ -64,22 +64,23 @@ if errorlevel 1 (
     exit /b 1
 )
 
-REM Controleer programmaupdates voordat de webserver start.
-REM In de geïsoleerde CI-test wordt dit expliciet overgeslagen.
-REM Normale programmaupdates worden veilig opgehaald van de vaste main-branch.
+REM Haal vóór iedere updatecontrole de actuele updater van de 0.21-releasebranch.
+REM Dit is ook nodig bij bestaande installaties met een oude auto_update.py:
+REM die oude updater zou anders nog van main kunnen downloaden en downgraden.
+REM Download eerst naar een tijdelijk bestand; bij netwerkfout blijft de huidige
+REM applicatie ongemoeid en wordt de oude updater niet uitgevoerd.
 if not "%EXAMENVERWERKER_SKIP_AUTO_UPDATE%"=="1" (
-    REM Bij oudere installaties wordt de kleine updater eenmalig opgehaald.
-    if not exist "examenverwerker\auto_update.py" (
-        echo Automatische updatevoorziening initialiseren...
-        powershell -NoProfile -ExecutionPolicy Bypass -Command "$u='https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.21-erratum-score/examenverwerker/0.19/examenverwerker/auto_update.py?cache='+[guid]::NewGuid().ToString('N'); try { Invoke-WebRequest -Uri $u -OutFile 'examenverwerker\auto_update.py' -TimeoutSec 20 -UseBasicParsing } catch { Write-Host 'Eerste updatecontrole overgeslagen: geen verbinding.' }"
-    )
-    if exist "examenverwerker\auto_update.py" (
-        echo Controleren op programmaupdates...
+    echo Actuele updatevoorziening ophalen...
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $u='https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.21-erratum-score/examenverwerker/0.19/examenverwerker/auto_update.py'; $t='examenverwerker\auto_update.bootstrap.tmp'; try { Invoke-WebRequest -Uri $u -OutFile $t -TimeoutSec 20 -UseBasicParsing; Move-Item -LiteralPath $t -Destination 'examenverwerker\auto_update.py' -Force; exit 0 } catch { Remove-Item -LiteralPath $t -Force -ErrorAction SilentlyContinue; Write-Host ('Updatevoorziening niet opgehaald: ' + $_.Exception.Message); exit 1 }"
+    if not errorlevel 1 (
+        echo Controleren op programmupdates...
         if exist "%PYTHON_EXE%" (
             "%PYTHON_EXE%" "examenverwerker\auto_update.py"
         ) else (
             py -3.12 "examenverwerker\auto_update.py"
         )
+    ) else (
+        echo Automatische update overgeslagen; de bestaande programmaversie blijft behouden.
     )
 )
 
