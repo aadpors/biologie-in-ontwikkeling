@@ -10,6 +10,13 @@ const config=fs.readFileSync("supabase/config.toml","utf8");
 assert.match(html,/<script type="module">[\s\S]*?createClient\(/);
 assert.match(html,/id="showCreateLearner"/);
 assert.match(html,/id="showLoginLearner"/);
+assert.match(html,/<input id="createLearnerPin" type="password" inputmode="numeric" pattern="\[0-9\]\{8,12\}" minlength="8" maxlength="12" autocomplete="new-password" required>/,"Signup PIN must be numeric, bounded and not autofilled from a saved password");
+assert.match(html,/<input id="confirmLearnerPin" type="password" inputmode="numeric" pattern="\[0-9\]\{8,12\}" minlength="8" maxlength="12" autocomplete="new-password" required>/,"Signup must confirm the PIN with matching client-side constraints");
+assert.match(html,/<input id="loginLearnerCode" type="text" minlength="10" maxlength="10" autocapitalize="characters" autocomplete="username" required>/,"Login code input must match the generated fixed-length identifier");
+assert.match(html,/<input id="loginLearnerPin" type="password" inputmode="numeric" minlength="8" maxlength="12" autocomplete="current-password" required>/,"Login PIN must use password masking and current-password autofill semantics");
+assert.match(html,/id="learnerAccountStatus" class="learner-account-status" role="status" aria-live="polite"/,"Account feedback must be announced accessibly to assistive technology");
+assert.match(html,/id="learnerCodeNotice" class="learner-code-notice" hidden/,"New learner code must be concealed outside the one-time creation notice");
+
 assert.match(html,/gekoppeld aan je leerlingcode/);
 assert.match(html,/geen naam of e-mailadres op te geven/);
 assert.match(html,/definitief verwijderen/);
