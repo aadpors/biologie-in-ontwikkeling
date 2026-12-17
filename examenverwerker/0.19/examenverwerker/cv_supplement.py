@@ -124,11 +124,7 @@ def replace_cv_comment_block(answer_text: str, supplement_text: str) -> str | No
     headings = list(_COMMENT_HEADING.finditer(original))
     if headings:
         return original[:headings[-1].start()].rstrip() + "\n\n" + replacement
-    return (
-        original + "\n\n"
-        "Opmerkingen (vervangen volgens de CV-aanvulling):\n"
-        + replacement
-    ).strip()
+    return (original + "\n\n" + replacement).strip()
 
 
 def analyse_supplement(pdf_path: str) -> dict[str, Any]:
