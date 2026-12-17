@@ -3,6 +3,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { getExcludedQuestionNumbers, filterQuestionNumbers, filterQuestionRecords } from "./exam-erratum-utils.mjs";
+import { getUnconditionalScoreOverride, resolveQuestionMaxPoints } from "./exam-score-override-utils.mjs";
 
 const [sourceRootArg, sourceCommit, outputArg] = process.argv.slice(2);
 if (!sourceRootArg || !sourceCommit) {
@@ -312,7 +313,7 @@ const publishedExamContent = sourceExams.map(exam => ({
   documents: exam.documents,
   steps: Object.fromEntries([
     "opgaven_analyse", "antwoorden", "relaties", "rubricering",
-    "opgaven_fragments", "snippets", "erratum"
+    "opgaven_fragments", "snippets", "cv_aanvulling", "erratum"
   ].map(key => [key, exam.steps?.[key]?.evidence || null]))
 }));
 const publishedFingerprint = createHash("sha256")
@@ -495,6 +496,7 @@ for (const exam of sourceExams) {
 
     const answerText = String(answer.answer_text ?? "");
     const answerLetter = /^[A-F]$/i.test(answerText.trim()) ? answerText.trim().toUpperCase() : null;
+    const scoreOverride = getUnconditionalScoreOverride(answer.erratum_score_override);
     const options = analysis.options || [];
     let interactionType;
     if (options.length >= 2 || (answer.answer_kind === "meerkeuze" && answerLetter)) {
@@ -543,13 +545,14 @@ for (const exam of sourceExams) {
       interactionType,
       closedAnswerForm: analysis.closed_answer_form || closedAnswerFormOverrides[examKey]?.[number] || null,
       closedAnswerItemCount: interactionType === "gesloten" ? (closedAnswerItemCountOverrides[examKey]?.[number] ?? null) : null,
-      maxPoints: analysis.max_points ?? answer.opgaven_max_points ?? answer.cv_max_points ?? null,
+      maxPoints: resolveQuestionMaxPoints(analysis, answer, scoreOverride),
       options,
       optionsReviewed: Boolean(analysis.options_reviewed),
       answerText,
       cvMaxPoints: answer.cv_max_points ?? null,
       opgavenMaxPoints: answer.opgaven_max_points ?? null,
       pointsMatch: answer.points_match ?? null,
+      scoreOverride,
       supplementPages: answer.supplement_pages || [],
       correctAnswerLetter: interactionType === "meerkeuze" && answerLetter ? answerLetter : null,
       classification: rubricItem ? {
