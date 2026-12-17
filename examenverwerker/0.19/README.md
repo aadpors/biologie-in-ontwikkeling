@@ -257,7 +257,7 @@ Versies 0.18 en 0.19 gebruiken bewust dezelfde gegevensmap `examenverwerker/data
 
 ## Downloadpakket en normale Windows-update
 
-De portable programmabestanden worden na een geslaagde Python-/JavaScript-controle en Windows-startcontrole gebouwd vanuit `bouw/examenverwerker-0.21-erratum-score`. Open de [workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml?query=branch%3Abouw%2Fexamenverwerker-0.21-erratum-score), kies de meest recente geslaagde run **Examenverwerker 0.21** en download exact artifact `examenverwerker-0.21.0-portable`. Het artifact bevat de programmabestanden en startbestanden, maar geen examenbibliotheek, SQLite-database, synchronisatiegegevens, tokens of lokale instellingen.
+De portable programmabestanden worden na een geslaagde Python-/JavaScript-controle en Windows-startcontrole gebouwd vanuit `bouw/examenverwerker-0.21-erratum-score`. Open de [workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml?query=branch%3Abouw%2Fexamenverwerker-0.21-erratum-score), kies de meest recente geslaagde run **Examenverwerker 0.21** en download exact artifact `examenverwerker-<versie>-portable`. Het artifact bevat de programmabestanden en startbestanden, maar geen examenbibliotheek, SQLite-database, synchronisatiegegevens, tokens of lokale instellingen.
 
 **Eerste installatie:** pak het ZIP-bestand uit in een eigen, vaste map, bijvoorbeeld `C:\\Examenverwerker\\0.21.0`, en start `start.bat`. Volg daarna de stappen onder *Eerste installatie op Windows* bovenaan dit document. Laat de bestaande installatie en gegevensmap staan totdat de eerste synchronisatie op de nieuwe installatie aantoonbaar volledig is hersteld.
 
