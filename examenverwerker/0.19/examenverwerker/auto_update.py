@@ -155,7 +155,7 @@ def _git_blob_sha(data: bytes) -> str:
 
 
 
-_VERSION_PATTERN = re.compile(r"__version__\s*=\s*['"](\d+)\.(\d+)\.(\d+)['"]")
+_VERSION_PATTERN = re.compile(r"""__version__\s*=\s*['"](\d+)\.(\d+)\.(\d+)['"]""")
 _VERSION_FILE = "examenverwerker/__init__.py"
 
 
