@@ -14,11 +14,11 @@ bestanden vanuit een lokale back-up hersteld.
 """
 from __future__ import annotations
 
-import base64
 import hashlib
 import json
 import logging
 import os
+import re
 from pathlib import Path, PurePosixPath
 import shutil
 import sys
@@ -32,7 +32,7 @@ from typing import Any
 
 OWNER = "aadpors"
 REPOSITORY = "biologie-in-ontwikkeling"
-BRANCH = "main"
+BRANCH = "bouw/examenverwerker-0.21-erratum-score"
 REMOTE_PREFIX = "examenverwerker/0.19/"
 STATE_FILE = ".auto-update-state.json"
 STAGING_DIR = ".auto-update-staging"
@@ -129,28 +129,51 @@ def _download(url: str) -> bytes:
     return data
 
 
-def _download_git_blob(blob_sha: str) -> bytes:
-    """Download een bestand via de Git Data API en controleer de base64-inhoud.
+def _download_commit_file(commit_sha: str, relative_path: str) -> bytes:
+    """Download immutable file content from a commit, outside the GitHub API quota.
 
-    De Git-blob-API gebruikt een onveranderlijke blob-SHA. Daarmee vermijden we
-    verouderde raw-GitHub-CDN-kopieën bij updates van een branch met schuine strepen.
+    The commit SHA makes this raw URL immutable. Callers verify the returned
+    bytes against the blob SHA supplied by the recursive Git tree before use.
     """
-    payload = _api_json(f"/repos/{OWNER}/{REPOSITORY}/git/blobs/{blob_sha}")
-    if payload.get("encoding") != "base64" or not isinstance(payload.get("content"), str):
-        raise UpdateError("GitHub gaf geen bruikbare base64-bestandsinhoud terug.")
-    try:
-        data = base64.b64decode(payload["content"], validate=False)
-    except (ValueError, TypeError) as exc:
-        raise UpdateError("Een updatebestand kon niet worden gedecodeerd.") from exc
-    if len(data) > MAX_FILE_BYTES:
-        raise UpdateError("Een updatebestand is groter dan de toegestane 60 MB.")
-    return data
+    if not re.fullmatch(r"[0-9a-f]{40}", str(commit_sha or "")):
+        raise UpdateError("GitHub gaf geen geldige commit-SHA voor de bestandsdownload.")
+    if not _is_managed_program_file(relative_path):
+        raise UpdateError("Een onveilig updatebestandspad is geweigerd.")
+    encoded_path = urllib.parse.quote(
+        f"{REMOTE_PREFIX}{relative_path}", safe="/"
+    )
+    url = (
+        f"https://raw.githubusercontent.com/{OWNER}/{REPOSITORY}/"
+        f"{commit_sha}/{encoded_path}"
+    )
+    return _download(url)
 
 
 def _git_blob_sha(data: bytes) -> str:
     """Bereken dezelfde SHA-1 als Git voor een blob, zodat inhoud lokaal vergelijkbaar is."""
     header = f"blob {len(data)}\0".encode("ascii")
     return hashlib.sha1(header + data).hexdigest()
+
+
+
+_VERSION_PATTERN = re.compile(r"""__version__\s*=\s*['"](\d+)\.(\d+)\.(\d+)['"]""")
+_VERSION_FILE = "examenverwerker/__init__.py"
+
+
+def _version_from_bytes(data: bytes, source: str) -> tuple[int, int, int]:
+    """Lees een strikte x.y.z-versie uit de Python-applicatiemodule."""
+    try:
+        content = data.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise UpdateError(f"De versiemodule uit {source} is geen geldige UTF-8.") from exc
+    match = _VERSION_PATTERN.search(content)
+    if not match:
+        raise UpdateError(f"Geen geldige applicatieversie gevonden in {source}.")
+    return tuple(int(part) for part in match.groups())
+
+
+def _version_text(version: tuple[int, int, int]) -> str:
+    return ".".join(str(part) for part in version)
 
 
 def _is_managed_program_file(relative_path: str) -> bool:
@@ -251,6 +274,48 @@ def check_and_apply(project_root: Path) -> dict[str, Any]:
         f"/repos/{OWNER}/{REPOSITORY}/git/trees/{tree_sha}?recursive=1"
     )
     remote = _remote_files(tree)
+
+    # Een portable pakket bevat altijd zijn eigen applicatieversie. De
+    # updater mag een nieuwere installatie nooit terugzetten naar een oudere
+    # main-branch snapshot (dit gebeurde bij 0.20 toen main nog 0.19.49 was).
+    # Vergelijk de semantische versie vóórdat enig programmabestand wordt
+    # vervangen. De Git-blob blijft ook voor de latere staging herbruikbaar.
+    preloaded_blobs: dict[str, bytes] = {}
+    local_version_path = _safe_destination(root, _VERSION_FILE)
+    if local_version_path.is_file():
+        local_version = _version_from_bytes(
+            local_version_path.read_bytes(), str(local_version_path)
+        )
+        remote_version_sha = remote.get(_VERSION_FILE)
+        if not remote_version_sha:
+            raise UpdateError(
+                "De remote programmaversie ontbreekt; automatische update veilig afgebroken."
+            )
+        remote_version_data = _download_commit_file(commit_sha, _VERSION_FILE)
+        if _git_blob_sha(remote_version_data) != remote_version_sha:
+            raise UpdateError("Integriteitscontrole van de remote versiemodule is mislukt.")
+        remote_version = _version_from_bytes(
+            remote_version_data, f"GitHub {BRANCH}/{REMOTE_PREFIX}{_VERSION_FILE}"
+        )
+        if remote_version < local_version:
+            LOGGER.warning(
+                "Automatische update overgeslagen: lokale versie %s is nieuwer dan remote %s.",
+                _version_text(local_version), _version_text(remote_version),
+            )
+            return {
+                "updated": False,
+                "version_downgrade_blocked": True,
+                "local_version": _version_text(local_version),
+                "remote_version": _version_text(remote_version),
+                "commit": commit_sha,
+                "changed_files": 0,
+                "message": (
+                    f"Update overgeslagen: lokale versie {_version_text(local_version)} "
+                    f"is nieuwer dan de beschikbare remote versie {_version_text(remote_version)}."
+                ),
+            }
+        preloaded_blobs[_VERSION_FILE] = remote_version_data
+
     previous_managed = set(previous.get("managed_files", []))
     staging = root / STAGING_DIR
     backup_root = root / BACKUP_DIR / datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-%f")
@@ -266,8 +331,12 @@ def check_and_apply(project_root: Path) -> dict[str, Any]:
             local_data = None
         if local_data is not None and _git_blob_sha(local_data) == remote_sha:
             continue
-        # Haal de onveranderlijke Git-blob op; dit voorkomt CDN-cacheproblemen.
-        data = _download_git_blob(remote_sha)
+        # Gebruik de commit-SHA in de raw URL: de inhoud is immutable, wordt
+        # niet per bestand via de anonieme GitHub API opgehaald en blijft toch
+        # geverifieerd met de blob-SHA uit de recursive tree.
+        data = preloaded_blobs.get(relative)
+        if data is None:
+            data = _download_commit_file(commit_sha, relative)
         if _git_blob_sha(data) != remote_sha:
             raise UpdateError(f"Integriteitscontrole mislukt voor {relative}.")
         staged_path = _safe_destination(staging, relative)

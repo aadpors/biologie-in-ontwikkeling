@@ -216,6 +216,9 @@ function esc(value){
 function unique(values){return [...new Set(values.filter(value=>value!==null&&value!==undefined&&value!==""))];}
 function sortNl(a,b){return String(a).localeCompare(String(b),"nl",{sensitivity:"base"});}
 function questionAnswered(q){
+ // Een expliciete officiële scorecorrectie die altijd punten toekent, ook
+ // zonder antwoord, geldt voor de oefenvoortgang als afgehandelde vraag.
+ if(q.scoreOverride?.award==="always"&&Number.isInteger(q.scoreOverride.scorePoints))return true;
  const value=state.answers[q.id]||{};
  if(q.interactionType==="meerkeuze")return Boolean(String(value.choice||"").trim());
  if(Array.isArray(value.response))return Number.isInteger(q.closedAnswerItemCount)&&value.response.length===q.closedAnswerItemCount&&value.response.every(item=>String(item||"").trim());
@@ -223,13 +226,18 @@ function questionAnswered(q){
 }
 function selectedQuestions(){return state.filteredGroups.flatMap(group=>group.questions);}
 function getCorrectChoice(q){return /^[A-F]$/.test(String(q.correctAnswerLetter||"").toUpperCase())?String(q.correctAnswerLetter).toUpperCase():"";}
-function pointsForQuestion(q){
+function calculateQuestionPoints(q,answer,manualScore){
+ if(q.scoreOverride?.award==="always"&&Number.isInteger(q.scoreOverride.scorePoints)){
+  return q.scoreOverride.scorePoints;
+ }
  if(q.interactionType==="meerkeuze"&&q.correctAnswerLetter){
-  const choice=state.answers[q.id]?.choice;
+  const choice=answer?.choice;
   return choice?Number(choice===getCorrectChoice(q)?q.maxPoints:0):null;
  }
- const value=state.scores[q.id];
- return Number.isInteger(value)?value:null;
+ return Number.isInteger(manualScore)?manualScore:null;
+}
+function pointsForQuestion(q){
+ return calculateQuestionPoints(q,state.answers[q.id],state.scores[q.id]);
 }
 function updateProgress(){
  const qs=selectedQuestions(),completed=qs.filter(questionAnswered).length;
@@ -339,11 +347,14 @@ function sourceLinks(q){
  return links.join('<span aria-hidden="true">·</span>');
 }
 function answerModelMarkup(q){
- const model=q.answerText?'<h5>Officieel antwoordmodel</h5><pre>'+esc(q.answerText)+'</pre>':'<p>Geen uitgelezen antwoordtekst beschikbaar. Raadpleeg het officiële correctievoorschrift.</p>';
+ const model=q.scoreOverride?.award==="always"
+  ? '<p>De officiële CV-aanvulling schrijft voor dat altijd '+Number(q.scoreOverride.scorePoints)+' scorepunten worden toegekend, ongeacht of en welk antwoord is gegeven. Een juist/fout-beoordeling is voor deze vraag niet van toepassing.</p>'
+  : (q.answerText?'<h5>Officieel antwoordmodel</h5><pre>'+esc(q.answerText)+'</pre>':'<p>Geen uitgelezen antwoordtekst beschikbaar. Raadpleeg het officiële correctievoorschrift.</p>');
  const points='<p>Maximumscore: '+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+(q.cvMaxPoints!==null&&q.cvMaxPoints!==undefined?" · correctievoorschrift: "+Number(q.cvMaxPoints):"")+'</p>';
- const selfScore=q.correctAnswerLetter&&q.interactionType==="meerkeuze"?"":'<div class="self-score"><label for="score-'+esc(q.id)+'">Mijn score</label><input id="score-'+esc(q.id)+'" type="number" min="0" max="'+Number(q.maxPoints||0)+'" step="1" value="'+(state.scores[q.id]??"")+'" data-score><span>van '+Number(q.maxPoints||0)+' punten</span></div>';
- const shown=Boolean(state.revealed[q.id])&&questionAnswered(q);
- return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+'>'+model+points+selfScore+'</div>';
+ const selfScore=q.scoreOverride?.award==="always"?"":(q.correctAnswerLetter&&q.interactionType==="meerkeuze"?"":'<div class="self-score"><label for="score-'+esc(q.id)+'">Mijn score</label><input id="score-'+esc(q.id)+'" type="number" min="0" max="'+Number(q.maxPoints||0)+'" step="1" value="'+(state.scores[q.id]??"")+'" data-score><span>van '+Number(q.maxPoints||0)+' punten</span></div>');
+ const canReveal=questionAnswered(q)||q.scoreOverride?.award==="always";
+ const shown=Boolean(state.revealed[q.id])&&canReveal;
+ return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+''+model+points+selfScore+'</div>';
 }
 function renderQuestion(q,index){
  const answer=state.answers[q.id]||{},isMcq=q.interactionType==="meerkeuze",isClosed=q.interactionType==="gesloten";
@@ -358,7 +369,7 @@ function renderQuestion(q,index){
    }else{
     choices=["A","B","C","D"].map(letter=>'<label class="answer-option" aria-label="Antwoord '+letter+'"><input type="radio" name="answer-'+esc(q.id)+'" value="'+letter+'" data-choice-radio '+(answer.choice===letter?"checked":"")+'><span class="answer-option-letter">'+letter+'</span></label>').join("");
   }
-  answerUI='<section class="answer-panel"><h4>Kies je antwoord</h4><div class="answer-options" role="group" aria-label="Antwoordmogelijkheden bij vraag '+Number(q.number)+'">'+choices+'</div><div class="answer-feedback" data-feedback '+(answer.choice?"":"hidden")+'></div><div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(answer.choice?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">'+(q.correctAnswerLetter?"Je keuze wordt automatisch gecontroleerd.":"Je keuze wordt opgeslagen; vergelijk met het antwoordmodel.")+'</span></div>'+answerModelMarkup(q)+'</section>';
+  answerUI='<section class="answer-panel"><h4>Kies je antwoord</h4><div class="answer-options" role="group" aria-label="Antwoordmogelijkheden bij vraag '+Number(q.number)+'">'+choices+'</div><div class="answer-feedback" data-feedback '+(answer.choice||q.scoreOverride?.award==="always"?"":"hidden")+'></div><div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(answer.choice||q.scoreOverride?.award==="always"?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">'+(q.scoreOverride?.award==="always"?"De scorecorrectie geldt ongeacht je antwoord.":(q.correctAnswerLetter?"Je keuze wordt automatisch gecontroleerd.":"Je keuze wordt opgeslagen; vergelijk met het antwoordmodel."))+'</span></div>'+answerModelMarkup(q)+'</section>';
  }else{
   const structuredClosed=isClosed&&q.closedAnswerForm&&Number.isInteger(q.closedAnswerItemCount)&&q.closedAnswerItemCount>0;
   const choices=structuredClosed?q.closedAnswerForm.split(/\s\/\s/):[];
@@ -375,12 +386,15 @@ function renderQuestion(q,index){
   ?'<span class="question-tag">'+esc(c.theme)+'</span><span class="question-tag concept">'+esc(c.concept)+'</span>'+(c.end?'<span class="question-tag end">'+esc(c.end)+'</span>':"")
   :"";
  const tags='<div class="question-tags">'+classificationTags+'<span class="question-tag kind">'+typeLabel+'</span></div>';
+  const scoreRule=q.scoreOverride?.award==="always"
+   ? '<p class="answer-hint">Officiële correctie: altijd '+Number(q.scoreOverride.scorePoints)+' scorepunten, ongeacht of en welk antwoord wordt gegeven.</p>'
+   : "";
  const images=(q.questionImages||[]).map((item,i)=>'<a class="fragment-image-link" href="'+esc(item.url)+'" target="_blank" rel="noopener" aria-label="Open vraagfragment op ware grootte"><img src="'+esc(item.url)+'" alt="Origineel examenfragment bij '+esc(q.level.toUpperCase())+' '+q.year+' tijdvak '+q.period+', vraag '+q.number+(q.questionImages.length>1?", deel "+(i+1):"")+'" loading="lazy"></a>').join("");
  const imageLinks=(q.questionImages||[]).map(item=>'<a href="'+esc(item.url)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a>').join(" · ");
  const pageText=q.sourcePages?.length?"Bronpagina"+(q.sourcePages.length===1?" ":"'s ")+q.sourcePages.join(", "):"Oorspronkelijk vraagfragment";
  return '<article class="question-item" data-sequence-kind="question" data-question-id="'+esc(q.id)+'" data-type="'+esc(q.interactionType)+'" data-level="'+esc(q.level)+'" data-year="'+q.year+'" data-period="'+q.period+'" data-theme="'+esc(c.theme||"")+'" data-concept="'+esc(c.concept||"")+'">'+
   '<div class="question-heading"><h3>Vraag '+Number(q.number)+'</h3><span class="question-points">'+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+'</span></div>'+
-  tags+'<figure class="question-fragment">'+images+'<figcaption>Examenopgave · '+esc(q.level.toUpperCase())+' '+q.year+' · tijdvak '+q.period+' · '+esc(pageText)+(imageLinks?' · '+imageLinks:'')+'</figcaption></figure>'+
+  tags+scoreRule+'<figure class="question-fragment">'+images+'<figcaption>Examenopgave · '+esc(q.level.toUpperCase())+' '+q.year+' · tijdvak '+q.period+' · '+esc(pageText)+(imageLinks?' · '+imageLinks:'')+'</figcaption></figure>'+
   '<div class="question-source">'+sourceLinks(q)+'</div>'+answerUI+'</article>';
 }
 function render(){
@@ -432,19 +446,26 @@ function scrollToContextStart(){
 }
 function saveAnswer(id,value){state.answers[id]=value;writeStore("bioScopeExamAnswersV3",state.answers);}
 function setFeedback(q,card){
- const feedback=card.querySelector("[data-feedback]");if(!feedback)return;
- const choice=String(state.answers[q.id]?.choice||"").toUpperCase();
- if(!choice){feedback.hidden=true;return;}
- const correct=getCorrectChoice(q);feedback.hidden=false;
- if(!correct){feedback.className="answer-feedback";feedback.textContent="Je antwoord is opgeslagen. Automatische controle is niet beschikbaar; vergelijk met het antwoordmodel.";}
- else if(choice===correct){feedback.className="answer-feedback correct";feedback.textContent="Correct. Je hebt het juiste antwoord gekozen.";}
- else{feedback.className="answer-feedback incorrect";feedback.textContent="Niet correct. Het correcte antwoord is "+correct+".";}
+  const feedback=card.querySelector("[data-feedback]");if(!feedback)return;
+  if(q.scoreOverride?.award==="always"){
+   feedback.hidden=false;
+   feedback.className="answer-feedback";
+   feedback.textContent="Volgens de officiële scorecorrectie levert deze vraag altijd "+Number(q.scoreOverride.scorePoints)+" punten op, ongeacht je antwoord.";
+   return;
+  }
+  const choice=String(state.answers[q.id]?.choice||"").toUpperCase();
+  if(!choice){feedback.hidden=true;return;}
+  const correct=getCorrectChoice(q);feedback.hidden=false;
+  if(!correct){feedback.className="answer-feedback";feedback.textContent="Je antwoord is opgeslagen. Automatische controle is niet beschikbaar; vergelijk met het antwoordmodel.";}
+  else if(choice===correct){feedback.className="answer-feedback correct";feedback.textContent="Correct. Je hebt het juiste antwoord gekozen.";}
+  else{feedback.className="answer-feedback incorrect";feedback.textContent="Niet correct. Het correcte antwoord is "+correct+".";}
 }
 function updateModelButton(q,card){
- const button=card.querySelector("[data-show-model]"),model=card.querySelector("#model-"+q.id),answered=questionAnswered(q);
- if(button){button.disabled=!answered;button.textContent=state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel";}
- if(model)model.hidden=!Boolean(state.revealed[q.id]&&answered);
-}
+  const button=card.querySelector("[data-show-model]"),model=card.querySelector("#model-"+q.id);
+  const canReveal=questionAnswered(q)||q.scoreOverride?.award==="always";
+  if(button){button.disabled=!canReveal;button.textContent=state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel";}
+  if(model)model.hidden=!Boolean(state.revealed[q.id]&&canReveal);
+ }
 function bindQuestionControls(group){
  for(const q of group.questions){
   const card=$("contextStage").querySelector('[data-question-id="'+q.id+'"]');if(!card)continue;
@@ -545,6 +566,11 @@ $("nextContext").addEventListener("click",()=>{if(state.currentIndex<state.filte
 window.BioScopeExam={
  snapshot:()=>({totalQuestions:state.allQuestions.length,totalGroups:state.allGroups.length,filteredQuestions:selectedQuestions().length,filteredGroups:state.filteredGroups.length,currentIndex:state.currentIndex}),
  getCurrentGroup:()=>state.filteredGroups[state.currentIndex]||null,
+ calculateQuestionPoints:(question,answer,manualScore)=>calculateQuestionPoints(question,answer,manualScore),
+ isQuestionAnswered:(question)=>questionAnswered(question),
+ renderQuestion:(question,index)=>renderQuestion(question,index),
+ bindQuestionControls:(group)=>bindQuestionControls(group),
+ isQuestionAnswered:(question)=>questionAnswered(question),
  getFilteredGroups:()=>state.filteredGroups.map(group=>({id:group.id,examId:group.examId,title:group.context.title,contextFragmentCount:(group.context.fragments||[]).length,questionIds:group.questions.map(q=>q.id),questionNumbers:group.questions.map(q=>q.number),questionImageCounts:group.questions.map(q=>(q.questionImages||[]).length),types:group.questions.map(q=>q.interactionType),themes:group.questions.map(q=>q.classification.theme),concepts:group.questions.map(q=>q.classification.concept),sourcePages:group.context.source_pages||[]}))
 };
 loadDataset();

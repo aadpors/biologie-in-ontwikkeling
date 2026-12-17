@@ -68,7 +68,6 @@ class QuestionDetectionTests(unittest.TestCase):
         extracted = "Kies het juiste antwoord.\nA.\nDe celkern bevat DNA.\nB.\nHet celmembraan bevat cellulose."
         options = detect_options(extracted)
         self.assertEqual([item["letter"] for item in options], ["A", "B"])
-        self.assertEqual(options[0]["text"], "De celkern bevat DNA.")
         self.assertEqual(detect_question_type(extracted, options)[0], "meerkeuze")
 
     def test_multiple_choice_options_support_inline_and_parenthesised_markers(self):
@@ -77,9 +76,7 @@ class QuestionDetectionTests(unittest.TestCase):
         inline = "Kies het juiste antwoord. A. De celkern bevat DNA. B) Het membraan bevat cellulose. C: Ribosomen maken eiwitten."
         options = detect_options(inline)
         self.assertEqual([item["letter"] for item in options], ["A", "B", "C"])
-        self.assertIn("De celkern bevat DNA", options[0]["text"])
-        self.assertIn("Het membraan bevat cellulose", options[1]["text"])
-        self.assertIn("Ribosomen maken eiwitten", options[2]["text"])
+        self.assertEqual(options, [{"letter":"A"},{"letter":"B"},{"letter":"C"}])
 
     def test_multiple_choice_numeric_single_character_options_are_kept(self):
         # In VWO 2026-II vragen 2 en 25 zijn antwoordopties getallen.
@@ -88,12 +85,12 @@ class QuestionDetectionTests(unittest.TestCase):
         question_two = "A 9\nB 19\nC 24\nD 26"
         question_twenty_five = "A 0\nB 504\nC 1008\nD 95.247\nE 190.494"
         self.assertEqual(
-            [(item["letter"], item["text"]) for item in detect_options(question_two)],
-            [("A", "9"), ("B", "19"), ("C", "24"), ("D", "26")],
+            detect_options(question_two),
+            [{"letter":letter} for letter in "ABCD"],
         )
         self.assertEqual(
-            [(item["letter"], item["text"]) for item in detect_options(question_twenty_five)],
-            [("A", "0"), ("B", "504"), ("C", "1008"), ("D", "95.247"), ("E", "190.494")],
+            detect_options(question_twenty_five),
+            [{"letter":letter} for letter in "ABCDE"],
         )
 
     def test_multiple_choice_supports_six_options_through_f(self):
@@ -211,6 +208,24 @@ class QuestionDetectionTests(unittest.TestCase):
                 {"letter": "B", "text": "Nieuwe optie B"},
             ],
         )
+
+    def test_unreviewed_legacy_multiple_choice_options_merge_through_letter_z(self):
+        question = {
+            "question_number": 8,
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [{"letter": letter} for letter in "ABCDEFG"],
+            "reviewed": False,
+        }
+        saved = {
+            "question_type": "meerkeuze",
+            "options_reviewed": False,
+            "options": [{"letter": letter} for letter in "ABCDEFG"],
+            "reviewed": False,
+        }
+        main._merge_saved_question_analysis(question, saved)
+        self.assertEqual([item["letter"] for item in question["options"]], list("ABCDEFG"))
+
 
     def test_reviewed_question_analysis_is_never_overwritten_by_new_detection(self):
         # Een expliciet door de docent gecontroleerde keuze blijft leidend,
@@ -1347,22 +1362,17 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
             "reviewed": reviewed,
         }]}
 
-    def test_image_only_and_mixed_options_are_accepted_and_normalised(self):
-        # Een respirogram of grafiek kan de volledige inhoud van een optie
-        # vormen. Een combinatie van tekst en beeld moet eveneens bewaard
-        # blijven, zonder dat er kunstmatig OCR-tekst wordt geëist.
+    def test_multiple_choice_payload_discards_option_text_and_image_data(self):
+        # 0.20 bewaart bij MC alleen letters/aantal; alle antwoordinhoud blijft
+        # in de volledige originele vraagafbeelding staan.
         payload = self._payload([
-            {"letter": "A", "text": "", "image_data": self.IMAGE},
-            {"letter": "B", "text": "De grafiek toont een stijging.", "image_data": "data:image/png;base64,iVBORw0KGgo="},
+            {"letter": "A", "text": "Option text", "image_data": self.IMAGE},
+            {"letter": "B", "text": "Option B", "image_data": "data:image/png;base64,iVBORw0KGgo="},
         ])
         result = validate_question_analysis(payload, {12})
         options = result["questions"][0]["options"]
-        self.assertEqual(options[0]["option_type"], "afbeelding")
-        self.assertEqual(options[0]["text"], "")
-        self.assertEqual(options[0]["image_data"], self.IMAGE)
-        self.assertEqual(options[1]["option_type"], "combinatie")
-        self.assertTrue(result["questions"][0]["options_reviewed"] is False)
-        self.assertTrue(options[1]["image_data"].startswith("data:image/png;base64,"))
+        self.assertEqual(options, [{"letter":"A"},{"letter":"B"}])
+        self.assertFalse(result["questions"][0]["options_reviewed"])
 
     def test_reviewed_multiple_choice_requires_at_least_two_complete_options(self):
         # Een vraag mag pas worden goedgekeurd als alle antwoordmogelijkheden
@@ -1371,20 +1381,21 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
             validate_question_analysis(self._payload([
                 {"letter": "A", "text": "", "image_data": self.IMAGE},
             ]), {12})
-        with self.assertRaisesRegex(ValueError, "bevat geen tekst of afbeelding"):
-            validate_question_analysis(self._payload([
-                {"letter": "A", "text": ""},
-                {"letter": "B", "text": "Antwoord B"},
-            ]), {12})
+        # MC-labels zijn geldig zonder aparte antwoordtekst of optieafbeelding.
+        result = validate_question_analysis(self._payload([
+            {"letter": "A", "text": ""},
+            {"letter": "B", "text": "Antwoord B"},
+        ]), {12})
+        self.assertEqual(result["questions"][0]["options"], [{"letter":"A"},{"letter":"B"}])
 
-    def test_image_option_data_is_strictly_validated(self):
-        # Alleen een lokale JPEG-data-URL is toegestaan. Onverwachte URL's,
-        # bestandspaden en extreem grote payloads worden geweigerd.
-        with self.assertRaisesRegex(ValueError, "ongeldig of te groot"):
-            validate_question_analysis(self._payload([
-                {"letter": "A", "text": "", "image_data": "https://example.com/image.png"},
-                {"letter": "B", "text": "Antwoord B"},
-            ]), {12})
+    def test_multiple_choice_ignores_legacy_option_image_payload(self):
+        # Oude reviews kunnen nog tekst-/beeldvelden bevatten. 0.20 normaliseert
+        # deze naar labels-only en slaat de oude optiebeelden niet opnieuw op.
+        result = validate_question_analysis(self._payload([
+            {"letter": "A", "text": "", "image_data": "https://example.com/image.png"},
+            {"letter": "B", "text": "Antwoord B"},
+        ]), {12})
+        self.assertEqual(result["questions"][0]["options"], [{"letter":"A"},{"letter":"B"}])
         with self.assertRaisesRegex(ValueError, "ongeldig of te groot"):
             validate_question_analysis(self._payload([
                 {"letter": "A", "text": "", "image_data": "data:image/jpeg;base64," + ("A" * 2_000_001)},
@@ -1405,22 +1416,22 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
         self.assertEqual([item["letter"] for item in question["options"]], ["A", "B"])
         self.assertEqual(question["options"][0]["image_data"], self.IMAGE)
 
-    def test_step_four_contains_real_image_crop_and_explicit_review_controls(self):
-        # Controleer dat de UI daadwerkelijk een selectiekader over de
-        # PDF-afbeelding gebruikt en de crop als antwoordoptie kan opslaan.
+    def test_step_four_uses_labels_only_for_mc_and_keeps_review_controls(self):
+        # MC-opties worden niet als losse afbeeldingen uitgesneden of opgeslagen.
+        # Het volledige vraagfragment blijft de bron voor de antwoordinhoud.
         static_dir = Path(main.__file__).resolve().parents[1] / "static"
         app_js = (static_dir / "app.js").read_text(encoding="utf-8")
         app_css = (static_dir / "app.css").read_text(encoding="utf-8")
-        self.assertIn("Afbeeldingsoptie uit deze pagina selecteren", app_js)
-        self.assertIn("drawImage(img", app_js)
-        self.assertIn("data-option-crop-existing", app_js)
-        self.assertIn("data-option-crop-segment", app_js)
-        self.assertIn("pointercancel", app_js)
+        self.assertNotIn("question-analysis/image-options", app_js)
+        self.assertNotIn("data-option-crop", app_js)
+        self.assertNotIn("analysis-crop-selection", app_css)
+        self.assertNotIn("analysis-crop-crosshair", app_css)
+        self.assertIn("data-option-count", app_js)
+        self.assertIn("cards.forEach(card => renderOptionRows", app_js)
+        self.assertIn("Alleen labels en aantal worden opgeslagen", app_js)
         self.assertIn("if (reviewed) reviewed.checked = false;", app_js)
         self.assertIn("data-option-revision", app_js)
         self.assertIn('<section class="analysis-options-editor" aria-label="Antwoordopties van vraag ', app_js)
-        self.assertIn("analysis-crop-selection", app_css)
-        self.assertIn("analysis-option-preview", app_css)
         self.assertIn("final-answer-option-image", app_css)
         self.assertIn("final-answer-option-image", app_js)
         # Contextgroepkaarten in de rechter inspector moeten compact blijven.
@@ -1432,11 +1443,10 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
         self.assertIn("Gesloten antwoordalternatieven", app_js)
         self.assertIn("edgeZone = 48", app_js)
         self.assertIn("imageScroll.scrollTop += Math.max(2, 14 * intensity)", app_js)
-        # De aanvullingreview gebruikte exam zonder het eerst op te halen.
         main_py = Path(main.__file__).read_text(encoding="utf-8")
+        self.assertNotIn("question-analysis/image-options", main_py)
+        self.assertNotIn("detect_visual_answer_options", main_py)
         self.assertIn('exam = STORE.get_exam(exam_id)\n    if not exam:', main_py)
-        # De gecontroleerde CV-aanvulling moet als losse pagina-snippets
-        # beschikbaar worden in de definitieve snippetcontrole.
         self.assertIn('"cv_aanvulling": {"snippets": supplement_snippets}', main_py)
         self.assertIn("Snippets uit de CV-aanvulling", app_js)
         self.assertIn("result.cv_aanvulling?.snippets", app_js)

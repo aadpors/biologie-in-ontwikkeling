@@ -8,6 +8,14 @@ class BrowserSessionRegistryTests(unittest.TestCase):
     def make_registry(self):
         return BrowserSessionRegistry(heartbeat_timeout=30, shutdown_grace=10, tombstone_lifetime=120)
 
+    def test_default_registry_does_not_shutdown_open_tab_after_long_inactivity(self):
+        sessions = BrowserSessionRegistry(shutdown_grace=10, tombstone_lifetime=120)
+        sessions.connect("tab-a", now=100)
+        # Background browser tabs may throttle heartbeats; elapsed idle time
+        # must not be interpreted as the user closing the tab.
+        self.assertFalse(sessions.should_shutdown(now=100_000))
+        self.assertEqual(sessions.active_count, 1)
+
     def test_server_does_not_stop_before_any_browser_has_connected(self):
         sessions = self.make_registry()
         self.assertFalse(sessions.should_shutdown(now=100))

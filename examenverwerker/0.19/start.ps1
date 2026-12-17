@@ -32,23 +32,27 @@ if ($LASTEXITCODE -ne 0) {
     throw 'Python 3.12 is na installatie niet beschikbaar via de launcher. Voer "py install 3.12" handmatig uit en start opnieuw.'
 }
 
-# Controleer programmaupdates vóór de server start. De updater gebruikt
-# uitsluitend de openbare, vast ingestelde main-branch en Python-stdlib.
-# Bij een oude installatie wordt de updater eerst eenmalig opgehaald.
+# Haal vóór iedere updatecontrole de actuele updater op van de 0.21-releasebranch.
+# Ook bestaande installaties moeten eerst de nieuwe bootstrap krijgen; een oude
+# auto_update.py kan nog naar main wijzen en de programmaversie terugzetten.
+# Download naar een tijdelijk bestand en vervang pas na een geslaagde download.
 $Updater = Join-Path $PSScriptRoot 'examenverwerker\auto_update.py'
-if (-not (Test-Path $Updater)) {
-    try {
-        $UpdaterDirectory = Split-Path $Updater -Parent
-        New-Item -ItemType Directory -Force -Path $UpdaterDirectory | Out-Null
-        $UpdaterUrl = 'https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/examenverwerker/0.19/examenverwerker/auto_update.py?cache=' + [guid]::NewGuid().ToString('N')
-        Invoke-WebRequest -Uri $UpdaterUrl -OutFile $Updater -TimeoutSec 20 -UseBasicParsing
-    }
-    catch {
-        Write-Host 'Eerste updatecontrole overgeslagen: geen verbinding.'
-    }
+$UpdaterTemporary = Join-Path $PSScriptRoot 'examenverwerker\auto_update.bootstrap.tmp'
+$UpdaterReady = $false
+try {
+    $UpdaterDirectory = Split-Path $Updater -Parent
+    New-Item -ItemType Directory -Force -Path $UpdaterDirectory | Out-Null
+    $UpdaterUrl = 'https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.21-erratum-score/examenverwerker/0.19/examenverwerker/auto_update.py'
+    Invoke-WebRequest -Uri $UpdaterUrl -OutFile $UpdaterTemporary -TimeoutSec 20 -UseBasicParsing
+    Move-Item -LiteralPath $UpdaterTemporary -Destination $Updater -Force
+    $UpdaterReady = $true
 }
-if (Test-Path $Updater) {
-    Write-Host 'Controleren op programmaupdates…'
+catch {
+    Remove-Item -LiteralPath $UpdaterTemporary -Force -ErrorAction SilentlyContinue
+    Write-Host "Automatische update overgeslagen; de bestaande programmaversie blijft behouden. $($_.Exception.Message)"
+}
+if ($UpdaterReady) {
+    Write-Host 'Controleren op programmupdates…'
     $ExistingAppPython = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
     if (Test-Path $ExistingAppPython) {
         & $ExistingAppPython $Updater
@@ -57,7 +61,6 @@ if (Test-Path $Updater) {
         & py -3.12 $Updater
     }
 }
-
 $Python = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
 
 # Een bestaande virtuele omgeving kan met een nieuwere, incompatibele

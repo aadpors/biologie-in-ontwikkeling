@@ -1,4 +1,6 @@
-# Examenverwerker 0.19
+# Examenverwerker 0.21.1 — releasekandidaat
+
+Deze release brengt de labels-only meerkeuze-editor, veilige automatische updates en expliciete verwerking van onvoorwaardelijke scorecorrecties uit CV-aanvullingen samen. De volledige CI, Windows-startcontrole en portable build moeten slagen voordat 0.21.1 als vrijgegeven update wordt aangeboden. Zie de handover voor de actuele validatiestatus.
 
 ## Enige verwerkingsroute voor BioScope
 
@@ -6,7 +8,7 @@ De Examenverwerker is de enige plek waar examens worden geïmporteerd, geanalyse
 
 ## Eerste installatie op Windows
 
-1. Download het artifact **examenverwerker-<versie>-portable** uit de meest recente geslaagde workflowrun **Examenverwerker 0.19**.
+1. Download het artifact **examenverwerker-<versie>-portable** uit de meest recente geslaagde workflowrun **Examenverwerker 0.21** (branch `bouw/examenverwerker-0.21-erratum-score`). Gebruik de versienaam die bij die run hoort.
 2. Synchroniseer eerst de bestaande installatie volledig en sluit die daarna af. Pak het ZIP-bestand voor de eerste test uit in een afzonderlijke map, bijvoorbeeld `C:\Examenverwerker-test`. Start de applicatie niet vanuit een tijdelijke downloadmap.
 3. Dubbelklik op `start.bat`. De starter installeert zo nodig Python 3.12, maakt de lokale virtuele omgeving aan en start de webapp.
 4. Open in de examenbibliotheek het onderdeel **GitHub-synchronisatie**. Repository `aadpors/biologie-in-ontwikkeling` en branch `bouw/examenverwerker-0.19-voorzichtig` zijn vast in de applicatie ingesteld. Het token wordt automatisch uit Windows Credential Manager opgehaald; alleen als daar geen bruikbaar token staat, vraagt de app om invoer.
@@ -19,11 +21,23 @@ De lokale SQLite-database en examenbestanden staan in de gedeelde map `data` naa
 
 ## Errata bij examenopgaven
 
-Een erratum kan bij de overige PDF's van een nieuw examen worden geüpload. Het officiële suffix `-o-E` (bijvoorbeeld `VW-1018-a-19-1-o-E.pdf`) wordt als documenttype **Erratum** herkend en bij hetzelfde examen gegroepeerd; het wordt niet als tweede opgavenbestand verwerkt.
+Een erratum bij de opgaven kan bij de overige PDF's van een nieuw examen worden geüpload. Het officiële suffix `-o-E` (bijvoorbeeld `VW-1018-a-19-1-o-E.pdf`) wordt als documenttype **Erratum** herkend en bij hetzelfde examen gegroepeerd; het wordt niet als tweede opgavenbestand verwerkt. Een aanvulling op het correctievoorschrift met suffix `-c-A2` (bijvoorbeeld `HA-1018-a-19-1-c-A2.pdf`) blijft daarentegen een **CV-aanvulling** en doorloopt de bestaande fragmentselectie en review.
 
 Na de selectie en controle van de vraag- en contextfragmenten leest de applicatie de tekstlaag van het erratum. Herkenbare instructies, zoals een vraag die moet worden overgeslagen of doorgestreept, worden met de bijbehorende bronpassage voorgesteld. De docent bevestigt welke bestaande vragen vervallen. Als geen eenduidige instructie kan worden herkend, wordt niets automatisch uitgesloten en kan de selectie handmatig worden gecontroleerd.
 
 De oorspronkelijke erratum-PDF en de vraagfragmenten blijven ongewijzigd. De bevestigde uitsluitingen worden met de hash van het bronbestand in de workflow opgeslagen. De publicatiebouwer laat die vragen weg uit de oefenmodule en past ook de bijbehorende contextgroepen aan. De vraag blijft wel in de oorspronkelijke bron- en verwerkingsadministratie beschikbaar.
+
+
+
+## Onvoorwaardelijke scorecorrecties in CV-aanvullingen
+
+Bij een CV-aanvulling zoals `HA-1018-a-19-1-c-A2.pdf` herkent 0.21 een expliciete regel als: vraag 5 krijgt altijd 2 scorepunten, ongeacht of en welk antwoord is gegeven. De herkenning gebeurt binnen het afzonderlijke goedgekeurde vraagfragment; een voorwaardelijke scoretoekenning wordt niet als onvoorwaardelijke correctie behandeld.
+
+De docent kiest bij dat fragment expliciet **Onvoorwaardelijke scorecorrectie toepassen** en vinkt de broncontrole af. De regel wordt pas actief nadat de volledige CV-aanvulling is afgerond. De scorecorrectie wordt vervolgens meegenomen in antwoordherkenning, scorevergelijkingen en de integrale eindcontrole. Een onbevestigd concept, een gewijzigde bron-PDF of een niet-gematcht vraagnummer kan geen scorecorrectie activeren. De vraag wordt niet uitgesloten en de oorspronkelijke CV- en aanvulling-PDF blijven ongewijzigd.
+
+## Meerkeuzevragen in stap 4
+
+Bij een meerkeuzevraag wordt alleen de laatste antwoordletter vastgelegd, bijvoorbeeld **D** voor A–D. De applicatie vraagt niet om de antwoordtekst of losse inhoud van de opties; die blijft zichtbaar in de originele vraagafbeelding. Gesloten classificatievragen behouden hun afzonderlijke tekstuele antwoordcategorieën.
 
 ## Thema- en eindtermrubricering
 
@@ -243,13 +257,13 @@ Versies 0.18 en 0.19 gebruiken bewust dezelfde gegevensmap `examenverwerker/data
 
 ## Downloadpakket en normale Windows-update
 
-De portable programmabestanden worden na een geslaagde Windows-startcontrole automatisch gebouwd vanuit `main`. Open de [workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml), kies de meest recente geslaagde run **Examenverwerker 0.19** en download artifact `examenverwerker-<versie>-portable`. Het artifact bevat de programmabestanden en startbestanden, maar geen examenbibliotheek, SQLite-database, synchronisatiegegevens, tokens of lokale instellingen.
+De portable programmabestanden worden na een geslaagde Python-/JavaScript-controle en Windows-startcontrole gebouwd vanuit `bouw/examenverwerker-0.21-erratum-score`. Open de [workflowruns](https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml?query=branch%3Abouw%2Fexamenverwerker-0.21-erratum-score), kies de meest recente geslaagde run **Examenverwerker 0.21** en download exact artifact `examenverwerker-<versie>-portable`. Het artifact bevat de programmabestanden en startbestanden, maar geen examenbibliotheek, SQLite-database, synchronisatiegegevens, tokens of lokale instellingen.
 
-**Eerste installatie:** pak het ZIP-bestand uit in een eigen, vaste map, bijvoorbeeld `C:\\Examenverwerker\\0.19.41`, en start `start.bat`. Volg daarna de stappen onder *Eerste installatie op Windows* bovenaan dit document. Laat de bestaande installatie en gegevensmap staan totdat de eerste synchronisatie op de nieuwe installatie aantoonbaar volledig is hersteld.
+**Eerste installatie:** pak het ZIP-bestand uit in een eigen, vaste map, bijvoorbeeld `C:\\Examenverwerker\\0.21.1`, en start `start.bat`. Volg daarna de stappen onder *Eerste installatie op Windows* bovenaan dit document. Laat de bestaande installatie en gegevensmap staan totdat de eerste synchronisatie op de nieuwe installatie aantoonbaar volledig is hersteld.
 
 **Bestaande installatie bijwerken:** sluit de Examenverwerker volledig af, pak de programmabestanden uit in de bestaande programmamap en overschrijf de programmabestanden. Verwijder of overschrijf de map `data` niet. Start daarna met `start.bat`.
 
-Programmaupdates worden opgehaald van `main`; examendata en leermateriaal worden uitsluitend gesynchroniseerd via `bouw/examenverwerker-0.19-voorzichtig`. Dit zijn bewust twee gescheiden kanalen.
+Programmaupdates worden in 0.21.1 opgehaald van `bouw/examenverwerker-0.21-erratum-score`; examendata en leermateriaal worden uitsluitend gesynchroniseerd via `bouw/examenverwerker-0.19-voorzichtig`. Dit zijn bewust twee gescheiden kanalen.
 
 ## Lokale start en versies herkennen
 
@@ -292,18 +306,18 @@ De analyse is adviserend. Zij verandert geen detector, workflowregel of docentbe
 
 ## Automatische programmaupdates
 
-De Windows-startbestanden controleren automatisch op een nieuwere programmaversie op de vaste branch `main`. Daarvoor zijn Git, fetch en pull niet nodig. De afzonderlijke gegevenssynchronisatie blijft uitsluitend op `bouw/examenverwerker-0.19-voorzichtig` gericht. De updater haalt alleen gewijzigde programmabestanden op en controleert ieder bestand met de Git-blobhash voordat het wordt geïnstalleerd.
+De Windows-startbestanden halen vóór iedere updatecontrole eerst de actuele updater op van `bouw/examenverwerker-0.21-erratum-score`, ook wanneer er lokaal al een oudere updater aanwezig is. Bij een netwerkfout wordt de oude updater niet uitgevoerd en blijft de geïnstalleerde applicatie behouden. De updater vergelijkt de semantische programmaversie en weigert een downgrade (bijvoorbeeld lokaal 0.21.1 tegenover remote 0.19.49). Daarna worden alleen gewijzigde programmabestanden opgehaald en met Git-blobhashes gecontroleerd voordat ze als één transactie worden geïnstalleerd. De afzonderlijke gegevenssynchronisatie blijft uitsluitend op `bouw/examenverwerker-0.19-voorzichtig` gericht.
 
 De updatecontrole wordt uitgevoerd voordat de lokale webserver start. De applicatie wordt dus niet tijdens een actieve examensessie overschreven. Als GitHub niet bereikbaar is, start de laatst geïnstalleerde versie gewoon door. De eerste keer wordt de kleine updater automatisch opgehaald vanuit de openbare repository.
 
-Bij een bestaande 0.19.22-installatie kan de eerste start de updater zelf vernieuwen. Start de app daarna nog een keer: de vernieuwde updater haalt dan ook de HTML-templates op. Bij latere updates worden templates direct meegenomen.
+Bij iedere start wordt eerst de actuele 0.21-updater naar een tijdelijk bestand opgehaald. Pas na een geslaagde download vervangt die de lokale updater. Als de download niet lukt, wordt de oude updater niet uitgevoerd en start de bestaande applicatie zonder update. De nieuwe updater bevat de downgradecontrole en werkt ook HTML-templates bij.
 
 ### Als de analyseknop op een bestaande installatie nog ontbreekt
 
 Gebruik de eenmalige herstelprocedure. Deze omzeilt de verouderde updater en de GitHub REST API, controleert eerst of je in de juiste programmamap staat, downloadt de benodigde programmabestanden rechtstreeks via HTTPS, controleert of template, JavaScript en backend bij elkaar passen en maakt terugvalkopieën voordat bestanden worden vervangen.
 
 1. Sluit de Examenverwerker volledig af.
-2. Download [repair-analysis-ui.ps1](https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/examenverwerker/0.19/tools/repair-analysis-ui.ps1) naar de map `tools` van je bestaande installatie.
+2. Download [repair-analysis-ui.ps1](https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.21-erratum-score/examenverwerker/0.19/tools/repair-analysis-ui.ps1) naar de map `tools` van je bestaande installatie.
 3. Open PowerShell in de hoofdmap van Examenverwerker 0.19 (de map waarin `start.bat` staat) en voer uit: `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\repair-analysis-ui.ps1`.
 4. Ga alleen verder wanneer het script **HERSTEL GESLAAGD** en de actuele pakketversie meldt. Start daarna `start.bat`.
 
@@ -325,7 +339,7 @@ Een rollback wordt geweigerd wanneer geen passende herstelset bestaat of wanneer
 
 Een bestaande installatie waarvan de startbestanden nog geen updater bevatten, moet één keer worden geactiveerd:
 
-1. Download [enable-auto-updates.ps1](https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/examenverwerker/0.19/enable-auto-updates.ps1) naar dezelfde map als `start.bat`.
+1. Download [enable-auto-updates.ps1](https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.21-erratum-score/examenverwerker/0.19/enable-auto-updates.ps1) naar dezelfde map als `start.bat`.
 2. Open PowerShell in die map en voer uit: `powershell -NoProfile -ExecutionPolicy Bypass -File .\enable-auto-updates.ps1`.
 3. Start de Examenverwerker daarna steeds met `start.bat`; controleren en bijwerken gebeurt voortaan automatisch.
 

@@ -950,42 +950,6 @@
   user-select: none;
   -webkit-user-drag: none;
 }
-.analysis-source-image.is-cropping {
-  outline: 2px dashed #1874c8;
-  outline-offset: 2px;
-  cursor: crosshair;
-  touch-action: none;
-}
-.analysis-source-image.is-cropping img {
-  cursor: crosshair;
-}
-.analysis-crop-selection {
-  position: absolute;
-  z-index: 3;
-  border: 2px solid #0878d1;
-  background: #1688df33;
-  pointer-events: none;
-  box-shadow: 0 0 0 1px #fff;
-}
-.analysis-crop-crosshair {
-  position: absolute;
-  z-index: 4;
-  display: block;
-  background: #e33b2f;
-  opacity: .9;
-  pointer-events: none;
-  box-shadow: 0 0 0 1px #fff;
-}
-.analysis-crop-crosshair.horizontal {
-  left: 0;
-  right: 0;
-  height: 1px;
-}
-.analysis-crop-crosshair.vertical {
-  top: 0;
-  bottom: 0;
-  width: 1px;
-}
 .analysis-option-heading-actions {
   display: flex;
   flex-wrap: wrap;
@@ -994,11 +958,6 @@
 }
 .analysis-option-heading-actions button {
   flex: 0 0 auto;
-}
-.analysis-crop-button {
-  margin-top: 6px;
-  padding: 6px 8px !important;
-  font-size: 10px !important;
 }
 .analysis-options-editor {
   margin: 14px 0;
@@ -1019,8 +978,7 @@
   color: #263f4b;
   font-size: 13px;
 }
-.analysis-options-heading p,
-.analysis-crop-help {
+.analysis-options-heading p {
   margin: 3px 0 0;
   color: #71818a;
   font-size: 10px;
@@ -1072,22 +1030,6 @@
   resize: vertical;
   white-space: pre-wrap;
 }
-.analysis-option-preview {
-  display: block;
-  max-width: min(100%, 320px);
-  max-height: 160px;
-  object-fit: contain;
-  object-position: left center;
-  padding: 4px;
-  border: 1px solid #dfe6e9;
-  border-radius: 6px;
-  background: #fff;
-}
-.analysis-option-content small,
-.analysis-option-no-image {
-  color: #77868e;
-  font-size: 10px;
-}
 .analysis-option-remove {
   padding: 5px 7px !important;
   font-size: 10px !important;
@@ -1103,31 +1045,6 @@
     grid-column: 2;
     justify-self: start;
   }
-}
-
-/* De docent kan een afbeelding aan een al herkende letter koppelen. Bij
-   vragen die over meerdere pagina's lopen, kiest de dropdown de bronpagina. */
-.analysis-option-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 5px;
-  min-width: 118px;
-}
-.analysis-option-source {
-  max-width: 140px;
-  padding: 5px 6px;
-  border: 1px solid #d9e2e6;
-  border-radius: 6px;
-  background: #fff;
-  color: #52636e;
-  font: inherit;
-  font-size: 10px;
-}
-.analysis-option-crop-existing,
-.analysis-option-remove {
-  white-space: normal;
-  text-align: center;
 }
 
 /* De integrale eindcontrole toont dezelfde opgeslagen antwoordopties als stap

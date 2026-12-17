@@ -673,10 +673,14 @@ async function renderCvSupplementStage() {
         return `<article class="analysis-card" data-supplement-fragment="${escapeHtml(fragment.selection_id)}">
           <h3>Fragment ${index + 1} · vraag ${number.join(', ')}</h3>
           ${urls.map(url => `<img class="fragment-image" loading="lazy" alt="Uitgesneden CV-aanvulling voor vraag ${number.join(', ')}" src="${escapeHtml(url)}">`).join('')}
+          ${fragment.suggested_score_overrides?.length ? fragment.suggested_score_overrides.map(item => `<div class="notice">Mogelijke onvoorwaardelijke scorecorrectie voor vraag ${item.question_number}: altijd ${item.score_points} scorepunten toekennen, ongeacht het antwoord. Controleer de volledige bronpassage.</div>`).join('') : ''}
+          ${fragment.suggested_score_overrides?.length && !fragment.score_override_eligible ? '<p class="form-error">Deze scorecorrectie dekt niet alle aan dit fragment gekoppelde vragen. Splits de vraagfragmenten en controleer de grenzen opnieuw voordat je deze correctie toepast.</p>' : ''}
           <label>Verwerking<select data-supplement-action="${escapeHtml(fragment.selection_id)}">
+            <option value="" disabled ${decision.action?'':'selected'}>Kies een verwerking…</option>
             <option value="toevoegen" ${decision.action==='toevoegen'?'selected':''}>Toevoegen aan het bestaande CV</option>
             <option value="vervangen" ${decision.action==='vervangen'?'selected':''}>Bestaand onderdeel vervangen</option>
             <option value="handmatig" ${decision.action==='handmatig'?'selected':''}>Handmatig beoordelen in stap 10</option>
+            ${fragment.score_override_eligible ? `<option value="score_override" ${decision.action==='score_override'?'selected':''}>Onvoorwaardelijke scorecorrectie toepassen</option>` : ''}
             <option value="negeren" ${decision.action==='negeren'?'selected':''}>Niet verwerken</option>
           </select></label>
           <details class="analysis-text"><summary>Herkenbare tekst uit dit fragment</summary><pre>${escapeHtml(fragment.extracted_text || 'Geen selecteerbare tekstlaag; beoordeel de afbeelding.')}</pre></details>
@@ -739,7 +743,7 @@ async function renderAnswersStage() {
   try {
     const result = await api(`/api/exams/${state.examId}/answers`);
     panel.innerHTML = `<p class="eyebrow">FASE 6 · ANTWOORDEN HERKENNEN</p><h2>Antwoorden controleren</h2><p class="lead">Per vraag staat het bijbehorende fragment uit het correctievoorschrift. Herkende meerkeuzeletters en gesloten antwoorden zijn voorstellen. Controleer de bronafbeelding en corrigeer de antwoordtekst waar nodig.</p><div class="notice">${result.question_count} CV-fragmenten · lage zekerheid betekent dat de tekst handmatig moet worden nagekeken.</div>
-      ${result.questions.map(q => `<article class="analysis-card" data-answer-card="${q.question_number}"><div class="card-heading"><h3>Vraag ${q.question_number}</h3><span class="status-pill">${escapeHtml(q.confidence)} zekerheid</span></div><p class="analysis-reason">${escapeHtml(q.reason)} · Maximumscore CV: ${q.cv_max_points ?? 'onbekend'} · Opgaven: ${q.opgaven_max_points ?? 'onbekend'}${q.points_reason ? ' · ' + escapeHtml(q.points_reason) : ''}${q.points_match===false?' · SCORES VERSCHILLEN':''}</p>${q.segments.map(seg=>`<img class="fragment-image" loading="lazy" alt="Correctievoorschrift vraag ${q.question_number}" src="${escapeHtml(seg.url)}">`).join('')}${(q.supplement_fragments||[]).map(fragment=>`<div class="notice">CV-aanvulling · ${escapeHtml(fragment.action)}</div>${(fragment.urls||[]).map(url=>`<img class="fragment-image" loading="lazy" alt="CV-aanvulling bij vraag ${q.question_number}" src="${escapeHtml(url)}">`).join('')}`).join('')}<div class="analysis-fields"><label>Antwoordvorm<select data-answer-kind="${q.question_number}"><option value="meerkeuze" ${q.answer_kind==='meerkeuze'?'selected':''}>Meerkeuze</option><option value="gesloten" ${q.answer_kind==='gesloten'?'selected':''}>Gesloten antwoord</option><option value="open" ${q.answer_kind==='open'?'selected':''}>Open antwoord / beoordelingscriteria</option><option value="handmatig" ${q.answer_kind==='handmatig'?'selected':''}>Handmatig bepalen</option></select></label></div><label class="answer-text-field">Antwoord of beoordelingscriteria<textarea class="answer-textarea" rows="2" data-answer-text="${q.question_number}">${escapeHtml(q.answer_text)}</textarea></label><label class="review-warning"><input type="checkbox" data-answer-reviewed="${q.question_number}" ${q.reviewed?'checked':''}> Ik heb het antwoord van vraag ${q.question_number} aan de hand van het CV-fragment gecontroleerd.</label></article>`).join('')}
+      ${result.questions.map(q => `<article class="analysis-card" data-answer-card="${q.question_number}"><div class="card-heading"><h3>Vraag ${q.question_number}</h3><span class="status-pill">${escapeHtml(q.confidence)} zekerheid</span></div><p class="analysis-reason">${escapeHtml(q.reason)} · Maximumscore CV: ${q.cv_max_points ?? 'onbekend'} · Opgaven: ${q.opgaven_max_points ?? 'onbekend'}${q.points_reason ? ' · ' + escapeHtml(q.points_reason) : ''}${q.points_match===false?' · SCORES VERSCHILLEN':''}</p>${q.score_override ? `<div class="notice">Officiële scorecorrectie: vraag ${q.question_number} krijgt altijd ${q.score_override.score_points} scorepunten, ongeacht of en welk antwoord is gegeven. Deze correctie is bevestigd vanuit het aangeleverde bronbestand.</div>` : ''}${q.segments.map(seg=>`<img class="fragment-image" loading="lazy" alt="Correctievoorschrift vraag ${q.question_number}" src="${escapeHtml(seg.url)}">`).join('')}${(q.supplement_fragments||[]).map(fragment=>`<div class="notice">CV-aanvulling · ${escapeHtml(fragment.action)}</div>${(fragment.urls||[]).map(url=>`<img class="fragment-image" loading="lazy" alt="CV-aanvulling bij vraag ${q.question_number}" src="${escapeHtml(url)}">`).join('')}`).join('')}<div class="analysis-fields"><label>Antwoordvorm<select data-answer-kind="${q.question_number}"><option value="meerkeuze" ${q.answer_kind==='meerkeuze'?'selected':''}>Meerkeuze</option><option value="gesloten" ${q.answer_kind==='gesloten'?'selected':''}>Gesloten antwoord</option><option value="open" ${q.answer_kind==='open'?'selected':''}>Open antwoord / beoordelingscriteria</option><option value="handmatig" ${q.answer_kind==='handmatig'?'selected':''}>Handmatig bepalen</option></select></label></div><label class="answer-text-field">Antwoord of beoordelingscriteria<textarea class="answer-textarea" rows="2" data-answer-text="${q.question_number}">${escapeHtml(q.answer_text)}</textarea></label><label class="review-warning"><input type="checkbox" data-answer-reviewed="${q.question_number}" ${q.reviewed?'checked':''}> Ik heb het antwoord van vraag ${q.question_number} aan de hand van het CV-fragment gecontroleerd.</label></article>`).join('')}
       <div class="review-actions"><button class="primary" id="saveAnswers" type="button">Controle opslaan</button><button class="primary" id="completeAnswers" type="button" disabled>Antwoorden goedkeuren en doorgaan</button></div><p id="answersMessage" class="form-error" role="status"></p>`;
     const cards=[...document.querySelectorAll('[data-answer-card]')];
       prepareStageApproval(panel);
@@ -814,8 +818,9 @@ async function renderRelationsStage() {
         <span>${result.extra_answers.length ? 'Antwoorden zonder opgave: '+result.extra_answers.join(', ') : 'Geen extra antwoordrecords'}</span>
         <span>${result.uncertain_analysis.length ? 'Onzekere vraaganalyse: '+result.uncertain_analysis.join(', ') : 'Vraagtypen en scores zijn bepaald'}</span>
         <span>${result.uncertain_answers.length ? 'Handmatige/onzekere antwoorden: '+result.uncertain_answers.join(', ') : 'Antwoorden zijn ingevuld'}</span>
-        <span>${mismatches.length ? mismatches.length+' afwijkende maximumscores' : 'Geen afwijkende maximumscores'}</span>
+        <span>${mismatches.length ? mismatches.length+' afwijkende maximumscores' : 'Geen onopgeloste afwijkende maximumscores'}</span>
         <span>${unverifiedScores.length ? unverifiedScores.length+' puntenscores nog niet vergelijkbaar' : 'Alle maximumscores zijn vergelijkbaar'}</span>
+        ${result.score_override_count ? `<span>${result.score_override_count} officiële scorecorrectie(s) uit erratum/CV-aanvulling toegepast</span>` : ''}
         <span>${result.uitwerk_questions.length} vragen in de uitwerkbijlage · gedeeltelijke dekking is toegestaan</span>
       </div>
       ${result.missing_cv.length ? `
@@ -871,7 +876,7 @@ async function renderRelationsStage() {
       <details class="analysis-text">
         <summary>Alle ${result.question_count} automatische vraagkoppelingen bekijken</summary>
         <div class="relation-audit-list">
-          ${result.questions.map(q=>`<div class="relation-audit-row"><strong>Vraag ${q.question_number}</strong><span>CV: ${q.has_cv?'gekoppeld':'ontbreekt'}</span><span>Uitwerkbijlage: ${q.has_uitwerkbijlage?'aanwezig':'niet van toepassing'}</span><span>Scores: ${q.points_match===true?'gelijk':q.points_match===false?'afwijkend':'niet vergelijkbaar'}</span></div>`).join('')}
+          ${result.questions.map(q=>`<div class="relation-audit-row"><strong>Vraag ${q.question_number}</strong><span>CV: ${q.has_cv?'gekoppeld':'ontbreekt'}</span><span>Uitwerkbijlage: ${q.has_uitwerkbijlage?'aanwezig':'niet van toepassing'}</span><span>Scores: ${q.score_override?'officiële correctie toegepast':q.points_match===true?'gelijk':q.points_match===false?'afwijkend':'niet vergelijkbaar'}</span></div>`).join('')}
         </div>
       </details>
       <div class="review-actions">
@@ -1371,9 +1376,14 @@ async function renderErratumStage() {
     <div class="notice"><strong>${escapeHtml(analysis.filename)}</strong> · ${analysis.page_count} pagina('s') · ${analysis.text_available ? 'tekstlaag uitgelezen' : 'geen tekstlaag gevonden'}.</div>
     ${analysis.directives?.length ? `
       <h3>Herkenbare instructies</h3>
-      <ul>${analysis.directives.map(item => `<li><strong>Vraag ${item.question_number}</strong>: ${escapeHtml(item.evidence)}</li>`).join('')}</ul>
+      <ul>${analysis.directives.map(item => item.action === 'score_override'
+        ? `<li><strong>Vraag ${item.question_number} · scorecorrectie</strong>: altijd ${item.score_points} scorepunten toekennen, ongeacht het antwoord. <span class="muted">Dit is geen vraaguitsluiting.</span><br>${escapeHtml(item.evidence)}</li>`
+        : item.action === 'uitsluiten'
+          ? `<li><strong>Vraag ${item.question_number} · uitsluiting</strong>: ${escapeHtml(item.evidence)}</li>`
+          : `<li><strong>Vraag ${item.question_number}</strong>: niet-ondersteund erratumvoorstel; handmatige controle vereist. ${escapeHtml(item.evidence)}</li>`).join('')}</ul>
     ` : '<p class="form-error">Er is geen eenduidige vraaguitsluiting automatisch herkend. Controleer de uitgelezen tekst en selecteer de betreffende vragen handmatig.</p>'}
     ${analysis.unknown_detected_question_numbers?.length ? `<p class="form-error">Niet gekoppeld aan een bestaand vraagfragment: ${analysis.unknown_detected_question_numbers.join(', ')}. Deze nummers worden niet automatisch uitgesloten.</p>` : ''}
+    ${analysis.unknown_score_override_question_numbers?.length ? `<p class="form-error">Scorecorrectie gevonden voor onbekende vraagnummers: ${analysis.unknown_score_override_question_numbers.join(', ')}. Deze correcties worden niet toegepast.</p>` : ''}
     <div class="field"><label>Vragen die volgens het erratum niet in de oefenmodule mogen verschijnen</label>
       <div class="type-list">
         ${known.map(number => `
@@ -1498,6 +1508,7 @@ async function renderFinalReviewStage() {
           <span>Maximumscore CV: ${question.cv_max_points ?? 'onbekend'}${question.points_reason ? ' · ' + escapeHtml(question.points_reason) : ''}</span>
           <span>Antwoordvorm: ${escapeHtml(question.answer_kind)}</span>
         </div>
+        ${question.score_override ? `<p class="notice">Officiële scorecorrectie: altijd ${question.score_override.score_points} scorepunten toekennen, ongeacht het antwoord.</p>` : ''}
 
         <details>
           <summary>Antwoord / beoordelingscriteria</summary>
@@ -3417,123 +3428,66 @@ async function renderQuestionAnalysisStage() {
     // Een optie heeft een letter, optionele tekst en optioneel een afbeelding.
     // Daardoor kunnen grafieken, schema's en andere beeldopties naast gewone
     // tekstopties bestaan zonder OCR als verplichte tussenstap.
-    const optionState = new Map(result.questions.map(question => [
-      Number(question.question_number),
-      (question.options || []).map(option => ({...option})).sort((a, b) => a.letter.localeCompare(b.letter))
-    ]));
+    const optionState = new Map(result.questions.map(question => {
+      const options = (question.options || []).map(option => question.question_type === 'meerkeuze'
+        ? ({letter:String(option.letter || '').toUpperCase()})
+        : ({letter:String(option.letter || '').toUpperCase(), text:String(option.text || '')}))
+        .sort((a, b) => a.letter.localeCompare(b.letter));
+      const labels = options.map(option => option.letter).join('');
+      const consecutive = labels === 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.slice(0, labels.length);
+      return [Number(question.question_number), question.question_type === 'meerkeuze' && !consecutive ? [] : options];
+    }));
+    // Herstel eerder expliciet aangepaste optielijsten uit de opgeslagen
+    // review. Zo kan een nieuwe herkenningsaanroep ze na heropenen niet
+    // ongemerkt vervangen. De set wordt verder gevuld bij handmatige edits.
+    const optionReviewState = new Set(
+      result.questions
+        .filter(question => question.options_reviewed === true)
+        .map(question => Number(question.question_number))
+        .filter(Number.isInteger)
+    );
     // Zodra de docent de antwoordoptielijst zelf wijzigt, bewaren we die
     // lijst als expliciete keuze. Anders kan een verwijderde OCR-optie bij
     // het heropenen ongemerkt opnieuw verschijnen.
     const closedDetectionRequest = new Map();
-    const imageDetectionRequest = new Map();
-    const imageAutoDetectionDone = new Set();
-    const optionReviewState = new Set(
-      result.questions.filter(question => question.options_reviewed).map(question => Number(question.question_number))
-    );
-    let activeCrop = null;
-
-    const notifyOptionChange = card => {
-      // De bestaande autosave luistert naar change-events op formuliervelden.
-      // Een verborgen revisieveld laat ook acties zonder tekstinvoer (zoals
-      // het toevoegen of uitsnijden van een afbeelding) direct opslaan.
-      const questionNumber = Number(card.dataset.analysisCard);
-      const reviewed = card.querySelector(`[data-analysis-reviewed="${questionNumber}"]`);
-      if (reviewed) reviewed.checked = false;
-      const revision = card.querySelector('[data-option-revision]');
-      if (revision) {
-        revision.value = String(Number(revision.value || 0) + 1);
-        revision.dispatchEvent(new Event('change', {bubbles:true}));
-      }
-    };
-
-    const detectAndAssignVisualOptions = async (number, card, force = false) => {
-      if (!force && (optionReviewState.has(number) || imageAutoDetectionDone.has(number))) return;
-      const requestId = (imageDetectionRequest.get(number) || 0) + 1;
-      imageDetectionRequest.set(number, requestId);
-      const status = card.querySelector('[data-closed-detection-status]');
-      if (status) status.textContent = 'Afbeeldingsopties zoeken op de bronpagina…';
-      try {
-        const detected = await api('/api/exams/' + state.examId + '/question-analysis/image-options', {
-          method:'POST', headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({question_number:number})
-        });
-        if (imageDetectionRequest.get(number) !== requestId
-            || optionReviewState.has(number)
-            || card.querySelector('[data-analysis-type]')?.value !== 'meerkeuze') return;
-        if (!detected.detected) {
-          if (status) status.textContent = detected.message;
-          imageAutoDetectionDone.add(number);
-          return;
-        }
-        const options = optionState.get(number) || [];
-        detected.options.forEach((candidate, index) => {
-          const letter = 'ABCDEF'[index];
-          if (!letter) return;
-          const existing = options.find(option => option.letter === letter);
-          if (existing) {
-            existing.image_data = candidate.image_data;
-            existing.option_type = existing.text ? 'combinatie' : 'afbeelding';
-          } else {
-            options.push({letter, text:'', option_type:'afbeelding', image_data:candidate.image_data});
-          }
-        });
-        optionState.set(number, options);
-        imageAutoDetectionDone.add(number);
-        renderOptionRows(card, number);
-        if (status) status.textContent = detected.message + ' De docent moet elke uitsnede controleren.';
-        notifyOptionChange(card);
-        refreshComplete();
-      } catch (error) {
-        if (status) status.textContent = 'Automatische afbeeldingsherkenning niet gelukt: ' + error.message + '. Selecteer de opties handmatig.';
-      }
-    };
-
     const renderOptionRows = (card, questionNumber) => {
       const host = card.querySelector('[data-option-list]');
       const options = (optionState.get(questionNumber) || []).sort((a, b) => a.letter.localeCompare(b.letter));
       const sourceQuestion = result.questions.find(item => Number(item.question_number) === questionNumber);
-      host.innerHTML = options.map(option => `
-        <div class="analysis-option-row" data-option-row="${questionNumber}" data-option-letter="${option.letter}">
-          <strong class="analysis-option-letter">${option.letter}</strong>
-          <div class="analysis-option-content">
-            <textarea rows="3" data-option-text="${questionNumber}" data-option-letter="${option.letter}"
-              placeholder="Tekst (optioneel bij een afbeelding)"
-              aria-label="Tekst van antwoordoptie ${option.letter}">${escapeHtml(option.text || '')}</textarea>
-            ${option.image_data ? `<img class="analysis-option-preview" src="${option.image_data}" alt="Afbeelding bij antwoordoptie ${option.letter}">` : '<span class="analysis-option-no-image">Geen afbeelding toegevoegd</span>'}
-            <small>${option.image_data ? (option.text ? 'Combinatie van tekst en afbeelding' : 'Afbeeldingsoptie') : 'Tekstoptie'}</small>
-          </div>
-          <div class="analysis-option-actions">
-            <select class="analysis-option-source" data-option-crop-segment="${questionNumber}" data-option-letter="${option.letter}" aria-label="Bronpagina voor optie ${option.letter}">
-              ${(sourceQuestion?.segments || []).map((segment, index) => `<option value="${index}">Pagina ${segment.page_number}</option>`).join('')}
-            </select>
-            <button type="button" class="quiet analysis-option-crop-existing" data-option-crop-existing="${questionNumber}" data-option-letter="${option.letter}">Afbeelding toevoegen / vervangen</button>
-            <button type="button" class="quiet analysis-option-remove" data-option-remove="${questionNumber}" data-option-letter="${option.letter}" aria-label="Verwijder optie ${option.letter}">Verwijderen</button>
-          </div>
-        </div>`).join('') || '<p class="muted">Nog geen antwoordopties vastgelegd. Voeg tekstopties toe of snijd de opties uit de afbeelding.</p>';
+      const type = card.querySelector(`[data-analysis-type]`)?.value;
+      if (type === "meerkeuze") {
+        const countField = card.querySelector(`[data-option-count="${questionNumber}"]`);
+        if (countField) countField.value = options.length >= 2 ? String.fromCharCode(64 + options.length) : '';
+        // Een MC-vraag bewaart alleen de aaneengesloten labels. Verberg én
+        // leeg de teksteditor; verborgen antwoordtekstvelden mogen niet
+        // ongemerkt opnieuw onderdeel worden van deze vraag.
+        host.hidden = true;
+        host.replaceChildren();
+      } else if (type === "gesloten") {
+        host.hidden = false;
+        host.innerHTML = options.map(option => `
+          <div class="analysis-option-row" data-option-row="${questionNumber}" data-option-letter="${option.letter}">
+            <strong class="analysis-option-letter">${option.letter}</strong>
+            <div class="analysis-option-content"><textarea rows="2" data-option-text="${questionNumber}" data-option-letter="${option.letter}" placeholder="Antwoordcategorie">${escapeHtml(option.text || "")}</textarea></div>
+            <div class="analysis-option-actions"><button type="button" class="quiet analysis-option-remove" data-option-remove="${questionNumber}" data-option-letter="${option.letter}">Verwijderen</button></div>
+          </div>`).join("") || '<p class="muted">Nog geen gesloten antwoordcategorieën herkend.</p>';
+      }
       const addTextButton = card.querySelector('[data-option-add-text]');
       if (addTextButton) addTextButton.disabled = options.length >= 6;
     };
 
     const questionCards = result.questions.map(question => {
       const number = Number(question.question_number);
-      const optionRows = (question.options || []).map(option => `
-        <div class="analysis-option-row" data-option-row="${number}" data-option-letter="${option.letter}">
-          <strong class="analysis-option-letter">${option.letter}</strong>
-          <div class="analysis-option-content">
-            <textarea rows="3" data-option-text="${number}" data-option-letter="${option.letter}"
-              placeholder="Tekst (optioneel bij een afbeelding)"
-              aria-label="Tekst van antwoordoptie ${option.letter}">${escapeHtml(option.text || '')}</textarea>
-            ${option.image_data ? `<img class="analysis-option-preview" src="${option.image_data}" alt="Afbeelding bij antwoordoptie ${option.letter}">` : '<span class="analysis-option-no-image">Geen afbeelding toegevoegd</span>'}
-            <small>${option.image_data ? (option.text ? 'Combinatie van tekst en afbeelding' : 'Afbeeldingsoptie') : 'Tekstoptie'}</small>
-          </div>
-          <div class="analysis-option-actions">
-            <select class="analysis-option-source" data-option-crop-segment="${number}" data-option-letter="${option.letter}" aria-label="Bronpagina voor optie ${option.letter}">
-              ${question.segments.map((segment, index) => `<option value="${index}">Pagina ${segment.page_number}</option>`).join('')}
-            </select>
-            <button type="button" class="quiet analysis-option-crop-existing" data-option-crop-existing="${number}" data-option-letter="${option.letter}">Afbeelding toevoegen / vervangen</button>
-            <button type="button" class="quiet analysis-option-remove" data-option-remove="${number}" data-option-letter="${option.letter}" aria-label="Verwijder optie ${option.letter}">Verwijderen</button>
-          </div>
-        </div>`).join('');
+      // Maak tekstvelden uitsluitend voor gesloten antwoordcategorieën.
+      // Voor meerkeuze volstaat het laatste-letterveld (bijv. D voor A–D).
+      const optionRows = question.question_type === 'gesloten'
+        ? (question.options || []).map(option => `
+          <div class="analysis-option-row" data-option-row="${number}" data-option-letter="${option.letter}">
+            <strong class="analysis-option-letter">${option.letter}</strong>
+            <div class="analysis-option-content"><textarea rows="2" data-option-text="${number}" data-option-letter="${option.letter}" placeholder="Antwoordcategorie">${escapeHtml(option.text || '')}</textarea></div>
+            <div class="analysis-option-actions"><button type="button" class="quiet analysis-option-remove" data-option-remove="${number}" data-option-letter="${option.letter}">Verwijderen</button></div>
+          </div>`).join('')
+        : '';
       return `
         <article class="analysis-card" data-analysis-card="${number}">
           <div class="fragment-heading"><h3>Vraag ${number}</h3><span class="muted">Voorstel: ${escapeHtml(question.question_type)}</span></div>
@@ -3543,11 +3497,9 @@ async function renderQuestionAnalysisStage() {
                 <figcaption>Pagina ${segment.page_number}</figcaption>
                 <div class="analysis-source-image" data-question="${number}" data-segment-index="${segmentIndex}">
                   <img loading="eager" src="${segment.url}" alt="Vraag ${number}, pagina ${segment.page_number}">
-                  <div class="analysis-crop-selection" hidden></div>
-                  <div class="analysis-crop-crosshair horizontal" hidden></div>
-                  <div class="analysis-crop-crosshair vertical" hidden></div>
+                  
                 </div>
-                <button type="button" class="quiet analysis-crop-button" data-option-crop="${number}" data-segment-index="${segmentIndex}">Afbeeldingsoptie uit deze pagina selecteren</button>
+                
               </figure>`).join('')}
           </div>
           <div class="analysis-fields">
@@ -3566,15 +3518,9 @@ async function renderQuestionAnalysisStage() {
           <section class="analysis-options-editor" aria-label="Antwoordopties van vraag ${number}" ${['meerkeuze', 'gesloten'].includes(question.question_type) ? '' : 'hidden'}>
             <input type="hidden" data-option-revision="${number}" value="0">
             <p class="muted" data-closed-detection-status="${number}">${question.closed_answer_form ? 'Herkenningsvoorstel: ' + escapeHtml(question.closed_answer_form) : ''}</p>
-            <div class="analysis-options-heading">
-              <div><h4 data-option-heading="${number}">${question.question_type === 'gesloten' ? 'Gesloten antwoordalternatieven' : 'Antwoordopties'}</h4><p data-option-description="${number}">${question.question_type === 'gesloten' ? 'Automatisch herkende alternatieven zijn voorstellen. Controleer en corrigeer ze aan de hand van de vraagafbeelding.' : 'Een optie kan tekst, een afbeelding of beide bevatten.'}</p></div>
-              <div class="analysis-option-heading-actions">
-                <button type="button" class="quiet" data-option-auto-images="${number}">Afbeeldingen automatisch zoeken</button>
-                <button type="button" class="quiet" data-option-add-text="${number}" ${(question.options || []).length >= 6 ? 'disabled' : ''}>Tekstantwoord toevoegen</button>
-              </div>
-            </div>
-            <div data-option-list>${optionRows || '<p class="muted">Nog geen antwoordopties vastgelegd. Voeg tekstopties toe of snijd de opties uit de afbeelding.</p>'}</div>
-            <p class="analysis-crop-help" data-crop-help="${number}">Bij een meerkeuzevraag zoekt de verwerker automatisch naar afzonderlijke antwoordfiguren. Controleer de gevonden opties. Als automatische herkenning niet lukt, kies je een bronpagina en sleep je een kader; de uitsnede wordt daarna automatisch tot de buitenste niet-witte pixels bijgesneden. De cursor toont tijdens het selecteren horizontale en verticale hulplijnen.</p>
+            <div class="analysis-mcq-count" style="display:${question.question_type === 'meerkeuze' ? 'block' : 'none'}"><h4>Aantal antwoordmogelijkheden</h4><label>Laatste optie (A–Z)<input type="text" maxlength="1" pattern="[A-Za-z]" value="${(question.options || []).length >= 2 ? String.fromCharCode(64 + (question.options || []).length) : ''}" placeholder="Bijv. D" data-option-count="${number}"></label><p class="muted">Alleen labels en aantal worden opgeslagen. Vul de laatste antwoordletter in, bijvoorbeeld D voor opties A t/m D. De inhoud blijft in de originele vraagafbeelding.</p></div><div class="analysis-closed-count" ${question.question_type === 'gesloten' ? '' : 'hidden'}><div class="analysis-options-heading"><div><h4>Gesloten antwoordcategorieën</h4><p>Controleer de categorieën op basis van de vraagafbeelding.</p></div><div class="analysis-option-heading-actions"><button type="button" class="quiet" data-option-add-text="${number}" ${(question.options || []).length >= 26 ? 'disabled' : ''}>Categorie toevoegen</button></div></div></div>
+            <div data-option-list ${question.question_type === 'gesloten' ? '' : 'hidden'}>${question.question_type === 'gesloten' ? (optionRows || '<p class="muted">Nog geen antwoordcategorieën vastgelegd. Voeg ze zo nodig handmatig toe.</p>') : ''}</div>
+
           </section>
           <p class="analysis-reason">Type: ${escapeHtml(question.type_reason)} Score: ${escapeHtml(question.points_reason)}</p>
           <p class="analysis-reason closed-answer-form" data-closed-answer-form="${number}" ${question.closed_answer_form ? '' : 'hidden'}><strong>Gesloten antwoordvorm:</strong> <span>${escapeHtml(question.closed_answer_form || '')}</span></p>
@@ -3586,32 +3532,29 @@ async function renderQuestionAnalysisStage() {
     panel.innerHTML = `
       <p class="eyebrow">FASE 2 · OPGAVENDOCUMENT</p>
       <h2>Vraagtype, punten en antwoordopties</h2>
-      <p class="lead">Controleer het volledige vraagfragment. Antwoordopties mogen ook uitsluitend uit afbeeldingen bestaan. Snijd zulke opties rechtstreeks uit de zichtbare PDF-afbeelding; OCR is daarvoor niet nodig.</p>
-      <div class="notice"><strong>${result.question_count} vragen</strong> klaar voor inhoudelijke controle. Als het puntenaantal niet expliciet uit de vraag blijkt, blijft het veld leeg in plaats van dat er een score wordt gegokt. Afbeeldingsuitsneden worden lokaal in de examenevidence bewaard.</div>
+      <p class="lead">Controleer het volledige vraagfragment. Bij meerkeuzevragen worden alleen het aantal antwoordmogelijkheden en de opeenvolgende labels vastgelegd; de inhoud blijft zichtbaar in de originele vraagafbeelding.</p>
+      <div class="notice"><strong>${result.question_count} vragen</strong> klaar voor inhoudelijke controle. Als het puntenaantal niet expliciet uit de vraag blijkt, blijft het veld leeg in plaats van dat er een score wordt gegokt. De originele bronafbeelding blijft ongewijzigd bewaard.</div>
       ${questionCards}
       <div class="review-actions"><button class="primary" id="saveQuestionAnalysis" type="button">Controle opslaan</button><button class="primary" id="completeQuestionAnalysis" type="button" disabled>Vraaganalyse goedkeuren en doorgaan</button></div>
       <p id="questionAnalysisMessage" class="form-error" role="status"></p>`;
 
     const cards = [...panel.querySelectorAll('[data-analysis-card]')];
+    // Normaliseer ook de eerste render: oude opgeslagen MC-tekst/afbeeldingen
+    // worden direct vervangen door het labels-only aantalveld.
+    cards.forEach(card => renderOptionRows(card, Number(card.dataset.analysisCard)));
     // De docent beoordeelt iedere vraag bewust zelf; verberg deze controles
     // niet via prepareStageApproval zoals bij administratieve reviewstappen.
 
     // Event delegation houdt de bediening intact wanneer een optiekaart
-    // opnieuw wordt opgebouwd na toevoegen, uitsnijden of verwijderen.
+    // opnieuw wordt opgebouwd na toevoegen of verwijderen.
     panel.addEventListener('click', event => {
-      const autoImageButton = event.target.closest('[data-option-auto-images]');
-      if (autoImageButton) {
-        const number = Number(autoImageButton.dataset.optionAutoImages);
-        detectAndAssignVisualOptions(number, autoImageButton.closest('[data-analysis-card]'), true);
-        return;
-      }
       const addButton = event.target.closest('[data-option-add-text]');
       if (addButton) {
         const number = Number(addButton.dataset.optionAddText);
         const options = optionState.get(number) || [];
         if (options.length >= 6) return;
         const used = new Set(options.map(option => option.letter));
-        const letter = [...'ABCDEF'].find(candidate => !used.has(candidate));
+        const letter = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].find(candidate => !used.has(candidate));
         if (!letter) return;
         options.push({letter, text:''});
         optionState.set(number, options);
@@ -3636,55 +3579,32 @@ async function renderQuestionAnalysisStage() {
         return;
       }
 
-      const cropButton = event.target.closest('[data-option-crop], [data-option-crop-existing]');
-      if (cropButton) {
-        const number = Number(cropButton.dataset.optionCrop || cropButton.dataset.optionCropExisting);
-        const options = optionState.get(number) || [];
-        const targetLetter = cropButton.dataset.optionLetter || null;
-        const nextLetter = [...'ABCDEF'].find(candidate => !options.some(option => option.letter === candidate));
-        if (!targetLetter && (!nextLetter || options.length >= 6)) {
-          $('#questionAnalysisMessage').textContent = `Vraag ${number} heeft al zes antwoordopties. Verwijder eerst een optie als er een correctie nodig is.`;
-          return;
-        }
-        const card = cropButton.closest('[data-analysis-card]');
-        const sourceSelector = targetLetter
-          ? card.querySelector(`[data-option-crop-segment="${number}"][data-option-letter="${targetLetter}"]`)
-          : null;
-        const segmentIndex = Number(cropButton.dataset.segmentIndex ?? sourceSelector?.value ?? 0);
-        activeCrop = {questionNumber:number, segmentIndex, letter:targetLetter || nextLetter};
-        panel.querySelectorAll('.analysis-source-image').forEach(source => {
-          source.classList.toggle('is-cropping',
-            Number(source.dataset.question) === number && Number(source.dataset.segmentIndex) === activeCrop.segmentIndex);
-        });
-        const help = panel.querySelector(`[data-crop-help="${number}"]`);
-        help.textContent = targetLetter
-          ? `Selectiemodus actief voor optie ${targetLetter}: sleep een kader om de afbeelding. Druk op Escape om te annuleren.`
-          : `Selectiemodus actief voor de volgende vrije letter ${nextLetter}: sleep een kader om de antwoordoptie. Druk op Escape om te annuleren.`;
-        $('#questionAnalysisMessage').textContent = targetLetter
-          ? `Selecteer nu de afbeelding voor optie ${targetLetter} van vraag ${number}.`
-          : `Selecteer nu met de muis antwoordoptie ${nextLetter || ''} uit vraag ${number}.`;
-      }
-    });
-
-    panel.addEventListener('keydown', event => {
-      if (event.key !== 'Escape' || !activeCrop) return;
-      const number = activeCrop.questionNumber;
-      activeCrop = null;
-      // Een Escape tijdens het slepen beëindigt ook de lopende pointerselectie.
-      // Zo kan een later pointerup-event geen half afgebroken uitsnede opslaan.
-      dragSelection = null;
-      panel.querySelectorAll('.analysis-source-image').forEach(source => {
-        source.classList.remove('is-cropping');
-        const overlay = source.querySelector('.analysis-crop-selection');
-        if (overlay) overlay.hidden = true;
-        source.querySelectorAll('.analysis-crop-crosshair').forEach(line => line.hidden = true);
-      });
-      const help = panel.querySelector(`[data-crop-help="${number}"]`);
-      if (help) help.textContent = 'Selectie geannuleerd. Je kunt een andere afbeelding kiezen.';
-      $('#questionAnalysisMessage').textContent = 'Selectie van de afbeeldingsoptie geannuleerd.';
     });
 
     panel.addEventListener('input', event => {
+      const countField = event.target.closest('[data-option-count]');
+      if (countField) {
+        const number = Number(countField.dataset.optionCount);
+        const lastLetter = String(countField.value || '').trim().toUpperCase();
+        if (!lastLetter) {
+          optionState.set(number, []);
+          const card = countField.closest('[data-analysis-card]');
+          renderOptionRows(card, number);
+          notifyOptionChange(card);
+          refreshComplete();
+          return;
+        }
+        if (!/^[A-Z]$/.test(lastLetter)) return;
+        const count = lastLetter.charCodeAt(0) - 64;
+        if (count < 2 || count > 26) return;
+        countField.value = lastLetter;
+        optionState.set(number, Array.from({length:count}, (_, index) => ({letter:String.fromCharCode(65 + index)})));
+        const card = countField.closest('[data-analysis-card]');
+        renderOptionRows(card, number);
+        notifyOptionChange(card);
+        refreshComplete();
+        return;
+      }
       const field = event.target.closest('[data-option-text]');
       if (!field) return;
       const number = Number(field.dataset.optionText);
@@ -3695,185 +3615,6 @@ async function renderQuestionAnalysisStage() {
       const reviewed = panel.querySelector(`[data-analysis-reviewed="${number}"]`);
       if (reviewed) reviewed.checked = false;
       refreshComplete();
-    });
-
-    // Selecteer met slepen een rechthoek op de echte fragmentafbeelding.
-    // De selectiecoördinaten worden teruggerekend naar de intrinsieke
-    // afbeeldingspixels; daardoor blijft de uitsnede scherp en onafhankelijk
-    // van de breedte waarop de afbeelding op het scherm wordt getoond.
-    let dragSelection = null;
-    panel.querySelectorAll('.analysis-source-image').forEach(source => {
-      const img = source.querySelector('img');
-      const overlay = source.querySelector('.analysis-crop-selection');
-      const point = event => {
-        const rect = img.getBoundingClientRect();
-        return {
-          x: Math.max(0, Math.min(rect.width, event.clientX - rect.left)),
-          y: Math.max(0, Math.min(rect.height, event.clientY - rect.top)),
-          width: rect.width,
-          height: rect.height
-        };
-      };
-      source.addEventListener('pointerdown', event => {
-        if (!activeCrop || Number(source.dataset.question) !== activeCrop.questionNumber
-            || Number(source.dataset.segmentIndex) !== activeCrop.segmentIndex) return;
-        if (!img.complete || !img.naturalWidth || !img.naturalHeight) {
-          $('#questionAnalysisMessage').textContent = 'De afbeelding wordt nog geladen. Probeer het opnieuw zodra zij zichtbaar is.';
-          return;
-        }
-        event.preventDefault();
-        const p = point(event);
-        dragSelection = {source, img, overlay, startX:p.x, startY:p.y, currentX:p.x, currentY:p.y};
-        overlay.hidden = false;
-        overlay.style.left = `${p.x}px`;
-        overlay.style.top = `${p.y}px`;
-        overlay.style.width = '0';
-        overlay.style.height = '0';
-        source.setPointerCapture(event.pointerId);
-      });
-      const horizontalCrosshair = source.querySelector('.analysis-crop-crosshair.horizontal');
-      const verticalCrosshair = source.querySelector('.analysis-crop-crosshair.vertical');
-      source.addEventListener('pointermove', event => {
-        const matchesActiveSource = activeCrop
-          && Number(source.dataset.question) === activeCrop.questionNumber
-          && Number(source.dataset.segmentIndex) === activeCrop.segmentIndex;
-        if (matchesActiveSource) {
-          const cursor = point(event);
-          horizontalCrosshair.style.top = cursor.y + 'px';
-          verticalCrosshair.style.left = cursor.x + 'px';
-          horizontalCrosshair.hidden = false;
-          verticalCrosshair.hidden = false;
-        }
-        if (!dragSelection || dragSelection.source !== source) return;
-        const p = point(event);
-        dragSelection.currentX = p.x;
-        dragSelection.currentY = p.y;
-        overlay.style.left = Math.min(dragSelection.startX,p.x) + 'px';
-        overlay.style.top = Math.min(dragSelection.startY,p.y) + 'px';
-        overlay.style.width = Math.abs(p.x-dragSelection.startX) + 'px';
-        overlay.style.height = Math.abs(p.y-dragSelection.startY) + 'px';
-      });
-      source.addEventListener('pointerleave', () => {
-        if (dragSelection?.source === source) return;
-        horizontalCrosshair.hidden = true;
-        verticalCrosshair.hidden = true;
-      });
-      source.addEventListener('pointercancel', () => {
-        if (!dragSelection || dragSelection.source !== source) return;
-        dragSelection = null;
-        overlay.hidden = true;
-      });
-      source.addEventListener('pointerup', event => {
-        if (!dragSelection || dragSelection.source !== source) return;
-        const selection = dragSelection;
-        dragSelection = null;
-        if (source.hasPointerCapture(event.pointerId)) source.releasePointerCapture(event.pointerId);
-        overlay.hidden = true;
-        source.querySelectorAll('.analysis-crop-crosshair').forEach(line => line.hidden = true);
-
-        const left = Math.min(selection.startX, selection.currentX);
-        const top = Math.min(selection.startY, selection.currentY);
-        const width = Math.abs(selection.currentX - selection.startX);
-        const height = Math.abs(selection.currentY - selection.startY);
-        if (width < 12 || height < 12) {
-          $('#questionAnalysisMessage').textContent = 'De uitsnede is te klein. Sleep een ruimer kader om de antwoordoptie.';
-          return;
-        }
-
-        // Zet CSS-pixels om naar de oorspronkelijke pixels van de PDF-render.
-        const scaleX = img.naturalWidth / selection.source.querySelector('img').getBoundingClientRect().width;
-        const scaleY = img.naturalHeight / selection.source.querySelector('img').getBoundingClientRect().height;
-        let sx = Math.round(left * scaleX);
-        let sy = Math.round(top * scaleY);
-        let sw = Math.round(width * scaleX);
-        let sh = Math.round(height * scaleY);
-
-        // Snijd automatisch de witte marge binnen het getekende kader weg.
-        const rawCanvas = document.createElement('canvas');
-        rawCanvas.width = Math.max(1, sw);
-        rawCanvas.height = Math.max(1, sh);
-        const rawContext = rawCanvas.getContext('2d', {willReadFrequently:true});
-        rawContext.drawImage(img, sx, sy, sw, sh, 0, 0, rawCanvas.width, rawCanvas.height);
-        const pixelData = rawContext.getImageData(0, 0, rawCanvas.width, rawCanvas.height).data;
-        let minX = rawCanvas.width, minY = rawCanvas.height, maxX = -1, maxY = -1;
-        for (let y = 0; y < rawCanvas.height; y++) {
-          for (let x = 0; x < rawCanvas.width; x++) {
-            const offset = (y * rawCanvas.width + x) * 4;
-            if (pixelData[offset + 3] > 8
-                && (pixelData[offset] < 247 || pixelData[offset + 1] < 247 || pixelData[offset + 2] < 247)) {
-              if (x < minX) minX = x;
-              if (y < minY) minY = y;
-              if (x > maxX) maxX = x;
-              if (y > maxY) maxY = y;
-            }
-          }
-        }
-        if (maxX >= minX && maxY >= minY) {
-          const padding = 5;
-          const trimLeft = Math.max(0, minX - padding);
-          const trimTop = Math.max(0, minY - padding);
-          const trimRight = Math.min(rawCanvas.width, maxX + padding + 1);
-          const trimBottom = Math.min(rawCanvas.height, maxY + padding + 1);
-          sx += trimLeft;
-          sy += trimTop;
-          sw = trimRight - trimLeft;
-          sh = trimBottom - trimTop;
-        }
-        const maxDimension = 1200;
-        const resize = Math.min(1, maxDimension / Math.max(sw, sh));
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.max(1, Math.round(sw * resize));
-        canvas.height = Math.max(1, Math.round(sh * resize));
-        const context = canvas.getContext('2d');
-        context.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
-        // Gebruik PNG in plaats van JPEG: dunne lijnen, stippellijnen en
-        // kleine labels in grafieken/respirogrammen blijven zo scherp. Alleen
-        // wanneer de PNG te groot wordt, verkleinen we de uitsnede proportioneel.
-        let imageData = canvas.toDataURL('image/png');
-        if (imageData.length > 1_800_000) {
-          const smallerCanvas = document.createElement('canvas');
-          smallerCanvas.width = Math.max(1, Math.round(canvas.width * 0.7));
-          smallerCanvas.height = Math.max(1, Math.round(canvas.height * 0.7));
-          smallerCanvas.getContext('2d').drawImage(
-            canvas, 0, 0, canvas.width, canvas.height,
-            0, 0, smallerCanvas.width, smallerCanvas.height
-          );
-          imageData = smallerCanvas.toDataURL('image/png');
-        }
-        if (imageData.length > 2_000_000) {
-          $('#questionAnalysisMessage').textContent = 'Deze uitsnede is te groot om veilig op te slaan. Maak een kleiner kader.';
-          return;
-        }
-
-        const number = activeCrop.questionNumber;
-        const options = optionState.get(number) || [];
-        const used = new Set(options.map(option => option.letter));
-        const letter = activeCrop.letter || [...'ABCDEF'].find(candidate => !used.has(candidate));
-        if (!letter) {
-          $('#questionAnalysisMessage').textContent = 'Alle zes antwoordletters zijn al in gebruik.';
-          return;
-        }
-        const existingOption = options.find(option => option.letter === letter);
-        if (existingOption) {
-          // Koppel de uitsnede aan de gekozen bestaande letter. Dit is nodig
-          // wanneer OCR de labels A-D al als tekstopties heeft voorgesteld.
-          existingOption.image_data = imageData;
-          existingOption.option_type = existingOption.text ? 'combinatie' : 'afbeelding';
-        } else {
-          options.push({letter, text:'', option_type:'afbeelding', image_data:imageData});
-        }
-        optionState.set(number, options);
-        optionReviewState.add(number);
-        activeCrop = null;
-        source.classList.remove('is-cropping');
-        const card = panel.querySelector(`[data-analysis-card="${number}"]`);
-        renderOptionRows(card, number);
-        card.querySelector(`[data-crop-help="${number}"]`).textContent =
-          `Afbeeldingsoptie ${letter} toegevoegd. Je kunt eventueel nog tekst bij deze optie invullen.`;
-        $('#questionAnalysisMessage').textContent = `Afbeeldingsoptie ${letter} van vraag ${number} toegevoegd.`;
-        notifyOptionChange(card);
-        refreshComplete();
-      });
     });
 
     const reviewedInputs = () => [...panel.querySelectorAll('[data-analysis-reviewed]')];
@@ -3891,8 +3632,9 @@ async function renderQuestionAnalysisStage() {
           issues.push(`vraag ${number}: minder dan twee antwoordopties`);
           continue;
         }
-        const incomplete = options.filter(option => !String(option.text || '').trim() && !option.image_data);
-        if (incomplete.length) issues.push(`vraag ${number}: optie(s) ${incomplete.map(option=>option.letter).join(', ')} zijn leeg`);
+        if (type === 'meerkeuze') continue;
+        const incomplete = options.filter(option => !String(option.text || '').trim());
+        if (incomplete.length) issues.push(`vraag ${number}: antwoordcategorie(ën) ${incomplete.map(option=>option.letter).join(', ')} zijn leeg`);
       }
       return issues;
     };
@@ -3918,6 +3660,20 @@ async function renderQuestionAnalysisStage() {
         if (input.dataset.analysisType) {
           const editor = panel.querySelector(`[data-analysis-card="${number}"] .analysis-options-editor`);
           if (editor) editor.hidden = !['meerkeuze', 'gesloten'].includes(input.value);
+          const mcPanel = card.querySelector('.analysis-mcq-count');
+          const closedPanel = card.querySelector('.analysis-closed-count');
+          if (mcPanel) {
+            mcPanel.hidden = input.value !== 'meerkeuze';
+            mcPanel.style.display = input.value === 'meerkeuze' ? 'block' : 'none';
+          }
+          if (closedPanel) {
+            closedPanel.hidden = input.value !== 'gesloten';
+            closedPanel.style.display = input.value === 'gesloten' ? 'block' : 'none';
+          }
+          if (input.value === 'meerkeuze') {
+            optionState.set(number, (optionState.get(number) || []).map(option => ({letter:String(option.letter || '').toUpperCase()})));
+          }
+          renderOptionRows(card, number);
           // Dezelfde editor ondersteunt nu ook expliciete binaire alternatieven.
           // Bestaande, eventueel handmatig aangepaste opties blijven in optionState.
           const heading = editor?.querySelector('[data-option-heading]');
@@ -3969,8 +3725,6 @@ async function renderQuestionAnalysisStage() {
             } catch (error) {
               if (status) status.textContent = `Herkenning niet gelukt: ${error.message}. Voeg de alternatieven zo nodig handmatig toe.`;
             }
-          } else if (input.value === 'meerkeuze' && !optionReviewState.has(number)) {
-            detectAndAssignVisualOptions(number, card);
           }
         }
         refreshComplete();
@@ -3981,16 +3735,18 @@ async function renderQuestionAnalysisStage() {
     const collect = () => cards.map(card => {
       const number = Number(card.dataset.analysisCard);
       const rawPoints = card.querySelector(`[data-analysis-points="${number}"]`).value.trim();
-      const options = (optionState.get(number) || []).map(option => ({
-        letter:option.letter,
-        text:String(card.querySelector(`[data-option-text="${number}"][data-option-letter="${option.letter}"]`)?.value ?? option.text ?? '').trim(),
-        ...(option.image_data ? {image_data:option.image_data} : {})
-      }));
+      const questionType = card.querySelector(`[data-analysis-type="${number}"]`).value;
+      const options = (optionState.get(number) || []).map(option => questionType === 'meerkeuze'
+        ? ({letter:option.letter})
+        : ({
+            letter:option.letter,
+            text:String(card.querySelector(`[data-option-text="${number}"][data-option-letter="${option.letter}"]`)?.value ?? option.text ?? '').trim(),
+            ...(option.image_data ? {image_data:option.image_data} : {})
+          }));
       // Stuur ook de oorspronkelijke automatische herkenning mee. De server
       // kan zo het voorstel dat de docent werkelijk zag vergelijken met de
       // definitieve correctie, zonder de analyse achteraf opnieuw uit te voeren.
       const automatic = result.questions.find(question => question.question_number === number)?.automatic_analysis;
-      const questionType = card.querySelector(`[data-analysis-type="${number}"]`).value;
       const formText = card.querySelector(`[data-closed-answer-form="${number}"] span`)?.textContent.trim() || '';
       return {
         question_number:number,

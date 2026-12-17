@@ -11,13 +11,13 @@ class BrowserSessionRegistry:
     def __init__(
         self,
         *,
-        heartbeat_timeout: float = 300.0,
+        heartbeat_timeout: float | None = None,
         shutdown_grace: float = 15.0,
         tombstone_lifetime: float = 300.0,
     ) -> None:
-        if heartbeat_timeout <= 0 or shutdown_grace < 0 or tombstone_lifetime <= 0:
+        if (heartbeat_timeout is not None and heartbeat_timeout <= 0) or shutdown_grace < 0 or tombstone_lifetime <= 0:
             raise ValueError("Browser session timeouts must be positive.")
-        self.heartbeat_timeout = float(heartbeat_timeout)
+        self.heartbeat_timeout = None if heartbeat_timeout is None else float(heartbeat_timeout)
         self.shutdown_grace = float(shutdown_grace)
         self.tombstone_lifetime = float(tombstone_lifetime)
         self._active: dict[str, float] = {}
@@ -39,6 +39,11 @@ class BrowserSessionRegistry:
             self._closed.pop(client_id, None)
 
     def _prune_active(self, now: float) -> None:
+        # Heartbeat age is not proof that a browser tab has closed. Browsers
+        # throttle background tabs and may suspend timers while the user is
+        # working elsewhere. Keep sessions until an explicit disconnect/pagehide.
+        if self.heartbeat_timeout is None:
+            return
         expired = [
             client_id for client_id, last_seen in self._active.items()
             if now - last_seen >= self.heartbeat_timeout

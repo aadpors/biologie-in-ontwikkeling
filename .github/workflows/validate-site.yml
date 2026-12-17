@@ -20,6 +20,10 @@ on:
       - 'exam-contexts.json'
       - 'exam-data/bioscope-examenoefenen.json'
       - 'scripts/build-examenoefenen-data.mjs'
+      - 'scripts/exam-interaction-type-utils.mjs'
+      - 'scripts/exam-publish-content.mjs'
+      - 'tests/exam-interaction-type-test.mjs'
+      - 'tests/exam-publish-content-test.mjs'
       - 'scripts/exam-context-titles.json'
       - 'docs/examenoefenen-brondata.md'
       - 'beheer-7f4d9b2c/**'
@@ -81,6 +85,10 @@ jobs:
               - 'exam-contexts.json'
               - 'exam-data/bioscope-examenoefenen.json'
               - 'scripts/build-examenoefenen-data.mjs'
+              - 'scripts/exam-interaction-type-utils.mjs'
+              - 'scripts/exam-publish-content.mjs'
+              - 'tests/exam-interaction-type-test.mjs'
+              - 'tests/exam-publish-content-test.mjs'
               - 'docs/examenoefenen-brondata.md'
               - 'exam-snippets/**'
               - 'examens/**'
@@ -135,8 +143,17 @@ jobs:
         run: |
           node --check scripts/build-examenoefenen-data.mjs
           node --check scripts/exam-erratum-utils.mjs
+          node --check scripts/exam-score-override-utils.mjs
+          node --check scripts/exam-interaction-type-utils.mjs
+          node --check scripts/exam-publish-content.mjs
+      - name: Test canonical publication content projection
+        run: node tests/exam-publish-content-test.mjs
+      - name: Test closed and multiple-choice publication types
+        run: node tests/exam-interaction-type-test.mjs
       - name: Test erratum exclusions in the published exercise dataset
         run: node tests/exam-erratum-builder-test.mjs
+      - name: Test confirmed CV supplement score overrides in publication
+        run: node tests/exam-score-override-builder-test.mjs
       - name: Check reproducible publication fingerprint syntax
         run: node --check scripts/exam-publish-fingerprint.mjs
       - name: Set up Python for checked-in exam data validation

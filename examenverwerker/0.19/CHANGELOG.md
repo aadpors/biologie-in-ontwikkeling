@@ -1,3 +1,32 @@
+# Examenverwerker 0.21.1 — correcties op gesloten vragen en stap 5
+
+## 0.21.1 — gesloten categorieën en betrouwbare reviewopslag
+
+- Gesloten antwoordcategorieën, zoals **stijgen / dalen**, blijven bij publicatie gesloten. Twee of meer categorieën worden niet langer automatisch als A/B-meerkeuze behandeld wanneer de bronanalyse of de vastgelegde antwoordvorm expliciet aangeeft dat het om een gesloten vraag gaat.
+- De typekeuze voor de oefenmodule is uit de databouwer gehaald naar een afzonderlijk geteste functie. Expliciete docent-/bronclassificaties voor gesloten vragen hebben voorrang; echte meerkeuzevragen met opeenvolgende labels blijven meerkeuze.
+- In stap 5 wordt `optionReviewState` nu vooraf opgebouwd uit de opgeslagen review. Daarmee verdwijnt de JavaScript-fout bij opslaan en blijven eerder handmatig aangepaste antwoordopties beschermd tegen nieuwe automatische herkenning.
+- De publicatiefingerprint bevat een versienummer voor de opbouwlogica. Een wijziging in de regels triggert daardoor opnieuw opbouwen van de leerlingdataset, ook wanneer de onderliggende examendocumenten niet zijn veranderd.
+
+## 0.21.0 — labels-only meerkeuze, veilige updater en CV-aanvullingsregels
+
+- Stap 4 maakt bij meerkeuzevragen uitsluitend opeenvolgende labels aan. Het enige correctieveld is de laatste optieletter (bijvoorbeeld D voor A–D); optie-tekstvelden worden niet opgebouwd en de opslagpayload bevat uitsluitend labels. Gesloten classificatievragen behouden hun afzonderlijke tekstuele antwoordcategorieën.
+- De automatische updater gebruikt expliciet de releasebranch `bouw/examenverwerker-0.21-erratum-score`. De updater leest de semantische applicatieversie uit `examenverwerker/__init__.py`, weigert een downgrade (zoals 0.21.0 → 0.19.49), controleert ieder opgehaald bestand met Git-blobhash en vervangt programmabestanden transactioneel.
+- `start.bat` en `start.ps1` halen bij iedere start eerst de actuele 0.21-updater op naar een tijdelijk bestand. Een oude updater wordt niet uitgevoerd als de bootstrapdownload mislukt; de bestaande applicatie blijft dan behouden en start zonder update.
+- De beheerpagina zoekt uitsluitend naar een geslaagde portable build van de 0.21-releasebranch. De portable artefactversie wordt rechtstreeks uit `__version__` gelezen; de artifactnaam moet daarom `examenverwerker-0.21.0-portable` zijn.
+- Herken expliciete onvoorwaardelijke scorecorrecties in goedgekeurde CV-aanvullingsfragmenten, zoals de regel in `HA-1018-a-19-1-c-A2.pdf` voor havo biologie 2019 tijdvak 1 vraag 5: altijd 2 scorepunten, ongeacht of en welk antwoord is gegeven.
+- De `-c-A2`-PDF blijft een **CV-aanvulling** en doorloopt de bestaande supplementfragmentreview. De scoreregel is geen `-o-E`-erratum en sluit geen vraag uit. Alleen een docentbeslissing `score_override` op een expliciet gereviewd fragment activeert de correctie na afronding van de volledige CV-aanvullingsstap.
+- De server leest vraagnummer en score zelf opnieuw uit het bronfragment, controleert documenthash, toegestane vraagkoppeling, expliciete wording, scorebereik en reviewstatus. Een browserpayload of conceptreview kan geen correctie activeren. De bevestigde score wordt gebruikt in antwoordherkenning, scorevergelijkingen en integrale eindcontrole; de externe regel wordt niet als foutsignaal in de detector-leerlaag opgeslagen.
+- Regressietests toegevoegd voor PDF-bestandsclassificatie, herkenning van onvoorwaardelijke versus voorwaardelijke scoretoekenning, expliciete supplementreview en activering na afronding, updater-downgradebescherming, Windows-bootstrap en labels-only MC-opslag.
+- Status: releasekandidaat. Niet vrijgeven voordat de volledige Linux-tests, JavaScript-controle, echte-examendiagnose, Windows-startcontrole en portable artifact-build groen zijn.
+
+## 0.20.0 — gesloten categorieën en labels-only meerkeuze
+- Lees vetgedrukte PDF-spans aanvullend uit vraagfragmenten en gestitchte selecties voor gesloten antwoordcategorieën; de gewone tekstlaag blijft apart en de originele vraagafbeelding blijft leidend.
+- Herken korte categorieparen/-reeksen uit losse bold-spans of duidelijke scheidingstekens zoals slash en `of`; alleen in genummerde classificatievragen mag dit als gesloten vraagtype worden voorgesteld, met open-vraagbescherming.
+- Meerkeuze: herken opeenvolgende antwoordlabels A-Z en aantal; sla geen optie-inhoud of afzonderlijke optiebeelden op. De docent kan het aantal corrigeren.
+- Stap 4 toont voor meerkeuze alleen labels en een aantalveld; gesloten categorieën blijven tekstueel controleerbaar.
+- Nieuwe regressietests voor labelreeksen, bold-categorieën en validatie van MC zonder antwoordtekst.
+- Kandidaat, nog niet gereleased; tests, datasetcompatibiliteit en Windows portable build moeten nog slagen.
+
 # Examenverwerker 0.19.49
 
 ## 0.19.49 — errata als volwaardig examendocument

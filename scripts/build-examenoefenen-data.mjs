@@ -3,6 +3,13 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { getExcludedQuestionNumbers, filterQuestionNumbers, filterQuestionRecords } from "./exam-erratum-utils.mjs";
+import {
+  getUnconditionalScoreOverride,
+  resolveEffectiveCvMaxPoints,
+  resolveQuestionMaxPoints
+} from "./exam-score-override-utils.mjs";
+import { publishedExamContentFor } from "./exam-publish-content.mjs";
+import { resolvePublishedInteractionType } from "./exam-interaction-type-utils.mjs";
 
 const [sourceRootArg, sourceCommit, outputArg] = process.argv.slice(2);
 if (!sourceRootArg || !sourceCommit) {
@@ -306,15 +313,7 @@ const publishedFiles = manifest.files
   })
   .map(file => ({ path: file.path, sha256: file.sha256 }))
   .sort((a, b) => a.path.localeCompare(b.path));
-const publishedExamContent = sourceExams.map(exam => ({
-  exam_key: exam.exam_key,
-  metadata: exam.metadata,
-  documents: exam.documents,
-  steps: Object.fromEntries([
-    "opgaven_analyse", "antwoorden", "relaties", "rubricering",
-    "opgaven_fragments", "snippets", "erratum"
-  ].map(key => [key, exam.steps?.[key]?.evidence || null]))
-}));
+const publishedExamContent = sourceExams.map(publishedExamContentFor);
 const publishedFingerprint = createHash("sha256")
   .update(JSON.stringify({ exams: publishedExamContent, files: publishedFiles, rubricSha: gitBlobSha(rubricText), contextTitlesSha: gitBlobSha(contextTitlesText) }))
   .digest("hex");
@@ -495,16 +494,17 @@ for (const exam of sourceExams) {
 
     const answerText = String(answer.answer_text ?? "");
     const answerLetter = /^[A-F]$/i.test(answerText.trim()) ? answerText.trim().toUpperCase() : null;
+    const scoreOverride = getUnconditionalScoreOverride(answer.score_override ?? answer.erratum_score_override);
     const options = analysis.options || [];
-    let interactionType;
-    if (options.length >= 2 || (answer.answer_kind === "meerkeuze" && answerLetter)) {
-      interactionType = "meerkeuze";
-    } else if (analysis.question_type === "gesloten" || answer.answer_kind === "gesloten" || analysis.closed_answer_form) {
-      interactionType = "gesloten";
-    } else {
-      interactionType = "open";
-    }
-    interactionType = interactionTypeOverrides[metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number)] || interactionType;
+    const closedAnswerForm = analysis.closed_answer_form || closedAnswerFormOverrides[examKey]?.[number] || null;
+    const interactionType = resolvePublishedInteractionType({
+      analysis,
+      answer,
+      options,
+      answerLetter,
+      closedAnswerForm,
+      override: interactionTypeOverrides[metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number)]
+    });
 
     const rubricKey = (metadata.level === "havo" ? "ha" : "vw") +
       String(metadata.year).slice(-2) + "t" + metadata.period + "-" + number;
@@ -541,15 +541,16 @@ for (const exam of sourceExams) {
       questionType: analysis.question_type || null,
       answerKind: answer.answer_kind || null,
       interactionType,
-      closedAnswerForm: analysis.closed_answer_form || closedAnswerFormOverrides[examKey]?.[number] || null,
+      closedAnswerForm,
       closedAnswerItemCount: interactionType === "gesloten" ? (closedAnswerItemCountOverrides[examKey]?.[number] ?? null) : null,
-      maxPoints: analysis.max_points ?? answer.opgaven_max_points ?? answer.cv_max_points ?? null,
+      maxPoints: resolveQuestionMaxPoints(analysis, answer, scoreOverride),
       options,
       optionsReviewed: Boolean(analysis.options_reviewed),
       answerText,
-      cvMaxPoints: answer.cv_max_points ?? null,
+      cvMaxPoints: resolveEffectiveCvMaxPoints(answer, scoreOverride),
       opgavenMaxPoints: answer.opgaven_max_points ?? null,
       pointsMatch: answer.points_match ?? null,
+      scoreOverride,
       supplementPages: answer.supplement_pages || [],
       correctAnswerLetter: interactionType === "meerkeuze" && answerLetter ? answerLetter : null,
       classification: rubricItem ? {

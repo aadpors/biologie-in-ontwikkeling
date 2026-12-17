@@ -34,15 +34,18 @@ from .question_fragments import (generate_question_fragments, build_stitched_exa
                                   _map_cv_cleaned_row_to_source, _map_cv_source_row_to_cleaned,
                                   propose_stitched_question_selections, normalise_stitched_selections,
                                   cv_content_end_page, cv_model_start,
-                                  trim_bottom_whitespace)
+                                  trim_bottom_whitespace, _scripted_pdf_bold_text)
 from .question_analysis import (analyse_questions, detect_closed_answer_form,
-                                detect_closed_answer_options, detect_visual_answer_options,
+                                detect_closed_answer_options,
                                 _ocr_image_text, validate_question_analysis,
                                 build_question_analysis_feedback)
 from .answer_detection import (analyse_answers, detect_cv_max_points, validate_answer_review,
                                build_answer_review_feedback)
-from .cv_supplement import (analyse_supplement, validate_supplement_review,
-                           build_supplement_fragment_feedback)
+from .cv_supplement import (
+    analyse_supplement, validate_supplement_review,
+    build_supplement_fragment_feedback, detect_unconditional_score_overrides,
+    score_override_covers_fragment,
+)
 from .context_detection import generate_context_candidates, validate_context_review
 from .storage import Store, resolve_shared_data_root
 from .visual_boundary_audit import (
@@ -1572,7 +1575,126 @@ def get_erratum_analysis(exam_id: str):
     ]
     result["document_id"] = document["id"]
     result["sha256"] = document["sha256"]
+    result["unknown_score_override_question_numbers"] = [
+        item["question_number"] for item in result.get("suggested_score_overrides", [])
+        if item.get("question_number") not in expected
+    ]
     return result
+
+
+def _confirmed_score_overrides(exam: dict[str, Any]) -> dict[int, dict[str, Any]]:
+    """Geef alleen expliciet bevestigde scorecorrecties uit gehashte bronbestanden terug."""
+    expected = {
+        number for number in exam.get("steps", {}).get("opgaven_fragments", {})
+        .get("evidence", {}).get("expected_question_numbers", [])
+        if isinstance(number, int) and not isinstance(number, bool)
+    }
+    confirmed: dict[int, dict[str, Any]] = {}
+
+    def add_override(item: Any, source_name: str, allowed_numbers: set[int]) -> None:
+        if not isinstance(item, dict):
+            return
+        number = item.get("question_number")
+        points = item.get("score_points")
+        if (
+            item.get("action") != "score_override"
+            or item.get("award") != "always"
+            or item.get("confidence") != "explicit"
+            or not isinstance(number, int) or isinstance(number, bool)
+            or number not in expected or number not in allowed_numbers
+            or not isinstance(points, int) or isinstance(points, bool)
+            or not 0 <= points <= 20
+        ):
+            return
+        confirmed[number] = {
+            "question_number": number,
+            "action": "score_override",
+            "score_points": points,
+            "award": "always",
+            "evidence": str(item.get("evidence", ""))[:2000],
+            "source": source_name,
+            "confidence": "explicit",
+        }
+
+    # Opgaven-erratum (-o-E): de expliciete selectie is per brondocument
+    # opgeslagen en wordt alleen geldig zolang de bronhash overeenkomt.
+    erratum_step = exam.get("steps", {}).get("erratum", {})
+    if erratum_step.get("status") == "complete":
+        erratum_evidence = erratum_step.get("evidence", {})
+        erratum_documents = [
+            document for document in exam.get("documents", [])
+            if exam.get("metadata", {}).get("document_types", {}).get(document.get("filename")) == "erratum"
+            or document.get("metadata", {}).get("document_type") == "erratum"
+        ]
+        if len(erratum_documents) == 1:
+            document = erratum_documents[0]
+            source = DATA / document.get("relative_path", "")
+            if (
+                erratum_evidence.get("source_document_sha256") == document.get("sha256")
+                and source.is_file()
+                and STORE.sha256(source) == document.get("sha256")
+            ):
+                for item in erratum_evidence.get("score_overrides", []):
+                    add_override(item, document["filename"], expected)
+
+    # CV-aanvulling (-c-A2): een scorecorrectie wordt pas actief als de
+    # docent het specifieke fragment expliciet als scorecorrectie heeft
+    # beoordeeld en de volledige CV-aanvullingsstap is afgerond.
+    supplement_step = exam.get("steps", {}).get("cv_aanvulling", {})
+    if supplement_step.get("status") == "complete":
+        supplement_evidence = supplement_step.get("evidence", {})
+        supplement_documents = [
+            document for document in exam.get("documents", [])
+            if exam.get("metadata", {}).get("document_types", {}).get(document.get("filename")) == "aanvulling_correctievoorschrift"
+            or document.get("metadata", {}).get("document_type") == "aanvulling_correctievoorschrift"
+        ]
+        if len(supplement_documents) == 1:
+            document = supplement_documents[0]
+            source = DATA / document.get("relative_path", "")
+            if (
+                supplement_evidence.get("document_sha256") == document.get("sha256")
+                and source.is_file()
+                and STORE.sha256(source) == document.get("sha256")
+            ):
+                for fragment in supplement_evidence.get("fragments", []):
+                    if (
+                        not isinstance(fragment, dict)
+                        or fragment.get("action") != "score_override"
+                        or not fragment.get("reviewed")
+                        or not score_override_covers_fragment(
+                            fragment.get("question_numbers", []),
+                            fragment.get("score_overrides", []),
+                        )
+                    ):
+                        continue
+                    fragment_numbers = {
+                        number for number in fragment.get("question_numbers", [])
+                        if isinstance(number, int) and not isinstance(number, bool)
+                    }
+                    for item in fragment.get("score_overrides", []):
+                        add_override(item, document["filename"], fragment_numbers)
+
+    return confirmed
+
+def _automatic_answer_feedback_questions(
+    questions: list[dict[str, Any]],
+    score_overrides: dict[int, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Maak detector-feedbackbaselines zonder bevestigde externe scorecorrecties als detectorfout."""
+    automatic_questions = []
+    for item in questions:
+        automatic = {
+            "question_number": item["question_number"],
+            **item.get("automatic_analysis", {}),
+        }
+        override = score_overrides.get(item["question_number"])
+        if override:
+            automatic["cv_max_points"] = override["score_points"]
+            # Een bevestigde officiële correctieregel is de geldende
+            # beoordelingsgrondslag, geen fout van de automatische detector.
+            automatic["points_match"] = True
+        automatic_questions.append(automatic)
+    return automatic_questions
 
 
 @app.get("/api/exams/{exam_id}")
@@ -2150,6 +2272,7 @@ def _extract_stitched_selection_text(
     bottom: float,
     *,
     render_scale: float = 1.25,
+    bold_only: bool = False,
 ) -> str:
     """Haal de tekst op uit exact het geselecteerde gebied van de stitchafbeelding.
 
@@ -2222,7 +2345,7 @@ def _extract_stitched_selection_text(
 
             page = pdf[page_number - 1]
             clip = fitz.Rect(0, pdf_y0, page.rect.width, pdf_y1)
-            extracted = page.get_text("text", clip=clip, sort=True).strip()
+            extracted = (_scripted_pdf_bold_text(page, clip) if bold_only else page.get_text("text", clip=clip, sort=True)).strip()
             if extracted:
                 text_parts.append(extracted)
 
@@ -2500,6 +2623,9 @@ def _load_document_fragments(exam_id: str, document_type: str):
                         # opgeschoonde pixels terug naar de juiste PDF-regels.
                         "extracted_text": _extract_stitched_selection_text(
                             source_path, stitched_metadata["pages"], top, bottom
+                        ),
+                        "bold_text": _extract_stitched_selection_text(
+                            source_path, stitched_metadata["pages"], top, bottom, bold_only=True
                         ),
                         "reviewed": True,
                         "selection_id": selection.get("id"),
@@ -3648,12 +3774,16 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
             for item in saved.get("options", [])
             # Een optie met alleen een afbeelding heeft bewust geen tekst.
             # Behoud daarom ook zulke opties bij het opnieuw openen van stap 4.
-            if item.get("letter") and (item.get("text", "").strip() or item.get("image_data"))
+            if item.get("letter") and (
+                saved_type == "meerkeuze"
+                or item.get("text", "").strip()
+                or item.get("image_data")
+            )
         }
         if saved_options or current_options:
             question["options"] = [
                 saved_options.get(letter) or current_options[letter]
-                for letter in "ABCDEF"
+                for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
                 if letter in saved_options or letter in current_options
             ]
         question["options_reviewed"] = False
@@ -3784,39 +3914,6 @@ def redetect_closed_question_options(exam_id: str, payload: dict):
     }
 
 
-@app.post("/api/exams/{exam_id}/question-analysis/image-options")
-def detect_question_image_options(exam_id: str, payload: dict):
-    """Zoek mogelijke afbeeldingsopties op de bronpagina's van één vraag."""
-    exam = STORE.get_exam(exam_id)
-    if not exam:
-        raise HTTPException(404, "Examen niet gevonden.")
-    number = payload.get("question_number")
-    if not isinstance(number, int):
-        raise HTTPException(422, "Een geldig vraagnummer is vereist.")
-    fragments = get_question_fragments(exam_id)
-    question = next((item for item in fragments.get("questions", [])
-                     if item.get("question_number") == number), None)
-    if question is None:
-        raise HTTPException(404, "Vraagfragment niet gevonden.")
-    image_dir = DATA / "exams" / exam_id / "derived" / "opgaven_fragments"
-    image_paths = [
-        image_dir / segment["filename"]
-        for segment in question.get("segments", [])
-        if segment.get("filename") and (image_dir / segment["filename"]).is_file()
-    ]
-    options = detect_visual_answer_options(image_paths)
-    return {
-        "question_number": number,
-        "options": options,
-        "detected": len(options) >= 2,
-        "message": (
-            f"{len(options)} mogelijke afbeeldingsopties gevonden. Controleer de uitsneden en de volgorde."
-            if len(options) >= 2 else
-            "Geen betrouwbare reeks van meerdere afbeeldingsopties gevonden. Selecteer de afbeeldingen handmatig."
-        ),
-    }
-
-
 @app.post("/api/exams/{exam_id}/question-analysis/review")
 def save_question_analysis_review(exam_id: str, payload: dict):
     """Bewaar type-/puntenvoorstellen en docentcorrecties als concept."""
@@ -3909,8 +4006,25 @@ def get_cv_supplement(exam_id: str):
         by_id = {item.get("selection_id"): item for item in decisions}
         for fragment in result["fragments"]:
             fragment["question_numbers"] = sorted(set(fragment["question_numbers"]))
+            # Herken de correctieregel uitsluitend binnen het goedgekeurde
+            # vraagfragment. Een regel op dezelfde pagina voor een andere
+            # vraag mag nooit aan deze vraag worden gekoppeld.
+            candidates = detect_unconditional_score_overrides(
+                fragment.get("extracted_text", "")
+            )
+            valid_numbers = set(fragment["question_numbers"])
+            fragment["suggested_score_overrides"] = [
+                item for item in candidates if item["question_number"] in valid_numbers
+            ]
+            fragment["score_override_eligible"] = score_override_covers_fragment(
+                fragment["question_numbers"], fragment["suggested_score_overrides"]
+            )
             decision = by_id.get(fragment.get("selection_id"), {})
-            fragment.update({key: decision[key] for key in ("action", "reviewed") if key in decision})
+            fragment.update({
+                key: decision[key]
+                for key in ("action", "reviewed", "score_overrides")
+                if key in decision
+            })
     else:
         result["fragments"] = []
     return result
@@ -3946,16 +4060,38 @@ def save_cv_supplement_review(exam_id: str, payload: dict):
             raise HTTPException(422, "Een beslissing verwijst naar een onbekend aanvullingsfragment.")
         source = expected_by_id[item["selection_id"]]
         action = item.get("action")
-        if action not in {"toevoegen", "vervangen", "handmatig", "negeren"}:
+        if action not in {"toevoegen", "vervangen", "handmatig", "negeren", "score_override"}:
             raise HTTPException(422, "Kies per fragment een geldige verwerkingsactie.")
         numbers = source.get("question_numbers", [])
         unknown_numbers = set(numbers) - opgaven_numbers
         if unknown_numbers:
             raise HTTPException(422, "CV-aanvullingsfragment verwijst naar onbekende examenvragen: " + str(sorted(unknown_numbers)))
+        score_overrides = []
+        if action == "score_override":
+            # De browser stuurt alleen de gekozen actie. De scorebedragen en
+            # vraagkoppeling worden opnieuw uit de gehashte bronuitsnede gelezen.
+            candidates = source.get("suggested_score_overrides", [])
+            score_overrides = [
+                candidate for candidate in candidates
+                if candidate.get("question_number") in numbers
+                and candidate.get("question_number") in opgaven_numbers
+                and candidate.get("award") == "always"
+                and candidate.get("confidence") == "explicit"
+                and isinstance(candidate.get("score_points"), int)
+                and not isinstance(candidate.get("score_points"), bool)
+                and 0 <= candidate.get("score_points") <= 20
+            ]
+            if not score_override_covers_fragment(numbers, score_overrides):
+                raise HTTPException(
+                    422,
+                    "De onvoorwaardelijke scorecorrectie moet precies alle aan dit fragment gekoppelde vragen dekken. "
+                    "Splits het fragment waar nodig en controleer de vraagkoppeling opnieuw.",
+                )
         clean.append({
             "selection_id": item["selection_id"],
             "question_numbers": numbers,
             "action": action,
+            "score_overrides": score_overrides,
             "reviewed": bool(item.get("reviewed")),
         })
     if len(clean) != len(expected_by_id) or {item["selection_id"] for item in clean} != set(expected_by_id):
@@ -4057,6 +4193,10 @@ def get_answers(exam_id: str):
                 if action == "handmatig":
                     question["answer_kind"] = "handmatig"
                     question["confidence"] = "laag"
+            elif action == "score_override":
+                # De supplementtekst wordt als bron getoond, maar blijft een
+                # score-instructie en wordt niet tot antwoordtekst vermengd.
+                matched_fragments[-1]["score_overrides"] = decision.get("score_overrides", [])
         question["supplement_fragments"] = matched_fragments
 
     # Bewaar de automatische baseline die de docent nu werkelijk ziet, vóórdat
@@ -4104,6 +4244,24 @@ def get_answers(exam_id: str):
             # niet bevatte, maar de actuele CV-analyse inmiddels wel.
             if question.get("cv_max_points") is not None and question.get("opgaven_max_points") is not None:
                 question["points_match"] = question["cv_max_points"] == question["opgaven_max_points"]
+    # De bevestigde scorecorrectieregel heeft voorrang op een oude opgeslagen CV-score:
+    # de aangewezen vraag krijgt altijd het voorgeschreven aantal scorepunten.
+    confirmed_score_overrides = _confirmed_score_overrides(exam)
+    for question in result["questions"]:
+        override = confirmed_score_overrides.get(question["question_number"])
+        if not override:
+            continue
+        question["cv_max_points"] = override["score_points"]
+        opgaven_points = question.get("opgaven_max_points")
+        # De correctie is een bevestigde officiële beoordelingsregel die
+        # de oorspronkelijke puntentoekenning vervangt. Dit is dus geen
+        # onopgelost verschil tussen twee onvolledige bronherkenningen.
+        question["points_match"] = True
+        question["points_reason"] = (
+            f"Officiële scorecorrectie: altijd {override['score_points']} scorepunten toekennen, "
+            "ongeacht het antwoord."
+        )
+        question["score_override"] = override
     return result
 
 
@@ -4146,6 +4304,17 @@ def save_answers_review(exam_id: str, payload: dict):
         review = validate_answer_review(payload, expected)
     except (ValueError, TypeError) as exc:
         raise HTTPException(422, str(exc)) from exc
+    # Ook oudere browserclients of aangepaste requests kunnen de erratumscore
+    # niet overschrijven: de server houdt de bevestigde scorecorrectie leidend.
+    confirmed_score_overrides = _confirmed_score_overrides(STORE.get_exam(exam_id))
+    for item in review["questions"]:
+        override = confirmed_score_overrides.get(item["question_number"])
+        if override:
+            item["cv_max_points"] = override["score_points"]
+            item["points_match"] = True
+            # Bewaar de bevestigde herkomst bij de uiteindelijke antwoordreview.
+            # De publicatiebouwer gebruikt dit om ook de oefenscore te corrigeren.
+            item["score_override"] = override
     review["cv_sha256"] = result.get("document", {}).get("sha256")
     # Antwoordvelden worden automatisch opgeslagen. Als een al gestarte
     # autosave pas na de afrondactie aankomt, mag identieke inhoud de status
@@ -4154,10 +4323,10 @@ def save_answers_review(exam_id: str, payload: dict):
         exam_id, "antwoorden", review, identity_fields=tuple(review.keys())
     )
     if review["reviewed_all_questions"]:
-        automatic_questions = [
-            {"question_number": item["question_number"], **item.get("automatic_analysis", {})}
-            for item in result["questions"]
-        ]
+        score_overrides = _confirmed_score_overrides(STORE.get_exam(exam_id))
+        automatic_questions = _automatic_answer_feedback_questions(
+            result["questions"], score_overrides
+        )
         feedback = build_answer_review_feedback(
             automatic_questions, review["questions"]
         )
@@ -4341,17 +4510,28 @@ def get_relations(exam_id: str):
     analysis = exam["steps"].get("opgaven_analyse", {}).get("evidence", {}).get("questions", [])
     answer_evidence = exam["steps"].get("antwoorden", {}).get("evidence", {}).get("questions", [])
     cv_scores = {item["question_number"]: item for item in answer_evidence}
+    confirmed_score_overrides = _confirmed_score_overrides(exam)
     saved = {item["question_number"]: item for item in
              exam["steps"].get("relaties", {}).get("evidence", {}).get("questions", [])}
     questions = []
     for number in sorted(opgaven):
         question_analysis = next((item for item in analysis if item["question_number"] == number), {})
-        cv_score = cv_scores.get(number, {}).get("cv_max_points")
+        override = confirmed_score_overrides.get(number)
+        cv_score = (
+            override["score_points"] if override
+            else cv_scores.get(number, {}).get("cv_max_points")
+        )
         opgaven_score = question_analysis.get("max_points")
         questions.append({"question_number": number, "has_opgaven": True,
                           "has_cv": number in cv, "has_uitwerkbijlage": number in uitwerk,
                           "max_points": opgaven_score, "cv_max_points": cv_score,
-                          "points_match": (cv_score == opgaven_score) if cv_score is not None and opgaven_score is not None else None,
+                          # Een expliciet bevestigde CV-A2- of erratumregel is
+                          # leidend boven de oorspronkelijke maximumscore.
+                          "points_match": (
+                              True if override else
+                              ((cv_score == opgaven_score) if cv_score is not None and opgaven_score is not None else None)
+                          ),
+                          "score_override": override,
                           "reviewed": saved.get(number, {}).get("reviewed", False)})
     score_mismatches = [
         {"question_number": item["question_number"],
@@ -4381,6 +4561,7 @@ def get_relations(exam_id: str):
         if item.get("answer_kind") == "handmatig" or not str(item.get("answer_text", "")).strip()
     )
     return {"question_count": len(questions), "questions": questions,
+            "score_override_count": sum(1 for item in questions if item.get("score_override")),
             "missing_cv": sorted(opgaven - cv), "extra_cv": sorted(cv - opgaven),
             "missing_answers": sorted((opgaven & cv) - answer_numbers),
             "extra_answers": sorted(answer_numbers - opgaven),
@@ -4942,13 +5123,18 @@ def get_final_review(exam_id: str):
     answers_by = {item["question_number"]: item for item in answers}
     relations_by = {item["question_number"]: item for item in relations}
     previous_by = {item["question_number"]: item for item in previous}
+    confirmed_score_overrides = _confirmed_score_overrides(exam)
     questions = []
     for question in snippets["opgaven"]["questions"]:
         number = question["question_number"]
         answer = answers_by.get(number, {})
         relation = relations_by.get(number, {})
         points = analysis_by.get(number, {}).get("max_points")
-        cv_points = answer.get("cv_max_points")
+        score_override = confirmed_score_overrides.get(number)
+        cv_points = (
+            score_override["score_points"] if score_override
+            else answer.get("cv_max_points")
+        )
         questions.append({
             "question_number": number,
             "context": [item for item in snippets["contexts"]
@@ -4961,7 +5147,15 @@ def get_final_review(exam_id: str):
             "question_type": analysis_by.get(number, {}).get("question_type", "onbekend"),
             "options": analysis_by.get(number, {}).get("options", []),
             "max_points": points, "cv_max_points": cv_points,
-            "points_match": (points == cv_points) if points is not None and cv_points is not None else None,
+            "points_match": (
+                True if score_override else
+                ((points == cv_points) if points is not None and cv_points is not None else None)
+            ),
+            "score_override": score_override,
+            "points_reason": (
+                f"Officiële scorecorrectie: altijd {score_override['score_points']} scorepunten toekennen."
+                if score_override else answer.get("points_reason", "")
+            ),
             "answer_kind": answer.get("answer_kind", "handmatig"),
             "answer_text": answer.get("answer_text", ""),
             # De definitieve afbeeldingen komen uit de beoordeelde snippetset.
@@ -5026,11 +5220,21 @@ def save_final_review(exam_id: str, payload: dict):
     answers = exam["steps"].get("antwoorden", {}).get("evidence", {}).get("questions", [])
     analysis_by = {item.get("question_number"): item for item in analysis if isinstance(item, dict)}
     answers_by = {item.get("question_number"): item for item in answers if isinstance(item, dict)}
+    confirmed_score_overrides = _confirmed_score_overrides(exam)
     mismatched_numbers = set()
     for number in expected:
         points = analysis_by.get(number, {}).get("max_points")
-        cv_points = answers_by.get(number, {}).get("cv_max_points")
-        if points is not None and cv_points is not None and points != cv_points:
+        override = confirmed_score_overrides.get(number)
+        cv_points = (
+            override["score_points"] if override
+            else answers_by.get(number, {}).get("cv_max_points")
+        )
+        if (
+            not override
+            and points is not None
+            and cv_points is not None
+            and points != cv_points
+        ):
             mismatched_numbers.add(number)
 
     questions = payload.get("questions")
@@ -5071,7 +5275,11 @@ def save_final_review(exam_id: str, payload: dict):
     unverified_scores = sorted(
         number for number in expected
         if analysis_by.get(number, {}).get("max_points") is None
-        or answers_by.get(number, {}).get("cv_max_points") is None
+        or (
+            confirmed_score_overrides.get(number, {}).get("score_points")
+            if number in confirmed_score_overrides
+            else answers_by.get(number, {}).get("cv_max_points")
+        ) is None
     )
     return {"ok": True, **evidence,
             "unverified_scores": unverified_scores,
@@ -5410,6 +5618,8 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
                 raise HTTPException(422, "Er is wel een erratum geüpload; verwerk dat document eerst.")
             if numbers:
                 raise HTTPException(422, "Zonder erratum kunnen geen vragen worden uitgesloten.")
+            payload["directives"] = []
+            payload["score_overrides"] = []
         else:
             if len(erratum_documents) != 1:
                 raise HTTPException(422, "Er moet precies één erratumdocument zijn toegewezen.")
@@ -5418,6 +5628,23 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
                     or STORE.sha256(erratum_path) != erratum_documents[0].get("sha256")
                     or payload.get("source_document_sha256") != erratum_documents[0].get("sha256")):
                 raise HTTPException(409, "De bevestiging hoort niet bij het actuele erratumbronbestand.")
+            # Herlees de bron op de server. Directive-payloads van de browser
+            # worden nooit vertrouwd voor scorecorrecties of uitsluitingen.
+            parsed_erratum = analyse_erratum_pdf(erratum_path)
+            payload["directives"] = [
+                item for item in parsed_erratum.get("directives", [])
+                if item.get("question_number") in expected
+            ]
+            payload["score_overrides"] = [
+                item for item in parsed_erratum.get("suggested_score_overrides", [])
+                if item.get("question_number") in expected
+                and item.get("award") == "always"
+                and item.get("confidence") == "explicit"
+                and isinstance(item.get("score_points"), int)
+                and not isinstance(item.get("score_points"), bool)
+                and 0 <= item.get("score_points") <= 20
+            ]
+            payload["source_filename"] = erratum_documents[0]["filename"]
         if (not isinstance(numbers, list)
                 or any(not isinstance(number, int) or isinstance(number, bool) for number in numbers)
                 or len(numbers) != len(set(numbers))
@@ -5454,10 +5681,16 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
         answers = exam["steps"].get("antwoorden", {}).get("evidence", {}).get("questions", [])
         analysis_by = {item.get("question_number"): item for item in analysis if isinstance(item, dict)}
         answers_by = {item.get("question_number"): item for item in answers if isinstance(item, dict)}
+        confirmed_score_overrides = _confirmed_score_overrides(exam)
         mismatched = {
             number for number in analysis_by.keys() & answers_by.keys()
             if analysis_by[number].get("max_points") is not None
-            and answers_by[number].get("cv_max_points") is not None
+            and (
+                confirmed_score_overrides.get(number, {}).get("score_points")
+                if number in confirmed_score_overrides
+                else answers_by[number].get("cv_max_points")
+            ) is not None
+            and number not in confirmed_score_overrides
             and analysis_by[number].get("max_points") != answers_by[number].get("cv_max_points")
         }
         # De vraaglijst komt hier uit de opgeslagen eindcontrole; de lokale
@@ -5469,7 +5702,11 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
         unverified = sorted(
             number for number in expected_question_numbers
             if analysis_by.get(number, {}).get("max_points") is None
-            or answers_by.get(number, {}).get("cv_max_points") is None
+            or (
+                confirmed_score_overrides.get(number, {}).get("score_points")
+                if number in confirmed_score_overrides
+                else answers_by.get(number, {}).get("cv_max_points")
+            ) is None
         )
         if unverified:
             raise HTTPException(

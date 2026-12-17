@@ -227,6 +227,12 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertNotRegex(powershell, r"Examenverwerker\s+\d+\.\d+\.\d+")
         self.assertIn("$versionFile = Join-Path $appRoot 'examenverwerker\__init__.py'", smoke_test)
         self.assertIn("$expectedVersion = $versionMatch.Groups['version'].Value", smoke_test)
+        self.assertIn("start.bat", smoke_test)
+        self.assertIn("@('/d', '/c', 'start.bat')", smoke_test)
+        self.assertIn('__version__ = "0.20.0"', smoke_test)
+        self.assertIn("Automatische update toegepast:", smoke_test)
+        self.assertIn("EXAMENVERWERKER_DATA", smoke_test)
+        self.assertNotIn("'start-test.bat'", smoke_test)
         self.assertIn(r"(?<version>\d+\.\d+\.\d+)", repair_script)
         self.assertIn("$expectedVersion = $versionMatch.Groups['version'].Value", repair_script)
         self.assertIn("examenverwerker-<versie>-portable", readme)
@@ -263,7 +269,8 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("setInterval(heartbeat, 15000)", js)
         self.assertIn('@app.post("/api/runtime/browser-session/connect")', backend)
         self.assertIn('@app.post("/api/runtime/browser-session/disconnect")', backend)
-        self.assertIn("heartbeat_timeout: float = 300.0", sessions)
+        self.assertIn("heartbeat_timeout: float | None = None", sessions)
+        self.assertIn("Heartbeat age is not proof that a browser tab has closed", sessions)
         self.assertIn("shutdown_grace: float = 15.0", sessions)
         self.assertIn("registry.should_shutdown()", launcher)
 
@@ -328,10 +335,11 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertFalse(_is_managed_program_file("data/examenverwerker.sqlite3"))
 
 
-    def test_manual_analysis_repair_script_is_guarded_and_defaults_to_main(self):
+    def test_manual_analysis_repair_script_is_guarded_and_defaults_to_021_release(self):
         repair = (ROOT / "tools" / "repair-analysis-ui.ps1").read_text(encoding="utf-8")
         self.assertIn("EXAMENVERWERKER_REPAIR_BRANCH", repair)
-        self.assertIn("else { 'main' }", repair)
+        self.assertIn("else { 'bouw/examenverwerker-0.21-erratum-score' }", repair)
+        self.assertIn("$expectedBranchLine = 'BRANCH = \"bouw/examenverwerker-0.21-erratum-score\"'", repair)
         self.assertIn(r"templates\index.html", repair)
         self.assertIn(r"examenverwerker\auto_update.py", repair)
         self.assertIn(r"examenverwerker/question_fragments.py", repair)
@@ -350,6 +358,17 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("raw.githubusercontent.com", repair)
         self.assertNotIn("api.github.com", repair)
 
+
+    def test_manual_update_recovery_scripts_never_bootstrap_from_main(self):
+        root = Path(__file__).parents[1]
+        branch = "bouw/examenverwerker-0.21-erratum-score"
+        enable = (root / "enable-auto-updates.ps1").read_text(encoding="utf-8")
+        resume = (root / "resume-auto-updates.ps1").read_text(encoding="utf-8")
+        for script in (enable, resume):
+            self.assertIn(branch, script)
+            self.assertIn("auto_update.bootstrap.tmp", script)
+            self.assertIn("_VERSION_PATTERN", script)
+            self.assertNotIn("raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/", script)
 
     def test_import_bundle_key_groups_document_suffixes_after_removing_pdf_extension(self):
         js = APP_JS.read_text(encoding="utf-8")
@@ -563,6 +582,68 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("status.uploaded_bytes", js)
         self.assertIn(".sync-progress progress", css)
 
+    def test_cv_supplement_requires_explicit_processing_choice_and_exact_override_mapping(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn("Kies een verwerking…", js)
+        self.assertIn("decision.action?'':'selected'", js)
+        self.assertIn("fragment.score_override_eligible", js)
+        self.assertIn("Splits de vraagfragmenten", js)
+
+
+    def test_erratum_score_override_is_shown_as_scoring_rule_not_exclusion(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn("item.action === 'score_override'", js)
+        self.assertIn("altijd ${item.score_points} scorepunten toekennen", js)
+        self.assertIn("Dit is geen vraaguitsluiting.", js)
+        self.assertIn("item.action === 'uitsluiten'", js)
+
+    def test_clearing_mc_last_letter_clears_previous_option_labels(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn("if (!lastLetter)", js)
+        self.assertIn("optionState.set(number, [])", js)
+        self.assertIn("notifyOptionChange(card)", js)
+
+    def test_multiple_choice_save_payload_contains_only_the_option_letters(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn("const questionType = card.querySelector", js)
+        self.assertIn("questionType === 'meerkeuze'", js)
+        self.assertIn("? ({letter:option.letter})", js)
+        # MC-tekst en afbeeldingsopties worden alleen voor gesloten categorieën
+        # uit de textarea/editor meegenomen; MC gebruikt het laatste letterlabel.
+        start = js.index("const options = (optionState.get(number) || []).map")
+        end = js.index("// Stuur ook de oorspronkelijke automatische herkenning mee.", start)
+        serializer = js[start:end]
+        self.assertIn("questionType === 'meerkeuze'", serializer)
+        self.assertIn("text:String(card.querySelector", serializer)
+
+    def test_multiple_choice_editor_never_renders_answer_textareas(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        # MC-vragen bewaren uitsluitend opeenvolgende labels. De enige
+        # handmatige correctie is de laatste letter, niet de optie-inhoud.
+        self.assertIn("const optionRows = question.question_type === 'gesloten'", js)
+        self.assertIn("question.question_type === 'gesloten' ? '' : 'hidden'", js)
+        self.assertIn("host.hidden = true", js)
+        self.assertIn("host.replaceChildren()", js)
+        self.assertIn("data-option-count", js)
+        self.assertIn("Laatste optie (A–Z)", js)
+
+
+    def test_option_review_state_is_initialized_and_restored_before_step_five_save(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("const optionState = new Map(result.questions.map")
+        end = js.index("const closedDetectionRequest", start)
+        setup = js[start:end]
+
+        # Stap 5 gebruikt deze set in de eventhandlers én in collect(). De
+        # set moet dus bij het openen bestaan en eerder opgeslagen handmatige
+        # correcties herstellen voordat een docent opnieuw opslaat.
+        self.assertIn("const optionReviewState = new Set(", setup)
+        self.assertIn("question.options_reviewed === true", setup)
+        self.assertIn("Number(question.question_number)", setup)
+        self.assertIn("options_reviewed:optionReviewState.has(number)", js)
+        self.assertLess(setup.index("const optionState"), setup.index("const optionReviewState"))
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -589,3 +670,9 @@ if __name__ == "__main__":
         self.assertIn('if not previous_page or previous_page != following_page:', fragments)
         self.assertIn('if int(item.get("page_number", 0) or 0) == gap["page_number"]', fragments)
         self.assertIn('"page_number": gap["page_number"],', fragments)
+
+
+    def test_multiple_choice_count_panel_is_not_forced_visible_when_hidden(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn('class="analysis-mcq-count" style="display:${question.question_type === \'meerkeuze\' ? \'block\' : \'none\'}"', js)
+        self.assertNotIn('analysis-mcq-count" hidden style="display:block', js)

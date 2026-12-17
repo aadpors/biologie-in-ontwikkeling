@@ -9,6 +9,11 @@ on:
       - 'exam-data/bioscope-examenoefenen.json'
       - 'examenverwerker/0.19/synced-data/**'
       - 'scripts/exam-context-titles.json'
+      - 'scripts/build-examenoefenen-data.mjs'
+      - 'scripts/exam-interaction-type-utils.mjs'
+      - 'scripts/exam-publish-content.mjs'
+      - 'scripts/exam-erratum-utils.mjs'
+      - 'scripts/exam-score-override-utils.mjs'
       - '.github/workflows/publish-examenoefenen.yml'
   schedule:
     - cron: '*/15 * * * *'

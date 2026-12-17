@@ -10,10 +10,12 @@ from pathlib import Path
 from examenverwerker.auto_update import (
     ROLLBACK_BOOTSTRAP_FILES,
     STATE_FILE,
+    _download_commit_file,
     _git_blob_sha,
     _is_managed_program_file,
     _remote_files,
     _safe_destination,
+    _version_from_bytes,
     check_and_apply,
     rollback_latest,
     resume_auto_updates,
@@ -21,9 +23,111 @@ from examenverwerker.auto_update import (
 
 
 class AutomaticUpdateTests(unittest.TestCase):
+
+    def test_updater_refuses_to_downgrade_newer_local_program(self):
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            version_path = root / "examenverwerker" / "__init__.py"
+            version_path.parent.mkdir(parents=True)
+            version_path.write_text('__version__ = "0.21.0"\\n', encoding="utf-8")
+            old_remote = b'__version__ = "0.19.49"\\n'
+            commit_payload = {"sha": "remote-old", "commit": {"tree": {"sha": "tree-old"}}}
+            tree_payload = {"tree": [{
+                "path": "examenverwerker/0.19/examenverwerker/__init__.py",
+                "type": "blob", "sha": _git_blob_sha(old_remote), "size": len(old_remote),
+            }]}
+
+            with patch(
+                "examenverwerker.auto_update._api_json",
+                side_effect=[commit_payload, tree_payload],
+            ), patch(
+                "examenverwerker.auto_update._download_commit_file",
+                return_value=old_remote,
+            ) as download:
+                result = check_and_apply(root)
+
+            self.assertFalse(result["updated"])
+            self.assertTrue(result["version_downgrade_blocked"])
+            self.assertEqual(result["local_version"], "0.21.0")
+            self.assertEqual(result["remote_version"], "0.19.49")
+            self.assertEqual(version_path.read_text(encoding="utf-8"), '__version__ = "0.21.0"\\n')
+            download.assert_called_once()
+
+    def test_updater_accepts_newer_remote_version_and_reuses_verified_blob(self):
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            version_path = root / "examenverwerker" / "__init__.py"
+            version_path.parent.mkdir(parents=True)
+            version_path.write_text('__version__ = "0.20.0"\\n', encoding="utf-8")
+            new_remote = b'__version__ = "0.21.0"\\n'
+            commit_payload = {"sha": "remote-new", "commit": {"tree": {"sha": "tree-new"}}}
+            tree_payload = {"tree": [{
+                "path": "examenverwerker/0.19/examenverwerker/__init__.py",
+                "type": "blob", "sha": _git_blob_sha(new_remote), "size": len(new_remote),
+            }]}
+
+            with patch(
+                "examenverwerker.auto_update._api_json",
+                side_effect=[commit_payload, tree_payload],
+            ), patch(
+                "examenverwerker.auto_update._download_commit_file",
+                return_value=new_remote,
+            ) as download:
+                result = check_and_apply(root)
+
+            self.assertTrue(result["updated"])
+            self.assertEqual(version_path.read_bytes(), new_remote)
+            download.assert_called_once()
+
+    def test_semantic_version_parser_reads_the_application_version(self):
+        self.assertEqual(
+            _version_from_bytes(b'__version__ = "0.21.0"\\n', "test"),
+            (0, 21, 0),
+        )
+
+    def test_start_scripts_refresh_updater_before_running_it(self):
+        root = Path(__file__).resolve().parents[1]
+        release_branch = "bouw/examenverwerker-0.21-erratum-score"
+        for filename in ("start.bat", "start.ps1"):
+            with self.subTest(filename=filename):
+                content = (root / filename).read_text(encoding="utf-8")
+                self.assertIn(release_branch, content)
+                self.assertIn("auto_update.bootstrap.tmp", content)
+                self.assertIn("auto_update.py", content)
+                # Een oude updater wordt niet meer uitgevoerd wanneer de
+                # bootstrapdownload van de releasebranch mislukt.
+                self.assertIn("bestaande programmaversie blijft behouden", content.lower())
+
     def test_browser_runtime_modules_survive_program_rollback(self):
         self.assertIn("examenverwerker/launcher.py", ROLLBACK_BOOTSTRAP_FILES)
         self.assertIn("examenverwerker/browser_sessions.py", ROLLBACK_BOOTSTRAP_FILES)
+
+    def test_update_file_download_uses_immutable_commit_raw_url(self):
+        from unittest.mock import patch
+        from examenverwerker.auto_update import UpdateError
+
+        commit_sha = "0123456789abcdef0123456789abcdef01234567"
+        expected = b"immutable file content"
+        with patch(
+            "examenverwerker.auto_update._download",
+            return_value=expected,
+        ) as download:
+            actual = _download_commit_file(commit_sha, "examenverwerker/main.py")
+        self.assertEqual(actual, expected)
+        download.assert_called_once_with(
+            "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/"
+            "0123456789abcdef0123456789abcdef01234567/"
+            "examenverwerker/0.19/examenverwerker/main.py"
+        )
+
+        with self.assertRaises(UpdateError):
+            _download_commit_file("main", "examenverwerker/main.py")
+        with self.assertRaises(UpdateError):
+            _download_commit_file(commit_sha, "../data/examenverwerker.sqlite3")
 
     def test_git_blob_hash_matches_git_object_format(self):
         data = b"voorbeeld"
@@ -123,7 +227,7 @@ class AutomaticUpdateTests(unittest.TestCase):
                 "examenverwerker.auto_update._api_json",
                 side_effect=[commit_payload, tree_payload],
             ), patch(
-                "examenverwerker.auto_update._download_git_blob",
+                "examenverwerker.auto_update._download_commit_file",
                 return_value=new_template,
             ):
                 result = check_and_apply(root)
@@ -203,7 +307,7 @@ class AutomaticUpdateTests(unittest.TestCase):
                 "examenverwerker.auto_update._api_json",
                 side_effect=[commit_payload, tree_payload],
             ), patch(
-                "examenverwerker.auto_update._download_git_blob",
+                "examenverwerker.auto_update._download_commit_file",
                 side_effect=[new_updater, new_main, new_module],
             ):
                 result = check_and_apply(root)

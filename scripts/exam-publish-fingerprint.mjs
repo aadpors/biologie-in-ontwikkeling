@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { publishedExamContentFor } from "./exam-publish-content.mjs";
 import { createHash } from "node:crypto";
 
 const examOrder = { havo: 0, vwo: 1 };
@@ -31,15 +32,7 @@ export function calculatePublishedExamFingerprint(manifest, learning, rubricText
     })
     .map(file => ({ path: file.path, sha256: file.sha256 }))
     .sort((a, b) => a.path.localeCompare(b.path));
-  const publishedExamContent = sourceExams.map(exam => ({
-    exam_key: exam.exam_key,
-    metadata: exam.metadata,
-    documents: exam.documents,
-    steps: Object.fromEntries([
-      "opgaven_analyse", "antwoorden", "relaties", "rubricering",
-      "opgaven_fragments", "snippets"
-    ].map(key => [key, exam.steps?.[key]?.evidence || null]))
-  }));
+  const publishedExamContent = sourceExams.map(publishedExamContentFor);
   const publishedFingerprint = createHash("sha256")
     .update(JSON.stringify({
       exams: publishedExamContent,

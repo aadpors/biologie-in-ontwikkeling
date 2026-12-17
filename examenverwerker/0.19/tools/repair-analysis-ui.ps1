@@ -10,7 +10,7 @@
 
 $ErrorActionPreference = 'Stop'
 
-$branch = if ($env:EXAMENVERWERKER_REPAIR_BRANCH) { $env:EXAMENVERWERKER_REPAIR_BRANCH } else { 'main' }
+$branch = if ($env:EXAMENVERWERKER_REPAIR_BRANCH) { $env:EXAMENVERWERKER_REPAIR_BRANCH } else { 'bouw/examenverwerker-0.21-erratum-score' }
 if ($branch -notmatch '^[A-Za-z0-9._/-]{1,120}$' -or $branch.StartsWith('/')) {
     throw 'De herstelbranch is ongeldig; er zijn geen bestanden gewijzigd.'
 }
@@ -150,7 +150,7 @@ try {
         $stagedBackend -notmatch '@app\.post\("/api/learning/analyse"\)') {
         throw 'De frontend en backend bevatten niet beide de analysefunctie. Er zijn geen programmabestanden gewijzigd.'
     }
-    $expectedBranchLine = 'BRANCH = "main"'
+    $expectedBranchLine = 'BRANCH = "bouw/examenverwerker-0.21-erratum-score"'
     if ($stagedUpdater.IndexOf($expectedBranchLine, [System.StringComparison]::Ordinal) -lt 0 -or
         $stagedUpdater -notmatch '"static", "templates", "tools"') {
         throw 'De opgehaalde updater heeft niet de verwachte branch- en template-ondersteuning. Er zijn geen programmabestanden gewijzigd.'
