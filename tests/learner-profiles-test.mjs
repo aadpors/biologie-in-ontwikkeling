@@ -129,6 +129,13 @@ assert.match(html,/pendingSyncFailed\?"Je voortgang is lokaal bewaard, maar een 
 assert.match(html,/if\(!learnerSession\|\|learnerUserId!==targetUserId\)return false/,"A serialized pending write must re-check its captured account before sending the upsert");
 assert.match(html,/if\(!learnerSession\|\|learnerUserId!==targetUserId\)return false;if\(error\)/,"A late upsert response must not update UI or pending state after account switch");
 
+
+assert.match(html,/const mergeUserId=learnerUserId/,"Guest-progress merge must capture the learner account that started it");
+assert.match(html,/if\(!learnerSession\|\|learnerUserId!==mergeUserId\)return false/,"Guest merge must stop after an account switch, including after each async sync");
+assert.match(html,/const synced=await persistLearnerQuestion\(id\);if\(!learnerSession\|\|learnerUserId!==mergeUserId\)return false;if\(synced!==true\)syncFailed=true/,"Guest merge must track failed cloud writes while retaining locally merged progress");
+assert.match(html,/return !syncFailed/,"Guest merge must report partial cloud sync instead of unconditional success");
+assert.match(html,/if\(!merged\)learnerStatus\("Je gastvoortgang is overgenomen en lokaal bewaard, maar een deel kon nog niet online worden gesynchroniseerd\./,"Login after guest import must clearly report local-only pending progress");
+
 console.log("Learner profiles: UI, module syntax, RLS isolation and account provisioning checks passed.");
 
 assert.match(html,/learnerActivationToken=0/,"Concurrent learner activation must use a generation token");
