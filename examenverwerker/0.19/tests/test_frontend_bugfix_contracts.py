@@ -65,28 +65,29 @@ class FrontendBugfixContractTests(unittest.TestCase):
         # Een docent kan een gemiste gesloten antwoordvorm handmatig kiezen.
         # Die keuze moet de serverherkenning starten en de voorgestelde opties
         # direct in dezelfde editor tonen.
-        start = js.index("if (input.value === 'gesloten' && !optionReviewState.has(number))")
+        start = js.index("if (input.value === 'gesloten' && !closedAnswerReviewState.has(number))")
         end = js.index("        refreshComplete();", start)
         block = js[start:end]
         self.assertIn("/question-analysis/closed-options", block)
-        self.assertIn("optionState.set(number, detected.options)", block)
+        self.assertIn("closedAnswerOptionState.set(number, closedValues)", block)
         self.assertIn("renderOptionRows(card, number)", block)
-        self.assertIn("notifyOptionChange(card)", block)
+        self.assertIn("notifyOptionChange()", block)
 
     def test_closed_answer_redetection_cannot_overwrite_manual_options(self):
         js = APP_JS.read_text(encoding="utf-8")
-        start = js.index("if (input.value === 'gesloten' && !optionReviewState.has(number))")
+        start = js.index("if (input.value === 'gesloten' && !closedAnswerReviewState.has(number))")
         end = js.index("        refreshComplete();", start)
         block = js[start:end]
-        # Handmatige wijzigingen en verouderde async-antwoorden zijn leidend.
-        self.assertIn("optionReviewState.has(number)", block)
+        # Handmatige gesloten waarden en verouderde async-antwoorden zijn leidend.
+        self.assertIn("closedAnswerReviewState.has(number)", block)
         self.assertIn("closedDetectionRequest.get(number) !== requestId", block)
         self.assertIn("?.value !== 'gesloten'", block)
+        self.assertIn("closedAnswerReviewState.add(number)", js)
         self.assertIn("optionReviewState.add(number)", js)
 
     def test_closed_answer_redetection_failure_keeps_manual_editor_available(self):
         js = APP_JS.read_text(encoding="utf-8")
-        start = js.index("if (input.value === 'gesloten' && !optionReviewState.has(number))")
+        start = js.index("if (input.value === 'gesloten' && !closedAnswerReviewState.has(number))")
         end = js.index("        refreshComplete();", start)
         block = js[start:end]
         self.assertIn("catch (error)", block)
@@ -609,25 +610,29 @@ class FrontendBugfixContractTests(unittest.TestCase):
         js = APP_JS.read_text(encoding="utf-8")
         self.assertIn("const questionType = card.querySelector", js)
         self.assertIn("questionType === 'meerkeuze'", js)
-        self.assertIn("? ({letter:option.letter})", js)
-        # MC-tekst en afbeeldingsopties worden alleen voor gesloten categorieën
-        # uit de textarea/editor meegenomen; MC gebruikt het laatste letterlabel.
-        start = js.index("const options = (optionState.get(number) || []).map")
+        # De serializer stuurt uitsluitend letters voor meerkeuze; gesloten
+        # antwoorden worden apart als gewone tekstwaarden verstuurd.
+        start = js.index("const options = questionType === 'meerkeuze'")
         end = js.index("// Stuur ook de oorspronkelijke automatische herkenning mee.", start)
         serializer = js[start:end]
-        self.assertIn("questionType === 'meerkeuze'", serializer)
-        self.assertIn("text:String(card.querySelector", serializer)
+        self.assertIn(".map(option => ({letter:option.letter}))", serializer)
+        self.assertIn("const closedAnswerOptions = questionType === 'gesloten'", serializer)
+        self.assertIn("closed_answer_options:closedAnswerOptions", serializer)
+        self.assertNotIn("text:String(card.querySelector", serializer)
 
     def test_multiple_choice_editor_never_renders_answer_textareas(self):
         js = APP_JS.read_text(encoding="utf-8")
         # MC-vragen bewaren uitsluitend opeenvolgende labels. De enige
         # handmatige correctie is de laatste letter, niet de optie-inhoud.
-        self.assertIn("const optionRows = question.question_type === 'gesloten'", js)
-        self.assertIn("question.question_type === 'gesloten' ? '' : 'hidden'", js)
+        self.assertIn("const options = question.question_type === 'meerkeuze'", js)
+        self.assertIn("const closedAnswerOptionState = new Map", js)
+        self.assertIn('data-closed-answer-option="${questionNumber}"', js)
         self.assertIn("host.hidden = true", js)
         self.assertIn("host.replaceChildren()", js)
         self.assertIn("data-option-count", js)
         self.assertIn("Laatste optie (A–Z)", js)
+        # De gesloten waarden worden als input getoond; de MC-editor bevat
+        # geen antwoordtekstvelden of A/B-categorielabels.
 
 
     def test_option_review_state_is_initialized_and_restored_before_step_five_save(self):
@@ -642,7 +647,9 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("const optionReviewState = new Set(", setup)
         self.assertIn("question.options_reviewed === true", setup)
         self.assertIn("Number(question.question_number)", setup)
-        self.assertIn("options_reviewed:optionReviewState.has(number)", js)
+        self.assertIn("options_reviewed:questionType === 'meerkeuze' && optionReviewState.has(number)", js)
+        self.assertIn("closed_answer_options_reviewed:closedAnswerReviewState.has(number)", js)
+        self.assertIn("const closedAnswerReviewState = new Set(", setup)
         self.assertLess(setup.index("const optionState"), setup.index("const optionReviewState"))
 
 
