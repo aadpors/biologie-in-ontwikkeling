@@ -61,6 +61,33 @@ def detect_unconditional_score_overrides(text: str) -> list[dict[str, Any]]:
             })
     return overrides
 
+def score_override_covers_fragment(
+    question_numbers: Any,
+    score_overrides: Any,
+) -> bool:
+    """Een scorecorrectie mag alleen gelden voor exact de vragen in dat fragment."""
+    if not isinstance(question_numbers, list) or not isinstance(score_overrides, list):
+        return False
+    if not question_numbers or not score_overrides:
+        return False
+    if any(not isinstance(number, int) or isinstance(number, bool) for number in question_numbers):
+        return False
+    override_numbers = [
+        item.get("question_number")
+        for item in score_overrides
+        if isinstance(item, dict)
+    ]
+    if len(override_numbers) != len(score_overrides):
+        return False
+    if any(not isinstance(number, int) or isinstance(number, bool) for number in override_numbers):
+        return False
+    return (
+        len(set(question_numbers)) == len(question_numbers)
+        and len(set(override_numbers)) == len(override_numbers)
+        and set(question_numbers) == set(override_numbers)
+    )
+
+
 def analyse_supplement(pdf_path: str) -> dict[str, Any]:
     """Lees alle pagina's en maak controle-items zonder iets samen te voegen."""
     items = []
@@ -205,6 +232,10 @@ def validate_supplement_review(payload: dict[str, Any], expected_pages: set[int]
                     or not 0 <= override.get("score_points") <= 20
                 ):
                     raise ValueError(f"Ongeldige scorecorrectie op supplementpagina {page}.")
+            if not score_override_covers_fragment(question_numbers, submitted_overrides):
+                raise ValueError(
+                    f"De scorecorrectie op pagina {page} moet precies alle aan dit fragment gekoppelde vragen dekken."
+                )
             score_overrides = submitted_overrides
         cleaned.append({"page_number": page, "action": action,
                         "question_numbers": sorted(question_numbers),
