@@ -3812,7 +3812,7 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
             if not question["closed_answer_options"] and saved.get("closed_answer_form"):
                 question["closed_answer_options"] = [
                     value.strip()
-                    for value in re.split(r"\\s*/\\s*|\\s+of\\s+",
+                    for value in re.split(r"\s*/\s*|\s+of\s+",
                                           str(saved["closed_answer_form"]), flags=re.IGNORECASE)
                     if value.strip()
                 ]
