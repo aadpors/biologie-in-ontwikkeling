@@ -17,7 +17,11 @@ class ErratumTests(unittest.TestCase):
     def make_pdf(self, text):
         document = fitz.open()
         page = document.new_page()
-        page.insert_text((72, 72), text)
+        # Gebruik een tekstkader zodat lange officiële CvTE-zinnen volledig
+        # in de test-PDF terechtkomen; insert_text op één regel kapt tekst af.
+        overflow = page.insert_textbox(fitz.Rect(72, 72, 540, 760), text, fontsize=10)
+        if overflow < 0:
+            raise AssertionError("Testtekst past niet in de PDF-tekstbox.")
         directory = tempfile.TemporaryDirectory()
         path = Path(directory.name) / "erratum.pdf"
         document.save(path)
