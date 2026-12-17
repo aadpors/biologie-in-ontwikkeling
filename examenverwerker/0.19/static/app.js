@@ -3424,10 +3424,8 @@ async function renderQuestionAnalysisStage() {
   try {
     const result = await api(`/api/exams/${state.examId}/question-analysis`);
 
-    // Houd de antwoordopties per vraag als gestructureerde gegevens bij.
-    // Een optie heeft een letter, optionele tekst en optioneel een afbeelding.
-    // Daardoor kunnen grafieken, schema's en andere beeldopties naast gewone
-    // tekstopties bestaan zonder OCR als verplichte tussenstap.
+    // Houd de twee antwoordsoorten gescheiden: meerkeuze bewaart labels,
+    // gesloten vragen bewaren uitsluitend de bewerkbare antwoordwaarden.
     // Alleen echte meerkeuzeopties gebruiken letters. Gesloten antwoordvormen
     // hebben een aparte lijst met gewone tekstwaarden; ze krijgen nooit A/B-labels.
     const optionState = new Map(result.questions.map(question => {
@@ -3440,7 +3438,7 @@ async function renderQuestionAnalysisStage() {
       return [Number(question.question_number), consecutive ? options : []];
     }));
     const splitClosedAnswerForm = form => String(form || '')
-      .split(/\\s*\\/\\s*|\\s+of\\s+/i).map(value => value.trim()).filter(Boolean);
+      .split(/\s*\/\s*|\s+of\s+/i).map(value => value.trim()).filter(Boolean);
     const closedAnswerOptionState = new Map(result.questions
       .filter(question => question.question_type === 'gesloten')
       .map(question => {
@@ -3731,12 +3729,6 @@ async function renderQuestionAnalysisStage() {
               if (closedDetectionRequest.get(number) !== requestId
                   || optionReviewState.has(number)
                   || card.querySelector(`[data-analysis-type="${number}"]`)?.value !== 'gesloten') return;
-              const formElement = card.querySelector(`[data-closed-answer-form="${number}"]`);
-              const formText = formElement?.querySelector('span');
-              if (formText && detected.closed_answer_form) {
-                formText.textContent = detected.closed_answer_form;
-                formElement.hidden = false;
-              }
               const closedValues = Array.isArray(detected.closed_answer_options)
                 ? detected.closed_answer_options.map(value => String(value ?? '').trim())
                 : (detected.options || []).map(option => String(option?.text || '').trim()).filter(Boolean);
