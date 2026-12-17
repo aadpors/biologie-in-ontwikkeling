@@ -1297,7 +1297,7 @@ async function renderSnippetsStage() {
       </section>
       <section class="snippet-source-section" data-source-document="aanvulling_correctievoorschrift">
         <h3>Aanvulling op het correctievoorschrift · afzonderlijk bronbestand</h3>
-        <p class="muted">Bronbestand: ${escapeHtml(result.cv_aanvulling?.document?.filename || 'Geen afzonderlijk aanvullingsdocument aanwezig')}</p>
+        <p class="muted">Bronbestand: ${escapeHtml(result.cv_aanvulling_document?.filename || 'Geen afzonderlijk aanvullingsdocument aanwezig')}</p>
         ${(result.cv_aanvulling?.snippets || []).map(fragment => \`
           <article class="analysis-card">
             <h3>CV-aanvulling · vraag ${fragment.question_numbers.join(', ')}</h3>
