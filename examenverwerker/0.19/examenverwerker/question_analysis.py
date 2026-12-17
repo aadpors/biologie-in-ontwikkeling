@@ -1141,9 +1141,13 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
             "question_type": question_type,
             "closed_answer_form": closed_answer_form,
             "closed_answer_options": closed_values,
+            "closed_answer_options_reviewed": bool(
+                item.get("closed_answer_options_reviewed",
+                         item.get("options_reviewed", False))
+            ) if question_type == "gesloten" else False,
             "max_points": points,
             "options": cleaned_options,
-            "options_reviewed": bool(item.get("options_reviewed")),
+            "options_reviewed": bool(item.get("options_reviewed")) if question_type == "meerkeuze" else False,
             "reviewed": reviewed,
         })
     if seen != expected_numbers:
