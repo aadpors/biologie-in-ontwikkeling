@@ -571,6 +571,17 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("Dit is geen vraaguitsluiting.", js)
         self.assertIn("item.action === 'uitsluiten'", js)
 
+    def test_multiple_choice_editor_never_renders_answer_textareas(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        # MC-vragen bewaren uitsluitend opeenvolgende labels. De enige
+        # handmatige correctie is de laatste letter, niet de optie-inhoud.
+        self.assertIn("const optionRows = question.question_type === 'gesloten'", js)
+        self.assertIn("question.question_type === 'gesloten' ? '' : 'hidden'", js)
+        self.assertIn("host.hidden = true", js)
+        self.assertIn("host.replaceChildren()", js)
+        self.assertIn("data-option-count", js)
+        self.assertIn("Laatste optie (A–Z)", js)
+
 
 if __name__ == "__main__":
     unittest.main()
