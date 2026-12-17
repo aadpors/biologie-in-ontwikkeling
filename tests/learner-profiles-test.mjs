@@ -127,3 +127,6 @@ assert.match(html,/const activationToken=\+\+learnerActivationToken/,"Each profi
 assert.ok(html.indexOf("if(activationToken!==learnerActivationToken)return false")<html.indexOf("learnerSession=true;learnerUserId=user.id"),"Stale async profile checks must not overwrite the active learner session");
 assert.match(html,/learnerAuthFlowBusy=false/,"Learner sign-in lock must always be released");
 assert.match(html,/if\(learnerAuthFlowBusy\)throw new Error/,"Concurrent password sign-ins must be rejected instead of racing Auth session state");
+
+assert.match(html,/const activationBefore=learnerActivationToken/,"Login must snapshot activation generation before validating the profile");
+assert.match(html,/if\(learnerActivationToken===activationBefore\+1\)await supabase\.auth\.signOut\(\{scope:"local"\}\)/,"A stale activation must not locally sign out a newer account/session");
