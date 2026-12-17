@@ -4,7 +4,7 @@
     "exam_count": 18,
     "reviewed_exam_count": 18,
     "holdout_candidate_count": 0,
-    "feedback_record_count": 247,
+    "feedback_record_count": 248,
     "completed_step_exam_counts": {
       "antwoorden": 17,
       "cv_aanvulling": 17,
@@ -28,8 +28,8 @@
   },
   "feedback_summary": {
     "schema_version": "1.1",
-    "records_analyzed": 247,
-    "latest_reviews_analyzed": 149,
+    "records_analyzed": 248,
+    "latest_reviews_analyzed": 150,
     "stages": {
       "answer_analysis:correctievoorschrift": {
         "records": 8,
@@ -283,15 +283,15 @@
         "changed_paths": {}
       },
       "question_analysis:opgaven": {
-        "records": 11,
-        "historical_records": 54,
-        "records_with_changes": 8,
+        "records": 12,
+        "historical_records": 55,
+        "records_with_changes": 9,
         "changed_paths": {
           "questions.*.options": 7,
           "questions.*.question_type": 5,
           "questions.*.closed_answer_form": 4,
           "questions.*.closed_answer_form_present": 4,
-          "questions.*.max_points": 2
+          "questions.*.max_points": 3
         }
       },
       "question_starts:aanvulling_correctievoorschrift": {
@@ -389,11 +389,11 @@
         "independent_exams": 9
       },
       "question_analysis:opgaven": {
-        "feedback_records": 54,
-        "historical_observations": 2183,
-        "latest_review_records": 11,
-        "observations": 481,
-        "independent_exams": 11
+        "feedback_records": 55,
+        "historical_observations": 2222,
+        "latest_review_records": 12,
+        "observations": 520,
+        "independent_exams": 12
       },
       "question_starts:aanvulling_correctievoorschrift": {
         "feedback_records": 2,
@@ -424,8 +424,8 @@
         "independent_exams": 2
       }
     },
-    "historical_feedback_records": 247,
-    "latest_review_records": 149,
+    "historical_feedback_records": 248,
+    "latest_review_records": 150,
     "records_without_exam_id": 0,
     "interpretation": "Observaties gebruiken de laatste review per examen, stap en bronbestand. Aantal examens is een indicatie van spreiding, geen bewijs voor generaliseerbaarheid.",
     "policy": {
@@ -66212,8 +66212,8 @@
           "option_text_changed": false
         },
         "changed_fields": [],
-        "observation_count": 10,
-        "independent_exam_count": 7
+        "observation_count": 11,
+        "independent_exam_count": 8
       },
       {
         "case_id": "case-10acdc1a1e244bef",
@@ -66331,8 +66331,8 @@
           "option_text_changed": false
         },
         "changed_fields": [],
-        "observation_count": 9,
-        "independent_exam_count": 6
+        "observation_count": 10,
+        "independent_exam_count": 7
       },
       {
         "case_id": "case-231211306587ab37",
@@ -66381,8 +66381,8 @@
           "option_text_changed": false
         },
         "changed_fields": [],
-        "observation_count": 162,
-        "independent_exam_count": 11
+        "observation_count": 173,
+        "independent_exam_count": 12
       },
       {
         "case_id": "case-40bf0020efe815c8",
@@ -66404,8 +66404,8 @@
           "option_text_changed": false
         },
         "changed_fields": [],
-        "observation_count": 32,
-        "independent_exam_count": 6
+        "observation_count": 37,
+        "independent_exam_count": 7
       },
       {
         "case_id": "case-41efd905ea25c573",
@@ -66427,8 +66427,8 @@
           "option_text_changed": false
         },
         "changed_fields": [],
-        "observation_count": 10,
-        "independent_exam_count": 4
+        "observation_count": 11,
+        "independent_exam_count": 5
       },
       {
         "case_id": "case-4425b936b6ba66ea",
@@ -66603,8 +66603,8 @@
           "option_text_changed": false
         },
         "changed_fields": [],
-        "observation_count": 48,
-        "independent_exam_count": 11
+        "observation_count": 51,
+        "independent_exam_count": 12
       },
       {
         "case_id": "case-5e861a702523e0e8",
@@ -66749,8 +66749,8 @@
           "option_text_changed": false
         },
         "changed_fields": [],
-        "observation_count": 107,
-        "independent_exam_count": 11
+        "observation_count": 119,
+        "independent_exam_count": 12
       },
       {
         "case_id": "case-92062b6bc5b6e8c1",
@@ -66827,6 +66827,29 @@
         "independent_exam_count": 1
       },
       {
+        "case_id": "case-b8038c297bd8f49a",
+        "stage": "question_analysis:opgaven",
+        "features": {
+          "automatic_question_type": "meerkeuze",
+          "automatic_max_points": 2,
+          "automatic_option_count": 3,
+          "automatic_option_letters": "ABC",
+          "automatic_image_option_count": 0
+        },
+        "offsets": {},
+        "outcome": {
+          "question_type": "meerkeuze",
+          "max_points": 2,
+          "option_count": 3,
+          "option_letters": "ABC",
+          "image_option_count": 0,
+          "option_text_changed": false
+        },
+        "changed_fields": [],
+        "observation_count": 2,
+        "independent_exam_count": 1
+      },
+      {
         "case_id": "case-b9675efa008cf13b",
         "stage": "question_analysis:opgaven",
         "features": {
@@ -66848,6 +66871,31 @@
         "changed_fields": [
           "options",
           "option_text"
+        ],
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-b9b1b6acfc4f4ba7",
+        "stage": "question_analysis:opgaven",
+        "features": {
+          "automatic_question_type": "open",
+          "automatic_max_points": 10,
+          "automatic_option_count": 0,
+          "automatic_option_letters": "",
+          "automatic_image_option_count": 0
+        },
+        "offsets": {},
+        "outcome": {
+          "question_type": "open",
+          "max_points": 2,
+          "option_count": 0,
+          "option_letters": "",
+          "image_option_count": 0,
+          "option_text_changed": false
+        },
+        "changed_fields": [
+          "max_points"
         ],
         "observation_count": 1,
         "independent_exam_count": 1
@@ -66923,8 +66971,8 @@
           "option_text_changed": false
         },
         "changed_fields": [],
-        "observation_count": 9,
-        "independent_exam_count": 6
+        "observation_count": 11,
+        "independent_exam_count": 7
       },
       {
         "case_id": "case-fd9b0472023c8972",
@@ -67715,7 +67763,7 @@
         "independent_exam_count": 1
       }
     ],
-    "case_count": 2019,
+    "case_count": 2021,
     "skipped_examples": 0,
     "records_without_exam_id": 0,
     "policy": {
