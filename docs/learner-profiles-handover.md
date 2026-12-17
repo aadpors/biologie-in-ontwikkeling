@@ -202,3 +202,12 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 
 - Wanneer password-login lukt maar het account niet als BioScope-leerlingprofiel wordt geaccepteerd, wordt de Auth-sessie nu lokaal beëindigd (`signOut({scope:"local"})`) in plaats van de standaard globale sign-out. Zo wordt niet onbedoeld de sessie op andere apparaten ingetrokken.
 - Statische regressiecheck toegevoegd. Auth-flow blijft ongetest tegen een geïsoleerde Supabase-omgeving.
+
+
+## Concurrente login en profielactivatie — 17 december 2026
+
+- Review vond een resterende race: bij twee overlappende async profielactivaties kon een oudere Auth-/profielquery later terugkomen en de lokale leerlingstatus opnieuw instellen, ondanks een nieuwere activatie.
+- activateLearnerSession() gebruikt nu een oplopend activatietoken. Na elke Auth- en profielquery wordt gecontroleerd of de activatie nog de nieuwste is; verouderde resultaten wijzigen de sessiestatus niet. Ook na voortgangsherstel wordt de activatie alleen als geldig gerapporteerd als dezelfde token en user nog actief zijn.
+- signInLearner() heeft nu een eenvoudige exclusieve aanmeldlock, zodat gelijktijdige password-login requests niet parallel de gedeelde Supabase Auth-sessie kunnen veranderen. De lock wordt via finally altijd vrijgegeven.
+- Statische regressieasserties toegevoegd voor tokeninvalidatie, check vóór sessie-mutatie en de loginlock. Geen dynamische Auth/E2E-test; hiervoor blijft een geïsoleerd Supabase-project nodig.
+- Codecommit: f840acdab40fca2fdf4cdcbd39f8cb3e7a325f61; testcommit: b8efe2324220efcc8bac64747ba5636177e57bd6. PR #69 blijft draft; main en productie-Supabase zijn niet gewijzigd.
