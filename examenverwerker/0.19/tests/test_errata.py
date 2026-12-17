@@ -155,6 +155,37 @@ class ErratumWorkflowTests(unittest.TestCase):
         evidence = main.STORE.get_exam(exam_id)["steps"]["erratum"]["evidence"]
         self.assertEqual(evidence["excluded_question_numbers"], [22])
 
+    def test_confirmed_score_override_is_not_recorded_as_detector_error(self):
+        questions = [{
+            "question_number": 5,
+            "automatic_analysis": {
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "points_match": True,
+                "confidence": "hoog",
+            },
+        }]
+        overrides = {
+            5: {
+                "question_number": 5,
+                "action": "score_override",
+                "score_points": 2,
+                "award": "always",
+                "source": "HA-1018-a-19-1-c-A2.pdf",
+                "confidence": "explicit",
+            }
+        }
+        automatic = main._automatic_answer_feedback_questions(questions, overrides)
+        self.assertEqual(automatic[0]["cv_max_points"], 2)
+        self.assertEqual(automatic[0]["opgaven_max_points"], 1)
+        self.assertTrue(automatic[0]["points_match"])
+        self.assertEqual(
+            automatic[0]["question_number"],
+            5,
+        )
+
     def test_cv_supplement_score_override_requires_explicit_review_and_completion(self):
         supplement_text = (
             "Tweede aanvulling op het correctievoorschrift 2019-1, biologie havo. "
