@@ -4,7 +4,7 @@
     "exam_count": 17,
     "reviewed_exam_count": 17,
     "holdout_candidate_count": 0,
-    "feedback_record_count": 236,
+    "feedback_record_count": 237,
     "completed_step_exam_counts": {
       "antwoorden": 16,
       "cv_aanvulling": 16,
@@ -13,7 +13,7 @@
       "eindcontrole": 16,
       "erratum": 1,
       "metadata": 17,
-      "opgaven_analyse": 16,
+      "opgaven_analyse": 17,
       "opgaven_fragments": 17,
       "opgaven_starts": 17,
       "publicatie": 16,
@@ -28,7 +28,7 @@
   },
   "feedback_summary": {
     "schema_version": "1.1",
-    "records_analyzed": 236,
+    "records_analyzed": 237,
     "latest_reviews_analyzed": 140,
     "stages": {
       "answer_analysis:correctievoorschrift": {
@@ -283,7 +283,7 @@
       },
       "question_analysis:opgaven": {
         "records": 11,
-        "historical_records": 53,
+        "historical_records": 54,
         "records_with_changes": 8,
         "changed_paths": {
           "questions.*.options": 7,
@@ -388,8 +388,8 @@
         "independent_exams": 8
       },
       "question_analysis:opgaven": {
-        "feedback_records": 53,
-        "historical_observations": 2140,
+        "feedback_records": 54,
+        "historical_observations": 2183,
         "latest_review_records": 11,
         "observations": 481,
         "independent_exams": 11
@@ -423,7 +423,7 @@
         "independent_exams": 2
       }
     },
-    "historical_feedback_records": 236,
+    "historical_feedback_records": 237,
     "latest_review_records": 140,
     "records_without_exam_id": 0,
     "interpretation": "Observaties gebruiken de laatste review per examen, stap en bronbestand. Aantal examens is een indicatie van spreiding, geen bewijs voor generaliseerbaarheid.",
