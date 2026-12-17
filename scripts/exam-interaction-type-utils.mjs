@@ -21,13 +21,13 @@ function normalizeCategory(value) {
     .trim()
     .toLocaleLowerCase("nl")
     .replace(/[–—]/g, "-")
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .replace(/[.,;:]+$/g, "");
 }
 
 function splitClosedCategories(form) {
   return String(form || "")
-    .split(/\\s*\\/\\s*|\\s+of\\s+/i)
+    .split(/\s*\/\s*|\s+of\s+/i)
     .map(normalizeCategory)
     .filter(Boolean);
 }
