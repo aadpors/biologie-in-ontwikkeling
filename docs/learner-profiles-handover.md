@@ -250,3 +250,12 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Review vond dat de login-submit-handler na `signInLearner()` altijd de status “Je voortgang wordt opgehaald” zette. `activateLearnerSession()` had op dat moment het herstel al uitgevoerd en de eindstatus (volledig gesynchroniseerd of gedeeltelijk lokaal) ingesteld; de handler overschreef die juiste uitkomst dus met een verwarrende tussenstatus.
 - De onterechte statusoverride is verwijderd. De eindstatus van het voortgangsherstel blijft nu zichtbaar na login. Regressieassertie toegevoegd.
 - Appcommit: `00fcc79eb7f30fba4ae50bf089df28419a0b27aa`; testcommit: `b9f1b78b6784f59f499de64adeb727af2756708f`. Geen browser-/Supabase E2E-test uitgevoerd; PR #69 blijft draft, main en productie-Supabase ongemoeid.
+
+
+## Provisioning rollback foutafhandeling — 17 december 2026
+
+- Review van de registratie-Edge Function vond dat een mislukte profielinsert wel een Auth-user-delete startte, maar het resultaat van die opruimactie negeerde. Bij een dubbele backendfout kon daardoor een Auth-account zonder profiel achterblijven zonder operationele melding.
+- De rollback controleert nu expliciet de delete-fout. Bij mislukte cleanup wordt een beperkte foutmelding teruggegeven (zonder backenddetails) en wordt de user-ID plus foutoorzaak server-side gelogd voor onderzoek. Bij geslaagde cleanup blijft de bestaande generieke foutmelding gelden.
+- Statische regressieasserties toegevoegd voor gecontroleerde cleanup, logging en veilige foutrespons.
+- Codecommit: `9d4cd66ebee1f75235a21ef2c2599c33ca50803c`; testcommit: `f7f52330ad88028e431ef24205229021a017882d`.
+- Branch-head gecontroleerd: `f7f52330ad88028e431ef24205229021a017882d`. Voor deze push is nog geen Actions-run teruggekomen. Geen productie-Supabase wijziging; PR #69 blijft draft/open en `main` blijft onaangeroerd.
