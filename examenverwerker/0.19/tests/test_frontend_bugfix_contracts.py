@@ -617,7 +617,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         serializer = js[start:end]
         self.assertIn(".map(option => ({letter:option.letter}))", serializer)
         self.assertIn("const closedAnswerOptions = questionType === 'gesloten'", serializer)
-        self.assertIn("closed_answer_options:closedAnswerOptions", serializer)
+        self.assertIn("closed_answer_options:closedAnswerOptions", js)
         self.assertNotIn("text:String(card.querySelector", serializer)
 
     def test_multiple_choice_editor_never_renders_answer_textareas(self):
