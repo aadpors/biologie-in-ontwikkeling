@@ -17,8 +17,8 @@ const base = {
 };
 
 const projection = publishedExamContentFor(base);
-assert.equal(projection.steps.cv_aanvulling.evidence?.document_sha256, "abc123");
-assert.equal(projection.steps.erratum.evidence?.excluded_question_numbers.length, 0);
+assert.equal(projection.steps.cv_aanvulling?.document_sha256, "abc123");
+assert.equal(projection.steps.erratum?.excluded_question_numbers.length, 0);
 
 // The publication detector and builder share this exact projection, so changes
 // to the approved CV-A2 review cannot be missed by the scheduled fingerprint.
