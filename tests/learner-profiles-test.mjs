@@ -149,6 +149,21 @@ assert.match(html,/if\(!merged\)learnerStatus\("Je gastvoortgang is overgenomen 
 const loginHandler=html.slice(html.indexOf('$("loginLearnerForm").addEventListener'),html.indexOf('$("signOutLearner").addEventListener'));
 assert.doesNotMatch(loginHandler,/learnerStatus\("Je voortgang wordt opgehaald\."\)/,"Login handler must not overwrite the final sync status set by profile activation/restore");
 
+
+assert.match(migration,/alter table public\.bioscope_learner_profiles enable row level security/,"Learner profiles must have RLS enabled");
+assert.match(migration,/alter table public\.bioscope_learner_progress enable row level security/,"Learner progress must have RLS enabled");
+assert.match(migration,/revoke all on public\.bioscope_learner_profiles, public\.bioscope_learner_progress from public, anon/,"Anonymous/public access to learner tables must be revoked");
+assert.match(migration,/revoke insert, update, delete on public\.bioscope_learner_profiles from authenticated/,"Clients must not be able to create or alter their own profile records");
+assert.match(migration,/user_id = \(select auth\.uid\(\)\)/,"RLS must scope access to the authenticated user ID");
+assert.match(migration,/exists \(select 1 from public\.bioscope_learner_profiles p where p\.user_id = \(select auth\.uid\(\)\)\)/,"Progress access must require a provisioned learner profile");
+assert.match(migration,/coalesce\(\(\(select auth\.jwt\(\)->>'is_anonymous'\)::boolean, true\) = false/,"RLS must deny anonymous Auth sessions");
+assert.match(migration,/->'app_metadata'->>'role',''\) not in \('admin','teacher'\)/,"RLS must deny admin and teacher role accounts");
+assert.match(migration,/with check \([\s\S]*user_id = \(select auth\.uid\(\)\)/,"Progress inserts and updates must enforce ownership, not only reads");
+assert.match(migration,/revoke all on function public\.consume_bioscope_learner_signup_slot\(text\) from public, anon, authenticated/,"Signup rate-limit RPC must not be callable by browser roles");
+assert.match(migration,/grant execute on function public\.consume_bioscope_learner_signup_slot\(text\) to service_role/,"Signup rate-limit RPC must be service-role-only");
+assert.match(migration,/pg_advisory_xact_lock/,"Concurrent signup-limit checks must be serialized to avoid race-based limit bypass");
+assert.match(migration,/v_count >= 100/,"Signup endpoint must enforce the configured hourly cap in the database");
+
 console.log("Learner profiles: UI, module syntax, RLS isolation and account provisioning checks passed.");
 
 assert.match(html,/learnerActivationToken=0/,"Concurrent learner activation must use a generation token");
