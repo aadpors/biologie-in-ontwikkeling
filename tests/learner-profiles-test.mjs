@@ -170,6 +170,12 @@ assert.match(signInSource,/signInWithPassword\(\{email,password:pin\}\)/,"Learne
 assert.match(signInSource,/if\(error\)throw new Error\("Leerlingcode of pincode is niet juist\."\)/,"Incorrect code and PIN must produce the same generic UI error to reduce account enumeration");
 assert.doesNotMatch(signInSource,/error\.message/,"Raw Auth error details must not be shown for learner login failures");
 
+
+const signInSource=html.slice(html.indexOf("async function signInLearner"),html.indexOf('$("showCreateLearner").addEventListener'));
+assert.match(signInSource,/const signedInUserId=learnerUserId/,"Guest merge after login must capture the authenticated learner ID for session isolation");
+assert.match(signInSource,/learnerUserId!==signedInUserId/,"Guest merge completion must not use an undefined or stale user variable when validating the active session");
+assert.doesNotMatch(signInSource,/learnerUserId!==user\.id/,"Sign-in flow must not reference the out-of-scope user variable after activation");
+
 console.log("Learner profiles: UI, module syntax, RLS isolation and account provisioning checks passed.");
 
 assert.match(html,/learnerActivationToken=0/,"Concurrent learner activation must use a generation token");
