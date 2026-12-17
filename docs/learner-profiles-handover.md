@@ -234,3 +234,12 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Added static regression assertions in `tests/learner-profiles-test.mjs`.
 - Commits: app `8ce3ff097c38dac59942f1985449bc93cd95d10a`; tests `2c24a0c992c3dfdba533fc09f3bea57d1121a411`.
 - No production Supabase changes; isolated end-to-end account-switch and network-race tests still required.
+
+
+## Gastvoortgang import: gedeeltelijke sync en sessie-isolatie — 17 december 2026
+
+- Review vond dat het importeren van gastvoortgang na profielaanmaak weliswaar iedere vraag naar de cloud probeerde te schrijven, maar de resultaten negeerde en daarna geen foutstatus gaf. Een mislukte upload bleef in de accountgebonden lokale pending queue staan, maar kon stilzwijgend als volledig geïmporteerd worden ervaren.
+- `mergeGuestPracticeIntoLearner()` bewaart nu de user-ID waarmee de merge begon, stopt vóór/na iedere async write zodra de actieve sessie verandert, en telt mislukte writes. Gastantwoorden blijven lokaal in de actieve profielstate en de pending queue behouden; de functie rapporteert nu expliciet een gedeeltelijke sync.
+- Na registratie met gastvoortgang toont de UI bij cloudfouten een duidelijke melding dat de voortgang lokaal is overgenomen en later opnieuw kan worden gesynchroniseerd. De gastback-up wordt niet automatisch verwijderd, zodat een mislukte sync geen herstelbron kwijtraakt.
+- Statische regressieasserties toegevoegd voor accountbinding, stop bij profielwissel, foutteller en de statusmelding. Dit is geen browser-/Supabase E2E-test.
+- Codecommit: `e9a2d2b7c6ce477ad6724fdc2a2b8ece20ec1764`; testcommit: `3d8639ad7a4d3b27b93107584de998873e107932`. Handover bijgewerkt; PR #69 blijft draft/open, `main` en productie-Supabase zijn ongemoeid.
