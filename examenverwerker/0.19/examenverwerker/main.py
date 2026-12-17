@@ -4215,7 +4215,7 @@ def get_answers(exam_id: str):
             # niet bevatte, maar de actuele CV-analyse inmiddels wel.
             if question.get("cv_max_points") is not None and question.get("opgaven_max_points") is not None:
                 question["points_match"] = question["cv_max_points"] == question["opgaven_max_points"]
-    # De bevestigde erratumregel heeft voorrang op een oude opgeslagen CV-score:
+    # De bevestigde scorecorrectieregel heeft voorrang op een oude opgeslagen CV-score:
     # de aangewezen vraag krijgt altijd het voorgeschreven aantal scorepunten.
     confirmed_score_overrides = _confirmed_score_overrides(exam)
     for question in result["questions"]:
@@ -4229,7 +4229,7 @@ def get_answers(exam_id: str):
             if opgaven_points is not None else None
         )
         question["points_reason"] = (
-            f"Erratumcorrectie: altijd {override['score_points']} scorepunten toekennen, "
+            f"Officiële scorecorrectie: altijd {override['score_points']} scorepunten toekennen, "
             "ongeacht het antwoord."
         )
         question["score_override"] = override
@@ -4303,7 +4303,7 @@ def save_answers_review(exam_id: str, payload: dict):
             automatic = {"question_number": item["question_number"], **item.get("automatic_analysis", {})}
             override = score_overrides.get(item["question_number"])
             if override:
-                # De erratumregel is een externe beoordelingsregel, geen fout
+                # De scorecorrectieregel is een externe beoordelingsregel, geen fout
                 # van de automatische CV-scoreherkenning. Laat deze correctie
                 # daarom niet als detectorfeedback in de leerlaag terechtkomen.
                 automatic["cv_max_points"] = override["score_points"]
@@ -5129,7 +5129,7 @@ def get_final_review(exam_id: str):
             "points_match": (points == cv_points) if points is not None and cv_points is not None else None,
             "score_override": score_override,
             "points_reason": (
-                f"Erratumcorrectie: altijd {score_override['score_points']} scorepunten toekennen."
+                f"Officiële scorecorrectie: altijd {score_override['score_points']} scorepunten toekennen."
                 if score_override else answer.get("points_reason", "")
             ),
             "answer_kind": answer.get("answer_kind", "handmatig"),
