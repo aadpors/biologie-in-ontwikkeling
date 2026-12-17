@@ -1373,7 +1373,9 @@ async function renderErratumStage() {
       <h3>Herkenbare instructies</h3>
       <ul>${analysis.directives.map(item => item.action === 'score_override'
         ? `<li><strong>Vraag ${item.question_number} · scorecorrectie</strong>: altijd ${item.score_points} scorepunten toekennen, ongeacht het antwoord. <span class="muted">Dit is geen vraaguitsluiting.</span><br>${escapeHtml(item.evidence)}</li>`
-        : `<li><strong>Vraag ${item.question_number} · uitsluiting</strong>: ${escapeHtml(item.evidence)}</li>`).join('')}</ul>
+        : item.action === 'uitsluiten'
+          ? `<li><strong>Vraag ${item.question_number} · uitsluiting</strong>: ${escapeHtml(item.evidence)}</li>`
+          : `<li><strong>Vraag ${item.question_number}</strong>: niet-ondersteund erratumvoorstel; handmatige controle vereist. ${escapeHtml(item.evidence)}</li>`).join('')}</ul>
     ` : '<p class="form-error">Er is geen eenduidige vraaguitsluiting automatisch herkend. Controleer de uitgelezen tekst en selecteer de betreffende vragen handmatig.</p>'}
     ${analysis.unknown_detected_question_numbers?.length ? `<p class="form-error">Niet gekoppeld aan een bestaand vraagfragment: ${analysis.unknown_detected_question_numbers.join(', ')}. Deze nummers worden niet automatisch uitgesloten.</p>` : ''}
     <div class="field"><label>Vragen die volgens het erratum niet in de oefenmodule mogen verschijnen</label>
