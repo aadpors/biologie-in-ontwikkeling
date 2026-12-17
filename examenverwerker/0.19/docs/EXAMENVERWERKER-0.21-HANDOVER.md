@@ -105,7 +105,7 @@ De oorspronkelijke PDF, het oorspronkelijke CV en de vraagfragmenten blijven ong
 - Het pakket haalt de versie rechtstreeks uit `examenverwerker.__version__`; verwachte artifactnaam voor deze patch is exact `examenverwerker-0.21.3-portable`.
 - Lokale databases, examendata, gesynchroniseerde leerdata, tests, tokens en gebruikersinstellingen worden niet in het portable pakket opgenomen.
 - `beheer/index.html` zoekt alleen naar geslaagde runs van `bouw/examenverwerker-0.21-erratum-score` en naar het versiegebonden portable artifact `examenverwerker-0.21.3-portable`.
-- De beheerpagina en de vaste releasebranch zijn vastgepind op 0.21.3. De broncode- en browserchecks zijn groen; de daadwerkelijke openbare Pages-deployment en downloadknop zijn nog niet onafhankelijk live gecontroleerd.
+- De beheerpagina en de vaste releasebranch zijn vastgepind op 0.21.3. GitHub Pages-build en -deployment-run `50139968127` zijn geslaagd. De openbare pagina kon in deze controle niet rechtstreeks worden opgehaald; de broncodepin en het versiegebonden artifact zijn wel gecontroleerd.
 
 ## Validatiestatus
 
