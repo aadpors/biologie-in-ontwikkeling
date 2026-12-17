@@ -3733,7 +3733,10 @@ async function renderQuestionAnalysisStage() {
             const requestId = (closedDetectionRequest.get(number) || 0) + 1;
             closedDetectionRequest.set(number, requestId);
             const status = card.querySelector('[data-closed-detection-status]');
-            if (status) status.textContent = 'Antwoordvorm herkennen…';
+            if (status) {
+              status.hidden = false;
+              status.textContent = 'Antwoordvorm herkennen…';
+            }
             try {
               const detected = await api(`/api/exams/${state.examId}/question-analysis/closed-options`, {
                 method:'POST', headers:{'Content-Type':'application/json'},
@@ -3759,14 +3762,18 @@ async function renderQuestionAnalysisStage() {
                   renderOptionRows(card, number);
                 }
               }
+              // De waarden staan nu in de bewerkbare velden. Verberg de
+              // tijdelijke status zodat de antwoordvorm niet dubbel verschijnt.
               if (status) {
-                status.textContent = detected.closed_answer_form
-                  ? `Herkenningsvoorstel: ${detected.closed_answer_form}. ${detected.message}`
-                  : detected.message;
+                status.textContent = '';
+                status.hidden = true;
               }
               notifyOptionChange();
             } catch (error) {
-              if (status) status.textContent = `Herkenning niet gelukt: ${error.message}. Voeg de alternatieven zo nodig handmatig toe.`;
+              if (status) {
+                status.hidden = false;
+                status.textContent = `Herkenning niet gelukt: ${error.message}. Voeg de alternatieven zo nodig handmatig toe.`;
+              }
             }
           }
         }
