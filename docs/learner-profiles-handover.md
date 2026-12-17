@@ -196,3 +196,9 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Uitloggen cancelt nu de nog uitgestelde 500ms-sync timers en wacht de reeds gestarte voortgangswrites af voordat de lokale Auth-sessie wordt beëindigd. De lokale accountgebonden pending-queue blijft intact; mislukte of nog niet gesynchroniseerde wijzigingen kunnen dus bij een volgende login opnieuw worden aangeboden.
 - De handler controleert na het wachten of hetzelfde leerlingprofiel nog actief is, en gebruikt `signOut({scope:"local"})` zodat alleen de huidige browser-/apparaatsessie wordt beëindigd. Foutmeldingen tijdens uitloggen worden afgehandeld en de knop wordt altijd weer vrijgegeven.
 - Statische regressieasserties toegevoegd voor timerannulering, writes afwachten, sessie-ID-check en lokale sign-out. Dit is geen echte Supabase/Auth E2E-test.
+
+
+## Auth-sessie opruimen bij verkeerd accounttype — review 17 december 2026
+
+- Wanneer password-login lukt maar het account niet als BioScope-leerlingprofiel wordt geaccepteerd, wordt de Auth-sessie nu lokaal beëindigd (`signOut({scope:"local"})`) in plaats van de standaard globale sign-out. Zo wordt niet onbedoeld de sessie op andere apparaten ingetrokken.
+- Statische regressiecheck toegevoegd. Auth-flow blijft ongetest tegen een geïsoleerde Supabase-omgeving.
