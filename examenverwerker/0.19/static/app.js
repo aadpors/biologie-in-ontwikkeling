@@ -1371,7 +1371,9 @@ async function renderErratumStage() {
     <div class="notice"><strong>${escapeHtml(analysis.filename)}</strong> · ${analysis.page_count} pagina('s') · ${analysis.text_available ? 'tekstlaag uitgelezen' : 'geen tekstlaag gevonden'}.</div>
     ${analysis.directives?.length ? `
       <h3>Herkenbare instructies</h3>
-      <ul>${analysis.directives.map(item => `<li><strong>Vraag ${item.question_number}</strong>: ${escapeHtml(item.evidence)}</li>`).join('')}</ul>
+      <ul>${analysis.directives.map(item => item.action === 'score_override'
+        ? `<li><strong>Vraag ${item.question_number} · scorecorrectie</strong>: altijd ${item.score_points} scorepunten toekennen, ongeacht het antwoord. <span class="muted">Dit is geen vraaguitsluiting.</span><br>${escapeHtml(item.evidence)}</li>`
+        : `<li><strong>Vraag ${item.question_number} · uitsluiting</strong>: ${escapeHtml(item.evidence)}</li>`).join('')}</ul>
     ` : '<p class="form-error">Er is geen eenduidige vraaguitsluiting automatisch herkend. Controleer de uitgelezen tekst en selecteer de betreffende vragen handmatig.</p>'}
     ${analysis.unknown_detected_question_numbers?.length ? `<p class="form-error">Niet gekoppeld aan een bestaand vraagfragment: ${analysis.unknown_detected_question_numbers.join(', ')}. Deze nummers worden niet automatisch uitgesloten.</p>` : ''}
     <div class="field"><label>Vragen die volgens het erratum niet in de oefenmodule mogen verschijnen</label>
