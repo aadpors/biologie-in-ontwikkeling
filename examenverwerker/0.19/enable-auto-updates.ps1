@@ -21,11 +21,25 @@ if ($LASTEXITCODE -ne 0) {
 $UpdaterDirectory = Join-Path $PSScriptRoot 'examenverwerker'
 New-Item -ItemType Directory -Force -Path $UpdaterDirectory | Out-Null
 $Updater = Join-Path $UpdaterDirectory 'auto_update.py'
-$Branch = 'main'
-$ApiUrl = 'https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/contents/examenverwerker/0.19/examenverwerker/auto_update.py?ref=' + [uri]::EscapeDataString($Branch)
+$Branch = 'bouw/examenverwerker-0.21-erratum-score'
 $Headers = @{ 'Accept' = 'application/vnd.github+json'; 'User-Agent' = 'Examenverwerker-Automatische-Update' }
-$BootstrapUrl = 'https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/examenverwerker/0.19/examenverwerker/auto_update.py?cache=' + [guid]::NewGuid().ToString('N')
-Invoke-WebRequest -Uri $BootstrapUrl -OutFile $Updater -TimeoutSec 35 -UseBasicParsing
+$BootstrapUrl = 'https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/' + $Branch + '/examenverwerker/0.19/examenverwerker/auto_update.py?cache=' + [guid]::NewGuid().ToString('N')
+$UpdaterTemporary = $Updater + '.bootstrap.tmp'
+try {
+    Invoke-WebRequest -Uri $BootstrapUrl -OutFile $UpdaterTemporary -TimeoutSec 35 -UseBasicParsing
+    $UpdaterContent = Get-Content -LiteralPath $UpdaterTemporary -Raw -Encoding UTF8
+    $ExpectedBranch = 'BRANCH = "' + $Branch + '"'
+    if ($UpdaterContent.IndexOf($ExpectedBranch, [System.StringComparison]::Ordinal) -lt 0 -or
+        $UpdaterContent -notmatch '_VERSION_PATTERN\s*=\s*re\.compile' -or
+        $UpdaterContent -notmatch '"static", "templates", "tools"') {
+        throw 'De opgehaalde updater hoort niet bij de verwachte 0.21-release of mist versie-/templatecontroles.'
+    }
+    Move-Item -LiteralPath $UpdaterTemporary -Destination $Updater -Force
+}
+catch {
+    Remove-Item -LiteralPath $UpdaterTemporary -Force -ErrorAction SilentlyContinue
+    throw "De veilige 0.21-updatevoorziening kon niet worden geïnstalleerd: $($_.Exception.Message)"
+}
 
 Write-Host 'Automatische programmaupdates activeren...'
 $AppPython = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
@@ -42,7 +56,8 @@ if ($LASTEXITCODE -ne 0) {
 # Controleer dat de startprocedure daadwerkelijk is bijgewerkt. De updater
 # laat de bestaande installatie bewust ongemoeid wanneer GitHub niet bereikbaar is.
 $StartScript = Join-Path $PSScriptRoot 'start.bat'
-if (-not (Select-String -Path $StartScript -Pattern 'Automatische updatevoorziening initialiseren' -Quiet)) {
-    throw 'De updater kon start.bat niet bijwerken. Controleer de internetverbinding en voer dit script later opnieuw uit.'
+if (-not (Select-String -Path $StartScript -Pattern ([regex]::Escape($Branch)) -Quiet) -or
+    -not (Select-String -Path $StartScript -Pattern 'auto_update\.bootstrap\.tmp' -Quiet)) {
+    throw 'De updater kon start.bat niet aan de gecontroleerde 0.21-releasebranch koppelen. Controleer de internetverbinding en voer dit script later opnieuw uit.'
 }
 Write-Host 'Activering voltooid. Start de Examenverwerker voortaan zoals gebruikelijk met start.bat.'
