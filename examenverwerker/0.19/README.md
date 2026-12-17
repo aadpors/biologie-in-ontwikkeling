@@ -1,6 +1,6 @@
-# Examenverwerker 0.20.0 kandidaat
+# Examenverwerker 0.21.0 kandidaat
 
-Deze kandidaat is nog niet vrijgegeven; zie de changelog en handover voor validatiestatus.
+Deze kandidaat is nog niet vrijgegeven; zie de changelog en handover voor validatiestatus. Versie 0.21.0 voegt herkenning van onvoorwaardelijke erratum-scorecorrecties toe. De correctie wordt zichtbaar vastgelegd en vraagt docentcontrole; de applicatie past geen score-uitkomst automatisch aan.
 
 ## Enige verwerkingsroute voor BioScope
 
