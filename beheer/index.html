@@ -90,6 +90,7 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
 const $ = id => document.getElementById(id);
 const RELEASE_BRANCH = "bouw/examenverwerker-0.21-erratum-score";
+const RELEASE_VERSION = "0.21.0";
 const BRANCH_API = "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/branches/bouw%2Fexamenverwerker-0.21-erratum-score";
 const WORKFLOW_API = "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml/runs?per_page=20&branch=bouw%2Fexamenverwerker-0.21-erratum-score";
 const WORKFLOW_PAGE = "https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml?query=branch%3Abouw%2Fexamenverwerker-0.21-erratum-score";
@@ -126,7 +127,7 @@ async function loadPackage(){
       const artifactResponse=await fetch("https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/runs/"+run.id+"/artifacts",{headers:{Accept:"application/vnd.github+json"}});
       if(!artifactResponse.ok)continue;
       const artifactPayload=await artifactResponse.json();
-      const artifact=(artifactPayload.artifacts||[]).find(item=>!item.expired&&/^examenverwerker-\d+\.\d+\.\d+-portable$/.test(item.name));
+      const artifact=(artifactPayload.artifacts||[]).find(item=>!item.expired&&item.name==="examenverwerker-"+RELEASE_VERSION+"-portable");
       if(!artifact)continue;
       const version=artifact.name.replace(/^examenverwerker-/,"").replace(/-portable$/,"");
       $("package-version").textContent="Examenverwerker "+version;
