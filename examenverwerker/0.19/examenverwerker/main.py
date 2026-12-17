@@ -44,6 +44,7 @@ from .answer_detection import (analyse_answers, detect_cv_max_points, validate_a
 from .cv_supplement import (
     analyse_supplement, validate_supplement_review,
     build_supplement_fragment_feedback, detect_unconditional_score_overrides,
+    score_override_covers_fragment,
 )
 from .context_detection import generate_context_candidates, validate_context_review
 from .storage import Store, resolve_shared_data_root
@@ -1660,6 +1661,10 @@ def _confirmed_score_overrides(exam: dict[str, Any]) -> dict[int, dict[str, Any]
                         not isinstance(fragment, dict)
                         or fragment.get("action") != "score_override"
                         or not fragment.get("reviewed")
+                        or not score_override_covers_fragment(
+                            fragment.get("question_numbers", []),
+                            fragment.get("score_overrides", []),
+                        )
                     ):
                         continue
                     fragment_numbers = {
@@ -3990,6 +3995,9 @@ def get_cv_supplement(exam_id: str):
             fragment["suggested_score_overrides"] = [
                 item for item in candidates if item["question_number"] in valid_numbers
             ]
+            fragment["score_override_eligible"] = score_override_covers_fragment(
+                fragment["question_numbers"], fragment["suggested_score_overrides"]
+            )
             decision = by_id.get(fragment.get("selection_id"), {})
             fragment.update({
                 key: decision[key]
@@ -4052,11 +4060,11 @@ def save_cv_supplement_review(exam_id: str, payload: dict):
                 and not isinstance(candidate.get("score_points"), bool)
                 and 0 <= candidate.get("score_points") <= 20
             ]
-            if not score_overrides:
+            if not score_override_covers_fragment(numbers, score_overrides):
                 raise HTTPException(
                     422,
-                    "Deze aanvulling bevat geen eenduidige onvoorwaardelijke scorecorrectie. "
-                    "Kies handmatig beoordelen of controleer het bronfragment.",
+                    "De onvoorwaardelijke scorecorrectie moet precies alle aan dit fragment gekoppelde vragen dekken. "
+                    "Splits het fragment waar nodig en controleer de vraagkoppeling opnieuw.",
                 )
         clean.append({
             "selection_id": item["selection_id"],
