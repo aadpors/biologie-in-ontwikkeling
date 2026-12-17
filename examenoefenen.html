@@ -223,13 +223,18 @@ function questionAnswered(q){
 }
 function selectedQuestions(){return state.filteredGroups.flatMap(group=>group.questions);}
 function getCorrectChoice(q){return /^[A-F]$/.test(String(q.correctAnswerLetter||"").toUpperCase())?String(q.correctAnswerLetter).toUpperCase():"";}
-function pointsForQuestion(q){
+function calculateQuestionPoints(q,answer,manualScore){
+ if(q.scoreOverride?.award==="always"&&Number.isInteger(q.scoreOverride.scorePoints)){
+  return q.scoreOverride.scorePoints;
+ }
  if(q.interactionType==="meerkeuze"&&q.correctAnswerLetter){
-  const choice=state.answers[q.id]?.choice;
+  const choice=answer?.choice;
   return choice?Number(choice===getCorrectChoice(q)?q.maxPoints:0):null;
  }
- const value=state.scores[q.id];
- return Number.isInteger(value)?value:null;
+ return Number.isInteger(manualScore)?manualScore:null;
+}
+function pointsForQuestion(q){
+ return calculateQuestionPoints(q,state.answers[q.id],state.scores[q.id]);
 }
 function updateProgress(){
  const qs=selectedQuestions(),completed=qs.filter(questionAnswered).length;
@@ -341,9 +346,12 @@ function sourceLinks(q){
 function answerModelMarkup(q){
  const model=q.answerText?'<h5>Officieel antwoordmodel</h5><pre>'+esc(q.answerText)+'</pre>':'<p>Geen uitgelezen antwoordtekst beschikbaar. Raadpleeg het officiële correctievoorschrift.</p>';
  const points='<p>Maximumscore: '+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+(q.cvMaxPoints!==null&&q.cvMaxPoints!==undefined?" · correctievoorschrift: "+Number(q.cvMaxPoints):"")+'</p>';
- const selfScore=q.correctAnswerLetter&&q.interactionType==="meerkeuze"?"":'<div class="self-score"><label for="score-'+esc(q.id)+'">Mijn score</label><input id="score-'+esc(q.id)+'" type="number" min="0" max="'+Number(q.maxPoints||0)+'" step="1" value="'+(state.scores[q.id]??"")+'" data-score><span>van '+Number(q.maxPoints||0)+' punten</span></div>';
+ const overrideNote=q.scoreOverride?.award==="always"
+  ? '<p class="answer-hint">Officiële correctie: altijd '+Number(q.scoreOverride.scorePoints)+' scorepunten, ongeacht of en welk antwoord wordt gegeven.</p>'
+  : "";
+ const selfScore=q.scoreOverride?.award==="always"?"":(q.correctAnswerLetter&&q.interactionType==="meerkeuze"?"":'<div class="self-score"><label for="score-'+esc(q.id)+'">Mijn score</label><input id="score-'+esc(q.id)+'" type="number" min="0" max="'+Number(q.maxPoints||0)+'" step="1" value="'+(state.scores[q.id]??"")+'" data-score><span>van '+Number(q.maxPoints||0)+' punten</span></div>');
  const shown=Boolean(state.revealed[q.id])&&questionAnswered(q);
- return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+'>'+model+points+selfScore+'</div>';
+ return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+'>'+overrideNote+model+points+selfScore+'</div>';
 }
 function renderQuestion(q,index){
  const answer=state.answers[q.id]||{},isMcq=q.interactionType==="meerkeuze",isClosed=q.interactionType==="gesloten";
@@ -358,7 +366,7 @@ function renderQuestion(q,index){
    }else{
     choices=["A","B","C","D"].map(letter=>'<label class="answer-option" aria-label="Antwoord '+letter+'"><input type="radio" name="answer-'+esc(q.id)+'" value="'+letter+'" data-choice-radio '+(answer.choice===letter?"checked":"")+'><span class="answer-option-letter">'+letter+'</span></label>').join("");
   }
-  answerUI='<section class="answer-panel"><h4>Kies je antwoord</h4><div class="answer-options" role="group" aria-label="Antwoordmogelijkheden bij vraag '+Number(q.number)+'">'+choices+'</div><div class="answer-feedback" data-feedback '+(answer.choice?"":"hidden")+'></div><div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(answer.choice?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">'+(q.correctAnswerLetter?"Je keuze wordt automatisch gecontroleerd.":"Je keuze wordt opgeslagen; vergelijk met het antwoordmodel.")+'</span></div>'+answerModelMarkup(q)+'</section>';
+  answerUI='<section class="answer-panel"><h4>Kies je antwoord</h4><div class="answer-options" role="group" aria-label="Antwoordmogelijkheden bij vraag '+Number(q.number)+'">'+choices+'</div><div class="answer-feedback" data-feedback '+(answer.choice||q.scoreOverride?.award==="always"?"":"hidden")+'></div><div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(answer.choice?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">'+(q.scoreOverride?.award==="always"?"De scorecorrectie geldt ongeacht je antwoord.":(q.correctAnswerLetter?"Je keuze wordt automatisch gecontroleerd.":"Je keuze wordt opgeslagen; vergelijk met het antwoordmodel."))+'</span></div>'+answerModelMarkup(q)+'</section>';
  }else{
   const structuredClosed=isClosed&&q.closedAnswerForm&&Number.isInteger(q.closedAnswerItemCount)&&q.closedAnswerItemCount>0;
   const choices=structuredClosed?q.closedAnswerForm.split(/\s\/\s/):[];
@@ -432,13 +440,19 @@ function scrollToContextStart(){
 }
 function saveAnswer(id,value){state.answers[id]=value;writeStore("bioScopeExamAnswersV3",state.answers);}
 function setFeedback(q,card){
- const feedback=card.querySelector("[data-feedback]");if(!feedback)return;
- const choice=String(state.answers[q.id]?.choice||"").toUpperCase();
- if(!choice){feedback.hidden=true;return;}
- const correct=getCorrectChoice(q);feedback.hidden=false;
- if(!correct){feedback.className="answer-feedback";feedback.textContent="Je antwoord is opgeslagen. Automatische controle is niet beschikbaar; vergelijk met het antwoordmodel.";}
- else if(choice===correct){feedback.className="answer-feedback correct";feedback.textContent="Correct. Je hebt het juiste antwoord gekozen.";}
- else{feedback.className="answer-feedback incorrect";feedback.textContent="Niet correct. Het correcte antwoord is "+correct+".";}
+  const feedback=card.querySelector("[data-feedback]");if(!feedback)return;
+  if(q.scoreOverride?.award==="always"){
+   feedback.hidden=false;
+   feedback.className="answer-feedback";
+   feedback.textContent="Volgens de officiële scorecorrectie levert deze vraag altijd "+Number(q.scoreOverride.scorePoints)+" punten op, ongeacht je antwoord.";
+   return;
+  }
+  const choice=String(state.answers[q.id]?.choice||"").toUpperCase();
+  if(!choice){feedback.hidden=true;return;}
+  const correct=getCorrectChoice(q);feedback.hidden=false;
+  if(!correct){feedback.className="answer-feedback";feedback.textContent="Je antwoord is opgeslagen. Automatische controle is niet beschikbaar; vergelijk met het antwoordmodel.";}
+  else if(choice===correct){feedback.className="answer-feedback correct";feedback.textContent="Correct. Je hebt het juiste antwoord gekozen.";}
+  else{feedback.className="answer-feedback incorrect";feedback.textContent="Niet correct. Het correcte antwoord is "+correct+".";}
 }
 function updateModelButton(q,card){
  const button=card.querySelector("[data-show-model]"),model=card.querySelector("#model-"+q.id),answered=questionAnswered(q);
@@ -545,6 +559,7 @@ $("nextContext").addEventListener("click",()=>{if(state.currentIndex<state.filte
 window.BioScopeExam={
  snapshot:()=>({totalQuestions:state.allQuestions.length,totalGroups:state.allGroups.length,filteredQuestions:selectedQuestions().length,filteredGroups:state.filteredGroups.length,currentIndex:state.currentIndex}),
  getCurrentGroup:()=>state.filteredGroups[state.currentIndex]||null,
+ calculateQuestionPoints:(question,answer,manualScore)=>calculateQuestionPoints(question,answer,manualScore),
  getFilteredGroups:()=>state.filteredGroups.map(group=>({id:group.id,examId:group.examId,title:group.context.title,contextFragmentCount:(group.context.fragments||[]).length,questionIds:group.questions.map(q=>q.id),questionNumbers:group.questions.map(q=>q.number),questionImageCounts:group.questions.map(q=>(q.questionImages||[]).length),types:group.questions.map(q=>q.interactionType),themes:group.questions.map(q=>q.classification.theme),concepts:group.questions.map(q=>q.classification.concept),sourcePages:group.context.source_pages||[]}))
 };
 loadDataset();
