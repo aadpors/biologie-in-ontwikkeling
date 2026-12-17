@@ -51,7 +51,7 @@ assert.match(html,/const isSameSession=\(\)=>learnerSession&&learnerUserId===res
 assert.match(html,/\.eq\("user_id",restoringUserId\)/,"Cloud restore must query only the captured account");
 assert.match(html,/await persistLearnerQuestion\(id\);if\(!isSameSession\(\)\)return/,"Pending writes must stop restoring after account switch");
 assert.match(html,/latest\[questionId\]\?\.updated_at===row\.updated_at/,"Only the matching successful write may clear its pending row");
-assert.match(html,/if\(!await activateLearnerSession\(preserveGuest\)\)\{await supabase\.auth\.signOut\(\{scope:"local"\}\);throw new Error\("Dit account is geen leerlingprofiel\."\);\}/,"Invalid account role must clean up only the current local session, not globally sign out the same user on other devices");
+assert.match(html,/const activationBefore=learnerActivationToken;if\(!await activateLearnerSession\(preserveGuest\)\)\{if\(learnerActivationToken===activationBefore\+1\)await supabase\.auth\.signOut\(\{scope:"local"\}\);throw new Error\("Dit account is geen leerlingprofiel of de aanmelding is ondertussen gewijzigd\."\);\}/,"Invalid account role must clean up only its own local session and avoid signing out a newer concurrent activation");
 assert.match(html,/async function mergeGuestPracticeIntoLearner\(\)/);
 assert.match(html,/await signInLearner\(code,pin\);/);
 assert.match(html,/signInLearner\(code,pin,preserveGuest=false\)/);
