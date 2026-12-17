@@ -673,10 +673,12 @@ async function renderCvSupplementStage() {
         return `<article class="analysis-card" data-supplement-fragment="${escapeHtml(fragment.selection_id)}">
           <h3>Fragment ${index + 1} · vraag ${number.join(', ')}</h3>
           ${urls.map(url => `<img class="fragment-image" loading="lazy" alt="Uitgesneden CV-aanvulling voor vraag ${number.join(', ')}" src="${escapeHtml(url)}">`).join('')}
+          ${fragment.suggested_score_overrides?.length ? fragment.suggested_score_overrides.map(item => `<div class="notice">Mogelijke onvoorwaardelijke scorecorrectie voor vraag ${item.question_number}: altijd ${item.score_points} scorepunten toekennen, ongeacht het antwoord. Kies deze verwerking alleen wanneer de bronpassage klopt.</div>`).join('') : ''}
           <label>Verwerking<select data-supplement-action="${escapeHtml(fragment.selection_id)}">
             <option value="toevoegen" ${decision.action==='toevoegen'?'selected':''}>Toevoegen aan het bestaande CV</option>
             <option value="vervangen" ${decision.action==='vervangen'?'selected':''}>Bestaand onderdeel vervangen</option>
             <option value="handmatig" ${decision.action==='handmatig'?'selected':''}>Handmatig beoordelen in stap 10</option>
+            ${fragment.suggested_score_overrides?.length ? `<option value="score_override" ${decision.action==='score_override'?'selected':''}>Onvoorwaardelijke scorecorrectie toepassen</option>` : ''}
             <option value="negeren" ${decision.action==='negeren'?'selected':''}>Niet verwerken</option>
           </select></label>
           <details class="analysis-text"><summary>Herkenbare tekst uit dit fragment</summary><pre>${escapeHtml(fragment.extracted_text || 'Geen selecteerbare tekstlaag; beoordeel de afbeelding.')}</pre></details>
