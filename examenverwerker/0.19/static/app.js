@@ -3424,25 +3424,48 @@ async function renderQuestionAnalysisStage() {
   try {
     const result = await api(`/api/exams/${state.examId}/question-analysis`);
 
-    // Houd de antwoordopties per vraag als gestructureerde gegevens bij.
-    // Een optie heeft een letter, optionele tekst en optioneel een afbeelding.
-    // Daardoor kunnen grafieken, schema's en andere beeldopties naast gewone
-    // tekstopties bestaan zonder OCR als verplichte tussenstap.
+    // Houd de twee antwoordsoorten gescheiden: meerkeuze bewaart labels,
+    // gesloten vragen bewaren uitsluitend de bewerkbare antwoordwaarden.
+    // Alleen echte meerkeuzeopties gebruiken letters. Gesloten antwoordvormen
+    // hebben een aparte lijst met gewone tekstwaarden; ze krijgen nooit A/B-labels.
     const optionState = new Map(result.questions.map(question => {
-      const options = (question.options || []).map(option => question.question_type === 'meerkeuze'
-        ? ({letter:String(option.letter || '').toUpperCase()})
-        : ({letter:String(option.letter || '').toUpperCase(), text:String(option.text || '')}))
-        .sort((a, b) => a.letter.localeCompare(b.letter));
+      const options = question.question_type === 'meerkeuze'
+        ? (question.options || []).map(option => ({letter:String(option.letter || '').toUpperCase()}))
+            .sort((a, b) => a.letter.localeCompare(b.letter))
+        : [];
       const labels = options.map(option => option.letter).join('');
       const consecutive = labels === 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.slice(0, labels.length);
-      return [Number(question.question_number), question.question_type === 'meerkeuze' && !consecutive ? [] : options];
+      return [Number(question.question_number), consecutive ? options : []];
     }));
+    const splitClosedAnswerForm = form => String(form || '')
+      .split(/\s*\/\s*|\s+of\s+/i).map(value => value.trim()).filter(Boolean);
+    const closedAnswerOptionState = new Map(result.questions
+      .filter(question => question.question_type === 'gesloten')
+      .map(question => {
+        const saved = Array.isArray(question.closed_answer_options)
+          ? question.closed_answer_options.map(value => String(value ?? '').trim())
+          : [];
+        const legacy = (question.options || [])
+          .map(option => String(option?.text || '').trim()).filter(Boolean);
+        const detected = saved.length ? saved : legacy.length ? legacy : splitClosedAnswerForm(question.closed_answer_form);
+        return [Number(question.question_number), detected.length ? detected : ['', '']];
+      }));
     // Herstel eerder expliciet aangepaste optielijsten uit de opgeslagen
     // review. Zo kan een nieuwe herkenningsaanroep ze na heropenen niet
     // ongemerkt vervangen. De set wordt verder gevuld bij handmatige edits.
     const optionReviewState = new Set(
       result.questions
-        .filter(question => question.options_reviewed === true)
+        .filter(question => question.question_type === 'meerkeuze' && question.options_reviewed === true)
+        .map(question => Number(question.question_number))
+        .filter(Number.isInteger)
+    );
+    // Gesloten antwoordwaarden hebben hun eigen reviewstatus. Neem oude
+    // options_reviewed-vlaggen alleen als terugval over voor gesloten vragen.
+    const closedAnswerReviewState = new Set(
+      result.questions
+        .filter(question => question.question_type === 'gesloten' &&
+          (question.closed_answer_options_reviewed === true ||
+            (question.closed_answer_options_reviewed == null && question.options_reviewed === true)))
         .map(question => Number(question.question_number))
         .filter(Number.isInteger)
     );
@@ -3452,42 +3475,45 @@ async function renderQuestionAnalysisStage() {
     const closedDetectionRequest = new Map();
     const renderOptionRows = (card, questionNumber) => {
       const host = card.querySelector('[data-option-list]');
-      const options = (optionState.get(questionNumber) || []).sort((a, b) => a.letter.localeCompare(b.letter));
-      const sourceQuestion = result.questions.find(item => Number(item.question_number) === questionNumber);
-      const type = card.querySelector(`[data-analysis-type]`)?.value;
+      const options = optionState.get(questionNumber) || [];
+      const closedOptions = closedAnswerOptionState.get(questionNumber) || ['', ''];
+      const type = card.querySelector(`[data-analysis-type="${questionNumber}"]`)?.value;
       if (type === "meerkeuze") {
         const countField = card.querySelector(`[data-option-count="${questionNumber}"]`);
         if (countField) countField.value = options.length >= 2 ? String.fromCharCode(64 + options.length) : '';
-        // Een MC-vraag bewaart alleen de aaneengesloten labels. Verberg én
-        // leeg de teksteditor; verborgen antwoordtekstvelden mogen niet
-        // ongemerkt opnieuw onderdeel worden van deze vraag.
         host.hidden = true;
         host.replaceChildren();
       } else if (type === "gesloten") {
         host.hidden = false;
-        host.innerHTML = options.map(option => `
-          <div class="analysis-option-row" data-option-row="${questionNumber}" data-option-letter="${option.letter}">
-            <strong class="analysis-option-letter">${option.letter}</strong>
-            <div class="analysis-option-content"><textarea rows="2" data-option-text="${questionNumber}" data-option-letter="${option.letter}" placeholder="Antwoordcategorie">${escapeHtml(option.text || "")}</textarea></div>
-            <div class="analysis-option-actions"><button type="button" class="quiet analysis-option-remove" data-option-remove="${questionNumber}" data-option-letter="${option.letter}">Verwijderen</button></div>
-          </div>`).join("") || '<p class="muted">Nog geen gesloten antwoordcategorieën herkend.</p>';
+        host.innerHTML = `
+          <div class="closed-answer-form-inline">
+            <strong>Gesloten antwoordvorm:</strong>
+            <div class="closed-answer-fields">
+              ${closedOptions.map((value, index) => `
+                <label class="closed-answer-option-field">
+                  <input type="text" maxlength="120" data-closed-answer-option="${questionNumber}" data-closed-answer-index="${index}" aria-label="Gesloten antwoordalternatief ${index + 1}" placeholder="Antwoord" value="${escapeHtml(value)}">
+                  <button type="button" class="quiet analysis-option-remove" data-option-remove="${questionNumber}" data-closed-option-index="${index}" aria-label="Alternatief ${index + 1} verwijderen" title="Alternatief verwijderen">×</button>
+                </label>`).join('')}
+            </div>
+          </div>`;
+      } else {
+        host.hidden = true;
+        host.replaceChildren();
       }
       const addTextButton = card.querySelector('[data-option-add-text]');
-      if (addTextButton) addTextButton.disabled = options.length >= 6;
+      if (addTextButton) addTextButton.disabled = (closedAnswerOptionState.get(questionNumber) || []).length >= 6;
+    };
+
+    // Voeg/verwijder-knoppen wijzigen geen DOM-input event. Flush daarom
+    // rechtstreeks de autosave nadat de tekstwaarden zijn bijgewerkt.
+    const notifyOptionChange = () => {
+      if (panel._stageAutoSaveFlush) panel._stageAutoSaveFlush().catch(() => {});
     };
 
     const questionCards = result.questions.map(question => {
       const number = Number(question.question_number);
-      // Maak tekstvelden uitsluitend voor gesloten antwoordcategorieën.
-      // Voor meerkeuze volstaat het laatste-letterveld (bijv. D voor A–D).
-      const optionRows = question.question_type === 'gesloten'
-        ? (question.options || []).map(option => `
-          <div class="analysis-option-row" data-option-row="${number}" data-option-letter="${option.letter}">
-            <strong class="analysis-option-letter">${option.letter}</strong>
-            <div class="analysis-option-content"><textarea rows="2" data-option-text="${number}" data-option-letter="${option.letter}" placeholder="Antwoordcategorie">${escapeHtml(option.text || '')}</textarea></div>
-            <div class="analysis-option-actions"><button type="button" class="quiet analysis-option-remove" data-option-remove="${number}" data-option-letter="${option.letter}">Verwijderen</button></div>
-          </div>`).join('')
-        : '';
+      // Gesloten antwoordwaarden worden na het opbouwen van de kaart als
+      // gewone, bewerkbare tekstvelden toegevoegd. Meerkeuze houdt de letters-editor.
       return `
         <article class="analysis-card" data-analysis-card="${number}">
           <div class="fragment-heading"><h3>Vraag ${number}</h3><span class="muted">Voorstel: ${escapeHtml(question.question_type)}</span></div>
@@ -3518,12 +3544,10 @@ async function renderQuestionAnalysisStage() {
           <section class="analysis-options-editor" aria-label="Antwoordopties van vraag ${number}" ${['meerkeuze', 'gesloten'].includes(question.question_type) ? '' : 'hidden'}>
             <input type="hidden" data-option-revision="${number}" value="0">
             <p class="muted" data-closed-detection-status="${number}">${question.closed_answer_form ? 'Herkenningsvoorstel: ' + escapeHtml(question.closed_answer_form) : ''}</p>
-            <div class="analysis-mcq-count" style="display:${question.question_type === 'meerkeuze' ? 'block' : 'none'}"><h4>Aantal antwoordmogelijkheden</h4><label>Laatste optie (A–Z)<input type="text" maxlength="1" pattern="[A-Za-z]" value="${(question.options || []).length >= 2 ? String.fromCharCode(64 + (question.options || []).length) : ''}" placeholder="Bijv. D" data-option-count="${number}"></label><p class="muted">Alleen labels en aantal worden opgeslagen. Vul de laatste antwoordletter in, bijvoorbeeld D voor opties A t/m D. De inhoud blijft in de originele vraagafbeelding.</p></div><div class="analysis-closed-count" ${question.question_type === 'gesloten' ? '' : 'hidden'}><div class="analysis-options-heading"><div><h4>Gesloten antwoordcategorieën</h4><p>Controleer de categorieën op basis van de vraagafbeelding.</p></div><div class="analysis-option-heading-actions"><button type="button" class="quiet" data-option-add-text="${number}" ${(question.options || []).length >= 26 ? 'disabled' : ''}>Categorie toevoegen</button></div></div></div>
-            <div data-option-list ${question.question_type === 'gesloten' ? '' : 'hidden'}>${question.question_type === 'gesloten' ? (optionRows || '<p class="muted">Nog geen antwoordcategorieën vastgelegd. Voeg ze zo nodig handmatig toe.</p>') : ''}</div>
+            <div class="analysis-mcq-count" style="display:${question.question_type === 'meerkeuze' ? 'block' : 'none'}"><h4>Aantal antwoordmogelijkheden</h4><label>Laatste optie (A–Z)<input type="text" maxlength="1" pattern="[A-Za-z]" value="${(question.options || []).length >= 2 ? String.fromCharCode(64 + (question.options || []).length) : ''}" placeholder="Bijv. D" data-option-count="${number}"></label><p class="muted">Alleen labels en aantal worden opgeslagen. Vul de laatste antwoordletter in, bijvoorbeeld D voor opties A t/m D. De inhoud blijft in de originele vraagafbeelding.</p></div><div class="analysis-closed-count" ${question.question_type === 'gesloten' ? '' : 'hidden'}><div class="analysis-options-heading"><div><p>Controleer de antwoordwaarden aan de hand van de vraagafbeelding.</p></div><div class="analysis-option-heading-actions"><button type="button" class="quiet" data-option-add-text="${number}">Alternatief toevoegen</button></div></div><div data-option-list ${question.question_type === 'gesloten' ? '' : 'hidden'}></div></div>
 
           </section>
           <p class="analysis-reason">Type: ${escapeHtml(question.type_reason)} Score: ${escapeHtml(question.points_reason)}</p>
-          <p class="analysis-reason closed-answer-form" data-closed-answer-form="${number}" ${question.closed_answer_form ? '' : 'hidden'}><strong>Gesloten antwoordvorm:</strong> <span>${escapeHtml(question.closed_answer_form || '')}</span></p>
           <details class="analysis-text"><summary>Tekstlaag uit dit fragment (hulpmiddel, niet leidend)</summary><pre>${escapeHtml(question.extracted_text || 'Geen selecteerbare tekstlaag aangetroffen. Controleer de afbeelding.')}</pre></details>
           <label class="review-warning"><input type="checkbox" data-analysis-reviewed="${number}" ${question.reviewed ? 'checked' : ''}> Ik heb vraag ${number}, het vraagtype, de maximumscore en alle antwoordopties visueel gecontroleerd.</label>
         </article>`;
@@ -3532,7 +3556,7 @@ async function renderQuestionAnalysisStage() {
     panel.innerHTML = `
       <p class="eyebrow">FASE 2 · OPGAVENDOCUMENT</p>
       <h2>Vraagtype, punten en antwoordopties</h2>
-      <p class="lead">Controleer het volledige vraagfragment. Bij meerkeuzevragen worden alleen het aantal antwoordmogelijkheden en de opeenvolgende labels vastgelegd; de inhoud blijft zichtbaar in de originele vraagafbeelding.</p>
+      <p class="lead">Controleer het volledige vraagfragment. Bij meerkeuzevragen leg je alleen de antwoordlabels vast. Bij gesloten vragen kun je de antwoordwaarden zelf aanpassen, bijvoorbeeld juist / onjuist of stijgen / dalen.</p>
       <div class="notice"><strong>${result.question_count} vragen</strong> klaar voor inhoudelijke controle. Als het puntenaantal niet expliciet uit de vraag blijkt, blijft het veld leeg in plaats van dat er een score wordt gegokt. De originele bronafbeelding blijft ongewijzigd bewaard.</div>
       ${questionCards}
       <div class="review-actions"><button class="primary" id="saveQuestionAnalysis" type="button">Controle opslaan</button><button class="primary" id="completeQuestionAnalysis" type="button" disabled>Vraaganalyse goedkeuren en doorgaan</button></div>
@@ -3551,17 +3575,14 @@ async function renderQuestionAnalysisStage() {
       const addButton = event.target.closest('[data-option-add-text]');
       if (addButton) {
         const number = Number(addButton.dataset.optionAddText);
-        const options = optionState.get(number) || [];
+        const options = closedAnswerOptionState.get(number) || ['', ''];
         if (options.length >= 6) return;
-        const used = new Set(options.map(option => option.letter));
-        const letter = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].find(candidate => !used.has(candidate));
-        if (!letter) return;
-        options.push({letter, text:''});
-        optionState.set(number, options);
-        optionReviewState.add(number);
+        options.push('');
+        closedAnswerOptionState.set(number, options);
+        closedAnswerReviewState.add(number);
         const card = addButton.closest('[data-analysis-card]');
         renderOptionRows(card, number);
-        notifyOptionChange(card);
+        notifyOptionChange();
         refreshComplete();
         return;
       }
@@ -3569,12 +3590,15 @@ async function renderQuestionAnalysisStage() {
       const removeButton = event.target.closest('[data-option-remove]');
       if (removeButton) {
         const number = Number(removeButton.dataset.optionRemove);
-        const letter = removeButton.dataset.optionLetter;
-        optionState.set(number, (optionState.get(number) || []).filter(option => option.letter !== letter));
-        optionReviewState.add(number);
+        const index = Number(removeButton.dataset.closedOptionIndex);
+        const options = [...(closedAnswerOptionState.get(number) || [])];
+        if (!Number.isInteger(index) || index < 0 || index >= options.length) return;
+        options.splice(index, 1);
+        closedAnswerOptionState.set(number, options);
+        closedAnswerReviewState.add(number);
         const card = removeButton.closest('[data-analysis-card]');
         renderOptionRows(card, number);
-        notifyOptionChange(card);
+        notifyOptionChange();
         refreshComplete();
         return;
       }
@@ -3588,6 +3612,7 @@ async function renderQuestionAnalysisStage() {
         const lastLetter = String(countField.value || '').trim().toUpperCase();
         if (!lastLetter) {
           optionState.set(number, []);
+          optionReviewState.add(number);
           const card = countField.closest('[data-analysis-card]');
           renderOptionRows(card, number);
           notifyOptionChange(card);
@@ -3599,9 +3624,25 @@ async function renderQuestionAnalysisStage() {
         if (count < 2 || count > 26) return;
         countField.value = lastLetter;
         optionState.set(number, Array.from({length:count}, (_, index) => ({letter:String.fromCharCode(65 + index)})));
+        optionReviewState.add(number);
         const card = countField.closest('[data-analysis-card]');
         renderOptionRows(card, number);
         notifyOptionChange(card);
+        refreshComplete();
+        return;
+      }
+      const closedField = event.target.closest('[data-closed-answer-option]');
+      if (closedField) {
+        const number = Number(closedField.dataset.closedAnswerOption);
+        const index = Number(closedField.dataset.closedAnswerIndex);
+        const values = [...(closedAnswerOptionState.get(number) || [])];
+        if (Number.isInteger(index) && index >= 0 && index < values.length) {
+          values[index] = closedField.value;
+          closedAnswerOptionState.set(number, values);
+        }
+        closedAnswerReviewState.add(number);
+        const reviewed = panel.querySelector(`[data-analysis-reviewed="${number}"]`);
+        if (reviewed) reviewed.checked = false;
         refreshComplete();
         return;
       }
@@ -3624,17 +3665,20 @@ async function renderQuestionAnalysisStage() {
         const number = Number(card.dataset.analysisCard);
         const type = card.querySelector(`[data-analysis-type="${number}"]`).value;
         const options = optionState.get(number) || [];
-        if (type !== 'meerkeuze' && !(type === 'gesloten' && options.length > 0)) continue;
-        // Meerkeuze vereist altijd minimaal twee opties. Bij een gesloten
-        // vraag controleren we alleen opties wanneer de detector of docent
-        // daadwerkelijk alternatieven heeft vastgelegd.
-        if (options.length < 2) {
-          issues.push(`vraag ${number}: minder dan twee antwoordopties`);
+        if (type === 'meerkeuze') {
+          if (options.length < 2) issues.push(`vraag ${number}: minder dan twee antwoordopties`);
           continue;
         }
-        if (type === 'meerkeuze') continue;
-        const incomplete = options.filter(option => !String(option.text || '').trim());
-        if (incomplete.length) issues.push(`vraag ${number}: antwoordcategorie(ën) ${incomplete.map(option=>option.letter).join(', ')} zijn leeg`);
+        if (type === 'gesloten') {
+          const values = closedAnswerOptionState.get(number) || [];
+          if (values.length < 2) {
+            issues.push(`vraag ${number}: minder dan twee waarden voor de gesloten antwoordvorm`);
+            continue;
+          }
+          if (values.some(value => !String(value || '').trim())) {
+            issues.push(`vraag ${number}: vul alle waarden van de gesloten antwoordvorm in`);
+          }
+        }
       }
       return issues;
     };
@@ -3673,25 +3717,15 @@ async function renderQuestionAnalysisStage() {
           if (input.value === 'meerkeuze') {
             optionState.set(number, (optionState.get(number) || []).map(option => ({letter:String(option.letter || '').toUpperCase()})));
           }
-          renderOptionRows(card, number);
-          // Dezelfde editor ondersteunt nu ook expliciete binaire alternatieven.
-          // Bestaande, eventueel handmatig aangepaste opties blijven in optionState.
-          const heading = editor?.querySelector('[data-option-heading]');
-          const description = editor?.querySelector('[data-option-description]');
-          if (heading) heading.textContent = input.value === 'gesloten' ? 'Gesloten antwoordalternatieven' : 'Antwoordopties';
-          if (description) description.textContent = input.value === 'gesloten'
-            ? 'De antwoordvorm wordt opnieuw uit het vraagfragment herkend. Controleer en corrigeer de voorgestelde alternatieven.'
-            : 'Een optie kan tekst, een afbeelding of beide bevatten.';
-          const formElement = card.querySelector(`[data-closed-answer-form="${number}"]`);
-          if (formElement) {
-            const formText = formElement.querySelector('span');
-            formElement.hidden = input.value !== 'gesloten' || !formText?.textContent.trim();
+          if (input.value === 'gesloten' && !closedAnswerOptionState.has(number)) {
+            closedAnswerOptionState.set(number, ['', '']);
+            closedAnswerReviewState.delete(number);
           }
-
+          renderOptionRows(card, number);
           // Alleen bij een expliciete keuze voor 'gesloten' opnieuw analyseren.
           // Een handmatig aangepaste antwoordlijst is leidend en wordt nooit
           // door een nieuwe automatische herkenning vervangen.
-          if (input.value === 'gesloten' && !optionReviewState.has(number)) {
+          if (input.value === 'gesloten' && !closedAnswerReviewState.has(number)) {
             const requestId = (closedDetectionRequest.get(number) || 0) + 1;
             closedDetectionRequest.set(number, requestId);
             const status = card.querySelector('[data-closed-detection-status]');
@@ -3704,24 +3738,29 @@ async function renderQuestionAnalysisStage() {
               // Een latere typewijziging of handmatige bewerking maakt dit
               // antwoord verouderd; negeer het dan zonder UI of data te wijzigen.
               if (closedDetectionRequest.get(number) !== requestId
-                  || optionReviewState.has(number)
+                  || closedAnswerReviewState.has(number)
                   || card.querySelector(`[data-analysis-type="${number}"]`)?.value !== 'gesloten') return;
-              const formElement = card.querySelector(`[data-closed-answer-form="${number}"]`);
-              const formText = formElement?.querySelector('span');
-              if (formText && detected.closed_answer_form) {
-                formText.textContent = detected.closed_answer_form;
-                formElement.hidden = false;
-              }
-              if (detected.detected) {
-                optionState.set(number, detected.options);
+              const closedValues = Array.isArray(detected.closed_answer_options)
+                ? detected.closed_answer_options.map(value => String(value ?? '').trim())
+                : (detected.options || []).map(option => String(option?.text || '').trim()).filter(Boolean);
+              if (closedValues.length) {
+                closedAnswerOptionState.set(number, closedValues);
+                closedAnswerReviewState.delete(number);
                 renderOptionRows(card, number);
+              } else if (detected.closed_answer_form) {
+                const formValues = splitClosedAnswerForm(detected.closed_answer_form);
+                if (formValues.length) {
+                  closedAnswerOptionState.set(number, formValues);
+                  closedAnswerReviewState.delete(number);
+                  renderOptionRows(card, number);
+                }
               }
               if (status) {
                 status.textContent = detected.closed_answer_form
                   ? `Herkenningsvoorstel: ${detected.closed_answer_form}. ${detected.message}`
                   : detected.message;
               }
-              notifyOptionChange(card);
+              notifyOptionChange();
             } catch (error) {
               if (status) status.textContent = `Herkenning niet gelukt: ${error.message}. Voeg de alternatieven zo nodig handmatig toe.`;
             }
@@ -3736,26 +3775,27 @@ async function renderQuestionAnalysisStage() {
       const number = Number(card.dataset.analysisCard);
       const rawPoints = card.querySelector(`[data-analysis-points="${number}"]`).value.trim();
       const questionType = card.querySelector(`[data-analysis-type="${number}"]`).value;
-      const options = (optionState.get(number) || []).map(option => questionType === 'meerkeuze'
-        ? ({letter:option.letter})
-        : ({
-            letter:option.letter,
-            text:String(card.querySelector(`[data-option-text="${number}"][data-option-letter="${option.letter}"]`)?.value ?? option.text ?? '').trim(),
-            ...(option.image_data ? {image_data:option.image_data} : {})
-          }));
+      const options = questionType === 'meerkeuze'
+        ? (optionState.get(number) || []).map(option => ({letter:option.letter}))
+        : [];
+      const closedAnswerOptions = questionType === 'gesloten'
+        ? (closedAnswerOptionState.get(number) || []).map(value => String(value ?? '').trim())
+        : [];
       // Stuur ook de oorspronkelijke automatische herkenning mee. De server
       // kan zo het voorstel dat de docent werkelijk zag vergelijken met de
       // definitieve correctie, zonder de analyse achteraf opnieuw uit te voeren.
       const automatic = result.questions.find(question => question.question_number === number)?.automatic_analysis;
-      const formText = card.querySelector(`[data-closed-answer-form="${number}"] span`)?.textContent.trim() || '';
+      const formText = closedAnswerOptions.filter(Boolean).join(' / ');
       return {
         question_number:number,
         question_type:questionType,
         closed_answer_form:questionType === 'gesloten' && formText ? formText : null,
+        closed_answer_options:closedAnswerOptions,
+        closed_answer_options_reviewed:closedAnswerReviewState.has(number),
         max_points:rawPoints === '' ? null : Number(rawPoints),
         options,
         automatic_analysis:automatic || null,
-        options_reviewed:optionReviewState.has(number),
+        options_reviewed:questionType === 'meerkeuze' && optionReviewState.has(number),
         reviewed:card.querySelector(`[data-analysis-reviewed="${number}"]`).checked
       };
     });
