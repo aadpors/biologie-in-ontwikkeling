@@ -281,3 +281,11 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Bij controle van de nieuwe testasserties bleek de regexnotatie voor `application/json` te complex/overescaped. De asserts zijn vereenvoudigd naar een directe controle op de `includes("application/json")`-guard en HTTP 415, zodat de testbron syntactisch robuust blijft.
 - Testcommit `8c83513c6c7b738a746022d3f142cd71dcedf2a6`. CI op deze head nog niet bevestigd.
 - Geen applicatiegedrag of productieconfig aangepast; PR #69 draft, `main` en productie-Supabase ongemoeid.
+
+
+## SQL/RLS regressietest uitbreiding — 17 december 2026
+
+- De statische tests bewaken nu expliciet dat beide leerlingtabellen RLS aan hebben, publieke/anon toegang is ingetrokken, profielrecords niet client-side aangemaakt of aangepast kunnen worden, voortgang alleen door de eigen geauthenticeerde leerling met een bestaand profiel toegankelijk is, en anonieme/admin/teacher sessies worden uitgesloten.
+- Ook worden service-role-only rechten op de signup-limiter-RPC, de transactionele advisory lock en de databasegrens van 100 registratiepogingen per IP-hash per uur gecontroleerd.
+- Testcommit: `ed8af75c96444a31bc7a21dccbc15a45c23d2c7e`. Dit zijn source-level regressieasserties; geen live PostgreSQL/RLS exploit- of Auth-test.
+- Review blijft: globale Auth password-login limiter is gedeeld per IP; leerlingcode/PIN-login heeft geen aparte accountgerichte lockout of CAPTCHA. Dat vraagt om geïsoleerde Auth-tests en zorgvuldig afwegen van klassikale burst tegen PIN-raden. Geen production rate-limit instelling gewijzigd.
