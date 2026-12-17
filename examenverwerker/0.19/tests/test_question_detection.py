@@ -1440,7 +1440,9 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
         self.assertIn("question.question_type ===", app_js)
         self.assertIn("hidden", app_js)
         self.assertIn("editor.hidden = !['meerkeuze', 'gesloten'].includes(input.value)", app_js)
-        self.assertIn("Gesloten antwoordalternatieven", app_js)
+        self.assertIn("Gesloten antwoordvorm:", app_js)
+        self.assertIn('data-closed-answer-option="${questionNumber}"', app_js)
+        self.assertIn("closed_answer_options:closedAnswerOptions", app_js)
         self.assertIn("edgeZone = 48", app_js)
         self.assertIn("imageScroll.scrollTop += Math.max(2, 14 * intensity)", app_js)
         main_py = Path(main.__file__).read_text(encoding="utf-8")
@@ -1637,10 +1639,11 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
                     json={"question_number":15},
                 )
         self.assertEqual(response.status_code, 200, response.text)
-        self.assertEqual(response.json()["options"], [
-            {"letter":"A", "text":"wel een conclusie"},
-            {"letter":"B", "text":"geen conclusie"},
+        self.assertEqual(response.json()["closed_answer_options"], [
+            "wel een conclusie",
+            "geen conclusie",
         ])
+        self.assertEqual(response.json()["options"], [])
         self.assertTrue(response.json()["detected"])
         self.assertEqual(response.json()["source"], "PDF-tekst")
 
