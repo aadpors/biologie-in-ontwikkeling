@@ -1,7 +1,17 @@
 {
   "exam_key": "d1d5775d212505481244",
   "title": "VW-1018-a-21-2",
-  "metadata": {},
+  "metadata": {
+    "subject": "biologie",
+    "level": "vwo",
+    "year": 2021,
+    "period": 2,
+    "document_types": {
+      "VW-1018-a-21-2-c-A.pdf": "aanvulling_correctievoorschrift",
+      "VW-1018-a-21-2-c.pdf": "correctievoorschrift",
+      "VW-1018-a-21-2-o.pdf": "opgaven"
+    }
+  },
   "sources": [
     {
       "filename": "VW-1018-a-21-2-c-A.pdf",
