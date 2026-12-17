@@ -1,5 +1,7 @@
 # Examenverwerker 0.21.3 — releasekandidaat
 
+Deze release brengt de labels-only meerkeuze-editor, veilige automatische updates en expliciete verwerking van onvoorwaardelijke scorecorrecties uit CV-aanvullingen samen. Gesloten vragen gebruiken gewone bewerkbare antwoordwaarden, zonder A/B-labels. Contextgroepen lopen door over PDF-paginagrenzen tot een volgende contextgroeptitel, zonder de fysieke fragmentgrenzen te wijzigen. De fragmenteditor toont geen ongebruikte omschrijvings- of numerieke grensvelden. Stap 8 toont het oorspronkelijke correctievoorschrift en een eventuele aanvulling als afzonderlijke bronbestanden. Vervangende opmerkingen uit een CV-aanvulling laten de overige beoordelingscriteria intact. De volledige CI, Windows-startcontrole en portable build moeten slagen voordat 0.21.3 als vrijgegeven update wordt aangeboden. Zie de handover voor de actuele validatiestatus.
+
 Deze release brengt de labels-only meerkeuze-editor, veilige automatische updates en expliciete verwerking van onvoorwaardelijke scorecorrecties uit CV-aanvullingen samen. Stap 4 gebruikt voor gesloten vragen gewone bewerkbare antwoordwaarden, zonder A/B-labels. Meerkeuzevragen behouden de bestaande labels-only bediening. De volledige CI, Windows-startcontrole en portable build moeten slagen voordat 0.21.3 als vrijgegeven update wordt aangeboden. Zie de handover voor de actuele validatiestatus.
 
 ## Enige verwerkingsroute voor BioScope
