@@ -222,7 +222,7 @@ class ErratumWorkflowTests(unittest.TestCase):
 
         # Een opgeslagen concept is nog geen actieve correctie.
         exam = main.STORE.get_exam(exam_id)
-        self.assertEqual(main._confirmed_erratum_score_overrides(exam), {})
+        self.assertEqual(main._confirmed_score_overrides(exam), {})
 
         # Pas na expliciete afronding van de volledige aanvulling wordt de
         # bevestigde regel onderdeel van de scorevergelijking.
@@ -232,7 +232,7 @@ class ErratumWorkflowTests(unittest.TestCase):
             "reviewed_all_fragments": True,
         })
         exam = main.STORE.get_exam(exam_id)
-        active = main._confirmed_erratum_score_overrides(exam)
+        active = main._confirmed_score_overrides(exam)
         self.assertEqual(active[5]["score_points"], 2)
         self.assertEqual(active[5]["source"], "HA-1018-a-19-1-c-A2.pdf")
 
