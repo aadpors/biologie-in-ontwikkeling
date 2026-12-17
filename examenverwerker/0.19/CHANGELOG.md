@@ -3,6 +3,7 @@
 ## 0.21.3 — contextgroepen, fragmentselectie en CV-aanvullingen
 
 - Contextfragmenten die dezelfde context voortzetten delen voortaan de vraagnummers van de eerste context tot de volgende daadwerkelijk herkende contextgroeptitel. De koppeling loopt ook door over PDF-paginagrenzen.
+- Ook ongewijzigde automatisch opgeslagen contextkoppelingen uit oudere dossiers worden bij openen volgens deze groepsindeling gemigreerd. Koppelingen die afwijken van de laatst getoonde automatische nulmeting blijven handmatig en worden niet overschreven.
 - De fysieke uitsneden blijven per bronpagina begrensd. De nieuwe groepslogica wijzigt uitsluitend question_numbers; top en bottom blijven ongewijzigd.
 - In de fragmenteditor zijn de ongebruikte velden Omschrijving, Bovengrens en Ondergrens verwijderd. De bestaande visuele selectie en het verslepen van fragmentgrenzen blijven beschikbaar; technische grensgegevens blijven server-side beschikbaar.
 - Stap 8 toont het oorspronkelijke correctievoorschrift en een eventuele CV-aanvulling als afzonderlijke brondocumenten, inclusief eigen bestandsnaam.
