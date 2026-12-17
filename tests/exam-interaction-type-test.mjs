@@ -20,12 +20,24 @@ assert.equal(
 assert.equal(
   resolvePublishedInteractionType({
     analysis: {question_type: "gesloten"},
-    answer: {answer_kind: "meerkeuze", answer_text: "B"},
+    answer: {answer_kind: "meerkeuze", answer_text: "D"},
+    options: ["A", "B", "C", "D"].map(letter => ({letter})),
+    answerLetter: "D"
+  }),
+  "meerkeuze",
+  "A verified CV single-letter key and source options correct a false closed-type detection."
+);
+
+assert.equal(
+  resolvePublishedInteractionType({
+    analysis: {question_type: "gesloten"},
+    answer: {answer_kind: "meerkeuze", answer_text: "A"},
     options: categoryOptions,
-    answerLetter: "B"
+    answerLetter: "A",
+    closedAnswerForm: "stijgen / dalen"
   }),
   "gesloten",
-  "An explicit closed analysis type takes priority over an inconsistent answer key."
+  "An explicit closed answer form wins over an accidental MC key."
 );
 
 assert.equal(
