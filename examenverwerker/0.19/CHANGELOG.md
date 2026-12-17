@@ -1,12 +1,16 @@
-# Examenverwerker 0.21.0 kandidaat
+# Examenverwerker 0.21.0 — releasekandidaat
 
-## 0.21.0 — erratum met onvoorwaardelijke scorecorrectie
-- Herken expliciete CvTE-instructies die een vraag ongeacht antwoord altijd een vast aantal scorepunten toekennen (zoals havo biologie 2019 tijdvak 1 vraag 5: altijd 2 scorepunten).
-- Leg zo'n instructie vast als `score_override` met vraagnummer, aantal punten, `award: always` en een geciteerde bronpassage; deze regel wordt niet als vraaguitsluiting geïnterpreteerd.
-- Toon scorecorrecties afzonderlijk in de erratumreview en bewaar de broninstructie mee in de bevestigde erratum-evidence.
-- Geen automatische wijziging van kandidaatantwoord of score-uitkomst: de docent moet de erratumregel expliciet controleren en de scorecorrectie in de beoordeling toepassen. De oorspronkelijke PDF en vraagfragmenten blijven ongewijzigd.
-- Regressietest toegevoegd voor de CvTE-formulering uit het aangeleverde erratum.
-- Versie verhoogd naar 0.21.0; portable build en volledige CI moeten nog slagen voordat dit een vrijgegeven update is.
+## 0.21.0 — labels-only meerkeuze, veilige updater en CV-aanvullingsregels
+
+- Stap 4 maakt bij meerkeuzevragen uitsluitend opeenvolgende labels aan. Het enige correctieveld is de laatste optieletter (bijvoorbeeld D voor A–D); optie-tekstvelden worden niet opgebouwd en de opslagpayload bevat uitsluitend labels. Gesloten classificatievragen behouden hun afzonderlijke tekstuele antwoordcategorieën.
+- De automatische updater gebruikt expliciet de releasebranch `bouw/examenverwerker-0.21-erratum-score`. De updater leest de semantische applicatieversie uit `examenverwerker/__init__.py`, weigert een downgrade (zoals 0.21.0 → 0.19.49), controleert ieder opgehaald bestand met Git-blobhash en vervangt programmabestanden transactioneel.
+- `start.bat` en `start.ps1` halen bij iedere start eerst de actuele 0.21-updater op naar een tijdelijk bestand. Een oude updater wordt niet uitgevoerd als de bootstrapdownload mislukt; de bestaande applicatie blijft dan behouden en start zonder update.
+- De beheerpagina zoekt uitsluitend naar een geslaagde portable build van de 0.21-releasebranch. De portable artefactversie wordt rechtstreeks uit `__version__` gelezen; de artifactnaam moet daarom `examenverwerker-0.21.0-portable` zijn.
+- Herken expliciete onvoorwaardelijke scorecorrecties in goedgekeurde CV-aanvullingsfragmenten, zoals de regel in `HA-1018-a-19-1-c-A2.pdf` voor havo biologie 2019 tijdvak 1 vraag 5: altijd 2 scorepunten, ongeacht of en welk antwoord is gegeven.
+- De `-c-A2`-PDF blijft een **CV-aanvulling** en doorloopt de bestaande supplementfragmentreview. De scoreregel is geen `-o-E`-erratum en sluit geen vraag uit. Alleen een docentbeslissing `score_override` op een expliciet gereviewd fragment activeert de correctie na afronding van de volledige CV-aanvullingsstap.
+- De server leest vraagnummer en score zelf opnieuw uit het bronfragment, controleert documenthash, toegestane vraagkoppeling, expliciete wording, scorebereik en reviewstatus. Een browserpayload of conceptreview kan geen correctie activeren. De bevestigde score wordt gebruikt in antwoordherkenning, scorevergelijkingen en integrale eindcontrole; de externe regel wordt niet als foutsignaal in de detector-leerlaag opgeslagen.
+- Regressietests toegevoegd voor PDF-bestandsclassificatie, herkenning van onvoorwaardelijke versus voorwaardelijke scoretoekenning, expliciete supplementreview en activering na afronding, updater-downgradebescherming, Windows-bootstrap en labels-only MC-opslag.
+- Status: releasekandidaat. Niet vrijgeven voordat de volledige Linux-tests, JavaScript-controle, echte-examendiagnose, Windows-startcontrole en portable artifact-build groen zijn.
 
 ## 0.20.0 — gesloten categorieën en labels-only meerkeuze
 - Lees vetgedrukte PDF-spans aanvullend uit vraagfragmenten en gestitchte selecties voor gesloten antwoordcategorieën; de gewone tekstlaag blijft apart en de originele vraagafbeelding blijft leidend.
