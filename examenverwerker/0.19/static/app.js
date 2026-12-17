@@ -1298,12 +1298,12 @@ async function renderSnippetsStage() {
       <section class="snippet-source-section" data-source-document="aanvulling_correctievoorschrift">
         <h3>Snippets uit de CV-aanvulling · afzonderlijk bronbestand</h3>
         <p class="muted">Bronbestand: ${escapeHtml(result.cv_aanvulling_document?.filename || 'Geen afzonderlijk aanvullingsdocument aanwezig')}</p>
-        ${(result.cv_aanvulling?.snippets || []).map(fragment => \`
+        ${(result.cv_aanvulling?.snippets || []).map(fragment => `
           <article class="analysis-card">
             <h3>CV-aanvulling · vraag ${fragment.question_numbers.join(', ')}</h3>
             <p class="analysis-reason">${escapeHtml(fragment.action)} · gecontroleerde uitsnede</p>
-            ${(fragment.urls || []).map(url => \`<img class="fragment-image" loading="lazy" src="${escapeHtml(url)}" alt="Afzonderlijke uitsnede uit de CV-aanvulling">\`).join('')}
-          </article>\`).join('')}
+            ${(fragment.urls || []).map(url => `<img class="fragment-image" loading="lazy" src="${escapeHtml(url)}" alt="Afzonderlijke uitsnede uit de CV-aanvulling">`).join('')}
+          </article>`).join('')}
         ${(result.cv_aanvulling?.snippets || []).length ? '' : '<p class="muted">Geen beoordeelde fragmenten uit een afzonderlijke CV-aanvulling.</p>'}
       </section>
       <div class="review-actions">
