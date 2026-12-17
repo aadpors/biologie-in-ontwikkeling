@@ -71,7 +71,7 @@ if not "%EXAMENVERWERKER_SKIP_AUTO_UPDATE%"=="1" (
     REM Bij oudere installaties wordt de kleine updater eenmalig opgehaald.
     if not exist "examenverwerker\auto_update.py" (
         echo Automatische updatevoorziening initialiseren...
-        powershell -NoProfile -ExecutionPolicy Bypass -Command "$u='https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/main/examenverwerker/0.19/examenverwerker/auto_update.py?cache='+[guid]::NewGuid().ToString('N'); try { Invoke-WebRequest -Uri $u -OutFile 'examenverwerker\auto_update.py' -TimeoutSec 20 -UseBasicParsing } catch { Write-Host 'Eerste updatecontrole overgeslagen: geen verbinding.' }"
+        powershell -NoProfile -ExecutionPolicy Bypass -Command "$u='https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/bouw/examenverwerker-0.21-erratum-score/examenverwerker/0.19/examenverwerker/auto_update.py?cache='+[guid]::NewGuid().ToString('N'); try { Invoke-WebRequest -Uri $u -OutFile 'examenverwerker\auto_update.py' -TimeoutSec 20 -UseBasicParsing } catch { Write-Host 'Eerste updatecontrole overgeslagen: geen verbinding.' }"
     )
     if exist "examenverwerker\auto_update.py" (
         echo Controleren op programmaupdates...
