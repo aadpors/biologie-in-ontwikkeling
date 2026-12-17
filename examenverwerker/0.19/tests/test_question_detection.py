@@ -1643,7 +1643,7 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
             "wel een conclusie",
             "geen conclusie",
         ])
-        self.assertEqual(response.json()["options"], [])
+        self.assertNotIn("options", response.json())
         self.assertTrue(response.json()["detected"])
         self.assertEqual(response.json()["source"], "PDF-tekst")
 
