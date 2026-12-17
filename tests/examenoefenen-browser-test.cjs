@@ -636,6 +636,53 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.match(unconditionalMarkup, /data-show-model(?![^>]*disabled)/,
       "Het scorecorrectie-antwoordmodel moet zonder ingevulde antwoordkeuze kunnen worden geopend.");
 
+    const unconditionalInteraction = await page.evaluate(() => {
+      const question = {
+        id: "synthetic-cv-a2-always-two",
+        number: 5,
+        level: "havo",
+        year: 2019,
+        period: 1,
+        interactionType: "meerkeuze",
+        options: [{letter: "A"}, {letter: "B"}, {letter: "C"}, {letter: "D"}],
+        correctAnswerLetter: "B",
+        answerText: "B",
+        maxPoints: 2,
+        cvMaxPoints: 2,
+        scoreOverride: {award: "always", scorePoints: 2},
+        questionImages: [],
+        sourcePages: [],
+        sourceDocuments: [],
+        classification: {}
+      };
+      const stage = document.querySelector("#contextStage");
+      const originalHtml = stage.innerHTML;
+      stage.innerHTML = window.BioScopeExam.renderQuestion(question, 0);
+      window.BioScopeExam.bindQuestionControls({questions: [question]});
+      const card = stage.querySelector('[data-question-id="' + question.id + '"]');
+      const button = card.querySelector("[data-show-model]");
+      const before = {
+        answered: window.BioScopeExam.isQuestionAnswered(question),
+        buttonDisabled: button.disabled
+      };
+      button.click();
+      const model = card.querySelector(".answer-model");
+      const after = {
+        visible: !model.hidden,
+        text: model.textContent,
+        hasOldAnswerLetter: model.textContent.includes("Officieel antwoordmodel") && model.textContent.includes("B")
+      };
+      stage.innerHTML = originalHtml;
+      return {before, after};
+    });
+    assert.deepEqual(unconditionalInteraction.before, {answered: true, buttonDisabled: false},
+      "Een onvoorwaardelijke scorecorrectie geldt ook zonder antwoord als afgehandeld.");
+    assert.equal(unconditionalInteraction.after.visible, true,
+      "De leerling moet het officiële correctiebericht zonder eerst een antwoord te kiezen kunnen openen.");
+    assert.match(unconditionalInteraction.after.text, /altijd 2 scorepunten/);
+    assert.equal(unconditionalInteraction.after.hasOldAnswerLetter, false,
+      "De oude antwoordletter mag niet alsnog als juist antwoord worden gepresenteerd.");
+
     const imageMcq = await openQuestionById("havo-2026-t1-q41", "havo", 2026, 1);
     assert.equal(await imageMcq.getAttribute("data-type"), "meerkeuze",
       "HAVO 2026-I vraag 41 bevat beeldopties A-D en moet meerkeuze blijven");
