@@ -50,6 +50,9 @@ Deno.serve(async req => {
   if (req.method === "OPTIONS") return json({ ok: true }, 200, origin);
   if (!ALLOWED_ORIGINS.has(origin)) return json({ error: "Deze website mag geen leerlingaccount aanmaken." }, 403, origin);
   if (req.method !== "POST") return json({ error: "Gebruik POST." }, 405, origin);
+  if (!(req.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
+    return json({ error: "Verstuur accountgegevens als JSON." }, 415, origin);
+  }
 
   try {
     const body = await req.json();
