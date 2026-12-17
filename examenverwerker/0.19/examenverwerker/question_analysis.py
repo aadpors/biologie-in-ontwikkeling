@@ -1030,7 +1030,7 @@ def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
 
 
 def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[int]) -> dict[str, Any]:
-    """Valideer de handmatig gecontroleerde type-/puntengegevens."""
+    """Valideer meerkeuzelabels en gesloten antwoordwaarden als aparte gegevens."""
     questions = payload.get("questions")
     if not isinstance(questions, list):
         raise ValueError("De gecontroleerde vragen ontbreken.")
@@ -1050,83 +1050,101 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
         points = item.get("max_points")
         if points is not None and (not isinstance(points, int) or not 0 <= points <= 20):
             raise ValueError(f"Ongeldig maximumaantal punten bij vraag {number}.")
-        options = item.get("options", [])
-        if not isinstance(options, list) or len(options) > 26:
-            raise ValueError(f"Ongeldige of dubbel genummerde antwoordlabels bij vraag {number}.")
 
-        # Een antwoordoptie kan uitsluitend uit een afbeelding bestaan
-        # (bijvoorbeeld vier grafieken of respirogrammen), uitsluitend uit
-        # tekst bestaan, of uit een combinatie van beide. Afbeeldingen worden
-        # als lokaal gemaakte, begrensde JPEG-data-URL opgeslagen in de
-        # bestaande JSON-evidence. Zo zijn geen tijdelijke browserbestanden
-        # of externe opslagdiensten nodig en blijven docentcorrecties bewaard.
+        raw_options = item.get("options", [])
+        if not isinstance(raw_options, list) or len(raw_options) > 26:
+            raise ValueError(f"Ongeldige of dubbel genummerde antwoordlabels bij vraag {number}.")
         cleaned_options: list[dict[str, Any]] = []
         option_letters: set[str] = set()
-        for option in options:
-            if not isinstance(option, dict) or option.get("letter") not in list("ABCDEFGHIJKLMNOPQRSTUVWXYZ"):
-                raise ValueError(f"Ongeldige antwoordoptie bij vraag {number}.")
-            letter = option["letter"]
-            if letter in option_letters:
-                raise ValueError(f"Dubbele antwoordletter {letter} bij vraag {number}.")
-            option_letters.add(letter)
-            text_value = option.get("text", "")
-            image_data = option.get("image_data")
-            # Ook bij oude MC-payloads die we inhoudelijk weggooien, begrens
-            # een meegestuurde image-data-string vóór verdere verwerking.
-            if isinstance(image_data, str) and len(image_data) > 2_000_000:
-                raise ValueError(f"De afbeelding van optie {letter} bij vraag {number} is ongeldig of te groot.")
-            if question_type == "meerkeuze":
-                cleaned_options.append({"letter": letter})
-                continue
-
-            if not isinstance(text_value, str):
-                raise ValueError(f"Ongeldige antwoordtekst bij optie {letter} van vraag {number}.")
-            text_value = text_value.strip()
-            if image_data is not None:
-                if (not isinstance(image_data, str)
-                        or not image_data.startswith(("data:image/jpeg;base64,", "data:image/png;base64,"))
-                        or len(image_data) > 2_000_000
-                        or not re.fullmatch(r"data:image/(?:jpeg|png);base64,[A-Za-z0-9+/]+={0,2}", image_data)):
+        if question_type == "meerkeuze":
+            for option in raw_options:
+                if not isinstance(option, dict) or option.get("letter") not in list("ABCDEFGHIJKLMNOPQRSTUVWXYZ"):
+                    raise ValueError(f"Ongeldige antwoordoptie bij vraag {number}.")
+                letter = option["letter"]
+                if letter in option_letters:
+                    raise ValueError(f"Dubbele antwoordletter {letter} bij vraag {number}.")
+                option_letters.add(letter)
+                image_data = option.get("image_data")
+                if isinstance(image_data, str) and len(image_data) > 2_000_000:
                     raise ValueError(f"De afbeelding van optie {letter} bij vraag {number} is ongeldig of te groot.")
-            if not text_value and not image_data:
-                raise ValueError(f"Optie {letter} bij vraag {number} bevat geen tekst of afbeelding.")
+                if image_data is not None and (
+                    not isinstance(image_data, str)
+                    or not image_data.startswith(("data:image/jpeg;base64,", "data:image/png;base64,"))
+                    or len(image_data) > 2_000_000
+                    or not re.fullmatch(r"data:image/(?:jpeg|png);base64,[A-Za-z0-9+/]+={0,2}", image_data)
+                ):
+                    raise ValueError(f"De afbeelding van optie {letter} bij vraag {number} is ongeldig of te groot.")
+                # Meerkeuze bewaart bewust alleen de opeenvolgende labels.
+                cleaned_options.append({"letter": letter})
+            if cleaned_options:
+                letters = [option["letter"] for option in cleaned_options]
+                if letters != list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")[:len(letters)]:
+                    raise ValueError(f"Meerkeuzevraag {number} moet opeenvolgende labels vanaf A hebben.")
 
-            option_type = "combinatie" if text_value and image_data else "afbeelding" if image_data else "tekst"
-            cleaned_options.append({
-                "letter": letter,
-                "text": text_value,
-                "option_type": option_type,
-                **({"image_data": image_data} if image_data else {}),
-            })
-
-        if question_type == "meerkeuze" and cleaned_options:
-            letters = [option["letter"] for option in cleaned_options]
-            if letters != list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")[:len(letters)]:
-                raise ValueError(f"Meerkeuzevraag {number} moet opeenvolgende labels vanaf A hebben.")
+        closed_values: list[str] = []
+        if question_type == "gesloten":
+            supplied_values = item.get("closed_answer_options")
+            if supplied_values is None:
+                # Compatibiliteit met bestaande concepten uit 0.21.1:
+                # oude gesloten opties hadden een letter en een tekstveld.
+                supplied_values = [
+                    option.get("text", "")
+                    for option in raw_options
+                    if isinstance(option, dict) and isinstance(option.get("text", ""), str)
+                    and option.get("text", "").strip()
+                ]
+            if not isinstance(supplied_values, list) or len(supplied_values) > 26:
+                raise ValueError(f"Ongeldige gesloten antwoordwaarden bij vraag {number}.")
+            for value in supplied_values:
+                if not isinstance(value, str):
+                    raise ValueError(f"Een gesloten antwoordwaarde bij vraag {number} is geen tekst.")
+                value = value.strip()
+                if len(value) > 120:
+                    raise ValueError(f"Een gesloten antwoordwaarde bij vraag {number} is te lang.")
+                closed_values.append(value)
 
         closed_answer_form = item.get("closed_answer_form")
         if closed_answer_form is not None:
             if not isinstance(closed_answer_form, str):
                 raise ValueError(f"Ongeldige gesloten antwoordvorm bij vraag {number}.")
             closed_answer_form = closed_answer_form.strip()
-            if len(closed_answer_form) > 240:
+            if len(closed_answer_form) > 720:
                 raise ValueError(f"De gesloten antwoordvorm bij vraag {number} is te lang.")
-        if question_type != "gesloten" or not closed_answer_form:
+        if question_type == "gesloten":
+            if closed_values:
+                closed_answer_form = " / ".join(value for value in closed_values if value) or None
+            elif not closed_answer_form:
+                closed_answer_form = None
+        else:
             closed_answer_form = None
+            closed_values = []
 
         reviewed = bool(item.get("reviewed"))
         if reviewed and question_type == "meerkeuze" and len(cleaned_options) < 2:
             raise ValueError(f"Meerkeuzevraag {number} heeft minder dan twee vastgelegde antwoordopties.")
-        cleaned.append({"question_number": number, "question_type": question_type,
-                        "closed_answer_form": closed_answer_form,
-                        "max_points": points, "options": cleaned_options,
-                        "options_reviewed": bool(item.get("options_reviewed")), "reviewed": reviewed})
+        if reviewed and question_type == "gesloten" and (
+            len(closed_values) < 2 or any(not value for value in closed_values)
+        ):
+            raise ValueError(f"Gesloten vraag {number} heeft minder dan twee volledig ingevulde antwoordwaarden.")
+        cleaned.append({
+            "question_number": number,
+            "question_type": question_type,
+            "closed_answer_form": closed_answer_form,
+            "closed_answer_options": closed_values,
+            "max_points": points,
+            "options": cleaned_options,
+            "options_reviewed": bool(item.get("options_reviewed")),
+            "reviewed": reviewed,
+        })
     if seen != expected_numbers:
         missing = sorted(expected_numbers - seen)
         raise ValueError(f"Niet alle vragen zijn opgenomen in de controle: {missing}.")
     reviewed_count = sum(item["reviewed"] for item in cleaned)
-    return {"questions": cleaned, "reviewed_count": reviewed_count,
-            "reviewed_all_questions": reviewed_count == len(cleaned)}
+    return {
+        "questions": cleaned,
+        "reviewed_count": reviewed_count,
+        "reviewed_all_questions": reviewed_count == len(cleaned),
+    }
 
 
 def build_question_analysis_feedback(
