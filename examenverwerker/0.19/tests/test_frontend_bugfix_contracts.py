@@ -571,6 +571,19 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("Dit is geen vraaguitsluiting.", js)
         self.assertIn("item.action === 'uitsluiten'", js)
 
+    def test_multiple_choice_save_payload_contains_only_the_option_letters(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn("const questionType = card.querySelector", js)
+        self.assertIn("questionType === 'meerkeuze'", js)
+        self.assertIn("? ({letter:option.letter})", js)
+        # MC-tekst en afbeeldingsopties worden alleen voor gesloten categorieën
+        # uit de textarea/editor meegenomen; MC gebruikt het laatste letterlabel.
+        start = js.index("const options = (optionState.get(number) || []).map")
+        end = js.index("// Stuur ook de oorspronkelijke automatische herkenning mee.", start)
+        serializer = js[start:end]
+        self.assertIn("questionType === 'meerkeuze'", serializer)
+        self.assertIn("text:String(card.querySelector", serializer)
+
     def test_multiple_choice_editor_never_renders_answer_textareas(self):
         js = APP_JS.read_text(encoding="utf-8")
         # MC-vragen bewaren uitsluitend opeenvolgende labels. De enige
