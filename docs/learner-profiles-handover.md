@@ -360,3 +360,10 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - De actuele loginflow gebruikt `activationBefore` en voert `signOut({scope:"local"})` alleen uit wanneer de mislukte activatie zelf de nieuwste generatie is; zo raakt een oudere concurrent niet de nieuwere sessie. Testassertie bijgewerkt naar de actuele guarded flow.
 - Testcommit `eb115ff1e76171d9ff18d19595bbcbd124bc49e4`. CI op deze commit moet nog worden gecontroleerd. Dit was test/assertion mismatch, geen bewezen Auth-runtimefout.
 - PR #69 blijft draft/open. `main` en productie-Supabase ongemoeid; Auth/RLS/cloud E2E blijft open.
+
+
+## CI vervolg: tweede verouderde assertion — 17 december 2026
+
+- PR-run `50146424388` op `7deb9942` is mislukt in de learner-test; alle overige validatie en browserjobs slaagden. De test faalde op nog één regexassertion die letterlijk `error\\?\\.code` probeerde te matchen, terwijl de edge-functie geldige optional chaining `error?.code` bevat. Dit was testsyntax/escaping, geen runtimefout.
+- Assertion vervangen door een eenvoudige exacte source-check (de expliciete duplicate-email check was al elders in de test afgedekt). Fix commit `7fd1c6222ca3cfabb2a4267c4c93d50719f82e68`.
+- CI opnieuw afwachten op de actuele branch-head. PR #69 draft; geen merge, main of productie-Supabase wijziging.
