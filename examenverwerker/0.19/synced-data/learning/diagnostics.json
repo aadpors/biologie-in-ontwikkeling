@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "dataset": {
     "exam_count": 18,
-    "reviewed_exam_count": 17,
-    "holdout_candidate_count": 1,
-    "feedback_record_count": 244,
+    "reviewed_exam_count": 18,
+    "holdout_candidate_count": 0,
+    "feedback_record_count": 245,
     "completed_step_exam_counts": {
       "antwoorden": 17,
       "cv_aanvulling": 17,
@@ -15,7 +15,7 @@
       "metadata": 18,
       "opgaven_analyse": 17,
       "opgaven_fragments": 17,
-      "opgaven_starts": 17,
+      "opgaven_starts": 18,
       "publicatie": 16,
       "relaties": 17,
       "rubricering": 16,
@@ -28,8 +28,8 @@
   },
   "feedback_summary": {
     "schema_version": "1.1",
-    "records_analyzed": 244,
-    "latest_reviews_analyzed": 146,
+    "records_analyzed": 245,
+    "latest_reviews_analyzed": 147,
     "stages": {
       "answer_analysis:correctievoorschrift": {
         "records": 8,
@@ -313,12 +313,12 @@
         }
       },
       "question_starts:opgaven": {
-        "records": 16,
-        "historical_records": 18,
-        "records_with_changes": 16,
+        "records": 17,
+        "historical_records": 19,
+        "records_with_changes": 17,
         "changed_paths": {
-          "candidate_count": 16,
-          "examples": 16
+          "candidate_count": 17,
+          "examples": 17
         }
       },
       "question_starts:uitwerkbijlage": {
@@ -410,11 +410,11 @@
         "independent_exams": 17
       },
       "question_starts:opgaven": {
-        "feedback_records": 18,
-        "historical_observations": 1218,
-        "latest_review_records": 16,
-        "observations": 1098,
-        "independent_exams": 16
+        "feedback_records": 19,
+        "historical_observations": 1265,
+        "latest_review_records": 17,
+        "observations": 1145,
+        "independent_exams": 17
       },
       "question_starts:uitwerkbijlage": {
         "feedback_records": 2,
@@ -424,8 +424,8 @@
         "independent_exams": 2
       }
     },
-    "historical_feedback_records": 244,
-    "latest_review_records": 146,
+    "historical_feedback_records": 245,
+    "latest_review_records": 147,
     "records_without_exam_id": 0,
     "interpretation": "Observaties gebruiken de laatste review per examen, stap en bronbestand. Aantal examens is een indicatie van spreiding, geen bewijs voor generaliseerbaarheid.",
     "policy": {
@@ -64672,8 +64672,8 @@
           "y_zone": "body"
         },
         "offsets": {},
-        "observation_count": 51,
-        "independent_exam_count": 10
+        "observation_count": 56,
+        "independent_exam_count": 11
       },
       {
         "case_id": "case-2b6c2e9a56c08ae3",
@@ -64732,8 +64732,8 @@
           "y_zone": "top"
         },
         "offsets": {},
-        "observation_count": 24,
-        "independent_exam_count": 10
+        "observation_count": 26,
+        "independent_exam_count": 11
       },
       {
         "case_id": "case-5daf02fb6a6d724d",
@@ -65002,8 +65002,8 @@
           "y_zone": "body"
         },
         "offsets": {},
-        "observation_count": 302,
-        "independent_exam_count": 16
+        "observation_count": 310,
+        "independent_exam_count": 17
       },
       {
         "case_id": "case-cb77eb26ea44edbe",
@@ -65047,8 +65047,8 @@
           "y_zone": "bottom"
         },
         "offsets": {},
-        "observation_count": 32,
-        "independent_exam_count": 9
+        "observation_count": 33,
+        "independent_exam_count": 10
       },
       {
         "case_id": "case-dc6bb661277b4f31",
@@ -65077,8 +65077,8 @@
           "y_zone": "body"
         },
         "offsets": {},
-        "observation_count": 321,
-        "independent_exam_count": 10
+        "observation_count": 351,
+        "independent_exam_count": 11
       },
       {
         "case_id": "case-df97d46864155477",
@@ -65152,8 +65152,8 @@
           "y_zone": "top"
         },
         "offsets": {},
-        "observation_count": 5,
-        "independent_exam_count": 5
+        "observation_count": 6,
+        "independent_exam_count": 6
       },
       {
         "case_id": "case-fb8fe379f97750df",
