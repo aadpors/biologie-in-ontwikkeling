@@ -266,3 +266,11 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - De regressietest controleert aanvullend dat een mislukte provisioning-rollback zowel de oorspronkelijke profielinsert-fout als de Auth-cleanup-fout server-side vastlegt, zodat beheerdiagnose mogelijk is zonder gevoelige PIN-informatie.
 - Testcommit: `bc14bd863fc022fbe5a1cb3caecc831dbcb29978`; handover bijgewerkt.
 - Branch-head: `bc14bd863fc022fbe5a1cb3caecc831dbcb29978`. CI-resultaat nog niet teruggekomen; geen productie- of main-wijziging.
+
+
+## Signup request validation review — 17 december 2026
+
+- De registratie-Edge Function weigert nu verzoeken met een niet-JSON Content-Type vóór het parsen of aanmaken van een Auth-account, met HTTP 415 en een generieke Nederlandstalige melding. Dit maakt het API-contract explicieter en voorkomt dat niet-passende payloads het provisioningpad bereiken.
+- Statische regressieasserties toegevoegd voor de content-typecontrole en foutrespons.
+- Codecommit `f71f656b5dd5a28608440fd132cc3d4f5510da84`; testcommit `76dd856b49659041b5e0e6db197e6cf8c91b6fb7`. CI op deze nieuwe head nog niet bevestigd.
+- Geen productie-Supabase wijzigingen; PR #69 blijft draft/open en `main` blijft onaangeroerd. Dit is geen vervanging voor dynamische Auth-/RLS-tests in een aparte testomgeving.
