@@ -22,9 +22,8 @@ $UpdaterDirectory = Join-Path $PSScriptRoot 'examenverwerker'
 New-Item -ItemType Directory -Force -Path $UpdaterDirectory | Out-Null
 $Updater = Join-Path $UpdaterDirectory 'auto_update.py'
 $Branch = 'bouw/examenverwerker-0.21-erratum-score'
-$Headers = @{ 'Accept' = 'application/vnd.github+json'; 'User-Agent' = 'Examenverwerker-Automatische-Update' }
 $BootstrapUrl = 'https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/' + $Branch + '/examenverwerker/0.19/examenverwerker/auto_update.py?cache=' + [guid]::NewGuid().ToString('N')
-$UpdaterTemporary = $Updater + '.bootstrap.tmp'
+$UpdaterTemporary = Join-Path $UpdaterDirectory 'auto_update.bootstrap.tmp'
 try {
     Invoke-WebRequest -Uri $BootstrapUrl -OutFile $UpdaterTemporary -TimeoutSec 35 -UseBasicParsing
     $UpdaterContent = Get-Content -LiteralPath $UpdaterTemporary -Raw -Encoding UTF8
