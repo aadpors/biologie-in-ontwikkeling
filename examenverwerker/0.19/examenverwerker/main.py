@@ -3098,19 +3098,79 @@ def get_stitched_opgaven(exam_id: str):
     # vraagreeks van de eerste context, ook wanneer het op een volgende
     # pagina staat. Alleen de vraagkoppelingen veranderen; top/bottom blijven
     # exact de door de detector of docent vastgelegde pixelgrenzen.
-    if displayed_baseline:
+    if saved_selections or displayed_baseline:
         with fitz.open(source) as source_pdf:
-            new_context_group_ids = {
-                str(item.get("id") or "")
-                for item in displayed_baseline
-                if item.get("type") == "context"
-                and _stitched_context_selection_starts_new_group(
-                    source_pdf, metadata.get("pages", []), item
+            if saved_selections:
+                # Migreer alleen opgeslagen automatische koppelingen die nog
+                # overeenkomen met de getoonde automatische nulmeting. Zo
+                # blijven eventuele handmatige vraagkoppelingen leidend.
+                raw_saved_by_id = {
+                    str(item.get("id") or ""): item
+                    for item in previous.get("stitched_selections", [])
+                    if item.get("type") == "context"
+                }
+                automatic_by_id = {
+                    str(item.get("id") or ""): item
+                    for item in previous.get("automatic_stitched_selections", [])
+                    if item.get("type") == "context"
+                }
+                automatic_ids = set()
+                for item in saved_selections:
+                    identifier = str(item.get("id") or "")
+                    if item.get("type") != "context" or not (
+                        re.fullmatch(r"auto-context-between-\d+-\d+", identifier)
+                        or re.fullmatch(r"auto-context-before-\d+", identifier)
+                    ):
+                        continue
+                    raw_saved = raw_saved_by_id.get(identifier, {})
+                    if not str(raw_saved.get("label", "")).startswith(
+                        "Automatisch contextvoorstel"
+                    ):
+                        continue
+                    baseline_item = automatic_by_id.get(identifier)
+                    if baseline_item is not None:
+                        # Vergelijk met de nulmeting die de gebruiker destijds
+                        # daadwerkelijk zag, niet met nieuwe detectorgrenzen.
+                        if list(raw_saved.get("question_numbers", [])) == list(
+                            baseline_item.get("question_numbers", [])
+                        ):
+                            automatic_ids.add(identifier)
+                    elif item.get("label") == (
+                        "Automatisch contextvoorstel — inhoud vóór de "
+                        "bijbehorende vragen op dezelfde pagina"
+                    ):
+                        # Oude dossiers zonder nulmeting: _repair_automatic_context_links
+                        # heeft dit label alleen gezet als het oude standaard-
+                        # koppelpatroon exact herkend en gemigreerd is.
+                        automatic_ids.add(identifier)
+
+                if automatic_ids:
+                    saved_new_context_group_ids = {
+                        str(item.get("id") or "")
+                        for item in saved_selections
+                        if item.get("type") == "context"
+                        and _stitched_context_selection_starts_new_group(
+                            source_pdf, metadata.get("pages", []), item
+                        )
+                    }
+                    saved_selections = assign_context_group_question_numbers(
+                        saved_selections,
+                        saved_new_context_group_ids,
+                        target_context_ids=automatic_ids,
+                    )
+
+            if displayed_baseline:
+                new_context_group_ids = {
+                    str(item.get("id") or "")
+                    for item in displayed_baseline
+                    if item.get("type") == "context"
+                    and _stitched_context_selection_starts_new_group(
+                        source_pdf, metadata.get("pages", []), item
+                    )
+                }
+                displayed_baseline = assign_context_group_question_numbers(
+                    displayed_baseline, new_context_group_ids
                 )
-            }
-        displayed_baseline = assign_context_group_question_numbers(
-            displayed_baseline, new_context_group_ids
-        )
 
     if not saved_selections:
         proposed_for_screen = [dict(item) for item in displayed_baseline]
