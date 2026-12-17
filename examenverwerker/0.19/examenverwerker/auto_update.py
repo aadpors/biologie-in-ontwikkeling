@@ -33,7 +33,7 @@ from typing import Any
 
 OWNER = "aadpors"
 REPOSITORY = "biologie-in-ontwikkeling"
-BRANCH = "main"
+BRANCH = "bouw/examenverwerker-0.21-erratum-score"
 REMOTE_PREFIX = "examenverwerker/0.19/"
 STATE_FILE = ".auto-update-state.json"
 STAGING_DIR = ".auto-update-staging"
