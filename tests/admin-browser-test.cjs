@@ -31,11 +31,24 @@ const fs = require("node:fs");
       status: 200, contentType: "application/javascript",
       headers: { "Access-Control-Allow-Origin": "*" }, body: mockModule
     }));
-    await page.route("https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/**", async route => {
+    await page.route("https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/**", async route => {
       const url = route.request().url();
+      if (url.includes("/branches/")) {
+        return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
+          commit: { sha: "current-release-sha" }
+        }) });
+      }
       if (url.includes("/actions/workflows/")) {
         return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
-          workflow_runs: [{ id: 101, status: "completed", conclusion: "success", head_branch: "bouw/examenverwerker-0.21-erratum-score", updated_at: new Date().toISOString(), html_url: "https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/101" }]
+          workflow_runs: [
+            { id: 99, status: "completed", conclusion: "success", event: "push", head_branch: "bouw/examenverwerker-0.21-erratum-score", head_sha: "stale-release-sha", updated_at: new Date().toISOString(), html_url: "https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/99" },
+            { id: 101, status: "completed", conclusion: "success", event: "push", head_branch: "bouw/examenverwerker-0.21-erratum-score", head_sha: "current-release-sha", updated_at: new Date().toISOString(), html_url: "https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/101" }
+          ]
+        }) });
+      }
+      if (url.includes("/actions/runs/99/artifacts")) {
+        return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
+          artifacts: [{ id: 201, name: "examenverwerker-0.19.49-portable", expired: false, expires_at: "2027-01-15T00:00:00Z", archive_download_url: "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/artifacts/201/zip" }]
         }) });
       }
       if (url.includes("/actions/runs/101/artifacts")) {
