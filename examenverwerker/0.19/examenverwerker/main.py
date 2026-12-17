@@ -1581,7 +1581,7 @@ def get_erratum_analysis(exam_id: str):
     return result
 
 
-def _confirmed_erratum_score_overrides(exam: dict[str, Any]) -> dict[int, dict[str, Any]]:
+def _confirmed_score_overrides(exam: dict[str, Any]) -> dict[int, dict[str, Any]]:
     """Geef alleen expliciet bevestigde scorecorrecties uit gehashte bronbestanden terug."""
     expected = {
         number for number in exam.get("steps", {}).get("opgaven_fragments", {})
@@ -4217,9 +4217,9 @@ def get_answers(exam_id: str):
                 question["points_match"] = question["cv_max_points"] == question["opgaven_max_points"]
     # De bevestigde erratumregel heeft voorrang op een oude opgeslagen CV-score:
     # de aangewezen vraag krijgt altijd het voorgeschreven aantal scorepunten.
-    erratum_overrides = _confirmed_erratum_score_overrides(exam)
+    confirmed_score_overrides = _confirmed_score_overrides(exam)
     for question in result["questions"]:
-        override = erratum_overrides.get(question["question_number"])
+        override = confirmed_score_overrides.get(question["question_number"])
         if not override:
             continue
         question["cv_max_points"] = override["score_points"]
@@ -4232,7 +4232,7 @@ def get_answers(exam_id: str):
             f"Erratumcorrectie: altijd {override['score_points']} scorepunten toekennen, "
             "ongeacht het antwoord."
         )
-        question["erratum_score_override"] = override
+        question["score_override"] = override
     return result
 
 
@@ -4277,9 +4277,9 @@ def save_answers_review(exam_id: str, payload: dict):
         raise HTTPException(422, str(exc)) from exc
     # Ook oudere browserclients of aangepaste requests kunnen de erratumscore
     # niet overschrijven: de server houdt de bevestigde scorecorrectie leidend.
-    erratum_overrides = _confirmed_erratum_score_overrides(STORE.get_exam(exam_id))
+    confirmed_score_overrides = _confirmed_score_overrides(STORE.get_exam(exam_id))
     for item in review["questions"]:
-        override = erratum_overrides.get(item["question_number"])
+        override = confirmed_score_overrides.get(item["question_number"])
         if override:
             item["cv_max_points"] = override["score_points"]
             item["points_match"] = (
@@ -4288,7 +4288,7 @@ def save_answers_review(exam_id: str, payload: dict):
             )
             # Bewaar de bevestigde herkomst bij de uiteindelijke antwoordreview.
             # De publicatiebouwer gebruikt dit om ook de oefenscore te corrigeren.
-            item["erratum_score_override"] = override
+            item["score_override"] = override
     review["cv_sha256"] = result.get("document", {}).get("sha256")
     # Antwoordvelden worden automatisch opgeslagen. Als een al gestarte
     # autosave pas na de afrondactie aankomt, mag identieke inhoud de status
@@ -4297,7 +4297,7 @@ def save_answers_review(exam_id: str, payload: dict):
         exam_id, "antwoorden", review, identity_fields=tuple(review.keys())
     )
     if review["reviewed_all_questions"]:
-        score_overrides = _confirmed_erratum_score_overrides(STORE.get_exam(exam_id))
+        score_overrides = _confirmed_score_overrides(STORE.get_exam(exam_id))
         automatic_questions = []
         for item in result["questions"]:
             automatic = {"question_number": item["question_number"], **item.get("automatic_analysis", {})}
@@ -4495,13 +4495,13 @@ def get_relations(exam_id: str):
     analysis = exam["steps"].get("opgaven_analyse", {}).get("evidence", {}).get("questions", [])
     answer_evidence = exam["steps"].get("antwoorden", {}).get("evidence", {}).get("questions", [])
     cv_scores = {item["question_number"]: item for item in answer_evidence}
-    erratum_overrides = _confirmed_erratum_score_overrides(exam)
+    confirmed_score_overrides = _confirmed_score_overrides(exam)
     saved = {item["question_number"]: item for item in
              exam["steps"].get("relaties", {}).get("evidence", {}).get("questions", [])}
     questions = []
     for number in sorted(opgaven):
         question_analysis = next((item for item in analysis if item["question_number"] == number), {})
-        override = erratum_overrides.get(number)
+        override = confirmed_score_overrides.get(number)
         cv_score = (
             override["score_points"] if override
             else cv_scores.get(number, {}).get("cv_max_points")
@@ -4511,7 +4511,7 @@ def get_relations(exam_id: str):
                           "has_cv": number in cv, "has_uitwerkbijlage": number in uitwerk,
                           "max_points": opgaven_score, "cv_max_points": cv_score,
                           "points_match": (cv_score == opgaven_score) if cv_score is not None and opgaven_score is not None else None,
-                          "erratum_score_override": override,
+                          "score_override": override,
                           "reviewed": saved.get(number, {}).get("reviewed", False)})
     score_mismatches = [
         {"question_number": item["question_number"],
@@ -5102,14 +5102,14 @@ def get_final_review(exam_id: str):
     answers_by = {item["question_number"]: item for item in answers}
     relations_by = {item["question_number"]: item for item in relations}
     previous_by = {item["question_number"]: item for item in previous}
-    erratum_overrides = _confirmed_erratum_score_overrides(exam)
+    confirmed_score_overrides = _confirmed_score_overrides(exam)
     questions = []
     for question in snippets["opgaven"]["questions"]:
         number = question["question_number"]
         answer = answers_by.get(number, {})
         relation = relations_by.get(number, {})
         points = analysis_by.get(number, {}).get("max_points")
-        score_override = erratum_overrides.get(number)
+        score_override = confirmed_score_overrides.get(number)
         cv_points = (
             score_override["score_points"] if score_override
             else answer.get("cv_max_points")
@@ -5127,7 +5127,7 @@ def get_final_review(exam_id: str):
             "options": analysis_by.get(number, {}).get("options", []),
             "max_points": points, "cv_max_points": cv_points,
             "points_match": (points == cv_points) if points is not None and cv_points is not None else None,
-            "erratum_score_override": score_override,
+            "score_override": score_override,
             "points_reason": (
                 f"Erratumcorrectie: altijd {score_override['score_points']} scorepunten toekennen."
                 if score_override else answer.get("points_reason", "")
@@ -5196,11 +5196,11 @@ def save_final_review(exam_id: str, payload: dict):
     answers = exam["steps"].get("antwoorden", {}).get("evidence", {}).get("questions", [])
     analysis_by = {item.get("question_number"): item for item in analysis if isinstance(item, dict)}
     answers_by = {item.get("question_number"): item for item in answers if isinstance(item, dict)}
-    erratum_overrides = _confirmed_erratum_score_overrides(exam)
+    confirmed_score_overrides = _confirmed_score_overrides(exam)
     mismatched_numbers = set()
     for number in expected:
         points = analysis_by.get(number, {}).get("max_points")
-        override = erratum_overrides.get(number)
+        override = confirmed_score_overrides.get(number)
         cv_points = (
             override["score_points"] if override
             else answers_by.get(number, {}).get("cv_max_points")
@@ -5247,8 +5247,8 @@ def save_final_review(exam_id: str, payload: dict):
         number for number in expected
         if analysis_by.get(number, {}).get("max_points") is None
         or (
-            erratum_overrides.get(number, {}).get("score_points")
-            if number in erratum_overrides
+            confirmed_score_overrides.get(number, {}).get("score_points")
+            if number in confirmed_score_overrides
             else answers_by.get(number, {}).get("cv_max_points")
         ) is None
     )
@@ -5652,18 +5652,18 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
         answers = exam["steps"].get("antwoorden", {}).get("evidence", {}).get("questions", [])
         analysis_by = {item.get("question_number"): item for item in analysis if isinstance(item, dict)}
         answers_by = {item.get("question_number"): item for item in answers if isinstance(item, dict)}
-        erratum_overrides = _confirmed_erratum_score_overrides(exam)
+        confirmed_score_overrides = _confirmed_score_overrides(exam)
         mismatched = {
             number for number in analysis_by.keys() & answers_by.keys()
             if analysis_by[number].get("max_points") is not None
             and (
-                erratum_overrides.get(number, {}).get("score_points")
-                if number in erratum_overrides
+                confirmed_score_overrides.get(number, {}).get("score_points")
+                if number in confirmed_score_overrides
                 else answers_by[number].get("cv_max_points")
             ) is not None
             and analysis_by[number].get("max_points") != (
-                erratum_overrides[number]["score_points"]
-                if number in erratum_overrides
+                confirmed_score_overrides[number]["score_points"]
+                if number in confirmed_score_overrides
                 else answers_by[number].get("cv_max_points")
             )
         }
@@ -5677,8 +5677,8 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
             number for number in expected_question_numbers
             if analysis_by.get(number, {}).get("max_points") is None
             or (
-                erratum_overrides.get(number, {}).get("score_points")
-                if number in erratum_overrides
+                confirmed_score_overrides.get(number, {}).get("score_points")
+                if number in confirmed_score_overrides
                 else answers_by.get(number, {}).get("cv_max_points")
             ) is None
         )
