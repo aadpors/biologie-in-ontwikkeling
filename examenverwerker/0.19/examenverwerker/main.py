@@ -5264,7 +5264,8 @@ def get_snippets(exam_id: str):
     return {"contexts": contexts["contexts"], "context_count": contexts["context_count"],
             "automatic_contexts": automatic_contexts,
             "opgaven": opgaven, "uitwerkbijlage": uitwerk, "correctievoorschrift": cv,
-            "cv_aanvulling": {"document": supplement_document, "snippets": supplement_snippets},
+            "cv_aanvulling": {"snippets": supplement_snippets},
+            "cv_aanvulling_document": supplement_document,
             "question_count": opgaven["question_count"]}
 
 
