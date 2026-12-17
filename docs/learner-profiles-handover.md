@@ -367,3 +367,10 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - PR-run `50146424388` op `7deb9942` is mislukt in de learner-test; alle overige validatie en browserjobs slaagden. De test faalde op nog één regexassertion die letterlijk `error\\?\\.code` probeerde te matchen, terwijl de edge-functie geldige optional chaining `error?.code` bevat. Dit was testsyntax/escaping, geen runtimefout.
 - Assertion vervangen door een eenvoudige exacte source-check (de expliciete duplicate-email check was al elders in de test afgedekt). Fix commit `7fd1c6222ca3cfabb2a4267c4c93d50719f82e68`.
 - CI opnieuw afwachten op de actuele branch-head. PR #69 draft; geen merge, main of productie-Supabase wijziging.
+
+
+## Extra regressiedekking formulieren — 17 december 2026
+
+- Learner-test uitgebreid met statische checks voor numerieke 8–12-cijferige PIN-invoer en herhaling, password/autofill-attributen, vaste 10-karakter leerlingcode, toegankelijke live-status en verborgen one-time code notice.
+- Testcommit `7006a2cfb7e239f9697c99c4a8ca5bfc696ed110`. CI op deze wijziging nog controleren.
+- Geen productcode, Supabase-migratie of productieconfiguratie aangepast in deze stap.
