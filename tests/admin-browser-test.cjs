@@ -53,7 +53,7 @@ const fs = require("node:fs");
       }
       if (url.includes("/actions/runs/101/artifacts")) {
         return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
-          artifacts: [{ id: 202, name: "examenverwerker-0.21.1-portable", expired: false, expires_at: "2027-01-15T00:00:00Z", archive_download_url: "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/artifacts/202/zip" }]
+          artifacts: [{ id: 202, name: "examenverwerker-0.21.2-portable", expired: false, expires_at: "2027-01-15T00:00:00Z", archive_download_url: "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/artifacts/202/zip" }]
         }) });
       }
       return route.fulfill({ status: 404, contentType: "application/json", body: "{}" });
