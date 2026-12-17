@@ -1,10 +1,10 @@
-# Handover Examenverwerker 0.21.0 — releasekandidaat
+# Handover Examenverwerker 0.21.1 — releasekandidaat
 
 ## Doel en uitgangspunt
 
-Deze release brengt de 0.20-functionaliteit voor gesloten antwoordcategorieën en labels-only meerkeuze samen met een veilige updateketen en correcte verwerking van expliciete onvoorwaardelijke scorecorrecties in CV-aanvullingen.
+Deze release brengt de 0.20-functionaliteit voor gesloten antwoordcategorieën en labels-only meerkeuze samen met een veilige updateketen en correcte verwerking van expliciete onvoorwaardelijke scorecorrecties in CV-aanvullingen. Patch 0.21.1 herstelt bovendien de opslagstatus van stap 5 en de publicatieclassificatie van gesloten categorieën.
 
-- Applicatieversie: `0.21.0` in `examenverwerker/__init__.py`.
+- Applicatieversie: `0.21.1` in `examenverwerker/__init__.py`.
 - Bronmap blijft `examenverwerker/0.19/` om de portable installatiestructuur en bestaande gegevensmap compatibel te houden.
 - Werkbranch: `bouw/examenverwerker-0.21-erratum-score`.
 - Examen-/leerdatasynchronisatie blijft uitsluitend op `bouw/examenverwerker-0.19-voorzichtig`.
@@ -59,7 +59,7 @@ De oorspronkelijke PDF, het oorspronkelijke CV en de vraagfragmenten blijven ong
 
 - Workflow: `.github/workflows/examenverwerker-019.yml`, workflownaam **Examenverwerker 0.21**.
 - De workflow draait op pushes naar de releasebranch en op PR-controles. De Windows-job voert de bestaande start-smoke-test uit en bouwt daarna het portable pakket.
-- Het pakket haalt de versie rechtstreeks uit `examenverwerker.__version__`; verwachte artifactnaam is exact `examenverwerker-0.21.0-portable`.
+- Het pakket haalt de versie rechtstreeks uit `examenverwerker.__version__`; verwachte artifactnaam is exact `examenverwerker-0.21.1-portable`.
 - Lokale databases, examendata, gesynchroniseerde leerdata, tests, tokens en gebruikersinstellingen worden niet in het portable pakket opgenomen.
 - `beheer/index.html` in deze werkbranch zoekt alleen naar geslaagde runs van `bouw/examenverwerker-0.21-erratum-score` en naar het versiegebonden portable artifact.
 - De adminpaginawijziging staat nog op de draft PR. Zolang die niet wordt vrijgegeven en gedeployed, verandert de live beheerpagina niet.
@@ -79,3 +79,24 @@ De oorspronkelijke PDF, het oorspronkelijke CV en de vraagfragmenten blijven ong
 - Geen data, database, PDF's, fragmentgrenzen, reviews of leerdataset aanpassen tijdens een programmaupdate.
 - Geen main/live deployment of PR-merge claimen voordat die werkelijk is uitgevoerd en gevalideerd.
 - Bij iedere fout: release blokkeren, oorzaak in dit document vastleggen, regressietest toevoegen en de volledige relevante workflow opnieuw laten draaien.
+
+
+## 0.21.1 — regressiecorrecties op gesloten antwoorden en stap 5
+
+### Stap 5 — vraagtype, punten en opties
+- De browsercode gebruikte `optionReviewState` in de wijzigingshandlers en in de opslagpayload zonder de variabele te initialiseren.
+- De state wordt nu bij openen opgebouwd uit `options_reviewed` in de opgeslagen vraagreview. Eerder handmatig aangepaste antwoordopties blijven daardoor herkenbaar en worden niet door automatische herdetectie overschreven.
+- Regressietest: `test_option_review_state_is_initialized_and_restored_before_step_five_save`.
+
+### Publicatie van gesloten categorieën
+- Oorzaak van de A/B-weergave: de publicatiebuilder behandelde elke vraag met twee of meer antwoordrecords als meerkeuze vóórdat de gesloten vraagclassificatie werd beoordeeld.
+- De typekeuze is verplaatst naar `scripts/exam-interaction-type-utils.mjs` en krijgt nu expliciete gesloten antwoordvormen voorrang, waaronder `stijgen / dalen`.
+- Bij een onjuiste gesloten typeherkenning van een echte meerkeuzetabel krijgen een CV-meerkeuzeclassificatie en de afzonderlijke bronoptielijst voorrang, behalve wanneer de twee antwoordteksten een herkende gesloten binaire categoriecombinatie vormen.
+- Regressietests dekken `stijgen / dalen`, echte MC-tabellen, A–F-labels en conflicterende CV-classificaties.
+- De publicatiefingerprint bevat een versienummer voor de opbouwlogica, zodat een codewijziging zonder wijziging van bron-PDF of reviewdata toch tot een nieuwe datasetopbouw leidt. De publicatieworkflow wordt ook door wijzigingen aan de builder/helper gestart.
+
+## Vrijgaveversie 0.21.1
+- De Windows-portable build moet voor exact de actuele branch-head slagen en artifact `examenverwerker-0.21.1-portable` opleveren.
+- Versie in `examenverwerker/__init__.py`, beheerpagina en README moeten alle `0.21.1` tonen.
+- Het ZIP-bestand moet na download worden gecontroleerd op startbestanden/updater en op afwezigheid van database, examendata, synchronisatieconfiguratie en tokens.
+- De beheerpagina en automatische updatewijzigingen blijven onderdeel van draft PR #73; dit zijn geen live-wijzigingen zolang de PR niet is gemerged en gedeployed.
