@@ -2701,10 +2701,6 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
         entry.dataset.documentTop = String(item.top);
         entry.dataset.documentBottom = String(item.bottom);
       }
-      const topInput = $('#fragmentTop');
-      const bottomInput = $('#fragmentBottom');
-      if (topInput) topInput.value = Math.round(item.top);
-      if (bottomInput) bottomInput.value = Math.round(item.bottom);
       saveStatus.textContent = 'Grens verplaatst — opslaan na loslaten';
     };
     overlay.addEventListener('pointermove', event => {
@@ -2964,13 +2960,6 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
               <input id="fragmentQuestions" value="${escapeHtml(formatQuestionRanges(item.question_numbers))}" placeholder="bijvoorbeeld 1–7, 9, 12–14" aria-describedby="fragmentQuestionsHelp">
               <small id="fragmentQuestionsHelp" class="field-help">Gebruik bijvoorbeeld 1–7 of 1, 3, 5–8.</small>
             </label>
-            <label>Omschrijving (optioneel)
-              <input id="fragmentLabel" value="${escapeHtml(item.label||'')}" placeholder="Korte herkenbare omschrijving">
-            </label>
-            <div class="analysis-fields">
-              <label>Bovengrens (witte regel, px)<input id="fragmentTop" type="number" min="0" max="${result.height}" value="${Math.round(item.top)}"></label>
-              <label>Ondergrens (witte regel, px)<input id="fragmentBottom" type="number" min="1" max="${result.height}" value="${Math.round(item.bottom)}"></label>
-            </div>
             <div class="review-actions"><button type="button" class="quiet" id="deleteFragment">Fragment verwijderen</button></div>
           </div>` : '';
         return `
@@ -3087,23 +3076,6 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
           scrollInspectorToFragment(activeIndex);
           scheduleSave();
         });
-        $('#fragmentLabel').addEventListener('change', event => {
-          item.label = event.target.value;
-          scheduleSave();
-        });
-        const updateBoundary = () => {
-          const top = snapBoundary(Number($('#fragmentTop').value), 0, item.bottom - 12, 'top');
-          const bottom = snapBoundary(Number($('#fragmentBottom').value), item.top + 12, result.height - 1, 'bottom');
-          if (Number.isFinite(top) && Number.isFinite(bottom) && top >= 0 && bottom <= result.height && bottom > top) {
-            item.top = top;
-            item.bottom = bottom;
-            render();
-            scrollInspectorToFragment(activeIndex);
-            scheduleSave();
-          }
-        };
-        $('#fragmentTop').addEventListener('change', updateBoundary);
-        $('#fragmentBottom').addEventListener('change', updateBoundary);
         $('#deleteFragment').addEventListener('click', () => {
           selections.splice(activeIndex, 1);
           activeIndex = selections.length ? Math.min(activeIndex, selections.length - 1) : -1;
