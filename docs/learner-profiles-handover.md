@@ -403,3 +403,10 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Regressietest uitgebreid met source-level checks voor Origin-allowlist, POST-only contract, Bearer-header, beperkte CORS-methodes, `Vary: Origin` en minimale succesvolle delete-response.
 - Testcommit: `6683da7200fa2c0c7ae93d080c639cdb7bf4b750`. Actions-resultaat op deze head moet nog worden gecontroleerd; dit zijn statische assertions, geen live JWT-/CORS-/delete-E2E.
 - PR #69 blijft draft/open. `main` en productie-Supabase zijn ongemoeid. Volgende grens blijft testen op een aparte Supabase-omgeving.
+
+
+## CI vervolg: delete-endpoint Bearer-regex assertion syntax — 17 december 2026
+
+- Actions-run `50168724694` op commit `9f2cc7b791a165554a4d313cd1ae44f1699f17d8`: sitevalidatie, oefensetvalidatie en alle browser-/praktijktests slaagden. Learner-regressietest stopte vóór uitvoering op een ongeldige regexflagsyntax in de nieuwe Bearer-token assertion.
+- Assertion omgezet naar eenvoudige source-stringchecks in testcommit `d1e6b1c6dcd4430e018379381f52d1a6fbe51cac`. CI op deze fix-head opnieuw controleren.
+- Dit betreft uitsluitend de regressietestparser, niet een endpoint-runtimefout. Geen appcode, SQL, main of productie-Supabase gewijzigd; PR #69 blijft draft/open.
