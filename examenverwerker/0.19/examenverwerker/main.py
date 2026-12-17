@@ -44,7 +44,7 @@ from .answer_detection import (analyse_answers, detect_cv_max_points, validate_a
 from .cv_supplement import (
     analyse_supplement, validate_supplement_review,
     build_supplement_fragment_feedback, detect_unconditional_score_overrides,
-    score_override_covers_fragment,
+    score_override_covers_fragment, replace_cv_comment_block,
 )
 from .context_detection import (generate_context_candidates, validate_context_review,
                                  _page_starts_new_context, assign_context_group_question_numbers)
@@ -4411,14 +4411,29 @@ def get_answers(exam_id: str):
                 "urls": image_urls,
             })
             if action == "vervangen":
-                question["answer_text"] = fragment_text
-                replacement_score = detect_cv_max_points(fragment_text, question["question_number"])
-                if replacement_score is not None:
-                    question["cv_max_points"] = replacement_score
-                    question["points_match"] = (replacement_score == question.get("opgaven_max_points")) if question.get("opgaven_max_points") is not None else None
-                question["answer_kind"] = "handmatig"
-                question["confidence"] = "laag"
-                question["reason"] = "De aanvulling is als vervanging gemarkeerd; controleer de vervangende tekst."
+                comment_replacement = replace_cv_comment_block(
+                    question.get("answer_text", ""), fragment_text
+                )
+                if comment_replacement is not None:
+                    # Deze aanvulling vervangt alleen de opmerkingen. De
+                    # antwoordcriteria en scorepunten uit het oorspronkelijke
+                    # correctievoorschrift blijven volledig behouden.
+                    question["answer_text"] = comment_replacement
+                    question["reason"] = (
+                        "De opmerkingen zijn vervangen volgens de CV-aanvulling; "
+                        "de overige beoordelingscriteria zijn behouden."
+                    )
+                else:
+                    # Voor andere, expliciete volledige vervangingen blijft
+                    # het bestaande gedrag gelden.
+                    question["answer_text"] = fragment_text
+                    replacement_score = detect_cv_max_points(fragment_text, question["question_number"])
+                    if replacement_score is not None:
+                        question["cv_max_points"] = replacement_score
+                        question["points_match"] = (replacement_score == question.get("opgaven_max_points")) if question.get("opgaven_max_points") is not None else None
+                    question["answer_kind"] = "handmatig"
+                    question["confidence"] = "laag"
+                    question["reason"] = "De aanvulling is als volledige vervanging gemarkeerd; controleer de vervangende tekst."
             elif action in {"toevoegen", "handmatig"}:
                 question["answer_text"] = (question["answer_text"] + "\n\nAanvulling: " + fragment_text).strip()
                 if action == "handmatig":
@@ -4466,7 +4481,7 @@ def get_answers(exam_id: str):
             # overschrijven. Niet-lege docentcorrecties blijven wel leidend.
             for key in ("answer_kind", "answer_text", "cv_max_points",
                         "opgaven_max_points", "points_match",
-                        "supplement_fragments", "reviewed"):
+                        "reviewed"):
                 saved_value = saved_question.get(key)
                 current_value = question.get(key)
                 if saved_value is not None or current_value is None:
@@ -4475,6 +4490,43 @@ def get_answers(exam_id: str):
             # niet bevatte, maar de actuele CV-analyse inmiddels wel.
             if question.get("cv_max_points") is not None and question.get("opgaven_max_points") is not None:
                 question["points_match"] = question["cv_max_points"] == question["opgaven_max_points"]
+
+    # Een opgeslagen antwoordreview mag de inhoud van de huidige, expliciet
+    # goedgekeurde CV-aanvulling niet ongedaan maken. Pas de aanvulling daarom
+    # na herstel van oude antwoorden opnieuw toe. Vervangingsinstructies die
+    # alleen opmerkingen wijzigen, behouden ook handmatige wijzigingen in de
+    # overige antwoordcriteria.
+    for question in result["questions"]:
+        answer_text = str(question.get("answer_text", "") or "")
+        for supplement in question.get("supplement_fragments", []):
+            action = supplement.get("action")
+            fragment_text = str(supplement.get("text", "") or "").strip()
+            if not fragment_text or action == "score_override":
+                continue
+            if action == "vervangen":
+                comment_replacement = replace_cv_comment_block(answer_text, fragment_text)
+                if comment_replacement is not None:
+                    answer_text = comment_replacement
+                    question["reason"] = (
+                        "De opmerkingen zijn vervangen volgens de CV-aanvulling; "
+                        "de overige beoordelingscriteria zijn behouden."
+                    )
+                else:
+                    answer_text = fragment_text
+                    question["answer_kind"] = "handmatig"
+                    question["confidence"] = "laag"
+                    question["reason"] = (
+                        "De aanvulling is als volledige vervanging gemarkeerd; "
+                        "controleer de vervangende tekst."
+                    )
+            elif action in {"toevoegen", "handmatig"}:
+                if fragment_text not in answer_text:
+                    answer_text = (answer_text + "\n\nAanvulling: " + fragment_text).strip()
+                if action == "handmatig":
+                    question["answer_kind"] = "handmatig"
+                    question["confidence"] = "laag"
+        question["answer_text"] = answer_text
+
     # De bevestigde scorecorrectieregel heeft voorrang op een oude opgeslagen CV-score:
     # de aangewezen vraag krijgt altijd het voorgeschreven aantal scorepunten.
     confirmed_score_overrides = _confirmed_score_overrides(exam)
