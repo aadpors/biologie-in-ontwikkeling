@@ -402,3 +402,12 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 - MC-invoer gewijzigd van numeriek aantal naar tekstveld **Laatste optie (A–Z)**. Voorbeeld `D` genereert labels A, B, C, D; de opgeslagen data blijven labels-only. Bij her-renderen wordt de laatste letter getoond.
 - Commit: `27ea9db5046b3bb2109ead7c0d47860d854041b9`. Branchhead bijgewerkt. Nog geen nieuwe Actions-run op deze commit aangetroffen; deze wijziging is dus nog niet CI-geverifieerd. Geen merge/release/main/live-wijziging.
 - Nog uit te voeren: CI afwachten/controleren, eventuele regressies rond typewissel en legacy data testen, daarna nieuw portable artifact bouwen. Oude downloadartifact is niet bijgewerkt.
+
+
+### 17 december 2026 — geen automatische afsluiting bij inactiviteit van open tab
+
+- Gebruikersmelding: start.bat-console werd na een periode van inactiviteit gesloten terwijl het browser-tabblad nog open was. Oorzaak was de sessie-heartbeattimeout (standaard 300 s), die een vertraagde/gesuspendeerde heartbeat ten onrechte als tabbladsluiting behandelde.
+- Gewijzigd: standaard wordt een browsersessie niet meer verwijderd op basis van heartbeatleeftijd. De server blijft draaien zolang de sessie geregistreerd is; afsluiten gebeurt op expliciete tabblad-disconnect/pagehide en de bestaande grace-periode. Heartbeats blijven sessies bijwerken. Optionele timeout blijft beschikbaar voor expliciet ingestelde tests/configuraties.
+- Regressietest toegevoegd: een open tab blijft na een zeer lange inactiviteitsperiode geregistreerd en de server vraagt geen shutdown.
+- Dit kan betekenen dat de server bij een browsercrash of geforceerd beëindigde browser niet vanzelf sluit; dit is bewust gekozen om nooit een nog-open tab wegens inactiviteit af te sluiten. Ctrl+C blijft noodstop.
+- Nog CI te draaien en nieuw portable artifact te bouwen; wijziging nog niet vrijgegeven.
