@@ -297,3 +297,11 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Testcommit: `e6c8cbfe543cde06ee19c79cebe2d12006116032`.
 - GitHub Actions `Validate website` op handovercommit `451c924d5364172adeecffbe948979eed9c92f57` startte (run 50104957365) met jobs queued; bij laatste controle nog geen resultaat. Nieuwe testcommit heeft eigen CI-run nodig.
 - Deze asserties controleren UI-broncode, niet of Supabase Auth zelf dezelfde response-/timingkarakteristiek heeft voor onbekende code versus fout PIN. Dat blijft een testpunt in geïsoleerde Auth-omgeving.
+
+
+## Login met gastvoortgang: undefined user-referentie — 17 december 2026
+
+- In een code-review van de registratie-/loginflow vond ik een fout in `signInLearner()`: na succesvolle profielactivatie controleerde de optionele gastvoortgangsmerge `learnerUserId!==user.id`, terwijl `user` daar niet in scope was. Registratie kon daardoor het profiel wel aanmaken en de leerlingcode tonen, maar automatisch inloggen met gastvoortgang kon eindigen in een ReferenceError.
+- Opgelost door het actieve learner-ID vóór de merge vast te leggen en daarna tegen die vastgelegde ID te controleren. Dit bewaart de sessie-isolatie en gebruikt geen Auth-user object buiten scope.
+- Appcommit: `da6df177d9606b87bc1d4d51c3dd5f7546f26ef9`; regressietestcommit: `0882331271c2aeae3e71115de92029792a6b9596`.
+- Nog niet door CI of een browser-E2E bevestigd; de statische assert controleert dat de foutieve referentie weg is en de ID-guard aanwezig blijft.
