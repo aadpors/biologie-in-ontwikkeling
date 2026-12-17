@@ -344,10 +344,13 @@ function sourceLinks(q){
  return links.join('<span aria-hidden="true">·</span>');
 }
 function answerModelMarkup(q){
- const model=q.answerText?'<h5>Officieel antwoordmodel</h5><pre>'+esc(q.answerText)+'</pre>':'<p>Geen uitgelezen antwoordtekst beschikbaar. Raadpleeg het officiële correctievoorschrift.</p>';
+ const model=q.scoreOverride?.award==="always"
+  ? '<p>De officiële CV-aanvulling schrijft voor dat altijd '+Number(q.scoreOverride.scorePoints)+' scorepunten worden toegekend, ongeacht of en welk antwoord is gegeven. Een juist/fout-beoordeling is voor deze vraag niet van toepassing.</p>'
+  : (q.answerText?'<h5>Officieel antwoordmodel</h5><pre>'+esc(q.answerText)+'</pre>':'<p>Geen uitgelezen antwoordtekst beschikbaar. Raadpleeg het officiële correctievoorschrift.</p>');
  const points='<p>Maximumscore: '+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+(q.cvMaxPoints!==null&&q.cvMaxPoints!==undefined?" · correctievoorschrift: "+Number(q.cvMaxPoints):"")+'</p>';
  const selfScore=q.scoreOverride?.award==="always"?"":(q.correctAnswerLetter&&q.interactionType==="meerkeuze"?"":'<div class="self-score"><label for="score-'+esc(q.id)+'">Mijn score</label><input id="score-'+esc(q.id)+'" type="number" min="0" max="'+Number(q.maxPoints||0)+'" step="1" value="'+(state.scores[q.id]??"")+'" data-score><span>van '+Number(q.maxPoints||0)+' punten</span></div>');
- const shown=Boolean(state.revealed[q.id])&&questionAnswered(q);
+ const canReveal=questionAnswered(q)||q.scoreOverride?.award==="always";
+ const shown=Boolean(state.revealed[q.id])&&canReveal;
  return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+''+model+points+selfScore+'</div>';
 }
 function renderQuestion(q,index){
@@ -363,7 +366,7 @@ function renderQuestion(q,index){
    }else{
     choices=["A","B","C","D"].map(letter=>'<label class="answer-option" aria-label="Antwoord '+letter+'"><input type="radio" name="answer-'+esc(q.id)+'" value="'+letter+'" data-choice-radio '+(answer.choice===letter?"checked":"")+'><span class="answer-option-letter">'+letter+'</span></label>').join("");
   }
-  answerUI='<section class="answer-panel"><h4>Kies je antwoord</h4><div class="answer-options" role="group" aria-label="Antwoordmogelijkheden bij vraag '+Number(q.number)+'">'+choices+'</div><div class="answer-feedback" data-feedback '+(answer.choice||q.scoreOverride?.award==="always"?"":"hidden")+'></div><div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(answer.choice?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">'+(q.scoreOverride?.award==="always"?"De scorecorrectie geldt ongeacht je antwoord.":(q.correctAnswerLetter?"Je keuze wordt automatisch gecontroleerd.":"Je keuze wordt opgeslagen; vergelijk met het antwoordmodel."))+'</span></div>'+answerModelMarkup(q)+'</section>';
+  answerUI='<section class="answer-panel"><h4>Kies je antwoord</h4><div class="answer-options" role="group" aria-label="Antwoordmogelijkheden bij vraag '+Number(q.number)+'">'+choices+'</div><div class="answer-feedback" data-feedback '+(answer.choice||q.scoreOverride?.award==="always"?"":"hidden")+'></div><div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(answer.choice||q.scoreOverride?.award==="always"?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">'+(q.scoreOverride?.award==="always"?"De scorecorrectie geldt ongeacht je antwoord.":(q.correctAnswerLetter?"Je keuze wordt automatisch gecontroleerd.":"Je keuze wordt opgeslagen; vergelijk met het antwoordmodel."))+'</span></div>'+answerModelMarkup(q)+'</section>';
  }else{
   const structuredClosed=isClosed&&q.closedAnswerForm&&Number.isInteger(q.closedAnswerItemCount)&&q.closedAnswerItemCount>0;
   const choices=structuredClosed?q.closedAnswerForm.split(/\s\/\s/):[];
@@ -455,10 +458,11 @@ function setFeedback(q,card){
   else{feedback.className="answer-feedback incorrect";feedback.textContent="Niet correct. Het correcte antwoord is "+correct+".";}
 }
 function updateModelButton(q,card){
- const button=card.querySelector("[data-show-model]"),model=card.querySelector("#model-"+q.id),answered=questionAnswered(q);
- if(button){button.disabled=!answered;button.textContent=state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel";}
- if(model)model.hidden=!Boolean(state.revealed[q.id]&&answered);
-}
+  const button=card.querySelector("[data-show-model]"),model=card.querySelector("#model-"+q.id);
+  const canReveal=questionAnswered(q)||q.scoreOverride?.award==="always";
+  if(button){button.disabled=!canReveal;button.textContent=state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel";}
+  if(model)model.hidden=!Boolean(state.revealed[q.id]&&canReveal);
+ }
 function bindQuestionControls(group){
  for(const q of group.questions){
   const card=$("contextStage").querySelector('[data-question-id="'+q.id+'"]');if(!card)continue;
