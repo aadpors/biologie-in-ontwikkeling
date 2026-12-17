@@ -89,8 +89,10 @@ const SUPABASE_URL = "https://xhlkjruauimxrjyvqiac.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt";
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
 const $ = id => document.getElementById(id);
-const WORKFLOW_API = "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml/runs?per_page=12&branch=bouw%2Fexamenverwerker-0.21-erratum-score";
-const WORKFLOW_PAGE = "https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml";
+const RELEASE_BRANCH = "bouw/examenverwerker-0.21-erratum-score";
+const BRANCH_API = "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/branches/bouw%2Fexamenverwerker-0.21-erratum-score";
+const WORKFLOW_API = "https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml/runs?per_page=20&branch=bouw%2Fexamenverwerker-0.21-erratum-score";
+const WORKFLOW_PAGE = "https://github.com/aadpors/biologie-in-ontwikkeling/actions/workflows/examenverwerker-019.yml?query=branch%3Abouw%2Fexamenverwerker-0.21-erratum-score";
 function message(text,kind=""){const el=$("message");el.textContent=text;el.className="message show"+(kind?" "+kind:"");}
 function dashboardMessage(text,kind=""){const el=$("dashboard-message");el.textContent=text;el.className="message show"+(kind?" "+kind:"");}
 function show(view){["login-view","recovery-view","denied-view","admin-view"].forEach(id=>$(id).classList.toggle("hidden",id!==view));}
@@ -102,10 +104,24 @@ async function loadPackage(){
   $("package-status").textContent="Nieuwste gecontroleerde portable build wordt opgezocht…";
   $("package-link").href=WORKFLOW_PAGE;
   try{
+    // Vraag eerst de huidige branch-head op. Een eerder geslaagde build
+    // mag nooit worden aangeboden wanneer nieuwere 0.21-code nog niet is
+    // gevalideerd of wanneer de laatste workflow voor die commit faalde.
+    const branchResponse=await fetch(BRANCH_API,{headers:{Accept:"application/vnd.github+json"}});
+    if(!branchResponse.ok)throw new Error("GitHub branch API "+branchResponse.status);
+    const branchPayload=await branchResponse.json();
+    const currentSha=branchPayload.commit?.sha;
+    if(!currentSha)throw new Error("GitHub gaf geen actuele 0.21-branchcommit terug.");
     const response=await fetch(WORKFLOW_API,{headers:{Accept:"application/vnd.github+json"}});
-    if(!response.ok)throw new Error("GitHub API "+response.status);
+    if(!response.ok)throw new Error("GitHub Actions API "+response.status);
     const payload=await response.json();
-    const runs=(payload.workflow_runs||[]).filter(run=>run.status==="completed"&&run.conclusion==="success"&&run.head_branch==="bouw/examenverwerker-0.21-erratum-score");
+    const runs=(payload.workflow_runs||[]).filter(run=>
+      run.status==="completed" &&
+      run.conclusion==="success" &&
+      run.event==="push" &&
+      run.head_branch===RELEASE_BRANCH &&
+      run.head_sha===currentSha
+    );
     for(const run of runs){
       const artifactResponse=await fetch("https://api.github.com/repos/aadpors/biologie-in-ontwikkeling/actions/runs/"+run.id+"/artifacts",{headers:{Accept:"application/vnd.github+json"}});
       if(!artifactResponse.ok)continue;
