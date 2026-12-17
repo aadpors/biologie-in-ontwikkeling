@@ -104,6 +104,8 @@ assert.match(edge,/consume_bioscope_learner_signup_slot/);
 assert.match(edge,/req\.headers\.get\("cf-connecting-ip"\)/);
 assert.doesNotMatch(edge,/req\.headers\.get\("x-forwarded-for"\)/);
 assert.match(edge,/^\s*if \(!ALLOWED_ORIGINS\.has\(origin\)\)/m);
+assert.match(edge,/content-type.*application\\/json/,"Learner signup endpoint must reject requests without a JSON content type");
+assert.match(edge,/return json\\(\\{ error: "Verstuur accountgegevens als JSON\\." \\}, 415, origin\\)/,"Non-JSON signup requests must fail before parsing/provisioning");
 assert.match(edge,/function isWeakPin\(pin: string\)/);
 assert.match(edge,/isWeakPin\(pin\)/);
 const weakPinSource=edge.match(/function isWeakPin\(pin: string\) \{[\s\S]*?\n\}/)?.[0];
