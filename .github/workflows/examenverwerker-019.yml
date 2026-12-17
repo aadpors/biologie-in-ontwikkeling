@@ -105,6 +105,10 @@ jobs:
 
   windows-update-package:
     name: Windows-startcontrole en portable downloadpakket
+    # De automatische updater gebruikt uitsluitend de vaste releasebranch.
+    # Run de echte Windows-upgrade dus pas op die branch, niet op een PR-branch
+    # die nog niet de publieke updatebron is.
+    if: github.ref == 'refs/heads/bouw/examenverwerker-0.21-erratum-score'
     needs: verify
     runs-on: windows-latest
     timeout-minutes: 35
