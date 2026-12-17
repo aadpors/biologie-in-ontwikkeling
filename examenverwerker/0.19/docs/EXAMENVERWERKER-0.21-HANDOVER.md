@@ -1,15 +1,46 @@
-# Handover Examenverwerker 0.21.2 — gesloten antwoordvormen als tekstvelden
+# Handover Examenverwerker 0.21.3 — dubbele curriculumrubricering havo 2021/2022
+
+## 0.21.3 — dubbele curriculumrubricering havo 2021/2022
+
+De blokkade voor havo 2021 is opgelost door historische examenvragen niet aan een fictieve jaar-taxonomie te koppelen. Iedere vraag moet twee inhoudelijke koppelingen krijgen:
+
+1. **Huidig examenprogramma havo vanaf CE 2024.** De rubricering gebruikt de huidige CE-specificatie uit de CvTE-syllabus havo 2027, versie 2 (juli 2025). De conceptsyllabus 2028 wordt niet als definitief vastgesteld behandeld.
+2. **Nieuw examenprogramma havo, beoogde invoering vanaf 2029.** Hiervoor wordt het SLO-conceptexamenprogramma biologie havo, versie 2 (31 maart 2026), gebruikt. De applicatie toont dit nadrukkelijk als concept, niet als definitief programma.
+
+Technische uitwerking:
+- `rubricering-taxonomy.json` heeft schemaVersion 2 en bevat `programmeFrameworks.havo.current` en `programmeFrameworks.havo.from2029`.
+- De nieuwe lijst bevat 23 eindtermen die volgens het SLO-raamwerk onder CE of SE-CE vallen. SE-only-eindtermen zijn niet beschikbaar bij centrale examenvragen.
+- De docent kiest per vraag een toekomstige eindterm, of kiest “geen directe koppeling” en motiveert dit verplicht. Een leeg veld blokkeert afronding.
+- De huidige en toekomstige koppeling worden samen met hun framework-ID, bron, eindterm, concept/subdomein en reviewstatus opgeslagen.
+- De API en stapafronding valideren beide koppelingen. De publicatiebouwer controleert opnieuw de huidige thema-/eindterm-/conceptkoppeling, de SLO-eindterm, subdomein, CE/SE-CE-toewijzing en een eventuele motivering voor geen directe match.
+- De publicatiebouwer weigert havo 2021/2022 expliciet als de dubbele modus ontbreekt. Dit voorkomt dat oude opgeslagen data de beheerinterface omzeilt.
+- De bestaande jaar-taxonomieën 2023–2027 en de 691 legacy-koppelingen blijven ongewijzigd. De dubbele modus geldt alleen voor havo 2021 en 2022.
+
+Bronnen:
+- Huidig examenprogramma: https://www.examenblad.nl/system/files/exam-document/2025-07/syllabus-biologie-havo-2027-versie-2.pdf
+- SLO-conceptprogramma: https://www.slo.nl/publish/pages/22459/conceptexamenprogramma-biologie-havo-versie-2.pdf
+- Conceptsyllabus havo 2028 (niet als vastgesteld gebruikt): https://www.examenblad.nl/system/files/exam-document/2026-02/conceptsyllabus-biologie-havo-2028-versie-1.pdf
+
+## PR #76 — validatie en vrijgave
+
+- PR #76: https://github.com/aadpors/biologie-in-ontwikkeling/pull/76 — samengevoegd op 17 december 2026.
+- Werkbranch: `bouw/rubricering-dubbel-programma-havo`.
+- Laatste geteste PR-head: `b0b7b56ec9636ec00f56a283805229660bf75c67`.
+- Examenverwerker-run `50137281331`: volledig geslaagd, inclusief Python-tests, JavaScript-syntax en echte-vwo-examendiagnose.
+- Website-run `50137281487`: alle jobs geslaagd, inclusief validate, homepage-browser, admin-browser, practice-browser en browser-practical.
+- Mergecommit: `2ccc3c4e48b615c062f9b46dc8d7403baf3c3fa9`.
+- Status: code op `main` is geïntegreerd. Vaste releasebranch en Windows-portable build moeten nog worden gecontroleerd voordat 0.21.3 als download wordt aangeboden.
 
 ## Doel en uitgangspunt
 
 Deze release bouwt voort op 0.21.1. In stap 4 worden gesloten antwoordwaarden nu als gewone, bewerkbare tekstvelden opgeslagen, volledig los van A–Z-meerkeuzelabels. De MC-editor blijft ongewijzigd. Bestaande 0.21.1-reviews worden bij het heropenen gemigreerd; de aparte reviewstatus voor gesloten antwoordwaarden voorkomt dat de MC-status automatische herkenning blokkeert.
 
-- Applicatieversie: `0.21.2` in `examenverwerker/__init__.py`.
+- Applicatieversie: `0.21.3` in `examenverwerker/__init__.py`.
 - Bronmap blijft `examenverwerker/0.19/` om de portable installatiestructuur en bestaande gegevensmap compatibel te houden.
 - Werkbranch: `bouw/examenverwerker-0.21-erratum-score`.
 - Examen-/leerdatasynchronisatie blijft uitsluitend op `bouw/examenverwerker-0.19-voorzichtig`.
-- PR #73 is op 17 december 2026 samengevoegd naar `main` (mergecommit `dfd5228fdade3de5e4622bd5b0095ef4d6435b84`). De releasebranch blijft behouden.
-- De openbare beheerpagina bevat in de releasebranch de versiepin 0.21.2; daadwerkelijke deployment wordt pas bevestigd na controle van de websitepublicatieworkflow.
+- PR #73 (0.21.2) en PR #76 (dubbele curriculumrubricering) zijn op 17 december 2026 samengevoegd naar `main`. PR #76 mergecommit: `2ccc3c4e48b615c062f9b46dc8d7403baf3c3fa9`.
+- `main` en de beheerpagina zijn bijgewerkt naar 0.21.3. De vaste releasebranch moet nog worden bijgewerkt en de Windows-portable build moet voor die branch-head slagen.
 
 ## 0.21.2 — gesloten antwoordvormen zijn gewone tekstvelden
 
@@ -71,17 +102,17 @@ De oorspronkelijke PDF, het oorspronkelijke CV en de vraagfragmenten blijven ong
 
 - Workflow: `.github/workflows/examenverwerker-019.yml`, workflownaam **Examenverwerker 0.21**.
 - De workflow draait op pushes naar de releasebranch en op PR-controles. De Windows-job voert de bestaande start-smoke-test uit en bouwt daarna het portable pakket.
-- Het pakket haalt de versie rechtstreeks uit `examenverwerker.__version__`; verwachte artifactnaam voor deze patch is exact `examenverwerker-0.21.2-portable`.
+- Het pakket haalt de versie rechtstreeks uit `examenverwerker.__version__`; verwachte artifactnaam voor deze patch is exact `examenverwerker-0.21.3-portable`.
 - Lokale databases, examendata, gesynchroniseerde leerdata, tests, tokens en gebruikersinstellingen worden niet in het portable pakket opgenomen.
 - `beheer/index.html` in deze werkbranch zoekt alleen naar geslaagde runs van `bouw/examenverwerker-0.21-erratum-score` en naar het versiegebonden portable artifact.
-- De adminpagina-code staat sinds PR #73 op `main`; de releasebranch wijzigt de vastgepinde artifactversie naar 0.21.2. Controleer na de geslaagde build en merge de Pages-deployment en de openbare downloadknop.
+- De adminpagina-code staat sinds PR #73 op `main`; de releasebranch moet de vastgepinde artifactversie naar 0.21.3 bijwerken. Controleer na de geslaagde build en merge de Pages-deployment en de openbare downloadknop.
 
 ## Validatiestatus
 
-- Branch-head voor deze validatieronde: `5e97a5025b0d2762611f1c6a3fee46e1b38f1ef3`; push-workflowrun `50121997473` is hierop gestart. Controleer of volgende commits na deze head de run hebben ingehaald.
-- Controleer de actuele head-run, alle jobs, Python-tests, JavaScript-syntax, echte-examendiagnose en de Windows-job.
-- Er mag pas een downloadlink als definitieve 0.21.2-release worden gegeven wanneer de Windows-build voor de exacte actuele branch-head geslaagd is en artifact `examenverwerker-0.21.2-portable` aanwezig is.
-- Na build: download het artifact, inspecteer de ZIP-inhoud, controleer `examenverwerker/__init__.py` = 0.21.2, verifieer dat `start.bat`, `start.ps1` en de nieuwe updater aanwezig zijn en dat er geen database, examendata, synchronisatieconfiguratie of tokens in zitten.
+- PR #76 is volledig groen voor de geteste head `b0b7b56ec9636ec00f56a283805229660bf75c67`; de samengevoegde code staat in main-commit `2ccc3c4e48b615c062f9b46dc8d7403baf3c3fa9`.
+- De vaste releasebranch wordt naar de samengevoegde code bijgewerkt. Controleer daarna alle jobs op de exacte releasebranch-head, waaronder Python-tests, JavaScript-syntax, echte-examendiagnose en Windows-startcontrole.
+- Er mag pas een downloadlink als definitieve 0.21.3-release worden gegeven wanneer de Windows-build voor de exacte actuele releasebranch-head geslaagd is en artifact `examenverwerker-0.21.3-portable` aanwezig is.
+- Na build: download het artifact, inspecteer de ZIP-inhoud, controleer `examenverwerker/__init__.py` = 0.21.3, verifieer dat `start.bat`, `start.ps1` en de nieuwe updater aanwezig zijn en dat er geen database, examendata, synchronisatieconfiguratie of tokens in zitten.
 - De Windows-smoketest is automatisering, geen vervanging van een eigenaarstest met een echte bestaande installatie. Laat bij de eerste echte update de lokale database intact en controleer na start de weergegeven versie en de MC-editor.
 
 ## Veiligheidsgrenzen en vrijgave
