@@ -28,6 +28,49 @@ assert.equal(
   "The stijgen/dalen category pair is kept closed even when the answer form was not separately serialized."
 );
 
+const compositeTables = [
+  {
+    form: "wel / geen",
+    options: [
+      "antigenen wel een zwelling",
+      "antigenen geen zwelling",
+      "antistoffen wel een zwelling",
+      "antistoffen geen zwelling"
+    ]
+  },
+  {
+    form: "aangeboren / verworven",
+    options: [
+      "B-lymfocyten aangeboren",
+      "B-lymfocyten verworven",
+      "T-lymfocyten aangeboren",
+      "T-lymfocyten verworven"
+    ]
+  },
+  {
+    form: "meer / minder",
+    options: [
+      "te veel meer",
+      "te veel minder",
+      "te weinig meer",
+      "te weinig minder"
+    ]
+  }
+];
+for (const table of compositeTables) {
+  assert.equal(
+    resolvePublishedInteractionType({
+      analysis: {question_type: "gesloten"},
+      answer: {answer_kind: "meerkeuze", answer_text: "A"},
+      options: table.options.map((text, index) => ({letter: "ABCD"[index], text})),
+      answerLetter: "A",
+      closedAnswerForm: table.form
+    }),
+    "meerkeuze",
+    "A composite A-D table must not be collapsed into a one-column closed answer matrix."
+  );
+}
+
 assert.equal(
   resolvePublishedInteractionType({
     analysis: {question_type: "gesloten"},
