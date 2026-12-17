@@ -175,3 +175,10 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - De leerlinglogin heeft geen CAPTCHA-token ondersteuning in de huidige UI. CAPTCHA kan technisch via Supabase JS `signInWithPassword({email,password,options:{captchaToken}})` worden aangeleverd, maar zonder gekozen provider/sitekey en bijbehorende Dashboard-secret kan dit niet correct of veilig worden geactiveerd. Geen provider kiezen namens de gebruiker, geen placeholder-key in code zetten.
 - Code-review en statische tests zijn geen dynamische securitytest. Nog nodig: in aparte testomgeving verkeerde PIN, accountenumeratie, login burst vanaf gedeeld IP, CAPTCHA flow, delete van eigen versus ander profiel, en RLS direct via client testen.
 - Deze reviewronde heeft geen applicatiecode gewijzigd; handover-only commit. PR #69 blijft draft, main en productie-Supabase ongemoeid. CI op de nieuwste handovercommit is nog niet teruggekomen.
+
+
+## Account deletion race review — 17 december 2026
+
+- Review vond dat de definitieve verwijderactie bestaande debounce-timers of voortgangswrites niet eerst stopte. Een timer/write kon daardoor na accountverwijdering alsnog een lokale pending-rij aanmaken of een mislukte upload melden.
+- In de browserflow zijn nu alle uitgestelde sync-timers geannuleerd en actieve write-ketens afgewacht vóór de server-side accountverwijdering. De actieve user-ID wordt na het wachten opnieuw gecontroleerd; bij sessiewissel wordt de verwijderactie afgebroken. Lokale pending data blijft behouden als de serververwijdering mislukt.
+- Statische regressieasserties toegevoegd voor deze volgorde. Dit is code-/CI-validatie, geen echte Auth- of cloud-sync E2E-test.
