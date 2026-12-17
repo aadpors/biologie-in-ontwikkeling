@@ -139,6 +139,7 @@ class RubriceringTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200, response.text)
         payload = response.json()
         self.assertEqual(payload["rubricering_mode"], "dual_programme")
+        self.assertEqual(payload["schemaVersion"], 2)
         self.assertEqual(payload["current_programme"]["id"], "havo-current-ce-2024")
         self.assertIn("CvTE", payload["current_programme"]["source"])
         self.assertEqual(payload["future_programme"]["id"], "slo-havo-concept-v2-2029")
