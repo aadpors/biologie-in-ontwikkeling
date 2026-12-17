@@ -88,7 +88,17 @@ Deno.serve(async req => {
 
     const { error: profileError } = await ADMIN.from("bioscope_learner_profiles").insert({ user_id: createdUser.id });
     if (profileError) {
-      await ADMIN.auth.admin.deleteUser(createdUser.id);
+      // Roll back the Auth user if profile creation failed. Never silently report
+      // an ordinary provisioning failure when cleanup itself also failed.
+      const { error: cleanupError } = await ADMIN.auth.admin.deleteUser(createdUser.id);
+      if (cleanupError) {
+        console.error("Learner provisioning rollback failed", {
+          userId: createdUser.id,
+          profileError: profileError.message,
+          cleanupError: cleanupError.message
+        });
+        return json({ error: "Het profiel kon niet worden opgeslagen en de tijdelijke account kon niet automatisch worden opgeruimd. Probeer het later opnieuw." }, 500, origin);
+      }
       return json({ error: "Het leerlingprofiel kon niet veilig worden opgeslagen." }, 500, origin);
     }
     return json({ learner_code: code }, 201, origin);
