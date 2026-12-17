@@ -3543,7 +3543,7 @@ async function renderQuestionAnalysisStage() {
           </div>
           <section class="analysis-options-editor" aria-label="Antwoordopties van vraag ${number}" ${['meerkeuze', 'gesloten'].includes(question.question_type) ? '' : 'hidden'}>
             <input type="hidden" data-option-revision="${number}" value="0">
-            <p class="muted" data-closed-detection-status="${number}">${question.closed_answer_form ? 'Herkenningsvoorstel: ' + escapeHtml(question.closed_answer_form) : ''}</p>
+            <p class="muted" data-closed-detection-status="${number}" hidden></p>
             <div class="analysis-mcq-count" style="display:${question.question_type === 'meerkeuze' ? 'block' : 'none'}"><h4>Aantal antwoordmogelijkheden</h4><label>Laatste optie (A–Z)<input type="text" maxlength="1" pattern="[A-Za-z]" value="${(question.options || []).length >= 2 ? String.fromCharCode(64 + (question.options || []).length) : ''}" placeholder="Bijv. D" data-option-count="${number}"></label><p class="muted">Alleen labels en aantal worden opgeslagen. Vul de laatste antwoordletter in, bijvoorbeeld D voor opties A t/m D. De inhoud blijft in de originele vraagafbeelding.</p></div><div class="analysis-closed-count" ${question.question_type === 'gesloten' ? '' : 'hidden'}><div class="analysis-options-heading"><div><p>Controleer de antwoordwaarden aan de hand van de vraagafbeelding.</p></div><div class="analysis-option-heading-actions"><button type="button" class="quiet" data-option-add-text="${number}">Alternatief toevoegen</button></div></div><div data-option-list ${question.question_type === 'gesloten' ? '' : 'hidden'}></div></div>
 
           </section>
