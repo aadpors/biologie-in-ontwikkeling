@@ -381,3 +381,10 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Actions-run `50154141493` op head `722bb46d` faalde alleen in learner-test. De SQL-migratie bevatte de juiste RLS-expressie; de testregex miste de sluitende haak na `auth.jwt()` en matchte daardoor de geldige expressie niet.
 - Regex in `tests/learner-profiles-test.mjs` gecorrigeerd in commit `48ecd8efc9002c89ff8a1d694f1977680070f3cc`. Dit is opnieuw een testassertiecorrectie; geen applicatiecode of migratie gewijzigd.
 - Nieuwe CI op deze branch-head moet nog worden gecontroleerd. PR #69 blijft draft; `main` en productie-Supabase ongemoeid. Auth/RLS/cloud E2E blijft open.
+
+
+## CI vervolg: verouderde activatietoken assertion — 17 december 2026
+
+- Run `50156974076` op commit `2746b4ea` faalde in learner-regressietest; de overige sitevalidatie, oefensetvalidatie en browser-/praktijktests slaagden.
+- De assertion eiste letterlijk `learnerActivationToken=0`, terwijl de bron de tokenincrement als `++learnerActivationToken` gebruikt. De test checkt nu alleen dat de generatie-token aanwezig is; de daaropvolgende assertions controleren de increment en stale-activation guards.
+- Testfix commit `33c7fa023f287801179b9ac3656fbe909b8dc807`. CI opnieuw controleren. Geen productcode, SQL of productieconfiguratie gewijzigd; PR #69 blijft draft en Auth/RLS/cloud E2E is nog niet uitgevoerd.
