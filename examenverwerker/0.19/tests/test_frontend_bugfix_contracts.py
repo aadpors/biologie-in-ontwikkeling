@@ -564,6 +564,14 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("status.uploaded_bytes", js)
         self.assertIn(".sync-progress progress", css)
 
+    def test_erratum_score_override_is_shown_as_scoring_rule_not_exclusion(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn("item.action === 'score_override'", js)
+        self.assertIn("altijd ${item.score_points} scorepunten toekennen", js)
+        self.assertIn("Dit is geen vraaguitsluiting.", js)
+        self.assertIn("item.action === 'uitsluiten'", js)
+
+
 if __name__ == "__main__":
     unittest.main()
 
