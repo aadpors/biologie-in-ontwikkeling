@@ -111,3 +111,10 @@ De oorspronkelijke PDF, het oorspronkelijke CV en de vraagfragmenten blijven ong
 - Versie in `examenverwerker/__init__.py`, beheerpagina en README moeten alle `0.21.2` tonen.
 - Het ZIP-bestand moet na download worden gecontroleerd op startbestanden/updater en op afwezigheid van database, examendata, synchronisatieconfiguratie en tokens.
 - De beheerpagina en automatische updatewijzigingen blijven onderdeel van draft PR #73; dit zijn geen live-wijzigingen zolang de PR niet is gemerged en gedeployed.
+
+## Vrijgavevalidatie 0.21.2 — 17 december 2026
+
+- PR #75 is samengevoegd naar `main`; mergecommit: `c07fe155ff4b5579c615de3885dfa2ff497a3774`.
+- De vaste updatebranch is naar exact die mergecommit verplaatst.
+- Op de PR-commit slaagden de 498 Python-tests, JavaScript-controle, echte VWO-examendiagnose, beheerbrowser, homepagebrowser, practicebrowser en browser-practical.
+- De Windows-upgradejob wordt uitsluitend op de vaste releasebranch uitgevoerd. Daarom start na deze handoverwijziging een branch-pushbuild die ook de Windows-startcontrole en portable ZIP-build uitvoert.
