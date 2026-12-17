@@ -603,20 +603,6 @@ const classifiedQuestionCount = questions.filter(question => question.classifica
 const unclassifiedQuestionCount = questions.filter(question => question.classification.status !== "classified").length;
 assert.equal(unclassifiedQuestionCount, 0, "Een gepubliceerd examen bevat vragen zonder rubricering");
 const closedInteractions = questions.filter(question => question.interactionType === "gesloten");
-const closedInteractionsWithoutForms = closedInteractions.filter(question => !question.closedAnswerForm);
-if (closedInteractionsWithoutForms.length) {
-  console.error("Gesloten publicatievragen zonder brongecontroleerde antwoordvorm:", JSON.stringify(
-    closedInteractionsWithoutForms.map(question => ({
-      id: question.id,
-      questionType: question.questionType,
-      answerKind: question.answerKind,
-      optionCount: question.options?.length || 0,
-      options: (question.options || []).map(option => ({letter: option.letter, text: option.text || ""}))
-    })),
-    null,
-    2
-  ));
-}
 assert.equal(closedInteractions.filter(question => question.closedAnswerForm).length, closedInteractions.length,
   "Alle gesloten antwoordvormen moeten brongecontroleerd zijn");
 assert.equal(questions.filter(question => question.questionImages.length === 1).length, questions.length,
