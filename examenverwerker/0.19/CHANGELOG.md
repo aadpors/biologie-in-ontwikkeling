@@ -1,3 +1,14 @@
+# Examenverwerker 0.21.2 — gesloten antwoordvormen als tekstvelden
+
+## 0.21.2 — gesloten antwoordvormen gescheiden van meerkeuze
+
+- Gesloten vragen gebruiken nu een eigen lijst met gewone tekstwaarden. Het bewerkingsscherm toont bijvoorbeeld **Gesloten antwoordvorm:** `[ juist ] [ onjuist ]`, zonder kunstmatige A/B-labels.
+- De antwoordwaarden zijn afzonderlijk toe te voegen, te verwijderen en te wijzigen. Alle gesloten antwoordvormen gebruiken dezelfde invoerwijze: juist/onjuist, stijgen/dalen, ja/nee, wel/niet, aangeboren/verworven en meer.
+- De opslag houdt gesloten antwoordwaarden en meerkeuzelabels uit elkaar. Een gesloten vraag wordt niet als een lijst letteropties opgeslagen; echte meerkeuzevragen blijven de huidige A–Z-labels en de bestaande laatste-letterinvoer gebruiken.
+- Bestaande concepten en afgeronde 0.21.1-reviews worden bij het heropenen gemigreerd: oude gesloten A/B-tekstvelden worden gewone waarden. Handmatig aangepaste antwoordwaarden en hun reviewstatus blijven behouden.
+- De reviewstatus voor gesloten tekstwaarden staat los van de reviewstatus voor meerkeuzeopties. Een wijziging in het ene type kan de herkenning of opgeslagen controle van het andere type niet blokkeren.
+- De knoppen voor toevoegen/verwijderen slaan direct op; gewijzigde tekstvelden blijven via de bestaande autosave werken.
+
 # Examenverwerker 0.21.1 — correcties op gesloten vragen en stap 5
 
 ## 0.21.1 — gesloten categorieën en betrouwbare reviewopslag
