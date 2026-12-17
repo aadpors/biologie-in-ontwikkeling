@@ -13,7 +13,7 @@
       "eindcontrole": 16,
       "erratum": 1,
       "metadata": 17,
-      "opgaven_analyse": 16,
+      "opgaven_analyse": 17,
       "opgaven_fragments": 17,
       "opgaven_starts": 17,
       "publicatie": 16,
@@ -22,8 +22,8 @@
       "snippets": 16,
       "supplement_fragments": 16,
       "supplement_starts": 16,
-      "uitwerk_fragments": 16,
-      "uitwerk_starts": 16
+      "uitwerk_fragments": 17,
+      "uitwerk_starts": 17
     }
   },
   "feedback_summary": {
