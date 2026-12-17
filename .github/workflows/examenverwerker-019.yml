@@ -1,4 +1,4 @@
-# CI voor Examenverwerker 0.20-kandidaat (bronmap 0.19 blijft voor portable compatibiliteit).
+# CI en portable releasebuild voor Examenverwerker 0.21. De bronmap 0.19 blijft voor Windows-upgradecompatibiliteit.
 #
 # De workflow draait bij wijzigingen aan deze versie-map en bewaakt zowel
 # de vaste ontwikkelbranch als main; fouten in de ontwikkelbranch worden zo
@@ -8,7 +8,7 @@
 # de Python-backend als de browsercode. De Windows-job start bovendien de
 # echte start-test.bat, zodat niet alleen losse Python-tests maar ook de
 # portable Windows-startprocedure wordt gecontroleerd.
-name: Examenverwerker 0.20
+name: Examenverwerker 0.21
 
 on:
   pull_request:
@@ -22,13 +22,14 @@ on:
   push:
     branches:
       - main
+      - bouw/examenverwerker-0.21-erratum-score
     paths:
       - 'examenverwerker/0.19/**'
       - '.github/workflows/examenverwerker-019.yml'
   workflow_dispatch:
 
 concurrency:
-  group: examenverwerker-019-${{ github.event.pull_request.number || github.ref }}
+  group: examenverwerker-021-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -96,7 +97,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: examenverwerker-019-diagnostics
+          name: examenverwerker-021-diagnostics
           path: ${{ runner.temp }}/exam-diagnostic/
           if-no-files-found: warn
           retention-days: 7
