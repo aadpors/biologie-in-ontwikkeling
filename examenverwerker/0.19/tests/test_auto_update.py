@@ -14,6 +14,7 @@ from examenverwerker.auto_update import (
     _is_managed_program_file,
     _remote_files,
     _safe_destination,
+    _version_from_bytes,
     check_and_apply,
     rollback_latest,
     resume_auto_updates,
@@ -80,6 +81,25 @@ class AutomaticUpdateTests(unittest.TestCase):
             self.assertTrue(result["updated"])
             self.assertEqual(version_path.read_bytes(), new_remote)
             download.assert_called_once()
+
+    def test_semantic_version_parser_reads_the_application_version(self):
+        self.assertEqual(
+            _version_from_bytes(b'__version__ = "0.21.0"\\n', "test"),
+            (0, 21, 0),
+        )
+
+    def test_start_scripts_refresh_updater_before_running_it(self):
+        root = Path(__file__).resolve().parents[1]
+        release_branch = "bouw/examenverwerker-0.21-erratum-score"
+        for filename in ("start.bat", "start.ps1"):
+            with self.subTest(filename=filename):
+                content = (root / filename).read_text(encoding="utf-8")
+                self.assertIn(release_branch, content)
+                self.assertIn("auto_update.bootstrap.tmp", content)
+                self.assertIn("auto_update.py", content)
+                # Een oude updater wordt niet meer uitgevoerd wanneer de
+                # bootstrapdownload van de releasebranch mislukt.
+                self.assertIn("bestaande programmaversie blijft behouden", content.lower())
 
     def test_browser_runtime_modules_survive_program_rollback(self):
         self.assertIn("examenverwerker/launcher.py", ROLLBACK_BOOTSTRAP_FILES)
