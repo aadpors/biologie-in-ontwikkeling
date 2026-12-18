@@ -29,8 +29,9 @@ export function createClient() {
     functions: {
       invoke: async (name, { body } = {}) => {
         if (name === "bioscope-learner-accounts") {
-          const code = "ABCD234567";
-          const user = { id: "learner-" + (++nextId), email: code.toLowerCase() + "@learners.bioscope.invalid", pin: body.pin, app_metadata: { bioscope_account_type: "learner" }, is_anonymous: false };
+          const userId = ++nextId;
+          const code = ["ABCD234567", "ABCD234568"][userId - 1] || "ABCD234569";
+          const user = { id: "learner-" + userId, email: code.toLowerCase() + "@learners.bioscope.invalid", pin: body.pin, app_metadata: { bioscope_account_type: "learner" }, is_anonymous: false };
           profiles.set(user.id, user);
           currentUser = user;
           return result({ learner_code: code });
@@ -105,6 +106,21 @@ export function createClient() {
 
     await page.locator("#signOutLearner").click();
     await answerInput.evaluate(el => { el.value = ""; });
+
+    // A second learner on the same browser must not inherit the first learner's answer.
+    await page.locator("#showCreateLearner").click();
+    await page.locator("#createLearnerPin").fill("58391726");
+    await page.locator("#confirmLearnerPin").fill("58391726");
+    await page.locator("#createLearnerSubmit").click();
+    await page.locator("#learnerSignedIn").waitFor({ state: "visible" });
+    await page.waitForFunction(() => /Voortgang is gesynchroniseerd/i.test(document.querySelector("#learnerAccountStatus")?.innerText || ""));
+    const secondLearnerCode = await page.locator("#createdLearnerCode").innerText();
+    assert.equal(secondLearnerCode, "ABCD234568");
+    const secondLearnerAnswer = page.locator("#contextStage [data-question-id=\"" + questionId + "\"] [data-response]");
+    await secondLearnerAnswer.waitFor({ state: "visible" });
+    assert.equal(await secondLearnerAnswer.inputValue(), "", "A second learner must not inherit the first learner's local or cloud answer");
+
+    await page.locator("#signOutLearner").click();
     await page.locator("#showLoginLearner").click();
     await page.locator("#loginLearnerCode").fill("abcd234567");
     await page.locator("#loginLearnerPin").fill("49381726");
@@ -121,7 +137,21 @@ export function createClient() {
     await page.locator("#showLoginLearner").waitFor({ state: "visible" });
     assert.match(await page.locator("#learnerAccountStatus").innerText(), /definitief verwijderd/i);
     assert.equal(await page.locator("#learnerSignedIn").isVisible(), false, "Deleted account must no longer appear active");
-    assert.deepEqual(errors, [], "Learner account lifecycle must not throw browser errors");
+
+    // Deleting learner one must not delete learner two or make its profile inaccessible.
+    await page.locator("#showLoginLearner").click();
+    await page.locator("#loginLearnerCode").fill(secondLearnerCode);
+    await page.locator("#loginLearnerPin").fill("58391726");
+    await page.locator("#loginLearnerSubmit").click();
+    await page.locator("#learnerSignedIn").waitFor({ state: "visible" });
+    await page.waitForFunction(() => /Voortgang is gesynchroniseerd/i.test(document.querySelector("#learnerAccountStatus")?.innerText || ""));
+    const remainingLearnerAnswer = page.locator("#contextStage [data-question-id=\"" + questionId + "\"] [data-response]");
+    await remainingLearnerAnswer.waitFor({ state: "visible" });
+    assert.equal(await remainingLearnerAnswer.inputValue(), "", "The second learner must remain separate after the first learner is deleted");
+    await page.locator("#deleteLearnerAccount").click();
+    await page.locator("#showLoginLearner").waitFor({ state: "visible" });
+
+    assert.deepEqual(errors, [], "Learner account lifecycle and same-browser account isolation must not throw browser errors");
   } finally {
     await browser.close();
   }
