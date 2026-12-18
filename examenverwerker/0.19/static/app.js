@@ -1024,7 +1024,7 @@ async function renderRubricStage() {
     panel.innerHTML =
       '<p class="eyebrow">FASE 8 · AUTOMATISCHE AI-RUBRICERING</p>' +
       '<h2>Curriculumkoppelingen</h2>' +
-      '<p class="lead">Alle vragen zijn automatisch inhoudelijk vergeleken. Handmatige vraag-voor-vraagcontrole is geen voorwaarde voor afronding of publicatie.</p>' +
+      '<p class="lead">Alle vragen zijn automatisch inhoudelijk vergeleken met het huidige programma en met de volledige set van alle 45 eindtermen ET1–ET45 uit het toekomstige SLO-programma. Handmatige vraag-voor-vraagcontrole is geen voorwaarde voor afronding of publicatie.</p>' +
       '<div class="notice"><strong>AI-rubricering afgerond</strong><br>' +
       rows.length + ' vragen · ' + currentCount + ' koppelingen met het huidige programma' +
       (result.future_programme ? ' · ' + futureCount + ' koppelingen met het toekomstige programma' : '') +
