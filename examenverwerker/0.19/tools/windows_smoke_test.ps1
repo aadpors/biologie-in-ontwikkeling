@@ -27,7 +27,7 @@ Remove-Item -Force $stdoutLog, $stderrLog -ErrorAction SilentlyContinue
 
 # Parse ook de handmatige rollback-/hervatscripts zonder ze uit te voeren.
 # Zo wordt syntaxfoutencontrole onderdeel van de Windows-CI.
-foreach ($scriptName in @('rollback-latest.ps1', 'resume-auto-updates.ps1', 'start.ps1', 'setup-ai-rubricering.ps1')) {
+foreach ($scriptName in @('rollback-latest.ps1', 'resume-auto-updates.ps1', 'start.ps1')) {
     $scriptPath = Join-Path $appRoot $scriptName
     if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) {
         throw "Beheerscript ontbreekt: $scriptPath"
@@ -88,11 +88,10 @@ $originalVersionSource = $versionSource
 $env:EXAMENVERWERKER_NO_BROWSER = '1'
 $env:EXAMENVERWERKER_DATA = $testData
 Remove-Item Env:EXAMENVERWERKER_SKIP_AUTO_UPDATE -ErrorAction SilentlyContinue
-# Test de startintegratie zonder Ollama/model op de gedeelde Windows-runner te installeren.
 try {
-    # Simuleer een al bestaande 0.20-installatie. start.bat moet vóór het
-    # starten van de server automatisch de 0.21-updater bootstrap ophalen,
-    # 0.21.0 installeren en pas daarna de nieuwe applicatie starten.
+    # Simuleer een al bestaande 0.20-installatie. start.bat haalt de
+    # 0.21-updater bootstrap op, werkt programmabestanden bij en start daarna
+    # de server zonder een lokale AI-engine te installeren.
     $olderVersionSource = $originalVersionSource.Replace(
         '__version__ = "' + $expectedVersion + '"',
         '__version__ = "0.20.0"'
@@ -153,10 +152,6 @@ try {
     $updatedUpdater = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\auto_update.py') -Raw -Encoding UTF8
     if ($updatedUpdater -match 'ai_setup\s*=\s*root.*setup-ai-rubricering|subprocess\.run\(.*setup-ai-rubricering') {
         throw 'De bijgewerkte updater voert nog lokale AI-installatie uit.'
-    }
-    $updatedUpdater = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\auto_update.py') -Raw -Encoding UTF8
-    if (($updatedUpdater -notlike '*setup-ai-rubricering.ps1*') -or ($updatedUpdater -notlike '*subprocess.run*')) {
-        throw 'De bijgewerkte updater voert het lokale AI-installatiescript niet direct na de programmaupdate uit.'
     }
     if ($startupOutput -notmatch 'Automatische update toegepast:') {
         throw "start.bat heeft de server gestart, maar de automatische upgrade van 0.20.0 naar $expectedVersion is niet aantoonbaar uitgevoerd. STDOUT:`n$startupOutput"
