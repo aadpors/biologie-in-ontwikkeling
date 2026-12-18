@@ -53,7 +53,7 @@ def _chat(messages):
         "stream": False,
         "max_tokens": 5000,
         "response_format": {"type": "json_object"},
-        "options": {"temperature": 0, "num_ctx": 8192},
+        "options": {"temperature": 0, "num_ctx": 16384},
     }
     headers = {"Content-Type": "application/json", "Accept": "application/json"}
     if cfg["api_key"]:
@@ -333,7 +333,7 @@ def rubricate_exam_questions(*, questions, answers, config, contexts=None):
                     "endterm_label": future_matches[0]["endterm_label"] if future_matches else None,
                     "subdomain_code": future_matches[0]["subdomain_code"] if future_matches else None,
                     "subdomain": future_matches[0]["subdomain"] if future_matches else None,
-                    "reason": no_match_reason, "source": future.get("id"), "reviewed": True,
+                    "reason": no_match_reason[:1000], "source": future.get("id"), "reviewed": True,
                 }
             try:
                 overall = max(0.0, min(1.0, float(model_item.get("overall_confidence", 0))))
@@ -348,7 +348,7 @@ def rubricate_exam_questions(*, questions, answers, config, contexts=None):
                 "current_programme": {
                     "status": "mapped" if current_matches else "no_direct_match",
                     "matches": current_matches,
-                    "reason": current_no_match_reason,
+                    "reason": current_no_match_reason[:1000],
                     "source": current.get("id"),
                     "reviewed": True,
                 },
