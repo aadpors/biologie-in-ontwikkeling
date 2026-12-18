@@ -1,6 +1,7 @@
 """Regression tests for local AI exam curriculum rubricering."""
 
 import json
+import os
 import unittest
 from unittest.mock import patch
 
@@ -215,6 +216,15 @@ class RubriceringAITests(unittest.TestCase):
         self.assertEqual(programme_hash, same_programme_hash)
         self.assertEqual(question_hash, same_question_hash)
         self.assertNotEqual(programme_hash, changed_programme_hash)
+
+        with patch.dict(
+            os.environ,
+            {"EXAMENVERWERKER_AI_ENDPOINT": "http://127.0.0.1:9999/v1/chat/completions"},
+        ):
+            _, changed_provider_hash = rubricering_ai.rubricering_fingerprints(
+                config, question_payload(), []
+            )
+        self.assertNotEqual(programme_hash, changed_provider_hash)
 
 
 if __name__ == "__main__":
