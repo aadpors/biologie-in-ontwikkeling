@@ -271300,7 +271300,43 @@
           "status": "pending"
         },
         "cv_aanvulling": {
-          "status": "pending"
+          "status": "complete",
+          "evidence": {
+            "document_sha256": "74f4c28a2c24502796a4a11d07f62d554c70a13135c9cd2f29d0604be574bb2c",
+            "fragments": [
+              {
+                "selection_id": "auto-vraag-22-1",
+                "question_numbers": [
+                  22
+                ],
+                "action": "vervangen",
+                "score_overrides": [],
+                "reviewed": true
+              },
+              {
+                "selection_id": "auto-vraag-25-2",
+                "question_numbers": [
+                  25
+                ],
+                "action": "vervangen",
+                "score_overrides": [],
+                "reviewed": true
+              },
+              {
+                "selection_id": "auto-vraag-29-3",
+                "question_numbers": [
+                  29
+                ],
+                "action": "vervangen",
+                "score_overrides": [],
+                "reviewed": true
+              }
+            ],
+            "reviewed_count": 3,
+            "fragment_count": 3,
+            "reviewed_all_fragments": true,
+            "reviewed": true
+          }
         },
         "cv_fragments": {
           "status": "complete",
@@ -293215,8 +293251,9 @@
           }
         }
       },
-      "reviewed_step_count": 10,
+      "reviewed_step_count": 11,
       "reviewed_steps": [
+        "cv_aanvulling",
         "cv_fragments",
         "cv_starts",
         "erratum",
