@@ -58,7 +58,7 @@ Iedere koppeling bevat een inhoudelijke reden, een concrete aanwijzing uit de ex
 
 **Eenmalige installatie van de lokale AI-motor:** open vanuit de rubriceringsstap de link naar het installatiescript en voer het gedownloade PowerShell-script uit. Het installeert Ollama en downloadt het model. Daarna kan de applicatie de AI-rubricering zonder betaalde API-sleutel uitvoeren.
 
-Een wijziging in vraagtekst, context, antwoordmodel, programma-inhoud of AI-model activeert een nieuwe analyse. De applicatie controleert daarnaast de bestaande verwerkte examens in de lokale bibliotheek en herbeoordeelt alle dossiers waarvoor de inhoudelijke bronstappen beschikbaar zijn. Oudere rubricering wordt bij een herbeoordeling als historie behouden. Een gewijzigde koppeling maakt downstream-controles ongeldig zodat publicatie niet op verouderde evidence kan steunen.
+Een wijziging in vraagtekst, context, antwoordmodel, programma-inhoud of AI-model activeert een nieuwe analyse. Zodra de examenbibliotheek wordt geopend en de AI-motor beschikbaar is, controleert de applicatie automatisch alle bestaande verwerkte havo-/vwo-examens in de lokale bibliotheek. Dossiers met afgeronde bronstappen worden zelfstandig opnieuw gerubriceerd; examendossiers die later worden afgerond, worden bij een volgende scan meegenomen. Oudere rubricering wordt bij een herbeoordeling als historie behouden. Een gewijzigde koppeling maakt downstream-controles ongeldig zodat publicatie niet op verouderde evidence kan steunen.
 
 ## Automatische publicatie naar de BioScope-examenoefenmodule
 
