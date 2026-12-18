@@ -159,7 +159,7 @@ export function createClient() {
     // the learner interface even though the cloud progress query fails.
     await page.reload({ waitUntil: "networkidle" });
     await page.locator("#learnerSignedIn").waitFor({ state: "visible" });
-    const restoredOfflineInput = page.locator("#contextStage [data-question-id=\\" + questionId + "\\"] [data-response]");
+    const restoredOfflineInput = page.locator('#contextStage [data-question-id="' + questionId + '"] [data-response]');
     await restoredOfflineInput.waitFor({ state: "visible" });
     assert.equal(await restoredOfflineInput.inputValue(), offlineAnswer,
       "A page reload while offline must restore the pending answer from local storage");
