@@ -223,7 +223,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
 "use strict";
 const supabase=createClient("https://xhlkjruauimxrjyvqiac.supabase.co","sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",{auth:{storageKey:"bioscope-learner-auth",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
-let learnerSession=false,learnerUserId=null,learnerSyncTimers=new Map();
+let learnerSession=false,learnerUserId=null,learnerSyncTimers=new Map(),learnerActivationToken=0,learnerAuthFlowBusy=false;
 let learnerPendingStorageFailed=false;
 function saveLearnerPending(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{learnerPendingStorageFailed=true;return false;}}
 const DATA_FILE = "exam-data/bioscope-examenoefenen.json";
