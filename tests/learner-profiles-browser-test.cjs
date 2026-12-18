@@ -9,6 +9,7 @@ const mockModule = `
 const profiles = new Map();
 const progress = new Map();
 globalThis.__bioscopeMockProgress = progress;
+globalThis.__bioscopeMockProfiles = profiles;
 let currentUser = null;
 let nextId = 0;
 const userForEmail = email => [...profiles.values()].find(user => user.email === email) || null;
