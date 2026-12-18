@@ -838,12 +838,11 @@ class IntegratedReviewTests(unittest.TestCase):
         app_js = (
             Path(main.__file__).resolve().parents[1] / "static" / "app.js"
         ).read_text(encoding="utf-8")
-        self.assertIn("alle 45 eindtermen", app_js)
-        self.assertIn("Toekomstig examenprogramma", app_js)
-        self.assertIn("Handmatige vraag-voor-vraagcontrole is geen voorwaarde", app_js)
-        self.assertNotIn("term.allocation", app_js)
-        self.assertNotIn("Nieuwe CE- of SE-CE-eindterm", app_js)
-        self.assertNotIn("Geen directe koppeling aan een nieuwe CE-eindterm", app_js)
+        # De volledige curriculumtaxonomie wordt server-side getest.
+        # De rubriceringsinterface zelf hoort niet meer in de lokale app:
+        # rubricering vindt na GitHub-publicatie buiten deze workflow plaats.
+        self.assertNotIn("rubricering", app_js.lower())
+        self.assertNotIn("renderRubricStage", app_js)
 
     def test_cv_fragment_review_uses_the_same_stitched_pagewide_workspace(self):
         """Stap 8 gebruikt dezelfde lange, paginabrede selectie als stap 3 en 6."""
