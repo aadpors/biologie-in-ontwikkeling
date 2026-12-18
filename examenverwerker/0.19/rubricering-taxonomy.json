@@ -812,173 +812,6 @@
       }
     },
     "vwo": {
-      "2021": {
-        "source": "CvTE, Syllabus centraal examen biologie vwo 2021, versie 2 (juni 2019). De BioScope-thema- en conceptkoppelingen gebruiken de bestaande docentgecontroleerde vwo-kruistabel, gespiegeld aan de officiële CE-subdomeinen voor 2021.",
-        "source_url": "https://www.examenblad.nl/system/files/2019/syllabi/biologie_2_versie_vwo_2021.pdf",
-        "source_note": "De officiële CE/SE-verdeling in de syllabi 2021 en 2023 is gelijk: domein A (Vaardigheden) en de CE-subdomeinen B1, B2, B3, B4, B5, B8, C1, C3, D1, D2, D5, E3, F1 en F2. De bestaande, docentgecontroleerde BioScope-thema-/conceptkruistabel wordt daarom expliciet voor vwo 2021 beschikbaar gemaakt; er wordt geen toekomstige of niet-vastgestelde taxonomie op dit historische examen toegepast.",
-        "endterms": [
-          {
-            "code": "A5",
-            "title": "Onderzoeken",
-            "label": "A5 · Onderzoeken",
-            "concepts": [
-              "Onderzoeken"
-            ],
-            "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
-          },
-          {
-            "code": "A8",
-            "title": "Natuurwetenschappelijk instrumentarium",
-            "label": "A8 · Natuurwetenschappelijk instrumentarium",
-            "concepts": [
-              "Natuurwetenschappelijk instrumentarium"
-            ],
-            "suggestedTheme": "Biologische vaardigheden",
-            "systemConcept": "Vaardigheden"
-          },
-          {
-            "code": "B1",
-            "title": "Eiwitsynthese",
-            "label": "B1 · Eiwitsynthese",
-            "concepts": [
-              "Eiwitsynthese"
-            ],
-            "suggestedTheme": "Cellen en celprocessen",
-            "systemConcept": "Zelfregulatie"
-          },
-          {
-            "code": "B2",
-            "title": "Stofwisseling van de cel",
-            "label": "B2 · Stofwisseling van de cel",
-            "concepts": [
-              "Stofwisseling van de cel"
-            ],
-            "suggestedTheme": "Stofwisseling en energie",
-            "systemConcept": "Zelfregulatie"
-          },
-          {
-            "code": "B3",
-            "title": "Stofwisseling van het organisme",
-            "label": "B3 · Stofwisseling van het organisme",
-            "concepts": [
-              "Stofwisseling van het organisme"
-            ],
-            "suggestedTheme": "Stofwisseling en transport",
-            "systemConcept": "Zelfregulatie"
-          },
-          {
-            "code": "B4",
-            "title": "Zelfregulatie van het organisme",
-            "label": "B4 · Zelfregulatie van het organisme",
-            "concepts": [
-              "Zelfregulatie van het organisme"
-            ],
-            "suggestedTheme": "Regeling en homeostase",
-            "systemConcept": "Zelfregulatie"
-          },
-          {
-            "code": "B5",
-            "title": "Afweer van het organisme",
-            "label": "B5 · Afweer van het organisme",
-            "concepts": [
-              "Afweer van het organisme"
-            ],
-            "suggestedTheme": "Afweer en bescherming",
-            "systemConcept": "Zelfregulatie"
-          },
-          {
-            "code": "B8",
-            "title": "Regulatie van ecosystemen",
-            "label": "B8 · Regulatie van ecosystemen",
-            "concepts": [
-              "Regulatie van ecosystemen"
-            ],
-            "suggestedTheme": "Ecologie en ecosystemen",
-            "systemConcept": "Zelfregulatie"
-          },
-          {
-            "code": "C1",
-            "title": "Zelforganisatie van cellen",
-            "label": "C1 · Zelforganisatie van cellen",
-            "concepts": [
-              "Zelforganisatie van cellen"
-            ],
-            "suggestedTheme": "Cellen en celprocessen",
-            "systemConcept": "Zelforganisatie"
-          },
-          {
-            "code": "C3",
-            "title": "Zelforganisatie van ecosystemen",
-            "label": "C3 · Zelforganisatie van ecosystemen",
-            "concepts": [
-              "Zelforganisatie van ecosystemen"
-            ],
-            "suggestedTheme": "Ecologie en ecosystemen",
-            "systemConcept": "Zelforganisatie"
-          },
-          {
-            "code": "D1",
-            "title": "Moleculaire interactie",
-            "label": "D1 · Moleculaire interactie",
-            "concepts": [
-              "Moleculaire interactie"
-            ],
-            "suggestedTheme": "Cellen en celprocessen",
-            "systemConcept": "Interactie"
-          },
-          {
-            "code": "D2",
-            "title": "Cellulaire interactie",
-            "label": "D2 · Cellulaire interactie",
-            "concepts": [
-              "Cellulaire interactie"
-            ],
-            "suggestedTheme": "Cellen en celprocessen",
-            "systemConcept": "Interactie"
-          },
-          {
-            "code": "D5",
-            "title": "Interactie in ecosystemen",
-            "label": "D5 · Interactie in ecosystemen",
-            "concepts": [
-              "Interactie in ecosystemen"
-            ],
-            "suggestedTheme": "Ecologie en ecosystemen",
-            "systemConcept": "Interactie"
-          },
-          {
-            "code": "E3",
-            "title": "Voortplanting van het organisme",
-            "label": "E3 · Voortplanting van het organisme",
-            "concepts": [
-              "Voortplanting van het organisme"
-            ],
-            "suggestedTheme": "Erfelijkheid en voortplanting",
-            "systemConcept": "Reproductie"
-          },
-          {
-            "code": "F1",
-            "title": "Selectie",
-            "label": "F1 · Selectie",
-            "concepts": [
-              "Selectie"
-            ],
-            "suggestedTheme": "Evolutie en erfelijkheid",
-            "systemConcept": "Evolutie"
-          },
-          {
-            "code": "F2",
-            "title": "Soortvorming",
-            "label": "F2 · Soortvorming",
-            "concepts": [
-              "Soortvorming"
-            ],
-            "suggestedTheme": "Evolutie en erfelijkheid",
-            "systemConcept": "Evolutie"
-          }
-        ]
-      },
       "2023": {
         "source": "Bestaande, docentgecontroleerde BioScope-rubricering 2023–2026",
         "endterms": [
@@ -1882,9 +1715,9 @@
     "havo": {
       "current": {
         "id": "havo-current-ce-2024",
-        "label": "Huidig examenprogramma havo (vanaf CE 2024)",
+        "label": "Huidig examenprogramma havo (CvTE-syllabus 2027, versie 2)",
         "status": "established",
-        "effective_from": "CE 2024",
+        "effective_from": "CE 2027",
         "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
         "source_url": "https://www.examenblad.nl/system/files/exam-document/2025-07/syllabus-biologie-havo-2027-versie-2.pdf",
         "endterms": [
@@ -2161,9 +1994,9 @@
       },
       "from2029": {
         "id": "slo-havo-concept-v2-2029",
-        "label": "Nieuw examenprogramma havo (concept, beoogde invoering 2029)",
+        "label": "Nieuw examenprogramma havo (concept, SLO-versie 2)",
         "status": "concept",
-        "intended_effective_from": "schooljaar 2029–2030",
+        "intended_effective_from": "na vaststelling door OCW; invoeringsdatum nog niet vastgesteld",
         "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
         "source_url": "https://www.slo.nl/publish/pages/22459/conceptexamenprogramma-biologie-havo-versie-2.pdf",
         "note": "Conceptversie 2; wordt beproefd en kan nog wijzigen. Alleen CE- en SE-CE-eindtermen zijn opgenomen omdat de bronexamens centrale examens zijn.",
@@ -2239,6 +2072,556 @@
             "allocation": "CE",
             "title": "De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme.",
             "label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B8 · CE)"
+          },
+          {
+            "id": "ET20",
+            "number": 20,
+            "subdomain_code": "C",
+            "subdomain": "Denkwijzen",
+            "allocation": "SE-CE",
+            "title": "De leerling redeneert met patronen.",
+            "label": "ET20 · De leerling redeneert met patronen. (C · SE-CE)"
+          },
+          {
+            "id": "ET21",
+            "number": 21,
+            "subdomain_code": "C",
+            "subdomain": "Denkwijzen",
+            "allocation": "SE-CE",
+            "title": "De leerling redeneert met oorzaak-gevolgrelaties.",
+            "label": "ET21 · De leerling redeneert met oorzaak-gevolgrelaties. (C · SE-CE)"
+          },
+          {
+            "id": "ET22",
+            "number": 22,
+            "subdomain_code": "C",
+            "subdomain": "Denkwijzen",
+            "allocation": "SE-CE",
+            "title": "De leerling redeneert met schaal, verhouding en hoeveelheid.",
+            "label": "ET22 · De leerling redeneert met schaal, verhouding en hoeveelheid. (C · SE-CE)"
+          },
+          {
+            "id": "ET23",
+            "number": 23,
+            "subdomain_code": "C",
+            "subdomain": "Denkwijzen",
+            "allocation": "SE-CE",
+            "title": "De leerling redeneert met systemen.",
+            "label": "ET23 · De leerling redeneert met systemen. (C · SE-CE)"
+          },
+          {
+            "id": "ET24",
+            "number": 24,
+            "subdomain_code": "C",
+            "subdomain": "Denkwijzen",
+            "allocation": "SE-CE",
+            "title": "De leerling redeneert met behoud, kringlopen en transport.",
+            "label": "ET24 · De leerling redeneert met behoud, kringlopen en transport. (C · SE-CE)"
+          },
+          {
+            "id": "ET25",
+            "number": 25,
+            "subdomain_code": "C",
+            "subdomain": "Denkwijzen",
+            "allocation": "SE-CE",
+            "title": "De leerling redeneert met de relaties tussen structuur, eigenschap en functie.",
+            "label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · SE-CE)"
+          },
+          {
+            "id": "ET26",
+            "number": 26,
+            "subdomain_code": "C",
+            "subdomain": "Denkwijzen",
+            "allocation": "SE-CE",
+            "title": "De leerling redeneert met stabiliteit en verandering.",
+            "label": "ET26 · De leerling redeneert met stabiliteit en verandering. (C · SE-CE)"
+          },
+          {
+            "id": "ET27",
+            "number": 27,
+            "subdomain_code": "C",
+            "subdomain": "Denkwijzen",
+            "allocation": "SE-CE",
+            "title": "De leerling redeneert vanuit een evolutionair perspectief over biologische verschijnselen.",
+            "label": "ET27 · De leerling redeneert vanuit een evolutionair perspectief over biologische verschijnselen. (C · SE-CE)"
+          },
+          {
+            "id": "ET31",
+            "number": 31,
+            "subdomain_code": "D2",
+            "subdomain": "Contexten",
+            "allocation": "SE-CE",
+            "title": "De leerling past concepten toe in contexten.",
+            "label": "ET31 · De leerling past concepten toe in contexten. (D2 · SE-CE)"
+          },
+          {
+            "id": "ET37",
+            "number": 37,
+            "subdomain_code": "E2",
+            "subdomain": "Werkwijzen",
+            "allocation": "SE-CE",
+            "title": "De leerling gebruikt natuurwetenschappelijke modellen en past ze aan.",
+            "label": "ET37 · De leerling gebruikt natuurwetenschappelijke modellen en past ze aan. (E2 · SE-CE)"
+          },
+          {
+            "id": "ET38",
+            "number": 38,
+            "subdomain_code": "E2",
+            "subdomain": "Werkwijzen",
+            "allocation": "SE-CE",
+            "title": "De leerling verwerkt en analyseert data.",
+            "label": "ET38 · De leerling verwerkt en analyseert data. (E2 · SE-CE)"
+          },
+          {
+            "id": "ET39",
+            "number": 39,
+            "subdomain_code": "E2",
+            "subdomain": "Werkwijzen",
+            "allocation": "SE-CE",
+            "title": "De leerling toont inzicht in verbanden tussen natuurwetenschappelijke grootheden.",
+            "label": "ET39 · De leerling toont inzicht in verbanden tussen natuurwetenschappelijke grootheden. (E2 · SE-CE)"
+          },
+          {
+            "id": "ET40",
+            "number": 40,
+            "subdomain_code": "E2",
+            "subdomain": "Werkwijzen",
+            "allocation": "SE-CE",
+            "title": "De leerling past wiskunde toe.",
+            "label": "ET40 · De leerling past wiskunde toe. (E2 · SE-CE)"
+          },
+          {
+            "id": "ET41",
+            "number": 41,
+            "subdomain_code": "E2",
+            "subdomain": "Werkwijzen",
+            "allocation": "SE-CE",
+            "title": "De leerling redeneert over natuurwetenschappelijke verklaringen.",
+            "label": "ET41 · De leerling redeneert over natuurwetenschappelijke verklaringen. (E2 · SE-CE)"
+          },
+          {
+            "id": "ET42",
+            "number": 42,
+            "subdomain_code": "E2",
+            "subdomain": "Werkwijzen",
+            "allocation": "SE-CE",
+            "title": "De leerling gebruikt en communiceert informatie.",
+            "label": "ET42 · De leerling gebruikt en communiceert informatie. (E2 · SE-CE)"
+          }
+        ]
+      }
+    },
+    "vwo": {
+      "current": {
+        "id": "vwo-current-ce-2027",
+        "label": "Huidig examenprogramma vwo (CvTE-syllabus 2027, versie 2)",
+        "status": "established",
+        "effective_from": "CE 2027",
+        "source": "CvTE, Syllabus biologie vwo 2027, versie 2 (juli 2025)",
+        "source_url": "https://www.examenblad.nl/system/files/exam-document/2025-07/syllabus-biologie-vwo-2027_versie-2.pdf",
+        "endterms": [
+          {
+            "code": "A1",
+            "title": "Informatievaardigheden",
+            "label": "A1 · Informatievaardigheden",
+            "concepts": [
+              "Informatievaardigheden"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A2",
+            "title": "Communiceren",
+            "label": "A2 · Communiceren",
+            "concepts": [
+              "Communiceren"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A3",
+            "title": "Reflecteren op leren",
+            "label": "A3 · Reflecteren op leren",
+            "concepts": [
+              "Reflecteren op leren"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A4",
+            "title": "Studie en beroep",
+            "label": "A4 · Studie en beroep",
+            "concepts": [
+              "Studie en beroep"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A5",
+            "title": "Onderzoeken",
+            "label": "A5 · Onderzoeken",
+            "concepts": [
+              "Onderzoeken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A6",
+            "title": "Ontwerpen",
+            "label": "A6 · Ontwerpen",
+            "concepts": [
+              "Ontwerpen"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A7",
+            "title": "Modelvorming",
+            "label": "A7 · Modelvorming",
+            "concepts": [
+              "Modelvorming"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A8",
+            "title": "Natuurwetenschappelijk instrumentarium",
+            "label": "A8 · Natuurwetenschappelijk instrumentarium",
+            "concepts": [
+              "Natuurwetenschappelijk instrumentarium"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A9",
+            "title": "Waarderen en oordelen",
+            "label": "A9 · Waarderen en oordelen",
+            "concepts": [
+              "Waarderen en oordelen"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A11",
+            "title": "Vorm-functie denken",
+            "label": "A11 · Vorm-functie denken",
+            "concepts": [
+              "Vorm-functie denken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A12",
+            "title": "Ecologisch denken",
+            "label": "A12 · Ecologisch denken",
+            "concepts": [
+              "Ecologisch denken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A13",
+            "title": "Evolutionair denken",
+            "label": "A13 · Evolutionair denken",
+            "concepts": [
+              "Evolutionair denken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A14",
+            "title": "Systeemdenken",
+            "label": "A14 · Systeemdenken",
+            "concepts": [
+              "Systeemdenken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A15",
+            "title": "Contexten",
+            "label": "A15 · Contexten",
+            "concepts": [
+              "Contexten"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A16",
+            "title": "Kennisontwikkeling en -toepassing",
+            "label": "A16 · Kennisontwikkeling en -toepassing",
+            "concepts": [
+              "Kennisontwikkeling en -toepassing"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "M1",
+            "title": "Eiwitsynthese",
+            "label": "M1 · Eiwitsynthese",
+            "concepts": [
+              "M1.1 DNA",
+              "M1.2 Eiwitsynthese"
+            ],
+            "suggestedTheme": "Erfelijkheid en cellen",
+            "systemConcept": "Reproductie"
+          },
+          {
+            "code": "M2",
+            "title": "Stofwisseling van de cel",
+            "label": "M2 · Stofwisseling van de cel",
+            "concepts": [
+              "M2.1 Homeostase",
+              "M2.2 Transport",
+              "M2.3 Assimilatie en dissimilatie"
+            ],
+            "suggestedTheme": "Stofwisseling en energie",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "M3",
+            "title": "Zelforganisatie van cellen",
+            "label": "M3 · Zelforganisatie van cellen",
+            "concepts": [
+              "M3.1 Genexpressie",
+              "M3.2 Celdifferentiatie"
+            ],
+            "suggestedTheme": "Cellen en celprocessen",
+            "systemConcept": "Zelforganisatie"
+          },
+          {
+            "code": "M4",
+            "title": "Moleculaire en cellulaire interactie",
+            "label": "M4 · Moleculaire en cellulaire interactie",
+            "concepts": [
+              "M4.1 Genregulatie",
+              "M4.2 Celcommunicatie"
+            ],
+            "suggestedTheme": "Cellen en celprocessen",
+            "systemConcept": "Interactie"
+          },
+          {
+            "code": "M7",
+            "title": "Reproductie van het organisme",
+            "label": "M7 · Reproductie van het organisme",
+            "concepts": [
+              "M7.1 Erfelijke eigenschap"
+            ],
+            "suggestedTheme": "Erfelijkheid en voortplanting",
+            "systemConcept": "Reproductie"
+          },
+          {
+            "code": "M8",
+            "title": "Selectie",
+            "label": "M8 · Selectie",
+            "concepts": [
+              "M8.1 DNA",
+              "M8.2 Mutatie",
+              "M8.3 Recombinatie",
+              "M8.4 Genetische variatie"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": "Evolutie"
+          },
+          {
+            "code": "O1",
+            "title": "Stofwisseling van het organisme",
+            "label": "O1 · Stofwisseling van het organisme",
+            "concepts": [
+              "O1.1 Orgaan",
+              "O1.2 Fotosynthese",
+              "O1.3 Ademhaling",
+              "O1.4 Vertering",
+              "O1.5 Uitscheiding",
+              "O1.6 Transport"
+            ],
+            "suggestedTheme": "Stofwisseling en transport",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "O2",
+            "title": "Zelfregulatie van het organisme",
+            "label": "O2 · Zelfregulatie van het organisme",
+            "concepts": [
+              "O2.1 Homeostase",
+              "O2.2 Hormonale regulatie",
+              "O2.3 Neurale regulatie"
+            ],
+            "suggestedTheme": "Regeling en homeostase",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "O3",
+            "title": "Afweer van het organisme",
+            "label": "O3 · Afweer van het organisme",
+            "concepts": [
+              "O3.1 Afweer"
+            ],
+            "suggestedTheme": "Afweer en bescherming",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "O9",
+            "title": "Reproductie van het organisme",
+            "label": "O9 · Reproductie van het organisme",
+            "concepts": [
+              "O9.1 Voortplanting"
+            ],
+            "suggestedTheme": "Voortplanting en ontwikkeling",
+            "systemConcept": "Reproductie"
+          },
+          {
+            "code": "P1",
+            "title": "Regulatie van ecosystemen",
+            "label": "P1 · Regulatie van ecosystemen",
+            "concepts": [
+              "P1.1 Energiestroom",
+              "P1.2 Kringloop",
+              "P1.3 Dynamiek en evenwicht"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "P2",
+            "title": "Zelforganisatie van ecosystemen",
+            "label": "P2 · Zelforganisatie van ecosystemen",
+            "concepts": [
+              "P2.1 Dynamiek en evenwicht"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": "Zelforganisatie"
+          },
+          {
+            "code": "P3",
+            "title": "Interactie in ecosystemen",
+            "label": "P3 · Interactie in ecosystemen",
+            "concepts": [
+              "P3.1 Voedselrelatie",
+              "P3.2 Duurzame ontwikkeling"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": "Interactie"
+          },
+          {
+            "code": "P4",
+            "title": "Soortvorming",
+            "label": "P4 · Soortvorming",
+            "concepts": [
+              "P4.1 Populatie",
+              "P4.2 Variatie",
+              "P4.3 Selectie",
+              "P4.4 Soortvorming"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": "Evolutie"
+          }
+        ]
+      },
+      "fromFuture": {
+        "id": "slo-vwo-concept-v2",
+        "label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
+        "status": "concept",
+        "intended_effective_from": "na vaststelling door OCW; invoeringsdatum nog niet vastgesteld",
+        "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
+        "source_url": "https://www.slo.nl/publish/pages/22463/conceptexamenprogramma-biologie-vwo-versie-2.pdf",
+        "note": "Conceptversie 2; wordt beproefd en kan nog wijzigen. Alleen CE- en SE-CE-eindtermen zijn opgenomen omdat de bronexamens centrale examens zijn.",
+        "endterms": [
+          {
+            "id": "ET5",
+            "number": 5,
+            "subdomain_code": "B1",
+            "subdomain": "Biodiversiteit en verbondenheid van leven",
+            "allocation": "SE-CE",
+            "title": "De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen.",
+            "label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · SE-CE)"
+          },
+          {
+            "id": "ET8",
+            "number": 8,
+            "subdomain_code": "B3",
+            "subdomain": "Cellen en meercellige organismen",
+            "allocation": "CE",
+            "title": "De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme.",
+            "label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B3 · CE)"
+          },
+          {
+            "id": "ET9",
+            "number": 9,
+            "subdomain_code": "B3",
+            "subdomain": "Cellen en meercellige organismen",
+            "allocation": "CE",
+            "title": "De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme.",
+            "label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B3 · CE)"
+          },
+          {
+            "id": "ET13",
+            "number": 13,
+            "subdomain_code": "B6",
+            "subdomain": "Erfelijkheid en voortbestaan van leven",
+            "allocation": "CE",
+            "title": "De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen.",
+            "label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B6 · CE)"
+          },
+          {
+            "id": "ET14",
+            "number": 14,
+            "subdomain_code": "B6",
+            "subdomain": "Erfelijkheid en voortbestaan van leven",
+            "allocation": "CE",
+            "title": "De leerling toont inzicht in de relatie tussen het verloop van de celcyclus en het doorgeven van erfelijk materiaal naar de volgende generatie van cellen en nakomelingen.",
+            "label": "ET14 · De leerling toont inzicht in de relatie tussen het verloop van de celcyclus en het doorgeven van erfelijk materiaal naar de volgende generatie van cellen en nakomelingen. (B6 · CE)"
+          },
+          {
+            "id": "ET15",
+            "number": 15,
+            "subdomain_code": "B6",
+            "subdomain": "Erfelijkheid en voortbestaan van leven",
+            "allocation": "CE",
+            "title": "De leerling toont inzicht in evolutionaire processen.",
+            "label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B6 · CE)"
+          },
+          {
+            "id": "ET16",
+            "number": 16,
+            "subdomain_code": "B7",
+            "subdomain": "Reageren op veranderingen",
+            "allocation": "SE-CE",
+            "title": "De leerling toont inzicht in de relatie tussen de werking en de functie van het afweersysteem bij de mens.",
+            "label": "ET16 · De leerling toont inzicht in de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B7 · SE-CE)"
+          },
+          {
+            "id": "ET18",
+            "number": 18,
+            "subdomain_code": "B9",
+            "subdomain": "Reageren op veranderingen",
+            "allocation": "CE",
+            "title": "De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme.",
+            "label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B9 · CE)"
+          },
+          {
+            "id": "ET19",
+            "number": 19,
+            "subdomain_code": "B9",
+            "subdomain": "Reageren op veranderingen",
+            "allocation": "CE",
+            "title": "De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme.",
+            "label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B9 · CE)"
           },
           {
             "id": "ET20",
