@@ -165,10 +165,10 @@ jobs:
           Remove-Item -Force (Join-Path $packageDirectory '.auto-update-state.json') -ErrorAction SilentlyContinue
           Remove-Item -Recurse -Force (Join-Path $packageDirectory '.auto-update-backup') -ErrorAction SilentlyContinue
           Remove-Item -Force (Join-Path $packageDirectory 'start-test.bat') -ErrorAction SilentlyContinue
+          Remove-Item -Force (Join-Path $packageDirectory 'setup-ai-rubricering.ps1') -ErrorAction SilentlyContinue
           $requiredFiles = @(
             'start.bat',
             'start.ps1',
-            'setup-ai-rubricering.ps1',
             'README.md',
             'requirements.txt',
             'rubricering-taxonomy.json',
