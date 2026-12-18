@@ -1,3 +1,15 @@
+# Examenverwerker 0.21.6 — automatische eerste installatie van de lokale AI-motor
+
+## 0.21.6 — Python, Ollama en Qwen3 8B in één startprocedure
+
+- Integreer de controle en installatie van Ollama en Qwen3 8B in de normale Windows-start via `start.bat` en `start.ps1`; een afzonderlijke handmatige installatiestap is normaal niet meer nodig.
+- Installeer Ollama zo nodig stil in de gebruikersomgeving via het exacte winget-pakket `Ollama.Ollama`; controleer daarna de lokale server en start die zo nodig.
+- Controleer de lokale Ollama-modellenlijst. Download `qwen3:8b` alleen als het model nog ontbreekt; latere starts downloaden het model niet opnieuw.
+- Laat de applicatie starten als de AI-installatie tijdelijk mislukt. Toon een waarschuwing en probeer de ontbrekende onderdelen bij een volgende start opnieuw.
+- Sla de lokale installatie over wanneer een eigen externe AI-endpoint is ingesteld of wanneer `EXAMENVERWERKER_SKIP_LOCAL_AI=1` is gezet.
+- Pas de Windows-rooktest aan zodat de startintegratie wordt getest zonder Ollama of het model van circa 5,2 GB in CI te downloaden. Controleer tevens de PowerShell-syntaxis en aanwezigheid van het installatiescript in het portable pakket.
+- Applicatieversie verhoogd naar 0.21.6.
+
 # Examenverwerker 0.21.5 — automatische AI-curriculumrubricering
 
 ## 0.21.5 — zelfstandige rubricering en automatische herbeoordeling
