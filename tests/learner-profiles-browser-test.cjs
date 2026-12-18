@@ -1,5 +1,5 @@
-import { chromium } from "playwright";
-import assert from "node:assert/strict";
+const { chromium } = require("playwright");
+const assert = require("node:assert/strict");
 
 const mockModule = `
 const profiles = new Map();
