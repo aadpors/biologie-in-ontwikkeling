@@ -12,12 +12,21 @@ globalThis.__bioscopeMockOffline = false;
 globalThis.__bioscopeMockProgress = progress;
 globalThis.__bioscopeMockProfiles = profiles;
 let currentUser = null;
+let authChangeCallback = null;
+globalThis.__bioscopeMockForceSignOut = () => {
+  currentUser = null;
+  authChangeCallback?.("SIGNED_OUT", null);
+};
 let nextId = 0;
 const userForEmail = email => [...profiles.values()].find(user => user.email === email) || null;
 const result = data => ({ data, error: null });
 export function createClient() {
   return {
     auth: {
+      onAuthStateChange: callback => {
+        authChangeCallback = callback;
+        return { data: { subscription: { unsubscribe() {} } } };
+      },
       getSession: async () => result({ session: currentUser ? { user: currentUser } : null }),
       getUser: async () => result({ user: currentUser }),
       signInWithPassword: async ({ email, password }) => {
@@ -26,7 +35,7 @@ export function createClient() {
         currentUser = user;
         return result({ user });
       },
-      signOut: async () => { currentUser = null; return result(null); }
+      signOut: async () => { currentUser = null; authChangeCallback?.("SIGNED_OUT", null); return result(null); }
     },
     functions: {
       invoke: async (name, { body } = {}) => {
@@ -139,6 +148,20 @@ export function createClient() {
       return globalThis.__bioscopeMockProgress.get(firstLearner.id).get(questionId)?.answer?.response;
     }, { questionId });
     assert.equal(retriedAnswer, offlineAnswer, "The pending answer must upload automatically after the online event without reloading");
+
+    // Simulate Supabase invalidating a learner session outside the page's
+    // explicit logout button (for example after refresh-token rejection).
+    await page.evaluate(() => globalThis.__bioscopeMockForceSignOut());
+    await page.locator("#learnerSignedIn").waitFor({ state: "hidden" });
+    assert.match(await page.locator("#learnerAccountStatus").innerText(), /aanmelding is beëindigd/i,
+      "A remote Auth sign-out must clear the active learner UI");
+    await page.locator("#showLoginLearner").click();
+    await page.locator("#loginLearnerCode").fill("abcd234567");
+    await page.locator("#loginLearnerPin").fill("49381726");
+    await page.locator("#loginLearnerSubmit").click();
+    await page.locator("#learnerSignedIn").waitFor({ state: "visible" });
+    await page.waitForFunction(() => /Voortgang is gesynchroniseerd/i.test(document.querySelector("#learnerAccountStatus")?.innerText || ""));
+
 
 
     await page.locator("#signOutLearner").click();
