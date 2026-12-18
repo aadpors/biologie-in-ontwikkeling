@@ -1,3 +1,14 @@
+# Examenverwerker 0.21.7 — betrouwbaarder starten van Ollama op Windows
+
+## 0.21.7 — automatisch herstel van een niet-bereikbare lokale AI-server
+
+- De Windows-bootstrap start eerst de officiële Ollama-achtergrondapp (`ollama app.exe --hide --fast-startup`) en controleert of de lokale API reageert.
+- Als de achtergrondapp niet beschikbaar is of de server niet start, blijft `ollama.exe serve` de terugvalroute voor oudere en standalone-installaties.
+- De AI-module kan de Windows-achtergrondapp ook tijdens gebruik automatisch opnieuw starten wanneer Ollama tussentijds niet meer bereikbaar is; de rubriceringsaanroep wordt daarna één keer opnieuw geprobeerd.
+- De bibliotheekcontrole start Ollama zo nodig zelfstandig voordat zij de aanwezigheid van `qwen3:8b` beoordeelt.
+- Voeg regressietests toe voor de keuze van de Windows-achtergrondstarter en de automatische herstart.
+- Applicatieversie verhoogd naar 0.21.7.
+
 # Examenverwerker 0.21.6 — automatische eerste installatie van de lokale AI-motor
 
 ## 0.21.6 — Python, Ollama en Qwen3 8B in één startprocedure
