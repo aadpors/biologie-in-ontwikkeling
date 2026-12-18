@@ -1016,7 +1016,7 @@ async function renderRubricStage() {
           <strong>Dubbele curriculumkoppeling</strong>
           <p><strong>Huidig:</strong> ${escapeHtml(result.current_programme?.label || 'Huidig examenprogramma')} — vastgesteld programma vanaf CE 2024. Bron: CvTE-syllabus 2027, versie 2.</p>
           <p><strong>Vanaf 2029:</strong> ${escapeHtml(future?.label || 'Nieuw examenprogramma')} — SLO-conceptversie 2 van maart 2026. Dit is nog een concept dat beproefd wordt, geen definitief vastgesteld examenprogramma.</p>
-          <p>De keuzelijst bevat alle 45 eindtermen uit het SLO-conceptprogramma. De huidige verdeling tussen SE en CE sluit geen eindtermen uit. Gebruik “Geen directe koppeling” wanneer een vraag niet inhoudelijk aan het nieuwe programma kan worden gekoppeld; motiveer dat dan.</p>
+          <p>De keuzelijst bevat alle 45 eindtermen uit het SLO-conceptprogramma. Gebruik “Geen directe koppeling” wanneer een vraag niet inhoudelijk aan het nieuwe programma kan worden gekoppeld; motiveer dat dan.</p>
         </div>
       ` : ''}
       ${result.source_url ? `<p class="muted">Huidige bron: <a href="${escapeHtml(result.source_url)}" target="_blank" rel="noopener">officiële CvTE-syllabus</a></p>` : ''}
@@ -1059,11 +1059,11 @@ async function renderRubricStage() {
             ${dual ? `
               <div class="rubric-programme-section rubric-programme-future">
                 <h4>Nieuw examenprogramma · beoogd vanaf 2029</h4>
-                <label>Nieuwe CE- of SE-CE-eindterm
+                <label>Nieuwe eindterm uit het SLO-programma
                   <select data-rubric-field="future_endterm">${futureOptions(futureSelected)}</select>
                 </label>
                 <label>Motivering bij “Geen directe koppeling”
-                  <textarea data-rubric-field="future_no_match_reason" rows="2" maxlength="1000" placeholder="Leg kort uit waarom geen van de nieuwe CE/SE-CE-eindtermen inhoudelijk past."${futureSelected === '__no_direct_match__' ? '' : ' disabled'}>${escapeHtml(futureReason)}</textarea>
+                  <textarea data-rubric-field="future_no_match_reason" rows="2" maxlength="1000" placeholder="Leg kort uit waarom geen van de 45 SLO-eindtermen inhoudelijk past."${futureSelected === '__no_direct_match__' ? '' : ' disabled'}>${escapeHtml(futureReason)}</textarea>
                 </label>
               </div>
             ` : ''}
