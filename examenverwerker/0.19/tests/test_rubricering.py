@@ -330,6 +330,13 @@ class RubriceringTests(unittest.TestCase):
         })
         self.assertEqual(response.status_code, 422)
 
+    def test_ai_rubricering_setup_script_is_downloadable(self):
+        response = self.client.get("/api/rubricering/ai-setup")
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertIn("ollama", response.text.lower())
+        self.assertIn("qwen3:8b", response.text.lower())
+        self.assertIn("attachment;", response.headers.get("content-disposition", ""))
+
     def test_unknown_syllabus_year_is_not_guessed(self):
         response = self.client.get("/api/rubricering/taxonomy?level=vwo&year=2028")
         self.assertEqual(response.status_code, 404)
