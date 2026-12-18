@@ -491,7 +491,6 @@ function renderWorkspace() {
   else if (next?.key === 'cv_aanvulling') renderCvSupplementStage();
   else if (next?.key === 'antwoorden') renderAnswersStage();
   else if (next?.key === 'relaties') renderRelationsStage();
-  else if (next?.key === 'rubricering') renderRubricStage();
   else if (next?.key === 'snippets') renderSnippetsStage();
   else if (next?.key === 'eindcontrole') renderFinalReviewStage();
   else if (next?.key === 'publicatie') renderPublicationStage();
@@ -966,85 +965,6 @@ async function renderRelationsStage() {
     });
   } catch(error) {
     panel.innerHTML=`<h2>Integriteitscontrole</h2><p class="form-error">${escapeHtml(error.message)}</p>`;
-  }
-}
-
-async function renderRubricStage() {
-  const panel = $('#stagePanel');
-  panel.innerHTML = '<p class="muted">AI vergelijkt alle examenvragen met het huidige en toekomstige examenprogramma. De vraagcontext en beoordelingscriteria worden meegenomen.</p>';
-  try {
-    const result = await api('/api/exams/' + state.examId + '/rubricering');
-    const rows = result.questions || [];
-    const currentMatches = assignment => assignment.current_programme_matches || [];
-    const renderMatch = (match, future = false) => {
-      const title = future
-        ? String(match.endterm_id || '') + ' · ' + String(match.endterm_label || '')
-        : String(match.code || '') + ' · ' + String(match.end || '');
-      return '<article class="rubric-ai-match">' +
-        '<strong>' + escapeHtml(title) + '</strong> ' +
-        '<span class="muted">' + Math.round(Number(match.confidence || 0) * 100) + '% modelconfidence</span>' +
-        (future ? '' : '<p class="muted">' + escapeHtml(match.concept || '') + '</p>') +
-        '<p>' + escapeHtml(match.rationale || '') + '</p>' +
-        '<p class="muted">Bewijs uit de vraag: ' + escapeHtml(match.evidence || '') + '</p></article>';
-    };
-    const cards = rows.map(question => {
-      const assignment = question.assignment || {};
-      const current = currentMatches(assignment);
-      const currentNoMatch = assignment.current_programme || {};
-      const future = question.future_assignment || {};
-      const futureMatches = future.matches || [];
-      return '<article class="analysis-card rubric-ai-question">' +
-        '<div class="rubric-question-heading"><h3>Vraag ' + question.question_number + '</h3>' +
-        '<span class="muted">' + escapeHtml(question.question_type || 'Vraag') + ' · ' +
-        (question.max_points == null ? 'score onbekend' : question.max_points + ' punten') +
-        ' · ' + Math.round(Number(assignment.overall_confidence || 0) * 100) + '% totaalconfidence</span></div>' +
-        '<div class="rubric-programme-section"><h4>Huidig examenprogramma · ' +
-        escapeHtml(result.current_programme?.source || '') + '</h4>' +
-        (current.length ? current.map(match => renderMatch(match)).join('') :
-          '<p>Geen directe koppeling. ' + escapeHtml(currentNoMatch.reason || 'De AI heeft geen rechtstreeks passend doel gevonden.') + '</p>') +
-        '</div>' +
-        (result.future_programme ? '<div class="rubric-programme-section rubric-programme-future"><h4>Toekomstig examenprogramma · ' +
-          escapeHtml(result.future_programme.source || '') + '</h4>' +
-          (futureMatches.length ? futureMatches.map(match => renderMatch(match, true)).join('') :
-            '<p>Geen directe koppeling. ' + escapeHtml(future.reason || 'De AI heeft geen rechtstreeks passend doel gevonden.') + '</p>') +
-          '</div>' : '') +
-        (assignment.review_note ? '<p class="muted">Aandachtspunt: ' + escapeHtml(assignment.review_note) + '</p>' : '') +
-        '<details class="analysis-text"><summary>Gebruikte vraag- en antwoordinformatie</summary>' +
-        '<p>' + escapeHtml(question.question_excerpt || '') + '</p>' +
-        (question.answer_excerpt ? '<p><strong>Correctievoorschrift:</strong> ' + escapeHtml(question.answer_excerpt) + '</p>' : '') +
-        (question.option_excerpt ? '<p><strong>Antwoordopties:</strong> ' + escapeHtml(question.option_excerpt) + '</p>' : '') +
-        '</details></article>';
-    }).join('');
-    const currentCount = rows.reduce((count, row) => count + currentMatches(row.assignment || {}).length, 0);
-    const futureCount = rows.reduce((count, row) => count + ((row.future_assignment || {}).matches || []).length, 0);
-    const noDirectCount = rows.filter(row =>
-      (row.future_assignment || {}).status === 'no_direct_match' ||
-      (row.assignment?.current_programme || {}).status === 'no_direct_match'
-    ).length;
-    panel.innerHTML =
-      '<p class="eyebrow">FASE 8 · AUTOMATISCHE AI-RUBRICERING</p>' +
-      '<h2>Curriculumkoppelingen</h2>' +
-      '<p class="lead">Alle vragen zijn automatisch inhoudelijk vergeleken met het huidige programma en met de volledige set van alle 45 eindtermen ET1–ET45 uit het toekomstige SLO-programma. Handmatige vraag-voor-vraagcontrole is geen voorwaarde voor afronding of publicatie.</p>' +
-      '<div class="notice"><strong>AI-rubricering afgerond</strong><br>' +
-      rows.length + ' vragen · ' + currentCount + ' koppelingen met het huidige programma' +
-      (result.future_programme ? ' · ' + futureCount + ' koppelingen met het toekomstige programma' : '') +
-      ' · ' + noDirectCount + ' vragen zonder directe koppeling.</div>' +
-      '<p class="muted">Model: ' + escapeHtml(result.ai_model || 'lokale AI') +
-      ' · Revisie: ' + escapeHtml(result.ai_revision || '') +
-      ' · Uitgevoerd: ' + escapeHtml(result.generated_at || '') + '</p>' +
-      '<p class="muted">De confidence is een inschatting van het model en geen gekalibreerde statistische kans.</p>' +
-      '<div class="rubric-question-list">' + cards + '</div>' +
-      '<div class="review-actions"><button class="primary" id="continueAfterAiRubricering" type="button">Doorgaan naar volgende stap</button></div>' +
-      '<p class="muted">De volledige analyse, onderbouwingen en gebruikte programma-identiteiten zijn bij het examen opgeslagen. Bij gewijzigde broninformatie of eindtermen wordt de analyse automatisch opnieuw uitgevoerd.</p>';
-    $('#continueAfterAiRubricering').addEventListener('click', () => openWorkspace(state.examId));
-  } catch (error) {
-    panel.innerHTML =
-      '<p class="eyebrow">FASE 8 · AUTOMATISCHE AI-RUBRICERING</p>' +
-      '<h2>AI-rubricering niet beschikbaar</h2>' +
-      '<p class="form-error">' + escapeHtml(error.message) + '</p>' +
-      '<p>Er is geen handmatige rubricering nodig. Activeer eenmalig de lokale AI-motor; daarna voert de Examenverwerker alle koppelingen en herbeoordelingen zelfstandig uit.</p>' +
-      '<p><a href="/api/rubricering/ai-setup">Download het eenmalige AI-installatiescript</a></p>' +
-      '<p class="muted">Het standaardmodel draait lokaal. Exameninhoud wordt niet naar een externe AI-dienst verstuurd.</p>';
   }
 }
 
