@@ -449,3 +449,12 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Source review found the signup-rate RPC deletes expired attempts (`created_at < now() - 24 hours`) on each account creation. The existing composite index starts with `ip_hash`, so it does not efficiently support this global expiry cleanup as the attempt table grows.
 - Added `learner_signup_attempts_created_at_idx` on `created_at` in the learner migration and a regression assertion in `tests/learner-profiles-test.mjs`. This is a small DB-maintenance/performance safeguard; it does not alter the 100/hour/IP policy or expose the table.
 - Commits: migration `8767ca0a695f03e259456b27a9083b6cf3b81672`, test `f094f9d5678f1b112732dbd8305a779f9c3d9d0a`. CI on current head must be checked. No migration deployed, no main merge, PR #69 remains draft.
+
+
+## CI en review voortgezet — 18 december 2026
+
+- Branch-head `de3c80d31ff75bda3d52ff62b7b4ff57364c58c7` is gevalideerd door Actions-run [50241772239](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50241772239): `validate`, `practice-browser`, `admin-browser` en `homepage-browser` alle **success**. Preview-package, changes, reprocess en browser-practical zijn overgeslagen volgens workflowvoorwaarden.
+- Migratie opnieuw nagezien: leerlingprogressie heeft RLS, ownership-checks op `auth.uid()`, profielvereiste, uitsluiting van anonieme en admin/teacher accounts; profielinsert/update/delete is niet beschikbaar voor authenticated clients. Signup RPC is service-role-only, gebruikt advisory lock en heeft een aparte `created_at`-index voor vervallen pogingen.
+- Signup- en delete-Edge-Functions opnieuw nagezien: server-side provisioning en rollback, gecontroleerde code/PIN, delete uitsluitend op JWT-gevalideerde eigen user. Geen nieuwe concrete source-level fout gevonden.
+- Teststatus blijft begrensd: Actions en statische checks valideren code-invarianten, maar geen live Supabase Auth/JWT/SQL-RLS, cross-device of offline synchronisatie. Een geïsoleerd Supabase-testproject ontbreekt; productie blijft onaangeroerd.
+- PR #69 blijft draft/open. Branch `feature/leerlingprofielen-voortgang`; `main` niet aangepast en niets uitgerold.
