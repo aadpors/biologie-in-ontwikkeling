@@ -4,12 +4,12 @@ Laatst bijgewerkt: 18 december 2026
 
 ## Actuele status
 
-- Ontwikkelbranch: `feature/leerlingprofielen-voortgang`; actuele head na de same-browser-isolatietest: `fb72dcbe8bea93cdae1b4a65818205a4be5185f1`.
+- Ontwikkelbranch: `feature/leerlingprofielen-voortgang`; gevalideerde codehead: `e8baec3b8451d90ab24e243f3bd12ecb7cc5496d`.
 - PR #69 staat open als draft; niet gemerged. `main` is niet aangepast.
 - Geen Supabase-migratie of Edge Function op productie uitgevoerd. Geen betaalde Supabase-developmentbranch aangemaakt.
 - Chromium-browser-smoketest: registratie, voortgang opslaan, uitloggen, opnieuw inloggen en definitieve profielverwijdering; daarnaast twee leerlingprofielen op hetzelfde apparaat met gescheiden antwoorden en accountverwijdering zonder het tweede profiel te raken.
-- Branch-CI-run [50380002266](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50380002266) op de actuele head: **completed / success**. Jobs `validate`, `homepage-browser`, `admin-browser`, `learner-account-browser` en `practice-browser` zijn geslaagd. Browserpraktijkchecks voor examenpublicatie zijn in deze run overgeslagen volgens de workflowvoorwaarden.
-- Laatste PR-CI op de voorgaande head `b53ce310db97069955ae3db590da685fdf9b8ac5`: [50376148341](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50376148341), **completed / success**; alle acht uitgevoerde jobs geslaagd.
+- Branch-CI-run [50380628872](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50380628872) op de gevalideerde codehead: **completed / success**. Jobs `validate`, `homepage-browser`, `admin-browser`, `learner-account-browser` en `practice-browser` zijn geslaagd. Browserpraktijkchecks voor examenpublicatie zijn in deze run overgeslagen volgens de workflowvoorwaarden.
+- PR-triggered Actions-run [50380634831](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50380634831) op dezelfde codehead was bij deze documentupdate nog pending; de branch-push workflow is volledig groen.
 - De account- en verwijderfuncties, migratie en RLS zijn source-level beoordeeld; geen echte Supabase Auth/JWT/SQL-RLS-, cross-device- of live offline-sync-E2E uitgevoerd. Daarvoor is een geïsoleerde Supabase-testomgeving nodig; de enige beschikbare omgeving is productie. Om kosten te vermijden is geen developmentbranch gemaakt.
 - Supabase-documentatie bevestigt dat verwijdering van een Auth-user de sessies/refresh tokens verwijdert, maar reeds uitgegeven access-token-JWT's geldig blijven tot hun `exp`. De leerlingtabellen vereisen een bestaand profielrecord en profiel/progress-records worden via cascade verwijderd; gedrag van andere mogelijke endpoints blijft onderwerp van de resterende review.
 - PR blijft draft. Geen merge, deployment, migratie of Edge Function uitgerold.
@@ -475,4 +475,15 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Branch-CI-run [50380002266](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50380002266): **completed / success**; learner-account-browser en alle overige uitgevoerde checks zijn groen.
 - Dit blijft een browsermocktest: Supabase Auth, JWT-validatie, RLS en cloudopslag zijn hiermee niet live getest.
 - Geen Supabase-developmentbranch aangemaakt en geen kosten gemaakt.
+
+
+
+## Offline conflict met nieuwer cloudantwoord — 18 december 2026
+
+- Review vond een conflictgeval: een lokale pending-queue kan na een eerdere geslaagde upload blijven staan als lokale opruiming niet lukt. Wanneer een ander apparaat daarna een nieuwer antwoord opslaat, kon restore de oudere lokale snapshot opnieuw uploaden.
+- De restore-query haalt nu ook `updated_at` uit de cloud op. Bij herstel wordt een pending-regel verwijderd wanneer de cloudversie nieuwer is dan de lokale snapshot; gelijke cloudinhoud wordt eveneens als reeds gesynchroniseerd herkend. Alleen een lokale wijziging die niet door een nieuwere cloudversie is ingehaald wordt opnieuw gesynchroniseerd.
+- Regressietest simuleert twee apparaten: de cloud bevat een nieuwer antwoord, de browser heeft nog een oudere pending snapshot. De test controleert dat de nieuwere cloudinhoud na login behouden blijft en niet wordt overschreven.
+- Commits: applicatiecode `84df7b77513499fa44ba9eb025ba0d83e8c76743`, statische test `741f04e6239f3b20297819237860bc5a9c56285f`, browserregressie `15bba3c1d444fa143589ecca1b8486934d8975fb`, assertioncorrectie `e8baec3b8451d90ab24e243f3bd12ecb7cc5496d`.
+- Branch-CI-run [50380628872](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50380628872): **completed / success**; statische validatie en learner-, practice-, admin- en homepage-browserchecks zijn groen.
+- Geen live Supabase-database gebruikt; geen kosten, productie-aanpassing of merge.
 
