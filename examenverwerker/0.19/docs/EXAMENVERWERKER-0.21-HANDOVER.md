@@ -81,19 +81,29 @@ De nieuwe code voegt alleen de aparte contextgroep-associatie toe; hij verandert
 - `test_question_detection.py`: eerder beoordeeld type `onbekend` blokkeert geen actuele, herkenbare vraagtypedetectie.
 - `test_integrated_review.py`: supplementacties behouden vraagtype/antwoordvorm; havo en vwo 2021/2022 krijgen via de API beide curriculumkaders met alle 45 SLO-eindtermen.
 
-### Validatiestatus en vrijgave — vervolgcorrecties 18 december 2026
+### Validatiestatus en vrijgave — 18 december 2026
 
-De vorige 0.21.3-kandidaat doorstond alle controles en leverde portable artifact `examenverwerker-0.21.3-portable`. De aanvullende gedragswijzigingen en de dubbele curriculumrubricering voor havo en vwo (2021/2022), inclusief alle 45 SLO-eindtermen, moeten opnieuw door de volledige releaseworkflow worden gevalideerd. De eerdere testresultaten gelden niet automatisch voor deze bijgewerkte code.
+De bijgewerkte releasebranch is volledig gevalideerd op commit `7629326fce95087deb3b0d0390122f8a4d8a879f`.
 
-Nog te bevestigen op de nieuwe exacte releasebranch-head:
-1. Volledige Python-suite, inclusief de nieuwe supplement- en taxonomietests.
-2. JavaScript-syntax en importbundle-tests.
-3. Regressiediagnose op het bestaande VWO-examen.
-4. Windows-startcontrole en portable build.
-5. Portable ZIP-inhoud: versie 0.21.3, vereiste startbestanden/updater aanwezig, geen database, examendata, lokale sync-configuratie of tokens.
-6. De gebruiker moet daarna in de praktijk kunnen controleren dat een aanvulling de oorspronkelijke vraag-/antwoordvorm ongemoeid laat en dat zowel havo als vwo 2021 zonder taxonomiefout opent en de volledige SLO-keuzelijst toont.
+1. Python-suite: **515 tests geslaagd** (`python -m unittest discover -s tests -v`).
+2. JavaScript: `node --check static/app.js`, `node --check static/import-bundles.js` en de importbundle-tests geslaagd.
+3. Regressiediagnose op het bestaande vwo-examen geslaagd.
+4. Windows-startcontrole geslaagd, inclusief automatische update via de normale startprocedure.
+5. Portable pakket gebouwd en gecontroleerd: versie 0.21.3, **38 bestanden**, ZIP-integriteit goed, grootte 402.344 bytes. Startbestanden, updater, rubricering, hersteltool en documentatie aanwezig. Geen database, examendata, testdata, lokale synchronisatieconfiguratie of tokens in het pakket.
+6. Artifact: `examenverwerker-0.21.3-portable`, GitHub Actions artifact ID `17204609573`. Bewaartermijn tot en met **17 januari 2027**.
+7. GitHub Actions-run **50248645436**: beide jobs `completed / success` — https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50248645436.
 
-De releasebranch en PR #72 blijven de enige releasekandidaat. Niet mergen naar `main` voordat de nieuwe validatie is geslaagd.
+De werkbranch `bouw/examenverwerker-0.21.3-contextgroepen-fragmentreview` en releasebranch `bouw/examenverwerker-0.21-erratum-score` zijn gelijkgetrokken op deze gevalideerde codecommit. PR #72 is bijgewerkt en staat open voor review, maar is **niet gemerged**. `main`, de online publicatie en bestaande productiegegevens zijn niet gewijzigd.
+
+### Praktische acceptatiecontrole
+
+Laat in een afzonderlijke testinstallatie controleren:
+- Een supplementactie `vervangen`, `toevoegen` of `handmatig` verandert het oorspronkelijke vraagtype en antwoordformaat niet.
+- Een eerder als `onbekend` opgeslagen type blokkeert geen nieuwe herkenning als open, gesloten of meerkeuze.
+- Havo én vwo 2021/2022 openen met twee afzonderlijke curriculumkoppelingen: de actuele CvTE-syllabus en het toekomstige SLO-conceptprogramma.
+- De toekomstige keuzelijst toont alle 45 eindtermen (ET1–ET45) voor beide niveaus. SE/CE-verdeling filtert geen termen uit.
+
+De releasebranch en PR #72 blijven de enige releasekandidaat. Niet mergen naar `main` zonder afzonderlijke expliciete releasebeslissing.
 
 
 ## 0.21.3 — dubbele curriculumrubricering havo en vwo 2021/2022
