@@ -1,4 +1,14 @@
-# Handover Examenverwerker 0.21.3 — dubbele curriculumrubricering havo en vwo 2021/2022
+# Handover Examenverwerker 0.21.4 — herstel automatische rubriceringsupdate
+
+## 0.21.4 — update van curriculumconfiguratie op bestaande installaties (18 december 2026)
+
+- Oorzaak van de foutmelding voor havo 2021: `main.py` bevatte de duale rubriceringslogica, maar de automatische updater nam de rootbestanden `rubricering-taxonomy.json` en `rubricering-legacy-2023-2026.json` niet mee omdat ze niet in de programmabestand-allowlist stonden.
+- Daardoor kon een bestaande 0.21.2/0.21.3-installatie de nieuwe API-code krijgen terwijl de oude rubriceringsconfiguratie lokaal bleef staan. De API meldde dan ten onrechte dat de taxonomie voor havo 2021 ontbrak.
+- De allowlist bevat nu uitsluitend deze twee expliciete, versiebeheerde rootbestanden extra. Andere willekeurige root-JSON-bestanden blijven uitgesloten; databases, examendata, synchronisatiebestanden en tokens blijven beschermd.
+- Een geïntegreerde updater-regressietest begint met oude lokale taxonomiebestanden en een lege oude updaterinventaris, voert de update uit en controleert dat de twee bestanden worden vervangen terwijl lokale examendata byte-identiek blijft.
+- Applicatieversie: 0.21.4. De releasebranch en werkbranch zijn bijgewerkt; de volledige GitHub Actions-run 4060 controleert de exacte releasebranch-head. Status en artifact worden hieronder ingevuld zodra de Windows-job is afgerond.
+
+## Vorige release: 0.21.3 — dubbele curriculumrubricering havo en vwo 2021/2022
 
 ## 0.21.3 vervolg — contextgroepen, fragmentselectie en CV-aanvullingen (17 december 2026)
 
