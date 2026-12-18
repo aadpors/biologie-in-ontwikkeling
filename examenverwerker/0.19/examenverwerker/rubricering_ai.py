@@ -11,7 +11,8 @@ from typing import Any
 DEFAULT_ENDPOINT = "http://127.0.0.1:11434/v1/chat/completions"
 DEFAULT_MODEL = "qwen3:8b"
 AI_REVISION = "rubricering-ai-v3"
-BATCH_SIZE = 3
+# Houd elke prompt ruim binnen het lokale Qwen3-contextvenster van 16k tokens.
+BATCH_SIZE = 2
 
 
 class RubriceringAIError(RuntimeError):
