@@ -1,5 +1,3 @@
-# Examenverwerker 0.21.8 — verwerking en GitHub-publicatie
-
 # Examenverwerker 0.21.8 — curriculumrubricering verplaatst naar na GitHub-publicatie
 
 ## 0.21.8 — lokale verwerking losgekoppeld van AI-rubricering
