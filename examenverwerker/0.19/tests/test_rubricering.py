@@ -337,12 +337,17 @@ class RubriceringTests(unittest.TestCase):
     def test_every_question_must_have_a_valid_theme_concept_and_endterm(self):
         exam_id = self.import_exam()
         self.prepare_rubric_prerequisites(exam_id)
+        taxonomy = self.client.get("/api/rubricering/taxonomy?level=vwo&year=2027").json()
+        future_term = next(
+            term for term in taxonomy["future_programme"]["endterms"] if term["id"] == "ET8"
+        )
         saved = self.client.post(f"/api/exams/{exam_id}/rubricering/review", json={
             "questions": [{
                 "question_number": 1,
                 "theme": "Stofwisseling en energie",
                 "end": "M2 · Stofwisseling van de cel",
                 "concept": "M2.1 Homeostase",
+                "future_endterm_id": future_term["id"],
             }],
         })
         self.assertEqual(saved.status_code, 200, saved.text)
