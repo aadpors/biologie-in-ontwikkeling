@@ -36,7 +36,8 @@ def rubricering_fingerprints(config, questions, answers, contexts=None):
     return (
         _hash({"questions": questions, "answers": answers, "contexts": contexts or []}),
         _hash({"mode": config.get("mode"), "current": config.get("current"),
-               "future": config.get("future"), "revision": AI_REVISION}),
+               "future": config.get("future"), "revision": AI_REVISION,
+               "model": ai_configuration()["model"]}),
     )
 
 
@@ -232,6 +233,7 @@ def _messages(batch, current, future, themes):
                     "theme": "allowed theme", "confidence": 0.9,
                     "rationale": "content-based explanation", "evidence": "evidence from question or CV"
                 }],
+                "current_no_match_reason": "explain only when current_matches is empty",
                 "future_matches": [{
                     "id": "ET1", "confidence": 0.9,
                     "rationale": "content-based explanation", "evidence": "evidence from question or CV"
@@ -247,7 +249,7 @@ def _messages(batch, current, future, themes):
             "Laat slechts zijdelings genoemde begrippen weg.",
             "Onderbouw iedere match met een concrete aanwijzing uit het bronmateriaal.",
             "Gebruik uitsluitend de opgegeven codes en ET1-ET45 IDs; verzin niets.",
-            "Als geen toekomstige eindterm direct past, geef een inhoudelijke reden van minimaal 20 tekens.",
+            "Als geen eindterm in een programma direct past, geef een inhoudelijke reden van minimaal 20 tekens.",
             "Beoordeel iedere aangeleverde vraag en geef alleen het JSON-object terug."
         ]
     }
@@ -305,10 +307,15 @@ def rubricate_exam_questions(*, questions, answers, config, contexts=None):
             current_matches = _normalise_current(
                 model_item.get("current_matches"), current, themes, number
             )
+            current_no_match_reason = ""
             if not current_matches:
-                raise RubriceringAIError(
-                    f"Vraag {number}: geen geldige actuele eindterm met bewijs onderbouwd."
-                )
+                current_no_match_reason = str(
+                    model_item.get("current_no_match_reason") or ""
+                ).strip()
+                if len(current_no_match_reason) < 20:
+                    raise RubriceringAIError(
+                        f"Vraag {number}: geen actuele match of onderbouwde reden voor geen directe match."
+                    )
             future_matches, no_match_reason = [], ""
             future_assignment = None
             if future:
@@ -334,10 +341,17 @@ def rubricate_exam_questions(*, questions, answers, config, contexts=None):
                 overall = 0.0
             output[number] = {
                 "question_number": number,
-                "theme": current_matches[0]["theme"],
-                "end": current_matches[0]["end"],
-                "concept": current_matches[0]["concept"],
+                "theme": current_matches[0]["theme"] if current_matches else "",
+                "end": current_matches[0]["end"] if current_matches else "",
+                "concept": current_matches[0]["concept"] if current_matches else "",
                 "current_programme_matches": current_matches,
+                "current_programme": {
+                    "status": "mapped" if current_matches else "no_direct_match",
+                    "matches": current_matches,
+                    "reason": current_no_match_reason,
+                    "source": current.get("id"),
+                    "reviewed": True,
+                },
                 "future_programme": future_assignment,
                 "overall_confidence": overall,
                 "review_note": str(model_item.get("review_note") or "")[:1200],
