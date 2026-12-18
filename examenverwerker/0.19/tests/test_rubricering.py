@@ -155,41 +155,123 @@ class RubriceringTests(unittest.TestCase):
         # koppeling; de CE/SE-indeling beperkt de keuzelijst niet.
         self.assertTrue(any(term["subdomain_code"] == "E1" for term in future_terms))
 
-    def test_havo_2021_question_requires_and_saves_both_programme_reviews(self):
-        exam_id = self.import_exam(year=2021, level="havo")
-        self.prepare_rubric_prerequisites(exam_id)
-        rubric = self.client.get(f"/api/exams/{exam_id}/rubricering")
-        self.assertEqual(rubric.status_code, 200, rubric.text)
-        payload = rubric.json()
-        self.assertEqual(payload["rubricering_mode"], "dual_programme")
-        current_term = next(
-            term for term in payload["endterms"] if term["code"] == "M2"
-        )
-        future_term = next(
-            term for term in payload["future_programme"]["endterms"] if term["id"] == "ET8"
-        )
-        saved = self.client.post(f"/api/exams/{exam_id}/rubricering/review", json={
+    def _mock_ai_rubricering_result(self, level="havo"):
+        config = main._load_rubricering_config(level, 2021)
+        current_term = next(term for term in config["current"]["endterms"] if term["code"] == "M2")
+        future_term = next(term for term in config["future"]["endterms"] if term["id"] == "ET8")
+        current_match = {
+            "code": current_term["code"],
+            "end": current_term["label"],
+            "concept": current_term["concepts"][0],
+            "theme": current_term["suggestedTheme"],
+            "confidence": 0.94,
+            "rationale": "De vraag vraagt om uitleg van het biologische proces dat in deze eindterm staat.",
+            "evidence": "De vraag vraagt om het proces uit te leggen.",
+        }
+        future_match = {
+            "endterm_id": future_term["id"],
+            "endterm_label": future_term["label"],
+            "subdomain_code": future_term["subdomain_code"],
+            "subdomain": future_term["subdomain"],
+            "confidence": 0.91,
+            "rationale": "De gevraagde kennis en denkhandeling vallen rechtstreeks onder deze toekomstige eindterm.",
+            "evidence": "De opgave vraagt om een biologische verklaring.",
+        }
+        return {
             "questions": [{
                 "question_number": 1,
-                "theme": "Stofwisseling en energie",
-                "end": current_term["label"],
-                "concept": current_term["concepts"][0],
-                "future_endterm_id": future_term["id"],
+                "theme": current_match["theme"],
+                "end": current_match["end"],
+                "concept": current_match["concept"],
+                "current_programme_matches": [current_match],
+                "current_programme": {
+                    "status": "mapped", "matches": [current_match], "reason": "",
+                    "source": config["current"]["id"], "reviewed": True,
+                },
+                "future_programme": {
+                    "status": "mapped", "matches": [future_match],
+                    "endterm_id": future_term["id"],
+                    "endterm_label": future_term["label"],
+                    "subdomain_code": future_term["subdomain_code"],
+                    "subdomain": future_term["subdomain"],
+                    "reason": "", "source": config["future"]["id"], "reviewed": True,
+                },
+                "overall_confidence": 0.92,
+                "review_note": "",
+                "source": "ai-rubricering",
+                "reviewed": True,
             }],
-        })
-        self.assertEqual(saved.status_code, 200, saved.text)
-        self.assertTrue(saved.json()["complete"])
-        evidence = main.STORE.get_exam(exam_id)["steps"]["rubricering"]["evidence"]
-        self.assertEqual(evidence["rubricering_mode"], "dual_programme")
-        self.assertEqual(evidence["future_programme_id"], "slo-havo-concept-v2-2029")
-        future_assignment = evidence["questions"][0]["future_programme"]
-        self.assertEqual(future_assignment["status"], "mapped")
-        self.assertEqual(future_assignment["endterm_id"], "ET8")
-        self.assertTrue(future_assignment["reviewed"])
-        completed = self.client.post(f"/api/exams/{exam_id}/steps/rubricering/complete", json={
-            "reviewed": True, "reviewed_all_questions": True,
-        })
-        self.assertEqual(completed.status_code, 200, completed.text)
+            "ai_provider": "http://127.0.0.1:11434",
+            "ai_model": "qwen3:8b",
+            "ai_revision": "rubricering-ai-v1",
+            "reviewed_count": 1,
+            "reviewed_all_questions": True,
+            "reviewed": True,
+        }
+
+    def test_ai_rubricering_automatically_maps_both_programmes(self):
+        exam_id = self.import_exam(year=2021, level="havo")
+        self.prepare_rubric_prerequisites(exam_id)
+        generated = self._mock_ai_rubricering_result()
+        with (
+            patch.object(main, "rubricate_exam_questions", return_value=generated) as ai,
+            patch.object(main, "_schedule_rubricering_corpus_recheck"),
+        ):
+            rubric = self.client.get(f"/api/exams/{exam_id}/rubricering")
+            self.assertEqual(rubric.status_code, 200, rubric.text)
+            payload = rubric.json()
+            self.assertEqual(payload["rubricering_mode"], "dual_programme")
+            self.assertTrue(payload["complete"])
+            self.assertEqual(payload["source_type"], "ai-rubricering")
+            self.assertEqual(payload["ai_model"], "qwen3:8b")
+            self.assertEqual(len(payload["questions"][0]["current_programme_matches"]), 1)
+            self.assertEqual(
+                payload["questions"][0]["future_assignment"]["matches"][0]["endterm_id"],
+                "ET8",
+            )
+            evidence = main.STORE.get_exam(exam_id)["steps"]["rubricering"]["evidence"]
+            self.assertEqual(evidence["source"], "ai-rubricering")
+            self.assertEqual(evidence["current_programme_id"], "havo-current-ce-2024")
+            self.assertEqual(evidence["future_programme_id"], "slo-havo-concept-v2-2029")
+            self.assertEqual(
+                main.STORE.get_exam(exam_id)["steps"]["rubricering"]["status"], "complete"
+            )
+
+            # Dezelfde vraag- en programmafingerprints gebruiken de opgeslagen
+            # AI-rubricering; de lokale modelserver wordt niet opnieuw aangeroepen.
+            second = self.client.get(f"/api/exams/{exam_id}/rubricering")
+            self.assertEqual(second.status_code, 200, second.text)
+            self.assertEqual(ai.call_count, 1)
+
+    def test_programme_change_automatically_rechecks_saved_ai_rubricering(self):
+        exam_id = self.import_exam(year=2021, level="havo")
+        self.prepare_rubric_prerequisites(exam_id)
+        generated = self._mock_ai_rubricering_result()
+        with (
+            patch.object(main, "rubricate_exam_questions", return_value=generated) as ai,
+            patch.object(main, "_schedule_rubricering_corpus_recheck"),
+        ):
+            first = self.client.get(f"/api/exams/{exam_id}/rubricering")
+            self.assertEqual(first.status_code, 200, first.text)
+            changed_config = main._load_rubricering_config("havo", 2021)
+            changed_config["future"]["endterms"][0]["title"] += " Nieuwe programmaversie."
+            changed_config["future"]["source"] += " bijgewerkt"
+            with patch.object(main, "_load_rubricering_config", return_value=changed_config):
+                second = self.client.get(f"/api/exams/{exam_id}/rubricering")
+            self.assertEqual(second.status_code, 200, second.text)
+            self.assertEqual(ai.call_count, 2)
+            evidence = main.STORE.get_exam(exam_id)["steps"]["rubricering"]["evidence"]
+            self.assertTrue(evidence["questions"][0].get("previous_assignment"))
+            self.assertTrue(evidence["ai_taxonomy_fingerprint"])
+
+    def test_all_historical_havo_and_vwo_exams_use_current_and_future_programmes(self):
+        for level in ("havo", "vwo"):
+            for year in range(2021, 2028):
+                config = main._load_rubricering_config(level, year)
+                self.assertEqual(config["mode"], "dual_programme", f"{level} {year}")
+                self.assertTrue(config["current"]["endterms"])
+                self.assertEqual(len(config["future"]["endterms"]), 45)
+                self.assertIn("SLO", config["future"]["source"])
 
     def test_havo_2021_allows_documented_no_direct_future_match(self):
         exam_id = self.import_exam(year=2021, level="havo")
