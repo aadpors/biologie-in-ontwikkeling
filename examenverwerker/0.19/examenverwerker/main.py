@@ -5037,6 +5037,17 @@ def _recheck_rubricering_corpus(exclude_exam_id: str | None = None) -> None:
                 return
 
 
+def _run_rubricering_corpus_recheck(exclude_exam_id: str) -> None:
+    global _rubricering_corpus_started
+    try:
+        _recheck_rubricering_corpus(exclude_exam_id)
+    finally:
+        # Een volgende sessie kan een nieuwe scan starten. Dit herstelt ook
+        # dossiers die tijdens een eerdere scan nog niet volledig verwerkt waren.
+        with _rubricering_corpus_lock:
+            _rubricering_corpus_started = False
+
+
 def _schedule_rubricering_corpus_recheck(exclude_exam_id: str) -> None:
     global _rubricering_corpus_started
     with _rubricering_corpus_lock:
@@ -5044,7 +5055,7 @@ def _schedule_rubricering_corpus_recheck(exclude_exam_id: str) -> None:
             return
         _rubricering_corpus_started = True
     Thread(
-        target=_recheck_rubricering_corpus,
+        target=_run_rubricering_corpus_recheck,
         args=(exclude_exam_id,),
         name="examenverwerker-ai-rubricering",
         daemon=True,
@@ -5073,6 +5084,7 @@ def get_rubricering_ai_status():
         "model": cfg["model"],
         "local_default": cfg["endpoint"] == "http://127.0.0.1:11434/v1/chat/completions",
         "setup_script": "/api/rubricering/ai-setup",
+        "corpus_recheck_running": _rubricering_corpus_started,
     }
 
 
