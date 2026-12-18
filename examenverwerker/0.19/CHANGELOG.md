@@ -9,6 +9,9 @@
 - Stap 8 toont het oorspronkelijke correctievoorschrift en een eventuele CV-aanvulling als afzonderlijke brondocumenten, inclusief eigen bestandsnaam.
 - CV-aanvullingen met een expliciete instructie om Opmerking(en) te vervangen, vervangen alleen het opmerkingenblok. De oorspronkelijke beoordelingscriteria en scorepunten blijven behouden. Voor VWO 2021 tijdvak 1 zijn vraag 22, 25 en 29 afgedekt met regressietests.
 - De detectie- en leerbestanden zijn vergeleken met de 0.21.2-basis. De automatische grensalgoritmen zijn niet aangepast in deze wijziging.
+- Een CV-aanvulling wijzigt uitsluitend de CV-antwoordtekst en eventuele officiële scorecorrectie. De gekozen supplementactie (`vervangen`, `toevoegen` of `handmatig`) verandert nooit de antwoordvorm of het vraagtype dat bij de oorspronkelijke opgave is vastgesteld.
+- Een eerder als beoordeeld opgeslagen type `onbekend` geldt niet langer als definitieve typekeuze wanneer de actuele analyse inmiddels een herkenbaar type detecteert. Expliciete keuzes voor `meerkeuze`, `gesloten` of `open` blijven leidend.
+- Voor vwo 2021 is een afzonderlijke taxonomie toegevoegd met de officiële CvTE-syllabus 2021 als bron. De thema-/conceptkruistabel gebruikt dezelfde docentgecontroleerde BioScope-indeling als de latere vwo-rubricering, omdat de CE-subdomeincodes en benamingen in de syllabi 2021 en 2023 overeenkomen.
 
 ## 0.21.3 — huidige en toekomstige examenprogramma's afzonderlijk koppelen
 
