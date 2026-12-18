@@ -998,10 +998,10 @@ async function renderRubricStage() {
       '<option value="">— Kies nieuwe eindterm —</option>' +
       futureTerms.map(term => option(
         term.id,
-        `${term.id} · ${term.title} (${term.subdomain_code} · ${term.allocation})`,
+        `${term.id} · ${term.title} (${term.subdomain_code} · ${term.subdomain})`,
         term.id === selected
       )).join('') +
-      option('__no_direct_match__', 'Geen directe koppeling aan een nieuwe CE-eindterm', selected === '__no_direct_match__');
+      option('__no_direct_match__', 'Geen directe koppeling aan een eindterm uit het nieuwe programma', selected === '__no_direct_match__');
 
     panel.innerHTML = `
       <p class="eyebrow">FASE 8 · THEMA'S EN EXAMENPROGRAMMA'S</p>
@@ -1014,13 +1014,13 @@ async function renderRubricStage() {
       ${dual ? `
         <div class="rubric-programme-note">
           <strong>Dubbele curriculumkoppeling</strong>
-          <p><strong>Huidig:</strong> ${escapeHtml(result.current_programme?.label || 'Huidig examenprogramma havo')} — vastgesteld programma vanaf CE 2024. Bron: CvTE-syllabus 2027, versie 2.</p>
-          <p><strong>Vanaf 2029:</strong> ${escapeHtml(future?.label || 'Nieuw examenprogramma havo')} — SLO-conceptversie 2 van maart 2026. Dit is nog een concept dat beproefd wordt, geen definitief vastgesteld examenprogramma.</p>
-          <p>De nieuwe keuzelijst bevat uitsluitend eindtermen die volgens het SLO-raamwerk onder CE of SE-CE vallen. Gebruik “Geen directe koppeling” wanneer een vraag niet inhoudelijk aan een van deze eindtermen kan worden gekoppeld; motiveer dat dan.</p>
+          <p><strong>Huidig:</strong> ${escapeHtml(result.current_programme?.label || 'Huidig examenprogramma')} — vastgesteld programma vanaf CE 2024. Bron: CvTE-syllabus 2027, versie 2.</p>
+          <p><strong>Vanaf 2029:</strong> ${escapeHtml(future?.label || 'Nieuw examenprogramma')} — SLO-conceptversie 2 van maart 2026. Dit is nog een concept dat beproefd wordt, geen definitief vastgesteld examenprogramma.</p>
+          <p>De keuzelijst bevat alle 45 eindtermen uit het SLO-conceptprogramma. De huidige verdeling tussen SE en CE sluit geen eindtermen uit. Gebruik “Geen directe koppeling” wanneer een vraag niet inhoudelijk aan het nieuwe programma kan worden gekoppeld; motiveer dat dan.</p>
         </div>
       ` : ''}
       ${result.source_url ? `<p class="muted">Huidige bron: <a href="${escapeHtml(result.source_url)}" target="_blank" rel="noopener">officiële CvTE-syllabus</a></p>` : ''}
-      ${dual && future?.source_url ? `<p class="muted">Nieuwe bron: <a href="${escapeHtml(future.source_url)}" target="_blank" rel="noopener">SLO-conceptexamenprogramma biologie havo, versie 2</a></p>` : ''}
+      ${dual && future?.source_url ? `<p class="muted">Nieuwe bron: <a href="${escapeHtml(future.source_url)}" target="_blank" rel="noopener">SLO-conceptexamenprogramma biologie, versie 2</a></p>` : ''}
       <div class="rubric-question-list">
         ${rows.map(question => {
           const suggestion = question.suggestion || {};
