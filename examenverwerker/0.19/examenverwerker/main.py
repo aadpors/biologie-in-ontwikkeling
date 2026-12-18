@@ -3928,37 +3928,56 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
     handmatige antwoordteksten per letter.
     """
     if saved.get("reviewed"):
-        # Een expliciet gecontroleerde vraag is een docentbeslissing en mag
-        # nooit door een nieuwe automatische analyse worden overschreven.
-        question.update({
-            key: saved[key]
-            for key in (
+        saved_type = saved.get("question_type")
+        detected_type = question.get("question_type")
+        if saved_type != "onbekend" or detected_type == "onbekend":
+            # Een expliciet vastgesteld vraagtype is een docentbeslissing en
+            # blijft leidend. 'Onbekend' is echter geen vraagtypekeuze: het is
+            # een voorlopig detectieresultaat. Als de actuele analyse inmiddels
+            # wel een type herkent, mag een oude goedgekeurde onbekend-markering
+            # die herkenning niet blijven blokkeren.
+            question.update({
+                key: saved[key]
+                for key in (
+                    "question_type", "closed_answer_form", "closed_answer_options",
+                    "closed_answer_options_reviewed", "max_points", "options",
+                    "options_reviewed", "reviewed"
+                )
+                if key in saved
+            })
+            if question.get("question_type") == "gesloten":
+                values = question.get("closed_answer_options")
+                if not isinstance(values, list):
+                    values = [
+                        option.get("text", "").strip()
+                        for option in saved.get("options", [])
+                        if isinstance(option, dict) and isinstance(option.get("text"), str)
+                        and option.get("text", "").strip()
+                    ]
+                question["closed_answer_options"] = [str(value or "").strip() for value in values]
+                question["closed_answer_options_reviewed"] = bool(
+                    saved.get("closed_answer_options_reviewed", saved.get("options_reviewed", False))
+                )
+                question["options_reviewed"] = False
+                question["options"] = []
+                if not question.get("closed_answer_form"):
+                    question["closed_answer_form"] = " / ".join(
+                        value for value in question["closed_answer_options"] if value
+                    ) or None
+            return
+
+        # De opgeslagen review noemde het vraagtype expliciet 'onbekend',
+        # terwijl de huidige analyse nu een herkenbaar type oplevert. Gebruik
+        # de actuele type-/optiedetectie en behoud alleen niet-typegebonden
+        # docentgegevens, zoals een eerder handmatig ingevuld maximum.
+        saved = {
+            key: value for key, value in saved.items()
+            if key not in {
                 "question_type", "closed_answer_form", "closed_answer_options",
-                "closed_answer_options_reviewed", "max_points", "options",
-                "options_reviewed", "reviewed"
-            )
-            if key in saved
-        })
-        if question.get("question_type") == "gesloten":
-            values = question.get("closed_answer_options")
-            if not isinstance(values, list):
-                values = [
-                    option.get("text", "").strip()
-                    for option in saved.get("options", [])
-                    if isinstance(option, dict) and isinstance(option.get("text"), str)
-                    and option.get("text", "").strip()
-                ]
-            question["closed_answer_options"] = [str(value or "").strip() for value in values]
-            question["closed_answer_options_reviewed"] = bool(
-                saved.get("closed_answer_options_reviewed", saved.get("options_reviewed", False))
-            )
-            question["options_reviewed"] = False
-            question["options"] = []
-            if not question.get("closed_answer_form"):
-                question["closed_answer_form"] = " / ".join(
-                    value for value in question["closed_answer_options"] if value
-                ) or None
-        return
+                "closed_answer_options_reviewed", "options", "options_reviewed",
+                "reviewed",
+            }
+        }
 
     saved_type = saved.get("question_type")
     detected_type = question.get("question_type")
@@ -4491,13 +4510,17 @@ def get_answers(exam_id: str):
                     if replacement_score is not None:
                         question["cv_max_points"] = replacement_score
                         question["points_match"] = (replacement_score == question.get("opgaven_max_points")) if question.get("opgaven_max_points") is not None else None
-                    question["answer_kind"] = "handmatig"
+                    # De gekozen supplementactie bepaalt alleen hoe de
+                    # antwoordtekst wordt verwerkt. Zij verandert nooit het
+                    # antwoord-/vraagtype dat uit de oorspronkelijke opgave en
+                    # het correctievoorschrift is afgeleid.
                     question["confidence"] = "laag"
-                    question["reason"] = "De aanvulling is als volledige vervanging gemarkeerd; controleer de vervangende tekst."
+                    question["reason"] = "De aanvulling is als volledige tekstvervanging gemarkeerd; controleer de vervangende tekst."
             elif action in {"toevoegen", "handmatig"}:
                 question["answer_text"] = (question["answer_text"] + "\n\nAanvulling: " + fragment_text).strip()
                 if action == "handmatig":
-                    question["answer_kind"] = "handmatig"
+                    # 'Handmatig' is de verwerkingskeuze voor de aanvulling,
+                    # niet een nieuw vraagtype of antwoordformaat.
                     question["confidence"] = "laag"
             elif action == "score_override":
                 # De supplementtekst wordt als bron getoond, maar blijft een
