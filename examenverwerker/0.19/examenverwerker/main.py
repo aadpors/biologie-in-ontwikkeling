@@ -77,7 +77,7 @@ from .github_sync import (DEFAULT_BRANCH, GitHubSyncError,
                           run_now as run_github_sync_now,
                           start_background_sync)
 from .rubricering_ai import (
-    RubriceringAIError, ai_configuration, ai_provider_available,
+    RubriceringAIError, ai_configuration,
     rubricate_exam_questions, rubricering_fingerprints,
 )
 
@@ -1615,11 +1615,8 @@ async def disconnect_browser_session(request: Request):
 
 @app.get("/api/exams")
 def list_exams():
-    # Zodra de lokale AI-engine beschikbaar is, start de applicatie zelf
-    # de versiecontrole voor alle bestaande havo-/vwo-examens. De docent hoeft
-    # daarvoor geen afzonderlijk examen of rubriceringsscherm te openen.
-    if ai_provider_available():
-        _schedule_rubricering_corpus_recheck(exclude_exam_id="")
+    # De examenbibliotheek blijft volledig onafhankelijk van een lokale AI-engine.
+    # Nieuwe curriculumrubricering wordt na expliciete publicatie extern uitgevoerd.
     return STORE.list_exams()
 
 
@@ -6686,8 +6683,6 @@ def publish_exam(exam_id: str):
         raise HTTPException(404, "Examen niet gevonden.")
     if exam["steps"].get("eindcontrole", {}).get("status") != "complete":
         raise HTTPException(409, "Rond eerst de integrale eindcontrole volledig af.")
-    if exam["steps"].get("rubricering", {}).get("status") != "complete":
-        raise HTTPException(409, "Rond eerst de rubricering van alle vragen af.")
     completed = [key for key, value in exam["steps"].items() if value["status"] == "complete"]
     missing = unmet_requirements("publicatie", completed)
     if missing:
