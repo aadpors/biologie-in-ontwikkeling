@@ -5041,6 +5041,20 @@ def _schedule_rubricering_corpus_recheck(exclude_exam_id: str) -> None:
     ).start()
 
 
+@app.get("/api/rubricering/ai-setup")
+def download_rubricering_ai_setup():
+    """Bied het eenmalige lokale AI-installatiescript aan."""
+    script = ROOT / "setup-ai-rubricering.ps1"
+    if not script.is_file():
+        raise HTTPException(404, "Het lokale AI-installatiescript ontbreekt in deze installatie.")
+    return FileResponse(
+        script,
+        media_type="text/plain",
+        filename="setup-ai-rubricering.ps1",
+        headers={"Cache-Control": "no-store"},
+    )
+
+
 @app.get("/api/rubricering/ai-status")
 def get_rubricering_ai_status():
     cfg = ai_configuration()
