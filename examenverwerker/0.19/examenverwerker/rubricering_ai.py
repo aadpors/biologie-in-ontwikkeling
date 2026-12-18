@@ -1,0 +1,356 @@
+"""Local AI engine for automatic Dutch biology exam curriculum mapping."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import urllib.error
+import urllib.request
+from typing import Any
+
+DEFAULT_ENDPOINT = "http://127.0.0.1:11434/v1/chat/completions"
+DEFAULT_MODEL = "qwen3:8b"
+AI_REVISION = "rubricering-ai-v1"
+BATCH_SIZE = 3
+
+
+class RubriceringAIError(RuntimeError):
+    """AI-provider ontbreekt, is onbereikbaar of gaf ongeldige rubricering."""
+
+
+def ai_configuration() -> dict[str, str]:
+    return {
+        "endpoint": os.environ.get("EXAMENVERWERKER_AI_ENDPOINT", DEFAULT_ENDPOINT).strip(),
+        "model": os.environ.get("EXAMENVERWERKER_AI_MODEL", DEFAULT_MODEL).strip(),
+        "api_key": os.environ.get("EXAMENVERWERKER_AI_API_KEY", "").strip(),
+    }
+
+
+def _hash(value: Any) -> str:
+    raw = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def rubricering_fingerprints(config, questions, answers, contexts=None):
+    """Separate hashes ensure changes in source material or programmes trigger re-analysis."""
+    return (
+        _hash({"questions": questions, "answers": answers, "contexts": contexts or []}),
+        _hash({"mode": config.get("mode"), "current": config.get("current"),
+               "future": config.get("future"), "revision": AI_REVISION}),
+    )
+
+
+def _chat(messages):
+    cfg = ai_configuration()
+    endpoint = cfg["endpoint"]
+    if not endpoint.startswith(("http://", "https://")):
+        raise RubriceringAIError("De ingestelde AI-endpoint is geen geldige HTTP(S)-URL.")
+    payload = {
+        "model": cfg["model"],
+        "messages": messages,
+        "temperature": 0,
+        "stream": False,
+        "max_tokens": 5000,
+        "response_format": {"type": "json_object"},
+        "options": {"temperature": 0, "num_ctx": 8192},
+    }
+    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    if cfg["api_key"]:
+        headers["Authorization"] = "Bearer " + cfg["api_key"]
+    request = urllib.request.Request(
+        endpoint, data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+        headers=headers, method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=240) as response:
+            result = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")[:800]
+        raise RubriceringAIError(f"AI-provider HTTP {exc.code}: {detail or exc.reason}") from exc
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise RubriceringAIError(
+            "De lokale AI-motor is niet bereikbaar. Start Ollama en installeer het model qwen3:8b."
+        ) from exc
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise RubriceringAIError("De AI-provider gaf geen geldige JSON-respons.") from exc
+    try:
+        content = result["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, TypeError) as exc:
+        raise RubriceringAIError("De AI-provider gaf geen chatcompletion-inhoud terug.") from exc
+    if isinstance(content, list):
+        content = "".join(str(x.get("text", "")) for x in content if isinstance(x, dict))
+    if not isinstance(content, str) or not content.strip():
+        raise RubriceringAIError("De AI-provider gaf een lege rubricering terug.")
+    return content.strip()
+
+
+def _parse(raw):
+    value = raw.strip()
+    fence = chr(96) * 3
+    if value.startswith(fence):
+        value = value.split("\n", 1)[-1]
+        if value.endswith(fence):
+            value = value[:-3]
+    try:
+        parsed = json.loads(value)
+    except json.JSONDecodeError as exc:
+        start, end = value.find("{"), value.rfind("}")
+        if start < 0 or end <= start:
+            raise RubriceringAIError("De AI-rubricering bevat geen JSON-object.") from exc
+        try:
+            parsed = json.loads(value[start:end + 1])
+        except json.JSONDecodeError as nested:
+            raise RubriceringAIError("De AI-rubricering is geen geldige JSON.") from nested
+    if not isinstance(parsed, dict):
+        raise RubriceringAIError("De AI-rubricering heeft niet het verwachte objectformaat.")
+    return parsed
+
+
+def _catalogue(framework):
+    output = []
+    for term in framework.get("endterms", []):
+        if not isinstance(term, dict):
+            continue
+        if term.get("id"):
+            output.append({
+                "id": str(term.get("id")), "label": str(term.get("label") or ""),
+                "title": str(term.get("title") or ""),
+                "subdomain_code": str(term.get("subdomain_code") or ""),
+                "subdomain": str(term.get("subdomain") or ""),
+            })
+        else:
+            output.append({
+                "code": str(term.get("code") or ""), "label": str(term.get("label") or ""),
+                "title": str(term.get("title") or ""),
+                "concepts": [str(x) for x in term.get("concepts", [])],
+                "suggestedTheme": str(term.get("suggestedTheme") or ""),
+                "systemConcept": str(term.get("systemConcept") or ""),
+            })
+    return output
+
+
+def _build_question(question, answer, context_map):
+    number = int(question["question_number"])
+    options = question.get("options")
+    option_text = [
+        {"letter": str(x.get("letter") or ""), "text": str(x.get("text") or "")}
+        for x in options if isinstance(x, dict)
+    ] if isinstance(options, list) else []
+    return {
+        "question_number": number,
+        "question_type": str(question.get("question_type") or ""),
+        "question_text": str(
+            question.get("extracted_text") or question.get("question_text")
+            or question.get("prompt") or question.get("text") or ""
+        )[:7000],
+        "context": context_map.get(number, []),
+        "answer_and_marking_criteria": str(answer.get("answer_text") or "")[:5000],
+        "answer_kind": str(answer.get("answer_kind") or ""),
+        "options": option_text[:12],
+        "maximum_score": question.get("max_points"),
+        "cv_maximum_score": answer.get("cv_max_points"),
+    }
+
+
+def _normalise_current(raw, framework, themes, number):
+    if not isinstance(raw, list):
+        raise RubriceringAIError(f"Vraag {number}: actuele koppelingen ontbreken.")
+    terms = {str(x.get("code")): x for x in framework.get("endterms", [])
+             if isinstance(x, dict) and x.get("code")}
+    clean, seen = [], set()
+    for item in raw[:5]:
+        if not isinstance(item, dict):
+            continue
+        code = str(item.get("code") or "").strip()
+        term = terms.get(code)
+        concept = str(item.get("concept") or "").strip()
+        theme = str(item.get("theme") or "").strip()
+        reason = str(item.get("rationale") or "").strip()
+        evidence = str(item.get("evidence") or "").strip()
+        if not term or code in seen or concept not in set(term.get("concepts", [])):
+            continue
+        if theme not in set(themes):
+            theme = str(term.get("suggestedTheme") or "")
+        if theme not in set(themes) or len(reason) < 15 or len(evidence) < 3:
+            continue
+        try:
+            confidence = max(0.0, min(1.0, float(item.get("confidence", 0))))
+        except (TypeError, ValueError):
+            confidence = 0.0
+        clean.append({
+            "code": code, "end": str(term.get("label") or ""), "concept": concept,
+            "theme": theme, "confidence": confidence,
+            "rationale": reason[:1200], "evidence": evidence[:800],
+        })
+        seen.add(code)
+    return clean
+
+
+def _normalise_future(raw, framework, number):
+    if not isinstance(raw, list):
+        raise RubriceringAIError(f"Vraag {number}: toekomstige koppelingen ontbreken.")
+    terms = {str(x.get("id")): x for x in framework.get("endterms", [])
+             if isinstance(x, dict) and x.get("id")}
+    clean, seen = [], set()
+    for item in raw[:5]:
+        if not isinstance(item, dict):
+            continue
+        identifier = str(item.get("id") or "").strip()
+        term = terms.get(identifier)
+        reason = str(item.get("rationale") or "").strip()
+        evidence = str(item.get("evidence") or "").strip()
+        if not term or identifier in seen or len(reason) < 15 or len(evidence) < 3:
+            continue
+        try:
+            confidence = max(0.0, min(1.0, float(item.get("confidence", 0))))
+        except (TypeError, ValueError):
+            confidence = 0.0
+        clean.append({
+            "endterm_id": identifier, "endterm_label": str(term.get("label") or ""),
+            "subdomain_code": str(term.get("subdomain_code") or ""),
+            "subdomain": str(term.get("subdomain") or ""), "confidence": confidence,
+            "rationale": reason[:1200], "evidence": evidence[:800],
+        })
+        seen.add(identifier)
+    return clean
+
+
+def _messages(batch, current, future, themes):
+    user = {
+        "task": "Rubriceer iedere vraag afzonderlijk aan beide programma's.",
+        "allowed_themes": themes,
+        "current_programme": {"id": current.get("id"), "source": current.get("source"),
+                              "endterms": _catalogue(current)},
+        "future_programme": ({"id": future.get("id"), "source": future.get("source"),
+                              "endterms": _catalogue(future)} if future else None),
+        "questions": batch,
+        "required_json": {
+            "questions": [{
+                "question_number": 1,
+                "current_matches": [{
+                    "code": "exact current code", "concept": "exact concept",
+                    "theme": "allowed theme", "confidence": 0.9,
+                    "rationale": "content-based explanation", "evidence": "evidence from question or CV"
+                }],
+                "future_matches": [{
+                    "id": "ET1", "confidence": 0.9,
+                    "rationale": "content-based explanation", "evidence": "evidence from question or CV"
+                }],
+                "future_no_match_reason": "explain only when future_matches is empty",
+                "overall_confidence": 0.9, "review_note": ""
+            }]
+        },
+        "rules": [
+            "Analyseer de feitelijke leer- en denkhandeling; gebruik geen losse trefwoordmatch.",
+            "Gebruik de vraag, context, antwoordmodel, beoordelingscriteria en opties als één geheel.",
+            "Selecteer alle rechtstreeks getoetste eindtermen (meestal 1-3, maximaal 5).",
+            "Laat slechts zijdelings genoemde begrippen weg.",
+            "Onderbouw iedere match met een concrete aanwijzing uit het bronmateriaal.",
+            "Gebruik uitsluitend de opgegeven codes en ET1-ET45 IDs; verzin niets.",
+            "Als geen toekomstige eindterm direct past, geef een inhoudelijke reden van minimaal 20 tekens.",
+            "Beoordeel iedere aangeleverde vraag en geef alleen het JSON-object terug."
+        ]
+    }
+    system = (
+        "Je bent een expert in Nederlandse bovenbouwbiologie en curriculumconstructie. "
+        "Voer zelfstandig inhoudelijke examenrubricering uit. Vergelijk wat de vraag werkelijk "
+        "toetst met de volledige curriculumdoelen. Een contextvermelding alleen is geen match. "
+        "Gebruik de correctiecriteria om de beoogde kennis en denkvaardigheid te bepalen. "
+        "Wees precies, conservatief en volledig. Geef geldige JSON terug, zonder markdown."
+    )
+    return [{"role": "system", "content": system},
+            {"role": "user", "content": json.dumps(user, ensure_ascii=False)}]
+
+
+def rubricate_exam_questions(*, questions, answers, config, contexts=None):
+    """Analyseer alle vragen en valideer iedere voorgestelde eindterm tegen de officiële taxonomie."""
+    current, future = config["current"], config.get("future")
+    themes = [str(x) for x in config.get("themes", [])]
+    answer_by_number = {
+        int(x["question_number"]): x for x in answers
+        if isinstance(x, dict) and isinstance(x.get("question_number"), int)
+    }
+    context_map = {}
+    for context in contexts or []:
+        if not isinstance(context, dict):
+            continue
+        excerpt = "\n".join(str(context.get(k) or "").strip()
+                            for k in ("title", "label", "text", "extracted_text") if context.get(k))
+        if not excerpt:
+            continue
+        for number in context.get("question_numbers", []):
+            if isinstance(number, int):
+                context_map.setdefault(number, []).append(excerpt[:5000])
+    payloads = [
+        _build_question(x, answer_by_number.get(int(x["question_number"]), {}), context_map)
+        for x in sorted(questions, key=lambda x: int(x.get("question_number", 0)))
+        if isinstance(x, dict) and isinstance(x.get("question_number"), int)
+    ]
+    if not payloads:
+        raise RubriceringAIError("Er zijn geen examenvragen beschikbaar om te rubriceren.")
+    output = {}
+    for start in range(0, len(payloads), BATCH_SIZE):
+        batch = payloads[start:start + BATCH_SIZE]
+        parsed = _parse(_chat(_messages(batch, current, future, themes)))
+        returned = parsed.get("questions")
+        if not isinstance(returned, list):
+            raise RubriceringAIError("De AI heeft geen vragenlijst teruggegeven.")
+        by_number = {int(x["question_number"]): x for x in returned
+                     if isinstance(x, dict) and isinstance(x.get("question_number"), int)}
+        for source in batch:
+            number = source["question_number"]
+            model_item = by_number.get(number)
+            if not model_item:
+                raise RubriceringAIError(f"De AI heeft vraag {number} overgeslagen.")
+            current_matches = _normalise_current(
+                model_item.get("current_matches"), current, themes, number
+            )
+            if not current_matches:
+                raise RubriceringAIError(
+                    f"Vraag {number}: geen geldige actuele eindterm met bewijs onderbouwd."
+                )
+            future_matches, no_match_reason = [], ""
+            future_assignment = None
+            if future:
+                future_matches = _normalise_future(model_item.get("future_matches"), future, number)
+                if not future_matches:
+                    no_match_reason = str(model_item.get("future_no_match_reason") or "").strip()
+                    if len(no_match_reason) < 20:
+                        raise RubriceringAIError(
+                            f"Vraag {number}: geen toekomstige match of onderbouwde reden voor geen directe match."
+                        )
+                future_assignment = {
+                    "status": "mapped" if future_matches else "no_direct_match",
+                    "matches": future_matches,
+                    "endterm_id": future_matches[0]["endterm_id"] if future_matches else None,
+                    "endterm_label": future_matches[0]["endterm_label"] if future_matches else None,
+                    "subdomain_code": future_matches[0]["subdomain_code"] if future_matches else None,
+                    "subdomain": future_matches[0]["subdomain"] if future_matches else None,
+                    "reason": no_match_reason, "source": future.get("id"), "reviewed": True,
+                }
+            try:
+                overall = max(0.0, min(1.0, float(model_item.get("overall_confidence", 0))))
+            except (TypeError, ValueError):
+                overall = 0.0
+            output[number] = {
+                "question_number": number,
+                "theme": current_matches[0]["theme"],
+                "end": current_matches[0]["end"],
+                "concept": current_matches[0]["concept"],
+                "current_programme_matches": current_matches,
+                "future_programme": future_assignment,
+                "overall_confidence": overall,
+                "review_note": str(model_item.get("review_note") or "")[:1200],
+                "source": "ai-rubricering", "reviewed": True,
+            }
+    ordered = [output[n] for n in sorted(output)]
+    expected = sorted(int(x["question_number"]) for x in questions
+                      if isinstance(x, dict) and isinstance(x.get("question_number"), int))
+    if [x["question_number"] for x in ordered] != expected:
+        raise RubriceringAIError("De AI-uitvoer bevat niet precies één rubricering per examenvraag.")
+    cfg = ai_configuration()
+    return {
+        "questions": ordered, "ai_provider": cfg["endpoint"].split("/v1/")[0],
+        "ai_model": cfg["model"], "ai_revision": AI_REVISION,
+        "reviewed_count": len(ordered), "reviewed_all_questions": True, "reviewed": True,
+    }
