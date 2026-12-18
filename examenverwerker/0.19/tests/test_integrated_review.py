@@ -708,6 +708,7 @@ class IntegratedReviewTests(unittest.TestCase):
         base_answer = {
             "question_number": 1,
             "answer_kind": "meerkeuze",
+            "expected_question_type": "meerkeuze",
             "answer_text": "A",
             "confidence": "hoog",
             "reason": "Oorspronkelijk CV-antwoord",
@@ -741,11 +742,51 @@ class IntegratedReviewTests(unittest.TestCase):
 
         self.assertEqual(answers.status_code, 200, answers.text)
         question = answers.json()["questions"][0]
-        self.assertEqual(question["answer_kind"], "handmatig")
+        # De aanvulling vervangt de CV-antwoordtekst, niet de antwoordvorm
+        # of het vraagtype dat bij de oorspronkelijke opgave is vastgesteld.
+        self.assertEqual(question["answer_kind"], "meerkeuze")
+        self.assertEqual(question["expected_question_type"], "meerkeuze")
         self.assertIn("Vraag 1", question["answer_text"])
         self.assertEqual(question["cv_max_points"], 2)
         self.assertEqual(question["supplement_fragments"][0]["action"], "vervangen")
         self.assertTrue(question["supplement_fragments"][0]["urls"][0].endswith("selected-question-01.png"))
+
+        # Ook 'handmatig' en 'toevoegen' zijn beslissingen over de verwerking
+        # van het aanvullende CV-fragment; zij wijzigen niet het vraagtype of
+        # de antwoordvorm die uit de oorspronkelijke bronnen zijn afgeleid.
+        for action in ("handmatig", "toevoegen"):
+            main.STORE.complete_step(exam_id, "cv_aanvulling", {
+                "fragments": [{
+                    "selection_id": "supplement-fragment-1",
+                    "question_numbers": [1],
+                    "action": action,
+                    "reviewed": True,
+                }],
+                "reviewed_all_fragments": True,
+            })
+            updated = self.client.get(f"/api/exams/{exam_id}/answers")
+            self.assertEqual(updated.status_code, 200, updated.text)
+            updated_question = updated.json()["questions"][0]
+            self.assertEqual(updated_question["answer_kind"], "meerkeuze")
+            self.assertEqual(updated_question["expected_question_type"], "meerkeuze")
+
+    def test_vwo_2021_taxonomy_uses_the_official_2021_syllabus_crosswalk(self):
+        """VWO 2021 gebruikt een expliciete taxonomie op basis van de 2021-syllabus."""
+        response = self.client.get("/api/rubricering/taxonomy?level=vwo&year=2021")
+        self.assertEqual(response.status_code, 200, response.text)
+        data = response.json()
+        self.assertEqual(data["rubricering_mode"], "year_specific")
+        self.assertEqual(data["level"], "vwo")
+        self.assertEqual(data["year"], 2021)
+        self.assertIn("Syllabus centraal examen biologie vwo 2021", data["source"])
+        self.assertEqual(
+            data["source_url"],
+            "https://www.examenblad.nl/system/files/2019/syllabi/biologie_2_versie_vwo_2021.pdf",
+        )
+        self.assertNotIn("future_programme", data)
+        codes = {item["code"] for item in data["endterms"]}
+        self.assertTrue({"B1", "B2", "B3", "B4", "B5", "B8", "C1", "C3",
+                         "D1", "D2", "D5", "E3", "F1", "F2"}.issubset(codes))
 
     def test_cv_fragment_review_uses_the_same_stitched_pagewide_workspace(self):
         """Stap 8 gebruikt dezelfde lange, paginabrede selectie als stap 3 en 6."""
