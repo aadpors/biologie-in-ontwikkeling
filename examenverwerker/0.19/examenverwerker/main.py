@@ -240,12 +240,12 @@ def _future_programme_assignment_error(
     if status == "no_direct_match":
         reason = str(assignment.get("reason", "")).strip()
         if not reason:
-            return "Licht toe waarom er geen directe koppeling aan een nieuwe CE-eindterm is."
+            return "Licht toe waarom er geen directe koppeling aan een eindterm uit het nieuwe examenprogramma is."
         if len(reason) > 1000:
             return "De toelichting bij geen directe koppeling is te lang."
         return None
     if status != "mapped":
-        return "Kies een nieuwe CE-eindterm of onderbouw dat er geen directe koppeling is."
+        return "Kies een eindterm uit het nieuwe examenprogramma of onderbouw dat er geen directe koppeling is."
     term = next(
         (item for item in framework.get("endterms", [])
          if item.get("id") == assignment.get("endterm_id")),
@@ -253,12 +253,12 @@ def _future_programme_assignment_error(
     )
     if not term:
         return "De gekozen eindterm uit het nieuwe programma bestaat niet."
-    for field in ("label", "subdomain_code", "subdomain", "allocation"):
-        stored_key = "endterm_label" if field == "label" else field
-        if str(assignment.get(stored_key, "")) != str(term.get(field, "")):
+    # De eindterm-ID, het subdomein en de frameworkbron zijn leidend.
+    # Oude evidence kan nog een label/allocation uit een eerdere versie bevatten;
+    # de huidige curriculumindeling mag niet door SE/CE-verdeling blokkeren.
+    for field in ("subdomain_code", "subdomain"):
+        if str(assignment.get(field, "")) != str(term.get(field, "")):
             return "De opgeslagen nieuwe-programmakoppeling wijkt af van de SLO-bron."
-    if term.get("allocation") not in {"CE", "SE-CE"}:
-        return "Een SE-only-eindterm kan niet als koppeling aan een centrale examenvraag worden gebruikt."
     return None
 
 
@@ -4887,7 +4887,6 @@ def save_rubricering_review(exam_id: str, payload: dict):
                     "endterm_label": term["label"],
                     "subdomain_code": term["subdomain_code"],
                     "subdomain": term["subdomain"],
-                    "allocation": term["allocation"],
                     "source": future_framework["id"],
                     "reviewed": True,
                 }
