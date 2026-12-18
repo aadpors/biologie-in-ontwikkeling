@@ -1,3 +1,16 @@
+# Handover Examenverwerker 0.21.7 — herstel van Ollama-start op Windows
+
+## Releasekandidaat 0.21.7
+
+- De foutmelding `De lokale Ollama-server is niet bereikbaar` kon blijven optreden wanneer de Windows-achtergrondservice niet actief was. De vorige bootstrap probeerde uitsluitend `ollama.exe serve` te starten.
+- De Windows-bootstrap start nu eerst de native achtergrondapp met `ollama app.exe --hide --fast-startup`; daarna wordt de API gecontroleerd. Als dat niet lukt, blijft `ollama.exe serve` beschikbaar als terugvalroute.
+- De Python-module kan de achtergrondapp tijdens gebruik opnieuw starten wanneer de server onverwacht wegvalt, en probeert de rubriceringsaanroep daarna één keer opnieuw.
+- De bibliotheekcontrole probeert de server zelfstandig te activeren voordat zij een automatische herbeoordeling overslaat.
+- Regressietests controleren de achtergrondstarter en de herstartlogica. De echte Windows-installatie en echte Qwen3-inference moeten nog op de gebruikerscomputer worden geverifieerd; CI gebruikt mocks.
+- Versie: 0.21.7. PR #72 blijft open en niet samengevoegd. `main`, de live site en de examendata-branches blijven ongemoeid.
+
+---
+
 # Handover Examenverwerker 0.21.6 — automatische AI-curriculumrubricering
 
 ## Releasekandidaat 0.21.6 — geïntegreerde Windows-installatie van de lokale AI
