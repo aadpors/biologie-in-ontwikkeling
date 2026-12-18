@@ -141,6 +141,90 @@ class RubriceringAITests(unittest.TestCase):
         ):
             self.assertFalse(rubricering_ai.ai_provider_available())
 
+    def test_local_ollama_uses_native_chat_api_with_explicit_context_window(self):
+        class FakeResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+            def read(self):
+                return json.dumps({
+                    "message": {
+                        "thinking": "Dit is een apart redeneerveld en geen rubricerings-JSON.",
+                        "content": "{\\"questions\\": []}",
+                    }
+                }).encode("utf-8")
+
+        with patch.dict(
+            os.environ,
+            {
+                "EXAMENVERWERKER_AI_ENDPOINT": rubricering_ai.DEFAULT_ENDPOINT,
+                "EXAMENVERWERKER_AI_MODEL": "qwen3:8b",
+                "EXAMENVERWERKER_AI_API_KEY": "must-not-be-sent-to-local-ollama",
+            },
+            clear=True,
+        ), patch.object(
+            rubricering_ai.urllib.request,
+            "urlopen",
+            return_value=FakeResponse(),
+        ) as urlopen:
+            result = rubricering_ai._chat([{"role": "user", "content": "Rubriceer de vraag."}])
+
+        request = urlopen.call_args.args[0]
+        payload = json.loads(request.data.decode("utf-8"))
+        self.assertEqual(request.full_url, "http://127.0.0.1:11434/api/chat")
+        self.assertEqual(payload["format"], "json")
+        self.assertTrue(payload["think"])
+        self.assertFalse(payload["stream"])
+        self.assertEqual(payload["options"]["num_ctx"], 16384)
+        self.assertEqual(payload["options"]["num_predict"], 5000)
+        self.assertEqual(payload["options"]["temperature"], 0)
+        self.assertIsNone(request.get_header("Authorization"))
+        self.assertEqual(result, "{\\"questions\\": []}")
+
+    def test_custom_openai_compatible_provider_does_not_receive_ollama_options(self):
+        class FakeResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+            def read(self):
+                return json.dumps({
+                    "choices": [{
+                        "message": {"content": "{\\"questions\\": []}"}
+                    }]
+                }).encode("utf-8")
+
+        endpoint = "https://example-ai.invalid/v1/chat/completions"
+        with patch.dict(
+            os.environ,
+            {
+                "EXAMENVERWERKER_AI_ENDPOINT": endpoint,
+                "EXAMENVERWERKER_AI_MODEL": "custom-biology-model",
+                "EXAMENVERWERKER_AI_API_KEY": "test-key",
+            },
+            clear=True,
+        ), patch.object(
+            rubricering_ai.urllib.request,
+            "urlopen",
+            return_value=FakeResponse(),
+        ) as urlopen:
+            result = rubricering_ai._chat([{"role": "user", "content": "Rubriceer de vraag."}])
+
+        request = urlopen.call_args.args[0]
+        payload = json.loads(request.data.decode("utf-8"))
+        self.assertEqual(request.full_url, endpoint)
+        self.assertEqual(payload["model"], "custom-biology-model")
+        self.assertEqual(payload["response_format"], {"type": "json_object"})
+        self.assertEqual(payload["max_tokens"], 5000)
+        self.assertNotIn("options", payload)
+        self.assertEqual(request.get_header("Authorization"), "Bearer test-key")
+        self.assertEqual(result, "{\\"questions\\": []}")
+
     def test_maps_to_both_programmes_with_explanations_and_evidence(self):
         with patch.object(
             rubricering_ai, "_chat",
