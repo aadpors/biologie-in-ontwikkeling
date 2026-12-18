@@ -50,6 +50,10 @@ assert.ok(html.indexOf("pending[questionId]=queuedRow")<html.indexOf("setTimeout
 assert.match(html,/const scheduledUserId=learnerUserId/,"Delayed sync must capture the account that scheduled it");
 assert.match(html,/learnerUserId!==scheduledUserId/,"Delayed sync must be cancelled after an account switch");
 assert.match(html,/const learnerPersistChains=new Map\(\)/,"Progress writes must be serialized per question");
+assert.match(html,/function saveLearnerPending\(key,value\)\{try\{localStorage\.setItem\(key,JSON\.stringify\(value\)\);return true;\}catch\{learnerPendingStorageFailed=true;return false;\}\}/,"Offline queue writes must report when browser storage is unavailable instead of silently claiming local persistence");
+assert.match(html,/const pendingStored=saveLearnerPending\(pendingKey,pending\)/,"Cloud write failures must distinguish a durable local queue from unavailable local storage");
+assert.match(html,/pendingStored\?"Je voortgang is lokaal bewaard en wordt later opnieuw gesynchroniseerd\."/,"Sync failure messaging may claim local persistence only after the pending queue was stored");
+assert.match(html,/learnerPendingStorageFailed\?"Een deel van je voortgang kon niet online worden opgeslagen en de lokale opslag is niet beschikbaar\."/,"Restore must not claim local recovery when browser storage failed");
 assert.match(html,/const targetUserId=learnerUserId/,"A queued write must remain bound to the account that started it");
 assert.match(html,/previous\.catch\(\(\)=>\{\}\)\.then\(async\(\)=>/,"A failed write must not block later queued updates");
 assert.match(html,/learnerPersistChains\.set\(questionId,current\)/);
