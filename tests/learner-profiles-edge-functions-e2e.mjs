@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
 
 const apiUrl = process.env.API_URL;
 const anonKey = process.env.ANON_KEY;
