@@ -4,7 +4,7 @@
   "exam_count": 19,
   "reviewed_exam_count": 19,
   "holdout_candidate_count": 0,
-  "feedback_record_count": 260,
+  "feedback_record_count": 262,
   "exams": [
     {
       "exam_key": "02bc2c7b77e88f1a4a02",
@@ -271300,43 +271300,7 @@
           "status": "pending"
         },
         "cv_aanvulling": {
-          "status": "complete",
-          "evidence": {
-            "document_sha256": "74f4c28a2c24502796a4a11d07f62d554c70a13135c9cd2f29d0604be574bb2c",
-            "fragments": [
-              {
-                "selection_id": "auto-vraag-22-1",
-                "question_numbers": [
-                  22
-                ],
-                "action": "vervangen",
-                "score_overrides": [],
-                "reviewed": true
-              },
-              {
-                "selection_id": "auto-vraag-25-2",
-                "question_numbers": [
-                  25
-                ],
-                "action": "vervangen",
-                "score_overrides": [],
-                "reviewed": true
-              },
-              {
-                "selection_id": "auto-vraag-29-3",
-                "question_numbers": [
-                  29
-                ],
-                "action": "vervangen",
-                "score_overrides": [],
-                "reviewed": true
-              }
-            ],
-            "reviewed_count": 3,
-            "fragment_count": 3,
-            "reviewed_all_fragments": true,
-            "reviewed": true
-          }
+          "status": "pending"
         },
         "cv_fragments": {
           "status": "complete",
@@ -292568,7 +292532,7 @@
               {
                 "id": "auto-vraag-22-1",
                 "type": "vraag",
-                "top": 378,
+                "top": 414,
                 "bottom": 555,
                 "question_numbers": [
                   22
@@ -292578,7 +292542,7 @@
               {
                 "id": "auto-vraag-25-2",
                 "type": "vraag",
-                "top": 614,
+                "top": 650,
                 "bottom": 900,
                 "question_numbers": [
                   25
@@ -292588,7 +292552,7 @@
               {
                 "id": "auto-vraag-29-3",
                 "type": "vraag",
-                "top": 999,
+                "top": 1036,
                 "bottom": 1303,
                 "question_numbers": [
                   29
@@ -293033,7 +292997,7 @@
             "boundary_overrides": [],
             "document_sha256": "74f4c28a2c24502796a4a11d07f62d554c70a13135c9cd2f29d0604be574bb2c",
             "stitched_image_sha256": "636f83b3bf2c1b5631e44dde4b2a04773d4fa8aabe935dc81b10e3babf5490d6",
-            "stitched_learning_feedback_key": "de437e870343b605b8f5b0e53de9de0de574f5c204872c9d3a462e7561f28036",
+            "stitched_learning_feedback_key": "f9007584f1eac8c2a12f7c207f055693a40d6a7d929f89d4c35cd6ca081376e6",
             "reviewed_question_numbers": [
               25,
               29,
@@ -293072,7 +293036,43 @@
                 "font_size": 0,
                 "accepted": true,
                 "source": "manual",
-                "duplicate_number": false
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.15,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 5,
+                    "independent_exams": 3
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.35",
+                    "acceptance_rate": 1,
+                    "examples": 5,
+                    "independent_exams": 3
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 5,
+                    "independent_exams": 3
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 1,
+                    "examples": 5,
+                    "independent_exams": 3
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": null,
+                "learning_examples": 0,
+                "learning_exams": 0
               },
               {
                 "id": "manual-079c3d57-f8ec-4cbd-922b-269df90aba66",
@@ -293094,7 +293094,43 @@
                 "font_size": 0,
                 "accepted": true,
                 "source": "manual",
-                "duplicate_number": false
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.15,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 5,
+                    "independent_exams": 3
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.35",
+                    "acceptance_rate": 1,
+                    "examples": 5,
+                    "independent_exams": 3
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 5,
+                    "independent_exams": 3
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 1,
+                    "examples": 5,
+                    "independent_exams": 3
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": null,
+                "learning_examples": 0,
+                "learning_exams": 0
               },
               {
                 "id": "manual-fa1a84a9-6fd5-4021-9402-3cf663d9e3f3",
@@ -293116,7 +293152,43 @@
                 "font_size": 0,
                 "accepted": true,
                 "source": "manual",
-                "duplicate_number": false
+                "duplicate_number": false,
+                "learning_score_adjustment": 0.15,
+                "learning_evidence": [
+                  {
+                    "feature": "form",
+                    "value": "manual",
+                    "acceptance_rate": 1,
+                    "examples": 5,
+                    "independent_exams": 3
+                  },
+                  {
+                    "feature": "x_band",
+                    "value": "0.35",
+                    "acceptance_rate": 1,
+                    "examples": 5,
+                    "independent_exams": 3
+                  },
+                  {
+                    "feature": "font_band",
+                    "value": "small",
+                    "acceptance_rate": 1,
+                    "examples": 5,
+                    "independent_exams": 3
+                  },
+                  {
+                    "feature": "duplicate",
+                    "value": "no",
+                    "acceptance_rate": 1,
+                    "examples": 5,
+                    "independent_exams": 3
+                  }
+                ],
+                "learning_active": true,
+                "learning_suspect": false,
+                "learning_review_hint": null,
+                "learning_examples": 0,
+                "learning_exams": 0
               }
             ],
             "accepted_count": 3,
@@ -293143,9 +293215,8 @@
           }
         }
       },
-      "reviewed_step_count": 11,
+      "reviewed_step_count": 10,
       "reviewed_steps": [
-        "cv_aanvulling",
         "cv_fragments",
         "cv_starts",
         "erratum",
@@ -667511,6 +667582,587 @@
     },
     {
       "exam_key": "f0a2f11e42b6c02f96bc",
+      "stage": "fragment_boundaries:aanvulling_correctievoorschrift_stitched_pixels",
+      "source_sha256": "636f83b3bf2c1b5631e44dde4b2a04773d4fa8aabe935dc81b10e3babf5490d6",
+      "automatic": {
+        "examples": [
+          {
+            "question_number": 22,
+            "top": 67.0,
+            "bottom": 590.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "long",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            },
+            "start_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "upper",
+              "page_furniture_region": "header",
+              "white_band": "broad",
+              "horizontal_rule": "none",
+              "frame_edge": "yes",
+              "heading_style": "large_bold",
+              "heading_side": "below",
+              "repeated_furniture": "none",
+              "inner_ink_density": "high",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "high",
+              "outer_ink_density_wide": "low",
+              "frame_position": "inset",
+              "frame_span": "wide",
+              "rule_distance": "far",
+              "heading_distance": "near",
+              "inner_text_distance": "near",
+              "outer_text_distance": "none",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "upper",
+              "page_rule_pattern": "multiple",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            },
+            "end_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "middle",
+              "page_furniture_region": "none",
+              "white_band": "broad",
+              "horizontal_rule": "none",
+              "frame_edge": "no",
+              "heading_style": "none",
+              "heading_side": "none",
+              "repeated_furniture": "none",
+              "inner_ink_density": "low",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "medium",
+              "outer_ink_density_wide": "medium",
+              "frame_position": "none",
+              "frame_span": "none",
+              "rule_distance": "far",
+              "heading_distance": "mid",
+              "inner_text_distance": "touching",
+              "outer_text_distance": "mid",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "upper",
+              "page_rule_pattern": "multiple",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            }
+          },
+          {
+            "question_number": 25,
+            "top": 614.0,
+            "bottom": 934.0,
+            "layout_features": {
+              "vertical_zone": "middle",
+              "fragment_height_band": "medium",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            },
+            "start_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "middle",
+              "page_furniture_region": "none",
+              "white_band": "broad",
+              "horizontal_rule": "none",
+              "frame_edge": "no",
+              "heading_style": "bold",
+              "heading_side": "below",
+              "repeated_furniture": "none",
+              "inner_ink_density": "medium",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "medium",
+              "outer_ink_density_wide": "medium",
+              "frame_position": "none",
+              "frame_span": "none",
+              "rule_distance": "far",
+              "heading_distance": "touching",
+              "inner_text_distance": "touching",
+              "outer_text_distance": "mid",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "upper",
+              "page_rule_pattern": "multiple",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            },
+            "end_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "lower",
+              "page_furniture_region": "footer",
+              "white_band": "broad",
+              "horizontal_rule": "none",
+              "frame_edge": "no",
+              "heading_style": "none",
+              "heading_side": "none",
+              "repeated_furniture": "none",
+              "inner_ink_density": "low",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "medium",
+              "outer_ink_density_wide": "low",
+              "frame_position": "none",
+              "frame_span": "none",
+              "rule_distance": "far",
+              "heading_distance": "none",
+              "inner_text_distance": "touching",
+              "outer_text_distance": "mid",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "upper",
+              "page_rule_pattern": "multiple",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            }
+          },
+          {
+            "question_number": 29,
+            "top": 999.0,
+            "bottom": 1754.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "long",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "normal"
+            },
+            "start_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "upper",
+              "page_furniture_region": "header",
+              "white_band": "broad",
+              "horizontal_rule": "none",
+              "frame_edge": "no",
+              "heading_style": "bold",
+              "heading_side": "below",
+              "repeated_furniture": "none",
+              "inner_ink_density": "medium",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "medium",
+              "outer_ink_density_wide": "low",
+              "frame_position": "none",
+              "frame_span": "none",
+              "rule_distance": "none",
+              "heading_distance": "near",
+              "inner_text_distance": "near",
+              "outer_text_distance": "none",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "none",
+              "page_rule_pattern": "none",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            },
+            "end_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "lower",
+              "page_furniture_region": "footer",
+              "white_band": "normal",
+              "horizontal_rule": "none",
+              "frame_edge": "no",
+              "heading_style": "none",
+              "heading_side": "none",
+              "repeated_furniture": "none",
+              "inner_ink_density": "medium",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "medium",
+              "outer_ink_density_wide": "low",
+              "frame_position": "none",
+              "frame_span": "none",
+              "rule_distance": "none",
+              "heading_distance": "none",
+              "inner_text_distance": "touching",
+              "outer_text_distance": "far",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "none",
+              "page_rule_pattern": "none",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            }
+          }
+        ]
+      },
+      "accepted": {
+        "examples": [
+          {
+            "question_number": 22,
+            "start_offset": 347.0,
+            "end_offset": -35.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "long",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            },
+            "start_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "upper",
+              "page_furniture_region": "header",
+              "white_band": "broad",
+              "horizontal_rule": "none",
+              "frame_edge": "yes",
+              "heading_style": "large_bold",
+              "heading_side": "below",
+              "repeated_furniture": "none",
+              "inner_ink_density": "high",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "high",
+              "outer_ink_density_wide": "low",
+              "frame_position": "inset",
+              "frame_span": "wide",
+              "rule_distance": "far",
+              "heading_distance": "near",
+              "inner_text_distance": "near",
+              "outer_text_distance": "none",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "upper",
+              "page_rule_pattern": "multiple",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            },
+            "end_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "middle",
+              "page_furniture_region": "none",
+              "white_band": "broad",
+              "horizontal_rule": "none",
+              "frame_edge": "no",
+              "heading_style": "none",
+              "heading_side": "none",
+              "repeated_furniture": "none",
+              "inner_ink_density": "low",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "medium",
+              "outer_ink_density_wide": "medium",
+              "frame_position": "none",
+              "frame_span": "none",
+              "rule_distance": "far",
+              "heading_distance": "mid",
+              "inner_text_distance": "touching",
+              "outer_text_distance": "mid",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "upper",
+              "page_rule_pattern": "multiple",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            },
+            "accepted_start_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "middle",
+              "page_furniture_region": "none",
+              "white_band": "broad",
+              "horizontal_rule": "none",
+              "frame_edge": "no",
+              "heading_style": "none",
+              "heading_side": "none",
+              "repeated_furniture": "none",
+              "inner_ink_density": "medium",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "medium",
+              "outer_ink_density_wide": "medium",
+              "frame_position": "none",
+              "frame_span": "none",
+              "rule_distance": "far",
+              "heading_distance": "mid",
+              "inner_text_distance": "touching",
+              "outer_text_distance": "mid",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "upper",
+              "page_rule_pattern": "multiple",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            },
+            "accepted_end_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "middle",
+              "page_furniture_region": "none",
+              "white_band": "broad",
+              "horizontal_rule": "none",
+              "frame_edge": "no",
+              "heading_style": "none",
+              "heading_side": "none",
+              "repeated_furniture": "none",
+              "inner_ink_density": "high",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "medium",
+              "outer_ink_density_wide": "medium",
+              "frame_position": "none",
+              "frame_span": "none",
+              "rule_distance": "far",
+              "heading_distance": "far",
+              "inner_text_distance": "near",
+              "outer_text_distance": "mid",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "upper",
+              "page_rule_pattern": "multiple",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            }
+          },
+          {
+            "question_number": 25,
+            "start_offset": 36.0,
+            "end_offset": -34.0,
+            "layout_features": {
+              "vertical_zone": "middle",
+              "fragment_height_band": "medium",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "broad"
+            },
+            "start_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "middle",
+              "page_furniture_region": "none",
+              "white_band": "broad",
+              "horizontal_rule": "none",
+              "frame_edge": "no",
+              "heading_style": "bold",
+              "heading_side": "below",
+              "repeated_furniture": "none",
+              "inner_ink_density": "medium",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "medium",
+              "outer_ink_density_wide": "medium",
+              "frame_position": "none",
+              "frame_span": "none",
+              "rule_distance": "far",
+              "heading_distance": "touching",
+              "inner_text_distance": "touching",
+              "outer_text_distance": "mid",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "upper",
+              "page_rule_pattern": "multiple",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            },
+            "end_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "lower",
+              "page_furniture_region": "footer",
+              "white_band": "broad",
+              "horizontal_rule": "none",
+              "frame_edge": "no",
+              "heading_style": "none",
+              "heading_side": "none",
+              "repeated_furniture": "none",
+              "inner_ink_density": "low",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "medium",
+              "outer_ink_density_wide": "low",
+              "frame_position": "none",
+              "frame_span": "none",
+              "rule_distance": "far",
+              "heading_distance": "none",
+              "inner_text_distance": "touching",
+              "outer_text_distance": "mid",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "upper",
+              "page_rule_pattern": "multiple",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            },
+            "accepted_start_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "lower",
+              "page_furniture_region": "none",
+              "white_band": "broad",
+              "horizontal_rule": "none",
+              "frame_edge": "no",
+              "heading_style": "none",
+              "heading_side": "none",
+              "repeated_furniture": "none",
+              "inner_ink_density": "medium",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "high",
+              "outer_ink_density_wide": "medium",
+              "frame_position": "none",
+              "frame_span": "none",
+              "rule_distance": "far",
+              "heading_distance": "mid",
+              "inner_text_distance": "touching",
+              "outer_text_distance": "mid",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "upper",
+              "page_rule_pattern": "multiple",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            },
+            "accepted_end_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "lower",
+              "page_furniture_region": "footer",
+              "white_band": "broad",
+              "horizontal_rule": "none",
+              "frame_edge": "no",
+              "heading_style": "none",
+              "heading_side": "none",
+              "repeated_furniture": "none",
+              "inner_ink_density": "medium",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "high",
+              "outer_ink_density_wide": "low",
+              "frame_position": "none",
+              "frame_span": "none",
+              "rule_distance": "far",
+              "heading_distance": "none",
+              "inner_text_distance": "near",
+              "outer_text_distance": "mid",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "upper",
+              "page_rule_pattern": "multiple",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            }
+          },
+          {
+            "question_number": 29,
+            "start_offset": 37.0,
+            "end_offset": -451.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "long",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "normal"
+            },
+            "start_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "upper",
+              "page_furniture_region": "header",
+              "white_band": "broad",
+              "horizontal_rule": "none",
+              "frame_edge": "no",
+              "heading_style": "bold",
+              "heading_side": "below",
+              "repeated_furniture": "none",
+              "inner_ink_density": "medium",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "medium",
+              "outer_ink_density_wide": "low",
+              "frame_position": "none",
+              "frame_span": "none",
+              "rule_distance": "none",
+              "heading_distance": "near",
+              "inner_text_distance": "near",
+              "outer_text_distance": "none",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "none",
+              "page_rule_pattern": "none",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            },
+            "end_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "lower",
+              "page_furniture_region": "footer",
+              "white_band": "normal",
+              "horizontal_rule": "none",
+              "frame_edge": "no",
+              "heading_style": "none",
+              "heading_side": "none",
+              "repeated_furniture": "none",
+              "inner_ink_density": "medium",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "medium",
+              "outer_ink_density_wide": "low",
+              "frame_position": "none",
+              "frame_span": "none",
+              "rule_distance": "none",
+              "heading_distance": "none",
+              "inner_text_distance": "touching",
+              "outer_text_distance": "far",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "none",
+              "page_rule_pattern": "none",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            },
+            "accepted_start_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "upper",
+              "page_furniture_region": "header",
+              "white_band": "broad",
+              "horizontal_rule": "none",
+              "frame_edge": "no",
+              "heading_style": "none",
+              "heading_side": "none",
+              "repeated_furniture": "none",
+              "inner_ink_density": "medium",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "high",
+              "outer_ink_density_wide": "medium",
+              "frame_position": "none",
+              "frame_span": "none",
+              "rule_distance": "none",
+              "heading_distance": "mid",
+              "inner_text_distance": "touching",
+              "outer_text_distance": "mid",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "none",
+              "page_rule_pattern": "none",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            },
+            "accepted_end_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "middle",
+              "page_furniture_region": "none",
+              "white_band": "broad",
+              "horizontal_rule": "none",
+              "frame_edge": "no",
+              "heading_style": "none",
+              "heading_side": "none",
+              "repeated_furniture": "none",
+              "inner_ink_density": "high",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "high",
+              "outer_ink_density_wide": "medium",
+              "frame_position": "none",
+              "frame_span": "none",
+              "rule_distance": "none",
+              "heading_distance": "far",
+              "inner_text_distance": "near",
+              "outer_text_distance": "mid",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "none",
+              "page_rule_pattern": "none",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            }
+          }
+        ]
+      },
+      "summary": {
+        "reviewed_by_user": true,
+        "reviewed_boundary_count": 3,
+        "coordinate_system": "stitched_image_pixels",
+        "visual_features_included": true,
+        "baseline_source": "captured_displayed_proposal"
+      },
+      "record_key": "28167cc051ca9ceac3de",
+      "reviewed_at": "2026-12-18 05:57:02",
+      "revision": 2
+    },
+    {
+      "exam_key": "f0a2f11e42b6c02f96bc",
       "stage": "fragment_boundaries:correctievoorschrift_stitched_pixels",
       "source_sha256": "51ede58d299c6b994a28f1b2535bdb6ab97a4ae8623bcff1394d28588179be6c",
       "automatic": {
@@ -685337,6 +685989,61 @@
       "record_key": "719a9ef8ef598c74cdf9",
       "reviewed_at": "2026-12-17 21:14:06",
       "revision": 1
+    },
+    {
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "stage": "question_starts:aanvulling_correctievoorschrift",
+      "source_sha256": "74f4c28a2c24502796a4a11d07f62d554c70a13135c9cd2f29d0604be574bb2c",
+      "automatic": {
+        "candidate_count": 3
+      },
+      "accepted": {
+        "examples": [
+          {
+            "accepted": true,
+            "features": {
+              "form": "manual",
+              "x_band": "0.35",
+              "y_zone": "body",
+              "font_band": "small",
+              "duplicate": "no"
+            },
+            "question_number": 25,
+            "source": "manual"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "manual",
+              "x_band": "0.35",
+              "y_zone": "top",
+              "font_band": "small",
+              "duplicate": "no"
+            },
+            "question_number": 29,
+            "source": "manual"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "manual",
+              "x_band": "0.35",
+              "y_zone": "body",
+              "font_band": "small",
+              "duplicate": "no"
+            },
+            "question_number": 22,
+            "source": "manual"
+          }
+        ]
+      },
+      "summary": {
+        "labelled_examples": 3,
+        "reviewed_by_user": true
+      },
+      "record_key": "719a9ef8ef598c74cdf9",
+      "reviewed_at": "2026-12-18 05:56:40",
+      "revision": 2
     },
     {
       "exam_key": "f0a2f11e42b6c02f96bc",
