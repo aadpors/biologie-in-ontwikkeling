@@ -63,6 +63,15 @@ if ($startBatch -notmatch 'setup-ai-rubricering\.ps1' -or $startBatch -notmatch 
     throw 'start.bat bevat niet de verwachte AI-installatie- en CI-oversla-instructies.'
 }
 
+$aiSetup = Get-Content -LiteralPath (Join-Path $appRoot 'setup-ai-rubricering.ps1') -Raw -Encoding UTF8
+if ($aiSetup -notmatch 'ollama app\.exe' -or $aiSetup -notmatch '--hide' -or $aiSetup -notmatch '--fast-startup' -or $aiSetup -notmatch 'ollamaPath.*serve') {
+    throw 'De AI-bootstrap start niet eerst de Ollama Windows-achtergrondapp met een CLI-terugvalroute.'
+}
+$aiModule = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\\rubricering_ai.py') -Raw -Encoding UTF8
+if ($aiModule -notmatch '_ensure_local_ollama_server' -or $aiModule -notmatch '_windows_ollama_start_commands') {
+    throw 'De AI-module bevat geen automatische herstelroute voor een niet-actieve lokale Ollama-server.'
+}
+
 # Voer het herstel in de geïsoleerde CI-checkout daadwerkelijk uit. Dit
 # valideert de rechtstreekse HTTPS-downloads, controles, reservekopieën en
 # veilige vervanging van programmabestanden zonder productiegegevens.
