@@ -35,11 +35,11 @@ Deno.serve(async req => {
   if (!/^Bearer\s+\S+$/i.test(authorization)) return json({ error: "Je moet ingelogd zijn om je profiel te verwijderen." }, 401, origin);
 
   try {
+    const accessToken = authorization.replace(/^Bearer\s+/i, "");
     const userClient = createClient(SUPABASE_URL, ANON_KEY, {
-      auth: { autoRefreshToken: false, persistSession: false },
-      global: { headers: { Authorization: authorization } }
+      auth: { autoRefreshToken: false, persistSession: false }
     });
-    const { data: { user }, error: userError } = await userClient.auth.getUser();
+    const { data: { user }, error: userError } = await userClient.auth.getUser(accessToken);
     if (userError || !user) return json({ error: "Je aanmelding is verlopen. Log opnieuw in." }, 401, origin);
     if (user.is_anonymous || user.app_metadata?.bioscope_account_type !== "learner" ||
         ["admin", "teacher"].includes(String(user.app_metadata?.role || ""))) {
