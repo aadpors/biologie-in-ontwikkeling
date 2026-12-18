@@ -27,6 +27,7 @@ export function createClient() {
           const code = "ABCD234567";
           const user = { id: "learner-" + (++nextId), email: code.toLowerCase() + "@learners.bioscope.invalid", pin: body.pin, app_metadata: { bioscope_account_type: "learner" }, is_anonymous: false };
           profiles.set(user.id, user);
+          currentUser = user;
           return result({ learner_code: code });
         }
         if (name === "bioscope-delete-learner-account") {
@@ -81,6 +82,7 @@ export function createClient() {
     await page.locator("#learnerSignedIn").waitFor({ state: "visible" });
     assert.equal(await page.locator("#createdLearnerCode").innerText(), "ABCD234567");
     assert.equal(await page.locator("#learnerCodeNotice").isVisible(), true, "Creation must display the one-time learner code");
+    await page.locator("#learnerSignedIn").waitFor({ state: "visible" });
 
     await page.locator("#signOutLearner").click();
     await page.locator("#showLoginLearner").click();
