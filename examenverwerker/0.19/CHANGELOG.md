@@ -1,4 +1,4 @@
-# Examenverwerker 0.21.3 — dubbele curriculumrubricering havo 2021/2022
+# Examenverwerker 0.21.3 — dubbele curriculumrubricering havo en vwo 2021/2022
 
 ## 0.21.3 — contextgroepen, fragmentselectie en CV-aanvullingen
 
