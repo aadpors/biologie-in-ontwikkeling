@@ -3981,10 +3981,14 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
     saved_type = saved.get("question_type")
     detected_type = question.get("question_type")
     if saved_type:
-        # Een oud concept met type 'open' of 'onbekend' mag een nieuwe sterke
-        # meerkeuze-/gesloten herkenning niet blokkeren. Een eerder expliciet
-        # gekozen meerkeuze- of gesloten type blijft wel behouden.
-        if saved_type in {"meerkeuze", "gesloten"} or detected_type not in {"meerkeuze", "gesloten"}:
+        # Een oud concept met type 'onbekend' is geen typekeuze en mag
+        # geen actuele herkenning blokkeren, ook niet wanneer de detector nu
+        # 'open' oplevert. Een expliciet gekozen meerkeuze-/gesloten type blijft
+        # wel leidend; een oud open voorstel blijft alleen staan als de actuele
+        # detectie niet duidelijk meerkeuze of gesloten is.
+        if saved_type in {"meerkeuze", "gesloten"} or (
+            saved_type != "onbekend" and detected_type not in {"meerkeuze", "gesloten"}
+        ):
             question["question_type"] = saved_type
 
     # Een handmatig ingevulde score blijft behouden. Een leeg oud veld wordt
