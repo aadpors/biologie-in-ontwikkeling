@@ -971,200 +971,79 @@ async function renderRelationsStage() {
 
 async function renderRubricStage() {
   const panel = $('#stagePanel');
-  panel.innerHTML = '<p class="muted">Programma-taxonomieën en vraagindeling laden…</p>';
+  panel.innerHTML = '<p class="muted">AI vergelijkt alle examenvragen met het huidige en toekomstige examenprogramma. De vraagcontext en beoordelingscriteria worden meegenomen.</p>';
   try {
-    const result = await api(`/api/exams/${state.examId}/rubricering`);
-    const terms = result.endterms || [];
-    const termByLabel = new Map(terms.map(item => [item.label, item]));
-    const future = result.future_programme || null;
-    const futureTerms = future?.endterms || [];
-    const futureTermById = new Map(futureTerms.map(item => [item.id, item]));
-    const dual = result.rubricering_mode === 'dual_programme';
+    const result = await api('/api/exams/' + state.examId + '/rubricering');
     const rows = result.questions || [];
-    const option = (value, label, selected) =>
-      `<option value="${escapeHtml(value)}" ${selected ? 'selected' : ''}>${escapeHtml(label)}</option>`;
-    const themeOptions = selected =>
-      '<option value="">— Kies thema —</option>' +
-      (result.themes || []).map(theme => option(theme, theme, theme === selected)).join('');
-    const endOptions = selected =>
-      '<option value="">— Kies huidige eindterm —</option>' +
-      terms.map(term => option(term.label, term.label, term.label === selected)).join('');
-    const conceptOptions = (end, selected) => {
-      const term = termByLabel.get(end);
-      return '<option value="">— Kies concept —</option>' +
-        (term?.concepts || []).map(concept => option(concept, concept, concept === selected)).join('');
+    const currentMatches = assignment => assignment.current_programme_matches || [];
+    const renderMatch = (match, future = false) => {
+      const title = future
+        ? String(match.endterm_id || '') + ' · ' + String(match.endterm_label || '')
+        : String(match.code || '') + ' · ' + String(match.end || '');
+      return '<article class="rubric-ai-match">' +
+        '<strong>' + escapeHtml(title) + '</strong> ' +
+        '<span class="muted">' + Math.round(Number(match.confidence || 0) * 100) + '% modelconfidence</span>' +
+        (future ? '' : '<p class="muted">' + escapeHtml(match.concept || '') + '</p>') +
+        '<p>' + escapeHtml(match.rationale || '') + '</p>' +
+        '<p class="muted">Bewijs uit de vraag: ' + escapeHtml(match.evidence || '') + '</p></article>';
     };
-    const futureOptions = selected =>
-      '<option value="">— Kies nieuwe eindterm —</option>' +
-      futureTerms.map(term => option(
-        term.id,
-        `${term.id} · ${term.title} (${term.subdomain_code})`,
-        term.id === selected
-      )).join('') +
-      option('__no_direct_match__', 'Geen directe koppeling aan een eindterm uit het nieuwe programma', selected === '__no_direct_match__');
-
-    panel.innerHTML = `
-      <p class="eyebrow">FASE 8 · THEMA'S EN EXAMENPROGRAMMA'S</p>
-      <h2>Rubriceer iedere examenvraag</h2>
-      <p class="lead">${dual
-        ? 'Koppel iedere historische examenvraag afzonderlijk aan het huidige examenprogramma en aan het nieuwe programma vanaf 2029. De historische syllabus blijft broncontext; zij bepaalt niet de twee doelkoppelingen.'
-        : 'Koppel elke vraag aan een Bioscope-thema, een concept uit de syllabus en de bijbehorende eindterm. De docent controleert en bevestigt alle vragen.'
-      }</p>
-      <div class="notice">${rows.length} vragen · ${escapeHtml(result.level)} ${escapeHtml(result.year)} · ${escapeHtml(result.source || 'Syllabus-taxonomie')}</div>
-      ${dual ? `
-        <div class="rubric-programme-note">
-          <strong>Dubbele curriculumkoppeling</strong>
-          <p><strong>Huidig:</strong> ${escapeHtml(result.current_programme?.label || 'Huidig examenprogramma')} — de actuele syllabusbasis voor dit niveau. Bron: CvTE-syllabus 2027, versie 2.</p>
-          <p><strong>Toekomstig concept:</strong> ${escapeHtml(future?.label || 'Nieuw examenprogramma')} — SLO-conceptversie 2 van maart 2026. Dit is nog een concept dat beproefd wordt, geen definitief vastgesteld examenprogramma.</p>
-          <p>De keuzelijst bevat alle 45 eindtermen uit het SLO-conceptprogramma. Gebruik “Geen directe koppeling” wanneer een vraag niet inhoudelijk aan het nieuwe programma kan worden gekoppeld; motiveer dat dan.</p>
-        </div>
-      ` : ''}
-      ${result.source_url ? `<p class="muted">Huidige bron: <a href="${escapeHtml(result.source_url)}" target="_blank" rel="noopener">officiële CvTE-syllabus</a></p>` : ''}
-      ${dual && future?.source_url ? `<p class="muted">Nieuwe bron: <a href="${escapeHtml(future.source_url)}" target="_blank" rel="noopener">SLO-conceptexamenprogramma biologie, versie 2</a></p>` : ''}
-      <div class="rubric-question-list">
-        ${rows.map(question => {
-          const suggestion = question.suggestion || {};
-          const savedAssignment = question.assignment || {};
-          const assignment = {
-            ...suggestion,
-            ...Object.fromEntries(Object.entries(savedAssignment).filter(([, value]) => value !== '' && value != null)),
-          };
-          const end = assignment.end || '';
-          const futureAssignment = assignment.future_programme || question.future_assignment || {};
-          const futureSelected = futureAssignment.status === 'mapped'
-            ? futureAssignment.endterm_id
-            : futureAssignment.status === 'no_direct_match' ? '__no_direct_match__' : '';
-          const futureReason = futureAssignment.status === 'no_direct_match'
-            ? (futureAssignment.reason || '') : '';
-          return `<article class="analysis-card rubric-question" data-rubric-question="${question.question_number}">
-            <div class="rubric-question-heading">
-              <h3>Vraag ${question.question_number}</h3>
-              <span class="muted">${escapeHtml(question.question_type || 'Vraag')} · ${question.max_points == null ? 'score onbekend' : question.max_points + ' punten'}</span>
-            </div>
-            ${suggestion.end ? `<p class="muted rubric-suggestion">Automatische suggestie voor het huidige programma (${escapeHtml(suggestion.confidence || 'indicatief')}): ${escapeHtml(suggestion.reason || 'inhoudelijke trefwoordmatch')}. Controleer of deze koppeling inhoudelijk klopt.</p>` : ''}
-            <div class="rubric-programme-section">
-              <h4>Huidig examenprogramma</h4>
-              <div class="rubric-fields">
-                <label>BioScope-thema
-                  <select data-rubric-field="theme">${themeOptions(assignment.theme || '')}</select>
-                </label>
-                <label>Huidige eindterm / subdomein
-                  <select data-rubric-field="end">${endOptions(end)}</select>
-                </label>
-                <label>Concept uit de huidige syllabus
-                  <select data-rubric-field="concept">${conceptOptions(end, assignment.concept || '')}</select>
-                </label>
-              </div>
-            </div>
-            ${dual ? `
-              <div class="rubric-programme-section rubric-programme-future">
-                <h4>Nieuw examenprogramma · beoogd vanaf 2029</h4>
-                <label>Nieuwe eindterm uit het SLO-programma
-                  <select data-rubric-field="future_endterm">${futureOptions(futureSelected)}</select>
-                </label>
-                <label>Motivering bij “Geen directe koppeling”
-                  <textarea data-rubric-field="future_no_match_reason" rows="2" maxlength="1000" placeholder="Leg kort uit waarom geen van de 45 SLO-eindtermen inhoudelijk past."${futureSelected === '__no_direct_match__' ? '' : ' disabled'}>${escapeHtml(futureReason)}</textarea>
-                </label>
-              </div>
-            ` : ''}
-            ${question.option_excerpt ? `<details class="analysis-text"><summary>Antwoordopties bekijken</summary><p>${escapeHtml(question.option_excerpt)}</p></details>` : ''}
-            ${question.answer_excerpt ? `<details class="analysis-text"><summary>Antwoordfragment als inhoudelijke aanwijzing</summary><p>${escapeHtml(question.answer_excerpt)}</p></details>` : ''}
-          </article>`;
-        }).join('')}
-      </div>
-      <div class="review-actions">
-        <button class="primary" id="completeRubricering" type="button" disabled>Rubricering bevestigen en doorgaan</button>
-      </div>
-      <p id="rubriceringMessage" class="form-error" role="status">Nog geen volledige rubricering opgeslagen.</p>
-      <p class="muted">Je wijzigingen worden automatisch opgeslagen. Publiceren blijft geblokkeerd zolang één of meer vragen nog niet in alle vereiste programma's zijn gecontroleerd.</p>`;
-    const cards = [...panel.querySelectorAll('[data-rubric-question]')];
-    const collect = () => cards.map(card => {
-      const item = {
-        question_number: Number(card.dataset.rubricQuestion),
-        theme: card.querySelector('[data-rubric-field="theme"]').value,
-        end: card.querySelector('[data-rubric-field="end"]').value,
-        concept: card.querySelector('[data-rubric-field="concept"]').value,
-      };
-      if (dual) {
-        item.future_endterm_id = card.querySelector('[data-rubric-field="future_endterm"]').value;
-        item.future_no_match_reason = card.querySelector('[data-rubric-field="future_no_match_reason"]').value;
-      }
-      return item;
-    });
-    const save = () => api(`/api/exams/${state.examId}/rubricering/review`, {
-      method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({questions: collect()}),
-    });
-    const refresh = () => {
-      const values = collect();
-      const complete = values.length === rows.length && values.every(item => {
-        const currentComplete = item.theme && item.end && item.concept;
-        const futureComplete = !dual || (
-          item.future_endterm_id &&
-          (item.future_endterm_id !== '__no_direct_match__' || item.future_no_match_reason.trim())
-        );
-        return currentComplete && futureComplete;
-      });
-      $('#completeRubricering').disabled = !complete;
-      const count = values.filter(item => {
-        const currentComplete = item.theme && item.end && item.concept;
-        const futureComplete = !dual || (
-          item.future_endterm_id &&
-          (item.future_endterm_id !== '__no_direct_match__' || item.future_no_match_reason.trim())
-        );
-        return currentComplete && futureComplete;
-      }).length;
-      const status = $('#rubriceringMessage');
-      if (status) status.textContent = `${count} van ${rows.length} vragen volledig in alle vereiste programma's gekoppeld.`;
-    };
-    cards.forEach(card => {
-      const endSelect = card.querySelector('[data-rubric-field="end"]');
-      const themeSelect = card.querySelector('[data-rubric-field="theme"]');
-      const conceptSelect = card.querySelector('[data-rubric-field="concept"]');
-      endSelect.addEventListener('change', () => {
-        const previousConcept = conceptSelect.value;
-        const term = termByLabel.get(endSelect.value);
-        conceptSelect.innerHTML = conceptOptions(endSelect.value, previousConcept);
-        if (!term?.concepts?.includes(previousConcept)) conceptSelect.value = '';
-        if (!themeSelect.value && term?.suggestedTheme) themeSelect.value = term.suggestedTheme;
-        refresh();
-      });
-      card.querySelectorAll('select').forEach(select => select.addEventListener('change', () => {
-        const futureSelect = card.querySelector('[data-rubric-field="future_endterm"]');
-        const reason = card.querySelector('[data-rubric-field="future_no_match_reason"]');
-        if (futureSelect && reason) reason.disabled = futureSelect.value !== '__no_direct_match__';
-        refresh();
-      }));
-      card.querySelector('[data-rubric-field="future_no_match_reason"]')?.addEventListener('input', refresh);
-    });
-    bindStageAutoSave(panel, save, '#rubriceringMessage');
-    refresh();
-    let completing = false;
-    $('#completeRubricering').addEventListener('click', async () => {
-      if (completing) return;
-      completing = true;
-      const button = $('#completeRubricering');
-      button.disabled = true;
-      button.textContent = 'Rubricering controleren…';
-      try {
-        const saved = panel._stageAutoSaveFlush ? await panel._stageAutoSaveFlush() : await save();
-        if (!saved.complete) throw new Error('Controleer beide programma-koppelingen bij iedere vraag; motiveer een ontbrekende directe koppeling.');
-        await api(`/api/exams/${state.examId}/steps/rubricering/complete`, {
-          method: 'POST',
-          headers: {'Content-Type':'application/json'},
-          body: JSON.stringify({reviewed:true, reviewed_all_questions:true}),
-        });
-        await openWorkspace(state.examId);
-      } catch (error) {
-        completing = false;
-        button.textContent = 'Rubricering bevestigen en doorgaan';
-        $('#rubriceringMessage').textContent = error.message;
-        refresh();
-      }
-    });
+    const cards = rows.map(question => {
+      const assignment = question.assignment || {};
+      const current = currentMatches(assignment);
+      const currentNoMatch = assignment.current_programme || {};
+      const future = question.future_assignment || {};
+      const futureMatches = future.matches || [];
+      return '<article class="analysis-card rubric-ai-question">' +
+        '<div class="rubric-question-heading"><h3>Vraag ' + question.question_number + '</h3>' +
+        '<span class="muted">' + escapeHtml(question.question_type || 'Vraag') + ' · ' +
+        (question.max_points == null ? 'score onbekend' : question.max_points + ' punten') +
+        ' · ' + Math.round(Number(assignment.overall_confidence || 0) * 100) + '% totaalconfidence</span></div>' +
+        '<div class="rubric-programme-section"><h4>Huidig examenprogramma · ' +
+        escapeHtml(result.current_programme?.source || '') + '</h4>' +
+        (current.length ? current.map(match => renderMatch(match)).join('') :
+          '<p>Geen directe koppeling. ' + escapeHtml(currentNoMatch.reason || 'De AI heeft geen rechtstreeks passend doel gevonden.') + '</p>') +
+        '</div>' +
+        (result.future_programme ? '<div class="rubric-programme-section rubric-programme-future"><h4>Toekomstig examenprogramma · ' +
+          escapeHtml(result.future_programme.source || '') + '</h4>' +
+          (futureMatches.length ? futureMatches.map(match => renderMatch(match, true)).join('') :
+            '<p>Geen directe koppeling. ' + escapeHtml(future.reason || 'De AI heeft geen rechtstreeks passend doel gevonden.') + '</p>') +
+          '</div>' : '') +
+        (assignment.review_note ? '<p class="muted">Aandachtspunt: ' + escapeHtml(assignment.review_note) + '</p>' : '') +
+        '<details class="analysis-text"><summary>Gebruikte vraag- en antwoordinformatie</summary>' +
+        '<p>' + escapeHtml(question.question_excerpt || '') + '</p>' +
+        (question.answer_excerpt ? '<p><strong>Correctievoorschrift:</strong> ' + escapeHtml(question.answer_excerpt) + '</p>' : '') +
+        (question.option_excerpt ? '<p><strong>Antwoordopties:</strong> ' + escapeHtml(question.option_excerpt) + '</p>' : '') +
+        '</details></article>';
+    }).join('');
+    const currentCount = rows.reduce((count, row) => count + currentMatches(row.assignment || {}).length, 0);
+    const futureCount = rows.reduce((count, row) => count + ((row.future_assignment || {}).matches || []).length, 0);
+    const noDirectCount = rows.filter(row =>
+      (row.future_assignment || {}).status === 'no_direct_match' ||
+      (row.assignment?.current_programme || {}).status === 'no_direct_match'
+    ).length;
+    panel.innerHTML =
+      '<p class="eyebrow">FASE 8 · AUTOMATISCHE AI-RUBRICERING</p>' +
+      '<h2>Curriculumkoppelingen</h2>' +
+      '<p class="lead">Alle vragen zijn automatisch inhoudelijk vergeleken. Handmatige vraag-voor-vraagcontrole is geen voorwaarde voor afronding of publicatie.</p>' +
+      '<div class="notice"><strong>AI-rubricering afgerond</strong><br>' +
+      rows.length + ' vragen · ' + currentCount + ' koppelingen met het huidige programma' +
+      (result.future_programme ? ' · ' + futureCount + ' koppelingen met het toekomstige programma' : '') +
+      ' · ' + noDirectCount + ' vragen zonder directe koppeling.</div>' +
+      '<p class="muted">Model: ' + escapeHtml(result.ai_model || 'lokale AI') +
+      ' · Revisie: ' + escapeHtml(result.ai_revision || '') +
+      ' · Uitgevoerd: ' + escapeHtml(result.generated_at || '') + '</p>' +
+      '<div class="rubric-question-list">' + cards + '</div>' +
+      '<div class="review-actions"><button class="primary" id="continueAfterAiRubricering" type="button">Doorgaan naar volgende stap</button></div>' +
+      '<p class="muted">De volledige analyse, onderbouwingen en gebruikte programma-identiteiten zijn bij het examen opgeslagen. Bij gewijzigde broninformatie of eindtermen wordt de analyse automatisch opnieuw uitgevoerd.</p>';
+    $('#continueAfterAiRubricering').addEventListener('click', () => openWorkspace(state.examId));
   } catch (error) {
-    panel.innerHTML = `<h2>Rubricering</h2><p class="form-error">${escapeHtml(error.message)}</p><p class="muted">Publicatie is pas mogelijk wanneer alle vereiste curriculumkoppelingen inhoudelijk zijn gecontroleerd.</p>`;
+    panel.innerHTML =
+      '<p class="eyebrow">FASE 8 · AUTOMATISCHE AI-RUBRICERING</p>' +
+      '<h2>AI-rubricering niet beschikbaar</h2>' +
+      '<p class="form-error">' + escapeHtml(error.message) + '</p>' +
+      '<p>Er is geen handmatige rubricering nodig. Activeer eenmalig de lokale AI-motor; daarna voert de Examenverwerker alle koppelingen en herbeoordelingen zelfstandig uit.</p>' +
+      '<p><a href="/api/rubricering/ai-setup">Download het eenmalige AI-installatiescript</a></p>' +
+      '<p class="muted">Het standaardmodel draait lokaal. Exameninhoud wordt niet naar een externe AI-dienst verstuurd.</p>';
   }
 }
 
