@@ -2533,7 +2533,7 @@
           }
         ]
       },
-      "fromFuture": {
+      "from2029": {
         "id": "slo-vwo-concept-v2",
         "label": "Nieuw examenprogramma vwo (concept, SLO-versie 2)",
         "status": "concept",
