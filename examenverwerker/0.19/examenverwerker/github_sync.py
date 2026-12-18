@@ -1476,6 +1476,21 @@ def _database_exam_keys(database_path: Path) -> tuple[dict[str, str], list[dict]
     return mapping, all_documents
 
 
+def _is_rebuildable_context_image(relative: PurePosixPath) -> bool:
+    """Herken uitsluitend de opnieuw op te bouwen contextuitsneden uit stap 3.
+
+    Deze PNG's worden na het opslaan van de fragmentselecties bij het openen
+    van de contextweergave gegenereerd. Als zo'n bestand nog niet in een oudere
+    remote manifestatie staat, is dat een nieuwe afgeleide cache en geen
+    wijziging aan bronmateriaal of docentbeslissingen.
+    """
+    return (
+        relative.parts[:2] == ("derived", "contexts")
+        and len(relative.parts) == 3
+        and bool(re.fullmatch(r"selected-context-\\d{2,}\\.png", relative.name))
+    )
+
+
 def _check_local_files_against_baseline(
     root: Path, database_path: Path, source_hashes: dict[str, str]
 ) -> list[str]:
@@ -1514,6 +1529,14 @@ def _check_local_files_against_baseline(
                     remote_relative = relative[:-4] + ".jpg"
             remote_path = f"{SYNC_DATA_DIR}/exams/{key}/{remote_relative}"
             expected = source_hashes.get(remote_path)
+            # Handmatig geselecteerde contextuitsneden zijn reproduceerbare
+            # afgeleide bestanden. Ze kunnen lokaal ontstaan ná de laatste
+            # sync-manifestatie. Een ontbrekende remote hash is voor precies
+            # deze bestanden daarom geen conflict; de SQLite-evidence en de
+            # bron-PDF blijven leidend. Zodra de PNG lokaal bestaat, neemt de
+            # volgende snapshot hem gewoon mee.
+            if not expected and _is_rebuildable_context_image(PurePosixPath(relative)):
+                continue
             try:
                 actual = _sha(local_file.read_bytes())
             except OSError:
