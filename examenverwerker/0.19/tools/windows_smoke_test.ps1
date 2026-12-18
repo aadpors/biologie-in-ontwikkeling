@@ -57,19 +57,21 @@ if ($repairErrors.Count -gt 0) {
     throw "PowerShell-syntaxfout in repair-analysis-ui.ps1 - $($repairErrors[0].Message)"
 }
 
-# Controleer de integratie van de lokale AI-bootstrap in de normale Windows-starter.
+# De lokale workflow doet geen AI-rubricering meer. Controleer expliciet dat
+# geen Windows-starter of updater Ollama/Qwen3 op de achtergrond installeert.
 $startBatch = Get-Content -LiteralPath (Join-Path $appRoot 'start.bat') -Raw -Encoding UTF8
-if ($startBatch -notmatch 'setup-ai-rubricering\.ps1' -or $startBatch -notmatch 'EXAMENVERWERKER_SKIP_LOCAL_AI') {
-    throw 'start.bat bevat niet de verwachte AI-installatie- en CI-oversla-instructies.'
+$startPowerShell = Get-Content -LiteralPath (Join-Path $appRoot 'start.ps1') -Raw -Encoding UTF8
+$updaterSource = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\auto_update.py') -Raw -Encoding UTF8
+foreach ($entry in @(
+    @{Name='start.bat'; Source=$startBatch},
+    @{Name='start.ps1'; Source=$startPowerShell}
+)) {
+    if ($entry.Source -match 'setup-ai-rubricering\.ps1|EXAMENVERWERKER_SKIP_LOCAL_AI|ollama\.exe.*serve|ollama pull') {
+        throw "$($entry.Name) probeert nog lokale AI te installeren of te starten."
+    }
 }
-
-$aiSetup = Get-Content -LiteralPath (Join-Path $appRoot 'setup-ai-rubricering.ps1') -Raw -Encoding UTF8
-if ($aiSetup -notmatch 'ollama app\.exe' -or $aiSetup -notmatch '--hide' -or $aiSetup -notmatch '--fast-startup' -or $aiSetup -notmatch 'ollamaPath.*serve') {
-    throw 'De AI-bootstrap start niet eerst de Ollama Windows-achtergrondapp met een CLI-terugvalroute.'
-}
-$aiModule = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\rubricering_ai.py') -Raw -Encoding UTF8
-if ($aiModule -notmatch '_ensure_local_ollama_server' -or $aiModule -notmatch '_windows_ollama_start_commands') {
-    throw 'De AI-module bevat geen automatische herstelroute voor een niet-actieve lokale Ollama-server.'
+if ($updaterSource -match 'ai_setup\s*=\s*root.*setup-ai-rubricering|subprocess\.run\(.*setup-ai-rubricering') {
+    throw 'De updater probeert na programmaupdates nog Ollama/Qwen3 te installeren.'
 }
 
 # Voer het herstel in de geïsoleerde CI-checkout daadwerkelijk uit. Dit
@@ -87,7 +89,6 @@ $env:EXAMENVERWERKER_NO_BROWSER = '1'
 $env:EXAMENVERWERKER_DATA = $testData
 Remove-Item Env:EXAMENVERWERKER_SKIP_AUTO_UPDATE -ErrorAction SilentlyContinue
 # Test de startintegratie zonder Ollama/model op de gedeelde Windows-runner te installeren.
-$env:EXAMENVERWERKER_SKIP_LOCAL_AI = '1'
 try {
     # Simuleer een al bestaande 0.20-installatie. start.bat moet vóór het
     # starten van de server automatisch de 0.21-updater bootstrap ophalen,
@@ -146,8 +147,12 @@ try {
         throw "start.bat heeft de programmaversie niet bijgewerkt naar $expectedVersion."
     }
     $startupOutput = if (Test-Path $stdoutLog) { Get-Content $stdoutLog -Raw } else { '' }
-    if ([regex]::Matches($startupOutput, 'Lokale AI-installatie expliciet overgeslagen via EXAMENVERWERKER_SKIP_LOCAL_AI').Count -lt 2) {
-        throw "Verwacht twee AI-oversla-meldingen: één vanuit de updater na de programmaupdate en één vanuit start.bat. STDOUT:`n$startupOutput"
+    if ($startupOutput -match 'Lokale AI-engine controleren|Ollama installeren|qwen3:8b downloaden') {
+        throw "De normale startprocedure heeft onverwacht lokale AI-installatie gestart. STDOUT:`n$startupOutput"
+    }
+    $updatedUpdater = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\auto_update.py') -Raw -Encoding UTF8
+    if ($updatedUpdater -match 'ai_setup\s*=\s*root.*setup-ai-rubricering|subprocess\.run\(.*setup-ai-rubricering') {
+        throw 'De bijgewerkte updater voert nog lokale AI-installatie uit.'
     }
     $updatedUpdater = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\auto_update.py') -Raw -Encoding UTF8
     if (($updatedUpdater -notlike '*setup-ai-rubricering.ps1*') -or ($updatedUpdater -notlike '*subprocess.run*')) {
@@ -265,7 +270,6 @@ finally {
     Remove-Item Env:EXAMENVERWERKER_DATA -ErrorAction SilentlyContinue
     Remove-Item Env:EXAMENVERWERKER_NO_BROWSER -ErrorAction SilentlyContinue
     Remove-Item Env:EXAMENVERWERKER_SKIP_AUTO_UPDATE -ErrorAction SilentlyContinue
-    Remove-Item Env:EXAMENVERWERKER_SKIP_LOCAL_AI -ErrorAction SilentlyContinue
     # Als de update zelf niet aan de versiemodule toekwam, herstel dan alleen
     # deze wegwerp-checkout; productie-installaties/data worden nooit geraakt.
     $finalVersionSource = Get-Content -LiteralPath $versionFile -Raw -Encoding UTF8
