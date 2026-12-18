@@ -80,7 +80,7 @@ def _windows_ollama_start_commands() -> list[list[str]]:
         return []
 
     local_app_data = os.environ.get("LOCALAPPDATA", "")
-    program_files = os.environ.get("ProgramFiles", r"C:\\Program Files")
+    program_files = os.environ.get("ProgramFiles", r"C:\Program Files")
     cli_candidates = [
         shutil.which("ollama.exe"),
         shutil.which("ollama"),
