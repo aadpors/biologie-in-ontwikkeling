@@ -1440,6 +1440,23 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
         self.assertEqual(question["max_points"], 1)
         self.assertFalse(question["reviewed"])
 
+        open_question = {
+            "question_number": 13,
+            "question_type": "open",
+            "max_points": 2,
+            "options": [],
+            "reviewed": False,
+        }
+        old_unknown_draft = {
+            "question_type": "onbekend",
+            "max_points": 1,
+            "options": [],
+            "reviewed": False,
+        }
+        main._merge_saved_question_analysis(open_question, old_unknown_draft)
+        self.assertEqual(open_question["question_type"], "open")
+        self.assertEqual(open_question["max_points"], 1)
+
     def test_step_four_uses_labels_only_for_mc_and_keeps_review_controls(self):
         # MC-opties worden niet als losse afbeeldingen uitgesneden of opgeslagen.
         # Het volledige vraagfragment blijft de bron voor de antwoordinhoud.
