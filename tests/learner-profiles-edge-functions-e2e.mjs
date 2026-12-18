@@ -47,6 +47,7 @@ function checkOk(result, message) {
 }
 
 let learnerId = null;
+const privilegedIds = [];
 try {
   const preflight = await callFunction("bioscope-learner-accounts", {
     method: "OPTIONS",
@@ -162,10 +163,50 @@ try {
   });
   assert.equal(blockedDeleteOrigin.response.status, 403, "Delete must reject an unapproved website origin");
 
+  for (const role of ["teacher", "admin"]) {
+    const email = `blocked-${role}-${randomUUID()}@example.invalid`;
+    const password = "49381726";
+    const createdRoleUser = checkOk(await auth("/auth/v1/admin/users", {
+      method: "POST",
+      key: serviceRoleKey,
+      token: serviceRoleKey,
+      body: {
+        email,
+        password,
+        email_confirm: true,
+        app_metadata: { bioscope_account_type: "learner", role }
+      }
+    }), `Create ${role} account fixture`);
+    const roleUser = createdRoleUser.user || createdRoleUser;
+    privilegedIds.push(roleUser.id);
+    checkOk(await auth("/rest/v1/bioscope_learner_profiles", {
+      method: "POST",
+      key: serviceRoleKey,
+      token: serviceRoleKey,
+      body: { user_id: roleUser.id }
+    }), `Create ${role} profile fixture`);
+    const roleSession = checkOk(await auth("/auth/v1/token?grant_type=password", {
+      method: "POST",
+      body: { email, password }
+    }), `Sign in ${role} fixture`);
+    const deniedRoleDelete = await callFunction("bioscope-delete-learner-account", {
+      body: {},
+      accessToken: roleSession.access_token
+    });
+    assert.equal(deniedRoleDelete.response.status, 403, `Delete endpoint must reject ${role} accounts`);
+  }
+
   console.log("Local Edge Function E2E: unauthenticated signup, origin/PIN/content-type guards, CORS preflight, JWT-verified deletion and cascade cleanup passed.");
 } finally {
   if (learnerId) {
     await auth(`/auth/v1/admin/users/${learnerId}`, {
+      method: "DELETE",
+      key: serviceRoleKey,
+      token: serviceRoleKey
+    }).catch(() => {});
+  }
+  for (const userId of privilegedIds) {
+    await auth(`/auth/v1/admin/users/${userId}`, {
       method: "DELETE",
       key: serviceRoleKey,
       token: serviceRoleKey
