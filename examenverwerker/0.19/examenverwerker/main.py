@@ -86,11 +86,11 @@ RUBRICERING_TAXONOMY_PATH = ROOT / "rubricering-taxonomy.json"
 
 
 def _load_rubricering_config(level: str, year: int) -> dict[str, Any] | None:
-    """Laad de huidige en toekomstige rubriceringsbasis voor beide niveaus.
+    """Laad het actuele en toekomstige examenprogramma voor havo en vwo.
 
-    Historische examens 2021 en 2022 worden voor zowel havo als vwo gekoppeld
-    aan het actuele CE-programma en afzonderlijk aan het SLO-conceptprogramma
-    versie 2. De historische syllabus blijft geen rubriceringsdoel.
+    Historische examenopgaven 2021–2027 worden onafhankelijk van hun
+    oorspronkelijke syllabus vergeleken met de actuele CvTE-basis en het
+    SLO-conceptprogramma versie 2. SE/CE-allocatie wordt niet als filter gebruikt.
     """
     try:
         data = json.loads(RUBRICERING_TAXONOMY_PATH.read_text(encoding="utf-8"))
@@ -249,7 +249,7 @@ def _future_programme_assignment_error(
 ) -> str | None:
     """Controleer een docentbevestigde koppeling aan het SLO-conceptprogramma."""
     if not isinstance(assignment, dict) or assignment.get("reviewed") is not True:
-        return "Controleer ook de koppeling aan het nieuwe examenprogramma."
+        return "Er ontbreekt een automatisch beoordeelde koppeling aan het nieuwe examenprogramma."
     status = assignment.get("status")
     if assignment.get("source") != framework.get("id"):
         return "De bron van de koppeling aan het nieuwe programma klopt niet."
@@ -297,6 +297,12 @@ def _current_programme_matches_error(
     assignment: dict[str, Any], taxonomy: dict[str, Any]
 ) -> str | None:
     programme = assignment.get("current_programme")
+    is_ai_assignment = assignment.get("source") == "ai-rubricering"
+    if is_ai_assignment:
+        if not isinstance(programme, dict) or programme.get("reviewed") is not True:
+            return "De automatische koppeling aan het actuele programma ontbreekt."
+        if programme.get("source") != taxonomy.get("id"):
+            return "De actuele programmakoppeling hoort niet bij de gebruikte taxonomieversie."
     if isinstance(programme, dict) and programme.get("status") == "no_direct_match":
         reason = str(programme.get("reason") or "").strip()
         if len(reason) < 20 or len(reason) > 1000:
@@ -304,6 +310,8 @@ def _current_programme_matches_error(
         return None
     matches = assignment.get("current_programme_matches")
     if not isinstance(matches, list) or not matches:
+        if is_ai_assignment:
+            return "De automatische koppeling aan het actuele programma bevat geen eindtermen."
         return None  # legacy enkelvoudige rubriceringen blijven geldig
     if len(matches) > 5:
         return "Er zijn meer dan vijf actuele eindtermen aan één vraag gekoppeld."
