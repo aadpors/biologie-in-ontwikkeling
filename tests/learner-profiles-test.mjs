@@ -104,10 +104,8 @@ assert.match(migration,/create index if not exists learner_signup_attempts_creat
 assert.match(migration,/if v_count >= 100 then/);
 assert.doesNotMatch(migration,/grant .* to anon/i);
 
-assert.match(config,/\[functions\.bioscope-learner-accounts\]/);
-assert.match(config,/verify_jwt = false/);
-assert.match(config,/\[functions\.bioscope-delete-learner-account\]/);
-assert.match(config,/verify_jwt = true/);
+assert.match(config, /\[functions\.bioscope-learner-accounts\]\s*verify_jwt = false/, "Public provisioning must reach its own origin, content-type and rate-limit checks before creating Auth users");
+assert.match(config, /\[functions\.bioscope-delete-learner-account\]\s*verify_jwt = false/, "Delete endpoint must let browser OPTIONS preflight reach the handler, which validates the Bearer JWT itself");
 assert.match(edge,/SUPABASE_SERVICE_ROLE_KEY/);
 assert.match(edge,/auth\.admin\.createUser/);
 assert.match(edge,/const \{ error: cleanupError \} = await ADMIN\.auth\.admin\.deleteUser\(createdUser\.id\)/,"Failed profile insertion must check whether Auth-user rollback succeeded");
@@ -144,7 +142,8 @@ assert.match(edge,/\^\\d\{8,12\}\$/);
 assert.match(edge,/learner_code: code/);
 assert.doesNotMatch(edge,/SERVICE_ROLE_KEY.{0,30}json\(/s);
 assert.match(deleteEdge,/auth\.admin\.deleteUser/);
-assert.match(deleteEdge,/auth\.getUser\(\)/);
+assert.match(deleteEdge,/auth\.getUser\(\)/, "Delete handler must validate the supplied JWT against Supabase Auth");
+assert.ok(deleteEdge.indexOf('if (req.method === "OPTIONS")') < deleteEdge.indexOf('const authorization = req.headers.get("authorization")'), "CORS preflight must return before requiring a Bearer token");
 assert.match(deleteEdge,/app_metadata\?\.bioscope_account_type !== "learner"/);
 assert.match(edge,/app_metadata: \{ bioscope_account_type: "learner" \}/);
 assert.match(deleteEdge,/SUPABASE_SERVICE_ROLE_KEY/);
