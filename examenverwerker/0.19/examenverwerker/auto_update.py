@@ -21,6 +21,7 @@ import os
 import re
 from pathlib import Path, PurePosixPath
 import shutil
+import subprocess
 import sys
 import tempfile
 import time
@@ -641,6 +642,30 @@ def main() -> int:
         )
     else:
         print("De Examenverwerker is al bijgewerkt.")
+
+    # Bij een bestaande installatie wordt start.bat/start.ps1 zelf pas bij de
+    # volgende start uitgevoerd. Laat daarom direct na een geslaagde code-update
+    # de nieuwe lokale AI-bootstrap draaien. De normale starter controleert die
+    # daarna opnieuw, maar slaat de modeldownload over zodra Qwen3 8B aanwezig is.
+    # De CI kan dit expliciet uitschakelen; op andere platforms is Ollama Windows
+    # niet van toepassing. Mislukte AI-installatie blokkeert de app-update niet.
+    if result.get("updated") and os.name == "nt" and os.environ.get("EXAMENVERWERKER_SKIP_LOCAL_AI") != "1":
+        ai_setup = root / "setup-ai-rubricering.ps1"
+        if ai_setup.is_file():
+            LOGGER.info("Lokale AI-engine na programmaupdate controleren en zo nodig installeren...")
+            try:
+                ai_result = subprocess.run(
+                    ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ai_setup)],
+                    check=False,
+                )
+                if ai_result.returncode != 0:
+                    LOGGER.warning(
+                        "Lokale AI-installatie is nog niet afgerond (exitcode %s); "
+                        "de Examenverwerker start wel en probeert het bij een volgende start opnieuw.",
+                        ai_result.returncode,
+                    )
+            except OSError as exc:
+                LOGGER.warning("Lokale AI-installatie kon niet worden gestart: %s", exc)
     return 0
 
 
