@@ -122,6 +122,17 @@ export function createClient() {
     assert.equal(await secondLearnerAnswer.inputValue(), "", "A second learner must not inherit the first learner's local or cloud answer");
 
     await page.locator("#signOutLearner").click();
+
+    const remoteAnswer = "Nieuwste antwoord vanaf een ander apparaat.";
+    await page.evaluate(({ questionId, remoteAnswer }) => {
+      const firstLearner = [...globalThis.__bioscopeMockProfiles.values()].find(user => user.email === "abcd234567@learners.bioscope.invalid");
+      const rows = globalThis.__bioscopeMockProgress.get(firstLearner.id);
+      const existing = rows.get(questionId);
+      rows.set(questionId, { ...existing, answer: { response: remoteAnswer }, updated_at: new Date(Date.now() + 60000).toISOString() });
+      const stale = { ...existing, answer: { response: "Oud lokaal antwoord." }, updated_at: new Date(Date.now() - 60000).toISOString() };
+      localStorage.setItem("bioscopeLearnerPending:" + firstLearner.id, JSON.stringify({ [questionId]: stale }));
+    }, { questionId, remoteAnswer });
+
     await page.locator("#showLoginLearner").click();
     await page.locator("#loginLearnerCode").fill("abcd234567");
     await page.locator("#loginLearnerPin").fill("49381726");
