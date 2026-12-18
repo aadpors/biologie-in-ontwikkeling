@@ -6074,14 +6074,83 @@ def save_final_review(exam_id: str, payload: dict):
             "complete": evidence["reviewed_all_questions"] and not unresolved and not unverified_scores}
 
 
+def _rebuild_selected_context_image(exam_id: str, filename: str) -> Path | None:
+    """Bouw een ontbrekende contextcrop opnieuw op uit goedgekeurde fragmentgrenzen.
+
+    Alleen de automatisch genummerde context-PNG's uit stap 3 komen hiervoor
+    in aanmerking. De opgeslagen selectie moet aantoonbaar bij de huidige
+    stitched afbeelding horen; bij verouderde grenzen wordt niets gegokt.
+    """
+    match = re.fullmatch(r"selected-context-(\d{2,})\.png", filename)
+    if not match:
+        return None
+    exam = STORE.get_exam(exam_id)
+    if not exam:
+        return None
+    fragment_evidence = exam.get("steps", {}).get("opgaven_fragments", {}).get("evidence", {})
+    selections = [
+        item for item in fragment_evidence.get("stitched_selections", [])
+        if isinstance(item, dict) and item.get("type") == "context"
+    ]
+    selection_index = int(match.group(1)) - 1
+    if selection_index < 0 or selection_index >= len(selections):
+        return None
+    selection = selections[selection_index]
+
+    opgaven_doc = _document_for_type(exam, "opgaven")
+    source = (DATA / str(opgaven_doc.get("relative_path") or "")).resolve()
+    data_root = DATA.resolve()
+    if data_root not in source.parents or not source.is_file():
+        raise HTTPException(409, "Het oorspronkelijke opgavendocument ontbreekt; de contextafbeelding kan niet worden hersteld.")
+    if STORE.sha256(source) != str(opgaven_doc.get("sha256") or ""):
+        raise HTTPException(409, "Het oorspronkelijke opgavendocument is gewijzigd; de contextafbeelding wordt niet opnieuw opgebouwd.")
+
+    stitched_path = DATA / "exams" / exam_id / "derived" / "opgaven_stitched" / "exam-long.png"
+    try:
+        _load_or_build_stitched_exam(source, stitched_path, opgaven_doc["sha256"])
+    except (OSError, ValueError, RuntimeError) as exc:
+        raise HTTPException(409, f"De lange examenafbeelding kon niet worden hersteld: {exc}") from exc
+    if not _stitched_selection_matches_image(fragment_evidence, stitched_path):
+        raise HTTPException(
+            409,
+            "De opgeslagen contextgrenzen horen bij een oudere versie van de lange examenafbeelding. "
+            "Controleer de fragmentgrenzen opnieuw in stap 3 en sla ze op."
+        )
+
+    try:
+        top = int(selection["top"])
+        bottom = int(selection["bottom"])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise HTTPException(409, "De opgeslagen contextgrenzen zijn onvolledig; de afbeelding kan niet worden hersteld.") from exc
+
+    target = DATA / "exams" / exam_id / "derived" / "contexts" / filename
+    target.parent.mkdir(parents=True, exist_ok=True)
+    temporary = target.with_name(f".{target.stem}.{uuid.uuid4().hex}.tmp")
+    try:
+        with Image.open(stitched_path) as stitched_image:
+            top = max(0, min(stitched_image.height, top))
+            bottom = max(top + 1, min(stitched_image.height, bottom))
+            crop = stitched_image.crop((0, top, stitched_image.width, bottom))
+            try:
+                crop.save(temporary, format="PNG", optimize=True)
+            finally:
+                crop.close()
+        temporary.replace(target)
+    finally:
+        temporary.unlink(missing_ok=True)
+    return target
+
+
 @app.get("/api/context-images/{exam_id}/{filename}")
 def context_image(exam_id: str, filename: str):
-    """Serveer uitsluitend gegenereerde context-PNG's uit de examenwerkmap."""
+    """Serveer context-PNG's en herstel een ontbrekende selectie uit opgeslagen bewijs."""
     if not re.fullmatch(r"[A-Za-z0-9_.-]+\.png", filename):
         raise HTTPException(400, "Ongeldige bestandsnaam.")
     if not re.fullmatch(r"[a-f0-9]{12}", exam_id) or not STORE.get_exam(exam_id):
         raise HTTPException(404, "Examen niet gevonden.")
     path = DATA / "exams" / exam_id / "derived" / "contexts" / filename
+    if not path.is_file():
+        _rebuild_selected_context_image(exam_id, filename)
     if not path.is_file():
         raise HTTPException(404, "Contextafbeelding niet gevonden.")
     return FileResponse(path, media_type="image/png", headers={"Cache-Control":"no-store"})
