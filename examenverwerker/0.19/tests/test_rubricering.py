@@ -66,6 +66,24 @@ class RubriceringTests(unittest.TestCase):
             "reviewed_all_questions": True, "reviewed": True,
         })
 
+    def test_opening_exam_library_schedules_ai_recheck_when_provider_is_ready(self):
+        with (
+            patch.object(main, "ai_provider_available", return_value=True),
+            patch.object(main, "_schedule_rubricering_corpus_recheck") as schedule,
+        ):
+            response = self.client.get("/api/exams")
+        self.assertEqual(response.status_code, 200, response.text)
+        schedule.assert_called_once_with(exclude_exam_id="")
+
+    def test_opening_exam_library_does_not_schedule_recheck_without_ai_provider(self):
+        with (
+            patch.object(main, "ai_provider_available", return_value=False),
+            patch.object(main, "_schedule_rubricering_corpus_recheck") as schedule,
+        ):
+            response = self.client.get("/api/exams")
+        self.assertEqual(response.status_code, 200, response.text)
+        schedule.assert_not_called()
+
     def test_rubricering_is_between_relations_and_snippets(self):
         keys = [step.key for step in WORKFLOW]
         self.assertLess(keys.index("relaties"), keys.index("rubricering"))
