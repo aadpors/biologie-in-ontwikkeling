@@ -649,7 +649,7 @@ def main() -> int:
     # daarna opnieuw, maar slaat de modeldownload over zodra Qwen3 8B aanwezig is.
     # De CI kan dit expliciet uitschakelen; op andere platforms is Ollama Windows
     # niet van toepassing. Mislukte AI-installatie blokkeert de app-update niet.
-    if result.get("updated") and os.name == "nt" and os.environ.get("EXAMENVERWERKER_SKIP_LOCAL_AI") != "1":
+    if result.get("updated") and os.name == "nt":
         ai_setup = root / "setup-ai-rubricering.ps1"
         if ai_setup.is_file():
             LOGGER.info("Lokale AI-engine na programmaupdate controleren en zo nodig installeren...")
