@@ -4960,9 +4960,12 @@ def _ensure_ai_rubricering(exam_id: str, exam: dict[str, Any], config: dict[str,
                     )
             old = old_by_number.get(item.get("question_number"))
             if old:
-                # Bewaar de vorige (mogelijk handmatig gecontroleerde) koppeling
-                # bij de nieuwe AI-revisie; zij wordt niet stilzwijgend gewist.
-                item["previous_assignment"] = old
+                # Bewaar één vorige rubriceringsversie zonder recursieve
+                # historie-opbouw bij iedere volgende herbeoordeling.
+                item["previous_assignment"] = {
+                    key: value for key, value in old.items()
+                    if key != "previous_assignment"
+                }
 
         metadata = current_exam.get("metadata", {})
         evidence = {
