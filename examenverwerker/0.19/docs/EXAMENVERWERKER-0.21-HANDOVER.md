@@ -1,3 +1,18 @@
+# Handover Examenverwerker 0.21.6 — automatische AI-curriculumrubricering
+
+## Releasekandidaat 0.21.6 — geïntegreerde Windows-installatie van de lokale AI
+
+- De standaardstart via `start.bat` en `start.ps1` controleert Python, Ollama en Qwen3 8B. Ontbrekende Ollama wordt via het exacte winget-pakket in de gebruikersomgeving geïnstalleerd; ontbrekend Qwen3 8B wordt gedownload. Een aanwezige modelinstallatie wordt hergebruikt.
+- De lokale Ollama-server wordt alleen gestart wanneer deze nog niet bereikbaar is. Een ingestelde externe OpenAI-compatibele endpoint slaat de lokale installatie over. CI kan deze stap overslaan met `EXAMENVERWERKER_SKIP_LOCAL_AI=1`.
+- Bij een tijdelijke installatiefout start de Examenverwerker wel door met een waarschuwing; een volgende start probeert de AI-installatie opnieuw. Dit voorkomt dat een netwerk- of pakketbeheerprobleem ook het gewone examenbeheer blokkeert.
+- De Windows-rooktest controleert de geïntegreerde startprocedure, parseert de PowerShell-start- en installatiescripts en bevestigt dat de CI-oversla-instelling wordt gerespecteerd. De runner downloadt geen Ollama-model.
+- Versie: 0.21.6. De releaseworkflow voor deze wijziging moet nog volledig groen worden en het nieuwe portable artifact moet daarna worden geïnspecteerd. Tot dat moment is 0.21.5 het laatst gevalideerde downloadpakket.
+- PR #72 blijft open en niet samengevoegd; de branchdivergentie met de basisbranch blijft een afzonderlijke integratieblokkade. `main` en de online publicatie worden niet aangepast.
+
+---
+
+## Historische releasegegevens 0.21.5
+
 # Handover Examenverwerker 0.21.5 — automatische AI-curriculumrubricering
 
 ## Releasekandidaat 0.21.5 (18 december 2026)
