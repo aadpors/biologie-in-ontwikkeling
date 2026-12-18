@@ -8,7 +8,7 @@ Bij wijzigingen in vraag/context/CV of in een examenprogramma wordt de rubriceri
 
 ## Enige verwerkingsroute voor BioScope
 
-De Examenverwerker is de enige plek waar examens worden geïmporteerd, geanalyseerd, handmatig gecorrigeerd, gerubriceerd en gepubliceerd via de bestaande GitHub-synchronisatie. De BioScope-beheerpagina biedt uitsluitend het actuele portable downloadpakket en geaggregeerde gebruiksstatistieken. Examenbestanden worden niet via de beheerpagina aangeleverd of verwerkt. De bestaande synchronisatiebranch bouw/examenverwerker-0.19-voorzichtig blijft de bron voor de examendataset; synchroniseer deze branch nooit naar main.
+De Examenverwerker is de enige plek waar examens worden geïmporteerd, geanalyseerd, waar nodig handmatig gecorrigeerd, automatisch door AI gerubriceerd en gepubliceerd via de bestaande GitHub-synchronisatie. De BioScope-beheerpagina biedt uitsluitend het actuele portable downloadpakket en geaggregeerde gebruiksstatistieken. Examenbestanden worden niet via de beheerpagina aangeleverd of verwerkt. De bestaande synchronisatiebranch bouw/examenverwerker-0.19-voorzichtig blijft de bron voor de examendataset; synchroniseer deze branch nooit naar main.
 
 ## Eerste installatie op Windows
 
@@ -65,15 +65,15 @@ Een wijziging in vraagtekst, context, antwoordmodel, programma-inhoud of AI-mode
 Een nieuw examen wordt niet alleen lokaal verwerkt. Na afronding doorloopt het deze vaste route:
 
 1. De vraaganalyse, antwoorden, vraag/contextfragmenten en contexttitels worden gecontroleerd en afgerond.
-2. In de verplichte rubricering krijgt iedere vraag een thema, syllabusconcept en eindterm. De automatische suggestie is alleen een voorstel; de docent controleert en bevestigt iedere koppeling.
-3. De eindcontrole moet slagen. Daarna voert de docent de afzonderlijke publicatieactie uit. Een examen zonder volledige rubricering of afgeronde controles kan niet worden gepubliceerd.
+2. De AI rubriceert automatisch iedere vraag aan het actuele en toekomstige examenprogramma, met onderbouwing en bronbewijs. Een herbeoordeling wordt gestart wanneer vraagmateriaal of een programma wijzigt.
+3. De eindcontrole moet slagen. Daarna voert de docent de afzonderlijke publicatieactie uit. Een examen zonder volledige automatische rubricering of afgeronde controles kan niet worden gepubliceerd.
 4. De lokale synchronisatie uploadt de gepubliceerde examenevidence, fragmenten, bron-PDF's en database-momentopname naar de vaste synchronisatiebranch.
 5. Een push naar die branch start de BioScope-publicatieworkflow. Die bouwt de oefendatabase opnieuw op, controleert de rubricering, bronbestanden, contextgroepen en vraagafbeeldingen en doorloopt de browserproeven.
 6. Alleen als alle controles slagen, wordt de nieuwe dataset naar `main` geschreven. GitHub Pages publiceert daarna de bijgewerkte examenoefenmodule.
 
 De publicatieworkflow controleert daarnaast iedere 15 minuten of er gewijzigde, volledig gepubliceerde examens klaarstaan. Daardoor wordt een tijdelijke gemiste push alsnog opgepakt. De workflow publiceert nooit onafgeronde of niet-gerubriceerde examens. De bestaande online examendatabase wordt pas vervangen nadat de nieuwe dataset volledig is gevalideerd.
 
-De huidige gecontroleerde set bevat havo en vwo 2023–2026. De jaar-taxonomie bevat expliciete syllabi tot en met 2027. Voor historische havo- en vwo-examens 2021/2022 geldt de afzonderlijke dubbele curriculumkoppeling zoals hierboven beschreven. Voor andere onbekende niveau/jaar-combinaties wordt geen eindterm gegokt.
+De huidige gecontroleerde set bevat havo en vwo 2023–2026. Voor alle havo- en vwo-examens 2021–2027 wordt de dubbele actuele en toekomstige AI-rubricering gebruikt, zoals hierboven beschreven. Voor andere onbekende niveau/jaar-combinaties wordt geen eindterm gegokt.
 
 ## Incrementele analyse
 
