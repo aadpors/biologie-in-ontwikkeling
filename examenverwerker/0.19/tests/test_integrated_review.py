@@ -506,12 +506,17 @@ class IntegratedReviewTests(unittest.TestCase):
             item for item in taxonomy["endterms"]
             if "Reproductie van het organisme" in item["label"]
         )
+        dual_taxonomy = self.client.get(
+            "/api/rubricering/taxonomy?level=vwo&year=2026"
+        ).json()
+        future_term = dual_taxonomy["future_programme"]["endterms"][0]
         rubric_review = self.client.post(f"/api/exams/{exam_id}/rubricering/review", json={
             "questions": [{
                 "question_number": 1,
                 "theme": rubric_term["suggestedTheme"],
                 "concept": rubric_term["concepts"][0],
                 "end": rubric_term["label"],
+                "future_endterm_id": future_term["id"],
             }]
         })
         self.assertEqual(rubric_review.status_code, 200, rubric_review.text)
