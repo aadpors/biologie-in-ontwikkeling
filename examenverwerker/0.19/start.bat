@@ -184,22 +184,8 @@ if errorlevel 1 (
     exit /b 1
 )
 
-REM Controleer en installeer waar nodig de lokale AI-motor vóór de webapp start.
-REM In CI kan de installatie expliciet worden overgeslagen; een externe endpoint
-REM wordt door het PowerShell-script zelf herkend.
-if "%EXAMENVERWERKER_SKIP_LOCAL_AI%"=="1" (
-    echo Lokale AI-installatie expliciet overgeslagen via EXAMENVERWERKER_SKIP_LOCAL_AI.
-) else (
-    echo Lokale AI-engine controleren en zo nodig installeren...
-    powershell -NoProfile -ExecutionPolicy Bypass -File "setup-ai-rubricering.ps1"
-    if errorlevel 1 (
-        echo.
-        echo WAARSCHUWING: de lokale AI kon niet volledig worden geinstalleerd.
-        echo Examenverwerker start wel; automatische AI-rubricering is pas beschikbaar
-        echo zodra Ollama en Qwen3 8B zijn geinstalleerd. Start start.bat later opnieuw.
-        echo.
-    )
-)
+REM Curriculumrubricering wordt na publicatie buiten deze lokale werkruimte uitgevoerd.
+REM Daarom installeert of start de normale applicatiestarter geen Ollama-model.
 
 REM Kies een vrije lokale poort. Een oudere Examenverwerker kan nog draaien
 REM op poort 8000; die mag niet worden aangezien voor deze nieuwe versie.
