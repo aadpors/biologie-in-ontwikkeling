@@ -4,7 +4,7 @@
     "exam_count": 19,
     "reviewed_exam_count": 19,
     "holdout_candidate_count": 0,
-    "feedback_record_count": 263,
+    "feedback_record_count": 264,
     "completed_step_exam_counts": {
       "antwoorden": 17,
       "cv_aanvulling": 18,
@@ -28,12 +28,12 @@
   },
   "feedback_summary": {
     "schema_version": "1.1",
-    "records_analyzed": 263,
+    "records_analyzed": 264,
     "latest_reviews_analyzed": 160,
     "stages": {
       "answer_analysis:correctievoorschrift": {
         "records": 9,
-        "historical_records": 11,
+        "historical_records": 12,
         "records_with_changes": 9,
         "changed_paths": {
           "questions.1.answer_text_changed": 9,
@@ -228,7 +228,6 @@
           "questions.48.confidence": 3,
           "questions.48.expected_question_type": 3,
           "questions.48.reviewed": 3,
-          "questions.25.answer_kind": 1,
           "questions.29.answer_kind": 1,
           "questions.4.answer_kind": 1
         }
@@ -350,8 +349,8 @@
   "independent_exam_summary": {
     "stages": {
       "answer_analysis:correctievoorschrift": {
-        "feedback_records": 11,
-        "historical_observations": 482,
+        "feedback_records": 12,
+        "historical_observations": 521,
         "latest_review_records": 9,
         "observations": 400,
         "independent_exams": 9
@@ -441,7 +440,7 @@
         "independent_exams": 2
       }
     },
-    "historical_feedback_records": 263,
+    "historical_feedback_records": 264,
     "latest_review_records": 160,
     "records_without_exam_id": 0,
     "interpretation": "Observaties gebruiken de laatste review per examen, stap en bronbestand. Aantal examens is een indicatie van spreiding, geen bewijs voor generaliseerbaarheid.",
@@ -498,7 +497,7 @@
         "changed_fields": [
           "answer_kind"
         ],
-        "observation_count": 2,
+        "observation_count": 1,
         "independent_exam_count": 1
       },
       {
@@ -615,7 +614,7 @@
           "answer_text_changed": false
         },
         "changed_fields": [],
-        "observation_count": 87,
+        "observation_count": 88,
         "independent_exam_count": 9
       },
       {
