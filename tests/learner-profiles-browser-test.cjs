@@ -33,6 +33,7 @@ export function createClient() {
         const user = userForEmail(email);
         if (!user || user.pin !== password) return { data: { user: null }, error: { message: "Invalid login" } };
         currentUser = user;
+        authChangeCallback?.("SIGNED_IN", { user });
         return result({ user });
       },
       signOut: async () => { currentUser = null; authChangeCallback?.("SIGNED_OUT", null); return result(null); }
