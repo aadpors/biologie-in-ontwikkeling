@@ -1,3 +1,23 @@
+# Handover Examenverwerker 0.21.5 — automatische AI-curriculumrubricering
+
+## Releasekandidaat 0.21.5 (18 december 2026)
+
+- Releasebranch: `bouw/examenverwerker-0.21-erratum-score`.
+- Pull request: [#72](https://github.com/aadpors/biologie-in-ontwikkeling/pull/72). Open, niet samengevoegd. De basisbranch is `bouw/examenverwerker-0.20-clean-main`; deze branch en de releasebranch zijn inmiddels uiteen gelopen. GitHub rapporteert de PR daarom als niet mergeable. **Niet samenvoegen en main niet aanpassen zonder afzonderlijke integratiecontrole.**
+- De standaard AI-engine is lokaal Ollama met Qwen3 8B. De eerste installatie vereist éénmalig het PowerShell-installatiescript en circa 5,2 GB modeldownload. Er is geen betaalde API-sleutel vereist. Exameninhoud gaat via de standaardconfiguratie niet naar een externe AI-dienst.
+- Per vraag wordt de vraagtekst, gekoppelde context, antwoordopties en correctievoorschrift/beoordelingscriteria inhoudelijk vergeleken met de actuele CvTE-syllabus 2027 versie 2 en het SLO-conceptexamenprogramma versie 2. Dit geldt voor havo en vwo 2021–2027.
+- De volledige toekomstige lijst ET1–ET45 is beschikbaar voor beide niveaus; er is geen SE/CE-filter. Meerdere relevante koppelingen zijn toegestaan. Een gemotiveerde uitkomst zonder directe match is toegestaan.
+- Strikte normalisatie weigert onbekende of dubbele eindtermen, verkeerde concepten, onvoldoende motivering/bewijs en meer dan vijf matches. Een inhoudelijk ongeldige modeluitvoer krijgt één herstelpoging met concrete validatiefeedback; er wordt niet stilzwijgend weggefilterd.
+- De AI-revisie is `rubricering-ai-v2`. De fingerprint omvat bronmateriaal, context, correctievoorschrift, programma-inhoud, thema's, provider/model en AI-revisie. Een wijziging start herbeoordeling; de vorige koppeling blijft als historie bewaard.
+- Bij het openen van de examenbibliotheek start een achtergrondscan voor alle reeds verwerkte havo-/vwo-examens 2021–2027 met afgeronde vraaganalyse en documentrelaties. Onvolledige dossiers worden overgeslagen. Een incidentele fout per examen blokkeert latere dossiers niet; bij een niet-beschikbare AI-provider stopt de scan.
+- De AI-koppelingen worden read-only getoond. Er is geen handmatige vraag-voor-vraagrubricering of individuele docentbevestiging nodig. Volledige rubricering blijft een vereiste voor publicatie.
+- Laatste volledige validatie op de releasecode: 533 Python-tests geslaagd, JavaScript-controle geslaagd, diagnose van een echt vwo-examen geslaagd en Windows-startcontrole geslaagd (bestaande 0.20-installatie automatisch bijgewerkt via `start.bat`).
+- Workflowrun: [Examenverwerker 0.21 · run 4095](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50365949689). De workflow bouwt het portable pakket `examenverwerker-0.21.5-portable`. Gebruik na verdere documentatie-updates steeds het nieuwste artifact uit de meest recente volledig geslaagde run.
+- De CI test de AI-koppelingen met reproduceerbare gesimuleerde modelantwoorden. De echte Qwen3-inference en inhoudelijke kwaliteit op de bestaande examenbibliotheek moeten na de eenmalige lokale installatie nog op Windows worden beproefd.
+- De online publicatiebranch `main` is niet gewijzigd. Examendata blijven via de aparte synchronisatiebranch `bouw/examenverwerker-0.19-voorzichtig` lopen.
+
+---
+
 # Handover Examenverwerker 0.21.4 — herstel automatische rubriceringsupdate
 
 ## 0.21.4 — update van curriculumconfiguratie op bestaande installaties (18 december 2026)
