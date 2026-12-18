@@ -119,24 +119,8 @@ if ($LASTEXITCODE -ne 0) {
     throw 'De benodigde Python-pakketten konden niet worden geïnstalleerd.'
 }
 
-# Controleer en installeer waar nodig dezelfde lokale AI-motor als start.bat.
-# De lokale installatie wordt overgeslagen voor CI of een ingestelde externe endpoint.
-if ($env:EXAMENVERWERKER_SKIP_LOCAL_AI -eq '1') {
-    Write-Host 'Lokale AI-installatie expliciet overgeslagen via EXAMENVERWERKER_SKIP_LOCAL_AI.'
-}
-else {
-    $AiSetup = Join-Path $PSScriptRoot 'setup-ai-rubricering.ps1'
-    if (-not (Test-Path -LiteralPath $AiSetup -PathType Leaf)) {
-        Write-Warning 'Het AI-installatiescript ontbreekt; Examenverwerker start zonder lokale AI.'
-    }
-    else {
-        Write-Host 'Lokale AI-engine controleren en zo nodig installeren...'
-        & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $AiSetup
-        if ($LASTEXITCODE -ne 0) {
-            Write-Warning 'De lokale AI kon niet volledig worden geïnstalleerd. Examenverwerker start wel; AI-rubricering is pas beschikbaar nadat Ollama en Qwen3 8B zijn geïnstalleerd.'
-        }
-    }
-}
+# Curriculumrubricering wordt na publicatie buiten deze lokale werkruimte uitgevoerd.
+# De normale starter installeert of start daarom geen Ollama-model.
 
 # Kies dezelfde vrije-poortstrategie als start.bat. We beëindigen nooit
 # automatisch een bestaand proces: dat kan een andere examenverwerker zijn.
