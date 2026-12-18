@@ -148,6 +148,7 @@ class AutomaticUpdateTests(unittest.TestCase):
             "README.md",
             "rubricering-taxonomy.json",
             "rubricering-legacy-2023-2026.json",
+            "setup-ai-rubricering.ps1",
         ):
             with self.subTest(path=path):
                 self.assertTrue(_is_managed_program_file(path))
