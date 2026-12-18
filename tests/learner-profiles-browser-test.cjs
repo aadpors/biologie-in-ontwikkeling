@@ -139,7 +139,10 @@ export function createClient() {
 
     // Simulate an offline edit. It must remain in the account-scoped queue,
     // then upload automatically when the browser reports that it is online.
-    await page.evaluate(() => { globalThis.__bioscopeMockOffline = true; });
+    await page.evaluate(() => {
+      globalThis.__bioscopeMockOffline = true;
+      localStorage.setItem("__bioscopeMockOffline", "true");
+    });
     const offlineAnswer = "Antwoord ingevoerd terwijl de verbinding weg was.";
     await answerInput.fill(offlineAnswer);
     await page.waitForTimeout(900);
@@ -152,8 +155,25 @@ export function createClient() {
     assert.equal(offlineSnapshot.queued, offlineAnswer, "An offline answer must remain in the account-specific pending queue");
     assert.notEqual(offlineSnapshot.cloud, offlineAnswer, "An offline answer must not be reported as uploaded before the connection returns");
 
+    // Reload while still offline. The locally pending answer must reappear in
+    // the learner interface even though the cloud progress query fails.
+    await page.reload({ waitUntil: "networkidle" });
+    await page.locator("#learnerSignedIn").waitFor({ state: "visible" });
+    const restoredOfflineInput = page.locator("#contextStage [data-question-id=\\" + questionId + "\\"] [data-response]");
+    await restoredOfflineInput.waitFor({ state: "visible" });
+    assert.equal(await restoredOfflineInput.inputValue(), offlineAnswer,
+      "A page reload while offline must restore the pending answer from local storage");
+    assert.match(await page.locator("#learnerAccountStatus").innerText(), /lokaal bewaarde antwoorden zijn hersteld/i,
+      "The interface must explain that local progress is restored while cloud data is unavailable");
+    const queueAfterReload = await page.evaluate(({ questionId }) => {
+      const firstLearner = [...globalThis.__bioscopeMockProfiles.values()].find(user => user.email === "abcd234567@learners.bioscope.invalid");
+      return JSON.parse(localStorage.getItem("bioscopeLearnerPending:" + firstLearner.id) || "{}")[questionId]?.answer?.response || "";
+    }, { questionId });
+    assert.equal(queueAfterReload, offlineAnswer, "A failed offline cloud read must not clear the pending queue");
+
     await page.evaluate(() => {
       globalThis.__bioscopeMockOffline = false;
+      localStorage.setItem("__bioscopeMockOffline", "false");
       window.dispatchEvent(new Event("online"));
     });
     await page.waitForFunction(({ questionId, offlineAnswer }) => {
@@ -166,7 +186,7 @@ export function createClient() {
       const firstLearner = [...globalThis.__bioscopeMockProfiles.values()].find(user => user.email === "abcd234567@learners.bioscope.invalid");
       return globalThis.__bioscopeMockProgress.get(firstLearner.id).get(questionId)?.answer?.response;
     }, { questionId });
-    assert.equal(retriedAnswer, offlineAnswer, "The pending answer must upload automatically after the online event without reloading");
+    assert.equal(retriedAnswer, offlineAnswer, "The pending answer must upload automatically after the online event without requiring another reload");
 
     // Simulate Supabase invalidating a learner session outside the page's
     // explicit logout button (for example after refresh-token rejection).
