@@ -10,6 +10,7 @@
 - De geautomatiseerde regressieset bevat nu ook het compatibiliteitspad voor de oude handmatige review-API en controleert expliciet dat alle 45 SLO-eindtermen in de AI-rubriceringsweergave zijn opgenomen.
 - Gebruik standaard een lokaal Ollama-model (Qwen3 8B), zonder verplichte betaalde API-sleutel of verzending van exameninhoud naar een externe AI-dienst. Voeg een eenmalig Windows-installatiescript toe.
 - Bewaar fingerprints van vraag/context/CV, programma-versies en AI-model. Bij een wijziging wordt de rubricering automatisch opnieuw uitgevoerd; vorige koppelingen blijven als historie behouden.
+- Start bij het openen van de examenbibliotheek automatisch een herbeoordeling van bestaande havo- en vwo-examens zodra de AI-motor beschikbaar is; de scan wordt niet afhankelijk gemaakt van het handmatig openen van een rubriceringsscherm.
 - Start bij de eerste rubriceringssessie automatisch een herbeoordeling van bestaande havo- en vwo-examens in de lokale bibliotheek waarvoor de noodzakelijke bronstappen zijn afgerond.
 - Verwijder de verplichte handmatige keuzelijst uit de rubriceringsinterface; toon de AI-koppelingen en hun onderbouwing als resultaat. Een docent hoeft geen individuele koppelingen te bevestigen.
 - Nieuwe regressies voor beide programma's, meerdere koppelingen, geen-directe-match, ongeldige IDs, gewijzigde programmafingerprints en automatische opslag.
