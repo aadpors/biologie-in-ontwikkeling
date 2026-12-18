@@ -1,8 +1,10 @@
-# Examenverwerker 0.21.4 — releasekandidaat
+# Examenverwerker 0.21.5 — automatische AI-curriculumrubricering
 
-Deze patch herstelt de automatische update van de curriculumrubricering. Bestaande installaties ontvangen nu ook de versiebeheerde bestanden `rubricering-taxonomy.json` en `rubricering-legacy-2023-2026.json`; die werden eerder door de updater overgeslagen, waardoor rubriceringscode en taxonomie uiteen konden lopen. Een regressietest bewaakt dat de bestanden worden bijgewerkt zonder lokale examendata te wijzigen. De volledige CI, Windows-startcontrole en portable build moeten slagen voordat 0.21.4 als update wordt aangeboden.
+Deze versie vervangt de verplichte handmatige curriculumrubricering door een zelfstandige AI-analyse. Per examenvraag vergelijkt de AI de opgave, bijbehorende context, antwoordopties en correctiecriteria met de volledige actuele én toekomstige examenprogramma's voor havo en vwo. De AI legt één of meer inhoudelijke eindtermkoppelingen, bewijs en motivering vast. Alleen wanneer geen directe koppeling bestaat, wordt dat gemotiveerd geregistreerd; er wordt geen eindterm geforceerd gekozen.
 
-Deze release brengt de labels-only meerkeuze-editor, veilige automatische updates en expliciete verwerking van onvoorwaardelijke scorecorrecties uit CV-aanvullingen samen. Stap 4 gebruikt voor gesloten vragen gewone bewerkbare antwoordwaarden, zonder A/B-labels; meerkeuzevragen behouden de labels-only bediening. Contextgroepen lopen door over PDF-paginagrenzen tot een volgende contextgroeptitel, zonder de fysieke fragmentgrenzen te wijzigen. De fragmenteditor toont geen ongebruikte omschrijvings- of numerieke grensvelden. Stap 8 toont het oorspronkelijke correctievoorschrift en een eventuele aanvulling als afzonderlijke bronbestanden. Vervangende opmerkingen uit een CV-aanvulling laten de overige beoordelingscriteria intact. CV-aanvullingen veranderen de vraag-/antwoordvorm van de oorspronkelijke opgave niet. Eerder opgeslagen typekeuzes 'onbekend' blokkeren geen nieuw herkend vraagtype. Historische havo- en vwo-examens uit 2021 en 2022 krijgen een afzonderlijke koppeling aan zowel het actuele als het toekomstige examenprogramma. De volledige CI, Windows-startcontrole en portable build moeten slagen voordat 0.21.3 als vrijgegeven update wordt aangeboden. Zie de handover voor de actuele validatiestatus.
+De AI-rubricering draait standaard lokaal met Ollama en Qwen3 8B. Daarvoor is éénmalig de installatie van de lokale AI-motor en een modeldownload nodig (circa 5,2 GB). Een betaalde API-sleutel is niet vereist en exameninhoud wordt niet naar een externe AI-dienst verstuurd. Na installatie voert de Examenverwerker de eerste rubricering en latere herbeoordelingen zelf uit. Er is geen vraag-voor-vraaginvoer of verplichte docentbevestiging.
+
+Bij wijzigingen in vraag/context/CV of in een examenprogramma wordt de rubricering automatisch opnieuw opgebouwd. De vorige koppeling blijft als versiegeschiedenis bewaard; gewijzigde rubricering maakt afhankelijke vervolgstappen opnieuw ongeldig. Bestaande database-, examen- en reviewbestanden blijven bij de programmaupdate behouden.
 
 ## Enige verwerkingsroute voor BioScope
 
@@ -41,18 +43,22 @@ De docent kiest bij dat fragment expliciet **Onvoorwaardelijke scorecorrectie to
 
 Bij een meerkeuzevraag wordt alleen de laatste antwoordletter vastgelegd, bijvoorbeeld **D** voor A–D. De applicatie vraagt niet om de antwoordtekst of losse inhoud van de opties; die blijft zichtbaar in de originele vraagafbeelding. Gesloten classificatievragen behouden hun afzonderlijke tekstuele antwoordcategorieën.
 
-## Thema- en curriculumrubricering
+## Automatische AI-rubricering van examenprogramma's
 
-Iedere examenvraag krijgt een verplichte, docentgecontroleerde koppeling aan een BioScope-thema en het toepasselijke examenprogramma. De bestaande, expliciete jaar-taxonomieën voor havo/vwo 2023–2027 en de 691 gecontroleerde historische koppelingen blijven ongewijzigd.
+Iedere vraag wordt automatisch inhoudelijk vergeleken met twee volledige programmabronnen:
 
-Voor historische havo- en vwo-examens uit 2021 en 2022 wordt niet langer een historische taxonomie uit het examenjaar zelf als rubriceringsdoel gebruikt. Elke vraag wordt afzonderlijk gekoppeld aan:
+1. **Actueel programma:** CvTE-syllabus biologie 2027, versie 2, voor het betreffende niveau.
+2. **Toekomstig programma:** SLO-conceptexamenprogramma biologie, versie 2 (31 maart 2026), voor havo respectievelijk vwo.
 
-1. **Het actuele examenprogramma:** de officiële CvTE-syllabus 2027, versie 2 (juli 2025), voor het betreffende niveau.
-2. **Het toekomstige examenprogramma:** het SLO-conceptexamenprogramma biologie, versie 2 (31 maart 2026), voor havo respectievelijk vwo.
+Dit geldt voor havo en vwo 2021–2027. De syllabus die gold in het historische examenjaar wordt niet als rubriceringsdoel gebruikt. De SLO-versie blijft als concept herkenbaar en wordt niet als definitief vastgesteld programma gepresenteerd.
 
-De SLO-versie is nadrukkelijk een concept en kan nog wijzigen. De keuzelijst bevat alle **45 eindtermen** uit het betreffende SLO-conceptprogramma. De huidige verdeling van onderdelen over schoolexamen en centraal examen wordt niet gebruikt om eindtermen uit te sluiten. Wanneer een historische vraag niet rechtstreeks bij een eindterm past, kan de docent “geen directe koppeling” kiezen, met een verplichte motivering. Een automatische trefwoordsuggestie is uitsluitend een voorstel voor het huidige programma; geen enkele curriculumkoppeling wordt automatisch als gecontroleerd opgeslagen.
+De AI beoordeelt de feitelijke leer- en denkhandeling. Ze gebruikt de vraagtekst, contextfragmenten, antwoordopties en het correctievoorschrift met beoordelingscriteria. Per programma kunnen meerdere direct relevante eindtermen worden gekoppeld. De volledige set van 45 SLO-eindtermen ET1–ET45 is beschikbaar voor beide niveaus; de huidige SE/CE-verdeling wordt niet als filter toegepast.
 
-De opgeslagen rubricering bewaart beide koppelingen afzonderlijk. De publicatiebouwer controleert de bronidentiteit, eindtermcode en het subdomein opnieuw. Zonder volledige controle van beide programma's — of een gemotiveerde keuze dat een directe koppeling ontbreekt — kan het examen niet worden gepubliceerd.
+Iedere koppeling bevat een inhoudelijke reden, een concrete aanwijzing uit de examenvraag en een confidence-indicatie. Als er geen directe koppeling bestaat, legt de AI zelfstandig uit waarom. De applicatie valideert alle codes, concepten, eindterm-ID's en subdomeinen tegen de versiebeheerde officiële taxonomie. Verkeerde of niet-onderbouwde modeluitvoer wordt niet opgeslagen als geldige rubricering.
+
+**Eenmalige installatie van de lokale AI-motor:** open vanuit de rubriceringsstap de link naar het installatiescript en voer het gedownloade PowerShell-script uit. Het installeert Ollama en downloadt het model. Daarna kan de applicatie de AI-rubricering zonder betaalde API-sleutel uitvoeren.
+
+Een wijziging in vraagtekst, context, antwoordmodel, programma-inhoud of AI-model activeert een nieuwe analyse. De applicatie controleert daarnaast de bestaande verwerkte examens in de lokale bibliotheek en herbeoordeelt alle dossiers waarvoor de inhoudelijke bronstappen beschikbaar zijn. Oudere rubricering wordt bij een herbeoordeling als historie behouden. Een gewijzigde koppeling maakt downstream-controles ongeldig zodat publicatie niet op verouderde evidence kan steunen.
 
 ## Automatische publicatie naar de BioScope-examenoefenmodule
 
