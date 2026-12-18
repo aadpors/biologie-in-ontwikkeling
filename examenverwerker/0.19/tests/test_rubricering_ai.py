@@ -1,0 +1,202 @@
+"""Regression tests for local AI exam curriculum rubricering."""
+
+import json
+import unittest
+from unittest.mock import patch
+
+from examenverwerker import rubricering_ai
+
+
+def small_config():
+    return {
+        "mode": "dual_programme",
+        "themes": ["Regeling en homeostase", "Stofwisseling en energie"],
+        "current": {
+            "id": "havo-current",
+            "source": "CvTE testprogramma",
+            "endterms": [
+                {
+                    "code": "M2",
+                    "label": "M2 · Stofwisseling van de cel",
+                    "title": "Stofwisseling van de cel",
+                    "concepts": ["M2.1 Homeostase", "M2.2 Enzymen"],
+                    "suggestedTheme": "Regeling en homeostase",
+                },
+                {
+                    "code": "M3",
+                    "label": "M3 · Stofwisseling van het organisme",
+                    "title": "Stofwisseling van het organisme",
+                    "concepts": ["M3.1 Gaswisseling"],
+                    "suggestedTheme": "Stofwisseling en energie",
+                },
+            ],
+        },
+        "future": {
+            "id": "slo-havo-concept-v2",
+            "source": "SLO concept v2",
+            "endterms": [
+                {
+                    "id": "ET8",
+                    "label": "ET8 · De leerling legt stofwisselingsprocessen uit.",
+                    "title": "De leerling legt stofwisselingsprocessen uit.",
+                    "subdomain_code": "C",
+                    "subdomain": "Stofwisseling en energie",
+                },
+                {
+                    "id": "ET9",
+                    "label": "ET9 · De leerling verklaart biologische regulatie.",
+                    "title": "De leerling verklaart biologische regulatie.",
+                    "subdomain_code": "D",
+                    "subdomain": "Regeling en homeostase",
+                },
+            ],
+        },
+    }
+
+
+def question_payload():
+    return [{
+        "question_number": 1,
+        "question_type": "open",
+        "extracted_text": "Leg uit hoe enzymactiviteit de homeostase beïnvloedt.",
+        "max_points": 2,
+    }]
+
+
+def mapped_model_response():
+    return {
+        "questions": [{
+            "question_number": 1,
+            "current_matches": [{
+                "code": "M2",
+                "concept": "M2.1 Homeostase",
+                "theme": "Regeling en homeostase",
+                "confidence": 0.94,
+                "rationale": "De leerling moet het effect van enzymactiviteit op de regulatie van de cel verklaren.",
+                "evidence": "enzymactiviteit ... homeostase",
+            }],
+            "current_no_match_reason": "",
+            "future_matches": [{
+                "id": "ET9",
+                "confidence": 0.91,
+                "rationale": "De vraag toetst rechtstreeks de regulatie van biologische processen.",
+                "evidence": "hoe enzymactiviteit de homeostase beïnvloedt",
+            }],
+            "future_no_match_reason": "",
+            "overall_confidence": 0.92,
+            "review_note": "",
+        }]
+    }
+
+
+class RubriceringAITests(unittest.TestCase):
+    def test_maps_to_both_programmes_with_explanations_and_evidence(self):
+        with patch.object(
+            rubricering_ai, "_chat",
+            return_value=json.dumps(mapped_model_response(), ensure_ascii=False),
+        ):
+            result = rubricering_ai.rubricate_exam_questions(
+                questions=question_payload(),
+                answers=[{"question_number": 1, "answer_text": "De enzymactiviteit wordt gereguleerd."}],
+                config=small_config(),
+                contexts=[{
+                    "title": "Enzymen in de cel",
+                    "text": "De context beschrijft de invloed van enzymen op celprocessen.",
+                    "question_numbers": [1],
+                }],
+            )
+
+        self.assertTrue(result["reviewed_all_questions"])
+        self.assertEqual(result["questions"][0]["source"], "ai-rubricering")
+        self.assertEqual(result["questions"][0]["current_programme_matches"][0]["code"], "M2")
+        self.assertEqual(result["questions"][0]["future_programme"]["matches"][0]["endterm_id"], "ET9")
+        self.assertTrue(result["questions"][0]["current_programme_matches"][0]["rationale"])
+        self.assertTrue(result["questions"][0]["future_programme"]["matches"][0]["evidence"])
+
+    def test_supports_multiple_relevant_endterms_per_programme(self):
+        payload = mapped_model_response()
+        payload["questions"][0]["current_matches"].append({
+            "code": "M3",
+            "concept": "M3.1 Gaswisseling",
+            "theme": "Stofwisseling en energie",
+            "confidence": 0.82,
+            "rationale": "Dezelfde opgave vraagt ook een verklaring van gaswisseling.",
+            "evidence": "De vraag noemt daarnaast gaswisseling.",
+        })
+        payload["questions"][0]["future_matches"].append({
+            "id": "ET8",
+            "confidence": 0.84,
+            "rationale": "Het beschreven proces valt ook onder stofwisselingsprocessen.",
+            "evidence": "De vraag behandelt een proces van stofwisseling.",
+        })
+        with patch.object(
+            rubricering_ai, "_chat",
+            return_value=json.dumps(payload, ensure_ascii=False),
+        ):
+            result = rubricering_ai.rubricate_exam_questions(
+                questions=question_payload(), answers=[], config=small_config()
+            )
+        assignment = result["questions"][0]
+        self.assertEqual(len(assignment["current_programme_matches"]), 2)
+        self.assertEqual(len(assignment["future_programme"]["matches"]), 2)
+
+    def test_allows_motivated_no_direct_match_for_both_programmes(self):
+        payload = {
+            "questions": [{
+                "question_number": 1,
+                "current_matches": [],
+                "current_no_match_reason": "De vraag toetst een specifiek historisch detail dat niet als afzonderlijk doel in het actuele programma staat.",
+                "future_matches": [],
+                "future_no_match_reason": "De gevraagde historische determinatie is niet als leerdoel opgenomen in het SLO-conceptprogramma.",
+                "overall_confidence": 0.88,
+                "review_note": "Historische contextvraag.",
+            }]
+        }
+        with patch.object(
+            rubricering_ai, "_chat",
+            return_value=json.dumps(payload, ensure_ascii=False),
+        ):
+            result = rubricering_ai.rubricate_exam_questions(
+                questions=question_payload(), answers=[], config=small_config()
+            )
+        assignment = result["questions"][0]
+        self.assertEqual(assignment["current_programme"]["status"], "no_direct_match")
+        self.assertGreaterEqual(len(assignment["current_programme"]["reason"]), 20)
+        self.assertEqual(assignment["future_programme"]["status"], "no_direct_match")
+        self.assertGreaterEqual(len(assignment["future_programme"]["reason"]), 20)
+
+    def test_unknown_programme_ids_are_not_accepted_as_matches(self):
+        payload = mapped_model_response()
+        payload["questions"][0]["future_matches"][0]["id"] = "ET999"
+        with patch.object(
+            rubricering_ai, "_chat",
+            return_value=json.dumps(payload, ensure_ascii=False),
+        ):
+            with self.assertRaises(rubricering_ai.RubriceringAIError):
+                rubricering_ai.rubricate_exam_questions(
+                    questions=question_payload(), answers=[], config=small_config()
+                )
+
+    def test_changed_question_or_programme_creates_new_fingerprint(self):
+        config = small_config()
+        question_hash, programme_hash = rubricering_ai.rubricering_fingerprints(
+            config, question_payload(), []
+        )
+        changed_question = question_payload()
+        changed_question[0]["extracted_text"] += " Beschrijf ook de invloed van temperatuur."
+        changed_question_hash, same_programme_hash = rubricering_ai.rubricering_fingerprints(
+            config, changed_question, []
+        )
+        changed_config = small_config()
+        changed_config["future"]["endterms"][0]["title"] += " Aangepaste eindterm."
+        same_question_hash, changed_programme_hash = rubricering_ai.rubricering_fingerprints(
+            changed_config, question_payload(), []
+        )
+        self.assertNotEqual(question_hash, changed_question_hash)
+        self.assertEqual(programme_hash, same_programme_hash)
+        self.assertEqual(question_hash, same_question_hash)
+        self.assertNotEqual(programme_hash, changed_programme_hash)
+
+
+if __name__ == "__main__":
+    unittest.main()
