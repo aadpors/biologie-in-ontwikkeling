@@ -142,6 +142,19 @@ assert.equal(sourceTotals.questionTypeMismatchCount,
   sourceDataset.questions.filter(question => question.classificationConflict).length,
   'De brondata-audit van vraagtypeverschillen wijkt af');
 
+// BioScope docentomgeving: contextgroep-leesvenster voor de oefensetbouwer.
+assert.ok(assessmentPage.includes('id="context-reader"') && assessmentPage.includes('class="context-reader"'),
+  'De oefensetbouwer moet een compact contextleesvenster bevatten');
+assert.ok(assessmentPage.includes('function renderContextReader(groupId)') && assessmentPage.includes('read.textContent="Lees context"'),
+  'Iedere contextgroep moet het contextleesvenster kunnen openen');
+assert.ok(assessmentPage.includes('.slice().sort((a,b)=>(a.order||0)-(b.order||0))'),
+  'Contextfragmenten moeten op bronvolgorde worden weergegeven');
+assert.ok(assessmentPage.includes('.sort((a,b)=>Number(a.number)-Number(b.number))') && assessmentPage.includes('q.questionImages||[]'),
+  'Vraagfragmenten moeten met gekoppelde vragen in nummer-volgorde worden weergegeven');
+assert.ok(assessmentPage.includes('link.target="_blank"') && assessmentPage.includes('rel="noopener noreferrer"'),
+  'Context- en vraagfragmenten moeten veilig vergrootbaar zijn in een nieuw tabblad');
+assert.ok(assessmentPage.includes("flex-wrap:wrap"),
+  'De knoppen van contextgroepen moeten op smalle schermen kunnen doorlopen');
 assert.ok(!/<iframe\b/i.test(examPage), 'De oefenmodule mag geen iframe/frame-in-frame gebruiken');
 assert.ok(examPage.includes('id="groupDots"') && examPage.includes('context-fragments'),
   'De oefenmodule moet contextgroepen met hun afzonderlijke contextfragmenten tonen');
