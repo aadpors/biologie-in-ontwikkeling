@@ -137,8 +137,12 @@ try {
         throw "start.bat heeft de programmaversie niet bijgewerkt naar $expectedVersion."
     }
     $startupOutput = if (Test-Path $stdoutLog) { Get-Content $stdoutLog -Raw } else { '' }
-    if ($startupOutput -notmatch 'Lokale AI-installatie expliciet overgeslagen via EXAMENVERWERKER_SKIP_LOCAL_AI') {
-        throw "start.bat heeft de CI-oversla-instelling voor de AI-bootstrap niet toegepast. STDOUT:`n$startupOutput"
+    if ([regex]::Matches($startupOutput, 'Lokale AI-installatie expliciet overgeslagen via EXAMENVERWERKER_SKIP_LOCAL_AI').Count -lt 2) {
+        throw "Verwacht twee AI-oversla-meldingen: één vanuit de updater na de programmaupdate en één vanuit start.bat. STDOUT:`n$startupOutput"
+    }
+    $updatedUpdater = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\\auto_update.py') -Raw -Encoding UTF8
+    if ($updatedUpdater -notmatch 'setup-ai-rubricering\\.ps1' -or $updatedUpdater -notmatch 'subprocess\\.run') {
+        throw 'De bijgewerkte updater voert het lokale AI-installatiescript niet direct na de programmaupdate uit.'
     }
     if ($startupOutput -notmatch 'Automatische update toegepast:') {
         throw "start.bat heeft de server gestart, maar de automatische upgrade van 0.20.0 naar $expectedVersion is niet aantoonbaar uitgevoerd. STDOUT:`n$startupOutput"
