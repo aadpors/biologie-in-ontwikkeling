@@ -44,6 +44,8 @@ assert.match(html,/readLearnerPending/);
 assert.match(html,/writeLearnerPending/);
 assert.match(html,/const pending=readLearnerPending\(\);const cloudRowsById=new Map\(\(rows\|\|\[\]\)\.map\(row=>\[row\.question_id,row\]\)\);let pendingSyncFailed=false;for\(const \[id,row\] of Object\.entries\(pending\)\)/,"Restore must compare queued snapshots with already-synced cloud rows");
 assert.match(html,/cloudRow&&JSON\.stringify\(cloudRow\.answer\|\|\{\}\)===JSON\.stringify\(row\.answer\|\|\{\}\)&&\(cloudRow\.self_score\?\?null\)===\(row\.self_score\?\?null\)&&Boolean\(cloudRow\.answer_model_revealed\)===Boolean\(row\.answer_model_revealed\)/,"An already-synced queue snapshot must not be replayed over newer cloud progress if local queue cleanup failed");
+assert.ok(html.includes('select("question_id,answer,self_score,answer_model_revealed,updated_at")'),"Cloud restore must retrieve the server timestamp for conflict resolution");
+assert.match(html,/const cloudIsNewer=Number\.isFinite\(pendingUpdatedAt\)&&Number\.isFinite\(cloudUpdatedAt\)&&cloudUpdatedAt>pendingUpdatedAt/,"A cloud row newer than an offline pending snapshot must win during restore");
 assert.match(html,/delete pending\[id\];saveLearnerPending\("bioscopeLearnerPending:"\+restoringUserId,pending\);continue;/,"Matching cloud snapshots must be removed from the pending queue before cloud restore");
 assert.match(html,/zonder leerlingcode en pincode kan je profiel niet worden hersteld/);
 assert.match(html,/queueLearnerProgressSync\(id\)/);
