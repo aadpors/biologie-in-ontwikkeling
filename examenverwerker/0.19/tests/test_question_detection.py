@@ -1416,6 +1416,30 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
         self.assertEqual([item["letter"] for item in question["options"]], ["A", "B"])
         self.assertEqual(question["options"][0]["image_data"], self.IMAGE)
 
+    def test_reviewed_unknown_type_does_not_mask_a_new_detection(self):
+        # 'Onbekend' is geen expliciete docentkeuze. Als de actuele analyse
+        # inmiddels een vraagtype herkent, mag een oude review dat niet blijven
+        # overschrijven. Niet-typegebonden invoer, zoals maximumscore, blijft.
+        question = {
+            "question_number": 12,
+            "question_type": "meerkeuze",
+            "max_points": 2,
+            "options": [{"letter": "A"}, {"letter": "B"}],
+            "reviewed": False,
+        }
+        saved = {
+            "question_type": "onbekend",
+            "max_points": 1,
+            "options": [],
+            "reviewed": True,
+        }
+        main._merge_saved_question_analysis(question, saved)
+
+        self.assertEqual(question["question_type"], "meerkeuze")
+        self.assertEqual([item["letter"] for item in question["options"]], ["A", "B"])
+        self.assertEqual(question["max_points"], 1)
+        self.assertFalse(question["reviewed"])
+
     def test_step_four_uses_labels_only_for_mc_and_keeps_review_controls(self):
         # MC-opties worden niet als losse afbeeldingen uitgesneden of opgeslagen.
         # Het volledige vraagfragment blijft de bron voor de antwoordinhoud.
