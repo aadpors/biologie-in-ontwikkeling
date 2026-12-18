@@ -998,7 +998,7 @@ async function renderRubricStage() {
       '<option value="">— Kies nieuwe eindterm —</option>' +
       futureTerms.map(term => option(
         term.id,
-        `${term.id} · ${term.title} (${term.subdomain_code} · ${term.subdomain})`,
+        `${term.id} · ${term.title} (${term.subdomain_code})`,
         term.id === selected
       )).join('') +
       option('__no_direct_match__', 'Geen directe koppeling aan een eindterm uit het nieuwe programma', selected === '__no_direct_match__');
@@ -1014,8 +1014,8 @@ async function renderRubricStage() {
       ${dual ? `
         <div class="rubric-programme-note">
           <strong>Dubbele curriculumkoppeling</strong>
-          <p><strong>Huidig:</strong> ${escapeHtml(result.current_programme?.label || 'Huidig examenprogramma')} — vastgesteld programma vanaf CE 2024. Bron: CvTE-syllabus 2027, versie 2.</p>
-          <p><strong>Vanaf 2029:</strong> ${escapeHtml(future?.label || 'Nieuw examenprogramma')} — SLO-conceptversie 2 van maart 2026. Dit is nog een concept dat beproefd wordt, geen definitief vastgesteld examenprogramma.</p>
+          <p><strong>Huidig:</strong> ${escapeHtml(result.current_programme?.label || 'Huidig examenprogramma')} — de actuele syllabusbasis voor dit niveau. Bron: CvTE-syllabus 2027, versie 2.</p>
+          <p><strong>Toekomstig concept:</strong> ${escapeHtml(future?.label || 'Nieuw examenprogramma')} — SLO-conceptversie 2 van maart 2026. Dit is nog een concept dat beproefd wordt, geen definitief vastgesteld examenprogramma.</p>
           <p>De keuzelijst bevat alle 45 eindtermen uit het SLO-conceptprogramma. Gebruik “Geen directe koppeling” wanneer een vraag niet inhoudelijk aan het nieuwe programma kan worden gekoppeld; motiveer dat dan.</p>
         </div>
       ` : ''}
