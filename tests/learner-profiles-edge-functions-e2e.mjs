@@ -130,6 +130,17 @@ try {
   }), "Verify cascade after Edge Function deletion");
   assert.deepEqual(profileAfterDelete, [], "Edge Function account deletion must cascade-delete the learner profile");
 
+  const staleProfileRead = await auth(`/rest/v1/bioscope_learner_profiles?select=user_id&user_id=eq.${session.user.id}`, {
+    token: session.access_token
+  });
+  assert.ok(!staleProfileRead.response.ok || staleProfileRead.data.length === 0,
+    "A token issued before account deletion must not read the deleted learner profile");
+  const staleProgressRead = await auth(`/rest/v1/bioscope_learner_progress?select=question_id&user_id=eq.${session.user.id}`, {
+    token: session.access_token
+  });
+  assert.ok(!staleProgressRead.response.ok || staleProgressRead.data.length === 0,
+    "A token issued before account deletion must not read deleted learner progress");
+
   const blockedDeleteOrigin = await callFunction("bioscope-delete-learner-account", {
     body: {},
     accessToken: session.access_token,
