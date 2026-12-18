@@ -65,9 +65,9 @@ def rubricering_fingerprints(config, questions, answers, contexts=None):
     """Separate hashes ensure changes in source material or programmes trigger re-analysis."""
     return (
         _hash({"questions": questions, "answers": answers, "contexts": contexts or []}),
-        _hash({"mode": config.get("mode"), "current": config.get("current"),
-               "future": config.get("future"), "revision": AI_REVISION,
-               "provider": ai_configuration()["endpoint"],
+        _hash({"mode": config.get("mode"), "themes": config.get("themes", []),
+               "current": config.get("current"), "future": config.get("future"),
+               "revision": AI_REVISION, "provider": ai_configuration()["endpoint"],
                "model": ai_configuration()["model"]}),
     )
 
