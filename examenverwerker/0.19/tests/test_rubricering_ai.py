@@ -113,6 +113,25 @@ class RubriceringAITests(unittest.TestCase):
         self.assertTrue(result["questions"][0]["current_programme_matches"][0]["rationale"])
         self.assertTrue(result["questions"][0]["future_programme"]["matches"][0]["evidence"])
 
+    def test_invalid_ai_output_is_retried_with_validation_feedback(self):
+        invalid = {"questions": []}
+        valid = mapped_model_response()
+        with patch.object(
+            rubricering_ai,
+            "_chat",
+            side_effect=[
+                json.dumps(invalid),
+                json.dumps(valid, ensure_ascii=False),
+            ],
+        ) as chat:
+            result = rubricering_ai.rubricate_exam_questions(
+                questions=question_payload(), answers=[], config=small_config()
+            )
+        self.assertEqual(chat.call_count, 2)
+        self.assertEqual(result["questions"][0]["future_programme"]["matches"][0]["endterm_id"], "ET9")
+        retry_messages = chat.call_args_list[1].args[0]
+        self.assertIn("kon niet worden gevalideerd", retry_messages[-1]["content"])
+
     def test_supports_multiple_relevant_endterms_per_programme(self):
         payload = mapped_model_response()
         payload["questions"][0]["current_matches"].append({
