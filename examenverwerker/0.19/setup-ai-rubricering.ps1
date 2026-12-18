@@ -94,7 +94,5 @@ if ($modelInstalled) {
 }
 
 Write-Host ""
-Write-Host "Gereed. De lokale AI-rubricering is beschikbaar." -ForegroundColor Green
-Write-Host "Sluit Examenverwerker volledig af en start opnieuw met start.bat."
-Write-Host "Daarna worden de bestaande havo- en vwo-examens automatisch opnieuw gerubriceerd."
+Write-Host "Gereed. De lokale AI-rubricering is beschikbaar; Examenverwerker kan nu starten." -ForegroundColor Green
 Write-Host ""
