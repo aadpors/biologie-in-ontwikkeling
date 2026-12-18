@@ -1,4 +1,12 @@
-# Examenverwerker 0.21.3 — dubbele curriculumrubricering havo en vwo 2021/2022
+# Examenverwerker 0.21.4 — herstel automatische rubriceringsupdate
+
+## 0.21.4 — curriculumconfiguratie wordt bijgewerkt bij bestaande installaties
+
+- De updater neemt nu ook de twee versiebeheerde bestanden `rubricering-taxonomy.json` en `rubricering-legacy-2023-2026.json` mee. De vorige allowlist sloeg deze bestanden in de hoofdmap over, waardoor een bestaande installatie wel nieuwe rubriceringscode maar niet de bijbehorende taxonomie ontving.
+- Een regressietest simuleert een upgrade vanaf een oude updaterinventaris en controleert dat beide rubriceringsbestanden en de HTML-template worden vervangen, terwijl lokale examendata onaangeroerd blijven.
+- Applicatieversie verhoogd naar 0.21.4 zodat bestaande 0.21.2- en 0.21.3-installaties de correctie automatisch ophalen.
+
+## Examenverwerker 0.21.3 — dubbele curriculumrubricering havo en vwo 2021/2022
 
 ## 0.21.3 — contextgroepen, fragmentselectie en CV-aanvullingen
 
