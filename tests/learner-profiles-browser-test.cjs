@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const mockModule = `
 const profiles = new Map();
 const progress = new Map();
+globalThis.__bioscopeMockProgress = progress;
 let currentUser = null;
 let nextId = 0;
 const userForEmail = email => [...profiles.values()].find(user => user.email === email) || null;
@@ -80,12 +81,23 @@ export function createClient() {
     await page.locator("#createLearnerPin").fill("49381726");
     await page.locator("#confirmLearnerPin").fill("49381726");
     await page.locator("#createLearnerSubmit").click();
-    await page.waitForTimeout(1000);
-    console.log("Learner signup diagnostics:", await page.locator("#learnerAccountStatus").innerText());
     await page.locator("#learnerSignedIn").waitFor({ state: "visible" });
+    await page.waitForFunction(() => /Voortgang is gesynchroniseerd/i.test(document.querySelector("#learnerAccountStatus")?.innerText || ""));
     assert.equal(await page.locator("#createdLearnerCode").innerText(), "ABCD234567");
     assert.equal(await page.locator("#learnerCodeNotice").isVisible(), true, "Creation must display the one-time learner code");
-    await page.locator("#learnerSignedIn").waitFor({ state: "visible" });
+    await page.locator("#questionType").selectOption("open");
+    const answerText = "Antwoord opgeslagen in het leerlingprofiel.";
+    const answerInput = page.locator("#contextStage [data-response]").first();
+    await answerInput.waitFor({ state: "visible" });
+    const questionId = await answerInput.evaluate(el => el.closest("[data-question-id]")?.getAttribute("data-question-id"));
+    assert.ok(questionId, "The selected open question must expose its question identifier");
+    await answerInput.fill(answerText);
+    await page.waitForTimeout(900);
+    const answerWasSynced = await page.evaluate(({ questionId, answerText }) =>
+      [...globalThis.__bioscopeMockProgress.values()].some(rows => rows.get(questionId)?.answer?.response === answerText),
+      { questionId, answerText }
+    );
+    assert.equal(answerWasSynced, true, "An answer must be written to the learner's cloud-progress mock");
 
     await page.locator("#signOutLearner").click();
     await page.locator("#showLoginLearner").click();
@@ -94,6 +106,9 @@ export function createClient() {
     await page.locator("#loginLearnerSubmit").click();
     await page.locator("#learnerSignedIn").waitFor({ state: "visible" });
     assert.equal(await page.locator("#loginLearnerForm").isVisible(), false, "Successful login must close the login form");
+    const restoredAnswer = page.locator("#contextStage [data-question-id=\"" + questionId + "\"] [data-response]");
+    await restoredAnswer.waitFor({ state: "visible" });
+    assert.equal(await restoredAnswer.inputValue(), answerText, "Cloud progress must be restored after signing back in");
 
     page.on("dialog", dialog => dialog.accept());
     await page.locator("#deleteLearnerAccount").click();
