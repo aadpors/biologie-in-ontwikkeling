@@ -9,13 +9,14 @@
 - Een ongeldige JSON-respons, ontbrekende vraag of niet-valide koppeling krijgt één automatische herstelpoging met de exacte validatiefout als feedback aan het model. Daarna wordt ongeldige uitvoer geweigerd.
 - De geautomatiseerde regressieset bevat nu ook het compatibiliteitspad voor de oude handmatige review-API en controleert expliciet dat alle 45 SLO-eindtermen in de AI-rubriceringsweergave zijn opgenomen.
 - Gebruik standaard een lokaal Ollama-model (Qwen3 8B), zonder verplichte betaalde API-sleutel of verzending van exameninhoud naar een externe AI-dienst. Voeg een eenmalig Windows-installatiescript toe.
+- Gebruik voor de lokale standaardconfiguratie de native Ollama-chat-API met JSON-modus en expliciet `num_ctx=16384`; de OpenAI-compatibiliteitsroute ondersteunt deze contextinstelling niet. Aangepaste externe OpenAI-compatibele providers blijven een afzonderlijke route gebruiken zonder Ollama-specifieke opties.
 - Bewaar fingerprints van vraag/context/CV, programma-versies en AI-model. Bij een wijziging wordt de rubricering automatisch opnieuw uitgevoerd; vorige koppelingen blijven als historie behouden.
 - Start bij het openen van de examenbibliotheek automatisch een herbeoordeling van bestaande havo- en vwo-examens zodra de AI-motor beschikbaar is; de scan wordt niet afhankelijk gemaakt van het handmatig openen van een rubriceringsscherm.
 - Start bij de eerste rubriceringssessie automatisch een herbeoordeling van bestaande havo- en vwo-examens in de lokale bibliotheek waarvoor de noodzakelijke bronstappen zijn afgerond.
 - Verwijder de verplichte handmatige keuzelijst uit de rubriceringsinterface; toon de AI-koppelingen en hun onderbouwing als resultaat. Een docent hoeft geen individuele koppelingen te bevestigen.
 - Nieuwe regressies voor beide programma's, meerdere koppelingen, geen-directe-match, ongeldige IDs, gewijzigde programmafingerprints en automatische opslag.
 - Strikte AI-validatie: onbekende of dubbele eindtermen, ongeldige concepten, ontbrekend vraagbewijs, ontbrekende motivering en meer dan vijf koppelingen leiden tot een herstelpoging; zulke koppelingen worden niet stilzwijgend weggefilterd.
-- De herbeoordelingsfingerprint bevat nu ook thema's en de expliciete AI-revisie `rubricering-ai-v2`. Een wijziging in rubriceringslogica activeert dus eveneens een volledige herbeoordeling.
+- De herbeoordelingsfingerprint bevat ook thema's en de expliciete AI-revisie `rubricering-ai-v3`. Een wijziging in rubriceringslogica of AI-runtime activeert dus eveneens een volledige herbeoordeling.
 - De bibliotheekscan is geïntegreerd getest: complete havo-/vwo-examens 2021–2027 worden meegenomen, onvolledige dossiers overgeslagen en een fout bij één examen verhindert de verwerking van latere examens niet.
 - Applicatieversie verhoogd naar 0.21.5. De installatie van de lokale AI-engine en de echte modelinference moeten op Windows worden gevalideerd; de CI gebruikt mocks voor reproduceerbare tests.
 
