@@ -75,6 +75,8 @@ assert.match(html,/const learnerRestoreInFlight=new Map\(\)/,"Progress restore r
 assert.match(html,/const learnerRestoreRetryRequested=new Set\(\)/,"A reconnect event during an active restore must queue one further attempt instead of being lost");
 assert.match(html,/window\.addEventListener\("online",/,"An active learner's pending progress must be retried automatically when network connectivity returns");
 assert.match(html,/restoreLearnerProgress\(true\)/,"Reconnect handling must request a retry even when another restore is already running");
+assert.match(html,/if\(error\)\{for\(const \[id,row\] of Object\.entries\(pending\)\)/,"A failed cloud read must restore the account's locally queued answers instead of leaving the exercise state empty");
+assert.match(html,/Je lokaal bewaarde antwoorden zijn hersteld en worden opnieuw gesynchroniseerd zodra de verbinding terugkomt/,"Offline restore must explain that local answers are available and will retry on reconnect");
 assert.match(html,/const activationBefore=learnerActivationToken;if\(!await activateLearnerSession\(preserveGuest\)\)\{if\(learnerActivationToken===activationBefore\+1\)await supabase\.auth\.signOut\(\{scope:"local"\}\);throw new Error\("Dit account is geen leerlingprofiel of de aanmelding is ondertussen gewijzigd\."\);\}/,"Invalid account role must clean up only its own local session and avoid signing out a newer concurrent activation");
 assert.match(html,/async function mergeGuestPracticeIntoLearner\(\)/);
 assert.match(html,/await signInLearner\(code,pin\);/);
