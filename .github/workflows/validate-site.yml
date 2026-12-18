@@ -32,6 +32,7 @@ on:
       - 'tests/learner-profiles-test.mjs'
       - 'tests/learner-profiles-browser-test.cjs'
       - 'tests/learner-profiles-supabase-e2e.mjs'
+      - 'tests/learner-profiles-edge-functions-e2e.mjs'
       - 'docs/learner-profiles-handover.md'
       - 'docs/exam-management.md'
       - 'scripts/extract-mcq-questions.py'
@@ -113,6 +114,7 @@ jobs:
               - 'tests/learner-profiles-test.mjs'
               - 'tests/learner-profiles-browser-test.cjs'
               - 'tests/learner-profiles-supabase-e2e.mjs'
+              - 'tests/learner-profiles-edge-functions-e2e.mjs'
             exam_processing:
               - 'examens/**'
               # Examenverwerker-bronbestanden voeden de genormaliseerde v13-dataset;
@@ -517,7 +519,7 @@ jobs:
         run: supabase config validate
       - name: Start an isolated local Supabase stack
         run: |
-          supabase start --exclude studio,mailpit,storage-api,edge-runtime,realtime,imgproxy,logflare,vector,supavisor,postgres-meta
+          supabase start --exclude studio,mailpit,storage-api,realtime,imgproxy,logflare,vector,supavisor,postgres-meta
       - name: Export local Supabase credentials for this job only
         run: |
           set -euo pipefail
@@ -529,6 +531,8 @@ jobs:
           } >> "$GITHUB_ENV"
       - name: Test Auth, RLS ownership, role exclusions, data constraints and signup limits
         run: node tests/learner-profiles-supabase-e2e.mjs
+      - name: Test learner provisioning and deletion Edge Functions locally
+        run: node tests/learner-profiles-edge-functions-e2e.mjs
       - name: Stop and remove the isolated local Supabase stack
         if: always()
         run: supabase stop --no-backup
