@@ -11,7 +11,7 @@
 - De detectie- en leerbestanden zijn vergeleken met de 0.21.2-basis. De automatische grensalgoritmen zijn niet aangepast in deze wijziging.
 - Een CV-aanvulling wijzigt uitsluitend de CV-antwoordtekst en eventuele officiële scorecorrectie. De gekozen supplementactie (`vervangen`, `toevoegen` of `handmatig`) verandert nooit de antwoordvorm of het vraagtype dat bij de oorspronkelijke opgave is vastgesteld.
 - Een eerder als beoordeeld opgeslagen type `onbekend` geldt niet langer als definitieve typekeuze wanneer de actuele analyse inmiddels een herkenbaar type detecteert. Expliciete keuzes voor `meerkeuze`, `gesloten` of `open` blijven leidend.
-- Voor vwo 2021 is een afzonderlijke taxonomie toegevoegd met de officiële CvTE-syllabus 2021 als bron. De thema-/conceptkruistabel gebruikt dezelfde docentgecontroleerde BioScope-indeling als de latere vwo-rubricering, omdat de CE-subdomeincodes en benamingen in de syllabi 2021 en 2023 overeenkomen.
+- Voor vwo 2021 is een afzonderlijke taxonomie toegevoegd met de officiële CvTE-syllabus 2021 als bron. De thema-/conceptkruistabel gebruikt dezelfde docentgecontroleerde BioScope-indeling als de latere vwo-rubricering, omdat domein A en de CE-subdomeincodes/benamingen in de syllabi 2021 en 2023 overeenkomen.
 
 ## 0.21.3 — huidige en toekomstige examenprogramma's afzonderlijk koppelen
 
