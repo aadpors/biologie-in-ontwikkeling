@@ -10,7 +10,7 @@ from typing import Any
 
 DEFAULT_ENDPOINT = "http://127.0.0.1:11434/v1/chat/completions"
 DEFAULT_MODEL = "qwen3:8b"
-AI_REVISION = "rubricering-ai-v1"
+AI_REVISION = "rubricering-ai-v2"
 BATCH_SIZE = 3
 
 
