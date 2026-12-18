@@ -1,3 +1,14 @@
+# Examenverwerker 0.21.9 — herstel contextafbeeldingen en synchronisatie
+
+## 0.21.9 — contextafbeeldingen en synchronisatieherstel
+
+- Accepteer actuele 20-teken examen-ID's in de contextafbeeldingsroute, overeenkomstig de vraagfragmentroute.
+- Bouw ontbrekende handmatig geselecteerde contextuitsneden veilig opnieuw op vanuit de ongewijzigde bron-PDF en opgeslagen, fingerprint-gecontroleerde grenzen.
+- Behandel niet eerder gesynchroniseerde `derived/contexts/selected-context-NN.png`-bestanden als reproduceerbare afgeleide bestanden, niet als wijzigingen aan de brondata.
+- Behoud de conflictblokkade voor andere afbeeldingen en voor contextuitsneden die al in de remote basis staan maar lokaal een andere hash hebben.
+- Voeg regressietests toe voor herstel van contextafbeeldingen en de beperkte synchronisatie-uitzondering.
+- Applicatieversie verhoogd naar 0.21.9.
+
 # Examenverwerker 0.21.8 — curriculumrubricering verplaatst naar na GitHub-publicatie
 
 ## 0.21.8 — lokale verwerking losgekoppeld van AI-rubricering
