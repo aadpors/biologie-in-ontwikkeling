@@ -221,6 +221,14 @@ def _suggest_rubricering_assignment(
 
 
 def _rubricering_assignment_error(assignment: dict[str, Any], taxonomy: dict[str, Any]) -> str | None:
+    current = assignment.get("current_programme")
+    if isinstance(current, dict) and current.get("status") == "no_direct_match":
+        reason = str(current.get("reason", "")).strip()
+        if len(reason) < 20:
+            return "Onderbouw waarom de vraag geen directe koppeling aan het actuele examenprogramma heeft."
+        if len(reason) > 1000:
+            return "De motivering bij geen directe koppeling is te lang."
+        return None
     themes = set(taxonomy.get("themes", []))
     endterms = {item.get("label"): item for item in taxonomy.get("endterms", [])}
     theme = str(assignment.get("theme", "")).strip()
@@ -260,9 +268,9 @@ def _future_programme_assignment_error(
     }
     # Meerdere inhoudelijk relevante eindtermen zijn toegestaan. De oude
     # enkelvoudige velden blijven als compatibiliteitsanker aanwezig.
-    matches = assignment.get("matches")
-    if not isinstance(matches, list) or not matches:
-        matches = [assignment]
+    raw_matches = assignment.get("matches")
+    has_multi_matches = isinstance(raw_matches, list) and bool(raw_matches)
+    matches = raw_matches if has_multi_matches else [assignment]
     if len(matches) > 5:
         return "Er zijn meer dan vijf toekomstige eindtermen aan één vraag gekoppeld."
     seen = set()
@@ -277,7 +285,7 @@ def _future_programme_assignment_error(
         for field in ("subdomain_code", "subdomain"):
             if str(match.get(field, "")) != str(term.get(field, "")):
                 return "De opgeslagen nieuwe-programmakoppeling wijkt af van de SLO-bron."
-        if matches is not [assignment]:
+        if has_multi_matches:
             if len(str(match.get("rationale") or "").strip()) < 15:
                 return "Een AI-koppeling aan het nieuwe programma mist de inhoudelijke onderbouwing."
             if len(str(match.get("evidence") or "").strip()) < 3:
@@ -288,6 +296,12 @@ def _future_programme_assignment_error(
 def _current_programme_matches_error(
     assignment: dict[str, Any], taxonomy: dict[str, Any]
 ) -> str | None:
+    programme = assignment.get("current_programme")
+    if isinstance(programme, dict) and programme.get("status") == "no_direct_match":
+        reason = str(programme.get("reason") or "").strip()
+        if len(reason) < 20 or len(reason) > 1000:
+            return "Een geen-directe-koppeling aan het actuele programma mist een geldige motivering."
+        return None
     matches = assignment.get("current_programme_matches")
     if not isinstance(matches, list) or not matches:
         return None  # legacy enkelvoudige rubriceringen blijven geldig
@@ -6337,6 +6351,9 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
         validation_taxonomy = {**taxonomy, "themes": config["themes"]}
         for item in questions:
             error = _rubricering_assignment_error(item, validation_taxonomy)
+            if error:
+                raise HTTPException(422, f"Vraag {item.get('question_number')}: {error}")
+            error = _current_programme_matches_error(item, validation_taxonomy)
             if error:
                 raise HTTPException(422, f"Vraag {item.get('question_number')}: {error}")
         if config["future"]:
