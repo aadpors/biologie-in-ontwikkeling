@@ -247,6 +247,8 @@ def _messages(batch, current, future, themes):
             "Gebruik de vraag, context, antwoordmodel, beoordelingscriteria en opties als één geheel.",
             "Selecteer alle rechtstreeks getoetste eindtermen (meestal 1-3, maximaal 5).",
             "Laat slechts zijdelings genoemde begrippen weg.",
+            "Voer vóór het antwoord een kritische tweede controle van alle kandidaatkoppelingen uit.",
+            "Controleer dat iedere resterende match echt door de leerling moet worden toegepast en dat geen direct getoetste eindterm ontbreekt.",
             "Onderbouw iedere match met een concrete aanwijzing uit het bronmateriaal.",
             "Gebruik uitsluitend de opgegeven codes en ET1-ET45 IDs; verzin niets.",
             "Als geen eindterm in een programma direct past, geef een inhoudelijke reden van minimaal 20 tekens.",
@@ -258,7 +260,11 @@ def _messages(batch, current, future, themes):
         "Voer zelfstandig inhoudelijke examenrubricering uit. Vergelijk wat de vraag werkelijk "
         "toetst met de volledige curriculumdoelen. Een contextvermelding alleen is geen match. "
         "Gebruik de correctiecriteria om de beoogde kennis en denkvaardigheid te bepalen. "
-        "Wees precies, conservatief en volledig. Geef geldige JSON terug, zonder markdown."
+        "Maak eerst kandidaatkoppelingen en voer daarna een kritische zelfcontrole uit: "
+        "schrap iedere koppeling die slechts zijdelings genoemd wordt, controleer of elke "
+        "resterende koppeling echt door de leerling moet worden toegepast en controleer of "
+        "geen rechtstreeks getoetste eindterm ontbreekt. Wees precies, conservatief en volledig. "
+        "Geef geldige JSON terug, zonder markdown."
     )
     return [{"role": "system", "content": system},
             {"role": "user", "content": json.dumps(user, ensure_ascii=False)}]
