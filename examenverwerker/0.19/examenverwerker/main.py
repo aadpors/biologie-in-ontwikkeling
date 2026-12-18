@@ -17,7 +17,7 @@ import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
-from threading import Lock
+from threading import Lock, Thread
 from typing import Any
 
 import fitz
@@ -76,6 +76,10 @@ from .github_sync import (DEFAULT_BRANCH, GitHubSyncError,
                           save_configuration as save_github_sync_configuration,
                           run_now as run_github_sync_now,
                           start_background_sync)
+from .rubricering_ai import (
+    RubriceringAIError, ai_configuration, rubricate_exam_questions,
+    rubricering_fingerprints,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 RUBRICERING_TAXONOMY_PATH = ROOT / "rubricering-taxonomy.json"
@@ -94,15 +98,11 @@ def _load_rubricering_config(level: str, year: int) -> dict[str, Any] | None:
     except (OSError, json.JSONDecodeError, TypeError, ValueError):
         return None
     level_key = str(level).lower()
-    year_taxonomy = data.get("levels", {}).get(level_key, {}).get(str(year_number))
-    if year_taxonomy:
-        return {
-            "mode": "year_specific",
-            "themes": data.get("themes", []),
-            "current": year_taxonomy,
-            "future": None,
-        }
-    if level_key in {"havo", "vwo"} and year_number in {2021, 2022}:
+    # Voor alle historische havo- en vwo-examens wordt dezelfde inhoudelijke
+    # vergelijking uitgevoerd: het actuele CvTE-programma én het toekomstige
+    # SLO-conceptprogramma. Jaargebonden historische syllabi zijn geen doel
+    # voor de nieuwe curriculumrubricering.
+    if level_key in {"havo", "vwo"} and 2021 <= year_number <= 2027:
         frameworks = data.get("programmeFrameworks", {}).get(level_key, {})
         current = frameworks.get("current")
         future = frameworks.get("from2029")
@@ -113,6 +113,14 @@ def _load_rubricering_config(level: str, year: int) -> dict[str, Any] | None:
                 "current": current,
                 "future": future,
             }
+    year_taxonomy = data.get("levels", {}).get(level_key, {}).get(str(year_number))
+    if year_taxonomy:
+        return {
+            "mode": "year_specific",
+            "themes": data.get("themes", []),
+            "current": year_taxonomy,
+            "future": None,
+        }
     return None
 
 
@@ -246,19 +254,67 @@ def _future_programme_assignment_error(
         return None
     if status != "mapped":
         return "Kies een eindterm uit het nieuwe examenprogramma of onderbouw dat er geen directe koppeling is."
-    term = next(
-        (item for item in framework.get("endterms", [])
-         if item.get("id") == assignment.get("endterm_id")),
-        None,
-    )
-    if not term:
-        return "De gekozen eindterm uit het nieuwe programma bestaat niet."
-    # De eindterm-ID, het subdomein en de frameworkbron zijn leidend.
-    # Oude evidence kan nog een label/allocation uit een eerdere versie bevatten;
-    # de huidige curriculumindeling mag niet door SE/CE-verdeling blokkeren.
-    for field in ("subdomain_code", "subdomain"):
-        if str(assignment.get(field, "")) != str(term.get(field, "")):
-            return "De opgeslagen nieuwe-programmakoppeling wijkt af van de SLO-bron."
+    terms = {
+        str(item.get("id")): item for item in framework.get("endterms", [])
+        if isinstance(item, dict) and item.get("id")
+    }
+    # Meerdere inhoudelijk relevante eindtermen zijn toegestaan. De oude
+    # enkelvoudige velden blijven als compatibiliteitsanker aanwezig.
+    matches = assignment.get("matches")
+    if not isinstance(matches, list) or not matches:
+        matches = [assignment]
+    if len(matches) > 5:
+        return "Er zijn meer dan vijf toekomstige eindtermen aan één vraag gekoppeld."
+    seen = set()
+    for match in matches:
+        if not isinstance(match, dict):
+            return "Een toekomstige eindtermkoppeling heeft een ongeldig formaat."
+        identifier = str(match.get("endterm_id") or assignment.get("endterm_id") or "")
+        term = terms.get(identifier)
+        if not term or identifier in seen:
+            return "Een gekozen eindterm uit het nieuwe programma ontbreekt of komt dubbel voor."
+        seen.add(identifier)
+        for field in ("subdomain_code", "subdomain"):
+            if str(match.get(field, "")) != str(term.get(field, "")):
+                return "De opgeslagen nieuwe-programmakoppeling wijkt af van de SLO-bron."
+        if matches is not [assignment]:
+            if len(str(match.get("rationale") or "").strip()) < 15:
+                return "Een AI-koppeling aan het nieuwe programma mist de inhoudelijke onderbouwing."
+            if len(str(match.get("evidence") or "").strip()) < 3:
+                return "Een AI-koppeling aan het nieuwe programma mist concreet vraagbewijs."
+    return None
+
+
+def _current_programme_matches_error(
+    assignment: dict[str, Any], taxonomy: dict[str, Any]
+) -> str | None:
+    matches = assignment.get("current_programme_matches")
+    if not isinstance(matches, list) or not matches:
+        return None  # legacy enkelvoudige rubriceringen blijven geldig
+    if len(matches) > 5:
+        return "Er zijn meer dan vijf actuele eindtermen aan één vraag gekoppeld."
+    terms = {
+        str(item.get("code")): item for item in taxonomy.get("endterms", [])
+        if isinstance(item, dict) and item.get("code")
+    }
+    seen = set()
+    themes = set(taxonomy.get("themes", []))
+    for match in matches:
+        if not isinstance(match, dict):
+            return "Een actuele eindtermkoppeling heeft een ongeldig formaat."
+        code = str(match.get("code") or "")
+        term = terms.get(code)
+        if not term or code in seen:
+            return "Een actuele eindterm ontbreekt of komt dubbel voor."
+        seen.add(code)
+        if match.get("concept") not in set(term.get("concepts", [])):
+            return "Een gekozen concept hoort niet bij de actuele eindterm."
+        if match.get("theme") not in themes:
+            return "Een actuele eindterm heeft geen geldig Bioscope-thema."
+        if len(str(match.get("rationale") or "").strip()) < 15:
+            return "Een AI-koppeling aan het actuele programma mist inhoudelijke onderbouwing."
+        if len(str(match.get("evidence") or "").strip()) < 3:
+            return "Een AI-koppeling aan het actuele programma mist concreet vraagbewijs."
     return None
 
 
@@ -4755,9 +4811,236 @@ def get_rubricering_taxonomy(level: str, year: int):
     return payload
 
 
+_rubricering_ai_lock = Lock()
+_rubricering_corpus_lock = Lock()
+_rubricering_corpus_started = False
+
+
+def _rubricering_contexts(exam: dict[str, Any]) -> list[dict[str, Any]]:
+    """Haal volledige contextteksten op uit de opgeslagen contextfragmenten."""
+    evidence = exam.get("steps", {}).get("opgaven_fragments", {}).get("evidence", {})
+    selections = [
+        item for item in evidence.get("stitched_selections", [])
+        if isinstance(item, dict) and item.get("type") == "context"
+    ]
+    if not selections:
+        snippets = exam.get("steps", {}).get("snippets", {}).get("evidence", {})
+        return [
+            item for item in snippets.get("contexts", [])
+            if isinstance(item, dict)
+        ]
+    document = _document_for_type(exam, "opgaven")
+    source = DATA / document["relative_path"]
+    if not source.is_file() or STORE.sha256(source) != document.get("sha256"):
+        raise RubriceringAIError("De opgavenbron kon niet veilig voor contextanalyse worden gelezen.")
+    stitched_path = DATA / "exams" / str(exam["id"]) / "derived" / "opgaven_stitched" / "exam-long.png"
+    metadata = _load_or_build_stitched_exam(source, stitched_path, document["sha256"])
+    page_metadata = metadata.get("pages", [])
+    contexts = []
+    for selection in selections:
+        extracted = _extract_stitched_selection_text(
+            source, page_metadata,
+            float(selection.get("top", 0)),
+            float(selection.get("bottom", 0)),
+        ).strip()
+        numbers = [
+            number for number in selection.get("question_numbers", [])
+            if isinstance(number, int)
+        ]
+        if not extracted or not numbers:
+            continue
+        contexts.append({
+            "title": _first_nonempty_text_line(extracted),
+            "text": extracted[:12000],
+            "question_numbers": numbers,
+        })
+    return contexts
+
+
+def _ensure_ai_rubricering(exam_id: str, exam: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]:
+    """Maak of actualiseer de AI-rubricering zodra bron of examenprogramma wijzigt."""
+    with _rubricering_ai_lock:
+        current_exam = STORE.get_exam(exam_id)
+        if not current_exam:
+            raise HTTPException(404, "Examen niet gevonden.")
+        steps = current_exam.get("steps", {})
+        analysis_step = steps.get("opgaven_analyse", {})
+        if analysis_step.get("status") != "complete":
+            raise HTTPException(409, "Rond eerst de automatische vraaganalyse af.")
+        if steps.get("relaties", {}).get("status") != "complete":
+            raise HTTPException(409, "Rond eerst de document- en vraagkoppelingen af.")
+        analysis = analysis_step.get("evidence", {}).get("questions", [])
+        answers = steps.get("antwoorden", {}).get("evidence", {}).get("questions", [])
+        if not analysis:
+            raise HTTPException(409, "Er zijn nog geen geanalyseerde examenvragen beschikbaar.")
+        contexts = _rubricering_contexts(current_exam)
+        input_fingerprint, taxonomy_fingerprint = rubricering_fingerprints(
+            config, analysis, answers, contexts
+        )
+        previous_step = steps.get("rubricering", {})
+        previous_evidence = previous_step.get("evidence", {})
+        if (
+            previous_step.get("status") == "complete"
+            and previous_evidence.get("source") == "ai-rubricering"
+            and previous_evidence.get("ai_input_fingerprint") == input_fingerprint
+            and previous_evidence.get("ai_taxonomy_fingerprint") == taxonomy_fingerprint
+        ):
+            return previous_evidence
+
+        try:
+            generated = rubricate_exam_questions(
+                questions=analysis, answers=answers, config=config, contexts=contexts
+            )
+        except RubriceringAIError:
+            raise
+        except Exception as exc:
+            raise RubriceringAIError(f"De AI-rubricering is onverwacht afgebroken: {exc}") from exc
+
+        expected = {
+            int(item["question_number"]) for item in analysis
+            if isinstance(item, dict) and isinstance(item.get("question_number"), int)
+        }
+        generated_questions = generated.get("questions", [])
+        if (
+            not isinstance(generated_questions, list)
+            or {item.get("question_number") for item in generated_questions if isinstance(item, dict)} != expected
+            or len(generated_questions) != len(expected)
+        ):
+            raise RubriceringAIError("De AI-rubricering bevat niet precies één resultaat per examenvraag.")
+
+        taxonomy = config["current"]
+        validation_taxonomy = {**taxonomy, "themes": config["themes"]}
+        old_by_number = {
+            item.get("question_number"): item
+            for item in previous_evidence.get("questions", [])
+            if isinstance(item, dict)
+        }
+        for item in generated_questions:
+            current_error = _rubricering_assignment_error(item, validation_taxonomy)
+            if current_error:
+                raise RubriceringAIError(
+                    f"Vraag {item.get('question_number')}: {current_error}"
+                )
+            multi_error = _current_programme_matches_error(item, validation_taxonomy)
+            if multi_error:
+                raise RubriceringAIError(
+                    f"Vraag {item.get('question_number')}: {multi_error}"
+                )
+            if config.get("future"):
+                future_error = _future_programme_assignment_error(
+                    item.get("future_programme"), config["future"]
+                )
+                if future_error:
+                    raise RubriceringAIError(
+                        f"Vraag {item.get('question_number')}: {future_error}"
+                    )
+            old = old_by_number.get(item.get("question_number"))
+            if old:
+                # Bewaar de vorige (mogelijk handmatig gecontroleerde) koppeling
+                # bij de nieuwe AI-revisie; zij wordt niet stilzwijgend gewist.
+                item["previous_assignment"] = old
+
+        metadata = current_exam.get("metadata", {})
+        evidence = {
+            **generated,
+            "questions": sorted(generated_questions, key=lambda x: x["question_number"]),
+            "reviewed_count": len(expected),
+            "reviewed_all_questions": True,
+            "reviewed": True,
+            "taxonomy_year": metadata.get("year"),
+            "taxonomy_level": metadata.get("level"),
+            "taxonomy_source": taxonomy.get("source"),
+            "rubricering_mode": config["mode"],
+            "current_programme_id": taxonomy.get("id"),
+            "future_programme_id": config["future"].get("id") if config.get("future") else None,
+            "future_programme_source": config["future"].get("source") if config.get("future") else None,
+            "ai_input_fingerprint": input_fingerprint,
+            "ai_taxonomy_fingerprint": taxonomy_fingerprint,
+            "ai_revision": generated.get("ai_revision"),
+            "source": "ai-rubricering",
+            "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        }
+        changed_previous = (
+            previous_step.get("status") == "complete"
+            and (
+                previous_evidence.get("ai_input_fingerprint") != input_fingerprint
+                or previous_evidence.get("ai_taxonomy_fingerprint") != taxonomy_fingerprint
+                or previous_evidence.get("source") != "ai-rubricering"
+            )
+        )
+        STORE.save_step_draft(exam_id, "rubricering", evidence)
+        # Gebruik dezelfde servervalidatie als een normale workflowafronding;
+        # de AI levert het bewijs, de docent hoeft geen koppelingen aan te vinken.
+        complete_step(exam_id, "rubricering", {"reviewed": True, "ai_generated": True})
+        if changed_previous:
+            STORE.invalidate_steps(exam_id, invalidate_dependents("rubricering"))
+        return STORE.get_exam(exam_id)["steps"]["rubricering"]["evidence"]
+
+
+def _recheck_rubricering_corpus(exclude_exam_id: str | None = None) -> None:
+    """Herbeoordeel alle reeds geanalyseerde havo/vwo-examens in de lokale bibliotheek."""
+    logger = logging.getLogger("examenverwerker.rubricering")
+    for row in STORE.list_exams():
+        exam_id = str(row.get("id") or "")
+        if not exam_id or exam_id == exclude_exam_id:
+            continue
+        exam = STORE.get_exam(exam_id)
+        if not exam:
+            continue
+        metadata = exam.get("metadata", {})
+        level = str(metadata.get("level") or "").lower()
+        try:
+            year = int(metadata.get("year") or 0)
+        except (TypeError, ValueError):
+            continue
+        if level not in {"havo", "vwo"} or not 2021 <= year <= 2027:
+            continue
+        if exam.get("steps", {}).get("opgaven_analyse", {}).get("status") != "complete":
+            continue
+        if exam.get("steps", {}).get("relaties", {}).get("status") != "complete":
+            continue
+        config = _load_rubricering_config(level, year)
+        if not config:
+            continue
+        try:
+            _ensure_ai_rubricering(exam_id, exam, config)
+            logger.info("AI-rubricering afgerond voor %s %s (%s).", level, year, exam_id)
+        except Exception as exc:
+            logger.warning("AI-herbeoordeling voor examen %s niet uitgevoerd: %s", exam_id, exc)
+            # Een ontbrekende lokale modelserver treft alle volgende examens
+            # op dezelfde manier; stop dan in plaats van de log te overspoelen.
+            if isinstance(exc, RubriceringAIError) and "niet bereikbaar" in str(exc).lower():
+                return
+
+
+def _schedule_rubricering_corpus_recheck(exclude_exam_id: str) -> None:
+    global _rubricering_corpus_started
+    with _rubricering_corpus_lock:
+        if _rubricering_corpus_started:
+            return
+        _rubricering_corpus_started = True
+    Thread(
+        target=_recheck_rubricering_corpus,
+        args=(exclude_exam_id,),
+        name="examenverwerker-ai-rubricering",
+        daemon=True,
+    ).start()
+
+
+@app.get("/api/rubricering/ai-status")
+def get_rubricering_ai_status():
+    cfg = ai_configuration()
+    return {
+        "provider": cfg["endpoint"].split("/v1/")[0],
+        "model": cfg["model"],
+        "local_default": cfg["endpoint"] == "http://127.0.0.1:11434/v1/chat/completions",
+        "setup_script": "/setup-ai-rubricering.ps1",
+    }
+
+
 @app.get("/api/exams/{exam_id}/rubricering")
 def get_rubricering(exam_id: str):
-    """Maak per vraag de huidige en, indien nodig, toekomstige programma-koppeling."""
+    """Genereer en actualiseer de curriculumkoppelingen volledig automatisch met AI."""
     exam = STORE.get_exam(exam_id)
     if not exam:
         raise HTTPException(404, "Examen niet gevonden.")
@@ -4766,60 +5049,62 @@ def get_rubricering(exam_id: str):
     if not config:
         raise HTTPException(
             409,
-            f"Er is nog geen gecontroleerde biologie-taxonomie voor {metadata.get('level')} {metadata.get('year')}.",
+            f"Voor {metadata.get('level')} {metadata.get('year')} ontbreekt een curriculumbron.",
         )
-    taxonomy = config["current"]
+    try:
+        evidence = _ensure_ai_rubricering(exam_id, exam, config)
+    except RubriceringAIError as exc:
+        raise HTTPException(503, str(exc)) from exc
+
+    _schedule_rubricering_corpus_recheck(exclude_exam_id=exam_id)
     analysis = exam["steps"].get("opgaven_analyse", {}).get("evidence", {}).get("questions", [])
     answers = exam["steps"].get("antwoorden", {}).get("evidence", {}).get("questions", [])
-    saved = exam["steps"].get("rubricering", {}).get("evidence", {}).get("questions", [])
+    saved_by_number = {
+        item.get("question_number"): item
+        for item in evidence.get("questions", []) if isinstance(item, dict)
+    }
     answer_by_number = {item.get("question_number"): item for item in answers}
-    saved_by_number = {item.get("question_number"): item for item in saved}
     questions = []
-    all_themes = config["themes"]
     for item in sorted(analysis, key=lambda row: int(row.get("question_number", 0))):
         number = item.get("question_number")
         answer = answer_by_number.get(number, {})
         assignment = saved_by_number.get(number, {})
-        suggestion = {}
-        if not all(assignment.get(key) for key in ("theme", "end", "concept")):
-            suggestion = _suggest_rubricering_assignment(
-                item, answer, {**taxonomy, "themes": all_themes}, all_themes
-            )
         option_rows = item.get("options")
-        if not isinstance(option_rows, list):
-            option_rows = []
         option_excerpt = "\n".join(
             f"{option.get('letter', '')}. {option.get('text', '')}"
             for option in option_rows if isinstance(option, dict)
-        )
+        ) if isinstance(option_rows, list) else ""
         questions.append({
             "question_number": number,
             "question_type": item.get("question_type", "onbekend"),
             "max_points": item.get("max_points"),
+            "question_excerpt": str(item.get("extracted_text") or item.get("question_text") or "")[:1200],
             "answer_excerpt": str(answer.get("answer_text", ""))[:900],
             "option_excerpt": option_excerpt[:500],
             "assignment": assignment,
-            "suggestion": suggestion,
+            "current_programme_matches": assignment.get("current_programme_matches", []),
             "future_assignment": assignment.get("future_programme", {}),
         })
-    payload = {
+    return {
         "level": metadata.get("level"),
         "year": metadata.get("year"),
         "period": metadata.get("period"),
         "rubricering_mode": config["mode"],
-        "themes": all_themes,
-        "endterms": taxonomy.get("endterms", []),
-        "source": taxonomy.get("source"),
-        "source_url": taxonomy.get("source_url", taxonomy.get("url")),
-        "current_programme": taxonomy,
+        "themes": config["themes"],
+        "endterms": config["current"].get("endterms", []),
+        "source": config["current"].get("source"),
+        "source_url": config["current"].get("source_url", config["current"].get("url")),
+        "current_programme": config["current"],
+        "future_programme": config.get("future"),
         "questions": questions,
-        "reviewed_all_questions": bool(
-            exam["steps"].get("rubricering", {}).get("evidence", {}).get("reviewed_all_questions")
-        ),
+        "reviewed_all_questions": True,
+        "complete": True,
+        "source_type": evidence.get("source"),
+        "ai_model": evidence.get("ai_model"),
+        "ai_revision": evidence.get("ai_revision"),
+        "generated_at": evidence.get("generated_at"),
+        "reviewed_count": evidence.get("reviewed_count"),
     }
-    if config["future"]:
-        payload["future_programme"] = config["future"]
-    return payload
 
 
 @app.post("/api/exams/{exam_id}/rubricering/review")
