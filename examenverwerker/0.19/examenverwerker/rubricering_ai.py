@@ -4,6 +4,11 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
+import subprocess
+import sys
+import threading
+import time
 import urllib.error
 import urllib.request
 from typing import Any
@@ -38,15 +43,8 @@ def ai_provider_available() -> bool:
     cfg = ai_configuration()
     if cfg["endpoint"] != DEFAULT_ENDPOINT:
         return True
-    request = urllib.request.Request(
-        "http://127.0.0.1:11434/api/tags",
-        headers={"Accept": "application/json"},
-        method="GET",
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=1.5) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-    except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError, UnicodeDecodeError):
+    payload = _ensure_local_ollama_server(timeout_seconds=20.0)
+    if payload is None:
         return False
     available = {
         str(item.get("name") or item.get("model") or "")
@@ -56,6 +54,102 @@ def ai_provider_available() -> bool:
     selected = cfg["model"]
     return selected in available or any(name.startswith(selected + "-") for name in available)
 
+
+
+_LOCAL_SERVER_START_LOCK = threading.Lock()
+
+
+def _local_ollama_tags(timeout: float = 1.5) -> dict[str, Any] | None:
+    """Lees de lokale modellenlijst; een niet-actieve server geeft None."""
+    request = urllib.request.Request(
+        "http://127.0.0.1:11434/api/tags",
+        headers={"Accept": "application/json"},
+        method="GET",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        return payload if isinstance(payload, dict) else None
+    except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError, UnicodeDecodeError):
+        return None
+
+
+def _windows_ollama_start_commands() -> list[list[str]]:
+    """Bepaal de officiële Windows-achtergrondstarter en een CLI-terugvalroute."""
+    if sys.platform != "win32":
+        return []
+
+    local_app_data = os.environ.get("LOCALAPPDATA", "")
+    program_files = os.environ.get("ProgramFiles", r"C:\\Program Files")
+    cli_candidates = [
+        shutil.which("ollama.exe"),
+        shutil.which("ollama"),
+        os.path.join(local_app_data, "Programs", "Ollama", "ollama.exe") if local_app_data else "",
+        os.path.join(program_files, "Ollama", "ollama.exe") if program_files else "",
+    ]
+    cli_path = next((path for path in cli_candidates if path and os.path.isfile(path)), None)
+
+    app_candidates = []
+    if cli_path:
+        app_candidates.append(os.path.join(os.path.dirname(cli_path), "ollama app.exe"))
+    if local_app_data:
+        app_candidates.extend([
+            os.path.join(local_app_data, "Programs", "Ollama", "ollama app.exe"),
+            os.path.join(local_app_data, "Ollama", "ollama app.exe"),
+        ])
+    app_candidates.append(shutil.which("ollama app.exe") or "")
+    app_path = next((path for path in app_candidates if path and os.path.isfile(path)), None)
+
+    commands: list[list[str]] = []
+    if app_path:
+        # Dit is dezelfde achtergrondstart die de huidige Windows-CLI gebruikt.
+        commands.append([app_path, "--hide", "--fast-startup"])
+    if cli_path:
+        # Oudere/standalone installaties hebben mogelijk geen desktopstarter.
+        commands.append([cli_path, "serve"])
+    return commands
+
+
+def _ensure_local_ollama_server(timeout_seconds: float = 20.0) -> dict[str, Any] | None:
+    """Start Ollama zo nodig op Windows en wacht tot de lokale API reageert."""
+    payload = _local_ollama_tags()
+    if payload is not None:
+        return payload
+    if sys.platform != "win32":
+        return None
+
+    with _LOCAL_SERVER_START_LOCK:
+        # Een andere aanvraag kan de server al gestart hebben terwijl we wachtten.
+        payload = _local_ollama_tags()
+        if payload is not None:
+            return payload
+
+        commands = _windows_ollama_start_commands()
+        if not commands:
+            return None
+
+        per_command_timeout = max(3.0, timeout_seconds / len(commands))
+        for command in commands:
+            try:
+                subprocess.Popen(
+                    command,
+                    stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    close_fds=True,
+                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                )
+            except OSError:
+                continue
+
+            deadline = time.monotonic() + per_command_timeout
+            while time.monotonic() < deadline:
+                payload = _local_ollama_tags(timeout=1.5)
+                if payload is not None:
+                    return payload
+                time.sleep(0.5)
+
+        return _local_ollama_tags(timeout=1.5)
 
 def _hash(value: Any) -> str:
     raw = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
@@ -121,7 +215,15 @@ def _chat(messages):
         method="POST",
     )
     try:
-        with urllib.request.urlopen(request, timeout=240) as response:
+        try:
+            response_context = urllib.request.urlopen(request, timeout=240)
+        except (urllib.error.URLError, TimeoutError, OSError):
+            # De lokale desktopapp kan na het starten van de Examenverwerker
+            # zijn afgesloten. Herstart haar één keer via de Windows-starter.
+            if not local_ollama or _ensure_local_ollama_server(timeout_seconds=20.0) is None:
+                raise
+            response_context = urllib.request.urlopen(request, timeout=240)
+        with response_context as response:
             result = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:800]
@@ -129,8 +231,8 @@ def _chat(messages):
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         if local_ollama:
             message = (
-                "De lokale Ollama-server is niet bereikbaar. Start Ollama en "
-                "controleer of het model qwen3:8b is geïnstalleerd."
+                "De lokale Ollama-server reageert niet, ook niet na een automatische herstart. "
+                "Controleer Ollama en het model qwen3:8b."
             )
         else:
             message = f"De ingestelde AI-provider is niet bereikbaar: {exc}"
