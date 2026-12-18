@@ -48,7 +48,7 @@
 7. **VWO 2021 — historische taxonomie**
    - De blokkade kwam doordat \`rubricering-taxonomy.json\` wel vwo 2023–2027 bevatte, maar geen expliciete ingang voor 2021.
    - Er is nu een jaargebonden vwo-2021-ingang toegevoegd met als primaire bron: CvTE, *Syllabus centraal examen biologie vwo 2021*, versie 2 (juni 2019).
-   - De officiële CE/SE-verdeling in de syllabi 2021 en 2023 bevat dezelfde centrale-examensubdomeinen: A, B1, B2, B3, B4, B5, B8, C1, C3, D1, D2, D5, E3, F1 en F2. De bestaande, docentgecontroleerde BioScope-thema-/conceptkruistabel is daarom expliciet voor vwo 2021 beschikbaar gemaakt; er wordt geen toekomstige of niet-vastgestelde taxonomie op dit historische examen toegepast.
+   - De officiële CE/SE-verdeling in de syllabi 2021 en 2023 is gelijk: domein A (Vaardigheden) en de CE-subdomeinen B1, B2, B3, B4, B5, B8, C1, C3, D1, D2, D5, E3, F1 en F2. De bestaande, docentgecontroleerde BioScope-thema-/conceptkruistabel is daarom expliciet voor vwo 2021 beschikbaar gemaakt; er wordt geen toekomstige of niet-vastgestelde taxonomie op dit historische examen toegepast.
    - Bron: https://www.examenblad.nl/system/files/2019/syllabi/biologie_2_versie_vwo_2021.pdf
 
 ### Analyse vermeende achteruitgang van automatische detectie
