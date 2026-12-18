@@ -142,7 +142,7 @@ assert.match(edge,/\^\\d\{8,12\}\$/);
 assert.match(edge,/learner_code: code/);
 assert.doesNotMatch(edge,/SERVICE_ROLE_KEY.{0,30}json\(/s);
 assert.match(deleteEdge,/auth\.admin\.deleteUser/);
-assert.match(deleteEdge,/const accessToken = authorization\.replace\(\/\^Bearer\\\\s\+\/i, ""\)/, "Delete handler must extract the token from the checked Bearer header");
+assert.ok(deleteEdge.includes('const accessToken = authorization.replace(/^Bearer\\s+/i, "");'), "Delete handler must extract the token from the checked Bearer header");
 assert.match(deleteEdge,/auth\.getUser\(accessToken\)/, "Delete handler must explicitly validate the supplied JWT against Supabase Auth rather than relying on implicit client session state");
 assert.ok(deleteEdge.indexOf('if (req.method === "OPTIONS")') < deleteEdge.indexOf('const authorization = req.headers.get("authorization")'), "CORS preflight must return before requiring a Bearer token");
 assert.match(deleteEdge,/app_metadata\?\.bioscope_account_type !== "learner"/);
