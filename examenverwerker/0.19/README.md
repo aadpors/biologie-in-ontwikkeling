@@ -1,4 +1,4 @@
-# Examenverwerker 0.21.6 — automatische AI-curriculumrubricering
+# Examenverwerker 0.21.7 — automatische AI-curriculumrubricering
 
 Deze versie vervangt de verplichte handmatige curriculumrubricering door een zelfstandige AI-analyse. Per examenvraag vergelijkt de AI de opgave, bijbehorende context, antwoordopties en correctiecriteria met de volledige actuele én toekomstige examenprogramma's voor havo en vwo. De AI legt één of meer inhoudelijke eindtermkoppelingen, bewijs en motivering vast. Alleen wanneer geen directe koppeling bestaat, wordt dat gemotiveerd geregistreerd; er wordt geen eindterm geforceerd gekozen.
 
@@ -17,7 +17,7 @@ De Examenverwerker is de enige plek waar examens worden geïmporteerd, geanalyse
 
 1. Download het artifact **examenverwerker-<versie>-portable** uit de meest recente geslaagde workflowrun **Examenverwerker 0.21** (branch `bouw/examenverwerker-0.21-erratum-score`). Gebruik de versienaam die bij die run hoort.
 2. Synchroniseer eerst de bestaande installatie volledig en sluit die daarna af. Pak het ZIP-bestand voor de eerste test uit in een afzonderlijke map, bijvoorbeeld `C:\Examenverwerker-test`. Start de applicatie niet vanuit een tijdelijke downloadmap.
-3. Dubbelklik op `start.bat`. De starter installeert zo nodig Python 3.12, maakt de lokale virtuele omgeving aan, controleert Ollama en installeert zo nodig Ollama en Qwen3 8B. De eerste modeldownload is circa 5,2 GB; latere starts controleren alleen of alles aanwezig is. Daarna start de webapp.
+3. Dubbelklik op `start.bat`. De starter installeert zo nodig Python 3.12, maakt de lokale virtuele omgeving aan, controleert Ollama en installeert zo nodig Ollama en Qwen3 8B. De Windows-achtergrondapp wordt automatisch gestart; als die niet reageert, probeert de starter de server via de CLI te starten. De eerste modeldownload is circa 5,2 GB; latere starts controleren alleen of alles aanwezig is. Daarna start de webapp.
 4. Open in de examenbibliotheek het onderdeel **GitHub-synchronisatie**. Repository `aadpors/biologie-in-ontwikkeling` en branch `bouw/examenverwerker-0.19-voorzichtig` zijn vast in de applicatie ingesteld. Het token wordt automatisch uit Windows Credential Manager opgehaald; alleen als daar geen bruikbaar token staat, vraagt de app om invoer.
 5. Kies **Verbinding testen en opslaan**. De app controleert de remote momentopname en herstelt eerst de bestaande database en examenbestanden. Pas daarna kan een upload plaatsvinden.
 6. Wacht tot de synchronisatiestatus aangeeft dat het herstel en de synchronisatie zijn afgerond. Controleer het aantal examens en documenten voordat je deze installatie als hoofdinstallatie gebruikt.
