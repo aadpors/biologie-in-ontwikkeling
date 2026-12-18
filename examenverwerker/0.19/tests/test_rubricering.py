@@ -348,6 +348,52 @@ class RubriceringTests(unittest.TestCase):
         })
         self.assertEqual(response.status_code, 422)
 
+    def test_corpus_recheck_scans_historical_havo_and_vwo_and_continues_after_one_exam_error(self):
+        def exam(exam_id, level, year, analysis="complete", relations="complete"):
+            return {
+                "id": exam_id,
+                "metadata": {"level": level, "year": year},
+                "steps": {
+                    "opgaven_analyse": {"status": analysis, "evidence": {"questions": [{"question_number": 1}]}},
+                    "relaties": {"status": relations, "evidence": {"questions": [{"question_number": 1}]}},
+                },
+            }
+
+        exams = {
+            "havo-2021": exam("havo-2021", "havo", 2021),
+            "vwo-2022": exam("vwo-2022", "vwo", 2022),
+            "havo-2020": exam("havo-2020", "havo", 2020),
+            "havo-2028": exam("havo-2028", "havo", 2028),
+            "vmbo-2026": exam("vmbo-2026", "vmbo", 2026),
+            "havo-incomplete-analysis": exam("havo-incomplete-analysis", "havo", 2023, analysis="draft"),
+            "vwo-incomplete-relations": exam("vwo-incomplete-relations", "vwo", 2024, relations="draft"),
+        }
+
+        class CorpusStore:
+            def list_exams(self):
+                return [{"id": exam_id} for exam_id in exams]
+
+            def get_exam(self, exam_id):
+                return exams.get(exam_id)
+
+        attempted = []
+
+        def ensure(exam_id, current_exam, config):
+            attempted.append(exam_id)
+            self.assertEqual(config["mode"], "dual_programme")
+            self.assertEqual(len(config["future"]["endterms"]), 45)
+            if exam_id == "havo-2021":
+                raise RuntimeError("Simulated per-exam processing error")
+            return {"source": "ai-rubricering"}
+
+        with (
+            patch.object(main, "STORE", CorpusStore()),
+            patch.object(main, "_ensure_ai_rubricering", side_effect=ensure),
+        ):
+            main._recheck_rubricering_corpus()
+
+        self.assertEqual(attempted, ["havo-2021", "vwo-2022"])
+
     def test_ai_rubricering_setup_script_is_downloadable(self):
         response = self.client.get("/api/rubricering/ai-setup")
         self.assertEqual(response.status_code, 200, response.text)
