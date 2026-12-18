@@ -188,8 +188,7 @@ def _is_managed_program_file(relative_path: str) -> bool:
         # Deze twee bestanden zijn geen gebruikersdata en moeten bij een update
         # samen met main.py worden vervangen.
         "rubricering-taxonomy.json", "rubricering-legacy-2023-2026.json",
-        "setup-ai-rubricering.ps1",
-        "README.md", "CHANGELOG.md", "requirements.txt",
+            "README.md", "CHANGELOG.md", "requirements.txt",
         "requirements-dev.txt", "start.bat",
         "start.ps1", "start-test.bat", "start-test.ps1",
         "enable-auto-updates.ps1", "rollback-latest.ps1",
