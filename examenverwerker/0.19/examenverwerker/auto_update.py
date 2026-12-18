@@ -184,6 +184,10 @@ def _is_managed_program_file(relative_path: str) -> bool:
         return False
     if path.parts[0] != "examenverwerker" and path.parts[0] not in {
         "static", "templates", "tools", "tests", "learning", "docs", "assets",
+        # Vaste, versiebeheerde curriculumconfiguratie hoort bij de applicatie.
+        # Deze twee bestanden zijn geen gebruikersdata en moeten bij een update
+        # samen met main.py worden vervangen.
+        "rubricering-taxonomy.json", "rubricering-legacy-2023-2026.json",
         "README.md", "CHANGELOG.md", "requirements.txt",
         "requirements-dev.txt", "start.bat",
         "start.ps1", "start-test.bat", "start-test.ps1",
