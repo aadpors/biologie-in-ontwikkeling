@@ -4,16 +4,15 @@ Laatst bijgewerkt: 18 december 2026
 
 ## Actuele status
 
-- Ontwikkelbranch: `feature/leerlingprofielen-voortgang`; actuele head: `0b351d126020b86c96053b7509c0cdcab01ed9a7`.
+- Ontwikkelbranch: `feature/leerlingprofielen-voortgang`; actuele head na de same-browser-isolatietest: `fb72dcbe8bea93cdae1b4a65818205a4be5185f1`.
 - PR #69 staat open als draft; niet gemerged. `main` is niet aangepast.
-- Geen Supabase-migratie of Edge Function op productie uitgevoerd.
-- Op de branch is een Playwright-browser-smoketest toegevoegd voor leerlingregistratie, uitloggen, opnieuw inloggen en definitieve profielverwijdering (`tests/learner-profiles-browser-test.cjs`). De eigen workflow voert deze uit in Chromium.
-- CI-runs voor de nieuwe test/workflow-head zijn nog bezig: push [50368130760](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50368130760), PR [50368138486](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50368138486). Nog geen resultaat claimen.
-- Laatste afgeronde branch-CI op head `182503e3e14aca099b810871ca8c804a25346b21`: **success** ([50355485317](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50355485317)); statische learner-regressietest en browserchecks geslaagd.
-- Laatste PR-CI op die head: browserjobs en browser-practical **success**, validate **failure** ([50355493765](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50355493765)). De PR-baseworkflow verwijst naar drie extra scripts die niet in de oudere branchcheckout aanwezig zijn: `scripts/exam-score-override-utils.mjs`, `scripts/exam-interaction-type-utils.mjs` en `scripts/exam-publish-content.mjs`. De leerlingprofielstappen zelf slagen. Geen wijzigingen op `main` om dit te repareren.
-- Recente reviewfixes: onleesbare lokale pending-queue wordt niet overschreven door debounce-writes; accountverwijdering blijft lokaal consistent wanneer lokale sign-out/opruiming faalt; bijbehorende regressieasserties zijn toegevoegd.
-- Geen bewijs van echte Supabase Auth/JWT/SQL-RLS-, cross-device- of offline-sync-E2E. Daarvoor is een geïsoleerde Supabase-testomgeving nodig; productie blijft buiten bereik.
-- PR blijft draft totdat browser-smoketest, base-workflow mismatch en geïsoleerde Supabase-validatie afzonderlijk zijn beoordeeld.
+- Geen Supabase-migratie of Edge Function op productie uitgevoerd. Geen betaalde Supabase-developmentbranch aangemaakt.
+- Chromium-browser-smoketest: registratie, voortgang opslaan, uitloggen, opnieuw inloggen en definitieve profielverwijdering; daarnaast twee leerlingprofielen op hetzelfde apparaat met gescheiden antwoorden en accountverwijdering zonder het tweede profiel te raken.
+- Branch-CI-run [50380002266](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50380002266) op de actuele head: **completed / success**. Jobs `validate`, `homepage-browser`, `admin-browser`, `learner-account-browser` en `practice-browser` zijn geslaagd. Browserpraktijkchecks voor examenpublicatie zijn in deze run overgeslagen volgens de workflowvoorwaarden.
+- Laatste PR-CI op de voorgaande head `b53ce310db97069955ae3db590da685fdf9b8ac5`: [50376148341](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50376148341), **completed / success**; alle acht uitgevoerde jobs geslaagd.
+- De account- en verwijderfuncties, migratie en RLS zijn source-level beoordeeld; geen echte Supabase Auth/JWT/SQL-RLS-, cross-device- of live offline-sync-E2E uitgevoerd. Daarvoor is een geïsoleerde Supabase-testomgeving nodig; de enige beschikbare omgeving is productie. Om kosten te vermijden is geen developmentbranch gemaakt.
+- Supabase-documentatie bevestigt dat verwijdering van een Auth-user de sessies/refresh tokens verwijdert, maar reeds uitgegeven access-token-JWT's geldig blijven tot hun `exp`. De leerlingtabellen vereisen een bestaand profielrecord en profiel/progress-records worden via cascade verwijderd; gedrag van andere mogelijke endpoints blijft onderwerp van de resterende review.
+- PR blijft draft. Geen merge, deployment, migratie of Edge Function uitgerold.
 
 ## CI- en reviewhistorie
 
@@ -465,3 +464,15 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - PR-triggered run [50242819217](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50242819217) op commit `3340e69025bff82d2d3d1045fcee327987204295`: learner security/progress regression test **success**; practice-browser, homepage-browser, admin-browser en browser-practical **success**.
 - Totale PR-run **failure** in validate-job bij `node --check scripts/exam-score-override-utils.mjs`: dit bestand ontbreekt op de featurebranch. Log bevestigt dat de PR-run een verouderde workflowcheck uit de base-branch `main` uitvoert; de branch-eigen push-workflow op de vorige code-head was volledig groen.
 - Dit is een bestaande workflow-integratie-/base-branch mismatch, niet een learner-profieltestfout. `main` niet aangepast; geen merge of productie-deploy. PR #69 blijft draft/open.
+
+
+## Browserisolatie tussen leerlingprofielen — 18 december 2026
+
+- Browserregressietest uitgebreid met een tweede permanent leerlingprofiel in dezelfde Chromium-browser.
+- Test controleert dat de tweede leerling geen antwoorden van de eerste ziet, dat na uitloggen de eerste leerling weer zijn eigen cloudantwoord terugkrijgt, en dat verwijdering van het eerste profiel het tweede account en diens lege voortgang niet verwijdert of blokkeert.
+- De mock maakt afzonderlijke unieke leerlingcodes en afzonderlijke profiel-/voortgangsrecords aan.
+- Commit: `fb72dcbe8bea93cdae1b4a65818205a4be5185f1`.
+- Branch-CI-run [50380002266](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50380002266): **completed / success**; learner-account-browser en alle overige uitgevoerde checks zijn groen.
+- Dit blijft een browsermocktest: Supabase Auth, JWT-validatie, RLS en cloudopslag zijn hiermee niet live getest.
+- Geen Supabase-developmentbranch aangemaakt en geen kosten gemaakt.
+
