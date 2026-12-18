@@ -1715,9 +1715,9 @@
     "havo": {
       "current": {
         "id": "havo-current-ce-2024",
-        "label": "Huidig examenprogramma havo (CvTE-syllabus 2027, versie 2)",
+        "label": "Huidig examenprogramma havo (vanaf CE 2024)",
         "status": "established",
-        "effective_from": "CE 2027",
+        "effective_from": "CE 2024",
         "source": "CvTE, Syllabus biologie havo 2027, versie 2 (juli 2025)",
         "source_url": "https://www.examenblad.nl/system/files/exam-document/2025-07/syllabus-biologie-havo-2027-versie-2.pdf",
         "endterms": [
