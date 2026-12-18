@@ -46,7 +46,7 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 
 - `supabase/functions/bioscope-learner-accounts/index.ts` maakt Auth-accounts aan via de service role.
 - `supabase/functions/bioscope-delete-learner-account/index.ts` verwerkt verwijderverzoeken alleen met een geldige JWT, controleert dat de gebruiker een leerlingaccount met profielrecord is en verwijdert daarna het Auth-account. Gekoppelde profiel- en voortgangsrecords worden door `ON DELETE CASCADE` verwijderd.
-- `supabase/config.toml` zet voor registratie `verify_jwt = false` (registratie vindt plaats vóór een gebruikers-JWT) en voor verwijderen `verify_jwt = true`.
+- `supabase/config.jsonc` is de enige actieve CLI-configuratie (Supabase CLI 3.1.0+). Voor registratie én verwijderen staat `verify_jwt = false`: de registratie heeft nog geen JWT; de verwijderfunctie verwerkt CORS-preflight en valideert vóór elke privileged actie zelf de Bearer-token met Auth `getUser()`. De oude, door JSONC overschaduwde `supabase/config.toml` is verwijderd.
 - De registratie-functie controleert de toegestane website-origin en hanteert server-side een aanmaaklimiet per IP. Voor de IP-identificatie wordt `cf-connecting-ip` gebruikt; de eerste waarde van `x-forwarded-for` wordt niet vertrouwd omdat die door de aanvrager kan zijn vervalst. Origincontrole is CORS-bescherming, geen zelfstandige authenticatie.
 - De leerlingcode wordt cryptografisch willekeurig gegenereerd; de pincode wordt door Supabase Auth als wachtwoord verwerkt.
 - Het accounttype `learner` staat in server-beheerde `app_metadata`, niet in door gebruikers wijzigbare `user_metadata`.
@@ -486,4 +486,16 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Commits: applicatiecode `84df7b77513499fa44ba9eb025ba0d83e8c76743`, statische test `741f04e6239f3b20297819237860bc5a9c56285f`, browserregressie `15bba3c1d444fa143589ecca1b8486934d8975fb`, assertioncorrectie `e8baec3b8451d90ab24e243f3bd12ecb7cc5496d`.
 - Branch-CI-run [50380628872](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50380628872): **completed / success**; statische validatie en learner-, practice-, admin- en homepage-browserchecks zijn groen.
 - Geen live Supabase-database gebruikt; geen kosten, productie-aanpassing of merge.
+
+
+
+## Actieve Supabase-configuratie en lokale RLS-test — 18 december 2026
+
+- Review ontdekte dat de repository tegelijk `supabase/config.toml` en `supabase/config.jsonc` bevatte. Supabase CLI 3.1.0+ gebruikt JSON/JSONC met voorrang op TOML; de TOML-instellingen voor de learner Edge Functions werden dus genegeerd.
+- De actieve `config.jsonc` bevat nu `verify_jwt = false` voor registratie en verwijderen. Beide handlers doen eigen Origin-/methodechecks; de delete-handler valideert de echte Bearer-token met Auth `getUser()` voordat hij het account verwijdert.
+- De overschaduwde TOML-config is verwijderd om dubbelzinnigheid te voorkomen. Gebruik Supabase CLI 3.1.0 of hoger; CI installeert de actuele CLI en draait `supabase config validate`.
+- Een kosteloze lokale Supabase-integratietest is toegevoegd. GitHub Actions start een geïsoleerde lokale PostgreSQL/Auth/PostgREST-stack in de runner; er wordt geen hosted Supabase-developmentbranch, project of productiegegevens gebruikt.
+- De integratietest controleert echte lokale Auth-aanmaak en wachtwoordinlog, eigen profieltoegang, isolatie tussen twee leerlingen, blokkering van cross-user writes/ownership-wijzigingen, uitsluiting van admin/teacher en anon API-toegang, antwoord- en scoreconstraints, de 100-per-uur signup RPC en cascadeverwijdering.
+- Testbestand: `tests/learner-profiles-supabase-e2e.mjs`; workflowjob: `learner-supabase-local`. Het eerste CI-resultaat moet nog worden beoordeeld; nog geen succes claimen totdat de job daadwerkelijk groen is.
+- Deze lokale CI-test kost geen Supabase-project-/branchuren; alleen de bestaande GitHub Actions-runner wordt gebruikt. Geen secrets of remote projectkoppeling nodig.
 
