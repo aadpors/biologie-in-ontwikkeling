@@ -142,7 +142,12 @@ export function createClient() {
     assert.equal(await page.locator("#loginLearnerForm").isVisible(), false, "Successful login must close the login form");
     const restoredAnswer = page.locator("#contextStage [data-question-id=\"" + questionId + "\"] [data-response]");
     await restoredAnswer.waitFor({ state: "visible" });
-    assert.equal(await restoredAnswer.inputValue(), answerText, "Cloud progress must be restored after signing back in");
+    assert.equal(await restoredAnswer.inputValue(), remoteAnswer, "A newer answer from another device must win over an older local pending snapshot");
+    const cloudAnswerAfterRestore = await page.evaluate(({ questionId }) => {
+      const firstLearner = [...globalThis.__bioscopeMockProfiles.values()].find(user => user.email === "abcd234567@learners.bioscope.invalid");
+      return globalThis.__bioscopeMockProgress.get(firstLearner.id).get(questionId)?.answer?.response;
+    }, { questionId });
+    assert.equal(cloudAnswerAfterRestore, remoteAnswer, "Stale local data must not overwrite the newer cloud answer");
 
     page.on("dialog", dialog => dialog.accept());
     await page.locator("#deleteLearnerAccount").click();
