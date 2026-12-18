@@ -27,7 +27,7 @@ Remove-Item -Force $stdoutLog, $stderrLog -ErrorAction SilentlyContinue
 
 # Parse ook de handmatige rollback-/hervatscripts zonder ze uit te voeren.
 # Zo wordt syntaxfoutencontrole onderdeel van de Windows-CI.
-foreach ($scriptName in @('rollback-latest.ps1', 'resume-auto-updates.ps1')) {
+foreach ($scriptName in @('rollback-latest.ps1', 'resume-auto-updates.ps1', 'start.ps1', 'setup-ai-rubricering.ps1')) {
     $scriptPath = Join-Path $appRoot $scriptName
     if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) {
         throw "Beheerscript ontbreekt: $scriptPath"
@@ -57,6 +57,12 @@ if ($repairErrors.Count -gt 0) {
     throw "PowerShell-syntaxfout in repair-analysis-ui.ps1 - $($repairErrors[0].Message)"
 }
 
+# Controleer de integratie van de lokale AI-bootstrap in de normale Windows-starter.
+$startBatch = Get-Content -LiteralPath (Join-Path $appRoot 'start.bat') -Raw -Encoding UTF8
+if ($startBatch -notmatch 'setup-ai-rubricering\.ps1' -or $startBatch -notmatch 'EXAMENVERWERKER_SKIP_LOCAL_AI') {
+    throw 'start.bat bevat niet de verwachte AI-installatie- en CI-oversla-instructies.'
+}
+
 # Voer het herstel in de geïsoleerde CI-checkout daadwerkelijk uit. Dit
 # valideert de rechtstreekse HTTPS-downloads, controles, reservekopieën en
 # veilige vervanging van programmabestanden zonder productiegegevens.
@@ -71,6 +77,8 @@ $originalVersionSource = $versionSource
 $env:EXAMENVERWERKER_NO_BROWSER = '1'
 $env:EXAMENVERWERKER_DATA = $testData
 Remove-Item Env:EXAMENVERWERKER_SKIP_AUTO_UPDATE -ErrorAction SilentlyContinue
+# Test de startintegratie zonder Ollama/model op de gedeelde Windows-runner te installeren.
+$env:EXAMENVERWERKER_SKIP_LOCAL_AI = '1'
 try {
     # Simuleer een al bestaande 0.20-installatie. start.bat moet vóór het
     # starten van de server automatisch de 0.21-updater bootstrap ophalen,
@@ -129,6 +137,9 @@ try {
         throw "start.bat heeft de programmaversie niet bijgewerkt naar $expectedVersion."
     }
     $startupOutput = if (Test-Path $stdoutLog) { Get-Content $stdoutLog -Raw } else { '' }
+    if ($startupOutput -notmatch 'Lokale AI-installatie expliciet overgeslagen via EXAMENVERWERKER_SKIP_LOCAL_AI') {
+        throw "start.bat heeft de CI-oversla-instelling voor de AI-bootstrap niet toegepast. STDOUT:`n$startupOutput"
+    }
     if ($startupOutput -notmatch 'Automatische update toegepast:') {
         throw "start.bat heeft de server gestart, maar de automatische upgrade van 0.20.0 naar $expectedVersion is niet aantoonbaar uitgevoerd. STDOUT:`n$startupOutput"
     }
@@ -241,6 +252,7 @@ finally {
     Remove-Item Env:EXAMENVERWERKER_DATA -ErrorAction SilentlyContinue
     Remove-Item Env:EXAMENVERWERKER_NO_BROWSER -ErrorAction SilentlyContinue
     Remove-Item Env:EXAMENVERWERKER_SKIP_AUTO_UPDATE -ErrorAction SilentlyContinue
+    Remove-Item Env:EXAMENVERWERKER_SKIP_LOCAL_AI -ErrorAction SilentlyContinue
     # Als de update zelf niet aan de versiemodule toekwam, herstel dan alleen
     # deze wegwerp-checkout; productie-installaties/data worden nooit geraakt.
     $finalVersionSource = Get-Content -LiteralPath $versionFile -Raw -Encoding UTF8
