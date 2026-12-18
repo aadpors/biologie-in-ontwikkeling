@@ -4,14 +4,14 @@ Laatst bijgewerkt: 18 december 2026
 
 ## Actuele status
 
-- Ontwikkelbranch: `feature/leerlingprofielen-voortgang`; gevalideerde codehead: `e8baec3b8451d90ab24e243f3bd12ecb7cc5496d`.
+- Ontwikkelbranch: `feature/leerlingprofielen-voortgang`; gevalideerde codehead: `69c69359a9c7279ce9713847fe21204d59a84ad6`.
 - PR #69 staat open als draft; niet gemerged. `main` is niet aangepast.
 - Geen Supabase-migratie of Edge Function op productie uitgevoerd. Geen betaalde Supabase-developmentbranch aangemaakt.
-- Chromium-browser-smoketest: registratie, voortgang opslaan, uitloggen, opnieuw inloggen en definitieve profielverwijdering; daarnaast twee leerlingprofielen op hetzelfde apparaat met gescheiden antwoorden en accountverwijdering zonder het tweede profiel te raken.
-- Branch-CI-run [50380628872](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50380628872) op de gevalideerde codehead: **completed / success**. Jobs `validate`, `homepage-browser`, `admin-browser`, `learner-account-browser` en `practice-browser` zijn geslaagd. Browserpraktijkchecks voor examenpublicatie zijn in deze run overgeslagen volgens de workflowvoorwaarden.
-- PR-triggered Actions-run [50380634831](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50380634831) op dezelfde codehead was bij deze documentupdate nog pending; de branch-push workflow is volledig groen.
-- De account- en verwijderfuncties, migratie en RLS zijn source-level beoordeeld; geen echte Supabase Auth/JWT/SQL-RLS-, cross-device- of live offline-sync-E2E uitgevoerd. Daarvoor is een geïsoleerde Supabase-testomgeving nodig; de enige beschikbare omgeving is productie. Om kosten te vermijden is geen developmentbranch gemaakt.
-- Supabase-documentatie bevestigt dat verwijdering van een Auth-user de sessies/refresh tokens verwijdert, maar reeds uitgegeven access-token-JWT's geldig blijven tot hun `exp`. De leerlingtabellen vereisen een bestaand profielrecord en profiel/progress-records worden via cascade verwijderd; gedrag van andere mogelijke endpoints blijft onderwerp van de resterende review.
+- Branch-CI-run [50384535338](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50384535338) op de gevalideerde codehead: **completed / success**. `validate`, `homepage-browser`, `admin-browser`, `learner-account-browser`, `practice-browser` en `learner-supabase-local` zijn geslaagd. Preview/reprocess en browser-practical zijn overgeslagen volgens de workflowvoorwaarden.
+- De lokale Supabase-integratietest startte een geïsoleerde PostgreSQL/Auth/PostgREST/Edge Runtime-stack binnen GitHub Actions en stopte die na afloop. Zij test echte Auth-aanmaak en wachtwoordinlog, eigen profieltoegang, isolatie tussen leerlingen, blokkering van cross-user writes en ownership-wijzigingen, directe profielinsert, anon/admin/teacher RLS-uitsluiting, datalimieten, signup-RPC-permissies en de 100-per-uur signup-cap.
+- De Edge Function-integratietest riep de functies via de lokale API-gateway aan: signup zonder gebruikers-JWT, Origin/PIN/content-type-afwijzingen, password login, ontbrekende/ongeldige JWT's voor verwijderen, geldige accountverwijdering en cascade. Ook is getest dat oude access tokens na verwijdering geen profiel of voortgang meer kunnen lezen/schrijven en dat `teacher`-/`admin`-accounts niet via het leerlingendpoint kunnen worden verwijderd.
+- De browserregressietests gebruiken een Supabase-mock: zij testen de UI-lifecycle, voortgang herstellen, twee profielen op hetzelfde apparaat en het conflict tussen een oud lokaal wachtrijantwoord en een nieuwer cloudantwoord. Dit is geen live multi-browser-/multi-device test tegen een gehost Supabase-project.
+- De enige beschikbare gehoste Supabase-omgeving is productie. Om kosten en productierisico te vermijden zijn geen gehoste developmentbranch, migratie of Edge Function aangemaakt/uitgerold.
 - PR blijft draft. Geen merge, deployment, migratie of Edge Function uitgerold.
 
 ## CI- en reviewhistorie
@@ -489,13 +489,15 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 
 
 
-## Actieve Supabase-configuratie en lokale RLS-test — 18 december 2026
+## Actieve Supabase-configuratie en lokale Auth/RLS/Edge E2E — 18 december 2026
 
 - Review ontdekte dat de repository tegelijk `supabase/config.toml` en `supabase/config.jsonc` bevatte. Supabase CLI 3.1.0+ gebruikt JSON/JSONC met voorrang op TOML; de TOML-instellingen voor de learner Edge Functions werden dus genegeerd.
-- De actieve `config.jsonc` bevat nu `verify_jwt = false` voor registratie en verwijderen. Beide handlers doen eigen Origin-/methodechecks; de delete-handler valideert de echte Bearer-token met Auth `getUser()` voordat hij het account verwijdert.
-- De overschaduwde TOML-config is verwijderd om dubbelzinnigheid te voorkomen. Gebruik Supabase CLI 3.1.0 of hoger; CI installeert de actuele CLI en draait `supabase config validate`.
-- Een kosteloze lokale Supabase-integratietest is toegevoegd. GitHub Actions start een geïsoleerde lokale PostgreSQL/Auth/PostgREST-stack in de runner; er wordt geen hosted Supabase-developmentbranch, project of productiegegevens gebruikt.
-- De integratietest controleert echte lokale Auth-aanmaak en wachtwoordinlog, eigen profieltoegang, isolatie tussen twee leerlingen, blokkering van cross-user writes/ownership-wijzigingen, uitsluiting van admin/teacher en anon API-toegang, antwoord- en scoreconstraints, de 100-per-uur signup RPC en cascadeverwijdering.
-- Testbestand: `tests/learner-profiles-supabase-e2e.mjs`; workflowjob: `learner-supabase-local`. Het eerste CI-resultaat moet nog worden beoordeeld; nog geen succes claimen totdat de job daadwerkelijk groen is.
-- Deze lokale CI-test kost geen Supabase-project-/branchuren; alleen de bestaande GitHub Actions-runner wordt gebruikt. Geen secrets of remote projectkoppeling nodig.
+- De actieve `config.jsonc` bevat nu `verify_jwt = false` voor registratie en verwijderen. Beide handlers doen eigen Origin-/methodechecks; de delete-handler valideert de Bearer-token zelf met Auth `getUser()` voordat hij een privileged actie uitvoert.
+- De overschaduwde TOML-config is verwijderd om dubbelzinnigheid te voorkomen. CI draait `supabase config validate` met Supabase CLI 3.4.0.
+- GitHub Actions start een geïsoleerde lokale Supabase-stack, inclusief PostgreSQL, Auth, PostgREST en Edge Runtime. De stack wordt na de tests verwijderd. Er is geen hosted Supabase-project of productiegegeven nodig.
+- Database/Auth-test: `tests/learner-profiles-supabase-e2e.mjs`. Edge Function-test: `tests/learner-profiles-edge-functions-e2e.mjs`. Workflowjob: `learner-supabase-local`.
+- CI-run [50384535338](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50384535338) is **completed / success** op codehead `69c69359a9c7279ce9713847fe21204d59a84ad6`. Zowel database/Auth/RLS- als Edge Function-E2E zijn geslaagd.
+- De tests gebruiken alleen tijdelijke lokale services op een GitHub Actions-runner. Geen Supabase-developmentbranch, project, secret of remote koppeling aangemaakt; geen kosten voor een gehoste Supabase-omgeving.
+- Supabase Auth documenteert standaard 150 requests per 5 minuten per IP voor `/auth/v1/token`, waaronder password grants. De signupfunctie heeft daarnaast de eigen limiet van 100 profielen per uur per gehashte IP-identificatie. Voor productie moeten de actuele Auth-rate-limits en eventuele CAPTCHA-instelling van het gehoste project nog worden gecontroleerd; die projectinstellingen zijn niet aangepast. Zie [Supabase Auth rate limits](https://supabase.com/docs/guides/auth/rate-limits).
+- De lokale tests bewijzen niet de Auth-configuratie van het gehoste productieproject en simuleren geen echte gebruikers op verschillende apparaten. Dat blijft een afzonderlijke vrijgavecontrole.
 
