@@ -3,6 +3,17 @@
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
 
+$defaultEndpoint = "http://127.0.0.1:11434/v1/chat/completions"
+if ($env:EXAMENVERWERKER_SKIP_LOCAL_AI -eq "1") {
+    Write-Host "Lokale AI-installatie expliciet overgeslagen via EXAMENVERWERKER_SKIP_LOCAL_AI."
+    return
+}
+$endpointOverride = ([string]$env:EXAMENVERWERKER_AI_ENDPOINT).Trim()
+if ($endpointOverride -and $endpointOverride -ne $defaultEndpoint) {
+    Write-Host "Aangepaste AI-endpoint gedetecteerd; lokale installatie van Ollama en Qwen3 8B overgeslagen."
+    return
+}
+
 Write-Host ""
 Write-Host "Examenverwerker - lokale AI-rubricering" -ForegroundColor Cyan
 Write-Host "De AI draait op deze computer. Er is geen betaalde API-sleutel nodig."
@@ -42,7 +53,7 @@ if (-not $ollamaPath) {
 
 $serverReady = $false
 try {
-    Invoke-RestMethod -Uri "http://127.0.0.1:11434/api/tags" -TimeoutSec 3 | Out-Null
+    $serverTags = Invoke-RestMethod -Uri "http://127.0.0.1:11434/api/tags" -TimeoutSec 3
     $serverReady = $true
 } catch {
     $serverReady = $false
@@ -53,7 +64,7 @@ if (-not $serverReady) {
     for ($attempt = 0; $attempt -lt 30; $attempt++) {
         Start-Sleep -Seconds 2
         try {
-            Invoke-RestMethod -Uri "http://127.0.0.1:11434/api/tags" -TimeoutSec 3 | Out-Null
+            $serverTags = Invoke-RestMethod -Uri "http://127.0.0.1:11434/api/tags" -TimeoutSec 3
             $serverReady = $true
             break
         } catch {
@@ -65,10 +76,21 @@ if (-not $serverReady) {
     throw "De lokale AI-server reageert niet op poort 11434. Start Ollama en voer dit script opnieuw uit."
 }
 
-Write-Host "AI-model qwen3:8b downloaden. Dit is een eenmalige download van ongeveer 5,2 GB..."
-& $ollamaPath pull qwen3:8b
-if ($LASTEXITCODE -ne 0) {
-    throw "Het model qwen3:8b kon niet worden gedownload. Controleer de internetverbinding en voer het script opnieuw uit."
+$modelName = "qwen3:8b"
+$modelInstalled = @($serverTags.models | Where-Object { $_.name -eq $modelName -or $_.model -eq $modelName }).Count -gt 0
+if ($modelInstalled) {
+    Write-Host "AI-model $modelName is al geïnstalleerd; geen download nodig." -ForegroundColor Green
+} else {
+    Write-Host "AI-model $modelName ontbreekt. Eenmalige download starten (ongeveer 5,2 GB)..."
+    & $ollamaPath pull $modelName
+    if ($LASTEXITCODE -ne 0) {
+        throw "Het model $modelName kon niet worden gedownload. Controleer de internetverbinding en voer start.bat opnieuw uit."
+    }
+    $serverTags = Invoke-RestMethod -Uri "http://127.0.0.1:11434/api/tags" -TimeoutSec 10
+    $modelInstalled = @($serverTags.models | Where-Object { $_.name -eq $modelName -or $_.model -eq $modelName }).Count -gt 0
+    if (-not $modelInstalled) {
+        throw "Ollama meldde een geslaagde download, maar $modelName ontbreekt in de lokale modellenlijst."
+    }
 }
 
 Write-Host ""
