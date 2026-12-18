@@ -830,6 +830,15 @@ class IntegratedReviewTests(unittest.TestCase):
         self.assertTrue({"A", "B1", "B2", "B3", "B4", "B5", "B6", "B7",
                          "B8", "B9", "C", "D1", "D2", "E1", "E2", "F"}.issubset(future_codes))
 
+        app_js = (
+            Path(main.__file__).resolve().parents[1] / "static" / "app.js"
+        ).read_text(encoding="utf-8")
+        self.assertIn("alle 45 eindtermen", app_js)
+        self.assertIn("Nieuwe eindterm uit het SLO-programma", app_js)
+        self.assertNotIn("term.allocation", app_js)
+        self.assertNotIn("Nieuwe CE- of SE-CE-eindterm", app_js)
+        self.assertNotIn("Geen directe koppeling aan een nieuwe CE-eindterm", app_js)
+
     def test_cv_fragment_review_uses_the_same_stitched_pagewide_workspace(self):
         """Stap 8 gebruikt dezelfde lange, paginabrede selectie als stap 3 en 6."""
         exam_id = self.create_exam()
