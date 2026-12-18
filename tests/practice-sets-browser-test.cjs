@@ -160,6 +160,7 @@ async function installMock(page) {
     assert.equal(updateCall.p_title, "Oefenset bijgewerkt", "Concepttitel moet via de update-RPC worden opgeslagen");
     assert.equal(updateCall.p_items.length, 1, "De bijgewerkte vraagselectie moet via de update-RPC worden opgeslagen");
     assert.match(await teacher.locator("#my-sets").innerText(), /Oefenset bijgewerkt/, "Bijgewerkt concept moet opnieuw in Mijn oefensets verschijnen");
+    await teacher.setViewportSize({ width: 1440, height: 1000 });
     await teacher.locator("#filter-type").selectOption("");
     await teacher.locator("#question-groups .qrow input").first().check();
     await teacher.locator("#set-title").fill("Oefenset voor leerlingen");
