@@ -6,18 +6,29 @@ const appHtml = fs.readFileSync("examenoefenen.html", "utf8");
 assert.match(appHtml, /let learnerSession=false,learnerUserId=null,learnerSyncTimers=new Map\(\),learnerActivationToken=0,learnerAuthFlowBusy=false;/, "Session-generation and login-lock variables must be declared in module scope");
 
 const mockModule = `
-const profiles = new Map();
-const progress = new Map();
-globalThis.__bioscopeMockOffline = false;
+const readStored = (key, fallback) => {
+  try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; }
+  catch { return fallback; }
+};
+const profiles = new Map(readStored("__bioscopeMockProfiles", []));
+const progress = new Map(readStored("__bioscopeMockProgress", []).map(([id, rows]) => [id, new Map(rows)]));
+globalThis.__bioscopeMockOffline = localStorage.getItem("__bioscopeMockOffline") === "true";
 globalThis.__bioscopeMockProgress = progress;
 globalThis.__bioscopeMockProfiles = profiles;
-let currentUser = null;
+let currentUser = profiles.get(localStorage.getItem("__bioscopeMockCurrentUserId")) || null;
 let authChangeCallback = null;
+const persistMockState = () => {
+  localStorage.setItem("__bioscopeMockProfiles", JSON.stringify([...profiles.entries()]));
+  localStorage.setItem("__bioscopeMockProgress", JSON.stringify([...progress.entries()].map(([id, rows]) => [id, [...rows.entries()]])));
+  if (currentUser) localStorage.setItem("__bioscopeMockCurrentUserId", currentUser.id);
+  else localStorage.removeItem("__bioscopeMockCurrentUserId");
+};
 globalThis.__bioscopeMockForceSignOut = () => {
   currentUser = null;
+  persistMockState();
   authChangeCallback?.("SIGNED_OUT", null);
 };
-let nextId = 0;
+let nextId = profiles.size;
 const userForEmail = email => [...profiles.values()].find(user => user.email === email) || null;
 const result = data => ({ data, error: null });
 export function createClient() {
@@ -33,10 +44,11 @@ export function createClient() {
         const user = userForEmail(email);
         if (!user || user.pin !== password) return { data: { user: null }, error: { message: "Invalid login" } };
         currentUser = user;
+        persistMockState();
         authChangeCallback?.("SIGNED_IN", { user });
         return result({ user });
       },
-      signOut: async () => { currentUser = null; authChangeCallback?.("SIGNED_OUT", null); return result(null); }
+      signOut: async () => { currentUser = null; persistMockState(); authChangeCallback?.("SIGNED_OUT", null); return result(null); }
     },
     functions: {
       invoke: async (name, { body } = {}) => {
@@ -46,6 +58,7 @@ export function createClient() {
           const user = { id: "learner-" + userId, email: code.toLowerCase() + "@learners.bioscope.invalid", pin: body.pin, app_metadata: { bioscope_account_type: "learner" }, is_anonymous: false };
           profiles.set(user.id, user);
           currentUser = user;
+          persistMockState();
           return result({ learner_code: code });
         }
         if (name === "bioscope-delete-learner-account") {
@@ -53,6 +66,7 @@ export function createClient() {
           profiles.delete(currentUser.id);
           progress.delete(currentUser.id);
           currentUser = null;
+          persistMockState();
           return result({ deleted: true });
         }
         return { data: null, error: { message: "Unknown function " + name } };
@@ -72,9 +86,13 @@ export function createClient() {
           const rows = progress.get(row.user_id) || new Map();
           rows.set(row.question_id, row);
           progress.set(row.user_id, rows);
+          persistMockState();
           return Promise.resolve(result(null));
         },
         then(resolve, reject) {
+          if (table === "bioscope_learner_progress" && globalThis.__bioscopeMockOffline) {
+            return Promise.resolve({ data: null, error: { message: "Network unavailable" } }).then(resolve, reject);
+          }
           const data = table === "bioscope_learner_progress" ? [...(progress.get(userId) || new Map()).values()] : [];
           return Promise.resolve(result(data)).then(resolve, reject);
         }
