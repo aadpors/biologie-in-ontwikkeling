@@ -168,6 +168,7 @@ jobs:
           $requiredFiles = @(
             'start.bat',
             'start.ps1',
+            'setup-ai-rubricering.ps1',
             'README.md',
             'requirements.txt',
             'rubricering-taxonomy.json',
