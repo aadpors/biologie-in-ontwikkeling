@@ -2,6 +2,8 @@
 import tempfile
 import unittest
 from pathlib import Path
+
+from PIL import Image
 from unittest.mock import patch
 
 from examenverwerker import main as app_main
