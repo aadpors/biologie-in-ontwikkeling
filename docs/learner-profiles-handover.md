@@ -442,3 +442,10 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Voortgangsrestore controleert account/session-identiteit vóór en na async stappen en behoudt lokale pending data bij sync-fouten.
 - Geen nieuwe bewezen source-level fout gevonden in deze onderdelen. Statische regressietests en browserchecks zijn geen bewijs van echte Auth/JWT/RLS/database- of multi-device/offline-E2E; die blijven open.
 - PR #69 staat open/draft. `main` en productie-Supabase zijn ongemoeid. Geen migratie of Edge Function uitgerold.
+
+
+## Signup-rate-limit cleanup index — 18 december 2026
+
+- Source review found the signup-rate RPC deletes expired attempts (`created_at < now() - 24 hours`) on each account creation. The existing composite index starts with `ip_hash`, so it does not efficiently support this global expiry cleanup as the attempt table grows.
+- Added `learner_signup_attempts_created_at_idx` on `created_at` in the learner migration and a regression assertion in `tests/learner-profiles-test.mjs`. This is a small DB-maintenance/performance safeguard; it does not alter the 100/hour/IP policy or expose the table.
+- Commits: migration `8767ca0a695f03e259456b27a9083b6cf3b81672`, test `f094f9d5678f1b112732dbd8305a779f9c3d9d0a`. CI on current head must be checked. No migration deployed, no main merge, PR #69 remains draft.
