@@ -65,7 +65,7 @@ Een nieuw examen wordt niet alleen lokaal verwerkt. Na afronding doorloopt het d
 
 De publicatieworkflow controleert daarnaast iedere 15 minuten of er gewijzigde, volledig gepubliceerde examens klaarstaan. Daardoor wordt een tijdelijke gemiste push alsnog opgepakt. De workflow publiceert nooit onafgeronde of niet-gerubriceerde examens. De bestaande online examendatabase wordt pas vervangen nadat de nieuwe dataset volledig is gevalideerd.
 
-De huidige gecontroleerde set bevat havo en vwo 2023–2026. De jaar-taxonomie bevat expliciete syllabi tot en met 2027. Voor historische havo-examens 2021/2022 geldt de afzonderlijke dubbele curriculumkoppeling zoals hierboven beschreven. Voor andere onbekende niveau/jaar-combinaties wordt geen eindterm gegokt.
+De huidige gecontroleerde set bevat havo en vwo 2023–2026. De jaar-taxonomie bevat expliciete syllabi tot en met 2027. Voor historische havo- en vwo-examens 2021/2022 geldt de afzonderlijke dubbele curriculumkoppeling zoals hierboven beschreven. Voor andere onbekende niveau/jaar-combinaties wordt geen eindterm gegokt.
 
 ## Incrementele analyse
 
