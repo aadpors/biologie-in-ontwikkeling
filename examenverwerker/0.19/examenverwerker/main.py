@@ -6146,7 +6146,7 @@ def context_image(exam_id: str, filename: str):
     """Serveer context-PNG's en herstel een ontbrekende selectie uit opgeslagen bewijs."""
     if not re.fullmatch(r"[A-Za-z0-9_.-]+\.png", filename):
         raise HTTPException(400, "Ongeldige bestandsnaam.")
-    if not re.fullmatch(r"[a-f0-9]{12}", exam_id) or not STORE.get_exam(exam_id):
+    if not re.fullmatch(r"[a-f0-9]{12,32}", exam_id) or not STORE.get_exam(exam_id):
         raise HTTPException(404, "Examen niet gevonden.")
     path = DATA / "exams" / exam_id / "derived" / "contexts" / filename
     if not path.is_file():
