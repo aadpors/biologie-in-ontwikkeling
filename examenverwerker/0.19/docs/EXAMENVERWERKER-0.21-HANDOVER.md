@@ -83,17 +83,17 @@ De nieuwe code voegt alleen de aparte contextgroep-associatie toe; hij verandert
 
 ### Validatiestatus en vrijgave — 18 december 2026
 
-De bijgewerkte releasebranch is volledig gevalideerd op commit `7629326fce95087deb3b0d0390122f8a4d8a879f`.
+De volledige releaseworkflow op de releasebranch is geslaagd:
 
 1. Python-suite: **515 tests geslaagd** (`python -m unittest discover -s tests -v`).
 2. JavaScript: `node --check static/app.js`, `node --check static/import-bundles.js` en de importbundle-tests geslaagd.
 3. Regressiediagnose op het bestaande vwo-examen geslaagd.
 4. Windows-startcontrole geslaagd, inclusief automatische update via de normale startprocedure.
-5. Portable pakket gebouwd en gecontroleerd: versie 0.21.3, **38 bestanden**, ZIP-integriteit goed, grootte 402.344 bytes. Startbestanden, updater, rubricering, hersteltool en documentatie aanwezig. Geen database, examendata, testdata, lokale synchronisatieconfiguratie of tokens in het pakket.
-6. Artifact: `examenverwerker-0.21.3-portable`, GitHub Actions artifact ID `17204609573`. Bewaartermijn tot en met **17 januari 2027**.
-7. GitHub Actions-run **50248645436**: beide jobs `completed / success` — https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50248645436.
+5. Portable pakket gebouwd en gecontroleerd: versie 0.21.3, **38 bestanden**, ZIP-integriteit goed. Startbestanden, updater, rubricering, hersteltool en documentatie aanwezig. Geen database, examendata, testdata, lokale synchronisatieconfiguratie of tokens in het pakket.
 
-De werkbranch `bouw/examenverwerker-0.21.3-contextgroepen-fragmentreview` en releasebranch `bouw/examenverwerker-0.21-erratum-score` zijn gelijkgetrokken op deze gevalideerde codecommit. PR #72 is bijgewerkt en staat open voor review, maar is **niet gemerged**. `main`, de online publicatie en bestaande productiegegevens zijn niet gewijzigd.
+De werkbranch `bouw/examenverwerker-0.21.3-contextgroepen-fragmentreview` en releasebranch `bouw/examenverwerker-0.21-erratum-score` zijn gelijkgetrokken. PR #72 staat open voor review, maar is **niet gemerged**. `main`, de online publicatie en bestaande productiegegevens zijn niet gewijzigd.
+
+
 
 ### Praktische acceptatiecontrole
 
