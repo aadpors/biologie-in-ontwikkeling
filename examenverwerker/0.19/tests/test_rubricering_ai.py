@@ -248,6 +248,41 @@ class RubriceringAITests(unittest.TestCase):
         self.assertTrue(result["questions"][0]["current_programme_matches"][0]["rationale"])
         self.assertTrue(result["questions"][0]["future_programme"]["matches"][0]["evidence"])
 
+    def test_long_exams_are_sent_in_two_question_batches(self):
+        questions = [
+            {
+                "question_number": number,
+                "question_type": "open",
+                "extracted_text": f"Vraag {number}: leg het biologische proces uit.",
+                "max_points": 2,
+            }
+            for number in range(1, 6)
+        ]
+        template = mapped_model_response()["questions"][0]
+        responses = []
+        for start in range(0, len(questions), rubricering_ai.BATCH_SIZE):
+            batch = []
+            for question in questions[start:start + rubricering_ai.BATCH_SIZE]:
+                item = json.loads(json.dumps(template))
+                item["question_number"] = question["question_number"]
+                batch.append(item)
+            responses.append(json.dumps({"questions": batch}, ensure_ascii=False))
+
+        with patch.object(rubricering_ai, "_chat", side_effect=responses) as chat:
+            result = rubricering_ai.rubricate_exam_questions(
+                questions=questions,
+                answers=[],
+                config=small_config(),
+            )
+
+        self.assertEqual(rubricering_ai.BATCH_SIZE, 2)
+        self.assertEqual(chat.call_count, 3)
+        self.assertEqual(result["reviewed_count"], 5)
+        self.assertEqual(
+            [item["question_number"] for item in result["questions"]],
+            [1, 2, 3, 4, 5],
+        )
+
     def test_invalid_ai_output_is_retried_with_validation_feedback(self):
         invalid = {"questions": []}
         valid = mapped_model_response()
