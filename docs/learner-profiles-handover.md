@@ -1,21 +1,19 @@
 # Handover — leerlingprofielen en voortgang in BioScope
 
-Laatst bijgewerkt: 17 december 2026
+Laatst bijgewerkt: 18 december 2026
 
-## Status
+## Actuele status
 
-- Ontwikkelbranch: `feature/leerlingprofielen-voortgang`.
-- Basis: huidige `main`; hoofdbranch is niet aangepast.
-- PR #69 staat open als draft; nog niet gemerged.
+- Ontwikkelbranch: `feature/leerlingprofielen-voortgang`; actuele head: `ea5f72a98a8f72867be4a6a263086a1d2f9313a9`.
+- PR #69 staat open als draft; niet gemerged. `main` is niet aangepast.
 - Geen Supabase-migratie of Edge Function op productie uitgevoerd.
-- Huidige branch-head `341fc2657bacdb3df00a2d46b79ac1628439638d`. GitHub Actions-run `49994118005` op deze exacte head: **completed / success**. Deze head bevat ook de handover-update; de nieuwste codecommit met browser- en statische regressiechecks is `18f9db7fd0ccd3bba2a93b26350f37dee6d49843`, run `49991892220` eveneens **completed / success**. Geen Auth-/SQL-RLS-/cloud-sync E2E-bewijs.
-- CI-run `49917561358` op commit `d54e964c705e89faa2dbeb61691d4b4a619dcc24`: **completed / success**; de volledige repository-workflow inclusief validate- en browserjobs slaagde. De eerdere stale testasserties en de latere sessie-isolatieasserties zijn hiermee gevalideerd.
-- Na de sync-serialisatie is CI-run `49914095967` op commit `9fadfa28e5765cdf114da23ea55cd8a5e90283da`: **completed / success**. Daarna zijn extra statische regressieasserties toegevoegd voor per-vraag serialisatie, accountbinding en pending-queuegedrag; CI op die nieuwste commit volgt nog.
-- Daarna is sync-serialisatie toegevoegd (commit `f6af4a77a47b0a162f902fc486fd2d9b2f6162ce`) en deze handover bijgewerkt (head `0b84b0a823eb467d913e4e7ec5318d08d2a9f0b8`). Voor die nieuwere head is nog geen Actions-run teruggekomen; CI moet dus opnieuw worden bevestigd.
-- CI-run `49915405349` op commit `a7d69e590b2fba39e52bd1fc4de46d29633e673f`: **completed / success**; aanvullende checks voor seriële voortgangswrites zijn geslaagd.
-- Verdere review vond dat een al geplande debounce-timer na een profielwissel opnieuw kon afgaan en dan de nieuwe sessiecontext gebruiken. In commit `74e36605ed6102018797e4d9cc39c28f431ded80` is de timer aan het oorspronkelijke profiel gebonden en wordt hij genegeerd zodra de actieve gebruiker verandert. Testasserties hiervoor toegevoegd in commit `f20a1e49c4c88202e8b88577ff7960d99e2bf795`; CI voor deze laatste commits moet nog terugkomen.
+- Branch-push Actions-run [50354330153](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50354330153) op de actuele head: **completed / success**. Validate, homepage-browser, practice-browser en admin-browser zijn alle geslaagd. De learner-regressietest is uitgevoerd en geslaagd.
+- PR Actions-run [50354337485](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50354337485) op dezelfde head: browserjobs en browser-practical **success**, maar validate **failure** door workflowverschil met `main`. De PR-mergecheckout voert extra `node --check`-stappen uit voor `scripts/exam-score-override-utils.mjs`, `scripts/exam-interaction-type-utils.mjs` en `scripts/exam-publish-content.mjs`; deze bestanden ontbreken in de mergecheckout. De branch-eigen workflow controleert de aanwezige scripts en slaagt. Dit is een bestaande base-branch/workflow-integratiekwestie, geen falende learner-test. Niet op `main` aangepast.
+- Recente reviewfixes: onleesbare lokale pending-queue wordt niet overschreven door debounce-writes; accountverwijdering blijft lokaal consistent wanneer lokale sign-out/opruiming faalt; bijbehorende regressieasserties zijn toegevoegd. Testassertie voor de optionele `pendingStored?`-expressie is gecorrigeerd.
+- Geen bewijs van echte Supabase Auth/JWT/SQL-RLS-, cross-device- of offline-sync-E2E. Daarvoor is een geïsoleerde Supabase-testomgeving nodig; productie blijft buiten bereik.
+- Huidige browser- en statische tests zijn groen op de branch-push. PR blijft draft totdat de base-workflow mismatch en de geïsoleerde Supabase-validatie afzonderlijk zijn afgehandeld.
 
-- De huidige browserjob controleert de profielinterface, het openen/sluiten van registratie en login en expliciete gastmodus. Statische regressietests bewaken de accountbinding en race-condities. Dit is geen end-to-end bewijs voor Auth, SQL/RLS of cloud-synchronisatie; daarvoor is een geïsoleerde Supabase-testomgeving nodig.
+## CI- en reviewhistorie
 
 ## Functioneel ontwerp
 
