@@ -19,7 +19,7 @@ De ChatGPT-taak werkt ook de reeds gepubliceerde examens stapsgewijs bij naar de
 ## Eerste installatie op Windows
 
 1. Download het portable artifact `examenverwerker-<versie>-portable` uit de meest recente geslaagde workflowrun **Examenverwerker 0.21** (branch `bouw/examenverwerker-0.21-erratum-score`).
-2. Pak het ZIP-bestand uit in een vaste programmamap, bijvoorbeeld `C:\\Examenverwerker`.
+2. Pak het ZIP-bestand uit in een vaste programmamap, bijvoorbeeld `C:\Examenverwerker`.
 3. Dubbelklik op `start.bat`. De starter installeert zo nodig Python 3.12 en de Python-pakketten in een lokale virtuele omgeving en start daarna de webapp. **Ollama, Qwen3 8B en een AI-API-sleutel zijn niet nodig.**
 4. Open in de examenbibliotheek **GitHub-synchronisatie**. Repository en synchronisatiebranch zijn vast ingesteld. Het token wordt uit Windows Credential Manager opgehaald; alleen als daar geen bruikbaar token staat, vraagt de app om invoer.
 5. Kies **Verbinding testen en opslaan**. De app controleert en herstelt eerst de bestaande remote momentopname. Pas daarna kan synchronisatie plaatsvinden.
