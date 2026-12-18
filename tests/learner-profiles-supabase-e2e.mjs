@@ -125,6 +125,11 @@ try {
   const otherRows = await progressRows(learnerB.id, learnerB.accessToken);
   assert.deepEqual(otherRows, [], "A learner must not read another learner's progress");
 
+  const crossUserRows = checkOk(await api(`/rest/v1/bioscope_learner_progress?select=user_id,question_id&user_id=eq.${learnerA.id}`, {
+    token: learnerB.accessToken
+  }), "Attempt cross-user progress read");
+  assert.deepEqual(crossUserRows, [], "A learner querying another user's exact ID must still receive no progress rows");
+
   await assertDenied(await upsertProgress(learnerB.id, learnerA.accessToken, "cross-user-write", { response: "should-not-write" }),
     "Cross-user progress insert");
 
@@ -236,6 +241,12 @@ try {
     token: serviceRoleKey
   }), "Read profiles after cleanup");
   assert.deepEqual(cascadedProfiles, [], "Deleting Auth users must cascade-delete all learner profile rows");
+
+  const cascadedProgress = checkOk(await api("/rest/v1/bioscope_learner_progress?select=user_id,question_id", {
+    key: serviceRoleKey,
+    token: serviceRoleKey
+  }), "Read progress after Auth cleanup");
+  assert.deepEqual(cascadedProgress, [], "Deleting Auth users must cascade-delete all learner progress rows");
 
   console.log("Local Supabase E2E: Auth, learner isolation, RLS ownership, role exclusions, data constraints, signup rate limit and cascades passed.");
 } finally {
