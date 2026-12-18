@@ -44,13 +44,23 @@ WORKFLOW: tuple[WorkflowStep, ...] = (
     WorkflowStep("cv_aanvulling", "Aanvulling samenvoegen", "Per gecontroleerd fragment aanvullen, vervangen of negeren.", ("supplement_fragments",)),
     WorkflowStep("antwoorden", "Antwoorden herkennen", "Gesloten antwoordvormen en juiste antwoorden koppelen.", ("opgaven_analyse", "cv_fragments", "cv_aanvulling")),
     WorkflowStep("relaties", "Aanvullende controles", "Nummering, documentkoppelingen, maximumscores en volledigheid automatisch controleren; alleen afwijkingen vragen aandacht.", ("uitwerk_fragments", "cv_aanvulling", "antwoorden")),
-    WorkflowStep("rubricering", "Curriculumkoppelingen controleren", "Koppel iedere vraag aan het toepasselijke examenprogramma; bij historische havo-examens worden zowel het huidige programma als het nieuwe conceptprogramma vanaf 2029 gecontroleerd.", ("relaties",)),
-    WorkflowStep("snippets", "Definitieve snippets genereren", "Pas na de controles alle definitieve afbeeldingen uitsnijden.", ("relaties", "rubricering")),
+    # Curriculumrubricering is verplaatst naar de externe BioScope-verwerkingsstap
+    # ná publicatie. De legacy-evidence blijft leesbaar in bestaande dossiers.
+    WorkflowStep("snippets", "Definitieve snippets genereren", "Pas na de controles alle definitieve afbeeldingen uitsnijden.", ("relaties",)),
     WorkflowStep("eindcontrole", "Integrale eindcontrole", "Per vraag alle bronnen en antwoorden in samenhang controleren.", ("snippets", "erratum")),
-    WorkflowStep("publicatie", "Publiceren in examenbibliotheek", "Alleen een volledig, gerubriceerd en gecontroleerd examen publiceren.", ("eindcontrole", "rubricering")),
+    WorkflowStep("publicatie", "Publiceren in examenbibliotheek", "Publiceer het volledig verwerkte examen; curriculumrubricering volgt buiten de lokale workflow.", ("eindcontrole",)),
 )
 
 STEP_BY_KEY = {step.key: step for step in WORKFLOW}
+# Houd de oude stap alleen beschikbaar voor compatibiliteit met bestaande
+# databases en oudere API-clients. Zij staat bewust niet in WORKFLOW en wordt
+# dus niet meer in de werkruimte of als publicatievoorwaarde getoond.
+STEP_BY_KEY["rubricering"] = WorkflowStep(
+    "rubricering",
+    "Curriculumrubricering (legacy)",
+    "Historisch opgeslagen bewijs; nieuwe rubricering wordt na publicatie extern uitgevoerd.",
+    ("relaties",),
+)
 
 
 def unmet_requirements(step_key: str, completed: Iterable[str]) -> list[str]:
