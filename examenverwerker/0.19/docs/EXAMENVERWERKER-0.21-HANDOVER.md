@@ -35,6 +35,22 @@
    - Een eerder opgeslagen antwoord dat door de vorige foutieve route de volledige vervangingsinstructie bevat, wordt niet opnieuw als antwoordtekst hersteld; de actuele oorspronkelijke CV-tekst wordt als basis gebruikt.
    - Voor volledige vervangingen die geen expliciet opmerkingenblok zijn, blijft de bestaande volledige-vervangingsroute beschikbaar.
 
+5. **CV-aanvullingen veranderen het vraagtype of antwoordformaat niet**
+   - De actie op een aanvullingsfragment beschrijft alleen de verwerking van de aanvullende tekst: vervangen, toevoegen of handmatig beoordelen.
+   - Geen van deze acties mag \`answer_kind\` of \`expected_question_type\` aanpassen. Een aanvulling wijzigt uitsluitend de CV-antwoordtekst en, wanneer expliciet van toepassing, de officiële scorecorrectie.
+   - Regressietest: een opgave die als meerkeuze is vastgesteld, blijft meerkeuze na supplementacties \`vervangen\`, \`handmatig\` en \`toevoegen\`.
+
+6. **Een eerder opgeslagen type 'onbekend' blokkeert geen nieuwe herkenning**
+   - Een opgeslagen review met \`reviewed=true\` en \`question_type=onbekend\` werd voorheen als definitieve docentkeuze behandeld. Daardoor kon een later verbeterd detectievoorstel niet zichtbaar worden.
+   - \`onbekend\` wordt nu alleen als behouden waarde behandeld wanneer de actuele detectie ook onbekend blijft. Als de actuele analyse inmiddels \`meerkeuze\`, \`gesloten\` of \`open\` herkent, wordt die actuele herkenning getoond en moet de vraag opnieuw worden gecontroleerd.
+   - Eerder handmatig ingevulde, niet-typegebonden gegevens zoals maximumscore blijven behouden. Een expliciet gekozen type \`meerkeuze\`, \`gesloten\` of \`open\` blijft wel docentleidend.
+
+7. **VWO 2021 — historische taxonomie**
+   - De blokkade kwam doordat \`rubricering-taxonomy.json\` wel vwo 2023–2027 bevatte, maar geen expliciete ingang voor 2021.
+   - Er is nu een jaargebonden vwo-2021-ingang toegevoegd met als primaire bron: CvTE, *Syllabus centraal examen biologie vwo 2021*, versie 2 (juni 2019).
+   - De officiële CE/SE-verdeling in de syllabi 2021 en 2023 bevat dezelfde centrale-examensubdomeinen: A, B1, B2, B3, B4, B5, B8, C1, C3, D1, D2, D5, E3, F1 en F2. De bestaande, docentgecontroleerde BioScope-thema-/conceptkruistabel is daarom expliciet voor vwo 2021 beschikbaar gemaakt; er wordt geen toekomstige of niet-vastgestelde taxonomie op dit historische examen toegepast.
+   - Bron: https://www.examenblad.nl/system/files/2019/syllabi/biologie_2_versie_vwo_2021.pdf
+
 ### Analyse vermeende achteruitgang van automatische detectie
 
 De code is statisch vergeleken met de 0.21.2-basis. Vóór de wijzigingen in deze iteratie waren \`question_detection.py\`, \`question_fragments.py\`, \`context_detection.py\`, \`learning.py\`, \`stitched_visual_features.py\`, \`visual_boundary_audit.py\` en \`storage.py\` inhoudelijk identiek aan de 0.21.2-branch. De functies die vraagstarts, automatische fragmentvoorstellen en normalisatie berekenen, waren daarmee niet veranderd. De leerlaag en opslaglaag waren eveneens identiek.
@@ -55,21 +71,22 @@ De nieuwe code voegt alleen de aparte contextgroep-associatie toe; hij verandert
   - Extra test: doelgerichte migratie van automatische koppelingen laat handmatige contextkoppelingen intact.
 - \`test_cv_supplement.py\`: vervangende opmerkingen voor de structuur van VWO 2021-I vragen 22, 25 en 29; behoud van het oorspronkelijke antwoordmodel; fallback bij ontbrekende opmerkingenkop; herkenning van echte volledige vervangingen.
 - \`test_frontend_bugfix_contracts.py\`: geen ongebruikte omschrijvings- of numerieke grensvelden; visuele grensbediening blijft; CV en aanvulling worden als afzonderlijke brondocumenten gepresenteerd; contextgroepskoppeling blijft gescheiden van fysieke fragmentgeometrie.
+- `test_question_detection.py`: eerder beoordeeld type `onbekend` blokkeert geen actuele, herkenbare vraagtypedetectie.
+- `test_integrated_review.py`: supplementacties behouden vraagtype/antwoordvorm; de vwo-2021-taxonomie is via de API beschikbaar met de officiële syllabusbron.
 
-### Validatiestatus en vrijgave — 17 december 2026
+### Validatiestatus en vrijgave — vervolgcorrecties 18 december 2026
 
-Alle automatische releasecontroles voor de 0.21.3-kandidaat zijn geslaagd:
+De vorige 0.21.3-kandidaat doorstond alle controles en leverde portable artifact `examenverwerker-0.21.3-portable`. De twee aanvullende gedragswijzigingen en de vwo-2021-taxonomie hierboven zijn nieuw en moeten opnieuw door de volledige releaseworkflow worden gevalideerd. De eerdere testresultaten gelden niet automatisch voor deze bijgewerkte code.
 
-1. Python-suite: **513 tests geslaagd** (`python -m unittest discover -s tests -v`).
-2. JavaScript: `node --check static/app.js`, `node --check static/import-bundles.js` en de importbundle-test geslaagd.
-3. Regressiediagnose op het bestaande VWO-examen geslaagd.
-4. Windows-startcontrole geslaagd: een gesimuleerde 0.20.0-installatie is via de normale `start.bat` bijgewerkt naar 0.21.3; serverstart, analyse-API en afsluiten na het laatste browsertabblad zijn gecontroleerd.
-5. Portable pakket is gebouwd en inhoudelijk gecontroleerd: versie 0.21.3, vereiste startbestanden/updater aanwezig, 38 bestanden, ZIP-integriteit goed; geen database, examendata, testdata, lokale synchronisatieconfiguratie of tokens.
-6. Artifact: `examenverwerker-0.21.3-portable`, GitHub Actions artifact ID `17169864245`. Bewaartermijn tot en met 16 januari 2027.
-7. GitHub Actions-run 50173214061: beide jobs **completed / success** — https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50173214061.
+Nog te bevestigen op de nieuwe exacte releasebranch-head:
+1. Volledige Python-suite, inclusief de nieuwe supplement- en taxonomietests.
+2. JavaScript-syntax en importbundle-tests.
+3. Regressiediagnose op het bestaande VWO-examen.
+4. Windows-startcontrole en portable build.
+5. Portable ZIP-inhoud: versie 0.21.3, vereiste startbestanden/updater aanwezig, geen database, examendata, lokale sync-configuratie of tokens.
+6. De gebruiker moet daarna in de praktijk kunnen controleren dat een aanvulling de oorspronkelijke vraag-/antwoordvorm ongemoeid laat en dat vwo 2021 zonder taxonomiefout opent.
 
-PR #72 staat klaar voor review: https://github.com/aadpors/biologie-in-ontwikkeling/pull/72. De PR is nog niet gemerged naar `bouw/examenverwerker-0.20-clean-main` of `main`; er is geen livewijziging gedaan. De 0.21.3-portable build is wel beschikbaar vanaf de releasebranch. Voer vóór een eventuele merge nog een inhoudelijke gebruikerscontrole uit op de nieuwe contextgroepkoppelingen, stap 8 en VWO 2021-I vragen 22, 25 en 29.
-
+De releasebranch en PR #72 blijven de enige releasekandidaat. Niet mergen naar `main` voordat de nieuwe validatie is geslaagd.
 
 
 ## 0.21.3 — dubbele curriculumrubricering havo 2021/2022
