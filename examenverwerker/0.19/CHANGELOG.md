@@ -14,6 +14,9 @@
 - Start bij de eerste rubriceringssessie automatisch een herbeoordeling van bestaande havo- en vwo-examens in de lokale bibliotheek waarvoor de noodzakelijke bronstappen zijn afgerond.
 - Verwijder de verplichte handmatige keuzelijst uit de rubriceringsinterface; toon de AI-koppelingen en hun onderbouwing als resultaat. Een docent hoeft geen individuele koppelingen te bevestigen.
 - Nieuwe regressies voor beide programma's, meerdere koppelingen, geen-directe-match, ongeldige IDs, gewijzigde programmafingerprints en automatische opslag.
+- Strikte AI-validatie: onbekende of dubbele eindtermen, ongeldige concepten, ontbrekend vraagbewijs, ontbrekende motivering en meer dan vijf koppelingen leiden tot een herstelpoging; zulke koppelingen worden niet stilzwijgend weggefilterd.
+- De herbeoordelingsfingerprint bevat nu ook thema's en de expliciete AI-revisie `rubricering-ai-v2`. Een wijziging in rubriceringslogica activeert dus eveneens een volledige herbeoordeling.
+- De bibliotheekscan is geïntegreerd getest: complete havo-/vwo-examens 2021–2027 worden meegenomen, onvolledige dossiers overgeslagen en een fout bij één examen verhindert de verwerking van latere examens niet.
 - Applicatieversie verhoogd naar 0.21.5. De installatie van de lokale AI-engine en de echte modelinference moeten op Windows worden gevalideerd; de CI gebruikt mocks voor reproduceerbare tests.
 
 # Examenverwerker 0.21.4 — herstel automatische rubriceringsupdate
