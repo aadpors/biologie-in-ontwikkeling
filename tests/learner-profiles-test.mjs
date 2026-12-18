@@ -80,6 +80,10 @@ assert.match(html,/async function mergeGuestPracticeIntoLearner\(\)/);
 assert.match(html,/await signInLearner\(code,pin\);/);
 assert.match(html,/signInLearner\(code,pin,preserveGuest=false\)/);
 assert.match(html,/async function startLearnerPractice\(\)/);
+assert.match(html,/supabase\.auth\.onAuthStateChange\(/,"The learner UI must observe Supabase Auth session invalidation");
+assert.match(html,/event!=="SIGNED_OUT"\|\|!learnerSession/,"An external sign-out must clear only an active learner UI");
+assert.match(html,/\+\+learnerActivationToken/,"An external sign-out must invalidate outstanding learner activation/restore work");
+assert.match(html,/Je leerlingaanmelding is beëindigd/,"An externally invalidated learner session must provide clear feedback and request a new login");
 assert.doesNotMatch(html,/student.?number.*password/i);
 
 const start=html.indexOf('<script type="module">')+'<script type="module">'.length;
