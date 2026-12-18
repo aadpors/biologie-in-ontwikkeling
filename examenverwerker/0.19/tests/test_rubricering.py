@@ -146,9 +146,14 @@ class RubriceringTests(unittest.TestCase):
         self.assertEqual(payload["future_programme"]["status"], "concept")
         self.assertIn("SLO", payload["future_programme"]["source"])
         future_terms = payload["future_programme"]["endterms"]
-        self.assertEqual(len(future_terms), 23)
-        self.assertEqual({term["allocation"] for term in future_terms}, {"CE", "SE-CE"})
+        self.assertEqual(len(future_terms), 45)
+        self.assertEqual({term["id"] for term in future_terms},
+                         {f"ET{number}" for number in range(1, 46)})
+        self.assertTrue(all("allocation" not in term for term in future_terms))
         self.assertTrue(all(term["id"].startswith("ET") for term in future_terms))
+        # Ook SE-onderdelen blijven gewoon beschikbaar als inhoudelijke
+        # koppeling; de CE/SE-indeling beperkt de keuzelijst niet.
+        self.assertTrue(any(term["subdomain_code"] == "E1" for term in future_terms))
 
     def test_havo_2021_question_requires_and_saves_both_programme_reviews(self):
         exam_id = self.import_exam(year=2021, level="havo")
@@ -198,7 +203,7 @@ class RubriceringTests(unittest.TestCase):
                 "end": current_term["label"],
                 "concept": current_term["concepts"][0],
                 "future_endterm_id": "__no_direct_match__",
-                "future_no_match_reason": "De historische opgave toetst een detail dat niet afzonderlijk terugkomt in de geselecteerde CE-eindtermen.",
+                "future_no_match_reason": "De historische opgave toetst een detail dat niet afzonderlijk terugkomt in een eindterm van het toekomstige programma.",
             }],
         }
         saved = self.client.post(f"/api/exams/{exam_id}/rubricering/review", json=payload)
