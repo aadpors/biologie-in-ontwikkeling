@@ -91,6 +91,56 @@ def mapped_model_response():
 
 
 class RubriceringAITests(unittest.TestCase):
+    def test_local_provider_is_available_only_when_server_and_model_exist(self):
+        class FakeResponse:
+            def __init__(self, value):
+                self.value = value
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+            def read(self):
+                return json.dumps(self.value).encode("utf-8")
+
+        with patch.dict(
+            os.environ,
+            {
+                "EXAMENVERWERKER_AI_ENDPOINT": rubricering_ai.DEFAULT_ENDPOINT,
+                "EXAMENVERWERKER_AI_MODEL": "qwen3:8b",
+            },
+        ), patch.object(
+            rubricering_ai.urllib.request, "urlopen",
+            return_value=FakeResponse({"models": [{"name": "qwen3:8b"}]}),
+        ):
+            self.assertTrue(rubricering_ai.ai_provider_available())
+
+        with patch.dict(
+            os.environ,
+            {
+                "EXAMENVERWERKER_AI_ENDPOINT": rubricering_ai.DEFAULT_ENDPOINT,
+                "EXAMENVERWERKER_AI_MODEL": "qwen3:8b",
+            },
+        ), patch.object(
+            rubricering_ai.urllib.request, "urlopen",
+            return_value=FakeResponse({"models": [{"name": "other-model:latest"}]}),
+        ):
+            self.assertFalse(rubricering_ai.ai_provider_available())
+
+        with patch.dict(
+            os.environ,
+            {
+                "EXAMENVERWERKER_AI_ENDPOINT": rubricering_ai.DEFAULT_ENDPOINT,
+                "EXAMENVERWERKER_AI_MODEL": "qwen3:8b",
+            },
+        ), patch.object(
+            rubricering_ai.urllib.request, "urlopen",
+            side_effect=OSError("Ollama not running"),
+        ):
+            self.assertFalse(rubricering_ai.ai_provider_available())
+
     def test_maps_to_both_programmes_with_explanations_and_evidence(self):
         with patch.object(
             rubricering_ai, "_chat",
