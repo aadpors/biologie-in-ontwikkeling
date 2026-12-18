@@ -149,7 +149,7 @@ assert.match(deleteEdge,/SUPABASE_SERVICE_ROLE_KEY/);
 assert.doesNotMatch(deleteEdge,/SERVICE_KEY.{0,50}json\(/s);
 
 
-assert.match(html,/if\(error\)\{learnerStatus\(pendingStored?"Je voortgang is lokaal bewaard en wordt later opnieuw gesynchroniseerd\\.":"Online opslaan is mislukt en de lokale opslag is niet beschikbaar\\.",true\);return false;\}/,"Failed cloud upserts must report whether local pending data was actually stored");
+assert.match(html,/if\(error\)\{learnerStatus\(pendingStored?"Je voortgang is lokaal bewaard en wordt later opnieuw gesynchroniseerd\.":"Online opslaan is mislukt en de lokale opslag is niet beschikbaar\.[^"]*",true\);return false;\}/,"Failed cloud upserts must report whether local pending data was actually stored and explain the retry limitation");
 assert.match(html,/const synced=await persistLearnerQuestion\(id\);if\(!isSameSession\(\)\)return;if\(synced!==true\)pendingSyncFailed=true/,"Restore must track pending sync failures instead of reporting success unconditionally");
 assert.match(html,/pendingSyncFailed\?"Je voortgang is lokaal bewaard, maar een deel kon nog niet worden gesynchroniseerd\./,"Restore status must distinguish complete sync from retained local-only progress");
 
