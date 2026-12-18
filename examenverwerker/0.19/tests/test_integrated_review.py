@@ -798,14 +798,37 @@ class IntegratedReviewTests(unittest.TestCase):
                 self.assertTrue(data["current_programme"]["endterms"])
                 self.assertTrue(data["future_programme"]["endterms"])
                 self.assertNotIn("2021-syllabus", data["source"])
-                self.assertTrue(all(
-                    item["allocation"] in {"CE", "SE-CE"}
-                    for item in data["future_programme"]["endterms"]
-                ))
+                future_terms = data["future_programme"]["endterms"]
+                self.assertEqual(len(future_terms), 45)
+                self.assertEqual({item["id"] for item in future_terms},
+                                 {f"ET{number}" for number in range(1, 46)})
+                # De volledige SLO-lijst wordt gebruikt; SE/CE-toewijzing
+                # wordt niet gebruikt om termen te filteren of te valideren.
+                self.assertTrue(all("allocation" not in item for item in future_terms))
+                self.assertIn("alle 45 eindtermen", data["future_programme"]["note"])
+
+                future_term = next(item for item in future_terms if item["id"] == "ET32")
+                assignment = {
+                    "status": "mapped",
+                    "source": data["future_programme"]["id"],
+                    "endterm_id": future_term["id"],
+                    "endterm_label": future_term["label"],
+                    "subdomain_code": future_term["subdomain_code"],
+                    "subdomain": future_term["subdomain"],
+                    "reviewed": True,
+                }
+                # ET32 hoort bij E1 (SE in het raamwerk), maar is gewoon
+                # beschikbaar en geldig als inhoudelijke curriculumkoppeling.
+                self.assertIsNone(
+                    main._future_programme_assignment_error(
+                        assignment, data["future_programme"]
+                    )
+                )
 
         vwo = self.client.get("/api/rubricering/taxonomy?level=vwo&year=2021").json()
         future_codes = {item["subdomain_code"] for item in vwo["future_programme"]["endterms"]}
-        self.assertTrue({"B1", "B3", "B6", "B7", "B9", "C", "D2", "E2"}.issubset(future_codes))
+        self.assertTrue({"A", "B1", "B2", "B3", "B4", "B5", "B6", "B7",
+                         "B8", "B9", "C", "D1", "D2", "E1", "E2", "F"}.issubset(future_codes))
 
     def test_cv_fragment_review_uses_the_same_stitched_pagewide_workspace(self):
         """Stap 8 gebruikt dezelfde lange, paginabrede selectie als stap 3 en 6."""
