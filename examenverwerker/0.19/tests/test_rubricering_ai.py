@@ -276,6 +276,16 @@ class RubriceringAITests(unittest.TestCase):
             )
         self.assertNotEqual(programme_hash, changed_provider_hash)
 
+        with patch.object(rubricering_ai, "AI_REVISION", "rubricering-ai-next"):
+            _, changed_ai_revision_hash = rubricering_ai.rubricering_fingerprints(
+                config, question_payload(), []
+            )
+        self.assertNotEqual(
+            programme_hash,
+            changed_ai_revision_hash,
+            "A new AI rubricering revision must trigger a full corpus recheck."
+        )
+
         changed_themes = small_config()
         changed_themes["themes"].append("Ecologie en ecosystemen")
         _, changed_themes_hash = rubricering_ai.rubricering_fingerprints(
