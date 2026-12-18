@@ -458,3 +458,10 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Signup- en delete-Edge-Functions opnieuw nagezien: server-side provisioning en rollback, gecontroleerde code/PIN, delete uitsluitend op JWT-gevalideerde eigen user. Geen nieuwe concrete source-level fout gevonden.
 - Teststatus blijft begrensd: Actions en statische checks valideren code-invarianten, maar geen live Supabase Auth/JWT/SQL-RLS, cross-device of offline synchronisatie. Een geïsoleerd Supabase-testproject ontbreekt; productie blijft onaangeroerd.
 - PR #69 blijft draft/open. Branch `feature/leerlingprofielen-voortgang`; `main` niet aangepast en niets uitgerold.
+
+
+## Pull-request CI controle op handovercommit — 18 december 2026
+
+- PR-triggered run [50242819217](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50242819217) op commit `3340e69025bff82d2d3d1045fcee327987204295`: learner security/progress regression test **success**; practice-browser, homepage-browser, admin-browser en browser-practical **success**.
+- Totale PR-run **failure** in validate-job bij `node --check scripts/exam-score-override-utils.mjs`: dit bestand ontbreekt op de featurebranch. Log bevestigt dat de PR-run een verouderde workflowcheck uit de base-branch `main` uitvoert; de branch-eigen push-workflow op de vorige code-head was volledig groen.
+- Dit is een bestaande workflow-integratie-/base-branch mismatch, niet een learner-profieltestfout. `main` niet aangepast; geen merge of productie-deploy. PR #69 blijft draft/open.
