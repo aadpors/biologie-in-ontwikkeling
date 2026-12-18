@@ -11,15 +11,14 @@
 - De detectie- en leerbestanden zijn vergeleken met de 0.21.2-basis. De automatische grensalgoritmen zijn niet aangepast in deze wijziging.
 - Een CV-aanvulling wijzigt uitsluitend de CV-antwoordtekst en eventuele officiële scorecorrectie. De gekozen supplementactie (`vervangen`, `toevoegen` of `handmatig`) verandert nooit de antwoordvorm of het vraagtype dat bij de oorspronkelijke opgave is vastgesteld.
 - Een eerder als beoordeeld opgeslagen type `onbekend` geldt niet langer als definitieve typekeuze wanneer de actuele analyse inmiddels een herkenbaar type detecteert. Expliciete keuzes voor `meerkeuze`, `gesloten` of `open` blijven leidend.
-- Voor vwo 2021 is een afzonderlijke taxonomie toegevoegd met de officiële CvTE-syllabus 2021 als bron. De thema-/conceptkruistabel gebruikt dezelfde docentgecontroleerde BioScope-indeling als de latere vwo-rubricering, omdat domein A en de CE-subdomeincodes/benamingen in de syllabi 2021 en 2023 overeenkomen.
 
 ## 0.21.3 — huidige en toekomstige examenprogramma's afzonderlijk koppelen
 
-- Havo-examens 2021 en 2022 worden niet langer geblokkeerd door het ontbreken van een afzonderlijke historische taxonomie.
-- Iedere vraag in deze historische examens moet worden gekoppeld aan het huidige examenprogramma havo (CvTE, syllabus havo 2027 versie 2) én afzonderlijk aan het nieuwe SLO-conceptprogramma havo versie 2, met beoogde invoering vanaf schooljaar 2029–2030.
-- De toekomstige lijst bevat uitsluitend CE- en SE-CE-eindtermen uit de officiële SLO-toewijzing. SE-only-eindtermen zijn uitgesloten omdat het om centrale examenvragen gaat.
+- Historische havo- en vwo-examens 2021 en 2022 worden niet langer geblokkeerd door het ontbreken van een afzonderlijke historische rubricering.
+- Iedere vraag in deze historische examens wordt afzonderlijk gekoppeld aan het actuele examenprogramma voor het betreffende niveau (CvTE-syllabus 2027, versie 2) én aan het SLO-conceptexamenprogramma biologie, versie 2 (31 maart 2026).
+- De toekomstige keuzelijst bevat alle **45 eindtermen** van het betreffende SLO-programma, inclusief domein F. De huidige verdeling tussen SE en CE wordt niet gebruikt om eindtermen uit te sluiten of de rubricering te blokkeren.
 - Een gemotiveerde keuze “geen directe koppeling” is toegestaan, maar een lege keuze of ontbrekende motivering blokkeert afronding.
-- De reviewopslag bewaart de twee programma's afzonderlijk. De publicatiebouwer valideert framework-ID's, eindterm, subdomein en CE/SE-toewijzing opnieuw.
+- De reviewopslag bewaart de twee programma's afzonderlijk. De publicatiebouwer valideert framework-ID, eindterm-ID en subdomein opnieuw.
 - De bestaande rubriceringen voor havo/vwo 2023–2027 en de historische crosswalk met 691 gecontroleerde records blijven intact.
 - De SLO-versie wordt als concept getoond en opgeslagen; de applicatie presenteert deze niet als definitief vastgesteld examenprogramma.
 
