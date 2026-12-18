@@ -37,6 +37,7 @@ def rubricering_fingerprints(config, questions, answers, contexts=None):
         _hash({"questions": questions, "answers": answers, "contexts": contexts or []}),
         _hash({"mode": config.get("mode"), "current": config.get("current"),
                "future": config.get("future"), "revision": AI_REVISION,
+               "provider": ai_configuration()["endpoint"],
                "model": ai_configuration()["model"]}),
     )
 
