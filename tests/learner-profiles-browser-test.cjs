@@ -79,6 +79,8 @@ export function createClient() {
     await page.locator("#createLearnerPin").fill("49381726");
     await page.locator("#confirmLearnerPin").fill("49381726");
     await page.locator("#createLearnerSubmit").click();
+    await page.waitForTimeout(1000);
+    console.log("Learner signup diagnostics:", await page.locator("#learnerAccountStatus").innerText());
     await page.locator("#learnerSignedIn").waitFor({ state: "visible" });
     assert.equal(await page.locator("#createdLearnerCode").innerText(), "ABCD234567");
     assert.equal(await page.locator("#learnerCodeNotice").isVisible(), true, "Creation must display the one-time learner code");
