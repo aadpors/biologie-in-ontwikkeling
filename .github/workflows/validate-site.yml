@@ -28,7 +28,6 @@ on:
       - 'scripts/validate-teacher-assessments.mjs'
       - 'supabase/migrations/**'
       - 'supabase/functions/**'
-      - 'supabase/config.toml'
       - 'supabase/config.jsonc'
       - 'tests/learner-profiles-test.mjs'
       - 'tests/learner-profiles-browser-test.cjs'
@@ -108,7 +107,6 @@ jobs:
               - 'tests/examenoefenen-browser-test.cjs'
             learner:
               - 'supabase/config.jsonc'
-              - 'supabase/config.toml'
               - 'supabase/migrations/**'
               - 'supabase/functions/bioscope-learner-accounts/**'
               - 'supabase/functions/bioscope-delete-learner-account/**'
