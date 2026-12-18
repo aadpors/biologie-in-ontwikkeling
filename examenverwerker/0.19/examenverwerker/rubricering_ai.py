@@ -299,70 +299,121 @@ def rubricate_exam_questions(*, questions, answers, config, contexts=None):
     output = {}
     for start in range(0, len(payloads), BATCH_SIZE):
         batch = payloads[start:start + BATCH_SIZE]
-        parsed = _parse(_chat(_messages(batch, current, future, themes)))
-        returned = parsed.get("questions")
-        if not isinstance(returned, list):
-            raise RubriceringAIError("De AI heeft geen vragenlijst teruggegeven.")
-        by_number = {int(x["question_number"]): x for x in returned
-                     if isinstance(x, dict) and isinstance(x.get("question_number"), int)}
-        for source in batch:
-            number = source["question_number"]
-            model_item = by_number.get(number)
-            if not model_item:
-                raise RubriceringAIError(f"De AI heeft vraag {number} overgeslagen.")
-            current_matches = _normalise_current(
-                model_item.get("current_matches"), current, themes, number
-            )
-            current_no_match_reason = ""
-            if not current_matches:
-                current_no_match_reason = str(
-                    model_item.get("current_no_match_reason") or ""
-                ).strip()
-                if len(current_no_match_reason) < 20:
-                    raise RubriceringAIError(
-                        f"Vraag {number}: geen actuele match of onderbouwde reden voor geen directe match."
-                    )
-            future_matches, no_match_reason = [], ""
-            future_assignment = None
-            if future:
-                future_matches = _normalise_future(model_item.get("future_matches"), future, number)
-                if not future_matches:
-                    no_match_reason = str(model_item.get("future_no_match_reason") or "").strip()
-                    if len(no_match_reason) < 20:
-                        raise RubriceringAIError(
-                            f"Vraag {number}: geen toekomstige match of onderbouwde reden voor geen directe match."
-                        )
-                future_assignment = {
-                    "status": "mapped" if future_matches else "no_direct_match",
-                    "matches": future_matches,
-                    "endterm_id": future_matches[0]["endterm_id"] if future_matches else None,
-                    "endterm_label": future_matches[0]["endterm_label"] if future_matches else None,
-                    "subdomain_code": future_matches[0]["subdomain_code"] if future_matches else None,
-                    "subdomain": future_matches[0]["subdomain"] if future_matches else None,
-                    "reason": no_match_reason[:1000], "source": future.get("id"), "reviewed": True,
-                }
+        messages = _messages(batch, current, future, themes)
+        batch_output = {}
+        last_validation_error = ""
+        for attempt in range(2):
+            # Provider-/netwerkfouten komen direct terug; alleen inhoudelijk
+            # ongeldige modeluitvoer krijgt een automatische herstelpoging.
+            raw = _chat(messages)
             try:
-                overall = max(0.0, min(1.0, float(model_item.get("overall_confidence", 0))))
-            except (TypeError, ValueError):
-                overall = 0.0
-            output[number] = {
-                "question_number": number,
-                "theme": current_matches[0]["theme"] if current_matches else "",
-                "end": current_matches[0]["end"] if current_matches else "",
-                "concept": current_matches[0]["concept"] if current_matches else "",
-                "current_programme_matches": current_matches,
-                "current_programme": {
-                    "status": "mapped" if current_matches else "no_direct_match",
-                    "matches": current_matches,
-                    "reason": current_no_match_reason[:1000],
-                    "source": current.get("id"),
-                    "reviewed": True,
-                },
-                "future_programme": future_assignment,
-                "overall_confidence": overall,
-                "review_note": str(model_item.get("review_note") or "")[:1200],
-                "source": "ai-rubricering", "reviewed": True,
-            }
+                parsed = _parse(raw)
+                returned = parsed.get("questions")
+                if not isinstance(returned, list):
+                    raise RubriceringAIError("De AI heeft geen vragenlijst teruggegeven.")
+                by_number = {}
+                for item in returned:
+                    if not isinstance(item, dict):
+                        continue
+                    try:
+                        number = int(item.get("question_number"))
+                    except (TypeError, ValueError):
+                        continue
+                    if number in by_number:
+                        raise RubriceringAIError(f"De AI gaf vraag {number} dubbel terug.")
+                    by_number[number] = item
+                expected_batch = {item["question_number"] for item in batch}
+                if set(by_number) != expected_batch:
+                    missing = sorted(expected_batch - set(by_number))
+                    extra = sorted(set(by_number) - expected_batch)
+                    raise RubriceringAIError(
+                        f"De AI-vragenlijst is niet volledig. Ontbrekend: {missing}; extra: {extra}."
+                    )
+                for source in batch:
+                    number = source["question_number"]
+                    model_item = by_number[number]
+                    current_matches = _normalise_current(
+                        model_item.get("current_matches"), current, themes, number
+                    )
+                    current_no_match_reason = ""
+                    if not current_matches:
+                        current_no_match_reason = str(
+                            model_item.get("current_no_match_reason") or ""
+                        ).strip()
+                        if len(current_no_match_reason) < 20:
+                            raise RubriceringAIError(
+                                f"Vraag {number}: geen actuele match of onderbouwde reden voor geen directe match."
+                            )
+                    future_matches, no_match_reason = [], ""
+                    future_assignment = None
+                    if future:
+                        future_matches = _normalise_future(model_item.get("future_matches"), future, number)
+                        if not future_matches:
+                            no_match_reason = str(model_item.get("future_no_match_reason") or "").strip()
+                            if len(no_match_reason) < 20:
+                                raise RubriceringAIError(
+                                    f"Vraag {number}: geen toekomstige match of onderbouwde reden voor geen directe match."
+                                )
+                        future_assignment = {
+                            "status": "mapped" if future_matches else "no_direct_match",
+                            "matches": future_matches,
+                            "endterm_id": future_matches[0]["endterm_id"] if future_matches else None,
+                            "endterm_label": future_matches[0]["endterm_label"] if future_matches else None,
+                            "subdomain_code": future_matches[0]["subdomain_code"] if future_matches else None,
+                            "subdomain": future_matches[0]["subdomain"] if future_matches else None,
+                            "reason": no_match_reason[:1000],
+                            "source": future.get("id"), "reviewed": True,
+                        }
+                    try:
+                        overall = max(0.0, min(1.0, float(model_item.get("overall_confidence", 0))))
+                    except (TypeError, ValueError):
+                        overall = 0.0
+                    batch_output[number] = {
+                        "question_number": number,
+                        "theme": current_matches[0]["theme"] if current_matches else "",
+                        "end": current_matches[0]["end"] if current_matches else "",
+                        "concept": current_matches[0]["concept"] if current_matches else "",
+                        "current_programme_matches": current_matches,
+                        "current_programme": {
+                            "status": "mapped" if current_matches else "no_direct_match",
+                            "matches": current_matches,
+                            "reason": current_no_match_reason[:1000],
+                            "source": current.get("id"),
+                            "reviewed": True,
+                        },
+                        "future_programme": future_assignment,
+                        "overall_confidence": overall,
+                        "review_note": str(model_item.get("review_note") or "")[:1200],
+                        "source": "ai-rubricering", "reviewed": True,
+                    }
+                break
+            except RubriceringAIError as exc:
+                last_validation_error = str(exc)
+                batch_output = {}
+                if attempt == 1:
+                    raise RubriceringAIError(
+                        f"De AI-uitvoer bleef ongeldig na één automatische herstelpoging: {last_validation_error}"
+                    ) from exc
+                messages = [
+                    *messages,
+                    {"role": "assistant", "content": raw},
+                    {
+                        "role": "user",
+                        "content": (
+                            "Je vorige uitvoer kon niet worden gevalideerd: "
+                            + last_validation_error
+                            + " Herstel de JSON voor alle aangeleverde vragen. "
+                              "Gebruik alleen bestaande eindtermcodes en IDs, geef iedere "
+                              "vraag exact eenmaal terug en onderbouw iedere directe koppeling. "
+                              "Geef uitsluitend het gecorrigeerde JSON-object terug."
+                        ),
+                    },
+                ]
+        if len(batch_output) != len(batch):
+            raise RubriceringAIError(
+                f"De AI heeft niet alle vragen in de batch gerubriceerd: {last_validation_error}"
+            )
+        output.update(batch_output)
     ordered = [output[n] for n in sorted(output)]
     expected = sorted(int(x["question_number"]) for x in questions
                       if isinstance(x, dict) and isinstance(x.get("question_number"), int))
