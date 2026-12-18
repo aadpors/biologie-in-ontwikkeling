@@ -255,8 +255,8 @@ def _future_programme_assignment_error(
         return "De bron van de koppeling aan het nieuwe programma klopt niet."
     if status == "no_direct_match":
         reason = str(assignment.get("reason", "")).strip()
-        if not reason:
-            return "Licht toe waarom er geen directe koppeling aan een eindterm uit het nieuwe examenprogramma is."
+        if len(reason) < 20:
+            return "De AI-motivering voor geen directe koppeling aan het nieuwe programma is onvolledig."
         if len(reason) > 1000:
             return "De toelichting bij geen directe koppeling is te lang."
         return None
@@ -303,6 +303,8 @@ def _current_programme_matches_error(
             return "De automatische koppeling aan het actuele programma ontbreekt."
         if programme.get("source") != taxonomy.get("id"):
             return "De actuele programmakoppeling hoort niet bij de gebruikte taxonomieversie."
+        if programme.get("status") not in {"mapped", "no_direct_match"}:
+            return "De actuele AI-rubricering heeft geen geldige inhoudelijke status."
     if isinstance(programme, dict) and programme.get("status") == "no_direct_match":
         reason = str(programme.get("reason") or "").strip()
         if len(reason) < 20 or len(reason) > 1000:
