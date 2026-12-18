@@ -57136,6 +57136,9 @@
             "reviewed": true
           }
         },
+        "rubricering": {
+          "status": "pending"
+        },
         "supplement_fragments": {
           "status": "complete",
           "evidence": {
