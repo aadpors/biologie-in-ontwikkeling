@@ -8,6 +8,7 @@ assert.match(appHtml, /let learnerSession=false,learnerUserId=null,learnerSyncTi
 const mockModule = `
 const profiles = new Map();
 const progress = new Map();
+globalThis.__bioscopeMockOffline = false;
 globalThis.__bioscopeMockProgress = progress;
 globalThis.__bioscopeMockProfiles = profiles;
 let currentUser = null;
@@ -55,6 +56,9 @@ export function createClient() {
         maybeSingle() { return Promise.resolve(result(profiles.has(userId) ? { user_id: userId } : null)); },
         insert() { return Promise.resolve(result(null)); },
         upsert(row) {
+          if (globalThis.__bioscopeMockOffline) {
+            return Promise.resolve({ data: null, error: { message: "Network unavailable" } });
+          }
           const rows = progress.get(row.user_id) || new Map();
           rows.set(row.question_id, row);
           progress.set(row.user_id, rows);
@@ -104,6 +108,38 @@ export function createClient() {
       { questionId, answerText }
     );
     assert.equal(answerWasSynced, true, "An answer must be written to the learner's cloud-progress mock");
+
+    // Simulate an offline edit. It must remain in the account-scoped queue,
+    // then upload automatically when the browser reports that it is online.
+    await page.evaluate(() => { globalThis.__bioscopeMockOffline = true; });
+    const offlineAnswer = "Antwoord ingevoerd terwijl de verbinding weg was.";
+    await answerInput.fill(offlineAnswer);
+    await page.waitForTimeout(900);
+    const offlineSnapshot = await page.evaluate(({ questionId }) => {
+      const firstLearner = [...globalThis.__bioscopeMockProfiles.values()].find(user => user.email === "abcd234567@learners.bioscope.invalid");
+      const queue = JSON.parse(localStorage.getItem("bioscopeLearnerPending:" + firstLearner.id) || "{}");
+      const cloud = globalThis.__bioscopeMockProgress.get(firstLearner.id).get(questionId);
+      return { queued: queue[questionId]?.answer?.response || "", cloud: cloud?.answer?.response || "" };
+    }, { questionId });
+    assert.equal(offlineSnapshot.queued, offlineAnswer, "An offline answer must remain in the account-specific pending queue");
+    assert.notEqual(offlineSnapshot.cloud, offlineAnswer, "An offline answer must not be reported as uploaded before the connection returns");
+
+    await page.evaluate(() => {
+      globalThis.__bioscopeMockOffline = false;
+      window.dispatchEvent(new Event("online"));
+    });
+    await page.waitForFunction(({ questionId, offlineAnswer }) => {
+      const firstLearner = [...globalThis.__bioscopeMockProfiles.values()].find(user => user.email === "abcd234567@learners.bioscope.invalid");
+      const queue = JSON.parse(localStorage.getItem("bioscopeLearnerPending:" + firstLearner.id) || "{}");
+      const cloud = globalThis.__bioscopeMockProgress.get(firstLearner.id).get(questionId);
+      return cloud?.answer?.response === offlineAnswer && !Object.prototype.hasOwnProperty.call(queue, questionId);
+    }, { questionId, offlineAnswer });
+    const retriedAnswer = await page.evaluate(({ questionId }) => {
+      const firstLearner = [...globalThis.__bioscopeMockProfiles.values()].find(user => user.email === "abcd234567@learners.bioscope.invalid");
+      return globalThis.__bioscopeMockProgress.get(firstLearner.id).get(questionId)?.answer?.response;
+    }, { questionId });
+    assert.equal(retriedAnswer, offlineAnswer, "The pending answer must upload automatically after the online event without reloading");
+
 
     await page.locator("#signOutLearner").click();
     await answerInput.evaluate(el => { el.value = ""; });
