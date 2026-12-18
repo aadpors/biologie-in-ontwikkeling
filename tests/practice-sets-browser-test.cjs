@@ -142,7 +142,8 @@ async function installMock(page) {
     assert.ok(readerLabels.some(label => /^Vraag 4$/.test(label)), "Leesvenster moet alle vragen uit de contextgroep tonen");
     const enlargedImages = reader.locator(".reader-fragment a[target=\"_blank\"][rel=\"noopener noreferrer\"] img");
     assert.ok(await enlargedImages.count() >= 3, "Context- en vraagfragmenten moeten in het leesvenster zichtbaar zijn");
-    assert.ok(await reader.locator(".reader-fragment a").first().getAttribute("title")?.includes("volledige grootte"), "Fragment moet een duidelijke vergrotingslink hebben");
+    const linkTitles = await reader.locator(".reader-fragment a").evaluateAll(links => links.map(link => link.title));
+    assert.ok(linkTitles.length >= 3 && linkTitles.every(title => title.includes("volledige grootte")), "Alle fragmentlinks moeten een duidelijke vergrotingslink hebben");
     await teacher.locator("#filter-type").selectOption("meerkeuze");
     await teacher.locator("#question-groups .qrow input").first().check();
     await teacher.locator("#set-title").fill("Oefenen: testconcept");
