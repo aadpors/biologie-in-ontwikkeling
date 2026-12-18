@@ -26,6 +26,36 @@ def ai_configuration() -> dict[str, str]:
     }
 
 
+def ai_provider_available() -> bool:
+    """Check that the configured AI provider can accept rubricering requests.
+
+    For the default local Ollama provider, require both a live server and the
+    selected model before scheduling an automatic library-wide recheck.
+    Configured OpenAI-compatible remote endpoints are tested by the actual
+    completion request, not by an assumed health route.
+    """
+    cfg = ai_configuration()
+    if cfg["endpoint"] != DEFAULT_ENDPOINT:
+        return True
+    request = urllib.request.Request(
+        "http://127.0.0.1:11434/api/tags",
+        headers={"Accept": "application/json"},
+        method="GET",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=1.5) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError, UnicodeDecodeError):
+        return False
+    available = {
+        str(item.get("name") or item.get("model") or "")
+        for item in payload.get("models", [])
+        if isinstance(item, dict)
+    }
+    selected = cfg["model"]
+    return selected in available or any(name.startswith(selected + "-") for name in available)
+
+
 def _hash(value: Any) -> str:
     raw = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
