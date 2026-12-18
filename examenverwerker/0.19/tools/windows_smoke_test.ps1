@@ -67,7 +67,7 @@ $aiSetup = Get-Content -LiteralPath (Join-Path $appRoot 'setup-ai-rubricering.ps
 if ($aiSetup -notmatch 'ollama app\.exe' -or $aiSetup -notmatch '--hide' -or $aiSetup -notmatch '--fast-startup' -or $aiSetup -notmatch 'ollamaPath.*serve') {
     throw 'De AI-bootstrap start niet eerst de Ollama Windows-achtergrondapp met een CLI-terugvalroute.'
 }
-$aiModule = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\\rubricering_ai.py') -Raw -Encoding UTF8
+$aiModule = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\rubricering_ai.py') -Raw -Encoding UTF8
 if ($aiModule -notmatch '_ensure_local_ollama_server' -or $aiModule -notmatch '_windows_ollama_start_commands') {
     throw 'De AI-module bevat geen automatische herstelroute voor een niet-actieve lokale Ollama-server.'
 }
