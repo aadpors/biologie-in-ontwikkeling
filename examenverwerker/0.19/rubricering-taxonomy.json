@@ -812,6 +812,173 @@
       }
     },
     "vwo": {
+      "2021": {
+        "source": "CvTE, Syllabus centraal examen biologie vwo 2021, versie 2 (juni 2019). De BioScope-thema- en conceptkoppelingen gebruiken de bestaande docentgecontroleerde vwo-kruistabel, gespiegeld aan de officiële CE-subdomeinen voor 2021.",
+        "source_url": "https://www.examenblad.nl/system/files/2019/syllabi/biologie_2_versie_vwo_2021.pdf",
+        "source_note": "De CE-subdomeinen in de officiële syllabi 2021 en 2023 komen overeen: A, B1, B2, B3, B4, B5, B8, C1, C3, D1, D2, D5, E3, F1 en F2. De bestaande, docentgecontroleerde BioScope-thema-/conceptkruistabel wordt daarom expliciet beschikbaar gemaakt voor vwo 2021; er wordt geen toekomstige of niet-vastgestelde taxonomie op dit historische examen toegepast.",
+        "endterms": [
+          {
+            "code": "A5",
+            "title": "Onderzoeken",
+            "label": "A5 · Onderzoeken",
+            "concepts": [
+              "Onderzoeken"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "A8",
+            "title": "Natuurwetenschappelijk instrumentarium",
+            "label": "A8 · Natuurwetenschappelijk instrumentarium",
+            "concepts": [
+              "Natuurwetenschappelijk instrumentarium"
+            ],
+            "suggestedTheme": "Biologische vaardigheden",
+            "systemConcept": "Vaardigheden"
+          },
+          {
+            "code": "B1",
+            "title": "Eiwitsynthese",
+            "label": "B1 · Eiwitsynthese",
+            "concepts": [
+              "Eiwitsynthese"
+            ],
+            "suggestedTheme": "Cellen en celprocessen",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "B2",
+            "title": "Stofwisseling van de cel",
+            "label": "B2 · Stofwisseling van de cel",
+            "concepts": [
+              "Stofwisseling van de cel"
+            ],
+            "suggestedTheme": "Stofwisseling en energie",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "B3",
+            "title": "Stofwisseling van het organisme",
+            "label": "B3 · Stofwisseling van het organisme",
+            "concepts": [
+              "Stofwisseling van het organisme"
+            ],
+            "suggestedTheme": "Stofwisseling en transport",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "B4",
+            "title": "Zelfregulatie van het organisme",
+            "label": "B4 · Zelfregulatie van het organisme",
+            "concepts": [
+              "Zelfregulatie van het organisme"
+            ],
+            "suggestedTheme": "Regeling en homeostase",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "B5",
+            "title": "Afweer van het organisme",
+            "label": "B5 · Afweer van het organisme",
+            "concepts": [
+              "Afweer van het organisme"
+            ],
+            "suggestedTheme": "Afweer en bescherming",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "B8",
+            "title": "Regulatie van ecosystemen",
+            "label": "B8 · Regulatie van ecosystemen",
+            "concepts": [
+              "Regulatie van ecosystemen"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": "Zelfregulatie"
+          },
+          {
+            "code": "C1",
+            "title": "Zelforganisatie van cellen",
+            "label": "C1 · Zelforganisatie van cellen",
+            "concepts": [
+              "Zelforganisatie van cellen"
+            ],
+            "suggestedTheme": "Cellen en celprocessen",
+            "systemConcept": "Zelforganisatie"
+          },
+          {
+            "code": "C3",
+            "title": "Zelforganisatie van ecosystemen",
+            "label": "C3 · Zelforganisatie van ecosystemen",
+            "concepts": [
+              "Zelforganisatie van ecosystemen"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": "Zelforganisatie"
+          },
+          {
+            "code": "D1",
+            "title": "Moleculaire interactie",
+            "label": "D1 · Moleculaire interactie",
+            "concepts": [
+              "Moleculaire interactie"
+            ],
+            "suggestedTheme": "Cellen en celprocessen",
+            "systemConcept": "Interactie"
+          },
+          {
+            "code": "D2",
+            "title": "Cellulaire interactie",
+            "label": "D2 · Cellulaire interactie",
+            "concepts": [
+              "Cellulaire interactie"
+            ],
+            "suggestedTheme": "Cellen en celprocessen",
+            "systemConcept": "Interactie"
+          },
+          {
+            "code": "D5",
+            "title": "Interactie in ecosystemen",
+            "label": "D5 · Interactie in ecosystemen",
+            "concepts": [
+              "Interactie in ecosystemen"
+            ],
+            "suggestedTheme": "Ecologie en ecosystemen",
+            "systemConcept": "Interactie"
+          },
+          {
+            "code": "E3",
+            "title": "Voortplanting van het organisme",
+            "label": "E3 · Voortplanting van het organisme",
+            "concepts": [
+              "Voortplanting van het organisme"
+            ],
+            "suggestedTheme": "Erfelijkheid en voortplanting",
+            "systemConcept": "Reproductie"
+          },
+          {
+            "code": "F1",
+            "title": "Selectie",
+            "label": "F1 · Selectie",
+            "concepts": [
+              "Selectie"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": "Evolutie"
+          },
+          {
+            "code": "F2",
+            "title": "Soortvorming",
+            "label": "F2 · Soortvorming",
+            "concepts": [
+              "Soortvorming"
+            ],
+            "suggestedTheme": "Evolutie en erfelijkheid",
+            "systemConcept": "Evolutie"
+          }
+        ]
+      },
       "2023": {
         "source": "Bestaande, docentgecontroleerde BioScope-rubricering 2023–2026",
         "endterms": [
