@@ -839,7 +839,8 @@ class IntegratedReviewTests(unittest.TestCase):
             Path(main.__file__).resolve().parents[1] / "static" / "app.js"
         ).read_text(encoding="utf-8")
         self.assertIn("alle 45 eindtermen", app_js)
-        self.assertIn("Nieuwe eindterm uit het SLO-programma", app_js)
+        self.assertIn("Toekomstig examenprogramma", app_js)
+        self.assertIn("Handmatige vraag-voor-vraagcontrole is geen voorwaarde", app_js)
         self.assertNotIn("term.allocation", app_js)
         self.assertNotIn("Nieuwe CE- of SE-CE-eindterm", app_js)
         self.assertNotIn("Geen directe koppeling aan een nieuwe CE-eindterm", app_js)
