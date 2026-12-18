@@ -427,3 +427,18 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - De actuele branchversie van `.github/workflows/validate-site.yml` bevat alleen syntaxchecks op `scripts/build-examenoefenen-data.mjs` en `scripts/exam-erratum-utils.mjs`, niet de drie verouderde scriptpaden. De PR-run voert dus kennelijk de workflowdefinitie van de base-branch `main` uit. Dit is een workflow-/branchvalidatieprobleem, geen learner-test failure. `main` blijft onaangepast; fix pas na expliciete toestemming.
 - Huidige branch-head op dit moment: `4376fd3f04e5dcf0ba8bdeceac6495afd0a25b1f`. PR #69 open/draft; geen merge of productie-Supabase-wijziging.
 - Functionele beperking blijft: geen geïsoleerde Supabase-testomgeving beschikbaar, dus echte Auth-, JWT-, PostgreSQL/RLS- en cross-device/offline-sync-E2E zijn niet aangetoond.
+
+
+## Zelfstandige feature-branch CI en vervolgcheck — 18 december 2026
+
+- Workflow is op feature-branch ingesteld om bij push op `feature/leerlingprofielen-voortgang` zelf te starten, inclusief wijzigingen aan learner-test, Supabase-config en handover.
+- Run [50172179700](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50172179700) op exacte head `41530861fddbbd9f90dc8bfdcd477c9b9ea9c71e` is **completed / success**: validate, practice-browser, admin-browser en homepage-browser alle groen. Dit is nu een branch-push run met branch-workflow, geen PR-run die alleen de base-workflow uitvoert.
+- De vorige stale-scriptcheck is hiermee niet op `main` opgelost, maar de featurebranch heeft zijn eigen groene workflow. Geen merge of productie-deploy.
+
+## Delete-flow en signup-provisioning herreview — 18 december 2026
+
+- Registratie endpoint: origin allowlist, POST-only, JSON-only, PIN-validatie, servergegenereerde code, service-role provisioning en gecontroleerde rollback zijn in de actuele bron nagelopen. Signup rate cap werkt via service-role-only RPC, advisory lock per IP-hash en maximaal 100 slots per IP-hash per uur.
+- Delete endpoint: Auth `getUser()` verifieert de Bearer-token; accounttype en profielrecord worden geverifieerd; delete-target is uitsluitend de geverifieerde Auth-user-ID. Frontend vraagt expliciete bevestiging, stopt sync-timers, wacht op lopende write chains en verwijdert daarna lokaal de accountgebonden pending queue.
+- Voortgangsrestore controleert account/session-identiteit vóór en na async stappen en behoudt lokale pending data bij sync-fouten.
+- Geen nieuwe bewezen source-level fout gevonden in deze onderdelen. Statische regressietests en browserchecks zijn geen bewijs van echte Auth/JWT/RLS/database- of multi-device/offline-E2E; die blijven open.
+- PR #69 staat open/draft. `main` en productie-Supabase zijn ongemoeid. Geen migratie of Edge Function uitgerold.
