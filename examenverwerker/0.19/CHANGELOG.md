@@ -10,6 +10,7 @@
 - De geautomatiseerde regressieset bevat nu ook het compatibiliteitspad voor de oude handmatige review-API en controleert expliciet dat alle 45 SLO-eindtermen in de AI-rubriceringsweergave zijn opgenomen.
 - Gebruik standaard een lokaal Ollama-model (Qwen3 8B), zonder verplichte betaalde API-sleutel of verzending van exameninhoud naar een externe AI-dienst. Voeg een eenmalig Windows-installatiescript toe.
 - Gebruik voor de lokale standaardconfiguratie de native Ollama-chat-API met JSON-modus en expliciet `num_ctx=16384`; de OpenAI-compatibiliteitsroute ondersteunt deze contextinstelling niet. Aangepaste externe OpenAI-compatibele providers blijven een afzonderlijke route gebruiken zonder Ollama-specifieke opties.
+- Verwerk maximaal twee examenvragen per AI-batch, zodat de vraagtekst, context, antwoordcriteria en volledige programmacatalogus met voldoende ruimte binnen het lokale contextvenster passen.
 - Bewaar fingerprints van vraag/context/CV, programma-versies en AI-model. Bij een wijziging wordt de rubricering automatisch opnieuw uitgevoerd; vorige koppelingen blijven als historie behouden.
 - Start bij het openen van de examenbibliotheek automatisch een herbeoordeling van bestaande havo- en vwo-examens zodra de AI-motor beschikbaar is; de scan wordt niet afhankelijk gemaakt van het handmatig openen van een rubriceringsscherm.
 - Start bij de eerste rubriceringssessie automatisch een herbeoordeling van bestaande havo- en vwo-examens in de lokale bibliotheek waarvoor de noodzakelijke bronstappen zijn afgerond.
