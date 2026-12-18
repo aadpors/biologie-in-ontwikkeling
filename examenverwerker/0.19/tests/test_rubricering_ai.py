@@ -276,6 +276,17 @@ class RubriceringAITests(unittest.TestCase):
             )
         self.assertNotEqual(programme_hash, changed_provider_hash)
 
+        changed_themes = small_config()
+        changed_themes["themes"].append("Ecologie en ecosystemen")
+        _, changed_themes_hash = rubricering_ai.rubricering_fingerprints(
+            changed_themes, question_payload(), []
+        )
+        self.assertNotEqual(
+            programme_hash,
+            changed_themes_hash,
+            "A changed theme taxonomy must trigger a new curriculum mapping."
+        )
+
 
     def test_invalid_or_incomplete_matches_trigger_retry_instead_of_being_dropped(self):
         valid = mapped_model_response()
