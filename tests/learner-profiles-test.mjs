@@ -49,6 +49,7 @@ assert.match(html,/queueLearnerProgressSync\(id\)/);
 assert.match(html,/const pendingKey="bioscopeLearnerPending:"\+scheduledUserId/,"Progress must be written to the account-specific local pending queue immediately when changed");
 assert.match(html,/pending\[questionId\]=queuedRow/,"Queued progress snapshot must be recoverable before the debounce timer fires");
 assert.ok(html.indexOf("pending[questionId]=queuedRow")<html.indexOf("setTimeout(()=>{learnerSyncTimers.delete(questionId)"),"Local recovery queue must be updated before delayed cloud sync");
+assert.match(html,/let pendingReadable=true;try\{pending=JSON\.parse\(localStorage\.getItem\(pendingKey\)\|\|"\{\}"\)\|\|\{\};\}catch\{learnerPendingStorageFailed=true;pendingReadable=false;\}if\(pendingReadable\)\{pending\[questionId\]=queuedRow;saveLearnerPending\(pendingKey,pending\);\}/,"Debounced progress updates must not overwrite an unreadable local pending queue");
 assert.match(html,/const scheduledUserId=learnerUserId/,"Delayed sync must capture the account that scheduled it");
 assert.match(html,/learnerUserId!==scheduledUserId/,"Delayed sync must be cancelled after an account switch");
 assert.match(html,/const learnerPersistChains=new Map\(\)/,"Progress writes must be serialized per question");
