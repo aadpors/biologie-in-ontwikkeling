@@ -1487,7 +1487,7 @@ def _is_rebuildable_context_image(relative: PurePosixPath) -> bool:
     return (
         relative.parts[:2] == ("derived", "contexts")
         and len(relative.parts) == 3
-        and bool(re.fullmatch(r"selected-context-\\d{2,}\\.png", relative.name))
+        and bool(re.fullmatch(r"selected-context-\d{2,}\.png", relative.name))
     )
 
 
