@@ -66,30 +66,25 @@ class RubriceringTests(unittest.TestCase):
             "reviewed_all_questions": True, "reviewed": True,
         })
 
-    def test_opening_exam_library_schedules_ai_recheck_when_provider_is_ready(self):
-        with (
-            patch.object(main, "ai_provider_available", return_value=True),
-            patch.object(main, "_schedule_rubricering_corpus_recheck") as schedule,
-        ):
-            response = self.client.get("/api/exams")
-        self.assertEqual(response.status_code, 200, response.text)
-        schedule.assert_called_once_with(exclude_exam_id="")
-
-    def test_opening_exam_library_does_not_schedule_recheck_without_ai_provider(self):
-        with (
-            patch.object(main, "ai_provider_available", return_value=False),
-            patch.object(main, "_schedule_rubricering_corpus_recheck") as schedule,
-        ):
+    def test_opening_exam_library_does_not_start_local_ai_rubricering(self):
+        # De lokale bibliotheek is niet langer verantwoordelijk voor
+        # curriculumrubricering. Het openen ervan mag dus geen modelcontrole
+        # of corpusbrede AI-herbeoordeling starten.
+        with patch.object(main, "_schedule_rubricering_corpus_recheck") as schedule:
             response = self.client.get("/api/exams")
         self.assertEqual(response.status_code, 200, response.text)
         schedule.assert_not_called()
 
-    def test_rubricering_is_between_relations_and_snippets(self):
+    def test_curriculum_rubricering_is_not_a_local_workflow_step(self):
         keys = [step.key for step in WORKFLOW]
-        self.assertLess(keys.index("relaties"), keys.index("rubricering"))
-        self.assertLess(keys.index("rubricering"), keys.index("snippets"))
-        self.assertIn("rubricering", STEP_BY_KEY["snippets"].requires)
-        self.assertIn("rubricering", STEP_BY_KEY["publicatie"].requires)
+        self.assertNotIn("rubricering", keys)
+        self.assertLess(keys.index("relaties"), keys.index("snippets"))
+        self.assertNotIn("rubricering", STEP_BY_KEY["snippets"].requires)
+        self.assertNotIn("rubricering", STEP_BY_KEY["publicatie"].requires)
+        self.assertIn("eindcontrole", STEP_BY_KEY["publicatie"].requires)
+        # De legacy-sleutel blijft alleen bestaan om oude databases en API-
+        # clients zonder dataverlies te kunnen uitlezen.
+        self.assertIn("rubricering", STEP_BY_KEY)
 
     def test_2027_havo_and_vwo_have_explicit_syllabus_taxonomies(self):
         for level in ("havo", "vwo"):
@@ -460,15 +455,21 @@ class RubriceringTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200, response.text)
         store_factory.assert_called_once_with(self.root)
 
-    def test_publishing_is_blocked_without_completed_rubricering(self):
+    def test_publishing_is_allowed_without_local_rubricering_after_final_review(self):
         exam_id = self.import_exam()
         main.STORE.complete_step(exam_id, "eindcontrole", {
             "questions": [{"question_number": 1, "reviewed": True}],
             "reviewed_all_questions": True, "reviewed": True,
         })
+        # De lokale workflow vereist nog steeds een volledige eindcontrole,
+        # maar wacht niet op AI-curriculumkoppelingen die ná publicatie worden
+        # aangebracht door de externe BioScope-verwerkingsstap.
         response = self.client.post(f"/api/exams/{exam_id}/publish")
-        self.assertEqual(response.status_code, 409)
-        self.assertIn("rubricering", response.text.lower())
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertTrue(response.json()["published"])
+        published = main.STORE.get_exam(exam_id)
+        self.assertTrue(published["published"])
+        self.assertNotIn("rubricering", [step.key for step in WORKFLOW])
 
     def test_legacy_rubricering_is_backfilled_for_existing_exam(self):
         exam_id = self.import_exam(year=2026, level="vwo", period=2)
