@@ -59,16 +59,59 @@ try {
     $serverReady = $false
 }
 if (-not $serverReady) {
-    Write-Host "Lokale AI-server starten..."
-    Start-Process -FilePath $ollamaPath -ArgumentList "serve" -WindowStyle Hidden
-    for ($attempt = 0; $attempt -lt 30; $attempt++) {
-        Start-Sleep -Seconds 2
+    # De huidige Windows-installatie gebruikt de aparte achtergrondapp als
+    # standaardstarter. Dit is dezelfde route die de Ollama-CLI zelf gebruikt.
+    $ollamaAppCandidates = @()
+    if ($ollamaPath) {
+        $ollamaAppCandidates += Join-Path (Split-Path -Parent $ollamaPath) "ollama app.exe"
+    }
+    $ollamaAppCandidates += @(
+        (Join-Path $env:LOCALAPPDATA "Programs\Ollama\ollama app.exe"),
+        (Join-Path $env:LOCALAPPDATA "Ollama\ollama app.exe")
+    )
+    $ollamaAppPath = $ollamaAppCandidates |
+        Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) } |
+        Select-Object -First 1
+
+    if ($ollamaAppPath) {
+        Write-Host "Ollama-achtergrondapp starten..."
         try {
-            $serverTags = Invoke-RestMethod -Uri "http://127.0.0.1:11434/api/tags" -TimeoutSec 3
-            $serverReady = $true
-            break
+            Start-Process -FilePath $ollamaAppPath -ArgumentList @("--hide", "--fast-startup") -WindowStyle Hidden
         } catch {
-            $serverReady = $false
+            Write-Warning "De Ollama-achtergrondapp kon niet worden gestart: $($_.Exception.Message)"
+        }
+
+        # Geef de desktopapp maximaal 20 seconden om de lokale API te starten.
+        for ($attempt = 0; $attempt -lt 10; $attempt++) {
+            Start-Sleep -Seconds 2
+            try {
+                $serverTags = Invoke-RestMethod -Uri "http://127.0.0.1:11434/api/tags" -TimeoutSec 3
+                $serverReady = $true
+                break
+            } catch {
+                $serverReady = $false
+            }
+        }
+    }
+
+    # CLI-terugvalroute voor oudere of standalone-installaties zonder app.exe,
+    # of wanneer de achtergrondapp de server niet binnen de wachttijd start.
+    if (-not $serverReady) {
+        Write-Host "Ollama-server via de CLI starten..."
+        try {
+            Start-Process -FilePath $ollamaPath -ArgumentList "serve" -WindowStyle Hidden
+        } catch {
+            Write-Warning "De Ollama CLI-server kon niet worden gestart: $($_.Exception.Message)"
+        }
+        for ($attempt = 0; $attempt -lt 20; $attempt++) {
+            Start-Sleep -Seconds 2
+            try {
+                $serverTags = Invoke-RestMethod -Uri "http://127.0.0.1:11434/api/tags" -TimeoutSec 3
+                $serverReady = $true
+                break
+            } catch {
+                $serverReady = $false
+            }
         }
     }
 }
