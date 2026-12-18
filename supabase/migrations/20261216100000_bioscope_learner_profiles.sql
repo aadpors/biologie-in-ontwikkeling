@@ -11,6 +11,9 @@ create table if not exists bioscope_private.learner_signup_attempts (
 );
 create index if not exists learner_signup_attempts_ip_created_idx
   on bioscope_private.learner_signup_attempts(ip_hash, created_at desc);
+-- The hourly signup RPC prunes expired rows on every request; support that global cleanup efficiently.
+create index if not exists learner_signup_attempts_created_at_idx
+  on bioscope_private.learner_signup_attempts(created_at);
 revoke all on bioscope_private.learner_signup_attempts from public, anon, authenticated;
 grant select, insert, delete on bioscope_private.learner_signup_attempts to service_role;
 grant usage, select on sequence bioscope_private.learner_signup_attempts_id_seq to service_role;
