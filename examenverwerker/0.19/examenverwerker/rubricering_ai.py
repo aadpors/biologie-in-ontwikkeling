@@ -187,24 +187,48 @@ def _build_question(question, answer, context_map):
 def _normalise_current(raw, framework, themes, number):
     if not isinstance(raw, list):
         raise RubriceringAIError(f"Vraag {number}: actuele koppelingen ontbreken.")
+    if len(raw) > 5:
+        raise RubriceringAIError(f"Vraag {number}: de AI heeft meer dan vijf actuele eindtermen voorgesteld.")
     terms = {str(x.get("code")): x for x in framework.get("endterms", [])
              if isinstance(x, dict) and x.get("code")}
     clean, seen = [], set()
-    for item in raw[:5]:
+    for index, item in enumerate(raw, start=1):
         if not isinstance(item, dict):
-            continue
+            raise RubriceringAIError(
+                f"Vraag {number}: actuele koppeling {index} heeft geen geldig objectformaat."
+            )
         code = str(item.get("code") or "").strip()
         term = terms.get(code)
+        if not term:
+            raise RubriceringAIError(
+                f"Vraag {number}: de AI gebruikte een onbekende actuele eindtermcode '{code}'."
+            )
+        if code in seen:
+            raise RubriceringAIError(
+                f"Vraag {number}: actuele eindtermcode '{code}' komt dubbel voor."
+            )
         concept = str(item.get("concept") or "").strip()
+        if concept not in set(term.get("concepts", [])):
+            raise RubriceringAIError(
+                f"Vraag {number}: concept '{concept}' hoort niet bij actuele eindterm '{code}'."
+            )
         theme = str(item.get("theme") or "").strip()
-        reason = str(item.get("rationale") or "").strip()
-        evidence = str(item.get("evidence") or "").strip()
-        if not term or code in seen or concept not in set(term.get("concepts", [])):
-            continue
         if theme not in set(themes):
             theme = str(term.get("suggestedTheme") or "")
-        if theme not in set(themes) or len(reason) < 15 or len(evidence) < 3:
-            continue
+        if theme not in set(themes):
+            raise RubriceringAIError(
+                f"Vraag {number}: actuele eindterm '{code}' heeft geen geldig thema."
+            )
+        reason = str(item.get("rationale") or "").strip()
+        evidence = str(item.get("evidence") or "").strip()
+        if len(reason) < 15:
+            raise RubriceringAIError(
+                f"Vraag {number}: actuele eindterm '{code}' mist inhoudelijke onderbouwing."
+            )
+        if len(evidence) < 3:
+            raise RubriceringAIError(
+                f"Vraag {number}: actuele eindterm '{code}' mist concreet vraagbewijs."
+            )
         try:
             confidence = max(0.0, min(1.0, float(item.get("confidence", 0))))
         except (TypeError, ValueError):
@@ -221,18 +245,36 @@ def _normalise_current(raw, framework, themes, number):
 def _normalise_future(raw, framework, number):
     if not isinstance(raw, list):
         raise RubriceringAIError(f"Vraag {number}: toekomstige koppelingen ontbreken.")
+    if len(raw) > 5:
+        raise RubriceringAIError(f"Vraag {number}: de AI heeft meer dan vijf toekomstige eindtermen voorgesteld.")
     terms = {str(x.get("id")): x for x in framework.get("endterms", [])
              if isinstance(x, dict) and x.get("id")}
     clean, seen = [], set()
-    for item in raw[:5]:
+    for index, item in enumerate(raw, start=1):
         if not isinstance(item, dict):
-            continue
+            raise RubriceringAIError(
+                f"Vraag {number}: toekomstige koppeling {index} heeft geen geldig objectformaat."
+            )
         identifier = str(item.get("id") or "").strip()
         term = terms.get(identifier)
+        if not term:
+            raise RubriceringAIError(
+                f"Vraag {number}: de AI gebruikte een onbekende toekomstige eindterm '{identifier}'."
+            )
+        if identifier in seen:
+            raise RubriceringAIError(
+                f"Vraag {number}: toekomstige eindterm '{identifier}' komt dubbel voor."
+            )
         reason = str(item.get("rationale") or "").strip()
         evidence = str(item.get("evidence") or "").strip()
-        if not term or identifier in seen or len(reason) < 15 or len(evidence) < 3:
-            continue
+        if len(reason) < 15:
+            raise RubriceringAIError(
+                f"Vraag {number}: toekomstige eindterm '{identifier}' mist inhoudelijke onderbouwing."
+            )
+        if len(evidence) < 3:
+            raise RubriceringAIError(
+                f"Vraag {number}: toekomstige eindterm '{identifier}' mist concreet vraagbewijs."
+            )
         try:
             confidence = max(0.0, min(1.0, float(item.get("confidence", 0))))
         except (TypeError, ValueError):
@@ -245,7 +287,6 @@ def _normalise_future(raw, framework, number):
         })
         seen.add(identifier)
     return clean
-
 
 def _messages(batch, current, future, themes):
     user = {
