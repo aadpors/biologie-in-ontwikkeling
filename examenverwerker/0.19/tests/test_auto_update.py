@@ -148,10 +148,15 @@ class AutomaticUpdateTests(unittest.TestCase):
             "README.md",
             "rubricering-taxonomy.json",
             "rubricering-legacy-2023-2026.json",
-            "setup-ai-rubricering.ps1",
         ):
             with self.subTest(path=path):
                 self.assertTrue(_is_managed_program_file(path))
+
+    def test_obsolete_local_ai_bootstrap_is_not_a_managed_program_file(self):
+        # De lokale workflow voert geen AI-rubricering meer uit. Oude installaties
+        # mogen een achtergebleven setupscript houden, maar de updater hoeft het
+        # niet meer te verspreiden of als programmabestand te beheren.
+        self.assertFalse(_is_managed_program_file("setup-ai-rubricering.ps1"))
 
     def test_local_data_and_secrets_are_never_updated(self):
         for path in (
