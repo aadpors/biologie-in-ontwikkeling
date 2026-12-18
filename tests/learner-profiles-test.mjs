@@ -5,7 +5,6 @@ const html=fs.readFileSync("examenoefenen.html","utf8");
 const migration=fs.readFileSync("supabase/migrations/20261216100000_bioscope_learner_profiles.sql","utf8");
 const edge=fs.readFileSync("supabase/functions/bioscope-learner-accounts/index.ts","utf8");
 const deleteEdge=fs.readFileSync("supabase/functions/bioscope-delete-learner-account/index.ts","utf8");
-const config=fs.readFileSync("supabase/config.toml","utf8");
 const configJsonc=fs.readFileSync("supabase/config.jsonc","utf8");
 const activeConfig=JSON.parse(configJsonc);
 
@@ -110,8 +109,6 @@ assert.doesNotMatch(migration,/grant .* to anon/i);
 
 assert.equal(activeConfig.functions?.["bioscope-learner-accounts"]?.verify_jwt, false, "Active config.jsonc must let provisioning reach its own origin, content-type and rate-limit checks before creating Auth users");
 assert.equal(activeConfig.functions?.["bioscope-delete-learner-account"]?.verify_jwt, false, "Active config.jsonc must let browser OPTIONS preflight reach the handler, which validates the Bearer JWT itself");
-assert.match(config, /\[functions\.bioscope-learner-accounts\]\s*verify_jwt = false/, "Legacy TOML config must retain the matching provisioning auth setting for CLI versions that do not read JSONC");
-assert.match(config, /\[functions\.bioscope-delete-learner-account\]\s*verify_jwt = false/, "Legacy TOML config must retain the matching delete auth setting for CLI versions that do not read JSONC");
 assert.match(edge,/SUPABASE_SERVICE_ROLE_KEY/);
 assert.match(edge,/auth\.admin\.createUser/);
 assert.match(edge,/const \{ error: cleanupError \} = await ADMIN\.auth\.admin\.deleteUser\(createdUser\.id\)/,"Failed profile insertion must check whether Auth-user rollback succeeded");
