@@ -271297,7 +271297,405 @@
       ],
       "steps": {
         "antwoorden": {
-          "status": "pending"
+          "status": "complete",
+          "evidence": {
+            "questions": [
+              {
+                "question_number": 1,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 2,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 3,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n   Dit schot voorkomt dat het fibrilleren van de boezems doorgegeven\nwordt aan de kamers, die anders ook zouden gaan fibrilleren.\nSamentrekking van de kamers gebeurt alleen als via de AV-knoop\nimpulsen doorgegeven worden.\n  Door het niet-geleidende tussenschot gaan impulsen van de\nboezemspieren niet door naar de kamerspieren. Alleen de AV-knoop\ngeeft impulsen door, maar die is te traag om elke impuls uit de\nboezems door te geven. Daarom leiden alleen sommige impulsen tot\nkamersystole.\nUit het antwoord moet blijken dat\n•   dankzij het tussenschot alleen impulsen worden doorgegeven aan de\nkamers via de AV-knoop / door het bindweefsel wordt voorkomen dat\nalle impulsen van de boezems worden doorgegeven aan de kamers       1\n•   de kamerspier / het kamerspierweefsel samentrekt door impulsen\nvanuit de AV-knoop (en dit systeem is intact)                          1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 4,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  De expressie van een ander gen kan verstoord worden.\n  De hartspiercel kan een bepaald eiwit niet meer maken.\nOpmerking\nAls de kandidaat antwoordt dat het transgen mogelijk niet tot expressie\nkomt, geen scorepunt toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 5,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 6,
+                "answer_kind": "open",
+                "answer_text": "als defibrillator          als pacemaker\n1   (duur lichtflits)                 lang                     kort\n2   (te belichten gebied)           groot                     klein",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 7,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n   Visjes die snel groot worden, zijn ook snel te groot voor bepaalde\npredatoren (waardoor de overlevingskans groter is).\n  Naarmate de larven groter worden, komt er steeds meer voedsel (ook\ngrotere prooidieren) beschikbaar (waardoor de kans groter is om te\noverleven).\n   Snelle groeiers kunnen concurrenten beter wegjagen en hebben\ndaardoor meer voedsel om te groeien.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 8,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 9,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 10,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 11,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   door het (co)transport van Cl– met Na+ (en K+) de cel in, de\nCl–-concentratie in de cel hoog is / het cytoplasma negatief geladen is     1\n•   Cl– door het concentratieverschil/ladingsverschil (door de\nchloridekanaaltjes) de cel uit diffundeert                              1\n•   het concentratieverschil van Na+ in stand wordt gehouden door de\nNa-K-pomp die energie/ATP verbruikt                                1",
+                "cv_max_points": 3,
+                "opgaven_max_points": 3,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 12,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat er voor het actief transport / het\nionentransport / de Na-K-pomp veel ATP/energie/dissimilatie nodig is.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 13,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   (door microvilli) het membraanoppervlak sterk vergroot is               1\n•   (waardoor) er meer/sneller ionen/zouten/stoffen (vanuit het zoete water\nde cel in) getransporteerd kunnen worden / (waardoor) er meer\ntransportenzymen (tegelijk werkzaam) zijn                            1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 14,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   (kleine schommelingen opgevangen worden doordat) de activiteit van\nde Na-K-pompen/ionenpompen verandert / de activiteit van het\nzouttransport kan variëren                                         1\n•    (bij grote overgangen) het ene MR-celtype moet overgaan in het\nandere MR-celtype / andere transporteiwitten moeten worden\nbijgemaakt / de juiste MR-cellen (uit stamcellen) gevormd worden (en\ndat vergt tijd)                                                    1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 15,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  De vismigratierivier heeft een constante lokstroom (en is dus\nmakkelijker te vinden dan een sluis).\n   In de vismigratierivier is acclimatisatie aan zoet water mogelijk (in een\nsluis niet).\n  Het verblijf in de sluis is onveiliger doordat er geen schuilgelegenheid\nis voor de vissen.\nOpmerking\nAls de kandidaat alleen antwoordt dat de sluizen onnatuurlijk of\nonaantrekkelijk zijn in vergelijking met de vismigratierivier, geen scorepunt\ntoekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 16,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n   Dankzij de endopeptidasen zijn er meer uiteinden van peptideketens\nvoor de exopeptidasen.\n  Er ontstaan sneller uiteinden van peptideketens.\n   L. bulgaricus creëert substraat voor S. thermophilus.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 17,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  De eiwitten uit de melk zijn deels al omgezet in aminozuren.\n  De melk is deels al verteerd door enzymen van de bacteriën.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 18,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 19,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 20,
+                "answer_kind": "gesloten",
+                "answer_text": "1. wel\n2. wel\n3. niet",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 21,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  Door de infecterende fagen is er een selectiedruk op de bacteriën,\nzodat alleen bacteriën met mutaties die hen bestand maken tegen de\nfaaginfectie, zich vermenigvuldigen. Door het resistent worden van\nbacteriën ontstaat er een selectiedruk voor de fagen waarbij alleen\nfagen vermenigvuldigd worden die niet door het immuunsysteem\nworden herkend.\n  De fagen proberen bacteriën te infecteren om zich te\nvermenigvuldigen, maar de bacteriën verkrijgen steeds meer spacers\nom fagen te bestrijden en zo te kunnen overleven. Door mutaties\nveranderen de fagen, waardoor ze toch bacteriën kunnen blijven\ninfecteren.\nUit het antwoord moet blijken dat door selectiedruk\n•   bacteriën overblijven die immuniteit/resistentie hebben verworven\ntegen de fagen                                                   1\n•   fagen overblijven die (door mutaties) niet worden herkend door\nbacteriën / die (door mutaties) bacteriën kunnen infecteren              1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 22,
+                "answer_kind": "open",
+                "answer_text": "1  CRISPR(-Cas)-locus / CRISPR-gen(en) / (faag-)spacer(s)\n2  DNA/chromosoom (van de bacterie)\n3   donor-spacer(s) / CRISPR-gen(en) / (faag-)spacer(s)\n4  plasmide\nindien vier nummers correct                                           2\nindien drie of twee nummers correct                                     1\nindien minder dan twee nummers correct                                0\n\nOpmerkingen\n   Als de kandidaat bij (deel) 3 CRISPR(-Cas)-locus noteert, dit niet goed rekenen.\n   Als de kandidaat bij 1 en/of 3 CRISPR-DNA noteert, dit goed rekenen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 23,
+                "answer_kind": "gesloten",
+                "answer_text": "1. wel\n2. wel\n3. wel",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 24,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   pootaardappels door ongeslachtelijke voortplanting ontstaan / klonen\nzijn / genotypisch gelijk zijn / dezelfde erfelijke eigenschappen hebben    1\n•   (de aardappels toch kunnen verschillen door) lokale milieufactoren (of\neen voorbeeld daarvan) / mutaties                                   1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 25,
+                "answer_kind": "handmatig",
+                "answer_text": "voorbeelden van een juist antwoord:\n  Iemand van 80 kilo moet dan 80 x 2,5 = 200 mg solanine\nbinnenkrijgen, dat is 20 keer de maximale hoeveelheid in 100 gram\n(geschilde) aardappels. Dus dan moet je minstens 40 aardappels eten\nvoor een solaninevergiftiging. Dat zijn wel heel veel aardappels, maar\nmisschien zou het een keer kunnen gebeuren.\n  80 x 2,5 = 200 mg solanine. Als die persoon 2 kg aardappels eet, zit\ndaarin 200 mg solanine en wordt hij mogelijk vergiftigd. Zo veel\naardappels eet je nooit op een dag, dus weinig kans op\nsolaninevergiftiging.\n•   voor een juiste berekening van de giftige dosis solanine met\nvermelding van de eenheid                                         1\n•   voor een daarbij passende juiste berekening van de (risicovolle te\neten) hoeveelheid aardappels en een daaruit volgende conclusie         1\n\nOpmerkingen\n   Als de kandidaat uitgaat van het niet goed wegsnijden van groene delen of van het\n   door koken/bakken/frituren van de aardappels verminderen van het solaninegehalte,\n    het tweede scorepunt niet toekennen.\n   Als de kandidaat een juiste berekening maakt van de hoeveelheid solanine in een\n   bepaalde hoeveelheid aardappels, en een daarbij passende conclusie geeft, het\n   tweede scorepunt toekennen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 26,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 27,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   de verhouding RR : Rr : rr = 1 : 4 : 1                                 1\n•   de kans (op PVS-resistentie (rrrr) is 1/6 x 1/6 ) = 1/36 / 0,028 / 2,8%      1\nOpmerking\nAls de kandidaat met een verkeerde kans op rr een juiste berekening\nmaakt van de kans op rrrr, het tweede scorepunt toekennen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 28,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   (door kruisbestuiving) een grotere genetische diversiteit in de populatie\nontstaat/blijft (dan bij zelfbestuiving)                                 1\n•   (daardoor) de kans groter is dat bij veranderende omstandigheden\nindividuen overleven / dat combinaties ontstaan die meer voordeel\nopleveren                                                       1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 29,
+                "answer_kind": "handmatig",
+                "answer_text": "voorbeeld van een juist antwoord:\n•   voor een kruisingstabel met de juiste verhouding van genotypen in de\nF1 met daarin juist aangegeven welk deel kan zelfbestuiven             1\n•   voor een kruisingstabel met de juiste verhouding van genotypen in de\nF2 met daarin juist aangegeven welk deel kan zelfbestuiven             1\n\nOpmerkingen\n  Aan twee juiste kruisingstabellen zonder aanduiding of met een onjuiste aanduiding\n   van de verdeling van fenotypen, in totaal 1 scorepunt toekennen.\n   Als de kandidaat een inhoudelijk juist antwoord geeft zonder twee kruisingstabellen\n    te gebruiken, in totaal 1 scorepunt toekennen.\n   Als de kandidaat op een andere manier duidelijk aangeeft bij de kruisingstabel\n   welke genotypen kunnen zelfbestuiven, dit niet fout rekenen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 30,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  Zaden zijn kleiner, dus makkelijker te transporteren.\n  Het zaaien van zaad is makkelijker dan het poten van aardappels.\n  Zaden zijn minder gevoelig voor schimmels en daardoor beter te\nbewaren.\nOpmerkingen\n   Als de kandidaat antwoordt dat zaden kleiner zijn (dan pootaardappels)\nzonder het voordeel hiervan te benoemen, geen scorepunt toekennen.\n   Als de kandidaat antwoordt dat bij gebruik van zaden de genetische\ndiversiteit van de aardappelplanten groter is, het scorepunt toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 31,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  De opbrengst per hectare is in 2015 juist kleiner (36.249 kg/ha tegen\n37.772 kg/ha in 2010; dat zou juist wijzen op een lagere productiviteit).\n   Productiviteit gaat over vastgelegde energie en opbrengst gaat over\nhet gewicht van de geoogste knollen (en je weet niet zeker of die gelijk\nopgaan).\n  Opbrengst is natgewicht, productiviteit gaat over drooggewicht (het\nwatergehalte van aardappels kan van jaar tot jaar verschillen).",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 32,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   energie verloren gaat bij de schakel van producenten/planten naar\nconsumenten/dieren / bij iedere schakel in de voedselketen             1\n•   de productie van plantaardige eiwitten (daardoor) minder\ngrondstoffen/grondgebruik vergt (dan de productie van dezelfde\nhoeveelheid dierlijke eiwitten)                                       1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 33,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   de larven niet besmet zijn / de kans dat nimfen besmet zijn met de\nborreliabacterie groter is dan de kans dat een larve besmet is            1\n•   er veel meer nimfen zijn dan adulten (en de kans om door een nimf\ngebeten te worden dus veel groter is)                                1\nOpmerking\nAls de kandidaat antwoordt dat nimfen minder opvallen, of korter bloed\nhoeven te zuigen, en daardoor tijdens hun maaltijd minder gestoord\nworden dan adulten, het tweede scorepunt toekennen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 34,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat alleen de vrouwtjes eitjes leggen (en\ndaar bloed voor nodig hebben) / dat de mannetjes geen eitjes leggen (en\ndaarvoor dus geen bloed nodig hebben).\nOpmerking\nAls de kandidaat antwoordt dat een adult mannetje vooral op een gastheer\n(mens) kruipt om er te kunnen paren, het scorepunt toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 35,
+                "answer_kind": "gesloten",
+                "answer_text": "1. niet\n2. niet\n3. wel",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 36,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 37,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 38,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist argument:\n  Beide organismen hebben voordeel van deze relatie.\n  De nematode kan zich voeden met de bacteriën en de bacteriën\nworden door de nematode verspreid.\n•   voor een juist argument                                            1\n•   voor predatie / predator-prooi-relatie / voedselrelatie                   1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 39,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  de schapen insmeren met insecticide (zodat alle teken die ze ‘vangen’\ngedood worden)\n  De aangelokte teken op de schapen moeten dagelijks verwijderd\nworden.\nUit het antwoord moet blijken dat de teken niet de kans mogen krijgen om\nin dat gebied weer een nieuwe gastheer op te zoeken.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              }
+            ],
+            "reviewed_count": 39,
+            "reviewed_all_questions": true,
+            "cv_sha256": "fd29d19996d559781def0eebbb2142be0e74a8770ed63b48b96e37804f0a98e7",
+            "reviewed": true
+          }
         },
         "cv_aanvulling": {
           "status": "complete",
@@ -293251,8 +293649,9 @@
           }
         }
       },
-      "reviewed_step_count": 11,
+      "reviewed_step_count": 12,
       "reviewed_steps": [
+        "antwoorden",
         "cv_aanvulling",
         "cv_fragments",
         "cv_starts",
