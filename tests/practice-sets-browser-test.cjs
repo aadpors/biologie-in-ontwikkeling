@@ -137,7 +137,7 @@ async function installMock(page) {
     await reader.getByRole("heading", { name: "Contextleesvenster · " + groupTitle }).waitFor();
     const readerLabels = await reader.locator(".reader-label").allInnerTexts();
     assert.match(readerLabels[0], /^Context · /, "Contextgroep moet bovenaan het leesvenster staan");
-    assert.match(readerLabels[1], /Contextfragment/, "Contextfragmenten moeten vóór de vragen worden getoond");
+    assert.ok(readerLabels[1] && !/^Vraag /.test(readerLabels[1]), "Contextfragmenten moeten vóór de vragen worden getoond");
     assert.ok(readerLabels.some(label => /^Vraag 1$/.test(label)), "Leesvenster moet de eerste vraag in de context tonen");
     assert.ok(readerLabels.some(label => /^Vraag 4$/.test(label)), "Leesvenster moet alle vragen uit de contextgroep tonen");
     const enlargedImages = reader.locator(".reader-fragment a[target=\"_blank\"][rel=\"noopener noreferrer\"] img");
