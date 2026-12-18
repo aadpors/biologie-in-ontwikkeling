@@ -1032,6 +1032,7 @@ async function renderRubricStage() {
       '<p class="muted">Model: ' + escapeHtml(result.ai_model || 'lokale AI') +
       ' · Revisie: ' + escapeHtml(result.ai_revision || '') +
       ' · Uitgevoerd: ' + escapeHtml(result.generated_at || '') + '</p>' +
+      '<p class="muted">De confidence is een inschatting van het model en geen gekalibreerde statistische kans.</p>' +
       '<div class="rubric-question-list">' + cards + '</div>' +
       '<div class="review-actions"><button class="primary" id="continueAfterAiRubricering" type="button">Doorgaan naar volgende stap</button></div>' +
       '<p class="muted">De volledige analyse, onderbouwingen en gebruikte programma-identiteiten zijn bij het examen opgeslagen. Bij gewijzigde broninformatie of eindtermen wordt de analyse automatisch opnieuw uitgevoerd.</p>';
