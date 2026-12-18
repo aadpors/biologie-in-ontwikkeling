@@ -1999,214 +1999,367 @@
         "intended_effective_from": "na vaststelling door OCW; invoeringsdatum nog niet vastgesteld",
         "source": "SLO, Conceptexamenprogramma biologie havo, versie 2 (31 maart 2026)",
         "source_url": "https://www.slo.nl/publish/pages/22459/conceptexamenprogramma-biologie-havo-versie-2.pdf",
-        "note": "Conceptversie 2; wordt beproefd en kan nog wijzigen. Alleen CE- en SE-CE-eindtermen zijn opgenomen omdat de bronexamens centrale examens zijn.",
+        "note": "SLO-conceptversie 2; dit is een integrale keuzelijst met alle 45 eindtermen van het programma, ongeacht de huidige verdeling tussen schoolexamen en centraal examen. Die verdeling wordt niet gebruikt om eindtermen uit te sluiten.",
         "endterms": [
+          {
+            "id": "ET1",
+            "number": 1,
+            "subdomain_code": "A",
+            "subdomain": "Aard van de natuurwetenschappen en technologie",
+            "title": "De leerling verkent de aard van biologie.",
+            "label": "ET1 · De leerling verkent de aard van biologie. (A · Aard van de natuurwetenschappen en technologie)"
+          },
+          {
+            "id": "ET2",
+            "number": 2,
+            "subdomain_code": "A",
+            "subdomain": "Aard van de natuurwetenschappen en technologie",
+            "title": "De leerling toont inzicht in de totstandkoming en de gevolgen van de inzet van technologie.",
+            "label": "ET2 · De leerling toont inzicht in de totstandkoming en de gevolgen van de inzet van technologie. (A · Aard van de natuurwetenschappen en technologie)"
+          },
+          {
+            "id": "ET3",
+            "number": 3,
+            "subdomain_code": "A",
+            "subdomain": "Aard van de natuurwetenschappen en technologie",
+            "title": "De leerling toont inzicht in de totstandkoming en betrouwbaarheid van wetenschappelijke kennis.",
+            "label": "ET3 · De leerling toont inzicht in de totstandkoming en betrouwbaarheid van wetenschappelijke kennis. (A · Aard van de natuurwetenschappen en technologie)"
+          },
+          {
+            "id": "ET4",
+            "number": 4,
+            "subdomain_code": "A",
+            "subdomain": "Aard van de natuurwetenschappen en technologie",
+            "title": "De leerling beschrijft hoe natuurwetenschap en technologie worden beïnvloed.",
+            "label": "ET4 · De leerling beschrijft hoe natuurwetenschap en technologie worden beïnvloed. (A · Aard van de natuurwetenschappen en technologie)"
+          },
+          {
+            "id": "ET5",
+            "number": 5,
+            "subdomain_code": "B1",
+            "subdomain": "Biodiversiteit en verbondenheid van leven",
+            "title": "De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen.",
+            "label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)"
+          },
+          {
+            "id": "ET6",
+            "number": 6,
+            "subdomain_code": "B1",
+            "subdomain": "Biodiversiteit en verbondenheid van leven",
+            "title": "De leerling toont inzicht in hoe ecosystemen kunnen veranderen in de tijd.",
+            "label": "ET6 · De leerling toont inzicht in hoe ecosystemen kunnen veranderen in de tijd. (B1 · Biodiversiteit en verbondenheid van leven)"
+          },
+          {
+            "id": "ET7",
+            "number": 7,
+            "subdomain_code": "B1",
+            "subdomain": "Biodiversiteit en verbondenheid van leven",
+            "title": "De leerling redeneert over de verscheidenheid, ordening en verwantschap van soorten en de ontwikkeling van het leven.",
+            "label": "ET7 · De leerling redeneert over de verscheidenheid, ordening en verwantschap van soorten en de ontwikkeling van het leven. (B1 · Biodiversiteit en verbondenheid van leven)"
+          },
           {
             "id": "ET8",
             "number": 8,
             "subdomain_code": "B2",
             "subdomain": "Cellen en meercellige organismen",
-            "allocation": "CE",
             "title": "De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme.",
-            "label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · CE)"
+            "label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)"
           },
           {
             "id": "ET9",
             "number": 9,
             "subdomain_code": "B2",
             "subdomain": "Cellen en meercellige organismen",
-            "allocation": "CE",
             "title": "De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme.",
-            "label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B2 · CE)"
+            "label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)"
+          },
+          {
+            "id": "ET10",
+            "number": 10,
+            "subdomain_code": "B3",
+            "subdomain": "Cellen en meercellige organismen",
+            "title": "De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme.",
+            "label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)"
+          },
+          {
+            "id": "ET11",
+            "number": 11,
+            "subdomain_code": "B3",
+            "subdomain": "Cellen en meercellige organismen",
+            "title": "De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme.",
+            "label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)"
+          },
+          {
+            "id": "ET12",
+            "number": 12,
+            "subdomain_code": "B4",
+            "subdomain": "Erfelijkheid en voortbestaan van leven",
+            "title": "De leerling toont inzicht in reproductie van virussen en organismen.",
+            "label": "ET12 · De leerling toont inzicht in reproductie van virussen en organismen. (B4 · Erfelijkheid en voortbestaan van leven)"
           },
           {
             "id": "ET13",
             "number": 13,
             "subdomain_code": "B5",
             "subdomain": "Erfelijkheid en voortbestaan van leven",
-            "allocation": "CE",
             "title": "De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen.",
-            "label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · CE)"
+            "label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven)"
           },
           {
             "id": "ET14",
             "number": 14,
             "subdomain_code": "B5",
             "subdomain": "Erfelijkheid en voortbestaan van leven",
-            "allocation": "CE",
             "title": "De leerling toont inzicht in de relatie tussen het verloop van de celcyclus en het doorgeven van erfelijk materiaal naar de volgende generatie van cellen en nakomelingen.",
-            "label": "ET14 · De leerling toont inzicht in de relatie tussen het verloop van de celcyclus en het doorgeven van erfelijk materiaal naar de volgende generatie van cellen en nakomelingen. (B5 · CE)"
+            "label": "ET14 · De leerling toont inzicht in de relatie tussen het verloop van de celcyclus en het doorgeven van erfelijk materiaal naar de volgende generatie van cellen en nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven)"
           },
           {
             "id": "ET15",
             "number": 15,
             "subdomain_code": "B5",
             "subdomain": "Erfelijkheid en voortbestaan van leven",
-            "allocation": "CE",
             "title": "De leerling toont inzicht in evolutionaire processen.",
-            "label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B5 · CE)"
+            "label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B5 · Erfelijkheid en voortbestaan van leven)"
           },
           {
             "id": "ET16",
             "number": 16,
             "subdomain_code": "B6",
             "subdomain": "Reageren op veranderingen",
-            "allocation": "SE-CE",
             "title": "De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens.",
-            "label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · SE-CE)"
+            "label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)"
+          },
+          {
+            "id": "ET17",
+            "number": 17,
+            "subdomain_code": "B7",
+            "subdomain": "Reageren op veranderingen",
+            "title": "De leerling toont inzicht in de relatie tussen gedrag en het in stand houden van een organisme.",
+            "label": "ET17 · De leerling toont inzicht in de relatie tussen gedrag en het in stand houden van een organisme. (B7 · Reageren op veranderingen)"
           },
           {
             "id": "ET18",
             "number": 18,
             "subdomain_code": "B8",
             "subdomain": "Reageren op veranderingen",
-            "allocation": "CE",
             "title": "De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme.",
-            "label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B8 · CE)"
+            "label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)"
           },
           {
             "id": "ET19",
             "number": 19,
             "subdomain_code": "B8",
             "subdomain": "Reageren op veranderingen",
-            "allocation": "CE",
             "title": "De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme.",
-            "label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B8 · CE)"
+            "label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)"
           },
           {
             "id": "ET20",
             "number": 20,
             "subdomain_code": "C",
             "subdomain": "Denkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling redeneert met patronen.",
-            "label": "ET20 · De leerling redeneert met patronen. (C · SE-CE)"
+            "label": "ET20 · De leerling redeneert met patronen. (C · Denkwijzen)"
           },
           {
             "id": "ET21",
             "number": 21,
             "subdomain_code": "C",
             "subdomain": "Denkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling redeneert met oorzaak-gevolgrelaties.",
-            "label": "ET21 · De leerling redeneert met oorzaak-gevolgrelaties. (C · SE-CE)"
+            "label": "ET21 · De leerling redeneert met oorzaak-gevolgrelaties. (C · Denkwijzen)"
           },
           {
             "id": "ET22",
             "number": 22,
             "subdomain_code": "C",
             "subdomain": "Denkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling redeneert met schaal, verhouding en hoeveelheid.",
-            "label": "ET22 · De leerling redeneert met schaal, verhouding en hoeveelheid. (C · SE-CE)"
+            "label": "ET22 · De leerling redeneert met schaal, verhouding en hoeveelheid. (C · Denkwijzen)"
           },
           {
             "id": "ET23",
             "number": 23,
             "subdomain_code": "C",
             "subdomain": "Denkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling redeneert met systemen.",
-            "label": "ET23 · De leerling redeneert met systemen. (C · SE-CE)"
+            "label": "ET23 · De leerling redeneert met systemen. (C · Denkwijzen)"
           },
           {
             "id": "ET24",
             "number": 24,
             "subdomain_code": "C",
             "subdomain": "Denkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling redeneert met behoud, kringlopen en transport.",
-            "label": "ET24 · De leerling redeneert met behoud, kringlopen en transport. (C · SE-CE)"
+            "label": "ET24 · De leerling redeneert met behoud, kringlopen en transport. (C · Denkwijzen)"
           },
           {
             "id": "ET25",
             "number": 25,
             "subdomain_code": "C",
             "subdomain": "Denkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling redeneert met de relaties tussen structuur, eigenschap en functie.",
-            "label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · SE-CE)"
+            "label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)"
           },
           {
             "id": "ET26",
             "number": 26,
             "subdomain_code": "C",
             "subdomain": "Denkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling redeneert met stabiliteit en verandering.",
-            "label": "ET26 · De leerling redeneert met stabiliteit en verandering. (C · SE-CE)"
+            "label": "ET26 · De leerling redeneert met stabiliteit en verandering. (C · Denkwijzen)"
           },
           {
             "id": "ET27",
             "number": 27,
             "subdomain_code": "C",
             "subdomain": "Denkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling redeneert vanuit een evolutionair perspectief over biologische verschijnselen.",
-            "label": "ET27 · De leerling redeneert vanuit een evolutionair perspectief over biologische verschijnselen. (C · SE-CE)"
+            "label": "ET27 · De leerling redeneert vanuit een evolutionair perspectief over biologische verschijnselen. (C · Denkwijzen)"
+          },
+          {
+            "id": "ET28",
+            "number": 28,
+            "subdomain_code": "D1",
+            "subdomain": "Vraagstukken",
+            "title": "De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met gezondheid.",
+            "label": "ET28 · De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met gezondheid. (D1 · Vraagstukken)"
+          },
+          {
+            "id": "ET29",
+            "number": 29,
+            "subdomain_code": "D1",
+            "subdomain": "Vraagstukken",
+            "title": "De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met voedselproductie.",
+            "label": "ET29 · De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met voedselproductie. (D1 · Vraagstukken)"
+          },
+          {
+            "id": "ET30",
+            "number": 30,
+            "subdomain_code": "D1",
+            "subdomain": "Vraagstukken",
+            "title": "De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met natuur.",
+            "label": "ET30 · De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met natuur. (D1 · Vraagstukken)"
           },
           {
             "id": "ET31",
             "number": 31,
             "subdomain_code": "D2",
             "subdomain": "Contexten",
-            "allocation": "SE-CE",
             "title": "De leerling past concepten toe in contexten.",
-            "label": "ET31 · De leerling past concepten toe in contexten. (D2 · SE-CE)"
+            "label": "ET31 · De leerling past concepten toe in contexten. (D2 · Contexten)"
+          },
+          {
+            "id": "ET32",
+            "number": 32,
+            "subdomain_code": "E1",
+            "subdomain": "Werkwijzen",
+            "title": "De leerling formuleert onderzoeksvragen.",
+            "label": "ET32 · De leerling formuleert onderzoeksvragen. (E1 · Werkwijzen)"
+          },
+          {
+            "id": "ET33",
+            "number": 33,
+            "subdomain_code": "E1",
+            "subdomain": "Werkwijzen",
+            "title": "De leerling stelt een plan van aanpak op.",
+            "label": "ET33 · De leerling stelt een plan van aanpak op. (E1 · Werkwijzen)"
+          },
+          {
+            "id": "ET34",
+            "number": 34,
+            "subdomain_code": "E1",
+            "subdomain": "Werkwijzen",
+            "title": "De leerling voert een praktische activiteit uit.",
+            "label": "ET34 · De leerling voert een praktische activiteit uit. (E1 · Werkwijzen)"
+          },
+          {
+            "id": "ET35",
+            "number": 35,
+            "subdomain_code": "E1",
+            "subdomain": "Werkwijzen",
+            "title": "De leerling formuleert een onderbouwd standpunt.",
+            "label": "ET35 · De leerling formuleert een onderbouwd standpunt. (E1 · Werkwijzen)"
+          },
+          {
+            "id": "ET36",
+            "number": 36,
+            "subdomain_code": "E1",
+            "subdomain": "Werkwijzen",
+            "title": "De leerling verkent en onderzoekt met veldwerk de natuurlijke omgeving.",
+            "label": "ET36 · De leerling verkent en onderzoekt met veldwerk de natuurlijke omgeving. (E1 · Werkwijzen)"
           },
           {
             "id": "ET37",
             "number": 37,
             "subdomain_code": "E2",
             "subdomain": "Werkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling gebruikt natuurwetenschappelijke modellen en past ze aan.",
-            "label": "ET37 · De leerling gebruikt natuurwetenschappelijke modellen en past ze aan. (E2 · SE-CE)"
+            "label": "ET37 · De leerling gebruikt natuurwetenschappelijke modellen en past ze aan. (E2 · Werkwijzen)"
           },
           {
             "id": "ET38",
             "number": 38,
             "subdomain_code": "E2",
             "subdomain": "Werkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling verwerkt en analyseert data.",
-            "label": "ET38 · De leerling verwerkt en analyseert data. (E2 · SE-CE)"
+            "label": "ET38 · De leerling verwerkt en analyseert data. (E2 · Werkwijzen)"
           },
           {
             "id": "ET39",
             "number": 39,
             "subdomain_code": "E2",
             "subdomain": "Werkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling toont inzicht in verbanden tussen natuurwetenschappelijke grootheden.",
-            "label": "ET39 · De leerling toont inzicht in verbanden tussen natuurwetenschappelijke grootheden. (E2 · SE-CE)"
+            "label": "ET39 · De leerling toont inzicht in verbanden tussen natuurwetenschappelijke grootheden. (E2 · Werkwijzen)"
           },
           {
             "id": "ET40",
             "number": 40,
             "subdomain_code": "E2",
             "subdomain": "Werkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling past wiskunde toe.",
-            "label": "ET40 · De leerling past wiskunde toe. (E2 · SE-CE)"
+            "label": "ET40 · De leerling past wiskunde toe. (E2 · Werkwijzen)"
           },
           {
             "id": "ET41",
             "number": 41,
             "subdomain_code": "E2",
             "subdomain": "Werkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling redeneert over natuurwetenschappelijke verklaringen.",
-            "label": "ET41 · De leerling redeneert over natuurwetenschappelijke verklaringen. (E2 · SE-CE)"
+            "label": "ET41 · De leerling redeneert over natuurwetenschappelijke verklaringen. (E2 · Werkwijzen)"
           },
           {
             "id": "ET42",
             "number": 42,
             "subdomain_code": "E2",
             "subdomain": "Werkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling gebruikt en communiceert informatie.",
-            "label": "ET42 · De leerling gebruikt en communiceert informatie. (E2 · SE-CE)"
+            "label": "ET42 · De leerling gebruikt en communiceert informatie. (E2 · Werkwijzen)"
+          },
+          {
+            "id": "ET43",
+            "number": 43,
+            "subdomain_code": "F",
+            "subdomain": "Zelfontwikkeling",
+            "title": "De leerling legt verbanden tussen ervaringen, persoonlijke interesses en kwaliteiten, vervolgopleidingen en toekomst.",
+            "label": "ET43 · De leerling legt verbanden tussen ervaringen, persoonlijke interesses en kwaliteiten, vervolgopleidingen en toekomst. (F · Zelfontwikkeling)"
+          },
+          {
+            "id": "ET44",
+            "number": 44,
+            "subdomain_code": "F",
+            "subdomain": "Zelfontwikkeling",
+            "title": "De leerling reguleert het eigen leerproces.",
+            "label": "ET44 · De leerling reguleert het eigen leerproces. (F · Zelfontwikkeling)"
+          },
+          {
+            "id": "ET45",
+            "number": 45,
+            "subdomain_code": "F",
+            "subdomain": "Zelfontwikkeling",
+            "title": "De leerling doet ervaring op met samenwerken om een groepsresultaat te bereiken.",
+            "label": "ET45 · De leerling doet ervaring op met samenwerken om een groepsresultaat te bereiken. (F · Zelfontwikkeling)"
           }
         ]
       }
@@ -2540,223 +2693,367 @@
         "intended_effective_from": "na vaststelling door OCW; invoeringsdatum nog niet vastgesteld",
         "source": "SLO, Conceptexamenprogramma biologie vwo, versie 2 (31 maart 2026)",
         "source_url": "https://www.slo.nl/publish/pages/22463/conceptexamenprogramma-biologie-vwo-versie-2.pdf",
-        "note": "Conceptversie 2; wordt beproefd en kan nog wijzigen. Alleen CE- en SE-CE-eindtermen zijn opgenomen omdat de bronexamens centrale examens zijn.",
+        "note": "SLO-conceptversie 2; dit is een integrale keuzelijst met alle 45 eindtermen van het programma, ongeacht de huidige verdeling tussen schoolexamen en centraal examen. Die verdeling wordt niet gebruikt om eindtermen uit te sluiten.",
         "endterms": [
+          {
+            "id": "ET1",
+            "number": 1,
+            "subdomain_code": "A",
+            "subdomain": "Aard van de natuurwetenschappen en technologie",
+            "title": "De leerling verkent de aard van biologie.",
+            "label": "ET1 · De leerling verkent de aard van biologie. (A · Aard van de natuurwetenschappen en technologie)"
+          },
+          {
+            "id": "ET2",
+            "number": 2,
+            "subdomain_code": "A",
+            "subdomain": "Aard van de natuurwetenschappen en technologie",
+            "title": "De leerling toont inzicht in de totstandkoming en de gevolgen van de inzet van technologie.",
+            "label": "ET2 · De leerling toont inzicht in de totstandkoming en de gevolgen van de inzet van technologie. (A · Aard van de natuurwetenschappen en technologie)"
+          },
+          {
+            "id": "ET3",
+            "number": 3,
+            "subdomain_code": "A",
+            "subdomain": "Aard van de natuurwetenschappen en technologie",
+            "title": "De leerling toont inzicht in de totstandkoming en betrouwbaarheid van wetenschappelijke kennis.",
+            "label": "ET3 · De leerling toont inzicht in de totstandkoming en betrouwbaarheid van wetenschappelijke kennis. (A · Aard van de natuurwetenschappen en technologie)"
+          },
+          {
+            "id": "ET4",
+            "number": 4,
+            "subdomain_code": "A",
+            "subdomain": "Aard van de natuurwetenschappen en technologie",
+            "title": "De leerling beschrijft hoe natuurwetenschap en technologie worden beïnvloed.",
+            "label": "ET4 · De leerling beschrijft hoe natuurwetenschap en technologie worden beïnvloed. (A · Aard van de natuurwetenschappen en technologie)"
+          },
           {
             "id": "ET5",
             "number": 5,
             "subdomain_code": "B1",
             "subdomain": "Biodiversiteit en verbondenheid van leven",
-            "allocation": "SE-CE",
             "title": "De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen.",
-            "label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · SE-CE)"
+            "label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)"
+          },
+          {
+            "id": "ET6",
+            "number": 6,
+            "subdomain_code": "B2",
+            "subdomain": "Biodiversiteit en verbondenheid van leven",
+            "title": "De leerling toont inzicht in hoe ecosystemen kunnen veranderen in de tijd.",
+            "label": "ET6 · De leerling toont inzicht in hoe ecosystemen kunnen veranderen in de tijd. (B2 · Biodiversiteit en verbondenheid van leven)"
+          },
+          {
+            "id": "ET7",
+            "number": 7,
+            "subdomain_code": "B2",
+            "subdomain": "Biodiversiteit en verbondenheid van leven",
+            "title": "De leerling redeneert over de verscheidenheid, ordening en verwantschap van soorten en de ontwikkeling van het leven.",
+            "label": "ET7 · De leerling redeneert over de verscheidenheid, ordening en verwantschap van soorten en de ontwikkeling van het leven. (B2 · Biodiversiteit en verbondenheid van leven)"
           },
           {
             "id": "ET8",
             "number": 8,
             "subdomain_code": "B3",
             "subdomain": "Cellen en meercellige organismen",
-            "allocation": "CE",
             "title": "De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme.",
-            "label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B3 · CE)"
+            "label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)"
           },
           {
             "id": "ET9",
             "number": 9,
             "subdomain_code": "B3",
             "subdomain": "Cellen en meercellige organismen",
-            "allocation": "CE",
             "title": "De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme.",
-            "label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B3 · CE)"
+            "label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)"
+          },
+          {
+            "id": "ET10",
+            "number": 10,
+            "subdomain_code": "B4",
+            "subdomain": "Cellen en meercellige organismen",
+            "title": "De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme.",
+            "label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)"
+          },
+          {
+            "id": "ET11",
+            "number": 11,
+            "subdomain_code": "B4",
+            "subdomain": "Cellen en meercellige organismen",
+            "title": "De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme.",
+            "label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)"
+          },
+          {
+            "id": "ET12",
+            "number": 12,
+            "subdomain_code": "B5",
+            "subdomain": "Erfelijkheid en voortbestaan van leven",
+            "title": "De leerling toont inzicht in reproductie van virussen en organismen.",
+            "label": "ET12 · De leerling toont inzicht in reproductie van virussen en organismen. (B5 · Erfelijkheid en voortbestaan van leven)"
           },
           {
             "id": "ET13",
             "number": 13,
             "subdomain_code": "B6",
             "subdomain": "Erfelijkheid en voortbestaan van leven",
-            "allocation": "CE",
             "title": "De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen.",
-            "label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B6 · CE)"
+            "label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B6 · Erfelijkheid en voortbestaan van leven)"
           },
           {
             "id": "ET14",
             "number": 14,
             "subdomain_code": "B6",
             "subdomain": "Erfelijkheid en voortbestaan van leven",
-            "allocation": "CE",
             "title": "De leerling toont inzicht in de relatie tussen het verloop van de celcyclus en het doorgeven van erfelijk materiaal naar de volgende generatie van cellen en nakomelingen.",
-            "label": "ET14 · De leerling toont inzicht in de relatie tussen het verloop van de celcyclus en het doorgeven van erfelijk materiaal naar de volgende generatie van cellen en nakomelingen. (B6 · CE)"
+            "label": "ET14 · De leerling toont inzicht in de relatie tussen het verloop van de celcyclus en het doorgeven van erfelijk materiaal naar de volgende generatie van cellen en nakomelingen. (B6 · Erfelijkheid en voortbestaan van leven)"
           },
           {
             "id": "ET15",
             "number": 15,
             "subdomain_code": "B6",
             "subdomain": "Erfelijkheid en voortbestaan van leven",
-            "allocation": "CE",
             "title": "De leerling toont inzicht in evolutionaire processen.",
-            "label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B6 · CE)"
+            "label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B6 · Erfelijkheid en voortbestaan van leven)"
           },
           {
             "id": "ET16",
             "number": 16,
             "subdomain_code": "B7",
             "subdomain": "Reageren op veranderingen",
-            "allocation": "SE-CE",
             "title": "De leerling toont inzicht in de relatie tussen de werking en de functie van het afweersysteem bij de mens.",
-            "label": "ET16 · De leerling toont inzicht in de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B7 · SE-CE)"
+            "label": "ET16 · De leerling toont inzicht in de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B7 · Reageren op veranderingen)"
+          },
+          {
+            "id": "ET17",
+            "number": 17,
+            "subdomain_code": "B8",
+            "subdomain": "Reageren op veranderingen",
+            "title": "De leerling toont inzicht in de relatie tussen gedrag en het in stand houden van een organisme.",
+            "label": "ET17 · De leerling toont inzicht in de relatie tussen gedrag en het in stand houden van een organisme. (B8 · Reageren op veranderingen)"
           },
           {
             "id": "ET18",
             "number": 18,
             "subdomain_code": "B9",
             "subdomain": "Reageren op veranderingen",
-            "allocation": "CE",
             "title": "De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme.",
-            "label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B9 · CE)"
+            "label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B9 · Reageren op veranderingen)"
           },
           {
             "id": "ET19",
             "number": 19,
             "subdomain_code": "B9",
             "subdomain": "Reageren op veranderingen",
-            "allocation": "CE",
             "title": "De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme.",
-            "label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B9 · CE)"
+            "label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B9 · Reageren op veranderingen)"
           },
           {
             "id": "ET20",
             "number": 20,
             "subdomain_code": "C",
             "subdomain": "Denkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling redeneert met patronen.",
-            "label": "ET20 · De leerling redeneert met patronen. (C · SE-CE)"
+            "label": "ET20 · De leerling redeneert met patronen. (C · Denkwijzen)"
           },
           {
             "id": "ET21",
             "number": 21,
             "subdomain_code": "C",
             "subdomain": "Denkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling redeneert met oorzaak-gevolgrelaties.",
-            "label": "ET21 · De leerling redeneert met oorzaak-gevolgrelaties. (C · SE-CE)"
+            "label": "ET21 · De leerling redeneert met oorzaak-gevolgrelaties. (C · Denkwijzen)"
           },
           {
             "id": "ET22",
             "number": 22,
             "subdomain_code": "C",
             "subdomain": "Denkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling redeneert met schaal, verhouding en hoeveelheid.",
-            "label": "ET22 · De leerling redeneert met schaal, verhouding en hoeveelheid. (C · SE-CE)"
+            "label": "ET22 · De leerling redeneert met schaal, verhouding en hoeveelheid. (C · Denkwijzen)"
           },
           {
             "id": "ET23",
             "number": 23,
             "subdomain_code": "C",
             "subdomain": "Denkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling redeneert met systemen.",
-            "label": "ET23 · De leerling redeneert met systemen. (C · SE-CE)"
+            "label": "ET23 · De leerling redeneert met systemen. (C · Denkwijzen)"
           },
           {
             "id": "ET24",
             "number": 24,
             "subdomain_code": "C",
             "subdomain": "Denkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling redeneert met behoud, kringlopen en transport.",
-            "label": "ET24 · De leerling redeneert met behoud, kringlopen en transport. (C · SE-CE)"
+            "label": "ET24 · De leerling redeneert met behoud, kringlopen en transport. (C · Denkwijzen)"
           },
           {
             "id": "ET25",
             "number": 25,
             "subdomain_code": "C",
             "subdomain": "Denkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling redeneert met de relaties tussen structuur, eigenschap en functie.",
-            "label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · SE-CE)"
+            "label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)"
           },
           {
             "id": "ET26",
             "number": 26,
             "subdomain_code": "C",
             "subdomain": "Denkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling redeneert met stabiliteit en verandering.",
-            "label": "ET26 · De leerling redeneert met stabiliteit en verandering. (C · SE-CE)"
+            "label": "ET26 · De leerling redeneert met stabiliteit en verandering. (C · Denkwijzen)"
           },
           {
             "id": "ET27",
             "number": 27,
             "subdomain_code": "C",
             "subdomain": "Denkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling redeneert vanuit een evolutionair perspectief over biologische verschijnselen.",
-            "label": "ET27 · De leerling redeneert vanuit een evolutionair perspectief over biologische verschijnselen. (C · SE-CE)"
+            "label": "ET27 · De leerling redeneert vanuit een evolutionair perspectief over biologische verschijnselen. (C · Denkwijzen)"
+          },
+          {
+            "id": "ET28",
+            "number": 28,
+            "subdomain_code": "D1",
+            "subdomain": "Vraagstukken",
+            "title": "De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met gezondheid.",
+            "label": "ET28 · De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met gezondheid. (D1 · Vraagstukken)"
+          },
+          {
+            "id": "ET29",
+            "number": 29,
+            "subdomain_code": "D1",
+            "subdomain": "Vraagstukken",
+            "title": "De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met voedselproductie.",
+            "label": "ET29 · De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met voedselproductie. (D1 · Vraagstukken)"
+          },
+          {
+            "id": "ET30",
+            "number": 30,
+            "subdomain_code": "D1",
+            "subdomain": "Vraagstukken",
+            "title": "De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met natuur.",
+            "label": "ET30 · De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met natuur. (D1 · Vraagstukken)"
           },
           {
             "id": "ET31",
             "number": 31,
             "subdomain_code": "D2",
             "subdomain": "Contexten",
-            "allocation": "SE-CE",
             "title": "De leerling past concepten toe in contexten.",
-            "label": "ET31 · De leerling past concepten toe in contexten. (D2 · SE-CE)"
+            "label": "ET31 · De leerling past concepten toe in contexten. (D2 · Contexten)"
+          },
+          {
+            "id": "ET32",
+            "number": 32,
+            "subdomain_code": "E1",
+            "subdomain": "Werkwijzen",
+            "title": "De leerling formuleert onderzoeksvragen.",
+            "label": "ET32 · De leerling formuleert onderzoeksvragen. (E1 · Werkwijzen)"
+          },
+          {
+            "id": "ET33",
+            "number": 33,
+            "subdomain_code": "E1",
+            "subdomain": "Werkwijzen",
+            "title": "De leerling stelt een plan van aanpak op.",
+            "label": "ET33 · De leerling stelt een plan van aanpak op. (E1 · Werkwijzen)"
+          },
+          {
+            "id": "ET34",
+            "number": 34,
+            "subdomain_code": "E1",
+            "subdomain": "Werkwijzen",
+            "title": "De leerling voert een praktische activiteit uit.",
+            "label": "ET34 · De leerling voert een praktische activiteit uit. (E1 · Werkwijzen)"
+          },
+          {
+            "id": "ET35",
+            "number": 35,
+            "subdomain_code": "E1",
+            "subdomain": "Werkwijzen",
+            "title": "De leerling formuleert een onderbouwd standpunt.",
+            "label": "ET35 · De leerling formuleert een onderbouwd standpunt. (E1 · Werkwijzen)"
+          },
+          {
+            "id": "ET36",
+            "number": 36,
+            "subdomain_code": "E1",
+            "subdomain": "Werkwijzen",
+            "title": "De leerling verkent en onderzoekt met veldwerk de natuurlijke omgeving.",
+            "label": "ET36 · De leerling verkent en onderzoekt met veldwerk de natuurlijke omgeving. (E1 · Werkwijzen)"
           },
           {
             "id": "ET37",
             "number": 37,
             "subdomain_code": "E2",
             "subdomain": "Werkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling gebruikt natuurwetenschappelijke modellen en past ze aan.",
-            "label": "ET37 · De leerling gebruikt natuurwetenschappelijke modellen en past ze aan. (E2 · SE-CE)"
+            "label": "ET37 · De leerling gebruikt natuurwetenschappelijke modellen en past ze aan. (E2 · Werkwijzen)"
           },
           {
             "id": "ET38",
             "number": 38,
             "subdomain_code": "E2",
             "subdomain": "Werkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling verwerkt en analyseert data.",
-            "label": "ET38 · De leerling verwerkt en analyseert data. (E2 · SE-CE)"
+            "label": "ET38 · De leerling verwerkt en analyseert data. (E2 · Werkwijzen)"
           },
           {
             "id": "ET39",
             "number": 39,
             "subdomain_code": "E2",
             "subdomain": "Werkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling toont inzicht in verbanden tussen natuurwetenschappelijke grootheden.",
-            "label": "ET39 · De leerling toont inzicht in verbanden tussen natuurwetenschappelijke grootheden. (E2 · SE-CE)"
+            "label": "ET39 · De leerling toont inzicht in verbanden tussen natuurwetenschappelijke grootheden. (E2 · Werkwijzen)"
           },
           {
             "id": "ET40",
             "number": 40,
             "subdomain_code": "E2",
             "subdomain": "Werkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling past wiskunde toe.",
-            "label": "ET40 · De leerling past wiskunde toe. (E2 · SE-CE)"
+            "label": "ET40 · De leerling past wiskunde toe. (E2 · Werkwijzen)"
           },
           {
             "id": "ET41",
             "number": 41,
             "subdomain_code": "E2",
             "subdomain": "Werkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling redeneert over natuurwetenschappelijke verklaringen.",
-            "label": "ET41 · De leerling redeneert over natuurwetenschappelijke verklaringen. (E2 · SE-CE)"
+            "label": "ET41 · De leerling redeneert over natuurwetenschappelijke verklaringen. (E2 · Werkwijzen)"
           },
           {
             "id": "ET42",
             "number": 42,
             "subdomain_code": "E2",
             "subdomain": "Werkwijzen",
-            "allocation": "SE-CE",
             "title": "De leerling gebruikt en communiceert informatie.",
-            "label": "ET42 · De leerling gebruikt en communiceert informatie. (E2 · SE-CE)"
+            "label": "ET42 · De leerling gebruikt en communiceert informatie. (E2 · Werkwijzen)"
+          },
+          {
+            "id": "ET43",
+            "number": 43,
+            "subdomain_code": "F",
+            "subdomain": "Zelfontwikkeling",
+            "title": "De leerling legt verbanden tussen ervaringen, persoonlijke interesses en kwaliteiten, vervolgopleidingen en toekomst.",
+            "label": "ET43 · De leerling legt verbanden tussen ervaringen, persoonlijke interesses en kwaliteiten, vervolgopleidingen en toekomst. (F · Zelfontwikkeling)"
+          },
+          {
+            "id": "ET44",
+            "number": 44,
+            "subdomain_code": "F",
+            "subdomain": "Zelfontwikkeling",
+            "title": "De leerling reguleert het eigen leerproces.",
+            "label": "ET44 · De leerling reguleert het eigen leerproces. (F · Zelfontwikkeling)"
+          },
+          {
+            "id": "ET45",
+            "number": 45,
+            "subdomain_code": "F",
+            "subdomain": "Zelfontwikkeling",
+            "title": "De leerling doet ervaring op met samenwerken om een groepsresultaat te bereiken.",
+            "label": "ET45 · De leerling doet ervaring op met samenwerken om een groepsresultaat te bereiken. (F · Zelfontwikkeling)"
           }
         ]
       }
