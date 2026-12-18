@@ -1,4 +1,18 @@
-# Examenverwerker 0.21.7 — betrouwbaarder starten van Ollama op Windows
+# Examenverwerker 0.21.8 — verwerking en GitHub-publicatie
+
+# Examenverwerker 0.21.8 — curriculumrubricering verplaatst naar na GitHub-publicatie
+
+## 0.21.8 — lokale verwerking losgekoppeld van AI-rubricering
+
+- Verwijder de curriculumrubricering uit de actieve lokale workflow en gebruikersnavigatie. Bestaande rubriceringsevidence blijft als legacy-geschiedenis leesbaar.
+- Snippets en integrale eindcontrole zijn niet langer afhankelijk van rubricering. Een examen kan naar GitHub worden gepubliceerd zodra de inhoudelijke verwerking en integrale eindcontrole zijn afgerond.
+- Examenverwerker voert geen corpusbrede AI-scan meer uit bij het openen van de bibliotheek.
+- Verwijder de automatische Ollama/Qwen3-installatie uit `start.bat`, `start.ps1` en de programma-updater. Het portable pakket vereist of bevat de AI-bootstrap niet meer.
+- De verantwoordelijkheid voor curriculumrubricering en opname in de live oefenmodule ligt bij de afzonderlijke dagelijkse ChatGPT-verwerking op basis van expliciet door de gebruiker gepubliceerde GitHub-examendossiers.
+- Voeg regressietests toe voor de ontbrekende lokale rubriceringsstap en publicatie zonder lokale AI; pas de Windows-rooktest aan zodat die controleert dat starters geen AI-engine installeren.
+- Verhoog de applicatieversie naar 0.21.8.
+
+
 
 ## 0.21.7 — automatisch herstel van een niet-bereikbare lokale AI-server
 
