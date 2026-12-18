@@ -141,6 +141,19 @@ try {
   assert.ok(!staleProgressRead.response.ok || staleProgressRead.data.length === 0,
     "A token issued before account deletion must not read deleted learner progress");
 
+  const staleProgressWrite = await auth("/rest/v1/bioscope_learner_progress", {
+    method: "POST",
+    token: session.access_token,
+    body: {
+      user_id: session.user.id,
+      question_id: "stale-token-write",
+      answer: { response: "must be denied" },
+      self_score: 50,
+      answer_model_revealed: false
+    }
+  });
+  assert.ok(!staleProgressWrite.response.ok, "A token issued before account deletion must not write learner progress");
+
   const blockedDeleteOrigin = await callFunction("bioscope-delete-learner-account", {
     body: {},
     accessToken: session.access_token,
