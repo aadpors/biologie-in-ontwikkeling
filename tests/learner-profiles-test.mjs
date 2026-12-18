@@ -71,6 +71,10 @@ assert.match(html,/const isSameSession=\(\)=>learnerSession&&learnerUserId===res
 assert.match(html,/\.eq\("user_id",restoringUserId\)/,"Cloud restore must query only the captured account");
 assert.match(html,/await persistLearnerQuestion\(id\);if\(!isSameSession\(\)\)return/,"Pending writes must stop restoring after account switch");
 assert.match(html,/latest\[questionId\]\?\.updated_at===row\.updated_at/,"Only the matching successful write may clear its pending row");
+assert.match(html,/const learnerRestoreInFlight=new Map\(\)/,"Progress restore requests must be deduplicated per learner account");
+assert.match(html,/const learnerRestoreRetryRequested=new Set\(\)/,"A reconnect event during an active restore must queue one further attempt instead of being lost");
+assert.match(html,/window\.addEventListener\("online",/,"An active learner's pending progress must be retried automatically when network connectivity returns");
+assert.match(html,/restoreLearnerProgress\(true\)/,"Reconnect handling must request a retry even when another restore is already running");
 assert.match(html,/const activationBefore=learnerActivationToken;if\(!await activateLearnerSession\(preserveGuest\)\)\{if\(learnerActivationToken===activationBefore\+1\)await supabase\.auth\.signOut\(\{scope:"local"\}\);throw new Error\("Dit account is geen leerlingprofiel of de aanmelding is ondertussen gewijzigd\."\);\}/,"Invalid account role must clean up only its own local session and avoid signing out a newer concurrent activation");
 assert.match(html,/async function mergeGuestPracticeIntoLearner\(\)/);
 assert.match(html,/await signInLearner\(code,pin\);/);
