@@ -739,6 +739,24 @@ class IntegratedReviewTests(unittest.TestCase):
             patch.object(main, "get_cv_supplement", return_value=supplement),
         ):
             answers = self.client.get(f"/api/exams/{exam_id}/answers")
+            # Ook 'handmatig' en 'toevoegen' zijn beslissingen over de
+            # verwerking van het aanvullende CV-fragment; zij wijzigen niet
+            # het vraagtype of de antwoordvorm uit de oorspronkelijke bronnen.
+            for action in ("handmatig", "toevoegen"):
+                main.STORE.complete_step(exam_id, "cv_aanvulling", {
+                    "fragments": [{
+                        "selection_id": "supplement-fragment-1",
+                        "question_numbers": [1],
+                        "action": action,
+                        "reviewed": True,
+                    }],
+                    "reviewed_all_fragments": True,
+                })
+                updated = self.client.get(f"/api/exams/{exam_id}/answers")
+                self.assertEqual(updated.status_code, 200, updated.text)
+                updated_question = updated.json()["questions"][0]
+                self.assertEqual(updated_question["answer_kind"], "meerkeuze")
+                self.assertEqual(updated_question["expected_question_type"], "meerkeuze")
 
         self.assertEqual(answers.status_code, 200, answers.text)
         question = answers.json()["questions"][0]
@@ -750,25 +768,6 @@ class IntegratedReviewTests(unittest.TestCase):
         self.assertEqual(question["cv_max_points"], 2)
         self.assertEqual(question["supplement_fragments"][0]["action"], "vervangen")
         self.assertTrue(question["supplement_fragments"][0]["urls"][0].endswith("selected-question-01.png"))
-
-        # Ook 'handmatig' en 'toevoegen' zijn beslissingen over de verwerking
-        # van het aanvullende CV-fragment; zij wijzigen niet het vraagtype of
-        # de antwoordvorm die uit de oorspronkelijke bronnen zijn afgeleid.
-        for action in ("handmatig", "toevoegen"):
-            main.STORE.complete_step(exam_id, "cv_aanvulling", {
-                "fragments": [{
-                    "selection_id": "supplement-fragment-1",
-                    "question_numbers": [1],
-                    "action": action,
-                    "reviewed": True,
-                }],
-                "reviewed_all_fragments": True,
-            })
-            updated = self.client.get(f"/api/exams/{exam_id}/answers")
-            self.assertEqual(updated.status_code, 200, updated.text)
-            updated_question = updated.json()["questions"][0]
-            self.assertEqual(updated_question["answer_kind"], "meerkeuze")
-            self.assertEqual(updated_question["expected_question_type"], "meerkeuze")
 
     def test_vwo_2021_taxonomy_uses_the_official_2021_syllabus_crosswalk(self):
         """VWO 2021 gebruikt een expliciete taxonomie op basis van de 2021-syllabus."""
