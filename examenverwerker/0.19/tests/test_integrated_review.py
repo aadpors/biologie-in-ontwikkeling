@@ -769,23 +769,43 @@ class IntegratedReviewTests(unittest.TestCase):
         self.assertEqual(question["supplement_fragments"][0]["action"], "vervangen")
         self.assertTrue(question["supplement_fragments"][0]["urls"][0].endswith("selected-question-01.png"))
 
-    def test_vwo_2021_taxonomy_uses_the_official_2021_syllabus_crosswalk(self):
-        """VWO 2021 gebruikt een expliciete taxonomie op basis van de 2021-syllabus."""
-        response = self.client.get("/api/rubricering/taxonomy?level=vwo&year=2021")
-        self.assertEqual(response.status_code, 200, response.text)
-        data = response.json()
-        self.assertEqual(data["rubricering_mode"], "year_specific")
-        self.assertEqual(data["level"], "vwo")
-        self.assertEqual(data["year"], 2021)
-        self.assertIn("Syllabus centraal examen biologie vwo 2021", data["source"])
-        self.assertEqual(
-            data["source_url"],
-            "https://www.examenblad.nl/system/files/2019/syllabi/biologie_2_versie_vwo_2021.pdf",
-        )
-        self.assertNotIn("future_programme", data)
-        codes = {item["code"] for item in data["endterms"]}
-        self.assertTrue({"B1", "B2", "B3", "B4", "B5", "B8", "C1", "C3",
-                         "D1", "D2", "D5", "E3", "F1", "F2"}.issubset(codes))
+    def test_historical_havo_and_vwo_use_current_and_future_programmes(self):
+        """Havo- en vwo-examens 2021/2022 krijgen beide curriculumkoppelingen."""
+        expected_sources = {
+            "havo": (
+                "CvTE, Syllabus biologie havo 2027, versie 2",
+                "https://www.slo.nl/publish/pages/22459/conceptexamenprogramma-biologie-havo-versie-2.pdf",
+            ),
+            "vwo": (
+                "CvTE, Syllabus biologie vwo 2027, versie 2",
+                "https://www.slo.nl/publish/pages/22463/conceptexamenprogramma-biologie-vwo-versie-2.pdf",
+            ),
+        }
+        for level, (current_source, future_url) in expected_sources.items():
+            for year in (2021, 2022):
+                response = self.client.get(
+                    f"/api/rubricering/taxonomy?level={level}&year={year}"
+                )
+                self.assertEqual(response.status_code, 200, response.text)
+                data = response.json()
+                self.assertEqual(data["rubricering_mode"], "dual_programme")
+                self.assertEqual(data["level"], level)
+                self.assertEqual(data["year"], year)
+                self.assertIn(current_source, data["source"])
+                self.assertIn("SLO", data["future_programme"]["source"])
+                self.assertIn("versie 2", data["future_programme"]["source"])
+                self.assertEqual(data["future_programme"]["source_url"], future_url)
+                self.assertTrue(data["current_programme"]["endterms"])
+                self.assertTrue(data["future_programme"]["endterms"])
+                self.assertNotIn("2021-syllabus", data["source"])
+                self.assertTrue(all(
+                    item["allocation"] in {"CE", "SE-CE"}
+                    for item in data["future_programme"]["endterms"]
+                ))
+
+        vwo = self.client.get("/api/rubricering/taxonomy?level=vwo&year=2021").json()
+        future_codes = {item["subdomain_code"] for item in vwo["future_programme"]["endterms"]}
+        self.assertTrue({"B1", "B3", "B6", "B7", "B9", "C", "D2", "E2"}.issubset(future_codes))
 
     def test_cv_fragment_review_uses_the_same_stitched_pagewide_workspace(self):
         """Stap 8 gebruikt dezelfde lange, paginabrede selectie als stap 3 en 6."""
