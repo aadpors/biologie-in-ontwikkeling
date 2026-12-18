@@ -82,12 +82,11 @@ RUBRICERING_TAXONOMY_PATH = ROOT / "rubricering-taxonomy.json"
 
 
 def _load_rubricering_config(level: str, year: int) -> dict[str, Any] | None:
-    """Laad de gecontroleerde rubriceringsbasis voor niveau en examenjaar.
+    """Laad de huidige en toekomstige rubriceringsbasis voor beide niveaus.
 
-    Oudere havo-examens (2021 en 2022) worden bewust niet aan een fictieve
-    historische taxonomie gekoppeld. Ze krijgen twee afzonderlijke mappings:
-    het huidige CE-programma en het SLO-conceptprogramma met beoogde invoering
-    vanaf 2029. Alle overige jaren blijven de bestaande jaar-taxonomie gebruiken.
+    Historische examens 2021 en 2022 worden voor zowel havo als vwo gekoppeld
+    aan het actuele CE-programma en afzonderlijk aan het SLO-conceptprogramma
+    versie 2. De historische syllabus blijft geen rubriceringsdoel.
     """
     try:
         data = json.loads(RUBRICERING_TAXONOMY_PATH.read_text(encoding="utf-8"))
@@ -103,8 +102,8 @@ def _load_rubricering_config(level: str, year: int) -> dict[str, Any] | None:
             "current": year_taxonomy,
             "future": None,
         }
-    if level_key == "havo" and year_number in {2021, 2022}:
-        frameworks = data.get("programmeFrameworks", {}).get("havo", {})
+    if level_key in {"havo", "vwo"} and year_number in {2021, 2022}:
+        frameworks = data.get("programmeFrameworks", {}).get(level_key, {})
         current = frameworks.get("current")
         future = frameworks.get("from2029")
         if current and current.get("endterms") and future and future.get("endterms"):
@@ -4614,7 +4613,8 @@ def get_answers(exam_id: str):
                     )
                 else:
                     answer_text = fragment_text
-                    question["answer_kind"] = "handmatig"
+                    # De supplementactie bepaalt alleen welke CV-tekst wordt
+                    # gebruikt. Zij mag de antwoordvorm niet wijzigen.
                     question["confidence"] = "laag"
                     question["reason"] = (
                         "De aanvulling is als volledige vervanging gemarkeerd; "
@@ -4624,7 +4624,7 @@ def get_answers(exam_id: str):
                 if fragment_text not in answer_text:
                     answer_text = (answer_text + "\n\nAanvulling: " + fragment_text).strip()
                 if action == "handmatig":
-                    question["answer_kind"] = "handmatig"
+                    # 'Handmatig' is alleen de supplementverwerkingsactie.
                     question["confidence"] = "laag"
         question["answer_text"] = answer_text
 
