@@ -24,7 +24,11 @@ if (-not $ollamaCommand) {
     }
 }
 
-$ollamaPath = (Get-Command ollama -ErrorAction SilentlyContinue).Source
+$ollamaPath = $null
+$ollamaCommand = Get-Command ollama -ErrorAction SilentlyContinue
+if ($ollamaCommand) {
+    $ollamaPath = $ollamaCommand.Source
+}
 if (-not $ollamaPath) {
     $candidates = @(
         (Join-Path $env:LOCALAPPDATA "Programs\Ollama\ollama.exe"),
@@ -35,9 +39,6 @@ if (-not $ollamaPath) {
 if (-not $ollamaPath) {
     throw "Ollama is geïnstalleerd, maar ollama.exe is niet gevonden. Start Windows opnieuw en voer dit script nogmaals uit."
 }
-
-$env:EXAMENVERWERKER_AI_ENDPOINT = "http://127.0.0.1:11434/v1/chat/completions"
-$env:EXAMENVERWERKER_AI_MODEL = "qwen3:8b"
 
 $serverReady = $false
 try {
