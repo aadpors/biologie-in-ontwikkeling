@@ -102,6 +102,12 @@ try {
   }), "Read own learner profile");
   assert.deepEqual(ownProfile, [{ user_id: learnerA.id }], "A learner must be able to read exactly their own profile");
 
+  await assertDenied(await api("/rest/v1/bioscope_learner_profiles", {
+    method: "POST",
+    token: learnerA.accessToken,
+    body: { user_id: learnerA.id }
+  }), "Client-side learner profile creation");
+
   const otherProfile = checkOk(await api("/rest/v1/bioscope_learner_profiles?select=user_id", {
     token: learnerB.accessToken
   }), "Read second learner profile");
@@ -134,6 +140,11 @@ try {
     token: anonKey
   });
   await assertDenied(anonymousRead, "Unauthenticated public access to learner profiles");
+
+  await assertDenied(await api("/rest/v1/rpc/consume_bioscope_learner_signup_slot", {
+    method: "POST",
+    body: { p_ip_hash: "c".repeat(64) }
+  }), "Public access to service-role-only signup rate-limit RPC");
 
   const anonymousSessionResult = await api("/auth/v1/signup", {
     method: "POST",
