@@ -277,5 +277,69 @@ class RubriceringAITests(unittest.TestCase):
         self.assertNotEqual(programme_hash, changed_provider_hash)
 
 
+    def test_invalid_or_incomplete_matches_trigger_retry_instead_of_being_dropped(self):
+        valid = mapped_model_response()
+        invalid_payloads = []
+
+        unknown_current = mapped_model_response()
+        unknown_current["questions"][0]["current_matches"][0]["code"] = "M999"
+        invalid_payloads.append(("unknown current code", unknown_current, "onbekende actuele eindtermcode"))
+
+        duplicate_current = mapped_model_response()
+        duplicate_current["questions"][0]["current_matches"].append(
+            dict(duplicate_current["questions"][0]["current_matches"][0])
+        )
+        invalid_payloads.append(("duplicate current code", duplicate_current, "komt dubbel voor"))
+
+        incomplete_current = mapped_model_response()
+        incomplete_current["questions"][0]["current_matches"][0]["evidence"] = ""
+        invalid_payloads.append(("missing current evidence", incomplete_current, "mist concreet vraagbewijs"))
+
+        too_many_current = mapped_model_response()
+        too_many_current["questions"][0]["current_matches"] = [
+            {"code": f"M{index}", "concept": "x", "theme": "x",
+             "rationale": "Voldoende lange onderbouwing.", "evidence": "bron"}
+            for index in range(6)
+        ]
+        invalid_payloads.append(("too many current matches", too_many_current, "meer dan vijf actuele eindtermen"))
+
+        unknown_future = mapped_model_response()
+        unknown_future["questions"][0]["future_matches"][0]["id"] = "ET999"
+        invalid_payloads.append(("unknown future id", unknown_future, "onbekende toekomstige eindterm"))
+
+        duplicate_future = mapped_model_response()
+        duplicate_future["questions"][0]["future_matches"].append(
+            dict(duplicate_future["questions"][0]["future_matches"][0])
+        )
+        invalid_payloads.append(("duplicate future id", duplicate_future, "komt dubbel voor"))
+
+        too_many_future = mapped_model_response()
+        too_many_future["questions"][0]["future_matches"] = [
+            {"id": f"ET{index}", "rationale": "Voldoende lange onderbouwing.",
+             "evidence": "bron", "confidence": 0.8}
+            for index in range(6)
+        ]
+        invalid_payloads.append(("too many future matches", too_many_future, "meer dan vijf toekomstige eindtermen"))
+
+        for label, invalid, expected_feedback in invalid_payloads:
+            with self.subTest(case=label):
+                with patch.object(
+                    rubricering_ai,
+                    "_chat",
+                    side_effect=[
+                        json.dumps(invalid, ensure_ascii=False),
+                        json.dumps(valid, ensure_ascii=False),
+                    ],
+                ) as chat:
+                    result = rubricering_ai.rubricate_exam_questions(
+                        questions=question_payload(),
+                        answers=[],
+                        config=small_config(),
+                    )
+                self.assertEqual(chat.call_count, 2)
+                self.assertEqual(result["reviewed_count"], 1)
+                self.assertIn(expected_feedback, chat.call_args_list[1].args[0][-1]["content"])
+
+
 if __name__ == "__main__":
     unittest.main()
