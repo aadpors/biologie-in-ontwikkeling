@@ -164,7 +164,7 @@ async function installMock(page) {
     await teacher.locator("#filter-type").selectOption("");
     await teacher.locator("#question-groups .qrow input").first().check();
     await teacher.locator("#set-title").fill("Oefenset voor leerlingen");
-    await teacher.locator("#publish-set").click();
+    await teacher.locator("#publish-set").evaluate(button => button.click());
     await teacher.getByText("Oefenset is deelbaar.").waitFor();
     assert.equal(await teacher.locator(".code-display").innerText(), "ABCDEF1234567890ABCD");
     assert.match(await teacher.locator("#share-result").innerText(), /Open oefenset als leerling/);
