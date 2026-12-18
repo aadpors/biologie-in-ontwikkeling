@@ -10,7 +10,7 @@ from typing import Any
 
 DEFAULT_ENDPOINT = "http://127.0.0.1:11434/v1/chat/completions"
 DEFAULT_MODEL = "qwen3:8b"
-AI_REVISION = "rubricering-ai-v2"
+AI_REVISION = "rubricering-ai-v3"
 BATCH_SIZE = 3
 
 
@@ -77,21 +77,47 @@ def _chat(messages):
     endpoint = cfg["endpoint"]
     if not endpoint.startswith(("http://", "https://")):
         raise RubriceringAIError("De ingestelde AI-endpoint is geen geldige HTTP(S)-URL.")
-    payload = {
-        "model": cfg["model"],
-        "messages": messages,
-        "temperature": 0,
-        "stream": False,
-        "max_tokens": 5000,
-        "response_format": {"type": "json_object"},
-        "options": {"temperature": 0, "num_ctx": 16384},
-    }
+
+    # De OpenAI-compatibiliteitslaag van Ollama ondersteunt geen instelling
+    # van het contextvenster via options.num_ctx. Gebruik voor de lokale
+    # standaardprovider daarom de native API, zodat lange contexten en CV's
+    # niet ongemerkt op het standaardvenster van Ollama worden afgekapt.
+    local_ollama = endpoint == DEFAULT_ENDPOINT
+    request_endpoint = (
+        "http://127.0.0.1:11434/api/chat" if local_ollama else endpoint
+    )
+    if local_ollama:
+        payload = {
+            "model": cfg["model"],
+            "messages": messages,
+            "stream": False,
+            "format": "json",
+            "think": True,
+            "options": {
+                "temperature": 0,
+                "num_ctx": 16384,
+                "num_predict": 5000,
+            },
+        }
+    else:
+        # Externe/custom endpoints blijven OpenAI-compatible. Ollama-specifieke
+        # opties zoals num_ctx worden daar niet meegestuurd.
+        payload = {
+            "model": cfg["model"],
+            "messages": messages,
+            "temperature": 0,
+            "stream": False,
+            "max_tokens": 5000,
+            "response_format": {"type": "json_object"},
+        }
     headers = {"Content-Type": "application/json", "Accept": "application/json"}
-    if cfg["api_key"]:
+    if cfg["api_key"] and not local_ollama:
         headers["Authorization"] = "Bearer " + cfg["api_key"]
     request = urllib.request.Request(
-        endpoint, data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-        headers=headers, method="POST",
+        request_endpoint,
+        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+        headers=headers,
+        method="POST",
     )
     try:
         with urllib.request.urlopen(request, timeout=240) as response:
@@ -100,17 +126,33 @@ def _chat(messages):
         detail = exc.read().decode("utf-8", errors="replace")[:800]
         raise RubriceringAIError(f"AI-provider HTTP {exc.code}: {detail or exc.reason}") from exc
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        raise RubriceringAIError(
-            "De lokale AI-motor is niet bereikbaar. Start Ollama en installeer het model qwen3:8b."
-        ) from exc
+        if local_ollama:
+            message = (
+                "De lokale Ollama-server is niet bereikbaar. Start Ollama en "
+                "controleer of het model qwen3:8b is geïnstalleerd."
+            )
+        else:
+            message = f"De ingestelde AI-provider is niet bereikbaar: {exc}"
+        raise RubriceringAIError(message) from exc
     except (json.JSONDecodeError, UnicodeDecodeError) as exc:
         raise RubriceringAIError("De AI-provider gaf geen geldige JSON-respons.") from exc
+
     try:
-        content = result["choices"][0]["message"]["content"]
+        if local_ollama:
+            # Qwen3 kan zijn redeneerstappen apart in message.thinking plaatsen.
+            # Alleen message.content bevat het JSON-antwoord voor de rubricering.
+            content = result["message"]["content"]
+        else:
+            content = result["choices"][0]["message"]["content"]
     except (KeyError, IndexError, TypeError) as exc:
-        raise RubriceringAIError("De AI-provider gaf geen chatcompletion-inhoud terug.") from exc
+        response_kind = "Ollama-chatrespons" if local_ollama else "chatcompletion"
+        raise RubriceringAIError(
+            f"De AI-provider gaf geen geldige {response_kind}-inhoud terug."
+        ) from exc
     if isinstance(content, list):
-        content = "".join(str(x.get("text", "")) for x in content if isinstance(x, dict))
+        content = "".join(
+            str(x.get("text", "")) for x in content if isinstance(x, dict)
+        )
     if not isinstance(content, str) or not content.strip():
         raise RubriceringAIError("De AI-provider gaf een lege rubricering terug.")
     return content.strip()
