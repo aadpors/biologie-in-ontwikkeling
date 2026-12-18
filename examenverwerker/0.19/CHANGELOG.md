@@ -6,6 +6,7 @@
 - Installeer Ollama zo nodig stil in de gebruikersomgeving via het exacte winget-pakket `Ollama.Ollama`; controleer daarna de lokale server en start die zo nodig.
 - Controleer de lokale Ollama-modellenlijst. Download `qwen3:8b` alleen als het model nog ontbreekt; latere starts downloaden het model niet opnieuw.
 - Laat de applicatie starten als de AI-installatie tijdelijk mislukt. Toon een waarschuwing en probeer de ontbrekende onderdelen bij een volgende start opnieuw.
+- Voer na een automatische programmaupdate van een bestaande installatie de nieuwe AI-bootstrap direct vanuit de updater uit, zodat Ollama en Qwen3 8B niet pas na een tweede start worden klaargezet.
 - Sla de lokale installatie over wanneer een eigen externe AI-endpoint is ingesteld of wanneer `EXAMENVERWERKER_SKIP_LOCAL_AI=1` is gezet.
 - Pas de Windows-rooktest aan zodat de startintegratie wordt getest zonder Ollama of het model van circa 5,2 GB in CI te downloaden. Controleer tevens de PowerShell-syntaxis en aanwezigheid van het installatiescript in het portable pakket.
 - Applicatieversie verhoogd naar 0.21.6.
