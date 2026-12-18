@@ -46,6 +46,7 @@ export function createClient() {
         select() { return query; },
         eq(column, value) { if (column === "user_id") userId = value; return query; },
         maybeSingle() { return Promise.resolve(result(profiles.has(userId) ? { user_id: userId } : null)); },
+        insert() { return Promise.resolve(result(null)); },
         upsert(row) {
           const rows = progress.get(row.user_id) || new Map();
           rows.set(row.question_id, row);
