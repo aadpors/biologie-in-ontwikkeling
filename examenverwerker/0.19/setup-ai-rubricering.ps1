@@ -1,5 +1,5 @@
-# Eenmalige installatie van de lokale AI-motor voor Examenverwerker.
-# Dit script installeert Ollama en downloadt qwen3:8b. Exameninhoud blijft lokaal.
+# Controleer en installeer waar nodig de lokale AI-motor voor Examenverwerker.
+# Ollama en qwen3:8b worden alleen opgehaald als ze nog ontbreken; inhoud blijft lokaal.
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
 
