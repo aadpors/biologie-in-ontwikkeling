@@ -95,10 +95,12 @@ class RubriceringAITests(unittest.TestCase):
         def is_file(path):
             return str(path).lower().endswith("ollama app.exe")
 
-        with patch.object(rubricering_ai.sys, "platform", "win32"), \\
-             patch.dict(os.environ, {"LOCALAPPDATA": r"C:\\Users\\Test\\AppData\\Local"}, clear=True), \\
-             patch.object(rubricering_ai.shutil, "which", return_value=None), \\
-             patch.object(rubricering_ai.os.path, "isfile", side_effect=is_file):
+        with (
+            patch.object(rubricering_ai.sys, "platform", "win32"),
+            patch.dict(os.environ, {"LOCALAPPDATA": "C:/Users/Test/AppData/Local"}, clear=True),
+            patch.object(rubricering_ai.shutil, "which", return_value=None),
+            patch.object(rubricering_ai.os.path, "isfile", side_effect=is_file),
+        ):
             commands = rubricering_ai._windows_ollama_start_commands()
 
         self.assertEqual(len(commands), 1)
@@ -106,15 +108,19 @@ class RubriceringAITests(unittest.TestCase):
         self.assertEqual(commands[0][1:], ["--hide", "--fast-startup"])
 
     def test_missing_local_server_is_started_once_with_windows_background_app(self):
-        with patch.object(rubricering_ai.sys, "platform", "win32"), \\
-             patch.object(
-                 rubricering_ai, "_local_ollama_tags",
-                 side_effect=[None, None, {"models": [{"name": "qwen3:8b"}]}],
-             ), patch.object(
-                 rubricering_ai, "_windows_ollama_start_commands",
-                 return_value=[[r"C:\\Ollama\\ollama app.exe", "--hide", "--fast-startup"]],
-             ), patch.object(rubricering_ai.subprocess, "Popen") as popen, \\
-             patch.object(rubricering_ai.time, "sleep"):
+        with (
+            patch.object(rubricering_ai.sys, "platform", "win32"),
+            patch.object(
+                rubricering_ai, "_local_ollama_tags",
+                side_effect=[None, None, {"models": [{"name": "qwen3:8b"}]}],
+            ),
+            patch.object(
+                rubricering_ai, "_windows_ollama_start_commands",
+                return_value=[["C:/Ollama/ollama app.exe", "--hide", "--fast-startup"]],
+            ),
+            patch.object(rubricering_ai.subprocess, "Popen") as popen,
+            patch.object(rubricering_ai.time, "sleep"),
+        ):
             result = rubricering_ai._ensure_local_ollama_server(timeout_seconds=3)
 
         self.assertEqual(result["models"][0]["name"], "qwen3:8b")
