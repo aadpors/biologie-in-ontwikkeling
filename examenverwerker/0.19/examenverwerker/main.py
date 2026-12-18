@@ -5072,7 +5072,7 @@ def get_rubricering_ai_status():
         "provider": cfg["endpoint"].split("/v1/")[0],
         "model": cfg["model"],
         "local_default": cfg["endpoint"] == "http://127.0.0.1:11434/v1/chat/completions",
-        "setup_script": "/setup-ai-rubricering.ps1",
+        "setup_script": "/api/rubricering/ai-setup",
     }
 
 
