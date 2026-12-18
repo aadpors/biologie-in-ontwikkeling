@@ -5,6 +5,7 @@ Deze versie vervangt de verplichte handmatige curriculumrubricering door een zel
 De AI-rubricering draait standaard lokaal met Ollama en Qwen3 8B. Daarvoor is éénmalig de installatie van de lokale AI-motor en een modeldownload nodig (circa 5,2 GB). Een betaalde API-sleutel is niet vereist en exameninhoud wordt niet naar een externe AI-dienst verstuurd. Na installatie voert de Examenverwerker de eerste rubricering en latere herbeoordelingen zelf uit. Er is geen vraag-voor-vraaginvoer of verplichte docentbevestiging.
 
 Bij wijzigingen in vraag/context/CV of in een examenprogramma wordt de rubricering automatisch opnieuw opgebouwd. De vorige koppeling blijft als versiegeschiedenis bewaard; gewijzigde rubricering maakt afhankelijke vervolgstappen opnieuw ongeldig. Bestaande database-, examen- en reviewbestanden blijven bij de programmaupdate behouden.
+Ook een wijziging in de Bioscope-thema-indeling, de AI-provider/het model of de rubriceringslogica (AI-revisie `rubricering-ai-v2`) start automatisch een nieuwe beoordeling. De bibliotheekscan verwerkt alle bestaande havo-/vwo-examens 2021–2027 waarvan de vraaganalyse en documentrelaties zijn afgerond. Een onvolledig dossier wordt overgeslagen en bij een latere scan opnieuw bekeken; een fout bij één examen houdt de scan niet tegen. Alleen een niet-beschikbare AI-provider beëindigt de lopende scan vroegtijdig.
 
 ## Enige verwerkingsroute voor BioScope
 
