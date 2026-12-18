@@ -1,30 +1,33 @@
-# Examenverwerker 0.21.7 — automatische AI-curriculumrubricering
+# Examenverwerker 0.21.8 — examenverwerking en GitHub-publicatie
 
-Deze versie vervangt de verplichte handmatige curriculumrubricering door een zelfstandige AI-analyse. Per examenvraag vergelijkt de AI de opgave, bijbehorende context, antwoordopties en correctiecriteria met de volledige actuele én toekomstige examenprogramma's voor havo en vwo. De AI legt één of meer inhoudelijke eindtermkoppelingen, bewijs en motivering vast. Alleen wanneer geen directe koppeling bestaat, wordt dat gemotiveerd geregistreerd; er wordt geen eindterm geforceerd gekozen.
+De Examenverwerker is de lokale werkplek voor het zorgvuldig verwerken van biologische centrale examens. Je importeert examen-PDF's, controleert vraagstarts en fragmenten, koppelt contexten, beoordeelt vraagtypen en antwoorden, verwerkt correctievoorschriften en errata en voert een integrale eindcontrole uit.
 
-De AI-rubricering draait standaard lokaal met Ollama en Qwen3 8B. Daarvoor is éénmalig de installatie van de lokale AI-motor en een modeldownload nodig (circa 5,2 GB). Een betaalde API-sleutel is niet vereist en exameninhoud wordt niet naar een externe AI-dienst verstuurd. Na installatie voert de Examenverwerker de eerste rubricering en latere herbeoordelingen zelf uit. Er is geen vraag-voor-vraaginvoer of verplichte docentbevestiging.
-De lokale standaardroute gebruikt Ollama's native `/api/chat`-endpoint met JSON-modus en een expliciet contextvenster van 16.384 tokens. De OpenAI-compatibiliteitsroute van Ollama kan dit contextvenster niet via `num_ctx` instellen. Wanneer een aangepaste externe OpenAI-compatibele endpoint is ingesteld, blijft die endpoint actief en worden geen Ollama-specifieke opties meegestuurd.
-Per AI-aanroep worden maximaal twee examenvragen gebundeld. Dat beperkt de invoer per prompt en laat ruimte voor de vraagtekst, context, correctiecriteria, curriculumcatalogus en de modeluitvoer binnen het lokale contextvenster.
+**Curriculumrubricering is geen stap meer in de Examenverwerker.** De app installeert of start geen Ollama en downloadt geen lokaal AI-model. Na afronding publiceert de Examenverwerker het gecontroleerde examendossier uitsluitend naar de vaste GitHub-synchronisatiebranch. ChatGPT verzorgt daarna de inhoudelijke rubricering van alle vragen aan zowel de actuele CvTE-syllabus als het toekomstige SLO-programma en neemt de gevalideerde vragen vervolgens op in de live BioScope-oefenmodule.
 
-Bij wijzigingen in vraag/context/CV of in een examenprogramma wordt de rubricering automatisch opnieuw opgebouwd. De vorige koppeling blijft als versiegeschiedenis bewaard; gewijzigde rubricering maakt afhankelijke vervolgstappen opnieuw ongeldig. Bestaande database-, examen- en reviewbestanden blijven bij de programmaupdate behouden.
-Ook een wijziging in de Bioscope-thema-indeling, de AI-provider/het model of de rubriceringslogica (AI-revisie `rubricering-ai-v3`) start automatisch een nieuwe beoordeling. De bibliotheekscan verwerkt alle bestaande havo-/vwo-examens 2021–2027 waarvan de vraaganalyse en documentrelaties zijn afgerond. Een onvolledig dossier wordt overgeslagen en bij een latere scan opnieuw bekeken; een fout bij één examen houdt de scan niet tegen. Alleen een niet-beschikbare AI-provider beëindigt de lopende scan vroegtijdig.
+De Examenverwerker blijft de bron voor de oorspronkelijke examenbestanden, vraag- en contextfragmenten, antwoorden, correctievoorschriften, errata, docentcorrecties en publicatiestatus. Deze brongegevens worden niet door de rubriceringstaak aangepast.
 
-## Enige verwerkingsroute voor BioScope
+## Verwerkings- en publicatieroute
 
-De Examenverwerker is de enige plek waar examens worden geïmporteerd, geanalyseerd, waar nodig handmatig gecorrigeerd, automatisch door AI gerubriceerd en gepubliceerd via de bestaande GitHub-synchronisatie. De BioScope-beheerpagina biedt uitsluitend het actuele portable downloadpakket en geaggregeerde gebruiksstatistieken. Examenbestanden worden niet via de beheerpagina aangeleverd of verwerkt. De bestaande synchronisatiebranch bouw/examenverwerker-0.19-voorzichtig blijft de bron voor de examendataset; synchroniseer deze branch nooit naar main.
+1. **Verwerken in Examenverwerker.** Importeer de opgaven en bijbehorende documenten. Doorloop de bestaande controles voor metadata, vraagstarts, vraagfragmenten, contexten, vraagtypen, antwoorden, correctievoorschriften, errata en relaties.
+2. **Integrale eindcontrole.** Controleer of alle vragen en contextgroepen volledig en correct zijn verwerkt. De eindcontrole blijft verplicht.
+3. **Publiceren naar GitHub.** De publicatieactie in Examenverwerker synchroniseert het gecontroleerde dossier naar `bouw/examenverwerker-0.19-voorzichtig`. Dit is de bronpublicatie; er wordt vanuit de lokale app nog niets aan de live oefenmodule toegevoegd.
+4. **Curriculumrubricering door ChatGPT.** De dagelijkse taak leest uitsluitend dossiers die in Examenverwerker expliciet zijn gepubliceerd. Per vraag worden de inhoud, context, opties en CV-criteria beoordeeld aan de actuele CvTE-syllabus biologie 2027 versie 2 en het SLO-conceptexamenprogramma biologie versie 2 (31 maart 2026).
+5. **Opname in de live oefenmodule.** Na inhoudelijke en taxonomische validatie wordt de examendataset opgebouwd. De bestaande GitHub-publicatieworkflow valideert de dataset, contextgroepen, afbeeldingen en browserinteractie en publiceert een geslaagde versie naar `main` en de live BioScope-oefenmodule.
+
+De ChatGPT-taak werkt ook de reeds gepubliceerde examens stapsgewijs bij naar de nieuwe dubbele rubriceringsstandaard. Een examen wordt niet gepubliceerd wanneer vragen ontbreken, koppelingen ongeldig zijn of verplichte technische controles falen. De lokale Examenverwerker-database, bron-PDF's en docentbeoordelingen blijven buiten deze rubricerings- en publicatiestap.
 
 ## Eerste installatie op Windows
 
-1. Download het artifact **examenverwerker-<versie>-portable** uit de meest recente geslaagde workflowrun **Examenverwerker 0.21** (branch `bouw/examenverwerker-0.21-erratum-score`). Gebruik de versienaam die bij die run hoort.
-2. Synchroniseer eerst de bestaande installatie volledig en sluit die daarna af. Pak het ZIP-bestand voor de eerste test uit in een afzonderlijke map, bijvoorbeeld `C:\Examenverwerker-test`. Start de applicatie niet vanuit een tijdelijke downloadmap.
-3. Dubbelklik op `start.bat`. De starter installeert zo nodig Python 3.12, maakt de lokale virtuele omgeving aan, controleert Ollama en installeert zo nodig Ollama en Qwen3 8B. De Windows-achtergrondapp wordt automatisch gestart; als die niet reageert, probeert de starter de server via de CLI te starten. De eerste modeldownload is circa 5,2 GB; latere starts controleren alleen of alles aanwezig is. Daarna start de webapp.
-4. Open in de examenbibliotheek het onderdeel **GitHub-synchronisatie**. Repository `aadpors/biologie-in-ontwikkeling` en branch `bouw/examenverwerker-0.19-voorzichtig` zijn vast in de applicatie ingesteld. Het token wordt automatisch uit Windows Credential Manager opgehaald; alleen als daar geen bruikbaar token staat, vraagt de app om invoer.
-5. Kies **Verbinding testen en opslaan**. De app controleert de remote momentopname en herstelt eerst de bestaande database en examenbestanden. Pas daarna kan een upload plaatsvinden.
-6. Wacht tot de synchronisatiestatus aangeeft dat het herstel en de synchronisatie zijn afgerond. Controleer het aantal examens en documenten voordat je deze installatie als hoofdinstallatie gebruikt.
+1. Download het portable artifact `examenverwerker-<versie>-portable` uit de meest recente geslaagde workflowrun **Examenverwerker 0.21** (branch `bouw/examenverwerker-0.21-erratum-score`).
+2. Pak het ZIP-bestand uit in een vaste programmamap, bijvoorbeeld `C:\\Examenverwerker`.
+3. Dubbelklik op `start.bat`. De starter installeert zo nodig Python 3.12 en de Python-pakketten in een lokale virtuele omgeving en start daarna de webapp. **Ollama, Qwen3 8B en een AI-API-sleutel zijn niet nodig.**
+4. Open in de examenbibliotheek **GitHub-synchronisatie**. Repository en synchronisatiebranch zijn vast ingesteld. Het token wordt uit Windows Credential Manager opgehaald; alleen als daar geen bruikbaar token staat, vraagt de app om invoer.
+5. Kies **Verbinding testen en opslaan**. De app controleert en herstelt eerst de bestaande remote momentopname. Pas daarna kan synchronisatie plaatsvinden.
+6. Wacht tot de synchronisatiestatus aangeeft dat herstel en synchronisatie zijn afgerond. Controleer het aantal examens en documenten voordat je deze installatie als hoofdinstallatie gebruikt.
 
 De lokale SQLite-database en examenbestanden staan in de gedeelde map `data` naast de versie-map. Deze map wordt niet in het downloadpakket opgenomen en hoort niet handmatig tussen computers te worden gekopieerd. Iedere computer heeft een eigen lokaal token in Windows Credential Manager; de inhoudelijke gegevens lopen via de synchronisatiebranch.
 
-**Veilige eerste test:** laat de bestaande installatie en de bestaande lokale gegevensmap onaangeroerd. Synchroniseer daarin eerst alle lokale wijzigingen naar GitHub en sluit de applicatie. Test daarna in een afzonderlijke hoofdmap, zodat ook de lokale SQLite-database gescheiden blijft. Controleer of alle examens, bron-PDF's en voortgang uit de remote momentopname zijn hersteld. Verwijder of overschrijf de oude installatie pas nadat die controle is geslaagd. Start nooit twee versies tegelijk wanneer zij dezelfde map `data` delen.
+**Veilige eerste test:** laat de bestaande installatie en de bestaande lokale gegevensmap onaangeroerd. Synchroniseer daarin eerst alle lokale wijzigingen naar GitHub en sluit de applicatie. Test daarna in een afzonderlijke programmamap, zodat ook de lokale SQLite-database gescheiden blijft. Controleer of alle examens, bron-PDF's en voortgang uit de remote momentopname zijn hersteld. Verwijder of overschrijf de oude installatie pas nadat die controle is geslaagd. Start nooit twee versies tegelijk wanneer zij dezelfde map `data` delen.
 
 ## Errata bij examenopgaven
 
@@ -34,49 +37,9 @@ Na de selectie en controle van de vraag- en contextfragmenten leest de applicati
 
 De oorspronkelijke erratum-PDF en de vraagfragmenten blijven ongewijzigd. De bevestigde uitsluitingen worden met de hash van het bronbestand in de workflow opgeslagen. De publicatiebouwer laat die vragen weg uit de oefenmodule en past ook de bijbehorende contextgroepen aan. De vraag blijft wel in de oorspronkelijke bron- en verwerkingsadministratie beschikbaar.
 
-
-
-## Onvoorwaardelijke scorecorrecties in CV-aanvullingen
-
-Bij een CV-aanvulling zoals `HA-1018-a-19-1-c-A2.pdf` herkent 0.21 een expliciete regel als: vraag 5 krijgt altijd 2 scorepunten, ongeacht of en welk antwoord is gegeven. De herkenning gebeurt binnen het afzonderlijke goedgekeurde vraagfragment; een voorwaardelijke scoretoekenning wordt niet als onvoorwaardelijke correctie behandeld.
-
-De docent kiest bij dat fragment expliciet **Onvoorwaardelijke scorecorrectie toepassen** en vinkt de broncontrole af. De regel wordt pas actief nadat de volledige CV-aanvulling is afgerond. De scorecorrectie wordt vervolgens meegenomen in antwoordherkenning, scorevergelijkingen en de integrale eindcontrole. Een onbevestigd concept, een gewijzigde bron-PDF of een niet-gematcht vraagnummer kan geen scorecorrectie activeren. De vraag wordt niet uitgesloten en de oorspronkelijke CV- en aanvulling-PDF blijven ongewijzigd.
-
 ## Meerkeuzevragen in stap 4
 
 Bij een meerkeuzevraag wordt alleen de laatste antwoordletter vastgelegd, bijvoorbeeld **D** voor A–D. De applicatie vraagt niet om de antwoordtekst of losse inhoud van de opties; die blijft zichtbaar in de originele vraagafbeelding. Gesloten classificatievragen behouden hun afzonderlijke tekstuele antwoordcategorieën.
-
-## Automatische AI-rubricering van examenprogramma's
-
-Iedere vraag wordt automatisch inhoudelijk vergeleken met twee volledige programmabronnen:
-
-1. **Actueel programma:** CvTE-syllabus biologie 2027, versie 2, voor het betreffende niveau.
-2. **Toekomstig programma:** SLO-conceptexamenprogramma biologie, versie 2 (31 maart 2026), voor havo respectievelijk vwo.
-
-Dit geldt voor havo en vwo 2021–2027. De syllabus die gold in het historische examenjaar wordt niet als rubriceringsdoel gebruikt. De SLO-versie blijft als concept herkenbaar en wordt niet als definitief vastgesteld programma gepresenteerd.
-
-De AI beoordeelt de feitelijke leer- en denkhandeling. Ze gebruikt de vraagtekst, contextfragmenten, antwoordopties en het correctievoorschrift met beoordelingscriteria. Per programma kunnen meerdere direct relevante eindtermen worden gekoppeld. De volledige set van 45 SLO-eindtermen ET1–ET45 is beschikbaar voor beide niveaus; de huidige SE/CE-verdeling wordt niet als filter toegepast.
-
-Iedere koppeling bevat een inhoudelijke reden, een concrete aanwijzing uit de examenvraag en een confidence-indicatie. Als er geen directe koppeling bestaat, legt de AI zelfstandig uit waarom. De applicatie valideert alle codes, concepten, eindterm-ID's en subdomeinen tegen de versiebeheerde officiële taxonomie. Verkeerde of niet-onderbouwde modeluitvoer wordt niet opgeslagen als geldige rubricering.
-
-**Automatische installatie van de lokale AI-motor:** de normale start via `start.bat` of `start.ps1` controleert Ollama en het model. Ontbreekt Ollama, dan wordt het via `winget` in de gebruikersomgeving geïnstalleerd. Ontbreekt Qwen3 8B, dan wordt het model eenmalig gedownload. Een reeds aanwezige Ollama-installatie en model worden hergebruikt. Zonder `winget` opent de officiële downloadpagina; installeer Ollama en start daarna opnieuw. Mislukt de AI-installatie, dan start de Examenverwerker wel door, maar is AI-rubricering pas beschikbaar nadat de installatie is hersteld. Bij een ingestelde externe OpenAI-compatibele endpoint wordt de lokale Ollama-installatie overgeslagen. Er is geen Ollama-account of API-sleutel nodig.
-
-Een wijziging in vraagtekst, context, antwoordmodel, programma-inhoud of AI-model activeert een nieuwe analyse. Zodra de examenbibliotheek wordt geopend en de AI-motor beschikbaar is, controleert de applicatie automatisch alle bestaande verwerkte havo-/vwo-examens in de lokale bibliotheek. Dossiers met afgeronde bronstappen worden zelfstandig opnieuw gerubriceerd; examendossiers die later worden afgerond, worden bij een volgende scan meegenomen. Oudere rubricering wordt bij een herbeoordeling als historie behouden. Een gewijzigde koppeling maakt downstream-controles ongeldig zodat publicatie niet op verouderde evidence kan steunen.
-
-## Automatische publicatie naar de BioScope-examenoefenmodule
-
-Een nieuw examen wordt niet alleen lokaal verwerkt. Na afronding doorloopt het deze vaste route:
-
-1. De vraaganalyse, antwoorden, vraag/contextfragmenten en contexttitels worden gecontroleerd en afgerond.
-2. De AI rubriceert automatisch iedere vraag aan het actuele en toekomstige examenprogramma, met onderbouwing en bronbewijs. Een herbeoordeling wordt gestart wanneer vraagmateriaal of een programma wijzigt.
-3. De eindcontrole moet slagen. Daarna voert de docent de afzonderlijke publicatieactie uit. Een examen zonder volledige automatische rubricering of afgeronde controles kan niet worden gepubliceerd.
-4. De lokale synchronisatie uploadt de gepubliceerde examenevidence, fragmenten, bron-PDF's en database-momentopname naar de vaste synchronisatiebranch.
-5. Een push naar die branch start de BioScope-publicatieworkflow. Die bouwt de oefendatabase opnieuw op, controleert de rubricering, bronbestanden, contextgroepen en vraagafbeeldingen en doorloopt de browserproeven.
-6. Alleen als alle controles slagen, wordt de nieuwe dataset naar `main` geschreven. GitHub Pages publiceert daarna de bijgewerkte examenoefenmodule.
-
-De publicatieworkflow controleert daarnaast iedere 15 minuten of er gewijzigde, volledig gepubliceerde examens klaarstaan. Daardoor wordt een tijdelijke gemiste push alsnog opgepakt. De workflow publiceert nooit onafgeronde of niet-gerubriceerde examens. De bestaande online examendatabase wordt pas vervangen nadat de nieuwe dataset volledig is gevalideerd.
-
-De huidige gecontroleerde set bevat havo en vwo 2023–2026. Voor alle havo- en vwo-examens 2021–2027 wordt de dubbele actuele en toekomstige AI-rubricering gebruikt, zoals hierboven beschreven. Voor andere onbekende niveau/jaar-combinaties wordt geen eindterm gegokt.
 
 ## Incrementele analyse
 
