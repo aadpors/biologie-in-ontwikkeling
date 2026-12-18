@@ -221,7 +221,7 @@ class RubriceringTests(unittest.TestCase):
             }],
             "ai_provider": "http://127.0.0.1:11434",
             "ai_model": "qwen3:8b",
-            "ai_revision": "rubricering-ai-v1",
+            "ai_revision": "rubricering-ai-v3",
             "reviewed_count": 1,
             "reviewed_all_questions": True,
             "reviewed": True,
