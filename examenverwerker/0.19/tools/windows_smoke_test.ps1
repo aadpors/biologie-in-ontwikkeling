@@ -140,8 +140,8 @@ try {
     if ([regex]::Matches($startupOutput, 'Lokale AI-installatie expliciet overgeslagen via EXAMENVERWERKER_SKIP_LOCAL_AI').Count -lt 2) {
         throw "Verwacht twee AI-oversla-meldingen: één vanuit de updater na de programmaupdate en één vanuit start.bat. STDOUT:`n$startupOutput"
     }
-    $updatedUpdater = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\\auto_update.py') -Raw -Encoding UTF8
-    if ($updatedUpdater -notmatch 'setup-ai-rubricering\\.ps1' -or $updatedUpdater -notmatch 'subprocess\\.run') {
+    $updatedUpdater = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\auto_update.py') -Raw -Encoding UTF8
+    if (($updatedUpdater -notlike '*setup-ai-rubricering.ps1*') -or ($updatedUpdater -notlike '*subprocess.run*')) {
         throw 'De bijgewerkte updater voert het lokale AI-installatiescript niet direct na de programmaupdate uit.'
     }
     if ($startupOutput -notmatch 'Automatische update toegepast:') {
