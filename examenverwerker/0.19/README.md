@@ -1,4 +1,4 @@
-# Examenverwerker 0.21.5 — automatische AI-curriculumrubricering
+# Examenverwerker 0.21.6 — automatische AI-curriculumrubricering
 
 Deze versie vervangt de verplichte handmatige curriculumrubricering door een zelfstandige AI-analyse. Per examenvraag vergelijkt de AI de opgave, bijbehorende context, antwoordopties en correctiecriteria met de volledige actuele én toekomstige examenprogramma's voor havo en vwo. De AI legt één of meer inhoudelijke eindtermkoppelingen, bewijs en motivering vast. Alleen wanneer geen directe koppeling bestaat, wordt dat gemotiveerd geregistreerd; er wordt geen eindterm geforceerd gekozen.
 
@@ -17,7 +17,7 @@ De Examenverwerker is de enige plek waar examens worden geïmporteerd, geanalyse
 
 1. Download het artifact **examenverwerker-<versie>-portable** uit de meest recente geslaagde workflowrun **Examenverwerker 0.21** (branch `bouw/examenverwerker-0.21-erratum-score`). Gebruik de versienaam die bij die run hoort.
 2. Synchroniseer eerst de bestaande installatie volledig en sluit die daarna af. Pak het ZIP-bestand voor de eerste test uit in een afzonderlijke map, bijvoorbeeld `C:\Examenverwerker-test`. Start de applicatie niet vanuit een tijdelijke downloadmap.
-3. Dubbelklik op `start.bat`. De starter installeert zo nodig Python 3.12, maakt de lokale virtuele omgeving aan en start de webapp.
+3. Dubbelklik op `start.bat`. De starter installeert zo nodig Python 3.12, maakt de lokale virtuele omgeving aan, controleert Ollama en installeert zo nodig Ollama en Qwen3 8B. De eerste modeldownload is circa 5,2 GB; latere starts controleren alleen of alles aanwezig is. Daarna start de webapp.
 4. Open in de examenbibliotheek het onderdeel **GitHub-synchronisatie**. Repository `aadpors/biologie-in-ontwikkeling` en branch `bouw/examenverwerker-0.19-voorzichtig` zijn vast in de applicatie ingesteld. Het token wordt automatisch uit Windows Credential Manager opgehaald; alleen als daar geen bruikbaar token staat, vraagt de app om invoer.
 5. Kies **Verbinding testen en opslaan**. De app controleert de remote momentopname en herstelt eerst de bestaande database en examenbestanden. Pas daarna kan een upload plaatsvinden.
 6. Wacht tot de synchronisatiestatus aangeeft dat het herstel en de synchronisatie zijn afgerond. Controleer het aantal examens en documenten voordat je deze installatie als hoofdinstallatie gebruikt.
@@ -59,7 +59,7 @@ De AI beoordeelt de feitelijke leer- en denkhandeling. Ze gebruikt de vraagtekst
 
 Iedere koppeling bevat een inhoudelijke reden, een concrete aanwijzing uit de examenvraag en een confidence-indicatie. Als er geen directe koppeling bestaat, legt de AI zelfstandig uit waarom. De applicatie valideert alle codes, concepten, eindterm-ID's en subdomeinen tegen de versiebeheerde officiële taxonomie. Verkeerde of niet-onderbouwde modeluitvoer wordt niet opgeslagen als geldige rubricering.
 
-**Eenmalige installatie van de lokale AI-motor:** open vanuit de rubriceringsstap de link naar het installatiescript en voer het gedownloade PowerShell-script uit. Het installeert Ollama en downloadt het model. Daarna kan de applicatie de AI-rubricering zonder betaalde API-sleutel uitvoeren.
+**Automatische installatie van de lokale AI-motor:** de normale start via `start.bat` of `start.ps1` controleert Ollama en het model. Ontbreekt Ollama, dan wordt het via `winget` in de gebruikersomgeving geïnstalleerd. Ontbreekt Qwen3 8B, dan wordt het model eenmalig gedownload. Een reeds aanwezige Ollama-installatie en model worden hergebruikt. Zonder `winget` opent de officiële downloadpagina; installeer Ollama en start daarna opnieuw. Mislukt de AI-installatie, dan start de Examenverwerker wel door, maar is AI-rubricering pas beschikbaar nadat de installatie is hersteld. Bij een ingestelde externe OpenAI-compatibele endpoint wordt de lokale Ollama-installatie overgeslagen. Er is geen Ollama-account of API-sleutel nodig.
 
 Een wijziging in vraagtekst, context, antwoordmodel, programma-inhoud of AI-model activeert een nieuwe analyse. Zodra de examenbibliotheek wordt geopend en de AI-motor beschikbaar is, controleert de applicatie automatisch alle bestaande verwerkte havo-/vwo-examens in de lokale bibliotheek. Dossiers met afgeronde bronstappen worden zelfstandig opnieuw gerubriceerd; examendossiers die later worden afgerond, worden bij een volgende scan meegenomen. Oudere rubricering wordt bij een herbeoordeling als historie behouden. Een gewijzigde koppeling maakt downstream-controles ongeldig zodat publicatie niet op verouderde evidence kan steunen.
 
