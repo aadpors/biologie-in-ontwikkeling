@@ -1,5 +1,9 @@
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+
+const appHtml = fs.readFileSync("examenoefenen.html", "utf8");
+assert.match(appHtml, /let learnerSession=false,learnerUserId=null,learnerSyncTimers=new Map\(\),learnerActivationToken=0,learnerAuthFlowBusy=false;/, "Session-generation and login-lock variables must be declared in module scope");
 
 const mockModule = `
 const profiles = new Map();
@@ -100,11 +104,13 @@ export function createClient() {
     assert.equal(answerWasSynced, true, "An answer must be written to the learner's cloud-progress mock");
 
     await page.locator("#signOutLearner").click();
+    await answerInput.evaluate(el => { el.value = ""; });
     await page.locator("#showLoginLearner").click();
     await page.locator("#loginLearnerCode").fill("abcd234567");
     await page.locator("#loginLearnerPin").fill("49381726");
     await page.locator("#loginLearnerSubmit").click();
     await page.locator("#learnerSignedIn").waitFor({ state: "visible" });
+    await page.waitForFunction(() => /Voortgang is gesynchroniseerd/i.test(document.querySelector("#learnerAccountStatus")?.innerText || ""));
     assert.equal(await page.locator("#loginLearnerForm").isVisible(), false, "Successful login must close the login form");
     const restoredAnswer = page.locator("#contextStage [data-question-id=\"" + questionId + "\"] [data-response]");
     await restoredAnswer.waitFor({ state: "visible" });
