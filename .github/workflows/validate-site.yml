@@ -30,6 +30,7 @@ on:
       - 'supabase/functions/**'
       - 'supabase/config.toml'
       - 'tests/learner-profiles-test.mjs'
+      - 'tests/learner-profiles-browser-test.cjs'
       - 'docs/learner-profiles-handover.md'
       - 'docs/exam-management.md'
       - 'scripts/extract-mcq-questions.py'
@@ -453,3 +454,33 @@ jobs:
           path: artifacts/admin-dashboard-desktop.png
           if-no-files-found: warn
           retention-days: 7
+
+
+  learner-account-browser:
+    if: github.event_name == 'pull_request' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out learner profile implementation
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Serve the website under test
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/learner-site.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:8000/examenoefenen.html >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/learner-site.log
+          exit 1
+      - name: Test learner account lifecycle in Chromium
+        run: node tests/learner-profiles-browser-test.cjs
