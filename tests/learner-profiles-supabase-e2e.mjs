@@ -135,6 +135,27 @@ try {
   });
   await assertDenied(anonymousRead, "Unauthenticated public access to learner profiles");
 
+  const anonymousSessionResult = await api("/auth/v1/signup", {
+    method: "POST",
+    body: { data: {} }
+  });
+  const anonymousSession = checkOk(anonymousSessionResult, "Create anonymous Auth session");
+  assert.equal(anonymousSession.user?.is_anonymous, true, "Anonymous Auth sign-in must set is_anonymous=true");
+  createdIds.push(anonymousSession.user.id);
+  checkOk(await api("/rest/v1/bioscope_learner_profiles", {
+    method: "POST",
+    key: serviceRoleKey,
+    token: serviceRoleKey,
+    body: { user_id: anonymousSession.user.id },
+    prefer: "return=minimal"
+  }), "Create local fixture profile for anonymous Auth user");
+  const anonymousProfile = checkOk(await api("/rest/v1/bioscope_learner_profiles?select=user_id", {
+    token: anonymousSession.access_token
+  }), "Anonymous Auth profile read");
+  assert.deepEqual(anonymousProfile, [], "Anonymous Auth sessions must not read learner profiles even if a profile row exists");
+  await assertDenied(await upsertProgress(anonymousSession.user.id, anonymousSession.access_token,
+    "anonymous-auth-write", { response: "must be denied" }), "Anonymous Auth progress write");
+
   for (const role of ["teacher", "admin"]) {
     const privilegedRoleUser = await createLearner(role);
     const profileRows = checkOk(await api("/rest/v1/bioscope_learner_profiles?select=user_id", {
