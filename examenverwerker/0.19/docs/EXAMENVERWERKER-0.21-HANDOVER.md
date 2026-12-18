@@ -1,4 +1,4 @@
-# Handover Examenverwerker 0.21.3 — dubbele curriculumrubricering havo 2021/2022
+# Handover Examenverwerker 0.21.3 — dubbele curriculumrubricering havo en vwo 2021/2022
 
 ## 0.21.3 vervolg — contextgroepen, fragmentselectie en CV-aanvullingen (17 december 2026)
 
@@ -45,11 +45,18 @@
    - \`onbekend\` wordt nu alleen als behouden waarde behandeld wanneer de actuele detectie ook onbekend blijft. Als de actuele analyse inmiddels \`meerkeuze\`, \`gesloten\` of \`open\` herkent, wordt die actuele herkenning getoond en moet de vraag opnieuw worden gecontroleerd.
    - Eerder handmatig ingevulde, niet-typegebonden gegevens zoals maximumscore blijven behouden. Een expliciet gekozen type \`meerkeuze\`, \`gesloten\` of \`open\` blijft wel docentleidend.
 
-7. **VWO 2021 — historische taxonomie**
-   - De blokkade kwam doordat \`rubricering-taxonomy.json\` wel vwo 2023–2027 bevatte, maar geen expliciete ingang voor 2021.
-   - Er is nu een jaargebonden vwo-2021-ingang toegevoegd met als primaire bron: CvTE, *Syllabus centraal examen biologie vwo 2021*, versie 2 (juni 2019).
-   - De officiële CE/SE-verdeling in de syllabi 2021 en 2023 is gelijk: domein A (Vaardigheden) en de CE-subdomeinen B1, B2, B3, B4, B5, B8, C1, C3, D1, D2, D5, E3, F1 en F2. De bestaande, docentgecontroleerde BioScope-thema-/conceptkruistabel is daarom expliciet voor vwo 2021 beschikbaar gemaakt; er wordt geen toekomstige of niet-vastgestelde taxonomie op dit historische examen toegepast.
-   - Bron: https://www.examenblad.nl/system/files/2019/syllabi/biologie_2_versie_vwo_2021.pdf
+7. **Historische havo- en vwo-examens 2021/2022 — dubbele curriculumrubricering**
+   - De historische syllabus uit 2021 is geen rubriceringsdoel. Oude examens worden beoordeeld aan de hand van de actuele en toekomstige curriculumkaders.
+   - De huidige koppeling gebruikt voor beide niveaus de officiële CvTE-syllabus 2027, versie 2: havo en vwo afzonderlijk.
+   - De toekomstige koppeling gebruikt voor beide niveaus het SLO-conceptexamenprogramma biologie, versie 2 (31 maart 2026): havo en vwo afzonderlijk.
+   - Ieder SLO-programma bevat **45 eindtermen (ET1 t/m ET45)**, inclusief domein F. Alle 45 zijn beschikbaar in de keuzelijst. De huidige verdeling tussen SE en CE wordt niet gebruikt om termen te filteren, weer te geven of te valideren.
+   - De docent kiest per vraag een toekomstige eindterm of “geen directe koppeling” met een verplichte motivering. Een lege keuze of ontbrekende motivering blokkeert afronding.
+   - De publicatiecontrole valideert framework-ID, eindterm-ID en subdomein. Een oude opgeslagen verdeling/allocatie uit eerdere evidence mag een inhoudelijk geldige eindterm niet alsnog blokkeren.
+   - Bronnen:
+     - Havo huidige syllabus: https://www.examenblad.nl/system/files/exam-document/2025-07/syllabus-biologie-havo-2027-versie-2.pdf
+     - Vwo huidige syllabus: https://www.examenblad.nl/system/files/exam-document/2025-07/syllabus-biologie-vwo-2027_versie-2.pdf
+     - SLO havo versie 2: https://www.slo.nl/publish/pages/22459/conceptexamenprogramma-biologie-havo-versie-2.pdf
+     - SLO vwo versie 2: https://www.slo.nl/publish/pages/22463/conceptexamenprogramma-biologie-vwo-versie-2.pdf
 
 ### Analyse vermeende achteruitgang van automatische detectie
 
@@ -72,11 +79,11 @@ De nieuwe code voegt alleen de aparte contextgroep-associatie toe; hij verandert
 - \`test_cv_supplement.py\`: vervangende opmerkingen voor de structuur van VWO 2021-I vragen 22, 25 en 29; behoud van het oorspronkelijke antwoordmodel; fallback bij ontbrekende opmerkingenkop; herkenning van echte volledige vervangingen.
 - \`test_frontend_bugfix_contracts.py\`: geen ongebruikte omschrijvings- of numerieke grensvelden; visuele grensbediening blijft; CV en aanvulling worden als afzonderlijke brondocumenten gepresenteerd; contextgroepskoppeling blijft gescheiden van fysieke fragmentgeometrie.
 - `test_question_detection.py`: eerder beoordeeld type `onbekend` blokkeert geen actuele, herkenbare vraagtypedetectie.
-- `test_integrated_review.py`: supplementacties behouden vraagtype/antwoordvorm; de vwo-2021-taxonomie is via de API beschikbaar met de officiële syllabusbron.
+- `test_integrated_review.py`: supplementacties behouden vraagtype/antwoordvorm; havo en vwo 2021/2022 krijgen via de API beide curriculumkaders met alle 45 SLO-eindtermen.
 
 ### Validatiestatus en vrijgave — vervolgcorrecties 18 december 2026
 
-De vorige 0.21.3-kandidaat doorstond alle controles en leverde portable artifact `examenverwerker-0.21.3-portable`. De twee aanvullende gedragswijzigingen en de vwo-2021-taxonomie hierboven zijn nieuw en moeten opnieuw door de volledige releaseworkflow worden gevalideerd. De eerdere testresultaten gelden niet automatisch voor deze bijgewerkte code.
+De vorige 0.21.3-kandidaat doorstond alle controles en leverde portable artifact `examenverwerker-0.21.3-portable`. De aanvullende gedragswijzigingen en de dubbele curriculumrubricering voor havo en vwo (2021/2022), inclusief alle 45 SLO-eindtermen, moeten opnieuw door de volledige releaseworkflow worden gevalideerd. De eerdere testresultaten gelden niet automatisch voor deze bijgewerkte code.
 
 Nog te bevestigen op de nieuwe exacte releasebranch-head:
 1. Volledige Python-suite, inclusief de nieuwe supplement- en taxonomietests.
@@ -84,31 +91,34 @@ Nog te bevestigen op de nieuwe exacte releasebranch-head:
 3. Regressiediagnose op het bestaande VWO-examen.
 4. Windows-startcontrole en portable build.
 5. Portable ZIP-inhoud: versie 0.21.3, vereiste startbestanden/updater aanwezig, geen database, examendata, lokale sync-configuratie of tokens.
-6. De gebruiker moet daarna in de praktijk kunnen controleren dat een aanvulling de oorspronkelijke vraag-/antwoordvorm ongemoeid laat en dat vwo 2021 zonder taxonomiefout opent.
+6. De gebruiker moet daarna in de praktijk kunnen controleren dat een aanvulling de oorspronkelijke vraag-/antwoordvorm ongemoeid laat en dat zowel havo als vwo 2021 zonder taxonomiefout opent en de volledige SLO-keuzelijst toont.
 
 De releasebranch en PR #72 blijven de enige releasekandidaat. Niet mergen naar `main` voordat de nieuwe validatie is geslaagd.
 
 
-## 0.21.3 — dubbele curriculumrubricering havo 2021/2022
+## 0.21.3 — dubbele curriculumrubricering havo en vwo 2021/2022
 
-De blokkade voor havo 2021 is opgelost door historische examenvragen niet aan een fictieve jaar-taxonomie te koppelen. Iedere vraag moet twee inhoudelijke koppelingen krijgen:
+De blokkade voor historische examens is opgelost door de examenvragen niet aan een fictieve of verouderde jaar-taxonomie te koppelen. Voor havo én vwo 2021 en 2022 moet iedere vraag twee inhoudelijke koppelingen krijgen:
 
-1. **Huidig examenprogramma havo vanaf CE 2024.** De rubricering gebruikt de huidige CE-specificatie uit de CvTE-syllabus havo 2027, versie 2 (juli 2025). De conceptsyllabus 2028 wordt niet als definitief vastgesteld behandeld.
-2. **Nieuw examenprogramma havo, beoogde invoering vanaf 2029.** Hiervoor wordt het SLO-conceptexamenprogramma biologie havo, versie 2 (31 maart 2026), gebruikt. De applicatie toont dit nadrukkelijk als concept, niet als definitief programma.
+1. **Actueel examenprogramma.** Voor havo en vwo wordt de CvTE-syllabus 2027, versie 2 (juli 2025) gebruikt als actuele syllabusbron voor het betreffende niveau.
+2. **Toekomstig examenprogramma.** Hiervoor wordt het SLO-conceptexamenprogramma biologie versie 2 (31 maart 2026) gebruikt, afzonderlijk voor havo en vwo. Dit is een conceptversie en kan nog wijzigen; de invoeringsdatum is nog niet definitief vastgesteld.
+
+De volledige toekomstige keuzelijst bevat voor beide niveaus alle **45 eindtermen (ET1 t/m ET45)**, inclusief domein F. Er wordt geen eindterm uitgesloten op basis van de huidige indeling als SE, CE of SE-CE. De rubricering is een inhoudelijke relatie tussen examenvraag en curriculumdoel; een wijziging in de toewijzing aan SE/CE mag deze koppeling dus niet ongeldig maken.
 
 Technische uitwerking:
-- `rubricering-taxonomy.json` heeft schemaVersion 2 en bevat `programmeFrameworks.havo.current` en `programmeFrameworks.havo.from2029`.
-- De nieuwe lijst bevat 23 eindtermen die volgens het SLO-raamwerk onder CE of SE-CE vallen. SE-only-eindtermen zijn niet beschikbaar bij centrale examenvragen.
-- De docent kiest per vraag een toekomstige eindterm, of kiest “geen directe koppeling” en motiveert dit verplicht. Een leeg veld blokkeert afronding.
-- De huidige en toekomstige koppeling worden samen met hun framework-ID, bron, eindterm, concept/subdomein en reviewstatus opgeslagen.
-- De API en stapafronding valideren beide koppelingen. De publicatiebouwer controleert opnieuw de huidige thema-/eindterm-/conceptkoppeling, de SLO-eindterm, subdomein, CE/SE-CE-toewijzing en een eventuele motivering voor geen directe match.
-- De publicatiebouwer weigert havo 2021/2022 expliciet als de dubbele modus ontbreekt. Dit voorkomt dat oude opgeslagen data de beheerinterface omzeilt.
-- De bestaande jaar-taxonomieën 2023–2027 en de 691 legacy-koppelingen blijven ongewijzigd. De dubbele modus geldt alleen voor havo 2021 en 2022.
+- \`rubricering-taxonomy.json\` bevat afzonderlijke current- en future-frameworks voor havo en vwo.
+- \`_load_rubricering_config\` activeert de dubbele modus voor beide niveaus in 2021 en 2022.
+- De reviewopslag bewaart de twee programma's afzonderlijk. De publicatiebouwer controleert framework-ID, eindterm-ID en subdomein opnieuw. De technische validatie is niet afhankelijk van een SE/CE-allocation.
+- De docent kiest per vraag een eindterm uit de volledige lijst, of “geen directe koppeling” met een verplichte motivering. Een automatische trefwoordsuggestie is uitsluitend een voorstel voor de huidige syllabus; geen curriculumkoppeling wordt automatisch als gecontroleerd opgeslagen.
+- Oude opgeslagen evidence kan nog een allocation of label uit een eerdere versie bevatten. Die velden zijn niet langer leidend voor de inhoudelijke validatie; eindterm-ID en subdomein bepalen de koppeling.
+- De bestaande jaar-taxonomieën voor havo/vwo 2023–2027 en de 691 legacy-koppelingen blijven intact. De dubbele modus geldt alleen voor havo en vwo 2021 en 2022.
 
 Bronnen:
-- Huidig examenprogramma: https://www.examenblad.nl/system/files/exam-document/2025-07/syllabus-biologie-havo-2027-versie-2.pdf
-- SLO-conceptprogramma: https://www.slo.nl/publish/pages/22459/conceptexamenprogramma-biologie-havo-versie-2.pdf
-- Conceptsyllabus havo 2028 (niet als vastgesteld gebruikt): https://www.examenblad.nl/system/files/exam-document/2026-02/conceptsyllabus-biologie-havo-2028-versie-1.pdf
+- Huidige havo-syllabus: https://www.examenblad.nl/system/files/exam-document/2025-07/syllabus-biologie-havo-2027-versie-2.pdf
+- Huidige vwo-syllabus: https://www.examenblad.nl/system/files/exam-document/2025-07/syllabus-biologie-vwo-2027_versie-2.pdf
+- SLO-conceptprogramma havo: https://www.slo.nl/publish/pages/22459/conceptexamenprogramma-biologie-havo-versie-2.pdf
+- SLO-conceptprogramma vwo: https://www.slo.nl/publish/pages/22463/conceptexamenprogramma-biologie-vwo-versie-2.pdf
+
 
 ## PR #76 — validatie en vrijgave
 
