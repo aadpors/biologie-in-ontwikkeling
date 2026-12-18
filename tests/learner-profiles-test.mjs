@@ -54,7 +54,7 @@ assert.match(html,/function saveLearnerPending\(key,value\)\{try\{localStorage\.
 assert.match(html,/function readLearnerPending\(\)\{try\{return JSON\.parse\(localStorage\.getItem\("bioscopeLearnerPending:"\+learnerUserId\)\|\|"\{\}"\)\|\|\{\};\}catch\{learnerPendingStorageFailed=true;return \{\};\}\}/,"Unreadable offline queues must be reported instead of silently treated as empty");
 assert.match(html,/const pendingStored=saveLearnerPending\(pendingKey,pending\)/,"Cloud write failures must distinguish a durable local queue from unavailable local storage");
 assert.match(html,/pendingStored\?"Je voortgang is lokaal bewaard en wordt later opnieuw gesynchroniseerd\."/,"Sync failure messaging may claim local persistence only after the pending queue was stored");
-assert.match(html,/learnerPendingStorageFailed\?"Een deel van je voortgang kon niet online worden opgeslagen en de lokale opslag is niet beschikbaar\."/,"Restore must not claim local recovery when browser storage failed");
+assert.match(html,/learnerPendingStorageFailed\?"De lokale opslag voor je offline voortgang is niet beschikbaar\."/,"Restore must not claim local recovery when browser storage failed");
 assert.match(html,/const targetUserId=learnerUserId/,"A queued write must remain bound to the account that started it");
 assert.match(html,/previous\.catch\(\(\)=>\{\}\)\.then\(async\(\)=>/,"A failed write must not block later queued updates");
 assert.match(html,/learnerPersistChains\.set\(questionId,current\)/);
