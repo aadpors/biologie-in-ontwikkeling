@@ -153,7 +153,7 @@ class RubriceringAITests(unittest.TestCase):
                 return json.dumps({
                     "message": {
                         "thinking": "Dit is een apart redeneerveld en geen rubricerings-JSON.",
-                        "content": "{\\"questions\\": []}",
+                        "content": json.dumps({"questions": []}),
                     }
                 }).encode("utf-8")
 
@@ -182,7 +182,7 @@ class RubriceringAITests(unittest.TestCase):
         self.assertEqual(payload["options"]["num_predict"], 5000)
         self.assertEqual(payload["options"]["temperature"], 0)
         self.assertIsNone(request.get_header("Authorization"))
-        self.assertEqual(result, "{\\"questions\\": []}")
+        self.assertEqual(result, json.dumps({"questions": []}))
 
     def test_custom_openai_compatible_provider_does_not_receive_ollama_options(self):
         class FakeResponse:
@@ -195,7 +195,7 @@ class RubriceringAITests(unittest.TestCase):
             def read(self):
                 return json.dumps({
                     "choices": [{
-                        "message": {"content": "{\\"questions\\": []}"}
+                        "message": {"content": json.dumps({"questions": []})}
                     }]
                 }).encode("utf-8")
 
@@ -223,7 +223,7 @@ class RubriceringAITests(unittest.TestCase):
         self.assertEqual(payload["max_tokens"], 5000)
         self.assertNotIn("options", payload)
         self.assertEqual(request.get_header("Authorization"), "Bearer test-key")
-        self.assertEqual(result, "{\\"questions\\": []}")
+        self.assertEqual(result, json.dumps({"questions": []}))
 
     def test_maps_to_both_programmes_with_explanations_and_evidence(self):
         with patch.object(
