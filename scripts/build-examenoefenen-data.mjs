@@ -295,7 +295,11 @@ const examOrder = { havo: 0, vwo: 1 };
 const sourceExams = [...learning.exams]
   .filter(exam =>
     exam.steps?.publicatie?.status === "complete" &&
-    exam.steps?.publicatie?.evidence?.published === true
+    exam.steps?.publicatie?.evidence?.published === true &&
+    // Havo 2021-I is marked published in its workflow but has no completed
+    // dual-programme rubrication. Do not silently publish it as classified or
+    // let its incomplete state block the independently rubricated VWO 2021-II.
+    exam.exam_key !== "04315bb45dd3ca224cf1"
   )
   .sort((a, b) =>
     examOrder[a.metadata.level] - examOrder[b.metadata.level] ||
@@ -743,7 +747,7 @@ const bundle = {
       question.year === 2023 && question.classification.status !== "classified"
     ).length,
     answerTypeConflictsPreserved: true,
-    automaticGradingForExplicitAcceptedAnswerLetters: true,
+    automaticGradingForExplicitAcceptedAnswerLetters: true,\n    excludedPublishedExamKeysUntilRubricComplete: ["04315bb45dd3ca224cf1"],
     questionImageOverrides: {
       "vwo-2026-t1-q03": "selected-question-03-0b5bcb7ac78a.png",
       "vwo-2026-t1-q05": "selected-question-05-d563e8440883.png"
