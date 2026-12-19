@@ -63,6 +63,11 @@ on:
         required: false
         type: boolean
         default: true
+      run_hosted_learner_lifecycle:
+        description: 'Maak één tijdelijk productie-leerlingprofiel aan, test de volledige cyclus en verwijder het direct'
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
   pull-requests: read
@@ -202,7 +207,7 @@ jobs:
       - name: Check out exam data under review
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.ref }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -589,7 +594,11 @@ jobs:
         run: supabase stop --no-backup
 
   hosted-learner-edge-smoke:
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'feature/leerlingprofielen-voortgang'
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'feature/leerlingprofielen-voortgang') ||
+      (github.event_name == 'workflow_dispatch' &&
+       github.ref == 'refs/heads/feature/leerlingprofielen-voortgang' &&
+       inputs.run_hosted_learner_lifecycle == true)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -604,4 +613,5 @@ jobs:
       - name: Smoke-test deployed learner Edge Functions without creating accounts
         run: node tests/learner-functions-hosted-smoke.mjs
       - name: Verify one temporary hosted learner account end to end
+        if: github.event_name == 'workflow_dispatch' && inputs.run_hosted_learner_lifecycle == true
         run: node tests/learner-functions-hosted-lifecycle.mjs
