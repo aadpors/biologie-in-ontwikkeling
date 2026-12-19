@@ -634,7 +634,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.deepEqual(unconditionalScores, [2, 2, 2],
       "Een bevestigde scorecorrectie levert altijd het vastgestelde aantal punten op, ongeacht het antwoord.");
 
-    const unconditionalMarkup = await page.evaluate(() => renderQuestion({
+    const unconditionalMarkup = await page.evaluate(() => window.BioScopeExam.renderQuestion({
       id: "synthetic-score-override-ui",
       number: 5,
       level: "havo",

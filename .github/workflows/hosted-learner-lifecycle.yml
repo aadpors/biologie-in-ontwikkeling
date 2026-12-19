@@ -1,0 +1,53 @@
+name: Hosted learner lifecycle verification
+
+on:
+  push:
+    branches:
+      - feature/leerlingprofielen-mainline
+    paths:
+      - tests/learner-functions-hosted-lifecycle.mjs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bioscope-hosted-learner-lifecycle
+  cancel-in-progress: false
+
+jobs:
+  hosted-learner-lifecycle:
+    # Production data is touched only for a manual run or an explicitly marked
+    # test-script commit. Ordinary PR and website changes never create accounts.
+    if: >-
+      github.ref == 'refs/heads/feature/leerlingprofielen-mainline' &&
+      (github.event_name == 'workflow_dispatch' ||
+       contains(github.event.head_commit.message, '[run-hosted-lifecycle]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out learner integration branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Serve the branch version on an origin allowed by the learner functions
+        run: |
+          python3 -m http.server 3000 --bind 127.0.0.1 > /tmp/learner-hosted-browser.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:3000/examenoefenen.html >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/learner-hosted-browser.log
+          exit 1
+      - name: Verify hosted learner lifecycle and progress sync in two browser contexts
+        run: node tests/learner-functions-hosted-lifecycle.mjs
