@@ -109,7 +109,7 @@ try {
     extraHeaders: { "cf-connecting-ip": "203.0.113.20" }
   }), "Sign in through the throttled learner login Edge Function");
   assert.ok(session.access_token && session.refresh_token, "Login function must return only the session tokens needed by the browser");
-  const learnerUser = checkOk(await auth("/auth/v1/user", { token: deleteSession.access_token }), "Resolve learner identity from returned access token");
+  const learnerUser = checkOk(await auth("/auth/v1/user", { token: session.access_token }), "Resolve learner identity from returned access token");
   learnerId = learnerUser.id;
 
   for (let attempt = 1; attempt <= 10; attempt++) {
