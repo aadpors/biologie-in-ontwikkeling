@@ -1,4 +1,5 @@
 """Regressietests voor gerichte vervangingen uit CV-aanvullingen."""
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -248,6 +249,190 @@ class CvSupplementReplacementTests(unittest.TestCase):
                 str(original_path), str(supplement_path),
                 original_cut_y=20, replacement_start_y=5,
                 replacement_end_y=10, output_path=str(output_path),
+            ))
+            self.assertFalse(output_path.exists())
+
+
+    def test_real_vwo_2021_tv1_question_22_replacement_image_composes(self):
+        # Dit is het werkelijk door de gebruiker verwerkte examen. De CI-job
+        # haalt de actuele, onveranderde synchronisatiesnapshot op in
+        # synced-data; lokaal mag deze integratietest ontbreken en wordt hij
+        # dan expliciet overgeslagen.
+        root = Path(__file__).resolve().parents[1]
+        data = root / "synced-data"
+        exam_id = "f0a2f11e42b6c02f96bc"
+        exam_root = data / "exams" / exam_id
+        cv_source = exam_root / "sources" / "VW-1018-a-21-1-c.pdf"
+        supplement_source = exam_root / "sources" / "VW-1018-a-21-1-c-A.pdf"
+        cv_stitched = exam_root / "derived" / "correctievoorschrift_stitched" / "exam-long.png"
+        supplement_stitched = exam_root / "derived" / "aanvulling_correctievoorschrift_stitched" / "exam-long.png"
+        cv_metadata_path = cv_stitched.with_name("exam-long.metadata.json")
+        supplement_metadata_path = supplement_stitched.with_name("exam-long.metadata.json")
+        learning_path = data / "learning" / "examenverwerker-leerdataset.json"
+        required = (
+            cv_source, supplement_source, cv_stitched, supplement_stitched,
+            cv_metadata_path, supplement_metadata_path, learning_path,
+        )
+        if not all(path.is_file() for path in required):
+            self.skipTest("De VWO 2021 TV1 synchronisatiefixtures zijn lokaal niet aanwezig.")
+
+        exam = next(
+            item for item in json.loads(learning_path.read_text(encoding="utf-8"))["exams"]
+            if item.get("exam_key") == exam_id
+        )
+        cv_selection = next(
+            item for item in exam["steps"]["cv_fragments"]["evidence"]["stitched_selections"]
+            if item.get("type") == "vraag" and 22 in item.get("question_numbers", [])
+        )
+        supplement_selection = next(
+            item for item in exam["steps"]["supplement_fragments"]["evidence"]["stitched_selections"]
+            if item.get("type") == "vraag" and 22 in item.get("question_numbers", [])
+        )
+        decision = next(
+            item for item in exam["steps"]["cv_aanvulling"]["evidence"]["fragments"]
+            if 22 in item.get("question_numbers", [])
+        )
+        self.assertEqual(decision["action"], "vervangen")
+        self.assertTrue(decision["reviewed"])
+
+        cv_metadata = json.loads(cv_metadata_path.read_text(encoding="utf-8"))["metadata"]
+        supplement_metadata = json.loads(
+            supplement_metadata_path.read_text(encoding="utf-8")
+        )["metadata"]
+        cv_lines = main._selection_pdf_text_lines(
+            cv_source, cv_stitched, cv_metadata, cv_selection
+        )
+        supplement_lines = main._selection_pdf_text_lines(
+            supplement_source, supplement_stitched, supplement_metadata,
+            supplement_selection,
+        )
+        self.assertTrue(cv_lines)
+        self.assertTrue(supplement_lines)
+
+        old_heading = last_comment_heading_line_index(
+            [item["text"] for item in cv_lines]
+        )
+        new_span = replacement_comment_line_span(
+            [item["text"] for item in supplement_lines]
+        )
+        self.assertIsNotNone(old_heading)
+        self.assertIsNotNone(new_span)
+
+        old_cut_y = int(cv_lines[old_heading]["image_top"]) - 4
+        new_start_y = int(supplement_lines[new_span[0]]["image_top"]) - 4
+        new_end_y = int(supplement_lines[new_span[1]]["image_bottom"]) + 6
+        original_directory = exam_root / "derived" / "correctievoorschrift_fragments"
+        supplement_directory = exam_root / "derived" / "aanvulling_correctievoorschrift_fragments"
+        original_candidates = sorted(original_directory.glob("selected-question-22-*.png"))
+        supplement_candidates = sorted(supplement_directory.glob("selected-question-01-*.png"))
+
+        # De sync-bundel kan oudere afgeleide PNG's bewaren. Selecteer daarom
+        # uitsluitend de afbeelding waarvan de afmetingen exact overeenkomen
+        # met de huidige, goedgekeurde fragmentgrens.
+        cv_page_offsets = main._selection_image_page_offsets(
+            cv_stitched, cv_metadata, cv_selection
+        )
+        supplement_page_offsets = main._selection_image_page_offsets(
+            supplement_stitched, supplement_metadata, supplement_selection
+        )
+        cv_size = (
+            int(cv_metadata["width"]),
+            int(round(sum(item["height"] for item in cv_page_offsets.values()))),
+        )
+        supplement_size = (
+            int(supplement_metadata["width"]),
+            int(round(sum(item["height"] for item in supplement_page_offsets.values()))),
+        )
+
+        def matching_image(candidates, expected_size):
+            matches = []
+            for candidate in candidates:
+                with Image.open(candidate) as image:
+                    if image.size == expected_size:
+                        matches.append(candidate)
+            return matches
+
+        original_images = matching_image(original_candidates, cv_size)
+        supplement_images = matching_image(supplement_candidates, supplement_size)
+        self.assertEqual(len(original_images), 1)
+        self.assertEqual(len(supplement_images), 1)
+        with Image.open(supplement_images[0]) as image:
+            self.assertGreater(new_end_y, image.height)
+            self.assertLessEqual(new_end_y - image.height, 8)
+            self.assertLessEqual(-new_start_y, 8)
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output_path = Path(temporary) / "effective-cv-vwo-2021-tv1-q22.png"
+            self.assertTrue(compose_replaced_comment_image(
+                str(original_images[0]), str(supplement_images[0]),
+                old_cut_y, new_start_y, new_end_y, str(output_path),
+            ))
+            self.assertTrue(output_path.is_file())
+            with (
+                Image.open(output_path) as image,
+                Image.open(original_images[0]) as original_image,
+                Image.open(supplement_images[0]) as supplement_image,
+            ):
+                self.assertGreater(image.height, old_cut_y)
+                self.assertEqual(image.width, max(
+                    original_image.width, supplement_image.width,
+                ))
+
+
+    def test_replacement_crop_clips_only_small_pixel_margin_at_selection_edges(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            original_path = root / "original.png"
+            supplement_path = root / "supplement.png"
+            output_path = root / "effective.png"
+
+            original = Image.new("RGB", (40, 100), "white")
+            ImageDraw.Draw(original).rectangle((0, 0, 39, 39), fill="blue")
+            ImageDraw.Draw(original).rectangle((0, 40, 39, 99), fill="red")
+            original.save(original_path)
+            original.close()
+
+            supplement = Image.new("RGB", (40, 100), "white")
+            ImageDraw.Draw(supplement).rectangle((0, 0, 39, 19), fill="yellow")
+            ImageDraw.Draw(supplement).rectangle((0, 20, 39, 99), fill="green")
+            supplement.save(supplement_path)
+            supplement.close()
+
+            # De bronselectie eindigt precies bij de laatste pixel van het
+            # nieuwe opmerkingenblok. De +6 px veiligheidsmarge valt daardoor
+            # buiten de uitgesneden afbeelding en moet op de afbeeldingsrand
+            # worden begrensd, niet de hele samenvoeging laten mislukken.
+            self.assertTrue(compose_replaced_comment_image(
+                str(original_path), str(supplement_path),
+                original_cut_y=40,
+                replacement_start_y=-4,
+                replacement_end_y=106,
+                output_path=str(output_path),
+                gap=4,
+            ))
+
+            with Image.open(output_path) as merged:
+                self.assertEqual(merged.size, (40, 144))
+                self.assertEqual(merged.getpixel((10, 10)), (0, 0, 255))
+                self.assertEqual(merged.getpixel((10, 50)), (0, 128, 0))
+                self.assertNotIn((255, 0, 0), merged.getdata())
+                self.assertNotIn((255, 255, 0), merged.getdata())
+
+    def test_replacement_crop_does_not_hide_large_coordinate_errors(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            original_path = root / "original.png"
+            supplement_path = root / "supplement.png"
+            output_path = root / "effective.png"
+            Image.new("RGB", (20, 40), "blue").save(original_path)
+            Image.new("RGB", (20, 40), "green").save(supplement_path)
+
+            self.assertFalse(compose_replaced_comment_image(
+                str(original_path), str(supplement_path),
+                original_cut_y=20,
+                replacement_start_y=0,
+                replacement_end_y=50,
+                output_path=str(output_path),
             ))
             self.assertFalse(output_path.exists())
 
