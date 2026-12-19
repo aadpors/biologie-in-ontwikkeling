@@ -747,7 +747,8 @@ const bundle = {
       question.year === 2023 && question.classification.status !== "classified"
     ).length,
     answerTypeConflictsPreserved: true,
-    automaticGradingForExplicitAcceptedAnswerLetters: true,\n    excludedPublishedExamKeysUntilRubricComplete: ["04315bb45dd3ca224cf1"],
+    automaticGradingForExplicitAcceptedAnswerLetters: true,
+    excludedPublishedExamKeysUntilRubricComplete: ["04315bb45dd3ca224cf1"],
     questionImageOverrides: {
       "vwo-2026-t1-q03": "selected-question-03-0b5bcb7ac78a.png",
       "vwo-2026-t1-q05": "selected-question-05-d563e8440883.png"
