@@ -1,22 +1,22 @@
 {
   "schema_version": "1.0",
   "dataset": {
-    "exam_count": 19,
+    "exam_count": 20,
     "reviewed_exam_count": 19,
-    "holdout_candidate_count": 0,
-    "feedback_record_count": 273,
+    "holdout_candidate_count": 1,
+    "feedback_record_count": 275,
     "completed_step_exam_counts": {
       "antwoorden": 19,
       "cv_aanvulling": 19,
       "cv_fragments": 19,
       "cv_starts": 19,
-      "eindcontrole": 17,
+      "eindcontrole": 18,
       "erratum": 3,
-      "metadata": 19,
+      "metadata": 20,
       "opgaven_analyse": 19,
       "opgaven_fragments": 19,
       "opgaven_starts": 19,
-      "publicatie": 17,
+      "publicatie": 18,
       "relaties": 19,
       "rubricering": 16,
       "snippets": 19,
@@ -28,8 +28,8 @@
   },
   "feedback_summary": {
     "schema_version": "1.1",
-    "records_analyzed": 273,
-    "latest_reviews_analyzed": 168,
+    "records_analyzed": 275,
+    "latest_reviews_analyzed": 170,
     "stages": {
       "answer_analysis:correctievoorschrift": {
         "records": 10,
@@ -286,8 +286,8 @@
         }
       },
       "metadata": {
-        "records": 23,
-        "historical_records": 23,
+        "records": 25,
+        "historical_records": 25,
         "records_with_changes": 0,
         "changed_paths": {}
       },
@@ -398,11 +398,11 @@
         "independent_exams": 2
       },
       "metadata": {
-        "feedback_records": 23,
+        "feedback_records": 25,
         "historical_observations": 0,
-        "latest_review_records": 23,
+        "latest_review_records": 25,
         "observations": 0,
-        "independent_exams": 10
+        "independent_exams": 11
       },
       "question_analysis:opgaven": {
         "feedback_records": 56,
@@ -440,8 +440,8 @@
         "independent_exams": 2
       }
     },
-    "historical_feedback_records": 273,
-    "latest_review_records": 168,
+    "historical_feedback_records": 275,
+    "latest_review_records": 170,
     "records_without_exam_id": 0,
     "interpretation": "Observaties gebruiken de laatste review per examen, stap en bronbestand. Aantal examens is een indicatie van spreiding, geen bewijs voor generaliseerbaarheid.",
     "policy": {
@@ -71097,6 +71097,28 @@
         "independent_exam_count": 1
       },
       {
+        "case_id": "case-9280b2bba894f9a2",
+        "stage": "metadata",
+        "features": {
+          "suggested_subject": "biologie",
+          "suggested_level": "vwo",
+          "suggested_year": 2021,
+          "suggested_period": 3,
+          "suggested_document_type": "correctievoorschrift"
+        },
+        "offsets": {},
+        "outcome": {
+          "subject": "biologie",
+          "level": "vwo",
+          "year": 2021,
+          "period": 3,
+          "document_type": "correctievoorschrift"
+        },
+        "changed_fields": [],
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
         "case_id": "case-97a7163f1c3c07e0",
         "stage": "metadata",
         "features": {
@@ -71266,6 +71288,28 @@
           "level": "havo",
           "year": 2025,
           "period": 2,
+          "document_type": "opgaven"
+        },
+        "changed_fields": [],
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-fc021e514b2a1ca5",
+        "stage": "metadata",
+        "features": {
+          "suggested_subject": "biologie",
+          "suggested_level": "vwo",
+          "suggested_year": 2021,
+          "suggested_period": 3,
+          "suggested_document_type": "opgaven"
+        },
+        "offsets": {},
+        "outcome": {
+          "subject": "biologie",
+          "level": "vwo",
+          "year": 2021,
+          "period": 3,
           "document_type": "opgaven"
         },
         "changed_fields": [],
@@ -72950,7 +72994,7 @@
         "independent_exam_count": 1
       }
     ],
-    "case_count": 2152,
+    "case_count": 2154,
     "skipped_examples": 0,
     "records_without_exam_id": 0,
     "policy": {
