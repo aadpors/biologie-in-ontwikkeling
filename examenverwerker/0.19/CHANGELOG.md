@@ -1,3 +1,12 @@
+# Examenverwerker 0.21.14 — bibliotheekfilters en context-vraagbereiken
+
+## 0.21.14 — filters combineren en contexten vanaf het juiste vervolgnummer koppelen
+
+- Voeg gecombineerde bibliotheekfilters toe voor zoekterm/examencode, havo/vwo, examenjaar, tijdvak en publicatiestatus.
+- Laat de bibliotheekteller het aantal zichtbare examens én het totaal tonen; filters werken direct samen en zijn lokaal in de interface.
+- Leg een regressietest vast voor een nieuwe context die na vraag 2 begint: die context koppelt vanaf vraag 3 aan de daaropvolgende vragen, niet terug aan vraag 1 en 2.
+- Applicatieversie verhoogd naar 0.21.14.
+
 # Examenverwerker 0.21.13 — automatische verplichte nummerbereiken voor gesloten vragen
 
 ## 0.21.13 — nummerbereiken automatisch herkennen
