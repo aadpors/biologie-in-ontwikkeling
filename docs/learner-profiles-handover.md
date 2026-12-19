@@ -1,20 +1,30 @@
 # Handover — leerlingprofielen en voortgang in BioScope
 
-Laatst bijgewerkt: 18 december 2026
+Laatst bijgewerkt: 19 december 2026
 
 ## Actuele status
 
-- Ontwikkelbranch: `feature/leerlingprofielen-voortgang`; gevalideerde codehead: `ae1bb18aa2906dd141554c2a0e5bf932b45815bd`.
+- Ontwikkelbranch: `feature/leerlingprofielen-voortgang`; laatst volledig gevalideerde head: `cd1a8dd973e711614b5e3c115215bdf188fc4313`.
 - PR #69 staat open als draft; niet gemerged. `main` is niet aangepast.
-- Geen Supabase-migratie of Edge Function op productie uitgevoerd. Geen betaalde Supabase-developmentbranch aangemaakt.
-- Branch-CI-run [50385382803](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50385382803) op de gevalideerde codehead: **completed / success**. `validate`, `homepage-browser`, `admin-browser`, `learner-account-browser`, `practice-browser` en `learner-supabase-local` zijn geslaagd. Preview/reprocess en browser-practical zijn overgeslagen volgens de workflowvoorwaarden.
-- De lokale Supabase-integratietest startte een geïsoleerde PostgreSQL/Auth/PostgREST/Edge Runtime-stack binnen GitHub Actions en stopte die na afloop. Zij test echte Auth-aanmaak en wachtwoordinlog, eigen profieltoegang, isolatie tussen leerlingen, expliciete cross-user reads op andermans user-ID, blokkering van cross-user writes en ownership-wijzigingen, directe profielinsert, anon/admin/teacher RLS-uitsluiting, datalimieten, signup-RPC-permissies, de 100-per-uur signup-cap en cascadeverwijdering van zowel profiel- als voortgangsrecords.
-- De Edge Function-integratietest riep de functies via de lokale API-gateway aan: signup zonder gebruikers-JWT, Origin/PIN/content-type-afwijzingen, password login, ontbrekende/ongeldige JWT's voor verwijderen, geldige accountverwijdering en cascade. Ook is getest dat oude access tokens na verwijdering geen profiel of voortgang meer kunnen lezen/schrijven en dat `teacher`-/`admin`-accounts niet via het leerlingendpoint kunnen worden verwijderd.
-- De browserregressietests gebruiken een Supabase-mock: zij testen de UI-lifecycle, voortgang herstellen, twee profielen op hetzelfde apparaat en het conflict tussen een oud lokaal wachtrijantwoord en een nieuwer cloudantwoord. Dit is geen live multi-browser-/multi-device test tegen een gehost Supabase-project.
-- De enige beschikbare gehoste Supabase-omgeving is productie. Om kosten en productierisico te vermijden zijn geen gehoste developmentbranch, migratie of Edge Function aangemaakt/uitgerold.
-- PR blijft draft. Geen merge, deployment, migratie of Edge Function uitgerold.
+- Geen Supabase-migratie of Edge Function op productie uitgevoerd. Geen betaalde Supabase-developmentbranch of apart project aangemaakt.
+- De push-validatie [50465132629](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50465132629) en de volledige PR-validatie [50465136636](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50465136636) op deze commit zijn beide **completed / success**.
+- De aanvullende Auth/PostgREST-integratieworkflow [50465136641](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50465136641) is eveneens **completed / success**.
+- De geslaagde PR-validatie omvatte `validate`, homepage-, admin-, leerlingaccount-, oefenset- en examenmodule-browsercontroles plus `learner-supabase-local`. De lokale Supabase-tests omvatten echte Auth-aanmaak/login, RLS en profielisolatie, roluitsluitingen, constraints, signup-limieten, accountverwijdering en cascade. De Edge Function-tests liepen via de lokale API-gateway.
+- Offline herstel is expliciet getest: een antwoord wordt direct in de accountgebonden lokale wachtrij gezet, blijft zichtbaar na herladen terwijl de cloud onbereikbaar is, wordt na herstel van de verbinding opnieuw gesynchroniseerd en wordt daarna uit de wachtrij verwijderd.
+- De browserregressietest gebruikt een Supabase-mock voor de UI-lifecycle en offline herstel. De database- en Edge Function-tests gebruiken daarnaast een echte, geïsoleerde lokale Supabase-stack. Een live multi-device test tegen een gehoste ontwikkelomgeving is niet uitgevoerd.
+- De lokale Supabase-configuratie gebruikt databasepoort `55432` en shadowpoort `55433`, zodat de teststack niet afhankelijk is van de standaardpoort `54322`.
+- Voor deze featurebranch loopt validatie voortaan via de PR-trigger; de aparte push-trigger is verwijderd om dubbele CI-runs te vermijden. De PR blijft draft en er wordt niets gemerged of uitgerold.
 
 ## CI- en reviewhistorie
+
+### 19 december 2026 — offline herstel en volledige validatie
+
+- Commit `cd1a8dd973e711614b5e3c115215bdf188fc4313` voegde regressietests toe voor offline pending-antwoorden na een mislukte cloud-read en na herladen. De test controleert ook dat de wachtrij na reconnect opnieuw naar de cloud wordt gesynchroniseerd.
+- De browsermock voor de oefensetpagina ondersteunt nu `supabase.auth.onAuthStateChange`, zodat het laden van de leerlingmodule geen JavaScript-fout veroorzaakt.
+- De statische herstelasserties zijn aangepast aan de huidige foutafhandeling: bij een mislukte cloud-read worden lokale wachtrij-antwoorden hersteld; bij een geslaagde read worden cloudrijen en pending-snapshots op inhoud en tijdstempel vergeleken.
+- De lokale Supabase-database gebruikt een eigen poort. Zowel de leerlingprofiel-E2E als de aparte docent-oefenset Auth/PostgREST-integratie zijn succesvol uitgevoerd.
+- Alle relevante browsercontroles zijn geslaagd, inclusief de volledige examenmodulecontrole met de actuele dataset.
+- De enige resterende grens vóór productie is een echte test tegen een afzonderlijke gehoste Supabase-omgeving. Die is bewust niet aangemaakt omdat alleen de productieomgeving beschikbaar is en er geen kosten of productierisico mogen ontstaan.
 
 ## Functioneel ontwerp
 

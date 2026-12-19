@@ -6,7 +6,7 @@ concurrency:
 
 on:
   push:
-    branches: [main, 'bouw/examenoefenen-v13-brondata-clean', 'ontwikkeling/bioscope-v11-geintegreerd', 'release/examenverwerker-0.19.39', 'feature/leerlingprofielen-voortgang']
+    branches: [main, 'bouw/examenoefenen-v13-brondata-clean', 'ontwikkeling/bioscope-v11-geintegreerd', 'release/examenverwerker-0.19.39']
     paths:
       - 'index.html'
       - 'bibliotheek.html'
