@@ -337,18 +337,22 @@ class CvSupplementReplacementTests(unittest.TestCase):
             self.assertLessEqual(new_end_y - image.height, 8)
             self.assertLessEqual(-new_start_y, 8)
 
-        output_path = Path(tempfile.mkdtemp()) / "effective-cv-vwo-2021-tv1-q22.png"
-        self.assertTrue(compose_replaced_comment_image(
-            str(original_images[0]), str(supplement_images[0]),
-            old_cut_y, new_start_y, new_end_y, str(output_path),
-        ))
-        self.assertTrue(output_path.is_file())
-        with Image.open(output_path) as image:
-            self.assertGreater(image.height, old_cut_y)
-            self.assertEqual(image.width, max(
-                Image.open(original_images[0]).width,
-                Image.open(supplement_images[0]).width,
+        with tempfile.TemporaryDirectory() as temporary:
+            output_path = Path(temporary) / "effective-cv-vwo-2021-tv1-q22.png"
+            self.assertTrue(compose_replaced_comment_image(
+                str(original_images[0]), str(supplement_images[0]),
+                old_cut_y, new_start_y, new_end_y, str(output_path),
             ))
+            self.assertTrue(output_path.is_file())
+            with (
+                Image.open(output_path) as image,
+                Image.open(original_images[0]) as original_image,
+                Image.open(supplement_images[0]) as supplement_image,
+            ):
+                self.assertGreater(image.height, old_cut_y)
+                self.assertEqual(image.width, max(
+                    original_image.width, supplement_image.width,
+                ))
 
 
     def test_replacement_crop_clips_only_small_pixel_margin_at_selection_edges(self):
