@@ -165,7 +165,7 @@ async function loadLibrary() {
       <label>Status <select id="libraryStatus"><option value="">Alle statussen</option><option value="published">Gepubliceerd</option><option value="confirmed">Bevestigd, niet gepubliceerd</option><option value="unconfirmed">Metadata nog te bevestigen</option></select></label>`;
     library.before(filters);
   }
-  const years = [...new Set(exams.map(exam => (String(exam.title).match(/20\\d{2}/) || [])[0]).filter(Boolean))].sort().reverse();
+  const years = [...new Set(exams.map(exam => (String(exam.title).match(/20\d{2}/) || [])[0]).filter(Boolean))].sort().reverse();
   const yearSelect = $('#libraryYear');
   const selectedYear = yearSelect.value;
   yearSelect.innerHTML = '<option value="">Alle jaren</option>' + years.map(year => `<option value="${year}">${year}</option>`).join('');
@@ -178,10 +178,10 @@ async function loadLibrary() {
     const status = $('#libraryStatus').value;
     const filtered = exams.filter(exam => {
       const title = String(exam.title || '').toLowerCase();
-      const normalized = title.replace(/\\s+/g, ' ');
-      const examYear = (normalized.match(/20\\d{2}/) || [])[0] || '';
-      const examLevel = /\\bvwo\\b/.test(normalized) ? 'vwo' : (/\\bhavo\\b/.test(normalized) ? 'havo' : '');
-      const examTv = (normalized.match(/(?:tv|tijdvak)[\\s-]*([123])\\b/) || [])[1] || '';
+      const normalized = title.replace(/\s+/g, ' ');
+      const examYear = (normalized.match(/20\d{2}/) || [])[0] || '';
+      const examLevel = /\bvwo\b/.test(normalized) ? 'vwo' : (/\bhavo\b/.test(normalized) ? 'havo' : '');
+      const examTv = (normalized.match(/(?:tv|tijdvak)[\s-]*([123])\b/) || [])[1] || '';
       const examStatus = exam.published ? 'published' : (exam.confirmed ? 'confirmed' : 'unconfirmed');
       return (!search || normalized.includes(search)) && (!level || examLevel === level) &&
         (!year || examYear === year) && (!tv || examTv === tv) && (!status || examStatus === status);
