@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { randomInt } from "node:crypto";
+import { randomInt, randomUUID } from "node:crypto";
 
 const html = fs.readFileSync("examenoefenen.html", "utf8");
 const config = html.match(/createClient\("(https:\/\/[^"]+\.supabase\.co)","(sb_publishable_[^"]+)"\s*,/);
@@ -47,6 +47,58 @@ async function request(functionName, body, accessToken) {
   let payload = null;
   try { payload = raw ? JSON.parse(raw) : null; } catch { /* retain only status in test errors */ }
   return { response, payload };
+}
+
+async function restRequest(path, accessToken, { method = "GET", body, prefer } = {}) {
+  const headers = {
+    apikey: publishableKey,
+    authorization: "Bearer " + accessToken,
+    origin,
+    accept: "application/json"
+  };
+  if (body !== undefined) headers["content-type"] = "application/json";
+  if (prefer) headers.prefer = prefer;
+  const response = await fetch(projectUrl + "/rest/v1/" + path, {
+    method,
+    headers,
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    signal: AbortSignal.timeout(20000)
+  });
+  const raw = await response.text();
+  let payload = null;
+  try { payload = raw ? JSON.parse(raw) : null; } catch { /* retain status without exposing response data */ }
+  return { response, payload };
+}
+
+async function learnerProgress(userId, questionId, token) {
+  const query = new URLSearchParams({
+    select: "user_id,question_id,answer,self_score,answer_model_revealed,updated_at",
+    user_id: "eq." + userId,
+    question_id: "eq." + questionId
+  });
+  const result = await restRequest("bioscope_learner_progress?" + query, token);
+  assert.equal(result.response.status, 200,
+    "The authenticated learner session could not read its own progress: HTTP " + result.response.status);
+  assert.ok(Array.isArray(result.payload), "Progress read must return an array.");
+  return result.payload;
+}
+
+async function writeLearnerProgress(userId, questionId, answerText, token) {
+  const query = new URLSearchParams({
+    on_conflict: "user_id,question_id",
+    select: "user_id,question_id,answer,self_score,answer_model_revealed,updated_at"
+  });
+  return restRequest("bioscope_learner_progress?" + query, token, {
+    method: "POST",
+    body: [{
+      user_id: userId,
+      question_id: questionId,
+      answer: { response: answerText },
+      self_score: answerText === "saved-from-device-two" ? 90 : 80,
+      answer_model_revealed: answerText === "saved-from-device-two"
+    }],
+    prefer: "resolution=merge-duplicates,return=representation"
+  });
 }
 
 async function passwordLogin(code, pin) {
@@ -161,9 +213,88 @@ try {
     "The returned access token could not be validated with Supabase Auth.");
   assert.equal(user?.app_metadata?.bioscope_account_type, "learner",
     "The authenticated account is not marked as a learner.");
+  assert.ok(user?.id, "Supabase Auth must return the learner user ID.");
+
+  // Verify that the authenticated learner can read the profile provisioned
+  // by the registration Edge Function under the production RLS policy.
+  const profile = await restRequest("bioscope_learner_profiles?select=user_id", accessToken);
+  assert.equal(profile.response.status, 200,
+    "The learner could not read its own profile through PostgREST.");
+  assert.deepEqual(profile.payload, [{ user_id: user.id }],
+    "RLS must expose exactly the authenticated learner's own profile.");
+
+  // Device one writes a real progress record to the hosted production database.
+  const questionId = "hosted-lifecycle-" + randomUUID();
+  const firstWrite = await writeLearnerProgress(
+    user.id, questionId, "saved-from-device-one", accessToken
+  );
+  assert.equal(firstWrite.response.status, 201,
+    "Device one could not create a progress row: HTTP " + firstWrite.response.status);
+  assert.equal(firstWrite.payload?.length, 1,
+    "Device one must receive the inserted progress row.");
+  assert.equal(firstWrite.payload[0].answer?.response, "saved-from-device-one",
+    "The first device's answer must be stored.");
+  assert.ok(firstWrite.payload[0].updated_at,
+    "The database must set the progress updated_at timestamp.");
+
+  // Log in a second time to obtain a separate Auth session, as on another device.
+  const secondLogin = await request("bioscope-learner-login", {
+    code: learnerCode,
+    pin
+  });
+  assert.equal(secondLogin.response.status, 200,
+    "The same learner could not establish a second independent session.");
+  const secondAccessToken = String(secondLogin.payload?.access_token || "").trim();
+  const secondRefreshToken = String(secondLogin.payload?.refresh_token || "").trim();
+  assert.ok(secondAccessToken && secondRefreshToken,
+    "The second login did not return a usable session.");
+  assert.notEqual(secondAccessToken, accessToken,
+    "Two independent device logins must receive distinct access tokens.");
+
+  const secondUserResponse = await fetch(projectUrl + "/auth/v1/user", {
+    headers: {
+      apikey: publishableKey,
+      authorization: "Bearer " + secondAccessToken,
+      accept: "application/json"
+    },
+    signal: AbortSignal.timeout(20000)
+  });
+  const secondUser = await secondUserResponse.json().catch(() => null);
+  assert.equal(secondUserResponse.status, 200,
+    "Supabase Auth did not validate the second device's session.");
+  assert.equal(secondUser?.id, user.id,
+    "Both device sessions must belong to the same learner profile.");
+
+  // Device two must read device one's data, then update the same question row.
+  const fromSecondDevice = await learnerProgress(user.id, questionId, secondAccessToken);
+  assert.equal(fromSecondDevice.length, 1,
+    "Device two must read the progress written by device one.");
+  assert.equal(fromSecondDevice[0].answer?.response, "saved-from-device-one",
+    "Device two must see the latest saved answer from device one.");
+
+  const secondWrite = await writeLearnerProgress(
+    user.id, questionId, "saved-from-device-two", secondAccessToken
+  );
+  assert.ok(secondWrite.response.ok,
+    "Device two could not update the existing progress row: HTTP " + secondWrite.response.status);
+  assert.equal(secondWrite.payload?.length, 1,
+    "Device two must receive the updated progress row.");
+  assert.equal(secondWrite.payload[0].answer?.response, "saved-from-device-two",
+    "Device two's updated answer must be stored.");
+
+  // Device one must read the newer answer written through device two's session.
+  const fromFirstDeviceAfterUpdate = await learnerProgress(user.id, questionId, accessToken);
+  assert.equal(fromFirstDeviceAfterUpdate.length, 1,
+    "Device one must still see exactly one progress row.");
+  assert.equal(fromFirstDeviceAfterUpdate[0].answer?.response, "saved-from-device-two",
+    "Device one must see the update made by device two.");
+  assert.equal(fromFirstDeviceAfterUpdate[0].self_score, 90,
+    "The self score must synchronize between the independent sessions.");
+  assert.equal(fromFirstDeviceAfterUpdate[0].answer_model_revealed, true,
+    "The answer-model-revealed state must synchronize between the independent sessions.");
 
   const deletion = await request(
-    "bioscope-delete-learner-account", {}, accessToken
+    "bioscope-delete-learner-account", {}, secondAccessToken
   );
   assert.equal(deletion.response.status, 200,
     "Temporary learner deletion failed with HTTP " + deletion.response.status);
@@ -180,7 +311,8 @@ try {
 
   process.stdout.write(
     "Hosted learner lifecycle passed: temporary account created, session authenticated, " +
-    "account deleted, and subsequent login rejected. No learner credentials were logged.\n"
+    "two independent sessions synchronized real progress, account deleted, and subsequent login rejected. " +
+    "No learner credentials were logged.\n"
   );
 } catch (error) {
   primaryError = error;
