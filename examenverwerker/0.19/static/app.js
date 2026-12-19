@@ -3677,6 +3677,7 @@ async function renderQuestionAnalysisStage() {
                 number,
                 closedNumberRange?.normalized || '1-1'
               );
+              renderOptionRows(card, number);
               const closedValues = Array.isArray(detected.closed_answer_options)
                 ? detected.closed_answer_options.map(value => String(value ?? '').trim())
                 : (detected.options || []).map(option => String(option?.text || '').trim()).filter(Boolean);
