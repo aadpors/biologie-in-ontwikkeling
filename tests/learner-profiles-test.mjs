@@ -158,6 +158,7 @@ assert.match(loginEdge,/if \(profileError\)/,"A profile lookup failure must fail
 
 assert.match(loginEdge,/cf-connecting-ip/);
 assert.match(loginEdge,/Deno\.env\.get\("SUPABASE_SECRET_KEY"\)/,"The login proxy must read the local/explicit Supabase secret API key without hardcoding it");
+assert.match(loginEdge,/Deno\.env\.get\("BIOSCOPE_AUTH_SECRET_KEY"\)/,"Local CI must be able to inject its ephemeral CLI secret API key into the Edge Runtime without committing it");
 assert.match(loginEdge,/Deno\.env\.get\("SUPABASE_SECRET_KEYS"\)/,"The hosted login proxy must support Supabase's named secret API key environment");
 assert.match(loginEdge,/apikey: SECRET_API_KEY/,"The forwarded-IP Auth request must authenticate with a secret API key");
 assert.match(loginEdge,/"Sb-Forwarded-For": ip/,"The upstream Auth password request must forward the trusted end-user IP for Auth rate limiting");

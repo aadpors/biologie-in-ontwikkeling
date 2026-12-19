@@ -6,8 +6,12 @@ const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") || "";
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
 const ADMIN = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { autoRefreshToken: false, persistSession: false } });
 function getDefaultSecretApiKey() {
-  const singleKey = (Deno.env.get("SUPABASE_SECRET_KEY") || "").trim();
-  if (singleKey.startsWith("sb_secret_")) return singleKey;
+  const localOrExplicitKey = (
+    Deno.env.get("BIOSCOPE_AUTH_SECRET_KEY") ||
+    Deno.env.get("SUPABASE_SECRET_KEY") ||
+    ""
+  ).trim();
+  if (localOrExplicitKey.startsWith("sb_secret_")) return localOrExplicitKey;
 
   try {
     const namedKeys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
