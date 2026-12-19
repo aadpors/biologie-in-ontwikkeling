@@ -234,9 +234,9 @@ function calculateQuestionPoints(q,answer,manualScore){
  if(q.scoreOverride?.award==="always"&&Number.isInteger(q.scoreOverride.scorePoints)){
   return q.scoreOverride.scorePoints;
  }
- if(q.interactionType==="meerkeuze"&&q.correctAnswerLetter){
-  const choice=answer?.choice;
-  return choice?Number(choice===getCorrectChoice(q)?q.maxPoints:0):null;
+ if(q.interactionType==="meerkeuze"&&getCorrectChoices(q).length){
+  const choice=String(answer?.choice||"").toUpperCase();
+  return choice?Number(getCorrectChoices(q).includes(choice)?q.maxPoints:0):null;
  }
  return Number.isInteger(manualScore)?manualScore:null;
 }
@@ -459,10 +459,10 @@ function setFeedback(q,card){
   }
   const choice=String(state.answers[q.id]?.choice||"").toUpperCase();
   if(!choice){feedback.hidden=true;return;}
-  const correct=getCorrectChoice(q);feedback.hidden=false;
-  if(!correct){feedback.className="answer-feedback";feedback.textContent="Je antwoord is opgeslagen. Automatische controle is niet beschikbaar; vergelijk met het antwoordmodel.";}
-  else if(choice===correct){feedback.className="answer-feedback correct";feedback.textContent="Correct. Je hebt het juiste antwoord gekozen.";}
-  else{feedback.className="answer-feedback incorrect";feedback.textContent="Niet correct. Het correcte antwoord is "+correct+".";}
+  const correct=getCorrectChoices(q);feedback.hidden=false;
+  if(!correct.length){feedback.className="answer-feedback";feedback.textContent="Je antwoord is opgeslagen. Automatische controle is niet beschikbaar; vergelijk met het antwoordmodel.";}
+  else if(correct.includes(choice)){feedback.className="answer-feedback correct";feedback.textContent="Correct. Je hebt het juiste antwoord gekozen.";}
+  else{feedback.className="answer-feedback incorrect";feedback.textContent="Niet correct. Een correct antwoord is "+correct.join(" of ")+".";}
 }
 function updateModelButton(q,card){
   const button=card.querySelector("[data-show-model]"),model=card.querySelector("#model-"+q.id);
