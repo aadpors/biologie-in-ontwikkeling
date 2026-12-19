@@ -46,8 +46,8 @@ assert.equal(sourceTotals.examCount, sourceDataset.exams.length, 'Het examenaant
 assert.equal(sourceTotals.questionCount, sourceDataset.questions.length, 'Het vraagaantal in de totalen wijkt af');
 assert.equal(sourceTotals.contextGroupCount, sourceDataset.contextGroups.length, 'Het aantal contextgroepen in de totalen wijkt af');
 
-const yearFilterMarkup = examPage.match(/<select id="year">([\\s\\S]*?)<\\/select>/)?.[1] ?? "";
-const yearFilterOptions = [...yearFilterMarkup.matchAll(/<option value="(\\d{4})">/g)].map(match => match[1]);
+const yearFilterMarkup = examPage.match(/<select id="year">([\s\S]*?)<\/select>/)?.[1] ?? "";
+const yearFilterOptions = [...yearFilterMarkup.matchAll(/<option value="(\d{4})">/g)].map(match => match[1]);
 for (const year of new Set(sourceDataset.exams.map(exam => String(exam.year)))) {
   assert.ok(yearFilterOptions.includes(year), "Examenjaar " + year + " ontbreekt in het oefenfilter");
 }
