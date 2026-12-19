@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
   "dataset": {
-    "exam_count": 20,
+    "exam_count": 21,
     "reviewed_exam_count": 20,
-    "holdout_candidate_count": 0,
-    "feedback_record_count": 285,
+    "holdout_candidate_count": 1,
+    "feedback_record_count": 287,
     "completed_step_exam_counts": {
       "antwoorden": 19,
       "cv_aanvulling": 20,
@@ -12,7 +12,7 @@
       "cv_starts": 20,
       "eindcontrole": 19,
       "erratum": 4,
-      "metadata": 20,
+      "metadata": 21,
       "opgaven_analyse": 20,
       "opgaven_fragments": 20,
       "opgaven_starts": 20,
