@@ -155,6 +155,17 @@ class CvSupplementReplacementTests(unittest.TestCase):
         self.assertEqual(last_comment_heading_line_index(original_lines), 2)
         self.assertEqual(replacement_comment_line_span(lines), (4, 6))
 
+    def test_comment_heading_accepts_parenthesized_en_variant(self):
+        self.assertEqual(last_comment_heading_line_index(["Opmerking(en)", "Nieuwe tekst"]), 0)
+        supplement = (
+            "Bij vraag 5 moet Opmerking(en) vervangen worden door:\\n"
+            "Opmerking(en)\\n"
+            "Alleen de nieuwe opmerkingen blijven staan.\\n"
+            "en"
+        )
+        self.assertIsNotNone(extract_replacement_comments(supplement))
+        self.assertEqual(replacement_comment_line_span(supplement.splitlines()), (1, 2))
+
     def test_composed_image_keeps_cv_criteria_and_replaces_old_comment_pixels(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
