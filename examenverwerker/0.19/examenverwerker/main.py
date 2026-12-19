@@ -4587,32 +4587,35 @@ def get_answers(exam_id: str):
             if segment.get("filename") and (cv_image_dir / segment["filename"]).is_file()
         ]
     analysis = get_question_analysis(exam_id)
-    result = analyse_answers(cv_fragments, analysis)
-    # Alleen fragmenten die in stap 9 expliciet zijn beoordeeld, worden
-    # hier betrokken. De bron is de uitsnede uit de lange documentafbeelding,
-    # nooit meer de volledige PDF-pagina.
-    supplement_evidence = exam["steps"].get("cv_aanvulling", {}).get("evidence", {})
-    supplement_decisions = {
-        item["selection_id"]: item
-        for item in supplement_evidence.get("fragments", [])
-    }
-    # Een oude database kan een aanvullingsstap als 'complete' bewaren,
-    # ook wanneer bij dit examen geen aanvullings-PDF aanwezig is (bijvoorbeeld
-    # na een upgrade of een eerdere foutieve documenttoewijzing). De status
-    # alleen is daarom nooit voldoende bewijs dat er een bronbestand bestaat.
-    # Controleer eerst de actuele documenttoewijzing; zonder bestand behandelen
-    # we de aanvulling als niet van toepassing en slaan we fragmentladen over.
+    # Alleen fragmenten die in stap 12 expliciet zijn beoordeeld, worden
+    # betrokken. Zonder goedgekeurde aanvulling gebruiken we uitsluitend het
+    # oorspronkelijke CV-fragment.
     has_supplement_document = any(
         exam["metadata"].get("document_types", {}).get(doc["filename"]) == "aanvulling_correctievoorschrift"
         or doc.get("metadata", {}).get("document_type") == "aanvulling_correctievoorschrift"
         for doc in exam["documents"]
     )
-    supplement_fragments = (
-        get_document_question_fragments(exam_id, "aanvulling_correctievoorschrift")["questions"]
+    supplement_data = (
+        get_cv_supplement(exam_id)
         if has_supplement_document
-        and exam["steps"].get("supplement_fragments", {}).get("status") == "complete"
-        else []
+        and exam["steps"].get("cv_aanvulling", {}).get("status") == "complete"
+        else {"fragments": []}
     )
+    supplement_fragments = supplement_data.get("fragments", [])
+    visually_replaced_numbers, failed_replacement_numbers = (
+        _apply_cv_comment_image_replacements(
+            exam_id, cv_fragments.get("questions", []), supplement_fragments
+        )
+    )
+    # De antwoordherkenning krijgt dezelfde samengestelde CV-afbeelding als
+    # stap 15 en de integrale eindcontrole. image_paths voor eventuele OCR
+    # blijven naar de oorspronkelijke bronuitsnede wijzen.
+    result = analyse_answers(cv_fragments, analysis)
+    supplement_evidence = exam["steps"].get("cv_aanvulling", {}).get("evidence", {})
+    supplement_decisions = {
+        item["selection_id"]: item
+        for item in supplement_evidence.get("fragments", [])
+    }
     for question in result["questions"]:
         matched_fragments = []
         for fragment in supplement_fragments:
@@ -4623,12 +4626,26 @@ def get_answers(exam_id: str):
             if not decision.get("reviewed") or action == "negeren":
                 continue
             fragment_text = fragment.get("extracted_text", "")
-            image_urls = [segment["url"] for segment in fragment.get("segments", []) if segment.get("url")]
+            visually_replaced = (
+                action == "vervangen"
+                and question["question_number"] in visually_replaced_numbers
+            )
+            merge_failed = (
+                action == "vervangen"
+                and question["question_number"] in failed_replacement_numbers
+            )
+            image_urls = (
+                []
+                if visually_replaced
+                else [segment["url"] for segment in fragment.get("segments", []) if segment.get("url")]
+            )
             matched_fragments.append({
                 "selection_id": fragment.get("selection_id"),
                 "action": action,
                 "text": fragment_text,
                 "urls": image_urls,
+                "visually_replaced": visually_replaced,
+                "merge_failed": merge_failed,
             })
             if action == "vervangen":
                 comment_replacement = replace_cv_comment_block(
