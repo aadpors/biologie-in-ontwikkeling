@@ -211,6 +211,50 @@ class ContextDetectionTests(unittest.TestCase):
             self.assertIn("Korte relevante kop", context["extracted_text"])
             self.assertEqual(context["pdf_clip"][1], 38.0)
 
+    def test_context_ranges_start_after_each_context_and_stop_at_next_new_group(self):
+        """Contextbereiken volgen overal de volgorde van fragmenten en vraagstarts.
+
+        De voorbeelden beginnen na vraag 2, vraag 5 en vraag 12. Een
+        vervolgfragment zonder nieuwe kop op de volgende pagina blijft bij
+        dezelfde contextgroep horen.
+        """
+        from examenverwerker.context_detection import assign_context_group_question_numbers
+
+        selections = [
+            {"id":"context-before-q1","type":"context","top":0,"bottom":8,"question_numbers":[1]},
+            {"id":"q1","type":"vraag","top":10,"bottom":20,"question_numbers":[1]},
+            {"id":"q2","type":"vraag","top":30,"bottom":40,"question_numbers":[2]},
+            {"id":"context-after-q2","type":"context","top":45,"bottom":50,"question_numbers":[2]},
+            {"id":"q3","type":"vraag","top":55,"bottom":65,"question_numbers":[3]},
+            {"id":"q4","type":"vraag","top":70,"bottom":80,"question_numbers":[4]},
+            {"id":"q5","type":"vraag","top":90,"bottom":100,"question_numbers":[5]},
+            {"id":"context-after-q5","type":"context","top":105,"bottom":110,"question_numbers":[5]},
+            {"id":"q6","type":"vraag","top":115,"bottom":125,"question_numbers":[6]},
+            {"id":"q7","type":"vraag","top":130,"bottom":140,"question_numbers":[7]},
+            # Vervolg van dezelfde contextgroep op de volgende pagina.
+            {"id":"context-after-q5-continuation","type":"context","top":150,"bottom":160,"question_numbers":[7]},
+            {"id":"q12","type":"vraag","top":170,"bottom":180,"question_numbers":[12]},
+            {"id":"context-after-q12","type":"context","top":185,"bottom":190,"question_numbers":[12]},
+            {"id":"q13","type":"vraag","top":195,"bottom":205,"question_numbers":[13]},
+            {"id":"q27","type":"vraag","top":300,"bottom":310,"question_numbers":[27]},
+        ]
+        result = assign_context_group_question_numbers(
+            selections,
+            new_context_group_ids={
+                "context-after-q2", "context-after-q5", "context-after-q12"
+            },
+        )
+        by_id = {item["id"]: item for item in result}
+
+        self.assertEqual(by_id["context-before-q1"]["question_numbers"], [1, 2])
+        self.assertEqual(by_id["context-after-q2"]["question_numbers"], [3, 4, 5])
+        self.assertEqual(by_id["context-after-q5"]["question_numbers"], [6, 7, 12])
+        self.assertEqual(
+            by_id["context-after-q5-continuation"]["question_numbers"],
+            [6, 7, 12],
+        )
+        self.assertEqual(by_id["context-after-q12"]["question_numbers"], [13, 27])
+
     def test_context_review_requires_all_contexts_and_valid_question_range(self):
         payload = {"contexts":[{"id":"context-p1","from_question":1,"to_question":3,"reviewed":True}]}
         result = validate_context_review(payload, {"context-p1"}, {1,2,3,4})
