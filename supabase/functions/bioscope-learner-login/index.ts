@@ -81,9 +81,10 @@ Deno.serve(async req => {
     });
     const authData = await authResponse.json().catch(() => null);
     if (!authResponse.ok || !authData?.access_token || !authData?.refresh_token) {
+      const rateLimited = authResponse.status === 429;
       return json(
-        { error: "Leerlingcode of pincode is niet juist." },
-        authResponse.status === 429 ? 429 : 401,
+        { error: rateLimited ? "Inloggen is tijdelijk beperkt. Probeer het later opnieuw." : "Leerlingcode of pincode is niet juist." },
+        rateLimited ? 503 : 401,
         origin
       );
     }
