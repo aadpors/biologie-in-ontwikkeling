@@ -575,3 +575,18 @@ jobs:
         if: always()
         run: supabase stop --no-backup
 
+  hosted-learner-edge-smoke:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'feature/leerlingprofielen-voortgang'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out learner feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Smoke-test deployed learner Edge Functions without creating accounts
+        run: node tests/learner-functions-hosted-smoke.mjs
