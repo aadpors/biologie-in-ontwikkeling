@@ -200,7 +200,8 @@ try {
   assert.equal(blockedDeleteOrigin.response.status, 403, "Delete must reject an unapproved website origin");
 
   for (const role of ["teacher", "admin"]) {
-    const email = `blocked-${role}-${randomUUID()}@example.invalid`;
+    const code = role === "teacher" ? "BCDFGHJKL2" : "MNPQRSTVW3";
+    const email = code.toLowerCase() + "@learners.bioscope.invalid";
     const password = "49381726";
     const createdRoleUser = checkOk(await auth("/auth/v1/admin/users", {
       method: "POST",
@@ -225,6 +226,13 @@ try {
       method: "POST",
       body: { email, password }
     }), `Sign in ${role} fixture`);
+    const deniedRoleLogin = await callFunction("bioscope-learner-login", {
+      body: { code, pin: password },
+      extraHeaders: { "cf-connecting-ip": role === "teacher" ? "203.0.113.31" : "203.0.113.32" }
+    });
+    assert.equal(deniedRoleLogin.response.status, 401, `Login endpoint must not issue learner sessions to ${role} accounts`);
+    assert.equal(deniedRoleLogin.data?.access_token, undefined, `Login endpoint must not expose a session token to ${role} accounts`);
+
     const deniedRoleDelete = await callFunction("bioscope-delete-learner-account", {
       body: {},
       accessToken: roleSession.access_token
@@ -232,7 +240,29 @@ try {
     assert.equal(deniedRoleDelete.response.status, 403, `Delete endpoint must reject ${role} accounts`);
   }
 
-  console.log("Local Edge Function E2E: unauthenticated signup, origin/PIN/content-type guards, CORS preflight, JWT-verified deletion and cascade cleanup passed.");
+  const unprovisionedCode = "Y23456789A";
+  const unprovisionedEmail = unprovisionedCode.toLowerCase() + "@learners.bioscope.invalid";
+  const unprovisioned = checkOk(await auth("/auth/v1/admin/users", {
+    method: "POST",
+    key: serviceRoleKey,
+    token: serviceRoleKey,
+    body: {
+      email: unprovisionedEmail,
+      password: "49381726",
+      email_confirm: true,
+      app_metadata: { bioscope_account_type: "learner" }
+    }
+  }), "Create learner-marked Auth account without a profile");
+  const unprovisionedUser = unprovisioned.user || unprovisioned;
+  privilegedIds.push(unprovisionedUser.id);
+  const deniedUnprovisionedLogin = await callFunction("bioscope-learner-login", {
+    body: { code: unprovisionedCode, pin: "49381726" },
+    extraHeaders: { "cf-connecting-ip": "203.0.113.33" }
+  });
+  assert.equal(deniedUnprovisionedLogin.response.status, 401, "Login must reject Auth accounts without a provisioned learner profile");
+  assert.equal(deniedUnprovisionedLogin.data?.access_token, undefined, "Login must not expose a token for an unprovisioned account");
+
+  console.log("Local Edge Function E2E: learner-only session issuance, per-IP/code login throttling, provisioning, deletion and cascade cleanup passed.");
 } finally {
   if (learnerId) {
     await auth(`/auth/v1/admin/users/${learnerId}`, {

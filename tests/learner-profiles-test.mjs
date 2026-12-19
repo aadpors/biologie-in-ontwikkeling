@@ -150,6 +150,12 @@ assert.ok(edge.includes('const duplicateEmail = error?.code === "email_exists" |
 assert.match(edge,/consume_bioscope_learner_signup_slot/);
 assert.match(loginEdge,/consume_bioscope_learner_login_slot/);
 assert.match(loginEdge,/clear_bioscope_learner_login_slots/);
+assert.match(loginEdge,/AUTH\.auth\.getUser\(authData\.access_token\)/,"The login endpoint must validate the user behind the Auth-issued access token");
+assert.match(loginEdge,/bioscope_account_type !== "learner"/,"The login endpoint must reject non-learner Auth accounts before returning session tokens");
+assert.match(loginEdge,/\["admin", "teacher"\]\.includes/,"The login endpoint must reject teacher and admin role accounts before returning session tokens");
+assert.match(loginEdge,/\.eq\("user_id", user\.id\)/,"The login endpoint must require a provisioned learner profile belonging to the authenticated user");
+assert.match(loginEdge,/if \(profileError\)/,"A profile lookup failure must fail closed instead of returning an Auth session");
+
 assert.match(loginEdge,/cf-connecting-ip/);
 assert.doesNotMatch(loginEdge,/x-forwarded-for/);
 assert.match(loginEdge,/crypto\.subtle\.sign\("HMAC"/,"Login rate-limit keys must be keyed hashes rather than stored codes or IP addresses");

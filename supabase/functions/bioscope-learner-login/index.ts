@@ -5,6 +5,7 @@ const SUPABASE_URL = (Deno.env.get("SUPABASE_URL") || "").replace(/\/$/, "");
 const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") || "";
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
 const ADMIN = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { autoRefreshToken: false, persistSession: false } });
+const AUTH = createClient(SUPABASE_URL, ANON_KEY, { auth: { autoRefreshToken: false, persistSession: false } });
 const ALLOWED_ORIGINS = new Set([
   "https://aadpors.github.io",
   "http://localhost:3000",
@@ -86,6 +87,23 @@ Deno.serve(async req => {
         origin
       );
     }
+
+    // Never return a token solely because Auth accepted the password.
+    // The server also requires a real, provisioned learner profile and learner role.
+    const { data: { user }, error: userError } = await AUTH.auth.getUser(authData.access_token);
+    if (userError || !user || user.is_anonymous ||
+        user.app_metadata?.bioscope_account_type !== "learner" ||
+        ["admin", "teacher"].includes(String(user.app_metadata?.role || ""))) {
+      return json({ error: "Leerlingcode of pincode is niet juist." }, 401, origin);
+    }
+
+    const { data: profile, error: profileError } = await ADMIN
+      .from("bioscope_learner_profiles")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+    if (profileError) return json({ error: "Inloggen is tijdelijk niet beschikbaar." }, 503, origin);
+    if (!profile) return json({ error: "Leerlingcode of pincode is niet juist." }, 401, origin);
 
     const { error: clearError } = await ADMIN.rpc("clear_bioscope_learner_login_slots", {
       p_login_hash: loginHash
