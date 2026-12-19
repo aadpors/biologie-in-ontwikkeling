@@ -114175,6 +114175,9 @@
             "reviewed_all_pages": true
           }
         },
+        "eindcontrole": {
+          "status": "pending"
+        },
         "erratum": {
           "status": "complete",
           "evidence": {
