@@ -252,6 +252,64 @@ class CvSupplementReplacementTests(unittest.TestCase):
             self.assertFalse(output_path.exists())
 
 
+    def test_replacement_crop_clips_only_small_pixel_margin_at_selection_edges(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            original_path = root / "original.png"
+            supplement_path = root / "supplement.png"
+            output_path = root / "effective.png"
+
+            original = Image.new("RGB", (40, 100), "white")
+            ImageDraw.Draw(original).rectangle((0, 0, 39, 39), fill="blue")
+            ImageDraw.Draw(original).rectangle((0, 40, 39, 99), fill="red")
+            original.save(original_path)
+            original.close()
+
+            supplement = Image.new("RGB", (40, 100), "white")
+            ImageDraw.Draw(supplement).rectangle((0, 0, 39, 19), fill="yellow")
+            ImageDraw.Draw(supplement).rectangle((0, 20, 39, 99), fill="green")
+            supplement.save(supplement_path)
+            supplement.close()
+
+            # De bronselectie eindigt precies bij de laatste pixel van het
+            # nieuwe opmerkingenblok. De +6 px veiligheidsmarge valt daardoor
+            # buiten de uitgesneden afbeelding en moet op de afbeeldingsrand
+            # worden begrensd, niet de hele samenvoeging laten mislukken.
+            self.assertTrue(compose_replaced_comment_image(
+                str(original_path), str(supplement_path),
+                original_cut_y=40,
+                replacement_start_y=-4,
+                replacement_end_y=106,
+                output_path=str(output_path),
+                gap=4,
+            ))
+
+            with Image.open(output_path) as merged:
+                self.assertEqual(merged.size, (40, 144))
+                self.assertEqual(merged.getpixel((10, 10)), (0, 0, 255))
+                self.assertEqual(merged.getpixel((10, 50)), (0, 128, 0))
+                self.assertNotIn((255, 0, 0), merged.getdata())
+                self.assertNotIn((255, 255, 0), merged.getdata())
+
+    def test_replacement_crop_does_not_hide_large_coordinate_errors(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            original_path = root / "original.png"
+            supplement_path = root / "supplement.png"
+            output_path = root / "effective.png"
+            Image.new("RGB", (20, 40), "blue").save(original_path)
+            Image.new("RGB", (20, 40), "green").save(supplement_path)
+
+            self.assertFalse(compose_replaced_comment_image(
+                str(original_path), str(supplement_path),
+                original_cut_y=20,
+                replacement_start_y=0,
+                replacement_end_y=50,
+                output_path=str(output_path),
+            ))
+            self.assertFalse(output_path.exists())
+
+
 
 if __name__ == "__main__":
     unittest.main()
