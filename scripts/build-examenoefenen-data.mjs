@@ -10,6 +10,7 @@ import {
 } from "./exam-score-override-utils.mjs";
 import { publishedExamContentFor } from "./exam-publish-content.mjs";
 import { resolvePublishedInteractionType } from "./exam-interaction-type-utils.mjs";
+import { resolveCorrectAnswerLetters } from "./exam-correct-answer-utils.mjs";
 
 const [sourceRootArg, sourceCommit, outputArg] = process.argv.slice(2);
 if (!sourceRootArg || !sourceCommit) {
@@ -496,7 +497,8 @@ for (const exam of sourceExams) {
     }).filter(Number.isInteger).sort((a, b) => a - b);
 
     const answerText = String(answer.answer_text ?? "");
-    const answerLetter = /^[A-F]$/i.test(answerText.trim()) ? answerText.trim().toUpperCase() : null;
+    const correctAnswerLetters = resolveCorrectAnswerLetters(answerText, answer.answer_kind);
+    const answerLetter = correctAnswerLetters[0] || null;
     const scoreOverride = getUnconditionalScoreOverride(answer.score_override ?? answer.erratum_score_override);
     const options = analysis.options || [];
     const closedAnswerForm = analysis.closed_answer_form || closedAnswerFormOverrides[examKey]?.[number] || null;
@@ -622,6 +624,7 @@ for (const exam of sourceExams) {
       scoreOverride,
       supplementPages: answer.supplement_pages || [],
       correctAnswerLetter: interactionType === "meerkeuze" && answerLetter ? answerLetter : null,
+      correctAnswerLetters: interactionType === "meerkeuze" ? correctAnswerLetters : [],
       classification: rubricItem ? {
         status: "classified",
         theme: rubricItem.theme,
@@ -740,7 +743,7 @@ const bundle = {
       question.year === 2023 && question.classification.status !== "classified"
     ).length,
     answerTypeConflictsPreserved: true,
-    automaticGradingOnlyForSingleLetterAnswers: true,
+    automaticGradingForExplicitAcceptedAnswerLetters: true,
     questionImageOverrides: {
       "vwo-2026-t1-q03": "selected-question-03-0b5bcb7ac78a.png",
       "vwo-2026-t1-q05": "selected-question-05-d563e8440883.png"
