@@ -531,7 +531,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("verplicht nummerbereik ontbreekt of is ongeldig", js)
         self.assertIn("closed_answer_number_range_detected", js)
         self.assertIn("closed_answer_options:closedAnswerOptions", js)
-        self.assertIn("closed_answer_number_range:parsedClosedNumberRange", js)
+        self.assertIn("closed_answer_number_range:questionType === 'gesloten'", js)
         self.assertIn("parseClosedNumberRange", js)
         self.assertNotIn('class="analysis-option-letter">${option.letter}', js)
         self.assertNotIn("type === 'gesloten' && options.length > 0", js)
