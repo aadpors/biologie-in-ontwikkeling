@@ -315509,192 +315509,7 @@
           }
         },
         "supplement_starts": {
-          "status": "complete",
-          "evidence": {
-            "candidates": [
-              {
-                "id": "manual-cb694808-d0fe-463c-9911-48f56b8a91c5",
-                "question_number": 25,
-                "page_index": 0,
-                "text": "25",
-                "pdf_bbox": [
-                  204.01,
-                  489.86,
-                  216.53,
-                  502.11
-                ],
-                "preview_bbox": [
-                  275.57,
-                  661.49,
-                  292.48,
-                  678.03
-                ],
-                "font_size": 0,
-                "accepted": true,
-                "source": "manual",
-                "duplicate_number": false,
-                "learning_score_adjustment": 0.15,
-                "learning_evidence": [
-                  {
-                    "feature": "form",
-                    "value": "manual",
-                    "acceptance_rate": 1,
-                    "examples": 5,
-                    "independent_exams": 3
-                  },
-                  {
-                    "feature": "x_band",
-                    "value": "0.35",
-                    "acceptance_rate": 1,
-                    "examples": 5,
-                    "independent_exams": 3
-                  },
-                  {
-                    "feature": "font_band",
-                    "value": "small",
-                    "acceptance_rate": 1,
-                    "examples": 5,
-                    "independent_exams": 3
-                  },
-                  {
-                    "feature": "duplicate",
-                    "value": "no",
-                    "acceptance_rate": 1,
-                    "examples": 5,
-                    "independent_exams": 3
-                  }
-                ],
-                "learning_active": true,
-                "learning_suspect": false,
-                "learning_review_hint": null,
-                "learning_examples": 0,
-                "learning_exams": 0
-              },
-              {
-                "id": "manual-079c3d57-f8ec-4cbd-922b-269df90aba66",
-                "question_number": 29,
-                "page_index": 1,
-                "text": "29",
-                "pdf_bbox": [
-                  210.43,
-                  44.72,
-                  222.95,
-                  56.98
-                ],
-                "preview_bbox": [
-                  284.24,
-                  60.39,
-                  301.15,
-                  76.94
-                ],
-                "font_size": 0,
-                "accepted": true,
-                "source": "manual",
-                "duplicate_number": false,
-                "learning_score_adjustment": 0.15,
-                "learning_evidence": [
-                  {
-                    "feature": "form",
-                    "value": "manual",
-                    "acceptance_rate": 1,
-                    "examples": 5,
-                    "independent_exams": 3
-                  },
-                  {
-                    "feature": "x_band",
-                    "value": "0.35",
-                    "acceptance_rate": 1,
-                    "examples": 5,
-                    "independent_exams": 3
-                  },
-                  {
-                    "feature": "font_band",
-                    "value": "small",
-                    "acceptance_rate": 1,
-                    "examples": 5,
-                    "independent_exams": 3
-                  },
-                  {
-                    "feature": "duplicate",
-                    "value": "no",
-                    "acceptance_rate": 1,
-                    "examples": 5,
-                    "independent_exams": 3
-                  }
-                ],
-                "learning_active": true,
-                "learning_suspect": false,
-                "learning_review_hint": null,
-                "learning_examples": 0,
-                "learning_exams": 0
-              },
-              {
-                "id": "manual-fa1a84a9-6fd5-4021-9402-3cf663d9e3f3",
-                "question_number": 22,
-                "page_index": 0,
-                "text": "22",
-                "pdf_bbox": [
-                  204.01,
-                  301.34,
-                  216.53,
-                  313.59
-                ],
-                "preview_bbox": [
-                  275.57,
-                  406.92,
-                  292.48,
-                  423.46
-                ],
-                "font_size": 0,
-                "accepted": true,
-                "source": "manual",
-                "duplicate_number": false,
-                "learning_score_adjustment": 0.15,
-                "learning_evidence": [
-                  {
-                    "feature": "form",
-                    "value": "manual",
-                    "acceptance_rate": 1,
-                    "examples": 5,
-                    "independent_exams": 3
-                  },
-                  {
-                    "feature": "x_band",
-                    "value": "0.35",
-                    "acceptance_rate": 1,
-                    "examples": 5,
-                    "independent_exams": 3
-                  },
-                  {
-                    "feature": "font_band",
-                    "value": "small",
-                    "acceptance_rate": 1,
-                    "examples": 5,
-                    "independent_exams": 3
-                  },
-                  {
-                    "feature": "duplicate",
-                    "value": "no",
-                    "acceptance_rate": 1,
-                    "examples": 5,
-                    "independent_exams": 3
-                  }
-                ],
-                "learning_active": true,
-                "learning_suspect": false,
-                "learning_review_hint": null,
-                "learning_examples": 0,
-                "learning_exams": 0
-              }
-            ],
-            "accepted_count": 3,
-            "rejected_count": 0,
-            "duplicate_question_numbers": [],
-            "reviewed": true,
-            "document_sha256": "74f4c28a2c24502796a4a11d07f62d554c70a13135c9cd2f29d0604be574bb2c",
-            "detector_version": "0.18",
-            "reviewed_all_pages": true
-          }
+          "status": "pending"
         },
         "uitwerk_fragments": {
           "status": "complete",
@@ -315711,7 +315526,7 @@
           }
         }
       },
-      "reviewed_step_count": 14,
+      "reviewed_step_count": 13,
       "reviewed_steps": [
         "antwoorden",
         "cv_aanvulling",
@@ -315724,7 +315539,6 @@
         "relaties",
         "snippets",
         "supplement_fragments",
-        "supplement_starts",
         "uitwerk_fragments",
         "uitwerk_starts"
       ],
