@@ -19,6 +19,7 @@ from examenverwerker.question_analysis import (
     detect_closed_answer_options,
     detect_options,
     detect_question_type,
+    detect_closed_answer_number_range,
     detect_visual_answer_options,
 )
 
@@ -108,6 +109,59 @@ E"""
         self.assertEqual(detect_closed_answer_options(text), [])
         self.assertEqual(detect_question_type(text, [])[0], "gesloten")
 
+
+    def test_closed_answer_number_range_detects_explicit_exam_number_span(self):
+        text = (
+            "Geef bij de nummers 1 t/m 4 aan of de uitspraak juist of onjuist is."
+        )
+        self.assertEqual(detect_closed_answer_number_range(text), "1-4")
+
+    def test_closed_answer_number_range_detects_consecutive_numbered_parts(self):
+        text = """Geef voor elk onderdeel het juiste antwoord.
+1. stijgen
+2. dalen
+3. gelijk blijven"""
+        self.assertEqual(detect_closed_answer_number_range(text), "1-3")
+
+    def test_closed_answer_number_range_detects_single_explicit_part(self):
+        self.assertEqual(
+            detect_closed_answer_number_range("Noteer achter onderdeel 3: stijgen of dalen."),
+            "3-3",
+        )
+
+    def test_closed_answer_number_range_ignores_question_and_figure_numbers(self):
+        text = (
+            "1p 12 Beschrijf de verschillen. Bekijk figuur 1 tot en met 4 "
+            "en vergelijk deze met de resultaten uit 2021."
+        )
+        self.assertIsNone(detect_closed_answer_number_range(text))
+
+    def test_closed_question_analysis_always_returns_a_number_range(self):
+        explicit = analyse_questions({
+            "questions": [{
+                "question_number": 12,
+                "extracted_text": (
+                    "Geef bij de nummers 1 tot en met 4 aan of de uitspraak juist of onjuist is."
+                ),
+                "segments": [],
+            }]
+        })["questions"][0]
+        self.assertEqual(explicit["question_type"], "gesloten")
+        self.assertEqual(explicit["closed_answer_number_range"], "1-4")
+        self.assertTrue(explicit["closed_answer_number_range_detected"])
+        self.assertEqual(explicit["closed_answer_number_range_source"], "PDF-tekst")
+
+        single = analyse_questions({
+            "questions": [{
+                "question_number": 13,
+                "extracted_text": "Geef aan of de bewering juist of onjuist is.",
+                "segments": [],
+            }]
+        })["questions"][0]
+        self.assertEqual(single["question_type"], "gesloten")
+        self.assertEqual(single["closed_answer_number_range"], "1-1")
+        self.assertFalse(single["closed_answer_number_range_detected"])
+        self.assertEqual(single["closed_answer_number_range_source"], "standaard 1-1")
 
 if __name__ == "__main__":
     unittest.main()
