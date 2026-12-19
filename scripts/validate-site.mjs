@@ -75,6 +75,15 @@ for (const question of sourceDataset.questions) {
     assert.ok(question.interactionType === 'meerkeuze' && /^[A-F]$/.test(question.correctAnswerLetter),
       question.id + ': automatische nakijking mag alleen een eenduidige antwoordletter gebruiken');
   }
+  if (question.correctAnswerLetters !== undefined) {
+    assert.ok(question.interactionType === 'meerkeuze' && Array.isArray(question.correctAnswerLetters) &&
+      question.correctAnswerLetters.length > 0 &&
+      question.correctAnswerLetters.every(letter => /^[A-F]$/.test(letter)) &&
+      new Set(question.correctAnswerLetters).size === question.correctAnswerLetters.length,
+      question.id + ': geaccepteerde antwoordletters moeten een unieke lijst A-F zijn');
+    assert.equal(question.correctAnswerLetters[0], question.correctAnswerLetter,
+      question.id + ': oorspronkelijke antwoordletter moet als eerste in de lijst staan');
+  }
 }
 assert.equal(sourceQuestionById.size, sourceDataset.questions.length, 'Niet alle vragen hebben een uniek ID');
 
