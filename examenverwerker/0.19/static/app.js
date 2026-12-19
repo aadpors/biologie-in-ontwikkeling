@@ -3328,6 +3328,20 @@ async function renderQuestionAnalysisStage() {
         const detected = saved.length ? saved : legacy.length ? legacy : splitClosedAnswerForm(question.closed_answer_form);
         return [Number(question.question_number), detected.length ? detected : ['', '']];
       }));
+    const closedAnswerNumberRangeState = new Map(result.questions
+      .filter(question => question.question_type === 'gesloten')
+      .map(question => [
+        Number(question.question_number),
+        String(question.closed_answer_number_range || '')
+      ]));
+    const parseClosedNumberRange = value => {
+      const match = String(value || '').trim().match(/^(\\d{1,3})\\s*[-–—]\\s*(\\d{1,3})$/);
+      if (!match) return null;
+      const first = Number(match[1]);
+      const last = Number(match[2]);
+      if (first < 1 || last < first || last > 999) return null;
+      return {first, last, normalized: `${first}-${last}`};
+    };
     // Herstel eerder expliciet aangepaste optielijsten uit de opgeslagen
     // review. Zo kan een nieuwe herkenningsaanroep ze na heropenen niet
     // ongemerkt vervangen. De set wordt verder gevuld bij handmatige edits.
@@ -3355,6 +3369,7 @@ async function renderQuestionAnalysisStage() {
       const host = card.querySelector('[data-option-list]');
       const options = optionState.get(questionNumber) || [];
       const closedOptions = closedAnswerOptionState.get(questionNumber) || ['', ''];
+      const closedNumberRange = closedAnswerNumberRangeState.get(questionNumber) || '';
       const type = card.querySelector(`[data-analysis-type="${questionNumber}"]`)?.value;
       if (type === "meerkeuze") {
         const countField = card.querySelector(`[data-option-count="${questionNumber}"]`);
@@ -3364,6 +3379,12 @@ async function renderQuestionAnalysisStage() {
       } else if (type === "gesloten") {
         host.hidden = false;
         host.innerHTML = `
+          <div class="closed-answer-number-range">
+            <label>Nummerbereik (optioneel)
+              <input type="text" maxlength="9" inputmode="numeric" value="${escapeHtml(closedNumberRange)}" placeholder="Bijv. 1-4" data-closed-number-range="${questionNumber}" aria-label="Nummerbereik gesloten vraag ${questionNumber}">
+            </label>
+            <p class="muted">Vul dit alleen in als de gesloten vraag genummerde onderdelen bevat. Dit bereik staat los van de antwoordwaarden hieronder.</p>
+          </div>
           <div class="closed-answer-form-inline">
             <strong>Gesloten antwoordvorm:</strong>
             <div class="closed-answer-fields">
@@ -3427,14 +3448,14 @@ async function renderQuestionAnalysisStage() {
           </section>
           <p class="analysis-reason">Type: ${escapeHtml(question.type_reason)} Score: ${escapeHtml(question.points_reason)}</p>
           <details class="analysis-text"><summary>Tekstlaag uit dit fragment (hulpmiddel, niet leidend)</summary><pre>${escapeHtml(question.extracted_text || 'Geen selecteerbare tekstlaag aangetroffen. Controleer de afbeelding.')}</pre></details>
-          <label class="review-warning"><input type="checkbox" data-analysis-reviewed="${number}" ${question.reviewed ? 'checked' : ''}> Ik heb vraag ${number}, het vraagtype, de maximumscore en alle antwoordopties visueel gecontroleerd.</label>
+          <label class="review-warning"><input type="checkbox" data-analysis-reviewed="${number}" ${question.reviewed ? 'checked' : ''}> Ik heb vraag ${number}, het vraagtype, de maximumscore, alle antwoordopties en het eventuele nummerbereik visueel gecontroleerd.</label>
         </article>`;
     }).join('');
 
     panel.innerHTML = `
       <p class="eyebrow">FASE 2 · OPGAVENDOCUMENT</p>
       <h2>Vraagtype, punten en antwoordopties</h2>
-      <p class="lead">Controleer het volledige vraagfragment. Bij meerkeuzevragen leg je alleen de antwoordlabels vast. Bij gesloten vragen kun je de antwoordwaarden zelf aanpassen, bijvoorbeeld juist / onjuist of stijgen / dalen.</p>
+      <p class="lead">Controleer het volledige vraagfragment. Bij meerkeuzevragen leg je alleen de antwoordlabels vast. Bij gesloten vragen kun je de antwoordwaarden aanpassen en, als er genummerde onderdelen zijn, het nummerbereik vastleggen (bijvoorbeeld 1-4).</p>
       <div class="notice"><strong>${result.question_count} vragen</strong> klaar voor inhoudelijke controle. Als het puntenaantal niet expliciet uit de vraag blijkt, blijft het veld leeg in plaats van dat er een score wordt gegokt. De originele bronafbeelding blijft ongewijzigd bewaard.</div>
       ${questionCards}
       <div class="review-actions"><button class="primary" id="saveQuestionAnalysis" type="button">Controle opslaan</button><button class="primary" id="completeQuestionAnalysis" type="button" disabled>Vraaganalyse goedkeuren en doorgaan</button></div>
@@ -3488,6 +3509,15 @@ async function renderQuestionAnalysisStage() {
     });
 
     panel.addEventListener('input', event => {
+      const numberRangeField = event.target.closest('[data-closed-number-range]');
+      if (numberRangeField) {
+        const number = Number(numberRangeField.dataset.closedNumberRange);
+        closedAnswerNumberRangeState.set(number, numberRangeField.value);
+        const reviewed = panel.querySelector(`[data-analysis-reviewed="${number}"]`);
+        if (reviewed) reviewed.checked = false;
+        refreshComplete();
+        return;
+      }
       const countField = event.target.closest('[data-option-count]');
       if (countField) {
         const number = Number(countField.dataset.optionCount);
@@ -3552,6 +3582,10 @@ async function renderQuestionAnalysisStage() {
           continue;
         }
         if (type === 'gesloten') {
+          const numberRange = String(closedAnswerNumberRangeState.get(number) || '').trim();
+          if (numberRange && !parseClosedNumberRange(numberRange)) {
+            issues.push(`vraag ${number}: ongeldig nummerbereik (gebruik bijvoorbeeld 1-4)`);
+          }
           const values = closedAnswerOptionState.get(number) || [];
           if (values.length < 2) {
             issues.push(`vraag ${number}: minder dan twee waarden voor de gesloten antwoordvorm`);
@@ -3602,6 +3636,9 @@ async function renderQuestionAnalysisStage() {
           if (input.value === 'gesloten' && !closedAnswerOptionState.has(number)) {
             closedAnswerOptionState.set(number, ['', '']);
             closedAnswerReviewState.delete(number);
+          }
+          if (input.value === 'gesloten' && !closedAnswerNumberRangeState.has(number)) {
+            closedAnswerNumberRangeState.set(number, '');
           }
           renderOptionRows(card, number);
           // Alleen bij een expliciete keuze voor 'gesloten' opnieuw analyseren.
@@ -3675,11 +3712,16 @@ async function renderQuestionAnalysisStage() {
       // definitieve correctie, zonder de analyse achteraf opnieuw uit te voeren.
       const automatic = result.questions.find(question => question.question_number === number)?.automatic_analysis;
       const formText = closedAnswerOptions.filter(Boolean).join(' / ');
+      const rawClosedNumberRange = questionType === 'gesloten'
+        ? String(closedAnswerNumberRangeState.get(number) || '').trim()
+        : '';
+      const parsedClosedNumberRange = parseClosedNumberRange(rawClosedNumberRange);
       return {
         question_number:number,
         question_type:questionType,
         closed_answer_form:questionType === 'gesloten' && formText ? formText : null,
         closed_answer_options:closedAnswerOptions,
+        closed_answer_number_range:parsedClosedNumberRange?.normalized || rawClosedNumberRange || null,
         closed_answer_options_reviewed:closedAnswerReviewState.has(number),
         max_points:rawPoints === '' ? null : Number(rawPoints),
         options,

@@ -518,7 +518,12 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("closedAnswerOptionState", js)
         self.assertIn('data-closed-answer-option="${questionNumber}"', js)
         self.assertIn("Gesloten antwoordvorm:", js)
+        self.assertIn("closedAnswerNumberRangeState", js)
+        self.assertIn('data-closed-number-range="${questionNumber}"', js)
+        self.assertIn("Nummerbereik (optioneel)", js)
         self.assertIn("closed_answer_options:closedAnswerOptions", js)
+        self.assertIn("closed_answer_number_range:parsedClosedNumberRange", js)
+        self.assertIn("parseClosedNumberRange", js)
         self.assertNotIn('class="analysis-option-letter">${option.letter}', js)
         self.assertNotIn("type === 'gesloten' && options.length > 0", js)
         # Echte meerkeuze gebruikt nog steeds het bestaande A-Z-aantalveld.

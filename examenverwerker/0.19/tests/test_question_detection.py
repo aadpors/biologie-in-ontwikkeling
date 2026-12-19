@@ -1416,6 +1416,75 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
         self.assertEqual([item["letter"] for item in question["options"]], ["A", "B"])
         self.assertEqual(question["options"][0]["image_data"], self.IMAGE)
 
+    def test_closed_question_number_range_is_normalized_and_optional(self):
+        payload = {"questions": [{
+            "question_number": 12,
+            "question_type": "gesloten",
+            "max_points": 1,
+            "options": [],
+            "closed_answer_options": ["stijgen", "dalen"],
+            "closed_answer_number_range": " 1 – 4 ",
+            "reviewed": True,
+        }]}
+        result = validate_question_analysis(payload, {12})
+        self.assertEqual(
+            result["questions"][0]["closed_answer_number_range"], "1-4"
+        )
+
+        payload["questions"][0].pop("closed_answer_number_range")
+        result = validate_question_analysis(payload, {12})
+        self.assertIsNone(result["questions"][0]["closed_answer_number_range"])
+
+    def test_closed_question_number_range_rejects_invalid_or_reversed_ranges(self):
+        for number_range in ("4-1", "0-2", "1-1000", "1", "1..4", "A-D"):
+            with self.subTest(number_range=number_range):
+                payload = {"questions": [{
+                    "question_number": 12,
+                    "question_type": "gesloten",
+                    "max_points": 1,
+                    "options": [],
+                    "closed_answer_options": ["stijgen", "dalen"],
+                    "closed_answer_number_range": number_range,
+                    "reviewed": True,
+                }]}
+                with self.assertRaisesRegex(ValueError, "nummerbereik"):
+                    validate_question_analysis(payload, {12})
+
+    def test_number_range_is_discarded_for_non_closed_questions(self):
+        payload = {"questions": [{
+            "question_number": 12,
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [{"letter": "A"}, {"letter": "B"}],
+            "closed_answer_number_range": "1-4",
+            "reviewed": True,
+        }]}
+        result = validate_question_analysis(payload, {12})
+        self.assertIsNone(result["questions"][0]["closed_answer_number_range"])
+        self.assertEqual(
+            result["questions"][0]["options"],
+            [{"letter": "A"}, {"letter": "B"}],
+        )
+
+    def test_closed_question_number_range_survives_review_restore(self):
+        question = {
+            "question_number": 12,
+            "question_type": "gesloten",
+            "max_points": 1,
+            "options": [],
+            "reviewed": False,
+        }
+        saved = {
+            "question_type": "gesloten",
+            "closed_answer_options": ["stijgen", "dalen"],
+            "closed_answer_number_range": "1-4",
+            "closed_answer_options_reviewed": True,
+            "reviewed": True,
+        }
+        main._merge_saved_question_analysis(question, saved)
+        self.assertEqual(question["closed_answer_number_range"], "1-4")
+        self.assertEqual(question["closed_answer_options"], ["stijgen", "dalen"])
+
     def test_reviewed_unknown_type_does_not_mask_a_new_detection(self):
         # 'Onbekend' is geen expliciete docentkeuze. Als de actuele analyse
         # inmiddels een vraagtype herkent, mag een oude review dat niet blijven

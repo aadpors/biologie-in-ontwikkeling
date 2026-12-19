@@ -7,7 +7,8 @@
 - Gebruik dezelfde samengestelde CV-afbeelding in antwoordherkenning, definitieve snippets en integrale eindcontrole.
 - Verwijder bij een geslaagde visuele vervanging het losse aanvullingsbeeld uit de definitieve set. Als tekst-/beeldgrenzen niet veilig kunnen worden bepaald, blijven beide bronuitsneden afzonderlijk zichtbaar met een waarschuwing.
 - De bron-PDF's en originele afgeleide fragmentafbeeldingen blijven ongewijzigd.
-- Voeg regressietests toe voor de tekstgrenzen, beeldcompositie, PDF-naar-pixelcoördinaten en doorwerking naar de antwoord- en snippetweergave.
+- Leg bij gesloten vragen optioneel een nummerbereik vast (bijvoorbeeld 1-4), los van de antwoordwaarden; valideer het bereik en herstel het bij heropenen.
+- Voeg regressietests toe voor de tekstgrenzen, beeldcompositie, PDF-naar-pixelcoördinaten, gesloten nummerbereiken en doorwerking naar de antwoord- en snippetweergave.
 - Applicatieversie verhoogd naar 0.21.11.
 
 # Examenverwerker 0.21.10 — contextgroeptitels hergebruiken uit stap 3
