@@ -1,3 +1,15 @@
+# Examenverwerker 0.21.11 — CV-aanvullingen met echte commentaarvervanging
+
+## 0.21.11 — oude Opmerking(en) uitsnijden en nieuwe opmerkingen invoegen
+
+- Verwerk een goedgekeurde actie 'vervangen' voor een Opmerking(en)-blok ook visueel: knip de oorspronkelijke opmerkingen uit het CV-fragment en voeg uitsluitend de nieuwe opmerkingen uit de aanvulling op die plek in.
+- Behoud de oorspronkelijke beoordelingscriteria en scorepunten boven de commentaarsectie.
+- Gebruik dezelfde samengestelde CV-afbeelding in antwoordherkenning, definitieve snippets en integrale eindcontrole.
+- Verwijder bij een geslaagde visuele vervanging het losse aanvullingsbeeld uit de definitieve set. Als tekst-/beeldgrenzen niet veilig kunnen worden bepaald, blijven beide bronuitsneden afzonderlijk zichtbaar met een waarschuwing.
+- De bron-PDF's en originele afgeleide fragmentafbeeldingen blijven ongewijzigd.
+- Voeg regressietests toe voor de tekstgrenzen, beeldcompositie, PDF-naar-pixelcoördinaten en doorwerking naar de antwoord- en snippetweergave.
+- Applicatieversie verhoogd naar 0.21.11.
+
 # Examenverwerker 0.21.10 — contextgroeptitels hergebruiken uit stap 3
 
 ## 0.21.10 — vaste contextgroeptitels in definitieve snippets
