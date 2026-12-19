@@ -25,5 +25,9 @@
     "bioscope-delete-learner-account": {
       "verify_jwt": false
     }
+  },
+  "db": {
+    "port": 55432,
+    "shadow_port": 55433
   }
 }
