@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { randomInt, randomUUID } from "node:crypto";
+import { chromium } from "playwright";
 
 const html = fs.readFileSync("examenoefenen.html", "utf8");
 const config = html.match(/createClient\("(https:\/\/[^"]+\.supabase\.co)","(sb_publishable_[^"]+)"\s*,/);
@@ -81,6 +82,101 @@ async function learnerProgress(userId, questionId, token) {
     "The authenticated learner session could not read its own progress: HTTP " + result.response.status);
   assert.ok(Array.isArray(result.payload), "Progress read must return an array.");
   return result.payload;
+}
+
+async function verifyHostedBrowserSync(learnerCode, pin, userId, accessToken) {
+  const browser = await chromium.launch({ headless: true });
+  const pageErrors = [];
+  let contextOne;
+  let contextTwo;
+
+  async function signInInNewBrowserContext(label) {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    page.setDefaultTimeout(25000);
+    page.on("pageerror", error => pageErrors.push(label + ": " + error.message));
+    await page.goto("http://localhost:3000/examenoefenen.html", {
+      waitUntil: "networkidle",
+      timeout: 45000
+    });
+    await page.locator("#showLoginLearner").click();
+    await page.locator("#loginLearnerCode").fill(learnerCode);
+    await page.locator("#loginLearnerPin").fill(pin);
+    await page.locator("#loginLearnerSubmit").click();
+    await page.locator("#learnerSignedIn").waitFor({ state: "visible", timeout: 30000 });
+    await page.waitForFunction(() =>
+      /Voortgang is gesynchroniseerd/i.test(
+        document.querySelector("#learnerAccountStatus")?.innerText || ""
+      ), null, { timeout: 30000 });
+    await page.locator("#questionType").selectOption("open");
+    return { context, page };
+  }
+
+  async function answerInputFor(page, questionId) {
+    const input = page.locator(
+      '#contextStage [data-question-id="' + questionId + '"] [data-response]'
+    );
+    await input.waitFor({ state: "visible", timeout: 25000 });
+    return input;
+  }
+
+  async function waitForCloudAnswer(questionId, expectedAnswer) {
+    for (let attempt = 0; attempt < 20; attempt++) {
+      const rows = await learnerProgress(userId, questionId, accessToken);
+      if (rows[0]?.answer?.response === expectedAnswer) return rows[0];
+      await new Promise(resolve => setTimeout(resolve, 500));
+    }
+    throw new Error("Hosted browser answer was not synchronized to Supabase.");
+  }
+
+  try {
+    const first = await signInInNewBrowserContext("browser-one");
+    contextOne = first.context;
+    const second = await signInInNewBrowserContext("browser-two");
+    contextTwo = second.context;
+
+    const firstInput = first.page.locator("#contextStage [data-response]").first();
+    await firstInput.waitFor({ state: "visible", timeout: 25000 });
+    const questionId = await firstInput.evaluate(el =>
+      el.closest("[data-question-id]")?.getAttribute("data-question-id")
+    );
+    assert.ok(questionId, "The hosted browser must select a real open question.");
+
+    const answerFromBrowserOne = "Opgeslagen vanuit de eerste browsercontext.";
+    await firstInput.fill(answerFromBrowserOne);
+    await waitForCloudAnswer(questionId, answerFromBrowserOne);
+
+    const secondInput = await answerInputFor(second.page, questionId);
+    await second.page.waitForFunction(({ questionId, expected }) => {
+      const question = [...document.querySelectorAll("#contextStage [data-question-id]")]
+        .find(node => node.getAttribute("data-question-id") === questionId);
+      return question?.querySelector("[data-response]")?.value === expected;
+    }, { questionId, expected: answerFromBrowserOne }, { timeout: 30000 });
+    assert.equal(await secondInput.inputValue(), answerFromBrowserOne,
+      "A second browser context must restore the answer saved by the first.");
+
+    const answerFromBrowserTwo = "Bijgewerkt vanuit de tweede browsercontext.";
+    await secondInput.fill(answerFromBrowserTwo);
+    await waitForCloudAnswer(questionId, answerFromBrowserTwo);
+
+    await first.page.reload({ waitUntil: "networkidle", timeout: 45000 });
+    await first.page.locator("#learnerSignedIn").waitFor({ state: "visible", timeout: 30000 });
+    await first.page.waitForFunction(() =>
+      /Voortgang is gesynchroniseerd/i.test(
+        document.querySelector("#learnerAccountStatus")?.innerText || ""
+      ), null, { timeout: 30000 });
+    await first.page.locator("#questionType").selectOption("open");
+    const reloadedFirstInput = await answerInputFor(first.page, questionId);
+    assert.equal(await reloadedFirstInput.inputValue(), answerFromBrowserTwo,
+      "Reloading the first browser context must restore the newer answer from the second context.");
+
+    assert.deepEqual(pageErrors, [],
+      "The hosted learner UI must not produce browser-side JavaScript errors.");
+  } finally {
+    await contextTwo?.close();
+    await contextOne?.close();
+    await browser.close();
+  }
 }
 
 async function writeLearnerProgress(userId, questionId, answerText, token) {
@@ -223,6 +319,10 @@ try {
   assert.deepEqual(profile.payload, [{ user_id: user.id }],
     "RLS must expose exactly the authenticated learner's own profile.");
 
+  // Exercise the actual learner UI in two isolated Chromium browser contexts
+  // against the hosted production Auth and PostgREST endpoints.
+  await verifyHostedBrowserSync(learnerCode, pin, user.id, accessToken);
+
   // Device one writes a real progress record to the hosted production database.
   const questionId = "hosted-lifecycle-" + randomUUID();
   const firstWrite = await writeLearnerProgress(
@@ -311,7 +411,8 @@ try {
 
   process.stdout.write(
     "Hosted learner lifecycle passed: temporary account created, session authenticated, " +
-    "two independent sessions synchronized real progress, account deleted, and subsequent login rejected. " +
+    "two independent Auth sessions and two real Chromium browser contexts synchronized hosted progress, " +
+    "account deleted, and subsequent login rejected. " +
     "No learner credentials were logged.\n"
   );
 } catch (error) {
