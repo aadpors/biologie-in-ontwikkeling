@@ -201,6 +201,32 @@ def compose_replaced_comment_image(
         end = int(replacement_end_y)
         if not (1 <= cut < original.height):
             return False
+
+        # Tekstposities worden vanuit PDF-regels terugvertaald naar pixels.
+        # De kleine veiligheidsmarges rond de eerste/laatste tekstregel mogen
+        # daardoor enkele pixels buiten de al uitgesneden bronafbeelding vallen
+        # (bijvoorbeeld wanneer de nieuwe opmerkingen tot aan de onderrand
+        # doorlopen). Knip uitsluitend die marge af; grotere afwijkingen blijven
+        # een harde fout zodat nooit een verkeerde passage wordt samengesteld.
+        boundary_tolerance = 8
+        if start < 0:
+            if -start > boundary_tolerance:
+                return False
+            start = 0
+        elif start >= supplement.height:
+            if start - (supplement.height - 1) > boundary_tolerance:
+                return False
+            start = supplement.height - 1
+
+        if end > supplement.height:
+            if end - supplement.height > boundary_tolerance:
+                return False
+            end = supplement.height
+        elif end < 1:
+            if 1 - end > boundary_tolerance:
+                return False
+            end = 1
+
         if not (0 <= start < end <= supplement.height):
             return False
         prefix = original.crop((0, 0, original.width, cut))
