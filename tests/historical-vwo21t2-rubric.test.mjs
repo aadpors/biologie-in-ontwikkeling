@@ -14,6 +14,6 @@ test("VWO 2021 TV2 has an explicit rubric assignment for all 39 questions", () =
     assert.ok(item.concept);
     assert.ok(item.end);
     assert.equal(item.source, "historical-curated-rubric");
-    assert.equal(item.reviewed, true);
+    assert.equal(item.reviewed, false, "Historical AI-curated assignments must not masquerade as teacher-reviewed");
   }
 });
