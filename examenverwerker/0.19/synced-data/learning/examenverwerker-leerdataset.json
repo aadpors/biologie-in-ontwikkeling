@@ -4,7 +4,7 @@
   "exam_count": 19,
   "reviewed_exam_count": 19,
   "holdout_candidate_count": 0,
-  "feedback_record_count": 269,
+  "feedback_record_count": 270,
   "exams": [
     {
       "exam_key": "02bc2c7b77e88f1a4a02",
@@ -284701,7 +284701,40 @@
           }
         },
         "supplement_starts": {
-          "status": "pending"
+          "status": "complete",
+          "evidence": {
+            "candidates": [
+              {
+                "id": "manual-71d777e8-2b73-4a62-be52-71d6834ecca7",
+                "question_number": 30,
+                "page_index": 0,
+                "text": "Handmatig toegevoegde vraagstart",
+                "pdf_bbox": [
+                  203.97982164792413,
+                  299.0268565463225,
+                  239.97982164792413,
+                  319.0268565463225
+                ],
+                "preview_bbox": [
+                  275.53,
+                  403.79,
+                  324.16,
+                  430.8
+                ],
+                "font_size": 0,
+                "accepted": true,
+                "source": "manual",
+                "duplicate_number": false
+              }
+            ],
+            "accepted_count": 1,
+            "rejected_count": 0,
+            "duplicate_question_numbers": [],
+            "reviewed": true,
+            "document_sha256": "7e62fb8bf56eba7b641c0feaf560441ccdd85d2b5567062ebb185b6da1fa8472",
+            "detector_version": "0.18",
+            "reviewed_all_pages": true
+          }
         },
         "uitwerk_fragments": {
           "status": "complete",
@@ -284718,7 +284751,7 @@
           }
         }
       },
-      "reviewed_step_count": 8,
+      "reviewed_step_count": 9,
       "reviewed_steps": [
         "cv_fragments",
         "cv_starts",
@@ -284726,6 +284759,7 @@
         "opgaven_analyse",
         "opgaven_fragments",
         "opgaven_starts",
+        "supplement_starts",
         "uitwerk_fragments",
         "uitwerk_starts"
       ],
@@ -692172,6 +692206,37 @@
       },
       "record_key": "03b1d2fe1c86c046f78f",
       "reviewed_at": "2026-12-19 11:56:25",
+      "revision": 1
+    },
+    {
+      "exam_key": "d1d5775d212505481244",
+      "stage": "question_starts:aanvulling_correctievoorschrift",
+      "source_sha256": "7e62fb8bf56eba7b641c0feaf560441ccdd85d2b5567062ebb185b6da1fa8472",
+      "automatic": {
+        "candidate_count": 1
+      },
+      "accepted": {
+        "examples": [
+          {
+            "accepted": true,
+            "features": {
+              "form": "manual",
+              "x_band": "0.35",
+              "y_zone": "body",
+              "font_band": "small",
+              "duplicate": "no"
+            },
+            "question_number": 30,
+            "source": "manual"
+          }
+        ]
+      },
+      "summary": {
+        "labelled_examples": 1,
+        "reviewed_by_user": true
+      },
+      "record_key": "769a1d3b2868f07605de",
+      "reviewed_at": "2026-12-19 13:01:06",
       "revision": 1
     },
     {
