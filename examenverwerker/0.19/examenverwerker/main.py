@@ -45,6 +45,8 @@ from .cv_supplement import (
     analyse_supplement, validate_supplement_review,
     build_supplement_fragment_feedback, detect_unconditional_score_overrides,
     score_override_covers_fragment, replace_cv_comment_block,
+    last_comment_heading_line_index, replacement_comment_line_span,
+    compose_replaced_comment_image,
 )
 from .context_detection import (generate_context_candidates, validate_context_review,
                                  _page_starts_new_context, assign_context_group_question_numbers)
@@ -5944,6 +5946,291 @@ def fragment_learning_status(exam_id: str):
             "te verbeteren. Een detectie wordt nooit automatisch goedgekeurd."
         ),
     }
+
+
+def _pdf_y_to_stitched_row(page_info: dict[str, Any], pdf_y: float) -> float:
+    """Map een bron-PDF-y-coördinaat naar de gebruikte lange afbeelding."""
+    render_width = max(1.0, float(page_info.get("render_width", 1)))
+    source_width = max(1.0, float(page_info.get("source_width", 1)))
+    crop = page_info.get("crop_pixels", [0, 0, 0, 0])
+    source_row = float(pdf_y) * (render_width / source_width) - float(crop[1])
+    if page_info.get("cv_cleaned"):
+        source_row = _map_cv_source_row_to_cleaned(
+            page_info.get("row_map", []), source_row
+        )
+    resize = float(page_info.get("stitched_width", render_width)) / render_width
+    return float(page_info.get("top", 0)) + float(source_row) * resize
+
+
+def _selection_image_page_offsets(
+    stitched_path: Path,
+    metadata: dict[str, Any],
+    selection: dict[str, Any],
+) -> dict[int, dict[str, float]]:
+    """Reproduceer exact de paginapositie binnen één opgeslagen vraaguitsnede."""
+    selection_top = max(0, int(selection.get("top", 0)))
+    selection_bottom = max(selection_top + 1, int(selection.get("bottom", selection_top + 1)))
+    offsets: dict[int, dict[str, float]] = {}
+    cursor = 0
+    with Image.open(stitched_path) as stitched:
+        for info in metadata.get("pages", []):
+            page_top = int(info.get("top", 0))
+            page_bottom = int(info.get("bottom", 0))
+            overlap_top = max(selection_top, page_top)
+            overlap_bottom = min(selection_bottom, page_bottom)
+            if overlap_bottom <= overlap_top:
+                continue
+            piece = stitched.crop((0, overlap_top, stitched.width, overlap_bottom))
+            if overlap_bottom >= page_bottom:
+                trimmed, _removed = trim_bottom_whitespace(piece)
+                piece.close()
+                piece_height = trimmed.height
+                trimmed.close()
+            else:
+                piece_height = piece.height
+                piece.close()
+            if piece_height <= 0:
+                continue
+            offsets[int(info["page_number"])] = {
+                "offset": float(cursor),
+                "overlap_top": float(overlap_top),
+                "overlap_bottom": float(overlap_bottom),
+                "height": float(piece_height),
+            }
+            cursor += piece_height
+    return offsets
+
+
+def _selection_pdf_text_lines(
+    source_path: Path,
+    stitched_path: Path,
+    metadata: dict[str, Any],
+    selection: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Lees tekstregels met hun exacte y-positie in de definitieve vraaguitsnede."""
+    offsets = _selection_image_page_offsets(stitched_path, metadata, selection)
+    if not offsets:
+        return []
+    selection_top = float(selection.get("top", 0))
+    selection_bottom = float(selection.get("bottom", 0))
+    result: list[dict[str, Any]] = []
+    with fitz.open(source_path) as pdf:
+        for info in metadata.get("pages", []):
+            page_number = int(info["page_number"])
+            page_offset = offsets.get(page_number)
+            if not page_offset or not 1 <= page_number <= pdf.page_count:
+                continue
+            page = pdf[page_number - 1]
+            for block in page.get_text("dict").get("blocks", []):
+                for line in block.get("lines", []):
+                    spans = line.get("spans", [])
+                    line_text = "".join(
+                        str(span.get("text", "")) for span in spans
+                    ).strip()
+                    bbox = line.get("bbox")
+                    if not line_text or not bbox or len(bbox) != 4:
+                        continue
+                    stitched_top = _pdf_y_to_stitched_row(info, float(bbox[1]))
+                    stitched_bottom = _pdf_y_to_stitched_row(info, float(bbox[3]))
+                    if stitched_bottom < selection_top or stitched_top > selection_bottom:
+                        continue
+                    image_top = (
+                        float(page_offset["offset"])
+                        + stitched_top - float(page_offset["overlap_top"])
+                    )
+                    image_bottom = (
+                        float(page_offset["offset"])
+                        + stitched_bottom - float(page_offset["overlap_top"])
+                    )
+                    lower = float(page_offset["offset"])
+                    upper = lower + float(page_offset["height"])
+                    image_top = max(lower, min(upper, image_top))
+                    image_bottom = max(lower, min(upper, image_bottom))
+                    if image_bottom <= image_top:
+                        continue
+                    result.append({
+                        "text": line_text,
+                        "page_number": page_number,
+                        "image_top": round(image_top),
+                        "image_bottom": round(image_bottom),
+                    })
+    result.sort(key=lambda item: (item["image_top"], item["page_number"]))
+    return result
+
+
+def _apply_cv_comment_image_replacements(
+    exam_id: str,
+    cv_questions: list[dict[str, Any]],
+    supplement_fragments: list[dict[str, Any]],
+) -> tuple[set[int], set[int]]:
+    """Maak voor expliciete commentaarvervangingen één definitieve CV-afbeelding.
+
+    De bron-PDF's en originele fragment-PNG's blijven ongewijzigd. De nieuwe
+    PNG bestaat uit het oorspronkelijke CV vóór de Opmerking(en)-kop, gevolgd
+    door het nieuwe opmerkingenblok uit de aanvulling. Alleen als beide
+    tekstposities exact uit de goedgekeurde pixelselecties zijn af te leiden,
+    wordt de samengestelde afbeelding gebruikt.
+    """
+    replacement_fragments = [
+        item for item in supplement_fragments
+        if item.get("reviewed") and item.get("action") == "vervangen"
+    ]
+    attempted = {
+        int(number)
+        for fragment in replacement_fragments
+        for number in fragment.get("question_numbers", [])
+        if isinstance(number, int) and not isinstance(number, bool)
+    }
+    if not attempted:
+        return set(), set()
+
+    exam = STORE.get_exam(exam_id)
+    if not exam:
+        return set(), attempted
+    try:
+        cv_document = _document_for_type(exam, "correctievoorschrift")
+        supplement_document = _document_for_type(exam, "aanvulling_correctievoorschrift")
+    except HTTPException:
+        return set(), attempted
+
+    cv_source = DATA / cv_document["relative_path"]
+    supplement_source = DATA / supplement_document["relative_path"]
+    if (
+        not cv_source.is_file()
+        or not supplement_source.is_file()
+        or STORE.sha256(cv_source) != cv_document["sha256"]
+        or STORE.sha256(supplement_source) != supplement_document["sha256"]
+    ):
+        return set(), attempted
+
+    cv_evidence = exam.get("steps", {}).get("cv_fragments", {}).get("evidence", {})
+    supplement_evidence = exam.get("steps", {}).get("supplement_fragments", {}).get("evidence", {})
+    cv_selections = {
+        str(item.get("id")): item
+        for item in cv_evidence.get("stitched_selections", [])
+        if item.get("type") == "vraag"
+    }
+    supplement_selections = {
+        str(item.get("id")): item
+        for item in supplement_evidence.get("stitched_selections", [])
+        if item.get("type") == "vraag"
+    }
+    if not cv_selections or not supplement_selections:
+        return set(), attempted
+
+    cv_stitched = DATA / "exams" / exam_id / "derived" / "correctievoorschrift_stitched" / "exam-long.png"
+    supplement_stitched = DATA / "exams" / exam_id / "derived" / "aanvulling_correctievoorschrift_stitched" / "exam-long.png"
+    cv_start, cv_end, cv_start_y = _stitched_page_selection(cv_source, "correctievoorschrift")
+    supplement_start, supplement_end, supplement_start_y = _stitched_page_selection(
+        supplement_source, "aanvulling_correctievoorschrift"
+    )
+    try:
+        cv_metadata = _load_or_build_stitched_exam(
+            cv_source, cv_stitched, cv_document["sha256"],
+            start_page=cv_start, end_page=cv_end, start_y=cv_start_y, clean_cv=True,
+        )
+        supplement_metadata = _load_or_build_stitched_exam(
+            supplement_source, supplement_stitched, supplement_document["sha256"],
+            start_page=supplement_start, end_page=supplement_end,
+            start_y=supplement_start_y, clean_cv=False,
+        )
+    except (OSError, ValueError, RuntimeError, fitz.FileDataError):
+        return set(), attempted
+
+    cv_by_number = {
+        int(item.get("question_number")): item
+        for item in cv_questions
+        if isinstance(item.get("question_number"), int)
+    }
+    cv_image_dir = DATA / "exams" / exam_id / "derived" / "correctievoorschrift_fragments"
+    supplement_image_dir = DATA / "exams" / exam_id / "derived" / "aanvulling_correctievoorschrift_fragments"
+    merged: set[int] = set()
+
+    for fragment in replacement_fragments:
+        supplement_id = str(fragment.get("selection_id") or "")
+        supplement_selection = supplement_selections.get(supplement_id)
+        supplement_segments = fragment.get("segments", [])
+        supplement_text = str(fragment.get("extracted_text") or "")
+        if (
+            not supplement_selection
+            or len(supplement_segments) != 1
+            or not extract_replacement_comments(supplement_text)
+        ):
+            continue
+        supplement_filename = str(supplement_segments[0].get("filename") or "")
+        supplement_image_path = supplement_image_dir / supplement_filename
+        if not supplement_filename or not supplement_image_path.is_file():
+            continue
+        supplement_lines = _selection_pdf_text_lines(
+            supplement_source, supplement_stitched, supplement_metadata,
+            supplement_selection,
+        )
+        replacement_span = replacement_comment_line_span(
+            [item["text"] for item in supplement_lines]
+        )
+        if replacement_span is None:
+            continue
+        new_start_y = int(supplement_lines[replacement_span[0]]["image_top"]) - 4
+        new_end_y = int(supplement_lines[replacement_span[1]]["image_bottom"]) + 6
+
+        for raw_number in fragment.get("question_numbers", []):
+            if not isinstance(raw_number, int) or raw_number in merged:
+                continue
+            question = cv_by_number.get(raw_number)
+            if not question or not replace_cv_comment_block(
+                question.get("extracted_text", ""), supplement_text
+            ):
+                continue
+            cv_selection = cv_selections.get(str(question.get("selection_id") or ""))
+            cv_segments = question.get("segments", [])
+            if not cv_selection or len(cv_segments) != 1:
+                continue
+            original_filename = str(cv_segments[0].get("filename") or "")
+            original_image_path = cv_image_dir / original_filename
+            if not original_filename or not original_image_path.is_file():
+                continue
+            original_lines = _selection_pdf_text_lines(
+                cv_source, cv_stitched, cv_metadata, cv_selection
+            )
+            old_heading_index = last_comment_heading_line_index(
+                [item["text"] for item in original_lines]
+            )
+            if old_heading_index is None:
+                continue
+            old_cut_y = int(original_lines[old_heading_index]["image_top"]) - 4
+
+            digest_payload = {
+                "question": raw_number,
+                "cv_sha256": cv_document["sha256"],
+                "supplement_sha256": supplement_document["sha256"],
+                "cv_selection": question.get("selection_id"),
+                "supplement_selection": supplement_id,
+                "old_cut_y": old_cut_y,
+                "new_start_y": new_start_y,
+                "new_end_y": new_end_y,
+            }
+            digest = hashlib.sha256(json.dumps(
+                digest_payload, sort_keys=True, separators=(",", ":")
+            ).encode("utf-8")).hexdigest()[:16]
+            output_filename = f"effective-cv-{raw_number:02d}-{digest}.png"
+            output_path = cv_image_dir / output_filename
+            if not output_path.is_file():
+                composed = compose_replaced_comment_image(
+                    str(original_image_path), str(supplement_image_path),
+                    old_cut_y, new_start_y, new_end_y, str(output_path),
+                )
+                if not composed:
+                    continue
+            question["segments"] = [{
+                "page_number": cv_segments[0].get("page_number"),
+                "filename": output_filename,
+                "url": f"/api/question-fragment-images/{exam_id}/correctievoorschrift/{output_filename}",
+            }]
+            question["replacement_image_composed"] = True
+            merged.add(raw_number)
+
+    return merged, attempted - merged
+
 
 def _supplement_snippets_for_question(snippets: list[dict[str, Any]], question_number: int) -> list[dict[str, Any]]:
     """Koppel uitsluitend goedgekeurde CV-aanvullingssnippets aan één vraag.
