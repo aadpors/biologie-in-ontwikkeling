@@ -800,6 +800,36 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       "Een eerder door de leerling geopend antwoordmodel blijft na verversen hersteld");
     assert.match(await restoredOpen.locator(".answer-model-snippet").getAttribute("src"), /cv-ha24t2-open-3\.jpg$/);
 
+    // Relevant official correction-scheme amendments are rendered as a second image snippet.
+    const amendedOpenQuestions=sourceDataset.questions.filter(question =>
+      question.interactionType==="open" &&
+      /aanvulling/i.test(question.answerText||"") &&
+      sourceDataset.exams.find(exam=>exam.examId===question.examId)?.sourceDocuments
+        .some(document=>document.type==="aanvulling_correctievoorschrift"));
+    assert.equal(amendedOpenQuestions.length, 2,
+      "De twee gepubliceerde open vragen met een toepasselijke CV-aanvulling moeten worden herkend");
+    for (const amendedQuestion of amendedOpenQuestions) {
+      const amendedCard=await openQuestionById(
+        amendedQuestion.id, amendedQuestion.level, amendedQuestion.year, amendedQuestion.period);
+      const amendedResponse=amendedCard.locator("textarea[data-response]");
+      const amendedReveal=amendedCard.locator(".show-model");
+      assert.equal(await amendedReveal.isDisabled(), true);
+      await amendedResponse.fill("Mijn antwoord op de aangevulde vraag.");
+      assert.equal(await amendedReveal.isDisabled(), false);
+      await amendedReveal.click();
+      const amendmentImages=amendedCard.locator(".answer-model-snippet");
+      assert.equal(await amendmentImages.count(), 2,
+        amendedQuestion.id+": hoofdantwoord en relevante CV-aanvulling moeten als afbeeldingen verschijnen");
+      assert.match(await amendmentImages.nth(1).getAttribute("src"), /-amendment\.jpg$/);
+      await page.waitForFunction(questionId => {
+        const card=document.querySelector('.question-item[data-question-id="'+questionId+'"]');
+        const images=card?[...card.querySelectorAll(".answer-model-snippet")]:[];
+        return images.length===2&&images.every(image=>image.complete&&image.naturalWidth>0);
+      }, amendedQuestion.id);
+      assert.equal((await amendedCard.locator(".answer-model").innerText()).trim(), "",
+        amendedQuestion.id+": ook bij een CV-aanvulling mag geen OCR-antwoordtekst worden getoond");
+    }
+
     // Open questions from an exam with a full answer worksheet never expose this snippet button.
     const worksheetQuestion=sourceDataset.questions.find(question =>
       question.examId==="havo-2025-t1" && question.interactionType==="open");
