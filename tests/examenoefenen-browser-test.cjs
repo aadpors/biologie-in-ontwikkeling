@@ -51,6 +51,13 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       "Vraag 30 moet beide door de aanvulling goedgekeurde antwoorden bevatten");
     assert.equal(vwo2021t2q30.maxPoints, 2,
       "Beide goedgekeurde antwoorden moeten de volledige maximumscore geven");
+    const vwo2021t2ClosedCounts = Object.fromEntries(
+      sourceDataset.questions
+        .filter(question => question.examId === "vwo-2021-t2" && question.interactionType === "gesloten")
+        .map(question => [question.number, question.closedAnswerItemCount])
+    );
+    assert.deepEqual(vwo2021t2ClosedCounts, {3: 4, 4: 3, 7: 3, 10: 3, 32: 3, 38: 3, 39: 3},
+      "Alle gesloten vraagmatrices in VWO 2021 TV2 moeten het juiste aantal onderdelen tonen");
     await page.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
     await waitForDataset();
     const vwoQ30Card = await openQuestionById("vwo-2021-t2-q30", "vwo", 2021, 2);
