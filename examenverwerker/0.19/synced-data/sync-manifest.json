@@ -22,9 +22,9 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-      "sha256": "74a7b433a05ef920cc6e841a0bd9d04676c5cdd2d9a3a424e54093f7e02fcb6d",
-      "source_sha256": "74a7b433a05ef920cc6e841a0bd9d04676c5cdd2d9a3a424e54093f7e02fcb6d",
-      "size_bytes": 2079027
+      "sha256": "44b7f00509f39b435d86a658e3123b4c5d2ecbde91ec8c51468727f763b3bd74",
+      "source_sha256": "44b7f00509f39b435d86a658e3123b4c5d2ecbde91ec8c51468727f763b3bd74",
+      "size_bytes": 2079025
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/BRONVERMELDING.md",
@@ -32613,9 +32613,9 @@
     "format": "sqlite3+gzip",
     "schema_version": 1,
     "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-    "sha256": "3b4fcb04a1c7853628a32bc62165349cb234ff95d24e3d9999e4ab1efbda1200",
-    "compressed_sha256": "74a7b433a05ef920cc6e841a0bd9d04676c5cdd2d9a3a424e54093f7e02fcb6d",
+    "sha256": "75b91ad44f69ea889aefa875b7e04d693ece72cbd18241af8f33cb66e92cdf23",
+    "compressed_sha256": "44b7f00509f39b435d86a658e3123b4c5d2ecbde91ec8c51468727f763b3bd74",
     "size_bytes": 31981568,
-    "compressed_size_bytes": 2079027
+    "compressed_size_bytes": 2079025
   }
 }
