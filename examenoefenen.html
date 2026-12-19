@@ -398,12 +398,21 @@ function answerSnippetPath(q){
  const year=String(q.year).slice(-2);
  return "./exam-snippets/cv-"+level+year+"t"+q.period+"-open-"+Number(q.number)+".jpg";
 }
+function hasAnswerAmendment(q){
+ return /aanvulling/i.test(q.answerText||"")&&(q.sourceDocuments||[]).some(doc=>doc.type==="aanvulling_correctievoorschrift");
+}
+function answerAmendmentSnippetPath(q){
+ return answerSnippetPath(q).replace(/\\.jpg$/,"-amendment.jpg");
+}
 function answerModelMarkup(q){
  if(isOpenQuestion(q)){
   if(hasWorksheet(q))return "";
   const shown=Boolean(state.revealed[q.id])&&canRevealAnswerModel(q);
   const alt="Officieel correctievoorschrift bij "+q.level.toUpperCase()+" "+q.year+" tijdvak "+q.period+", vraag "+q.number;
-  return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+'><img class="answer-model-snippet" src="'+esc(answerSnippetPath(q))+'" alt="'+esc(alt)+'" loading="lazy"></div>';
+  const amendment=hasAnswerAmendment(q)
+   ? '<img class="answer-model-snippet" src="'+esc(answerAmendmentSnippetPath(q))+'" alt="Aanvulling op het officiële correctievoorschrift bij '+esc(q.level.toUpperCase())+' '+q.year+', vraag '+q.number+'" loading="lazy">'
+   : "";
+  return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+'><img class="answer-model-snippet" src="'+esc(answerSnippetPath(q))+'" alt="'+esc(alt)+'" loading="lazy">'+amendment+'</div>';
  }
  const model=q.scoreOverride?.award==="always"
   ? '<p>De officiële CV-aanvulling schrijft voor dat altijd '+Number(q.scoreOverride.scorePoints)+' scorepunten worden toegekend, ongeacht of en welk antwoord is gegeven. Een juist/fout-beoordeling is voor deze vraag niet van toepassing.</p>'
