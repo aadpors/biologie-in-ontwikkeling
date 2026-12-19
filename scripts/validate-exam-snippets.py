@@ -342,7 +342,7 @@ rubric_records = json.loads((ROOT / "scripts" / "exam-rubricering.json").read_te
 rubric_by_id = {item.get("id"): item for item in rubric_records}
 legacy_rubric_by_id = {
     qid: item for qid, item in rubric_by_id.items()
-    if not qid.startswith(("ha23", "vw23")) and not re.fullmatch(r"vw21t2-\\d+", qid or "")
+    if not qid.startswith(("ha23", "vw23")) and not re.fullmatch(r"vw21t2-\d+", qid or "")
 }
 classified_ids = set()
 for filename in ("exam-open.json", "exam-mcq.json"):
