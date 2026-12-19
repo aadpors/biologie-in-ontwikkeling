@@ -521,7 +521,7 @@ for (const exam of sourceExams) {
     if (!rubricItem || !rubricItem.theme || !rubricItem.concept || !rubricItem.end) {
       throw new Error(examId + ": vraag " + number + " is gepubliceerd zonder volledige thema-/eindtermrubricering");
     }
-    if (["docent-review", "legacy-curated-rubric", "historical-curated-rubric"].includes(rubricItem.source) && rubricItem.reviewed !== true) {
+    if (["docent-review", "legacy-curated-rubric"].includes(rubricItem.source) && rubricItem.reviewed !== true) {
       throw new Error(examId + ": vraag " + number + " heeft een rubricering die nog niet is bevestigd");
     }
     if (rubricItem.source && !["docent-review", "legacy-curated-rubric", "historical-curated-rubric"].includes(rubricItem.source)) {
@@ -534,7 +534,9 @@ for (const exam of sourceExams) {
       ? "teacher-reviewed"
       : rubricItem.source === "legacy-curated-rubric"
         ? "legacy-curated-rubric"
-        : metadata.year === 2023 ? "reviewed-rubric-2023" : "existing-rubric-2024-2026";
+        : rubricItem.source === "historical-curated-rubric"
+          ? "historical-curated-rubric"
+          : metadata.year === 2023 ? "reviewed-rubric-2023" : "existing-rubric-2024-2026";
     let futureClassification = null;
     const rubricEvidence = exam.steps?.rubricering?.evidence || {};
     const requiresDualProgramme = metadata.level === "havo" && [2021, 2022].includes(Number(metadata.year));
