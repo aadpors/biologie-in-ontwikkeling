@@ -949,6 +949,40 @@ class QuestionDetectionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Dubbele antwoordletter"):
             validate_question_analysis({"questions":[{"question_number":1,"question_type":"meerkeuze",                "max_points":2,"options":[{"letter":"A","text":"x"},{"letter":"A","text":"y"}],"reviewed":True}]}, {1})
 
+    def test_supplement_question_start_recognises_split_vraag_30_colon_heading(self):
+        document = fitz.open()
+        page = document.new_page()
+        # De tekst staat bewust in afzonderlijke PDF-blokken. In de visuele
+        # weergave vormt dit één kop: "Vraag 30:". Het nummer eindigt op ':'.
+        page.insert_text((60, 90), "Vraag", fontsize=12)
+        page.insert_text((104, 90), "30:", fontsize=12)
+        page.insert_text((60, 125), "Aanvullende beoordelingsregel voor vraag 30.", fontsize=10)
+        pdf_bytes = document.tobytes()
+        document.close()
+
+        imported = self.client.post("/api/exams/import", files=[
+            ("files", ("biologie-vwo-2026-tv2-a.pdf", pdf_bytes, "application/pdf")),
+        ])
+        self.assertEqual(imported.status_code, 200, imported.text)
+        exam_id = imported.json()["exam_id"]
+        confirmed = self.client.post(f"/api/exams/{exam_id}/metadata/confirm", json={
+            "subject":"biologie", "level":"vwo", "year":2026, "period":2,
+            "document_types":{"biologie-vwo-2026-tv2-a.pdf":"aanvulling_correctievoorschrift"},
+        })
+        self.assertEqual(confirmed.status_code, 200, confirmed.text)
+
+        response = self.client.get(
+            f"/api/exams/{exam_id}/document-question-starts/aanvulling_correctievoorschrift"
+        )
+        self.assertEqual(response.status_code, 200, response.text)
+        candidates = response.json()["candidates"]
+        self.assertTrue(
+            any(item["question_number"] == 30 and item["accepted"] for item in candidates),
+            candidates,
+        )
+        page_words = response.json()["pages"][0]["words"]
+        self.assertTrue(any(word["text"] == "30:" for word in page_words), page_words)
+
     def test_question_start_review_is_reused_for_answer_sheet_and_marking_scheme(self):
         sample = self.make_pdf()
         response = self.client.post("/api/exams/import", files=[
@@ -1416,6 +1450,75 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
         self.assertEqual([item["letter"] for item in question["options"]], ["A", "B"])
         self.assertEqual(question["options"][0]["image_data"], self.IMAGE)
 
+    def test_closed_question_number_range_is_normalized_and_optional(self):
+        payload = {"questions": [{
+            "question_number": 12,
+            "question_type": "gesloten",
+            "max_points": 1,
+            "options": [],
+            "closed_answer_options": ["stijgen", "dalen"],
+            "closed_answer_number_range": " 1 – 4 ",
+            "reviewed": True,
+        }]}
+        result = validate_question_analysis(payload, {12})
+        self.assertEqual(
+            result["questions"][0]["closed_answer_number_range"], "1-4"
+        )
+
+        payload["questions"][0].pop("closed_answer_number_range")
+        result = validate_question_analysis(payload, {12})
+        self.assertIsNone(result["questions"][0]["closed_answer_number_range"])
+
+    def test_closed_question_number_range_rejects_invalid_or_reversed_ranges(self):
+        for number_range in ("4-1", "0-2", "1-1000", "1", "1..4", "A-D"):
+            with self.subTest(number_range=number_range):
+                payload = {"questions": [{
+                    "question_number": 12,
+                    "question_type": "gesloten",
+                    "max_points": 1,
+                    "options": [],
+                    "closed_answer_options": ["stijgen", "dalen"],
+                    "closed_answer_number_range": number_range,
+                    "reviewed": True,
+                }]}
+                with self.assertRaisesRegex(ValueError, "nummerbereik"):
+                    validate_question_analysis(payload, {12})
+
+    def test_number_range_is_discarded_for_non_closed_questions(self):
+        payload = {"questions": [{
+            "question_number": 12,
+            "question_type": "meerkeuze",
+            "max_points": 1,
+            "options": [{"letter": "A"}, {"letter": "B"}],
+            "closed_answer_number_range": "1-4",
+            "reviewed": True,
+        }]}
+        result = validate_question_analysis(payload, {12})
+        self.assertIsNone(result["questions"][0]["closed_answer_number_range"])
+        self.assertEqual(
+            result["questions"][0]["options"],
+            [{"letter": "A"}, {"letter": "B"}],
+        )
+
+    def test_closed_question_number_range_survives_review_restore(self):
+        question = {
+            "question_number": 12,
+            "question_type": "gesloten",
+            "max_points": 1,
+            "options": [],
+            "reviewed": False,
+        }
+        saved = {
+            "question_type": "gesloten",
+            "closed_answer_options": ["stijgen", "dalen"],
+            "closed_answer_number_range": "1-4",
+            "closed_answer_options_reviewed": True,
+            "reviewed": True,
+        }
+        main._merge_saved_question_analysis(question, saved)
+        self.assertEqual(question["closed_answer_number_range"], "1-4")
+        self.assertEqual(question["closed_answer_options"], ["stijgen", "dalen"])
+
     def test_reviewed_unknown_type_does_not_mask_a_new_detection(self):
         # 'Onbekend' is geen expliciete docentkeuze. Als de actuele analyse
         # inmiddels een vraagtype herkent, mag een oude review dat niet blijven
@@ -1490,7 +1593,9 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
         self.assertNotIn("question-analysis/image-options", main_py)
         self.assertNotIn("detect_visual_answer_options", main_py)
         self.assertIn('exam = STORE.get_exam(exam_id)\n    if not exam:', main_py)
-        self.assertIn('"cv_aanvulling": {"snippets": supplement_snippets}', main_py)
+        self.assertIn('"snippets": supplement_snippets', main_py)
+        self.assertIn('"visually_merged_question_numbers": sorted(merged_numbers)', main_py)
+        self.assertIn('"merge_failed_question_numbers": sorted(merge_failed_numbers)', main_py)
         self.assertIn("Snippets uit de CV-aanvulling", app_js)
         self.assertIn("result.cv_aanvulling?.snippets", app_js)
 

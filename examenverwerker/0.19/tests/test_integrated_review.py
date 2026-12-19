@@ -89,6 +89,154 @@ class IntegratedReviewTests(unittest.TestCase):
         )
         self.assertEqual(main._supplement_snippets_for_question(snippets, 14), [])
 
+    def test_answer_stage_uses_composed_cv_image_for_reviewed_comment_replacement(self):
+        exam_id = self.create_exam(supplement_pages=[[
+            "Bij vraag 1 moet Opmerking vervangen worden door:",
+            "Opmerkingen",
+            "De nieuwe opmerking geldt voor vraag 1.",
+            "en",
+        ]])
+        main.STORE.complete_step(exam_id, "cv_aanvulling", {
+            "fragments":[{
+                "selection_id":"supplement-selection-1",
+                "action":"vervangen",
+                "question_numbers":[1],
+                "reviewed":True,
+            }],
+            "reviewed_all_fragments":True,
+        })
+        cv_fragments = {
+            "questions":[{
+                "question_number":1,
+                "selection_id":"cv-selection-1",
+                "extracted_text":"maximumscore 1\\nHet juiste antwoord noemen.\\nOpmerking\\nDe oude opmerking.",
+                "segments":[{"filename":"original.png","url":"/original.png"}],
+            }],
+            "document":{"sha256":"cv-hash"},
+        }
+        supplement = {
+            "fragments":[{
+                "selection_id":"supplement-selection-1",
+                "question_numbers":[1],
+                "extracted_text":(
+                    "Bij vraag 1 moet Opmerking vervangen worden door:\\n"
+                    "Opmerkingen\\nDe nieuwe opmerking geldt voor vraag 1.\\nen"
+                ),
+                "segments":[{"filename":"supplement.png","url":"/supplement.png"}],
+                "action":"vervangen",
+                "reviewed":True,
+            }]
+        }
+        def analyse_with_current_cv_images(fragments, _analysis):
+            return {
+                "questions":[{
+                    "question_number":1,
+                    "answer_text":"maximumscore 1\\nHet juiste antwoord noemen.\\nOpmerking\\nDe oude opmerking.",
+                    "answer_kind":"open",
+                    "confidence":"hoog",
+                    "reason":"CV-tekst herkend.",
+                    "cv_max_points":1,
+                    "opgaven_max_points":1,
+                    "points_match":True,
+                    "reviewed":False,
+                    "segments":fragments["questions"][0]["segments"],
+                }],
+                "document":{"sha256":"cv-hash"},
+            }
+
+        def compose(_exam_id, questions, _supplement_fragments):
+            questions[0]["segments"] = [{
+                "filename":"effective-cv.png",
+                "url":"/effective-cv.png",
+            }]
+            return {1}, set()
+
+        with (
+            patch.object(main, "get_document_question_fragments", return_value=cv_fragments),
+            patch.object(main, "get_question_analysis", return_value={"questions":[]}),
+            patch.object(main, "get_cv_supplement", return_value=supplement),
+            patch.object(main, "_apply_cv_comment_image_replacements", side_effect=compose),
+            patch.object(main, "analyse_answers", side_effect=analyse_with_current_cv_images),
+        ):
+            response = self.client.get(f"/api/exams/{exam_id}/answers")
+
+        self.assertEqual(response.status_code, 200, response.text)
+        question = response.json()["questions"][0]
+        self.assertEqual(question["segments"][0]["url"], "/effective-cv.png")
+        self.assertIn("De nieuwe opmerking geldt voor vraag 1.", question["answer_text"])
+        self.assertNotIn("De oude opmerking.", question["answer_text"])
+        self.assertTrue(question["supplement_fragments"][0]["visually_replaced"])
+        self.assertEqual(question["supplement_fragments"][0]["urls"], [])
+
+    def test_answer_stage_keeps_original_and_supplement_images_when_safe_merge_fails(self):
+        exam_id = self.create_exam(supplement_pages=[[
+            "Bij vraag 1 moet Opmerking vervangen worden door:",
+            "Opmerkingen",
+            "De nieuwe opmerking geldt voor vraag 1.",
+            "en",
+        ]])
+        main.STORE.complete_step(exam_id, "cv_aanvulling", {
+            "fragments":[{
+                "selection_id":"supplement-selection-1",
+                "action":"vervangen",
+                "question_numbers":[1],
+                "reviewed":True,
+            }],
+            "reviewed_all_fragments":True,
+        })
+        cv_fragments = {
+            "questions":[{
+                "question_number":1,
+                "selection_id":"cv-selection-1",
+                "extracted_text":"maximumscore 1\\nOpmerking\\nDe oude opmerking.",
+                "segments":[{"filename":"original.png","url":"/original.png"}],
+            }],
+            "document":{"sha256":"cv-hash"},
+        }
+        supplement = {
+            "fragments":[{
+                "selection_id":"supplement-selection-1",
+                "question_numbers":[1],
+                "extracted_text":(
+                    "Bij vraag 1 moet Opmerking vervangen worden door:\\n"
+                    "Opmerkingen\\nDe nieuwe opmerking geldt voor vraag 1.\\nen"
+                ),
+                "segments":[{"filename":"supplement.png","url":"/supplement.png"}],
+                "action":"vervangen",
+                "reviewed":True,
+            }]
+        }
+        def analyse_with_original_cv_images(fragments, _analysis):
+            return {
+                "questions":[{
+                    "question_number":1,
+                    "answer_text":"maximumscore 1\\nOpmerking\\nDe oude opmerking.",
+                    "answer_kind":"open",
+                    "confidence":"hoog",
+                    "reason":"CV-tekst herkend.",
+                    "cv_max_points":1,
+                    "opgaven_max_points":1,
+                    "points_match":True,
+                    "reviewed":False,
+                    "segments":fragments["questions"][0]["segments"],
+                }],
+                "document":{"sha256":"cv-hash"},
+            }
+        with (
+            patch.object(main, "get_document_question_fragments", return_value=cv_fragments),
+            patch.object(main, "get_question_analysis", return_value={"questions":[]}),
+            patch.object(main, "get_cv_supplement", return_value=supplement),
+            patch.object(main, "_apply_cv_comment_image_replacements", return_value=(set(), {1})),
+            patch.object(main, "analyse_answers", side_effect=analyse_with_original_cv_images),
+        ):
+            response = self.client.get(f"/api/exams/{exam_id}/answers")
+
+        self.assertEqual(response.status_code, 200, response.text)
+        question = response.json()["questions"][0]
+        self.assertEqual(question["segments"][0]["url"], "/original.png")
+        self.assertTrue(question["supplement_fragments"][0]["merge_failed"])
+        self.assertEqual(question["supplement_fragments"][0]["urls"], ["/supplement.png"])
+
     def test_context_page_is_recalculated_from_edited_boundaries(self):
         """Een oud paginanummer mag na grensslepen de koppeling niet blokkeren."""
         pages = [
@@ -925,15 +1073,42 @@ class IntegratedReviewTests(unittest.TestCase):
         self.assertEqual([item["question_number"] for item in result.json()["candidates"]], [1,2,3])
 
 
-    def test_snippets_completion_requires_contentful_context_titles(self):
-        with self.assertRaisesRegex(ValueError, "herkenbare inhoudelijke titel"):
-            main._validate_context_titles([{
-                "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina"
-            }])
-        with self.assertRaisesRegex(ValueError, "herkenbare inhoudelijke titel"):
-            main._validate_context_titles([{"title": "Context bij vragen 1-4"}])
-        with self.assertRaisesRegex(ValueError, "herkenbare inhoudelijke titel"):
-            main._validate_context_titles([{"title": "Handmatig geselecteerde context"}])
-        main._validate_context_titles([{
-            "title": "Rivierdonderpad in de Leidse grachten"
-        }])
+    def test_context_group_titles_are_inherited_from_step_three(self):
+        selections = [
+            {"id":"later-part","type":"context","top":500,"bottom":600,
+             "question_numbers":[2,3],"context_title":"Tussentitel op vervolgpagina"},
+            {"id":"first-part","type":"context","top":100,"bottom":200,
+             "question_numbers":[1,2],"context_title":"Rivierdonderpad in de Leidse grachten"},
+            {"id":"other-group","type":"context","top":800,"bottom":900,
+             "question_numbers":[4],"context_title":"Broedende kustvogels"},
+        ]
+
+        titles = main._context_group_titles_for_selections(selections)
+
+        # Overlappende vraagnummers vormen één groep; het bovenste fragment
+        # levert de titel, precies zoals het overzicht in stap 3.
+        self.assertEqual(titles["first-part"], "Rivierdonderpad in de Leidse grachten")
+        self.assertEqual(titles["later-part"], "Rivierdonderpad in de Leidse grachten")
+        self.assertEqual(titles["other-group"], "Broedende kustvogels")
+
+    def test_snippet_review_ignores_submitted_title_and_uses_step_three_title(self):
+        exam_id = self.create_exam()
+        canonical = {
+            "contexts":[{"id":"context-1","title":"Titel vastgesteld in stap 3"}],
+            "opgaven":{"questions":[{"question_number":1}],"document":{"sha256":"source-hash"}},
+            "uitwerkbijlage":{"questions":[]},
+            "correctievoorschrift":{"questions":[]},
+            "automatic_contexts":[],
+        }
+        with patch.object(main, "get_snippets", return_value=canonical):
+            response = self.client.post(f"/api/exams/{exam_id}/snippets/review", json={
+                "contexts":[{"id":"context-1","title":"Onjuiste nieuwe titel",
+                             "from_question":1,"to_question":1,"reviewed":True}],
+                "reviewed_question_numbers":[1],
+                "reviewed_uitwerk_numbers":[],
+                "reviewed_cv_numbers":[],
+                "draft":True,
+            })
+
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["contexts"][0]["title"], "Titel vastgesteld in stap 3")

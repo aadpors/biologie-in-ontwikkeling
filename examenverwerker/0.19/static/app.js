@@ -682,6 +682,7 @@ async function renderCvSupplementStage() {
             ${fragment.score_override_eligible ? `<option value="score_override" ${decision.action==='score_override'?'selected':''}>Onvoorwaardelijke scorecorrectie toepassen</option>` : ''}
             <option value="negeren" ${decision.action==='negeren'?'selected':''}>Niet verwerken</option>
           </select></label>
+          <p class="muted" data-supplement-help="${escapeHtml(fragment.selection_id)}"></p>
           <details class="analysis-text"><summary>Herkenbare tekst uit dit fragment</summary><pre>${escapeHtml(fragment.extracted_text || 'Geen selecteerbare tekstlaag; beoordeel de afbeelding.')}</pre></details>
           <label class="review-warning"><input type="checkbox" data-supplement-reviewed="${escapeHtml(fragment.selection_id)}" ${decision.reviewed?'checked':''}> Ik heb dit fragment en de verwerkingskeuze gecontroleerd.</label>
         </article>`;
@@ -692,6 +693,33 @@ async function renderCvSupplementStage() {
     const checks = [...panel.querySelectorAll('[data-supplement-reviewed]')];
     const refresh = () => { $('#completeSupplement').disabled = checks.some(input => !input.checked); };
     checks.forEach(input => input.addEventListener('change', refresh));
+    const actionHelp = action => {
+      if (action === 'vervangen') {
+        return 'De bestaande Opmerking(en)-sectie wordt uit het definitieve CV-fragment geknipt en vervangen door de nieuwe opmerkingen. De beoordelingscriteria en scorepunten erboven blijven behouden. Als de beeldgrenzen niet veilig vast te stellen zijn, blijft de aanvulling apart zichtbaar voor controle.';
+      }
+      if (action === 'toevoegen') {
+        return 'De nieuwe tekst wordt als aanvullende informatie bij het bestaande CV getoond; de oorspronkelijke tekst blijft staan.';
+      }
+      if (action === 'handmatig') {
+        return 'De aanvulling wordt apart getoond. Beoordeel in de antwoordstap hoe deze inhoud moet worden verwerkt.';
+      }
+      if (action === 'negeren') {
+        return 'Dit fragment wordt niet opgenomen in de definitieve CV-snippets.';
+      }
+      if (action === 'score_override') {
+        return 'De expliciete scorecorrectie wordt als afzonderlijke regel verwerkt; de antwoordcriteria worden niet vervangen.';
+      }
+      return 'Kies hoe dit fragment in het definitieve correctievoorschrift moet worden verwerkt.';
+    };
+    const updateActionHelp = card => {
+      const action = card.querySelector('[data-supplement-action]').value;
+      const help = card.querySelector('[data-supplement-help]');
+      if (help) help.textContent = actionHelp(action);
+    };
+    cards.forEach(card => {
+      updateActionHelp(card);
+      card.querySelector('[data-supplement-action]').addEventListener('change', () => updateActionHelp(card));
+    });
     refresh();
     const collect = () => cards.map(card => ({
       selection_id: card.dataset.supplementFragment,
@@ -742,7 +770,11 @@ async function renderAnswersStage() {
   try {
     const result = await api(`/api/exams/${state.examId}/answers`);
     panel.innerHTML = `<p class="eyebrow">FASE 6 · ANTWOORDEN HERKENNEN</p><h2>Antwoorden controleren</h2><p class="lead">Per vraag staat het bijbehorende fragment uit het correctievoorschrift. Herkende meerkeuzeletters en gesloten antwoorden zijn voorstellen. Controleer de bronafbeelding en corrigeer de antwoordtekst waar nodig.</p><div class="notice">${result.question_count} CV-fragmenten · lage zekerheid betekent dat de tekst handmatig moet worden nagekeken.</div>
-      ${result.questions.map(q => `<article class="analysis-card" data-answer-card="${q.question_number}"><div class="card-heading"><h3>Vraag ${q.question_number}</h3><span class="status-pill">${escapeHtml(q.confidence)} zekerheid</span></div><p class="analysis-reason">${escapeHtml(q.reason)} · Maximumscore CV: ${q.cv_max_points ?? 'onbekend'} · Opgaven: ${q.opgaven_max_points ?? 'onbekend'}${q.points_reason ? ' · ' + escapeHtml(q.points_reason) : ''}${q.points_match===false?' · SCORES VERSCHILLEN':''}</p>${q.score_override ? `<div class="notice">Officiële scorecorrectie: vraag ${q.question_number} krijgt altijd ${q.score_override.score_points} scorepunten, ongeacht of en welk antwoord is gegeven. Deze correctie is bevestigd vanuit het aangeleverde bronbestand.</div>` : ''}${q.segments.map(seg=>`<img class="fragment-image" loading="lazy" alt="Correctievoorschrift vraag ${q.question_number}" src="${escapeHtml(seg.url)}">`).join('')}${(q.supplement_fragments||[]).map(fragment=>`<div class="notice">CV-aanvulling · ${escapeHtml(fragment.action)}</div>${(fragment.urls||[]).map(url=>`<img class="fragment-image" loading="lazy" alt="CV-aanvulling bij vraag ${q.question_number}" src="${escapeHtml(url)}">`).join('')}`).join('')}<div class="analysis-fields"><label>Antwoordvorm<select data-answer-kind="${q.question_number}"><option value="meerkeuze" ${q.answer_kind==='meerkeuze'?'selected':''}>Meerkeuze</option><option value="gesloten" ${q.answer_kind==='gesloten'?'selected':''}>Gesloten antwoord</option><option value="open" ${q.answer_kind==='open'?'selected':''}>Open antwoord / beoordelingscriteria</option><option value="handmatig" ${q.answer_kind==='handmatig'?'selected':''}>Handmatig bepalen</option></select></label></div><label class="answer-text-field">Antwoord of beoordelingscriteria<textarea class="answer-textarea" rows="2" data-answer-text="${q.question_number}">${escapeHtml(q.answer_text)}</textarea></label><label class="review-warning"><input type="checkbox" data-answer-reviewed="${q.question_number}" ${q.reviewed?'checked':''}> Ik heb het antwoord van vraag ${q.question_number} aan de hand van het CV-fragment gecontroleerd.</label></article>`).join('')}
+      ${result.questions.map(q => `<article class="analysis-card" data-answer-card="${q.question_number}"><div class="card-heading"><h3>Vraag ${q.question_number}</h3><span class="status-pill">${escapeHtml(q.confidence)} zekerheid</span></div><p class="analysis-reason">${escapeHtml(q.reason)} · Maximumscore CV: ${q.cv_max_points ?? 'onbekend'} · Opgaven: ${q.opgaven_max_points ?? 'onbekend'}${q.points_reason ? ' · ' + escapeHtml(q.points_reason) : ''}${q.points_match===false?' · SCORES VERSCHILLEN':''}</p>${q.score_override ? `<div class="notice">Officiële scorecorrectie: vraag ${q.question_number} krijgt altijd ${q.score_override.score_points} scorepunten, ongeacht of en welk antwoord is gegeven. Deze correctie is bevestigd vanuit het aangeleverde bronbestand.</div>` : ''}${q.segments.map(seg=>`<img class="fragment-image" loading="lazy" alt="Correctievoorschrift vraag ${q.question_number}" src="${escapeHtml(seg.url)}">`).join('')}${(q.supplement_fragments||[]).map(fragment=>`
+            <div class="notice">CV-aanvulling · ${escapeHtml(fragment.action)}${fragment.visually_replaced ? ' · opmerkingen visueel vervangen in het CV-fragment' : ''}</div>
+            ${fragment.merge_failed ? '<p class="form-error">De afbeelding kon niet veilig worden samengevoegd. Het oorspronkelijke CV-fragment en de aanvulling blijven daarom apart zichtbaar.</p>' : ''}
+            ${(fragment.urls||[]).map(url=>`<img class="fragment-image" loading="lazy" alt="CV-aanvulling bij vraag ${q.question_number}" src="${escapeHtml(url)}">`).join('')}
+          `).join('')}<div class="analysis-fields"><label>Antwoordvorm<select data-answer-kind="${q.question_number}"><option value="meerkeuze" ${q.answer_kind==='meerkeuze'?'selected':''}>Meerkeuze</option><option value="gesloten" ${q.answer_kind==='gesloten'?'selected':''}>Gesloten antwoord</option><option value="open" ${q.answer_kind==='open'?'selected':''}>Open antwoord / beoordelingscriteria</option><option value="handmatig" ${q.answer_kind==='handmatig'?'selected':''}>Handmatig bepalen</option></select></label></div><label class="answer-text-field">Antwoord of beoordelingscriteria<textarea class="answer-textarea" rows="2" data-answer-text="${q.question_number}">${escapeHtml(q.answer_text)}</textarea></label><label class="review-warning"><input type="checkbox" data-answer-reviewed="${q.question_number}" ${q.reviewed?'checked':''}> Ik heb het antwoord van vraag ${q.question_number} aan de hand van het CV-fragment gecontroleerd.</label></article>`).join('')}
       <div class="review-actions"><button class="primary" id="saveAnswers" type="button">Controle opslaan</button><button class="primary" id="completeAnswers" type="button" disabled>Antwoorden goedkeuren en doorgaan</button></div><p id="answersMessage" class="form-error" role="status"></p>`;
     const cards=[...document.querySelectorAll('[data-answer-card]')];
       prepareStageApproval(panel);
@@ -991,16 +1023,11 @@ async function renderSnippetsStage() {
     const contextHtml = context => `
       <article class="analysis-card" data-context-card="${escapeHtml(context.id)}">
         <div class="card-heading">
-          <h3>Context · pagina ${context.page_number}</h3>
-          <span class="muted">Voorstel: vraag ${context.suggested_from_question}–${context.to_question}${context.learning_adjusted ? ` · leerfunctie aangepast (${context.learning_correction.examples} eerdere correcties)` : ""}</span>
+          <h3>${escapeHtml(context.title || 'Context')}</h3>
+          <span class="muted">Pagina ${context.page_number} · vragen ${context.from_question}–${context.to_question}</span>
         </div>
         <img class="fragment-image" loading="lazy" src="${escapeHtml(context.url)}" alt="Contextfragment op pagina ${context.page_number}">
-        <p class="analysis-reason">${escapeHtml(context.label)}</p>
         <div class="analysis-fields">
-          <label>Contexttitel
-            <input type="text" maxlength="200" data-context-title="${escapeHtml(context.id)}" value="${escapeHtml(context.title || context.label || '')}" placeholder="Titel van deze context">
-          </label>
-          <p class="muted">Deze titel verschijnt als kop boven de context in de online examenoefenmodule.</p>
           <label>Vanaf vraag
             <input type="number" min="1" max="60" data-context-from="${escapeHtml(context.id)}" value="${context.from_question}">
           </label>
@@ -1102,9 +1129,15 @@ async function renderSnippetsStage() {
           <article class="analysis-card">
             <h3>CV-aanvulling · vraag ${fragment.question_numbers.join(', ')}</h3>
             <p class="analysis-reason">${escapeHtml(fragment.action)} · gecontroleerde uitsnede</p>
+            ${fragment.merge_failed ? '<p class="form-error">De oude opmerking kon niet veilig uit het bestaande CV-fragment worden verwijderd. De originele uitsnede en de aanvulling blijven afzonderlijk beschikbaar.</p>' : ''}
             ${(fragment.urls || []).map(url => `<img class="fragment-image" loading="lazy" src="${escapeHtml(url)}" alt="Afzonderlijke uitsnede uit de CV-aanvulling">`).join('')}
           </article>`).join('')}
-        ${(result.cv_aanvulling?.snippets || []).length ? '' : '<p class="muted">Geen beoordeelde fragmenten uit een afzonderlijke CV-aanvulling.</p>'}
+        ${(result.cv_aanvulling?.visually_merged_question_numbers || []).length ? `<p class="notice">De vervangende opmerkingen zijn in de definitieve CV-fragmenten opgenomen voor vraag ${result.cv_aanvulling.visually_merged_question_numbers.join(', ')}.</p>` : ''}
+        ${(result.cv_aanvulling?.snippets || []).length ? '' : (
+          (result.cv_aanvulling?.visually_merged_question_numbers || []).length
+            ? ''
+            : '<p class="muted">Geen afzonderlijke, beoordeelde aanvullingsfragmenten om los te tonen.</p>'
+        )}
       </section>
       <div class="review-actions">
         <button class="primary" id="saveSnippets" type="button">Controle opslaan</button>
@@ -1118,7 +1151,6 @@ async function renderSnippetsStage() {
     const collect = () => ({
       contexts: result.contexts.map(context => ({
         id: context.id,
-        title: panel.querySelector(`[data-context-title="${CSS.escape(context.id)}"]`)?.value?.trim() || context.label || '',
         from_question: Number(panel.querySelector(`[data-context-from="${CSS.escape(context.id)}"]`)?.value),
         to_question: Number(panel.querySelector(`[data-context-to="${CSS.escape(context.id)}"]`)?.value),
         reviewed: true
@@ -1131,10 +1163,6 @@ async function renderSnippetsStage() {
 
     const validate = () => {
       for (const context of collect().contexts) {
-        if (!context.title || context.title.trim().length < 4
-            || /^(?:automatisch contextvoorstel|context bij vragen|handmatig geselecteerde context|titel niet beschikbaar)/i.test(context.title.trim()) || context.title.trim().toLowerCase() === "context") {
-          return 'Geef iedere context een herkenbare inhoudelijke titel. Deze titel wordt ook online getoond.';
-        }
         if (!Number.isInteger(context.from_question) || !Number.isInteger(context.to_question)
             || context.from_question < 1 || context.to_question < context.from_question
             || context.to_question > 60) {
@@ -1868,14 +1896,22 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
           // gedrukte vraagnummer; de detector zoekt vervolgens het exacte
           // numerieke PDF-woord dat dit vak raakt. Zo komt het nummer uit de
           // bronpagina en niet uit een automatisch gekozen vrije nummerreeks.
-          const searchBox = [Math.max(0, x - 12), Math.max(0, y - 8),
-            Math.min(page.width, x + 24), Math.min(page.height, y + 12)];
-          const numberWord = (page.words || []).find(word => {
-            const [wx0, wy0, wx1, wy1] = word.bbox;
-            const overlaps = wx1 >= searchBox[0] && wx0 <= searchBox[2] &&
-              wy1 >= searchBox[1] && wy0 <= searchBox[3];
-            return overlaps && /^\d{1,2}[.)]?$/.test(word.text);
-          });
+          const searchBox = [Math.max(0, x - 18), Math.max(0, y - 12),
+            Math.min(page.width, x + 72), Math.min(page.height, y + 14)];
+          const numberWord = (page.words || [])
+            .filter(word => {
+              const [wx0, wy0, wx1, wy1] = word.bbox;
+              const overlaps = wx1 >= searchBox[0] && wx0 <= searchBox[2] &&
+                wy1 >= searchBox[1] && wy0 <= searchBox[3];
+              return overlaps && /^(?:vraag\s*)?\d{1,2}[:.)]?$/i.test(word.text);
+            })
+            .sort((left, right) => {
+              const centerDistance = word => {
+                const [wx0, wy0, wx1, wy1] = word.bbox;
+                return Math.hypot((wx0 + wx1) / 2 - x, (wy0 + wy1) / 2 - y);
+              };
+              return centerDistance(left) - centerDistance(right);
+            })[0] || null;
           const numberMatch = numberWord ? numberWord.text.match(/\d{1,2}/) : null;
           let number = numberMatch ? Number(numberMatch[0]) : NaN;
 
@@ -3300,6 +3336,20 @@ async function renderQuestionAnalysisStage() {
         const detected = saved.length ? saved : legacy.length ? legacy : splitClosedAnswerForm(question.closed_answer_form);
         return [Number(question.question_number), detected.length ? detected : ['', '']];
       }));
+    const closedAnswerNumberRangeState = new Map(result.questions
+      .filter(question => question.question_type === 'gesloten')
+      .map(question => [
+        Number(question.question_number),
+        String(question.closed_answer_number_range || '')
+      ]));
+    const parseClosedNumberRange = value => {
+      const match = String(value || '').trim().match(/^(\d{1,3})\s*[-–—]\s*(\d{1,3})$/);
+      if (!match) return null;
+      const first = Number(match[1]);
+      const last = Number(match[2]);
+      if (first < 1 || last < first || last > 999) return null;
+      return {first, last, normalized: `${first}-${last}`};
+    };
     // Herstel eerder expliciet aangepaste optielijsten uit de opgeslagen
     // review. Zo kan een nieuwe herkenningsaanroep ze na heropenen niet
     // ongemerkt vervangen. De set wordt verder gevuld bij handmatige edits.
@@ -3327,6 +3377,7 @@ async function renderQuestionAnalysisStage() {
       const host = card.querySelector('[data-option-list]');
       const options = optionState.get(questionNumber) || [];
       const closedOptions = closedAnswerOptionState.get(questionNumber) || ['', ''];
+      const closedNumberRange = closedAnswerNumberRangeState.get(questionNumber) || '';
       const type = card.querySelector(`[data-analysis-type="${questionNumber}"]`)?.value;
       if (type === "meerkeuze") {
         const countField = card.querySelector(`[data-option-count="${questionNumber}"]`);
@@ -3336,6 +3387,12 @@ async function renderQuestionAnalysisStage() {
       } else if (type === "gesloten") {
         host.hidden = false;
         host.innerHTML = `
+          <div class="closed-answer-number-range">
+            <label>Nummerbereik (optioneel)
+              <input type="text" maxlength="9" inputmode="numeric" value="${escapeHtml(closedNumberRange)}" placeholder="Bijv. 1-4" data-closed-number-range="${questionNumber}" aria-label="Nummerbereik gesloten vraag ${questionNumber}">
+            </label>
+            <p class="muted">Vul dit alleen in als de gesloten vraag genummerde onderdelen bevat. Dit bereik staat los van de antwoordwaarden hieronder.</p>
+          </div>
           <div class="closed-answer-form-inline">
             <strong>Gesloten antwoordvorm:</strong>
             <div class="closed-answer-fields">
@@ -3399,14 +3456,14 @@ async function renderQuestionAnalysisStage() {
           </section>
           <p class="analysis-reason">Type: ${escapeHtml(question.type_reason)} Score: ${escapeHtml(question.points_reason)}</p>
           <details class="analysis-text"><summary>Tekstlaag uit dit fragment (hulpmiddel, niet leidend)</summary><pre>${escapeHtml(question.extracted_text || 'Geen selecteerbare tekstlaag aangetroffen. Controleer de afbeelding.')}</pre></details>
-          <label class="review-warning"><input type="checkbox" data-analysis-reviewed="${number}" ${question.reviewed ? 'checked' : ''}> Ik heb vraag ${number}, het vraagtype, de maximumscore en alle antwoordopties visueel gecontroleerd.</label>
+          <label class="review-warning"><input type="checkbox" data-analysis-reviewed="${number}" ${question.reviewed ? 'checked' : ''}> Ik heb vraag ${number}, het vraagtype, de maximumscore, alle antwoordopties en het eventuele nummerbereik visueel gecontroleerd.</label>
         </article>`;
     }).join('');
 
     panel.innerHTML = `
       <p class="eyebrow">FASE 2 · OPGAVENDOCUMENT</p>
       <h2>Vraagtype, punten en antwoordopties</h2>
-      <p class="lead">Controleer het volledige vraagfragment. Bij meerkeuzevragen leg je alleen de antwoordlabels vast. Bij gesloten vragen kun je de antwoordwaarden zelf aanpassen, bijvoorbeeld juist / onjuist of stijgen / dalen.</p>
+      <p class="lead">Controleer het volledige vraagfragment. Bij meerkeuzevragen leg je alleen de antwoordlabels vast. Bij gesloten vragen kun je de antwoordwaarden aanpassen en, als er genummerde onderdelen zijn, het nummerbereik vastleggen (bijvoorbeeld 1-4).</p>
       <div class="notice"><strong>${result.question_count} vragen</strong> klaar voor inhoudelijke controle. Als het puntenaantal niet expliciet uit de vraag blijkt, blijft het veld leeg in plaats van dat er een score wordt gegokt. De originele bronafbeelding blijft ongewijzigd bewaard.</div>
       ${questionCards}
       <div class="review-actions"><button class="primary" id="saveQuestionAnalysis" type="button">Controle opslaan</button><button class="primary" id="completeQuestionAnalysis" type="button" disabled>Vraaganalyse goedkeuren en doorgaan</button></div>
@@ -3460,6 +3517,15 @@ async function renderQuestionAnalysisStage() {
     });
 
     panel.addEventListener('input', event => {
+      const numberRangeField = event.target.closest('[data-closed-number-range]');
+      if (numberRangeField) {
+        const number = Number(numberRangeField.dataset.closedNumberRange);
+        closedAnswerNumberRangeState.set(number, numberRangeField.value);
+        const reviewed = panel.querySelector(`[data-analysis-reviewed="${number}"]`);
+        if (reviewed) reviewed.checked = false;
+        refreshComplete();
+        return;
+      }
       const countField = event.target.closest('[data-option-count]');
       if (countField) {
         const number = Number(countField.dataset.optionCount);
@@ -3524,6 +3590,10 @@ async function renderQuestionAnalysisStage() {
           continue;
         }
         if (type === 'gesloten') {
+          const numberRange = String(closedAnswerNumberRangeState.get(number) || '').trim();
+          if (numberRange && !parseClosedNumberRange(numberRange)) {
+            issues.push(`vraag ${number}: ongeldig nummerbereik (gebruik bijvoorbeeld 1-4)`);
+          }
           const values = closedAnswerOptionState.get(number) || [];
           if (values.length < 2) {
             issues.push(`vraag ${number}: minder dan twee waarden voor de gesloten antwoordvorm`);
@@ -3574,6 +3644,9 @@ async function renderQuestionAnalysisStage() {
           if (input.value === 'gesloten' && !closedAnswerOptionState.has(number)) {
             closedAnswerOptionState.set(number, ['', '']);
             closedAnswerReviewState.delete(number);
+          }
+          if (input.value === 'gesloten' && !closedAnswerNumberRangeState.has(number)) {
+            closedAnswerNumberRangeState.set(number, '');
           }
           renderOptionRows(card, number);
           // Alleen bij een expliciete keuze voor 'gesloten' opnieuw analyseren.
@@ -3647,11 +3720,16 @@ async function renderQuestionAnalysisStage() {
       // definitieve correctie, zonder de analyse achteraf opnieuw uit te voeren.
       const automatic = result.questions.find(question => question.question_number === number)?.automatic_analysis;
       const formText = closedAnswerOptions.filter(Boolean).join(' / ');
+      const rawClosedNumberRange = questionType === 'gesloten'
+        ? String(closedAnswerNumberRangeState.get(number) || '').trim()
+        : '';
+      const parsedClosedNumberRange = parseClosedNumberRange(rawClosedNumberRange);
       return {
         question_number:number,
         question_type:questionType,
         closed_answer_form:questionType === 'gesloten' && formText ? formText : null,
         closed_answer_options:closedAnswerOptions,
+        closed_answer_number_range:parsedClosedNumberRange?.normalized || rawClosedNumberRange || null,
         closed_answer_options_reviewed:closedAnswerReviewState.has(number),
         max_points:rawPoints === '' ? null : Number(rawPoints),
         options,

@@ -1,3 +1,28 @@
+# Examenverwerker 0.21.11 — CV-aanvullingen met echte commentaarvervanging
+
+## 0.21.11 — oude Opmerking(en) uitsnijden en nieuwe opmerkingen invoegen
+
+- Verwerk een goedgekeurde actie 'vervangen' voor een Opmerking(en)-blok ook visueel: knip de oorspronkelijke opmerkingen uit het CV-fragment en voeg uitsluitend de nieuwe opmerkingen uit de aanvulling op die plek in.
+- Behoud de oorspronkelijke beoordelingscriteria en scorepunten boven de commentaarsectie.
+- Gebruik dezelfde samengestelde CV-afbeelding in antwoordherkenning, definitieve snippets en integrale eindcontrole.
+- Verwijder bij een geslaagde visuele vervanging het losse aanvullingsbeeld uit de definitieve set. Als tekst-/beeldgrenzen niet veilig kunnen worden bepaald, blijven beide bronuitsneden afzonderlijk zichtbaar met een waarschuwing.
+- De bron-PDF's en originele afgeleide fragmentafbeeldingen blijven ongewijzigd.
+- Leg bij gesloten vragen optioneel een nummerbereik vast (bijvoorbeeld 1-4), los van de antwoordwaarden; valideer het bereik en herstel het bij heropenen.
+- Herken vraagstarts in CV-aanvullingen ook wanneer 'Vraag' en het nummer (bijvoorbeeld '30:') in afzonderlijke PDF-tekstblokken staan. De handmatige plaatsing herkent nu ook nummerwoorden met een dubbele punt.
+- Voeg regressietests toe voor de tekstgrenzen, beeldcompositie, PDF-naar-pixelcoördinaten, gesloten nummerbereiken en doorwerking naar de antwoord- en snippetweergave.
+- Applicatieversie verhoogd naar 0.21.11.
+
+# Examenverwerker 0.21.10 — contextgroeptitels hergebruiken uit stap 3
+
+## 0.21.10 — vaste contextgroeptitels in definitieve snippets
+
+- Gebruik in fase 8 dezelfde contextgroeptitel als in stap 3: de eerste tekstregel van het bovenste contextdeel binnen de groep.
+- Geef vervolgfragmenten met overlappende vraagnummers dezelfde contextgroeptitel.
+- Verwijder het losse titelveld, de titelvalidatie en technische voorsteltekst uit stap 15. De contexttitel kan daar niet opnieuw worden ingevoerd of overschreven.
+- Houd de controle van de vraagbereiken en de visuele controle van de definitieve snippets behouden.
+- Voeg regressietests toe voor groepstitelhergebruik, de server-side bron van waarheid en de vereenvoudigde snippetinterface.
+- Applicatieversie verhoogd naar 0.21.10.
+
 # Examenverwerker 0.21.9 — herstel contextafbeeldingen en synchronisatie
 
 ## 0.21.9 — contextafbeeldingen en synchronisatieherstel

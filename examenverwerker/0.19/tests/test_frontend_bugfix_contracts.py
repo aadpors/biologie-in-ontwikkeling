@@ -499,6 +499,12 @@ class FrontendBugfixContractTests(unittest.TestCase):
 
 
 
+    def test_manual_question_start_accepts_colon_suffixed_numbers(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn(r"/^(?:vraag\s*)?\d{1,2}[:.)]?$/i.test(word.text)", js)
+        self.assertIn("x + 72", js)
+        self.assertIn("const numberWord = (page.words || [])", js)
+
     def test_closed_type_change_triggers_redetection_without_overwriting_manual_options(self):
         js = APP_JS.read_text(encoding="utf-8")
         backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
@@ -518,7 +524,12 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("closedAnswerOptionState", js)
         self.assertIn('data-closed-answer-option="${questionNumber}"', js)
         self.assertIn("Gesloten antwoordvorm:", js)
+        self.assertIn("closedAnswerNumberRangeState", js)
+        self.assertIn('data-closed-number-range="${questionNumber}"', js)
+        self.assertIn("Nummerbereik (optioneel)", js)
         self.assertIn("closed_answer_options:closedAnswerOptions", js)
+        self.assertIn("closed_answer_number_range:parsedClosedNumberRange", js)
+        self.assertIn("parseClosedNumberRange", js)
         self.assertNotIn('class="analysis-option-letter">${option.letter}', js)
         self.assertNotIn("type === 'gesloten' && options.length > 0", js)
         # Echte meerkeuze gebruikt nog steeds het bestaande A-Z-aantalveld.
@@ -669,12 +680,46 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("applyBoundaryPointer", editor)
         self.assertIn("snapBoundary(", editor)
 
+    def test_cv_supplement_replace_explains_and_shows_visual_comment_replacement(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("async function renderCvSupplementStage")
+        end = js.index("async function renderAnswersStage", start)
+        stage = js[start:end]
+        self.assertIn("data-supplement-help", stage)
+        self.assertIn("updateActionHelp", stage)
+        self.assertIn("Opmerking(en)-sectie wordt uit het definitieve CV-fragment geknipt", stage)
+
+        answers_start = js.index("async function renderAnswersStage")
+        answers_end = js.index("async function renderRelationsStage", answers_start)
+        answers = js[answers_start:answers_end]
+        self.assertIn("fragment.visually_replaced", answers)
+        self.assertIn("fragment.merge_failed", answers)
+
+        snippets_start = js.index("async function renderSnippetsStage")
+        snippets_end = js.index("/* De integrale eindcontrole", snippets_start)
+        snippets = js[snippets_start:snippets_end]
+        self.assertIn("fragment.merge_failed", snippets)
+
     def test_snippets_show_cv_and_supplement_as_separate_source_documents(self):
         js = APP_JS.read_text(encoding="utf-8")
         self.assertIn('data-source-document="correctievoorschrift"', js)
         self.assertIn('data-source-document="aanvulling_correctievoorschrift"', js)
         self.assertIn("result.correctievoorschrift.document?.filename", js)
         self.assertIn("result.cv_aanvulling_document?.filename", js)
+
+    def test_snippet_stage_reuses_step_three_context_titles_without_prompting(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("async function renderSnippetsStage")
+        end = js.index("/* De integrale eindcontrole", start)
+        stage = js[start:end]
+        self.assertIn("${escapeHtml(context.title || 'Context')}", stage)
+        self.assertNotIn("data-context-title", stage)
+        self.assertNotIn("Contexttitel", stage)
+        self.assertNotIn("context.label", stage)
+        self.assertNotIn("Automatisch contextvoorstel", stage)
+        self.assertNotIn("herkenbare inhoudelijke titel", stage)
+        self.assertIn("data-context-from", stage)
+        self.assertIn("data-context-to", stage)
 
     def test_cross_page_context_group_association_is_separate_from_fragment_geometry(self):
         fragments = (

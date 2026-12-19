@@ -45,6 +45,8 @@ from .cv_supplement import (
     analyse_supplement, validate_supplement_review,
     build_supplement_fragment_feedback, detect_unconditional_score_overrides,
     score_override_covers_fragment, replace_cv_comment_block,
+    extract_replacement_comments, last_comment_heading_line_index,
+    replacement_comment_line_span, compose_replaced_comment_image,
 )
 from .context_detection import (generate_context_candidates, validate_context_review,
                                  _page_starts_new_context, assign_context_group_question_numbers)
@@ -1950,41 +1952,119 @@ def _load_document_question_starts(exam_id: str, document_type: str):
             with fitz.open(path) as supplement_pdf:
                 for page_index, source_page in enumerate(supplement_pdf):
                     page_result = result["pages"][page_index]
-                    for block in source_page.get_text("dict").get("blocks", []):
+
+                    def add_supplement_candidate(
+                        number: int, text: str, bbox: list[float], font_size: float = 0.0
+                    ) -> None:
+                        if not 1 <= number <= 60 or len(bbox) != 4:
+                            return
+                        x0, y0, x1, y1 = map(float, bbox)
+                        if not (0 <= x0 < x1 and 0 <= y0 < y1):
+                            return
+                        # Dezelfde kop kan zowel als PDF-regel als via losse
+                        # woorden worden aangetroffen. Bewaar die maar één keer.
+                        if any(
+                            item["question_number"] == number
+                            and item["page_index"] == page_index
+                            and abs(float(item["pdf_bbox"][1]) - y0) < 5
+                            for item in result["candidates"]
+                        ):
+                            return
+                        candidate = {
+                            "id": f"p{page_index + 1}-supp-q{number}-{len(page_result['candidates']) + 1}",
+                            "question_number": number,
+                            "page_index": page_index,
+                            "text": text,
+                            "pdf_bbox": [round(x0, 2), round(y0, 2), round(x1, 2), round(y1, 2)],
+                            "preview_bbox": [
+                                round(x0 * page_result["scale_x"], 2),
+                                round(y0 * page_result["scale_y"], 2),
+                                round(x1 * page_result["scale_x"], 2),
+                                round(y1 * page_result["scale_y"], 2),
+                            ],
+                            "font_size": float(font_size or 0.0),
+                            "accepted": True,
+                            "source": "automatic",
+                        }
+                        result["candidates"].append(candidate)
+                        page_result["candidates"].append(candidate)
+
+                    page_dict = source_page.get_text("dict")
+                    # Eerste route: de volledige kop staat op één PDF-tekstregel.
+                    for block in page_dict.get("blocks", []):
                         if block.get("type") != 0:
                             continue
                         for line in block.get("lines", []):
-                            line_text = " ".join(span.get("text", "") for span in line.get("spans", [])).strip()
-                            match = re.match(r"^vraag\s+(?P<number>\d{1,2})\s*[:.)]?\s*(?P<rest>.*)$", line_text, re.IGNORECASE)
+                            spans = line.get("spans", [])
+                            line_text = " ".join(span.get("text", "") for span in spans).strip()
+                            match = re.match(
+                                r"^vraag\s+(?P<number>\d{1,2})\s*[:.)]?\s*(?P<rest>.*)$",
+                                line_text,
+                                re.IGNORECASE,
+                            )
                             if not match:
                                 continue
                             number = int(match.group("number"))
-                            if not 1 <= number <= 60:
-                                continue
                             bbox = line.get("bbox", [])
-                            if len(bbox) != 4:
+                            font_size = max(
+                                (float(span.get("size", 0)) for span in spans),
+                                default=0.0,
+                            )
+                            add_supplement_candidate(number, line_text, bbox, font_size)
+
+                    # Tweede route: sommige PDF-exporters bewaren 'Vraag' en
+                    # '30:' als losse tekstblokken. Koppel alleen woorden die
+                    # rechts van 'Vraag' op vrijwel dezelfde basislijn staan;
+                    # een getal elders op de pagina wordt zo geen vraagstart.
+                    positioned_words = []
+                    for word in source_page.get_text("words"):
+                        if len(word) >= 5 and str(word[4]).strip():
+                            positioned_words.append({
+                                "text": str(word[4]).strip(),
+                                "bbox": [float(value) for value in word[:4]],
+                            })
+                    for label in positioned_words:
+                        label_match = re.fullmatch(r"vraag[:.]?", label["text"], re.IGNORECASE)
+                        fused_match = re.fullmatch(
+                            r"vraag\s*(?P<number>\d{1,2})[:.)]?",
+                            label["text"],
+                            re.IGNORECASE,
+                        )
+                        if fused_match:
+                            number = int(fused_match.group("number"))
+                            add_supplement_candidate(
+                                number, f"Vraag {number}:", label["bbox"]
+                            )
+                            continue
+                        if not label_match:
+                            continue
+                        _, ly0, lx1, ly1 = label["bbox"]
+                        label_center = (ly0 + ly1) / 2
+                        nearby_numbers = []
+                        for number_word in positioned_words:
+                            number_match = re.fullmatch(
+                                r"(?P<number>\d{1,2})[:.)]?",
+                                number_word["text"],
+                            )
+                            if not number_match:
                                 continue
-                            x0, y0, x1, y1 = map(float, bbox)
-                            candidate = {
-                                "id": f"p{page_index + 1}-supp-q{number}-{len(page_result['candidates']) + 1}",
-                                "question_number": number,
-                                "page_index": page_index,
-                                "text": line_text,
-                                "pdf_bbox": [round(x0, 2), round(y0, 2), round(x1, 2), round(y1, 2)],
-                                "preview_bbox": [
-                                    round(x0 * page_result["scale_x"], 2),
-                                    round(y0 * page_result["scale_y"], 2),
-                                    round(x1 * page_result["scale_x"], 2),
-                                    round(y1 * page_result["scale_y"], 2),
-                                ],
-                                "font_size": max((float(span.get("size", 0)) for span in line.get("spans", [])), default=0.0),
-                                "accepted": True,
-                                "source": "automatic",
-                            }
-                            if not any(item["question_number"] == number and item["page_index"] == page_index
-                                       and abs(float(item["pdf_bbox"][1]) - y0) < 3 for item in result["candidates"]):
-                                result["candidates"].append(candidate)
-                                page_result["candidates"].append(candidate)
+                            nx0, ny0, nx1, ny1 = number_word["bbox"]
+                            vertical_tolerance = max(6.0, min(ly1 - ly0, ny1 - ny0) * 0.65)
+                            horizontal_gap = nx0 - lx1
+                            center_distance = abs((ny0 + ny1) / 2 - label_center)
+                            if -4.0 <= horizontal_gap <= 100.0 and center_distance <= vertical_tolerance:
+                                nearby_numbers.append((
+                                    center_distance + max(0.0, horizontal_gap) * 0.05,
+                                    int(number_match.group("number")),
+                                    number_word,
+                                ))
+                        if nearby_numbers:
+                            _, number, number_word = min(nearby_numbers, key=lambda item: item[0])
+                            add_supplement_candidate(
+                                number,
+                                f"Vraag {number}:",
+                                number_word["bbox"],
+                            )
                 result["candidates"].sort(key=lambda item: (item["page_index"], item["pdf_bbox"][1]))
                 result["candidate_count"] = len(result["candidates"])
                 for page_result in result["pages"]:
@@ -2525,6 +2605,60 @@ def _context_title_for_selection(
         float(selection.get("bottom", 0)),
     )
     return _first_nonempty_text_line(extracted)
+
+
+def _context_group_titles_for_selections(contexts: list[dict[str, Any]]) -> dict[str, str]:
+    """Gebruik dezelfde contextgroepen en titelkeuze als stap 3.
+
+    Contextdelen met overlappende vraagnummers vormen één groep. De bovenste
+    context in documentvolgorde bepaalt de titel voor alle delen in die groep.
+    """
+    ordered = sorted(
+        (item for item in contexts if item.get("type") == "context"),
+        key=lambda item: (float(item.get("top", 0)), float(item.get("bottom", 0))),
+    )
+    parents = list(range(len(ordered)))
+
+    def find_root(index: int) -> int:
+        while parents[index] != index:
+            parents[index] = parents[parents[index]]
+            index = parents[index]
+        return index
+
+    def numbers(selection: dict[str, Any]) -> set[int]:
+        result: set[int] = set()
+        for value in selection.get("question_numbers", []):
+            try:
+                number = int(value)
+            except (TypeError, ValueError):
+                continue
+            if 1 <= number <= 60:
+                result.add(number)
+        return result
+
+    number_sets = [numbers(item) for item in ordered]
+    for left in range(len(ordered)):
+        for right in range(left + 1, len(ordered)):
+            if not number_sets[left].intersection(number_sets[right]):
+                continue
+            root_left, root_right = find_root(left), find_root(right)
+            if root_left != root_right:
+                parents[root_right] = root_left
+
+    groups: dict[int, list[dict[str, Any]]] = {}
+    for index, item in enumerate(ordered):
+        groups.setdefault(find_root(index), []).append(item)
+
+    fallback = "Titel niet beschikbaar in de PDF-tekstlaag"
+    titles: dict[str, str] = {}
+    for parts in groups.values():
+        parts.sort(key=lambda item: (float(item.get("top", 0)), float(item.get("bottom", 0))))
+        title = str(parts[0].get("context_title") or "").strip() or fallback
+        for item in parts:
+            identifier = str(item.get("id") or "")
+            if identifier:
+                titles[identifier] = title
+    return titles
 
 
 def _nearest_white_row(y: float, ranges: list[list[int]]) -> int:
@@ -4021,7 +4155,8 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
                 key: saved[key]
                 for key in (
                     "question_type", "closed_answer_form", "closed_answer_options",
-                    "closed_answer_options_reviewed", "max_points", "options",
+                    "closed_answer_number_range", "closed_answer_options_reviewed",
+                    "max_points", "options",
                     "options_reviewed", "reviewed"
                 )
                 if key in saved
@@ -4036,6 +4171,9 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
                         and option.get("text", "").strip()
                     ]
                 question["closed_answer_options"] = [str(value or "").strip() for value in values]
+                question["closed_answer_number_range"] = (
+                    str(saved.get("closed_answer_number_range") or "").strip() or None
+                )
                 question["closed_answer_options_reviewed"] = bool(
                     saved.get("closed_answer_options_reviewed", saved.get("options_reviewed", False))
                 )
@@ -4055,7 +4193,8 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
             key: value for key, value in saved.items()
             if key not in {
                 "question_type", "closed_answer_form", "closed_answer_options",
-                "closed_answer_options_reviewed", "options", "options_reviewed",
+                "closed_answer_number_range", "closed_answer_options_reviewed",
+                "options", "options_reviewed",
                 "reviewed",
             }
         }
@@ -4083,6 +4222,9 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
     # Meerkeuze-opties blijven lettergebonden. Gesloten antwoordwaarden zijn
     # gewone tekst en worden apart opgeslagen, zonder interne A/B-aanduidingen.
     if saved_type == "gesloten":
+        question["closed_answer_number_range"] = (
+            str(saved.get("closed_answer_number_range") or "").strip() or None
+        )
         closed_values_reviewed = saved.get(
             "closed_answer_options_reviewed", saved.get("options_reviewed", False)
         )
@@ -4531,32 +4673,35 @@ def get_answers(exam_id: str):
             if segment.get("filename") and (cv_image_dir / segment["filename"]).is_file()
         ]
     analysis = get_question_analysis(exam_id)
-    result = analyse_answers(cv_fragments, analysis)
-    # Alleen fragmenten die in stap 9 expliciet zijn beoordeeld, worden
-    # hier betrokken. De bron is de uitsnede uit de lange documentafbeelding,
-    # nooit meer de volledige PDF-pagina.
-    supplement_evidence = exam["steps"].get("cv_aanvulling", {}).get("evidence", {})
-    supplement_decisions = {
-        item["selection_id"]: item
-        for item in supplement_evidence.get("fragments", [])
-    }
-    # Een oude database kan een aanvullingsstap als 'complete' bewaren,
-    # ook wanneer bij dit examen geen aanvullings-PDF aanwezig is (bijvoorbeeld
-    # na een upgrade of een eerdere foutieve documenttoewijzing). De status
-    # alleen is daarom nooit voldoende bewijs dat er een bronbestand bestaat.
-    # Controleer eerst de actuele documenttoewijzing; zonder bestand behandelen
-    # we de aanvulling als niet van toepassing en slaan we fragmentladen over.
+    # Alleen fragmenten die in stap 12 expliciet zijn beoordeeld, worden
+    # betrokken. Zonder goedgekeurde aanvulling gebruiken we uitsluitend het
+    # oorspronkelijke CV-fragment.
     has_supplement_document = any(
         exam["metadata"].get("document_types", {}).get(doc["filename"]) == "aanvulling_correctievoorschrift"
         or doc.get("metadata", {}).get("document_type") == "aanvulling_correctievoorschrift"
         for doc in exam["documents"]
     )
-    supplement_fragments = (
-        get_document_question_fragments(exam_id, "aanvulling_correctievoorschrift")["questions"]
+    supplement_data = (
+        get_cv_supplement(exam_id)
         if has_supplement_document
-        and exam["steps"].get("supplement_fragments", {}).get("status") == "complete"
-        else []
+        and exam["steps"].get("cv_aanvulling", {}).get("status") == "complete"
+        else {"fragments": []}
     )
+    supplement_fragments = supplement_data.get("fragments", [])
+    visually_replaced_numbers, failed_replacement_numbers = (
+        _apply_cv_comment_image_replacements(
+            exam_id, cv_fragments.get("questions", []), supplement_fragments
+        )
+    )
+    # De antwoordherkenning krijgt dezelfde samengestelde CV-afbeelding als
+    # stap 15 en de integrale eindcontrole. image_paths voor eventuele OCR
+    # blijven naar de oorspronkelijke bronuitsnede wijzen.
+    result = analyse_answers(cv_fragments, analysis)
+    supplement_evidence = exam["steps"].get("cv_aanvulling", {}).get("evidence", {})
+    supplement_decisions = {
+        item["selection_id"]: item
+        for item in supplement_evidence.get("fragments", [])
+    }
     for question in result["questions"]:
         matched_fragments = []
         for fragment in supplement_fragments:
@@ -4567,12 +4712,26 @@ def get_answers(exam_id: str):
             if not decision.get("reviewed") or action == "negeren":
                 continue
             fragment_text = fragment.get("extracted_text", "")
-            image_urls = [segment["url"] for segment in fragment.get("segments", []) if segment.get("url")]
+            visually_replaced = (
+                action == "vervangen"
+                and question["question_number"] in visually_replaced_numbers
+            )
+            merge_failed = (
+                action == "vervangen"
+                and question["question_number"] in failed_replacement_numbers
+            )
+            image_urls = (
+                []
+                if visually_replaced
+                else [segment["url"] for segment in fragment.get("segments", []) if segment.get("url")]
+            )
             matched_fragments.append({
                 "selection_id": fragment.get("selection_id"),
                 "action": action,
                 "text": fragment_text,
                 "urls": image_urls,
+                "visually_replaced": visually_replaced,
+                "merge_failed": merge_failed,
             })
             if action == "vervangen":
                 comment_replacement = replace_cv_comment_block(
@@ -5527,6 +5686,7 @@ def get_snippets(exam_id: str):
         item for item in fragment_evidence.get("stitched_selections", [])
         if item.get("type") == "context"
     ]
+    context_group_titles: dict[str, str] = {}
     if selected_contexts:
         contexts = {"context_count": 0, "contexts": []}
     else:
@@ -5580,6 +5740,15 @@ def get_snippets(exam_id: str):
         stitched_metadata = _load_or_build_stitched_exam(
             source, stitched_path, opgaven_doc["sha256"]
         )
+        # Stap 3 bepaalt de contextgroeptitel aan de hand van de eerste
+        # tekstregel van het bovenste contextdeel. Leid dezelfde titels hier
+        # opnieuw af uit dezelfde PDF en opgeslagen pixelgrenzen; stap 15 vraagt
+        # de titel dus niet opnieuw en kan hem ook niet overschrijven.
+        for selection in selected_contexts:
+            selection["context_title"] = _context_title_for_selection(
+                source, stitched_metadata.get("pages", []), selection
+            )
+        context_group_titles = _context_group_titles_for_selections(selected_contexts)
         if not _stitched_selection_matches_image(fragment_evidence, stitched_path):
             raise HTTPException(
                 409,
@@ -5612,11 +5781,25 @@ def get_snippets(exam_id: str):
                                     if page["top"] <= top <= page["bottom"]), 0)
                 selected_items.append({
                     "id": selection.get("id", f"selected-context-{index}"),
+                    "title": context_group_titles.get(
+                        str(selection.get("id") or ""),
+                        selection.get("context_title") or "Titel niet beschikbaar in de PDF-tekstlaag",
+                    ),
                     "page_number": source_page, "from_question": min(numbers), "to_question": max(numbers),
                     "suggested_from_question": min(numbers), "label": selection.get("label") or "Handmatig geselecteerde context",
                     "url": f"/api/context-images/{exam_id}/{filename}", "text": "", "reviewed": False,
                 })
         contexts = {"context_count": len(selected_items), "contexts": selected_items}
+    else:
+        # Legacy contextvoorstellen hebben geen contextselectie uit stap 3.
+        # Gebruik daar de inhoudelijke eerste tekstregel als vaste titel, niet
+        # het technische label van het automatische voorstel.
+        for context in contexts.get("contexts", []):
+            title = (
+                str(context.get("title") or "").strip()
+                or _first_nonempty_text_line(context.get("extracted_text") or context.get("text"))
+            )
+            context["title"] = title or "Titel niet beschikbaar in de PDF-tekstlaag"
     previous = exam["steps"].get("snippets", {}).get("evidence", {})
     # Pas correcties uit eerdere contextreviews alleen toe op nieuwe,
     # tekstgebaseerde voorstellen. Handmatig op de stitch geselecteerde
@@ -5658,6 +5841,8 @@ def get_snippets(exam_id: str):
     # opgenomen: de crop is dezelfde gecontroleerde uitsnede als in stap 9/10.
     supplement_snippets = []
     supplement_document = None
+    merged_numbers: set[int] = set()
+    merge_failed_numbers: set[int] = set()
     has_supplement = any(
         exam["metadata"].get("document_types", {}).get(doc["filename"]) == "aanvulling_correctievoorschrift"
         or doc.get("metadata", {}).get("document_type") == "aanvulling_correctievoorschrift"
@@ -5666,6 +5851,9 @@ def get_snippets(exam_id: str):
     if has_supplement:
         supplement = get_cv_supplement(exam_id)
         supplement_document = supplement.get("document")
+        merged_numbers, merge_failed_numbers = _apply_cv_comment_image_replacements(
+            exam_id, cv["questions"], supplement.get("fragments", [])
+        )
         decisions = {
             item["selection_id"]: item
             for item in exam["steps"].get("cv_aanvulling", {}).get("evidence", {}).get("fragments", [])
@@ -5674,11 +5862,30 @@ def get_snippets(exam_id: str):
             decision = decisions.get(fragment.get("selection_id"), {})
             if not decision.get("reviewed") or decision.get("action") == "negeren":
                 continue
+            action = decision["action"]
+            numbers = [
+                int(number) for number in fragment.get("question_numbers", [])
+                if isinstance(number, int)
+            ]
+            # Bij een geslaagde visuele vervanging zit de nieuwe opmerkingen-
+            # uitsnede al in het definitieve CV-fragment. Toon die niet nogmaals
+            # als los aanvullingsfragment. Mislukte/ondubbelzinnige gevallen
+            # blijven juist zichtbaar als aparte bron ter controle.
+            remaining_numbers = [
+                number for number in numbers
+                if not (action == "vervangen" and number in merged_numbers)
+            ]
+            if not remaining_numbers:
+                continue
             supplement_snippets.append({
                 "selection_id": fragment.get("selection_id"),
-                "action": decision["action"],
-                "question_numbers": fragment.get("question_numbers", []),
+                "action": action,
+                "question_numbers": remaining_numbers,
                 "urls": [segment["url"] for segment in fragment.get("segments", []) if segment.get("url")],
+                "merge_failed": (
+                    action == "vervangen"
+                    and any(number in merge_failed_numbers for number in remaining_numbers)
+                ),
             })
 
     reviewed_uitwerk = set(previous.get("reviewed_uitwerk_numbers", []))
@@ -5690,24 +5897,13 @@ def get_snippets(exam_id: str):
     return {"contexts": contexts["contexts"], "context_count": contexts["context_count"],
             "automatic_contexts": automatic_contexts,
             "opgaven": opgaven, "uitwerkbijlage": uitwerk, "correctievoorschrift": cv,
-            "cv_aanvulling": {"snippets": supplement_snippets},
+            "cv_aanvulling": {
+                "snippets": supplement_snippets,
+                "visually_merged_question_numbers": sorted(merged_numbers),
+                "merge_failed_question_numbers": sorted(merge_failed_numbers),
+            },
             "cv_aanvulling_document": supplement_document,
             "question_count": opgaven["question_count"]}
-
-
-def _validate_context_titles(contexts: list[dict[str, Any]]) -> None:
-    """Blokkeer afronding zolang een context alleen een technisch voorstel als titel heeft."""
-    for context in contexts:
-        title = str(context.get("title") or "").strip()
-        if (len(title) < 4 or title.lower().startswith((
-            "automatisch contextvoorstel",
-            "context bij vragen",
-            "titel niet beschikbaar",
-            "handmatig geselecteerde context",
-        )) or title.lower() == "context"):
-            raise ValueError(
-                "Geef iedere context een herkenbare inhoudelijke titel voordat je de snippetstap afrondt."
-            )
 
 
 def _record_snippet_learning_feedback(
@@ -5773,6 +5969,13 @@ def save_snippets_review(exam_id: str, payload: dict):
             {item["id"] for item in result["contexts"]}, expected_questions)
     except (ValueError, TypeError) as exc:
         raise HTTPException(422, str(exc)) from exc
+    # De titel is brondata uit stap 3, nooit invoer uit de snippetreview.
+    canonical_titles = {
+        str(item["id"]): str(item.get("title") or "").strip()
+        for item in result["contexts"]
+    }
+    for context in context_review["contexts"]:
+        context["title"] = canonical_titles.get(str(context["id"]), "")
     evidence = {**context_review,
                 "confirmed_no_contexts": bool(payload.get("confirmed_no_contexts")),
                 "reviewed_question_numbers": sorted(reviewed_set),
@@ -5874,6 +6077,292 @@ def fragment_learning_status(exam_id: str):
             "te verbeteren. Een detectie wordt nooit automatisch goedgekeurd."
         ),
     }
+
+
+def _pdf_y_to_stitched_row(page_info: dict[str, Any], pdf_y: float) -> float:
+    """Map een bron-PDF-y-coördinaat naar de gebruikte lange afbeelding."""
+    render_width = max(1.0, float(page_info.get("render_width", 1)))
+    source_width = max(1.0, float(page_info.get("source_width", 1)))
+    crop = page_info.get("crop_pixels", [0, 0, 0, 0])
+    source_row = float(pdf_y) * (render_width / source_width) - float(crop[1])
+    if page_info.get("cv_cleaned"):
+        source_row = _map_cv_source_row_to_cleaned(
+            page_info.get("row_map", []), source_row
+        )
+    resize = float(page_info.get("stitched_width", render_width)) / render_width
+    return float(page_info.get("top", 0)) + float(source_row) * resize
+
+
+def _selection_image_page_offsets(
+    stitched_path: Path,
+    metadata: dict[str, Any],
+    selection: dict[str, Any],
+) -> dict[int, dict[str, float]]:
+    """Reproduceer exact de paginapositie binnen één opgeslagen vraaguitsnede."""
+    selection_top = max(0, int(selection.get("top", 0)))
+    selection_bottom = max(selection_top + 1, int(selection.get("bottom", selection_top + 1)))
+    offsets: dict[int, dict[str, float]] = {}
+    cursor = 0
+    with Image.open(stitched_path) as stitched:
+        for info in metadata.get("pages", []):
+            page_top = int(info.get("top", 0))
+            page_bottom = int(info.get("bottom", 0))
+            overlap_top = max(selection_top, page_top)
+            overlap_bottom = min(selection_bottom, page_bottom)
+            if overlap_bottom <= overlap_top:
+                continue
+            piece = stitched.crop((0, overlap_top, stitched.width, overlap_bottom))
+            if overlap_bottom >= page_bottom:
+                trimmed, _removed = trim_bottom_whitespace(piece)
+                piece.close()
+                piece_height = trimmed.height
+                trimmed.close()
+            else:
+                piece_height = piece.height
+                piece.close()
+            if piece_height <= 0:
+                continue
+            offsets[int(info["page_number"])] = {
+                "offset": float(cursor),
+                "overlap_top": float(overlap_top),
+                "overlap_bottom": float(overlap_bottom),
+                "height": float(piece_height),
+            }
+            cursor += piece_height
+    return offsets
+
+
+def _selection_pdf_text_lines(
+    source_path: Path,
+    stitched_path: Path,
+    metadata: dict[str, Any],
+    selection: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Lees tekstregels met hun exacte y-positie in de definitieve vraaguitsnede."""
+    offsets = _selection_image_page_offsets(stitched_path, metadata, selection)
+    if not offsets:
+        return []
+    selection_top = float(selection.get("top", 0))
+    selection_bottom = float(selection.get("bottom", 0))
+    result: list[dict[str, Any]] = []
+    with fitz.open(source_path) as pdf:
+        for info in metadata.get("pages", []):
+            page_number = int(info["page_number"])
+            page_offset = offsets.get(page_number)
+            if not page_offset or not 1 <= page_number <= pdf.page_count:
+                continue
+            page = pdf[page_number - 1]
+            for block in page.get_text("dict").get("blocks", []):
+                for line in block.get("lines", []):
+                    spans = line.get("spans", [])
+                    line_text = "".join(
+                        str(span.get("text", "")) for span in spans
+                    ).strip()
+                    bbox = line.get("bbox")
+                    if not line_text or not bbox or len(bbox) != 4:
+                        continue
+                    stitched_top = _pdf_y_to_stitched_row(info, float(bbox[1]))
+                    stitched_bottom = _pdf_y_to_stitched_row(info, float(bbox[3]))
+                    if stitched_bottom < selection_top or stitched_top > selection_bottom:
+                        continue
+                    image_top = (
+                        float(page_offset["offset"])
+                        + stitched_top - float(page_offset["overlap_top"])
+                    )
+                    image_bottom = (
+                        float(page_offset["offset"])
+                        + stitched_bottom - float(page_offset["overlap_top"])
+                    )
+                    lower = float(page_offset["offset"])
+                    upper = lower + float(page_offset["height"])
+                    image_top = max(lower, min(upper, image_top))
+                    image_bottom = max(lower, min(upper, image_bottom))
+                    if image_bottom <= image_top:
+                        continue
+                    result.append({
+                        "text": line_text,
+                        "page_number": page_number,
+                        "image_top": round(image_top),
+                        "image_bottom": round(image_bottom),
+                    })
+    result.sort(key=lambda item: (item["image_top"], item["page_number"]))
+    return result
+
+
+def _apply_cv_comment_image_replacements(
+    exam_id: str,
+    cv_questions: list[dict[str, Any]],
+    supplement_fragments: list[dict[str, Any]],
+) -> tuple[set[int], set[int]]:
+    """Maak voor expliciete commentaarvervangingen één definitieve CV-afbeelding.
+
+    De bron-PDF's en originele fragment-PNG's blijven ongewijzigd. De nieuwe
+    PNG bestaat uit het oorspronkelijke CV vóór de Opmerking(en)-kop, gevolgd
+    door het nieuwe opmerkingenblok uit de aanvulling. Alleen als beide
+    tekstposities exact uit de goedgekeurde pixelselecties zijn af te leiden,
+    wordt de samengestelde afbeelding gebruikt.
+    """
+    replacement_fragments = [
+        item for item in supplement_fragments
+        if item.get("reviewed") and item.get("action") == "vervangen"
+    ]
+    attempted = {
+        int(number)
+        for fragment in replacement_fragments
+        if extract_replacement_comments(fragment.get("extracted_text", "")) is not None
+        for number in fragment.get("question_numbers", [])
+        if isinstance(number, int) and not isinstance(number, bool)
+    }
+    if not attempted:
+        return set(), set()
+
+    exam = STORE.get_exam(exam_id)
+    if not exam:
+        return set(), attempted
+    try:
+        cv_document = _document_for_type(exam, "correctievoorschrift")
+        supplement_document = _document_for_type(exam, "aanvulling_correctievoorschrift")
+    except HTTPException:
+        return set(), attempted
+
+    cv_source = DATA / cv_document["relative_path"]
+    supplement_source = DATA / supplement_document["relative_path"]
+    if (
+        not cv_source.is_file()
+        or not supplement_source.is_file()
+        or STORE.sha256(cv_source) != cv_document["sha256"]
+        or STORE.sha256(supplement_source) != supplement_document["sha256"]
+    ):
+        return set(), attempted
+
+    cv_evidence = exam.get("steps", {}).get("cv_fragments", {}).get("evidence", {})
+    supplement_evidence = exam.get("steps", {}).get("supplement_fragments", {}).get("evidence", {})
+    cv_selections = {
+        str(item.get("id")): item
+        for item in cv_evidence.get("stitched_selections", [])
+        if item.get("type") == "vraag"
+    }
+    supplement_selections = {
+        str(item.get("id")): item
+        for item in supplement_evidence.get("stitched_selections", [])
+        if item.get("type") == "vraag"
+    }
+    if not cv_selections or not supplement_selections:
+        return set(), attempted
+
+    cv_stitched = DATA / "exams" / exam_id / "derived" / "correctievoorschrift_stitched" / "exam-long.png"
+    supplement_stitched = DATA / "exams" / exam_id / "derived" / "aanvulling_correctievoorschrift_stitched" / "exam-long.png"
+    cv_start, cv_end, cv_start_y = _stitched_page_selection(cv_source, "correctievoorschrift")
+    supplement_start, supplement_end, supplement_start_y = _stitched_page_selection(
+        supplement_source, "aanvulling_correctievoorschrift"
+    )
+    try:
+        cv_metadata = _load_or_build_stitched_exam(
+            cv_source, cv_stitched, cv_document["sha256"],
+            start_page=cv_start, end_page=cv_end, start_y=cv_start_y, clean_cv=True,
+        )
+        supplement_metadata = _load_or_build_stitched_exam(
+            supplement_source, supplement_stitched, supplement_document["sha256"],
+            start_page=supplement_start, end_page=supplement_end,
+            start_y=supplement_start_y, clean_cv=False,
+        )
+    except (OSError, ValueError, RuntimeError, fitz.FileDataError):
+        return set(), attempted
+
+    cv_by_number = {
+        int(item.get("question_number")): item
+        for item in cv_questions
+        if isinstance(item.get("question_number"), int)
+    }
+    cv_image_dir = DATA / "exams" / exam_id / "derived" / "correctievoorschrift_fragments"
+    supplement_image_dir = DATA / "exams" / exam_id / "derived" / "aanvulling_correctievoorschrift_fragments"
+    merged: set[int] = set()
+
+    for fragment in replacement_fragments:
+        supplement_id = str(fragment.get("selection_id") or "")
+        supplement_selection = supplement_selections.get(supplement_id)
+        supplement_segments = fragment.get("segments", [])
+        supplement_text = str(fragment.get("extracted_text") or "")
+        if (
+            not supplement_selection
+            or len(supplement_segments) != 1
+            or not extract_replacement_comments(supplement_text)
+        ):
+            continue
+        supplement_filename = str(supplement_segments[0].get("filename") or "")
+        supplement_image_path = supplement_image_dir / supplement_filename
+        if not supplement_filename or not supplement_image_path.is_file():
+            continue
+        supplement_lines = _selection_pdf_text_lines(
+            supplement_source, supplement_stitched, supplement_metadata,
+            supplement_selection,
+        )
+        replacement_span = replacement_comment_line_span(
+            [item["text"] for item in supplement_lines]
+        )
+        if replacement_span is None:
+            continue
+        new_start_y = int(supplement_lines[replacement_span[0]]["image_top"]) - 4
+        new_end_y = int(supplement_lines[replacement_span[1]]["image_bottom"]) + 6
+
+        for raw_number in fragment.get("question_numbers", []):
+            if not isinstance(raw_number, int) or raw_number in merged:
+                continue
+            question = cv_by_number.get(raw_number)
+            if not question or not replace_cv_comment_block(
+                question.get("extracted_text", ""), supplement_text
+            ):
+                continue
+            cv_selection = cv_selections.get(str(question.get("selection_id") or ""))
+            cv_segments = question.get("segments", [])
+            if not cv_selection or len(cv_segments) != 1:
+                continue
+            original_filename = str(cv_segments[0].get("filename") or "")
+            original_image_path = cv_image_dir / original_filename
+            if not original_filename or not original_image_path.is_file():
+                continue
+            original_lines = _selection_pdf_text_lines(
+                cv_source, cv_stitched, cv_metadata, cv_selection
+            )
+            old_heading_index = last_comment_heading_line_index(
+                [item["text"] for item in original_lines]
+            )
+            if old_heading_index is None:
+                continue
+            old_cut_y = int(original_lines[old_heading_index]["image_top"]) - 4
+
+            digest_payload = {
+                "question": raw_number,
+                "cv_sha256": cv_document["sha256"],
+                "supplement_sha256": supplement_document["sha256"],
+                "cv_selection": question.get("selection_id"),
+                "supplement_selection": supplement_id,
+                "old_cut_y": old_cut_y,
+                "new_start_y": new_start_y,
+                "new_end_y": new_end_y,
+            }
+            digest = hashlib.sha256(json.dumps(
+                digest_payload, sort_keys=True, separators=(",", ":")
+            ).encode("utf-8")).hexdigest()[:16]
+            output_filename = f"effective-cv-{raw_number:02d}-{digest}.png"
+            output_path = cv_image_dir / output_filename
+            if not output_path.is_file():
+                composed = compose_replaced_comment_image(
+                    str(original_image_path), str(supplement_image_path),
+                    old_cut_y, new_start_y, new_end_y, str(output_path),
+                )
+                if not composed:
+                    continue
+            question["segments"] = [{
+                "page_number": cv_segments[0].get("page_number"),
+                "filename": output_filename,
+                "url": f"/api/question-fragment-images/{exam_id}/correctievoorschrift/{output_filename}",
+            }]
+            question["replacement_image_composed"] = True
+            merged.add(raw_number)
+
+    return merged, attempted - merged
+
 
 def _supplement_snippets_for_question(snippets: list[dict[str, Any]], question_number: int) -> list[dict[str, Any]]:
     """Koppel uitsluitend goedgekeurde CV-aanvullingssnippets aan één vraag.
@@ -6524,10 +7013,6 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
         if not payload.get("reviewed"):
             raise HTTPException(422, "Bevestig de verwerking van het erratum.")
     if step_key == "snippets":
-        try:
-            _validate_context_titles(previous.get("contexts", []))
-        except ValueError as exc:
-            raise HTTPException(422, str(exc)) from exc
         if (not previous.get("reviewed_all_questions") or not previous.get("reviewed_all_contexts")
                 or not previous.get("reviewed_all_uitwerk") or not previous.get("reviewed_all_cv")
                 or not previous.get("expected_question_numbers")

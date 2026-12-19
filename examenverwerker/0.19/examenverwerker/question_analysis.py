@@ -1109,6 +1109,31 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
                     raise ValueError(f"Een gesloten antwoordwaarde bij vraag {number} is te lang.")
                 closed_values.append(value)
 
+        closed_answer_number_range = None
+        if question_type == "gesloten":
+            raw_number_range = item.get("closed_answer_number_range")
+            if raw_number_range is not None:
+                if not isinstance(raw_number_range, str):
+                    raise ValueError(f"Ongeldig nummerbereik bij gesloten vraag {number}.")
+                raw_number_range = raw_number_range.strip()
+                if raw_number_range:
+                    range_match = re.fullmatch(
+                        r"(\d{1,3})\s*[-–—]\s*(\d{1,3})",
+                        raw_number_range,
+                    )
+                    if not range_match:
+                        raise ValueError(
+                            f"Ongeldig nummerbereik bij gesloten vraag {number}; "
+                            "gebruik bijvoorbeeld 1-4."
+                        )
+                    first_number, last_number = map(int, range_match.groups())
+                    if first_number < 1 or last_number < first_number or last_number > 999:
+                        raise ValueError(
+                            f"Ongeldig nummerbereik bij gesloten vraag {number}; "
+                            "het bereik moet oplopen van 1 t/m 999."
+                        )
+                    closed_answer_number_range = f"{first_number}-{last_number}"
+
         closed_answer_form = item.get("closed_answer_form")
         if closed_answer_form is not None:
             if not isinstance(closed_answer_form, str):
@@ -1137,6 +1162,7 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
             "question_type": question_type,
             "closed_answer_form": closed_answer_form,
             "closed_answer_options": closed_values,
+            "closed_answer_number_range": closed_answer_number_range,
             "closed_answer_options_reviewed": bool(
                 item.get("closed_answer_options_reviewed",
                          item.get("options_reviewed", False))
