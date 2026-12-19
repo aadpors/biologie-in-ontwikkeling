@@ -4151,7 +4151,7 @@
     "concept": "Hormonale regulatie",
     "end": "O2 · Zelfregulatie van het organisme",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-2",
@@ -4159,7 +4159,7 @@
     "concept": "Hormonale regulatie",
     "end": "O2 · Zelfregulatie van het organisme",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-3",
@@ -4167,7 +4167,7 @@
     "concept": "Reproductie van het organisme",
     "end": "M7 · Reproductie van het organisme",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-4",
@@ -4175,7 +4175,7 @@
     "concept": "Eiwitsynthese",
     "end": "M1 · Eiwitsynthese",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-5",
@@ -4183,7 +4183,7 @@
     "concept": "Stofwisseling van het organisme",
     "end": "O1 · Stofwisseling van het organisme",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-6",
@@ -4191,7 +4191,7 @@
     "concept": "Moleculaire en cellulaire interactie",
     "end": "M4 · Moleculaire en cellulaire interactie",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-7",
@@ -4199,7 +4199,7 @@
     "concept": "Reproductie van het organisme",
     "end": "M7 · Reproductie van het organisme",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-8",
@@ -4207,7 +4207,7 @@
     "concept": "Regulatie van ecosystemen",
     "end": "P1 · Regulatie van ecosystemen",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-9",
@@ -4215,7 +4215,7 @@
     "concept": "Interactie in ecosystemen",
     "end": "P3 · Interactie in ecosystemen",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-10",
@@ -4223,7 +4223,7 @@
     "concept": "Regulatie van ecosystemen",
     "end": "P1 · Regulatie van ecosystemen",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-11",
@@ -4231,7 +4231,7 @@
     "concept": "Onderzoeken",
     "end": "A5 · Onderzoeken",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-12",
@@ -4239,7 +4239,7 @@
     "concept": "Afweer van het organisme",
     "end": "O3 · Afweer van het organisme",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-13",
@@ -4247,7 +4247,7 @@
     "concept": "Ecologisch denken",
     "end": "A12 · Ecologisch denken",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-14",
@@ -4255,7 +4255,7 @@
     "concept": "Transport",
     "end": "O1 · Stofwisseling van het organisme",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-15",
@@ -4263,7 +4263,7 @@
     "concept": "Transport",
     "end": "O1 · Stofwisseling van het organisme",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-16",
@@ -4271,7 +4271,7 @@
     "concept": "Transport",
     "end": "O1 · Stofwisseling van het organisme",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-17",
@@ -4279,7 +4279,7 @@
     "concept": "Neurale regulatie",
     "end": "O2 · Zelfregulatie van het organisme",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-18",
@@ -4287,7 +4287,7 @@
     "concept": "DNA",
     "end": "M1 · Eiwitsynthese",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-19",
@@ -4295,7 +4295,7 @@
     "concept": "Onderzoeken",
     "end": "A5 · Onderzoeken",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-20",
@@ -4303,7 +4303,7 @@
     "concept": "Kringloop",
     "end": "P1 · Regulatie van ecosystemen",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-21",
@@ -4311,7 +4311,7 @@
     "concept": "Genexpressie",
     "end": "M3 · Zelforganisatie van cellen",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-22",
@@ -4319,7 +4319,7 @@
     "concept": "Selectie",
     "end": "M8 · Selectie",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-23",
@@ -4327,7 +4327,7 @@
     "concept": "Stofwisseling van het organisme",
     "end": "O1 · Stofwisseling van het organisme",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-24",
@@ -4335,7 +4335,7 @@
     "concept": "Transport",
     "end": "O1 · Stofwisseling van het organisme",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-25",
@@ -4343,7 +4343,7 @@
     "concept": "Stofwisseling van het organisme",
     "end": "O1 · Stofwisseling van het organisme",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-26",
@@ -4351,7 +4351,7 @@
     "concept": "Kringloop",
     "end": "P1 · Regulatie van ecosystemen",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-27",
@@ -4359,7 +4359,7 @@
     "concept": "Kringloop",
     "end": "P1 · Regulatie van ecosystemen",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-28",
@@ -4367,7 +4367,7 @@
     "concept": "Stofwisseling van het organisme",
     "end": "O1 · Stofwisseling van het organisme",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-29",
@@ -4375,7 +4375,7 @@
     "concept": "Genexpressie",
     "end": "M3 · Zelforganisatie van cellen",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-30",
@@ -4383,7 +4383,7 @@
     "concept": "Stofwisseling van het organisme",
     "end": "O1 · Stofwisseling van het organisme",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-31",
@@ -4391,7 +4391,7 @@
     "concept": "Hormonale regulatie",
     "end": "O2 · Zelfregulatie van het organisme",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-32",
@@ -4399,7 +4399,7 @@
     "concept": "Neurale regulatie",
     "end": "O2 · Zelfregulatie van het organisme",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-33",
@@ -4407,7 +4407,7 @@
     "concept": "Transport",
     "end": "O1 · Stofwisseling van het organisme",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-34",
@@ -4415,7 +4415,7 @@
     "concept": "Erfelijke eigenschap",
     "end": "M7 · Reproductie van het organisme",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-35",
@@ -4423,7 +4423,7 @@
     "concept": "Genetische variatie",
     "end": "M8 · Selectie",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-36",
@@ -4431,7 +4431,7 @@
     "concept": "Onderzoeken",
     "end": "A5 · Onderzoeken",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-37",
@@ -4439,7 +4439,7 @@
     "concept": "DNA",
     "end": "M1 · Eiwitsynthese",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-38",
@@ -4447,7 +4447,7 @@
     "concept": "Afweer van het organisme",
     "end": "O3 · Afweer van het organisme",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   },
   {
     "id": "vw21t2-39",
@@ -4455,6 +4455,6 @@
     "concept": "Genexpressie",
     "end": "M3 · Zelforganisatie van cellen",
     "source": "historical-curated-rubric",
-    "reviewed": true
+    "reviewed": false
   }
 ]
