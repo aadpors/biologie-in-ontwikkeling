@@ -321,19 +321,43 @@ class CvSupplementReplacementTests(unittest.TestCase):
         old_cut_y = int(cv_lines[old_heading]["image_top"]) - 4
         new_start_y = int(supplement_lines[new_span[0]]["image_top"]) - 4
         new_end_y = int(supplement_lines[new_span[1]]["image_bottom"]) + 6
-        original_images = sorted(
-            (exam_root / "derived" / "correctievoorschrift_fragments").glob(
-                "selected-question-22-*.png"
-            )
+        original_directory = exam_root / "derived" / "correctievoorschrift_fragments"
+        supplement_directory = exam_root / "derived" / "aanvulling_correctievoorschrift_fragments"
+        original_candidates = sorted(original_directory.glob("selected-question-22-*.png"))
+        supplement_candidates = sorted(supplement_directory.glob("selected-question-01-*.png"))
+
+        # De sync-bundel kan oudere afgeleide PNG's bewaren. Selecteer daarom
+        # uitsluitend de afbeelding waarvan de afmetingen exact overeenkomen
+        # met de huidige, goedgekeurde fragmentgrens.
+        cv_page_offsets = main._selection_image_page_offsets(
+            cv_stitched, cv_metadata, cv_selection
         )
-        supplement_images = sorted(
-            (exam_root / "derived" / "aanvulling_correctievoorschrift_fragments").glob(
-                "selected-question-01-*.png"
-            )
+        supplement_page_offsets = main._selection_image_page_offsets(
+            supplement_stitched, supplement_metadata, supplement_selection
         )
+        cv_size = (
+            int(cv_metadata["width"]),
+            int(round(sum(item["height"] for item in cv_page_offsets.values()))),
+        )
+        supplement_size = (
+            int(supplement_metadata["width"]),
+            int(round(sum(item["height"] for item in supplement_page_offsets.values()))),
+        )
+
+        def matching_image(candidates, expected_size):
+            matches = []
+            for candidate in candidates:
+                with Image.open(candidate) as image:
+                    if image.size == expected_size:
+                        matches.append(candidate)
+            return matches
+
+        original_images = matching_image(original_candidates, cv_size)
+        supplement_images = matching_image(supplement_candidates, supplement_size)
         self.assertEqual(len(original_images), 1)
         self.assertEqual(len(supplement_images), 1)
         with Image.open(supplement_images[0]) as image:
+            self.assertGreater(new_end_y, image.height)
             self.assertLessEqual(new_end_y - image.height, 8)
             self.assertLessEqual(-new_start_y, 8)
 
