@@ -1,16 +1,14 @@
-# Examenverwerker 0.21.11 — CV-aanvullingen met echte commentaarvervanging
+# Examenverwerker 0.21.12 — juiste vraagreeksen per contextgroep
 
-## 0.21.11 — oude Opmerking(en) uitsnijden en nieuwe opmerkingen invoegen
+## 0.21.12 — contextgroepen herkennen op vetgedrukte koppen
 
-- Verwerk een goedgekeurde actie 'vervangen' voor een Opmerking(en)-blok ook visueel: knip de oorspronkelijke opmerkingen uit het CV-fragment en voeg uitsluitend de nieuwe opmerkingen uit de aanvulling op die plek in.
-- Behoud de oorspronkelijke beoordelingscriteria en scorepunten boven de commentaarsectie.
-- Gebruik dezelfde samengestelde CV-afbeelding in antwoordherkenning, definitieve snippets en integrale eindcontrole.
-- Verwijder bij een geslaagde visuele vervanging het losse aanvullingsbeeld uit de definitieve set. Als tekst-/beeldgrenzen niet veilig kunnen worden bepaald, blijven beide bronuitsneden afzonderlijk zichtbaar met een waarschuwing.
-- De bron-PDF's en originele afgeleide fragmentafbeeldingen blijven ongewijzigd.
-- Leg bij gesloten vragen optioneel een nummerbereik vast (bijvoorbeeld 1-4), los van de antwoordwaarden; valideer het bereik en herstel het bij heropenen.
-- Herken vraagstarts in CV-aanvullingen ook wanneer 'Vraag' en het nummer (bijvoorbeeld '30:') in afzonderlijke PDF-tekstblokken staan. De handmatige plaatsing herkent nu ook nummerwoorden met een dubbele punt.
-- Voeg regressietests toe voor de tekstgrenzen, beeldcompositie, PDF-naar-pixelcoördinaten, gesloten nummerbereiken en doorwerking naar de antwoord- en snippetweergave.
-- Applicatieversie verhoogd naar 0.21.11.
+- Herken een nieuwe contextgroep niet alleen aan een groter lettertype, maar ook aan een zelfstandige vetgedrukte kop in dezelfde puntgrootte als de lopende tekst.
+- Gebruik de typografie van de eerste tekstregel ten opzichte van de overige regels in het contextfragment. Gewone doorlopende tekst op een volgende pagina blijft onderdeel van dezelfde contextgroep.
+- Voorkom dat contextfragmenten zonder herkende tussentitels allemaal dezelfde globale vraagreeks (vraag 1 tot en met de laatste vraag) erven.
+- Voeg regressietests toe voor automatische contextdetectie én voor de daadwerkelijke koppeling van contextfragmenten op de samengevoegde examenafbeelding.
+- Applicatieversie verhoogd naar 0.21.12.
+
+
 
 # Examenverwerker 0.21.10 — contextgroeptitels hergebruiken uit stap 3
 

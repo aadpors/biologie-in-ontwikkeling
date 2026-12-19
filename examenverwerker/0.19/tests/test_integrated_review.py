@@ -1091,6 +1091,91 @@ class IntegratedReviewTests(unittest.TestCase):
         self.assertEqual(titles["later-part"], "Rivierdonderpad in de Leidse grachten")
         self.assertEqual(titles["other-group"], "Broedende kustvogels")
 
+    def test_bold_equal_size_context_headings_keep_question_ranges_separate(self):
+        """Stap 3 herkent een vetgedrukte nieuwe kop en voorkomt één globale vraagreeks."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_path = root / "context-groups.pdf"
+            stitched_path = root / "context-groups.png"
+            document = fitz.open()
+
+            first_page = document.new_page()
+            first_page.insert_text((60, 70), "Context één", fontsize=16)
+            first_page.insert_textbox(
+                (60, 100, 520, 260),
+                "Een uitgebreide eerste context met voldoende doorlopende uitleg. "
+                "De informatie hoort bij de eerste examenvraag en vormt een eigen onderwerp.",
+                fontsize=10,
+            )
+            first_page.insert_text((60, 360), "Vraag 1", fontsize=10)
+
+            second_page = document.new_page()
+            second_page.insert_text(
+                (60, 70), "Context twee", fontsize=10, fontname="hebo"
+            )
+            second_page.insert_textbox(
+                (60, 100, 520, 260),
+                "Een tweede zelfstandig onderwerp met achtergrondinformatie. "
+                "Deze informatie hoort bij de tweede examenvraag en niet bij de eerste context.",
+                fontsize=10,
+            )
+            second_page.insert_text((60, 360), "Vraag 2", fontsize=10)
+            document.save(source_path)
+            document.close()
+
+            metadata = main.build_stitched_exam(
+                source_path, stitched_path, start_page=0
+            )
+            page_by_number = {
+                int(item["page_number"]): item
+                for item in metadata["pages"]
+            }
+
+            def row(page_number, pdf_y):
+                return round(main._pdf_y_to_stitched_row(
+                    page_by_number[page_number], pdf_y
+                ))
+
+            selections = [
+                {
+                    "id": "context-1", "type": "context",
+                    "top": row(1, 45), "bottom": row(1, 280),
+                    "question_numbers": [1],
+                },
+                {
+                    "id": "question-1", "type": "vraag",
+                    "top": row(1, 350), "bottom": row(1, 390),
+                    "question_numbers": [1],
+                },
+                {
+                    "id": "context-2", "type": "context",
+                    "top": row(2, 45), "bottom": row(2, 280),
+                    "question_numbers": [2],
+                },
+                {
+                    "id": "question-2", "type": "vraag",
+                    "top": row(2, 350), "bottom": row(2, 390),
+                    "question_numbers": [2],
+                },
+            ]
+
+            with fitz.open(source_path) as source_pdf:
+                new_groups = {
+                    item["id"] for item in selections
+                    if item["type"] == "context"
+                    and main._stitched_context_selection_starts_new_group(
+                        source_pdf, metadata["pages"], item
+                    )
+                }
+
+            self.assertEqual(new_groups, {"context-1", "context-2"})
+            linked = main.assign_context_group_question_numbers(
+                selections, new_groups
+            )
+            by_id = {item["id"]: item for item in linked}
+            self.assertEqual(by_id["context-1"]["question_numbers"], [1])
+            self.assertEqual(by_id["context-2"]["question_numbers"], [2])
+
     def test_snippet_review_ignores_submitted_title_and_uses_step_three_title(self):
         exam_id = self.create_exam()
         canonical = {

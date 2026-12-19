@@ -88,6 +88,52 @@ class ContextDetectionTests(unittest.TestCase):
             self.assertEqual(result["contexts"][1]["from_question"], 2)
 
 
+    def test_bold_same_size_heading_on_following_page_splits_context_group(self):
+        """Een vetgedrukte kop begint een nieuwe context, ook bij gelijke puntgrootte."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc = fitz.open()
+            page1 = doc.new_page()
+            page1.insert_text((60, 70), "Context één", fontsize=16)
+            page1.insert_textbox(
+                (60, 100, 520, 260),
+                "Een langere introductie met voldoende woorden om als context te worden herkend. "
+                "Deze tekst hoort bij de eerste vraag.",
+                fontsize=10,
+            )
+            page1.insert_text((60, 360), "Vraag 1", fontsize=10)
+
+            page2 = doc.new_page()
+            # Deze kop gebruikt bewust hetzelfde letterformaat als de tekst.
+            page2.insert_text((60, 70), "Context twee", fontsize=10, fontname="hebo")
+            page2.insert_textbox(
+                (60, 100, 520, 260),
+                "Een tweede onderwerp met eigen achtergrondinformatie. "
+                "Deze tekst is een zelfstandige context en hoort bij een andere vraag.",
+                fontsize=10,
+            )
+            page2.insert_text((60, 360), "Vraag 2", fontsize=10)
+
+            path = root / "bold-new-topic.pdf"
+            doc.save(path)
+            doc.close()
+
+            result = generate_context_candidates(
+                path,
+                [
+                    {"question_number": 1, "page_index": 0, "pdf_bbox": [60, 350, 90, 365]},
+                    {"question_number": 2, "page_index": 1, "pdf_bbox": [60, 350, 90, 365]},
+                ],
+                root / "derived",
+            )
+
+            self.assertEqual(result["context_count"], 2)
+            self.assertEqual(
+                [(item["from_question"], item["to_question"]) for item in result["contexts"]],
+                [(1, 1), (2, 2)],
+            )
+
+
     def test_large_gap_and_small_previous_question_remnant_are_trimmed(self):
         """Een klein los restblok boven de context wordt niet meegeknipt."""
         with tempfile.TemporaryDirectory() as tmp:
