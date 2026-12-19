@@ -19,6 +19,15 @@ on:
       - 'scripts/exam-correct-answer-utils.mjs'
       - 'scripts/exam-rubricering.json'
       - '.github/workflows/publish-examenoefenen.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'examenoefenen.html'
+      - 'scripts/render-published-cv-snippets.py'
+      - 'scripts/build-examenoefenen-data.mjs'
+      - 'tests/examenoefenen-browser-test.cjs'
+      - '.github/workflows/publish-examenoefenen.yml'
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
@@ -39,7 +48,7 @@ jobs:
       - name: Check out the current BioScope main branch
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event.pull_request.head.sha || 'main' }}
           path: website
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -72,6 +81,9 @@ jobs:
             STORED="$(node -e "const d=require('./exam-data/bioscope-examenoefenen.json'); process.stdout.write(d.source?.publishedFingerprint || '')")"
           fi
           CODE_CHANGED=false
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            CODE_CHANGED=true
+          fi
           if [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ] && [ -n "${GITHUB_EVENT_BEFORE:-}" ]; then
             if git diff --name-only "$GITHUB_EVENT_BEFORE" "$GITHUB_SHA" | grep -Eq '^(examenoefenen\.html|scripts/render-published-cv-snippets\.py)$'; then
               CODE_CHANGED=true
@@ -159,7 +171,7 @@ jobs:
           retention-days: 7
 
       - name: Commit and publish the validated exam dataset to main
-        if: steps.detect.outputs.changed == 'true'
+        if: steps.detect.outputs.changed == 'true' && github.event_name != 'pull_request'
         working-directory: website
         env:
           SOURCE_SHA: ${{ steps.detect.outputs.source_sha }}
