@@ -67,6 +67,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     await vwoQ30Card.locator('[data-choice-radio][value="D"]').check();
     assert.match(await vwoQ30Card.locator("[data-feedback]").textContent(), /Correct/,
       "Oorspronkelijk correct antwoord D moet eveneens als juist worden gemeld");
+    await page.locator("#resetFilters").click();
     progress("Dataset geladen; begin context- en afbeeldingscontroles.");
     const datasetRequestUrl = await page.evaluate(() => performance.getEntriesByType("resource").map(entry => entry.name).find(url => url.includes("exam-data/bioscope-examenoefenen.json")));
     assert.ok(datasetRequestUrl, "De nieuwe examendatabase moet als resource worden geladen");
