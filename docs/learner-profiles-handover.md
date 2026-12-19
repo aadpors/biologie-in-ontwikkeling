@@ -1,11 +1,24 @@
 # Handover — leerlingprofielen en voortgang in BioScope
 
-Laatst bijgewerkt: 19 december 2026 — productie-RLS uitgerold; migratie naar nieuwe API-sleutels op featurebranch getest
+Laatst bijgewerkt: 19 december 2026 — productie-RLS en volledige hosted leerling-accountcyclus geverifieerd
 
 
 ## Laatste productie-update — 19 december 2026
 
 Na expliciet akkoord is uitsluitend de additieve vervolgmigratie voor de twee private rate-limit-tabellen uitgevoerd op het bestaande productieproject. Supabase heeft de migratie geregistreerd als versie **20261219140427**. Beide tabellen hebben nu RLS aan. Er zijn bewust geen policies aangemaakt en geen grants gewijzigd: `anon` en `authenticated` hebben geen directe tabelrechten, `service_role` behoudt SELECT/INSERT/DELETE en de drie backend-RPC's blijven uitsluitend uitvoerbaar door `service_role`. De verificatie is uitgevoerd met een read-only catalogusquery en de migratiehistorie. Er zijn geen tabellen, leerlinggegevens, Edge Functions, API-sleutels of Postgres-instellingen gewijzigd.
+
+## Volledige hosted leerling-accountcyclus — 19 december 2026
+
+Na expliciet akkoord is één tijdelijke testleerling tegen het bestaande productieproject aangemaakt en volledig door de gehoste functies geleid. GitHub Actions-run [50502038558](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50502038558) is **completed / success**.
+
+- Registratie leverde een tijdelijke leerlingcode op.
+- Login leverde access- en refresh-tokens; de access-token is daarna met `/auth/v1/user` door Supabase Auth gevalideerd en de user bleek als learner gemarkeerd.
+- De delete-Edge Function bevestigde verwijdering.
+- Een nieuwe loginpoging met dezelfde accountgegevens werd na verwijdering afgewezen met HTTP 401.
+- De testlog bevat geen leerlingcode, PIN of tokens.
+- De aansluitende read-only productiequery bevestigde: **0** rijen in `bioscope_learner_profiles`, **0** rijen in `bioscope_learner_progress` en **0** Auth-users met het learner-e-mailadresdomein. De tijdelijke testaccount is dus verwijderd; er is geen testdata achtergebleven.
+- De testfout bleek een onterechte vaste minimumlengte-eis voor de tokens. Die is vervangen door controle op niet-lege tokenwaarden en echte Auth-validatie van de access-token. Tokenlengtes zijn geen vast contract.
+- Een aparte workflow `.github/workflows/hosted-learner-lifecycle.yml` voert deze destructieve, maar zelf-opruimende test alleen uit wanneer het lifecycle-testscript op de featurebranch wordt gewijzigd. Gewone PR-/website-updates starten geen hosted accountcyclus.
 
 ## Live Supabase-uitrol — 19 december 2026
 
@@ -23,7 +36,7 @@ Na expliciet akkoord is de leerlingbackend uitgerold naar het bestaande gehoste 
 
 ## Actuele status
 
-- Ontwikkelbranch: `feature/leerlingprofielen-voortgang`; laatst volledig gevalideerde code-head: `0c54fee080fccbf08b0167a952ac0be1e7ea2471`.
+- Ontwikkelbranch: `feature/leerlingprofielen-voortgang`; actuele branch-head: `7579d6b028f84d549dbc1f37851322a2b087be21`. De volledige featurevalidatie op code-head `0c54fee080fccbf08b0167a952ac0be1e7ea2471` is geslaagd; de latere commits bevatten documentatie en hosted-testinrichting. De aparte volledige hosted lifecycle is vervolgens geslaagd in run [50502038558](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50502038558).
 - PR #69 staat open en is **Ready for review**; niet gemerged. `main` is niet aangepast.
 - De nieuwste volledige PR-validatie [50497810419](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50497810419) op head `0c54fee` is **completed / success**: websitevalidatie, homepage-, beheer-, leerlingaccount-, oefenset- en praktische examenmodulebrowsercontroles, gehoste niet-destructieve smoke-test en lokale Supabase Auth/RLS/Edge Function-E2E zijn geslaagd. De lokale Edge Function-E2E gebruikt de nieuwe `sb_secret`- en `sb_publishable`-sleutels voor registratie, login, rate limiting en verwijdering. De afzonderlijke Auth/PostgREST-integratieworkflow [50497810441](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50497810441) is eveneens **completed / success**.
 - De validatie omvat homepage-, admin-, leerlingaccount-, oefenset- en volledige examenmodule-browsercontroles, lokale Supabase Auth/PostgreSQL/PostgREST- en Edge Function-E2E én de niet-destructieve live HTTP-smoketest van de drie gehoste leerlingfuncties. De lokale RLS-vervolgmigratie en de aparte catalogus-/privilegecheck zijn op dezelfde commit getest.
@@ -35,7 +48,7 @@ Na expliciet akkoord is de leerlingbackend uitgerold naar het bestaande gehoste 
 - De browserregressietest gebruikt een Supabase-mock voor de UI-lifecycle; database- en Edge Function-tests gebruiken daarnaast een echte, tijdelijke lokale Supabase-stack. Een live multi-device test tegen een gehoste ontwikkelomgeving is niet uitgevoerd.
 - Er zijn op 19 december 2026 met expliciet akkoord twee leerlingmigraties en drie leerling-Edge Functions uitgerold naar het bestaande productieproject (zie releaseblok hierboven). Geen apart Supabase-project of productiegeheimen gewijzigd. De tijdelijke lokale CI-sleutels blijven beperkt tot de runner en staan niet in repository of hosted project opgeslagen.
 - De lokale Supabase-configuratie gebruikt databasepoort `55432` en shadowpoort `55433`. Voor deze featurebranch loopt validatie via de PR-trigger; de aparte push-trigger is verwijderd om dubbele CI-runs te vermijden.
-- De instelling **Authentication → Rate Limits → Enable IP address forwarding** en de aanwezigheid van de Secret API key zijn door de gebruiker in het dashboard bevestigd. Beide leerlingmigraties en de drie Edge Functions staan nu als actieve versie 2 op het bestaande productieproject. De nieuwe keyroute is lokaal met registratie, login, rate limiting en verwijdering getest. Nog open: post-deploy live smoke-verificatie (niet-destructief), een afzonderlijk geautoriseerde echte hosted registratie/login/verwijdercyclus en een hosted cross-device-test. PR #69 is niet gemerged; `main` en GitHub Pages zijn ongewijzigd.
+- De instelling **Authentication → Rate Limits → Enable IP address forwarding** en de aanwezigheid van de Secret API key zijn door de gebruiker in het dashboard bevestigd. Beide leerlingmigraties en de drie Edge Functions staan nu als actieve versie 2 op het bestaande productieproject. De nieuwe keyroute is lokaal met registratie, login, rate limiting en verwijdering getest. De post-deploy smoke-verificatie en de afzonderlijk geautoriseerde echte hosted registratie-/login-/sessie-/verwijdercyclus zijn afgerond. Nog open: een echte hosted cross-device-test en controle van voortgangssynchronisatie via de nog niet gepubliceerde learner-UI. PR #69 is niet gemerged; `main` en GitHub Pages zijn ongewijzigd.
 
 - De builder voor de live examenoefenmodule selecteert uitsluitend gepubliceerde examens vanaf 2023. De leerdataset bevat ook een oudere, als gepubliceerd gemarkeerde havo-2021-registratie zonder volledige rubricering; die valt buiten de eerder vastgelegde datasetperiode 2023–2026 en wordt daarom niet in de live oefendatabase opgenomen. De CI-browsercontrole bevestigt opnieuw **16 examens, 691 vragen en 97 contextgroepen**.
 - De test `tests/learner-profiles-test.mjs` verwijst nu naar de remote migratieversie `20261219100220_bioscope_learner_profiles.sql`; het bestand en de migratiehistorie zijn daarmee gelijk.
