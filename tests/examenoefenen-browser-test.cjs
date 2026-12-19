@@ -46,7 +46,29 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     sourceTotals = sourceDataset.totals;
     await page.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
     await waitForDataset();
-    progress("Dataset geladen; begin context- en afbeeldingscontroles.");
+    progress("Dataset geladen; controleer ook de leerlingprofielinterface.");
+    assert.equal(await page.locator("#learnerAccount").isVisible(), true,
+      "De leerlingprofielopties moeten zichtbaar zijn zonder in te loggen");
+    await page.locator("#showCreateLearner").click();
+    assert.equal(await page.locator("#createLearnerForm").isVisible(), true,
+      "De registratieknop moet het registratieformulier openen");
+    assert.equal(await page.locator("#loginLearnerForm").isVisible(), false,
+      "Registratie en inloggen mogen niet tegelijk openstaan");
+    await page.locator("#createLearnerForm [data-cancel-learner]").click();
+    assert.equal(await page.locator("#createLearnerForm").isVisible(), false,
+      "Registratie kan worden geannuleerd zonder account");
+    await page.locator("#showLoginLearner").click();
+    assert.equal(await page.locator("#loginLearnerForm").isVisible(), true,
+      "De inlogknop moet het leerlingcodeformulier openen");
+    assert.equal(await page.locator("#createLearnerForm").isVisible(), false,
+      "Inloggen en registreren mogen niet tegelijk openstaan");
+    await page.locator("#loginLearnerForm [data-cancel-learner]").click();
+    assert.equal(await page.locator("#loginLearnerForm").isVisible(), false,
+      "Inloggen kan worden geannuleerd zonder account");
+    assert.match(await page.locator("#learnerAccountStatus").innerText(), /zonder profiel blijven oefenen/i,
+      "Oefenen zonder profiel moet expliciet beschikbaar blijven");
+    progress("Leerlingprofielinterface en gastmodus gecontroleerd.");
+
     const datasetRequestUrl = await page.evaluate(() => performance.getEntriesByType("resource").map(entry => entry.name).find(url => url.includes("exam-data/bioscope-examenoefenen.json")));
     assert.ok(datasetRequestUrl, "De nieuwe examendatabase moet als resource worden geladen");
     assert.match(new URL(datasetRequestUrl).searchParams.get("v") || "", /^\d+$/, "De cachekey moet een dynamische versie bevatten");

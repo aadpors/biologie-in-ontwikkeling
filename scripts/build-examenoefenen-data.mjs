@@ -292,7 +292,11 @@ const closedAnswerItemCountOverrides = {
 };
 const examOrder = { havo: 0, vwo: 1 };
 const sourceExams = [...learning.exams]
+  // BioScope's live exam practice dataset starts at 2023; older records may
+  // be complete in the Examenverwerker learning database but are out of scope.
   .filter(exam =>
+    Number.isInteger(exam.metadata?.year) &&
+    exam.metadata.year >= 2023 &&
     exam.steps?.publicatie?.status === "complete" &&
     exam.steps?.publicatie?.evidence?.published === true
   )

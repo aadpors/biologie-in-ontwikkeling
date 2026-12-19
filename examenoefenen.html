@@ -29,6 +29,21 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .exam-filter-footer button,.context-nav button{min-height:38px;padding:8px 13px;border:1px solid var(--bs-line);border-radius:8px;background:#fff;color:var(--bs-forest);font-size:12px;font-weight:750}
 .exam-filter-footer button:hover,.context-nav button:hover:not(:disabled){background:var(--bs-soft)}
 .exam-filter-count{color:var(--bs-muted);font-size:12px;font-weight:650}
+.learner-account{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 22px;align-items:center;padding:17px 19px}
+.learner-account-copy strong{display:block;color:var(--bs-forest);font:750 15px Manrope,sans-serif}
+.learner-account-copy p,.learner-form p,.learner-signed-in p,.learner-code-notice p{margin:5px 0 0;color:var(--bs-muted);font-size:12px;line-height:1.55}
+.learner-account-actions,.learner-form-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.learner-account button{min-height:38px;padding:8px 12px;border:1px solid var(--bs-line);border-radius:8px;background:#fff;color:var(--bs-forest);font-size:12px;font-weight:750;cursor:pointer}
+.learner-account button.learner-primary{border-color:var(--bs-forest);background:var(--bs-forest);color:#fff}
+.learner-form,.learner-signed-in,.learner-code-notice{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding-top:12px;border-top:1px solid var(--bs-line)}
+.learner-form[hidden],.learner-signed-in[hidden],.learner-code-notice[hidden],.learner-account-actions[hidden]{display:none}
+.learner-form p,.learner-signed-in p,.learner-code-notice p,.learner-form-actions,.learner-signed-in button,.learner-code-notice code,.learner-code-notice button{grid-column:1/-1}
+.learner-form label{color:var(--bs-muted);font-size:11px;font-weight:750}
+.learner-form input{width:100%;min-height:40px;padding:8px 10px;border:1px solid #d5dfd4;border-radius:8px;background:#fff;color:var(--bs-ink);font:14px 'DM Sans',Arial,sans-serif}
+.learner-code-notice code{display:block;width:fit-content;padding:9px 13px;border:1px dashed #9bad91;border-radius:8px;background:#f6f9f3;color:var(--bs-forest);font:800 20px 'DM Mono',monospace;letter-spacing:.13em}
+.learner-account-status{grid-column:1/-1;margin:0;color:var(--bs-muted);font-size:11px;line-height:1.5}
+.learner-account-status.error{color:#8b3540}
+@media(max-width:620px){.learner-account{grid-template-columns:1fr}.learner-account-actions{justify-content:flex-start}.learner-form{grid-template-columns:1fr}}
 .exam-progress{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 2px}
 .exam-progress strong{color:var(--bs-forest);font:750 13px Manrope,sans-serif}
 .exam-progress span{color:var(--bs-muted);font-size:12px}
@@ -153,6 +168,15 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
    <p>Kies een niveau, jaar, tijdvak of thema. Je ziet steeds de context en de vragen die daarbij horen.</p><p><a class="practice-set-entry" href="./toetsen.html">Heb je een oefensetcode van je docent? Open hier je gedeelde oefenset →</a></p>
   </div>
  </section>
+ <section class="learner-account bs-panel" id="learnerAccount" aria-labelledby="learnerAccountTitle">
+  <div class="learner-account-copy"><strong id="learnerAccountTitle">Bewaar je voortgang</strong><p>Oefen zonder account, of maak een leerlingprofiel aan om je antwoorden en scores op verschillende apparaten terug te zien.</p><p>Bij een profiel bewaart BioScope je antwoorden, zelf scores en of je het antwoordmodel hebt bekeken, gekoppeld aan je leerlingcode. Je hoeft geen naam of e-mailadres op te geven. Je kunt je profiel en opgeslagen voortgang vanuit je profiel definitief verwijderen.</p></div>
+  <div id="learnerAccountActions" class="learner-account-actions"><button type="button" class="learner-secondary" id="showCreateLearner">Profiel aanmaken</button><button type="button" class="learner-secondary" id="showLoginLearner">Inloggen met leerlingcode</button></div>
+  <form id="createLearnerForm" class="learner-form" hidden><p>Kies een pincode van 8 tot 12 cijfers. BioScope maakt daarna een persoonlijke leerlingcode voor je aan. Bewaar beide goed: zonder leerlingcode en pincode kan je profiel niet worden hersteld.</p><label for="createLearnerPin">Pincode</label><input id="createLearnerPin" type="password" inputmode="numeric" pattern="[0-9]{8,12}" minlength="8" maxlength="12" autocomplete="new-password" required><label for="confirmLearnerPin">Pincode herhalen</label><input id="confirmLearnerPin" type="password" inputmode="numeric" pattern="[0-9]{8,12}" minlength="8" maxlength="12" autocomplete="new-password" required><div class="learner-form-actions"><button type="submit" class="learner-primary" id="createLearnerSubmit">Maak mijn profiel</button><button type="button" class="learner-secondary" data-cancel-learner>Annuleren</button></div></form>
+  <form id="loginLearnerForm" class="learner-form" hidden><p>Vul de leerlingcode en pincode in die je bij het aanmaken hebt gekregen.</p><label for="loginLearnerCode">Leerlingcode</label><input id="loginLearnerCode" type="text" minlength="10" maxlength="10" autocapitalize="characters" autocomplete="username" required><label for="loginLearnerPin">Pincode</label><input id="loginLearnerPin" type="password" inputmode="numeric" minlength="8" maxlength="12" autocomplete="current-password" required><div class="learner-form-actions"><button type="submit" class="learner-primary" id="loginLearnerSubmit">Inloggen</button><button type="button" class="learner-secondary" data-cancel-learner>Annuleren</button></div></form>
+  <div id="learnerSignedIn" class="learner-signed-in" hidden><strong>Je leerlingprofiel is actief.</strong><p>Antwoorden en zelf scores worden automatisch gesynchroniseerd. Gebruik je leerlingcode en pincode om op een ander apparaat verder te gaan.</p><button type="button" class="learner-secondary" id="signOutLearner">Uitloggen</button><button type="button" class="learner-secondary" id="deleteLearnerAccount">Leerlingprofiel definitief verwijderen</button></div>
+  <div id="learnerCodeNotice" class="learner-code-notice" hidden><strong>Bewaar je leerlingcode</strong><p>Deze code wordt alleen bij het aanmaken getoond. Bewaar hem samen met je pincode.</p><code id="createdLearnerCode"></code><button type="button" class="learner-secondary" id="copyLearnerCode">Kopieer code</button></div>
+  <p id="learnerAccountStatus" class="learner-account-status" role="status" aria-live="polite">Je kunt ook zonder profiel blijven oefenen. Je voortgang blijft dan op dit apparaat.</p>
+ </section>
  <section class="exam-filters bs-panel" aria-labelledby="filtersTitle">
   <h2 id="filtersTitle">Selecteer je oefenstof</h2>
   <p class="filter-intro">Combineer filters. De contextnavigatie en de vragen binnen iedere context worden direct aangepast.</p>
@@ -195,8 +219,13 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 
 </main>
 <footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Examenoefenen · Havo en vwo 2023–2026</span><span>Gebruiksstatistieken zonder cookies of bezoekersidentificatie.</span></div></footer>
-<script>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
 "use strict";
+const supabase=createClient("https://xhlkjruauimxrjyvqiac.supabase.co","sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",{auth:{storageKey:"bioscope-learner-auth",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+let learnerSession=false,learnerUserId=null,learnerSyncTimers=new Map(),learnerActivationToken=0,learnerAuthFlowBusy=false;
+let learnerPendingStorageFailed=false;
+function saveLearnerPending(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{learnerPendingStorageFailed=true;return false;}}
 const DATA_FILE = "exam-data/bioscope-examenoefenen.json";
 const $ = id => document.getElementById(id);
 const state = {
@@ -444,7 +473,7 @@ function scrollToContextStart(){
  const top=stage.getBoundingClientRect().top+window.scrollY-18;
  window.scrollTo({top:Math.max(0,top),behavior:"smooth"});
 }
-function saveAnswer(id,value){state.answers[id]=value;writeStore("bioScopeExamAnswersV3",state.answers);}
+function saveAnswer(id,value){state.answers[id]=value;writeStore("bioScopeExamAnswersV3",state.answers);queueLearnerProgressSync(id);}
 function setFeedback(q,card){
   const feedback=card.querySelector("[data-feedback]");if(!feedback)return;
   if(q.scoreOverride?.award==="always"){
@@ -496,7 +525,7 @@ function bindQuestionControls(group){
   const modelButton=card.querySelector("[data-show-model]");
   modelButton.addEventListener("click",()=>{
    if(!questionAnswered(q))return;
-   state.revealed[q.id]=!state.revealed[q.id];writeStore("bioScopeExamRevealedV3",state.revealed);updateModelButton(q,card);
+   state.revealed[q.id]=!state.revealed[q.id];writeStore("bioScopeExamRevealedV3",state.revealed);queueLearnerProgressSync(q.id);updateModelButton(q,card);
   });
   const score=card.querySelector("[data-score]");
   if(score)score.addEventListener("change",()=>{
@@ -506,10 +535,54 @@ function bindQuestionControls(group){
     if(!Number.isInteger(number)||number<0||number>Number(q.maxPoints||0)){score.value=state.scores[q.id]??"";return;}
     state.scores[q.id]=number;
    }
-   writeStore("bioScopeExamScoresV3",state.scores);updateProgress();
+   writeStore("bioScopeExamScoresV3",state.scores);queueLearnerProgressSync(q.id);updateProgress();
   });
  }
 }
+
+function learnerStatus(message,isError=false){const el=$("learnerAccountStatus");el.textContent=message;el.classList.toggle("error",isError);}
+function setLearnerForm(mode){$("createLearnerForm").hidden=mode!=="create";$("loginLearnerForm").hidden=mode!=="login";$("learnerAccountActions").hidden=Boolean(mode)||learnerSession;}
+function updateLearnerAccountUI(){$("learnerAccountActions").hidden=learnerSession;$("learnerSignedIn").hidden=!learnerSession;if(learnerSession)setLearnerForm("");}
+function hasLocalQuestionProgress(id){return Object.prototype.hasOwnProperty.call(state.answers,id)||Object.prototype.hasOwnProperty.call(state.scores,id)||Object.prototype.hasOwnProperty.call(state.revealed,id);}
+function queueLearnerProgressSync(questionId){if(!learnerSession||!learnerUserId)return;const scheduledUserId=learnerUserId;const pendingKey="bioscopeLearnerPending:"+scheduledUserId;const queuedRow={user_id:scheduledUserId,question_id:questionId,answer:state.answers[questionId]||{},self_score:Number.isInteger(state.scores[questionId])?state.scores[questionId]:null,answer_model_revealed:Boolean(state.revealed[questionId]),updated_at:new Date().toISOString()};let pending={};let pendingReadable=true;try{pending=JSON.parse(localStorage.getItem(pendingKey)||"{}")||{};}catch{learnerPendingStorageFailed=true;pendingReadable=false;}if(pendingReadable){pending[questionId]=queuedRow;saveLearnerPending(pendingKey,pending);}clearTimeout(learnerSyncTimers.get(questionId));learnerSyncTimers.set(questionId,setTimeout(()=>{learnerSyncTimers.delete(questionId);if(!learnerSession||learnerUserId!==scheduledUserId)return;persistLearnerQuestion(questionId);},500));}
+function readLearnerPending(){try{return JSON.parse(localStorage.getItem("bioscopeLearnerPending:"+learnerUserId)||"{}")||{};}catch{learnerPendingStorageFailed=true;return {};}}
+function writeLearnerPending(value){if(learnerUserId)saveLearnerPending("bioscopeLearnerPending:"+learnerUserId,value);}
+const learnerPersistChains=new Map();function persistLearnerQuestion(questionId){if(!learnerSession||!learnerUserId)return Promise.resolve();const targetUserId=learnerUserId;const row={user_id:targetUserId,question_id:questionId,answer:state.answers[questionId]||{},self_score:Number.isInteger(state.scores[questionId])?state.scores[questionId]:null,answer_model_revealed:Boolean(state.revealed[questionId]),updated_at:new Date().toISOString()};const previous=learnerPersistChains.get(questionId)||Promise.resolve();const current=previous.catch(()=>{}).then(async()=>{if(!learnerSession||learnerUserId!==targetUserId)return false;const pendingKey="bioscopeLearnerPending:"+targetUserId;let pending={};let pendingReadable=true;try{pending=JSON.parse(localStorage.getItem(pendingKey)||"{}")||{};}catch{learnerPendingStorageFailed=true;pendingReadable=false;}if(pendingReadable)pending[questionId]=row;const pendingStored=pendingReadable&&saveLearnerPending(pendingKey,pending);const {error}=await supabase.from("bioscope_learner_progress").upsert(row,{onConflict:"user_id,question_id"});if(!learnerSession||learnerUserId!==targetUserId)return false;if(error){learnerStatus(pendingStored?"Je voortgang is lokaal bewaard en wordt later opnieuw gesynchroniseerd.":"Online opslaan is mislukt en de lokale opslag is niet beschikbaar. Laat deze pagina open en probeer opnieuw.",true);return false;}let latest={};try{latest=JSON.parse(localStorage.getItem(pendingKey)||"{}")||{};}catch{learnerPendingStorageFailed=true;}if(latest[questionId]?.updated_at===row.updated_at){delete latest[questionId];saveLearnerPending(pendingKey,latest);}return true;});learnerPersistChains.set(questionId,current);return current.finally(()=>{if(learnerPersistChains.get(questionId)===current)learnerPersistChains.delete(questionId);});}
+function clearLocalPracticeState(){state.answers={};state.scores={};state.revealed={};writeStore("bioScopeExamAnswersV3",state.answers);writeStore("bioScopeExamScoresV3",state.scores);writeStore("bioScopeExamRevealedV3",state.revealed);}
+const learnerRestoreInFlight=new Map();
+const learnerRestoreRetryRequested=new Set();
+function restoreLearnerProgress(requestRetry=false){
+ if(!learnerSession||!learnerUserId)return Promise.resolve();
+ const restoringUserId=learnerUserId;
+ const existing=learnerRestoreInFlight.get(restoringUserId);
+ if(existing){if(requestRetry)learnerRestoreRetryRequested.add(restoringUserId);return existing;}
+ const current=restoreLearnerProgressForUser(restoringUserId);
+ learnerRestoreInFlight.set(restoringUserId,current);
+ return current.finally(()=>{
+  if(learnerRestoreInFlight.get(restoringUserId)!==current)return;
+  learnerRestoreInFlight.delete(restoringUserId);
+  if(learnerRestoreRetryRequested.delete(restoringUserId)&&learnerSession&&learnerUserId===restoringUserId){
+   restoreLearnerProgress().catch(()=>learnerStatus("Je voortgang kon na herstel van de verbinding niet worden gesynchroniseerd. Probeer opnieuw.",true));
+  }
+ });
+}
+async function restoreLearnerProgressForUser(restoringUserId){if(!learnerSession||learnerUserId!==restoringUserId)return;learnerPendingStorageFailed=false;const isSameSession=()=>learnerSession&&learnerUserId===restoringUserId;learnerStatus("Voortgang ophalen…");const {data:rows,error}=await supabase.from("bioscope_learner_progress").select("question_id,answer,self_score,answer_model_revealed,updated_at").eq("user_id",restoringUserId);if(!isSameSession())return;const pending=readLearnerPending();if(error){for(const [id,row] of Object.entries(pending)){if(!isSameSession())return;state.answers[id]=row.answer||{};if(row.self_score===null||row.self_score===undefined)delete state.scores[id];else state.scores[id]=Number(row.self_score);if(row.answer_model_revealed)state.revealed[id]=true;else delete state.revealed[id];}if(!isSameSession())return;writeStore("bioScopeExamAnswersV3",state.answers);writeStore("bioScopeExamScoresV3",state.scores);writeStore("bioScopeExamRevealedV3",state.revealed);render();learnerStatus(learnerPendingStorageFailed?"Cloudvoortgang is niet bereikbaar en de lokale offlineopslag kon niet worden gelezen. Laat deze pagina open en probeer opnieuw.":"Cloudvoortgang is tijdelijk niet bereikbaar. Je lokaal bewaarde antwoorden zijn hersteld en worden opnieuw gesynchroniseerd zodra de verbinding terugkomt.",true);return;}const cloudRowsById=new Map((rows||[]).map(row=>[row.question_id,row]));let pendingSyncFailed=false;for(const [id,row] of Object.entries(pending)){if(!isSameSession())return;const cloudRow=cloudRowsById.get(id);const pendingUpdatedAt=Date.parse(row.updated_at||"");const cloudUpdatedAt=Date.parse(cloudRow?.updated_at||"");const cloudIsNewer=Number.isFinite(pendingUpdatedAt)&&Number.isFinite(cloudUpdatedAt)&&cloudUpdatedAt>pendingUpdatedAt;if(cloudRow&&(cloudIsNewer||(JSON.stringify(cloudRow.answer||{})===JSON.stringify(row.answer||{})&&(cloudRow.self_score??null)===(row.self_score??null)&&Boolean(cloudRow.answer_model_revealed)===Boolean(row.answer_model_revealed)))){delete pending[id];saveLearnerPending("bioscopeLearnerPending:"+restoringUserId,pending);continue;}state.answers[id]=row.answer||{};if(row.self_score===null||row.self_score===undefined)delete state.scores[id];else state.scores[id]=Number(row.self_score);if(row.answer_model_revealed)state.revealed[id]=true;else delete state.revealed[id];const synced=await persistLearnerQuestion(id);if(!isSameSession())return;if(synced!==true)pendingSyncFailed=true;}for(const row of rows||[]){if(!isSameSession())return;if(Object.prototype.hasOwnProperty.call(pending,row.question_id))continue;state.answers[row.question_id]=row.answer||{};if(row.self_score===null||row.self_score===undefined)delete state.scores[row.question_id];else state.scores[row.question_id]=Number(row.self_score);if(row.answer_model_revealed)state.revealed[row.question_id]=true;else delete state.revealed[row.question_id];}if(!isSameSession())return;writeStore("bioScopeExamAnswersV3",state.answers);writeStore("bioScopeExamScoresV3",state.scores);writeStore("bioScopeExamRevealedV3",state.revealed);render();learnerStatus(learnerPendingStorageFailed?"De lokale opslag voor je offline voortgang is niet beschikbaar. Je online voortgang is wel opgehaald; blijf online en probeer later opnieuw.":pendingSyncFailed?"Je voortgang is lokaal bewaard, maar een deel kon nog niet worden gesynchroniseerd. Probeer later opnieuw.":"Je voortgang is gesynchroniseerd. Je kunt op een ander apparaat verdergaan met je leerlingcode en pincode.",pendingSyncFailed||learnerPendingStorageFailed);}
+window.addEventListener("online",()=>{if(!learnerSession||!learnerUserId)return;restoreLearnerProgress(true).catch(()=>learnerStatus("Je voortgang kon na herstel van de verbinding niet worden gesynchroniseerd. Probeer opnieuw.",true));});
+function saveGuestPracticeState(){try{localStorage.setItem("bioscopeLearnerGuestBackupV1",JSON.stringify({answers:state.answers,scores:state.scores,revealed:state.revealed}));}catch{}}
+function restoreGuestPracticeState(){try{const saved=JSON.parse(localStorage.getItem("bioscopeLearnerGuestBackupV1")||"null");if(!saved)return;state.answers=saved.answers||{};state.scores=saved.scores||{};state.revealed=saved.revealed||{};writeStore("bioScopeExamAnswersV3",state.answers);writeStore("bioScopeExamScoresV3",state.scores);writeStore("bioScopeExamRevealedV3",state.revealed);}catch{}}
+async function activateLearnerSession(preserveGuest=false){const activationToken=++learnerActivationToken;const {data:{user},error}=await supabase.auth.getUser();if(activationToken!==learnerActivationToken)return false;if(error||!user||user.is_anonymous){learnerSession=false;learnerUserId=null;updateLearnerAccountUI();return false;}const {data:profile,error:profileError}=await supabase.from("bioscope_learner_profiles").select("user_id").eq("user_id",user.id).maybeSingle();if(activationToken!==learnerActivationToken)return false;if(profileError||!profile){learnerSession=false;learnerUserId=null;updateLearnerAccountUI();return false;}if(preserveGuest)saveGuestPracticeState();learnerSession=true;learnerUserId=user.id;clearLocalPracticeState();updateLearnerAccountUI();await restoreLearnerProgress();return activationToken===learnerActivationToken&&learnerSession&&learnerUserId===user.id;}
+async function initializeLearnerAccount(){const {data:{session}}=await supabase.auth.getSession();if(session){const active=await activateLearnerSession();if(!active)learnerStatus("Er is een andere BioScope-aanmelding actief. De leerlingvoortgang blijft gescheiden van docentaccounts.");}}
+async function mergeGuestPracticeIntoLearner(){const mergeUserId=learnerUserId;let saved;try{saved=JSON.parse(localStorage.getItem("bioscopeLearnerGuestBackupV1")||"null");}catch{return false;}if(!saved)return true;const ids=new Set([...Object.keys(saved.answers||{}),...Object.keys(saved.scores||{}),...Object.keys(saved.revealed||{})]);let syncFailed=false;for(const id of ids){if(!learnerSession||learnerUserId!==mergeUserId)return false;if(Object.prototype.hasOwnProperty.call(saved.answers||{},id))state.answers[id]=saved.answers[id];if(Object.prototype.hasOwnProperty.call(saved.scores||{},id))state.scores[id]=saved.scores[id];if(Object.prototype.hasOwnProperty.call(saved.revealed||{},id))state.revealed[id]=saved.revealed[id];const synced=await persistLearnerQuestion(id);if(!learnerSession||learnerUserId!==mergeUserId)return false;if(synced!==true)syncFailed=true;}writeStore("bioScopeExamAnswersV3",state.answers);writeStore("bioScopeExamScoresV3",state.scores);writeStore("bioScopeExamRevealedV3",state.revealed);render();return !syncFailed;}
+async function signInLearner(code,pin,preserveGuest=false){if(learnerAuthFlowBusy)throw new Error("Er loopt al een aanmeldpoging. Wacht even en probeer opnieuw.");learnerAuthFlowBusy=true;try{const {data,error}=await supabase.functions.invoke("bioscope-learner-login",{body:{code,pin}});if(error){const status=Number(error.context?.status||0);if(status===429)throw new Error("Te veel aanmeldpogingen vanaf deze verbinding voor deze leerlingcode. Probeer over 15 minuten opnieuw.");if(status>=500)throw new Error("Inloggen is tijdelijk niet beschikbaar. Probeer het later opnieuw.");throw new Error("Leerlingcode of pincode is niet juist.");}if(!data?.access_token||!data?.refresh_token)throw new Error("Leerlingcode of pincode is niet juist.");const {error:sessionError}=await supabase.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});if(sessionError)throw new Error("Leerlingcode of pincode is niet juist.");const activationBefore=learnerActivationToken;if(!await activateLearnerSession(preserveGuest)){if(learnerActivationToken===activationBefore+1)await supabase.auth.signOut({scope:"local"});throw new Error("Dit account is geen leerlingprofiel of de aanmelding is ondertussen gewijzigd.");}if(preserveGuest){const signedInUserId=learnerUserId;const merged=await mergeGuestPracticeIntoLearner();if(!learnerSession||learnerUserId!==signedInUserId)return;if(!merged)learnerStatus("Je gastvoortgang is overgenomen en lokaal bewaard, maar een deel kon nog niet online worden gesynchroniseerd. Probeer later opnieuw.",true);}}finally{learnerAuthFlowBusy=false;}}
+$("showCreateLearner").addEventListener("click",()=>setLearnerForm("create"));
+$("showLoginLearner").addEventListener("click",()=>setLearnerForm("login"));
+document.querySelectorAll("[data-cancel-learner]").forEach(button=>button.addEventListener("click",()=>setLearnerForm("")));
+$("createLearnerForm").addEventListener("submit",async event=>{event.preventDefault();const pin=$("createLearnerPin").value,confirm=$("confirmLearnerPin").value,button=$("createLearnerSubmit");if(pin!==confirm){learnerStatus("De pincodes zijn niet gelijk.",true);return;}button.disabled=true;learnerStatus("Leerlingprofiel aanmaken…");let createdCode="";try{const {data,error}=await supabase.functions.invoke("bioscope-learner-accounts",{body:{pin}});if(error||!data?.learner_code)throw new Error(data?.error||error?.message||"Het profiel kon niet worden aangemaakt.");createdCode=data.learner_code;$("createdLearnerCode").textContent=createdCode;$("learnerCodeNotice").hidden=false;$("createLearnerForm").reset();learnerStatus("Profiel aangemaakt. Bewaar je leerlingcode nu; deze wordt later niet opnieuw getoond.");await signInLearner(createdCode,pin,true);}catch(error){learnerStatus(createdCode?"Het profiel is aangemaakt. Bewaar de leerlingcode die nu wordt getoond. Automatisch inloggen lukte niet; probeer in te loggen met je code en pincode.":(error.message||"Het profiel kon niet worden aangemaakt."),true);}finally{button.disabled=false;}});
+$("loginLearnerForm").addEventListener("submit",async event=>{event.preventDefault();const code=$("loginLearnerCode").value.trim().toUpperCase().replace(/\s/g,""),pin=$("loginLearnerPin").value,button=$("loginLearnerSubmit");if(!/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{10}$/.test(code)){learnerStatus("Controleer de leerlingcode. Deze bestaat uit 10 letters en cijfers.",true);return;}button.disabled=true;learnerStatus("Inloggen…");try{await signInLearner(code,pin);$("loginLearnerForm").reset();}catch(error){learnerStatus(error.message||"Inloggen is niet gelukt.",true);}finally{button.disabled=false;}});
+$("signOutLearner").addEventListener("click",async()=>{const signingOutId=learnerUserId;const button=$("signOutLearner");button.disabled=true;learnerStatus("Uitloggen…");try{for(const timer of learnerSyncTimers.values())clearTimeout(timer);learnerSyncTimers.clear();await Promise.all([...learnerPersistChains.values()].map(chain=>chain.catch(()=>{})));if(!learnerSession||learnerUserId!==signingOutId)throw new Error("Je leerlingprofiel is ondertussen gewijzigd. Probeer het opnieuw.");const {error}=await supabase.auth.signOut({scope:"local"});if(error)throw error;learnerSession=false;learnerUserId=null;clearLocalPracticeState();restoreGuestPracticeState();$("learnerCodeNotice").hidden=true;updateLearnerAccountUI();learnerStatus("Je bent uitgelogd. Je profielvoortgang blijft online bewaard; je lokale gastvoortgang is hersteld.");}catch(error){learnerStatus(error.message||"Uitloggen is niet gelukt.",true);}finally{button.disabled=false;}});
+$("deleteLearnerAccount").addEventListener("click",async()=>{if(!window.confirm("Weet je zeker dat je je leerlingprofiel en alle online opgeslagen voortgang definitief wilt verwijderen? Dit kan niet ongedaan worden gemaakt."))return;const button=$("deleteLearnerAccount");button.disabled=true;learnerStatus("Leerlingprofiel verwijderen…");const deletedId=learnerUserId;try{for(const timer of learnerSyncTimers.values())clearTimeout(timer);learnerSyncTimers.clear();await Promise.all([...learnerPersistChains.values()].map(chain=>chain.catch(()=>{})));if(!learnerSession||learnerUserId!==deletedId)throw new Error("Je leerlingprofiel is ondertussen gewijzigd. Probeer het opnieuw.");const {data,error}=await supabase.functions.invoke("bioscope-delete-learner-account");if(error||data?.deleted!==true)throw new Error(data?.error||error?.message||"Het profiel kon niet worden verwijderd.");try{await supabase.auth.signOut({scope:"local"});}catch{}if(deletedId){try{localStorage.removeItem("bioscopeLearnerPending:"+deletedId);}catch{}}learnerSession=false;learnerUserId=null;clearLocalPracticeState();restoreGuestPracticeState();$("learnerCodeNotice").hidden=true;updateLearnerAccountUI();learnerStatus("Je leerlingprofiel en de bijbehorende online voortgang zijn definitief verwijderd.");}catch(error){learnerStatus(error.message||"Het profiel kon niet worden verwijderd.",true);}finally{button.disabled=false;}});
+$("copyLearnerCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("createdLearnerCode").textContent);learnerStatus("Leerlingcode gekopieerd. Bewaar hem op een veilige plek.");}catch{learnerStatus("Kopiëren is niet gelukt. Noteer de code handmatig.",true);}});
+
 function onFilterChange(){state.currentIndex=0;applyFilters();}
 async function loadDataset(){
  try{
@@ -573,7 +646,21 @@ window.BioScopeExam={
  isQuestionAnswered:(question)=>questionAnswered(question),
  getFilteredGroups:()=>state.filteredGroups.map(group=>({id:group.id,examId:group.examId,title:group.context.title,contextFragmentCount:(group.context.fragments||[]).length,questionIds:group.questions.map(q=>q.id),questionNumbers:group.questions.map(q=>q.number),questionImageCounts:group.questions.map(q=>(q.questionImages||[]).length),types:group.questions.map(q=>q.interactionType),themes:group.questions.map(q=>q.classification.theme),concepts:group.questions.map(q=>q.classification.concept),sourcePages:group.context.source_pages||[]}))
 };
-loadDataset();
+supabase.auth.onAuthStateChange((event)=>{
+ if(event!=="SIGNED_OUT"||!learnerSession)return;
+ ++learnerActivationToken;
+ for(const timer of learnerSyncTimers.values())clearTimeout(timer);
+ learnerSyncTimers.clear();
+ learnerSession=false;
+ learnerUserId=null;
+ clearLocalPracticeState();
+ restoreGuestPracticeState();
+ $("learnerCodeNotice").hidden=true;
+ updateLearnerAccountUI();
+ learnerStatus("Je leerlingaanmelding is beëindigd. Log opnieuw in om je voortgang te synchroniseren.",true);
+});
+async function startLearnerPractice(){await initializeLearnerAccount();await loadDataset();}
+startLearnerPractice();
 </script>
 <script type="module" src="./assets/site-analytics.js"></script>
 </body>
