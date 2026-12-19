@@ -1490,7 +1490,9 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
         self.assertNotIn("question-analysis/image-options", main_py)
         self.assertNotIn("detect_visual_answer_options", main_py)
         self.assertIn('exam = STORE.get_exam(exam_id)\n    if not exam:', main_py)
-        self.assertIn('"cv_aanvulling": {"snippets": supplement_snippets}', main_py)
+        self.assertIn('"snippets": supplement_snippets', main_py)
+        self.assertIn('"visually_merged_question_numbers": sorted(merged_numbers)', main_py)
+        self.assertIn('"merge_failed_question_numbers": sorted(merge_failed_numbers)', main_py)
         self.assertIn("Snippets uit de CV-aanvulling", app_js)
         self.assertIn("result.cv_aanvulling?.snippets", app_js)
 
