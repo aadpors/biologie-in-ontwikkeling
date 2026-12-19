@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Render official correction-scheme snippets for eligible published open questions.
+
+Usage:
+  python scripts/render-published-cv-snippets.py <synced-data-root> <dataset.json>
+
+Files use the established cv-{level}{year}t{period}-open-{number}.jpg naming scheme.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+import fitz
+
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "exam-snippets"
+OUT.mkdir(parents=True, exist_ok=True)
+
+
+def page_lines(page):
+    lines = []
+    for block in page.get_text("dict").get("blocks", []):
+        for line in block.get("lines", []):
+            spans = line.get("spans", [])
+            text = " ".join(span.get("text", "") for span in spans).strip()
+            if text:
+                lines.append({
+                    "text": text,
+                    "x0": min(span["bbox"][0] for span in spans),
+                    "y0": min(span["bbox"][1] for span in spans),
+                    "size": max(span.get("size", 0) for span in spans),
+                })
+    return sorted(lines, key=lambda item: (round(item["y0"], 1), item["x0"]))
+
+
+def heading_at(lines, index, number=None):
+    line = lines[index]
+    text = re.sub(r"\s+", " ", line["text"]).strip()
+    combined = r"(?:maximumscore\b|[A-F](?:\s+\d\b)?(?=\s*$))"
+    if number is not None:
+        if re.match(rf"^{number}\s+{combined}", text, re.I):
+            return True
+        if text == str(number):
+            return any(
+                abs(other["y0"] - line["y0"]) < 14
+                and re.match(rf"^{combined}", re.sub(r"\s+", " ", other["text"]).strip(), re.I)
+                for other in lines if other is not line
+            )
+        return False
+    if re.match(rf"^\d{{1,2}}\s+{combined}", text, re.I):
+        return True
+    if re.fullmatch(r"\d{1,2}", text):
+        return any(
+            abs(other["y0"] - line["y0"]) < 14
+            and re.match(rf"^{combined}", re.sub(r"\s+", " ", other["text"]).strip(), re.I)
+            for other in lines if other is not line
+        )
+    return False
+
+
+def render_question(pdf_path, number, output):
+    with fitz.open(pdf_path) as document:
+        for page_index, page in enumerate(document):
+            lines = page_lines(page)
+            matches = [
+                index for index in range(len(lines))
+                if heading_at(lines, index, number)
+            ]
+            if not matches:
+                continue
+
+            heading = lines[matches[0]]
+            following = [
+                line for index, line in enumerate(lines)
+                if line["y0"] > heading["y0"] + 3 and heading_at(lines, index)
+            ]
+            next_topic = [
+                line for line in lines
+                if line["y0"] > heading["y0"] + 3
+                and line["size"] >= 13.5
+                and len(line["text"]) < 100
+                and line["text"].strip() not in {"•", "●", "▪", "◦", "-", "–", "—"}
+                and not re.fullmatch(r"\d{1,2}", line["text"].strip())
+                and not re.match(r"^\d{1,2}\s+", line["text"])
+                and not re.match(r"^(?:maximumscore|antwoord|scores)\b", line["text"], re.I)
+            ]
+            top = max(0, heading["y0"] - 8)
+            boundaries = [line["y0"] for line in following + next_topic]
+            bottom = min(
+                page.rect.height - 80,
+                min(boundaries, default=page.rect.height - 80) - 5
+            )
+            bottom = max(top + 35, bottom)
+
+            target = OUT / output
+            page.get_pixmap(
+                matrix=fitz.Matrix(2.0, 2.0),
+                clip=fitz.Rect(0, top, page.rect.width, bottom),
+                alpha=False
+            ).save(target)
+            if not target.is_file() or target.stat().st_size < 1000:
+                raise RuntimeError(f"Generated CV snippet is empty: {target}")
+            print(
+                f"Rendered {output} from {pdf_path.name}, "
+                f"page {page_index + 1}, question {number}"
+            )
+            return
+
+    raise RuntimeError(
+        f"Could not locate question {number} in {pdf_path}; "
+        "refusing to publish an incorrect snippet."
+    )
+
+
+def main():
+    if len(sys.argv) != 3:
+        raise SystemExit(
+            "Usage: python scripts/render-published-cv-snippets.py "
+            "<synced-data-root> <dataset.json>"
+        )
+
+    source_root = Path(sys.argv[1]).resolve()
+    dataset_path = Path(sys.argv[2]).resolve()
+    dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
+    exams = {exam["examId"]: exam for exam in dataset["exams"]}
+
+    eligible = []
+    for question in dataset["questions"]:
+        if question.get("interactionType") != "open":
+            continue
+
+        exam = exams[question["examId"]]
+        documents = exam.get("sourceDocuments", [])
+        if any(document.get("type") == "uitwerkbijlage" for document in documents):
+            continue
+
+        correction = next(
+            (
+                document for document in documents
+                if document.get("type") == "correctievoorschrift"
+            ),
+            None
+        )
+        if not correction or not correction.get("filename") or not exam.get("examKey"):
+            raise RuntimeError(
+                f"{question['id']}: published open question has no source correction scheme."
+            )
+
+        prefix = "ha" if question["level"] == "havo" else "vw"
+        year = str(question["year"])[-2:]
+        output = (
+            f"cv-{prefix}{year}t{question['period']}-open-"
+            f"{int(question['number'])}.jpg"
+        )
+        pdf_path = (
+            source_root
+            / "exams"
+            / exam["examKey"]
+            / "sources"
+            / correction["filename"]
+        )
+        if not pdf_path.is_file():
+            raise FileNotFoundError(
+                f"{question['id']}: official correction scheme not found: {pdf_path}"
+            )
+        eligible.append((question, pdf_path, output))
+
+    outputs = [output for _, _, output in eligible]
+    if len(outputs) != len(set(outputs)):
+        raise RuntimeError("Two eligible questions resolve to the same CV snippet filename.")
+
+    for question, pdf_path, output in eligible:
+        render_question(pdf_path, int(question["number"]), output)
+
+    missing = [output for output in outputs if not (OUT / output).is_file()]
+    if missing:
+        raise RuntimeError(
+            f"CV snippet generation incomplete; missing: {missing[:20]}"
+        )
+
+    print(
+        f"Published answer-model snippets complete: "
+        f"{len(eligible)} eligible open questions; {len(missing)} missing."
+    )
+
+
+if __name__ == "__main__":
+    main()
