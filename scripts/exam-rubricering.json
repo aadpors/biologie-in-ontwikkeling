@@ -4148,7 +4148,7 @@
   {
     "id": "vw21t2-1",
     "theme": "Regeling en homeostase",
-    "concept": "Zelfregulatie van het organisme",
+    "concept": "Hormonale regulatie",
     "end": "O2 · Zelfregulatie van het organisme",
     "source": "historical-curated-rubric",
     "reviewed": true
@@ -4171,9 +4171,9 @@
   },
   {
     "id": "vw21t2-4",
-    "theme": "Regeling en homeostase",
-    "concept": "Hormonale regulatie",
-    "end": "O2 · Zelfregulatie van het organisme",
+    "theme": "Erfelijkheid en cellen",
+    "concept": "Eiwitsynthese",
+    "end": "M1 · Eiwitsynthese",
     "source": "historical-curated-rubric",
     "reviewed": true
   },
@@ -4195,9 +4195,9 @@
   },
   {
     "id": "vw21t2-7",
-    "theme": "Regeling en homeostase",
-    "concept": "Hormonale regulatie",
-    "end": "O2 · Zelfregulatie van het organisme",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Reproductie van het organisme",
+    "end": "M7 · Reproductie van het organisme",
     "source": "historical-curated-rubric",
     "reviewed": true
   },
@@ -4220,8 +4220,8 @@
   {
     "id": "vw21t2-10",
     "theme": "Ecologie en ecosystemen",
-    "concept": "Interactie in ecosystemen",
-    "end": "P3 · Interactie in ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "P1 · Regulatie van ecosystemen",
     "source": "historical-curated-rubric",
     "reviewed": true
   },
@@ -4235,24 +4235,24 @@
   },
   {
     "id": "vw21t2-12",
-    "theme": "Ecologie en ecosystemen",
-    "concept": "Interactie in ecosystemen",
-    "end": "P3 · Interactie in ecosystemen",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "O3 · Afweer van het organisme",
     "source": "historical-curated-rubric",
     "reviewed": true
   },
   {
     "id": "vw21t2-13",
     "theme": "Ecologie en ecosystemen",
-    "concept": "Interactie in ecosystemen",
-    "end": "P3 · Interactie in ecosystemen",
+    "concept": "Ecologisch denken",
+    "end": "A12 · Ecologisch denken",
     "source": "historical-curated-rubric",
     "reviewed": true
   },
   {
     "id": "vw21t2-14",
     "theme": "Stofwisseling en transport",
-    "concept": "Stofwisseling van het organisme",
+    "concept": "Transport",
     "end": "O1 · Stofwisseling van het organisme",
     "source": "historical-curated-rubric",
     "reviewed": true
@@ -4284,16 +4284,16 @@
   {
     "id": "vw21t2-18",
     "theme": "Erfelijkheid en cellen",
-    "concept": "Eiwitsynthese",
+    "concept": "DNA",
     "end": "M1 · Eiwitsynthese",
     "source": "historical-curated-rubric",
     "reviewed": true
   },
   {
     "id": "vw21t2-19",
-    "theme": "Stofwisseling en transport",
-    "concept": "Stofwisseling van het organisme",
-    "end": "O1 · Stofwisseling van het organisme",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken",
     "source": "historical-curated-rubric",
     "reviewed": true
   },
@@ -4371,9 +4371,9 @@
   },
   {
     "id": "vw21t2-29",
-    "theme": "Erfelijkheid en voortplanting",
-    "concept": "Erfelijke eigenschap",
-    "end": "M7 · Reproductie van het organisme",
+    "theme": "Erfelijkheid en cellen",
+    "concept": "Genexpressie",
+    "end": "M3 · Zelforganisatie van cellen",
     "source": "historical-curated-rubric",
     "reviewed": true
   },
@@ -4395,9 +4395,9 @@
   },
   {
     "id": "vw21t2-32",
-    "theme": "Stofwisseling en transport",
-    "concept": "Stofwisseling van het organisme",
-    "end": "O1 · Stofwisseling van het organisme",
+    "theme": "Regeling en homeostase",
+    "concept": "Neurale regulatie",
+    "end": "O2 · Zelfregulatie van het organisme",
     "source": "historical-curated-rubric",
     "reviewed": true
   },
@@ -4427,32 +4427,32 @@
   },
   {
     "id": "vw21t2-36",
-    "theme": "Cellen en celprocessen",
-    "concept": "Zelforganisatie van cellen",
-    "end": "M3 · Zelforganisatie van cellen",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken",
     "source": "historical-curated-rubric",
     "reviewed": true
   },
   {
     "id": "vw21t2-37",
-    "theme": "Cellen en celprocessen",
-    "concept": "Zelforganisatie van cellen",
-    "end": "M3 · Zelforganisatie van cellen",
+    "theme": "Erfelijkheid en cellen",
+    "concept": "DNA",
+    "end": "M1 · Eiwitsynthese",
     "source": "historical-curated-rubric",
     "reviewed": true
   },
   {
     "id": "vw21t2-38",
-    "theme": "Cellen en celprocessen",
-    "concept": "Zelforganisatie van cellen",
-    "end": "M3 · Zelforganisatie van cellen",
+    "theme": "Afweer en bescherming",
+    "concept": "Afweer van het organisme",
+    "end": "O3 · Afweer van het organisme",
     "source": "historical-curated-rubric",
     "reviewed": true
   },
   {
     "id": "vw21t2-39",
-    "theme": "Cellen en celprocessen",
-    "concept": "Zelforganisatie van cellen",
+    "theme": "Erfelijkheid en cellen",
+    "concept": "Genexpressie",
     "end": "M3 · Zelforganisatie van cellen",
     "source": "historical-curated-rubric",
     "reviewed": true
