@@ -60,6 +60,23 @@ def heading_at(lines, index, number=None):
     return False
 
 
+def render_amendment(pdf_path, output):
+    with fitz.open(pdf_path) as document:
+        if not len(document):
+            raise RuntimeError(f"Correction-scheme amendment is empty: {pdf_path}")
+        page = document[0]
+        rect = fitz.Rect(0, 75, page.rect.width, page.rect.height - 72)
+        target = OUT / output
+        page.get_pixmap(
+            matrix=fitz.Matrix(2.0, 2.0),
+            clip=rect,
+            alpha=False
+        ).save(target)
+        if not target.is_file() or target.stat().st_size < 1000:
+            raise RuntimeError(f"Generated correction-scheme amendment is empty: {target}")
+        print(f"Rendered amendment {output} from {pdf_path.name}, page 1")
+
+
 def render_question(pdf_path, number, output):
     with fitz.open(pdf_path) as document:
         for page_index, page in enumerate(document):
@@ -165,14 +182,47 @@ def main():
             raise FileNotFoundError(
                 f"{question['id']}: official correction scheme not found: {pdf_path}"
             )
-        eligible.append((question, pdf_path, output))
+        amendment_pdf = None
+        if re.search(r"\\baanvulling\\b", question.get("answerText", ""), re.I):
+            amendment = next(
+                (
+                    document for document in documents
+                    if document.get("type") == "aanvulling_correctievoorschrift"
+                ),
+                None
+            )
+            if not amendment or not amendment.get("filename"):
+                raise RuntimeError(
+                    f"{question['id']}: answer text mentions a correction-scheme amendment, "
+                    "but its source PDF is missing."
+                )
+            amendment_pdf = (
+                source_root
+                / "exams"
+                / exam["examKey"]
+                / "sources"
+                / amendment["filename"]
+            )
+            if not amendment_pdf.is_file():
+                raise FileNotFoundError(
+                    f"{question['id']}: correction-scheme amendment not found: {amendment_pdf}"
+                )
 
-    outputs = [output for _, _, output in eligible]
+        eligible.append((question, pdf_path, output, amendment_pdf))
+
+    outputs = []
+    for _, _, output, amendment_pdf in eligible:
+        outputs.append(output)
+        if amendment_pdf:
+            outputs.append(output.removesuffix(".jpg") + "-amendment.jpg")
     if len(outputs) != len(set(outputs)):
         raise RuntimeError("Two eligible questions resolve to the same CV snippet filename.")
 
-    for question, pdf_path, output in eligible:
+    for question, pdf_path, output, amendment_pdf in eligible:
         render_question(pdf_path, int(question["number"]), output)
+        if amendment_pdf:
+            amendment_output = output.removesuffix(".jpg") + "-amendment.jpg"
+            render_amendment(amendment_pdf, amendment_output)
 
     missing = [output for output in outputs if not (OUT / output).is_file()]
     if missing:
