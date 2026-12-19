@@ -812,6 +812,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       "Een ingevuld antwoord omzeilt het verbod bij een examen met uitwerkbijlage");
     assert.equal(await worksheetCard.locator(".answer-model").count(), 0,
       "Bij een open vraag met uitwerkbijlage wordt geen OCR-tekst of snippet getoond");
+    await openQuestionById("havo-2024-t2-q03", "havo", 2024, 2);
 
     progress("Opslag en feedback voor meerkeuze/open vragen gecontroleerd.");
 
