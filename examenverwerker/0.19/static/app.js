@@ -1132,7 +1132,12 @@ async function renderSnippetsStage() {
             ${fragment.merge_failed ? '<p class="form-error">De oude opmerking kon niet veilig uit het bestaande CV-fragment worden verwijderd. De originele uitsnede en de aanvulling blijven afzonderlijk beschikbaar.</p>' : ''}
             ${(fragment.urls || []).map(url => `<img class="fragment-image" loading="lazy" src="${escapeHtml(url)}" alt="Afzonderlijke uitsnede uit de CV-aanvulling">`).join('')}
           </article>`).join('')}
-        ${(result.cv_aanvulling?.snippets || []).length ? '' : '<p class="muted">Geen beoordeelde fragmenten uit een afzonderlijke CV-aanvulling.</p>'}
+        ${(result.cv_aanvulling?.visually_merged_question_numbers || []).length ? `<p class="notice">De vervangende opmerkingen zijn in de definitieve CV-fragmenten opgenomen voor vraag ${result.cv_aanvulling.visually_merged_question_numbers.join(', ')}.</p>` : ''}
+        ${(result.cv_aanvulling?.snippets || []).length ? '' : (
+          (result.cv_aanvulling?.visually_merged_question_numbers || []).length
+            ? ''
+            : '<p class="muted">Geen afzonderlijke, beoordeelde aanvullingsfragmenten om los te tonen.</p>'
+        )}
       </section>
       <div class="review-actions">
         <button class="primary" id="saveSnippets" type="button">Controle opslaan</button>
