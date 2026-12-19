@@ -98,7 +98,7 @@ _REPLACEMENT_INTRO = re.compile(
 _REPLACEMENT_END = re.compile(
     r"(?im)^\s*(?:en\s*$|NB\b.*$|(?:VW|HA)-\d{3,4}\S*\s*$|Namens het College\b.*$)"
 )
-_COMMENT_HEADING = re.compile(r"(?im)^\s*opmerking(?:en)?\s*:?\s*$")
+_COMMENT_HEADING = re.compile(r"(?im)^\s*opmerking(?:en|\s*\(en\))?\s*:?\s*$")
 
 
 def extract_replacement_comments(supplement_text: str) -> str | None:
