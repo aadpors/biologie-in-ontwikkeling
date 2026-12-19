@@ -543,7 +543,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          printf 'BIOSCOPE_AUTH_SECRET_KEY=%s\\n' "$SECRET_KEY" > "$RUNNER_TEMP/bioscope-functions.env"
+          printf 'BIOSCOPE_AUTH_SECRET_KEY=%s\n' "$SECRET_KEY" > "$RUNNER_TEMP/bioscope-functions.env"
           supabase functions serve --env-file "$RUNNER_TEMP/bioscope-functions.env" > "$RUNNER_TEMP/bioscope-edge-runtime.log" 2>&1 &
           edge_pid=$!
           cleanup_edge() {
