@@ -521,20 +521,15 @@ jobs:
       - name: Start isolated local Supabase services without Edge Runtime
         run: |
           supabase start --exclude studio,mailpit,storage-api,realtime,imgproxy,logflare,vector,supavisor,postgres-meta,edge-runtime
-      - name: Export temporary local Supabase credentials for this job only
+      - name: Export local Supabase credentials for this job only
         shell: bash
         run: |
           set -euo pipefail
           eval "$(supabase status -o env)"
-          if [[ -z "${SECRET_KEY:-}" || "$SECRET_KEY" != sb_secret_* ]]; then
-            echo "The local Supabase CLI did not expose a secret API key required for the forwarded-IP Auth test." >&2
-            exit 1
-          fi
           {
             echo "API_URL=$API_URL"
             echo "ANON_KEY=$ANON_KEY"
             echo "SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
-            echo "SECRET_KEY=$SECRET_KEY"
           } >> "$GITHUB_ENV"
       - name: Test Auth, RLS ownership, role exclusions, data constraints and signup limits
         run: node tests/learner-profiles-supabase-e2e.mjs
@@ -542,6 +537,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          eval "$(supabase status -o env)"
+          if [[ -z "\${SECRET_KEY:-}" || "$SECRET_KEY" != sb_secret_* ]]; then
+            echo "The local Supabase CLI did not expose a secret API key required for the forwarded-IP Auth test." >&2
+            exit 1
+          fi
+          echo "::add-mask::$SECRET_KEY"
           umask 077
           printf 'BIOSCOPE_AUTH_SECRET_KEY=%s\n' "$SECRET_KEY" > "$RUNNER_TEMP/bioscope-functions.env"
           supabase functions serve --env-file "$RUNNER_TEMP/bioscope-functions.env" > "$RUNNER_TEMP/bioscope-edge-runtime.log" 2>&1 &
@@ -553,16 +554,20 @@ jobs:
           }
           trap cleanup_edge EXIT
           ready=0
-          for attempt in $(seq 1 30); do
-            if curl --silent --show-error --max-time 2 --output /dev/null "$API_URL/functions/v1/bioscope-learner-login"; then
+          for attempt in $(seq 1 60); do
+            response_code="$(curl --silent --show-error --max-time 2 --output /dev/null --write-out '%{http_code}' "$API_URL/functions/v1/bioscope-learner-login" || true)"
+            if [[ "$response_code" == "403" ]]; then
               ready=1
+              break
+            fi
+            if ! kill -0 "$edge_pid" 2>/dev/null; then
               break
             fi
             sleep 1
           done
           if [[ "$ready" != "1" ]] || ! kill -0 "$edge_pid" 2>/dev/null; then
             cat "$RUNNER_TEMP/bioscope-edge-runtime.log"
-            echo "The local Edge Runtime did not become ready." >&2
+            echo "The local Edge Function did not return its expected 403 origin response." >&2
             exit 1
           fi
           node tests/learner-profiles-edge-functions-e2e.mjs
