@@ -81,6 +81,7 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
                 "question_number": 1,
                 "question_type": "gesloten",
                 "closed_answer_form": phrase,
+                "closed_answer_number_range": "1-1",
                 "max_points": 2,
                 "options": [],
                 "reviewed": True,
@@ -116,6 +117,7 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
                 "closed_answer_options": ["juist", "onjuist"],
                 "closed_answer_options_reviewed": True,
                 "closed_answer_form": "juist / onjuist",
+                "closed_answer_number_range": "1-1",
                 "options": [],
                 "max_points": 2,
                 "reviewed": True,
@@ -135,6 +137,7 @@ class QuestionAnalysisRegressionTests(unittest.TestCase):
                 "question_number": 1,
                 "question_type": "gesloten",
                 "closed_answer_form": "stijgen / dalen",
+                "closed_answer_number_range": "1-1",
                 "options": [
                     {"letter": "A", "text": "stijgen"},
                     {"letter": "B", "text": "dalen"},

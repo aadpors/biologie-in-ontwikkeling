@@ -3388,10 +3388,10 @@ async function renderQuestionAnalysisStage() {
         host.hidden = false;
         host.innerHTML = `
           <div class="closed-answer-number-range">
-            <label>Nummerbereik (optioneel)
-              <input type="text" maxlength="9" inputmode="numeric" value="${escapeHtml(closedNumberRange)}" placeholder="Bijv. 1-4" data-closed-number-range="${questionNumber}" aria-label="Nummerbereik gesloten vraag ${questionNumber}">
+            <label>Nummerbereik (verplicht)
+              <input type="text" required maxlength="9" inputmode="numeric" value="${escapeHtml(closedNumberRange || '1-1')}" placeholder="Automatisch: 1-4" data-closed-number-range="${questionNumber}" aria-label="Verplicht nummerbereik gesloten vraag ${questionNumber}">
             </label>
-            <p class="muted">Vul dit alleen in als de gesloten vraag genummerde onderdelen bevat. Dit bereik staat los van de antwoordwaarden hieronder.</p>
+            <p class="muted">Wordt automatisch uit de vraagtekst of vraagafbeelding herkend. Bij één onderdeel wordt 1-1 ingevuld; pas alleen aan als de herkende nummering niet klopt.</p>
           </div>
           <div class="closed-answer-form-inline">
             <strong>Gesloten antwoordvorm:</strong>
@@ -3591,8 +3591,8 @@ async function renderQuestionAnalysisStage() {
         }
         if (type === 'gesloten') {
           const numberRange = String(closedAnswerNumberRangeState.get(number) || '').trim();
-          if (numberRange && !parseClosedNumberRange(numberRange)) {
-            issues.push(`vraag ${number}: ongeldig nummerbereik (gebruik bijvoorbeeld 1-4)`);
+          if (!parseClosedNumberRange(numberRange)) {
+            issues.push(`vraag ${number}: verplicht nummerbereik ontbreekt of is ongeldig (gebruik bijvoorbeeld 1-4)`);
           }
           const values = closedAnswerOptionState.get(number) || [];
           if (values.length < 2) {
@@ -3646,7 +3646,9 @@ async function renderQuestionAnalysisStage() {
             closedAnswerReviewState.delete(number);
           }
           if (input.value === 'gesloten' && !closedAnswerNumberRangeState.has(number)) {
-            closedAnswerNumberRangeState.set(number, '');
+            // Een gesloten vraag heeft altijd een verplicht bereik. De API
+            // vervangt 1-1 hieronder door de herkende reeks zodra die beschikbaar is.
+            closedAnswerNumberRangeState.set(number, '1-1');
           }
           renderOptionRows(card, number);
           // Alleen bij een expliciete keuze voor 'gesloten' opnieuw analyseren.
@@ -3670,6 +3672,12 @@ async function renderQuestionAnalysisStage() {
               if (closedDetectionRequest.get(number) !== requestId
                   || closedAnswerReviewState.has(number)
                   || card.querySelector(`[data-analysis-type="${number}"]`)?.value !== 'gesloten') return;
+              const closedNumberRange = parseClosedNumberRange(detected.closed_answer_number_range);
+              closedAnswerNumberRangeState.set(
+                number,
+                closedNumberRange?.normalized || '1-1'
+              );
+              renderOptionRows(card, number);
               const closedValues = Array.isArray(detected.closed_answer_options)
                 ? detected.closed_answer_options.map(value => String(value ?? '').trim())
                 : (detected.options || []).map(option => String(option?.text || '').trim()).filter(Boolean);
@@ -3729,7 +3737,12 @@ async function renderQuestionAnalysisStage() {
         question_type:questionType,
         closed_answer_form:questionType === 'gesloten' && formText ? formText : null,
         closed_answer_options:closedAnswerOptions,
-        closed_answer_number_range:parsedClosedNumberRange?.normalized || rawClosedNumberRange || null,
+        closed_answer_number_range:questionType === 'gesloten'
+          ? (parsedClosedNumberRange?.normalized || rawClosedNumberRange || null)
+          : null,
+        closed_answer_number_range_detected:questionType === 'gesloten'
+          ? Boolean(result.questions.find(question => question.question_number === number)?.closed_answer_number_range_detected)
+          : false,
         closed_answer_options_reviewed:closedAnswerReviewState.has(number),
         max_points:rawPoints === '' ? null : Number(rawPoints),
         options,

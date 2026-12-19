@@ -1073,6 +1073,28 @@ class IntegratedReviewTests(unittest.TestCase):
         self.assertEqual([item["question_number"] for item in result.json()["candidates"]], [1,2,3])
 
 
+    def test_closed_options_endpoint_returns_automatic_required_number_range(self):
+        exam_id = self.create_exam()
+        fragments = {
+            "questions": [{
+                "question_number": 1,
+                "extracted_text": (
+                    "Geef bij de nummers 1 tot en met 4 aan of de uitspraken juist of onjuist zijn."
+                ),
+                "segments": [],
+            }]
+        }
+        with patch.object(main, "get_question_fragments", return_value=fragments):
+            response = self.client.post(
+                f"/api/exams/{exam_id}/question-analysis/closed-options",
+                json={"question_number": 1},
+            )
+
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["closed_answer_number_range"], "1-4")
+        self.assertTrue(response.json()["closed_answer_number_range_detected"])
+        self.assertEqual(response.json()["closed_answer_number_range_source"], "PDF-tekst")
+
     def test_context_group_titles_are_inherited_from_step_three(self):
         selections = [
             {"id":"later-part","type":"context","top":500,"bottom":600,

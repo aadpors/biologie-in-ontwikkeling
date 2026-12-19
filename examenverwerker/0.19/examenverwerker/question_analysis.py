@@ -347,6 +347,84 @@ def _ocr_image_text(image_paths: list[str | Path]) -> str:
 
     return "\n".join(recognised_lines)
 
+def detect_closed_answer_number_range(text: str) -> str | None:
+    """Herken het nummerbereik van de genummerde onderdelen van een gesloten vraag.
+
+    Alleen expliciete verwijzingen naar onderdelen/nummers of een reeks
+    afzonderlijk genummerde regels tellen als bewijs. Het nummer van de
+    examenvraag, figuurnummers en jaartallen worden niet als antwoordbereik
+    gebruikt. Als geen reeks aantoonbaar is, geeft de aanroeper 1-1 als
+    verplichte standaardwaarde.
+    """
+    raw = str(text or "").replace("\u00a0", " ")
+    if not raw.strip():
+        return None
+
+    range_pattern = re.compile(
+        r"\b(?:de\s+)?(?:nummers?|onderdelen|stellingen|uitspraken|regels|"
+        r"zinnen|items|kenmerken|vakken|plaatsen|invulvakken)\s*"
+        r"(?:van\s*)?(\d{1,3})\s*"
+        r"(?:t\s*/\s*m|tot\s+en\s+met|tot|[-–—])\s*"
+        r"(\d{1,3})\b",
+        re.IGNORECASE,
+    )
+    for match in range_pattern.finditer(raw):
+        first, last = map(int, match.groups())
+        if 1 <= first <= last <= 999:
+            return f"{first}-{last}"
+
+    single_item_pattern = re.compile(
+        r"\b(?:(?:bij|voor|achter)\s+(?:het\s+)?"
+        r"(?:nummer|onderdeel|stelling|uitspraak|regel|zin|item|kenmerk|vak)\s+"
+        r"|(?:het\s+)?(?:nummer|onderdeel|stelling|uitspraak|regel|zin|item|kenmerk|vak)\s+)"
+        r"(\d{1,3})\b",
+        re.IGNORECASE,
+    )
+    single_items = [
+        int(match.group(1))
+        for match in single_item_pattern.finditer(raw)
+        if 1 <= int(match.group(1)) <= 999
+    ]
+    if single_items:
+        # Een expliciet enkelvoudig onderdeel blijft een enkel nummer; meerdere
+        # expliciete onderdeelverwijzingen vormen alleen een bereik als ze
+        # aantoonbaar aaneengesloten zijn.
+        unique = sorted(set(single_items))
+        if len(unique) == 1:
+            return f"{unique[0]}-{unique[0]}"
+        if unique == list(range(unique[0], unique[-1] + 1)):
+            return f"{unique[0]}-{unique[-1]}"
+
+    numbered_lines: list[int] = []
+    line_pattern = re.compile(
+        r"^\s*(?:\((\d{1,3})\)|\[(\d{1,3})\]|"
+        r"(\d{1,3})[.):])\s+\S"
+    )
+    for line in raw.splitlines():
+        match = line_pattern.match(line)
+        if match:
+            number = next(int(value) for value in match.groups() if value is not None)
+            if 1 <= number <= 999:
+                numbered_lines.append(number)
+
+    # De PDF-tekstlaag kan dezelfde regel meerdere keren leveren via losse
+    # tekstblokken. Dedupliceer die eerst, maar behoud de leesvolgorde.
+    unique_lines: list[int] = []
+    for number in numbered_lines:
+        if not unique_lines or unique_lines[-1] != number:
+            unique_lines.append(number)
+    for start_index, first in enumerate(unique_lines):
+        sequence = [first]
+        for number in unique_lines[start_index + 1:]:
+            if number == sequence[-1] + 1:
+                sequence.append(number)
+            elif number > sequence[-1] + 1:
+                break
+        if len(sequence) >= 2:
+            return f"{sequence[0]}-{sequence[-1]}"
+    return None
+
+
 def detect_closed_answer_form(text: str) -> str | None:
     """Benoem de concrete gesloten antwoordvorm die in de vraag wordt genoemd.
 
@@ -1009,6 +1087,33 @@ def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
         if ocr_text and len(options) >= 2:
             type_reason += " De antwoordopties zijn aanvullend herkend vanuit de vraagafbeelding."
         closed_answer_form = detect_closed_answer_form(analysis_text) if question_type == "gesloten" else None
+
+        # Iedere gesloten vraag krijgt automatisch een nummerbereik. Gebruik
+        # eerst expliciet bewijs uit de PDF-tekstlaag. Alleen als dat ontbreekt,
+        # leest de bestaande lokale OCR ook de zichtbare nummering uit de
+        # vraagafbeelding. Bij een enkel antwoordonderdeel of ontbrekende
+        # nummering geldt 1-1 als verplichte standaard, nooit een leeg veld.
+        closed_answer_number_range = None
+        closed_answer_number_range_detected = False
+        closed_answer_number_range_source = None
+        if question_type == "gesloten":
+            closed_answer_number_range = detect_closed_answer_number_range(analysis_text)
+            if closed_answer_number_range:
+                closed_answer_number_range_detected = True
+                closed_answer_number_range_source = "PDF-tekst"
+            else:
+                range_ocr_text = ocr_text
+                if not range_ocr_text and question.get("image_paths"):
+                    range_ocr_text = _ocr_image_text(question["image_paths"])
+                if range_ocr_text:
+                    closed_answer_number_range = detect_closed_answer_number_range(range_ocr_text)
+                    if closed_answer_number_range:
+                        closed_answer_number_range_detected = True
+                        closed_answer_number_range_source = "lokale OCR"
+            if not closed_answer_number_range:
+                closed_answer_number_range = "1-1"
+                closed_answer_number_range_source = "standaard 1-1"
+
         max_points, points_reason = detect_max_points(text)
         if max_points is None and ocr_text:
             ocr_points, ocr_reason = detect_max_points(ocr_text)
@@ -1018,6 +1123,9 @@ def analyse_questions(fragment_result: dict[str, Any]) -> dict[str, Any]:
             "question_number": question["question_number"],
             "question_type": question_type,
             "closed_answer_form": closed_answer_form,
+            "closed_answer_number_range": closed_answer_number_range,
+            "closed_answer_number_range_detected": closed_answer_number_range_detected,
+            "closed_answer_number_range_source": closed_answer_number_range_source,
             "max_points": max_points,
             "options": options,
             "type_reason": type_reason,
@@ -1112,27 +1220,27 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
         closed_answer_number_range = None
         if question_type == "gesloten":
             raw_number_range = item.get("closed_answer_number_range")
-            if raw_number_range is not None:
-                if not isinstance(raw_number_range, str):
-                    raise ValueError(f"Ongeldig nummerbereik bij gesloten vraag {number}.")
-                raw_number_range = raw_number_range.strip()
-                if raw_number_range:
-                    range_match = re.fullmatch(
-                        r"(\d{1,3})\s*[-–—]\s*(\d{1,3})",
-                        raw_number_range,
-                    )
-                    if not range_match:
-                        raise ValueError(
-                            f"Ongeldig nummerbereik bij gesloten vraag {number}; "
-                            "gebruik bijvoorbeeld 1-4."
-                        )
-                    first_number, last_number = map(int, range_match.groups())
-                    if first_number < 1 or last_number < first_number or last_number > 999:
-                        raise ValueError(
-                            f"Ongeldig nummerbereik bij gesloten vraag {number}; "
-                            "het bereik moet oplopen van 1 t/m 999."
-                        )
-                    closed_answer_number_range = f"{first_number}-{last_number}"
+            if not isinstance(raw_number_range, str) or not raw_number_range.strip():
+                raise ValueError(
+                    f"Gesloten vraag {number} mist het verplichte automatisch herkende nummerbereik."
+                )
+            raw_number_range = raw_number_range.strip()
+            range_match = re.fullmatch(
+                r"(\d{1,3})\s*[-–—]\s*(\d{1,3})",
+                raw_number_range,
+            )
+            if not range_match:
+                raise ValueError(
+                    f"Ongeldig nummerbereik bij gesloten vraag {number}; "
+                    "gebruik bijvoorbeeld 1-4."
+                )
+            first_number, last_number = map(int, range_match.groups())
+            if first_number < 1 or last_number < first_number or last_number > 999:
+                raise ValueError(
+                    f"Ongeldig nummerbereik bij gesloten vraag {number}; "
+                    "het bereik moet oplopen van 1 t/m 999."
+                )
+            closed_answer_number_range = f"{first_number}-{last_number}"
 
         closed_answer_form = item.get("closed_answer_form")
         if closed_answer_form is not None:
@@ -1163,6 +1271,9 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
             "closed_answer_form": closed_answer_form,
             "closed_answer_options": closed_values,
             "closed_answer_number_range": closed_answer_number_range,
+            "closed_answer_number_range_detected": bool(
+                item.get("closed_answer_number_range_detected", False)
+            ) if question_type == "gesloten" else False,
             "closed_answer_options_reviewed": bool(
                 item.get("closed_answer_options_reviewed",
                          item.get("options_reviewed", False))

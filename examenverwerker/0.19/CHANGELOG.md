@@ -1,3 +1,15 @@
+# Examenverwerker 0.21.13 — automatische verplichte nummerbereiken voor gesloten vragen
+
+## 0.21.13 — nummerbereiken automatisch herkennen
+
+- Herken expliciete nummerreeksen in de vraagtekst, zoals "nummers 1 t/m 4", en opeenvolgende genummerde onderdelen.
+- Gebruik lokale OCR als de PDF-tekstlaag geen nummering oplevert.
+- Elke gesloten vraag krijgt altijd een bereik. Als geen meerdelige nummering aantoonbaar is, wordt automatisch 1-1 ingevuld.
+- Maak het nummerbereik in stap 4 verplicht; een lege of ongeldige waarde kan de review niet afronden.
+- Behoud een eerder handmatig gecorrigeerd bereik bij het heropenen van een examen.
+- Voeg regressietests toe voor expliciete reeksen, losse onderdelen, opsommingen, vraag-/figuurnummers, OCR-terugval en verplichte validatie.
+- Applicatieversie verhoogd naar 0.21.13.
+
 # Examenverwerker 0.21.12 — juiste vraagreeksen per contextgroep
 
 ## 0.21.12 — contextgroepen herkennen op vetgedrukte koppen

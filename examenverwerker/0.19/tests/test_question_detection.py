@@ -1450,7 +1450,7 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
         self.assertEqual([item["letter"] for item in question["options"]], ["A", "B"])
         self.assertEqual(question["options"][0]["image_data"], self.IMAGE)
 
-    def test_closed_question_number_range_is_normalized_and_optional(self):
+    def test_closed_question_number_range_is_normalized_and_required(self):
         payload = {"questions": [{
             "question_number": 12,
             "question_type": "gesloten",
@@ -1466,8 +1466,8 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
         )
 
         payload["questions"][0].pop("closed_answer_number_range")
-        result = validate_question_analysis(payload, {12})
-        self.assertIsNone(result["questions"][0]["closed_answer_number_range"])
+        with self.assertRaisesRegex(ValueError, "verplichte automatisch herkende nummerbereik"):
+            validate_question_analysis(payload, {12})
 
     def test_closed_question_number_range_rejects_invalid_or_reversed_ranges(self):
         for number_range in ("4-1", "0-2", "1-1000", "1", "1..4", "A-D"):
