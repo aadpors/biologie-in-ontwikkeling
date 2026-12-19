@@ -6117,6 +6117,7 @@ def _apply_cv_comment_image_replacements(
     attempted = {
         int(number)
         for fragment in replacement_fragments
+        if extract_replacement_comments(fragment.get("extracted_text", "")) is not None
         for number in fragment.get("question_numbers", [])
         if isinstance(number, int) and not isinstance(number, bool)
     }
