@@ -1,9 +1,43 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 
-const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const ADMIN = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { autoRefreshToken: false, persistSession: false } });
+const SUPABASE_URL = (Deno.env.get("SUPABASE_URL") || "").replace(/\/$/, "");
+const HOSTED_EDGE_RUNTIME = Boolean(Deno.env.get("SB_REGION"));
+
+function getDefaultApiKey(envName: string, prefix: string, localFallbackNames: string[]) {
+  try {
+    const namedKeys = JSON.parse(Deno.env.get(envName) || "{}");
+    const defaultKey = typeof namedKeys?.default === "string" ? namedKeys.default.trim() : "";
+    if (defaultKey.startsWith(prefix)) return defaultKey;
+  } catch {
+    // Older/local CLI environments may not expose named API-key dictionaries.
+  }
+
+  // Legacy credentials remain a local-only compatibility fallback.
+  // Hosted Edge Functions must use the platform-injected sb_ API keys.
+  if (!HOSTED_EDGE_RUNTIME) {
+    for (const name of localFallbackNames) {
+      const fallback = (Deno.env.get(name) || "").trim();
+      if (fallback) return fallback;
+    }
+  }
+  return "";
+}
+
+const SECRET_API_KEY = getDefaultApiKey("SUPABASE_SECRET_KEYS", "sb_secret_", [
+  "BIOSCOPE_AUTH_SECRET_KEY",
+  "SUPABASE_SECRET_KEY",
+  "SUPABASE_SERVICE_ROLE_KEY"
+]);
+const PUBLISHABLE_API_KEY = getDefaultApiKey("SUPABASE_PUBLISHABLE_KEYS", "sb_publishable_", [
+  "SUPABASE_ANON_KEY"
+]);
+const ADMIN = SUPABASE_URL && SECRET_API_KEY
+  ? createClient(SUPABASE_URL, SECRET_API_KEY, { auth: { autoRefreshToken: false, persistSession: false } })
+  : null;
+const AUTH = SUPABASE_URL && PUBLISHABLE_API_KEY
+  ? createClient(SUPABASE_URL, PUBLISHABLE_API_KEY, { auth: { autoRefreshToken: false, persistSession: false } })
+  : null;
 const ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 const ALLOWED_ORIGINS = new Set([
   "https://aadpors.github.io",
@@ -40,7 +74,7 @@ function makeCode() {
 }
 async function hashIp(ip: string) {
   const key = await crypto.subtle.importKey(
-    "raw", new TextEncoder().encode(SERVICE_KEY), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
+    "raw", new TextEncoder().encode(SECRET_API_KEY), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
   );
   const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(ip));
   return [...new Uint8Array(signature)].map(value => value.toString(16).padStart(2, "0")).join("");
@@ -52,6 +86,10 @@ Deno.serve(async req => {
   if (req.method !== "POST") return json({ error: "Gebruik POST." }, 405, origin);
   if (!(req.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
     return json({ error: "Verstuur accountgegevens als JSON." }, 415, origin);
+  }
+  if (!ADMIN || !SECRET_API_KEY || !SUPABASE_URL ||
+      (HOSTED_EDGE_RUNTIME && !SECRET_API_KEY.startsWith("sb_secret_"))) {
+    return json({ error: "Account aanmaken is tijdelijk niet beschikbaar." }, 503, origin);
   }
 
   try {

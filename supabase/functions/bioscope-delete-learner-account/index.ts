@@ -1,10 +1,43 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 
-const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
-const ADMIN = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { autoRefreshToken: false, persistSession: false } });
+const SUPABASE_URL = (Deno.env.get("SUPABASE_URL") || "").replace(/\/$/, "");
+const HOSTED_EDGE_RUNTIME = Boolean(Deno.env.get("SB_REGION"));
+
+function getDefaultApiKey(envName: string, prefix: string, localFallbackNames: string[]) {
+  try {
+    const namedKeys = JSON.parse(Deno.env.get(envName) || "{}");
+    const defaultKey = typeof namedKeys?.default === "string" ? namedKeys.default.trim() : "";
+    if (defaultKey.startsWith(prefix)) return defaultKey;
+  } catch {
+    // Older/local CLI environments may not expose named API-key dictionaries.
+  }
+
+  // Legacy credentials remain a local-only compatibility fallback.
+  // Hosted Edge Functions must use the platform-injected sb_ API keys.
+  if (!HOSTED_EDGE_RUNTIME) {
+    for (const name of localFallbackNames) {
+      const fallback = (Deno.env.get(name) || "").trim();
+      if (fallback) return fallback;
+    }
+  }
+  return "";
+}
+
+const SECRET_API_KEY = getDefaultApiKey("SUPABASE_SECRET_KEYS", "sb_secret_", [
+  "BIOSCOPE_AUTH_SECRET_KEY",
+  "SUPABASE_SECRET_KEY",
+  "SUPABASE_SERVICE_ROLE_KEY"
+]);
+const PUBLISHABLE_API_KEY = getDefaultApiKey("SUPABASE_PUBLISHABLE_KEYS", "sb_publishable_", [
+  "SUPABASE_ANON_KEY"
+]);
+const ADMIN = SUPABASE_URL && SECRET_API_KEY
+  ? createClient(SUPABASE_URL, SECRET_API_KEY, { auth: { autoRefreshToken: false, persistSession: false } })
+  : null;
+const AUTH = SUPABASE_URL && PUBLISHABLE_API_KEY
+  ? createClient(SUPABASE_URL, PUBLISHABLE_API_KEY, { auth: { autoRefreshToken: false, persistSession: false } })
+  : null;
 const ALLOWED_ORIGINS = new Set([
   "https://aadpors.github.io",
   "http://localhost:3000",
@@ -35,11 +68,13 @@ Deno.serve(async req => {
   if (!/^Bearer\s+\S+$/i.test(authorization)) return json({ error: "Je moet ingelogd zijn om je profiel te verwijderen." }, 401, origin);
 
   try {
+    if (!ADMIN || !AUTH || !SECRET_API_KEY || !PUBLISHABLE_API_KEY || !SUPABASE_URL ||
+        (HOSTED_EDGE_RUNTIME &&
+          (!SECRET_API_KEY.startsWith("sb_secret_") || !PUBLISHABLE_API_KEY.startsWith("sb_publishable_")))) {
+      return json({ error: "Profiel verwijderen is tijdelijk niet beschikbaar." }, 503, origin);
+    }
     const accessToken = authorization.replace(/^Bearer\s+/i, "");
-    const userClient = createClient(SUPABASE_URL, ANON_KEY, {
-      auth: { autoRefreshToken: false, persistSession: false }
-    });
-    const { data: { user }, error: userError } = await userClient.auth.getUser(accessToken);
+    const { data: { user }, error: userError } = await AUTH.auth.getUser(accessToken);
     if (userError || !user) return json({ error: "Je aanmelding is verlopen. Log opnieuw in." }, 401, origin);
     if (user.is_anonymous || user.app_metadata?.bioscope_account_type !== "learner" ||
         ["admin", "teacher"].includes(String(user.app_metadata?.role || ""))) {

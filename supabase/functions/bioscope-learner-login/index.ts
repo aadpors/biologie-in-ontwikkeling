@@ -2,31 +2,42 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 
 const SUPABASE_URL = (Deno.env.get("SUPABASE_URL") || "").replace(/\/$/, "");
-const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") || "";
-const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-const ADMIN = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { autoRefreshToken: false, persistSession: false } });
-function getDefaultSecretApiKey() {
-  const localOrExplicitKey = (
-    Deno.env.get("BIOSCOPE_AUTH_SECRET_KEY") ||
-    Deno.env.get("SUPABASE_SECRET_KEY") ||
-    ""
-  ).trim();
-  if (localOrExplicitKey.startsWith("sb_secret_")) return localOrExplicitKey;
+const HOSTED_EDGE_RUNTIME = Boolean(Deno.env.get("SB_REGION"));
 
+function getDefaultApiKey(envName: string, prefix: string, localFallbackNames: string[]) {
   try {
-    const namedKeys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
+    const namedKeys = JSON.parse(Deno.env.get(envName) || "{}");
     const defaultKey = typeof namedKeys?.default === "string" ? namedKeys.default.trim() : "";
-    if (defaultKey.startsWith("sb_secret_")) return defaultKey;
+    if (defaultKey.startsWith(prefix)) return defaultKey;
   } catch {
-    // Older/local CLI environments may not expose named secret keys.
+    // Older/local CLI environments may not expose named API-key dictionaries.
+  }
+
+  // Legacy credentials remain a local-only compatibility fallback.
+  // Hosted Edge Functions must use the platform-injected sb_ API keys.
+  if (!HOSTED_EDGE_RUNTIME) {
+    for (const name of localFallbackNames) {
+      const fallback = (Deno.env.get(name) || "").trim();
+      if (fallback) return fallback;
+    }
   }
   return "";
 }
 
-const SECRET_API_KEY = getDefaultSecretApiKey();
-const HOSTED_EDGE_RUNTIME = Boolean(Deno.env.get("SB_REGION"));
-
-const AUTH = createClient(SUPABASE_URL, ANON_KEY, { auth: { autoRefreshToken: false, persistSession: false } });
+const SECRET_API_KEY = getDefaultApiKey("SUPABASE_SECRET_KEYS", "sb_secret_", [
+  "BIOSCOPE_AUTH_SECRET_KEY",
+  "SUPABASE_SECRET_KEY",
+  "SUPABASE_SERVICE_ROLE_KEY"
+]);
+const PUBLISHABLE_API_KEY = getDefaultApiKey("SUPABASE_PUBLISHABLE_KEYS", "sb_publishable_", [
+  "SUPABASE_ANON_KEY"
+]);
+const ADMIN = SUPABASE_URL && SECRET_API_KEY
+  ? createClient(SUPABASE_URL, SECRET_API_KEY, { auth: { autoRefreshToken: false, persistSession: false } })
+  : null;
+const AUTH = SUPABASE_URL && PUBLISHABLE_API_KEY
+  ? createClient(SUPABASE_URL, PUBLISHABLE_API_KEY, { auth: { autoRefreshToken: false, persistSession: false } })
+  : null;
 const ALLOWED_ORIGINS = new Set([
   "https://aadpors.github.io",
   "http://localhost:3000",
@@ -50,7 +61,7 @@ function json(body: unknown, status = 200, origin = "") {
 
 async function hashLoginKey(ip: string, code: string) {
   const key = await crypto.subtle.importKey(
-    "raw", new TextEncoder().encode(SERVICE_KEY), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
+    "raw", new TextEncoder().encode(SECRET_API_KEY), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
   );
   const value = new TextEncoder().encode(ip + "\n" + code);
   const signature = await crypto.subtle.sign("HMAC", key, value);
@@ -64,6 +75,11 @@ Deno.serve(async req => {
   if (req.method !== "POST") return json({ error: "Gebruik POST." }, 405, origin);
   if (!(req.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
     return json({ error: "Verstuur de aanmeldgegevens als JSON." }, 415, origin);
+  }
+  if (!ADMIN || !AUTH || !SECRET_API_KEY || !PUBLISHABLE_API_KEY || !SUPABASE_URL ||
+      (HOSTED_EDGE_RUNTIME &&
+        (!SECRET_API_KEY.startsWith("sb_secret_") || !PUBLISHABLE_API_KEY.startsWith("sb_publishable_")))) {
+    return json({ error: "Inloggen is tijdelijk niet beschikbaar." }, 503, origin);
   }
 
   try {
@@ -80,12 +96,8 @@ Deno.serve(async req => {
     if (!ip) return json({ error: "Inloggen is tijdelijk niet beschikbaar." }, 503, origin);
 
     // Supabase Auth otherwise sees the Edge Function's egress IP for password
-    // login. Hosted deployments must use a secret API key plus Sb-Forwarded-For.
+    // login. Hosted deployments use the secret API key plus Sb-Forwarded-For.
     // The dashboard's IP Address Forwarding setting must also be enabled.
-    if (HOSTED_EDGE_RUNTIME && !SECRET_API_KEY) {
-      return json({ error: "Inloggen is tijdelijk niet beschikbaar." }, 503, origin);
-    }
-
     const loginHash = await hashLoginKey(ip, code);
     const { data: allowed, error: limitError } = await ADMIN.rpc("consume_bioscope_learner_login_slot", {
       p_login_hash: loginHash
@@ -97,16 +109,16 @@ Deno.serve(async req => {
 
     const authResponse = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
       method: "POST",
-      headers: SECRET_API_KEY
+      headers: SECRET_API_KEY.startsWith("sb_secret_")
         ? {
             apikey: SECRET_API_KEY,
             "Sb-Forwarded-For": ip,
             "content-type": "application/json"
           }
         : {
-            // Local CLI fallback; hosted runtimes fail closed above when no secret key exists.
-            apikey: ANON_KEY,
-            Authorization: "Bearer " + ANON_KEY,
+            // Legacy-key compatibility is allowed only in local CLI runs.
+            apikey: PUBLISHABLE_API_KEY,
+            Authorization: "Bearer " + PUBLISHABLE_API_KEY,
             "content-type": "application/json"
           },
       body: JSON.stringify({

@@ -3,17 +3,25 @@ import { randomUUID } from "node:crypto";
 
 const apiUrl = process.env.API_URL;
 const anonKey = process.env.ANON_KEY;
+const publishableKey = process.env.PUBLISHABLE_KEY || anonKey;
 const serviceRoleKey = process.env.SERVICE_ROLE_KEY;
-for (const [name, value] of Object.entries({ API_URL: apiUrl, ANON_KEY: anonKey, SERVICE_ROLE_KEY: serviceRoleKey })) {
+for (const [name, value] of Object.entries({
+  API_URL: apiUrl,
+  ANON_KEY: anonKey,
+  PUBLISHABLE_KEY: publishableKey,
+  SERVICE_ROLE_KEY: serviceRoleKey
+})) {
   assert.ok(value, `Missing local Supabase environment variable: ${name}`);
 }
+assert.ok(publishableKey.startsWith("sb_publishable_") || publishableKey === anonKey,
+  "Local learner Edge Function tests must use the publishable key when the CLI provides it");
 
 const origin = "http://localhost:3000";
 const functionUrl = name => new URL(`/functions/v1/${name}`, apiUrl);
 const authUrl = path => new URL(path, apiUrl);
 
 async function callFunction(name, { method = "POST", body, originHeader = origin, accessToken, includeContentType = true, extraHeaders = {} } = {}) {
-  const headers = { apikey: anonKey, Origin: originHeader, ...extraHeaders };
+  const headers = { apikey: publishableKey, Origin: originHeader, ...extraHeaders };
   if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
   if (includeContentType) headers["Content-Type"] = "application/json";
   const response = await fetch(functionUrl(name), {
@@ -27,7 +35,7 @@ async function callFunction(name, { method = "POST", body, originHeader = origin
   return { response, data };
 }
 
-async function auth(path, { method = "GET", key = anonKey, token = key, body } = {}) {
+async function auth(path, { method = "GET", key = publishableKey, token = key, body } = {}) {
   const headers = { apikey: key, Authorization: `Bearer ${token}` };
   if (body !== undefined) headers["Content-Type"] = "application/json";
   const response = await fetch(authUrl(path), {

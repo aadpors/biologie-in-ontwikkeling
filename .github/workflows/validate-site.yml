@@ -527,9 +527,14 @@ jobs:
         run: |
           set -euo pipefail
           eval "$(supabase status -o env)"
+          if [[ -z "${PUBLISHABLE_KEY:-}" || "$PUBLISHABLE_KEY" != sb_publishable_* ]]; then
+            echo "The local Supabase CLI did not expose a publishable API key for the learner Edge Function tests." >&2
+            exit 1
+          fi
           {
             echo "API_URL=$API_URL"
             echo "ANON_KEY=$ANON_KEY"
+            echo "PUBLISHABLE_KEY=$PUBLISHABLE_KEY"
             echo "SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
           } >> "$GITHUB_ENV"
       - name: Verify private learner rate-limit RLS against the local database
@@ -542,12 +547,17 @@ jobs:
           set -euo pipefail
           eval "$(supabase status -o env)"
           if [[ -z "${SECRET_KEY:-}" || "$SECRET_KEY" != sb_secret_* ]]; then
-            echo "The local Supabase CLI did not expose a secret API key required for the forwarded-IP Auth test." >&2
+            echo "The local Supabase CLI did not expose a secret API key for the learner Edge Function tests." >&2
+            exit 1
+          fi
+          if [[ -z "${PUBLISHABLE_KEY:-}" || "$PUBLISHABLE_KEY" != sb_publishable_* ]]; then
+            echo "The local Supabase CLI did not expose a publishable API key for the learner Edge Function tests." >&2
             exit 1
           fi
           echo "::add-mask::$SECRET_KEY"
           umask 077
-          printf 'BIOSCOPE_AUTH_SECRET_KEY=%s\n' "$SECRET_KEY" > "$RUNNER_TEMP/bioscope-functions.env"
+          printf 'SUPABASE_SECRET_KEYS={"default":"%s"}\nSUPABASE_PUBLISHABLE_KEYS={"default":"%s"}\n' \
+            "$SECRET_KEY" "$PUBLISHABLE_KEY" > "$RUNNER_TEMP/bioscope-functions.env"
           supabase functions serve --env-file "$RUNNER_TEMP/bioscope-functions.env" > "$RUNNER_TEMP/bioscope-edge-runtime.log" 2>&1 &
           edge_pid=$!
           cleanup_edge() {
