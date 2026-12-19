@@ -297,7 +297,10 @@ jobs:
         with:
           ref: bouw/examenverwerker-0.19-voorzichtig
           path: examenverwerker-source
+      # Rebuild only when the PR changes exam source material or publication inputs.
+      # For a UI-only change, exercise the browser against the checked-in published dataset.
       - name: Build exam practice data from currently published local exams
+        if: needs.changes.outputs.exam_processing == 'true'
         run: |
           SOURCE_SHA=$(git -C examenverwerker-source rev-parse HEAD)
           EXAM_DATA_VERSION="$(date -u +%Y%m%d)-${SOURCE_SHA:0:7}" \
