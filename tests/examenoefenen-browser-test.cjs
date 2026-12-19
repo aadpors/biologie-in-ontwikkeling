@@ -764,6 +764,8 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       "Een meerkeuzevraag zonder uitgelezen opties toont vier letterknoppen en geen tekstveld");
 
     // Open questions show only the generated CV image, and only after an explicit click.
+    await page.locator("#resetFilters").click();
+    activeExamFilter = null;
     const openCard = await openQuestionById("havo-2024-t2-q03", "havo", 2024, 2);
     assert.equal(await openCard.getAttribute("data-type"), "open");
     const reveal = openCard.locator(".show-model");
@@ -791,6 +793,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
 
     await page.reload({ waitUntil: "domcontentloaded" });
     await waitForDataset();
+    activeExamFilter = null;
     const restoredOpen = await openQuestionById("havo-2024-t2-q03", "havo", 2024, 2);
     assert.equal(await restoredOpen.locator("textarea[data-response]").inputValue(), "Mijn uitgewerkte antwoord.");
     assert.equal(await restoredOpen.locator(".answer-model").isVisible(), true,
