@@ -603,3 +603,5 @@ jobs:
           node-version: 22
       - name: Smoke-test deployed learner Edge Functions without creating accounts
         run: node tests/learner-functions-hosted-smoke.mjs
+      - name: Verify one temporary hosted learner account end to end
+        run: node tests/learner-functions-hosted-lifecycle.mjs
