@@ -5,6 +5,23 @@ const SUPABASE_URL = (Deno.env.get("SUPABASE_URL") || "").replace(/\/$/, "");
 const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") || "";
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
 const ADMIN = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { autoRefreshToken: false, persistSession: false } });
+function getDefaultSecretApiKey() {
+  const singleKey = (Deno.env.get("SUPABASE_SECRET_KEY") || "").trim();
+  if (singleKey.startsWith("sb_secret_")) return singleKey;
+
+  try {
+    const namedKeys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
+    const defaultKey = typeof namedKeys?.default === "string" ? namedKeys.default.trim() : "";
+    if (defaultKey.startsWith("sb_secret_")) return defaultKey;
+  } catch {
+    // Older/local CLI environments may not expose named secret keys.
+  }
+  return "";
+}
+
+const SECRET_API_KEY = getDefaultSecretApiKey();
+const HOSTED_EDGE_RUNTIME = Boolean(Deno.env.get("SB_REGION"));
+
 const AUTH = createClient(SUPABASE_URL, ANON_KEY, { auth: { autoRefreshToken: false, persistSession: false } });
 const ALLOWED_ORIGINS = new Set([
   "https://aadpors.github.io",
@@ -58,6 +75,13 @@ Deno.serve(async req => {
     const ip = (req.headers.get("cf-connecting-ip") || "").trim();
     if (!ip) return json({ error: "Inloggen is tijdelijk niet beschikbaar." }, 503, origin);
 
+    // Supabase Auth otherwise sees the Edge Function's egress IP for password
+    // login. Hosted deployments must use a secret API key plus Sb-Forwarded-For.
+    // The dashboard's IP Address Forwarding setting must also be enabled.
+    if (HOSTED_EDGE_RUNTIME && !SECRET_API_KEY) {
+      return json({ error: "Inloggen is tijdelijk niet beschikbaar." }, 503, origin);
+    }
+
     const loginHash = await hashLoginKey(ip, code);
     const { data: allowed, error: limitError } = await ADMIN.rpc("consume_bioscope_learner_login_slot", {
       p_login_hash: loginHash
@@ -69,11 +93,18 @@ Deno.serve(async req => {
 
     const authResponse = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
       method: "POST",
-      headers: {
-        apikey: ANON_KEY,
-        Authorization: "Bearer " + ANON_KEY,
-        "content-type": "application/json"
-      },
+      headers: SECRET_API_KEY
+        ? {
+            apikey: SECRET_API_KEY,
+            "Sb-Forwarded-For": ip,
+            "content-type": "application/json"
+          }
+        : {
+            // Local CLI fallback; hosted runtimes fail closed above when no secret key exists.
+            apikey: ANON_KEY,
+            Authorization: "Bearer " + ANON_KEY,
+            "content-type": "application/json"
+          },
       body: JSON.stringify({
         email: code.toLowerCase() + "@learners.bioscope.invalid",
         password: pin

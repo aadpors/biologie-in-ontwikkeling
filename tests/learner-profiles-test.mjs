@@ -157,6 +157,13 @@ assert.match(loginEdge,/\.eq\("user_id", user\.id\)/,"The login endpoint must re
 assert.match(loginEdge,/if \(profileError\)/,"A profile lookup failure must fail closed instead of returning an Auth session");
 
 assert.match(loginEdge,/cf-connecting-ip/);
+assert.match(loginEdge,/Deno\.env\.get\("SUPABASE_SECRET_KEY"\)/,"The login proxy must read the local/explicit Supabase secret API key without hardcoding it");
+assert.match(loginEdge,/Deno\.env\.get\("SUPABASE_SECRET_KEYS"\)/,"The hosted login proxy must support Supabase's named secret API key environment");
+assert.match(loginEdge,/apikey: SECRET_API_KEY/,"The forwarded-IP Auth request must authenticate with a secret API key");
+assert.match(loginEdge,/"Sb-Forwarded-For": ip/,"The upstream Auth password request must forward the trusted end-user IP for Auth rate limiting");
+assert.match(loginEdge,/HOSTED_EDGE_RUNTIME && !SECRET_API_KEY/,"Hosted login must fail closed if no secret API key is configured for safe IP forwarding");
+assert.match(loginEdge,/!\s*SECRET_API_KEY\s*\?\s*\{/,"The legacy anon-key fallback must remain limited to local/older runtimes, not hosted deployments");
+
 assert.doesNotMatch(loginEdge,/x-forwarded-for/);
 assert.match(loginEdge,/crypto\.subtle\.sign\("HMAC"/,"Login rate-limit keys must be keyed hashes rather than stored codes or IP addresses");
 assert.match(loginEdge,/auth\/v1\/token\?grant_type=password/,"The throttling endpoint must proxy password authentication to Supabase Auth");
