@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 const html=fs.readFileSync("examenoefenen.html","utf8");
 const migration=fs.readFileSync("supabase/migrations/20261219100220_bioscope_learner_profiles.sql","utf8");
-const rateLimitRlsMigration=fs.readFileSync("supabase/migrations/20261219140000_secure_learner_rate_limit_tables.sql","utf8");
+const rateLimitRlsMigration=fs.readFileSync("supabase/migrations/20261219140427_secure_learner_rate_limit_tables.sql","utf8");
 const rateLimitRlsCheck=fs.readFileSync("tests/learner-rate-limit-rls-check.sql","utf8");
 const edge=fs.readFileSync("supabase/functions/bioscope-learner-accounts/index.ts","utf8");
 const deleteEdge=fs.readFileSync("supabase/functions/bioscope-delete-learner-account/index.ts","utf8");
