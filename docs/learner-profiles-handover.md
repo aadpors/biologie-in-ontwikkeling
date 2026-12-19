@@ -91,6 +91,7 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 - De leerlingcode wordt cryptografisch willekeurig gegenereerd; de pincode wordt door Supabase Auth als wachtwoord verwerkt.
 - Het accounttype `learner` staat in server-beheerde `app_metadata`, niet in door gebruikers wijzigbare `user_metadata`.
 - Service-role secrets en secret API keys blijven uitsluitend server-side.
+- **API-keymigratie vóór begin 2027 open:** de loginproxy gebruikt al de nieuwe `SUPABASE_SECRET_KEYS.default` voor de upstream Auth-aanroep met `Sb-Forwarded-For`. De overige leerlingfuncties gebruiken in hun Supabase JS-clients nog `SUPABASE_SERVICE_ROLE_KEY` en `SUPABASE_ANON_KEY` (dit is ook in de gehoste versie 1 teruggelezen). Supabase heeft op 16 december 2026 bevestigd dat de legacy `anon`- en `service_role`-sleutels begin 2027 worden uitgefaseerd; de nieuwe runtimevariabelen zijn `SUPABASE_PUBLISHABLE_KEYS` en `SUPABASE_SECRET_KEYS`. Voor de resterende functies is een aparte, geteste omzetting nodig naar de aanbevolen `@supabase/server`-auth/clientinrichting of een andere methode die nieuwe sleutels correct alleen via `apikey` gebruikt. De nieuwe secret key mag niet zonder controle als Bearer-token worden meegestuurd. De live keyset is niet gewijzigd en de legacy sleutels zijn niet uitgeschakeld. Bron: https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys.
 
 ### Oefenmodule
 
