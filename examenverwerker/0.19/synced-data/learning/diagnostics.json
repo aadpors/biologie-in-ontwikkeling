@@ -7,7 +7,7 @@
     "feedback_record_count": 285,
     "completed_step_exam_counts": {
       "antwoorden": 18,
-      "cv_aanvulling": 19,
+      "cv_aanvulling": 20,
       "cv_fragments": 20,
       "cv_starts": 20,
       "eindcontrole": 18,
@@ -20,8 +20,8 @@
       "relaties": 18,
       "rubricering": 16,
       "snippets": 18,
-      "supplement_fragments": 19,
-      "supplement_starts": 19,
+      "supplement_fragments": 20,
+      "supplement_starts": 20,
       "uitwerk_fragments": 20,
       "uitwerk_starts": 20
     }
