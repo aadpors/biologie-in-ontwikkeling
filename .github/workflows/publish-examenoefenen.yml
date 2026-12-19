@@ -7,6 +7,8 @@ on:
       - bouw/examenverwerker-0.19-voorzichtig
     paths:
       - 'exam-data/bioscope-examenoefenen.json'
+      - 'examenoefenen.html'
+      - 'scripts/render-published-cv-snippets.py'
       - 'examenverwerker/0.19/synced-data/**'
       - 'scripts/exam-context-titles.json'
       - 'scripts/build-examenoefenen-data.mjs'
@@ -39,6 +41,7 @@ jobs:
         with:
           ref: main
           path: website
+          fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Check out the Examenverwerker synchronization snapshot
@@ -68,13 +71,19 @@ jobs:
           if [ -f exam-data/bioscope-examenoefenen.json ]; then
             STORED="$(node -e "const d=require('./exam-data/bioscope-examenoefenen.json'); process.stdout.write(d.source?.publishedFingerprint || '')")"
           fi
+          CODE_CHANGED=false
+          if [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ] && [ -n "${GITHUB_EVENT_BEFORE:-}" ]; then
+            if git diff --name-only "$GITHUB_EVENT_BEFORE" "$GITHUB_SHA" | grep -Eq '^(examenoefenen\.html|scripts/render-published-cv-snippets\.py)$'; then
+              CODE_CHANGED=true
+            fi
+          fi
           echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
-          if [ "$CURRENT" = "$STORED" ] && [ -n "$STORED" ]; then
+          if [ "$CURRENT" = "$STORED" ] && [ -n "$STORED" ] && [ "$CODE_CHANGED" != "true" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "Geen nieuw of gewijzigd gepubliceerd examen; publicatie overgeslagen."
+            echo "Geen nieuw examen of relevante codewijziging; publicatie overgeslagen."
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "Nieuwe of gewijzigde gepubliceerde examendata gevonden."
+            echo "Nieuwe examendata of gewijzigde antwoordmodelweergave gevonden."
           fi
 
       - name: Build the normalized exam practice dataset
@@ -86,6 +95,24 @@ jobs:
           node scripts/build-examenoefenen-data.mjs \
             ../examenverwerker-source/examenverwerker/0.19/synced-data \
             "${{ steps.detect.outputs.source_sha }}" \
+            exam-data/bioscope-examenoefenen.json
+
+      - name: Set up Python for official answer-model snippets
+        if: steps.detect.outputs.changed == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the official PDF snippet renderer
+        if: steps.detect.outputs.changed == 'true'
+        run: pip install PyMuPDF
+
+      - name: Render answer-model snippets for eligible open questions
+        if: steps.detect.outputs.changed == 'true'
+        working-directory: website
+        run: |
+          python scripts/render-published-cv-snippets.py \
+            ../examenverwerker-source/examenverwerker/0.19/synced-data \
             exam-data/bioscope-examenoefenen.json
 
       - name: Validate the complete website and exam dataset
@@ -140,7 +167,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add exam-data/bioscope-examenoefenen.json
+          git add exam-data/bioscope-examenoefenen.json exam-snippets/
           if git diff --cached --quiet; then
             echo "Dataset is al actueel; geen commit nodig."
             exit 0
