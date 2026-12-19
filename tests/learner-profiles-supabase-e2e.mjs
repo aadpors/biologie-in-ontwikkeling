@@ -61,8 +61,18 @@ async function createLearner(role = null) {
     body: { email, password }
   }), "Password sign-in");
   assert.equal(session.user.id, user.id, "Password sign-in must return the provisioned user");
-  return { id: user.id, accessToken: session.access_token };
+  return { id: user.id, accessToken: session.access_token, email, password };
 }
+
+async function signInAgain(email, password) {
+  const session = checkOk(await api("/auth/v1/token?grant_type=password", {
+    method: "POST",
+    body: { email, password }
+  }), "Sign in the same learner from an independent device session");
+  assert.ok(session.user?.id, "A second Auth session must identify the same learner");
+  return { id: session.user.id, accessToken: session.access_token };
+}
+
 
 async function progressRows(userId, accessToken) {
   const query = new URLSearchParams({
@@ -121,6 +131,28 @@ try {
   const ownRows = await progressRows(learnerA.id, learnerA.accessToken);
   assert.equal(ownRows.length, 1);
   assert.equal(ownRows[0].answer.response, "answer-a");
+
+  // Two independent Auth sessions for one profile represent two different devices.
+  const learnerASecondDevice = await signInAgain(learnerA.email, learnerA.password);
+  assert.equal(learnerASecondDevice.id, learnerA.id, "The second device session must authenticate as the same learner");
+  assert.notEqual(learnerASecondDevice.accessToken, learnerA.accessToken, "The two independent device sessions must use distinct access tokens");
+
+  const secondDeviceRows = await progressRows(learnerA.id, learnerASecondDevice.accessToken);
+  assert.equal(secondDeviceRows.length, 1, "A second device session must read the same cloud progress");
+  assert.equal(secondDeviceRows[0].answer.response, "answer-a", "A second device must see the first device's saved answer");
+
+  const secondDeviceWrite = checkOk(await upsertProgress(
+    learnerA.id,
+    learnerASecondDevice.accessToken,
+    questionId,
+    { response: "answer-from-second-device" }
+  ), "Update shared learner progress from a second device session");
+  assert.equal(secondDeviceWrite[0].answer.response, "answer-from-second-device");
+
+  const firstDeviceAfterUpdate = await progressRows(learnerA.id, learnerA.accessToken);
+  assert.equal(firstDeviceAfterUpdate.length, 1);
+  assert.equal(firstDeviceAfterUpdate[0].answer.response, "answer-from-second-device",
+    "The first device session must immediately read the answer saved by the second device");
 
   const otherRows = await progressRows(learnerB.id, learnerB.accessToken);
   assert.deepEqual(otherRows, [], "A learner must not read another learner's progress");
@@ -257,7 +289,7 @@ try {
   }), "Read progress after Auth cleanup");
   assert.deepEqual(cascadedProgress, [], "Deleting Auth users must cascade-delete all learner progress rows");
 
-  console.log("Local Supabase E2E: Auth, learner isolation, RLS ownership, role exclusions, data constraints, signup rate limit and cascades passed.");
+  console.log("Local Supabase E2E: Auth, two-session progress sync, learner isolation, RLS ownership, role exclusions, data constraints, signup rate limit and cascades passed.");
 } finally {
   for (const userId of createdIds) {
     await api(`/auth/v1/admin/users/${userId}`, {

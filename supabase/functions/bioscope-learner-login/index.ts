@@ -82,11 +82,13 @@ Deno.serve(async req => {
     const authData = await authResponse.json().catch(() => null);
     if (!authResponse.ok || !authData?.access_token || !authData?.refresh_token) {
       const rateLimited = authResponse.status === 429;
-      return json(
-        { error: rateLimited ? "Inloggen is tijdelijk beperkt. Probeer het later opnieuw." : "Leerlingcode of pincode is niet juist." },
-        rateLimited ? 503 : 401,
-        origin
-      );
+      const temporarilyUnavailable = rateLimited || authResponse.status >= 500;
+      const message = rateLimited
+        ? "Inloggen is tijdelijk beperkt. Probeer het later opnieuw."
+        : authResponse.status >= 500
+          ? "Inloggen is tijdelijk niet beschikbaar."
+          : "Leerlingcode of pincode is niet juist.";
+      return json({ error: message }, temporarilyUnavailable ? 503 : 401, origin);
     }
 
     // Never return a token solely because Auth accepted the password.

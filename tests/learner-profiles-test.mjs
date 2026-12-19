@@ -235,6 +235,9 @@ assert.match(signInSource,/auth\.setSession\(\{access_token:data\.access_token,r
 assert.doesNotMatch(signInSource,/signInWithPassword/,"Learner login must not bypass the server-side attempt limiter");
 assert.match(signInSource,/if\(error\)\{const status=Number\(error\.context\?\.status\|\|0\);if\(status===429\)throw new Error\("Te veel aanmeldpogingen vanaf deze verbinding voor deze leerlingcode\. Probeer over 15 minuten opnieuw\."\);if\(status>=500\)throw new Error\("Inloggen is tijdelijk niet beschikbaar\. Probeer het later opnieuw\."\);throw new Error\("Leerlingcode of pincode is niet juist\."\);\}/,"The learner UI must distinguish incorrect credentials, throttling and temporary server/Auth failures");
 assert.match(loginEdge,/const rateLimited = authResponse\.status === 429/,"An upstream Auth rate limit must not be reported as an incorrect learner PIN");
+assert.match(loginEdge,/authResponse\.status >= 500/,"Upstream Auth service errors must be reported as temporary availability errors rather than incorrect learner credentials");
+assert.match(loginEdge,/temporarilyUnavailable \? 503 : 401/,"Upstream Auth throttling and server failures must not be mistaken for an incorrect PIN");
+
 assert.match(loginEdge,/rateLimited \? 503 : 401/,"An upstream Auth rate limit must be mapped to a temporary service response, not the per-code 15-minute throttle");
 assert.match(signInSource,/!data\?\.access_token\|\|!data\?\.refresh_token/,"Login must reject responses without a complete token pair");
 assert.doesNotMatch(signInSource,/error\.message/,"Raw Auth error details must not be shown for learner login failures");
