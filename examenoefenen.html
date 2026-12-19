@@ -117,6 +117,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .answer-model pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0;padding:10px;border-radius:7px;background:#fff;color:#34443a;font:12px/1.55 'DM Sans',Arial,sans-serif}
 .answer-model ul{margin:6px 0;padding-left:19px;color:#46564a;font-size:12px}
 .answer-model li{margin:4px 0}
+.answer-model-snippet{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto;background:#fff}
 .self-score{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid #dbe5d6;color:var(--bs-muted);font-size:11px}
 .self-score input{width:68px;min-height:32px;padding:5px 7px;border:1px solid #d5dfd4;border-radius:7px;background:#fff}
 .context-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:1px}
@@ -380,13 +381,36 @@ function sourceLinks(q){
  });
  return links.join('<span aria-hidden="true">·</span>');
 }
+function isOpenQuestion(q){return q.interactionType==="open";}
+function hasWorksheet(q){
+ return (q.sourceDocuments||[]).some(doc=>doc.type==="uitwerkbijlage");
+}
+function hasOpenResponse(q){
+ const response=state.answers[q.id]?.response;
+ return typeof response==="string"&&response.trim().length>0;
+}
+function canRevealAnswerModel(q){
+ if(isOpenQuestion(q))return !hasWorksheet(q)&&hasOpenResponse(q);
+ return questionAnswered(q)||q.scoreOverride?.award==="always";
+}
+function answerSnippetPath(q){
+ const level=q.level==="havo"?"ha":"vw";
+ const year=String(q.year).slice(-2);
+ return "./exam-snippets/cv-"+level+year+"t"+q.period+"-open-"+Number(q.number)+".jpg";
+}
 function answerModelMarkup(q){
+ if(isOpenQuestion(q)){
+  if(hasWorksheet(q))return "";
+  const shown=Boolean(state.revealed[q.id])&&canRevealAnswerModel(q);
+  const alt="Officieel correctievoorschrift bij "+q.level.toUpperCase()+" "+q.year+" tijdvak "+q.period+", vraag "+q.number;
+  return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+'><img class="answer-model-snippet" src="'+esc(answerSnippetPath(q))+'" alt="'+esc(alt)+'" loading="lazy"></div>';
+ }
  const model=q.scoreOverride?.award==="always"
   ? '<p>De officiële CV-aanvulling schrijft voor dat altijd '+Number(q.scoreOverride.scorePoints)+' scorepunten worden toegekend, ongeacht of en welk antwoord is gegeven. Een juist/fout-beoordeling is voor deze vraag niet van toepassing.</p>'
   : (q.answerText?'<h5>Officieel antwoordmodel</h5><pre>'+esc(q.answerText)+'</pre>':'<p>Geen uitgelezen antwoordtekst beschikbaar. Raadpleeg het officiële correctievoorschrift.</p>');
  const points='<p>Maximumscore: '+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+(q.cvMaxPoints!==null&&q.cvMaxPoints!==undefined?" · correctievoorschrift: "+Number(q.cvMaxPoints):"")+'</p>';
  const selfScore=q.scoreOverride?.award==="always"?"":(getCorrectChoices(q).length&&q.interactionType==="meerkeuze"?"":'<div class="self-score"><label for="score-'+esc(q.id)+'">Mijn score</label><input id="score-'+esc(q.id)+'" type="number" min="0" max="'+Number(q.maxPoints||0)+'" step="1" value="'+(state.scores[q.id]??"")+'" data-score><span>van '+Number(q.maxPoints||0)+' punten</span></div>');
- const canReveal=questionAnswered(q)||q.scoreOverride?.award==="always";
+ const canReveal=canRevealAnswerModel(q);
  const shown=Boolean(state.revealed[q.id])&&canReveal;
  return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+''+model+points+selfScore+'</div>';
 }
@@ -412,7 +436,8 @@ function renderQuestion(q,index){
     ?'<div class="closed-response-list" role="group" aria-label="Antwoordmatrix" style="--choice-count:'+choices.length+'"><div class="closed-matrix-heading"><span>Onderdeel</span>'+choices.map(choice=>'<span>'+esc(choice)+'</span>').join("")+'</div>'+Array.from({length:q.closedAnswerItemCount},(_,i)=>'<div class="closed-response-row" data-closed-response data-row-index="'+i+'"><span class="closed-row-label">Nummer '+(i+1)+'</span>'+choices.map(choice=>'<label class="closed-choice-cell" aria-label="Nummer '+(i+1)+': '+esc(choice)+'"><input type="radio" name="closed-'+esc(q.id)+'-'+(i+1)+'" data-closed-choice value="'+esc(choice)+'" '+(saved[i]===choice?"checked":"")+'></label>').join("")+'</div>').join("")+'</div>'
     :'<textarea data-response placeholder="'+esc(isClosed&&q.closedAnswerForm?"Antwoordvorm: "+q.closedAnswerForm:"Noteer hier je antwoord voordat je het antwoordmodel opent…")+'">'+esc(typeof answer.response==="string"?answer.response:"")+'</textarea>';
   const hint=structuredClosed?'<p class="answer-hint">Kies voor ieder genummerd onderdeel één antwoord.</p>':(isClosed&&q.closedAnswerForm?'<p class="answer-hint">Antwoordvorm: '+esc(q.closedAnswerForm)+'</p>':"");
-  answerUI='<section class="answer-panel"><h4>'+(isClosed?"Jouw antwoord · gesloten vraag":"Jouw antwoord")+'</h4>'+hint+responseMarkup+'<div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(questionAnswered(q)?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">Het antwoordmodel wordt zichtbaar nadat je alle onderdelen hebt ingevuld.</span></div>'+answerModelMarkup(q)+'</section>';
+   const answerActions=isOpenQuestion(q)&&hasWorksheet(q)?"":'<div class="answer-actions"><button type="button" class="show-model primary" data-show-model '+(canRevealAnswerModel(q)?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">'+(isClosed?"Het antwoordmodel wordt zichtbaar nadat je alle onderdelen hebt ingevuld.":"Vul je antwoord in en klik daarna op Toon antwoordmodel.")+'</span></div>';
+   answerUI='<section class="answer-panel"><h4>'+(isClosed?"Jouw antwoord · gesloten vraag":"Jouw antwoord")+'</h4>'+hint+responseMarkup+answerActions+answerModelMarkup(q)+'</section>';
  }
  const typeLabel=isMcq?"Meerkeuzevraag":isClosed?"Gesloten vraag":"Open vraag";
  const c=q.classification||{};
@@ -496,7 +521,7 @@ function setFeedback(q,card){
 }
 function updateModelButton(q,card){
   const button=card.querySelector("[data-show-model]"),model=card.querySelector("#model-"+q.id);
-  const canReveal=questionAnswered(q)||q.scoreOverride?.award==="always";
+  const canReveal=canRevealAnswerModel(q);
   if(button){button.disabled=!canReveal;button.textContent=state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel";}
   if(model)model.hidden=!Boolean(state.revealed[q.id]&&canReveal);
  }
@@ -528,8 +553,8 @@ function bindQuestionControls(group){
    }
   }
   const modelButton=card.querySelector("[data-show-model]");
-  modelButton.addEventListener("click",()=>{
-   if(!questionAnswered(q))return;
+  if(modelButton)modelButton.addEventListener("click",()=>{
+   if(!canRevealAnswerModel(q))return;
    state.revealed[q.id]=!state.revealed[q.id];writeStore("bioScopeExamRevealedV3",state.revealed);queueLearnerProgressSync(q.id);updateModelButton(q,card);
   });
   const score=card.querySelector("[data-score]");
