@@ -161,10 +161,10 @@ assert.match(loginEdge,/\.eq\("user_id", user\.id\)/,"The login endpoint must re
 assert.match(loginEdge,/if \(profileError\)/,"A profile lookup failure must fail closed instead of returning an Auth session");
 
 assert.match(loginEdge,/cf-connecting-ip/);
-assert.match(loginEdge,/Deno\.env\.get\("SUPABASE_SECRET_KEYS"\)/,"The login proxy must use Supabase's named secret API key environment");
-assert.match(loginEdge,/Deno\.env\.get\("SUPABASE_PUBLISHABLE_KEYS"\)/,"The login proxy must use the named publishable key to validate Auth users");
-assert.match(loginEdge,/Deno\.env\.get\("SUPABASE_SERVICE_ROLE_KEY"\)/,"The legacy service_role key may be used only as a local CLI fallback");
-assert.match(loginEdge,/Deno\.env\.get\("SUPABASE_ANON_KEY"\)/,"The legacy anon key may be used only as a local CLI fallback");
+assert.match(loginEdge,/getDefaultApiKey\("SUPABASE_SECRET_KEYS"/,"The login proxy must use Supabase's named secret API key environment");
+assert.match(loginEdge,/getDefaultApiKey\("SUPABASE_PUBLISHABLE_KEYS"/,"The login proxy must use the named publishable key to validate Auth users");
+assert.match(loginEdge,/"SUPABASE_SERVICE_ROLE_KEY"/,"The legacy service_role key may be used only as a local CLI fallback");
+assert.match(loginEdge,/"SUPABASE_ANON_KEY"/,"The legacy anon key may be used only as a local CLI fallback");
 assert.match(loginEdge,/apikey: SECRET_API_KEY/,"The forwarded-IP Auth request must authenticate with a secret API key");
 assert.match(loginEdge,/"Sb-Forwarded-For": ip/,"The upstream Auth password request must forward the trusted end-user IP for Auth rate limiting");
 assert.match(loginEdge,/HOSTED_EDGE_RUNTIME &&\s*\(/,"Hosted login must fail closed unless both new API keys are available");
@@ -208,10 +208,10 @@ assert.match(deleteEdge,/auth\.getUser\(accessToken\)/, "Delete handler must exp
 assert.ok(deleteEdge.indexOf('if (req.method === "OPTIONS")') < deleteEdge.indexOf('const authorization = req.headers.get("authorization")'), "CORS preflight must return before requiring a Bearer token");
 assert.match(deleteEdge,/app_metadata\?\.bioscope_account_type !== "learner"/);
 assert.match(edge,/app_metadata: \{ bioscope_account_type: "learner" \}/);
-assert.match(deleteEdge,/SUPABASE_SECRET_KEYS/,"Deletion must use the named secret API key in hosted Edge Functions");
-assert.match(deleteEdge,/SUPABASE_PUBLISHABLE_KEYS/,"Deletion must validate the user JWT with the named publishable API key");
-assert.match(deleteEdge,/SUPABASE_SERVICE_ROLE_KEY/,"Legacy service_role fallback must be local-only");
-assert.match(deleteEdge,/SUPABASE_ANON_KEY/,"Legacy anon fallback must be local-only");
+assert.match(deleteEdge,/getDefaultApiKey\("SUPABASE_SECRET_KEYS"/,"Deletion must use the named secret API key in hosted Edge Functions");
+assert.match(deleteEdge,/getDefaultApiKey\("SUPABASE_PUBLISHABLE_KEYS"/,"Deletion must validate the user JWT with the named publishable API key");
+assert.match(deleteEdge,/"SUPABASE_SERVICE_ROLE_KEY"/,"Legacy service_role fallback must be local-only");
+assert.match(deleteEdge,/"SUPABASE_ANON_KEY"/,"Legacy anon fallback must be local-only");
 assert.match(deleteEdge,/HOSTED_EDGE_RUNTIME/,"Hosted deletion must fail closed rather than use legacy API keys");
 assert.doesNotMatch(deleteEdge,/SERVICE_KEY.{0,50}json\(/s);
 
