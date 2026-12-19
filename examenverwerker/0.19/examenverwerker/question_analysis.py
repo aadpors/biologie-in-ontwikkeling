@@ -361,11 +361,11 @@ def detect_closed_answer_number_range(text: str) -> str | None:
         return None
 
     range_pattern = re.compile(
-        r"\\b(?:de\\s+)?(?:nummers?|onderdelen|stellingen|uitspraken|regels|"
-        r"zinnen|items|kenmerken|vakken|plaatsen|invulvakken)\\s*"
-        r"(?:van\\s*)?(\\d{1,3})\\s*"
-        r"(?:t\\s*/\\s*m|tot\\s+en\\s+met|tot|[-–—])\\s*"
-        r"(\\d{1,3})\\b",
+        r"\b(?:de\s+)?(?:nummers?|onderdelen|stellingen|uitspraken|regels|"
+        r"zinnen|items|kenmerken|vakken|plaatsen|invulvakken)\s*"
+        r"(?:van\s*)?(\d{1,3})\s*"
+        r"(?:t\s*/\s*m|tot\s+en\s+met|tot|[-–—])\s*"
+        r"(\d{1,3})\b",
         re.IGNORECASE,
     )
     for match in range_pattern.finditer(raw):
@@ -374,9 +374,9 @@ def detect_closed_answer_number_range(text: str) -> str | None:
             return f"{first}-{last}"
 
     single_item_pattern = re.compile(
-        r"\\b(?:bij|voor|achter|het nummer|nummer|onderdeel|stelling|"
-        r"uitspraak|regel|zin|item|kenmerk|vak)\\s+"
-        r"(\\d{1,3})\\b",
+        r"\b(?:bij|voor|achter|het nummer|nummer|onderdeel|stelling|"
+        r"uitspraak|regel|zin|item|kenmerk|vak)\s+"
+        r"(\d{1,3})\b",
         re.IGNORECASE,
     )
     single_items = [
@@ -396,8 +396,8 @@ def detect_closed_answer_number_range(text: str) -> str | None:
 
     numbered_lines: list[int] = []
     line_pattern = re.compile(
-        r"^\\s*(?:\\((\\d{1,3})\\)|\\[(\\d{1,3})\\]|"
-        r"(\\d{1,3})[.):])\\s+\\S"
+        r"^\s*(?:\((\d{1,3})\)|\[(\d{1,3})\]|"
+        r"(\d{1,3})[.):])\s+\S"
     )
     for line in raw.splitlines():
         match = line_pattern.match(line)
