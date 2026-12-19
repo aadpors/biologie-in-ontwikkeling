@@ -1,6 +1,6 @@
 # Handover — leerlingprofielen en voortgang in BioScope
 
-Laatst bijgewerkt: 19 december 2026
+Laatst bijgewerkt: 19 december 2026 — nacontrole van PR #69 en gehoste Supabase
 
 ## Live Supabase-uitrol — 19 december 2026
 
@@ -11,16 +11,16 @@ Na expliciet akkoord is de leerlingbackend uitgerold naar het bestaande gehoste 
 - De tabellen `public.bioscope_learner_profiles` en `public.bioscope_learner_progress` bestaan, hebben RLS aan en bevatten nog geen leerlingrecords.
 - Gecontroleerd: anon/authenticated kunnen de interne rate-limit-tabellen niet lezen; alleen `service_role` kan de interne rate-limit-RPC's uitvoeren; authenticated kan geen profielrecord invoegen; voortgangstoegang blijft onder de eigen-user RLS-policy.
 - De gebruiker heeft bevestigd dat **Authentication → Rate Limits → Enable IP address forwarding** aanstaat en dat er een Secret API key aanwezig is. De sleutel is niet opgevraagd of gekopieerd.
-- Supabase security/performance issues na de migratie bevatten geen nieuwe bevinding op de leerlingtabellen of login-RPC's. Bestaande meldingen blijven staan voor de docent-oefensettabellen/RPC's en uitgeschakelde bescherming tegen gelekte wachtwoorden; niet gewijzigd in deze release.
+- De actuele Supabase security/performance-controle toont de bestaande waarschuwingen voor docent-oefensetbeleid/RPC's en uitgeschakelde bescherming tegen gelekte wachtwoorden. Daarnaast markeert `list_tables` de twee tabellen in `bioscope_private` als kritiek omdat RLS uitstaat. Een afzonderlijke read-only rechtencontrole bevestigt dat `anon` en `authenticated` geen SELECT- of INSERT-rechten op deze tabellen hebben; alleen `service_role` heeft tabelrechten. Dit neemt de RLS-waarschuwing niet weg. Zie de actuele beveiligingscontrole hieronder; geen RLS-wijziging uitgevoerd.
 - De drie functies zijn als `ACTIVE` teruggelezen en op 19 december 2026 ook rechtstreeks vanaf een GitHub Actions-runner tegen de gehoste Supabase-endpoints getest. De smoke test controleert de OPTIONS/CORS-respons voor alle drie de functies, afwijzing van een zwakke registratie-PIN (400), een ongeldige leerlingcode (401) en verwijderen zonder sessie (401). Supabase `function_edge_logs` bevestigt deze aanroepen en statuscodes. Er is geen testaccount aangemaakt en er zijn geen leerlinggegevens opgeslagen. Deze niet-destructieve test bewijst dat de gehoste runtimes draaien en de verwachte afwijzingen uitvoeren; een succesvolle echte registratie/login/sessie en de Auth-forwarded-IP-limiet zijn hiermee nog niet bewezen. De ChatGPT-uitvoeringsomgeving zelf kan de projecthost via DNS niet resolven; de runner wel.
 - De learner-UI en clientintegratie staan in PR #69. De PR is op 19 december 2026 op **Ready for review** gezet, maar is niet gemerged; `main` en GitHub Pages zijn niet aangepast. De nieuwe UI is dus nog niet beschikbaar op de publieke site.
 - De bestaande Postgres-versie is niet geüpgraded.
 
 ## Actuele status
 
-- Ontwikkelbranch: `feature/leerlingprofielen-voortgang`; laatst volledig gevalideerde branch-head: `bf7912f7f8c0a95b6dbe6e3fe3fa2871e5695d2e`.
+- Ontwikkelbranch: `feature/leerlingprofielen-voortgang`; laatst volledig gevalideerde branch-head: `ec6fd097ecb5b78035cfe14affb3de0d43c1d0c7`.
 - PR #69 staat open en is **Ready for review**; niet gemerged. `main` is niet aangepast.
-- De volledige PR-validatie [50480721461](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50480721461) op head `bf7912f` is **completed / success**, inclusief de live learner Edge Function-smoketest. De aanvullende Auth/PostgREST-integratieworkflow [50480721467](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50480721467) is eveneens **completed / success**. Eerdere volledige controles op heads `abc5344`, `32da194`, `bea61b9` en `dee5d4d` zijn ook geslaagd.
+- De nieuwste PR-validatie [50481042599](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50481042599) op head `ec6fd09` is **completed / success**: validatie, leerlingaccountbrowser, homepage, oefenmodule, beheeromgeving, gehoste smoke-test, praktische browsercontrole en lokale Supabase Auth/RLS/Edge E2E zijn geslaagd. De afzonderlijke Auth/PostgREST-integratieworkflow [50481042633](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50481042633) is eveneens **completed / success**. Alleen conditioneel niet benodigde taken zijn overgeslagen.
 - De validatie omvat homepage-, admin-, leerlingaccount-, oefenset- en volledige examenmodule-browsercontroles, lokale Supabase Auth/PostgreSQL/PostgREST- en Edge Function-E2E én de niet-destructieve live HTTP-smoketest van de drie gehoste leerlingfuncties.
 - Leerlinglogin wordt server-side beschermd: maximaal 10 mislukte pogingen per combinatie van IP en leerlingcode binnen 15 minuten. Na een geslaagde login wordt de teller gewist. De loginfunctie verifieert bovendien Auth-user, leerlingmarkering en profielrecord vóórdat sessietokens aan de browser worden teruggegeven; anonymous-, teacher-, admin- en niet-geprovisioneerde accounts krijgen geen leerlingtoken.
 - De loginproxy gebruikt voor upstream Auth de Supabase secret API key en `Sb-Forwarded-For`, zodat Auth na inschakeling van de projectinstelling het werkelijke leerling-IP kan gebruiken voor rate limiting. In een hosted Edge Function leest de code de standaard platforminjectie `SUPABASE_SECRET_KEYS.default`; de platforminjectie wordt door Supabase beschikbaar gesteld en hoeft niet als eigen `BIOSCOPE_AUTH_SECRET_KEY`-secret te worden gekopieerd. Als het project nog geen secret API key heeft, moet een eigenaar die via Settings → API Keys aanmaken. De functie weigert in hosted runtimes login als geen secret API key aanwezig is. De lokale CI test de secret-key-/headerroute met een tijdelijke key die alleen op de GitHub-runner bestaat; de lokale CLI zet de Auth-forwardingflag niet aan, dus daadwerkelijke IP-attributie moet na inschakeling in de hosted omgeving nog worden gecontroleerd.
@@ -30,7 +30,7 @@ Na expliciet akkoord is de leerlingbackend uitgerold naar het bestaande gehoste 
 - De browserregressietest gebruikt een Supabase-mock voor de UI-lifecycle; database- en Edge Function-tests gebruiken daarnaast een echte, tijdelijke lokale Supabase-stack. Een live multi-device test tegen een gehoste ontwikkelomgeving is niet uitgevoerd.
 - Er is op 19 december 2026 met expliciet akkoord één leerlingmigratie en drie leerling-Edge Functions uitgerold naar het bestaande productieproject (zie releaseblok hierboven). Geen betaalde Supabase-developmentbranch of apart project aangemaakt. De tijdelijke lokale CI-secret API key blijft beperkt tot de runner en is niet in repository of hosted project opgeslagen.
 - De lokale Supabase-configuratie gebruikt databasepoort `55432` en shadowpoort `55433`. Voor deze featurebranch loopt validatie via de PR-trigger; de aparte push-trigger is verwijderd om dubbele CI-runs te vermijden.
-- De instelling **Authentication → Rate Limits → Enable IP address forwarding** en de aanwezigheid van de Secret API key zijn door de gebruiker in het dashboard bevestigd. De leerlingmigratie en drie Edge Functions zijn daarna op het bestaande productieproject uitgerold. Nog open: echte HTTP-/browsercontrole van registratie en login vanaf de gehoste omgeving; die is in deze sessie door DNS-netwerkbeperking niet uitgevoerd. PR #69 blijft draft en vereist afzonderlijk akkoord vóór merge.
+- De instelling **Authentication → Rate Limits → Enable IP address forwarding** en de aanwezigheid van de Secret API key zijn door de gebruiker in het dashboard bevestigd. De leerlingmigratie en drie Edge Functions zijn daarna op het bestaande productieproject uitgerold. Nog open: een succesvolle echte registratie-/login-/verwijdercyclus en een echte hosted cross-device-test. De huidige live smoke-test is bewust niet-destructief en test alleen CORS/preflight plus afwijzing van ongeldige of niet-geauthenticeerde verzoeken. PR #69 staat **Ready for review**, is niet gemerged en vereist afzonderlijk akkoord vóór samenvoegen.
 
 - De builder voor de live examenoefenmodule selecteert uitsluitend gepubliceerde examens vanaf 2023. De leerdataset bevat ook een oudere, als gepubliceerd gemarkeerde havo-2021-registratie zonder volledige rubricering; die valt buiten de eerder vastgelegde datasetperiode 2023–2026 en wordt daarom niet in de live oefendatabase opgenomen. De CI-browsercontrole bevestigt opnieuw **16 examens, 691 vragen en 97 contextgroepen**.
 - De test `tests/learner-profiles-test.mjs` verwijst nu naar de remote migratieversie `20261219100220_bioscope_learner_profiles.sql`; het bestand en de migratiehistorie zijn daarmee gelijk.
@@ -105,15 +105,23 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 - Geen profiel is nodig om de bestaande oefenmodule te gebruiken.
 - Accountverwijderen is beschikbaar met bevestiging.
 
-## Omgevingscontrole
+## Omgevingscontrole en actuele beveiligingsbevindingen
 
-- Supabase MCP toont momenteel alleen project `xhlkjruauimxrjyvqiac` (`biologie-in-ontwikkeling`), de actieve productieomgeving. Er is geen aparte testproject zichtbaar; daarom is de migratie niet uitgevoerd en zijn de Edge Functions niet uitgerold.
-- Security advisors op de bestaande productieomgeving melden bestaande waarschuwingen voor drie SECURITY DEFINER docent-oefenset-RPC's, enkele docent-oefenset-RLS-policies die ook anonieme sessies toelaten, en uitgeschakelde bescherming tegen gelekte wachtwoorden. Dit zijn bestaande projectwaarschuwingen, geen bevindingen op de nog niet uitgerolde leerlingprofieltabellen. Niet gewijzigd tijdens deze taak.
+- Supabase toont project `xhlkjruauimxrjyvqiac` (`biologie-in-ontwikkeling`) als bestaande productieomgeving. Er is geen betaald Supabase-testproject of development branch aangemaakt.
+- Migratie `20261219100220_bioscope_learner_profiles` staat in de remote migratiehistorie. De drie learner Edge Functions staan `ACTIVE`, versie 1, met `verify_jwt=false`; de handlers voeren zelf de benodigde request- en gebruikerscontroles uit.
+- `public.bioscope_learner_profiles` en `public.bioscope_learner_progress` hebben RLS aan en bevatten bij controle geen records.
+- **Open Supabase security-advisory:** `bioscope_private.learner_signup_attempts` en `bioscope_private.learner_login_attempts` hebben RLS uitgeschakeld. De Supabase-tool markeert dit als kritiek en adviseert:
+  ```sql
+  ALTER TABLE bioscope_private.learner_signup_attempts ENABLE ROW LEVEL SECURITY;
+  ALTER TABLE bioscope_private.learner_login_attempts ENABLE ROW LEVEL SECURITY;
+  ```
+  Een read-only privilegecontrole bevestigde dat `anon` en `authenticated` geen SELECT- of INSERT-rechten op deze tabellen hebben en dat `service_role` wel tabelrechten heeft. Dit verkleint de directe blootstelling, maar maakt de RLS-waarschuwing niet ongedaan. Deze wijziging is **niet** uitgevoerd; eerst moet de eigenaar bepalen welke RLS-beveiliging/policies passend zijn. Het blind inschakelen van RLS zonder de toegangsroute te controleren kan de rate-limitwerking blokkeren.
+- Overige actuele advisories betreffen bestaande docent-oefensetpolicies/RPC's en uitgeschakelde gelekte-wachtwoordbescherming. Die vallen buiten deze learner-feature en zijn in deze ronde niet aangepast.
 
-## Reviewbevindingen en nog te doen vóór productie
+## Reviewbevindingen en resterende vrijgavecontroles
 
 - **Login-throttling geïmplementeerd en lokaal bewezen:** maximaal 10 mislukte pogingen per combinatie van IP en leerlingcode in 15 minuten. Een geslaagde login wist de teller. De Edge Function-E2E test de elfde poging (429), reset na succes en een tweede IP. De limiet is aanvullend op de globale Supabase Auth-limieten; de effectieve projectinstelling van productie is niet uitgelezen of gewijzigd.
-- **Client-IP wordt in de loginproxy aan upstream Supabase Auth doorgegeven:** de hosted code gebruikt de secret API key en `Sb-Forwarded-For`. De lokale CI test dat de Edge Function de secret-keyroute en header gebruikt met een tijdelijke key en dat lokale Auth-login slaagt. De huidige Supabase CLI-configuratie biedt echter geen `config.jsonc`-veld om `GOTRUE_SECURITY_SB_FORWARDED_FOR_ENABLED` in de lokale GoTrue-container aan te zetten; de lokale test bewijst daarom niet dat de Auth-rate limiter de forwarded IP daadwerkelijk gebruikt. Voor productie moet **Authentication → Rate Limits → Enable IP address forwarding** expliciet worden ingeschakeld en daarna in de gehoste omgeving worden gecontroleerd. Supabase injecteert secret keys standaard onder `SUPABASE_SECRET_KEYS`; de feitelijke aanwezigheid van een secret API key in dit productieproject is niet uitgelezen. Er is geen projectinstelling veranderd en er is geen secret aangemaakt of gewijzigd.
+- **Client-IP wordt in de loginproxy aan upstream Supabase Auth doorgegeven:** de hosted code gebruikt de secret API key als `apikey` en `Sb-Forwarded-For`; de gebruiker heeft bevestigd dat IP address forwarding in het Dashboard aanstaat en dat een Secret API key aanwezig is. Lokale CI bewijst de header-/keyroute en lokale Auth-login, maar niet dat hosted Auth de uiteindelijke forwarded-IP-limiet feitelijk toepast. Dat blijft onderdeel van de succesvolle hosted logincontrole.
 - **Server-side accountautorisatie geïmplementeerd:** na Auth-passwordcontrole valideert de loginfunctie de gebruiker opnieuw met Auth `getUser()`, eist de server-beheerde leerlingmarkering en een bestaand leerlingprofiel, en weigert anonieme, docent- en beheeraccounts voordat tokens worden uitgegeven. Lokale Edge Function-E2E test role-marked teacher/admin-accounts en een learner-marked Auth-account zonder profiel.
 - Upstream Auth-rate-limit (429) en tijdelijke Auth-/serverfouten (5xx) worden niet als een verkeerde pincode gepresenteerd. De browser toont daarvoor een tijdelijke beschikbaarheidsmelding; een overschreden eigen IP/code-limiet krijgt de afzonderlijke melding van 15 minuten.
 - **Twee onafhankelijke sessies op hetzelfde profiel zijn lokaal getest:** twee afzonderlijke password-login sessies ontvangen verschillende Auth-tokens voor dezelfde leerling. Sessie B leest het antwoord dat sessie A opsloeg, werkt het bij, waarna sessie A de nieuwe cloudwaarde terugleest. Dit gebruikt echte lokale Supabase Auth/PostgREST en is meer dan een browsermock, maar het is geen test met fysieke apparaten of een gehoste omgeving.
@@ -123,7 +131,7 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 - Offline pending-rijen zijn direct accountgebonden lokaal opgeslagen. Writes per vraag worden geserialiseerd; late responses worden na accountwissel genegeerd; herstel verkiest een nieuwere cloudversie boven een oudere pending snapshot. De browsertests simuleren offline/herstel en multi-accountgedrag; echte offline/cross-device tests tegen een gehoste Supabase-omgeving zijn niet uitgevoerd.
 - De registratie- en loginfuncties gebruiken de door infrastructuur aangeleverde `cf-connecting-ip`. Dit moet bij eventuele hosting-/proxywijziging opnieuw worden gecontroleerd; vertrouw nooit rechtstreeks een door de browser aangeleverde `x-forwarded-for`-waarde.
 - De leerlinguitleg is aanwezig vóór registratie: er is geen naam/e-mailadres nodig, de code wordt één keer getoond en zonder leerlingcode én pincode kan het profiel niet worden hersteld. De code heeft een kopieerknop; bij verlies is er geen herstelroute.
-- De technische backend is op 19 december 2026 met expliciet akkoord uitgerold naar het bestaande productieproject. Een geïsoleerde Supabase-testomgeving is niet aangemaakt om betaalde infrastructuur te vermijden. Nog nodig is de echte browser-/HTTP-test zodra de learner-UI via PR #69 wordt gepubliceerd.
+- De technische backend is op 19 december 2026 met expliciet akkoord uitgerold naar het bestaande productieproject. Een geïsoleerde Supabase-testomgeving is niet aangemaakt om betaalde infrastructuur te vermijden. De learner-UI is nog niet gepubliceerd omdat PR #69 niet is samengevoegd. Na vrijgave zijn een succesvolle hosted registratie/login/verwijdering en een cross-device-test nog vereist.
 - **Niet uitvoeren zonder afzonderlijk akkoord:** PR #69 samenvoegen/publiceren, de Postgres-versie upgraden of verdere productieconfiguratie-/databasemutaties uitvoeren.
 
 ## Voorstel benchmark (nog niet geïmplementeerd)
@@ -136,12 +144,12 @@ Privacy-uitgangspunt: vergelijkingen blijven pseudoniem en geaggregeerd; geen na
 - Geen leerlingcode, account-ID, antwoorden van individuele deelnemers of exacte individuele posities aan anderen beschikbaar stellen.
 - Eerst bepalen hoe scores valide vergelijkbaar zijn (zelfbeoordeling versus automatisch beoordeelbare antwoorden) en een passende eenvoudige bewaartermijn.
 
-## Rollback
+## Rollback en huidige scheiding
 
-- De wijziging is geïsoleerd in deze featurebranch.
-- Voor productie is nog niets uitgerold.
-- Bij afwijzing kan de branch/PR worden gesloten; `main` en de productie-Supabase-database blijven ongewijzigd.
-- Na een eventuele testmigratie kan die op de testomgeving worden teruggedraaid door de twee publieke tabellen, RPC en private rate-limit tabel/functie te verwijderen. Doe dit niet op productie zolang leerlingaccounts bestaan.
+- De websitewijzigingen staan geïsoleerd in `feature/leerlingprofielen-voortgang`; PR #69 is open maar niet gemerged. `main` en GitHub Pages zijn niet aangepast.
+- De Supabase-backend staat **wel** op de bestaande productieomgeving: migratie `20261219100220` en de drie learner Edge Functions zijn uitgerold. Een PR sluiten of terugdraaien verwijdert deze backend dus niet.
+- De leerlingprofiel- en voortgangstabellen bevatten bij de laatste controle geen records. Verwijder de migratie, tabellen of functies niet automatisch; een latere accountaanmaak maakt een rollback potentieel gegevensdestructief.
+- Een backendrollback vereist afzonderlijke beoordeling van aanwezige Auth-users, profiel- en voortgangsrecords, plus expliciete goedkeuring. De Postgres-upgrade en andere niet-gerelateerde Supabase-instellingen blijven buiten scope.
 
 - Extra accountisolatie-review: een vertraagde cloud-read tijdens het wisselen van profiel kon na terugkomst oude voortgang in de gedeelde lokale state plaatsen. In commit `65d7cb374268430f2edffe334627c94a1bdf2849` is herstel nu gebonden aan de oorspronkelijke user-id en stopt het na elke asynchrone stap zodra die sessie niet meer actief is. Regressieasserties toegevoegd in `def2cc4eb1dc404f2ce02ec8be3a038e3899c046`. CI-run `49917561358` op de daaropvolgende handover-head is **completed / success**.
 
