@@ -4,7 +4,10 @@ import unittest
 from pathlib import Path
 
 from PIL import Image, ImageDraw
+import fitz
 
+from examenverwerker import main
+from examenverwerker.question_fragments import build_stitched_exam
 from examenverwerker.cv_supplement import (
     compose_replaced_comment_image,
     extract_replacement_comments,
@@ -184,6 +187,37 @@ class CvSupplementReplacementTests(unittest.TestCase):
                 # zitten niet in de definitieve samengestelde uitsnede.
                 self.assertNotIn((255, 0, 0), merged.getdata())
                 self.assertNotIn((255, 255, 0), merged.getdata())
+
+    def test_pdf_text_lines_map_to_exact_stitched_fragment_pixel_positions(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_path = root / "source.pdf"
+            stitched_path = root / "stitched.png"
+
+            document = fitz.open()
+            page = document.new_page(width=400, height=500)
+            page.insert_text((50, 100), "Opmerking", fontsize=12)
+            page.insert_text((50, 130), "De oude opmerking blijft in de bron.", fontsize=12)
+            document.save(source_path)
+            document.close()
+
+            metadata = build_stitched_exam(
+                source_path, stitched_path, render_scale=1.25, start_page=0
+            )
+            page_info = metadata["pages"][0]
+            selection = {
+                "top": page_info["top"],
+                "bottom": page_info["bottom"],
+            }
+            lines = main._selection_pdf_text_lines(
+                source_path, stitched_path, metadata, selection
+            )
+
+            heading = next(item for item in lines if item["text"] == "Opmerking")
+            old_text = next(item for item in lines if "oude opmerking" in item["text"])
+            self.assertLess(heading["image_top"], old_text["image_top"])
+            self.assertGreater(heading["image_bottom"], heading["image_top"])
+            self.assertLess(old_text["image_bottom"], page_info["bottom"] - page_info["top"])
 
     def test_composition_refuses_invalid_crop_boundaries(self):
         with tempfile.TemporaryDirectory() as temporary:
