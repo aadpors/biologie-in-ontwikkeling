@@ -126,6 +126,106 @@ def replace_cv_comment_block(answer_text: str, supplement_text: str) -> str | No
         return original[:headings[-1].start()].rstrip() + "\n\n" + replacement
     return (original + "\n\n" + replacement).strip()
 
+def last_comment_heading_line_index(lines: list[str]) -> int | None:
+    """Geef de laatste zelfstandige Opmerking(en)-regel in een lijst PDF-regels."""
+    matches = [
+        index for index, line in enumerate(lines)
+        if _COMMENT_HEADING.fullmatch(str(line or "").strip())
+    ]
+    return matches[-1] if matches else None
+
+
+def replacement_comment_line_span(lines: list[str]) -> tuple[int, int] | None:
+    """Vind de exacte regels van de nieuwe Opmerking(en) na een vervangingsinstructie.
+
+    Het bereik begint bij de kop Opmerking(en) ná 'vervangen worden door'
+    en stopt vóór een afsluitende 'en', NB of administratieve slotregel.
+    De indices verwijzen naar de aangeleverde PDF-tekstregels.
+    """
+    text = "\n".join(str(line or "") for line in lines)
+    intro = _REPLACEMENT_INTRO.search(text)
+    if not intro:
+        return None
+    heading = _COMMENT_HEADING.search(text, intro.end())
+    if not heading:
+        return None
+    end_match = _REPLACEMENT_END.search(text, heading.end())
+    end_position = end_match.start() if end_match else len(text)
+    if end_position <= heading.start():
+        return None
+
+    line_starts = [0]
+    line_starts.extend(match.end() for match in re.finditer("\n", text))
+    start_line = max(
+        (index for index, start in enumerate(line_starts) if start <= heading.start()),
+        default=0,
+    )
+    end_line = max(
+        (index for index, start in enumerate(line_starts) if start < end_position),
+        default=start_line,
+    )
+    while end_line > start_line and not str(lines[end_line] or "").strip():
+        end_line -= 1
+    return (start_line, end_line) if end_line >= start_line else None
+
+
+def compose_replaced_comment_image(
+    original_image_path: str,
+    supplement_image_path: str,
+    original_cut_y: int,
+    replacement_start_y: int,
+    replacement_end_y: int,
+    output_path: str,
+    *,
+    gap: int = 16,
+) -> bool:
+    """Knip oude opmerkingen visueel weg en plak alleen de nieuwe opmerkingen terug.
+
+    Beide bronafbeeldingen blijven ongewijzigd. De nieuwe afbeelding bevat
+    het oorspronkelijke CV tot vlak vóór de oude Opmerking(en)-kop, gevolgd
+    door het nieuwe opmerkingenblok uit de goedgekeurde aanvulling.
+    """
+    try:
+        with Image.open(original_image_path) as source:
+            original = source.convert("RGB")
+        with Image.open(supplement_image_path) as source:
+            supplement = source.convert("RGB")
+    except (OSError, ValueError):
+        return False
+
+    try:
+        cut = int(original_cut_y)
+        start = int(replacement_start_y)
+        end = int(replacement_end_y)
+        if not (1 <= cut < original.height):
+            return False
+        if not (0 <= start < end <= supplement.height):
+            return False
+        prefix = original.crop((0, 0, original.width, cut))
+        replacement = supplement.crop((0, start, supplement.width, end))
+        if prefix.height < 1 or replacement.height < 1:
+            prefix.close()
+            replacement.close()
+            return False
+
+        width = max(prefix.width, replacement.width)
+        output = Image.new(
+            "RGB",
+            (width, prefix.height + max(0, int(gap)) + replacement.height),
+            "white",
+        )
+        output.paste(prefix, (0, 0))
+        output.paste(replacement, (0, prefix.height + max(0, int(gap))))
+        Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+        output.save(output_path, format="PNG", optimize=True)
+        output.close()
+        prefix.close()
+        replacement.close()
+        return True
+    finally:
+        original.close()
+        supplement.close()
+
 
 def analyse_supplement(pdf_path: str) -> dict[str, Any]:
     """Lees alle pagina's en maak controle-items zonder iets samen te voegen."""
