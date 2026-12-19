@@ -11,6 +11,7 @@ export function createClient() {
   const isTeacher = role === "teacher";
   return {
     auth: {
+      onAuthStateChange: callback => ({ data: { subscription: { unsubscribe() {} } } }),
       getSession: async () => ({ data: { session: isTeacher ? { user: { id: "practice-teacher", email: "docent@example.test", app_metadata: { role: "teacher" } } } : null } }),
       signInAnonymously: async () => { window.__anonymousSignIn = (window.__anonymousSignIn || 0) + 1; return { data: { session: { user: { id: "practice-student", is_anonymous: true } } }, error: null }; }
     },
