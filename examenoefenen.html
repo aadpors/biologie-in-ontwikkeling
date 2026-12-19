@@ -257,9 +257,11 @@ function questionAnswered(q){
 function hasAnswerAppendix(q){
  return (q.sourceDocuments||[]).some(document=>document?.type==="uitwerkbijlage");
 }
-function canShowOcrAnswerSnippet(q){
- const response=state.answers[q.id]?.response;
- return q.interactionType==="open"&&!hasAnswerAppendix(q)&&typeof response==="string"&&response.trim().length>0;
+function isOcrSnippetEligible(q){
+ // The snippet is rendered into the hidden panel at page load. The existing
+ // answered-state gate keeps that panel inaccessible until the student enters
+ // a non-empty response and explicitly activates the reveal button.
+ return q.interactionType==="open"&&!hasAnswerAppendix(q);
 }
 function selectedQuestions(){return state.filteredGroups.flatMap(group=>group.questions);}
 function getCorrectChoices(q){
@@ -388,7 +390,7 @@ function sourceLinks(q){
  return links.join('<span aria-hidden="true">·</span>');
 }
 function answerModelMarkup(q){
- const showOcrSnippet=Boolean(q.answerText)&&canShowOcrAnswerSnippet(q);
+ const showOcrSnippet=Boolean(q.answerText)&&isOcrSnippetEligible(q);
  const model=q.scoreOverride?.award==="always"
   ? '<p>De officiële CV-aanvulling schrijft voor dat altijd '+Number(q.scoreOverride.scorePoints)+' scorepunten worden toegekend, ongeacht of en welk antwoord is gegeven. Een juist/fout-beoordeling is voor deze vraag niet van toepassing.</p>'
   : (showOcrSnippet?'<h5>Officieel antwoordmodel</h5><pre>'+esc(q.answerText)+'</pre>':
