@@ -1,0 +1,102 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+
+const SUPABASE_URL = (Deno.env.get("SUPABASE_URL") || "").replace(/\/$/, "");
+const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") || "";
+const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+const ADMIN = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { autoRefreshToken: false, persistSession: false } });
+const ALLOWED_ORIGINS = new Set([
+  "https://aadpors.github.io",
+  "http://localhost:3000",
+  "http://127.0.0.1:3000"
+]);
+
+function json(body: unknown, status = 200, origin = "") {
+  const allowedOrigin = ALLOWED_ORIGINS.has(origin) ? origin : "null";
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "access-control-allow-origin": allowedOrigin,
+      "access-control-allow-headers": "authorization, apikey, content-type, x-client-info",
+      "access-control-allow-methods": "POST, OPTIONS",
+      "vary": "Origin"
+    }
+  });
+}
+
+async function hashLoginKey(ip: string, code: string) {
+  const key = await crypto.subtle.importKey(
+    "raw", new TextEncoder().encode(SERVICE_KEY), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
+  );
+  const value = new TextEncoder().encode(ip + "\n" + code);
+  const signature = await crypto.subtle.sign("HMAC", key, value);
+  return [...new Uint8Array(signature)].map(value => value.toString(16).padStart(2, "0")).join("");
+}
+
+Deno.serve(async req => {
+  const origin = req.headers.get("origin") || "";
+  if (req.method === "OPTIONS") return json({ ok: true }, 200, origin);
+  if (!ALLOWED_ORIGINS.has(origin)) return json({ error: "Deze website mag niet inloggen op leerlingprofielen." }, 403, origin);
+  if (req.method !== "POST") return json({ error: "Gebruik POST." }, 405, origin);
+  if (!(req.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
+    return json({ error: "Verstuur de aanmeldgegevens als JSON." }, 415, origin);
+  }
+
+  try {
+    const body = await req.json();
+    const code = typeof body?.code === "string" ? body.code.trim().toUpperCase().replace(/\s/g, "") : "";
+    const pin = typeof body?.pin === "string" ? body.pin : "";
+    if (!/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{10}$/.test(code) || !/^\d{8,12}$/.test(pin)) {
+      return json({ error: "Leerlingcode of pincode is niet juist." }, 401, origin);
+    }
+
+    // Use the platform-provided client IP, matching the existing signup limiter.
+    // Never trust a caller-supplied X-Forwarded-For value.
+    const ip = (req.headers.get("cf-connecting-ip") || "").trim();
+    if (!ip) return json({ error: "Inloggen is tijdelijk niet beschikbaar." }, 503, origin);
+
+    const loginHash = await hashLoginKey(ip, code);
+    const { data: allowed, error: limitError } = await ADMIN.rpc("consume_bioscope_learner_login_slot", {
+      p_login_hash: loginHash
+    });
+    if (limitError || allowed !== true) {
+      return json({ error: "Te veel onjuiste aanmeldpogingen. Probeer het over 15 minuten opnieuw." }, 429, origin);
+    }
+
+    const authResponse = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: {
+        apikey: ANON_KEY,
+        Authorization: "Bearer " + ANON_KEY,
+        "content-type": "application/json"
+      },
+      body: JSON.stringify({
+        email: code.toLowerCase() + "@learners.bioscope.invalid",
+        password: pin
+      })
+    });
+    const authData = await authResponse.json().catch(() => null);
+    if (!authResponse.ok || !authData?.access_token || !authData?.refresh_token) {
+      return json(
+        { error: "Leerlingcode of pincode is niet juist." },
+        authResponse.status === 429 ? 429 : 401,
+        origin
+      );
+    }
+
+    const { error: clearError } = await ADMIN.rpc("clear_bioscope_learner_login_slots", {
+      p_login_hash: loginHash
+    });
+    if (clearError) console.error("Could not clear learner login attempt bucket after successful sign-in.");
+
+    // Return only the session fields needed by supabase.auth.setSession.
+    return json({
+      access_token: authData.access_token,
+      refresh_token: authData.refresh_token
+    }, 200, origin);
+  } catch {
+    return json({ error: "Inloggen is tijdelijk niet beschikbaar." }, 503, origin);
+  }
+});

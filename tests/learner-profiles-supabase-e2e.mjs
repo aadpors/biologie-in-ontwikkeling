@@ -151,6 +151,15 @@ try {
     body: { p_ip_hash: "c".repeat(64) }
   }), "Public access to service-role-only signup rate-limit RPC");
 
+  await assertDenied(await api("/rest/v1/rpc/consume_bioscope_learner_login_slot", {
+    method: "POST",
+    body: { p_login_hash: "d".repeat(64) }
+  }), "Public access to service-role-only learner login rate-limit RPC");
+  await assertDenied(await api("/rest/v1/rpc/clear_bioscope_learner_login_slots", {
+    method: "POST",
+    body: { p_login_hash: "d".repeat(64) }
+  }), "Public access to service-role-only learner login reset RPC");
+
   const anonymousSessionResult = await api("/auth/v1/signup", {
     method: "POST",
     body: { data: {} }

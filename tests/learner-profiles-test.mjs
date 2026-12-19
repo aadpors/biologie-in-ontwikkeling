@@ -5,6 +5,7 @@ const html=fs.readFileSync("examenoefenen.html","utf8");
 const migration=fs.readFileSync("supabase/migrations/20261216100000_bioscope_learner_profiles.sql","utf8");
 const edge=fs.readFileSync("supabase/functions/bioscope-learner-accounts/index.ts","utf8");
 const deleteEdge=fs.readFileSync("supabase/functions/bioscope-delete-learner-account/index.ts","utf8");
+const loginEdge=fs.readFileSync("supabase/functions/bioscope-learner-login/index.ts","utf8");
 const configJsonc=fs.readFileSync("supabase/config.jsonc","utf8");
 const activeConfig=JSON.parse(configJsonc);
 
@@ -115,12 +116,24 @@ assert.match(migration,/is_anonymous/);
 assert.match(migration,/app_metadata/);
 assert.match(migration,/revoke insert, update, delete on public\.bioscope_learner_profiles from authenticated/i);
 assert.match(migration,/consume_bioscope_learner_signup_slot/);
+assert.match(migration,/create table if not exists bioscope_private\.learner_login_attempts/);
+assert.match(migration,/create index if not exists learner_login_attempts_hash_created_idx/);
+assert.match(migration,/create or replace function public\.consume_bioscope_learner_login_slot/);
+assert.match(migration,/create or replace function public\.clear_bioscope_learner_login_slots/);
+assert.match(migration,/v_count >= 10 then/,"Learner code/PIN login must be limited to ten attempts per IP-and-code pair in fifteen minutes");
+assert.match(migration,/interval '15 minutes'/);
+assert.match(migration,/grant execute on function public\.consume_bioscope_learner_login_slot\(text\) to service_role/);
+assert.match(migration,/grant execute on function public\.clear_bioscope_learner_login_slots\(text\) to service_role/);
+assert.match(migration,/revoke all on function public\.consume_bioscope_learner_login_slot\(text\) from public, anon, authenticated/);
+assert.match(migration,/revoke all on function public\.clear_bioscope_learner_login_slots\(text\) from public, anon, authenticated/);
+
 assert.match(migration,/create index if not exists learner_signup_attempts_created_at_idx\s+on bioscope_private\.learner_signup_attempts\(created_at\)/,"Expired signup-attempt cleanup should have a timestamp index to avoid scanning the full table on every signup");
 assert.match(migration,/if v_count >= 100 then/);
 assert.doesNotMatch(migration,/grant .* to anon/i);
 
 assert.equal(activeConfig.functions?.["bioscope-learner-accounts"]?.verify_jwt, false, "Active config.jsonc must let provisioning reach its own origin, content-type and rate-limit checks before creating Auth users");
 assert.equal(activeConfig.functions?.["bioscope-delete-learner-account"]?.verify_jwt, false, "Active config.jsonc must let browser OPTIONS preflight reach the handler, which validates the Bearer JWT itself");
+assert.equal(activeConfig.functions?.["bioscope-learner-login"]?.verify_jwt, false, "The login function must validate its own origin, input and rate limit before issuing a Supabase session");
 assert.match(edge,/SUPABASE_SERVICE_ROLE_KEY/);
 assert.match(edge,/auth\.admin\.createUser/);
 assert.match(edge,/const \{ error: cleanupError \} = await ADMIN\.auth\.admin\.deleteUser\(createdUser\.id\)/,"Failed profile insertion must check whether Auth-user rollback succeeded");
@@ -135,6 +148,15 @@ assert.match(edge,/email_confirm: true/);
 assert.match(edge,/user already registered\\|email already exists/i);
 assert.ok(edge.includes('const duplicateEmail = error?.code === "email_exists" || /user already registered|email already exists/i.test(String(error?.message || ""));'),"Only explicit duplicate-email Auth errors may trigger learner-code collision retries");
 assert.match(edge,/consume_bioscope_learner_signup_slot/);
+assert.match(loginEdge,/consume_bioscope_learner_login_slot/);
+assert.match(loginEdge,/clear_bioscope_learner_login_slots/);
+assert.match(loginEdge,/cf-connecting-ip/);
+assert.doesNotMatch(loginEdge,/x-forwarded-for/);
+assert.match(loginEdge,/crypto\.subtle\.sign\("HMAC"/,"Login rate-limit keys must be keyed hashes rather than stored codes or IP addresses");
+assert.match(loginEdge,/auth\/v1\/token\?grant_type=password/,"The throttling endpoint must proxy password authentication to Supabase Auth");
+assert.match(loginEdge,/cache-control": "no-store"/,"Session-bearing login responses must not be cached");
+assert.doesNotMatch(loginEdge,/console\.(log|error).*pin/i,"Login server logs must not include PIN data");
+
 assert.match(edge,/req\.headers\.get\("cf-connecting-ip"\)/);
 assert.doesNotMatch(edge,/req\.headers\.get\("x-forwarded-for"\)/);
 assert.match(edge,/^\s*if \(!ALLOWED_ORIGINS\.has\(origin\)\)/m);
@@ -202,7 +224,9 @@ assert.match(migration,/v_count >= 100/,"Signup endpoint must enforce the config
 
 
 const signInSource=html.slice(html.indexOf("async function signInLearner"),html.indexOf('$("showCreateLearner").addEventListener'));
-assert.match(signInSource,/signInWithPassword\(\{email,password:pin\}\)/,"Learner login must authenticate using the generated internal email and chosen PIN");
+assert.match(signInSource,/functions\.invoke\("bioscope-learner-login",\{body:\{code,pin\}\}\)/,"Learner login must go through the server-side throttling function");
+assert.match(signInSource,/auth\.setSession\(\{access_token:data\.access_token,refresh_token:data\.refresh_token\}\)/,"The learner UI must persist the session issued by the throttled login function");
+assert.doesNotMatch(signInSource,/signInWithPassword/,"Learner login must not bypass the server-side attempt limiter");
 assert.match(signInSource,/if\(error\)throw new Error\("Leerlingcode of pincode is niet juist\."\)/,"Incorrect code and PIN must produce the same generic UI error to reduce account enumeration");
 assert.doesNotMatch(signInSource,/error\.message/,"Raw Auth error details must not be shown for learner login failures");
 

@@ -24,6 +24,9 @@
     },
     "bioscope-delete-learner-account": {
       "verify_jwt": false
+    },
+    "bioscope-learner-login": {
+      "verify_jwt": false
     }
   },
   "db": {

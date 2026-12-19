@@ -89,12 +89,48 @@ try {
   assert.equal(created.learner_code.length, 10, "The provisioning function must return a ten-character learner code");
   assert.match(created.learner_code, /^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{10}$/);
 
-  const email = created.learner_code.toLowerCase() + "@learners.bioscope.invalid";
-  const session = checkOk(await auth("/auth/v1/token?grant_type=password", {
-    method: "POST",
-    body: { email, password: "49381726" }
-  }), "Sign in to the provisioned learner");
-  learnerId = session.user.id;
+  const blockedLoginOrigin = await callFunction("bioscope-learner-login", {
+    body: { code: created.learner_code, pin: "49381726" },
+    originHeader: "https://not-allowed.example",
+    extraHeaders: { "cf-connecting-ip": "203.0.113.19" }
+  });
+  assert.equal(blockedLoginOrigin.response.status, 403, "Login must reject an unapproved website origin");
+
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    const wrongPin = await callFunction("bioscope-learner-login", {
+      body: { code: created.learner_code, pin: "11111111" },
+      extraHeaders: { "cf-connecting-ip": "203.0.113.20" }
+    });
+    assert.equal(wrongPin.response.status, 401, `Incorrect learner PIN attempt ${attempt} must fail generically`);
+  }
+
+  const session = checkOk(await callFunction("bioscope-learner-login", {
+    body: { code: created.learner_code, pin: "49381726" },
+    extraHeaders: { "cf-connecting-ip": "203.0.113.20" }
+  }), "Sign in through the throttled learner login Edge Function");
+  assert.ok(session.access_token && session.refresh_token, "Login function must return only the session tokens needed by the browser");
+  const learnerUser = checkOk(await auth("/auth/v1/user", { token: deleteSession.access_token }), "Resolve learner identity from returned access token");
+  learnerId = learnerUser.id;
+
+  for (let attempt = 1; attempt <= 10; attempt++) {
+    const wrongPin = await callFunction("bioscope-learner-login", {
+      body: { code: created.learner_code, pin: "11111111" },
+      extraHeaders: { "cf-connecting-ip": "203.0.113.20" }
+    });
+    assert.equal(wrongPin.response.status, 401, `Incorrect learner PIN attempt after successful login ${attempt} must still be checked`);
+  }
+  const throttledLogin = await callFunction("bioscope-learner-login", {
+    body: { code: created.learner_code, pin: "49381726" },
+    extraHeaders: { "cf-connecting-ip": "203.0.113.20" }
+  });
+  assert.equal(throttledLogin.response.status, 429, "The 11th attempt for the same IP and learner code inside 15 minutes must be rate-limited");
+
+  const independentIpLogin = checkOk(await callFunction("bioscope-learner-login", {
+    body: { code: created.learner_code, pin: "49381726" },
+    extraHeaders: { "cf-connecting-ip": "203.0.113.21" }
+  }), "A learner must still be able to sign in from a different IP after another IP is throttled");
+  assert.ok(independentIpLogin.access_token && independentIpLogin.refresh_token);
+  const deleteSession = independentIpLogin;
 
   const noTokenDelete = await callFunction("bioscope-delete-learner-account", {
     body: {},
@@ -121,33 +157,33 @@ try {
 
   const deleted = checkOk(await callFunction("bioscope-delete-learner-account", {
     body: {},
-    accessToken: session.access_token
+    accessToken: deleteSession.access_token
   }), "Delete learner through the real local Edge Function");
   assert.deepEqual(deleted, { deleted: true });
   learnerId = null;
 
-  const profileAfterDelete = checkOk(await auth(`/rest/v1/bioscope_learner_profiles?select=user_id&user_id=eq.${session.user.id}`, {
+  const profileAfterDelete = checkOk(await auth(`/rest/v1/bioscope_learner_profiles?select=user_id&user_id=eq.${learnerUser.id}`, {
     key: serviceRoleKey,
     token: serviceRoleKey
   }), "Verify cascade after Edge Function deletion");
   assert.deepEqual(profileAfterDelete, [], "Edge Function account deletion must cascade-delete the learner profile");
 
-  const staleProfileRead = await auth(`/rest/v1/bioscope_learner_profiles?select=user_id&user_id=eq.${session.user.id}`, {
-    token: session.access_token
+  const staleProfileRead = await auth(`/rest/v1/bioscope_learner_profiles?select=user_id&user_id=eq.${learnerUser.id}`, {
+    token: deleteSession.access_token
   });
   assert.ok(!staleProfileRead.response.ok || staleProfileRead.data.length === 0,
     "A token issued before account deletion must not read the deleted learner profile");
-  const staleProgressRead = await auth(`/rest/v1/bioscope_learner_progress?select=question_id&user_id=eq.${session.user.id}`, {
-    token: session.access_token
+  const staleProgressRead = await auth(`/rest/v1/bioscope_learner_progress?select=question_id&user_id=eq.${learnerUser.id}`, {
+    token: deleteSession.access_token
   });
   assert.ok(!staleProgressRead.response.ok || staleProgressRead.data.length === 0,
     "A token issued before account deletion must not read deleted learner progress");
 
   const staleProgressWrite = await auth("/rest/v1/bioscope_learner_progress", {
     method: "POST",
-    token: session.access_token,
+    token: deleteSession.access_token,
     body: {
-      user_id: session.user.id,
+      user_id: learnerUser.id,
       question_id: "stale-token-write",
       answer: { response: "must be denied" },
       self_score: 50,
@@ -158,7 +194,7 @@ try {
 
   const blockedDeleteOrigin = await callFunction("bioscope-delete-learner-account", {
     body: {},
-    accessToken: session.access_token,
+    accessToken: deleteSession.access_token,
     originHeader: "https://not-allowed.example"
   });
   assert.equal(blockedDeleteOrigin.response.status, 403, "Delete must reject an unapproved website origin");

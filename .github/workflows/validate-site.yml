@@ -111,6 +111,7 @@ jobs:
               - 'supabase/migrations/**'
               - 'supabase/functions/bioscope-learner-accounts/**'
               - 'supabase/functions/bioscope-delete-learner-account/**'
+              - 'supabase/functions/bioscope-learner-login/**'
               - 'tests/learner-profiles-test.mjs'
               - 'tests/learner-profiles-browser-test.cjs'
               - 'tests/learner-profiles-supabase-e2e.mjs'
