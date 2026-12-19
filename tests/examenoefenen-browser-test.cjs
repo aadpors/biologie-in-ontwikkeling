@@ -763,28 +763,52 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await mcqWithoutExtractedOptions.locator('input[data-choice-radio]').count(), 4,
       "Een meerkeuzevraag zonder uitgelezen opties toont vier letterknoppen en geen tekstveld");
 
-    // Open answers unlock their model answer only after a response is entered.
-    await page.locator("#resetFilters").click();
-    await page.locator("#questionType").selectOption("open");
-    const openGroupIndex = await page.evaluate(() =>
-      window.BioScopeExam.getFilteredGroups().findIndex(group => group.types.includes("open")));
-    assert.ok(openGroupIndex >= 0);
-    await page.locator("#groupDots .context-dot").nth(openGroupIndex).click();
-    const openCard = page.locator('.question-item[data-type="open"]').first();
-    const openId = await openCard.getAttribute("data-question-id");
+    // Open questions show only the generated CV image, and only after an explicit click.
+    const openCard = await openQuestionById("havo-2024-t2-q03", "havo", 2024, 2);
+    assert.equal(await openCard.getAttribute("data-type"), "open");
     const reveal = openCard.locator(".show-model");
-    assert.equal(await reveal.isDisabled(), true);
-    await openCard.locator("textarea[data-response]").fill("Mijn uitgewerkte antwoord.");
-    assert.equal(await reveal.isDisabled(), false);
+    const responseField = openCard.locator("textarea[data-response]");
+    const model = openCard.locator(".answer-model");
+    assert.equal(await reveal.count(), 1, "Een open vraag zonder uitwerkbijlage krijgt een antwoordmodelknop");
+    assert.equal(await reveal.isDisabled(), true, "Een leeg antwoordvak houdt de knop vergrendeld");
+    assert.equal(await model.isVisible(), false, "Het antwoordmodel blijft verborgen voordat de leerling klikt");
+    await responseField.fill("   ");
+    assert.equal(await reveal.isDisabled(), true, "Alleen witruimte geldt niet als ingevuld antwoord");
+    await responseField.fill("Mijn uitgewerkte antwoord.");
+    assert.equal(await reveal.isDisabled(), false, "Een inhoudelijk ingevuld antwoordvak activeert de knop");
+    assert.equal(await model.isVisible(), false, "Het invullen van het antwoordvak toont het model nog niet automatisch");
     await reveal.click();
-    assert.equal(await openCard.locator(".answer-model").isVisible(), true);
-    assert.ok(await openCard.locator(".answer-model").innerText());
+    assert.equal(await model.isVisible(), true, "Het antwoordmodel verschijnt pas na de klik");
+    const answerSnippet = model.locator("img.answer-model-snippet");
+    assert.equal(await answerSnippet.count(), 1, "Het antwoordmodel bestaat uitsluitend uit de gegenereerde snippet-afbeelding");
+    assert.match(await answerSnippet.getAttribute("src"), /cv-ha24t2-open-3\\.jpg$/);
+    await page.waitForFunction(() => {
+      const image=document.querySelector('.question-item[data-question-id="havo-2024-t2-q03"] .answer-model-snippet');
+      return Boolean(image && image.complete && image.naturalWidth>0);
+    });
+    assert.equal(await model.locator("pre, h5, p").count(), 0, "OCR-antwoordtekst en aanvullende antwoordmodeltekst worden niet getoond");
+    assert.equal((await model.innerText()).trim(), "", "Bij een open vraag wordt alleen het afbeeldingsfragment getoond");
+
     await page.reload({ waitUntil: "domcontentloaded" });
     await waitForDataset();
-    await page.locator("#groupDots .context-dot").nth(openGroupIndex).click();
-    const restoredOpen = page.locator('.question-item[data-question-id="' + openId + '"]');
+    const restoredOpen = await openQuestionById("havo-2024-t2-q03", "havo", 2024, 2);
     assert.equal(await restoredOpen.locator("textarea[data-response]").inputValue(), "Mijn uitgewerkte antwoord.");
-    assert.equal(await restoredOpen.locator(".answer-model").isVisible(), true);
+    assert.equal(await restoredOpen.locator(".answer-model").isVisible(), true,
+      "Een eerder door de leerling geopend antwoordmodel blijft na verversen hersteld");
+    assert.match(await restoredOpen.locator(".answer-model-snippet").getAttribute("src"), /cv-ha24t2-open-3\\.jpg$/);
+
+    // Open questions from an exam with a full answer worksheet never expose this snippet button.
+    const worksheetQuestion=sourceDataset.questions.find(question =>
+      question.examId==="havo-2025-t1" && question.interactionType==="open");
+    assert.ok(worksheetQuestion, "HAVO 2025-I bevat een open vraag voor de uitwerkbijlage-regressietest");
+    const worksheetCard=await openQuestionById(worksheetQuestion.id, "havo", 2025, 1);
+    assert.equal(await worksheetCard.locator(".show-model").count(), 0,
+      "Een open vraag met uitwerkbijlage biedt geen antwoordmodelknop aan");
+    await worksheetCard.locator("textarea[data-response]").fill("Mijn antwoord staat in de uitwerkbijlage.");
+    assert.equal(await worksheetCard.locator(".show-model").count(), 0,
+      "Een ingevuld antwoord omzeilt het verbod bij een examen met uitwerkbijlage");
+    assert.equal(await worksheetCard.locator(".answer-model").count(), 0,
+      "Bij een open vraag met uitwerkbijlage wordt geen OCR-tekst of snippet getoond");
 
     progress("Opslag en feedback voor meerkeuze/open vragen gecontroleerd.");
 
