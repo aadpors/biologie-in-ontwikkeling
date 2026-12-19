@@ -57139,6 +57139,9 @@
         "rubricering": {
           "status": "pending"
         },
+        "snippets": {
+          "status": "pending"
+        },
         "supplement_fragments": {
           "status": "complete",
           "evidence": {
