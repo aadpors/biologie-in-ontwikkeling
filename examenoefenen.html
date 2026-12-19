@@ -412,7 +412,9 @@ function answerModelMarkup(q){
   const amendment=hasAnswerAmendment(q)
    ? '<img class="answer-model-snippet" src="'+esc(answerAmendmentSnippetPath(q))+'" alt="Aanvulling op het officiële correctievoorschrift bij '+esc(q.level.toUpperCase())+' '+q.year+', vraag '+q.number+'" loading="lazy">'
    : "";
-  return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+'><img class="answer-model-snippet" src="'+esc(answerSnippetPath(q))+'" alt="'+esc(alt)+'" loading="lazy">'+amendment+'</div>';
+  const points='<p>Maximumscore: '+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+(q.cvMaxPoints!==null&&q.cvMaxPoints!==undefined?" · correctievoorschrift: "+Number(q.cvMaxPoints):"")+'</p>';
+  const selfScore=q.scoreOverride?.award==="always"?"":'<div class="self-score"><label for="score-'+esc(q.id)+'">Mijn score</label><input id="score-'+esc(q.id)+'" type="number" min="0" max="'+Number(q.maxPoints||0)+'" step="1" value="'+(state.scores[q.id]??"")+'" data-score><span>van '+Number(q.maxPoints||0)+' punten</span></div>';
+  return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+'><img class="answer-model-snippet" src="'+esc(answerSnippetPath(q))+'" alt="'+esc(alt)+'" loading="lazy">'+amendment+points+selfScore+'</div>';
  }
  const model=q.scoreOverride?.award==="always"
   ? '<p>De officiële CV-aanvulling schrijft voor dat altijd '+Number(q.scoreOverride.scorePoints)+' scorepunten worden toegekend, ongeacht of en welk antwoord is gegeven. Een juist/fout-beoordeling is voor deze vraag niet van toepassing.</p>'
