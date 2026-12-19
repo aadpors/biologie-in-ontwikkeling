@@ -1,10 +1,10 @@
 {
   "schema_version": "2.1",
   "export_type": "exam_learning_dataset",
-  "exam_count": 20,
+  "exam_count": 21,
   "reviewed_exam_count": 19,
-  "holdout_candidate_count": 1,
-  "feedback_record_count": 277,
+  "holdout_candidate_count": 2,
+  "feedback_record_count": 279,
   "exams": [
     {
       "exam_key": "02bc2c7b77e88f1a4a02",
@@ -104896,6 +104896,60 @@
             "subject": "biologie",
             "level": "vwo",
             "year": 2021,
+            "period": 3,
+            "document_type": "opgaven",
+            "needs_confirmation": true
+          }
+        }
+      ],
+      "steps": {
+        "metadata": {
+          "status": "complete",
+          "evidence": {
+            "confirmed": true
+          }
+        }
+      },
+      "reviewed_step_count": 0,
+      "reviewed_steps": [],
+      "training_eligible": false,
+      "holdout_candidate": true
+    },
+    {
+      "exam_key": "4c161da4556ff0632f6d",
+      "title": "VW-1018-a-22-3",
+      "metadata": {
+        "subject": "biologie",
+        "level": "vwo",
+        "year": 2022,
+        "period": 3,
+        "document_types": {
+          "VW-1018-a-22-3-c.pdf": "correctievoorschrift",
+          "VW-1018-a-22-3-o.pdf": "opgaven"
+        }
+      },
+      "documents": [
+        {
+          "filename": "VW-1018-a-22-3-c.pdf",
+          "source_sha256": "720ce259ff8235b0ce79217fe7aa471193650ec6739e62b05ec023865a23b332",
+          "page_count": 16,
+          "metadata": {
+            "subject": "biologie",
+            "level": "vwo",
+            "year": 2022,
+            "period": 3,
+            "document_type": "correctievoorschrift",
+            "needs_confirmation": true
+          }
+        },
+        {
+          "filename": "VW-1018-a-22-3-o.pdf",
+          "source_sha256": "3805cb4d538c23bf4efae419993700ecd740623284314167f0f9399d1231455d",
+          "page_count": 23,
+          "metadata": {
+            "subject": "biologie",
+            "level": "vwo",
+            "year": 2022,
             "period": 3,
             "document_type": "opgaven",
             "needs_confirmation": true
@@ -460667,6 +460721,58 @@
       },
       "record_key": "403c8b94a6a9b57437a1",
       "reviewed_at": "2026-12-19 13:16:14",
+      "revision": 1
+    },
+    {
+      "exam_key": "4c161da4556ff0632f6d",
+      "stage": "metadata",
+      "source_sha256": "3805cb4d538c23bf4efae419993700ecd740623284314167f0f9399d1231455d",
+      "automatic": {
+        "subject": "biologie",
+        "level": "vwo",
+        "year": 2022,
+        "period": 3,
+        "document_type": "opgaven"
+      },
+      "accepted": {
+        "subject": "biologie",
+        "level": "vwo",
+        "year": 2022,
+        "period": 3,
+        "document_type": "opgaven"
+      },
+      "summary": {
+        "changed_fields": [],
+        "reviewed_by_user": true
+      },
+      "record_key": "83d837988dd667457ea5",
+      "reviewed_at": "2026-12-19 14:54:01",
+      "revision": 1
+    },
+    {
+      "exam_key": "4c161da4556ff0632f6d",
+      "stage": "metadata",
+      "source_sha256": "720ce259ff8235b0ce79217fe7aa471193650ec6739e62b05ec023865a23b332",
+      "automatic": {
+        "subject": "biologie",
+        "level": "vwo",
+        "year": 2022,
+        "period": 3,
+        "document_type": "correctievoorschrift"
+      },
+      "accepted": {
+        "subject": "biologie",
+        "level": "vwo",
+        "year": 2022,
+        "period": 3,
+        "document_type": "correctievoorschrift"
+      },
+      "summary": {
+        "changed_fields": [],
+        "reviewed_by_user": true
+      },
+      "record_key": "5dee7b6fbec72ca90d6d",
+      "reviewed_at": "2026-12-19 14:54:01",
       "revision": 1
     },
     {
