@@ -1118,7 +1118,7 @@ def validate_question_analysis(payload: dict[str, Any], expected_numbers: set[in
                 raw_number_range = raw_number_range.strip()
                 if raw_number_range:
                     range_match = re.fullmatch(
-                        r"(\\d{1,3})\\s*[-–—]\\s*(\\d{1,3})",
+                        r"(\d{1,3})\s*[-–—]\s*(\d{1,3})",
                         raw_number_range,
                     )
                     if not range_match:

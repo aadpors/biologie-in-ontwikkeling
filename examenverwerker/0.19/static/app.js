@@ -3335,7 +3335,7 @@ async function renderQuestionAnalysisStage() {
         String(question.closed_answer_number_range || '')
       ]));
     const parseClosedNumberRange = value => {
-      const match = String(value || '').trim().match(/^(\\d{1,3})\\s*[-–—]\\s*(\\d{1,3})$/);
+      const match = String(value || '').trim().match(/^(\d{1,3})\s*[-–—]\s*(\d{1,3})$/);
       if (!match) return null;
       const first = Number(match[1]);
       const last = Number(match[2]);
