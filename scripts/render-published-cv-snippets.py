@@ -183,7 +183,7 @@ def main():
                 f"{question['id']}: official correction scheme not found: {pdf_path}"
             )
         amendment_pdf = None
-        if re.search(r"\baanvulling\b", question.get("answerText", ""), re.I):
+        if re.search(r"\baanvulling(?:\s*\([^)]*\))?\s*:", question.get("answerText", ""), re.I):
             amendment = next(
                 (
                     document for document in documents
