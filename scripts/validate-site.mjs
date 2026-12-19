@@ -46,6 +46,12 @@ assert.equal(sourceTotals.examCount, sourceDataset.exams.length, 'Het examenaant
 assert.equal(sourceTotals.questionCount, sourceDataset.questions.length, 'Het vraagaantal in de totalen wijkt af');
 assert.equal(sourceTotals.contextGroupCount, sourceDataset.contextGroups.length, 'Het aantal contextgroepen in de totalen wijkt af');
 
+const yearFilterMarkup = examPage.match(/<select id="year">([\s\S]*?)<\/select>/)?.[1] ?? "";
+const yearFilterOptions = [...yearFilterMarkup.matchAll(/<option value="(\d{4})">/g)].map(match => match[1]);
+for (const year of new Set(sourceDataset.exams.map(exam => String(exam.year)))) {
+  assert.ok(yearFilterOptions.includes(year), "Examenjaar " + year + " ontbreekt in het oefenfilter");
+}
+
 const sourceCommitPath = '/' + sourceDataset.source.commit + '/';
 const sourceQuestionById = new Map();
 for (const question of sourceDataset.questions) {
@@ -67,13 +73,22 @@ for (const question of sourceDataset.questions) {
   assert.ok(question.classification.theme && question.classification.concept && question.classification.end,
     question.id + ': thema, concept of eindterm ontbreekt');
   assert.ok([
-    'teacher-reviewed', 'legacy-curated-rubric',
+    'teacher-reviewed', 'legacy-curated-rubric', 'historical-curated-rubric',
     'reviewed-rubric-2023', 'existing-rubric-2024-2026'
   ].includes(question.classification.source),
     question.id + ': rubricering heeft geen toegestane gecontroleerde herkomst');
   if (question.correctAnswerLetter) {
     assert.ok(question.interactionType === 'meerkeuze' && /^[A-F]$/.test(question.correctAnswerLetter),
       question.id + ': automatische nakijking mag alleen een eenduidige antwoordletter gebruiken');
+  }
+  if (question.correctAnswerLetters !== undefined) {
+    assert.ok(question.interactionType === 'meerkeuze' && Array.isArray(question.correctAnswerLetters) &&
+      question.correctAnswerLetters.length > 0 &&
+      question.correctAnswerLetters.every(letter => /^[A-F]$/.test(letter)) &&
+      new Set(question.correctAnswerLetters).size === question.correctAnswerLetters.length,
+      question.id + ': geaccepteerde antwoordletters moeten een unieke lijst A-F zijn');
+    assert.equal(question.correctAnswerLetters[0], question.correctAnswerLetter,
+      question.id + ': oorspronkelijke antwoordletter moet als eerste in de lijst staan');
   }
 }
 assert.equal(sourceQuestionById.size, sourceDataset.questions.length, 'Niet alle vragen hebben een uniek ID');

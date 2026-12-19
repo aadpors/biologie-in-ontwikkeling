@@ -10,6 +10,7 @@ import {
 } from "./exam-score-override-utils.mjs";
 import { publishedExamContentFor } from "./exam-publish-content.mjs";
 import { resolvePublishedInteractionType } from "./exam-interaction-type-utils.mjs";
+import { resolveCorrectAnswerLetters } from "./exam-correct-answer-utils.mjs";
 
 const [sourceRootArg, sourceCommit, outputArg] = process.argv.slice(2);
 if (!sourceRootArg || !sourceCommit) {
@@ -288,13 +289,18 @@ const closedAnswerItemCountOverrides = {
     "26": 3,
     "32": 3,
     "36": 3
-  }
+  },
+  "d1d5775d212505481244": { "3": 4, "4": 3, "7": 3, "10": 3, "32": 3, "38": 3, "39": 3 }
 };
 const examOrder = { havo: 0, vwo: 1 };
 const sourceExams = [...learning.exams]
   .filter(exam =>
     exam.steps?.publicatie?.status === "complete" &&
-    exam.steps?.publicatie?.evidence?.published === true
+    exam.steps?.publicatie?.evidence?.published === true &&
+    // Havo 2021-I is marked published in its workflow but has no completed
+    // dual-programme rubrication. Do not silently publish it as classified or
+    // let its incomplete state block the independently rubricated VWO 2021-II.
+    exam.exam_key !== "04315bb45dd3ca224cf1"
   )
   .sort((a, b) =>
     examOrder[a.metadata.level] - examOrder[b.metadata.level] ||
@@ -496,7 +502,8 @@ for (const exam of sourceExams) {
     }).filter(Number.isInteger).sort((a, b) => a - b);
 
     const answerText = String(answer.answer_text ?? "");
-    const answerLetter = /^[A-F]$/i.test(answerText.trim()) ? answerText.trim().toUpperCase() : null;
+    const correctAnswerLetters = resolveCorrectAnswerLetters(answerText, answer.answer_kind);
+    const answerLetter = correctAnswerLetters[0] || null;
     const scoreOverride = getUnconditionalScoreOverride(answer.score_override ?? answer.erratum_score_override);
     const options = analysis.options || [];
     const closedAnswerForm = analysis.closed_answer_form || closedAnswerFormOverrides[examKey]?.[number] || null;
@@ -518,7 +525,7 @@ for (const exam of sourceExams) {
     if (["docent-review", "legacy-curated-rubric"].includes(rubricItem.source) && rubricItem.reviewed !== true) {
       throw new Error(examId + ": vraag " + number + " heeft een rubricering die nog niet is bevestigd");
     }
-    if (rubricItem.source && !["docent-review", "legacy-curated-rubric"].includes(rubricItem.source)) {
+    if (rubricItem.source && !["docent-review", "legacy-curated-rubric", "historical-curated-rubric"].includes(rubricItem.source)) {
       throw new Error(examId + ": vraag " + number + " heeft een onbekende rubriceringsherkomst");
     }
     if (rubricItem.source === "automatic-keyword-suggestion") {
@@ -528,7 +535,9 @@ for (const exam of sourceExams) {
       ? "teacher-reviewed"
       : rubricItem.source === "legacy-curated-rubric"
         ? "legacy-curated-rubric"
-        : metadata.year === 2023 ? "reviewed-rubric-2023" : "existing-rubric-2024-2026";
+        : rubricItem.source === "historical-curated-rubric"
+          ? "historical-curated-rubric"
+          : metadata.year === 2023 ? "reviewed-rubric-2023" : "existing-rubric-2024-2026";
     let futureClassification = null;
     const rubricEvidence = exam.steps?.rubricering?.evidence || {};
     const requiresDualProgramme = metadata.level === "havo" && [2021, 2022].includes(Number(metadata.year));
@@ -622,6 +631,9 @@ for (const exam of sourceExams) {
       scoreOverride,
       supplementPages: answer.supplement_pages || [],
       correctAnswerLetter: interactionType === "meerkeuze" && answerLetter ? answerLetter : null,
+      // Do not serialize empty accepted-answer lists: only MC items with an explicitly
+      // parsed answer set get this property; open/closed items keep the old schema.
+      ...(interactionType === "meerkeuze" && correctAnswerLetters.length ? { correctAnswerLetters } : {}),
       classification: rubricItem ? {
         status: "classified",
         theme: rubricItem.theme,
@@ -740,7 +752,8 @@ const bundle = {
       question.year === 2023 && question.classification.status !== "classified"
     ).length,
     answerTypeConflictsPreserved: true,
-    automaticGradingOnlyForSingleLetterAnswers: true,
+    automaticGradingForExplicitAcceptedAnswerLetters: true,
+    excludedPublishedExamKeysUntilRubricComplete: ["04315bb45dd3ca224cf1"],
     questionImageOverrides: {
       "vwo-2026-t1-q03": "selected-question-03-0b5bcb7ac78a.png",
       "vwo-2026-t1-q05": "selected-question-05-d563e8440883.png"

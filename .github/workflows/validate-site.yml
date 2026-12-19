@@ -20,6 +20,10 @@ on:
       - 'exam-contexts.json'
       - 'exam-data/bioscope-examenoefenen.json'
       - 'scripts/build-examenoefenen-data.mjs'
+      - 'scripts/exam-correct-answer-utils.mjs'
+      - 'scripts/exam-rubricering.json'
+      - 'tests/exam-correct-answer-utils.test.mjs'
+      - 'tests/historical-vwo21t2-rubric.test.mjs'
       - 'scripts/exam-interaction-type-utils.mjs'
       - 'scripts/exam-publish-content.mjs'
       - 'tests/exam-interaction-type-test.mjs'
@@ -85,6 +89,9 @@ jobs:
               - 'exam-contexts.json'
               - 'exam-data/bioscope-examenoefenen.json'
               - 'scripts/build-examenoefenen-data.mjs'
+              - 'scripts/exam-correct-answer-utils.mjs'
+              - 'tests/exam-correct-answer-utils.test.mjs'
+              - 'tests/historical-vwo21t2-rubric.test.mjs'
               - 'scripts/exam-interaction-type-utils.mjs'
               - 'scripts/exam-publish-content.mjs'
               - 'tests/exam-interaction-type-test.mjs'
@@ -146,6 +153,9 @@ jobs:
           node --check scripts/exam-score-override-utils.mjs
           node --check scripts/exam-interaction-type-utils.mjs
           node --check scripts/exam-publish-content.mjs
+          node --check scripts/exam-correct-answer-utils.mjs
+      - name: Test multi-answer parsing and historical rubric coverage
+        run: node --test tests/exam-correct-answer-utils.test.mjs tests/historical-vwo21t2-rubric.test.mjs
       - name: Test canonical publication content projection
         run: node tests/exam-publish-content-test.mjs
       - name: Test closed and multiple-choice publication types
@@ -160,6 +170,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check rubric restore script syntax
+        run: python -m py_compile scripts/restore-exam-rubricering.py
       - name: Install image validation dependency
         run: python -m pip install --disable-pip-version-check Pillow
       - name: Validate checked-in exam questions, fragments and correction images
