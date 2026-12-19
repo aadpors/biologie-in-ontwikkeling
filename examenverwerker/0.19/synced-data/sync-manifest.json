@@ -4,9 +4,9 @@
   "files": [
     {
       "path": "examenverwerker/0.19/synced-data/BRONVERMELDINGEN.md",
-      "sha256": "994b01be000ee4ea7b3fc8619322f4ecad022f545b308af7e72e3e7a756d69be",
-      "source_sha256": "994b01be000ee4ea7b3fc8619322f4ecad022f545b308af7e72e3e7a756d69be",
-      "size_bytes": 1046
+      "sha256": "52fe837ad8d7498c1d951b2674cbdf399a5271be633a421bc30daecce922d3e7",
+      "source_sha256": "52fe837ad8d7498c1d951b2674cbdf399a5271be633a421bc30daecce922d3e7",
+      "size_bytes": 1088
     },
     {
       "path": "examenverwerker/0.19/synced-data/README.md",
@@ -16,15 +16,15 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/bronnenregister.json",
-      "sha256": "2ec4b86e338d5724c601c998e91b9c7b3bd1d1652e6d2dada17984e7dd16bcc5",
-      "source_sha256": "2ec4b86e338d5724c601c998e91b9c7b3bd1d1652e6d2dada17984e7dd16bcc5",
-      "size_bytes": 35536
+      "sha256": "acc237c9a87624da82f73dba19e6da828f885831743f8c40a540705379fffbf3",
+      "source_sha256": "acc237c9a87624da82f73dba19e6da828f885831743f8c40a540705379fffbf3",
+      "size_bytes": 37096
     },
     {
       "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-      "sha256": "44c6d23a49616c7524a722cd2a81e628193cd3f8b6028da2d28d68af580280ce",
-      "source_sha256": "44c6d23a49616c7524a722cd2a81e628193cd3f8b6028da2d28d68af580280ce",
-      "size_bytes": 2170040
+      "sha256": "20143ef43d99bf31af7903642f5148bb66fee488ca034a7e409e72a0fe7dbaaa",
+      "source_sha256": "20143ef43d99bf31af7903642f5148bb66fee488ca034a7e409e72a0fe7dbaaa",
+      "size_bytes": 2169483
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/BRONVERMELDING.md",
@@ -6814,9 +6814,9 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/bronvermelding.json",
-      "sha256": "7a2909b20d0972669df4fb99bc948ac48a31ffda620f578b87c86886403b0003",
-      "source_sha256": "7a2909b20d0972669df4fb99bc948ac48a31ffda620f578b87c86886403b0003",
-      "size_bytes": 1173
+      "sha256": "0fd59b3cded47423665f37f7ed74c8b90a0bd2552783131a50225805cc50d3f4",
+      "source_sha256": "0fd59b3cded47423665f37f7ed74c8b90a0bd2552783131a50225805cc50d3f4",
+      "size_bytes": 1382
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/4c161da4556ff0632f6d/sources/VW-1018-a-22-3-c.pdf",
@@ -33586,15 +33586,15 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/learning/diagnostics.json",
-      "sha256": "889af08d66fb22d906ae6583d9b5a02936eb957844f05153b901cb7a594b5024",
-      "source_sha256": "889af08d66fb22d906ae6583d9b5a02936eb957844f05153b901cb7a594b5024",
-      "size_bytes": 2459548
+      "sha256": "5b2ea40fb81499e50cc425371e23c37fa85c64a7cc7419fac8b83a8c63845a6e",
+      "source_sha256": "5b2ea40fb81499e50cc425371e23c37fa85c64a7cc7419fac8b83a8c63845a6e",
+      "size_bytes": 2460798
     },
     {
       "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
-      "sha256": "e2737233e99407a655d37c40dab950df94801ebf00bc6c366ecdf2ea0aba5479",
-      "source_sha256": "e2737233e99407a655d37c40dab950df94801ebf00bc6c366ecdf2ea0aba5479",
-      "size_bytes": 28780293
+      "sha256": "5a18c7c135f6e41ee9cb36ffe3ca41055de979fdbda4f02da9a47a35355ddc1d",
+      "source_sha256": "5a18c7c135f6e41ee9cb36ffe3ca41055de979fdbda4f02da9a47a35355ddc1d",
+      "size_bytes": 28783230
     }
   ],
   "learning_dataset_schema": "2.1",
@@ -33603,9 +33603,9 @@
     "format": "sqlite3+gzip",
     "schema_version": 1,
     "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-    "sha256": "ad5fc7a438ebf036cbc5e6a337617073a67614439a3842398235b2b372aa376f",
-    "compressed_sha256": "44c6d23a49616c7524a722cd2a81e628193cd3f8b6028da2d28d68af580280ce",
+    "sha256": "af0d9ceb6147ee5dfbf6ad964016670bc566d9140572069fd2b7f5f3d12c6a29",
+    "compressed_sha256": "20143ef43d99bf31af7903642f5148bb66fee488ca034a7e409e72a0fe7dbaaa",
     "size_bytes": 33406976,
-    "compressed_size_bytes": 2170040
+    "compressed_size_bytes": 2169483
   }
 }
