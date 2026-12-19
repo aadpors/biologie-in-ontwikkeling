@@ -630,7 +630,7 @@ for (const exam of sourceExams) {
       scoreOverride,
       supplementPages: answer.supplement_pages || [],
       correctAnswerLetter: interactionType === "meerkeuze" && answerLetter ? answerLetter : null,
-      ...(interactionType === "meerkeuze" ? { correctAnswerLetters } : {}),
+      ...(interactionType === "meerkeuze" && correctAnswerLetters.length ? { correctAnswerLetters } : {}),
       classification: rubricItem ? {
         status: "classified",
         theme: rubricItem.theme,
