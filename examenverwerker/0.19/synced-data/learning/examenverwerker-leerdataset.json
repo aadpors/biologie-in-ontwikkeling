@@ -1,10 +1,10 @@
 {
   "schema_version": "2.1",
   "export_type": "exam_learning_dataset",
-  "exam_count": 19,
+  "exam_count": 20,
   "reviewed_exam_count": 19,
-  "holdout_candidate_count": 0,
-  "feedback_record_count": 273,
+  "holdout_candidate_count": 1,
+  "feedback_record_count": 275,
   "exams": [
     {
       "exam_key": "02bc2c7b77e88f1a4a02",
@@ -104860,6 +104860,60 @@
       ],
       "training_eligible": true,
       "holdout_candidate": false
+    },
+    {
+      "exam_key": "45ac916f16f8fb8a7e46",
+      "title": "VW-1018-a-21-3",
+      "metadata": {
+        "subject": "biologie",
+        "level": "vwo",
+        "year": 2021,
+        "period": 3,
+        "document_types": {
+          "VW-1018-a-21-3-c.pdf": "correctievoorschrift",
+          "VW-1018-a-21-3-o.pdf": "opgaven"
+        }
+      },
+      "documents": [
+        {
+          "filename": "VW-1018-a-21-3-c.pdf",
+          "source_sha256": "d64a0809bd2a4e6388558ee9f0305869dd70902050fb3cf63cb154cfb98ff684",
+          "page_count": 12,
+          "metadata": {
+            "subject": "biologie",
+            "level": "vwo",
+            "year": 2021,
+            "period": 3,
+            "document_type": "correctievoorschrift",
+            "needs_confirmation": true
+          }
+        },
+        {
+          "filename": "VW-1018-a-21-3-o.pdf",
+          "source_sha256": "00287d64c76db1f7f29c9877afb4c8ae196c6cde188af1a231150c52b11720ce",
+          "page_count": 21,
+          "metadata": {
+            "subject": "biologie",
+            "level": "vwo",
+            "year": 2021,
+            "period": 3,
+            "document_type": "opgaven",
+            "needs_confirmation": true
+          }
+        }
+      ],
+      "steps": {
+        "metadata": {
+          "status": "complete",
+          "evidence": {
+            "confirmed": true
+          }
+        }
+      },
+      "reviewed_step_count": 0,
+      "reviewed_steps": [],
+      "training_eligible": false,
+      "holdout_candidate": true
     },
     {
       "exam_key": "564b6b3a936efeb7cc0b",
@@ -270662,7 +270716,209 @@
           }
         },
         "eindcontrole": {
-          "status": "pending"
+          "status": "complete",
+          "evidence": {
+            "questions": [
+              {
+                "question_number": 1,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 2,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 3,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 4,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 5,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 6,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 7,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 8,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 9,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 10,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 11,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 12,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 13,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 14,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 15,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 16,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 17,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 18,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 19,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 20,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 21,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 22,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 23,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 24,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 25,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 26,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 27,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 28,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 29,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 30,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 31,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 32,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 33,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 34,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 35,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 36,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 37,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 38,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 39,
+                "reviewed": true,
+                "resolution_note": ""
+              }
+            ],
+            "reviewed_count": 39,
+            "reviewed_all_questions": true,
+            "reviewed": true
+          }
         },
         "erratum": {
           "status": "complete",
@@ -285125,6 +285381,13 @@
             "reviewed_all_pages": true
           }
         },
+        "publicatie": {
+          "status": "complete",
+          "evidence": {
+            "published": true,
+            "version": 1
+          }
+        },
         "relaties": {
           "status": "complete",
           "evidence": {
@@ -285920,16 +286183,18 @@
           }
         }
       },
-      "reviewed_step_count": 14,
+      "reviewed_step_count": 16,
       "reviewed_steps": [
         "antwoorden",
         "cv_aanvulling",
         "cv_fragments",
         "cv_starts",
+        "eindcontrole",
         "erratum",
         "opgaven_analyse",
         "opgaven_fragments",
         "opgaven_starts",
+        "publicatie",
         "relaties",
         "snippets",
         "supplement_fragments",
@@ -461108,6 +461373,58 @@
       },
       "record_key": "457924ae52852031442d",
       "reviewed_at": "2026-12-03 12:40:59",
+      "revision": 1
+    },
+    {
+      "exam_key": "45ac916f16f8fb8a7e46",
+      "stage": "metadata",
+      "source_sha256": "00287d64c76db1f7f29c9877afb4c8ae196c6cde188af1a231150c52b11720ce",
+      "automatic": {
+        "subject": "biologie",
+        "level": "vwo",
+        "year": 2021,
+        "period": 3,
+        "document_type": "opgaven"
+      },
+      "accepted": {
+        "subject": "biologie",
+        "level": "vwo",
+        "year": 2021,
+        "period": 3,
+        "document_type": "opgaven"
+      },
+      "summary": {
+        "changed_fields": [],
+        "reviewed_by_user": true
+      },
+      "record_key": "7ee1f0f97da405f12ab7",
+      "reviewed_at": "2026-12-19 13:16:14",
+      "revision": 1
+    },
+    {
+      "exam_key": "45ac916f16f8fb8a7e46",
+      "stage": "metadata",
+      "source_sha256": "d64a0809bd2a4e6388558ee9f0305869dd70902050fb3cf63cb154cfb98ff684",
+      "automatic": {
+        "subject": "biologie",
+        "level": "vwo",
+        "year": 2021,
+        "period": 3,
+        "document_type": "correctievoorschrift"
+      },
+      "accepted": {
+        "subject": "biologie",
+        "level": "vwo",
+        "year": 2021,
+        "period": 3,
+        "document_type": "correctievoorschrift"
+      },
+      "summary": {
+        "changed_fields": [],
+        "reviewed_by_user": true
+      },
+      "record_key": "403c8b94a6a9b57437a1",
+      "reviewed_at": "2026-12-19 13:16:14",
       "revision": 1
     },
     {
