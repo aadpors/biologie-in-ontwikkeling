@@ -788,8 +788,9 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       const image=document.querySelector('.question-item[data-question-id="havo-2024-t2-q03"] .answer-model-snippet');
       return Boolean(image && image.complete && image.naturalWidth>0);
     });
-    assert.equal(await model.locator("pre, h5, p").count(), 0, "OCR-antwoordtekst en aanvullende antwoordmodeltekst worden niet getoond");
-    assert.equal((await model.innerText()).trim(), "", "Bij een open vraag wordt alleen het afbeeldingsfragment getoond");
+    assert.equal(await model.locator("pre, h5, ul, li").count(), 0, "OCR-antwoordtekst wordt niet getoond");
+    assert.equal(await model.locator(".self-score").count(), 1, "De bestaande zelfscorefunctie blijft behouden");
+    assert.match(await model.innerText(), /Maximumscore:/, "De maximale score blijft beschikbaar naast het snippet");
 
     await page.reload({ waitUntil: "domcontentloaded" });
     await waitForDataset();
@@ -828,8 +829,10 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
         const images=card?[...card.querySelectorAll(".answer-model-snippet")]:[];
         return images.length===2&&images.every(image=>image.complete&&image.naturalWidth>0);
       }, amendedQuestion.id);
-      assert.equal((await amendedCard.locator(".answer-model").innerText()).trim(), "",
+      assert.equal(await amendedCard.locator(".answer-model").locator("pre, h5, ul, li").count(), 0,
         amendedQuestion.id+": ook bij een CV-aanvulling mag geen OCR-antwoordtekst worden getoond");
+      assert.equal(await amendedCard.locator(".answer-model .self-score").count(), 1,
+        amendedQuestion.id+": de zelfscore blijft beschikbaar naast de snippet-afbeeldingen");
     }
 
     // Open questions from an exam with a full answer worksheet never expose this snippet button.
