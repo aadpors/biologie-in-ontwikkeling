@@ -33,8 +33,8 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: publish-examenoefenen-main
-  cancel-in-progress: false
+  group: publish-examenoefenen-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: write
@@ -50,7 +50,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || 'main' }}
           path: website
-          fetch-depth: 0
+          fetch-depth: 2
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Check out the Examenverwerker synchronization snapshot
