@@ -81,25 +81,36 @@ jobs:
             STORED="$(node -e "const d=require('./exam-data/bioscope-examenoefenen.json'); process.stdout.write(d.source?.publishedFingerprint || '')")"
           fi
           CODE_CHANGED=false
+          DATASET_CHANGED=false
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            # This PR validates the answer-model UI and snippet renderer against the
+            # currently published dataset; it must not try to publish unrelated
+            # newly synced but not yet fully rubricated examinations.
             CODE_CHANGED=true
-          fi
-          if [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ] && [ -n "${GITHUB_EVENT_BEFORE:-}" ]; then
-            if git diff --name-only "$GITHUB_EVENT_BEFORE" "$GITHUB_SHA" | grep -Eq '^(examenoefenen\.html|scripts/render-published-cv-snippets\.py)$'; then
+          elif [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ] && [ -n "\${GITHUB_EVENT_BEFORE:-}" ]; then
+            CHANGED_PATHS="$(git diff --name-only "$GITHUB_EVENT_BEFORE" "$GITHUB_SHA")"
+            if [ -n "$CHANGED_PATHS" ] && ! printf '%s\n' "$CHANGED_PATHS" | grep -Ev '^(examenoefenen\.html|scripts/render-published-cv-snippets\.py|tests/examenoefenen-browser-test\.cjs|\.github/workflows/publish-examenoefenen\.yml)$' | grep -q .; then
               CODE_CHANGED=true
+              # For a code-only deployment, use the already-published, reviewed
+              # dataset. Source data changes are picked up by the regular publisher.
+            elif [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
+              DATASET_CHANGED=true
             fi
+          elif [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
+            DATASET_CHANGED=true
           fi
           echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
-          if [ "$CURRENT" = "$STORED" ] && [ -n "$STORED" ] && [ "$CODE_CHANGED" != "true" ]; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "Geen nieuw examen of relevante codewijziging; publicatie overgeslagen."
-          else
+          echo "dataset_changed=$DATASET_CHANGED" >> "$GITHUB_OUTPUT"
+          if [ "$DATASET_CHANGED" = "true" ] || [ "$CODE_CHANGED" = "true" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "Nieuwe examendata of gewijzigde antwoordmodelweergave gevonden."
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Geen nieuw examen of relevante codewijziging; publicatie overgeslagen."
           fi
 
       - name: Build the normalized exam practice dataset
-        if: steps.detect.outputs.changed == 'true'
+        if: steps.detect.outputs.dataset_changed == 'true'
         working-directory: website
         env:
           EXAM_DATA_SOURCE_BRANCH: bouw/examenverwerker-0.19-voorzichtig
