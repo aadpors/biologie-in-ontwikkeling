@@ -22,8 +22,8 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-      "sha256": "4582f812c1dbb009977443cf982b4585d139d818f71dbf2442a22722f58069fd",
-      "source_sha256": "4582f812c1dbb009977443cf982b4585d139d818f71dbf2442a22722f58069fd",
+      "sha256": "000da97c1546f43aa6081a7220c5b91da701acc43bc37b2282d12d0911e3b7f9",
+      "source_sha256": "000da97c1546f43aa6081a7220c5b91da701acc43bc37b2282d12d0911e3b7f9",
       "size_bytes": 2166074
     },
     {
@@ -33603,8 +33603,8 @@
     "format": "sqlite3+gzip",
     "schema_version": 1,
     "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-    "sha256": "3a3ab12fae8959f1e2c9a727489d98078331fc87683bd6c0ff5c77e6f6cbab7e",
-    "compressed_sha256": "4582f812c1dbb009977443cf982b4585d139d818f71dbf2442a22722f58069fd",
+    "sha256": "2cf9f2aa9417e59da537f0a0446b2ea790dbe4feb74cf00d2cae940c0601f5e7",
+    "compressed_sha256": "000da97c1546f43aa6081a7220c5b91da701acc43bc37b2282d12d0911e3b7f9",
     "size_bytes": 33398784,
     "compressed_size_bytes": 2166074
   }
