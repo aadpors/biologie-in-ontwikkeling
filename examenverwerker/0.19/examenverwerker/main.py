@@ -45,8 +45,8 @@ from .cv_supplement import (
     analyse_supplement, validate_supplement_review,
     build_supplement_fragment_feedback, detect_unconditional_score_overrides,
     score_override_covers_fragment, replace_cv_comment_block,
-    last_comment_heading_line_index, replacement_comment_line_span,
-    compose_replaced_comment_image,
+    extract_replacement_comments, last_comment_heading_line_index,
+    replacement_comment_line_span, compose_replaced_comment_image,
 )
 from .context_detection import (generate_context_candidates, validate_context_review,
                                  _page_starts_new_context, assign_context_group_question_numbers)
@@ -5746,6 +5746,9 @@ def get_snippets(exam_id: str):
     if has_supplement:
         supplement = get_cv_supplement(exam_id)
         supplement_document = supplement.get("document")
+        merged_numbers, merge_failed_numbers = _apply_cv_comment_image_replacements(
+            exam_id, cv["questions"], supplement.get("fragments", [])
+        )
         decisions = {
             item["selection_id"]: item
             for item in exam["steps"].get("cv_aanvulling", {}).get("evidence", {}).get("fragments", [])
@@ -5754,11 +5757,30 @@ def get_snippets(exam_id: str):
             decision = decisions.get(fragment.get("selection_id"), {})
             if not decision.get("reviewed") or decision.get("action") == "negeren":
                 continue
+            action = decision["action"]
+            numbers = [
+                int(number) for number in fragment.get("question_numbers", [])
+                if isinstance(number, int)
+            ]
+            # Bij een geslaagde visuele vervanging zit de nieuwe opmerkingen-
+            # uitsnede al in het definitieve CV-fragment. Toon die niet nogmaals
+            # als los aanvullingsfragment. Mislukte/ondubbelzinnige gevallen
+            # blijven juist zichtbaar als aparte bron ter controle.
+            remaining_numbers = [
+                number for number in numbers
+                if not (action == "vervangen" and number in merged_numbers)
+            ]
+            if not remaining_numbers:
+                continue
             supplement_snippets.append({
                 "selection_id": fragment.get("selection_id"),
-                "action": decision["action"],
-                "question_numbers": fragment.get("question_numbers", []),
+                "action": action,
+                "question_numbers": remaining_numbers,
                 "urls": [segment["url"] for segment in fragment.get("segments", []) if segment.get("url")],
+                "merge_failed": (
+                    action == "vervangen"
+                    and any(number in merge_failed_numbers for number in remaining_numbers)
+                ),
             })
 
     reviewed_uitwerk = set(previous.get("reviewed_uitwerk_numbers", []))
