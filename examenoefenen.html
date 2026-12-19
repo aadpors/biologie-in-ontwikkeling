@@ -225,7 +225,11 @@ function questionAnswered(q){
  return Boolean(String(value.response||"").trim());
 }
 function selectedQuestions(){return state.filteredGroups.flatMap(group=>group.questions);}
-function getCorrectChoice(q){return /^[A-F]$/.test(String(q.correctAnswerLetter||"").toUpperCase())?String(q.correctAnswerLetter).toUpperCase():"";}
+function getCorrectChoices(q){
+ const values=Array.isArray(q.correctAnswerLetters)?q.correctAnswerLetters:[q.correctAnswerLetter];
+ return [...new Set(values.map(value=>String(value||"").toUpperCase()).filter(value=>/^[A-F]$/.test(value)))];
+}
+function getCorrectChoice(q){return getCorrectChoices(q)[0]||"";}
 function calculateQuestionPoints(q,answer,manualScore){
  if(q.scoreOverride?.award==="always"&&Number.isInteger(q.scoreOverride.scorePoints)){
   return q.scoreOverride.scorePoints;
