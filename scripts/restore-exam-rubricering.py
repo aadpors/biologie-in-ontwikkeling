@@ -63,7 +63,7 @@ def main():
 
     print(
         f"Restored curated theme, concept and syllabus end-term for all {updated} legacy questions; "
-        f"kept {len(legacy_2023_records)} separate 2023 assignments for the new exam module."
+        f"kept {len(legacy_2023_records)} separate 2023 assignments and "\n        f"{len(historical_vwo_2021_t2_records)} VWO 2021 TV2 assignments for the new exam module."
     )
 
 
