@@ -254,6 +254,13 @@ function questionAnswered(q){
  if(Array.isArray(value.response))return Number.isInteger(q.closedAnswerItemCount)&&value.response.length===q.closedAnswerItemCount&&value.response.every(item=>String(item||"").trim());
  return Boolean(String(value.response||"").trim());
 }
+function hasAnswerAppendix(q){
+ return (q.sourceDocuments||[]).some(document=>document?.type==="uitwerkbijlage");
+}
+function canShowOcrAnswerSnippet(q){
+ const response=state.answers[q.id]?.response;
+ return q.interactionType==="open"&&!hasAnswerAppendix(q)&&typeof response==="string"&&response.trim().length>0;
+}
 function selectedQuestions(){return state.filteredGroups.flatMap(group=>group.questions);}
 function getCorrectChoices(q){
  const values=Array.isArray(q.correctAnswerLetters)?q.correctAnswerLetters:[q.correctAnswerLetter];
@@ -381,14 +388,16 @@ function sourceLinks(q){
  return links.join('<span aria-hidden="true">·</span>');
 }
 function answerModelMarkup(q){
+ const showOcrSnippet=Boolean(q.answerText)&&canShowOcrAnswerSnippet(q);
  const model=q.scoreOverride?.award==="always"
   ? '<p>De officiële CV-aanvulling schrijft voor dat altijd '+Number(q.scoreOverride.scorePoints)+' scorepunten worden toegekend, ongeacht of en welk antwoord is gegeven. Een juist/fout-beoordeling is voor deze vraag niet van toepassing.</p>'
-  : (q.answerText?'<h5>Officieel antwoordmodel</h5><pre>'+esc(q.answerText)+'</pre>':'<p>Geen uitgelezen antwoordtekst beschikbaar. Raadpleeg het officiële correctievoorschrift.</p>');
+  : (showOcrSnippet?'<h5>Officieel antwoordmodel</h5><pre>'+esc(q.answerText)+'</pre>':
+     (q.interactionType==="open"&&!hasAnswerAppendix(q)?'<p>Geen uitgelezen antwoordtekst beschikbaar. Raadpleeg het officiële correctievoorschrift.</p>':""));
  const points='<p>Maximumscore: '+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+(q.cvMaxPoints!==null&&q.cvMaxPoints!==undefined?" · correctievoorschrift: "+Number(q.cvMaxPoints):"")+'</p>';
  const selfScore=q.scoreOverride?.award==="always"?"":(getCorrectChoices(q).length&&q.interactionType==="meerkeuze"?"":'<div class="self-score"><label for="score-'+esc(q.id)+'">Mijn score</label><input id="score-'+esc(q.id)+'" type="number" min="0" max="'+Number(q.maxPoints||0)+'" step="1" value="'+(state.scores[q.id]??"")+'" data-score><span>van '+Number(q.maxPoints||0)+' punten</span></div>');
  const canReveal=questionAnswered(q)||q.scoreOverride?.award==="always";
  const shown=Boolean(state.revealed[q.id])&&canReveal;
- return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+''+model+points+selfScore+'</div>';
+ return '<div class="answer-model" id="model-'+esc(q.id)+'"'+(shown?"":" hidden")+'>'+model+points+selfScore+'</div>';
 }
 function renderQuestion(q,index){
  const answer=state.answers[q.id]||{},isMcq=q.interactionType==="meerkeuze",isClosed=q.interactionType==="gesloten";
