@@ -374,8 +374,9 @@ def detect_closed_answer_number_range(text: str) -> str | None:
             return f"{first}-{last}"
 
     single_item_pattern = re.compile(
-        r"\b(?:bij|voor|achter|het nummer|nummer|onderdeel|stelling|"
-        r"uitspraak|regel|zin|item|kenmerk|vak)\s+"
+        r"\b(?:(?:bij|voor|achter)\s+(?:het\s+)?"
+        r"(?:nummer|onderdeel|stelling|uitspraak|regel|zin|item|kenmerk|vak)\s+"
+        r"|(?:het\s+)?(?:nummer|onderdeel|stelling|uitspraak|regel|zin|item|kenmerk|vak)\s+)"
         r"(\d{1,3})\b",
         re.IGNORECASE,
     )
