@@ -1,7 +1,16 @@
 {
   "exam_key": "4c161da4556ff0632f6d",
   "title": "VW-1018-a-22-3",
-  "metadata": {},
+  "metadata": {
+    "subject": "biologie",
+    "level": "vwo",
+    "year": 2022,
+    "period": 3,
+    "document_types": {
+      "VW-1018-a-22-3-c.pdf": "correctievoorschrift",
+      "VW-1018-a-22-3-o.pdf": "opgaven"
+    }
+  },
   "sources": [
     {
       "filename": "VW-1018-a-22-3-c.pdf",
