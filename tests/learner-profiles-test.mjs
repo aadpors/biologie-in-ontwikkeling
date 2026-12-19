@@ -2,7 +2,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 
 const html=fs.readFileSync("examenoefenen.html","utf8");
-const migration=fs.readFileSync("supabase/migrations/20261216100000_bioscope_learner_profiles.sql","utf8");
+const migration=fs.readFileSync("supabase/migrations/20261219100220_bioscope_learner_profiles.sql","utf8");
 const edge=fs.readFileSync("supabase/functions/bioscope-learner-accounts/index.ts","utf8");
 const deleteEdge=fs.readFileSync("supabase/functions/bioscope-delete-learner-account/index.ts","utf8");
 const loginEdge=fs.readFileSync("supabase/functions/bioscope-learner-login/index.ts","utf8");
