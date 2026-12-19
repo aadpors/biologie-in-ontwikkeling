@@ -51,6 +51,13 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       "Vraag 30 moet beide door de aanvulling goedgekeurde antwoorden bevatten");
     assert.equal(vwo2021t2q30.maxPoints, 2,
       "Beide goedgekeurde antwoorden moeten de volledige maximumscore geven");
+    const vwoQ30Card = await openQuestionById("vwo-2021-t2-q30", "vwo", 2021, 2);
+    await vwoQ30Card.locator('[data-choice-radio][value="B"]').check();
+    assert.match(await vwoQ30Card.locator("[data-feedback]").textContent(), /Correct/,
+      "Aanvullend correct antwoord B moet in de leerlinginterface als juist worden gemeld");
+    await vwoQ30Card.locator('[data-choice-radio][value="D"]').check();
+    assert.match(await vwoQ30Card.locator("[data-feedback]").textContent(), /Correct/,
+      "Oorspronkelijk correct antwoord D moet eveneens als juist worden gemeld");
     await page.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
     await waitForDataset();
     progress("Dataset geladen; begin context- en afbeeldingscontroles.");
