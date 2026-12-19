@@ -146,7 +146,13 @@ class CvSupplementReplacementTests(unittest.TestCase):
             "en",
             "Bij vraag 25 moet ...",
         ]
-        self.assertEqual(last_comment_heading_line_index(lines), 1)
+        original_lines = [
+            "maximumscore 1",
+            "Het juiste antwoord noemen.",
+            "Opmerking",
+            "De oude opmerking.",
+        ]
+        self.assertEqual(last_comment_heading_line_index(original_lines), 2)
         self.assertEqual(replacement_comment_line_span(lines), (4, 6))
 
     def test_composed_image_keeps_cv_criteria_and_replaces_old_comment_pixels(self):
