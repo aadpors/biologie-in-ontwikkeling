@@ -134,10 +134,18 @@ try {
   });
   assert.equal(login.response.status, 200,
     "Temporary learner login failed with HTTP " + login.response.status);
-  accessToken = String(login.payload?.access_token || "");
-  const refreshToken = String(login.payload?.refresh_token || "");
-  assert.ok(accessToken.length > 40 && refreshToken.length > 20,
-    "Login did not return a usable Supabase session.");
+  const accessTokenValue = login.payload?.access_token;
+  const refreshTokenValue = login.payload?.refresh_token;
+  assert.equal(typeof accessTokenValue, "string",
+    "Login response did not contain an access token.");
+  assert.equal(typeof refreshTokenValue, "string",
+    "Login response did not contain a refresh token.");
+  // Token formats and lengths are implementation details of Supabase Auth.
+  // Validate that both values are present, then prove the access token with
+  // the Auth user endpoint below instead of imposing arbitrary length limits.
+  accessToken = accessTokenValue.trim();
+  assert.ok(accessToken.length > 0 && refreshTokenValue.trim().length > 0,
+    "Login response contained an empty Supabase session token.");
 
   const userResponse = await fetch(projectUrl + "/auth/v1/user", {
     headers: {
