@@ -9,9 +9,11 @@ blijven altijd afzonderlijk bewaard.
 from __future__ import annotations
 
 import re
+from pathlib import Path
 from typing import Any
 
 import fitz
+from PIL import Image
 
 QUESTION_REFERENCE = re.compile(r"\b(?:vraag|vragen)\s*(\d{1,2})\b", re.IGNORECASE)
 REPLACE_SIGNALS = ("vervangt", "vervangen", "in plaats van", "komt te vervallen", "vervalt", "moet worden gelezen als")
