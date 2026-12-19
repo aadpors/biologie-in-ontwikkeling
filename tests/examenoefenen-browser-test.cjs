@@ -781,7 +781,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await model.isVisible(), true, "Het antwoordmodel verschijnt pas na de klik");
     const answerSnippet = model.locator("img.answer-model-snippet");
     assert.equal(await answerSnippet.count(), 1, "Het antwoordmodel bestaat uitsluitend uit de gegenereerde snippet-afbeelding");
-    assert.match(await answerSnippet.getAttribute("src"), /cv-ha24t2-open-3\\.jpg$/);
+    assert.match(await answerSnippet.getAttribute("src"), /cv-ha24t2-open-3\.jpg$/);
     await page.waitForFunction(() => {
       const image=document.querySelector('.question-item[data-question-id="havo-2024-t2-q03"] .answer-model-snippet');
       return Boolean(image && image.complete && image.naturalWidth>0);
@@ -795,7 +795,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await restoredOpen.locator("textarea[data-response]").inputValue(), "Mijn uitgewerkte antwoord.");
     assert.equal(await restoredOpen.locator(".answer-model").isVisible(), true,
       "Een eerder door de leerling geopend antwoordmodel blijft na verversen hersteld");
-    assert.match(await restoredOpen.locator(".answer-model-snippet").getAttribute("src"), /cv-ha24t2-open-3\\.jpg$/);
+    assert.match(await restoredOpen.locator(".answer-model-snippet").getAttribute("src"), /cv-ha24t2-open-3\.jpg$/);
 
     // Open questions from an exam with a full answer worksheet never expose this snippet button.
     const worksheetQuestion=sourceDataset.questions.find(question =>
