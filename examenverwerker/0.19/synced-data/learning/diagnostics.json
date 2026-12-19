@@ -4,10 +4,10 @@
     "exam_count": 19,
     "reviewed_exam_count": 19,
     "holdout_candidate_count": 0,
-    "feedback_record_count": 270,
+    "feedback_record_count": 272,
     "completed_step_exam_counts": {
       "antwoorden": 18,
-      "cv_aanvulling": 18,
+      "cv_aanvulling": 19,
       "cv_fragments": 19,
       "cv_starts": 19,
       "eindcontrole": 17,
@@ -20,7 +20,7 @@
       "relaties": 18,
       "rubricering": 16,
       "snippets": 18,
-      "supplement_fragments": 18,
+      "supplement_fragments": 19,
       "supplement_starts": 19,
       "uitwerk_fragments": 19,
       "uitwerk_starts": 19
@@ -28,8 +28,8 @@
   },
   "feedback_summary": {
     "schema_version": "1.1",
-    "records_analyzed": 270,
-    "latest_reviews_analyzed": 165,
+    "records_analyzed": 272,
+    "latest_reviews_analyzed": 167,
     "stages": {
       "answer_analysis:correctievoorschrift": {
         "records": 9,
@@ -232,19 +232,19 @@
         }
       },
       "cv_supplement": {
-        "records": 1,
-        "historical_records": 1,
-        "records_with_changes": 1,
+        "records": 2,
+        "historical_records": 2,
+        "records_with_changes": 2,
         "changed_paths": {
-          "fragments": 1
+          "fragments": 2
         }
       },
       "fragment_boundaries:aanvulling_correctievoorschrift_stitched_pixels": {
-        "records": 3,
-        "historical_records": 6,
-        "records_with_changes": 3,
+        "records": 4,
+        "historical_records": 7,
+        "records_with_changes": 4,
         "changed_paths": {
-          "examples": 3,
+          "examples": 4,
           "baseline_available": 2
         }
       },
@@ -355,18 +355,18 @@
         "independent_exams": 9
       },
       "cv_supplement": {
-        "feedback_records": 1,
+        "feedback_records": 2,
         "historical_observations": 0,
-        "latest_review_records": 1,
+        "latest_review_records": 2,
         "observations": 0,
-        "independent_exams": 1
+        "independent_exams": 2
       },
       "fragment_boundaries:aanvulling_correctievoorschrift_stitched_pixels": {
-        "feedback_records": 6,
-        "historical_observations": 10,
-        "latest_review_records": 3,
-        "observations": 5,
-        "independent_exams": 3
+        "feedback_records": 7,
+        "historical_observations": 11,
+        "latest_review_records": 4,
+        "observations": 6,
+        "independent_exams": 4
       },
       "fragment_boundaries:correctievoorschrift_stitched_pixels": {
         "feedback_records": 27,
@@ -439,8 +439,8 @@
         "independent_exams": 2
       }
     },
-    "historical_feedback_records": 270,
-    "latest_review_records": 165,
+    "historical_feedback_records": 272,
+    "latest_review_records": 167,
     "records_without_exam_id": 0,
     "interpretation": "Observaties gebruiken de laatste review per examen, stap en bronbestand. Aantal examens is een indicatie van spreiding, geen bewijs voor generaliseerbaarheid.",
     "policy": {
@@ -709,6 +709,23 @@
         "independent_exam_count": 9
       },
       {
+        "case_id": "case-46b8784eb6de18df",
+        "stage": "cv_supplement",
+        "features": {
+          "question_count": 1
+        },
+        "offsets": {},
+        "outcome": {
+          "action": "toevoegen",
+          "reviewed": true
+        },
+        "changed_fields": [
+          "action"
+        ],
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
         "case_id": "case-6b57b34ffdbfb171",
         "stage": "cv_supplement",
         "features": {
@@ -803,6 +820,51 @@
         "independent_exam_count": 1
       },
       {
+        "case_id": "case-428f1ba60159e977",
+        "stage": "fragment_boundaries:aanvulling_correctievoorschrift_stitched_pixels",
+        "features": {
+          "layout": {
+            "vertical_zone": "upper",
+            "fragment_height_band": "long",
+            "page_shape": "portrait",
+            "top_whitespace_band": "broad",
+            "bottom_whitespace_band": "normal"
+          },
+          "automatic_visual": {
+            "page_shape": "portrait",
+            "page_zone": "lower",
+            "page_furniture_region": "footer",
+            "white_band": "normal",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "none",
+            "heading_side": "none",
+            "repeated_furniture": "none",
+            "inner_ink_density": "medium",
+            "outer_ink_density": "low"
+          },
+          "accepted_visual": {
+            "page_shape": "portrait",
+            "page_zone": "middle",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "none",
+            "heading_side": "none",
+            "repeated_furniture": "none",
+            "inner_ink_density": "high",
+            "outer_ink_density": "low"
+          }
+        },
+        "offsets": {},
+        "edge": "bottom",
+        "offset_pixels": -471.0,
+        "changed": true,
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
         "case_id": "case-5c09b71ec9eab725",
         "stage": "fragment_boundaries:aanvulling_correctievoorschrift_stitched_pixels",
         "features": {
@@ -831,6 +893,51 @@
         "edge": "bottom",
         "baseline_available": false,
         "manual_only_reference": true,
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-5e3081b6baa2c8d9",
+        "stage": "fragment_boundaries:aanvulling_correctievoorschrift_stitched_pixels",
+        "features": {
+          "layout": {
+            "vertical_zone": "upper",
+            "fragment_height_band": "long",
+            "page_shape": "portrait",
+            "top_whitespace_band": "broad",
+            "bottom_whitespace_band": "normal"
+          },
+          "automatic_visual": {
+            "page_shape": "portrait",
+            "page_zone": "upper",
+            "page_furniture_region": "header",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "yes",
+            "heading_style": "large_bold",
+            "heading_side": "below",
+            "repeated_furniture": "none",
+            "inner_ink_density": "high",
+            "outer_ink_density": "low"
+          },
+          "accepted_visual": {
+            "page_shape": "portrait",
+            "page_zone": "middle",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "bold",
+            "heading_side": "below",
+            "repeated_furniture": "none",
+            "inner_ink_density": "high",
+            "outer_ink_density": "low"
+          }
+        },
+        "offsets": {},
+        "edge": "top",
+        "offset_pixels": 311.0,
+        "changed": true,
         "observation_count": 1,
         "independent_exam_count": 1
       },
@@ -72842,7 +72949,7 @@
         "independent_exam_count": 1
       }
     ],
-    "case_count": 2149,
+    "case_count": 2152,
     "skipped_examples": 0,
     "records_without_exam_id": 0,
     "policy": {
@@ -72900,6 +73007,11 @@
         "example_count": 41
       },
       {
+        "signature": "vertical_zone=upper|fragment_height_band=long|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=normal",
+        "independent_exam_count": 15,
+        "example_count": 26
+      },
+      {
         "signature": "vertical_zone=upper|fragment_height_band=short|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=normal",
         "independent_exam_count": 15,
         "example_count": 27
@@ -72908,11 +73020,6 @@
         "signature": "vertical_zone=middle|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=normal",
         "independent_exam_count": 14,
         "example_count": 22
-      },
-      {
-        "signature": "vertical_zone=upper|fragment_height_band=long|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=normal",
-        "independent_exam_count": 14,
-        "example_count": 25
       },
       {
         "signature": "vertical_zone=lower|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=normal|bottom_whitespace_band=broad",
