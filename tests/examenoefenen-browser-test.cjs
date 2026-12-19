@@ -803,11 +803,13 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     // Relevant official correction-scheme amendments are rendered as a second image snippet.
     const amendedOpenQuestions=sourceDataset.questions.filter(question =>
       question.interactionType==="open" &&
-      /aanvulling/i.test(question.answerText||"") &&
+      /\baanvulling(?:\s*\([^)]*\))?\s*:/i.test(question.answerText||"") &&
       sourceDataset.exams.find(exam=>exam.examId===question.examId)?.sourceDocuments
         .some(document=>document.type==="aanvulling_correctievoorschrift"));
-    assert.equal(amendedOpenQuestions.length, 2,
-      "De twee gepubliceerde open vragen met een toepasselijke CV-aanvulling moeten worden herkend");
+    for (const requiredId of ["havo-2026-t1-q16", "vwo-2024-t1-q32"]) {
+      assert.ok(amendedOpenQuestions.some(question => question.id===requiredId),
+        requiredId+": de toepasselijke CV-aanvulling moet als afbeelding worden getoond");
+    }
     for (const amendedQuestion of amendedOpenQuestions) {
       const amendedCard=await openQuestionById(
         amendedQuestion.id, amendedQuestion.level, amendedQuestion.year, amendedQuestion.period);
