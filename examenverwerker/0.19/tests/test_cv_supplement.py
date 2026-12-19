@@ -1,4 +1,5 @@
 """Regressietests voor gerichte vervangingen uit CV-aanvullingen."""
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -250,6 +251,104 @@ class CvSupplementReplacementTests(unittest.TestCase):
                 replacement_end_y=10, output_path=str(output_path),
             ))
             self.assertFalse(output_path.exists())
+
+
+    def test_real_vwo_2021_tv1_question_22_replacement_image_composes(self):
+        # Dit is het werkelijk door de gebruiker verwerkte examen. De CI-job
+        # haalt de actuele, onveranderde synchronisatiesnapshot op in
+        # synced-data; lokaal mag deze integratietest ontbreken en wordt hij
+        # dan expliciet overgeslagen.
+        root = Path(__file__).resolve().parents[1]
+        data = root / "synced-data"
+        exam_id = "f0a2f11e42b6c02f96bc"
+        exam_root = data / "exams" / exam_id
+        cv_source = exam_root / "sources" / "VW-1018-a-21-1-c.pdf"
+        supplement_source = exam_root / "sources" / "VW-1018-a-21-1-c-A.pdf"
+        cv_stitched = exam_root / "derived" / "correctievoorschrift_stitched" / "exam-long.png"
+        supplement_stitched = exam_root / "derived" / "aanvulling_correctievoorschrift_stitched" / "exam-long.png"
+        cv_metadata_path = cv_stitched.with_name("exam-long.metadata.json")
+        supplement_metadata_path = supplement_stitched.with_name("exam-long.metadata.json")
+        learning_path = data / "learning" / "examenverwerker-leerdataset.json"
+        required = (
+            cv_source, supplement_source, cv_stitched, supplement_stitched,
+            cv_metadata_path, supplement_metadata_path, learning_path,
+        )
+        if not all(path.is_file() for path in required):
+            self.skipTest("De VWO 2021 TV1 synchronisatiefixtures zijn lokaal niet aanwezig.")
+
+        exam = next(
+            item for item in json.loads(learning_path.read_text(encoding="utf-8"))["exams"]
+            if item.get("exam_key") == exam_id
+        )
+        cv_selection = next(
+            item for item in exam["steps"]["cv_fragments"]["evidence"]["stitched_selections"]
+            if item.get("type") == "vraag" and 22 in item.get("question_numbers", [])
+        )
+        supplement_selection = next(
+            item for item in exam["steps"]["supplement_fragments"]["evidence"]["stitched_selections"]
+            if item.get("type") == "vraag" and 22 in item.get("question_numbers", [])
+        )
+        decision = next(
+            item for item in exam["steps"]["cv_aanvulling"]["evidence"]["fragments"]
+            if 22 in item.get("question_numbers", [])
+        )
+        self.assertEqual(decision["action"], "vervangen")
+        self.assertTrue(decision["reviewed"])
+
+        cv_metadata = json.loads(cv_metadata_path.read_text(encoding="utf-8"))["metadata"]
+        supplement_metadata = json.loads(
+            supplement_metadata_path.read_text(encoding="utf-8")
+        )["metadata"]
+        cv_lines = main._selection_pdf_text_lines(
+            cv_source, cv_stitched, cv_metadata, cv_selection
+        )
+        supplement_lines = main._selection_pdf_text_lines(
+            supplement_source, supplement_stitched, supplement_metadata,
+            supplement_selection,
+        )
+        self.assertTrue(cv_lines)
+        self.assertTrue(supplement_lines)
+
+        old_heading = last_comment_heading_line_index(
+            [item["text"] for item in cv_lines]
+        )
+        new_span = replacement_comment_line_span(
+            [item["text"] for item in supplement_lines]
+        )
+        self.assertIsNotNone(old_heading)
+        self.assertIsNotNone(new_span)
+
+        old_cut_y = int(cv_lines[old_heading]["image_top"]) - 4
+        new_start_y = int(supplement_lines[new_span[0]]["image_top"]) - 4
+        new_end_y = int(supplement_lines[new_span[1]]["image_bottom"]) + 6
+        original_images = sorted(
+            (exam_root / "derived" / "correctievoorschrift_fragments").glob(
+                "selected-question-22-*.png"
+            )
+        )
+        supplement_images = sorted(
+            (exam_root / "derived" / "aanvulling_correctievoorschrift_fragments").glob(
+                "selected-question-01-*.png"
+            )
+        )
+        self.assertEqual(len(original_images), 1)
+        self.assertEqual(len(supplement_images), 1)
+        with Image.open(supplement_images[0]) as image:
+            self.assertLessEqual(new_end_y - image.height, 8)
+            self.assertLessEqual(-new_start_y, 8)
+
+        output_path = Path(tempfile.mkdtemp()) / "effective-cv-vwo-2021-tv1-q22.png"
+        self.assertTrue(compose_replaced_comment_image(
+            str(original_images[0]), str(supplement_images[0]),
+            old_cut_y, new_start_y, new_end_y, str(output_path),
+        ))
+        self.assertTrue(output_path.is_file())
+        with Image.open(output_path) as image:
+            self.assertGreater(image.height, old_cut_y)
+            self.assertEqual(image.width, max(
+                Image.open(original_images[0]).width,
+                Image.open(supplement_images[0]).width,
+            ))
 
 
     def test_replacement_crop_clips_only_small_pixel_margin_at_selection_edges(self):
