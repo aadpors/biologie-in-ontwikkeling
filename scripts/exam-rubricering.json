@@ -4144,5 +4144,317 @@
     "theme": "Stofwisseling en energie",
     "concept": "Stofwisseling van de cel",
     "end": "B2 · Stofwisseling van de cel"
+  },
+  {
+    "id": "vw21t2-1",
+    "theme": "Regeling en homeostase",
+    "concept": "Zelfregulatie van het organisme",
+    "end": "O2 · Zelfregulatie van het organisme",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-2",
+    "theme": "Regeling en homeostase",
+    "concept": "Hormonale regulatie",
+    "end": "O2 · Zelfregulatie van het organisme",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-3",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Reproductie van het organisme",
+    "end": "M7 · Reproductie van het organisme",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-4",
+    "theme": "Regeling en homeostase",
+    "concept": "Hormonale regulatie",
+    "end": "O2 · Zelfregulatie van het organisme",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-5",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "O1 · Stofwisseling van het organisme",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-6",
+    "theme": "Erfelijkheid en cellen",
+    "concept": "Moleculaire en cellulaire interactie",
+    "end": "M4 · Moleculaire en cellulaire interactie",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-7",
+    "theme": "Regeling en homeostase",
+    "concept": "Hormonale regulatie",
+    "end": "O2 · Zelfregulatie van het organisme",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-8",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Regulatie van ecosystemen",
+    "end": "P1 · Regulatie van ecosystemen",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-9",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Interactie in ecosystemen",
+    "end": "P3 · Interactie in ecosystemen",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-10",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Interactie in ecosystemen",
+    "end": "P3 · Interactie in ecosystemen",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-11",
+    "theme": "Biologische vaardigheden",
+    "concept": "Onderzoeken",
+    "end": "A5 · Onderzoeken",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-12",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Interactie in ecosystemen",
+    "end": "P3 · Interactie in ecosystemen",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-13",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Interactie in ecosystemen",
+    "end": "P3 · Interactie in ecosystemen",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-14",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "O1 · Stofwisseling van het organisme",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-15",
+    "theme": "Stofwisseling en transport",
+    "concept": "Transport",
+    "end": "O1 · Stofwisseling van het organisme",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-16",
+    "theme": "Stofwisseling en transport",
+    "concept": "Transport",
+    "end": "O1 · Stofwisseling van het organisme",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-17",
+    "theme": "Regeling en homeostase",
+    "concept": "Neurale regulatie",
+    "end": "O2 · Zelfregulatie van het organisme",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-18",
+    "theme": "Erfelijkheid en cellen",
+    "concept": "Eiwitsynthese",
+    "end": "M1 · Eiwitsynthese",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-19",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "O1 · Stofwisseling van het organisme",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-20",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Kringloop",
+    "end": "P1 · Regulatie van ecosystemen",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-21",
+    "theme": "Erfelijkheid en cellen",
+    "concept": "Genexpressie",
+    "end": "M3 · Zelforganisatie van cellen",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-22",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Selectie",
+    "end": "M8 · Selectie",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-23",
+    "theme": "Stofwisseling en energie",
+    "concept": "Stofwisseling van het organisme",
+    "end": "O1 · Stofwisseling van het organisme",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-24",
+    "theme": "Stofwisseling en transport",
+    "concept": "Transport",
+    "end": "O1 · Stofwisseling van het organisme",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-25",
+    "theme": "Stofwisseling en energie",
+    "concept": "Stofwisseling van het organisme",
+    "end": "O1 · Stofwisseling van het organisme",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-26",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Kringloop",
+    "end": "P1 · Regulatie van ecosystemen",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-27",
+    "theme": "Ecologie en ecosystemen",
+    "concept": "Kringloop",
+    "end": "P1 · Regulatie van ecosystemen",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-28",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "O1 · Stofwisseling van het organisme",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-29",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Erfelijke eigenschap",
+    "end": "M7 · Reproductie van het organisme",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-30",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "O1 · Stofwisseling van het organisme",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-31",
+    "theme": "Regeling en homeostase",
+    "concept": "Hormonale regulatie",
+    "end": "O2 · Zelfregulatie van het organisme",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-32",
+    "theme": "Stofwisseling en transport",
+    "concept": "Stofwisseling van het organisme",
+    "end": "O1 · Stofwisseling van het organisme",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-33",
+    "theme": "Stofwisseling en transport",
+    "concept": "Transport",
+    "end": "O1 · Stofwisseling van het organisme",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-34",
+    "theme": "Erfelijkheid en voortplanting",
+    "concept": "Erfelijke eigenschap",
+    "end": "M7 · Reproductie van het organisme",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-35",
+    "theme": "Evolutie en erfelijkheid",
+    "concept": "Genetische variatie",
+    "end": "M8 · Selectie",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-36",
+    "theme": "Cellen en celprocessen",
+    "concept": "Zelforganisatie van cellen",
+    "end": "M3 · Zelforganisatie van cellen",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-37",
+    "theme": "Cellen en celprocessen",
+    "concept": "Zelforganisatie van cellen",
+    "end": "M3 · Zelforganisatie van cellen",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-38",
+    "theme": "Cellen en celprocessen",
+    "concept": "Zelforganisatie van cellen",
+    "end": "M3 · Zelforganisatie van cellen",
+    "source": "historical-curated-rubric",
+    "reviewed": true
+  },
+  {
+    "id": "vw21t2-39",
+    "theme": "Cellen en celprocessen",
+    "concept": "Zelforganisatie van cellen",
+    "end": "M3 · Zelforganisatie van cellen",
+    "source": "historical-curated-rubric",
+    "reviewed": true
   }
 ]
