@@ -104958,7 +104958,415 @@
       ],
       "steps": {
         "antwoorden": {
-          "status": "pending"
+          "status": "complete",
+          "evidence": {
+            "questions": [
+              {
+                "question_number": 1,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   (voor de gezamenlijke opname van carnitine en Na+) de concentratie\nNa+ in de cel laag gehouden moet worden / een concentratiegradiënt\nvoor Na+ aanwezig moet zijn                                       1\n•   (waarbij) de Na-K-pomp / het transport van Na+ de cel uit (en K+ de cel\nin) ATP verbruikt                                                 1\nOpmerking\nAan een antwoord als: “De Na-K-pomp zorgt ervoor dat de meegekomen\nNa+ weer uit de cel gaat”, het eerste scorepunt niet toekennen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 2,
+                "answer_kind": "gesloten",
+                "answer_text": "1. onjuist\n2. juist\n3. onjuist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 3,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  NADH en FADH2 uit oxidatie leveren 7 x 5 = 35 ATP.\nOpbrengst citroenzuurcyclus is 8 x (3 x 3 + 1 x 2 + 1) ATP = 96 ATP.\nDe koppeling van CoA kost 2 ATP; totaal 35 + 96 – 2 = 129 ATP.\n  Er wordt in totaal (7 + 8 x 3 =) 31 NADH, (7 + 8 x 1 =) 15 FADH2 en\n8 GTP gevormd. Dat levert (31 x 3 + 15 x 2 + 8 =) 131 ATP op. De\nkoppeling van palmitinezuur aan CoA kost 2 ATP, dus netto levert het\n(131 – 2 =) 129 ATP op.\n•   voor (de ATP-opbrengst vetzuuroxidatie: 7 x 3 + 7 x 2 =) 35 ATP         1\n•   voor (de ATP-opbrengst citroenzuurcyclus: 8 x 12 =) 96 ATP             1\n•   voor (de ATP-investering door koppeling CoA) – 2ATP en completeren\nberekening (passend bij berekende waarden)                         1\nof\n•   voor 31 NADH, 15 FADH2 en 8 GTP/ATP                             1\n•   voor een berekening van het aantal moleculen ATP dat bruto gevormd\nis (passend bij de hoeveelheden NADH, FADH2 en GTP)                1\n•   voor (de ATP-investering door koppeling CoA) – 2ATP en completeren\nberekening (passend bij berekende waarden)                         1",
+                "cv_max_points": 3,
+                "opgaven_max_points": 3,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 4,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwood moet blijken dat er minder snel een tekort aan\nzuurstof/ATP/energie zal ontstaan.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 5,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 6,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 7,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   zwarte berkenspanners (op zwartgekleurde berkenstammen een\ngrotere overlevingskans hadden doordat ze) een betere schutkleur\nhadden / minder last hadden van predatoren                          1\n•   (waardoor) zwarte berkenspanners een hogere fitness hadden / een\nselectievoordeel hadden / meer nakomelingen kregen                  1\nOpmerking\nAls de kandidaat een juiste redenatie maakt vanuit de typica-vorm,\nscorepunten toekennen naar analogie met het correctievoorschrift.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 8,
+                "answer_kind": "open",
+                "answer_text": "voorbeeld van een juist antwoord:\nDe allelfrequentie in 1900 = 0,70.\nIndien het carbonaria-allel recessief is, bestaat het zwarte fenotype alleen\nuit homozygoot recessieve individuen en is de frequentie dus 0,702 = 0,49.\nIndien het carbonaria-allel dominant is, bestaat het zwarte fenotype uit\nhomozygoot dominante én heterozygote individuen en is de frequentie dus\n0,702 + 2 x 0,30 x 0,70 = 0,91.\nUit grafiek a blijkt dat de fenotypefrequentie van carbonaria in 1900\nongeveer 0,9 is, dus is het carbonaria-allel dominant.\n•   voor een juiste berekening van de frequentie van het recessieve\nfenotype, gebruikmakend van q2                                    1\n•   voor een juiste berekening van de frequentie van het dominante\nfenotype, gebruikmakend van p2 + 2pq of 1 – q2                       1\n•   voor een juiste conclusie gebaseerd op een vergelijking van de\n(afgelezen) fenotypefrequentie in 1900 met de berekende\nfenotypefrequenties                                               1\nOpmerkingen\n  De afgelezen allelfrequentie in 1900 moet 0,7 ± 0,05 zijn; indien de\nafgelezen allelfrequentie meer dan 0,05 afwijkt, 1 scorepunt in\nmindering brengen.\n   Als de kandidaat de letter p gebruikt voor weergave van het recessieve\nallel en de letter q voor weergave van het dominante allel, met een\nverder juiste berekening, dit niet fout rekenen.",
+                "cv_max_points": 3,
+                "opgaven_max_points": 3,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 9,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat selectie optrad / dat de frequentie van\nhet carbonaria-allel toenam.\nOpmerking\nAls de kandidaat antwoordt dat mutaties zijn opgetreden, het scorepunt\nniet toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 10,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 11,
+                "answer_kind": "gesloten",
+                "answer_text": "1. onjuist\n2. juist\n3. onjuist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 12,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 13,
+                "answer_kind": "gesloten",
+                "answer_text": "1. wel\n2. niet\n3. niet",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 14,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juiste eigenschap met gevolg:\n  Ze produceren een grote hoeveelheid zaden; hierdoor hebben ze een\ngrote kans om op (nog niet begroeide) akkers te belanden.\n   Pioniersoorten groeien snel, zodat ze boven het gewas uitgroeien.\n   Pionierplanten ontwikkelen zich snel; hierdoor kunnen ze zich\nverspreiden vóór de oogst van het gewas.\n  Ze hebben brede tolerantiegrenzen; zo kunnen ze overleven bij sterk\nwisselende abiotische factoren (op onbegroeide akkers).\n   Pioniersoorten produceren zaden die lang kiemkrachtig zijn; daardoor\nzijn zaden die zijn ondergeploegd nog kiemkrachtig als ze na lange tijd\nbovengeploegd worden.\n   Pionierplanten kunnen grote temperatuurschommelingen weerstaan;\ndaardoor kunnen ze overleven bij grote temperatuurverschillen (op\nonbegroeide akkers).\nOpmerking\nAan een antwoord als “Pioniersoorten vestigen zich als eerste op de kale\nbodem, dus door het ploegen ontstaat veel geschikt leefgebied”, het\nscorepunt toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 15,
+                "answer_kind": "gesloten",
+                "answer_text": "1. onjuist\n2. juist\n3. juist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 16,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat (aromatische) aminozuren nodig zijn als\nbouwstenen voor eiwitten die de stofwisseling mogelijk maken / voor\nenzymen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 17,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat (op basis van deze informatie) glyfosaat\ngeen persistent bestrijdingsmiddel is omdat het (snel) wordt afgebroken /\nomdat het niet lang aanwezig blijft in het milleu / omdat de halveringstijd\nkort is.\nOpmerking\nAls de kandidaat alleen de halveringstijd herhaalt, het scorepunt niet\ntoekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 18,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat deze resistenties (tegen hetzelfde\nbestrijdingsmiddel) onafhankelijk van elkaar ontwikkeld zijn / dat deze\nsoorten geen gemeenschappelijke voorouder hebben met deze resistentie.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 19,
+                "answer_kind": "gesloten",
+                "answer_text": "1. geen\n2. wel\n3. wel",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 20,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   de transgene (ouder)planten het ptxD-gen maar op één chromosoom\nhebben / heterozygoot zijn                                         1\n•   slechte groeiers chromosomen zonder ptxD hebben geërfd / het\ntransgen niet hebben / wildtype zijn / homozygoot recessief zijn          1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 21,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   (productie van B. distachion op fosfiet lager is / op fosfaat hoger is\ndoordat) B. distachion alleen fosfaat / geen fosfiet (als P-bron) kan\ngebruiken                                                       1\n•   (productie van transgene katoenplanten op fosfiet hoger is doordat) de\ntransgene katoenplanten met fosfiet (als fosforbron) geen last hebben\nvan concurrentie / met fosfaat (als fosforbron) moeten concurreren (om\nwater/licht/mineralen)                                             1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 22,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   er bij gebruik van drijfmest fosfaat wordt toegevoegd (waardoor onkruid\nnog steeds kan groeien)                                           1\n•   groenbemesters niet (goed) kunnen groeien met fosfiet als fosforbron /\ner (voor groei van groenbemesters) onvoldoende fosfaat aanwezig is     1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 23,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n   Fosfiet zal waarschijnlijk niet kunnen worden gebruikt door algen en\ndaardoor zal geen algenbloei ontstaan.\n  Er zijn bacteriën die fosfiet tot fosfaat kunnen omzetten. Als die\nbacteriën in het oppervlaktewater vóórkomen, kan er toch algenbloei\nplaatsvinden.\nOpmerking\nEen juist antwoord geeft aan of algenbloei wel of niet zal optreden, met\neen daarbij passende verklaring.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 24,
+                "answer_kind": "gesloten",
+                "answer_text": "1   validiteit\n2  betrouwbaarheid\n3   validiteit\nindien drie nummers correct                                           2\nindien twee nummers correct                                          1\nindien minder dan twee nummers correct                                0",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 25,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat het onwaarschijnlijk is dat binnen enkele\ngeneraties deze mutatie (in een specifiek gen) optreedt.\nOpmerkingen\n   Als de kandidaat antwoordt dat als er een mutatie optreedt dit niet altijd\nleidt tot een ander fenotype, het scorepunt niet toekennen.\n   Als de kandidaat alleen aangeeft dat de mutatiesnelheid te laag is, het\nscorepunt niet toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 26,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat verklaring 2 het meest aannemelijk is,\nomdat deze kruising (heterozygote) nakomelingen oplevert waarbij het\ndomesticatiesyndroom tot uiting komt / omdat in de heterozygote\nnakomelingen (met het domesticatiesyndroom) recessieve allelen niet tot\nuiting komen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 27,
+                "answer_kind": "gesloten",
+                "answer_text": "1. onjuist\n2. onjuist\n3. juist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 28,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat deze delen het verst van de neurale lijst\nliggen / dat de (voorlopercellen van) de pigmentcellen hier nooit zijn\naangekomen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 29,
+                "answer_kind": "open",
+                "answer_text": "•   (nor)adrenaline                                                   1\n•   (ortho)sympatische (deel van het autonome zenuwstelsel)               1\nOpmerking\nAan het antwoord “grensstreng” het tweede scorepunt toekennen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 30,
+                "answer_kind": "open",
+                "answer_text": "•  CRH/ACTH-RH                                                   1\n•   een antwoord waaruit blijkt dat het transport van de hormonen via het\nbloed verloopt / deze route meerdere stappen heeft (in vergelijking met\nde adrenaline-afgifte die via het zenuwstelsel wordt gereguleerd)         1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 31,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juiste beschrijving waaruit blijkt dat de cellen geen\nschakelneuronen zijn:\n  Deze cellen zijn verbonden met spieren.\n  Ze hebben uitlopers naar de spieren.\n  Ze liggen niet geheel binnen het centraal zenuwstelsel.\nvoorbeelden van een juiste beschrijving waaruit blijkt dat de cellen geen\nsensorische neuronen zijn:\n  Het cellichaam van deze cellen ligt in het ruggenmerg.\n  Sensorische neuronen komen het ruggenmerg via de rugzijde binnen.\n•   voor een juiste beschrijving waaruit blijkt dat het geen\nschakelneuronen zijn                                              1\n•   voor een juiste beschrijving waaruit blijkt dat het geen sensorische\nneuronen zijn                                                    1\nOpmerking\nAan een antwoord als: “Het neuron is verbonden met een spier”, het\ntweede scorepunt niet toekennen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 32,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat (overgebleven) neuronen nieuwe\nuitlopers / motorische eindplaatjes / synapsen vormen (waardoor eerder\nverlamde spiervezels weer kunnen samentrekken).\nOpmerking\nAls de kandidaat antwoordt dat er nieuwe/meer neuronen gevormd\nworden, het scorepunt niet toekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 33,
+                "answer_kind": "gesloten",
+                "answer_text": "1. niet\n2. niet\n3. wel\n4. wel",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 34,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 35,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 36,
+                "answer_kind": "gesloten",
+                "answer_text": "1. juist\n2. juist\n3. onjuist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 37,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat (doordat waarneembare verschijnselen\nuitblijven) geïnfecteerde personen niet herkend worden en anderen kunnen\nbesmetten.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 38,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 39,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 40,
+                "answer_kind": "gesloten",
+                "answer_text": "1. wel\n2. niet\n3. wel",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              }
+            ],
+            "reviewed_count": 40,
+            "reviewed_all_questions": true,
+            "cv_sha256": "720ce259ff8235b0ce79217fe7aa471193650ec6739e62b05ec023865a23b332",
+            "reviewed": true
+          }
         },
         "cv_aanvulling": {
           "status": "complete",
@@ -130391,6 +130799,220 @@
             "reviewed_all_pages": true
           }
         },
+        "relaties": {
+          "status": "complete",
+          "evidence": {
+            "questions": [
+              {
+                "question_number": 1,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 2,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 3,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 4,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 5,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 6,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 7,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 8,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 9,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 10,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 11,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 12,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 13,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 14,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 15,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 16,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 17,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 18,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 19,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 20,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 21,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 22,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 23,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 24,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 25,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 26,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 27,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 28,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 29,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 30,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 31,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 32,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 33,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 34,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 35,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 36,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 37,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 38,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 39,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 40,
+                "reviewed": true,
+                "note": ""
+              }
+            ],
+            "reviewed_count": 40,
+            "reviewed_all_questions": true,
+            "missing_cv": [],
+            "extra_cv": [],
+            "score_mismatches": [],
+            "unverified_scores": [],
+            "reviewed": true
+          }
+        },
         "supplement_fragments": {
           "status": "complete",
           "evidence": {
@@ -130422,8 +131044,9 @@
           }
         }
       },
-      "reviewed_step_count": 11,
+      "reviewed_step_count": 13,
       "reviewed_steps": [
+        "antwoorden",
         "cv_aanvulling",
         "cv_fragments",
         "cv_starts",
@@ -130431,6 +131054,7 @@
         "opgaven_analyse",
         "opgaven_fragments",
         "opgaven_starts",
+        "relaties",
         "supplement_fragments",
         "supplement_starts",
         "uitwerk_fragments",
