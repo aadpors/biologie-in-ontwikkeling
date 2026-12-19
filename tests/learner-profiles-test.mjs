@@ -238,7 +238,6 @@ assert.match(loginEdge,/const rateLimited = authResponse\.status === 429/,"An up
 assert.match(loginEdge,/authResponse\.status >= 500/,"Upstream Auth service errors must be reported as temporary availability errors rather than incorrect learner credentials");
 assert.match(loginEdge,/temporarilyUnavailable \? 503 : 401/,"Upstream Auth throttling and server failures must not be mistaken for an incorrect PIN");
 
-assert.match(loginEdge,/rateLimited \? 503 : 401/,"An upstream Auth rate limit must be mapped to a temporary service response, not the per-code 15-minute throttle");
 assert.match(signInSource,/!data\?\.access_token\|\|!data\?\.refresh_token/,"Login must reject responses without a complete token pair");
 assert.doesNotMatch(signInSource,/error\.message/,"Raw Auth error details must not be shown for learner login failures");
 
