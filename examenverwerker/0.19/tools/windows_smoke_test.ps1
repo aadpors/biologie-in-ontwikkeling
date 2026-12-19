@@ -27,7 +27,7 @@ Remove-Item -Force $stdoutLog, $stderrLog -ErrorAction SilentlyContinue
 
 # Parse ook de handmatige rollback-/hervatscripts zonder ze uit te voeren.
 # Zo wordt syntaxfoutencontrole onderdeel van de Windows-CI.
-foreach ($scriptName in @('rollback-latest.ps1', 'resume-auto-updates.ps1')) {
+foreach ($scriptName in @('rollback-latest.ps1', 'resume-auto-updates.ps1', 'start.ps1')) {
     $scriptPath = Join-Path $appRoot $scriptName
     if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) {
         throw "Beheerscript ontbreekt: $scriptPath"
@@ -57,6 +57,23 @@ if ($repairErrors.Count -gt 0) {
     throw "PowerShell-syntaxfout in repair-analysis-ui.ps1 - $($repairErrors[0].Message)"
 }
 
+# De lokale workflow doet geen AI-rubricering meer. Controleer expliciet dat
+# geen Windows-starter of updater Ollama/Qwen3 op de achtergrond installeert.
+$startBatch = Get-Content -LiteralPath (Join-Path $appRoot 'start.bat') -Raw -Encoding UTF8
+$startPowerShell = Get-Content -LiteralPath (Join-Path $appRoot 'start.ps1') -Raw -Encoding UTF8
+$updaterSource = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\auto_update.py') -Raw -Encoding UTF8
+foreach ($entry in @(
+    @{Name='start.bat'; Source=$startBatch},
+    @{Name='start.ps1'; Source=$startPowerShell}
+)) {
+    if ($entry.Source -match 'setup-ai-rubricering\.ps1|EXAMENVERWERKER_SKIP_LOCAL_AI|ollama\.exe.*serve|ollama pull') {
+        throw "$($entry.Name) probeert nog lokale AI te installeren of te starten."
+    }
+}
+if ($updaterSource -match 'ai_setup\s*=\s*root.*setup-ai-rubricering|subprocess\.run\(.*setup-ai-rubricering') {
+    throw 'De updater probeert na programmaupdates nog Ollama/Qwen3 te installeren.'
+}
+
 # Voer het herstel in de geïsoleerde CI-checkout daadwerkelijk uit. Dit
 # valideert de rechtstreekse HTTPS-downloads, controles, reservekopieën en
 # veilige vervanging van programmabestanden zonder productiegegevens.
@@ -72,9 +89,9 @@ $env:EXAMENVERWERKER_NO_BROWSER = '1'
 $env:EXAMENVERWERKER_DATA = $testData
 Remove-Item Env:EXAMENVERWERKER_SKIP_AUTO_UPDATE -ErrorAction SilentlyContinue
 try {
-    # Simuleer een al bestaande 0.20-installatie. start.bat moet vóór het
-    # starten van de server automatisch de 0.21-updater bootstrap ophalen,
-    # 0.21.0 installeren en pas daarna de nieuwe applicatie starten.
+    # Simuleer een al bestaande 0.20-installatie. start.bat haalt de
+    # 0.21-updater bootstrap op, werkt programmabestanden bij en start daarna
+    # de server zonder een lokale AI-engine te installeren.
     $olderVersionSource = $originalVersionSource.Replace(
         '__version__ = "' + $expectedVersion + '"',
         '__version__ = "0.20.0"'
@@ -129,6 +146,13 @@ try {
         throw "start.bat heeft de programmaversie niet bijgewerkt naar $expectedVersion."
     }
     $startupOutput = if (Test-Path $stdoutLog) { Get-Content $stdoutLog -Raw } else { '' }
+    if ($startupOutput -match 'Lokale AI-engine controleren|Ollama installeren|qwen3:8b downloaden') {
+        throw "De normale startprocedure heeft onverwacht lokale AI-installatie gestart. STDOUT:`n$startupOutput"
+    }
+    $updatedUpdater = Get-Content -LiteralPath (Join-Path $appRoot 'examenverwerker\auto_update.py') -Raw -Encoding UTF8
+    if ($updatedUpdater -match 'ai_setup\s*=\s*root.*setup-ai-rubricering|subprocess\.run\(.*setup-ai-rubricering') {
+        throw 'De bijgewerkte updater voert nog lokale AI-installatie uit.'
+    }
     if ($startupOutput -notmatch 'Automatische update toegepast:') {
         throw "start.bat heeft de server gestart, maar de automatische upgrade van 0.20.0 naar $expectedVersion is niet aantoonbaar uitgevoerd. STDOUT:`n$startupOutput"
     }

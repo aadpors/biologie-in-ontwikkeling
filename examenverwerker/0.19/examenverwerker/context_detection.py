@@ -218,6 +218,73 @@ def generate_context_candidates(
             "question_count": len({int(item["question_number"]) for item in accepted_starts})}
 
 
+
+def assign_context_group_question_numbers(
+    selections: list[dict[str, Any]],
+    new_context_group_ids: set[str] | None = None,
+    target_context_ids: set[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Koppel contextfragmenten aan alle vragen tot de volgende contextgroeptitel.
+
+    Contextfragmenten kunnen over meerdere PDF-pagina's lopen. Alleen de
+    eerste context en een context met een expliciet herkende nieuwe titel
+    beginnen daarom een groep. Vervolgfragmenten erven dezelfde vraagreeks.
+    Deze functie wijzigt uitsluitend question_numbers; fragmentgrenzen blijven
+    exact zoals de detector of docent ze heeft vastgelegd.
+    """
+    new_context_group_ids = new_context_group_ids or set()
+    result = [dict(item) for item in selections]
+    contexts = sorted(
+        (item for item in result if item.get("type") == "context"),
+        key=lambda item: (float(item.get("top", 0)), float(item.get("bottom", 0))),
+    )
+    questions = sorted(
+        (item for item in result if item.get("type") == "vraag"),
+        key=lambda item: (float(item.get("top", 0)), float(item.get("bottom", 0))),
+    )
+    if not contexts or not questions:
+        return result
+
+    group_starts = [
+        index for index, item in enumerate(contexts)
+        if index == 0 or str(item.get("id") or "") in new_context_group_ids
+    ]
+    for group_index, start_index in enumerate(group_starts):
+        end_index = (
+            group_starts[group_index + 1]
+            if group_index + 1 < len(group_starts)
+            else len(contexts)
+        )
+        anchor = contexts[start_index]
+        next_title_top = (
+            float(contexts[end_index].get("top", float("inf")))
+            if end_index < len(contexts)
+            else float("inf")
+        )
+        # Een context hoort bij de vragen die na het einde van het eerste
+        # contextfragment beginnen, tot aan de volgende nieuwe contexttitel.
+        # Daardoor blijven ook vragen op latere PDF-pagina's gekoppeld.
+        numbers = sorted({
+            int(number)
+            for question in questions
+            if float(question.get("top", 0)) >= float(anchor.get("bottom", 0))
+            and float(question.get("top", 0)) < next_title_top
+            for number in question.get("question_numbers", [])
+            if isinstance(number, int) and not isinstance(number, bool)
+        })
+        if not numbers:
+            # Laat bestaande koppelingen intact bij onverwachte geometrie;
+            # de docent kan die dan nog handmatig controleren.
+            continue
+        for context in contexts[start_index:end_index]:
+            if (
+                target_context_ids is None
+                or str(context.get("id") or "") in target_context_ids
+            ):
+                context["question_numbers"] = numbers.copy()
+
+    return result
+
 def validate_context_review(payload: dict[str, Any], expected_ids: set[str], question_numbers: set[int]) -> dict[str, Any]:
     """Controleer unieke, sluitende contextbereiken en expliciete review."""
     contexts = payload.get("contexts")

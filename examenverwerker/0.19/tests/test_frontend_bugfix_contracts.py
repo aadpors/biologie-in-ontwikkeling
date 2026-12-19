@@ -653,35 +653,49 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertLess(setup.index("const optionState"), setup.index("const optionReviewState"))
 
 
-if __name__ == "__main__":
-    unittest.main()
 
+    def test_fragment_review_hides_unused_description_and_numeric_boundary_fields(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("async function renderStitchedOpgavenStage")
+        end = js.index("async function renderQuestionFragmentsStage", start)
+        editor = js[start:end]
+        self.assertNotIn('id="fragmentLabel"', editor)
+        self.assertNotIn('id="fragmentTop"', editor)
+        self.assertNotIn('id="fragmentBottom"', editor)
+        self.assertNotIn("Omschrijving (optioneel)", editor)
+        self.assertNotIn("Bovengrens (witte regel", editor)
+        self.assertNotIn("Ondergrens (witte regel", editor)
+        # De bestaande visuele selectie en sleepbediening blijven beschikbaar.
+        self.assertIn("applyBoundaryPointer", editor)
+        self.assertIn("snapBoundary(", editor)
 
-    def test_contexts_are_anchored_only_to_question_starts_on_the_same_pdf_page(self):
+    def test_snippets_show_cv_and_supplement_as_separate_source_documents(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn('data-source-document="correctievoorschrift"', js)
+        self.assertIn('data-source-document="aanvulling_correctievoorschrift"', js)
+        self.assertIn("result.correctievoorschrift.document?.filename", js)
+        self.assertIn("result.cv_aanvulling_document?.filename", js)
+
+    def test_cross_page_context_group_association_is_separate_from_fragment_geometry(self):
         fragments = (
             ROOT / "examenverwerker" / "question_fragments.py"
         ).read_text(encoding="utf-8")
+        context_logic = (
+            ROOT / "examenverwerker" / "context_detection.py"
+        ).read_text(encoding="utf-8")
+        main = (
+            ROOT / "examenverwerker" / "main.py"
+        ).read_text(encoding="utf-8")
 
-        # Automatische vraagfragmenten bewaren de bronpagina van de
-        # goedgekeurde vraagstart, ook al staan de uitsneden op één lange
-        # gestitchte afbeelding.
-        self.assertIn('"page_number": page_number,', fragments)
-        self.assertIn('"page_top": round(page_top, 2),', fragments)
-
-        # Zowel de eerste context bovenaan een pagina als een context tussen
-        # vragen moet een expliciete paginakoppeling bewaren.
-        self.assertIn('"page_number": page_number,', fragments)
+        # De fysieke contextfragmenten blijven per PDF-pagina begrensd.
         self.assertIn('if not previous_page or previous_page != following_page:', fragments)
-
-        # Contextgroepen mogen niet doorlopen naar een vraagstart op de
-        # volgende pagina. Ook opgeslagen voorstellen zonder paginametadata
-        # worden daarom niet stilzwijgend opnieuw gekoppeld.
-        self.assertIn('if not previous_page or previous_page != following_page:', fragments)
-        self.assertIn('if int(item.get("page_number", 0) or 0) == gap["page_number"]', fragments)
         self.assertIn('"page_number": gap["page_number"],', fragments)
+        # Alleen de semantische koppeling kan over pagina's doorlopen.
+        self.assertIn("def assign_context_group_question_numbers(", context_logic)
+        self.assertIn("assign_context_group_question_numbers(", main)
+        self.assertIn("_stitched_context_selection_starts_new_group(", main)
+        self.assertIn("top/bottom blijven", main)
 
 
-    def test_multiple_choice_count_panel_is_not_forced_visible_when_hidden(self):
-        js = APP_JS.read_text(encoding="utf-8")
-        self.assertIn('class="analysis-mcq-count" style="display:${question.question_type === \'meerkeuze\' ? \'block\' : \'none\'}"', js)
-        self.assertNotIn('analysis-mcq-count" hidden style="display:block', js)
+if __name__ == "__main__":
+    unittest.main()

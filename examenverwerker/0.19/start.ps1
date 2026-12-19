@@ -119,6 +119,9 @@ if ($LASTEXITCODE -ne 0) {
     throw 'De benodigde Python-pakketten konden niet worden geïnstalleerd.'
 }
 
+# Curriculumrubricering wordt na publicatie buiten deze lokale werkruimte uitgevoerd.
+# De normale starter installeert of start daarom geen Ollama-model.
+
 # Kies dezelfde vrije-poortstrategie als start.bat. We beëindigen nooit
 # automatisch een bestaand proces: dat kan een andere examenverwerker zijn.
 $Port = $null

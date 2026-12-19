@@ -17,7 +17,7 @@ import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
-from threading import Lock
+from threading import Lock, Thread
 from typing import Any
 
 import fitz
@@ -44,9 +44,10 @@ from .answer_detection import (analyse_answers, detect_cv_max_points, validate_a
 from .cv_supplement import (
     analyse_supplement, validate_supplement_review,
     build_supplement_fragment_feedback, detect_unconditional_score_overrides,
-    score_override_covers_fragment,
+    score_override_covers_fragment, replace_cv_comment_block,
 )
-from .context_detection import generate_context_candidates, validate_context_review
+from .context_detection import (generate_context_candidates, validate_context_review,
+                                 _page_starts_new_context, assign_context_group_question_numbers)
 from .storage import Store, resolve_shared_data_root
 from .visual_boundary_audit import (
     build_visual_boundary_audit,
@@ -75,18 +76,21 @@ from .github_sync import (DEFAULT_BRANCH, GitHubSyncError,
                           save_configuration as save_github_sync_configuration,
                           run_now as run_github_sync_now,
                           start_background_sync)
+from .rubricering_ai import (
+    RubriceringAIError, ai_configuration,
+    rubricate_exam_questions, rubricering_fingerprints,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 RUBRICERING_TAXONOMY_PATH = ROOT / "rubricering-taxonomy.json"
 
 
 def _load_rubricering_config(level: str, year: int) -> dict[str, Any] | None:
-    """Laad de gecontroleerde rubriceringsbasis voor niveau en examenjaar.
+    """Laad het actuele en toekomstige examenprogramma voor havo en vwo.
 
-    Oudere havo-examens (2021 en 2022) worden bewust niet aan een fictieve
-    historische taxonomie gekoppeld. Ze krijgen twee afzonderlijke mappings:
-    het huidige CE-programma en het SLO-conceptprogramma met beoogde invoering
-    vanaf 2029. Alle overige jaren blijven de bestaande jaar-taxonomie gebruiken.
+    Historische examenopgaven 2021–2027 worden onafhankelijk van hun
+    oorspronkelijke syllabus vergeleken met de actuele CvTE-basis en het
+    SLO-conceptprogramma versie 2. SE/CE-allocatie wordt niet als filter gebruikt.
     """
     try:
         data = json.loads(RUBRICERING_TAXONOMY_PATH.read_text(encoding="utf-8"))
@@ -94,16 +98,12 @@ def _load_rubricering_config(level: str, year: int) -> dict[str, Any] | None:
     except (OSError, json.JSONDecodeError, TypeError, ValueError):
         return None
     level_key = str(level).lower()
-    year_taxonomy = data.get("levels", {}).get(level_key, {}).get(str(year_number))
-    if year_taxonomy:
-        return {
-            "mode": "year_specific",
-            "themes": data.get("themes", []),
-            "current": year_taxonomy,
-            "future": None,
-        }
-    if level_key == "havo" and year_number in {2021, 2022}:
-        frameworks = data.get("programmeFrameworks", {}).get("havo", {})
+    # Voor alle historische havo- en vwo-examens wordt dezelfde inhoudelijke
+    # vergelijking uitgevoerd: het actuele CvTE-programma én het toekomstige
+    # SLO-conceptprogramma. Jaargebonden historische syllabi zijn geen doel
+    # voor de nieuwe curriculumrubricering.
+    if level_key in {"havo", "vwo"} and 2021 <= year_number <= 2027:
+        frameworks = data.get("programmeFrameworks", {}).get(level_key, {})
         current = frameworks.get("current")
         future = frameworks.get("from2029")
         if current and current.get("endterms") and future and future.get("endterms"):
@@ -113,6 +113,14 @@ def _load_rubricering_config(level: str, year: int) -> dict[str, Any] | None:
                 "current": current,
                 "future": future,
             }
+    year_taxonomy = data.get("levels", {}).get(level_key, {}).get(str(year_number))
+    if year_taxonomy:
+        return {
+            "mode": "year_specific",
+            "themes": data.get("themes", []),
+            "current": year_taxonomy,
+            "future": None,
+        }
     return None
 
 
@@ -213,6 +221,14 @@ def _suggest_rubricering_assignment(
 
 
 def _rubricering_assignment_error(assignment: dict[str, Any], taxonomy: dict[str, Any]) -> str | None:
+    current = assignment.get("current_programme")
+    if isinstance(current, dict) and current.get("status") == "no_direct_match":
+        reason = str(current.get("reason", "")).strip()
+        if len(reason) < 20:
+            return "Onderbouw waarom de vraag geen directe koppeling aan het actuele examenprogramma heeft."
+        if len(reason) > 1000:
+            return "De motivering bij geen directe koppeling is te lang."
+        return None
     themes = set(taxonomy.get("themes", []))
     endterms = {item.get("label"): item for item in taxonomy.get("endterms", [])}
     theme = str(assignment.get("theme", "")).strip()
@@ -233,32 +249,96 @@ def _future_programme_assignment_error(
 ) -> str | None:
     """Controleer een docentbevestigde koppeling aan het SLO-conceptprogramma."""
     if not isinstance(assignment, dict) or assignment.get("reviewed") is not True:
-        return "Controleer ook de koppeling aan het nieuwe examenprogramma."
+        return "Er ontbreekt een automatisch beoordeelde koppeling aan het nieuwe examenprogramma."
     status = assignment.get("status")
     if assignment.get("source") != framework.get("id"):
         return "De bron van de koppeling aan het nieuwe programma klopt niet."
     if status == "no_direct_match":
         reason = str(assignment.get("reason", "")).strip()
-        if not reason:
-            return "Licht toe waarom er geen directe koppeling aan een nieuwe CE-eindterm is."
+        if len(reason) < 20:
+            return "De AI-motivering voor geen directe koppeling aan het nieuwe programma is onvolledig."
         if len(reason) > 1000:
             return "De toelichting bij geen directe koppeling is te lang."
         return None
     if status != "mapped":
-        return "Kies een nieuwe CE-eindterm of onderbouw dat er geen directe koppeling is."
-    term = next(
-        (item for item in framework.get("endterms", [])
-         if item.get("id") == assignment.get("endterm_id")),
-        None,
-    )
-    if not term:
-        return "De gekozen eindterm uit het nieuwe programma bestaat niet."
-    for field in ("label", "subdomain_code", "subdomain", "allocation"):
-        stored_key = "endterm_label" if field == "label" else field
-        if str(assignment.get(stored_key, "")) != str(term.get(field, "")):
-            return "De opgeslagen nieuwe-programmakoppeling wijkt af van de SLO-bron."
-    if term.get("allocation") not in {"CE", "SE-CE"}:
-        return "Een SE-only-eindterm kan niet als koppeling aan een centrale examenvraag worden gebruikt."
+        return "Kies een eindterm uit het nieuwe examenprogramma of onderbouw dat er geen directe koppeling is."
+    terms = {
+        str(item.get("id")): item for item in framework.get("endterms", [])
+        if isinstance(item, dict) and item.get("id")
+    }
+    # Meerdere inhoudelijk relevante eindtermen zijn toegestaan. De oude
+    # enkelvoudige velden blijven als compatibiliteitsanker aanwezig.
+    raw_matches = assignment.get("matches")
+    has_multi_matches = isinstance(raw_matches, list) and bool(raw_matches)
+    matches = raw_matches if has_multi_matches else [assignment]
+    if len(matches) > 5:
+        return "Er zijn meer dan vijf toekomstige eindtermen aan één vraag gekoppeld."
+    seen = set()
+    for match in matches:
+        if not isinstance(match, dict):
+            return "Een toekomstige eindtermkoppeling heeft een ongeldig formaat."
+        identifier = str(match.get("endterm_id") or assignment.get("endterm_id") or "")
+        term = terms.get(identifier)
+        if not term or identifier in seen:
+            return "Een gekozen eindterm uit het nieuwe programma ontbreekt of komt dubbel voor."
+        seen.add(identifier)
+        for field in ("subdomain_code", "subdomain"):
+            if str(match.get(field, "")) != str(term.get(field, "")):
+                return "De opgeslagen nieuwe-programmakoppeling wijkt af van de SLO-bron."
+        if has_multi_matches:
+            if len(str(match.get("rationale") or "").strip()) < 15:
+                return "Een AI-koppeling aan het nieuwe programma mist de inhoudelijke onderbouwing."
+            if len(str(match.get("evidence") or "").strip()) < 3:
+                return "Een AI-koppeling aan het nieuwe programma mist concreet vraagbewijs."
+    return None
+
+
+def _current_programme_matches_error(
+    assignment: dict[str, Any], taxonomy: dict[str, Any]
+) -> str | None:
+    programme = assignment.get("current_programme")
+    is_ai_assignment = assignment.get("source") == "ai-rubricering"
+    if is_ai_assignment:
+        if not isinstance(programme, dict) or programme.get("reviewed") is not True:
+            return "De automatische koppeling aan het actuele programma ontbreekt."
+        if programme.get("source") != taxonomy.get("id"):
+            return "De actuele programmakoppeling hoort niet bij de gebruikte taxonomieversie."
+        if programme.get("status") not in {"mapped", "no_direct_match"}:
+            return "De actuele AI-rubricering heeft geen geldige inhoudelijke status."
+    if isinstance(programme, dict) and programme.get("status") == "no_direct_match":
+        reason = str(programme.get("reason") or "").strip()
+        if len(reason) < 20 or len(reason) > 1000:
+            return "Een geen-directe-koppeling aan het actuele programma mist een geldige motivering."
+        return None
+    matches = assignment.get("current_programme_matches")
+    if not isinstance(matches, list) or not matches:
+        if is_ai_assignment:
+            return "De automatische koppeling aan het actuele programma bevat geen eindtermen."
+        return None  # legacy enkelvoudige rubriceringen blijven geldig
+    if len(matches) > 5:
+        return "Er zijn meer dan vijf actuele eindtermen aan één vraag gekoppeld."
+    terms = {
+        str(item.get("code")): item for item in taxonomy.get("endterms", [])
+        if isinstance(item, dict) and item.get("code")
+    }
+    seen = set()
+    themes = set(taxonomy.get("themes", []))
+    for match in matches:
+        if not isinstance(match, dict):
+            return "Een actuele eindtermkoppeling heeft een ongeldig formaat."
+        code = str(match.get("code") or "")
+        term = terms.get(code)
+        if not term or code in seen:
+            return "Een actuele eindterm ontbreekt of komt dubbel voor."
+        seen.add(code)
+        if match.get("concept") not in set(term.get("concepts", [])):
+            return "Een gekozen concept hoort niet bij de actuele eindterm."
+        if match.get("theme") not in themes:
+            return "Een actuele eindterm heeft geen geldig Bioscope-thema."
+        if len(str(match.get("rationale") or "").strip()) < 15:
+            return "Een AI-koppeling aan het actuele programma mist inhoudelijke onderbouwing."
+        if len(str(match.get("evidence") or "").strip()) < 3:
+            return "Een AI-koppeling aan het actuele programma mist concreet vraagbewijs."
     return None
 
 
@@ -1535,6 +1615,8 @@ async def disconnect_browser_session(request: Request):
 
 @app.get("/api/exams")
 def list_exams():
+    # De examenbibliotheek blijft volledig onafhankelijk van een lokale AI-engine.
+    # Nieuwe curriculumrubricering wordt na expliciete publicatie extern uitgevoerd.
     return STORE.list_exams()
 
 
@@ -2820,6 +2902,62 @@ def save_question_fragment_review(exam_id: str, payload: dict):
     return _save_document_fragment_review(exam_id, "opgaven", payload)
 
 
+
+def _stitched_context_selection_starts_new_group(
+    pdf: fitz.Document,
+    page_metadata: list[dict[str, Any]],
+    selection: dict[str, Any],
+) -> bool:
+    """Herken een nieuwe contextgroeptitel in de bronpagina van een stitchfragment.
+
+    De coördinaten worden op exact dezelfde manier terugvertaald als bij
+    tekstextractie uit de lange afbeelding. Dit is alleen een inhoudelijk
+    groepsanker; de opgeslagen pixelgrenzen worden hier nooit aangepast.
+    """
+    top = float(selection.get("top", 0))
+    bottom = float(selection.get("bottom", 0))
+    page_info = next(
+        (
+            item for item in page_metadata
+            if min(bottom, float(item.get("bottom", 0)))
+            > max(top, float(item.get("top", 0)))
+        ),
+        None,
+    )
+    if page_info is None:
+        return False
+
+    page_number = int(page_info.get("page_number", 0) or 0)
+    if not 1 <= page_number <= pdf.page_count:
+        return False
+    overlap_top = max(top, float(page_info["top"]))
+    overlap_bottom = min(bottom, float(page_info["bottom"]))
+    if overlap_bottom <= overlap_top:
+        return False
+
+    rendered_width = max(1.0, float(page_info.get("render_width", 1)))
+    stitched_width = max(1.0, float(page_info.get("stitched_width", rendered_width)))
+    resize_factor = stitched_width / rendered_width
+    local_y0 = (overlap_top - float(page_info["top"])) / resize_factor
+    local_y1 = (overlap_bottom - float(page_info["top"])) / resize_factor
+    crop_pixels = page_info.get("crop_pixels", [0, 0, 0, 0])
+    crop_top = float(crop_pixels[1])
+    render_y0 = local_y0 + crop_top
+    render_y1 = local_y1 + crop_top
+    source_width = max(1.0, float(page_info.get("source_width", 1)))
+    actual_render_scale = rendered_width / source_width
+    source_height = float(page_info.get("source_height", 0))
+    pdf_y0 = max(0.0, render_y0 / actual_render_scale)
+    pdf_y1 = min(source_height, render_y1 / actual_render_scale)
+    if pdf_y1 <= pdf_y0:
+        return False
+
+    page = pdf[page_number - 1]
+    clip = fitz.Rect(0, pdf_y0, page.rect.width, pdf_y1)
+    extracted = page.get_text("text", clip=clip, sort=True).strip()
+    return _page_starts_new_context(page, clip, extracted)
+
+
 def _repair_automatic_context_links(selections: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Herstel oude automatische contextkoppelingen bij het laden van stap 3.
 
@@ -3035,6 +3173,85 @@ def get_stitched_opgaven(exam_id: str):
             selection["context_title"] = _context_title_for_selection(
                 source, metadata.get("pages", []), selection
             )
+
+    # Bepaal contextgroepgrenzen aan de hand van echte koppen in de
+    # oorspronkelijke PDF. Een vervolgfragment zonder nieuwe kop erft de
+    # vraagreeks van de eerste context, ook wanneer het op een volgende
+    # pagina staat. Alleen de vraagkoppelingen veranderen; top/bottom blijven
+    # exact de door de detector of docent vastgelegde pixelgrenzen.
+    if saved_selections or displayed_baseline:
+        with fitz.open(source) as source_pdf:
+            if saved_selections:
+                # Migreer alleen opgeslagen automatische koppelingen die nog
+                # overeenkomen met de getoonde automatische nulmeting. Zo
+                # blijven eventuele handmatige vraagkoppelingen leidend.
+                raw_saved_by_id = {
+                    str(item.get("id") or ""): item
+                    for item in previous.get("stitched_selections", [])
+                    if item.get("type") == "context"
+                }
+                automatic_by_id = {
+                    str(item.get("id") or ""): item
+                    for item in previous.get("automatic_stitched_selections", [])
+                    if item.get("type") == "context"
+                }
+                automatic_ids = set()
+                for item in saved_selections:
+                    identifier = str(item.get("id") or "")
+                    if item.get("type") != "context" or not (
+                        re.fullmatch(r"auto-context-between-\d+-\d+", identifier)
+                        or re.fullmatch(r"auto-context-before-\d+", identifier)
+                    ):
+                        continue
+                    raw_saved = raw_saved_by_id.get(identifier, {})
+                    if not str(raw_saved.get("label", "")).startswith(
+                        "Automatisch contextvoorstel"
+                    ):
+                        continue
+                    baseline_item = automatic_by_id.get(identifier)
+                    if baseline_item is not None:
+                        # Vergelijk met de nulmeting die de gebruiker destijds
+                        # daadwerkelijk zag, niet met nieuwe detectorgrenzen.
+                        if list(raw_saved.get("question_numbers", [])) == list(
+                            baseline_item.get("question_numbers", [])
+                        ):
+                            automatic_ids.add(identifier)
+                    elif item.get("label") == (
+                        "Automatisch contextvoorstel — inhoud vóór de "
+                        "bijbehorende vragen op dezelfde pagina"
+                    ):
+                        # Oude dossiers zonder nulmeting: _repair_automatic_context_links
+                        # heeft dit label alleen gezet als het oude standaard-
+                        # koppelpatroon exact herkend en gemigreerd is.
+                        automatic_ids.add(identifier)
+
+                if automatic_ids:
+                    saved_new_context_group_ids = {
+                        str(item.get("id") or "")
+                        for item in saved_selections
+                        if item.get("type") == "context"
+                        and _stitched_context_selection_starts_new_group(
+                            source_pdf, metadata.get("pages", []), item
+                        )
+                    }
+                    saved_selections = assign_context_group_question_numbers(
+                        saved_selections,
+                        saved_new_context_group_ids,
+                        target_context_ids=automatic_ids,
+                    )
+
+            if displayed_baseline:
+                new_context_group_ids = {
+                    str(item.get("id") or "")
+                    for item in displayed_baseline
+                    if item.get("type") == "context"
+                    and _stitched_context_selection_starts_new_group(
+                        source_pdf, metadata.get("pages", []), item
+                    )
+                }
+                displayed_baseline = assign_context_group_question_numbers(
+                    displayed_baseline, new_context_group_ids
+                )
 
     if not saved_selections:
         proposed_for_screen = [dict(item) for item in displayed_baseline]
@@ -3792,45 +4009,68 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
     handmatige antwoordteksten per letter.
     """
     if saved.get("reviewed"):
-        # Een expliciet gecontroleerde vraag is een docentbeslissing en mag
-        # nooit door een nieuwe automatische analyse worden overschreven.
-        question.update({
-            key: saved[key]
-            for key in (
+        saved_type = saved.get("question_type")
+        detected_type = question.get("question_type")
+        if saved_type != "onbekend" or detected_type == "onbekend":
+            # Een expliciet vastgesteld vraagtype is een docentbeslissing en
+            # blijft leidend. 'Onbekend' is echter geen vraagtypekeuze: het is
+            # een voorlopig detectieresultaat. Als de actuele analyse inmiddels
+            # wel een type herkent, mag een oude goedgekeurde onbekend-markering
+            # die herkenning niet blijven blokkeren.
+            question.update({
+                key: saved[key]
+                for key in (
+                    "question_type", "closed_answer_form", "closed_answer_options",
+                    "closed_answer_options_reviewed", "max_points", "options",
+                    "options_reviewed", "reviewed"
+                )
+                if key in saved
+            })
+            if question.get("question_type") == "gesloten":
+                values = question.get("closed_answer_options")
+                if not isinstance(values, list):
+                    values = [
+                        option.get("text", "").strip()
+                        for option in saved.get("options", [])
+                        if isinstance(option, dict) and isinstance(option.get("text"), str)
+                        and option.get("text", "").strip()
+                    ]
+                question["closed_answer_options"] = [str(value or "").strip() for value in values]
+                question["closed_answer_options_reviewed"] = bool(
+                    saved.get("closed_answer_options_reviewed", saved.get("options_reviewed", False))
+                )
+                question["options_reviewed"] = False
+                question["options"] = []
+                if not question.get("closed_answer_form"):
+                    question["closed_answer_form"] = " / ".join(
+                        value for value in question["closed_answer_options"] if value
+                    ) or None
+            return
+
+        # De opgeslagen review noemde het vraagtype expliciet 'onbekend',
+        # terwijl de huidige analyse nu een herkenbaar type oplevert. Gebruik
+        # de actuele type-/optiedetectie en behoud alleen niet-typegebonden
+        # docentgegevens, zoals een eerder handmatig ingevuld maximum.
+        saved = {
+            key: value for key, value in saved.items()
+            if key not in {
                 "question_type", "closed_answer_form", "closed_answer_options",
-                "closed_answer_options_reviewed", "max_points", "options",
-                "options_reviewed", "reviewed"
-            )
-            if key in saved
-        })
-        if question.get("question_type") == "gesloten":
-            values = question.get("closed_answer_options")
-            if not isinstance(values, list):
-                values = [
-                    option.get("text", "").strip()
-                    for option in saved.get("options", [])
-                    if isinstance(option, dict) and isinstance(option.get("text"), str)
-                    and option.get("text", "").strip()
-                ]
-            question["closed_answer_options"] = [str(value or "").strip() for value in values]
-            question["closed_answer_options_reviewed"] = bool(
-                saved.get("closed_answer_options_reviewed", saved.get("options_reviewed", False))
-            )
-            question["options_reviewed"] = False
-            question["options"] = []
-            if not question.get("closed_answer_form"):
-                question["closed_answer_form"] = " / ".join(
-                    value for value in question["closed_answer_options"] if value
-                ) or None
-        return
+                "closed_answer_options_reviewed", "options", "options_reviewed",
+                "reviewed",
+            }
+        }
 
     saved_type = saved.get("question_type")
     detected_type = question.get("question_type")
     if saved_type:
-        # Een oud concept met type 'open' of 'onbekend' mag een nieuwe sterke
-        # meerkeuze-/gesloten herkenning niet blokkeren. Een eerder expliciet
-        # gekozen meerkeuze- of gesloten type blijft wel behouden.
-        if saved_type in {"meerkeuze", "gesloten"} or detected_type not in {"meerkeuze", "gesloten"}:
+        # Een oud concept met type 'onbekend' is geen typekeuze en mag
+        # geen actuele herkenning blokkeren, ook niet wanneer de detector nu
+        # 'open' oplevert. Een expliciet gekozen meerkeuze-/gesloten type blijft
+        # wel leidend; een oud open voorstel blijft alleen staan als de actuele
+        # detectie niet duidelijk meerkeuze of gesloten is.
+        if saved_type in {"meerkeuze", "gesloten"} or (
+            saved_type != "onbekend" and detected_type not in {"meerkeuze", "gesloten"}
+        ):
             question["question_type"] = saved_type
 
     # Een handmatig ingevulde score blijft behouden. Een leeg oud veld wordt
@@ -4335,18 +4575,37 @@ def get_answers(exam_id: str):
                 "urls": image_urls,
             })
             if action == "vervangen":
-                question["answer_text"] = fragment_text
-                replacement_score = detect_cv_max_points(fragment_text, question["question_number"])
-                if replacement_score is not None:
-                    question["cv_max_points"] = replacement_score
-                    question["points_match"] = (replacement_score == question.get("opgaven_max_points")) if question.get("opgaven_max_points") is not None else None
-                question["answer_kind"] = "handmatig"
-                question["confidence"] = "laag"
-                question["reason"] = "De aanvulling is als vervanging gemarkeerd; controleer de vervangende tekst."
+                comment_replacement = replace_cv_comment_block(
+                    question.get("answer_text", ""), fragment_text
+                )
+                if comment_replacement is not None:
+                    # Deze aanvulling vervangt alleen de opmerkingen. De
+                    # antwoordcriteria en scorepunten uit het oorspronkelijke
+                    # correctievoorschrift blijven volledig behouden.
+                    question["answer_text"] = comment_replacement
+                    question["reason"] = (
+                        "De opmerkingen zijn vervangen volgens de CV-aanvulling; "
+                        "de overige beoordelingscriteria zijn behouden."
+                    )
+                else:
+                    # Voor andere, expliciete volledige vervangingen blijft
+                    # het bestaande gedrag gelden.
+                    question["answer_text"] = fragment_text
+                    replacement_score = detect_cv_max_points(fragment_text, question["question_number"])
+                    if replacement_score is not None:
+                        question["cv_max_points"] = replacement_score
+                        question["points_match"] = (replacement_score == question.get("opgaven_max_points")) if question.get("opgaven_max_points") is not None else None
+                    # De gekozen supplementactie bepaalt alleen hoe de
+                    # antwoordtekst wordt verwerkt. Zij verandert nooit het
+                    # antwoord-/vraagtype dat uit de oorspronkelijke opgave en
+                    # het correctievoorschrift is afgeleid.
+                    question["confidence"] = "laag"
+                    question["reason"] = "De aanvulling is als volledige tekstvervanging gemarkeerd; controleer de vervangende tekst."
             elif action in {"toevoegen", "handmatig"}:
                 question["answer_text"] = (question["answer_text"] + "\n\nAanvulling: " + fragment_text).strip()
                 if action == "handmatig":
-                    question["answer_kind"] = "handmatig"
+                    # 'Handmatig' is de verwerkingskeuze voor de aanvulling,
+                    # niet een nieuw vraagtype of antwoordformaat.
                     question["confidence"] = "laag"
             elif action == "score_override":
                 # De supplementtekst wordt als bron getoond, maar blijft een
@@ -4379,6 +4638,22 @@ def get_answers(exam_id: str):
             # veld in de opgeslagen review ontbreekt. Dit voorkomt een KeyError
             # bij het openen van stap 12 na een upgrade.
             saved_question = saved[question["question_number"]]
+            # De vorige vervangingsroute kon een volledige instructie uit de
+            # CV-aanvulling als antwoordtekst opslaan. Als dat oude resultaat
+            # wordt aangetroffen bij een expliciete opmerkingenvervanging,
+            # herstel dan de oorspronkelijke CV-antwoordtekst uit de actuele
+            # bronanalyse in plaats van die instructie opnieuw te bewaren.
+            stale_full_replacement = (
+                isinstance(saved_question.get("answer_text"), str)
+                and "vervangen worden door" in saved_question["answer_text"].casefold()
+                and any(
+                    item.get("action") == "vervangen"
+                    and replace_cv_comment_block(
+                        question.get("answer_text", ""), item.get("text", "")
+                    ) is not None
+                    for item in question.get("supplement_fragments", [])
+                )
+            )
             # Zodra een maximumscore eerder is opgeslagen, is die waarde
             # mogelijk door de docent aangepast. Toon dan niet ten onrechte
             # de herkomst van de actuele automatische herkenning.
@@ -4390,7 +4665,9 @@ def get_answers(exam_id: str):
             # overschrijven. Niet-lege docentcorrecties blijven wel leidend.
             for key in ("answer_kind", "answer_text", "cv_max_points",
                         "opgaven_max_points", "points_match",
-                        "supplement_fragments", "reviewed"):
+                        "reviewed"):
+                if key == "answer_text" and stale_full_replacement:
+                    continue
                 saved_value = saved_question.get(key)
                 current_value = question.get(key)
                 if saved_value is not None or current_value is None:
@@ -4399,6 +4676,44 @@ def get_answers(exam_id: str):
             # niet bevatte, maar de actuele CV-analyse inmiddels wel.
             if question.get("cv_max_points") is not None and question.get("opgaven_max_points") is not None:
                 question["points_match"] = question["cv_max_points"] == question["opgaven_max_points"]
+
+    # Een opgeslagen antwoordreview mag de inhoud van de huidige, expliciet
+    # goedgekeurde CV-aanvulling niet ongedaan maken. Pas de aanvulling daarom
+    # na herstel van oude antwoorden opnieuw toe. Vervangingsinstructies die
+    # alleen opmerkingen wijzigen, behouden ook handmatige wijzigingen in de
+    # overige antwoordcriteria.
+    for question in result["questions"]:
+        answer_text = str(question.get("answer_text", "") or "")
+        for supplement in question.get("supplement_fragments", []):
+            action = supplement.get("action")
+            fragment_text = str(supplement.get("text", "") or "").strip()
+            if not fragment_text or action == "score_override":
+                continue
+            if action == "vervangen":
+                comment_replacement = replace_cv_comment_block(answer_text, fragment_text)
+                if comment_replacement is not None:
+                    answer_text = comment_replacement
+                    question["reason"] = (
+                        "De opmerkingen zijn vervangen volgens de CV-aanvulling; "
+                        "de overige beoordelingscriteria zijn behouden."
+                    )
+                else:
+                    answer_text = fragment_text
+                    # De supplementactie bepaalt alleen welke CV-tekst wordt
+                    # gebruikt. Zij mag de antwoordvorm niet wijzigen.
+                    question["confidence"] = "laag"
+                    question["reason"] = (
+                        "De aanvulling is als volledige vervanging gemarkeerd; "
+                        "controleer de vervangende tekst."
+                    )
+            elif action in {"toevoegen", "handmatig"}:
+                if fragment_text not in answer_text:
+                    answer_text = (answer_text + "\n\nAanvulling: " + fragment_text).strip()
+                if action == "handmatig":
+                    # 'Handmatig' is alleen de supplementverwerkingsactie.
+                    question["confidence"] = "laag"
+        question["answer_text"] = answer_text
+
     # De bevestigde scorecorrectieregel heeft voorrang op een oude opgeslagen CV-score:
     # de aangewezen vraag krijgt altijd het voorgeschreven aantal scorepunten.
     confirmed_score_overrides = _confirmed_score_overrides(exam)
@@ -4522,9 +4837,265 @@ def get_rubricering_taxonomy(level: str, year: int):
     return payload
 
 
+_rubricering_ai_lock = Lock()
+_rubricering_corpus_lock = Lock()
+_rubricering_corpus_started = False
+
+
+def _rubricering_contexts(exam: dict[str, Any]) -> list[dict[str, Any]]:
+    """Haal volledige contextteksten op uit de opgeslagen contextfragmenten."""
+    evidence = exam.get("steps", {}).get("opgaven_fragments", {}).get("evidence", {})
+    selections = [
+        item for item in evidence.get("stitched_selections", [])
+        if isinstance(item, dict) and item.get("type") == "context"
+    ]
+    if not selections:
+        snippets = exam.get("steps", {}).get("snippets", {}).get("evidence", {})
+        return [
+            item for item in snippets.get("contexts", [])
+            if isinstance(item, dict)
+        ]
+    document = _document_for_type(exam, "opgaven")
+    source = DATA / document["relative_path"]
+    if not source.is_file() or STORE.sha256(source) != document.get("sha256"):
+        raise RubriceringAIError("De opgavenbron kon niet veilig voor contextanalyse worden gelezen.")
+    stitched_path = DATA / "exams" / str(exam["id"]) / "derived" / "opgaven_stitched" / "exam-long.png"
+    metadata = _load_or_build_stitched_exam(source, stitched_path, document["sha256"])
+    page_metadata = metadata.get("pages", [])
+    contexts = []
+    for selection in selections:
+        extracted = _extract_stitched_selection_text(
+            source, page_metadata,
+            float(selection.get("top", 0)),
+            float(selection.get("bottom", 0)),
+        ).strip()
+        numbers = [
+            number for number in selection.get("question_numbers", [])
+            if isinstance(number, int)
+        ]
+        if not extracted or not numbers:
+            continue
+        contexts.append({
+            "title": _first_nonempty_text_line(extracted),
+            "text": extracted[:12000],
+            "question_numbers": numbers,
+        })
+    return contexts
+
+
+def _ensure_ai_rubricering(exam_id: str, exam: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]:
+    """Maak of actualiseer de AI-rubricering zodra bron of examenprogramma wijzigt."""
+    with _rubricering_ai_lock:
+        current_exam = STORE.get_exam(exam_id)
+        if not current_exam:
+            raise HTTPException(404, "Examen niet gevonden.")
+        steps = current_exam.get("steps", {})
+        analysis_step = steps.get("opgaven_analyse", {})
+        if analysis_step.get("status") != "complete":
+            raise HTTPException(409, "Rond eerst de automatische vraaganalyse af.")
+        if steps.get("relaties", {}).get("status") != "complete":
+            raise HTTPException(409, "Rond eerst de document- en vraagkoppelingen af.")
+        analysis = analysis_step.get("evidence", {}).get("questions", [])
+        answers = steps.get("antwoorden", {}).get("evidence", {}).get("questions", [])
+        if not analysis:
+            raise HTTPException(409, "Er zijn nog geen geanalyseerde examenvragen beschikbaar.")
+        contexts = _rubricering_contexts(current_exam)
+        input_fingerprint, taxonomy_fingerprint = rubricering_fingerprints(
+            config, analysis, answers, contexts
+        )
+        previous_step = steps.get("rubricering", {})
+        previous_evidence = previous_step.get("evidence", {})
+        if (
+            previous_step.get("status") == "complete"
+            and previous_evidence.get("source") == "ai-rubricering"
+            and previous_evidence.get("ai_input_fingerprint") == input_fingerprint
+            and previous_evidence.get("ai_taxonomy_fingerprint") == taxonomy_fingerprint
+        ):
+            return previous_evidence
+
+        try:
+            generated = rubricate_exam_questions(
+                questions=analysis, answers=answers, config=config, contexts=contexts
+            )
+        except RubriceringAIError:
+            raise
+        except Exception as exc:
+            raise RubriceringAIError(f"De AI-rubricering is onverwacht afgebroken: {exc}") from exc
+
+        expected = {
+            int(item["question_number"]) for item in analysis
+            if isinstance(item, dict) and isinstance(item.get("question_number"), int)
+        }
+        generated_questions = generated.get("questions", [])
+        if (
+            not isinstance(generated_questions, list)
+            or {item.get("question_number") for item in generated_questions if isinstance(item, dict)} != expected
+            or len(generated_questions) != len(expected)
+        ):
+            raise RubriceringAIError("De AI-rubricering bevat niet precies één resultaat per examenvraag.")
+
+        taxonomy = config["current"]
+        validation_taxonomy = {**taxonomy, "themes": config["themes"]}
+        old_by_number = {
+            item.get("question_number"): item
+            for item in previous_evidence.get("questions", [])
+            if isinstance(item, dict)
+        }
+        for item in generated_questions:
+            current_error = _rubricering_assignment_error(item, validation_taxonomy)
+            if current_error:
+                raise RubriceringAIError(
+                    f"Vraag {item.get('question_number')}: {current_error}"
+                )
+            multi_error = _current_programme_matches_error(item, validation_taxonomy)
+            if multi_error:
+                raise RubriceringAIError(
+                    f"Vraag {item.get('question_number')}: {multi_error}"
+                )
+            if config.get("future"):
+                future_error = _future_programme_assignment_error(
+                    item.get("future_programme"), config["future"]
+                )
+                if future_error:
+                    raise RubriceringAIError(
+                        f"Vraag {item.get('question_number')}: {future_error}"
+                    )
+            old = old_by_number.get(item.get("question_number"))
+            if old:
+                # Bewaar één vorige rubriceringsversie zonder recursieve
+                # historie-opbouw bij iedere volgende herbeoordeling.
+                item["previous_assignment"] = {
+                    key: value for key, value in old.items()
+                    if key != "previous_assignment"
+                }
+
+        metadata = current_exam.get("metadata", {})
+        evidence = {
+            **generated,
+            "questions": sorted(generated_questions, key=lambda x: x["question_number"]),
+            "reviewed_count": len(expected),
+            "reviewed_all_questions": True,
+            "reviewed": True,
+            "taxonomy_year": metadata.get("year"),
+            "taxonomy_level": metadata.get("level"),
+            "taxonomy_source": taxonomy.get("source"),
+            "rubricering_mode": config["mode"],
+            "current_programme_id": taxonomy.get("id"),
+            "future_programme_id": config["future"].get("id") if config.get("future") else None,
+            "future_programme_source": config["future"].get("source") if config.get("future") else None,
+            "ai_input_fingerprint": input_fingerprint,
+            "ai_taxonomy_fingerprint": taxonomy_fingerprint,
+            "ai_revision": generated.get("ai_revision"),
+            "source": "ai-rubricering",
+            "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        }
+        changed_previous = (
+            previous_step.get("status") == "complete"
+            and (
+                previous_evidence.get("ai_input_fingerprint") != input_fingerprint
+                or previous_evidence.get("ai_taxonomy_fingerprint") != taxonomy_fingerprint
+                or previous_evidence.get("source") != "ai-rubricering"
+            )
+        )
+        STORE.save_step_draft(exam_id, "rubricering", evidence)
+        # Gebruik dezelfde servervalidatie als een normale workflowafronding;
+        # de AI levert het bewijs, de docent hoeft geen koppelingen aan te vinken.
+        complete_step(exam_id, "rubricering", {"reviewed": True, "ai_generated": True})
+        if changed_previous:
+            STORE.invalidate_steps(exam_id, invalidate_dependents("rubricering"))
+        return STORE.get_exam(exam_id)["steps"]["rubricering"]["evidence"]
+
+
+def _recheck_rubricering_corpus(exclude_exam_id: str | None = None) -> None:
+    """Herbeoordeel alle reeds geanalyseerde havo/vwo-examens in de lokale bibliotheek."""
+    logger = logging.getLogger("examenverwerker.rubricering")
+    for row in STORE.list_exams():
+        exam_id = str(row.get("id") or "")
+        if not exam_id or exam_id == exclude_exam_id:
+            continue
+        exam = STORE.get_exam(exam_id)
+        if not exam:
+            continue
+        metadata = exam.get("metadata", {})
+        level = str(metadata.get("level") or "").lower()
+        try:
+            year = int(metadata.get("year") or 0)
+        except (TypeError, ValueError):
+            continue
+        if level not in {"havo", "vwo"} or not 2021 <= year <= 2027:
+            continue
+        if exam.get("steps", {}).get("opgaven_analyse", {}).get("status") != "complete":
+            continue
+        if exam.get("steps", {}).get("relaties", {}).get("status") != "complete":
+            continue
+        config = _load_rubricering_config(level, year)
+        if not config:
+            continue
+        try:
+            _ensure_ai_rubricering(exam_id, exam, config)
+            logger.info("AI-rubricering afgerond voor %s %s (%s).", level, year, exam_id)
+        except Exception as exc:
+            logger.warning("AI-herbeoordeling voor examen %s niet uitgevoerd: %s", exam_id, exc)
+            # Een ontbrekende lokale modelserver treft alle volgende examens
+            # op dezelfde manier; stop dan in plaats van de log te overspoelen.
+            if isinstance(exc, RubriceringAIError) and "niet bereikbaar" in str(exc).lower():
+                return
+
+
+def _run_rubricering_corpus_recheck(exclude_exam_id: str) -> None:
+    global _rubricering_corpus_started
+    try:
+        _recheck_rubricering_corpus(exclude_exam_id)
+    finally:
+        # Een volgende sessie kan een nieuwe scan starten. Dit herstelt ook
+        # dossiers die tijdens een eerdere scan nog niet volledig verwerkt waren.
+        with _rubricering_corpus_lock:
+            _rubricering_corpus_started = False
+
+
+def _schedule_rubricering_corpus_recheck(exclude_exam_id: str) -> None:
+    global _rubricering_corpus_started
+    with _rubricering_corpus_lock:
+        if _rubricering_corpus_started:
+            return
+        _rubricering_corpus_started = True
+    Thread(
+        target=_run_rubricering_corpus_recheck,
+        args=(exclude_exam_id,),
+        name="examenverwerker-ai-rubricering",
+        daemon=True,
+    ).start()
+
+
+@app.get("/api/rubricering/ai-setup")
+def download_rubricering_ai_setup():
+    """Bied het eenmalige lokale AI-installatiescript aan."""
+    script = ROOT / "setup-ai-rubricering.ps1"
+    if not script.is_file():
+        raise HTTPException(404, "Het lokale AI-installatiescript ontbreekt in deze installatie.")
+    return FileResponse(
+        script,
+        media_type="text/plain",
+        filename="setup-ai-rubricering.ps1",
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+@app.get("/api/rubricering/ai-status")
+def get_rubricering_ai_status():
+    cfg = ai_configuration()
+    return {
+        "provider": cfg["endpoint"].split("/v1/")[0],
+        "model": cfg["model"],
+        "local_default": cfg["endpoint"] == "http://127.0.0.1:11434/v1/chat/completions",
+        "setup_script": "/api/rubricering/ai-setup",
+        "corpus_recheck_running": _rubricering_corpus_started,
+    }
+
+
 @app.get("/api/exams/{exam_id}/rubricering")
 def get_rubricering(exam_id: str):
-    """Maak per vraag de huidige en, indien nodig, toekomstige programma-koppeling."""
+    """Genereer en actualiseer de curriculumkoppelingen volledig automatisch met AI."""
     exam = STORE.get_exam(exam_id)
     if not exam:
         raise HTTPException(404, "Examen niet gevonden.")
@@ -4533,60 +5104,62 @@ def get_rubricering(exam_id: str):
     if not config:
         raise HTTPException(
             409,
-            f"Er is nog geen gecontroleerde biologie-taxonomie voor {metadata.get('level')} {metadata.get('year')}.",
+            f"Voor {metadata.get('level')} {metadata.get('year')} ontbreekt een curriculumbron.",
         )
-    taxonomy = config["current"]
+    try:
+        evidence = _ensure_ai_rubricering(exam_id, exam, config)
+    except RubriceringAIError as exc:
+        raise HTTPException(503, str(exc)) from exc
+
+    _schedule_rubricering_corpus_recheck(exclude_exam_id=exam_id)
     analysis = exam["steps"].get("opgaven_analyse", {}).get("evidence", {}).get("questions", [])
     answers = exam["steps"].get("antwoorden", {}).get("evidence", {}).get("questions", [])
-    saved = exam["steps"].get("rubricering", {}).get("evidence", {}).get("questions", [])
+    saved_by_number = {
+        item.get("question_number"): item
+        for item in evidence.get("questions", []) if isinstance(item, dict)
+    }
     answer_by_number = {item.get("question_number"): item for item in answers}
-    saved_by_number = {item.get("question_number"): item for item in saved}
     questions = []
-    all_themes = config["themes"]
     for item in sorted(analysis, key=lambda row: int(row.get("question_number", 0))):
         number = item.get("question_number")
         answer = answer_by_number.get(number, {})
         assignment = saved_by_number.get(number, {})
-        suggestion = {}
-        if not all(assignment.get(key) for key in ("theme", "end", "concept")):
-            suggestion = _suggest_rubricering_assignment(
-                item, answer, {**taxonomy, "themes": all_themes}, all_themes
-            )
         option_rows = item.get("options")
-        if not isinstance(option_rows, list):
-            option_rows = []
         option_excerpt = "\n".join(
             f"{option.get('letter', '')}. {option.get('text', '')}"
             for option in option_rows if isinstance(option, dict)
-        )
+        ) if isinstance(option_rows, list) else ""
         questions.append({
             "question_number": number,
             "question_type": item.get("question_type", "onbekend"),
             "max_points": item.get("max_points"),
+            "question_excerpt": str(item.get("extracted_text") or item.get("question_text") or "")[:1200],
             "answer_excerpt": str(answer.get("answer_text", ""))[:900],
             "option_excerpt": option_excerpt[:500],
             "assignment": assignment,
-            "suggestion": suggestion,
+            "current_programme_matches": assignment.get("current_programme_matches", []),
             "future_assignment": assignment.get("future_programme", {}),
         })
-    payload = {
+    return {
         "level": metadata.get("level"),
         "year": metadata.get("year"),
         "period": metadata.get("period"),
         "rubricering_mode": config["mode"],
-        "themes": all_themes,
-        "endterms": taxonomy.get("endterms", []),
-        "source": taxonomy.get("source"),
-        "source_url": taxonomy.get("source_url", taxonomy.get("url")),
-        "current_programme": taxonomy,
+        "themes": config["themes"],
+        "endterms": config["current"].get("endterms", []),
+        "source": config["current"].get("source"),
+        "source_url": config["current"].get("source_url", config["current"].get("url")),
+        "current_programme": config["current"],
+        "future_programme": config.get("future"),
         "questions": questions,
-        "reviewed_all_questions": bool(
-            exam["steps"].get("rubricering", {}).get("evidence", {}).get("reviewed_all_questions")
-        ),
+        "reviewed_all_questions": True,
+        "complete": True,
+        "source_type": evidence.get("source"),
+        "ai_model": evidence.get("ai_model"),
+        "ai_revision": evidence.get("ai_revision"),
+        "generated_at": evidence.get("generated_at"),
+        "reviewed_count": evidence.get("reviewed_count"),
     }
-    if config["future"]:
-        payload["future_programme"] = config["future"]
-    return payload
 
 
 @app.post("/api/exams/{exam_id}/rubricering/review")
@@ -4658,7 +5231,6 @@ def save_rubricering_review(exam_id: str, payload: dict):
                     "endterm_label": term["label"],
                     "subdomain_code": term["subdomain_code"],
                     "subdomain": term["subdomain"],
-                    "allocation": term["allocation"],
                     "source": future_framework["id"],
                     "reviewed": True,
                 }
@@ -5085,6 +5657,7 @@ def get_snippets(exam_id: str):
     # fragmentselecties. Een pagina als geheel wordt nooit meer als snippet
     # opgenomen: de crop is dezelfde gecontroleerde uitsnede als in stap 9/10.
     supplement_snippets = []
+    supplement_document = None
     has_supplement = any(
         exam["metadata"].get("document_types", {}).get(doc["filename"]) == "aanvulling_correctievoorschrift"
         or doc.get("metadata", {}).get("document_type") == "aanvulling_correctievoorschrift"
@@ -5092,6 +5665,7 @@ def get_snippets(exam_id: str):
     )
     if has_supplement:
         supplement = get_cv_supplement(exam_id)
+        supplement_document = supplement.get("document")
         decisions = {
             item["selection_id"]: item
             for item in exam["steps"].get("cv_aanvulling", {}).get("evidence", {}).get("fragments", [])
@@ -5117,6 +5691,7 @@ def get_snippets(exam_id: str):
             "automatic_contexts": automatic_contexts,
             "opgaven": opgaven, "uitwerkbijlage": uitwerk, "correctievoorschrift": cv,
             "cv_aanvulling": {"snippets": supplement_snippets},
+            "cv_aanvulling_document": supplement_document,
             "question_count": opgaven["question_count"]}
 
 
@@ -5499,14 +6074,83 @@ def save_final_review(exam_id: str, payload: dict):
             "complete": evidence["reviewed_all_questions"] and not unresolved and not unverified_scores}
 
 
+def _rebuild_selected_context_image(exam_id: str, filename: str) -> Path | None:
+    """Bouw een ontbrekende contextcrop opnieuw op uit goedgekeurde fragmentgrenzen.
+
+    Alleen de automatisch genummerde context-PNG's uit stap 3 komen hiervoor
+    in aanmerking. De opgeslagen selectie moet aantoonbaar bij de huidige
+    stitched afbeelding horen; bij verouderde grenzen wordt niets gegokt.
+    """
+    match = re.fullmatch(r"selected-context-(\d{2,})\.png", filename)
+    if not match:
+        return None
+    exam = STORE.get_exam(exam_id)
+    if not exam:
+        return None
+    fragment_evidence = exam.get("steps", {}).get("opgaven_fragments", {}).get("evidence", {})
+    selections = [
+        item for item in fragment_evidence.get("stitched_selections", [])
+        if isinstance(item, dict) and item.get("type") == "context"
+    ]
+    selection_index = int(match.group(1)) - 1
+    if selection_index < 0 or selection_index >= len(selections):
+        return None
+    selection = selections[selection_index]
+
+    opgaven_doc = _document_for_type(exam, "opgaven")
+    source = (DATA / str(opgaven_doc.get("relative_path") or "")).resolve()
+    data_root = DATA.resolve()
+    if data_root not in source.parents or not source.is_file():
+        raise HTTPException(409, "Het oorspronkelijke opgavendocument ontbreekt; de contextafbeelding kan niet worden hersteld.")
+    if STORE.sha256(source) != str(opgaven_doc.get("sha256") or ""):
+        raise HTTPException(409, "Het oorspronkelijke opgavendocument is gewijzigd; de contextafbeelding wordt niet opnieuw opgebouwd.")
+
+    stitched_path = DATA / "exams" / exam_id / "derived" / "opgaven_stitched" / "exam-long.png"
+    try:
+        _load_or_build_stitched_exam(source, stitched_path, opgaven_doc["sha256"])
+    except (OSError, ValueError, RuntimeError) as exc:
+        raise HTTPException(409, f"De lange examenafbeelding kon niet worden hersteld: {exc}") from exc
+    if not _stitched_selection_matches_image(fragment_evidence, stitched_path):
+        raise HTTPException(
+            409,
+            "De opgeslagen contextgrenzen horen bij een oudere versie van de lange examenafbeelding. "
+            "Controleer de fragmentgrenzen opnieuw in stap 3 en sla ze op."
+        )
+
+    try:
+        top = int(selection["top"])
+        bottom = int(selection["bottom"])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise HTTPException(409, "De opgeslagen contextgrenzen zijn onvolledig; de afbeelding kan niet worden hersteld.") from exc
+
+    target = DATA / "exams" / exam_id / "derived" / "contexts" / filename
+    target.parent.mkdir(parents=True, exist_ok=True)
+    temporary = target.with_name(f".{target.stem}.{uuid.uuid4().hex}.tmp")
+    try:
+        with Image.open(stitched_path) as stitched_image:
+            top = max(0, min(stitched_image.height, top))
+            bottom = max(top + 1, min(stitched_image.height, bottom))
+            crop = stitched_image.crop((0, top, stitched_image.width, bottom))
+            try:
+                crop.save(temporary, format="PNG", optimize=True)
+            finally:
+                crop.close()
+        temporary.replace(target)
+    finally:
+        temporary.unlink(missing_ok=True)
+    return target
+
+
 @app.get("/api/context-images/{exam_id}/{filename}")
 def context_image(exam_id: str, filename: str):
-    """Serveer uitsluitend gegenereerde context-PNG's uit de examenwerkmap."""
+    """Serveer context-PNG's en herstel een ontbrekende selectie uit opgeslagen bewijs."""
     if not re.fullmatch(r"[A-Za-z0-9_.-]+\.png", filename):
         raise HTTPException(400, "Ongeldige bestandsnaam.")
-    if not re.fullmatch(r"[a-f0-9]{12}", exam_id) or not STORE.get_exam(exam_id):
+    if not re.fullmatch(r"[a-f0-9]{12,32}", exam_id) or not STORE.get_exam(exam_id):
         raise HTTPException(404, "Examen niet gevonden.")
     path = DATA / "exams" / exam_id / "derived" / "contexts" / filename
+    if not path.is_file():
+        _rebuild_selected_context_image(exam_id, filename)
     if not path.is_file():
         raise HTTPException(404, "Contextafbeelding niet gevonden.")
     return FileResponse(path, media_type="image/png", headers={"Cache-Control":"no-store"})
@@ -5819,6 +6463,9 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
             error = _rubricering_assignment_error(item, validation_taxonomy)
             if error:
                 raise HTTPException(422, f"Vraag {item.get('question_number')}: {error}")
+            error = _current_programme_matches_error(item, validation_taxonomy)
+            if error:
+                raise HTTPException(422, f"Vraag {item.get('question_number')}: {error}")
         if config["future"]:
             if previous.get("future_programme_id") != config["future"].get("id"):
                 raise HTTPException(409, "De bron van het nieuwe examenprogramma is gewijzigd; controleer de koppelingen opnieuw.")
@@ -6105,8 +6752,6 @@ def publish_exam(exam_id: str):
         raise HTTPException(404, "Examen niet gevonden.")
     if exam["steps"].get("eindcontrole", {}).get("status") != "complete":
         raise HTTPException(409, "Rond eerst de integrale eindcontrole volledig af.")
-    if exam["steps"].get("rubricering", {}).get("status") != "complete":
-        raise HTTPException(409, "Rond eerst de rubricering van alle vragen af.")
     completed = [key for key, value in exam["steps"].items() if value["status"] == "complete"]
     missing = unmet_requirements("publicatie", completed)
     if missing:

@@ -184,6 +184,9 @@ if errorlevel 1 (
     exit /b 1
 )
 
+REM Curriculumrubricering wordt na publicatie buiten deze lokale werkruimte uitgevoerd.
+REM Daarom installeert of start de normale applicatiestarter geen Ollama-model.
+
 REM Kies een vrije lokale poort. Een oudere Examenverwerker kan nog draaien
 REM op poort 8000; die mag niet worden aangezien voor deze nieuwe versie.
 REM We laten bestaande processen bewust ongemoeid en starten op 8001, 8002,

@@ -33,6 +33,9 @@ from examenverwerker.github_sync import (
     _snapshot,
     _portable_sqlite_snapshot,
     _source_markdown,
+    _check_local_files_against_baseline,
+    _database_exam_keys,
+    SYNC_DATA_DIR,
     _background,
     _download_manifest_file,
     _download_blob,
@@ -79,6 +82,62 @@ class AtomicFileWriteTests(unittest.TestCase):
             saved = json.loads(target.read_text(encoding="utf-8"))
             self.assertIn(saved, values)
             self.assertEqual(list(Path(temporary).glob("*.tmp")), [])
+
+
+class GeneratedContextImageBaselineTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.root = Path(self.temporary.name)
+        self.store = Store(self.root)
+        self.exam_id = "local-context-test"
+        self.store.create_exam(self.exam_id, "Testexamen", [{
+            "filename": "opgaven.pdf",
+            "relative_path": f"exams/{self.exam_id}/sources/opgaven.pdf",
+            "sha256": "source-hash",
+            "metadata": {"document_type": "opgaven"},
+            "page_count": 1,
+        }])
+        (self.root / "exams" / self.exam_id / "derived" / "contexts").mkdir(parents=True)
+
+    def tearDown(self):
+        self.temporary.cleanup()
+
+    def test_unpublished_selected_context_crop_is_not_a_source_conflict(self):
+        relative = "derived/contexts/selected-context-01.png"
+        image = self.root / "exams" / self.exam_id / relative
+        image.write_bytes(b"generated-context-crop")
+
+        conflicts = _check_local_files_against_baseline(
+            self.root, self.store.db_path, {}
+        )
+
+        self.assertEqual(conflicts, [])
+
+    def test_unpublished_non_context_png_remains_a_conflict(self):
+        relative = "derived/opgaven_fragments/selected-question-01.png"
+        image = self.root / "exams" / self.exam_id / relative
+        image.parent.mkdir(parents=True)
+        image.write_bytes(b"question-fragment")
+
+        conflicts = _check_local_files_against_baseline(
+            self.root, self.store.db_path, {}
+        )
+
+        self.assertEqual(conflicts, [relative])
+
+    def test_selected_context_crop_with_remote_baseline_is_still_hash_checked(self):
+        relative = "derived/contexts/selected-context-01.png"
+        image = self.root / "exams" / self.exam_id / relative
+        image.write_bytes(b"locally-changed-context")
+        mapping, _documents = _database_exam_keys(self.store.db_path)
+        exam_key = next(iter(mapping))
+        remote_path = f"{SYNC_DATA_DIR}/exams/{exam_key}/{relative}"
+
+        conflicts = _check_local_files_against_baseline(
+            self.root, self.store.db_path, {remote_path: "f" * 64}
+        )
+
+        self.assertEqual(conflicts, [relative])
 
 
 class GitHubSyncSnapshotTests(unittest.TestCase):

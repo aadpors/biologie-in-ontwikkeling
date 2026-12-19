@@ -1,12 +1,102 @@
-# Examenverwerker 0.21.3 — dubbele curriculumrubricering havo 2021/2022
+# Examenverwerker 0.21.9 — herstel contextafbeeldingen en synchronisatie
+
+## 0.21.9 — contextafbeeldingen en synchronisatieherstel
+
+- Accepteer actuele 20-teken examen-ID's in de contextafbeeldingsroute, overeenkomstig de vraagfragmentroute.
+- Bouw ontbrekende handmatig geselecteerde contextuitsneden veilig opnieuw op vanuit de ongewijzigde bron-PDF en opgeslagen, fingerprint-gecontroleerde grenzen.
+- Behandel niet eerder gesynchroniseerde `derived/contexts/selected-context-NN.png`-bestanden als reproduceerbare afgeleide bestanden, niet als wijzigingen aan de brondata.
+- Behoud de conflictblokkade voor andere afbeeldingen en voor contextuitsneden die al in de remote basis staan maar lokaal een andere hash hebben.
+- Voeg regressietests toe voor herstel van contextafbeeldingen en de beperkte synchronisatie-uitzondering.
+- Applicatieversie verhoogd naar 0.21.9.
+
+# Examenverwerker 0.21.8 — curriculumrubricering verplaatst naar na GitHub-publicatie
+
+## 0.21.8 — lokale verwerking losgekoppeld van AI-rubricering
+
+- Verwijder de curriculumrubricering uit de actieve lokale workflow en gebruikersnavigatie. Bestaande rubriceringsevidence blijft als legacy-geschiedenis leesbaar.
+- Snippets en integrale eindcontrole zijn niet langer afhankelijk van rubricering. Een examen kan naar GitHub worden gepubliceerd zodra de inhoudelijke verwerking en integrale eindcontrole zijn afgerond.
+- Examenverwerker voert geen corpusbrede AI-scan meer uit bij het openen van de bibliotheek.
+- Verwijder de automatische Ollama/Qwen3-installatie uit `start.bat`, `start.ps1` en de programma-updater. Het portable pakket vereist of bevat de AI-bootstrap niet meer.
+- De verantwoordelijkheid voor curriculumrubricering en opname in de live oefenmodule ligt bij de afzonderlijke dagelijkse ChatGPT-verwerking op basis van expliciet door de gebruiker gepubliceerde GitHub-examendossiers.
+- Voeg regressietests toe voor de ontbrekende lokale rubriceringsstap en publicatie zonder lokale AI; pas de Windows-rooktest aan zodat die controleert dat starters geen AI-engine installeren.
+- Verhoog de applicatieversie naar 0.21.8.
+
+
+
+## 0.21.7 — automatisch herstel van een niet-bereikbare lokale AI-server
+
+- De Windows-bootstrap start eerst de officiële Ollama-achtergrondapp (`ollama app.exe --hide --fast-startup`) en controleert of de lokale API reageert.
+- Als de achtergrondapp niet beschikbaar is of de server niet start, blijft `ollama.exe serve` de terugvalroute voor oudere en standalone-installaties.
+- De AI-module kan de Windows-achtergrondapp ook tijdens gebruik automatisch opnieuw starten wanneer Ollama tussentijds niet meer bereikbaar is; de rubriceringsaanroep wordt daarna één keer opnieuw geprobeerd.
+- De bibliotheekcontrole start Ollama zo nodig zelfstandig voordat zij de aanwezigheid van `qwen3:8b` beoordeelt.
+- Voeg regressietests toe voor de keuze van de Windows-achtergrondstarter en de automatische herstart.
+- Applicatieversie verhoogd naar 0.21.7.
+
+# Examenverwerker 0.21.6 — automatische eerste installatie van de lokale AI-motor
+
+## 0.21.6 — Python, Ollama en Qwen3 8B in één startprocedure
+
+- Integreer de controle en installatie van Ollama en Qwen3 8B in de normale Windows-start via `start.bat` en `start.ps1`; een afzonderlijke handmatige installatiestap is normaal niet meer nodig.
+- Installeer Ollama zo nodig stil in de gebruikersomgeving via het exacte winget-pakket `Ollama.Ollama`; controleer daarna de lokale server en start die zo nodig.
+- Controleer de lokale Ollama-modellenlijst. Download `qwen3:8b` alleen als het model nog ontbreekt; latere starts downloaden het model niet opnieuw.
+- Laat de applicatie starten als de AI-installatie tijdelijk mislukt. Toon een waarschuwing en probeer de ontbrekende onderdelen bij een volgende start opnieuw.
+- Voer na een automatische programmaupdate van een bestaande installatie de nieuwe AI-bootstrap direct vanuit de updater uit, zodat Ollama en Qwen3 8B niet pas na een tweede start worden klaargezet.
+- Sla de lokale installatie over wanneer een eigen externe AI-endpoint is ingesteld of wanneer `EXAMENVERWERKER_SKIP_LOCAL_AI=1` is gezet.
+- Pas de Windows-rooktest aan zodat de startintegratie wordt getest zonder Ollama of het model van circa 5,2 GB in CI te downloaden. Controleer tevens de PowerShell-syntaxis en aanwezigheid van het installatiescript in het portable pakket.
+- Applicatieversie verhoogd naar 0.21.6.
+
+# Examenverwerker 0.21.5 — automatische AI-curriculumrubricering
+
+## 0.21.5 — zelfstandige rubricering en automatische herbeoordeling
+
+- Vervang de handmatige vraag-voor-vraagrubricering door een AI-analyse die per vraag de opgave, context, antwoordopties en correctiecriteria meeneemt.
+- Koppel havo- en vwo-examens 2021–2027 automatisch aan het actuele CvTE-programma 2027, versie 2, en het toekomstige SLO-conceptprogramma versie 2. Alle 45 SLO-eindtermen ET1–ET45 blijven beschikbaar; SE/CE-allocatie is geen filter.
+- Ondersteun meerdere inhoudelijk relevante eindtermen per programma en een gemotiveerde uitkomst 'geen directe koppeling'. Elke match bewaart rationale, concreet vraagbewijs en confidence.
+- Valideer alle AI-codes, concepten, framework-ID's en subdomeinen server-side tegen de vastgelegde taxonomie. Onvolledige of ongeldige modeluitvoer wordt niet opgeslagen.
+- Een ongeldige JSON-respons, ontbrekende vraag of niet-valide koppeling krijgt één automatische herstelpoging met de exacte validatiefout als feedback aan het model. Daarna wordt ongeldige uitvoer geweigerd.
+- De geautomatiseerde regressieset bevat nu ook het compatibiliteitspad voor de oude handmatige review-API en controleert expliciet dat alle 45 SLO-eindtermen in de AI-rubriceringsweergave zijn opgenomen.
+- Gebruik standaard een lokaal Ollama-model (Qwen3 8B), zonder verplichte betaalde API-sleutel of verzending van exameninhoud naar een externe AI-dienst. Voeg een eenmalig Windows-installatiescript toe.
+- Gebruik voor de lokale standaardconfiguratie de native Ollama-chat-API met JSON-modus en expliciet `num_ctx=16384`; de OpenAI-compatibiliteitsroute ondersteunt deze contextinstelling niet. Aangepaste externe OpenAI-compatibele providers blijven een afzonderlijke route gebruiken zonder Ollama-specifieke opties.
+- Verwerk maximaal twee examenvragen per AI-batch, zodat de vraagtekst, context, antwoordcriteria en volledige programmacatalogus met voldoende ruimte binnen het lokale contextvenster passen.
+- Bewaar fingerprints van vraag/context/CV, programma-versies en AI-model. Bij een wijziging wordt de rubricering automatisch opnieuw uitgevoerd; vorige koppelingen blijven als historie behouden.
+- Start bij het openen van de examenbibliotheek automatisch een herbeoordeling van bestaande havo- en vwo-examens zodra de AI-motor beschikbaar is; de scan wordt niet afhankelijk gemaakt van het handmatig openen van een rubriceringsscherm.
+- Start bij de eerste rubriceringssessie automatisch een herbeoordeling van bestaande havo- en vwo-examens in de lokale bibliotheek waarvoor de noodzakelijke bronstappen zijn afgerond.
+- Verwijder de verplichte handmatige keuzelijst uit de rubriceringsinterface; toon de AI-koppelingen en hun onderbouwing als resultaat. Een docent hoeft geen individuele koppelingen te bevestigen.
+- Nieuwe regressies voor beide programma's, meerdere koppelingen, geen-directe-match, ongeldige IDs, gewijzigde programmafingerprints en automatische opslag.
+- Strikte AI-validatie: onbekende of dubbele eindtermen, ongeldige concepten, ontbrekend vraagbewijs, ontbrekende motivering en meer dan vijf koppelingen leiden tot een herstelpoging; zulke koppelingen worden niet stilzwijgend weggefilterd.
+- De herbeoordelingsfingerprint bevat ook thema's en de expliciete AI-revisie `rubricering-ai-v3`. Een wijziging in rubriceringslogica of AI-runtime activeert dus eveneens een volledige herbeoordeling.
+- De bibliotheekscan is geïntegreerd getest: complete havo-/vwo-examens 2021–2027 worden meegenomen, onvolledige dossiers overgeslagen en een fout bij één examen verhindert de verwerking van latere examens niet.
+- Applicatieversie verhoogd naar 0.21.5. De installatie van de lokale AI-engine en de echte modelinference moeten op Windows worden gevalideerd; de CI gebruikt mocks voor reproduceerbare tests.
+
+# Examenverwerker 0.21.4 — herstel automatische rubriceringsupdate
+
+## 0.21.4 — curriculumconfiguratie wordt bijgewerkt bij bestaande installaties
+
+- De updater neemt nu ook de twee versiebeheerde bestanden `rubricering-taxonomy.json` en `rubricering-legacy-2023-2026.json` mee. De vorige allowlist sloeg deze bestanden in de hoofdmap over, waardoor een bestaande installatie wel nieuwe rubriceringscode maar niet de bijbehorende taxonomie ontving.
+- Een regressietest simuleert een upgrade vanaf een oude updaterinventaris en controleert dat beide rubriceringsbestanden en de HTML-template worden vervangen, terwijl lokale examendata onaangeroerd blijven.
+- Applicatieversie verhoogd naar 0.21.4 zodat bestaande 0.21.2- en 0.21.3-installaties de correctie automatisch ophalen.
+
+## Examenverwerker 0.21.3 — dubbele curriculumrubricering havo en vwo 2021/2022
+
+## 0.21.3 — contextgroepen, fragmentselectie en CV-aanvullingen
+
+- Contextfragmenten die dezelfde context voortzetten delen voortaan de vraagnummers van de eerste context tot de volgende daadwerkelijk herkende contextgroeptitel. De koppeling loopt ook door over PDF-paginagrenzen.
+- Ook ongewijzigde automatisch opgeslagen contextkoppelingen uit oudere dossiers worden bij openen volgens deze groepsindeling gemigreerd. Koppelingen die afwijken van de laatst getoonde automatische nulmeting blijven handmatig en worden niet overschreven.
+- De fysieke uitsneden blijven per bronpagina begrensd. De nieuwe groepslogica wijzigt uitsluitend question_numbers; top en bottom blijven ongewijzigd.
+- In de fragmenteditor zijn de ongebruikte velden Omschrijving, Bovengrens en Ondergrens verwijderd. De bestaande visuele selectie en het verslepen van fragmentgrenzen blijven beschikbaar; technische grensgegevens blijven server-side beschikbaar.
+- Stap 8 toont het oorspronkelijke correctievoorschrift en een eventuele CV-aanvulling als afzonderlijke brondocumenten, inclusief eigen bestandsnaam.
+- CV-aanvullingen met een expliciete instructie om Opmerking(en) te vervangen, vervangen alleen het opmerkingenblok. De oorspronkelijke beoordelingscriteria en scorepunten blijven behouden. Voor VWO 2021 tijdvak 1 zijn vraag 22, 25 en 29 afgedekt met regressietests.
+- De detectie- en leerbestanden zijn vergeleken met de 0.21.2-basis. De automatische grensalgoritmen zijn niet aangepast in deze wijziging.
+- Een CV-aanvulling wijzigt uitsluitend de CV-antwoordtekst en eventuele officiële scorecorrectie. De gekozen supplementactie (`vervangen`, `toevoegen` of `handmatig`) verandert nooit de antwoordvorm of het vraagtype dat bij de oorspronkelijke opgave is vastgesteld.
+- Een eerder als beoordeeld opgeslagen type `onbekend` geldt niet langer als definitieve typekeuze wanneer de actuele analyse inmiddels een herkenbaar type detecteert. Expliciete keuzes voor `meerkeuze`, `gesloten` of `open` blijven leidend.
 
 ## 0.21.3 — huidige en toekomstige examenprogramma's afzonderlijk koppelen
 
-- Havo-examens 2021 en 2022 worden niet langer geblokkeerd door het ontbreken van een afzonderlijke historische taxonomie.
-- Iedere vraag in deze historische examens moet worden gekoppeld aan het huidige examenprogramma havo (CvTE, syllabus havo 2027 versie 2) én afzonderlijk aan het nieuwe SLO-conceptprogramma havo versie 2, met beoogde invoering vanaf schooljaar 2029–2030.
-- De toekomstige lijst bevat uitsluitend CE- en SE-CE-eindtermen uit de officiële SLO-toewijzing. SE-only-eindtermen zijn uitgesloten omdat het om centrale examenvragen gaat.
+- Historische havo- en vwo-examens 2021 en 2022 worden niet langer geblokkeerd door het ontbreken van een afzonderlijke historische rubricering.
+- Iedere vraag in deze historische examens wordt afzonderlijk gekoppeld aan het actuele examenprogramma voor het betreffende niveau (CvTE-syllabus 2027, versie 2) én aan het SLO-conceptexamenprogramma biologie, versie 2 (31 maart 2026).
+- De toekomstige keuzelijst bevat alle **45 eindtermen** van het betreffende SLO-programma, inclusief domein F. De huidige verdeling tussen SE en CE wordt niet gebruikt om eindtermen uit te sluiten of de rubricering te blokkeren.
 - Een gemotiveerde keuze “geen directe koppeling” is toegestaan, maar een lege keuze of ontbrekende motivering blokkeert afronding.
-- De reviewopslag bewaart de twee programma's afzonderlijk. De publicatiebouwer valideert framework-ID's, eindterm, subdomein en CE/SE-toewijzing opnieuw.
+- De reviewopslag bewaart de twee programma's afzonderlijk. De publicatiebouwer valideert framework-ID, eindterm-ID en subdomein opnieuw.
 - De bestaande rubriceringen voor havo/vwo 2023–2027 en de historische crosswalk met 691 gecontroleerde records blijven intact.
 - De SLO-versie wordt als concept getoond en opgeslagen; de applicatie presenteert deze niet als definitief vastgesteld examenprogramma.
 

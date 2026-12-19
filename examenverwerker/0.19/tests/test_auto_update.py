@@ -146,9 +146,17 @@ class AutomaticUpdateTests(unittest.TestCase):
             "rollback-latest.ps1",
             "resume-auto-updates.ps1",
             "README.md",
+            "rubricering-taxonomy.json",
+            "rubricering-legacy-2023-2026.json",
         ):
             with self.subTest(path=path):
                 self.assertTrue(_is_managed_program_file(path))
+
+    def test_obsolete_local_ai_bootstrap_is_not_a_managed_program_file(self):
+        # De lokale workflow voert geen AI-rubricering meer uit. Oude installaties
+        # mogen een achtergebleven setupscript houden, maar de updater hoeft het
+        # niet meer te verspreiden of als programmabestand te beheren.
+        self.assertFalse(_is_managed_program_file("setup-ai-rubricering.ps1"))
 
     def test_local_data_and_secrets_are_never_updated(self):
         for path in (
@@ -160,6 +168,7 @@ class AutomaticUpdateTests(unittest.TestCase):
             ".github-sync-state.json",
             ".auto-update-state.json",
             "test-data/example.pdf",
+            "arbitrary-root-settings.json",
             "../outside.py",
             "C:/outside.py",
             "examenverwerker\\..\\outside.py",
@@ -185,16 +194,19 @@ class AutomaticUpdateTests(unittest.TestCase):
             {"examenverwerker/main.py": "abc", "templates/index.html": "tpl"},
         )
 
-    def test_upgrade_installs_html_template_missing_from_previous_updater_inventory(self):
-        """Een oude installatie moet de nieuwe bibliotheektemplate alsnog ophalen."""
+    def test_upgrade_installs_root_rubricering_files_missing_from_previous_updater_inventory(self):
+        """Een oude installatie moet de actuele curriculumconfiguratie ophalen."""
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             old_template = root / "templates" / "index.html"
             old_template.parent.mkdir(parents=True)
             old_template.write_text("<html>oude bibliotheek</html>", encoding="utf-8")
+            old_taxonomy = root / "rubricering-taxonomy.json"
+            old_taxonomy.write_text('{"programmeFrameworks": {}}', encoding="utf-8")
+            old_legacy = root / "rubricering-legacy-2023-2026.json"
+            old_legacy.write_text('{"records": []}', encoding="utf-8")
 
-            # Een lokale gegevensmap die niet door de programmaupdater beheerd
-            # wordt, moet tijdens dezelfde update byte-identiek behouden blijven.
+            # Lokale examendata blijven byte-identiek behouden tijdens dezelfde update.
             local_exam = root / "data" / "exams" / "keep" / "source.pdf"
             local_exam.parent.mkdir(parents=True)
             local_exam.write_bytes(b"lokale examenbron")
@@ -203,7 +215,7 @@ class AutomaticUpdateTests(unittest.TestCase):
                 "repository": "aadpors/biologie-in-ontwikkeling",
                 "branch": "bouw/examenverwerker-0.19-voorzichtig",
                 "commit": "previous-commit",
-                # De oude updater had templates/index.html nooit in deze lijst.
+                # De oude updater had zowel templates als root-configuratie uitgesloten.
                 "managed_files": [],
             }
             (root / STATE_FILE).write_text(
@@ -211,16 +223,29 @@ class AutomaticUpdateTests(unittest.TestCase):
             )
 
             new_template = b'<html><button id="runLearningAnalysis">Analyse</button></html>'
+            new_taxonomy = (
+                b'{"programmeFrameworks":{"havo":{"current":{"endterms":[{"code":"M2"}]},'
+                b'"from2029":{"endterms":[{"id":"ET1"}]}}}}'
+            )
+            new_legacy = b'{"records":[{"id":"ha21t1q1"}]}'
+            blobs = {
+                "templates/index.html": new_template,
+                "rubricering-taxonomy.json": new_taxonomy,
+                "rubricering-legacy-2023-2026.json": new_legacy,
+            }
             commit_payload = {
                 "sha": "new-commit",
                 "commit": {"tree": {"sha": "new-tree"}},
             }
-            tree_payload = {"tree": [{
-                "path": "examenverwerker/0.19/templates/index.html",
-                "type": "blob",
-                "sha": _git_blob_sha(new_template),
-                "size": len(new_template),
-            }]}
+            tree_payload = {"tree": [
+                {
+                    "path": f"examenverwerker/0.19/{relative}",
+                    "type": "blob",
+                    "sha": _git_blob_sha(content),
+                    "size": len(content),
+                }
+                for relative, content in blobs.items()
+            ]}
 
             from unittest.mock import patch
             with patch(
@@ -228,18 +253,20 @@ class AutomaticUpdateTests(unittest.TestCase):
                 side_effect=[commit_payload, tree_payload],
             ), patch(
                 "examenverwerker.auto_update._download_commit_file",
-                return_value=new_template,
+                side_effect=lambda _commit, relative: blobs[relative],
             ):
                 result = check_and_apply(root)
 
             self.assertTrue(result["updated"])
-            self.assertEqual(
-                old_template.read_bytes(),
-                new_template,
-                "De eerder niet-beheerde HTML-template moet worden geïnstalleerd.",
-            )
+            for relative, content in blobs.items():
+                with self.subTest(path=relative):
+                    self.assertEqual(
+                        (root / Path(*relative.split("/"))).read_bytes(),
+                        content,
+                        f"Het programmabestand {relative} moet worden bijgewerkt.",
+                    )
             state = json.loads((root / STATE_FILE).read_text(encoding="utf-8"))
-            self.assertIn("templates/index.html", state["managed_files"])
+            self.assertEqual(set(state["managed_files"]), set(blobs))
             self.assertEqual(local_exam.read_bytes(), b"lokale examenbron")
 
     def test_truncated_remote_tree_is_rejected(self):
