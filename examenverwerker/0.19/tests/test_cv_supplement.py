@@ -158,9 +158,9 @@ class CvSupplementReplacementTests(unittest.TestCase):
     def test_comment_heading_accepts_parenthesized_en_variant(self):
         self.assertEqual(last_comment_heading_line_index(["Opmerking(en)", "Nieuwe tekst"]), 0)
         supplement = (
-            "Bij vraag 5 moet Opmerking(en) vervangen worden door:\\n"
-            "Opmerking(en)\\n"
-            "Alleen de nieuwe opmerkingen blijven staan.\\n"
+            "Bij vraag 5 moet Opmerking(en) vervangen worden door:\n"
+            "Opmerking(en)\n"
+            "Alleen de nieuwe opmerkingen blijven staan.\n"
             "en"
         )
         self.assertIsNotNone(extract_replacement_comments(supplement))
