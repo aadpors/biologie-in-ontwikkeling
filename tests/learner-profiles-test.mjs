@@ -165,8 +165,10 @@ assert.match(loginEdge,/"Sb-Forwarded-For": ip/,"The upstream Auth password requ
 assert.match(loginEdge,/HOSTED_EDGE_RUNTIME && !SECRET_API_KEY/,"Hosted login must fail closed if no secret API key is configured for safe IP forwarding");
 assert.match(loginEdge,/headers: SECRET_API_KEY\s*\?\s*\{/,"The secret API key must be selected for hosted password-login requests when available");
 assert.match(loginEdge,/apikey: ANON_KEY/,"The local CLI fallback must continue to support the existing legacy anonymous key");
-const secretAuthHeaderBlock=loginEdge.slice(loginEdge.indexOf("headers: SECRET_API_KEY"),loginEdge.indexOf("body: JSON.stringify({"));
-assert.ok(secretAuthHeaderBlock.includes("Sb-Forwarded-For")&&!secretAuthHeaderBlock.includes("Authorization"),"The secret API key must be sent only as apikey, together with the trusted forwarded IP; it is not a JWT bearer token");
+const secretHeaderStart=loginEdge.indexOf("headers: SECRET_API_KEY");
+const secretHeaderEnd=loginEdge.indexOf("} : {",secretHeaderStart);
+const secretAuthHeaderBlock=loginEdge.slice(secretHeaderStart,secretHeaderEnd);
+assert.ok(secretHeaderEnd>secretHeaderStart&&secretAuthHeaderBlock.includes("Sb-Forwarded-For")&&!secretAuthHeaderBlock.includes("Authorization"),"The hosted secret API key branch must send only apikey plus the trusted forwarded IP, never a JWT bearer token");
 
 assert.doesNotMatch(loginEdge,/x-forwarded-for/);
 assert.match(loginEdge,/crypto\.subtle\.sign\("HMAC"/,"Login rate-limit keys must be keyed hashes rather than stored codes or IP addresses");
