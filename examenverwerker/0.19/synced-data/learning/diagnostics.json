@@ -6,7 +6,7 @@
     "holdout_candidate_count": 1,
     "feedback_record_count": 287,
     "completed_step_exam_counts": {
-      "antwoorden": 18,
+      "antwoorden": 19,
       "cv_aanvulling": 20,
       "cv_fragments": 20,
       "cv_starts": 20,
@@ -17,7 +17,7 @@
       "opgaven_fragments": 20,
       "opgaven_starts": 20,
       "publicatie": 18,
-      "relaties": 18,
+      "relaties": 19,
       "rubricering": 16,
       "snippets": 18,
       "supplement_fragments": 20,
