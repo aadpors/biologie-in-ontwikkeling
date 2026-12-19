@@ -347,6 +347,83 @@ def _ocr_image_text(image_paths: list[str | Path]) -> str:
 
     return "\n".join(recognised_lines)
 
+def detect_closed_answer_number_range(text: str) -> str | None:
+    """Herken het nummerbereik van de genummerde onderdelen van een gesloten vraag.
+
+    Alleen expliciete verwijzingen naar onderdelen/nummers of een reeks
+    afzonderlijk genummerde regels tellen als bewijs. Het nummer van de
+    examenvraag, figuurnummers en jaartallen worden niet als antwoordbereik
+    gebruikt. Als geen reeks aantoonbaar is, geeft de aanroeper 1-1 als
+    verplichte standaardwaarde.
+    """
+    raw = str(text or "").replace("\u00a0", " ")
+    if not raw.strip():
+        return None
+
+    range_pattern = re.compile(
+        r"\\b(?:de\\s+)?(?:nummers?|onderdelen|stellingen|uitspraken|regels|"
+        r"zinnen|items|kenmerken|vakken|plaatsen|invulvakken)\\s*"
+        r"(?:van\\s*)?(\\d{1,3})\\s*"
+        r"(?:t\\s*/\\s*m|tot\\s+en\\s+met|tot|[-–—])\\s*"
+        r"(\\d{1,3})\\b",
+        re.IGNORECASE,
+    )
+    for match in range_pattern.finditer(raw):
+        first, last = map(int, match.groups())
+        if 1 <= first <= last <= 999:
+            return f"{first}-{last}"
+
+    single_item_pattern = re.compile(
+        r"\\b(?:bij|voor|achter|het nummer|nummer|onderdeel|stelling|"
+        r"uitspraak|regel|zin|item|kenmerk|vak)\\s+"
+        r"(\\d{1,3})\\b",
+        re.IGNORECASE,
+    )
+    single_items = [
+        int(match.group(1))
+        for match in single_item_pattern.finditer(raw)
+        if 1 <= int(match.group(1)) <= 999
+    ]
+    if single_items:
+        # Een expliciet enkelvoudig onderdeel blijft een enkel nummer; meerdere
+        # expliciete onderdeelverwijzingen vormen alleen een bereik als ze
+        # aantoonbaar aaneengesloten zijn.
+        unique = sorted(set(single_items))
+        if len(unique) == 1:
+            return f"{unique[0]}-{unique[0]}"
+        if unique == list(range(unique[0], unique[-1] + 1)):
+            return f"{unique[0]}-{unique[-1]}"
+
+    numbered_lines: list[int] = []
+    line_pattern = re.compile(
+        r"^\\s*(?:\\((\\d{1,3})\\)|\\[(\\d{1,3})\\]|"
+        r"(\\d{1,3})[.):])\\s+\\S"
+    )
+    for line in raw.splitlines():
+        match = line_pattern.match(line)
+        if match:
+            number = next(int(value) for value in match.groups() if value is not None)
+            if 1 <= number <= 999:
+                numbered_lines.append(number)
+
+    # De PDF-tekstlaag kan dezelfde regel meerdere keren leveren via losse
+    # tekstblokken. Dedupliceer die eerst, maar behoud de leesvolgorde.
+    unique_lines: list[int] = []
+    for number in numbered_lines:
+        if not unique_lines or unique_lines[-1] != number:
+            unique_lines.append(number)
+    for start_index, first in enumerate(unique_lines):
+        sequence = [first]
+        for number in unique_lines[start_index + 1:]:
+            if number == sequence[-1] + 1:
+                sequence.append(number)
+            elif number > sequence[-1] + 1:
+                break
+        if len(sequence) >= 2:
+            return f"{sequence[0]}-{sequence[-1]}"
+    return None
+
+
 def detect_closed_answer_form(text: str) -> str | None:
     """Benoem de concrete gesloten antwoordvorm die in de vraag wordt genoemd.
 
