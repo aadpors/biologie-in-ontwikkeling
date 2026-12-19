@@ -8,6 +8,7 @@
 - Verwijder bij een geslaagde visuele vervanging het losse aanvullingsbeeld uit de definitieve set. Als tekst-/beeldgrenzen niet veilig kunnen worden bepaald, blijven beide bronuitsneden afzonderlijk zichtbaar met een waarschuwing.
 - De bron-PDF's en originele afgeleide fragmentafbeeldingen blijven ongewijzigd.
 - Leg bij gesloten vragen optioneel een nummerbereik vast (bijvoorbeeld 1-4), los van de antwoordwaarden; valideer het bereik en herstel het bij heropenen.
+- Herken vraagstarts in CV-aanvullingen ook wanneer 'Vraag' en het nummer (bijvoorbeeld '30:') in afzonderlijke PDF-tekstblokken staan. De handmatige plaatsing herkent nu ook nummerwoorden met een dubbele punt.
 - Voeg regressietests toe voor de tekstgrenzen, beeldcompositie, PDF-naar-pixelcoördinaten, gesloten nummerbereiken en doorwerking naar de antwoord- en snippetweergave.
 - Applicatieversie verhoogd naar 0.21.11.
 

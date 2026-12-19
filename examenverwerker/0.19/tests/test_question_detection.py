@@ -949,6 +949,40 @@ class QuestionDetectionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Dubbele antwoordletter"):
             validate_question_analysis({"questions":[{"question_number":1,"question_type":"meerkeuze",                "max_points":2,"options":[{"letter":"A","text":"x"},{"letter":"A","text":"y"}],"reviewed":True}]}, {1})
 
+    def test_supplement_question_start_recognises_split_vraag_30_colon_heading(self):
+        document = fitz.open()
+        page = document.new_page()
+        # De tekst staat bewust in afzonderlijke PDF-blokken. In de visuele
+        # weergave vormt dit één kop: "Vraag 30:". Het nummer eindigt op ':'.
+        page.insert_text((60, 90), "Vraag", fontsize=12)
+        page.insert_text((104, 90), "30:", fontsize=12)
+        page.insert_text((60, 125), "Aanvullende beoordelingsregel voor vraag 30.", fontsize=10)
+        pdf_bytes = document.tobytes()
+        document.close()
+
+        imported = self.client.post("/api/exams/import", files=[
+            ("files", ("biologie-vwo-2026-tv2-a.pdf", pdf_bytes, "application/pdf")),
+        ])
+        self.assertEqual(imported.status_code, 200, imported.text)
+        exam_id = imported.json()["exam_id"]
+        confirmed = self.client.post(f"/api/exams/{exam_id}/metadata/confirm", json={
+            "subject":"biologie", "level":"vwo", "year":2026, "period":2,
+            "document_types":{"biologie-vwo-2026-tv2-a.pdf":"aanvulling_correctievoorschrift"},
+        })
+        self.assertEqual(confirmed.status_code, 200, confirmed.text)
+
+        response = self.client.get(
+            f"/api/exams/{exam_id}/document-question-starts/aanvulling_correctievoorschrift"
+        )
+        self.assertEqual(response.status_code, 200, response.text)
+        candidates = response.json()["candidates"]
+        self.assertTrue(
+            any(item["question_number"] == 30 and item["accepted"] for item in candidates),
+            candidates,
+        )
+        page_words = response.json()["pages"][0]["words"]
+        self.assertTrue(any(word["text"] == "30:" for word in page_words), page_words)
+
     def test_question_start_review_is_reused_for_answer_sheet_and_marking_scheme(self):
         sample = self.make_pdf()
         response = self.client.post("/api/exams/import", files=[

@@ -1896,14 +1896,22 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
           // gedrukte vraagnummer; de detector zoekt vervolgens het exacte
           // numerieke PDF-woord dat dit vak raakt. Zo komt het nummer uit de
           // bronpagina en niet uit een automatisch gekozen vrije nummerreeks.
-          const searchBox = [Math.max(0, x - 12), Math.max(0, y - 8),
-            Math.min(page.width, x + 24), Math.min(page.height, y + 12)];
-          const numberWord = (page.words || []).find(word => {
-            const [wx0, wy0, wx1, wy1] = word.bbox;
-            const overlaps = wx1 >= searchBox[0] && wx0 <= searchBox[2] &&
-              wy1 >= searchBox[1] && wy0 <= searchBox[3];
-            return overlaps && /^\d{1,2}[.)]?$/.test(word.text);
-          });
+          const searchBox = [Math.max(0, x - 18), Math.max(0, y - 12),
+            Math.min(page.width, x + 72), Math.min(page.height, y + 14)];
+          const numberWord = (page.words || [])
+            .filter(word => {
+              const [wx0, wy0, wx1, wy1] = word.bbox;
+              const overlaps = wx1 >= searchBox[0] && wx0 <= searchBox[2] &&
+                wy1 >= searchBox[1] && wy0 <= searchBox[3];
+              return overlaps && /^(?:vraag\s*)?\d{1,2}[:.)]?$/i.test(word.text);
+            })
+            .sort((left, right) => {
+              const centerDistance = word => {
+                const [wx0, wy0, wx1, wy1] = word.bbox;
+                return Math.hypot((wx0 + wx1) / 2 - x, (wy0 + wy1) / 2 - y);
+              };
+              return centerDistance(left) - centerDistance(right);
+            })[0] || null;
           const numberMatch = numberWord ? numberWord.text.match(/\d{1,2}/) : null;
           let number = numberMatch ? Number(numberMatch[0]) : NaN;
 

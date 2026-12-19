@@ -1952,41 +1952,119 @@ def _load_document_question_starts(exam_id: str, document_type: str):
             with fitz.open(path) as supplement_pdf:
                 for page_index, source_page in enumerate(supplement_pdf):
                     page_result = result["pages"][page_index]
-                    for block in source_page.get_text("dict").get("blocks", []):
+
+                    def add_supplement_candidate(
+                        number: int, text: str, bbox: list[float], font_size: float = 0.0
+                    ) -> None:
+                        if not 1 <= number <= 60 or len(bbox) != 4:
+                            return
+                        x0, y0, x1, y1 = map(float, bbox)
+                        if not (0 <= x0 < x1 and 0 <= y0 < y1):
+                            return
+                        # Dezelfde kop kan zowel als PDF-regel als via losse
+                        # woorden worden aangetroffen. Bewaar die maar één keer.
+                        if any(
+                            item["question_number"] == number
+                            and item["page_index"] == page_index
+                            and abs(float(item["pdf_bbox"][1]) - y0) < 5
+                            for item in result["candidates"]
+                        ):
+                            return
+                        candidate = {
+                            "id": f"p{page_index + 1}-supp-q{number}-{len(page_result['candidates']) + 1}",
+                            "question_number": number,
+                            "page_index": page_index,
+                            "text": text,
+                            "pdf_bbox": [round(x0, 2), round(y0, 2), round(x1, 2), round(y1, 2)],
+                            "preview_bbox": [
+                                round(x0 * page_result["scale_x"], 2),
+                                round(y0 * page_result["scale_y"], 2),
+                                round(x1 * page_result["scale_x"], 2),
+                                round(y1 * page_result["scale_y"], 2),
+                            ],
+                            "font_size": float(font_size or 0.0),
+                            "accepted": True,
+                            "source": "automatic",
+                        }
+                        result["candidates"].append(candidate)
+                        page_result["candidates"].append(candidate)
+
+                    page_dict = source_page.get_text("dict")
+                    # Eerste route: de volledige kop staat op één PDF-tekstregel.
+                    for block in page_dict.get("blocks", []):
                         if block.get("type") != 0:
                             continue
                         for line in block.get("lines", []):
-                            line_text = " ".join(span.get("text", "") for span in line.get("spans", [])).strip()
-                            match = re.match(r"^vraag\s+(?P<number>\d{1,2})\s*[:.)]?\s*(?P<rest>.*)$", line_text, re.IGNORECASE)
+                            spans = line.get("spans", [])
+                            line_text = " ".join(span.get("text", "") for span in spans).strip()
+                            match = re.match(
+                                r"^vraag\s+(?P<number>\d{1,2})\s*[:.)]?\s*(?P<rest>.*)$",
+                                line_text,
+                                re.IGNORECASE,
+                            )
                             if not match:
                                 continue
                             number = int(match.group("number"))
-                            if not 1 <= number <= 60:
-                                continue
                             bbox = line.get("bbox", [])
-                            if len(bbox) != 4:
+                            font_size = max(
+                                (float(span.get("size", 0)) for span in spans),
+                                default=0.0,
+                            )
+                            add_supplement_candidate(number, line_text, bbox, font_size)
+
+                    # Tweede route: sommige PDF-exporters bewaren 'Vraag' en
+                    # '30:' als losse tekstblokken. Koppel alleen woorden die
+                    # rechts van 'Vraag' op vrijwel dezelfde basislijn staan;
+                    # een getal elders op de pagina wordt zo geen vraagstart.
+                    positioned_words = []
+                    for word in source_page.get_text("words"):
+                        if len(word) >= 5 and str(word[4]).strip():
+                            positioned_words.append({
+                                "text": str(word[4]).strip(),
+                                "bbox": [float(value) for value in word[:4]],
+                            })
+                    for label in positioned_words:
+                        label_match = re.fullmatch(r"vraag[:.]?", label["text"], re.IGNORECASE)
+                        fused_match = re.fullmatch(
+                            r"vraag\s*(?P<number>\d{1,2})[:.)]?",
+                            label["text"],
+                            re.IGNORECASE,
+                        )
+                        if fused_match:
+                            number = int(fused_match.group("number"))
+                            add_supplement_candidate(
+                                number, f"Vraag {number}:", label["bbox"]
+                            )
+                            continue
+                        if not label_match:
+                            continue
+                        _, ly0, lx1, ly1 = label["bbox"]
+                        label_center = (ly0 + ly1) / 2
+                        nearby_numbers = []
+                        for number_word in positioned_words:
+                            number_match = re.fullmatch(
+                                r"(?P<number>\d{1,2})[:.)]?",
+                                number_word["text"],
+                            )
+                            if not number_match:
                                 continue
-                            x0, y0, x1, y1 = map(float, bbox)
-                            candidate = {
-                                "id": f"p{page_index + 1}-supp-q{number}-{len(page_result['candidates']) + 1}",
-                                "question_number": number,
-                                "page_index": page_index,
-                                "text": line_text,
-                                "pdf_bbox": [round(x0, 2), round(y0, 2), round(x1, 2), round(y1, 2)],
-                                "preview_bbox": [
-                                    round(x0 * page_result["scale_x"], 2),
-                                    round(y0 * page_result["scale_y"], 2),
-                                    round(x1 * page_result["scale_x"], 2),
-                                    round(y1 * page_result["scale_y"], 2),
-                                ],
-                                "font_size": max((float(span.get("size", 0)) for span in line.get("spans", [])), default=0.0),
-                                "accepted": True,
-                                "source": "automatic",
-                            }
-                            if not any(item["question_number"] == number and item["page_index"] == page_index
-                                       and abs(float(item["pdf_bbox"][1]) - y0) < 3 for item in result["candidates"]):
-                                result["candidates"].append(candidate)
-                                page_result["candidates"].append(candidate)
+                            nx0, ny0, nx1, ny1 = number_word["bbox"]
+                            vertical_tolerance = max(6.0, min(ly1 - ly0, ny1 - ny0) * 0.65)
+                            horizontal_gap = nx0 - lx1
+                            center_distance = abs((ny0 + ny1) / 2 - label_center)
+                            if -4.0 <= horizontal_gap <= 100.0 and center_distance <= vertical_tolerance:
+                                nearby_numbers.append((
+                                    center_distance + max(0.0, horizontal_gap) * 0.05,
+                                    int(number_match.group("number")),
+                                    number_word,
+                                ))
+                        if nearby_numbers:
+                            _, number, number_word = min(nearby_numbers, key=lambda item: item[0])
+                            add_supplement_candidate(
+                                number,
+                                f"Vraag {number}:",
+                                number_word["bbox"],
+                            )
                 result["candidates"].sort(key=lambda item: (item["page_index"], item["pdf_bbox"][1]))
                 result["candidate_count"] = len(result["candidates"])
                 for page_result in result["pages"]:

@@ -499,6 +499,12 @@ class FrontendBugfixContractTests(unittest.TestCase):
 
 
 
+    def test_manual_question_start_accepts_colon_suffixed_numbers(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn(r"/^(?:vraag\s*)?\d{1,2}[:.)]?$/i.test(word.text)", js)
+        self.assertIn("x + 72", js)
+        self.assertIn("const numberWord = (page.words || [])", js)
+
     def test_closed_type_change_triggers_redetection_without_overwriting_manual_options(self):
         js = APP_JS.read_text(encoding="utf-8")
         backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
