@@ -2527,6 +2527,60 @@ def _context_title_for_selection(
     return _first_nonempty_text_line(extracted)
 
 
+def _context_group_titles_for_selections(contexts: list[dict[str, Any]]) -> dict[str, str]:
+    """Gebruik dezelfde contextgroepen en titelkeuze als stap 3.
+
+    Contextdelen met overlappende vraagnummers vormen één groep. De bovenste
+    context in documentvolgorde bepaalt de titel voor alle delen in die groep.
+    """
+    ordered = sorted(
+        (item for item in contexts if item.get("type") == "context"),
+        key=lambda item: (float(item.get("top", 0)), float(item.get("bottom", 0))),
+    )
+    parents = list(range(len(ordered)))
+
+    def find_root(index: int) -> int:
+        while parents[index] != index:
+            parents[index] = parents[parents[index]]
+            index = parents[index]
+        return index
+
+    def numbers(selection: dict[str, Any]) -> set[int]:
+        result: set[int] = set()
+        for value in selection.get("question_numbers", []):
+            try:
+                number = int(value)
+            except (TypeError, ValueError):
+                continue
+            if 1 <= number <= 60:
+                result.add(number)
+        return result
+
+    number_sets = [numbers(item) for item in ordered]
+    for left in range(len(ordered)):
+        for right in range(left + 1, len(ordered)):
+            if not number_sets[left].intersection(number_sets[right]):
+                continue
+            root_left, root_right = find_root(left), find_root(right)
+            if root_left != root_right:
+                parents[root_right] = root_left
+
+    groups: dict[int, list[dict[str, Any]]] = {}
+    for index, item in enumerate(ordered):
+        groups.setdefault(find_root(index), []).append(item)
+
+    fallback = "Titel niet beschikbaar in de PDF-tekstlaag"
+    titles: dict[str, str] = {}
+    for parts in groups.values():
+        parts.sort(key=lambda item: (float(item.get("top", 0)), float(item.get("bottom", 0))))
+        title = str(parts[0].get("context_title") or "").strip() or fallback
+        for item in parts:
+            identifier = str(item.get("id") or "")
+            if identifier:
+                titles[identifier] = title
+    return titles
+
+
 def _nearest_white_row(y: float, ranges: list[list[int]]) -> int:
     """Rond een voorgestelde grens af op de dichtstbijzijnde volledig witte rij."""
     if not ranges:
@@ -5527,6 +5581,7 @@ def get_snippets(exam_id: str):
         item for item in fragment_evidence.get("stitched_selections", [])
         if item.get("type") == "context"
     ]
+    context_group_titles: dict[str, str] = {}
     if selected_contexts:
         contexts = {"context_count": 0, "contexts": []}
     else:
@@ -5580,6 +5635,15 @@ def get_snippets(exam_id: str):
         stitched_metadata = _load_or_build_stitched_exam(
             source, stitched_path, opgaven_doc["sha256"]
         )
+        # Stap 3 bepaalt de contextgroeptitel aan de hand van de eerste
+        # tekstregel van het bovenste contextdeel. Leid dezelfde titels hier
+        # opnieuw af uit dezelfde PDF en opgeslagen pixelgrenzen; stap 15 vraagt
+        # de titel dus niet opnieuw en kan hem ook niet overschrijven.
+        for selection in selected_contexts:
+            selection["context_title"] = _context_title_for_selection(
+                source, stitched_metadata.get("pages", []), selection
+            )
+        context_group_titles = _context_group_titles_for_selections(selected_contexts)
         if not _stitched_selection_matches_image(fragment_evidence, stitched_path):
             raise HTTPException(
                 409,
@@ -5612,11 +5676,25 @@ def get_snippets(exam_id: str):
                                     if page["top"] <= top <= page["bottom"]), 0)
                 selected_items.append({
                     "id": selection.get("id", f"selected-context-{index}"),
+                    "title": context_group_titles.get(
+                        str(selection.get("id") or ""),
+                        selection.get("context_title") or "Titel niet beschikbaar in de PDF-tekstlaag",
+                    ),
                     "page_number": source_page, "from_question": min(numbers), "to_question": max(numbers),
                     "suggested_from_question": min(numbers), "label": selection.get("label") or "Handmatig geselecteerde context",
                     "url": f"/api/context-images/{exam_id}/{filename}", "text": "", "reviewed": False,
                 })
         contexts = {"context_count": len(selected_items), "contexts": selected_items}
+    else:
+        # Legacy contextvoorstellen hebben geen contextselectie uit stap 3.
+        # Gebruik daar de inhoudelijke eerste tekstregel als vaste titel, niet
+        # het technische label van het automatische voorstel.
+        for context in contexts.get("contexts", []):
+            title = (
+                str(context.get("title") or "").strip()
+                or _first_nonempty_text_line(context.get("extracted_text") or context.get("text"))
+            )
+            context["title"] = title or "Titel niet beschikbaar in de PDF-tekstlaag"
     previous = exam["steps"].get("snippets", {}).get("evidence", {})
     # Pas correcties uit eerdere contextreviews alleen toe op nieuwe,
     # tekstgebaseerde voorstellen. Handmatig op de stitch geselecteerde
@@ -5695,21 +5773,6 @@ def get_snippets(exam_id: str):
             "question_count": opgaven["question_count"]}
 
 
-def _validate_context_titles(contexts: list[dict[str, Any]]) -> None:
-    """Blokkeer afronding zolang een context alleen een technisch voorstel als titel heeft."""
-    for context in contexts:
-        title = str(context.get("title") or "").strip()
-        if (len(title) < 4 or title.lower().startswith((
-            "automatisch contextvoorstel",
-            "context bij vragen",
-            "titel niet beschikbaar",
-            "handmatig geselecteerde context",
-        )) or title.lower() == "context"):
-            raise ValueError(
-                "Geef iedere context een herkenbare inhoudelijke titel voordat je de snippetstap afrondt."
-            )
-
-
 def _record_snippet_learning_feedback(
     exam_id: str,
     evidence: dict[str, Any],
@@ -5773,6 +5836,13 @@ def save_snippets_review(exam_id: str, payload: dict):
             {item["id"] for item in result["contexts"]}, expected_questions)
     except (ValueError, TypeError) as exc:
         raise HTTPException(422, str(exc)) from exc
+    # De titel is brondata uit stap 3, nooit invoer uit de snippetreview.
+    canonical_titles = {
+        str(item["id"]): str(item.get("title") or "").strip()
+        for item in result["contexts"]
+    }
+    for context in context_review["contexts"]:
+        context["title"] = canonical_titles.get(str(context["id"]), "")
     evidence = {**context_review,
                 "confirmed_no_contexts": bool(payload.get("confirmed_no_contexts")),
                 "reviewed_question_numbers": sorted(reviewed_set),
@@ -6524,10 +6594,6 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
         if not payload.get("reviewed"):
             raise HTTPException(422, "Bevestig de verwerking van het erratum.")
     if step_key == "snippets":
-        try:
-            _validate_context_titles(previous.get("contexts", []))
-        except ValueError as exc:
-            raise HTTPException(422, str(exc)) from exc
         if (not previous.get("reviewed_all_questions") or not previous.get("reviewed_all_contexts")
                 or not previous.get("reviewed_all_uitwerk") or not previous.get("reviewed_all_cv")
                 or not previous.get("expected_question_numbers")

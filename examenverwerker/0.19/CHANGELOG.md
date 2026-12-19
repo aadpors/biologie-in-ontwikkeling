@@ -1,3 +1,14 @@
+# Examenverwerker 0.21.10 — contextgroeptitels hergebruiken uit stap 3
+
+## 0.21.10 — vaste contextgroeptitels in definitieve snippets
+
+- Gebruik in fase 8 dezelfde contextgroeptitel als in stap 3: de eerste tekstregel van het bovenste contextdeel binnen de groep.
+- Geef vervolgfragmenten met overlappende vraagnummers dezelfde contextgroeptitel.
+- Verwijder het losse titelveld, de titelvalidatie en technische voorsteltekst uit stap 15. De contexttitel kan daar niet opnieuw worden ingevoerd of overschreven.
+- Houd de controle van de vraagbereiken en de visuele controle van de definitieve snippets behouden.
+- Voeg regressietests toe voor groepstitelhergebruik, de server-side bron van waarheid en de vereenvoudigde snippetinterface.
+- Applicatieversie verhoogd naar 0.21.10.
+
 # Examenverwerker 0.21.9 — herstel contextafbeeldingen en synchronisatie
 
 ## 0.21.9 — contextafbeeldingen en synchronisatieherstel

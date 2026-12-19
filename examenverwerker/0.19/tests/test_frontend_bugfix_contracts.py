@@ -676,6 +676,20 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("result.correctievoorschrift.document?.filename", js)
         self.assertIn("result.cv_aanvulling_document?.filename", js)
 
+    def test_snippet_stage_reuses_step_three_context_titles_without_prompting(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("async function renderSnippetsStage")
+        end = js.index("/* De integrale eindcontrole", start)
+        stage = js[start:end]
+        self.assertIn("${escapeHtml(context.title || 'Context')}", stage)
+        self.assertNotIn("data-context-title", stage)
+        self.assertNotIn("Contexttitel", stage)
+        self.assertNotIn("context.label", stage)
+        self.assertNotIn("Automatisch contextvoorstel", stage)
+        self.assertNotIn("herkenbare inhoudelijke titel", stage)
+        self.assertIn("data-context-from", stage)
+        self.assertIn("data-context-to", stage)
+
     def test_cross_page_context_group_association_is_separate_from_fragment_geometry(self):
         fragments = (
             ROOT / "examenverwerker" / "question_fragments.py"

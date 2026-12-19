@@ -991,16 +991,11 @@ async function renderSnippetsStage() {
     const contextHtml = context => `
       <article class="analysis-card" data-context-card="${escapeHtml(context.id)}">
         <div class="card-heading">
-          <h3>Context · pagina ${context.page_number}</h3>
-          <span class="muted">Voorstel: vraag ${context.suggested_from_question}–${context.to_question}${context.learning_adjusted ? ` · leerfunctie aangepast (${context.learning_correction.examples} eerdere correcties)` : ""}</span>
+          <h3>${escapeHtml(context.title || 'Context')}</h3>
+          <span class="muted">Pagina ${context.page_number} · vragen ${context.from_question}–${context.to_question}</span>
         </div>
         <img class="fragment-image" loading="lazy" src="${escapeHtml(context.url)}" alt="Contextfragment op pagina ${context.page_number}">
-        <p class="analysis-reason">${escapeHtml(context.label)}</p>
         <div class="analysis-fields">
-          <label>Contexttitel
-            <input type="text" maxlength="200" data-context-title="${escapeHtml(context.id)}" value="${escapeHtml(context.title || context.label || '')}" placeholder="Titel van deze context">
-          </label>
-          <p class="muted">Deze titel verschijnt als kop boven de context in de online examenoefenmodule.</p>
           <label>Vanaf vraag
             <input type="number" min="1" max="60" data-context-from="${escapeHtml(context.id)}" value="${context.from_question}">
           </label>
@@ -1118,7 +1113,6 @@ async function renderSnippetsStage() {
     const collect = () => ({
       contexts: result.contexts.map(context => ({
         id: context.id,
-        title: panel.querySelector(`[data-context-title="${CSS.escape(context.id)}"]`)?.value?.trim() || context.label || '',
         from_question: Number(panel.querySelector(`[data-context-from="${CSS.escape(context.id)}"]`)?.value),
         to_question: Number(panel.querySelector(`[data-context-to="${CSS.escape(context.id)}"]`)?.value),
         reviewed: true
@@ -1131,10 +1125,6 @@ async function renderSnippetsStage() {
 
     const validate = () => {
       for (const context of collect().contexts) {
-        if (!context.title || context.title.trim().length < 4
-            || /^(?:automatisch contextvoorstel|context bij vragen|handmatig geselecteerde context|titel niet beschikbaar)/i.test(context.title.trim()) || context.title.trim().toLowerCase() === "context") {
-          return 'Geef iedere context een herkenbare inhoudelijke titel. Deze titel wordt ook online getoond.';
-        }
         if (!Number.isInteger(context.from_question) || !Number.isInteger(context.to_question)
             || context.from_question < 1 || context.to_question < context.from_question
             || context.to_question > 60) {

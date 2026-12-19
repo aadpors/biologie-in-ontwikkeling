@@ -925,15 +925,42 @@ class IntegratedReviewTests(unittest.TestCase):
         self.assertEqual([item["question_number"] for item in result.json()["candidates"]], [1,2,3])
 
 
-    def test_snippets_completion_requires_contentful_context_titles(self):
-        with self.assertRaisesRegex(ValueError, "herkenbare inhoudelijke titel"):
-            main._validate_context_titles([{
-                "title": "Automatisch contextvoorstel — inhoud vóór de eerste vraag op deze pagina"
-            }])
-        with self.assertRaisesRegex(ValueError, "herkenbare inhoudelijke titel"):
-            main._validate_context_titles([{"title": "Context bij vragen 1-4"}])
-        with self.assertRaisesRegex(ValueError, "herkenbare inhoudelijke titel"):
-            main._validate_context_titles([{"title": "Handmatig geselecteerde context"}])
-        main._validate_context_titles([{
-            "title": "Rivierdonderpad in de Leidse grachten"
-        }])
+    def test_context_group_titles_are_inherited_from_step_three(self):
+        selections = [
+            {"id":"later-part","type":"context","top":500,"bottom":600,
+             "question_numbers":[2,3],"context_title":"Tussentitel op vervolgpagina"},
+            {"id":"first-part","type":"context","top":100,"bottom":200,
+             "question_numbers":[1,2],"context_title":"Rivierdonderpad in de Leidse grachten"},
+            {"id":"other-group","type":"context","top":800,"bottom":900,
+             "question_numbers":[4],"context_title":"Broedende kustvogels"},
+        ]
+
+        titles = main._context_group_titles_for_selections(selections)
+
+        # Overlappende vraagnummers vormen één groep; het bovenste fragment
+        # levert de titel, precies zoals het overzicht in stap 3.
+        self.assertEqual(titles["first-part"], "Rivierdonderpad in de Leidse grachten")
+        self.assertEqual(titles["later-part"], "Rivierdonderpad in de Leidse grachten")
+        self.assertEqual(titles["other-group"], "Broedende kustvogels")
+
+    def test_snippet_review_ignores_submitted_title_and_uses_step_three_title(self):
+        exam_id = self.create_exam()
+        canonical = {
+            "contexts":[{"id":"context-1","title":"Titel vastgesteld in stap 3"}],
+            "opgaven":{"questions":[{"question_number":1}],"document":{"sha256":"source-hash"}},
+            "uitwerkbijlage":{"questions":[]},
+            "correctievoorschrift":{"questions":[]},
+            "automatic_contexts":[],
+        }
+        with patch.object(main, "get_snippets", return_value=canonical):
+            response = self.client.post(f"/api/exams/{exam_id}/snippets/review", json={
+                "contexts":[{"id":"context-1","title":"Onjuiste nieuwe titel",
+                             "from_question":1,"to_question":1,"reviewed":True}],
+                "reviewed_question_numbers":[1],
+                "reviewed_uitwerk_numbers":[],
+                "reviewed_cv_numbers":[],
+                "draft":True,
+            })
+
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["contexts"][0]["title"], "Titel vastgesteld in stap 3")

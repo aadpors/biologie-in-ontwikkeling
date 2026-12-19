@@ -305,9 +305,8 @@ def validate_context_review(payload: dict[str, Any], expected_ids: set[str], que
         if not set(range(start, end + 1)).issubset(question_numbers):
             raise ValueError(f"Context {context_id} verwijst naar een niet-bestaand vraagnummer.")
         seen.add(context_id)
-        # Contexttitel is een zelfstandige, bewerkbare metadata-eigenschap.
-        # Gebruik de voorgestelde titel als fallback, maar accepteer nooit
-        # automatisch een titel als inhoudelijke waarheid zonder visuele review.
+        # De API vult de titel na deze bereikcontrole in vanuit de
+        # automatisch vastgestelde contextgroeptitel uit stap 3.
         title = str(item.get("title", "")).strip()
         cleaned.append({"id": context_id, "title": title,
                         "from_question": start, "to_question": end,
