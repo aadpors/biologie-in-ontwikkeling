@@ -227,7 +227,8 @@ const signInSource=html.slice(html.indexOf("async function signInLearner"),html.
 assert.match(signInSource,/functions\.invoke\("bioscope-learner-login",\{body:\{code,pin\}\}\)/,"Learner login must go through the server-side throttling function");
 assert.match(signInSource,/auth\.setSession\(\{access_token:data\.access_token,refresh_token:data\.refresh_token\}\)/,"The learner UI must persist the session issued by the throttled login function");
 assert.doesNotMatch(signInSource,/signInWithPassword/,"Learner login must not bypass the server-side attempt limiter");
-assert.match(signInSource,/if\(error\|\|!data\?\.access_token\|\|!data\?\.refresh_token\)throw new Error\("Leerlingcode of pincode is niet juist\."\)/,"Incorrect code and PIN must produce the same generic UI error to reduce account enumeration");
+assert.match(signInSource,/if\(error\)\{if\(error\.context\?\.status===429\)throw new Error\("Te veel aanmeldpogingen vanaf deze verbinding voor deze leerlingcode\. Probeer over 15 minuten opnieuw\."\);throw new Error\("Leerlingcode of pincode is niet juist\."\);\}/,"The learner UI must distinguish a throttled login from an incorrect PIN without exposing account details");
+assert.match(signInSource,/!data\?\.access_token\|\|!data\?\.refresh_token/,"Login must reject responses without a complete token pair");
 assert.doesNotMatch(signInSource,/error\.message/,"Raw Auth error details must not be shown for learner login failures");
 
 

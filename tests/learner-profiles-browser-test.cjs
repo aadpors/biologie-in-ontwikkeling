@@ -40,6 +40,15 @@ export function createClient() {
       },
       getSession: async () => result({ session: currentUser ? { user: currentUser } : null }),
       getUser: async () => result({ user: currentUser }),
+      setSession: async ({ access_token, refresh_token }) => {
+        const userId = String(access_token || "").replace(/^mock-access:/, "");
+        const user = [...profiles.values()].find(candidate => candidate.id === userId) || null;
+        if (!user || !refresh_token) return { data: { session: null, user: null }, error: { message: "Invalid session" } };
+        currentUser = user;
+        persistMockState();
+        authChangeCallback?.("SIGNED_IN", { user });
+        return result({ session: { access_token, refresh_token, user }, user });
+      },
       signInWithPassword: async ({ email, password }) => {
         const user = userForEmail(email);
         if (!user || user.pin !== password) return { data: { user: null }, error: { message: "Invalid login" } };
@@ -60,6 +69,14 @@ export function createClient() {
           currentUser = user;
           persistMockState();
           return result({ learner_code: code });
+        }
+        if (name === "bioscope-learner-login") {
+          const code = String(body?.code || "").trim().toUpperCase().replace(/\s/g, "");
+          const user = userForEmail(code.toLowerCase() + "@learners.bioscope.invalid");
+          if (!user || user.pin !== body?.pin) {
+            return { data: null, error: { message: "Invalid login", context: { status: 401 } } };
+          }
+          return result({ access_token: "mock-access:" + user.id, refresh_token: "mock-refresh:" + user.id });
         }
         if (name === "bioscope-delete-learner-account") {
           if (!currentUser) return { data: null, error: { message: "No session" } };

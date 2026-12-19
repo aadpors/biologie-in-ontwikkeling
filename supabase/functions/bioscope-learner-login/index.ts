@@ -61,7 +61,8 @@ Deno.serve(async req => {
     const { data: allowed, error: limitError } = await ADMIN.rpc("consume_bioscope_learner_login_slot", {
       p_login_hash: loginHash
     });
-    if (limitError || allowed !== true) {
+    if (limitError) return json({ error: "Inloggen is tijdelijk niet beschikbaar." }, 503, origin);
+    if (allowed !== true) {
       return json({ error: "Te veel onjuiste aanmeldpogingen. Probeer het over 15 minuten opnieuw." }, 429, origin);
     }
 
