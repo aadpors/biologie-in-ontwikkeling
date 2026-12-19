@@ -2,6 +2,20 @@
 
 Laatst bijgewerkt: 19 december 2026
 
+## Live Supabase-uitrol — 19 december 2026
+
+Na expliciet akkoord is de leerlingbackend uitgerold naar het bestaande gehoste Supabase-project `biologie-in-ontwikkeling` (`xhlkjruauimxrjyvqiac`, regio `eu-north-1`). Dit is de bestaande productieomgeving; er is geen aparte testomgeving of betaald project aangemaakt.
+
+- Database-migratie toegepast: `bioscope_learner_profiles`; de remote migratieversie is `20261219100220`. Het GitHub-migratiebestand is hernoemd naar `20261219100220_bioscope_learner_profiles.sql` zodat de lokale bestandsversie overeenkomt met de remote migratiehistorie.
+- Edge Functions `bioscope-learner-accounts`, `bioscope-learner-login` en `bioscope-delete-learner-account` zijn actief uitgerold als versie 1. `verify_jwt=false` is bewust ingesteld omdat registratie/login nog geen gebruikers-JWT hebben en verwijderen de Bearer-token zelf met Auth `getUser()` valideert.
+- De tabellen `public.bioscope_learner_profiles` en `public.bioscope_learner_progress` bestaan, hebben RLS aan en bevatten nog geen leerlingrecords.
+- Gecontroleerd: anon/authenticated kunnen de interne rate-limit-tabellen niet lezen; alleen `service_role` kan de interne rate-limit-RPC's uitvoeren; authenticated kan geen profielrecord invoegen; voortgangstoegang blijft onder de eigen-user RLS-policy.
+- De gebruiker heeft bevestigd dat **Authentication → Rate Limits → Enable IP address forwarding** aanstaat en dat er een Secret API key aanwezig is. De sleutel is niet opgevraagd of gekopieerd.
+- Supabase security/performance issues na de migratie bevatten geen nieuwe bevinding op de leerlingtabellen of login-RPC's. Bestaande meldingen blijven staan voor de docent-oefensettabellen/RPC's en uitgeschakelde bescherming tegen gelekte wachtwoorden; niet gewijzigd in deze release.
+- De drie functies zijn via de Supabase Management API als `ACTIVE` teruggelezen. Een echte HTTP-aanroep naar de endpoints kon vanuit deze uitvoeringsomgeving niet worden gedaan omdat de hostnaam `*.supabase.co` daar niet resolveerde. Daarom is een gehoste registratie-/login-/verwijdertest en echte Auth IP-forwardingmeting nog niet bewezen.
+- De learner-UI en clientintegratie staan nog uitsluitend in draft PR #69. PR #69 is niet gemerged; `main` en GitHub Pages zijn niet aangepast. De nieuwe UI is dus nog niet beschikbaar op de publieke site.
+- De bestaande Postgres-versie is niet geüpgraded.
+
 ## Actuele status
 
 - Ontwikkelbranch: `feature/leerlingprofielen-voortgang`; laatst volledig gevalideerde code-head: `abc53449ee04563e679dc35f6dd98676d39cabb9`.
@@ -14,9 +28,9 @@ Laatst bijgewerkt: 19 december 2026
 - Twee afzonderlijke Auth-sessies voor hetzelfde leerlingprofiel zijn tegen lokale Supabase Auth/PostgREST getest: sessie B leest het antwoord van sessie A, wijzigt dat antwoord en sessie A leest de bijgewerkte cloudwaarde terug. Het zijn twee onafhankelijke tokens en API-sessies, geen fysieke apparaten of hosted omgeving.
 - Offline herstel en accountisolatie blijven aanvullend in Chromium getest: lokaal pending bewaren/herstellen na herladen, reconnect, accountwissel, meerdere leerlingprofielen in dezelfde browser en het voorkomen dat een oudere lokale snapshot een nieuwer cloudantwoord overschrijft.
 - De browserregressietest gebruikt een Supabase-mock voor de UI-lifecycle; database- en Edge Function-tests gebruiken daarnaast een echte, tijdelijke lokale Supabase-stack. Een live multi-device test tegen een gehoste ontwikkelomgeving is niet uitgevoerd.
-- Geen Supabase-migratie of Edge Function op productie uitgevoerd. Geen betaalde Supabase-developmentbranch of apart project aangemaakt. De CI-stack en Edge Runtime worden na tests verwijderd; de tijdelijke secret API key wordt niet in repository of hosted project opgeslagen.
+- Er is op 19 december 2026 met expliciet akkoord één leerlingmigratie en drie leerling-Edge Functions uitgerold naar het bestaande productieproject (zie releaseblok hierboven). Geen betaalde Supabase-developmentbranch of apart project aangemaakt. De tijdelijke lokale CI-secret API key blijft beperkt tot de runner en is niet in repository of hosted project opgeslagen.
 - De lokale Supabase-configuratie gebruikt databasepoort `55432` en shadowpoort `55433`. Voor deze featurebranch loopt validatie via de PR-trigger; de aparte push-trigger is verwijderd om dubbele CI-runs te vermijden.
-- De resterende vrijgavegrens is een bewuste handmatige stap: de projectinstelling **Authentication → Rate Limits → Enable IP address forwarding** aanzetten; controleer daarnaast dat het project een secret API key heeft die via `SUPABASE_SECRET_KEYS.default` aan Edge Functions wordt geïnjecteerd. Een aparte `BIOSCOPE_AUTH_SECRET_KEY`-productiesecret is niet nodig en is alleen voor de lokale CI-test. Daarna moet de wijziging op een gehoste testomgeving worden beoordeeld vóór productie. De projectinstelling is niet gewijzigd en er is geen secret API key door ons aangemaakt of gewijzigd. PR blijft draft.
+- De instelling **Authentication → Rate Limits → Enable IP address forwarding** en de aanwezigheid van de Secret API key zijn door de gebruiker in het dashboard bevestigd. De leerlingmigratie en drie Edge Functions zijn daarna op het bestaande productieproject uitgerold. Nog open: echte HTTP-/browsercontrole van registratie en login vanaf de gehoste omgeving; die is in deze sessie door DNS-netwerkbeperking niet uitgevoerd. PR #69 blijft draft en vereist afzonderlijk akkoord vóór merge.
 
 ## CI- en reviewhistorie
 
@@ -105,8 +119,8 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 - Offline pending-rijen zijn direct accountgebonden lokaal opgeslagen. Writes per vraag worden geserialiseerd; late responses worden na accountwissel genegeerd; herstel verkiest een nieuwere cloudversie boven een oudere pending snapshot. De browsertests simuleren offline/herstel en multi-accountgedrag; echte offline/cross-device tests tegen een gehoste Supabase-omgeving zijn niet uitgevoerd.
 - De registratie- en loginfuncties gebruiken de door infrastructuur aangeleverde `cf-connecting-ip`. Dit moet bij eventuele hosting-/proxywijziging opnieuw worden gecontroleerd; vertrouw nooit rechtstreeks een door de browser aangeleverde `x-forwarded-for`-waarde.
 - De leerlinguitleg is aanwezig vóór registratie: er is geen naam/e-mailadres nodig, de code wordt één keer getoond en zonder leerlingcode én pincode kan het profiel niet worden hersteld. De code heeft een kopieerknop; bij verlies is er geen herstelroute.
-- De volgende technische vrijgavecontrole is een gehoste, geïsoleerde Supabase-testomgeving en echte login vanaf meerdere apparaten/netwerken. Die is bewust niet aangemaakt: alleen de bestaande productieomgeving is beschikbaar en de gebruiker wil geen betaalde testinfrastructuur.
-- **Niet uitvoeren zonder expliciet akkoord:** de productie-instelling voor IP-forwarding wijzigen, productie-migratie toepassen, Edge Functions deployen of PR #69 samenvoegen. Na goedkeuring moeten dit afzonderlijke, gecontroleerde vrijgavestappen zijn.
+- De technische backend is op 19 december 2026 met expliciet akkoord uitgerold naar het bestaande productieproject. Een geïsoleerde Supabase-testomgeving is niet aangemaakt om betaalde infrastructuur te vermijden. Nog nodig is de echte browser-/HTTP-test zodra de learner-UI via PR #69 wordt gepubliceerd.
+- **Niet uitvoeren zonder afzonderlijk akkoord:** PR #69 samenvoegen/publiceren, de Postgres-versie upgraden of verdere productieconfiguratie-/databasemutaties uitvoeren.
 
 ## Voorstel benchmark (nog niet geïmplementeerd)
 
