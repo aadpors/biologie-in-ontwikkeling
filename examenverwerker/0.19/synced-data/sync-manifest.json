@@ -22,9 +22,9 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-      "sha256": "dca499a7bc32d39575b8399742d80d719b52ba7a314acb4c1d6dbf81489711fd",
-      "source_sha256": "dca499a7bc32d39575b8399742d80d719b52ba7a314acb4c1d6dbf81489711fd",
-      "size_bytes": 2167956
+      "sha256": "6bb715f0f73992d03b8c866545ca53abefed6198bbbe7069a3bcb0a88c3b9472",
+      "source_sha256": "6bb715f0f73992d03b8c866545ca53abefed6198bbbe7069a3bcb0a88c3b9472",
+      "size_bytes": 2169693
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/BRONVERMELDING.md",
@@ -33586,15 +33586,15 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/learning/diagnostics.json",
-      "sha256": "da8a890de7b3fd76f176149c23f521085e1a1fa482b0cf86251493e0bd11b498",
-      "source_sha256": "da8a890de7b3fd76f176149c23f521085e1a1fa482b0cf86251493e0bd11b498",
+      "sha256": "889af08d66fb22d906ae6583d9b5a02936eb957844f05153b901cb7a594b5024",
+      "source_sha256": "889af08d66fb22d906ae6583d9b5a02936eb957844f05153b901cb7a594b5024",
       "size_bytes": 2459548
     },
     {
       "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
-      "sha256": "d9ef872dca69f4e0eaff4025129c49b7d28c4df68a43f3bafc264f84d539b746",
-      "source_sha256": "d9ef872dca69f4e0eaff4025129c49b7d28c4df68a43f3bafc264f84d539b746",
-      "size_bytes": 28779132
+      "sha256": "e2737233e99407a655d37c40dab950df94801ebf00bc6c366ecdf2ea0aba5479",
+      "source_sha256": "e2737233e99407a655d37c40dab950df94801ebf00bc6c366ecdf2ea0aba5479",
+      "size_bytes": 28780293
     }
   ],
   "learning_dataset_schema": "2.1",
@@ -33603,9 +33603,9 @@
     "format": "sqlite3+gzip",
     "schema_version": 1,
     "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-    "sha256": "097afcbf66a4d28ba8205668e5349d960f93f98afbaa9a7fbfe5ef8bf741f600",
-    "compressed_sha256": "dca499a7bc32d39575b8399742d80d719b52ba7a314acb4c1d6dbf81489711fd",
-    "size_bytes": 33402880,
-    "compressed_size_bytes": 2167956
+    "sha256": "3ae41b6aa9ed4b28fd1111655010b1f3bdd67197855f4afb79600dea05ebf8f4",
+    "compressed_sha256": "6bb715f0f73992d03b8c866545ca53abefed6198bbbe7069a3bcb0a88c3b9472",
+    "size_bytes": 33406976,
+    "compressed_size_bytes": 2169693
   }
 }
