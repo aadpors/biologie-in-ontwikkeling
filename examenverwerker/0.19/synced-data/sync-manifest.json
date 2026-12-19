@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "file_count": 5432,
+  "file_count": 5431,
   "files": [
     {
       "path": "examenverwerker/0.19/synced-data/BRONVERMELDINGEN.md",
@@ -22,9 +22,9 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-      "sha256": "036d0324e32400236446e88dc42f8408991f0645f33973aca12b614584d1bbfd",
-      "source_sha256": "036d0324e32400236446e88dc42f8408991f0645f33973aca12b614584d1bbfd",
-      "size_bytes": 2072952
+      "sha256": "4c6757ede080a2194a76c870179af4dbc576b30bbad5302cec5fd01fed35d662",
+      "source_sha256": "4c6757ede080a2194a76c870179af4dbc576b30bbad5302cec5fd01fed35d662",
+      "size_bytes": 2073051
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/BRONVERMELDING.md",
@@ -24531,12 +24531,6 @@
       "size_bytes": 72444
     },
     {
-      "path": "examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/opgaven_fragments/question-39-39-page-020.png",
-      "sha256": "0a9d7e2898b80661dc256b0f65a0fc6174f845c46ab545af56c038c6176719e4",
-      "source_sha256": "0a9d7e2898b80661dc256b0f65a0fc6174f845c46ab545af56c038c6176719e4",
-      "size_bytes": 35651
-    },
-    {
       "path": "examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/opgaven_fragments/selected-question-01-faaa8fc68f6f.png",
       "sha256": "5f9722d51104099771c20d7924fcca5d680178399057f66cf506c74b12225720",
       "source_sha256": "5f9722d51104099771c20d7924fcca5d680178399057f66cf506c74b12225720",
@@ -32601,9 +32595,9 @@
     "format": "sqlite3+gzip",
     "schema_version": 1,
     "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-    "sha256": "9f20ab79e9fe04b09fdab428000d6178692a36f0c1569553bdbb15363ab65b42",
-    "compressed_sha256": "036d0324e32400236446e88dc42f8408991f0645f33973aca12b614584d1bbfd",
+    "sha256": "edbeed4d2311e7a3a3e10c45cad58429285a2b613c102e0561e4de0028c3ea9f",
+    "compressed_sha256": "4c6757ede080a2194a76c870179af4dbc576b30bbad5302cec5fd01fed35d662",
     "size_bytes": 31764480,
-    "compressed_size_bytes": 2072952
+    "compressed_size_bytes": 2073051
   }
 }
