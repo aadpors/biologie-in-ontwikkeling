@@ -1,8 +1,15 @@
 """Regressietests voor gerichte vervangingen uit CV-aanvullingen."""
+import tempfile
 import unittest
+from pathlib import Path
+
+from PIL import Image, ImageDraw
 
 from examenverwerker.cv_supplement import (
+    compose_replaced_comment_image,
     extract_replacement_comments,
+    last_comment_heading_line_index,
+    replacement_comment_line_span,
     replace_cv_comment_block,
 )
 
@@ -122,6 +129,77 @@ class CvSupplementReplacementTests(unittest.TestCase):
             "maximumscore 1\nA",
             "Bij vraag 5 moet antwoord A vervangen worden door antwoord B."
         ))
+
+
+    def test_replacement_comment_line_span_excludes_old_text_and_trailing_instructions(self):
+        lines = [
+            "Bij vraag 22 moet",
+            "Opmerking",
+            "Oude opmerking die in het supplement wordt geciteerd.",
+            "vervangen worden door:",
+            "Opmerkingen",
+            "De nieuwe opmerking blijft behouden.",
+            "Ook deze nieuwe opmerking blijft behouden.",
+            "en",
+            "Bij vraag 25 moet ...",
+        ]
+        self.assertEqual(last_comment_heading_line_index(lines), 1)
+        self.assertEqual(replacement_comment_line_span(lines), (4, 6))
+
+    def test_composed_image_keeps_cv_criteria_and_replaces_old_comment_pixels(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            original_path = root / "original.png"
+            supplement_path = root / "supplement.png"
+            output_path = root / "effective.png"
+
+            original = Image.new("RGB", (40, 100), "white")
+            original_draw = ImageDraw.Draw(original)
+            original_draw.rectangle((0, 0, 39, 39), fill="blue")
+            original_draw.rectangle((0, 40, 39, 99), fill="red")
+            original.save(original_path)
+            original.close()
+
+            supplement = Image.new("RGB", (40, 100), "white")
+            supplement_draw = ImageDraw.Draw(supplement)
+            supplement_draw.rectangle((0, 0, 39, 19), fill="yellow")
+            supplement_draw.rectangle((0, 20, 39, 59), fill="green")
+            supplement_draw.rectangle((0, 60, 39, 99), fill="orange")
+            supplement.save(supplement_path)
+            supplement.close()
+
+            self.assertTrue(compose_replaced_comment_image(
+                str(original_path), str(supplement_path),
+                original_cut_y=40,
+                replacement_start_y=20,
+                replacement_end_y=60,
+                output_path=str(output_path),
+                gap=4,
+            ))
+
+            with Image.open(output_path) as merged:
+                self.assertEqual(merged.getpixel((10, 10)), (0, 0, 255))
+                self.assertEqual(merged.getpixel((10, 50)), (0, 128, 0))
+                # De oude rode opmerking en het gele supplementvoorblad
+                # zitten niet in de definitieve samengestelde uitsnede.
+                self.assertNotIn((255, 0, 0), merged.getdata())
+                self.assertNotIn((255, 255, 0), merged.getdata())
+
+    def test_composition_refuses_invalid_crop_boundaries(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            original_path = root / "original.png"
+            supplement_path = root / "supplement.png"
+            output_path = root / "effective.png"
+            Image.new("RGB", (20, 20), "white").save(original_path)
+            Image.new("RGB", (20, 20), "white").save(supplement_path)
+            self.assertFalse(compose_replaced_comment_image(
+                str(original_path), str(supplement_path),
+                original_cut_y=20, replacement_start_y=5,
+                replacement_end_y=10, output_path=str(output_path),
+            ))
+            self.assertFalse(output_path.exists())
+
 
 
 if __name__ == "__main__":
