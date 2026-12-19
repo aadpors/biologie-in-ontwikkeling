@@ -18,40 +18,90 @@ import fitz
 from .question_fragments import _trim_whitespace
 
 def _page_starts_new_context(page: fitz.Page, clip: fitz.Rect, extracted: str) -> bool:
-    """Bepaal of de tekst boven een vraagstart waarschijnlijk een nieuwe contextkop bevat.
+    """Bepaal of de eerste regel van een contextfragment een nieuwe contextkop is.
 
-    Pagina's kunnen midden in een context beginnen. De oude aanpak maakte van
-    iedere pagina met tekst boven een vraag een nieuwe contextgroep, ook wanneer
-    de tekst gewoon doorliep. Hier gebruiken we een voorzichtig typografisch
-    signaal: een korte eerste regel die duidelijk groter is dan de lopende tekst.
-    Dit is uitsluitend een heuristiek; de docent blijft de contexten controleren.
+    Een kop valt niet altijd op door een groter lettertype. In verschillende
+    CE-PDF's staat de kop vetgedrukt in exact dezelfde puntgrootte als de
+    lopende tekst. Daarom beoordelen we naast de grootte ook de typografie van
+    de eerste regel ten opzichte van de overige tekst in het fragment.
     """
     lines = [line.strip() for line in extracted.splitlines() if line.strip()]
     if not lines or len(lines[0]) > 100:
         return False
 
-    # Verzamel lettergroottes in de geselecteerde zone; PyMuPDF levert de
-    # spans met fontinformatie. Niet alle PDF's hebben bruikbare tekstspans.
-    sizes: list[float] = []
-    first_line_size: float | None = None
+    text_lines: list[dict[str, Any]] = []
     data = page.get_text("dict", clip=clip)
     for block in data.get("blocks", []):
         for line in block.get("lines", []):
-            line_text = "".join(span.get("text", "") for span in line.get("spans", [])).strip()
-            line_sizes = [float(span.get("size", 0)) for span in line.get("spans", []) if span.get("text", "").strip()]
-            if not line_sizes:
+            spans = [
+                span for span in line.get("spans", [])
+                if str(span.get("text", "")).strip()
+            ]
+            line_text = "".join(str(span.get("text", "")) for span in spans).strip()
+            if not line_text:
                 continue
-            sizes.extend(line_sizes)
-            if first_line_size is None and line_text:
-                first_line_size = max(line_sizes)
+            sizes = [
+                float(span.get("size", 0))
+                for span in spans
+                if float(span.get("size", 0)) > 0
+            ]
+            if not sizes:
+                continue
+            total_chars = sum(len(str(span.get("text", ""))) for span in spans)
+            bold_chars = 0
+            for span in spans:
+                span_text = str(span.get("text", ""))
+                font_name = str(span.get("font", "")).casefold()
+                try:
+                    flags = int(span.get("flags", 0))
+                except (TypeError, ValueError):
+                    flags = 0
+                if flags & 16 or "bold" in font_name or "demi" in font_name:
+                    bold_chars += len(span_text)
+            bbox = line.get("bbox") or [0, 0, 0, 0]
+            text_lines.append({
+                "text": line_text,
+                "top": float(bbox[1]),
+                "left": float(bbox[0]),
+                "sizes": sizes,
+                "bold_chars": bold_chars,
+                "total_chars": total_chars,
+            })
 
-    if not sizes or first_line_size is None:
+    text_lines.sort(key=lambda item: (item["top"], item["left"]))
+    if not text_lines:
         return False
-    # Mediaan voorkomt dat één opvallend grote kop de referentiegrootte
-    # kunstmatig verhoogt. Een kop moet minimaal 25% groter zijn.
-    body_size = statistics.median(sizes)
-    return first_line_size >= body_size * 1.25
 
+    first = text_lines[0]
+    body_lines = text_lines[1:]
+    body_sizes = [
+        size
+        for line in body_lines
+        for size in line["sizes"]
+    ]
+    first_size = statistics.median(first["sizes"])
+    if body_sizes:
+        body_size = statistics.median(body_sizes)
+        size_signal = first_size >= body_size * 1.25
+    else:
+        size_signal = False
+
+    first_bold_ratio = (
+        first["bold_chars"] / first["total_chars"]
+        if first["total_chars"] else 0.0
+    )
+    body_total_chars = sum(line["total_chars"] for line in body_lines)
+    body_bold_chars = sum(line["bold_chars"] for line in body_lines)
+    body_bold_ratio = (
+        body_bold_chars / body_total_chars
+        if body_total_chars else 0.0
+    )
+    # Een losse, volledig vetgedrukte eerste regel is ook een kop wanneer
+    # de puntgrootte gelijk is aan die van de gewone tekst. De eis dat de
+    # overige contexttekst overwegend niet vet is voorkomt dat een fragment
+    # met uitsluitend vetgedrukte antwoordlabels als nieuwe context geldt.
+    bold_signal = first_bold_ratio >= 0.8 and body_bold_ratio < 0.5
+    return size_signal or bold_signal
 
 
 
