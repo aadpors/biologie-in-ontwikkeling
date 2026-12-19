@@ -371,7 +371,8 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await closedReveal.isDisabled(), false);
     await closedReveal.click();
     assert.equal(await closedCard.locator(".answer-model").isVisible(), true);
-    assert.ok((await closedCard.locator(".answer-model").innerText()).includes("Officieel antwoordmodel"));
+    assert.doesNotMatch(await closedCard.locator(".answer-model").innerText(), /Officieel antwoordmodel/,
+      "Gesloten vragen tonen niet het uitgelezen OCR-antwoordmodel als snippet.");
 
     // The three VWO 2023 t1 closed-answer forms are preserved from the original question images.
     await page.locator("#resetFilters").click();
@@ -763,7 +764,21 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await mcqWithoutExtractedOptions.locator('input[data-choice-radio]').count(), 4,
       "Een meerkeuzevraag zonder uitgelezen opties toont vier letterknoppen en geen tekstveld");
 
-    // Open answers unlock their model answer only after a response is entered.
+    // OCR snippets are restricted to open questions without an appendix and require
+    // both a non-empty response and an explicit click on the reveal button.
+    await page.locator("#resetFilters").click();
+    const mcqSnippetCard = await openQuestionById("havo-2023-t1-q02", "havo", 2023, 1);
+    const mcqSnippetReveal = mcqSnippetCard.locator(".show-model");
+    assert.equal(await mcqSnippetCard.getAttribute("data-type"), "meerkeuze");
+    await mcqSnippetCard.locator("[data-choice-radio]").first().check();
+    assert.equal(await mcqSnippetReveal.isDisabled(), false);
+    assert.equal(await mcqSnippetCard.locator(".answer-model").isVisible(), false,
+      "Het OCR-antwoord blijft verborgen totdat op de knop wordt geklikt.");
+    await mcqSnippetReveal.click();
+    assert.equal(await mcqSnippetCard.locator(".answer-model").isVisible(), true);
+    assert.doesNotMatch(await mcqSnippetCard.locator(".answer-model").innerText(), /Officieel antwoordmodel/,
+      "Meerkeuzevragen tonen geen OCR-antwoord als snippet.");
+
     await page.locator("#resetFilters").click();
     await page.locator("#questionType").selectOption("open");
     const openGroupIndex = await page.evaluate(() =>
@@ -774,11 +789,16 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     const openId = await openCard.getAttribute("data-question-id");
     const reveal = openCard.locator(".show-model");
     assert.equal(await reveal.isDisabled(), true);
+    assert.equal(await openCard.locator(".answer-model").isVisible(), false,
+      "Een leeg antwoordvak toont het antwoordmodel niet.");
     await openCard.locator("textarea[data-response]").fill("Mijn uitgewerkte antwoord.");
     assert.equal(await reveal.isDisabled(), false);
+    assert.equal(await openCard.locator(".answer-model").isVisible(), false,
+      "Alleen invullen ontgrendelt de knop; het antwoordmodel verschijnt nog niet.");
     await reveal.click();
     assert.equal(await openCard.locator(".answer-model").isVisible(), true);
-    assert.ok(await openCard.locator(".answer-model").innerText());
+    assert.match(await openCard.locator(".answer-model").innerText(), /Officieel antwoordmodel/,
+      "Een open vraag zonder uitwerkbijlage toont het OCR-snippet na een klik.");
     await page.reload({ waitUntil: "domcontentloaded" });
     await waitForDataset();
     await page.locator("#groupDots .context-dot").nth(openGroupIndex).click();
@@ -786,7 +806,25 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await restoredOpen.locator("textarea[data-response]").inputValue(), "Mijn uitgewerkte antwoord.");
     assert.equal(await restoredOpen.locator(".answer-model").isVisible(), true);
 
-    progress("Opslag en feedback voor meerkeuze/open vragen gecontroleerd.");
+    // An open question from an exam with a full answer appendix must never expose
+    // its OCR text snippet; the appendix itself remains available as a source PDF.
+    const appendixExam = sourceDataset.exams.find(exam => exam.examId === "havo-2025-t1");
+    assert.ok(appendixExam?.sourceDocuments?.some(document => document.type === "uitwerkbijlage"),
+      "HAVO 2025-I moet een officiële uitwerkbijlage hebben.");
+    const appendixQuestionData = sourceDataset.questions.find(question => question.id === "havo-2025-t1-q02");
+    assert.equal(appendixQuestionData?.interactionType, "open");
+    assert.ok(appendixQuestionData?.answerText, "De appendixtest moet een OCR-antwoordtekst gebruiken.");
+    const appendixCard = await openQuestionById("havo-2025-t1-q02", "havo", 2025, 1);
+    const appendixReveal = appendixCard.locator(".show-model");
+    await appendixCard.locator("textarea[data-response]").fill("Mijn antwoord bij een vraag met uitwerkbijlage.");
+    assert.equal(await appendixReveal.isDisabled(), false);
+    await appendixReveal.click();
+    assert.equal(await appendixCard.locator(".answer-model").isVisible(), true);
+    const appendixModelText = await appendixCard.locator(".answer-model").innerText();
+    assert.doesNotMatch(appendixModelText, /Officieel antwoordmodel|zeearend is op eigen kracht/,
+      "Bij een vraag met uitwerkbijlage mag de OCR-antwoordtekst niet als snippet verschijnen.");
+
+    progress("OCR-antwoordmodel, voorwaarden en opslag voor open/gesloten/meerkeuzevragen gecontroleerd.");
 
     // Original examination documents, correction models, supplements and appendices remain available.
     const examLink = restoredOpen.locator('.question-source a[href*=".pdf"]').first();
