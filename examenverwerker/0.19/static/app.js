@@ -682,6 +682,7 @@ async function renderCvSupplementStage() {
             ${fragment.score_override_eligible ? `<option value="score_override" ${decision.action==='score_override'?'selected':''}>Onvoorwaardelijke scorecorrectie toepassen</option>` : ''}
             <option value="negeren" ${decision.action==='negeren'?'selected':''}>Niet verwerken</option>
           </select></label>
+          <p class="muted" data-supplement-help="${escapeHtml(fragment.selection_id)}"></p>
           <details class="analysis-text"><summary>Herkenbare tekst uit dit fragment</summary><pre>${escapeHtml(fragment.extracted_text || 'Geen selecteerbare tekstlaag; beoordeel de afbeelding.')}</pre></details>
           <label class="review-warning"><input type="checkbox" data-supplement-reviewed="${escapeHtml(fragment.selection_id)}" ${decision.reviewed?'checked':''}> Ik heb dit fragment en de verwerkingskeuze gecontroleerd.</label>
         </article>`;
@@ -692,6 +693,33 @@ async function renderCvSupplementStage() {
     const checks = [...panel.querySelectorAll('[data-supplement-reviewed]')];
     const refresh = () => { $('#completeSupplement').disabled = checks.some(input => !input.checked); };
     checks.forEach(input => input.addEventListener('change', refresh));
+    const actionHelp = action => {
+      if (action === 'vervangen') {
+        return 'De bestaande Opmerking(en)-sectie wordt uit het definitieve CV-fragment geknipt en vervangen door de nieuwe opmerkingen. De beoordelingscriteria en scorepunten erboven blijven behouden. Als de beeldgrenzen niet veilig vast te stellen zijn, blijft de aanvulling apart zichtbaar voor controle.';
+      }
+      if (action === 'toevoegen') {
+        return 'De nieuwe tekst wordt als aanvullende informatie bij het bestaande CV getoond; de oorspronkelijke tekst blijft staan.';
+      }
+      if (action === 'handmatig') {
+        return 'De aanvulling wordt apart getoond. Beoordeel in de antwoordstap hoe deze inhoud moet worden verwerkt.';
+      }
+      if (action === 'negeren') {
+        return 'Dit fragment wordt niet opgenomen in de definitieve CV-snippets.';
+      }
+      if (action === 'score_override') {
+        return 'De expliciete scorecorrectie wordt als afzonderlijke regel verwerkt; de antwoordcriteria worden niet vervangen.';
+      }
+      return 'Kies hoe dit fragment in het definitieve correctievoorschrift moet worden verwerkt.';
+    };
+    const updateActionHelp = card => {
+      const action = card.querySelector('[data-supplement-action]').value;
+      const help = card.querySelector('[data-supplement-help]');
+      if (help) help.textContent = actionHelp(action);
+    };
+    cards.forEach(card => {
+      updateActionHelp(card);
+      card.querySelector('[data-supplement-action]').addEventListener('change', () => updateActionHelp(card));
+    });
     refresh();
     const collect = () => cards.map(card => ({
       selection_id: card.dataset.supplementFragment,
@@ -742,7 +770,11 @@ async function renderAnswersStage() {
   try {
     const result = await api(`/api/exams/${state.examId}/answers`);
     panel.innerHTML = `<p class="eyebrow">FASE 6 · ANTWOORDEN HERKENNEN</p><h2>Antwoorden controleren</h2><p class="lead">Per vraag staat het bijbehorende fragment uit het correctievoorschrift. Herkende meerkeuzeletters en gesloten antwoorden zijn voorstellen. Controleer de bronafbeelding en corrigeer de antwoordtekst waar nodig.</p><div class="notice">${result.question_count} CV-fragmenten · lage zekerheid betekent dat de tekst handmatig moet worden nagekeken.</div>
-      ${result.questions.map(q => `<article class="analysis-card" data-answer-card="${q.question_number}"><div class="card-heading"><h3>Vraag ${q.question_number}</h3><span class="status-pill">${escapeHtml(q.confidence)} zekerheid</span></div><p class="analysis-reason">${escapeHtml(q.reason)} · Maximumscore CV: ${q.cv_max_points ?? 'onbekend'} · Opgaven: ${q.opgaven_max_points ?? 'onbekend'}${q.points_reason ? ' · ' + escapeHtml(q.points_reason) : ''}${q.points_match===false?' · SCORES VERSCHILLEN':''}</p>${q.score_override ? `<div class="notice">Officiële scorecorrectie: vraag ${q.question_number} krijgt altijd ${q.score_override.score_points} scorepunten, ongeacht of en welk antwoord is gegeven. Deze correctie is bevestigd vanuit het aangeleverde bronbestand.</div>` : ''}${q.segments.map(seg=>`<img class="fragment-image" loading="lazy" alt="Correctievoorschrift vraag ${q.question_number}" src="${escapeHtml(seg.url)}">`).join('')}${(q.supplement_fragments||[]).map(fragment=>`<div class="notice">CV-aanvulling · ${escapeHtml(fragment.action)}</div>${(fragment.urls||[]).map(url=>`<img class="fragment-image" loading="lazy" alt="CV-aanvulling bij vraag ${q.question_number}" src="${escapeHtml(url)}">`).join('')}`).join('')}<div class="analysis-fields"><label>Antwoordvorm<select data-answer-kind="${q.question_number}"><option value="meerkeuze" ${q.answer_kind==='meerkeuze'?'selected':''}>Meerkeuze</option><option value="gesloten" ${q.answer_kind==='gesloten'?'selected':''}>Gesloten antwoord</option><option value="open" ${q.answer_kind==='open'?'selected':''}>Open antwoord / beoordelingscriteria</option><option value="handmatig" ${q.answer_kind==='handmatig'?'selected':''}>Handmatig bepalen</option></select></label></div><label class="answer-text-field">Antwoord of beoordelingscriteria<textarea class="answer-textarea" rows="2" data-answer-text="${q.question_number}">${escapeHtml(q.answer_text)}</textarea></label><label class="review-warning"><input type="checkbox" data-answer-reviewed="${q.question_number}" ${q.reviewed?'checked':''}> Ik heb het antwoord van vraag ${q.question_number} aan de hand van het CV-fragment gecontroleerd.</label></article>`).join('')}
+      ${result.questions.map(q => `<article class="analysis-card" data-answer-card="${q.question_number}"><div class="card-heading"><h3>Vraag ${q.question_number}</h3><span class="status-pill">${escapeHtml(q.confidence)} zekerheid</span></div><p class="analysis-reason">${escapeHtml(q.reason)} · Maximumscore CV: ${q.cv_max_points ?? 'onbekend'} · Opgaven: ${q.opgaven_max_points ?? 'onbekend'}${q.points_reason ? ' · ' + escapeHtml(q.points_reason) : ''}${q.points_match===false?' · SCORES VERSCHILLEN':''}</p>${q.score_override ? `<div class="notice">Officiële scorecorrectie: vraag ${q.question_number} krijgt altijd ${q.score_override.score_points} scorepunten, ongeacht of en welk antwoord is gegeven. Deze correctie is bevestigd vanuit het aangeleverde bronbestand.</div>` : ''}${q.segments.map(seg=>`<img class="fragment-image" loading="lazy" alt="Correctievoorschrift vraag ${q.question_number}" src="${escapeHtml(seg.url)}">`).join('')}${(q.supplement_fragments||[]).map(fragment=>`
+            <div class="notice">CV-aanvulling · ${escapeHtml(fragment.action)}${fragment.visually_replaced ? ' · opmerkingen visueel vervangen in het CV-fragment' : ''}</div>
+            ${fragment.merge_failed ? '<p class="form-error">De afbeelding kon niet veilig worden samengevoegd. Het oorspronkelijke CV-fragment en de aanvulling blijven daarom apart zichtbaar.</p>' : ''}
+            ${(fragment.urls||[]).map(url=>`<img class="fragment-image" loading="lazy" alt="CV-aanvulling bij vraag ${q.question_number}" src="${escapeHtml(url)}">`).join('')}
+          `).join('')}<div class="analysis-fields"><label>Antwoordvorm<select data-answer-kind="${q.question_number}"><option value="meerkeuze" ${q.answer_kind==='meerkeuze'?'selected':''}>Meerkeuze</option><option value="gesloten" ${q.answer_kind==='gesloten'?'selected':''}>Gesloten antwoord</option><option value="open" ${q.answer_kind==='open'?'selected':''}>Open antwoord / beoordelingscriteria</option><option value="handmatig" ${q.answer_kind==='handmatig'?'selected':''}>Handmatig bepalen</option></select></label></div><label class="answer-text-field">Antwoord of beoordelingscriteria<textarea class="answer-textarea" rows="2" data-answer-text="${q.question_number}">${escapeHtml(q.answer_text)}</textarea></label><label class="review-warning"><input type="checkbox" data-answer-reviewed="${q.question_number}" ${q.reviewed?'checked':''}> Ik heb het antwoord van vraag ${q.question_number} aan de hand van het CV-fragment gecontroleerd.</label></article>`).join('')}
       <div class="review-actions"><button class="primary" id="saveAnswers" type="button">Controle opslaan</button><button class="primary" id="completeAnswers" type="button" disabled>Antwoorden goedkeuren en doorgaan</button></div><p id="answersMessage" class="form-error" role="status"></p>`;
     const cards=[...document.querySelectorAll('[data-answer-card]')];
       prepareStageApproval(panel);
@@ -1097,6 +1129,7 @@ async function renderSnippetsStage() {
           <article class="analysis-card">
             <h3>CV-aanvulling · vraag ${fragment.question_numbers.join(', ')}</h3>
             <p class="analysis-reason">${escapeHtml(fragment.action)} · gecontroleerde uitsnede</p>
+            ${fragment.merge_failed ? '<p class="form-error">De oude opmerking kon niet veilig uit het bestaande CV-fragment worden verwijderd. De originele uitsnede en de aanvulling blijven afzonderlijk beschikbaar.</p>' : ''}
             ${(fragment.urls || []).map(url => `<img class="fragment-image" loading="lazy" src="${escapeHtml(url)}" alt="Afzonderlijke uitsnede uit de CV-aanvulling">`).join('')}
           </article>`).join('')}
         ${(result.cv_aanvulling?.snippets || []).length ? '' : '<p class="muted">Geen beoordeelde fragmenten uit een afzonderlijke CV-aanvulling.</p>'}
