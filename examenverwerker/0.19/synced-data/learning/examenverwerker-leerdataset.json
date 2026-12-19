@@ -261637,7 +261637,405 @@
       ],
       "steps": {
         "antwoorden": {
-          "status": "pending"
+          "status": "complete",
+          "evidence": {
+            "questions": [
+              {
+                "question_number": 1,
+                "answer_kind": "open",
+                "answer_text": "•   hypofyse/adenohypofyse / hypofyse voorkwab                         1\n•   hypothalamus                                                    1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 2,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 3,
+                "answer_kind": "gesloten",
+                "answer_text": "1   diploïd\n2   diploïd\n3   haploïd\n4   haploïd\nindien vier nummers correct                                           2\nindien drie nummers correct                                           1\nindien minder dan drie nummers correct                                 0",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 4,
+                "answer_kind": "gesloten",
+                "answer_text": "1. wel\n2. niet\n3. niet",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 5,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat MIS verteerd wordt (in het\nspijsverteringsstelsel) / niet in zijn geheel kan worden opgenomen (in het\nintern milieu).",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 6,
+                "answer_kind": "open",
+                "answer_text": "P   retinolzuur\nQ BMS\nR  retinolzuurreceptor\nS  RNA-polymerase\nindien vier nummers correct                                           2\nindien drie of twee nummers correct                                     1\nindien minder dan twee nummers correct                                0",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 7,
+                "answer_kind": "gesloten",
+                "answer_text": "1. niet\n2. niet\n3. niet",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 8,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist gevolg:\n  Er is minder sneeuw waardoor planten makkelijker te bereiken zijn.\n  Het groeiseizoen voor de planten is langer.\n  De groei van planten is sneller.\nper juist gevolg van temperatuurstijging op Spitsbergen dat de hoeveelheid\nvoedsel voor ganzen positief beïnvloedt                                 1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 9,
+                "answer_kind": "open",
+                "answer_text": "consument (van de eerste orde)\nOpmerking\nAan het antwoord planteneters/herbivoren/heterotrofen geen scorepunt\ntoekennen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 10,
+                "answer_kind": "gesloten",
+                "answer_text": "1. niet\n2. wel\n3. wel",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 11,
+                "answer_kind": "open",
+                "answer_text": "voorbeeld van een juist antwoord:\nVerdeel aquaria met water uit de meertjes op Spitsbergen in twee groepen.\nDe ene groep krijgt water zonder Daphnia en de andere groep water met\nDaphnia. Houd de overige omstandigheden gelijk aan die op Spitsbergen.\nVergelijk na enkele weken de algengroei. Als er minder algengroei is in de\naquaria met Daphnia, is de hypothese juist.\n•   voor het gebruik van twee (groepen) watermonsters: één met en één\nzonder Daphnia, (beide) onder omstandigheden zoals op Spitsbergen     1\n•   voor een resultaat: minder algengroei in aanwezigheid van Daphnia /\nalgenbloei in afwezigheid van Daphnia                               1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 12,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 13,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist voordeel van trekken:\n   Zij worden minder vaak blootgesteld aan ziekteverwekkers.\n  Ganzen die trekken hoeven minder te investeren in de activiteit van het\nafweersysteem.\n  Ze zijn minder vaak ziek.\nvoorbeelden van een juist nadeel van trekken:\n  De tocht naar de overwinteringsgebieden voor (jonge) ganzen is\nrisicovol zodat een aantal ganzen onderweg zal sterven.\n  Het trekken kost veel energie (die dan niet in eigen groei/jongen\ngeïnvesteerd kan worden).\n  Ganzen die trekken missen de grote hoeveelheden voedsel in\nlandbouwgebieden in het overwinteringsgebied.\n•   voor een juist voordeel van trekken voor de ganzen                    1\n•   voor een juist nadeel van trekken voor de ganzen                      1\nOpmerking\nAls de kandidaat als nadeel van trekken noemt dat het immuunsysteem\nminder actief is, hieraan geen scorepunt toekennen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 14,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   (CO-vergiftiging) leidt tot een afname van het zuurstoftransport          1\n•  (om hiervoor te compenseren) de hoeveelheid bloed die moet worden\nrondgepompt moet toenemen / het hartminuutvolume moet toenemen     1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 15,
+                "answer_kind": "open",
+                "answer_text": "Δc / dc / (een beschrijving van het) concentratieverschil (van zuurstof)\nOpmerking\n c\nAan het antwoord concentratiegradiënt of    geen scorepunt toekennen.\n x",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 16,
+                "answer_kind": "open",
+                "answer_text": "•   lager                                                           1\n•   voor een verklaring waaruit blijkt dat (bij CO-vergiftiging) zuurstof aan\nhemoglobine gebonden blijft / zuurstof bij bloedarmoede (bij lage pO2)\nwel loskomt van hemoglobine                                       1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 17,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n   1: minder activiteit Na-K-pompen\n2: impulsgeleiding is geremd\n   1: motoreiwitten die blaasjes met neurotransmitters verplaatsen\nwerken niet meer\n2: verminderde impulsoverdracht\n•   voor een juist gevolg op moleculair niveau bij 1                        1\n•   voor een juist gevolg daarvan op cellulair niveau bij 2                   1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 18,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n   voor:  GAC CAC ATC\nna:   GAC CAA ATC\n  GAC CAC ATC\nGAC CAG ATC\n•   voor de juiste sequentie vóór verandering: GAC CAC ATC               1\n•   voor het juist noteren van een mutatie waarbij een triplet ontstaat dat\ncodeert voor glutamine                                            1\nOpmerking\nAls de kandidaat, in plaats van de DNA-sequenties, de mRNA-sequenties\nweergeeft en daarbij de mutatie juist aangeeft, alleen het tweede\nscorepunt toekennen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 19,
+                "answer_kind": "open",
+                "answer_text": "(diagram) 3",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 20,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   de plantenresten werden afgesloten van zuurstof                      1\n•   (waardoor) reducenten ze niet of nauwelijks konden afbreken / er geen\naerobe dissimilatie kon optreden                                    1\nOpmerkingen\n   Als de kandidaat alleen aangeeft dat plantenresten niet afgebroken\nwerden, het tweede scorepunt niet toekennen.\n   Als de kandidaat aangeeft dat er geen of minder rotting kon optreden,\nhet tweede scorepunt toekennen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 21,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat (er een epigenetische oorzaak is als) de\nactiviteit/expressie van genen (die betrokken zijn bij de vorming van\nhuidmondjes) verandert.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 22,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   er genetische variatie is in huidmondjesdichtheid                      1\n•   individuen met een hogere huidmondjesdichtheid een selectievoordeel\n/ hogere fitness hebben                                            1\nOpmerkingen\n   Als de kandidaat antwoordt dat door mutatie en/of recombinatie\nverschillen ontstaan in huidmondjesdichtheid, het eerste scorepunt\ntoekennen.\n   Als de kandidaat, in plaats van de huidmondjesdichtheid, het aantal\nhuidmondjes noemt, dit niet fout rekenen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 23,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 24,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 25,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van juiste redenen:\n   het watertransport / (regulatie van) verdamping\n  opname van CO2\n  opname van zuurstof (’s nachts)\n   afgifte van zuurstof\nper juiste reden                                                      1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 26,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat er (bij een lagere CO2-concentratie)\nminder broeikasgas is / dat er minder warmte wordt vastgehouden in de\ndampkring / dat de dampkring minder broeikaseffect veroorzaakt.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 27,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   er door de pest(epidemie) minder landbouw was                       1\n•   (waardoor) de voormalige akkers/weiden in bos veranderden            1\n•   (waardoor) meer CO2 door de vegetatie werd vastgelegd                1\nOpmerkingen\n   Als de kandidaat antwoordt dat er minder bos werd gekapt, het eerste\nscorepunt toekennen.\n   Als de kandidaat antwoordt dat er minder hout werd verstookt, het\nderde scorepunt toekennen.",
+                "cv_max_points": 3,
+                "opgaven_max_points": 3,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 28,
+                "answer_kind": "open",
+                "answer_text": "•   voor een toelichting waaruit blijkt dat baby 1 PKU heeft omdat er\nophoping van Phe/fenylalanine is                                    1\n•   voor een verklaring waaruit blijkt dat er voldoende tyrosine aanwezig is\nin (borst)voeding                                                 1\nOpmerking\nAls de kandidaat antwoordt dat aminozuren van de moeder / via de\nplacenta zijn overgedragen, het tweede scorepunt toekennen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 29,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 30,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D\n\nAanvulling: Op pagina 10, bij vraag 30, moeten naast antwoord D ook voor antwoord B twee\nscorepunten worden toegekend.\n\nToelichting:\nDoor de inleiding bij vraag 33 waarin wordt vermeld dat fenylalanine ontbreekt in het\nstrenge dieet van PKU-patiënten, kan er bij de kandidaat verwarring zijn ontstaan over\nhet essentieel zijn van het aminozuur fenylalanine bij PKU-patiënten. De kandidaat zou\ndan bij vraag 30 voor alternatief B kiezen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 31,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•    (bij de BH4-vorm) de verlaagde concentratie BH4 leidt tot een\nverminderde productie van dopamine (uit tyrosine)                     1\n•   waardoor de afgifte van prolactine minder/niet geremd wordt /\nwaardoor de productie van prolactine hoger is (dan bij de klassieke\nvorm)                                                           1\nOpmerking\nHet tweede scorepunt alleen toekennen als dit deel van de uitleg een\nlogisch gevolg is van het deel voor het eerste scorepunt.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 32,
+                "answer_kind": "gesloten",
+                "answer_text": "1. wel\n2. wel\n3. wel",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 33,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat door (de overmaat aan) andere grote\nneutrale aminozuren de opname van fenylalanine (in de hersenen) wordt\ngeremd.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 34,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   de ouders van Tom heterozygoot zijn                                1\n2\n•  (Tom zelf geen PKU heeft en dus) de kans dat hij heterozygoot is,    is    1\n3",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 35,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n1\n  q2=     q = 0,00745; p = 0,99255\n18.000\n2pq    0,014796\nDe kans op drager:    2     =         = 0,014797                         p  2pq   0,99994\n 1,5%\n1\n  q2=       dus q = 0,0075 en p = 0,9925\n18.000\nDe kans dat ze drager is, is 2pq = 0,0149 dus 1,5%\n•   voor het juist berekenen van q = 0,0075 en p = 0,9925 of nauwkeuriger    1\n•   voor het juist berekenen van de kans als percentage in één decimaal\n2pq\nmet    2        of met 2pq                                           1            p  2pq",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 36,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 37,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 38,
+                "answer_kind": "gesloten",
+                "answer_text": "1. wel\n2. wel\n3. niet",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 39,
+                "answer_kind": "gesloten",
+                "answer_text": "1. juist\n2. onjuist\n3. juist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              }
+            ],
+            "reviewed_count": 39,
+            "reviewed_all_questions": true,
+            "cv_sha256": "a3a0c554df9aed7c3f0760729443578426fbd21b46d28925c192a9655fb187eb",
+            "reviewed": true
+          }
         },
         "cv_aanvulling": {
           "status": "complete",
@@ -284954,8 +285352,9 @@
           }
         }
       },
-      "reviewed_step_count": 11,
+      "reviewed_step_count": 12,
       "reviewed_steps": [
+        "antwoorden",
         "cv_aanvulling",
         "cv_fragments",
         "cv_starts",
