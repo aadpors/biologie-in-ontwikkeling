@@ -399,7 +399,7 @@ function answerSnippetPath(q){
  return "./exam-snippets/cv-"+level+year+"t"+q.period+"-open-"+Number(q.number)+".jpg";
 }
 function hasAnswerAmendment(q){
- return /aanvulling/i.test(q.answerText||"")&&(q.sourceDocuments||[]).some(doc=>doc.type==="aanvulling_correctievoorschrift");
+ return /\baanvulling(?:\s*\([^)]*\))?\s*:/i.test(q.answerText||"")&&(q.sourceDocuments||[]).some(doc=>doc.type==="aanvulling_correctievoorschrift");
 }
 function answerAmendmentSnippetPath(q){
  return answerSnippetPath(q).replace(/\.jpg$/,"-amendment.jpg");
