@@ -392,9 +392,7 @@ class CvSupplementReplacementTests(unittest.TestCase):
             original.save(original_path)
             original.close()
 
-            supplement = Image.new("RGB", (40, 100), "white")
-            ImageDraw.Draw(supplement).rectangle((0, 0, 39, 19), fill="yellow")
-            ImageDraw.Draw(supplement).rectangle((0, 20, 39, 99), fill="green")
+            supplement = Image.new("RGB", (40, 100), "green")
             supplement.save(supplement_path)
             supplement.close()
 
