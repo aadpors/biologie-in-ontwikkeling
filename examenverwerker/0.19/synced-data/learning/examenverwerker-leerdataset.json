@@ -104912,6 +104912,9 @@
         "metadata_draft": {
           "status": "pending"
         },
+        "opgaven_fragments": {
+          "status": "pending"
+        },
         "opgaven_starts": {
           "status": "complete",
           "evidence": {
