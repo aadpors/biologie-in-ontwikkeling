@@ -128,7 +128,9 @@ async function installMock(page) {
     await installMock(teacher);
     await teacher.goto("http://127.0.0.1:8000/toetsen.html", { waitUntil: "networkidle" });
     await teacher.locator("#teacher-view").waitFor({ state: "visible" });
-    await teacher.locator("#source-count").filter({ hasText: "691 vragen" }).waitFor({ state: "visible" });
+    const currentDataset = JSON.parse(fs.readFileSync("exam-data/bioscope-examenoefenen.json", "utf8"));
+    const expectedSourceCount = currentDataset.totals.questionCount + " vragen";
+    await teacher.locator("#source-count").filter({ hasText: expectedSourceCount }).waitFor({ state: "visible" });
     assert.equal(await teacher.locator("#login-panel").isVisible(), false, "Docentlogin moet verdwijnen na aanmelding");
     assert.ok(await teacher.locator("#filter-end option").count() > 1, "Eindtermfilter moet worden gevuld");
     const firstGroup = teacher.locator("#question-groups .group").first();
