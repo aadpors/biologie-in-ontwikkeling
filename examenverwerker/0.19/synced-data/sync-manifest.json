@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "file_count": 5428,
+  "file_count": 5432,
   "files": [
     {
       "path": "examenverwerker/0.19/synced-data/BRONVERMELDINGEN.md",
@@ -24511,6 +24511,30 @@
       "sha256": "7d2d8f7d0743278e009f9de68655521be9432645a7802c776e822db43fd771ec",
       "source_sha256": "7d2d8f7d0743278e009f9de68655521be9432645a7802c776e822db43fd771ec",
       "size_bytes": 47924
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/opgaven_fragments/question-36-36-page-020.png",
+      "sha256": "cc363ee76159d75d3832dc90733e7336ed91ab9650299e5e436ae1a85bd590c2",
+      "source_sha256": "cc363ee76159d75d3832dc90733e7336ed91ab9650299e5e436ae1a85bd590c2",
+      "size_bytes": 57495
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/opgaven_fragments/question-37-37-page-020.png",
+      "sha256": "b0bd6eb9dc085159c5cbbde7f9da191ca65071c350969be54c239763e3469997",
+      "source_sha256": "b0bd6eb9dc085159c5cbbde7f9da191ca65071c350969be54c239763e3469997",
+      "size_bytes": 41180
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/opgaven_fragments/question-38-38-page-020.png",
+      "sha256": "302ce4c56c428dbda2244e930eb747e8b0dba176e529bc2cff8abedea57d7134",
+      "source_sha256": "302ce4c56c428dbda2244e930eb747e8b0dba176e529bc2cff8abedea57d7134",
+      "size_bytes": 72444
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/opgaven_fragments/question-39-39-page-020.png",
+      "sha256": "0a9d7e2898b80661dc256b0f65a0fc6174f845c46ab545af56c038c6176719e4",
+      "source_sha256": "0a9d7e2898b80661dc256b0f65a0fc6174f845c46ab545af56c038c6176719e4",
+      "size_bytes": 35651
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/d1d5775d212505481244/derived/opgaven_fragments/selected-question-01-faaa8fc68f6f.png",
