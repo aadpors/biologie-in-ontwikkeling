@@ -5755,6 +5755,8 @@ def get_snippets(exam_id: str):
     # opgenomen: de crop is dezelfde gecontroleerde uitsnede als in stap 9/10.
     supplement_snippets = []
     supplement_document = None
+    merged_numbers: set[int] = set()
+    merge_failed_numbers: set[int] = set()
     has_supplement = any(
         exam["metadata"].get("document_types", {}).get(doc["filename"]) == "aanvulling_correctievoorschrift"
         or doc.get("metadata", {}).get("document_type") == "aanvulling_correctievoorschrift"
@@ -5809,7 +5811,11 @@ def get_snippets(exam_id: str):
     return {"contexts": contexts["contexts"], "context_count": contexts["context_count"],
             "automatic_contexts": automatic_contexts,
             "opgaven": opgaven, "uitwerkbijlage": uitwerk, "correctievoorschrift": cv,
-            "cv_aanvulling": {"snippets": supplement_snippets},
+            "cv_aanvulling": {
+                "snippets": supplement_snippets,
+                "visually_merged_question_numbers": sorted(merged_numbers),
+                "merge_failed_question_numbers": sorted(merge_failed_numbers),
+            },
             "cv_aanvulling_document": supplement_document,
             "question_count": opgaven["question_count"]}
 
