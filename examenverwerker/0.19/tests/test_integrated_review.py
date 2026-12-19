@@ -127,20 +127,22 @@ class IntegratedReviewTests(unittest.TestCase):
                 "reviewed":True,
             }]
         }
-        detected = {
-            "questions":[{
-                "question_number":1,
-                "answer_text":"maximumscore 1\\nHet juiste antwoord noemen.\\nOpmerking\\nDe oude opmerking.",
-                "answer_kind":"open",
-                "confidence":"hoog",
-                "reason":"CV-tekst herkend.",
-                "cv_max_points":1,
-                "opgaven_max_points":1,
-                "points_match":True,
-                "reviewed":False,
-            }],
-            "document":{"sha256":"cv-hash"},
-        }
+        def analyse_with_current_cv_images(fragments, _analysis):
+            return {
+                "questions":[{
+                    "question_number":1,
+                    "answer_text":"maximumscore 1\\nHet juiste antwoord noemen.\\nOpmerking\\nDe oude opmerking.",
+                    "answer_kind":"open",
+                    "confidence":"hoog",
+                    "reason":"CV-tekst herkend.",
+                    "cv_max_points":1,
+                    "opgaven_max_points":1,
+                    "points_match":True,
+                    "reviewed":False,
+                    "segments":fragments["questions"][0]["segments"],
+                }],
+                "document":{"sha256":"cv-hash"},
+            }
 
         def compose(_exam_id, questions, _supplement_fragments):
             questions[0]["segments"] = [{
@@ -154,7 +156,7 @@ class IntegratedReviewTests(unittest.TestCase):
             patch.object(main, "get_question_analysis", return_value={"questions":[]}),
             patch.object(main, "get_cv_supplement", return_value=supplement),
             patch.object(main, "_apply_cv_comment_image_replacements", side_effect=compose),
-            patch.object(main, "analyse_answers", return_value=detected),
+            patch.object(main, "analyse_answers", side_effect=analyse_with_current_cv_images),
         ):
             response = self.client.get(f"/api/exams/{exam_id}/answers")
 
@@ -204,26 +206,28 @@ class IntegratedReviewTests(unittest.TestCase):
                 "reviewed":True,
             }]
         }
-        detected = {
-            "questions":[{
-                "question_number":1,
-                "answer_text":"maximumscore 1\\nOpmerking\\nDe oude opmerking.",
-                "answer_kind":"open",
-                "confidence":"hoog",
-                "reason":"CV-tekst herkend.",
-                "cv_max_points":1,
-                "opgaven_max_points":1,
-                "points_match":True,
-                "reviewed":False,
-            }],
-            "document":{"sha256":"cv-hash"},
-        }
+        def analyse_with_original_cv_images(fragments, _analysis):
+            return {
+                "questions":[{
+                    "question_number":1,
+                    "answer_text":"maximumscore 1\\nOpmerking\\nDe oude opmerking.",
+                    "answer_kind":"open",
+                    "confidence":"hoog",
+                    "reason":"CV-tekst herkend.",
+                    "cv_max_points":1,
+                    "opgaven_max_points":1,
+                    "points_match":True,
+                    "reviewed":False,
+                    "segments":fragments["questions"][0]["segments"],
+                }],
+                "document":{"sha256":"cv-hash"},
+            }
         with (
             patch.object(main, "get_document_question_fragments", return_value=cv_fragments),
             patch.object(main, "get_question_analysis", return_value={"questions":[]}),
             patch.object(main, "get_cv_supplement", return_value=supplement),
             patch.object(main, "_apply_cv_comment_image_replacements", return_value=(set(), {1})),
-            patch.object(main, "analyse_answers", return_value=detected),
+            patch.object(main, "analyse_answers", side_effect=analyse_with_original_cv_images),
         ):
             response = self.client.get(f"/api/exams/{exam_id}/answers")
 
