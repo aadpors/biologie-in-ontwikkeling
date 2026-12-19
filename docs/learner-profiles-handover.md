@@ -4,27 +4,29 @@ Laatst bijgewerkt: 19 december 2026
 
 ## Actuele status
 
-- Ontwikkelbranch: `feature/leerlingprofielen-voortgang`; laatst volledig gevalideerde head: `cd1a8dd973e711614b5e3c115215bdf188fc4313`.
+- Ontwikkelbranch: `feature/leerlingprofielen-voortgang`; laatst volledig gevalideerde code-head: `a8d8bd99aae9255213c6fe92a683caca1fced967`.
 - PR #69 staat open als draft; niet gemerged. `main` is niet aangepast.
-- Geen Supabase-migratie of Edge Function op productie uitgevoerd. Geen betaalde Supabase-developmentbranch of apart project aangemaakt.
-- De push-validatie [50465132629](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50465132629) en de volledige PR-validatie [50465136636](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50465136636) op deze commit zijn beide **completed / success**.
-- De aanvullende Auth/PostgREST-integratieworkflow [50465136641](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50465136641) is eveneens **completed / success**.
-- De geslaagde PR-validatie omvatte `validate`, homepage-, admin-, leerlingaccount-, oefenset- en examenmodule-browsercontroles plus `learner-supabase-local`. De lokale Supabase-tests omvatten echte Auth-aanmaak/login, RLS en profielisolatie, roluitsluitingen, constraints, signup-limieten, accountverwijdering en cascade. De Edge Function-tests liepen via de lokale API-gateway.
-- Offline herstel is expliciet getest: een antwoord wordt direct in de accountgebonden lokale wachtrij gezet, blijft zichtbaar na herladen terwijl de cloud onbereikbaar is, wordt na herstel van de verbinding opnieuw gesynchroniseerd en wordt daarna uit de wachtrij verwijderd.
-- De browserregressietest gebruikt een Supabase-mock voor de UI-lifecycle en offline herstel. De database- en Edge Function-tests gebruiken daarnaast een echte, geïsoleerde lokale Supabase-stack. Een live multi-device test tegen een gehoste ontwikkelomgeving is niet uitgevoerd.
-- De lokale Supabase-configuratie gebruikt databasepoort `55432` en shadowpoort `55433`, zodat de teststack niet afhankelijk is van de standaardpoort `54322`.
-- Voor deze featurebranch loopt validatie voortaan via de PR-trigger; de aparte push-trigger is verwijderd om dubbele CI-runs te vermijden. De PR blijft draft en er wordt niets gemerged of uitgerold.
+- De volledige PR-validatie [50466300637](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50466300637) op deze head is **completed / success**. De aanvullende Auth/PostgREST-integratieworkflow [50466300599](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50466300599) is eveneens **completed / success**.
+- De validatie omvat homepage-, admin-, leerlingaccount-, oefenset- en volledige examenmodule-browsercontroles, plus lokale Supabase Auth/PostgreSQL/PostgREST- en Edge Function-E2E.
+- De loginbeveiliging is uitgebreid met server-side throttling: maximaal 10 mislukte pogingen per combinatie van IP en leerlingcode binnen 15 minuten. Een geslaagde login wist de teller voor die combinatie. E2E test: vijf verkeerde PIN's, succesvolle login/reset, tien nieuwe fouten, blokkade op poging elf en een onafhankelijke login vanaf een tweede IP.
+- De echte lokale tests bevestigen migratie-uitvoering, RLS en cross-user-isolatie, anonieme/teacher/admin-uitsluiting, constraints, signup-limieten, loginlimieten, provisioning, JWT-login en accountverwijdering/cascade.
+- Offline herstel en accountisolatie blijven aanvullend in Chromium getest: lokaal pending bewaren/herstellen na herladen, reconnect, accountwissel, meerdere leerlingprofielen in dezelfde browser en het voorkomen dat een oudere lokale snapshot een nieuwer cloudantwoord overschrijft.
+- De browserregressietest gebruikt een Supabase-mock voor de UI-lifecycle; database- en Edge Function-tests gebruiken daarnaast een echte, tijdelijke lokale Supabase-stack. Een live multi-device test tegen een gehoste ontwikkelomgeving is niet uitgevoerd.
+- Geen Supabase-migratie of Edge Function op productie uitgevoerd. Geen betaalde Supabase-developmentbranch of apart project aangemaakt. De CI-stack wordt na tests verwijderd; er is geen remote testproject aangemaakt.
+- De lokale Supabase-configuratie gebruikt databasepoort `55432` en shadowpoort `55433`. Voor deze featurebranch loopt validatie via de PR-trigger; de aparte push-trigger is verwijderd om dubbele CI-runs te vermijden.
+- De resterende vrijgavegrens is een bewuste handmatige stap: eerst eventuele projectinstellingen (onder andere Auth rate limits/CAPTCHA) en gebruikerscommunicatie/privacy-uitleg beoordelen; pas na expliciet akkoord migratie en functions op productie toepassen. PR blijft draft.
 
 ## CI- en reviewhistorie
 
-### 19 december 2026 — offline herstel en volledige validatie
+### 19 december 2026 — login-throttling en volledige lokale E2E
 
-- Commit `cd1a8dd973e711614b5e3c115215bdf188fc4313` voegde regressietests toe voor offline pending-antwoorden na een mislukte cloud-read en na herladen. De test controleert ook dat de wachtrij na reconnect opnieuw naar de cloud wordt gesynchroniseerd.
-- De browsermock voor de oefensetpagina ondersteunt nu `supabase.auth.onAuthStateChange`, zodat het laden van de leerlingmodule geen JavaScript-fout veroorzaakt.
-- De statische herstelasserties zijn aangepast aan de huidige foutafhandeling: bij een mislukte cloud-read worden lokale wachtrij-antwoorden hersteld; bij een geslaagde read worden cloudrijen en pending-snapshots op inhoud en tijdstempel vergeleken.
-- De lokale Supabase-database gebruikt een eigen poort. Zowel de leerlingprofiel-E2E als de aparte docent-oefenset Auth/PostgREST-integratie zijn succesvol uitgevoerd.
-- Alle relevante browsercontroles zijn geslaagd, inclusief de volledige examenmodulecontrole met de actuele dataset.
-- De enige resterende grens vóór productie is een echte test tegen een afzonderlijke gehoste Supabase-omgeving. Die is bewust niet aangemaakt omdat alleen de productieomgeving beschikbaar is en er geen kosten of productierisico mogen ontstaan.
+- Commit `a8d8bd99aae9255213c6fe92a683caca1fced967` voegt `bioscope-learner-login` toe. De browser gaat niet langer rechtstreeks naar `signInWithPassword`, maar vraagt via de Edge Function een sessie aan en bewaart de geretourneerde tokens met `auth.setSession`.
+- De rate-limitfunctie gebruikt alleen een HMAC van IP + leerlingcode. De private database houdt 10 pogingen per 15 minuten bij; na een geslaagde Auth-login wist de functie de teller. De loginfunctie retourneert geen ruwe Auth-foutdetails of gebruikersgegevens en zet `Cache-Control: no-store`.
+- De eerste twee tussenruns faalden door een defect in de nieuw ingevoegde SQL-dollarquoting. De migratie is daarna opnieuw opgebouwd vanaf de laatst gevalideerde schone versie met expliciete benoemde delimiters; de actuele SQL is door de lokale CLI gemigreerd en functioneel getest.
+- Run [50466300599](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50466300599): lokale Supabase-stack opstarten, migratie uitvoeren en echte Auth/PostgREST-integratie **success**.
+- Run [50466300637](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50466300637): volledige PR-validatie **success**. Inclusief learner-regressietest, homepage-, admin-, oefenset-, leerlingaccount- en examenmodule-browserchecks, lokale RLS/ownership-tests en echte registratie/login/delete-Edge-Function-E2E.
+- Login-E2E controleert de origin-afwijzing, foutieve PIN-antwoorden, het wissen van de teller na succesvolle login, blokkade op poging elf en onafhankelijk inloggen vanaf een tweede IP. De database test ook dat browserrollen de service-role-only login-RPC's niet kunnen uitvoeren.
+- Geen hosted Supabase-testproject gebruikt; alleen geïsoleerde lokale Supabase-services in CI. Geen productie-API/migratie/function gebruikt, geen merge of deployment.
 
 ## Functioneel ontwerp
 
@@ -55,8 +57,10 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 ### Edge Functions
 
 - `supabase/functions/bioscope-learner-accounts/index.ts` maakt Auth-accounts aan via de service role.
+- `supabase/functions/bioscope-learner-login/index.ts` verwerkt leerlingcode/pincode-login vóór Supabase Auth. De functie controleert Origin/methode/content-type, gebruikt de door de infrastructuur aangeleverde `cf-connecting-ip` (niet de door de client te vervalsen eerste `x-forwarded-for`-waarde), en beperkt mislukte pogingen tot **10 per combinatie van IP en leerlingcode per 15 minuten**. Na een geslaagde login wordt de teller voor die combinatie gewist. De browser ontvangt alleen access- en refresh-token en zet daarmee de Supabase-sessie; antwoorden met tokens hebben `Cache-Control: no-store`.
+- De loginlimiet bewaart alleen een HMAC van IP + genormaliseerde leerlingcode in `bioscope_private.learner_login_attempts`; IP-adres, leerlingcode en pincode worden niet als rate-limitgegevens opgeslagen. De pincode wordt uitsluitend naar Supabase Auth doorgestuurd voor wachtwoordcontrole. Foutieve code/pincode geeft een generieke fout; bij een overschreden limiet krijgt de leerling een afzonderlijke melding met wachttijd.
 - `supabase/functions/bioscope-delete-learner-account/index.ts` verwerkt verwijderverzoeken alleen met een geldige JWT, controleert dat de gebruiker een leerlingaccount met profielrecord is en verwijdert daarna het Auth-account. Gekoppelde profiel- en voortgangsrecords worden door `ON DELETE CASCADE` verwijderd.
-- `supabase/config.jsonc` is de enige actieve CLI-configuratie (Supabase CLI 3.1.0+). Voor registratie én verwijderen staat `verify_jwt = false`: de registratie heeft nog geen JWT; de verwijderfunctie verwerkt CORS-preflight en valideert vóór elke privileged actie zelf de Bearer-token met Auth `getUser()`. De oude, door JSONC overschaduwde `supabase/config.toml` is verwijderd.
+- `supabase/config.jsonc` is de enige actieve CLI-configuratie (Supabase CLI 3.1.0+). Voor registratie, login en verwijderen staat `verify_jwt = false): registratie en login hebben nog geen JWT; de deletefunctie verwerkt CORS-preflight en valideert vóór elke privileged actie zelf de Bearer-token met Auth `getUser()`. De registratie- en loginfuncties voeren hun eigen requestchecks uit. De oude, door JSONC overschaduwde `supabase/config.toml` is verwijderd.
 - De registratie-functie controleert de toegestane website-origin en hanteert server-side een aanmaaklimiet per IP. Voor de IP-identificatie wordt `cf-connecting-ip` gebruikt; de eerste waarde van `x-forwarded-for` wordt niet vertrouwd omdat die door de aanvrager kan zijn vervalst. Origincontrole is CORS-bescherming, geen zelfstandige authenticatie.
 - De leerlingcode wordt cryptografisch willekeurig gegenereerd; de pincode wordt door Supabase Auth als wachtwoord verwerkt.
 - Het accounttype `learner` staat in server-beheerde `app_metadata`, niet in door gebruikers wijzigbare `user_metadata`.
@@ -82,20 +86,15 @@ Migratie: `supabase/migrations/20261216100000_bioscope_learner_profiles.sql`
 
 ## Reviewbevindingen en nog te doen vóór productie
 
-- Code-review bevestigt dat de code/PIN-login direct Supabase Auth aanspreekt. Supabase documenteert standaard 30 verzoeken per 5 minuten voor de `/auth/v1/token`-sign-in route per IP, met token-bucket gedrag; de effectieve limiet van dit project moet nog in het Dashboard worden geverifieerd. Dit kan bij een klas die gelijktijdig via één school-IP inlogt een praktische limiet worden. De registratie-RPC limiet (100/uur per IP-hash) is géén loginlimiet. Test de actuele Auth-limiet en foutieve PIN-afhandeling in een geïsoleerde omgeving voordat dit als voldoende bescherming wordt aangemerkt.
-- De accountaanmaak weigert nu ook herhaalde korte cijferpatronen en eenvoudige oplopende/aflopende cijferreeksen als PIN. Dit is alleen een minimale kwaliteitscontrole; een numerieke PIN blijft relatief zwak.
-- Database hardening: leerlingvoortgang accepteert nu alleen JSON-objecten als antwoord en begrenst de tekstuele payload per vraag tot 16 KiB (commit `40e872d594de5d880e782bece14d2e040abb0b20`). Dit voorkomt onbedoelde of misbruikte oversized/ander-vormige antwoorden binnen de eigen profielrij. Regressieasserties toegevoegd in commit `726c53055805b5627a876ba3ca054ac5bb65d218`. De migratie is niet op productie toegepast en moet nog op een testdatabase syntactisch en functioneel worden gevalideerd.\n\n- Review vond een race-conditie: twee voortgangsupdates van dezelfde vraag konden tegelijk upserten, waardoor een oudere request later de nieuwere serverwaarde kon overschrijven. In commit `f6af4a77a47b0a162f902fc486fd2d9b2f6162ce` zijn writes per vraag geserialiseerd; nieuwe state-writes volgen elkaar nu per vraag op. Dit moet met CI en later een echte netwerk-/Supabase-test worden gevalideerd.
-- Actions is repositoryvalidatie; het bewijst geen Auth-, SQL/RLS- of cross-accountgedrag.
-
-
-
-1. De echte Auth-, RLS- en synchronisatieflows tegen een geïsoleerde Supabase-testomgeving testen: registratie, foutieve pincode, login op tweede apparaat/browser, offline queue, accountwissel, verwijdering en cross-account-isolatie.
-2. SQL-migratie en beide Edge Functions op testproject uitvoeren; productieproject niet gebruiken voor tests.
-3. **Belangrijk beveiligingspunt:** login gaat in de huidige browser rechtstreeks via Supabase Auth (`signInWithPassword`); de eigen Edge Function rate-limit beschermt alleen registratie, niet PIN-login. Verifieer Auth-limieten en blokkering tegen herhaald raden van leerlingcode/PIN. Als dit onvoldoende is, voeg server-side login-throttling toe vóór productie. Test ook of de publieke leerlingcode niet bruikbaar is om accounts systematisch te enumereren. De nieuwe registratiecontrole weert enkele veelvoorkomende eenvoudige PIN-patronen, maar vervangt deze bescherming niet.
-4. Houd de privacy-uitleg eenvoudig en proportioneel: geen naam, e-mail of leerlingnummer; profielcode is willekeurig en voortgang kan vanuit het profiel worden verwijderd. Geen uitgebreid privacytraject optuigen. Alleen praktische duidelijkheid over opgeslagen voortgang en accountverlies.
-5. Zonder leerlingcode én pincode is er geen account-herstel; dit praktisch en kort uitleggen vóór registratie.
-6. Pas na akkoord migratie en Edge Functions op productie toepassen.
-7. Daarna benchmarkfunctie ontwerpen: uitsluitend geaggregeerde resultaten, minimum groepsgrootte en geen individuele openbare ranglijst.
+- **Login-throttling geïmplementeerd en lokaal bewezen:** maximaal 10 mislukte pogingen per combinatie van IP en leerlingcode in 15 minuten, met wissen van de teller na een geslaagde login. De lokale Edge Function-E2E test de elfde poging (429), reset na succes en een tweede IP. Deze app-limiet is aanvullend op de globale Supabase Auth-limieten; de effectieve projectinstelling van het productieproject is niet uitgelezen of gewijzigd.
+- De loginlimiet voorkomt geen aanvallen vanaf veel verschillende IP-adressen en is geen vervanging voor algemene abuse-protectie. Een eventuele CAPTCHA-aanpak vereist providerkeuze, sitekey/secret en aanvullende tests van alle relevante Auth-flows; er is geen CAPTCHA geconfigureerd.
+- De accountaanmaak weigert herhaalde korte cijferpatronen en eenvoudige oplopende/aflopende cijferreeksen als PIN. Een numerieke PIN blijft relatief zwak; leerlingcode én PIN moeten geheim worden gehouden.
+- Leerlingvoortgang accepteert alleen JSON-objecten en begrenst de tekstuele payload per vraag tot 16 KiB. RLS controleert user ownership, profielbestaan en rol/anonymous uitsluiting; lokale Postgres/PostgREST-E2E test deze regels.
+- Offline pending-rijen zijn direct accountgebonden lokaal opgeslagen. Writes per vraag worden geserialiseerd; late responses worden na accountwissel genegeerd; herstel verkiest een nieuwere cloudversie boven een oudere pending snapshot. De browsertests simuleren offline/herstel en multi-accountgedrag; echte cross-device tests op een gehoste omgeving zijn nog niet uitgevoerd.
+- De registratie- en loginfuncties gebruiken de door infrastructuur aangeleverde `cf-connecting-ip`. Dit moet bij eventuele hosting-/proxywijziging opnieuw worden gecontroleerd; vertrouw nooit rechtstreeks een door de browser aangeleverde `x-forwarded-for`-waarde.
+- Voor productie moet nog worden besloten of de Auth-rate-limits van het bestaande project geschikt zijn voor gelijktijdige klaslogins, of CAPTCHA nodig is, en of de uiteindelijke leerlinguitleg over PIN/codeverlies en gegevensverwerking voldoende is. Geen van deze projectinstellingen is nu aangepast.
+- De volgende technische vrijgavecontrole is een gehoste, geïsoleerde Supabase-testomgeving en echte login vanaf meerdere apparaten/netwerken. Die is bewust niet aangemaakt: alleen de bestaande productieomgeving is beschikbaar en de gebruiker wil geen betaalde testinfrastructuur.
+- **Niet uitvoeren zonder expliciet akkoord:** productie-migratie, Edge Function-deployment of samenvoegen van PR #69. Na goedkeuring moeten dit afzonderlijke, gecontroleerde vrijgavestappen zijn.
 
 ## Voorstel benchmark (nog niet geïmplementeerd)
 
