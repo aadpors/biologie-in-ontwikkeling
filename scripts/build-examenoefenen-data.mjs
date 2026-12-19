@@ -517,10 +517,10 @@ for (const exam of sourceExams) {
     if (!rubricItem || !rubricItem.theme || !rubricItem.concept || !rubricItem.end) {
       throw new Error(examId + ": vraag " + number + " is gepubliceerd zonder volledige thema-/eindtermrubricering");
     }
-    if (["docent-review", "legacy-curated-rubric"].includes(rubricItem.source) && rubricItem.reviewed !== true) {
+    if (["docent-review", "legacy-curated-rubric", "historical-curated-rubric"].includes(rubricItem.source) && rubricItem.reviewed !== true) {
       throw new Error(examId + ": vraag " + number + " heeft een rubricering die nog niet is bevestigd");
     }
-    if (rubricItem.source && !["docent-review", "legacy-curated-rubric"].includes(rubricItem.source)) {
+    if (rubricItem.source && !["docent-review", "legacy-curated-rubric", "historical-curated-rubric"].includes(rubricItem.source)) {
       throw new Error(examId + ": vraag " + number + " heeft een onbekende rubriceringsherkomst");
     }
     if (rubricItem.source === "automatic-keyword-suggestion") {
