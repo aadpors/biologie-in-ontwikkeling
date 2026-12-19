@@ -669,6 +669,26 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("applyBoundaryPointer", editor)
         self.assertIn("snapBoundary(", editor)
 
+    def test_cv_supplement_replace_explains_and_shows_visual_comment_replacement(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("async function renderCvSupplementStage")
+        end = js.index("async function renderAnswersStage", start)
+        stage = js[start:end]
+        self.assertIn("data-supplement-help", stage)
+        self.assertIn("updateActionHelp", stage)
+        self.assertIn("Opmerking(en)-sectie wordt uit het definitieve CV-fragment geknipt", stage)
+
+        answers_start = js.index("async function renderAnswersStage")
+        answers_end = js.index("async function renderRelationsStage", answers_start)
+        answers = js[answers_start:answers_end]
+        self.assertIn("fragment.visually_replaced", answers)
+        self.assertIn("fragment.merge_failed", answers)
+
+        snippets_start = js.index("async function renderSnippetsStage")
+        snippets_end = js.index("/* De integrale eindcontrole", snippets_start)
+        snippets = js[snippets_start:snippets_end]
+        self.assertIn("fragment.merge_failed", snippets)
+
     def test_snippets_show_cv_and_supplement_as_separate_source_documents(self):
         js = APP_JS.read_text(encoding="utf-8")
         self.assertIn('data-source-document="correctievoorschrift"', js)
