@@ -261636,6 +261636,9 @@
         }
       ],
       "steps": {
+        "cv_starts": {
+          "status": "pending"
+        },
         "erratum": {
           "status": "complete",
           "evidence": {
