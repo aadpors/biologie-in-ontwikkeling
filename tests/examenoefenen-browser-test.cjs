@@ -44,6 +44,13 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(datasetResponse.status(), 200);
     sourceDataset = await datasetResponse.json();
     sourceTotals = sourceDataset.totals;
+    const vwo2021t2q30 = sourceDataset.questions.find(question =>
+      question.examId === "vwo-2021-t2" && question.number === 30);
+    assert.ok(vwo2021t2q30, "VWO 2021 TV2 vraag 30 moet in de live oefendataset staan");
+    assert.deepEqual(vwo2021t2q30.correctAnswerLetters, ["D", "B"],
+      "Vraag 30 moet beide door de aanvulling goedgekeurde antwoorden bevatten");
+    assert.equal(vwo2021t2q30.maxPoints, 2,
+      "Beide goedgekeurde antwoorden moeten de volledige maximumscore geven");
     await page.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
     await waitForDataset();
     progress("Dataset geladen; begin context- en afbeeldingscontroles.");
@@ -682,6 +689,20 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.match(unconditionalInteraction.after.text, /altijd 2 scorepunten/);
     assert.equal(unconditionalInteraction.after.hasOldAnswerLetter, false,
       "De oude antwoordletter mag niet alsnog als juist antwoord worden gepresenteerd.");
+
+    const multiAnswerPoints = await page.evaluate(() => {
+      const question = {
+        id: "synthetic-multiple-correct-mcq",
+        interactionType: "meerkeuze",
+        correctAnswerLetter: "D",
+        correctAnswerLetters: ["D", "B"],
+        maxPoints: 2
+      };
+      return ["B", "D", "A"].map(choice =>
+        window.BioScopeExam.calculateQuestionPoints(question, {choice}, 0));
+    });
+    assert.deepEqual(multiAnswerPoints, [2, 2, 0],
+      "Bij meerkeuzevragen met twee officiële antwoordletters leveren beide correct de volledige score op");
 
     const imageMcq = await openQuestionById("havo-2026-t1-q41", "havo", 2026, 1);
     assert.equal(await imageMcq.getAttribute("data-type"), "meerkeuze",
