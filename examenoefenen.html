@@ -402,7 +402,7 @@ function hasAnswerAmendment(q){
  return /aanvulling/i.test(q.answerText||"")&&(q.sourceDocuments||[]).some(doc=>doc.type==="aanvulling_correctievoorschrift");
 }
 function answerAmendmentSnippetPath(q){
- return answerSnippetPath(q).replace(/\\.jpg$/,"-amendment.jpg");
+ return answerSnippetPath(q).replace(/\.jpg$/,"-amendment.jpg");
 }
 function answerModelMarkup(q){
  if(isOpenQuestion(q)){
