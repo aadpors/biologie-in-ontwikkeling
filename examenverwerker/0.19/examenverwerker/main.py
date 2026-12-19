@@ -36,7 +36,7 @@ from .question_fragments import (generate_question_fragments, build_stitched_exa
                                   cv_content_end_page, cv_model_start,
                                   trim_bottom_whitespace, _scripted_pdf_bold_text)
 from .question_analysis import (analyse_questions, detect_closed_answer_form,
-                                detect_closed_answer_options,
+                                detect_closed_answer_number_range, detect_closed_answer_options,
                                 _ocr_image_text, validate_question_analysis,
                                 build_question_analysis_feedback)
 from .answer_detection import (analyse_answers, detect_cv_max_points, validate_answer_review,
@@ -4172,7 +4172,15 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
                     ]
                 question["closed_answer_options"] = [str(value or "").strip() for value in values]
                 question["closed_answer_number_range"] = (
-                    str(saved.get("closed_answer_number_range") or "").strip() or None
+                    str(saved.get("closed_answer_number_range") or "").strip()
+                    or str(question.get("closed_answer_number_range") or "").strip()
+                    or "1-1"
+                )
+                question["closed_answer_number_range_detected"] = bool(
+                    saved.get(
+                        "closed_answer_number_range_detected",
+                        question.get("closed_answer_number_range_detected", False),
+                    )
                 )
                 question["closed_answer_options_reviewed"] = bool(
                     saved.get("closed_answer_options_reviewed", saved.get("options_reviewed", False))
@@ -4223,7 +4231,15 @@ def _merge_saved_question_analysis(question: dict[str, Any], saved: dict[str, An
     # gewone tekst en worden apart opgeslagen, zonder interne A/B-aanduidingen.
     if saved_type == "gesloten":
         question["closed_answer_number_range"] = (
-            str(saved.get("closed_answer_number_range") or "").strip() or None
+            str(saved.get("closed_answer_number_range") or "").strip()
+            or str(question.get("closed_answer_number_range") or "").strip()
+            or "1-1"
+        )
+        question["closed_answer_number_range_detected"] = bool(
+            saved.get(
+                "closed_answer_number_range_detected",
+                question.get("closed_answer_number_range_detected", False),
+            )
         )
         closed_values_reviewed = saved.get(
             "closed_answer_options_reviewed", saved.get("options_reviewed", False)
@@ -4360,6 +4376,8 @@ def get_question_analysis(exam_id: str):
             "question_type": question.get("question_type"),
             "closed_answer_form": question.get("closed_answer_form"),
             "closed_answer_options": question.get("closed_answer_options", []),
+            "closed_answer_number_range": question.get("closed_answer_number_range"),
+            "closed_answer_number_range_detected": question.get("closed_answer_number_range_detected", False),
             "max_points": question.get("max_points"),
             "options": [
                 {
@@ -4379,13 +4397,18 @@ def get_question_analysis(exam_id: str):
         # Een docent kan het vraagtype eerder handmatig op 'gesloten' hebben
         # gezet. Herstel dan ook de concrete antwoordvorm bij het heropenen,
         # zelfs wanneer die in een oudere review nog niet werd opgeslagen.
-        if question.get("question_type") == "gesloten" and not question.get("closed_answer_form"):
-            closed_form = detect_closed_answer_form(question.get("extracted_text", ""))
-            if not closed_form and question.get("image_paths"):
-                ocr_text = _ocr_image_text(question["image_paths"])
-                if ocr_text:
-                    closed_form = detect_closed_answer_form(ocr_text)
-            question["closed_answer_form"] = closed_form
+        if question.get("question_type") == "gesloten":
+            if not question.get("closed_answer_form"):
+                closed_form = detect_closed_answer_form(question.get("extracted_text", ""))
+                if not closed_form and question.get("image_paths"):
+                    ocr_text = _ocr_image_text(question["image_paths"])
+                    if ocr_text:
+                        closed_form = detect_closed_answer_form(ocr_text)
+                question["closed_answer_form"] = closed_form
+            if not question.get("closed_answer_number_range"):
+                question["closed_answer_number_range"] = "1-1"
+                question["closed_answer_number_range_detected"] = False
+                question["closed_answer_number_range_source"] = "standaard 1-1"
     return result
 
 
@@ -4412,8 +4435,9 @@ def redetect_closed_question_options(exam_id: str, payload: dict):
     text = question.get("extracted_text", "")
     options = detect_closed_answer_options(text)
     closed_form = detect_closed_answer_form(text)
+    closed_number_range = detect_closed_answer_number_range(text)
     ocr_used = False
-    if not options or not closed_form:
+    if not options or not closed_form or not closed_number_range:
         image_dir = DATA / "exams" / exam_id / "derived" / "opgaven_fragments"
         image_paths = [
             str(image_dir / segment["filename"])
@@ -4427,6 +4451,8 @@ def redetect_closed_question_options(exam_id: str, payload: dict):
                     options = detect_closed_answer_options(ocr_text)
                 if not closed_form:
                     closed_form = detect_closed_answer_form(ocr_text)
+                if not closed_number_range:
+                    closed_number_range = detect_closed_answer_number_range(ocr_text)
                 ocr_used = True
     closed_values = [
         str(option.get("text") or "").strip()
@@ -4444,6 +4470,13 @@ def redetect_closed_question_options(exam_id: str, payload: dict):
         "detected": len(closed_values) >= 2,
         "closed_answer_form": closed_form,
         "form_detected": bool(closed_form),
+        "closed_answer_number_range": closed_number_range or "1-1",
+        "closed_answer_number_range_detected": bool(closed_number_range),
+        "closed_answer_number_range_source": (
+            "lokale OCR" if ocr_used and closed_number_range
+            else "PDF-tekst" if closed_number_range
+            else "standaard 1-1"
+        ),
         "source": "lokale OCR" if ocr_used else "PDF-tekst",
         "message": ("Antwoordalternatieven voorgesteld; controleer ze aan de hand van de vraagafbeelding."
                     if options else
