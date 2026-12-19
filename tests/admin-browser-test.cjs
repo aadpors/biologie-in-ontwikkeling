@@ -67,6 +67,7 @@ const fs = require("node:fs");
     const admin = await openRole("admin");
     await admin.page.locator("#admin-view").waitFor({ state: "visible" });
     await admin.page.getByText("Examenverwerker 0.21.9").waitFor();
+    assert.equal(await admin.page.locator("#package-version").innerText(), "Examenverwerker 0.21.9");
     await admin.page.getByText("BioScope in cijfers").waitFor();
     await admin.page.waitForFunction(() => document.querySelector("#exam-count").textContent === "16");
     assert.equal(await admin.page.locator("#question-count").innerText(), "691");
