@@ -1,6 +1,11 @@
 name: Hosted learner lifecycle verification
 
 on:
+  push:
+    branches:
+      - feature/leerlingprofielen-mainline
+    paths:
+      - tests/learner-functions-hosted-lifecycle.mjs
   workflow_dispatch:
 
 permissions:
@@ -12,7 +17,12 @@ concurrency:
 
 jobs:
   hosted-learner-lifecycle:
-    if: github.ref == 'refs/heads/feature/leerlingprofielen-mainline'
+    # Production data is touched only for a manual run or an explicitly marked
+    # test-script commit. Ordinary PR and website changes never create accounts.
+    if: >-
+      github.ref == 'refs/heads/feature/leerlingprofielen-mainline' &&
+      (github.event_name == 'workflow_dispatch' ||
+       contains(github.event.head_commit.message, '[run-hosted-lifecycle]'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -24,5 +34,5 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Verify temporary hosted learner account lifecycle
+      - name: Verify temporary hosted learner account and two-session progress sync
         run: node tests/learner-functions-hosted-lifecycle.mjs
