@@ -293,6 +293,7 @@ jobs:
           npm install --no-save playwright
           npx playwright install --with-deps chromium
       - name: Check out the current Examenverwerker synchronization snapshot
+        if: needs.changes.outputs.exam_processing == 'true'
         uses: actions/checkout@v4
         with:
           ref: bouw/examenverwerker-0.19-voorzichtig
