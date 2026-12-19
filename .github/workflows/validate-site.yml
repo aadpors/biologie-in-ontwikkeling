@@ -538,7 +538,7 @@ jobs:
         run: |
           set -euo pipefail
           eval "$(supabase status -o env)"
-          if [[ -z "\${SECRET_KEY:-}" || "$SECRET_KEY" != sb_secret_* ]]; then
+          if [[ -z "${SECRET_KEY:-}" || "$SECRET_KEY" != sb_secret_* ]]; then
             echo "The local Supabase CLI did not expose a secret API key required for the forwarded-IP Auth test." >&2
             exit 1
           fi
