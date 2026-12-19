@@ -200,7 +200,7 @@ assert.match(edge,/\^\\d\{8,12\}\$/);
 assert.match(edge,/learner_code: code/);
 assert.doesNotMatch(edge,/SERVICE_ROLE_KEY.{0,30}json\(/s);
 assert.match(deleteEdge,/auth\.admin\.deleteUser/);
-assert.ok(deleteEdge.includes('const accessToken = authorization.replace(/^Bearer\\s+/i, "");'), "Delete handler must extract the token from the checked Bearer header");
+assert.ok(deleteEdge.includes('const accessToken = authorization.replace(/^Bearer\s+/i, "");'), "Delete handler must extract the token from the checked Bearer header");
 assert.match(deleteEdge,/auth\.getUser\(accessToken\)/, "Delete handler must explicitly validate the supplied JWT against Supabase Auth rather than relying on implicit client session state");
 assert.ok(deleteEdge.indexOf('if (req.method === "OPTIONS")') < deleteEdge.indexOf('const authorization = req.headers.get("authorization")'), "CORS preflight must return before requiring a Bearer token");
 assert.match(deleteEdge,/app_metadata\?\.bioscope_account_type !== "learner"/);
@@ -291,16 +291,16 @@ assert.match(deleteEdge,/"vary": "Origin"/,"Origin-specific CORS responses must 
 assert.match(deleteEdge,/return json\(\{ deleted: true \}, 200, origin\)/,"Successful delete must return a minimal confirmation");
 
 
-assert.match(rateLimitRlsMigration,/alter table bioscope_private\\.learner_signup_attempts enable row level security/i,
+assert.match(rateLimitRlsMigration,/alter table bioscope_private\.learner_signup_attempts enable row level security/i,
   "The follow-up migration must enable RLS on the private signup-attempt table");
-assert.match(rateLimitRlsMigration,/alter table bioscope_private\\.learner_login_attempts enable row level security/i,
+assert.match(rateLimitRlsMigration,/alter table bioscope_private\.learner_login_attempts enable row level security/i,
   "The follow-up migration must enable RLS on the private login-attempt table");
-assert.doesNotMatch(rateLimitRlsMigration,/create\\s+policy/i,
+assert.doesNotMatch(rateLimitRlsMigration,/create\s+policy/i,
   "No RLS policies should be created: the private rate-limit tables are backend-only");
 assert.match(rateLimitRlsMigration,/no RLS policies are intentional/i,
   "The migration must explain why these tables deliberately have no client policies");
 assert.match(rateLimitRlsCheck,/relrowsecurity/);
-assert.match(rateLimitRlsCheck,/pg_catalog\\.pg_policies/);
+assert.match(rateLimitRlsCheck,/pg_catalog\.pg_policies/);
 assert.match(rateLimitRlsCheck,/has_table_privilege/);
 assert.match(rateLimitRlsCheck,/has_function_privilege/);
 assert.match(rateLimitRlsCheck,/rolbypassrls/);
