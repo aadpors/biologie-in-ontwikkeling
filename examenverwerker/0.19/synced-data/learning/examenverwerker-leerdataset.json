@@ -1,10 +1,10 @@
 {
   "schema_version": "2.1",
   "export_type": "exam_learning_dataset",
-  "exam_count": 21,
+  "exam_count": 20,
   "reviewed_exam_count": 20,
-  "holdout_candidate_count": 1,
-  "feedback_record_count": 287,
+  "holdout_candidate_count": 0,
+  "feedback_record_count": 285,
   "exams": [
     {
       "exam_key": "02bc2c7b77e88f1a4a02",
@@ -104860,60 +104860,6 @@
       ],
       "training_eligible": true,
       "holdout_candidate": false
-    },
-    {
-      "exam_key": "45ac916f16f8fb8a7e46",
-      "title": "VW-1018-a-21-3",
-      "metadata": {
-        "subject": "biologie",
-        "level": "vwo",
-        "year": 2021,
-        "period": 3,
-        "document_types": {
-          "VW-1018-a-21-3-c.pdf": "correctievoorschrift",
-          "VW-1018-a-21-3-o.pdf": "opgaven"
-        }
-      },
-      "documents": [
-        {
-          "filename": "VW-1018-a-21-3-c.pdf",
-          "source_sha256": "d64a0809bd2a4e6388558ee9f0305869dd70902050fb3cf63cb154cfb98ff684",
-          "page_count": 12,
-          "metadata": {
-            "subject": "biologie",
-            "level": "vwo",
-            "year": 2021,
-            "period": 3,
-            "document_type": "correctievoorschrift",
-            "needs_confirmation": true
-          }
-        },
-        {
-          "filename": "VW-1018-a-21-3-o.pdf",
-          "source_sha256": "00287d64c76db1f7f29c9877afb4c8ae196c6cde188af1a231150c52b11720ce",
-          "page_count": 21,
-          "metadata": {
-            "subject": "biologie",
-            "level": "vwo",
-            "year": 2021,
-            "period": 3,
-            "document_type": "opgaven",
-            "needs_confirmation": true
-          }
-        }
-      ],
-      "steps": {
-        "metadata": {
-          "status": "complete",
-          "evidence": {
-            "confirmed": true
-          }
-        }
-      },
-      "reviewed_step_count": 0,
-      "reviewed_steps": [],
-      "training_eligible": false,
-      "holdout_candidate": true
     },
     {
       "exam_key": "4c161da4556ff0632f6d",
@@ -487322,58 +487268,6 @@
       },
       "record_key": "457924ae52852031442d",
       "reviewed_at": "2026-12-03 12:40:59",
-      "revision": 1
-    },
-    {
-      "exam_key": "45ac916f16f8fb8a7e46",
-      "stage": "metadata",
-      "source_sha256": "00287d64c76db1f7f29c9877afb4c8ae196c6cde188af1a231150c52b11720ce",
-      "automatic": {
-        "subject": "biologie",
-        "level": "vwo",
-        "year": 2021,
-        "period": 3,
-        "document_type": "opgaven"
-      },
-      "accepted": {
-        "subject": "biologie",
-        "level": "vwo",
-        "year": 2021,
-        "period": 3,
-        "document_type": "opgaven"
-      },
-      "summary": {
-        "changed_fields": [],
-        "reviewed_by_user": true
-      },
-      "record_key": "7ee1f0f97da405f12ab7",
-      "reviewed_at": "2026-12-19 13:16:14",
-      "revision": 1
-    },
-    {
-      "exam_key": "45ac916f16f8fb8a7e46",
-      "stage": "metadata",
-      "source_sha256": "d64a0809bd2a4e6388558ee9f0305869dd70902050fb3cf63cb154cfb98ff684",
-      "automatic": {
-        "subject": "biologie",
-        "level": "vwo",
-        "year": 2021,
-        "period": 3,
-        "document_type": "correctievoorschrift"
-      },
-      "accepted": {
-        "subject": "biologie",
-        "level": "vwo",
-        "year": 2021,
-        "period": 3,
-        "document_type": "correctievoorschrift"
-      },
-      "summary": {
-        "changed_fields": [],
-        "reviewed_by_user": true
-      },
-      "record_key": "403c8b94a6a9b57437a1",
-      "reviewed_at": "2026-12-19 13:16:14",
       "revision": 1
     },
     {
