@@ -211,6 +211,26 @@ class ContextDetectionTests(unittest.TestCase):
             self.assertIn("Korte relevante kop", context["extracted_text"])
             self.assertEqual(context["pdf_clip"][1], 38.0)
 
+    def test_context_after_question_two_starts_range_at_question_three(self):
+        """Een nieuwe context na vraag 2 wordt alleen aan vraag 3 en verder gekoppeld."""
+        from examenverwerker.context_detection import assign_context_group_question_numbers
+
+        selections = [
+            {"id":"context-before-q1","type":"context","top":0,"bottom":8,"question_numbers":[1]},
+            {"id":"q1","type":"vraag","top":10,"bottom":20,"question_numbers":[1]},
+            {"id":"q2","type":"vraag","top":30,"bottom":40,"question_numbers":[2]},
+            {"id":"context-after-q2","type":"context","top":45,"bottom":50,"question_numbers":[2]},
+            {"id":"q3","type":"vraag","top":55,"bottom":65,"question_numbers":[3]},
+            {"id":"q4","type":"vraag","top":70,"bottom":80,"question_numbers":[4]},
+            {"id":"q9","type":"vraag","top":150,"bottom":160,"question_numbers":[9]},
+        ]
+        result = assign_context_group_question_numbers(
+            selections, new_context_group_ids={"context-after-q2"}
+        )
+        by_id = {item["id"]: item for item in result}
+        self.assertEqual(by_id["context-before-q1"]["question_numbers"], [1, 2])
+        self.assertEqual(by_id["context-after-q2"]["question_numbers"], [3, 4, 9])
+
     def test_context_review_requires_all_contexts_and_valid_question_range(self):
         payload = {"contexts":[{"id":"context-p1","from_question":1,"to_question":3,"reviewed":True}]}
         result = validate_context_review(payload, {"context-p1"}, {1,2,3,4})
