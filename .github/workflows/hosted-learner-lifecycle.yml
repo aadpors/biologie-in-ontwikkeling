@@ -1,0 +1,28 @@
+name: Hosted learner lifecycle verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bioscope-hosted-learner-lifecycle
+  cancel-in-progress: false
+
+jobs:
+  hosted-learner-lifecycle:
+    if: github.ref == 'refs/heads/feature/leerlingprofielen-mainline'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out learner integration branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify temporary hosted learner account lifecycle
+        run: node tests/learner-functions-hosted-lifecycle.mjs

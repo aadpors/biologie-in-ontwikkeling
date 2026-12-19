@@ -1,0 +1,150 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+
+const SUPABASE_URL = (Deno.env.get("SUPABASE_URL") || "").replace(/\/$/, "");
+const HOSTED_EDGE_RUNTIME = Boolean(Deno.env.get("SB_REGION"));
+
+function getDefaultApiKey(envName: string, prefix: string, localFallbackNames: string[]) {
+  try {
+    const namedKeys = JSON.parse(Deno.env.get(envName) || "{}");
+    const defaultKey = typeof namedKeys?.default === "string" ? namedKeys.default.trim() : "";
+    if (defaultKey.startsWith(prefix)) return defaultKey;
+  } catch {
+    // Older/local CLI environments may not expose named API-key dictionaries.
+  }
+
+  // Legacy credentials remain a local-only compatibility fallback.
+  // Hosted Edge Functions must use the platform-injected sb_ API keys.
+  if (!HOSTED_EDGE_RUNTIME) {
+    for (const name of localFallbackNames) {
+      const fallback = (Deno.env.get(name) || "").trim();
+      if (fallback) return fallback;
+    }
+  }
+  return "";
+}
+
+const SECRET_API_KEY = getDefaultApiKey("SUPABASE_SECRET_KEYS", "sb_secret_", [
+  "BIOSCOPE_AUTH_SECRET_KEY",
+  "SUPABASE_SECRET_KEY",
+  "SUPABASE_SERVICE_ROLE_KEY"
+]);
+const PUBLISHABLE_API_KEY = getDefaultApiKey("SUPABASE_PUBLISHABLE_KEYS", "sb_publishable_", [
+  "SUPABASE_ANON_KEY"
+]);
+const ADMIN = SUPABASE_URL && SECRET_API_KEY
+  ? createClient(SUPABASE_URL, SECRET_API_KEY, { auth: { autoRefreshToken: false, persistSession: false } })
+  : null;
+const AUTH = SUPABASE_URL && PUBLISHABLE_API_KEY
+  ? createClient(SUPABASE_URL, PUBLISHABLE_API_KEY, { auth: { autoRefreshToken: false, persistSession: false } })
+  : null;
+const ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+const ALLOWED_ORIGINS = new Set([
+  "https://aadpors.github.io",
+  "http://localhost:3000",
+  "http://127.0.0.1:3000"
+]);
+
+function json(body: unknown, status = 200, origin = "") {
+  const allowedOrigin = ALLOWED_ORIGINS.has(origin) ? origin : "null";
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      "content-type": "application/json",
+      "access-control-allow-origin": allowedOrigin,
+      "access-control-allow-headers": "authorization, apikey, content-type, x-client-info",
+      "access-control-allow-methods": "POST, OPTIONS",
+      "vary": "Origin"
+    }
+  });
+}
+function isWeakPin(pin: string) {
+  if (/^(\d)\1+$/.test(pin) || /^(\d{1,4})\1+$/.test(pin)) return true;
+  if ("0123456789".includes(pin) || "9876543210".includes(pin)) return true;
+  const digits = [...pin].map(Number);
+  if (digits.every((digit, index) => digit === (digits[0] + index) % 10)) return true;
+  if (digits.every((digit, index) => digit === (digits[0] - index + 10) % 10)) return true;
+  if ([1, 2, 3].some(step => digits.every((digit, index) => index === 0 || digit === (digits[index - 1] + step) % 10))) return true;
+  return false;
+}
+function makeCode() {
+  const bytes = new Uint8Array(10);
+  crypto.getRandomValues(bytes);
+  return [...bytes].map(value => ALPHABET[value % ALPHABET.length]).join("");
+}
+async function hashIp(ip: string) {
+  const key = await crypto.subtle.importKey(
+    "raw", new TextEncoder().encode(SECRET_API_KEY), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
+  );
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(ip));
+  return [...new Uint8Array(signature)].map(value => value.toString(16).padStart(2, "0")).join("");
+}
+Deno.serve(async req => {
+  const origin = req.headers.get("origin") || "";
+  if (req.method === "OPTIONS") return json({ ok: true }, 200, origin);
+  if (!ALLOWED_ORIGINS.has(origin)) return json({ error: "Deze website mag geen leerlingaccount aanmaken." }, 403, origin);
+  if (req.method !== "POST") return json({ error: "Gebruik POST." }, 405, origin);
+  if (!(req.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
+    return json({ error: "Verstuur accountgegevens als JSON." }, 415, origin);
+  }
+  if (!ADMIN || !SECRET_API_KEY || !SUPABASE_URL ||
+      (HOSTED_EDGE_RUNTIME && !SECRET_API_KEY.startsWith("sb_secret_"))) {
+    return json({ error: "Account aanmaken is tijdelijk niet beschikbaar." }, 503, origin);
+  }
+
+  try {
+    const body = await req.json();
+    const pin = typeof body.pin === "string" ? body.pin : "";
+    if (!/^\d{8,12}$/.test(pin) || isWeakPin(pin)) {
+      return json({ error: "Kies een pincode van 8 tot 12 cijfers. Gebruik geen herhaling of eenvoudige telreeks." }, 400, origin);
+    }
+
+    // Cloudflare-provided client IP. Do not trust the first X-Forwarded-For value: callers may spoof it.
+    const ip = (req.headers.get("cf-connecting-ip") || "").trim();
+    if (!ip) return json({ error: "Account aanmaken is tijdelijk niet beschikbaar." }, 503, origin);
+    const ipHash = await hashIp(ip);
+    const { data: allowed, error: limitError } = await ADMIN.rpc("consume_bioscope_learner_signup_slot", { p_ip_hash: ipHash });
+    if (limitError || allowed !== true) return json({ error: "Er zijn vanaf deze verbinding te veel profielen aangemaakt. Probeer het later opnieuw." }, 429, origin);
+
+    let code = "";
+    let createdUser: { id: string } | null = null;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      code = makeCode();
+      const email = code.toLowerCase() + "@learners.bioscope.invalid";
+      const { data, error } = await ADMIN.auth.admin.createUser({
+        email,
+        password: pin,
+        email_confirm: true,
+        app_metadata: { bioscope_account_type: "learner" }
+      });
+      if (!error && data.user) {
+        createdUser = { id: data.user.id };
+        break;
+      }
+      const duplicateEmail = error?.code === "email_exists" || /user already registered|email already exists/i.test(String(error?.message || ""));
+      if (!duplicateEmail) {
+        return json({ error: "Het leerlingprofiel kon niet worden aangemaakt. Probeer het opnieuw." }, 500, origin);
+      }
+    }
+    if (!createdUser) return json({ error: "Er kon geen unieke leerlingcode worden gemaakt. Probeer het opnieuw." }, 503, origin);
+
+    const { error: profileError } = await ADMIN.from("bioscope_learner_profiles").insert({ user_id: createdUser.id });
+    if (profileError) {
+      // Roll back the Auth user if profile creation failed. Never silently report
+      // an ordinary provisioning failure when cleanup itself also failed.
+      const { error: cleanupError } = await ADMIN.auth.admin.deleteUser(createdUser.id);
+      if (cleanupError) {
+        console.error("Learner provisioning rollback failed", {
+          userId: createdUser.id,
+          profileError: profileError.message,
+          cleanupError: cleanupError.message
+        });
+        return json({ error: "Het profiel kon niet worden opgeslagen en de tijdelijke account kon niet automatisch worden opgeruimd. Probeer het later opnieuw." }, 500, origin);
+      }
+      return json({ error: "Het leerlingprofiel kon niet veilig worden opgeslagen." }, 500, origin);
+    }
+    return json({ learner_code: code }, 201, origin);
+  } catch {
+    return json({ error: "Het verzoek kon niet worden verwerkt." }, 400, origin);
+  }
+});
