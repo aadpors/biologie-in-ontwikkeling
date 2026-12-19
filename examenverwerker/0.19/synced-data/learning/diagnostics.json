@@ -4,11 +4,11 @@
     "exam_count": 19,
     "reviewed_exam_count": 19,
     "holdout_candidate_count": 0,
-    "feedback_record_count": 268,
+    "feedback_record_count": 269,
     "completed_step_exam_counts": {
       "antwoorden": 18,
       "cv_aanvulling": 18,
-      "cv_fragments": 18,
+      "cv_fragments": 19,
       "cv_starts": 19,
       "eindcontrole": 17,
       "erratum": 3,
@@ -28,8 +28,8 @@
   },
   "feedback_summary": {
     "schema_version": "1.1",
-    "records_analyzed": 268,
-    "latest_reviews_analyzed": 163,
+    "records_analyzed": 269,
+    "latest_reviews_analyzed": 164,
     "stages": {
       "answer_analysis:correctievoorschrift": {
         "records": 9,
@@ -249,11 +249,11 @@
         }
       },
       "fragment_boundaries:correctievoorschrift_stitched_pixels": {
-        "records": 17,
-        "historical_records": 26,
-        "records_with_changes": 17,
+        "records": 18,
+        "historical_records": 27,
+        "records_with_changes": 18,
         "changed_paths": {
-          "examples": 17,
+          "examples": 18,
           "baseline_available": 8
         }
       },
@@ -369,11 +369,11 @@
         "independent_exams": 3
       },
       "fragment_boundaries:correctievoorschrift_stitched_pixels": {
-        "feedback_records": 26,
-        "historical_observations": 1107,
-        "latest_review_records": 17,
-        "observations": 734,
-        "independent_exams": 17
+        "feedback_records": 27,
+        "historical_observations": 1146,
+        "latest_review_records": 18,
+        "observations": 773,
+        "independent_exams": 18
       },
       "fragment_boundaries:opgaven_stitched_context_pixels": {
         "feedback_records": 48,
@@ -439,8 +439,8 @@
         "independent_exams": 2
       }
     },
-    "historical_feedback_records": 268,
-    "latest_review_records": 163,
+    "historical_feedback_records": 269,
+    "latest_review_records": 164,
     "records_without_exam_id": 0,
     "interpretation": "Observaties gebruiken de laatste review per examen, stap en bronbestand. Aantal examens is een indicatie van spreiding, geen bewijs voor generaliseerbaarheid.",
     "policy": {
@@ -1381,6 +1381,51 @@
         "independent_exam_count": 1
       },
       {
+        "case_id": "case-05c857ee0d36d01e",
+        "stage": "fragment_boundaries:correctievoorschrift_stitched_pixels",
+        "features": {
+          "layout": {
+            "vertical_zone": "upper",
+            "fragment_height_band": "medium",
+            "page_shape": "portrait",
+            "top_whitespace_band": "broad",
+            "bottom_whitespace_band": "broad"
+          },
+          "automatic_visual": {
+            "page_shape": "portrait",
+            "page_zone": "upper",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "none",
+            "heading_side": "none",
+            "repeated_furniture": "none",
+            "inner_ink_density": "high",
+            "outer_ink_density": "low"
+          },
+          "accepted_visual": {
+            "page_shape": "portrait",
+            "page_zone": "middle",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "none",
+            "heading_side": "none",
+            "repeated_furniture": "none",
+            "inner_ink_density": "medium",
+            "outer_ink_density": "low"
+          }
+        },
+        "offsets": {},
+        "edge": "bottom",
+        "offset_pixels": 109.0,
+        "changed": true,
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
         "case_id": "case-067c10ec1251daf7",
         "stage": "fragment_boundaries:correctievoorschrift_stitched_pixels",
         "features": {
@@ -1531,8 +1576,8 @@
         "edge": "top",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 32,
-        "independent_exam_count": 9
+        "observation_count": 34,
+        "independent_exam_count": 10
       },
       {
         "case_id": "case-08c0d13f7eee9461",
@@ -1653,8 +1698,8 @@
         "edge": "top",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 7,
-        "independent_exam_count": 6
+        "observation_count": 8,
+        "independent_exam_count": 7
       },
       {
         "case_id": "case-0ad0cc42c9146af8",
@@ -2019,8 +2064,8 @@
         "edge": "top",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 7,
-        "independent_exam_count": 4
+        "observation_count": 8,
+        "independent_exam_count": 5
       },
       {
         "case_id": "case-0faef7d1dd85a754",
@@ -2207,6 +2252,51 @@
         "manual_only_reference": true,
         "observation_count": 2,
         "independent_exam_count": 2
+      },
+      {
+        "case_id": "case-14a617a2919b562d",
+        "stage": "fragment_boundaries:correctievoorschrift_stitched_pixels",
+        "features": {
+          "layout": {
+            "vertical_zone": "middle",
+            "fragment_height_band": "long",
+            "page_shape": "portrait",
+            "top_whitespace_band": "broad",
+            "bottom_whitespace_band": "normal"
+          },
+          "automatic_visual": {
+            "page_shape": "portrait",
+            "page_zone": "middle",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "bold",
+            "heading_side": "below",
+            "repeated_furniture": "none",
+            "inner_ink_density": "medium",
+            "outer_ink_density": "low"
+          },
+          "accepted_visual": {
+            "page_shape": "portrait",
+            "page_zone": "middle",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "bold",
+            "heading_side": "below",
+            "repeated_furniture": "none",
+            "inner_ink_density": "medium",
+            "outer_ink_density": "low"
+          }
+        },
+        "offsets": {},
+        "edge": "top",
+        "offset_pixels": 0.0,
+        "changed": false,
+        "observation_count": 1,
+        "independent_exam_count": 1
       },
       {
         "case_id": "case-16cb3614a9b18283",
@@ -2571,8 +2661,8 @@
         "edge": "top",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 2,
-        "independent_exam_count": 2
+        "observation_count": 3,
+        "independent_exam_count": 3
       },
       {
         "case_id": "case-26e7be63d02546e2",
@@ -2860,8 +2950,8 @@
         "edge": "bottom",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 2,
-        "independent_exam_count": 2
+        "observation_count": 3,
+        "independent_exam_count": 3
       },
       {
         "case_id": "case-2c5185af336dcd52",
@@ -3091,8 +3181,8 @@
         "edge": "top",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 10,
-        "independent_exam_count": 7
+        "observation_count": 12,
+        "independent_exam_count": 8
       },
       {
         "case_id": "case-3226f5a0193f5de9",
@@ -3303,8 +3393,53 @@
         "edge": "top",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 21,
-        "independent_exam_count": 9
+        "observation_count": 24,
+        "independent_exam_count": 10
+      },
+      {
+        "case_id": "case-38af70035b07a1d8",
+        "stage": "fragment_boundaries:correctievoorschrift_stitched_pixels",
+        "features": {
+          "layout": {
+            "vertical_zone": "middle",
+            "fragment_height_band": "long",
+            "page_shape": "portrait",
+            "top_whitespace_band": "broad",
+            "bottom_whitespace_band": "broad"
+          },
+          "automatic_visual": {
+            "page_shape": "portrait",
+            "page_zone": "lower",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "none",
+            "heading_side": "none",
+            "repeated_furniture": "none",
+            "inner_ink_density": "high",
+            "outer_ink_density": "low"
+          },
+          "accepted_visual": {
+            "page_shape": "portrait",
+            "page_zone": "lower",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "none",
+            "heading_side": "none",
+            "repeated_furniture": "none",
+            "inner_ink_density": "high",
+            "outer_ink_density": "low"
+          }
+        },
+        "offsets": {},
+        "edge": "bottom",
+        "offset_pixels": 0.0,
+        "changed": false,
+        "observation_count": 1,
+        "independent_exam_count": 1
       },
       {
         "case_id": "case-394e9d3419c3dc4c",
@@ -3708,8 +3843,8 @@
         "edge": "bottom",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 7,
-        "independent_exam_count": 4
+        "observation_count": 8,
+        "independent_exam_count": 5
       },
       {
         "case_id": "case-4303eb3a04594b0a",
@@ -3753,6 +3888,51 @@
         "edge": "bottom",
         "offset_pixels": 0.0,
         "changed": false,
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-45b2bb838755ebfd",
+        "stage": "fragment_boundaries:correctievoorschrift_stitched_pixels",
+        "features": {
+          "layout": {
+            "vertical_zone": "upper",
+            "fragment_height_band": "medium",
+            "page_shape": "portrait",
+            "top_whitespace_band": "broad",
+            "bottom_whitespace_band": "broad"
+          },
+          "automatic_visual": {
+            "page_shape": "portrait",
+            "page_zone": "middle",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "numbered",
+            "heading_side": "above",
+            "repeated_furniture": "none",
+            "inner_ink_density": "medium",
+            "outer_ink_density": "low"
+          },
+          "accepted_visual": {
+            "page_shape": "portrait",
+            "page_zone": "middle",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "none",
+            "heading_side": "none",
+            "repeated_furniture": "none",
+            "inner_ink_density": "medium",
+            "outer_ink_density": "low"
+          }
+        },
+        "offsets": {},
+        "edge": "bottom",
+        "offset_pixels": 72.0,
+        "changed": true,
         "observation_count": 1,
         "independent_exam_count": 1
       },
@@ -3864,6 +4044,51 @@
         "changed": false,
         "observation_count": 3,
         "independent_exam_count": 3
+      },
+      {
+        "case_id": "case-4aaf4ee999f6859c",
+        "stage": "fragment_boundaries:correctievoorschrift_stitched_pixels",
+        "features": {
+          "layout": {
+            "vertical_zone": "upper",
+            "fragment_height_band": "medium",
+            "page_shape": "portrait",
+            "top_whitespace_band": "broad",
+            "bottom_whitespace_band": "broad"
+          },
+          "automatic_visual": {
+            "page_shape": "portrait",
+            "page_zone": "upper",
+            "page_furniture_region": "header",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "bold",
+            "heading_side": "below",
+            "repeated_furniture": "none",
+            "inner_ink_density": "medium",
+            "outer_ink_density": "low"
+          },
+          "accepted_visual": {
+            "page_shape": "portrait",
+            "page_zone": "upper",
+            "page_furniture_region": "header",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "bold",
+            "heading_side": "below",
+            "repeated_furniture": "none",
+            "inner_ink_density": "medium",
+            "outer_ink_density": "low"
+          }
+        },
+        "offsets": {},
+        "edge": "top",
+        "offset_pixels": 0.0,
+        "changed": false,
+        "observation_count": 2,
+        "independent_exam_count": 1
       },
       {
         "case_id": "case-4b8923049ce28ad0",
@@ -4363,8 +4588,8 @@
         "edge": "bottom",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 4,
-        "independent_exam_count": 4
+        "observation_count": 6,
+        "independent_exam_count": 5
       },
       {
         "case_id": "case-5924a3be15672410",
@@ -4498,8 +4723,53 @@
         "edge": "bottom",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 8,
-        "independent_exam_count": 6
+        "observation_count": 9,
+        "independent_exam_count": 7
+      },
+      {
+        "case_id": "case-5cfd7a2e0860160d",
+        "stage": "fragment_boundaries:correctievoorschrift_stitched_pixels",
+        "features": {
+          "layout": {
+            "vertical_zone": "middle",
+            "fragment_height_band": "short",
+            "page_shape": "portrait",
+            "top_whitespace_band": "broad",
+            "bottom_whitespace_band": "broad"
+          },
+          "automatic_visual": {
+            "page_shape": "portrait",
+            "page_zone": "middle",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "numbered",
+            "heading_side": "above",
+            "repeated_furniture": "none",
+            "inner_ink_density": "high",
+            "outer_ink_density": "low"
+          },
+          "accepted_visual": {
+            "page_shape": "portrait",
+            "page_zone": "middle",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "numbered",
+            "heading_side": "above",
+            "repeated_furniture": "none",
+            "inner_ink_density": "high",
+            "outer_ink_density": "low"
+          }
+        },
+        "offsets": {},
+        "edge": "bottom",
+        "offset_pixels": 0.0,
+        "changed": false,
+        "observation_count": 1,
+        "independent_exam_count": 1
       },
       {
         "case_id": "case-5d85f904707a4197",
@@ -4819,8 +5089,8 @@
         "edge": "bottom",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 33,
-        "independent_exam_count": 9
+        "observation_count": 35,
+        "independent_exam_count": 10
       },
       {
         "case_id": "case-640fc14c9d8c6959",
@@ -4954,8 +5224,8 @@
         "edge": "top",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 12,
-        "independent_exam_count": 8
+        "observation_count": 13,
+        "independent_exam_count": 9
       },
       {
         "case_id": "case-66e59b8417d3612c",
@@ -5249,8 +5519,8 @@
         "edge": "bottom",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 20,
-        "independent_exam_count": 8
+        "observation_count": 24,
+        "independent_exam_count": 9
       },
       {
         "case_id": "case-6f8ffd4d4589ddf6",
@@ -5435,8 +5705,8 @@
         "edge": "bottom",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 1,
-        "independent_exam_count": 1
+        "observation_count": 2,
+        "independent_exam_count": 2
       },
       {
         "case_id": "case-760df27229d662fa",
@@ -5557,8 +5827,8 @@
         "edge": "bottom",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 13,
-        "independent_exam_count": 8
+        "observation_count": 15,
+        "independent_exam_count": 9
       },
       {
         "case_id": "case-7a1ae6d7a19ec94e",
@@ -5602,8 +5872,8 @@
         "edge": "top",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 24,
-        "independent_exam_count": 9
+        "observation_count": 26,
+        "independent_exam_count": 10
       },
       {
         "case_id": "case-7a41a05a23734984",
@@ -5814,8 +6084,8 @@
         "edge": "top",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 48,
-        "independent_exam_count": 9
+        "observation_count": 51,
+        "independent_exam_count": 10
       },
       {
         "case_id": "case-7d771e4ab109aa99",
@@ -6013,8 +6283,8 @@
         "edge": "top",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 36,
-        "independent_exam_count": 9
+        "observation_count": 40,
+        "independent_exam_count": 10
       },
       {
         "case_id": "case-7f939e8ab3d20424",
@@ -6122,8 +6392,8 @@
         "edge": "top",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 1,
-        "independent_exam_count": 1
+        "observation_count": 4,
+        "independent_exam_count": 2
       },
       {
         "case_id": "case-81b2396d45590a06",
@@ -6244,8 +6514,8 @@
         "edge": "bottom",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 16,
-        "independent_exam_count": 8
+        "observation_count": 19,
+        "independent_exam_count": 9
       },
       {
         "case_id": "case-85df33cbe8800d1e",
@@ -6424,8 +6694,53 @@
         "edge": "bottom",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 15,
-        "independent_exam_count": 7
+        "observation_count": 16,
+        "independent_exam_count": 8
+      },
+      {
+        "case_id": "case-8794c3403f6d1619",
+        "stage": "fragment_boundaries:correctievoorschrift_stitched_pixels",
+        "features": {
+          "layout": {
+            "vertical_zone": "upper",
+            "fragment_height_band": "medium",
+            "page_shape": "portrait",
+            "top_whitespace_band": "thin",
+            "bottom_whitespace_band": "broad"
+          },
+          "automatic_visual": {
+            "page_shape": "portrait",
+            "page_zone": "middle",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "none",
+            "heading_side": "none",
+            "repeated_furniture": "none",
+            "inner_ink_density": "medium",
+            "outer_ink_density": "low"
+          },
+          "accepted_visual": {
+            "page_shape": "portrait",
+            "page_zone": "middle",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "none",
+            "heading_side": "none",
+            "repeated_furniture": "none",
+            "inner_ink_density": "medium",
+            "outer_ink_density": "low"
+          }
+        },
+        "offsets": {},
+        "edge": "bottom",
+        "offset_pixels": 0.0,
+        "changed": false,
+        "observation_count": 1,
+        "independent_exam_count": 1
       },
       {
         "case_id": "case-890a23874d673a33",
@@ -6762,6 +7077,51 @@
         "independent_exam_count": 1
       },
       {
+        "case_id": "case-8fedcf2e0d68c50e",
+        "stage": "fragment_boundaries:correctievoorschrift_stitched_pixels",
+        "features": {
+          "layout": {
+            "vertical_zone": "upper",
+            "fragment_height_band": "short",
+            "page_shape": "portrait",
+            "top_whitespace_band": "broad",
+            "bottom_whitespace_band": "broad"
+          },
+          "automatic_visual": {
+            "page_shape": "portrait",
+            "page_zone": "upper",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "numbered",
+            "heading_side": "above",
+            "repeated_furniture": "none",
+            "inner_ink_density": "high",
+            "outer_ink_density": "low"
+          },
+          "accepted_visual": {
+            "page_shape": "portrait",
+            "page_zone": "upper",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "numbered",
+            "heading_side": "above",
+            "repeated_furniture": "none",
+            "inner_ink_density": "high",
+            "outer_ink_density": "low"
+          }
+        },
+        "offsets": {},
+        "edge": "bottom",
+        "offset_pixels": 0.0,
+        "changed": false,
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
         "case_id": "case-9259504b221b8672",
         "stage": "fragment_boundaries:correctievoorschrift_stitched_pixels",
         "features": {
@@ -7015,8 +7375,8 @@
         "edge": "top",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 23,
-        "independent_exam_count": 8
+        "observation_count": 27,
+        "independent_exam_count": 9
       },
       {
         "case_id": "case-9948162dff6d1ec5",
@@ -7469,6 +7829,51 @@
         "independent_exam_count": 1
       },
       {
+        "case_id": "case-a5a604b06f2d9df3",
+        "stage": "fragment_boundaries:correctievoorschrift_stitched_pixels",
+        "features": {
+          "layout": {
+            "vertical_zone": "middle",
+            "fragment_height_band": "long",
+            "page_shape": "portrait",
+            "top_whitespace_band": "broad",
+            "bottom_whitespace_band": "broad"
+          },
+          "automatic_visual": {
+            "page_shape": "portrait",
+            "page_zone": "lower",
+            "page_furniture_region": "footer",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "numbered",
+            "heading_side": "above",
+            "repeated_furniture": "none",
+            "inner_ink_density": "medium",
+            "outer_ink_density": "low"
+          },
+          "accepted_visual": {
+            "page_shape": "portrait",
+            "page_zone": "lower",
+            "page_furniture_region": "footer",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "numbered",
+            "heading_side": "above",
+            "repeated_furniture": "none",
+            "inner_ink_density": "medium",
+            "outer_ink_density": "low"
+          }
+        },
+        "offsets": {},
+        "edge": "bottom",
+        "offset_pixels": 0.0,
+        "changed": false,
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
         "case_id": "case-a732670e575aa7f4",
         "stage": "fragment_boundaries:correctievoorschrift_stitched_pixels",
         "features": {
@@ -7632,8 +8037,8 @@
         "edge": "top",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 1,
-        "independent_exam_count": 1
+        "observation_count": 2,
+        "independent_exam_count": 2
       },
       {
         "case_id": "case-aabac07bdbc1953a",
@@ -7709,8 +8114,8 @@
         "edge": "bottom",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 5,
-        "independent_exam_count": 5
+        "observation_count": 6,
+        "independent_exam_count": 6
       },
       {
         "case_id": "case-ae4af9a35577fa4d",
@@ -7876,6 +8281,51 @@
         "edge": "bottom",
         "offset_pixels": 0.0,
         "changed": false,
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-b17749a6e953cc3d",
+        "stage": "fragment_boundaries:correctievoorschrift_stitched_pixels",
+        "features": {
+          "layout": {
+            "vertical_zone": "middle",
+            "fragment_height_band": "long",
+            "page_shape": "portrait",
+            "top_whitespace_band": "broad",
+            "bottom_whitespace_band": "normal"
+          },
+          "automatic_visual": {
+            "page_shape": "portrait",
+            "page_zone": "lower",
+            "page_furniture_region": "footer",
+            "white_band": "normal",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "none",
+            "heading_side": "none",
+            "repeated_furniture": "none",
+            "inner_ink_density": "medium",
+            "outer_ink_density": "low"
+          },
+          "accepted_visual": {
+            "page_shape": "portrait",
+            "page_zone": "middle",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "none",
+            "heading_side": "none",
+            "repeated_furniture": "none",
+            "inner_ink_density": "medium",
+            "outer_ink_density": "low"
+          }
+        },
+        "offsets": {},
+        "edge": "bottom",
+        "offset_pixels": -2111.0,
+        "changed": true,
         "observation_count": 1,
         "independent_exam_count": 1
       },
@@ -8088,8 +8538,8 @@
         "edge": "top",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 1,
-        "independent_exam_count": 1
+        "observation_count": 2,
+        "independent_exam_count": 2
       },
       {
         "case_id": "case-bde489de6a1c3776",
@@ -8332,8 +8782,8 @@
         "edge": "bottom",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 13,
-        "independent_exam_count": 5
+        "observation_count": 14,
+        "independent_exam_count": 6
       },
       {
         "case_id": "case-c61fb8de3169bf4d",
@@ -8422,8 +8872,8 @@
         "edge": "bottom",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 8,
-        "independent_exam_count": 6
+        "observation_count": 9,
+        "independent_exam_count": 7
       },
       {
         "case_id": "case-c6e5ee3a43777141",
@@ -8467,8 +8917,8 @@
         "edge": "top",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 8,
-        "independent_exam_count": 6
+        "observation_count": 10,
+        "independent_exam_count": 7
       },
       {
         "case_id": "case-c70b17789d165830",
@@ -8512,8 +8962,8 @@
         "edge": "top",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 4,
-        "independent_exam_count": 3
+        "observation_count": 6,
+        "independent_exam_count": 4
       },
       {
         "case_id": "case-c8843fdbb31a180b",
@@ -8557,8 +9007,8 @@
         "edge": "bottom",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 10,
-        "independent_exam_count": 5
+        "observation_count": 12,
+        "independent_exam_count": 6
       },
       {
         "case_id": "case-c8c0aab0f1d04bb3",
@@ -8846,8 +9296,8 @@
         "edge": "bottom",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 15,
-        "independent_exam_count": 9
+        "observation_count": 17,
+        "independent_exam_count": 10
       },
       {
         "case_id": "case-cb3fd475ccf7d9eb",
@@ -8891,8 +9341,8 @@
         "edge": "bottom",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 3,
-        "independent_exam_count": 3
+        "observation_count": 4,
+        "independent_exam_count": 4
       },
       {
         "case_id": "case-cca87774f1d7cd5f",
@@ -9071,6 +9521,51 @@
         "edge": "top",
         "offset_pixels": 0.0,
         "changed": false,
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-d0e086f6324cccf3",
+        "stage": "fragment_boundaries:correctievoorschrift_stitched_pixels",
+        "features": {
+          "layout": {
+            "vertical_zone": "upper",
+            "fragment_height_band": "medium",
+            "page_shape": "portrait",
+            "top_whitespace_band": "broad",
+            "bottom_whitespace_band": "broad"
+          },
+          "automatic_visual": {
+            "page_shape": "portrait",
+            "page_zone": "middle",
+            "page_furniture_region": "none",
+            "white_band": "normal",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "none",
+            "heading_side": "none",
+            "repeated_furniture": "none",
+            "inner_ink_density": "medium",
+            "outer_ink_density": "high"
+          },
+          "accepted_visual": {
+            "page_shape": "portrait",
+            "page_zone": "upper",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "bold",
+            "heading_side": "below",
+            "repeated_furniture": "none",
+            "inner_ink_density": "medium",
+            "outer_ink_density": "medium"
+          }
+        },
+        "offsets": {},
+        "edge": "top",
+        "offset_pixels": -181.0,
+        "changed": true,
         "observation_count": 1,
         "independent_exam_count": 1
       },
@@ -9514,8 +10009,8 @@
         "edge": "bottom",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 17,
-        "independent_exam_count": 7
+        "observation_count": 19,
+        "independent_exam_count": 8
       },
       {
         "case_id": "case-dc8555af53159c34",
@@ -9983,8 +10478,8 @@
         "edge": "bottom",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 22,
-        "independent_exam_count": 7
+        "observation_count": 24,
+        "independent_exam_count": 8
       },
       {
         "case_id": "case-ebb47d7b84878349",
@@ -10124,8 +10619,8 @@
         "edge": "top",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 23,
-        "independent_exam_count": 9
+        "observation_count": 25,
+        "independent_exam_count": 10
       },
       {
         "case_id": "case-ee89655038706d53",
@@ -10792,8 +11287,8 @@
         "edge": "bottom",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 13,
-        "independent_exam_count": 7
+        "observation_count": 14,
+        "independent_exam_count": 8
       },
       {
         "case_id": "case-ffa86b2885939f09",
@@ -72347,7 +72842,7 @@
         "independent_exam_count": 1
       }
     ],
-    "case_count": 2138,
+    "case_count": 2149,
     "skipped_examples": 0,
     "records_without_exam_id": 0,
     "policy": {
@@ -72360,9 +72855,24 @@
   "layout_family_summary": {
     "families": [
       {
+        "signature": "vertical_zone=lower|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
+        "independent_exam_count": 19,
+        "example_count": 121
+      },
+      {
         "signature": "vertical_zone=lower|fragment_height_band=short|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
         "independent_exam_count": 19,
-        "example_count": 352
+        "example_count": 361
+      },
+      {
+        "signature": "vertical_zone=middle|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
+        "independent_exam_count": 19,
+        "example_count": 129
+      },
+      {
+        "signature": "vertical_zone=middle|fragment_height_band=short|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
+        "independent_exam_count": 19,
+        "example_count": 287
       },
       {
         "signature": "vertical_zone=upper|fragment_height_band=long|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
@@ -72370,29 +72880,14 @@
         "example_count": 174
       },
       {
+        "signature": "vertical_zone=upper|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
+        "independent_exam_count": 19,
+        "example_count": 175
+      },
+      {
         "signature": "vertical_zone=upper|fragment_height_band=short|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
         "independent_exam_count": 19,
-        "example_count": 212
-      },
-      {
-        "signature": "vertical_zone=lower|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
-        "independent_exam_count": 18,
-        "example_count": 118
-      },
-      {
-        "signature": "vertical_zone=middle|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
-        "independent_exam_count": 18,
-        "example_count": 125
-      },
-      {
-        "signature": "vertical_zone=middle|fragment_height_band=short|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
-        "independent_exam_count": 18,
-        "example_count": 280
-      },
-      {
-        "signature": "vertical_zone=upper|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
-        "independent_exam_count": 18,
-        "example_count": 170
+        "example_count": 219
       },
       {
         "signature": "vertical_zone=lower|fragment_height_band=short|page_shape=portrait|top_whitespace_band=normal|bottom_whitespace_band=broad",
@@ -72435,6 +72930,11 @@
         "example_count": 23
       },
       {
+        "signature": "vertical_zone=middle|fragment_height_band=long|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
+        "independent_exam_count": 11,
+        "example_count": 28
+      },
+      {
         "signature": "vertical_zone=middle|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=normal|bottom_whitespace_band=normal",
         "independent_exam_count": 11,
         "example_count": 23
@@ -72453,11 +72953,6 @@
         "signature": "vertical_zone=lower|fragment_height_band=short|page_shape=portrait|top_whitespace_band=normal|bottom_whitespace_band=normal",
         "independent_exam_count": 10,
         "example_count": 17
-      },
-      {
-        "signature": "vertical_zone=middle|fragment_height_band=long|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=broad",
-        "independent_exam_count": 10,
-        "example_count": 26
       },
       {
         "signature": "vertical_zone=middle|fragment_height_band=long|page_shape=portrait|top_whitespace_band=normal|bottom_whitespace_band=broad",
@@ -72497,7 +72992,7 @@
       {
         "signature": "vertical_zone=upper|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=thin|bottom_whitespace_band=broad",
         "independent_exam_count": 7,
-        "example_count": 7
+        "example_count": 8
       },
       {
         "signature": "vertical_zone=lower|fragment_height_band=long|page_shape=portrait|top_whitespace_band=normal|bottom_whitespace_band=broad",
@@ -72607,7 +73102,7 @@
       {
         "signature": "vertical_zone=middle|fragment_height_band=long|page_shape=portrait|top_whitespace_band=broad|bottom_whitespace_band=normal",
         "independent_exam_count": 3,
-        "example_count": 3
+        "example_count": 4
       },
       {
         "signature": "vertical_zone=middle|fragment_height_band=medium|page_shape=portrait|top_whitespace_band=thin|bottom_whitespace_band=normal",
