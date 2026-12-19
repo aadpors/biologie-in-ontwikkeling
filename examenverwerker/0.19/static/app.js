@@ -3738,7 +3738,7 @@ async function renderQuestionAnalysisStage() {
         closed_answer_form:questionType === 'gesloten' && formText ? formText : null,
         closed_answer_options:closedAnswerOptions,
         closed_answer_number_range:questionType === 'gesloten'
-          ? (parsedClosedNumberRange?.normalized || '1-1')
+          ? (parsedClosedNumberRange?.normalized || rawClosedNumberRange || null)
           : null,
         closed_answer_number_range_detected:questionType === 'gesloten'
           ? Boolean(result.questions.find(question => question.question_number === number)?.closed_answer_number_range_detected)
