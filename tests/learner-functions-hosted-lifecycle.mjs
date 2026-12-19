@@ -141,6 +141,7 @@ try {
   assert.equal(typeof refreshTokenValue, "string",
     "Login response did not contain a refresh token.");
   // Token formats and lengths are implementation details of Supabase Auth.
+  // The actual access token is verified immediately below against /auth/v1/user.
   // Validate that both values are present, then prove the access token with
   // the Auth user endpoint below instead of imposing arbitrary length limits.
   accessToken = accessTokenValue.trim();
