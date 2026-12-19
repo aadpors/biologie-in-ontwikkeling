@@ -630,6 +630,8 @@ for (const exam of sourceExams) {
       scoreOverride,
       supplementPages: answer.supplement_pages || [],
       correctAnswerLetter: interactionType === "meerkeuze" && answerLetter ? answerLetter : null,
+      // Do not serialize empty accepted-answer lists: only MC items with an explicitly
+      // parsed answer set get this property; open/closed items keep the old schema.
       ...(interactionType === "meerkeuze" && correctAnswerLetters.length ? { correctAnswerLetters } : {}),
       classification: rubricItem ? {
         status: "classified",
