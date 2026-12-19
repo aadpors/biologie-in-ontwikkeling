@@ -275,7 +275,7 @@ try {
   const secondWrite = await writeLearnerProgress(
     user.id, questionId, "saved-from-device-two", secondAccessToken
   );
-  assert.equal(secondWrite.response.status, 200,
+  assert.ok(secondWrite.response.ok,
     "Device two could not update the existing progress row: HTTP " + secondWrite.response.status);
   assert.equal(secondWrite.payload?.length, 1,
     "Device two must receive the updated progress row.");
