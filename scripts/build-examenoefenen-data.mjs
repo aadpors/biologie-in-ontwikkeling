@@ -289,7 +289,8 @@ const closedAnswerItemCountOverrides = {
     "26": 3,
     "32": 3,
     "36": 3
-  }
+  },
+  "d1d5775d212505481244": { "3": 4, "4": 3, "7": 3, "10": 3, "32": 3, "38": 3, "39": 3 }
 };
 const examOrder = { havo: 0, vwo: 1 };
 const sourceExams = [...learning.exams]
