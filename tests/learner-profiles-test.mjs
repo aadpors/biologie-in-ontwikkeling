@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 
 const html=fs.readFileSync("examenoefenen.html","utf8");
 const migration=fs.readFileSync("supabase/migrations/20261219100220_bioscope_learner_profiles.sql","utf8");
+const rateLimitRlsMigration=fs.readFileSync("supabase/migrations/20261219140000_secure_learner_rate_limit_tables.sql","utf8");
+const rateLimitRlsCheck=fs.readFileSync("tests/learner-rate-limit-rls-check.sql","utf8");
 const edge=fs.readFileSync("supabase/functions/bioscope-learner-accounts/index.ts","utf8");
 const deleteEdge=fs.readFileSync("supabase/functions/bioscope-delete-learner-account/index.ts","utf8");
 const loginEdge=fs.readFileSync("supabase/functions/bioscope-learner-login/index.ts","utf8");
@@ -287,3 +289,19 @@ assert.ok(deleteEdge.includes("if (!/^Bearer") && deleteEdge.includes("test(auth
 assert.match(deleteEdge,/"access-control-allow-methods": "POST, OPTIONS"/,"Delete endpoint CORS must expose only POST and preflight");
 assert.match(deleteEdge,/"vary": "Origin"/,"Origin-specific CORS responses must vary by Origin");
 assert.match(deleteEdge,/return json\(\{ deleted: true \}, 200, origin\)/,"Successful delete must return a minimal confirmation");
+
+
+assert.match(rateLimitRlsMigration,/alter table bioscope_private\\.learner_signup_attempts enable row level security/i,
+  "The follow-up migration must enable RLS on the private signup-attempt table");
+assert.match(rateLimitRlsMigration,/alter table bioscope_private\\.learner_login_attempts enable row level security/i,
+  "The follow-up migration must enable RLS on the private login-attempt table");
+assert.doesNotMatch(rateLimitRlsMigration,/create\\s+policy/i,
+  "No RLS policies should be created: the private rate-limit tables are backend-only");
+assert.match(rateLimitRlsMigration,/no RLS policies are intentional/i,
+  "The migration must explain why these tables deliberately have no client policies");
+assert.match(rateLimitRlsCheck,/relrowsecurity/);
+assert.match(rateLimitRlsCheck,/pg_catalog\\.pg_policies/);
+assert.match(rateLimitRlsCheck,/has_table_privilege/);
+assert.match(rateLimitRlsCheck,/has_function_privilege/);
+assert.match(rateLimitRlsCheck,/rolbypassrls/);
+console.log("Learner private rate-limit tables: restrictive RLS and trusted backend access assertions are present.");

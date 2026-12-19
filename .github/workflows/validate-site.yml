@@ -113,6 +113,7 @@ jobs:
               - 'supabase/functions/bioscope-delete-learner-account/**'
               - 'supabase/functions/bioscope-learner-login/**'
               - 'tests/learner-profiles-test.mjs'
+              - 'tests/learner-rate-limit-rls-check.sql'
               - 'tests/learner-profiles-browser-test.cjs'
               - 'tests/learner-profiles-supabase-e2e.mjs'
               - 'tests/learner-profiles-edge-functions-e2e.mjs'
@@ -531,6 +532,8 @@ jobs:
             echo "ANON_KEY=$ANON_KEY"
             echo "SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
           } >> "$GITHUB_ENV"
+      - name: Verify private learner rate-limit RLS against the local database
+        run: supabase db query --file tests/learner-rate-limit-rls-check.sql --output json
       - name: Test Auth, RLS ownership, role exclusions, data constraints and signup limits
         run: node tests/learner-profiles-supabase-e2e.mjs
       - name: Test provisioning, forwarded-IP login and account deletion Edge Functions locally
