@@ -132,8 +132,6 @@ async function verifyHostedBrowserSync(learnerCode, pin, userId, accessToken) {
   try {
     const first = await signInInNewBrowserContext("browser-one");
     contextOne = first.context;
-    const second = await signInInNewBrowserContext("browser-two");
-    contextTwo = second.context;
 
     const firstInput = first.page.locator("#contextStage [data-response]").first();
     await firstInput.waitFor({ state: "visible", timeout: 25000 });
@@ -146,6 +144,10 @@ async function verifyHostedBrowserSync(learnerCode, pin, userId, accessToken) {
     await firstInput.fill(answerFromBrowserOne);
     await waitForCloudAnswer(questionId, answerFromBrowserOne);
 
+    // The second context signs in only after device one has saved its answer,
+    // so the test proves an actual fresh-session restore from hosted storage.
+    const second = await signInInNewBrowserContext("browser-two");
+    contextTwo = second.context;
     const secondInput = await answerInputFor(second.page, questionId);
     await second.page.waitForFunction(({ questionId, expected }) => {
       const question = [...document.querySelectorAll("#contextStage [data-question-id]")]
