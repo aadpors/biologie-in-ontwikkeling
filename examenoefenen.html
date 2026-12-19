@@ -421,7 +421,7 @@ function answerModelMarkup(q){
  const selfScore=q.scoreOverride?.award==="always"?"":(getCorrectChoices(q).length&&q.interactionType==="meerkeuze"?"":'<div class="self-score"><label for="score-'+esc(q.id)+'">Mijn score</label><input id="score-'+esc(q.id)+'" type="number" min="0" max="'+Number(q.maxPoints||0)+'" step="1" value="'+(state.scores[q.id]??"")+'" data-score><span>van '+Number(q.maxPoints||0)+' punten</span></div>');
  const canReveal=canRevealAnswerModel(q);
  const shown=Boolean(state.revealed[q.id])&&canReveal;
- return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+''+model+points+selfScore+'</div>';
+ return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+'>'+model+points+selfScore+'</div>';
 }
 function renderQuestion(q,index){
  const answer=state.answers[q.id]||{},isMcq=q.interactionType==="meerkeuze",isClosed=q.interactionType==="gesloten";
