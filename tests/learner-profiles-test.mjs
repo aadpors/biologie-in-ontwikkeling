@@ -7,6 +7,7 @@ const rateLimitRlsMigration=fs.readFileSync("supabase/migrations/20261219140427_
 const firstAttemptMigration=fs.readFileSync("supabase/migrations/20261220192201_bioscope_learner_first_attempt_stats.sql","utf8");
 const privateStatsMigration=fs.readFileSync("supabase/migrations/20261220192959_private_learner_stats_rpc.sql","utf8");
 const benchmarkMigration=fs.readFileSync("supabase/migrations/20261220193515_learner_benchmark_eligibility.sql","utf8");
+const questionCountMigration=fs.readFileSync("supabase/migrations/20261220205600_learner_question_count_from_progress.sql","utf8");
 const rateLimitRlsCheck=fs.readFileSync("tests/learner-rate-limit-rls-check.sql","utf8");
 const edge=fs.readFileSync("supabase/functions/bioscope-learner-accounts/index.ts","utf8");
 const deleteEdge=fs.readFileSync("supabase/functions/bioscope-delete-learner-account/index.ts","utf8");
@@ -141,6 +142,11 @@ assert.match(benchmarkMigration,/update public\.bioscope_learner_profiles\s+set 
 assert.match(benchmarkMigration,/p\.benchmark_eligible/,"The private statistics calculation must read benchmark eligibility");
 assert.match(benchmarkMigration,/p\.benchmark_eligible = true/,"Only eligible learner profiles may appear in the comparison cohort");
 assert.match(benchmarkMigration,/p\.questions_made >= 10/,"Each comparison learner must have at least ten first attempts");
+assert.match(questionCountMigration,/public\\.bioscope_learner_progress/,"The made-question counter must use saved answers, not only scored attempts");
+assert.match(questionCountMigration,/scored_questions bigint/,"The aggregate must separately report first attempts with a score");
+assert.match(questionCountMigration,/jsonb_array_elements_text/,"Incomplete closed-response matrices must not count as made questions");
+assert.match(questionCountMigration,/mine\\.scored_questions >= 10 and peer_summary\\.peer_count >= 10/,"Percentiles must require a minimum number of scored first attempts and peers");
+
 
 
 assert.match(migration,/user_id uuid primary key references auth\.users\(id\) on delete cascade/);
