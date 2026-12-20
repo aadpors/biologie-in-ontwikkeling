@@ -495,8 +495,11 @@ function applySnippetZoomToImage(image){
  }else{
   width=baseWidth+(frameWidth-baseWidth)*((snippetZoomValue-100)/100);
  }
- image.style.width=Math.max(1,Math.min(frameWidth,width))+"px";
- image.style.maxWidth="100%";
+ const boundedWidth=Math.max(1,Math.min(frameWidth,width));
+ const imageLink=image.closest(".fragment-image-link");
+ if(imageLink){imageLink.style.width=frameWidth+"px";imageLink.style.maxWidth=frameWidth+"px";}
+ image.style.width=boundedWidth+"px";
+ image.style.maxWidth="none";
 }
 function updateSnippetZoomControls(){
  const stage=$("contextStage");
