@@ -229,6 +229,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 <footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Examenoefenen · Vwo 2021-II en havo/vwo 2023–2026</span><span>Gebruiksstatistieken zonder cookies of bezoekersidentificatie.</span></div></footer>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
+import { filterExamGroups } from "./scripts/exam-filter-utils.mjs";
 "use strict";
 const supabase=createClient("https://xhlkjruauimxrjyvqiac.supabase.co","sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",{auth:{storageKey:"bioscope-learner-auth",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 let learnerSession=false,learnerUserId=null,learnerSyncTimers=new Map(),learnerActivationToken=0,learnerAuthFlowBusy=false;
@@ -372,25 +373,21 @@ function matchesQuestion(q,filters){
   themeMatch&&(!filters.concept||classification.concept===filters.concept);
 }
 function applyFilters(){
- const filters={level:$("level").value,year:$("year").value,period:$("period").value,
-  questionType:$("questionType").value,theme:$("theme").value,concept:$("concept").value,
-  search:$("search").value.trim().toLocaleLowerCase("nl")};
- state.filteredGroups=state.allGroups.map(group=>{
-  const groupText=[group.context.title,group.level,group.year,group.period].join(" ").toLocaleLowerCase("nl");
-  const groupSearchMatch=!filters.search||groupText.includes(filters.search);
-  const matching=group.questions.filter(q=>{
-   if(!matchesQuestion(q,filters))return false;
-   if(!filters.search||groupSearchMatch)return true;
-   const c=q.classification||{};
-   const questionText=[q.number,q.id,c.theme,c.concept,c.end,q.closedAnswerForm].join(" ").toLocaleLowerCase("nl");
-   return questionText.includes(filters.search);
-  });
-  return matching.length?{...group,questions:matching}:null;
- }).filter(Boolean);
+ const filters={
+  level: $("level").value,
+  year: $("year").value,
+  period: $("period").value,
+  questionType: $("questionType").value,
+  theme: $("theme").value,
+  concept: $("concept").value,
+  search: $("search").value.trim()
+ };
+ state.filteredGroups=filterExamGroups(state.allGroups,filters);
  state.currentIndex=0;
  const questionCount=state.filteredGroups.reduce((sum,group)=>sum+group.questions.length,0);
  $("filterCount").textContent=state.filteredGroups.length+" contexten · "+questionCount+" vragen";
- persistFilters();render();
+ persistFilters();
+ render();
 }
 function renderDots(){
  const host=$("groupDots");host.innerHTML="";
