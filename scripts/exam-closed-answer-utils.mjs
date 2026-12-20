@@ -124,11 +124,13 @@ function validateScoreMap(map, itemCount, maxPoints, questionId) {
 /**
  * Resolve a closed-question key from its official CV answer text, checking
  * historical binary keys against the current answer text where one exists.
- * The 3-/4-part fallback is the score pattern confirmed by the historical
- * CvTE-key set; explicit CV rules always take precedence.
+ * Every score map must come from an existing CvTE key, explicit score rules
+ * in the CV text, or a separately reviewed CV-snippet override. Never guess
+ * partial credit for a new question from its number of parts.
  */
 export function resolveClosedAnswerGrading({
-  questionId, answerText, answerForm, itemCount, maxPoints, legacyKey = null
+  questionId, answerText, answerForm, itemCount, maxPoints, legacyKey = null,
+  reviewedScoreOverride = null
 }) {
   if (!questionId || !Number.isInteger(itemCount) || itemCount < 1 ||
       !Number.isInteger(maxPoints) || maxPoints < 1) {
@@ -168,14 +170,17 @@ export function resolveClosedAnswerGrading({
   } else if (explicitScoreMap) {
     scoreMap = explicitScoreMap;
     scoreSource = "explicit-cv-score-criteria";
-  } else if (maxPoints === 2 && itemCount === 3) {
-    scoreMap = [0, 0, 1, 2];
-    scoreSource = "standard-pattern-verified-against-legacy-keys";
-  } else if (maxPoints === 2 && itemCount === 4) {
-    scoreMap = [0, 0, 0, 1, 2];
-    scoreSource = "standard-pattern-verified-against-legacy-keys";
+  } else if (reviewedScoreOverride) {
+    if (reviewedScoreOverride.reviewed !== true ||
+        reviewedScoreOverride.source !== "official-cv-snippet-reviewed" ||
+        reviewedScoreOverride.itemCount !== itemCount ||
+        reviewedScoreOverride.maxPoints !== maxPoints) {
+      throw new Error(questionId + ": CV-snippet-scoreoverride ontbreekt, is niet beoordeeld of past niet bij de vraag.");
+    }
+    scoreMap = validateScoreMap(reviewedScoreOverride.scoreMap, itemCount, maxPoints, questionId);
+    scoreSource = reviewedScoreOverride.source;
   } else {
-    throw new Error(questionId + ": geen gecontroleerde scoreverdeling beschikbaar.");
+    throw new Error(questionId + ": geen gecontroleerde scoreverdeling; controleer het officiële CV-snippet.");
   }
 
   return {
