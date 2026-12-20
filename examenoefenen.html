@@ -746,7 +746,7 @@ function persistLearnerFirstAttempt(questionId,requestedUserId){
   const row=pending[questionId];if(!row)return true;
   let error;
   try{({error}=await supabase.from("bioscope_learner_first_attempts").insert(row));}
-  catch{learnerStatus("Je eerste poging is lokaal bewaard, maar kon nog niet online worden vastgelegd. De synchronisatie probeert het later opnieuw.",true);return false;}
+  catch{learnerFirstAttemptSyncWarning="Een eerste poging staat lokaal klaar en wordt opnieuw gesynchroniseerd zodra de verbinding terug is.";updateLearnerStatsNote();return false;}
   if(!learnerSession||learnerUserId!==requestedUserId)return false;
   if(error&&error.code!=="23505"){learnerFirstAttemptSyncWarning="Een eerste poging staat lokaal klaar en wordt opnieuw gesynchroniseerd zodra de verbinding terug is.";updateLearnerStatsNote();return false;}
   const latest=readLearnerFirstAttemptPending(requestedUserId);
