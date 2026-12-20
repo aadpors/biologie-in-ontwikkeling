@@ -119,6 +119,8 @@ jobs:
               - 'scripts/trim-question-image-edges.py'
               - 'scripts/validate-exam-snippets.py'
               - 'scripts/exam-rubricering.json'
+              - 'scripts/exam-programme-rubricering.json'
+              - 'tests/exam-programme-rubricering-test.mjs'
               - 'scripts/exam-snippets.json'
               - 'scripts/cv-snippets.json'
               - 'tests/examenoefenen-browser-test.cjs'
@@ -296,6 +298,8 @@ jobs:
         with:
           ref: bouw/examenverwerker-0.19-voorzichtig
           path: examenverwerker-source
+      - name: Validate every dual-programme rubric and its source evidence
+        run: node tests/exam-programme-rubricering-test.mjs examenverwerker-source/examenverwerker/0.19/synced-data
       - name: Build exam practice data from currently published local exams
         run: |
           SOURCE_SHA=$(git -C examenverwerker-source rev-parse HEAD)
