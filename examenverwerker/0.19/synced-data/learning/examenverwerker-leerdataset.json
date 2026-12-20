@@ -244875,7 +244875,209 @@
           }
         },
         "eindcontrole": {
-          "status": "pending"
+          "status": "complete",
+          "evidence": {
+            "questions": [
+              {
+                "question_number": 1,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 2,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 3,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 4,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 5,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 6,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 7,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 8,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 9,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 10,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 11,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 12,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 13,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 14,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 15,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 16,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 17,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 18,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 19,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 20,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 21,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 22,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 23,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 24,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 25,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 26,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 27,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 28,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 29,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 30,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 31,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 32,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 33,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 34,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 35,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 36,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 37,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 38,
+                "reviewed": true,
+                "resolution_note": ""
+              },
+              {
+                "question_number": 39,
+                "reviewed": true,
+                "resolution_note": ""
+              }
+            ],
+            "reviewed_count": 39,
+            "reviewed_all_questions": true,
+            "reviewed": true
+          }
         },
         "erratum": {
           "status": "complete",
@@ -251729,7 +251931,11 @@
           }
         },
         "publicatie": {
-          "status": "pending"
+          "status": "complete",
+          "evidence": {
+            "published": true,
+            "version": 2
+          }
         },
         "relaties": {
           "status": "complete",
@@ -252267,7 +252473,332 @@
           }
         },
         "snippets": {
-          "status": "pending"
+          "status": "complete",
+          "evidence": {
+            "contexts": [
+              {
+                "id": "auto-context-before-p2-q1",
+                "title": "Kleurpatroon van de kleine monarchvlinder",
+                "from_question": 1,
+                "to_question": 6,
+                "reviewed": true
+              },
+              {
+                "id": "fragment-1796245110058-59",
+                "title": "Kleurpatroon van de kleine monarchvlinder",
+                "from_question": 4,
+                "to_question": 5,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p5-q7",
+                "title": "Onderzoek naar medicijnen tegen ebola",
+                "from_question": 7,
+                "to_question": 13,
+                "reviewed": true
+              },
+              {
+                "id": "fragment-1796243436203-57",
+                "title": "Onderzoek naar medicijnen tegen ebola",
+                "from_question": 9,
+                "to_question": 9,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-between-p7-9-10",
+                "title": "Onderzoek naar medicijnen tegen ebola",
+                "from_question": 10,
+                "to_question": 13,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-between-p7-10-11",
+                "title": "Onderzoek naar medicijnen tegen ebola",
+                "from_question": 11,
+                "to_question": 13,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p8-q12",
+                "title": "Onderzoek naar medicijnen tegen ebola",
+                "from_question": 12,
+                "to_question": 13,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p9-q14",
+                "title": "Strijden tegen Striga",
+                "from_question": 14,
+                "to_question": 24,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p10-q15",
+                "title": "Strijden tegen Striga",
+                "from_question": 15,
+                "to_question": 24,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-between-p10-16-17",
+                "title": "Strijden tegen Striga",
+                "from_question": 17,
+                "to_question": 18,
+                "reviewed": true
+              },
+              {
+                "id": "fragment-1796244630736-58",
+                "title": "Strijden tegen Striga",
+                "from_question": 18,
+                "to_question": 19,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-between-p12-21-22",
+                "title": "Strijden tegen Striga",
+                "from_question": 22,
+                "to_question": 24,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p13-q25",
+                "title": "Nieuwe behandelmethodes voor sikkelcelanemie",
+                "from_question": 25,
+                "to_question": 33,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p14-q26",
+                "title": "Nieuwe behandelmethodes voor sikkelcelanemie",
+                "from_question": 26,
+                "to_question": 27,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-between-p15-28-29",
+                "title": "Nieuwe behandelmethodes voor sikkelcelanemie",
+                "from_question": 29,
+                "to_question": 29,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p16-q31",
+                "title": "Nieuwe behandelmethodes voor sikkelcelanemie",
+                "from_question": 31,
+                "to_question": 33,
+                "reviewed": true
+              },
+              {
+                "id": "fragment-1796243649434-56",
+                "title": "Nieuwe behandelmethodes voor sikkelcelanemie",
+                "from_question": 32,
+                "to_question": 32,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p19-q34",
+                "title": "Doping in rioolwater",
+                "from_question": 34,
+                "to_question": 39,
+                "reviewed": true
+              },
+              {
+                "id": "fragment-1796243691522-57",
+                "title": "Doping in rioolwater",
+                "from_question": 34,
+                "to_question": 39,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-between-p19-35-36",
+                "title": "Doping in rioolwater",
+                "from_question": 36,
+                "to_question": 36,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p20-q37",
+                "title": "Doping in rioolwater",
+                "from_question": 37,
+                "to_question": 39,
+                "reviewed": true
+              }
+            ],
+            "reviewed_count": 21,
+            "reviewed_all_contexts": true,
+            "confirmed_no_contexts": false,
+            "reviewed_question_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39
+            ],
+            "expected_question_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39
+            ],
+            "reviewed_all_questions": true,
+            "reviewed_uitwerk_numbers": [],
+            "expected_uitwerk_numbers": [],
+            "reviewed_all_uitwerk": true,
+            "reviewed_cv_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39
+            ],
+            "expected_cv_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39
+            ],
+            "reviewed_all_cv": true,
+            "document_sha256": "6fe0af630c3f77cf901bb220f09301d6ec2ab8ca7d84ba9126448cb119d4cf9c",
+            "reviewed": true
+          }
         },
         "supplement_fragments": {
           "status": "complete",
@@ -252300,18 +252831,21 @@
           }
         }
       },
-      "reviewed_step_count": 14,
+      "reviewed_step_count": 17,
       "reviewed_steps": [
         "antwoorden",
         "cv_aanvulling",
         "cv_fragments",
         "cv_starts",
+        "eindcontrole",
         "erratum",
         "opgaven_analyse",
         "opgaven_fragments",
         "opgaven_starts",
+        "publicatie",
         "relaties",
         "rubricering",
+        "snippets",
         "supplement_fragments",
         "supplement_starts",
         "uitwerk_fragments",
