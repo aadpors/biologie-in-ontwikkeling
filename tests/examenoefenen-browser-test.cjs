@@ -1001,7 +1001,47 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     });
     assert.equal(await model.locator("pre, h5, ul, li").count(), 0, "OCR-antwoordtekst wordt niet getoond");
     assert.equal(await model.locator(".self-score").count(), 1, "De bestaande zelfscorefunctie blijft behouden");
+    assert.deepEqual(await model.locator("[data-score-value]").allTextContents(), ["0", "1"],
+      "Bij een vraag van één punt zijn de knoppen 0 en 1 beschikbaar");
+    assert.equal(await model.locator("[data-score-value][aria-pressed='true']").count(), 0,
+      "Zonder opgeslagen beoordeling is nog geen scoreknop geselecteerd");
     assert.match(await model.innerText(), /Maximumscore:/, "De maximale score blijft beschikbaar naast het snippet");
+
+    // Handmatige scores krijgen een knop per heel punt tot en met de maximumscore.
+    const manualScoreCard=await openQuestionById("havo-2024-t1-q13", "havo", 2024, 1);
+    const manualScoreData=sourceDataset.questions.find(question=>question.id==="havo-2024-t1-q13");
+    assert.equal(manualScoreData.maxPoints, 3);
+    await manualScoreCard.locator("textarea[data-response]").fill("Mijn antwoord voor de scoreknoppentest.");
+    await manualScoreCard.locator("[data-show-model]").click();
+    const manualScoreModel=manualScoreCard.locator(".answer-model");
+    const scoreButtons=manualScoreModel.locator("[data-score-value]");
+    assert.deepEqual(await scoreButtons.allTextContents(), ["0","1","2","3"],
+      "De scorekeuzes lopen van nul tot de maximumscore");
+    assert.equal(await manualScoreModel.locator("[data-score-clear]").isVisible(), false,
+      "Wissen is verborgen zolang er nog geen score is vastgelegd");
+    await scoreButtons.nth(2).click();
+    assert.equal(await scoreButtons.nth(2).getAttribute("aria-pressed"), "true");
+    assert.equal(await manualScoreModel.locator("[data-score-value][aria-pressed='true']").count(), 1,
+      "Er kan precies één score tegelijk geselecteerd zijn");
+    assert.equal(await page.evaluate(id=>JSON.parse(localStorage.getItem("bioScopeExamScoresV3")||"{}")[id],manualScoreData.id),2,
+      "De gekozen score wordt direct opgeslagen");
+    assert.equal(await manualScoreModel.locator("[data-score-clear]").isVisible(), true);
+    assert.equal(await manualScoreModel.locator("[data-score-clear]").innerText(), "Wissen");
+    await manualScoreModel.locator("[data-score-clear]").click();
+    assert.equal(await manualScoreModel.locator("[data-score-value][aria-pressed='true']").count(), 0,
+      "Wissen verwijdert de selectie");
+    assert.equal(await manualScoreModel.locator("[data-score-clear]").isVisible(), false);
+    await scoreButtons.nth(3).click();
+    assert.equal(await scoreButtons.nth(3).getAttribute("aria-pressed"), "true");
+
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await waitForDataset();
+    activeExamFilter=null;
+    const restoredManualScore=await openQuestionById("havo-2024-t1-q13","havo",2024,1);
+    assert.equal(await restoredManualScore.locator(".answer-model").isVisible(), true);
+    assert.equal(await restoredManualScore.locator("[data-score-value][aria-pressed='true']").innerText(),"3",
+      "De handmatig gekozen score blijft na verversen geselecteerd");
+    assert.equal(await page.evaluate(id=>JSON.parse(localStorage.getItem("bioScopeExamScoresV3")||"{}")[id],manualScoreData.id),3);
 
     await page.reload({ waitUntil: "domcontentloaded" });
     await waitForDataset();
