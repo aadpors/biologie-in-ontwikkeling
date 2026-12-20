@@ -748,7 +748,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
     def test_completed_step_inspection_does_not_reopen_step_until_actual_edit(self):
         js = APP_JS.read_text(encoding="utf-8")
         start = js.index("function renderWorkspace()")
-        end = js.index("\\nfunction renderMetadataStage()", start)
+        end = js.index("\nfunction renderMetadataStage()", start)
         workspace = js[start:end]
         self.assertIn("state.inspectStepKey", workspace)
         self.assertIn("data-inspect-step", workspace)
@@ -780,6 +780,17 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("if (!hasUnsavedStartChanges()) return startSaveChain;", stage)
         self.assertIn("panel._stageAutoSaveIsDirty = hasUnsavedStartChanges;", stage)
         self.assertIn("panel._stageAutoSaveCleanup = () =>", stage)
+
+    def test_final_review_inspection_skips_noop_autosaves(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("async function renderFinalReviewStage")
+        end = js.index("async function renderPublicationStage", start)
+        stage = js[start:end]
+        self.assertIn("const hasFinalReviewChanges = () => finalReviewSnapshot() !== lastSavedFinalReviewSnapshot;", stage)
+        self.assertIn("if (!force && !hasFinalReviewChanges()) return saveChain;", stage)
+        self.assertIn("if (hasFinalReviewChanges()) saveDraft().catch(() => {});", stage)
+        self.assertIn("panel._stageAutoSaveIsDirty = hasFinalReviewChanges;", stage)
+        self.assertIn("panel._stageAutoSaveFlush = () => saveDraft(true);", stage)
 
     def test_stitched_fragment_inspection_skips_noop_hide_save_and_cleans_listeners(self):
         js = APP_JS.read_text(encoding="utf-8")
