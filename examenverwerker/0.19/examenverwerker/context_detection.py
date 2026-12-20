@@ -274,13 +274,13 @@ def assign_context_group_question_numbers(
     new_context_group_ids: set[str] | None = None,
     target_context_ids: set[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Koppel contextfragmenten aan alle vragen tot de volgende contextgroeptitel.
+    """Koppel elk contextfragment aan de vragen die er direct op volgen.
 
-    Contextfragmenten kunnen over meerdere PDF-pagina's lopen. Alleen de
-    eerste context en een context met een expliciet herkende nieuwe titel
-    beginnen daarom een groep. Vervolgfragmenten erven dezelfde vraagreeks.
-    Deze functie wijzigt uitsluitend question_numbers; fragmentgrenzen blijven
-    exact zoals de detector of docent ze heeft vastgelegd.
+    Contextfragmenten binnen dezelfde contextgroep delen een groeps-ID en
+    groepsbereik, maar krijgen ieder hun eigen vraagbereik. Zo blijft de
+    volledige contextgroep beschikbaar voor de publicatie, terwijl een
+    afzonderlijk fragment niet ten onrechte aan alle groepsvragen wordt
+    gekoppeld. Fragmentgrenzen blijven ongewijzigd.
     """
     new_context_group_ids = new_context_group_ids or set()
     result = [dict(item) for item in selections]
@@ -311,10 +311,7 @@ def assign_context_group_question_numbers(
             if end_index < len(contexts)
             else float("inf")
         )
-        # Een context hoort bij de vragen die na het einde van het eerste
-        # contextfragment beginnen, tot aan de volgende nieuwe contexttitel.
-        # Daardoor blijven ook vragen op latere PDF-pagina's gekoppeld.
-        numbers = sorted({
+        group_numbers = sorted({
             int(number)
             for question in questions
             if float(question.get("top", 0)) >= float(anchor.get("bottom", 0))
@@ -322,17 +319,32 @@ def assign_context_group_question_numbers(
             for number in question.get("question_numbers", [])
             if isinstance(number, int) and not isinstance(number, bool)
         })
-        if not numbers:
-            # Laat bestaande koppelingen intact bij onverwachte geometrie;
-            # de docent kan die dan nog handmatig controleren.
-            continue
-        for context in contexts[start_index:end_index]:
+        group_id = str(anchor.get("id") or f"context-group-{group_index + 1}")
+        for context_index in range(start_index, end_index):
+            context = contexts[context_index]
+            next_fragment_top = (
+                float(contexts[context_index + 1].get("top", float("inf")))
+                if context_index + 1 < end_index
+                else next_title_top
+            )
+            fragment_numbers = sorted({
+                int(number)
+                for question in questions
+                if float(question.get("top", 0)) >= float(context.get("bottom", 0))
+                and float(question.get("top", 0)) < next_fragment_top
+                for number in question.get("question_numbers", [])
+                if isinstance(number, int) and not isinstance(number, bool)
+            })
+            context["context_group_id"] = group_id
+            context["context_group_question_numbers"] = group_numbers.copy()
             if (
                 target_context_ids is None
                 or str(context.get("id") or "") in target_context_ids
             ):
-                context["question_numbers"] = numbers.copy()
-
+                if fragment_numbers:
+                    context["question_numbers"] = fragment_numbers
+                # Geen geometrisch bereik gevonden: laat de expliciet opgeslagen
+                # koppeling intact, maar koppel niet automatisch alle groepsvragen.
     return result
 
 def validate_context_review(payload: dict[str, Any], expected_ids: set[str], question_numbers: set[int]) -> dict[str, Any]:

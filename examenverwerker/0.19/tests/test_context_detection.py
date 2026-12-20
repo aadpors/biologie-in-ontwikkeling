@@ -248,12 +248,24 @@ class ContextDetectionTests(unittest.TestCase):
 
         self.assertEqual(by_id["context-before-q1"]["question_numbers"], [1, 2])
         self.assertEqual(by_id["context-after-q2"]["question_numbers"], [3, 4, 5])
-        self.assertEqual(by_id["context-after-q5"]["question_numbers"], [6, 7, 12])
+        self.assertEqual(by_id["context-after-q5"]["question_numbers"], [6, 7])
         self.assertEqual(
             by_id["context-after-q5-continuation"]["question_numbers"],
-            [6, 7, 12],
+            [12],
         )
         self.assertEqual(by_id["context-after-q12"]["question_numbers"], [13, 27])
+        self.assertEqual(
+            by_id["context-after-q5"]["context_group_question_numbers"],
+            [6, 7, 12],
+        )
+        self.assertEqual(
+            by_id["context-after-q5-continuation"]["context_group_question_numbers"],
+            [6, 7, 12],
+        )
+        self.assertEqual(
+            by_id["context-after-q5"]["context_group_id"],
+            by_id["context-after-q5-continuation"]["context_group_id"],
+        )
 
     def test_context_review_requires_all_contexts_and_valid_question_range(self):
         payload = {"contexts":[{"id":"context-p1","from_question":1,"to_question":3,"reviewed":True}]}
@@ -285,10 +297,16 @@ class ContextDetectionTests(unittest.TestCase):
         )
         by_id = {item["id"]: item for item in result}
 
-        self.assertEqual(by_id["context-1"]["question_numbers"], [1, 2, 3])
-        self.assertEqual(by_id["context-2"]["question_numbers"], [1, 2, 3])
-        self.assertEqual(by_id["context-3"]["question_numbers"], [4, 5])
-        self.assertEqual(by_id["context-4"]["question_numbers"], [4, 5])
+        self.assertEqual(by_id["context-1"]["question_numbers"], [1, 2])
+        self.assertEqual(by_id["context-2"]["question_numbers"], [3])
+        self.assertEqual(by_id["context-3"]["question_numbers"], [4])
+        self.assertEqual(by_id["context-4"]["question_numbers"], [5])
+        self.assertEqual(by_id["context-1"]["context_group_question_numbers"], [1, 2, 3])
+        self.assertEqual(by_id["context-2"]["context_group_question_numbers"], [1, 2, 3])
+        self.assertEqual(by_id["context-3"]["context_group_question_numbers"], [4, 5])
+        self.assertEqual(by_id["context-4"]["context_group_question_numbers"], [4, 5])
+        self.assertEqual(by_id["context-1"]["context_group_id"], by_id["context-2"]["context_group_id"])
+        self.assertEqual(by_id["context-3"]["context_group_id"], by_id["context-4"]["context_group_id"])
         # De associatiehelper mag nooit de zorgvuldig bepaalde uitsneden wijzigen.
         for original in selections:
             self.assertEqual(by_id[original["id"]]["top"], original["top"])
