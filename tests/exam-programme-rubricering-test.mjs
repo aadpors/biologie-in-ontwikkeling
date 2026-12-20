@@ -94,6 +94,23 @@ for (const listedExam of rubric.exams) {
     listedExam.exam_key + ": de set gerubriceerde vragen komt niet overeen met het bronexamen");
 }
 
+// Published exam dossiers whose local rubric step is still pending or absent must
+// have a complete independent dual-programme rubric before the practice module is built.
+const listedExams = new Map(rubric.exams.map(exam => [exam.exam_key, exam]));
+const unresolvedRubricExams = learning.exams.filter(exam =>
+  exam.steps?.publicatie?.status === "complete" &&
+  exam.steps?.publicatie?.evidence?.published === true &&
+  exam.steps?.rubricering?.status !== "complete"
+);
+for (const exam of unresolvedRubricExams) {
+  const record = listedExams.get(exam.exam_key);
+  assert.ok(record, exam.exam_key + ": openstaande rubricering ontbreekt");
+  const sourceCount = (exam.steps?.antwoorden?.evidence?.questions || []).length;
+  const assignedCount = rubric.questions.filter(item => item.exam_key === exam.exam_key).length;
+  assert.equal(Number(record.question_count), sourceCount, exam.exam_key + ": record bevat niet het volledige vraagaantal");
+  assert.equal(assignedCount, sourceCount, exam.exam_key + ": niet alle vragen met een open rubricering zijn dubbel gerubriceerd");
+}
+
 const grouped = new Map();
 for (const item of rubric.questions) {
   const key = item.exam_key;
