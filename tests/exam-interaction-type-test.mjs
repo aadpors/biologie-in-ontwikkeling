@@ -28,6 +28,56 @@ assert.equal(
   "The stijgen/dalen category pair is kept closed even when the answer form was not separately serialized."
 );
 
+const reviewedMatrixAnswerCases = [
+  {
+    form: "",
+    options: ["hoger hoger", "hoger lager", "lager hoger", "lager lager"],
+    answer: "A"
+  },
+  {
+    form: "meer / minder",
+    options: ["te veel meer", "te veel minder", "te weinig meer", "te weinig minder"],
+    answer: "C"
+  },
+  {
+    form: "wel / geen",
+    options: ["antigenen wel een zwelling", "antigenen geen zwelling", "antistoffen wel een zwelling", "antistoffen geen zwelling"],
+    answer: "A"
+  },
+  {
+    form: "",
+    options: ["links meer", "links minder", "rechts meer", "rechts minder"],
+    answer: "B"
+  },
+  {
+    form: "aangeboren / verworven",
+    options: ["B-lymfocyten aangeboren", "B-lymfocyten verworven", "T-lymfocyten aangeboren", "T-lymfocyten verworven"],
+    answer: "D"
+  },
+  {
+    form: "",
+    options: [
+      "cytotoxische T-cellen aangeboren", "cytotoxische T-cellen verworven",
+      "plasmacellen aangeboren", "plasmacellen verworven",
+      "T-helpercellen aangeboren", "T-helpercellen verworven"
+    ],
+    answer: "D"
+  }
+];
+for (const matrix of reviewedMatrixAnswerCases) {
+  assert.equal(
+    resolvePublishedInteractionType({
+      analysis: {question_type: "gesloten"},
+      answer: {answer_kind: "meerkeuze", answer_text: matrix.answer},
+      options: matrix.options.map((text, index) => ({letter: "ABCDEF"[index], text})),
+      answerLetter: matrix.answer,
+      closedAnswerForm: matrix.form
+    }),
+    "meerkeuze",
+    "A source-labelled letter matrix with a matching CV answer must stay a markable multiple-choice question."
+  );
+}
+
 const compositeTables = [
   {
     form: "wel / geen",
