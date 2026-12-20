@@ -543,14 +543,14 @@ for (const exam of sourceExams) {
     const requiresDualProgramme = true; // BioScope requires both current CvTE and future SLO mappings for every published exam question.
     if (requiresDualProgramme) {
       assert.equal(rubricEvidence.rubricering_mode, "dual_programme",
-        examId + ": historisch havo-examen kan niet worden gepubliceerd zonder beide curriculumkoppelingen");
+        examId + ": gepubliceerd examen kan niet worden gepubliceerd zonder beide curriculumkoppelingen");
     }
     if (rubricEvidence.rubricering_mode === "dual_programme") {
-      const currentFramework = programmeTaxonomies.programmeFrameworks?.havo?.current;
-      const futureFramework = programmeTaxonomies.programmeFrameworks?.havo?.from2029;
+      const currentFramework = programmeTaxonomies.programmeFrameworks?.[metadata.level]?.current;
+      const futureFramework = programmeTaxonomies.programmeFrameworks?.[metadata.level]?.from2029;
       const futureAssignment = rubricItem.future_programme;
-      assert.ok(metadata.level === "havo" && [2021, 2022].includes(Number(metadata.year)),
-        examId + ": dubbele rubricering is alleen toegestaan voor historische havo-examens 2021/2022");
+      assert.ok(["havo", "vwo"].includes(metadata.level),
+        examId + ": dubbele rubricering vereist een bekend examenniveau (havo/vwo)");
       assert.ok(currentFramework && futureFramework,
         examId + ": curriculumbronnen voor de dubbele rubricering ontbreken");
       assert.equal(rubricEvidence.current_programme_id, currentFramework.id,
@@ -643,8 +643,8 @@ for (const exam of sourceExams) {
         ...(futureClassification ? {
           programmes: {
             current: {
-              framework_id: programmeTaxonomies.programmeFrameworks.havo.current.id,
-              framework_label: programmeTaxonomies.programmeFrameworks.havo.current.label,
+              framework_id: programmeTaxonomies.programmeFrameworks[metadata.level].current.id,
+              framework_label: programmeTaxonomies.programmeFrameworks[metadata.level].current.label,
               endterm_code: currentTerm.code,
               endterm: rubricItem.end,
               concept: rubricItem.concept,
