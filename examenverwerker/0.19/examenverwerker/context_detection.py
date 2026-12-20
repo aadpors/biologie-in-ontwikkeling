@@ -347,6 +347,28 @@ def assign_context_group_question_numbers(
                 # koppeling intact, maar koppel niet automatisch alle groepsvragen.
     return result
 
+
+def preserve_context_group_metadata(selection: dict[str, Any]) -> dict[str, Any]:
+    """Bewaar expliciete contextgroepmetadata naast het lokale fragmentbereik."""
+    group_id = str(selection.get("context_group_id") or "").strip()
+    group_numbers = selection.get("context_group_question_numbers")
+    if not group_id or len(group_id) > 160:
+        return {}
+    if (
+        not isinstance(group_numbers, list)
+        or not group_numbers
+        or any(
+            not isinstance(number, int) or isinstance(number, bool) or not 1 <= number <= 60
+            for number in group_numbers
+        )
+    ):
+        return {}
+    return {
+        "context_group_id": group_id,
+        "context_group_question_numbers": sorted(set(group_numbers)),
+    }
+
+
 def validate_context_review(payload: dict[str, Any], expected_ids: set[str], question_numbers: set[int]) -> dict[str, Any]:
     """Controleer unieke, sluitende contextbereiken en expliciete review."""
     contexts = payload.get("contexts")
