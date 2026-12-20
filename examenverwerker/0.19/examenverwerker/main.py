@@ -50,7 +50,8 @@ from .cv_supplement import (
     replacement_comment_line_span, compose_replaced_comment_image,
 )
 from .context_detection import (generate_context_candidates, validate_context_review,
-                                 _page_starts_new_context, assign_context_group_question_numbers)
+                                 _page_starts_new_context, assign_context_group_question_numbers,
+                                 preserve_context_group_metadata)
 from .storage import Store, resolve_shared_data_root
 from .visual_boundary_audit import (
     build_visual_boundary_audit,
@@ -4023,6 +4024,8 @@ def save_stitched_opgaven_review(exam_id: str, payload: dict):
             "page_anchor_question_number": page_anchor_question_number,
             "label": str(item.get("label") or "")[:160],
         }
+        if kind == "context":
+            clean_item.update(preserve_context_group_metadata(item))
         if kind == "vraag" and page_info is not None:
             clean_item["page_top"] = round(float(page_info["top"]), 2)
             clean_item["page_bottom"] = round(float(page_info["bottom"]), 2)
