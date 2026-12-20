@@ -1,3 +1,13 @@
+# Examenverwerker 0.21.19 — contextgroepmetadata bewaren
+
+## 0.21.19 — contextfragment- en contextgroepbereik blijven gescheiden bij opslaan
+
+- Bewaar bij het opslaan van contextfragmenten expliciet context_group_id en context_group_question_numbers naast het lokale question_numbers-bereik.
+- Valideer de groepsmetadata voordat deze in de examen-evidence worden opgenomen; ongeldige of ontbrekende metadata worden niet opgeslagen.
+- Voorkom dat de reviewopslag de nieuwe metadata wegfiltert. Daardoor kan de publicatiebuilder ook na een heropenen en opnieuw opslaan van een examen de afzonderlijke contextfragmenten correct groeperen.
+- Voeg tests toe voor het behouden van het groepsbereik, het intact laten van de lokale fragmentkoppeling en het weigeren van ongeldige metadata.
+- Applicatieversie verhoogd naar 0.21.19.
+
 # Examenverwerker 0.21.18 — afzonderlijke context-vraagkoppeling
 
 ## 0.21.18 — contextfragmenten krijgen hun eigen vraagbereik
