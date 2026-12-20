@@ -15,7 +15,7 @@ from fastapi.testclient import TestClient
 
 from examenverwerker import main
 from examenverwerker.storage import Store
-from examenverwerker.domain import invalidate_dependents
+from examenverwerker.domain import invalidate_dependents, changed_question_start_numbers
 
 
 class WorkflowApplicationTests(unittest.TestCase):
@@ -1153,6 +1153,33 @@ class WorkflowApplicationTests(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 200, response.text)
         self.assertTrue(response.content.startswith(b"\x89PNG\r\n\x1a\n"))
+
+
+    def test_changed_question_start_numbers_lists_only_edited_candidates(self):
+        approved = {
+            "candidates": [
+                {"id":"p1-q1","question_number":1,"accepted":True},
+                {"id":"p2-q2","question_number":2,"accepted":True},
+                {"id":"p3-q3","question_number":3,"accepted":True},
+            ]
+        }
+        changed = {
+            "candidates": [
+                {"id":"p1-q1","question_number":1,"accepted":True},
+                {"id":"p2-q2","question_number":7,"accepted":True},
+                {"id":"p4-q4","question_number":4,"accepted":True},
+            ]
+        }
+        self.assertEqual(changed_question_start_numbers(approved, changed), [2, 3, 4, 7])
+
+    def test_changed_question_start_numbers_returns_empty_for_identical_evidence(self):
+        review = {
+            "candidates": [
+                {"id":"p1-q1","question_number":1,"accepted":True},
+                {"id":"p2-q2","question_number":2,"accepted":False},
+            ]
+        }
+        self.assertEqual(changed_question_start_numbers(review, review), [])
 
 
 if __name__ == "__main__":
