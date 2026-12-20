@@ -333,9 +333,20 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(classificationTotals.classifiedQuestionCount + (classificationTotals.noDirectMatchQuestionCount || 0),
       sourceTotals.questionCount, "Iedere vraag moet een directe rubricering of expliciete gemotiveerde niet-match hebben");
     assert.equal(await page.locator(".question-tag.unclassified").count(), 0);
-    assert.equal(await page.locator(".question-tag").filter({hasText:"Geen directe CvTE-koppeling"}).count(),
-      classificationTotals.noDirectMatchQuestionCount || 0,
-      "Een expliciete niet-match moet als zodanig herkenbaar blijven voor de leerling");
+    const noDirectMatchIds = sourceDataset.questions
+      .filter(question => question.classification.status === "no_direct_match")
+      .map(question => question.id);
+    assert.equal(noDirectMatchIds.length, classificationTotals.noDirectMatchQuestionCount || 0);
+    for (const questionId of noDirectMatchIds) {
+      const groupIndex = sourceDataset.contextGroups.findIndex(group => group.questionIds.includes(questionId));
+      assert.ok(groupIndex >= 0, "Een expliciete niet-match moet aan een contextgroep zijn gekoppeld: " + questionId);
+      await page.locator("#groupDots .context-dot").nth(groupIndex).click();
+      const card = page.locator('.question-item[data-question-id="' + questionId + '"]');
+      assert.equal(await card.count(), 1, "De vraag met een expliciete niet-match moet vindbaar zijn: " + questionId);
+      assert.equal(await card.locator(".question-tag").filter({hasText:"Geen directe CvTE-koppeling"}).count(), 1,
+        "Een expliciete niet-match moet als zodanig herkenbaar blijven voor de leerling: " + questionId);
+    }
+    await page.locator("#resetFilters").click();
 
     // Context navigation moves between groups and returns the new context heading to the viewport top.
     await page.locator("#resetFilters").click();
