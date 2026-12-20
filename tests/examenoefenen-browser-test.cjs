@@ -90,6 +90,48 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await page.locator("#groupDots .context-dot").count(), sourceTotals.contextGroupCount,
       "Elk bolletje moet precies één examenopgave voorstellen");
 
+    async function assertFilteredQuestionIds(expectedIds, label) {
+      const actualIds = await page.evaluate(() => window.BioScopeExam.getFilteredGroups().flatMap(group => group.questionIds));
+      assert.deepEqual([...actualIds].sort(), [...expectedIds].sort(), label);
+    }
+    const expectedFor = filters => sourceDataset.questions
+      .filter(question => Object.entries(filters).every(([key, value]) => {
+        if (key === "level" || key === "questionType") return question[key === "questionType" ? "interactionType" : key] === value;
+        if (key === "year" || key === "period") return String(question[key]) === String(value);
+        if (key === "theme") return question.classification?.theme === value;
+        if (key === "concept") return question.classification?.concept === value;
+        return true;
+      }))
+      .map(question => question.id);
+    await page.locator("#level").selectOption("havo");
+    await assertFilteredQuestionIds(expectedFor({level:"havo"}),"Niveaufilter moet alleen havo-vragen tonen");
+    await page.locator("#resetFilters").click();
+    await page.locator("#year").selectOption("2024");
+    await assertFilteredQuestionIds(expectedFor({year:"2024"}),"Jaarfilter moet alleen vragen uit 2024 tonen");
+    await page.locator("#resetFilters").click();
+    await page.locator("#period").selectOption("2");
+    await assertFilteredQuestionIds(expectedFor({period:"2"}),"Tijdvakfilter moet alleen tijdvak 2 tonen");
+    await page.locator("#resetFilters").click();
+    await page.locator("#questionType").selectOption("gesloten");
+    await assertFilteredQuestionIds(expectedFor({questionType:"gesloten"}),"Vraagtypefilter moet alleen gesloten vragen tonen");
+    await page.locator("#resetFilters").click();
+    const themedQuestion = sourceDataset.questions.find(question =>
+      question.classification?.status === "classified" && question.classification.theme && question.classification.concept);
+    assert.ok(themedQuestion,"De dataset moet een vraag met thema en concept bevatten");
+    await page.locator("#theme").selectOption(themedQuestion.classification.theme);
+    await assertFilteredQuestionIds(expectedFor({theme:themedQuestion.classification.theme}),"Themafilter moet vragen op thema beperken");
+    await page.locator("#concept").selectOption(themedQuestion.classification.concept);
+    await assertFilteredQuestionIds(expectedFor({theme:themedQuestion.classification.theme,concept:themedQuestion.classification.concept}),
+      "Conceptfilter moet in combinatie met thema verder beperken");
+    await page.locator("#resetFilters").click();
+    const searchTarget="vwo-2023-t1-q17";
+    await page.locator("#search").fill(searchTarget);
+    await assertFilteredQuestionIds([searchTarget],"Vraag-ID zoeken moet alleen de passende vraag tonen");
+    const searchedGroup=await page.evaluate(()=>window.BioScopeExam.getFilteredGroups()[0]);
+    assert.ok(searchedGroup.contextFragments.every(fragment=>fragment.questionNumbers.includes(17)),
+      "Bij een vraaggerichte zoekfilter blijven alleen de contextfragmenten over die bij die vraag horen");
+    await page.locator("#resetFilters").click();
+
     // The full published inventory now includes Havo 2021-I, so do not assume
     // the Havo 2023-I visual sample is the first context in year-sorted data.
     const exampleGroupId = "02bc2c7b77e88f1a4a02-context-01";
