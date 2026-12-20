@@ -1457,7 +1457,7 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
             "Schrijf de nummers 1, 2 en 3 onder elkaar.": "1-3",
             "Noteer de onderdelen: 2, 3, 4.": "2-4",
             "Geef bij de stellingen 3 en 4 het oordeel aan.": "3-4",
-            "Noteer de nummers zijn 1; 2; 3.": "1-3",
+            "De nummers zijn: 1, 2, en 3.": "1-3",
             "Schrijf de nummers 7 onder elkaar.": "7-7",
         }
         for text, expected in cases.items():
@@ -1838,6 +1838,9 @@ class CvMaximumScoreOcrFallbackTests(unittest.TestCase):
             "wel een conclusie",
             "geen conclusie",
         ])
+        self.assertEqual(response.json()["closed_answer_number_range"], "1-3")
+        self.assertTrue(response.json()["closed_answer_number_range_detected"])
+        self.assertEqual(response.json()["closed_answer_number_range_source"], "PDF-tekst")
         self.assertNotIn("options", response.json())
         self.assertTrue(response.json()["detected"])
         self.assertEqual(response.json()["source"], "PDF-tekst")
