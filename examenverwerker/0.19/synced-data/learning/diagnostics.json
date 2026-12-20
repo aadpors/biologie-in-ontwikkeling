@@ -4,12 +4,12 @@
     "exam_count": 22,
     "reviewed_exam_count": 21,
     "holdout_candidate_count": 1,
-    "feedback_record_count": 300,
+    "feedback_record_count": 301,
     "completed_step_exam_counts": {
       "antwoorden": 20,
       "cv_aanvulling": 21,
       "cv_fragments": 21,
-      "cv_starts": 20,
+      "cv_starts": 21,
       "eindcontrole": 20,
       "erratum": 6,
       "metadata": 22,
@@ -28,7 +28,7 @@
   },
   "feedback_summary": {
     "schema_version": "1.1",
-    "records_analyzed": 300,
+    "records_analyzed": 301,
     "latest_reviews_analyzed": 191,
     "stages": {
       "answer_analysis:correctievoorschrift": {
@@ -315,7 +315,7 @@
       },
       "question_starts:correctievoorschrift": {
         "records": 21,
-        "historical_records": 29,
+        "historical_records": 30,
         "records_with_changes": 21,
         "changed_paths": {
           "candidate_count": 21,
@@ -420,10 +420,10 @@
         "independent_exams": 4
       },
       "question_starts:correctievoorschrift": {
-        "feedback_records": 29,
-        "historical_observations": 1240,
+        "feedback_records": 30,
+        "historical_observations": 1284,
         "latest_review_records": 21,
-        "observations": 899,
+        "observations": 904,
         "independent_exams": 21
       },
       "question_starts:opgaven": {
@@ -441,7 +441,7 @@
         "independent_exams": 2
       }
     },
-    "historical_feedback_records": 300,
+    "historical_feedback_records": 301,
     "latest_review_records": 191,
     "records_without_exam_id": 0,
     "interpretation": "Observaties gebruiken de laatste review per examen, stap en bronbestand. Aantal examens is een indicatie van spreiding, geen bewijs voor generaliseerbaarheid.",
@@ -78438,8 +78438,8 @@
           "y_zone": "body"
         },
         "offsets": {},
-        "observation_count": 8,
-        "independent_exam_count": 7
+        "observation_count": 9,
+        "independent_exam_count": 8
       },
       {
         "case_id": "case-164130a28ea6c14f",
@@ -78453,8 +78453,8 @@
           "y_zone": "body"
         },
         "offsets": {},
-        "observation_count": 41,
-        "independent_exam_count": 4
+        "observation_count": 42,
+        "independent_exam_count": 5
       },
       {
         "case_id": "case-27dace5120afbc6e",
@@ -78483,7 +78483,7 @@
           "y_zone": "body"
         },
         "offsets": {},
-        "observation_count": 508,
+        "observation_count": 507,
         "independent_exam_count": 15
       },
       {
@@ -78603,8 +78603,8 @@
           "y_zone": "body"
         },
         "offsets": {},
-        "observation_count": 1,
-        "independent_exam_count": 1
+        "observation_count": 4,
+        "independent_exam_count": 2
       },
       {
         "case_id": "case-d36a8f7fa8f6d253",
@@ -78618,8 +78618,8 @@
           "y_zone": "bottom"
         },
         "offsets": {},
-        "observation_count": 1,
-        "independent_exam_count": 1
+        "observation_count": 2,
+        "independent_exam_count": 2
       },
       {
         "case_id": "case-e2c6f695fa3bc7bc",
