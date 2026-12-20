@@ -32,6 +32,15 @@ test("every published closed question has a complete, unambiguous answer key and
     assert.deepEqual(grading.scoreMap, question.closedAnswerScoreMap, question.id);
     assert.equal(grading.keySource, question.closedAnswerKeySource, question.id);
     assert.equal(grading.scoreSource, question.closedAnswerScoreSource, question.id);
+    if (question.closedAnswerScoreSource === "official-cv-snippet-reviewed") {
+      assert.deepEqual(grading.scoreEvidence, {
+        sourcePdf: reviewedScoreOverrides[question.id].source_pdf,
+        page: reviewedScoreOverrides[question.id].source_page
+      }, question.id);
+      assert.deepEqual(question.closedAnswerScoreEvidence, grading.scoreEvidence, question.id);
+    } else {
+      assert.equal(question.closedAnswerScoreEvidence, undefined, question.id);
+    }
   }
 });
 
@@ -102,7 +111,10 @@ test("requires an explicit or reviewed CV score map when the CV text contains no
       maxPoints: 2,
       scoreMap: [0, 0, 1, 2],
       source: "official-cv-snippet-reviewed",
-      reviewed: true
+      reviewed: true,
+      source_pdf: "https://www.examenblad.nl/system/files/2023/ex2023/HA-1018-a-23-1-c.pdf",
+      source_page: 11,
+      evidence: "CvTE beoordelingsmodel, vraag 36, pagina 11; gecontroleerd 2026-12-20."
     }
   });
   assert.deepEqual(reviewed.scoreMap, [0, 0, 1, 2]);
