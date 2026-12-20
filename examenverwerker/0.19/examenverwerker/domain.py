@@ -70,6 +70,50 @@ def unmet_requirements(step_key: str, completed: Iterable[str]) -> list[str]:
     return [key for key in step.requires if key not in done]
 
 
+
+def changed_question_start_numbers(
+    approved_review: dict | None,
+    current_review: dict | None,
+) -> list[int]:
+    """Geef vraagnummers terug van gewijzigde kandidaten in een heropende review.
+
+    Kandidaten worden op hun stabiele ID vergeleken. Zowel oude als nieuwe
+    vraagnummers worden gerapporteerd, zodat ook een hernummering zichtbaar is.
+    """
+    approved = approved_review if isinstance(approved_review, dict) else {}
+    current = current_review if isinstance(current_review, dict) else {}
+    old_items = approved.get("candidates", [])
+    new_items = current.get("candidates", [])
+    old_items = [item for item in old_items if isinstance(item, dict)]
+    new_items = [item for item in new_items if isinstance(item, dict)]
+
+    def keyed(items: list[dict]) -> dict[str, dict]:
+        result = {}
+        for index, item in enumerate(items):
+            key = str(item.get("id") or f"__index_{index}")
+            result[key] = item
+        return result
+
+    old_by_id = keyed(old_items)
+    new_by_id = keyed(new_items)
+    changed: set[int] = set()
+    for candidate_id in old_by_id.keys() | new_by_id.keys():
+        old_item = old_by_id.get(candidate_id)
+        new_item = new_by_id.get(candidate_id)
+        if old_item == new_item:
+            continue
+        for item in (old_item, new_item):
+            if not item:
+                continue
+            try:
+                number = int(item.get("question_number"))
+            except (TypeError, ValueError):
+                continue
+            if 1 <= number <= 60:
+                changed.add(number)
+    return sorted(changed)
+
+
 def invalidate_dependents(changed_key: str) -> list[str]:
     """Bepaal transitief welke stappen opnieuw gecontroleerd moeten worden.
 
