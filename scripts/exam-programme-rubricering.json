@@ -58,6 +58,15 @@
       "period": 3,
       "question_count": 40,
       "review_status": "ai_reviewed"
+    },
+    {
+      "exam_key": "04315bb45dd3ca224cf1",
+      "exam_id": "havo-2021-t1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_count": 43,
+      "review_status": "ai_reviewed"
     }
   ],
   "questions": [
@@ -7407,6 +7416,1913 @@
         "question_analysis": {
           "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
           "question_number": 40,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q01",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 1,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A11",
+        "endterm_label": "A11 · Vorm-functie denken",
+        "concept_code": "Vorm-functie denken",
+        "rationale": "Weerhaken, spits en lengte van de teekzuigsnuit verklaren vasthechting, doorboring van de huid en het bereiken van bloedvaten."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET25",
+        "endterm_label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag toetst de relatie tussen bouwkenmerken van een organisme en hun functie."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-01-eef7c8f09c3f.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-02.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-03.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 1,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 1,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q02",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 2,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A8",
+        "endterm_label": "A8 · Natuurwetenschappelijk instrumentarium",
+        "concept_code": "Natuurwetenschappelijk instrumentarium",
+        "rationale": "De leerling meet een afbeelding met schaalvergroting om de werkelijke lengte van de zuigsnuit te berekenen en vergelijkt die met de dikte van de opperhuid."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET22",
+        "endterm_label": "ET22 · De leerling redeneert met schaal, verhouding en hoeveelheid. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag toetst meten en redeneren met schaal, verhouding en hoeveelheid."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-02-ba34ac916ce7.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-02.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-03.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 2,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 2,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q03",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 3,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A11",
+        "endterm_label": "A11 · Vorm-functie denken",
+        "concept_code": "Vorm-functie denken",
+        "rationale": "De leerling koppelt de diepte van de zuigsnuit aan de huidlagen en aan het bereiken van onderhuidse bloedvaten."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET25",
+        "endterm_label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag toetst de relatie tussen de bouw van de huid en het bereiken van bloedvaten."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-03-7eea4102a36a.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-02.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-03.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 3,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 3,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q04",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 4,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.1 Homeostase",
+        "rationale": "De vraag beoordeelt het effect van rillen, klappertanden, zweten en vernauwing van huidbloedvaten op de lichaamstemperatuur."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET18",
+        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
+        "subdomain_code": "B8",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De vraag toetst mechanismen waarmee het organisme de lichaamstemperatuur reguleert."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-04-4179d07682a2.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-02.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-03.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 4,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 4,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q05",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 5,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O3",
+        "endterm_label": "O3 · Afweer van het organisme",
+        "concept_code": "O3.1 Afweer",
+        "rationale": "De leerling herkent antistoffen tegen Borrelia in het bloed en classificeert de ontstane bescherming als actieve immuniteit."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET16",
+        "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
+        "subdomain_code": "B6",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De vraag toetst de vorming en werking van specifieke afweer tegen een bacterie."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-05-62751f476d54.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-02.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-03.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 5,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 5,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q06",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 6,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M8",
+        "endterm_label": "M8 · Selectie",
+        "concept_code": "M8.2 Mutatie",
+        "rationale": "Een mutatie in oppervlakte-eiwitten van Borrelia kan ertoe leiden dat geheugencellen en antistoffen de bacterie niet meer herkennen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET15",
+        "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag toetst mutaties als bron van verandering en hun biologische gevolgen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-06-18f1fdf2f39c.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-02.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-03.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 6,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 6,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q07",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 7,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P4",
+        "endterm_label": "P4 · Soortvorming",
+        "concept_code": "P4.3 Selectie",
+        "rationale": "Antibioticagebruik selecteert resistente bacteriën doordat gevoelige bacteriën verdwijnen en resistente varianten overleven en zich voortplanten."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET15",
+        "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag toetst natuurlijke selectie in een bacteriepopulatie."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-07-c9b000d2161c.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-02.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-03.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 7,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 7,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q08",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 8,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A5",
+        "endterm_label": "A5 · Onderzoeken",
+        "concept_code": "Onderzoeken",
+        "rationale": "De leerling beschrijft een vergelijkend experiment met bonen op Marszand en potgrond, inclusief controle van omstandigheden en meting van biomassa."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET33",
+        "endterm_label": "ET33 · De leerling stelt een plan van aanpak op. (E1 · Werkwijzen)",
+        "subdomain_code": "E1",
+        "subdomain": "Werkwijzen",
+        "rationale": "De vraag toetst het ontwerpen van een plan van aanpak voor vergelijkend onderzoek."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-08-07003a9b0ca6.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-04.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-06.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 8,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 8,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q09",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 9,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.2 Fotosynthese",
+        "rationale": "De vraag beoordeelt de invloed van de Marsatmosfeer, zuurstofbeschikbaarheid en temperatuur op huidmondjes, fotosynthese en enzymactiviteit."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst hoe omgevingsfactoren fotosynthese en stofwisseling beïnvloeden."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-09-d614111969d2.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-04.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-06.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 9,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 9,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q10",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 10,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "De vraag herkent fosfor en stikstof in DNA en aminozuren als bestanddelen van organische stoffen die planten opbouwen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst de assimilatie van elementen in organische stoffen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-10-33cf98820865.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-04.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-06.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 10,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 10,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q11",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 11,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.2 Kringloop",
+        "rationale": "Bodembacteriën zetten organisch gebonden stikstof om in nitraat en spelen zo een rol in de stikstofkringloop."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag toetst de rol van bacteriën in de stikstofkringloop."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-11-e473f5a8615e.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-04.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-06.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 11,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 11,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q12",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 12,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P3",
+        "endterm_label": "P3 · Interactie in ecosystemen",
+        "concept_code": "P3.1 Voedselrelatie",
+        "rationale": "De leerling verklaart het effect van een afwijkende Marsatmosfeer op knolletjesbacteriën die in symbiose met bonenplanten leven."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag toetst de interactie tussen planten en stikstofbindende bacteriën."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-12-b19a00aeb8c7.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-04.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-06.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 12,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 12,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q13",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 13,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.1 Orgaan",
+        "rationale": "De vraag lokaliseert de lever op een abdominale scan aan de hand van de anatomische ligging van organen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET25",
+        "endterm_label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag toetst de relatie tussen de bouw en ligging van organen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-13-93e6714bf9f8.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-07.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-08.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-09.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 13,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 13,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q14",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 14,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.6 Transport",
+        "rationale": "De leerling identificeert het orgaan dat ijzer uit het bloed opneemt voor de vorming van hemoglobine."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst transport en opname van stoffen die nodig zijn voor bloedvorming."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-14-30a16d201cb6.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-07.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-08.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-09.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 14,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 14,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q15",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 15,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.4 Vertering",
+        "rationale": "De vraag voorspelt welk verteringsenzym of voorstadium zich ophoopt wanneer de galgang naar de darm geblokkeerd is."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET10",
+        "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst de functie en afvoer van verteringssappen in het spijsverteringskanaal."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-15-4684e2eb8353.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-07.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-08.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-09.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 15,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 15,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q16",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 16,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.6 Transport",
+        "rationale": "De leerling reconstrueert de kortste bloedroute waarlangs bilirubine vanuit de lever via de bloedsomloop de huid bereikt."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst het transport van stoffen via bloedvaten."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-16-f65352fea688.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-07.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-08.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-09.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 16,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 16,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q17",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 17,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.5 Uitscheiding",
+        "rationale": "Ultrafiltratie in de nieren zorgt ervoor dat bilirubine vanuit bloed in de urine terechtkomt."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET10",
+        "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst uitscheiding en filtratie in de nieren."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-17-4cb46b98e95a.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-07.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-08.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-09.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 17,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 17,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q18",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 18,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.4 Vertering",
+        "rationale": "Een tekort aan gal leidt tot minder emulgering van vet en daardoor tot verminderde vetvertering."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET10",
+        "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst de rol van gal bij de vertering van voedingsstoffen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-18-dc87bb70d234.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-07.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-08.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-09.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 18,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 18,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q19",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 19,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P4",
+        "endterm_label": "P4 · Soortvorming",
+        "concept_code": "P4.3 Selectie",
+        "rationale": "Klassieke veredeling vereist isolatie om ongewenste kruisingen met andere rassen te voorkomen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET15",
+        "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag toetst selectie en voortplanting in het ontstaan van nieuwe plantenrassen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-19-a770196f351d.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-10.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-11.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-12.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-13.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 19,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 19,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q20",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 20,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M8",
+        "endterm_label": "M8 · Selectie",
+        "concept_code": "M8.2 Mutatie",
+        "rationale": "Radioactieve straling is een mutagene factor die veranderingen in erfelijk materiaal veroorzaakt."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET15",
+        "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag toetst mutaties als bron van genetische variatie."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-20-30b66f3444dd.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-10.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-11.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-12.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-13.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 20,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 20,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q21",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 21,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M3",
+        "endterm_label": "M3 · Zelforganisatie van cellen",
+        "concept_code": "M3.2 Celdifferentiatie",
+        "rationale": "Plantenhormonen beïnvloeden de differentiatie van cellen tot wortelcellen via de expressie van bepaalde genen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET9",
+        "endterm_label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst de relatie tussen genexpressie, celdifferentiatie en de functie van cellen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-21-fdfa540644f2.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-10.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-11.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-12.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-13.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 21,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 21,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q22",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 22,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M7",
+        "endterm_label": "M7 · Erfelijke eigenschap",
+        "concept_code": "M7.1 Erfelijke eigenschap",
+        "rationale": "De vraag beoordeelt uitspraken over dominantie en homozygotie bij kenmerken van het chrysantenras Tokio."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag toetst hoe genotypen en allelen erfelijke eigenschappen bepalen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-22-9941da83bde9.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-10.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-11.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-12.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-13.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 22,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 22,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q23",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 23,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A5",
+        "endterm_label": "A5 · Onderzoeken",
+        "concept_code": "Onderzoeken",
+        "rationale": "Gelijke groeiomstandigheden zijn nodig om verschillen tussen chrysantenrassen genetisch te kunnen interpreteren."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET3",
+        "endterm_label": "ET3 · De leerling toont inzicht in de totstandkoming en betrouwbaarheid van wetenschappelijke kennis. (A · Aard van de natuurwetenschappen en technologie)",
+        "subdomain_code": "A",
+        "subdomain": "Aard van de natuurwetenschappen en technologie",
+        "rationale": "De vraag toetst de betrouwbaarheid en validiteit van een onderzoeksopzet."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-23-3e81f59a4bc0.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-10.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-11.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-12.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-13.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 23,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 23,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q24",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 24,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M8",
+        "endterm_label": "M8 · Selectie",
+        "concept_code": "M8.1 DNA",
+        "rationale": "Een verschil in de DNA-nucleotidenvolgorde is de oorzaak van een uniek DNA-profiel tussen rassen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag toetst de relatie tussen DNA-variatie en erfelijke eigenschappen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-24-399d6baecad3.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-10.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-11.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-12.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-13.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 24,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 24,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q25",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 25,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A5",
+        "endterm_label": "A5 · Onderzoeken",
+        "concept_code": "Onderzoeken",
+        "rationale": "DNA-fingerprintpatronen van referentierassen worden vergeleken met Tokio en Red Sun om rasidentiteit te beoordelen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET38",
+        "endterm_label": "ET38 · De leerling verwerkt en analyseert data. (E2 · Werkwijzen)",
+        "subdomain_code": "E2",
+        "subdomain": "Werkwijzen",
+        "rationale": "De vraag toetst het analyseren van gegevens uit DNA-fingerprinting."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-25-3416c1d1427c.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-10.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-11.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-12.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-13.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 25,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 25,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q26",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 26,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M3",
+        "endterm_label": "M3 · Zelforganisatie van cellen",
+        "concept_code": "M3.1 Genexpressie",
+        "rationale": "De leerling berekent hoeveel nucleotiden coderen voor een eiwit van 17 aminozuren, waarbij elk aminozuur door een codon wordt gecodeerd."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET9",
+        "endterm_label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst de relatie tussen de genetische code en eiwitsynthese."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-26-47fa4ea38d23.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-14.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-15.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 26,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 26,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q27",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 27,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A13",
+        "endterm_label": "A13 · Evolutionair denken",
+        "concept_code": "Evolutionair denken",
+        "rationale": "De vraag bepaalt soorten Conus uit een evolutionaire stamboom op basis van overeenkomst in aminozuurvolgorde van gifstoffen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET7",
+        "endterm_label": "ET7 · De leerling redeneert over de verscheidenheid, ordening en verwantschap van soorten en de ontwikkeling van het leven. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag toetst redeneren over verwantschap en ordening van soorten."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-27-4fe948f77984.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-14.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-15.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 27,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 27,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q28",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 28,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.3 Neurale regulatie",
+        "rationale": "De leerling ordent de stappen in de overdracht van een pijnprikkel en bepaalt welk onderdeel door het slakkengif wordt geblokkeerd."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET18",
+        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
+        "subdomain_code": "B8",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De vraag toetst de werking van sensorische zenuwen en synaptische overdracht."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-28-7abe056bd36b.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-14.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-15.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 28,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 28,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q29",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 29,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "Meer bladeren leveren door fotosynthese extra organische stoffen waarvan phytoplasma's kunnen leven en groeien."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst de relatie tussen fotosynthese, assimilatie en groei van een organisme."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-29-f585ac43b367.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-16.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-17.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-18.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 29,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 29,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q30",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 30,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.6 Transport",
+        "rationale": "Bastvaten zijn het transportweefsel waaruit dwergcicaden energierijke stoffen en phytoplasma's opnemen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst transport van assimilaten door vaatweefsel."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-30-faab22d4e926.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-16.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-17.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-18.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 30,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 30,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q31",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 31,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P3",
+        "endterm_label": "P3 · Interactie in ecosystemen",
+        "concept_code": "P3.1 Voedselrelatie",
+        "rationale": "De leerling onderbouwt mutualisme door het voordeel voor zowel phytoplasma als dwergcicade te beschrijven."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag toetst wederzijdse interacties tussen organismen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-31-bc67a1490753.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-16.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-17.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-18.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 31,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 31,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q32",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 32,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A5",
+        "endterm_label": "A5 · Onderzoeken",
+        "concept_code": "Onderzoeken",
+        "rationale": "De leerling bepaalt welk experimenteel resultaat de hypothese bevestigt dat dwergcicaden vaker geïnfecteerde planten kiezen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET38",
+        "endterm_label": "ET38 · De leerling verwerkt en analyseert data. (E2 · Werkwijzen)",
+        "subdomain_code": "E2",
+        "subdomain": "Werkwijzen",
+        "rationale": "De vraag toetst het interpreteren van experimentele gegevens."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-32-b20352c2d1a1.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-16.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-17.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-18.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 32,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 32,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q33",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 33,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M3",
+        "endterm_label": "M3 · Zelforganisatie van cellen",
+        "concept_code": "M3.1 Genexpressie",
+        "rationale": "Een afname van bloei-eiwitten en bloemgen-RNA toont remming van genexpressie door phytoplasma-eiwitten."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET9",
+        "endterm_label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst regulatie van genexpressie en de gevolgen voor celfuncties."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-33-9f96fede072b.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-16.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-17.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-18.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 33,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 33,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q34",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 34,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M8",
+        "endterm_label": "M8 · Selectie",
+        "concept_code": "M8.2 Mutatie",
+        "rationale": "Een extra isochromosoom 18p is een chromosomale afwijking die het karyotype verandert."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET15",
+        "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag toetst chromosomale veranderingen als bron van genetische variatie."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-34-bdbd989ad172.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-19.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-20.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 34,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 34,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q35",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 35,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.6 Transport",
+        "rationale": "De leerling bepaalt de stroomrichting van bloed tussen hartkamers en het effect daarvan op de bloeddruk in de longen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst de bloedsomloop en bloedtransport."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-35-971c8f061415.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-19.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-20.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 35,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 35,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q36",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 36,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.4 Vertering",
+        "rationale": "Speekselamylase verliest in de zure maaginhoud zijn werking en verteert daardoor geen zetmeel."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET10",
+        "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst vertering van voedingsstoffen door enzymen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-36-3bb59dcc74d1.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-19.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-20.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 36,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 36,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q37",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 37,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P3",
+        "endterm_label": "P3 · Interactie in ecosystemen",
+        "concept_code": "P3.1 Voedselrelatie",
+        "rationale": "Producenten zijn het ontbrekende trofische niveau in het voedselweb."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag toetst trofische niveaus en voedselrelaties in ecosystemen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-37-b229754cc878.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-21.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-22.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-23.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-24.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-25.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 37,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 37,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q38",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 38,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "Vaker ontwaken tijdens de winterslaap verhoogt het metabolisme en zorgt dat vetreserves sneller worden verbruikt."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst de relatie tussen stofwisseling, energieverbruik en functioneren van het organisme."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-38-ef0ecf36b5b0.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-21.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-22.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-23.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-24.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-25.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 38,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 38,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q39",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 39,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A5",
+        "endterm_label": "A5 · Onderzoeken",
+        "concept_code": "Onderzoeken",
+        "rationale": "Fysiologische zoutoplossing zonder schimmel is de controlevloeistof waarmee het effect van de schimmel kan worden vergeleken."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET3",
+        "endterm_label": "ET3 · De leerling toont inzicht in de totstandkoming en betrouwbaarheid van wetenschappelijke kennis. (A · Aard van de natuurwetenschappen en technologie)",
+        "subdomain_code": "A",
+        "subdomain": "Aard van de natuurwetenschappen en technologie",
+        "rationale": "De vraag toetst controlecondities en betrouwbaarheid van experimenteel onderzoek."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-39-7c9207e3eddf.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-21.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-22.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-23.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-24.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-25.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 39,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 39,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q40",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 40,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A5",
+        "endterm_label": "A5 · Onderzoeken",
+        "concept_code": "Onderzoeken",
+        "rationale": "De leerling interpreteert temperatuurmetingen over meerdere perioden om het kenmerkende patroon voor een geïnfecteerde vleermuis te herkennen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET38",
+        "endterm_label": "ET38 · De leerling verwerkt en analyseert data. (E2 · Werkwijzen)",
+        "subdomain_code": "E2",
+        "subdomain": "Werkwijzen",
+        "rationale": "De vraag toetst het analyseren van tijdreeksen en onderzoeksgegevens."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-40-01d3769c8a8c.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-21.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-22.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-23.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-24.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-25.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 40,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 40,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q41",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 41,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A5",
+        "endterm_label": "A5 · Onderzoeken",
+        "concept_code": "Onderzoeken",
+        "rationale": "De vraag combineert de aanwezigheid van schimmelvarianten met overlevingsgegevens om te beoordelen welke variant massale sterfte kan verklaren."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET38",
+        "endterm_label": "ET38 · De leerling verwerkt en analyseert data. (E2 · Werkwijzen)",
+        "subdomain_code": "E2",
+        "subdomain": "Werkwijzen",
+        "rationale": "De vraag toetst het analyseren van experimentele en geografische gegevens."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-41-09e6db7ed189.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-21.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-22.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-23.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-24.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-25.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 41,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 41,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q42",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 42,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O3",
+        "endterm_label": "O3 · Afweer van het organisme",
+        "concept_code": "O3.1 Afweer",
+        "rationale": "De leerling beoordeelt welke onderdelen van de afweerreactie tijdens de winterslaap van vleermuizen nog actief zijn."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET16",
+        "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
+        "subdomain_code": "B6",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De vraag toetst de werking van aspecifieke en specifieke afweer."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-42-bc71a2bd1241.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-21.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-22.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-23.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-24.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-25.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 42,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 42,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha21t1-q43",
+      "exam_key": "04315bb45dd3ca224cf1",
+      "level": "havo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 43,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M7",
+        "endterm_label": "M7 · Erfelijke eigenschap",
+        "concept_code": "M7.1 Erfelijke eigenschap",
+        "rationale": "Verworven immuniteit van ouderdieren wordt niet genetisch overgedragen aan nakomelingen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag toetst het onderscheid tussen verworven en erfelijke eigenschappen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/opgaven_fragments/selected-question-43-0d624536bcfd.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-21.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-22.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-23.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-24.png",
+          "examenverwerker/0.19/synced-data/exams/04315bb45dd3ca224cf1/derived/contexts/selected-context-25.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 43,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 43,
           "field": "steps.opgaven_analyse.evidence.questions[]"
         }
       },
