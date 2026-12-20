@@ -67,14 +67,14 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .question-tag.concept{background:#f2f4ee;color:#58685a}
 .question-tag.end{background:#f2eef5;color:#685574}
 .question-tag.kind{background:#fff3e4;color:#865b26}
-.question-fragment{margin:12px 0 0;border:1px solid var(--bs-line);border-radius:10px;overflow:hidden;background:#f8faf6}
-.fragment-image-link{display:block;width:fit-content;max-width:100%;margin-inline:auto;cursor:zoom-in}.question-fragment img{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto;background:#fff}
+.question-fragment{margin:12px 0 0;border:1px solid var(--bs-line);border-radius:10px;overflow:hidden;background:#fff}
+.fragment-image-link{display:block;width:100%;max-width:100%;margin-inline:auto;cursor:zoom-in}.snippet-image-frame,.snippet-image-viewport{width:100%;background:#fff}.snippet-image-frame{display:block}.snippet-image-viewport{overflow:hidden;text-align:center}.snippet-zoom-image{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto;background:#fff}.snippet-zoom-control{display:flex;align-items:center;gap:10px;padding:8px 10px 9px;border-top:1px solid #eef0ec;background:#fff}.snippet-zoom-label{flex:0 0 auto;color:var(--bs-muted);font-size:10px;font-weight:750}.snippet-zoom-control input[type=range]{flex:1;min-width:80px;margin:0;accent-color:var(--bs-forest);cursor:ew-resize}.snippet-zoom-control output{flex:0 0 92px;color:var(--bs-muted);font:650 10px 'DM Mono',monospace;text-align:right}.question-fragment img{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto;background:#fff}
 .question-fragment figcaption{padding:7px 10px;border-top:1px solid var(--bs-line);background:#fff;color:var(--bs-muted);font-size:10px}
 .context-fragments{display:grid;gap:11px;margin:16px 0 10px}
 .context-source-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px;padding:9px 11px;border:1px solid var(--bs-line);border-radius:8px;background:#f8faf6;color:var(--bs-muted);font-size:11px}
 .context-source-links a{color:var(--bs-forest);font-weight:700;text-decoration:underline}
-.context-fragment{margin:0;border:1px solid var(--bs-line);border-radius:10px;overflow:hidden;background:#f8faf6}
-.context-fragment img{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto;background:#fff}.question-fragment figcaption a,.context-fragment figcaption a{color:var(--bs-forest);font-weight:700;text-decoration:underline}
+.context-fragment{margin:0;border:1px solid var(--bs-line);border-radius:10px;overflow:hidden;background:#fff}
+.context-fragment img{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto;background:#fff}.question-fragment,.context-fragment{background:#fff}.question-fragment figcaption,.context-fragment figcaption{background:#fff}.question-fragment figcaption a,.context-fragment figcaption a{color:var(--bs-forest);font-weight:700;text-decoration:underline}
 .context-fragment figcaption{padding:7px 10px;border-top:1px solid var(--bs-line);background:#fff;color:var(--bs-muted);font-size:10px}
 .question-tag.unclassified{background:#f2f2ed;color:#6b6d62}
 .answer-option{justify-content:flex-start;text-align:left}
@@ -255,6 +255,12 @@ let learnerFirstAttemptSyncWarning="";
 const learnerFirstAttemptChains=new Map();
 function saveLearnerPending(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{learnerPendingStorageFailed=true;return false;}}
 
+const SNIPPET_ZOOM_SESSION_KEY = "bioscopeExamSnippetZoomV1";
+let snippetZoomValue = 100;
+try{
+ const savedZoom=sessionStorage.getItem(SNIPPET_ZOOM_SESSION_KEY);
+ if(savedZoom!==null&&Number.isFinite(Number(savedZoom)))snippetZoomValue=Math.max(0,Math.min(200,Math.round(Number(savedZoom))));
+}catch{}
 const DATA_FILE = "exam-data/bioscope-examenoefenen.json";
 // Bump when scripts/render-published-cv-snippets.py changes snippet rendering.
 const SNIPPET_RENDER_VERSION = "2026-12-20-2";
@@ -461,12 +467,68 @@ function hasAnswerAmendment(q){
 function answerAmendmentSnippetPath(q){
  return answerSnippetPath(q).replace(/\.jpg(\?.*)?$/,"-amendment.jpg$1");
 }
+function snippetZoomLabel(value){
+ if(value>=200)return "Kader gevuld";
+ if(value===100)return "Origineel";
+ return Math.round(50+value/2)+"%";
+}
+function snippetZoomControlMarkup(){
+ return '<div class="snippet-zoom-control"><span class="snippet-zoom-label">Zoom</span><input type="range" min="0" max="200" step="1" value="'+snippetZoomValue+'" data-snippet-zoom aria-label="Zoomniveau voor alle examenfragmenten" title="Deze instelling geldt voor alle examenfragmenten in deze sessie"><output data-snippet-zoom-value>'+snippetZoomLabel(snippetZoomValue)+'</output></div>';
+}
+function snippetImageMarkup(url,alt,ariaLabel,linked=true,imageClass=""){
+ const image='<img class="snippet-zoom-image'+(imageClass?' '+imageClass:'')+'" data-snippet-image src="'+esc(url)+'" alt="'+esc(alt)+'" loading="lazy">';
+ const content=linked
+  ?'<a class="fragment-image-link" href="'+esc(url)+'" target="_blank" rel="noopener" aria-label="'+esc(ariaLabel||"Open fragment op ware grootte")+'">'+image+'</a>'
+  :image;
+ return '<div class="snippet-image-frame" data-snippet-frame><div class="snippet-image-viewport" data-snippet-viewport>'+content+'</div>'+snippetZoomControlMarkup()+'</div>';
+}
+function applySnippetZoomToImage(image){
+ if(!image||!image.naturalWidth)return;
+ const viewport=image.closest("[data-snippet-viewport]");
+ if(!viewport)return;
+ const frameWidth=viewport.clientWidth;
+ if(!frameWidth)return;
+ const baseWidth=Math.min(image.naturalWidth,frameWidth);
+ let width;
+ if(snippetZoomValue<=100){
+  width=baseWidth*(0.5+snippetZoomValue/200);
+ }else{
+  width=baseWidth+(frameWidth-baseWidth)*((snippetZoomValue-100)/100);
+ }
+ const boundedWidth=Math.max(1,Math.min(frameWidth,width));
+ const imageLink=image.closest(".fragment-image-link");
+ if(imageLink){imageLink.style.width=frameWidth+"px";imageLink.style.maxWidth=frameWidth+"px";}
+ image.style.width=boundedWidth+"px";
+ image.style.maxWidth="none";
+}
+function updateSnippetZoomControls(){
+ const stage=$("contextStage");
+ if(!stage)return;
+ stage.querySelectorAll("[data-snippet-zoom]").forEach(input=>{input.value=String(snippetZoomValue);});
+ stage.querySelectorAll("[data-snippet-zoom-value]").forEach(output=>{output.textContent=snippetZoomLabel(snippetZoomValue);});
+ stage.querySelectorAll("img[data-snippet-image]").forEach(applySnippetZoomToImage);
+}
+function setSnippetZoom(value){
+ const numeric=Number(value);
+ if(!Number.isFinite(numeric))return;
+ snippetZoomValue=Math.max(0,Math.min(200,Math.round(numeric)));
+ try{sessionStorage.setItem(SNIPPET_ZOOM_SESSION_KEY,String(snippetZoomValue));}catch{}
+ updateSnippetZoomControls();
+}
+$("contextStage").addEventListener("input",event=>{
+ const slider=event.target.closest("[data-snippet-zoom]");
+ if(slider)setSnippetZoom(slider.value);
+});
+$("contextStage").addEventListener("load",event=>{
+ if(event.target instanceof HTMLImageElement&&event.target.matches("img[data-snippet-image]"))applySnippetZoomToImage(event.target);
+},true);
+window.addEventListener("resize",updateSnippetZoomControls);
 function answerModelMarkup(q){
  const canReveal=canRevealAnswerModel(q);
  const shown=Boolean(state.revealed[q.id])&&canReveal;
  const alt="Officieel correctievoorschrift bij "+q.level.toUpperCase()+" "+q.year+" tijdvak "+q.period+", vraag "+q.number;
  const amendment=hasAnswerAmendment(q)
-  ? '<img class="answer-model-snippet" src="'+esc(answerAmendmentSnippetPath(q))+'" alt="Aanvulling op het officiële correctievoorschrift bij '+esc(q.level.toUpperCase())+' '+q.year+', vraag '+q.number+'" loading="lazy">'
+  ? snippetImageMarkup(answerAmendmentSnippetPath(q),"Aanvulling op het officiële correctievoorschrift bij "+q.level.toUpperCase()+" "+q.year+", vraag "+q.number,"",false,"answer-model-snippet")
   : "";
  const scoreOverrideNote=q.scoreOverride?.award==="always"
   ? '<p>De officiële CV-aanvulling schrijft voor dat altijd '+Number(q.scoreOverride.scorePoints)+' scorepunten worden toegekend, ongeacht of en welk antwoord is gegeven. Een juist/fout-beoordeling is voor deze vraag niet van toepassing.</p>'
@@ -479,7 +541,7 @@ function answerModelMarkup(q){
  }).join("");
  const hasSelfScore=Number.isInteger(state.scores[q.id]);
  const selfScore=q.scoreOverride?.award==="always"||automaticallyScored?"":'<div class="self-score"><span class="self-score-label">Mijn score</span><div class="self-score-options" role="group" aria-label="Kies je behaalde score bij vraag '+Number(q.number)+'">'+selfScoreOptions+'</div><span class="self-score-max">van '+Number(q.maxPoints||0)+' punten</span><button type="button" class="self-score-clear" data-score-clear '+(hasSelfScore?'':'hidden')+'>Wissen</button></div>';
- return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+'><img class="answer-model-snippet" src="'+esc(answerSnippetPath(q))+'" alt="'+esc(alt)+'" loading="lazy">'+amendment+scoreOverrideNote+points+selfScore+'</div>';
+ return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+'>'+snippetImageMarkup(answerSnippetPath(q),alt,"",false,"answer-model-snippet")+amendment+scoreOverrideNote+points+selfScore+'</div>';
 }
 function renderQuestion(q,index){
  const answer=state.answers[q.id]||{},isMcq=q.interactionType==="meerkeuze",isClosed=q.interactionType==="gesloten";
@@ -524,7 +586,7 @@ function renderQuestion(q,index){
   const scoreRule=q.scoreOverride?.award==="always"
    ? '<p class="answer-hint">Officiële correctie: altijd '+Number(q.scoreOverride.scorePoints)+' scorepunten, ongeacht of en welk antwoord wordt gegeven.</p>'
    : "";
- const images=(q.questionImages||[]).map((item,i)=>'<a class="fragment-image-link" href="'+esc(item.url)+'" target="_blank" rel="noopener" aria-label="Open vraagfragment op ware grootte"><img src="'+esc(item.url)+'" alt="Origineel examenfragment bij '+esc(q.level.toUpperCase())+' '+q.year+' tijdvak '+q.period+', vraag '+q.number+(q.questionImages.length>1?", deel "+(i+1):"")+'" loading="lazy"></a>').join("");
+ const images=(q.questionImages||[]).map((item,i)=>snippetImageMarkup(item.url,"Origineel examenfragment bij "+q.level.toUpperCase()+" "+q.year+" tijdvak "+q.period+", vraag "+q.number+(q.questionImages.length>1?", deel "+(i+1):""),"Open vraagfragment op ware grootte",true)).join("");
  const imageLinks=(q.questionImages||[]).map(item=>'<a href="'+esc(item.url)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a>').join(" · ");
  const pageText=q.sourcePages?.length?"Bronpagina"+(q.sourcePages.length===1?" ":"'s ")+q.sourcePages.join(", "):"Oorspronkelijk vraagfragment";
  return '<article class="question-item" data-sequence-kind="question" data-question-id="'+esc(q.id)+'" data-type="'+esc(q.interactionType)+'" data-level="'+esc(q.level)+'" data-year="'+q.year+'" data-period="'+q.period+'" data-theme="'+esc(c.theme||"")+'" data-concept="'+esc(c.concept||"")+'">'+
@@ -552,14 +614,14 @@ function render(){
     if(emittedFragments.has(fragmentIndex))continue;
     if((fragment.questionNumbers||[]).map(Number).includes(Number(question.number))){
      emittedFragments.add(fragmentIndex);
-     sequence.push('<figure class="context-fragment" data-sequence-kind="context" data-fragment-id="'+esc(fragment.id||fragmentIndex)+'" data-before-question="'+Number(question.number)+'"><a class="fragment-image-link" href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener" aria-label="Open contextafbeelding op ware grootte"><img src="'+esc(fragment.imageUrl)+'" alt="Context bij '+esc(group.context.title)+'" loading="lazy"></a><figcaption>'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></figcaption></figure>');
+     sequence.push('<figure class="context-fragment" data-sequence-kind="context" data-fragment-id="'+esc(fragment.id||fragmentIndex)+'" data-before-question="'+Number(question.number)+'">'+snippetImageMarkup(fragment.imageUrl,"Context bij "+group.context.title,"Open contextafbeelding op ware grootte",true)+'<figcaption>'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></figcaption></figure>');
     }
    }
    sequence.push(renderQuestion(question));
   }
   for(const [fragmentIndex,fragment] of contextFragments.entries()){
    if(emittedFragments.has(fragmentIndex))continue;
-   leadingFragments.push('<figure class="context-fragment" data-sequence-kind="context" data-fragment-id="'+esc(fragment.id||fragmentIndex)+'"><a class="fragment-image-link" href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener" aria-label="Open contextafbeelding op ware grootte"><img src="'+esc(fragment.imageUrl)+'" alt="Context bij '+esc(group.context.title)+'" loading="lazy"></a><figcaption>'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></figcaption></figure>');
+   leadingFragments.push('<figure class="context-fragment" data-sequence-kind="context" data-fragment-id="'+esc(fragment.id||fragmentIndex)+'">'+snippetImageMarkup(fragment.imageUrl,"Context bij "+group.context.title,"Open contextafbeelding op ware grootte",true)+'<figcaption>'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></figcaption></figure>');
   }
   sequence.unshift(...leadingFragments);
   const contentSequence=sequence.join("");
@@ -571,6 +633,7 @@ function render(){
  const contextDescription=group.context.description?'<p class="context-description">'+esc(group.context.description)+'</p>':"";
  const contextKicker=group.level.toUpperCase()+" · "+group.year+" · Tijdvak "+group.period+" · Opgave "+contextNumber;
   $("contextStage").innerHTML='<article class="context-group bs-panel" data-context-id="'+esc(group.id)+'"><header class="context-group-heading"><div class="context-kicker">'+esc(contextKicker)+'</div><h2>'+esc(group.context.title)+'</h2>'+contextDescription+meta+'</header>'+contextSourceMarkup+'<div class="group-content-sequence">'+contentSequence+'</div></article>';
+ updateSnippetZoomControls();
  bindQuestionControls(group);updateDotStates();
 }
 function scrollToContextStart(){
@@ -625,7 +688,7 @@ function updateModelButton(q,card){
   queueLearnerProgressSync(q.id);
  }
  if(button){button.disabled=!canReveal;button.textContent=state.revealed[q.id]&&canReveal?"Verberg antwoordmodel":"Toon antwoordmodel";}
- if(model)model.hidden=!Boolean(state.revealed[q.id]&&canReveal);
+ if(model){model.hidden=!Boolean(state.revealed[q.id]&&canReveal);if(!model.hidden)updateSnippetZoomControls();}
 }
 function updateSelfScoreButtons(q,card){
  const score=state.scores[q.id];
