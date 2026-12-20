@@ -1,3 +1,15 @@
+# Examenverwerker 0.21.15 — afgeronde stappen veilig bekijken en opslaan bij echte wijzigingen
+
+## 0.21.15 — inspecteren zonder heropenen of onnodig opslaan
+
+- Maak het mogelijk een afgeronde workflowstap rechtstreeks te bekijken zonder de stap vooraf op 'pending' te zetten. Een duidelijke terugkeeractie brengt de gebruiker terug naar de eerstvolgende workflowstap.
+- Bij ongewijzigd terugkeren blijft de bestaande goedkeuring volledig intact; er wordt geen heropenactie of conceptopslag uitgevoerd.
+- Maak autosave in de algemene reviewformulieren, metadata, vraagstarts, gestitchte fragmentselecties en integrale eindcontrole wijzigingsgevoelig. Pagehide en tabbladwissels slaan alleen daadwerkelijk gewijzigde invoer op.
+- Ruim de eigen autosave-listeners van de gestitchte fragmentreview op bij het verlaten van de stap, zodat oude schermlisteners geen latere opslagacties kunnen uitvoeren.
+- Bescherm de opslaglaag aanvullend: een identieke conceptopslag behoudt de status 'complete'. Bij een echte inhoudelijke wijziging wordt de oorspronkelijke goedgekeurde momentopname bewaard, zodat afhankelijke vervolgstappen na opnieuw afronden nog steeds correct opnieuw gecontroleerd worden.
+- Voeg regressietests toe voor ongewijzigd bekijken, echte wijzigingen, downstream-invalidatie en no-op autosave in de verschillende reviewschermen.
+- Applicatieversie verhoogd naar 0.21.15.
+
 # Examenverwerker 0.21.14 — bibliotheekfilters en context-vraagbereiken
 
 ## 0.21.14 — filters combineren en contexten vanaf het juiste vervolgnummer koppelen
