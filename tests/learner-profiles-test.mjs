@@ -142,10 +142,10 @@ assert.match(benchmarkMigration,/update public\.bioscope_learner_profiles\s+set 
 assert.match(benchmarkMigration,/p\.benchmark_eligible/,"The private statistics calculation must read benchmark eligibility");
 assert.match(benchmarkMigration,/p\.benchmark_eligible = true/,"Only eligible learner profiles may appear in the comparison cohort");
 assert.match(benchmarkMigration,/p\.questions_made >= 10/,"Each comparison learner must have at least ten first attempts");
-assert.match(questionCountMigration,/public\\.bioscope_learner_progress/,"The made-question counter must use saved answers, not only scored attempts");
+assert.match(questionCountMigration,/public\.bioscope_learner_progress/,"The made-question counter must use saved answers, not only scored attempts");
 assert.match(questionCountMigration,/scored_questions bigint/,"The aggregate must separately report first attempts with a score");
 assert.match(questionCountMigration,/jsonb_array_elements_text/,"Incomplete closed-response matrices must not count as made questions");
-assert.match(questionCountMigration,/mine\\.scored_questions >= 10 and peer_summary\\.peer_count >= 10/,"Percentiles must require a minimum number of scored first attempts and peers");
+assert.match(questionCountMigration,/mine\.scored_questions >= 10 and peer_summary\\.peer_count >= 10/,"Percentiles must require a minimum number of scored first attempts and peers");
 
 
 
