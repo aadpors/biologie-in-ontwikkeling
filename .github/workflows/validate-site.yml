@@ -313,6 +313,20 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
+      - name: Exercise checked-in exam practice module before source-data validation
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/exam-site-checked-in.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:8000/examenoefenen.html >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl --silent --fail http://127.0.0.1:8000/examenoefenen.html >/dev/null
+          node tests/examenoefenen-browser-test.cjs
       - name: Check out the current Examenverwerker synchronization snapshot
         uses: actions/checkout@v4
         with:
