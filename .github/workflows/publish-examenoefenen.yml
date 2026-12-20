@@ -83,17 +83,12 @@ jobs:
           CODE_CHANGED=false
           DATASET_CHANGED=false
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            # This PR validates the answer-model UI and snippet renderer against the
-            # currently published dataset; it must not try to publish unrelated
-            # newly synced but not yet fully rubricated examinations.
+            # Validate UI-only changes against the already-published and reviewed dataset.
             CODE_CHANGED=true
-          elif [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ] && [ -n "\${GITHUB_EVENT_BEFORE:-}" ]; then
-            CHANGED_PATHS="$(git diff --name-only "$GITHUB_EVENT_BEFORE" "$GITHUB_SHA")"
-            if [ -n "$CHANGED_PATHS" ] && ! printf '%s\n' "$CHANGED_PATHS" | grep -Ev '^(examenoefenen\.html|scripts/render-published-cv-snippets\.py|tests/examenoefenen-browser-test\.cjs|\.github/workflows/publish-examenoefenen\.yml)$' | grep -q .; then
-              CODE_CHANGED=true
-              # For a code-only deployment, use the already-published, reviewed
-              # dataset. Source data changes are picked up by the regular publisher.
-            elif [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
+          elif [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            # This workflow only runs for relevant, path-filtered changes on main.
+            CODE_CHANGED=true
+            if [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
               DATASET_CHANGED=true
             fi
           elif [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
