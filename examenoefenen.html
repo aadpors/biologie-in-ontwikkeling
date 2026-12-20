@@ -250,6 +250,8 @@ const supabase=createClient("https://xhlkjruauimxrjyvqiac.supabase.co","sb_publi
 let learnerSession=false,learnerUserId=null,learnerSyncTimers=new Map(),learnerActivationToken=0,learnerAuthFlowBusy=false;
 let learnerPendingStorageFailed=false;
 let learnerStatsRequest=0;
+let learnerStatsMessage="Je statistieken worden opgehaald…";
+let learnerFirstAttemptSyncWarning="";
 const learnerFirstAttemptChains=new Map();
 function saveLearnerPending(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{learnerPendingStorageFailed=true;return false;}}
 
@@ -703,14 +705,18 @@ function bindQuestionControls(group){
  }
 }
 function formatLearnerStatNumber(value){return Number(value||0).toLocaleString("nl-NL",{maximumFractionDigits:1});}
+function updateLearnerStatsNote(message){
+ if(message!==undefined)learnerStatsMessage=message;
+ $("learnerStatsNote").textContent=[learnerStatsMessage,learnerFirstAttemptSyncWarning].filter(Boolean).join(" ");
+}
 function renderLearnerStats(row){
  $("learnerStatQuestions").textContent=formatLearnerStatNumber(row.questions_made);
  $("learnerStatPoints").textContent=formatLearnerStatNumber(row.earned_points)+" / "+formatLearnerStatNumber(row.possible_points);
  $("learnerStatPercentile").textContent=row.percentile===null||row.percentile===undefined?"—":formatLearnerStatNumber(row.percentile)+"%";
  const comparisonCount=Number(row.comparison_count||0);
- $("learnerStatsNote").textContent=row.percentile===null||row.percentile===undefined
+ updateLearnerStatsNote(row.percentile===null||row.percentile===undefined
   ?"Je percentiel verschijnt zodra je minimaal 10 vragen hebt gemaakt en er minstens 10 andere leerlingen zijn met minimaal 10 eerste pogingen. Vergelijkingsgroep: "+comparisonCount+" leerlingen."
-  :"Je scoort hoger dan ongeveer "+formatLearnerStatNumber(row.percentile)+"% van "+comparisonCount+" andere leerlingen.";
+  :"Je scoort hoger dan ongeveer "+formatLearnerStatNumber(row.percentile)+"% van "+comparisonCount+" andere leerlingen.");
 }
 async function loadLearnerStats(){
  if(!learnerSession||!learnerUserId)return;
@@ -720,7 +726,7 @@ async function loadLearnerStats(){
  catch{$("learnerStatsNote").textContent="Je statistieken zijn tijdelijk niet beschikbaar. Je voortgang blijft wel opgeslagen.";return;}
  if(!learnerSession||learnerUserId!==requestedUserId||request!==learnerStatsRequest)return;
  const {data,error}=result,row=Array.isArray(data)?data[0]:data;
- if(error||!row){$("learnerStatsNote").textContent="Je statistieken zijn tijdelijk niet beschikbaar. Je voortgang blijft wel opgeslagen.";return;}
+ if(error||!row){updateLearnerStatsNote("Je statistieken zijn tijdelijk niet beschikbaar. Je voortgang blijft wel opgeslagen.");return;}
  renderLearnerStats(row);
 }
 function readLearnerFirstAttemptPending(userId){
@@ -742,9 +748,10 @@ function persistLearnerFirstAttempt(questionId,requestedUserId){
   try{({error}=await supabase.from("bioscope_learner_first_attempts").insert(row));}
   catch{learnerStatus("Je eerste poging is lokaal bewaard, maar kon nog niet online worden vastgelegd. De synchronisatie probeert het later opnieuw.",true);return false;}
   if(!learnerSession||learnerUserId!==requestedUserId)return false;
-  if(error&&error.code!=="23505"){learnerStatus("Je eerste poging is lokaal bewaard, maar kon nog niet online worden vastgelegd. De synchronisatie probeert het later opnieuw.",true);return false;}
+  if(error&&error.code!=="23505"){learnerFirstAttemptSyncWarning="Een eerste poging staat lokaal klaar en wordt opnieuw gesynchroniseerd zodra de verbinding terug is.";updateLearnerStatsNote();return false;}
   const latest=readLearnerFirstAttemptPending(requestedUserId);
   if(latest&&latest[questionId]?.attempted_at===row.attempted_at){delete latest[questionId];writeLearnerFirstAttemptPending(requestedUserId,latest);}
+  if(latest&&Object.keys(latest).length===0){learnerFirstAttemptSyncWarning="";updateLearnerStatsNote();}
   return true;
  });
  learnerFirstAttemptChains.set(chainKey,current);
@@ -755,10 +762,10 @@ function queueLearnerFirstAttempt(q){
  const earned=pointsForQuestion(q),possible=Number(q.maxPoints||0);
  if(!Number.isFinite(earned)||!Number.isFinite(possible)||possible<=0||earned<0||earned>possible)return;
  const requestedUserId=learnerUserId,pending=readLearnerFirstAttemptPending(requestedUserId);
- if(!pending){learnerStatus("De eerste poging kon niet lokaal worden uitgelezen. De bestaande gegevens zijn niet overschreven.",true);return;}
+ if(!pending){learnerFirstAttemptSyncWarning="De eerste poging kon niet lokaal worden uitgelezen. De bestaande gegevens zijn niet overschreven.";updateLearnerStatsNote();return;}
  if(!pending[q.id]){
   pending[q.id]={user_id:requestedUserId,question_id:q.id,earned_points:earned,max_points:possible,attempted_at:new Date().toISOString()};
-  if(!writeLearnerFirstAttemptPending(requestedUserId,pending)){learnerStatus("De eerste poging kon niet lokaal worden vastgelegd. Controleer de browseropslag en probeer opnieuw.",true);return;}
+  if(!writeLearnerFirstAttemptPending(requestedUserId,pending)){learnerFirstAttemptSyncWarning="De eerste poging kon niet lokaal worden vastgelegd. Controleer de browseropslag en probeer opnieuw.";updateLearnerStatsNote();return;}
  }
  persistLearnerFirstAttempt(q.id,requestedUserId).then(saved=>{if(saved&&learnerSession&&learnerUserId===requestedUserId)loadLearnerStats();});
 }
