@@ -2671,7 +2671,15 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
           const {context_title, ...storedFields} = item;
           return storedFields;
         }));
-        saveStatus.textContent = 'Alle wijzigingen opgeslagen';
+        // Deze opslag is server-side een conceptreview. Vernieuw de
+        // navigatiestatus direct, zodat een eerder groen vinkje verdwijnt.
+        try {
+          await refreshWorkflowStepStatuses();
+        } catch (refreshError) {
+          saveStatus.textContent = 'Opgeslagen; voortgang kon niet worden ververst: ' + refreshError.message;
+          return response;
+        }
+        saveStatus.textContent = 'Alle wijzigingen opgeslagen; stap staat ter hercontrole open.';
         if (explicitRecoverySave && recoveryNeedsExplicitSave) {
           recoveryNeedsExplicitSave = false;
           $('#selectionRecoveryWarning')?.remove();
