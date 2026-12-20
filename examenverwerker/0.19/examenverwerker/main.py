@@ -7306,7 +7306,7 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
                 422,
                 "De maximumscorevergelijking ontbreekt nog bij vraag/vraagvragen: "
                 + ", ".join(map(str, unverified))
-                + ". Heropen stap 12 (Antwoorden) en controleer de puntenscores opnieuw."
+                + ". Herstel zo nodig de CV-fragmenten en voer de automatische CV-scoreherkenning opnieuw uit."
             )
         unresolved = [item["question_number"] for item in questions
                       if item["question_number"] in mismatched and not item.get("resolution_note", "").strip()]
