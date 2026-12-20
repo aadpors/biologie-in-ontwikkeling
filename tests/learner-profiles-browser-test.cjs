@@ -67,6 +67,14 @@ export function createClient() {
       const mine = [...(firstAttempts.get(currentUser.id) || new Map()).values()];
       const earned = mine.reduce((sum, row) => sum + Number(row.earned_points), 0);
       const possible = mine.reduce((sum, row) => sum + Number(row.max_points), 0);
+      const myProgress = [...(progress.get(currentUser.id) || new Map()).values()];
+      const questionsMade = myProgress.filter(row => {
+        const answer = row.answer || {};
+        if (String(answer.choice || "").trim()) return true;
+        if (typeof answer.response === "string") return Boolean(answer.response.trim());
+        if (Array.isArray(answer.response)) return answer.response.length > 0 && answer.response.every(value => String(value ?? "").trim());
+        return false;
+      }).length;
       const peers = [...firstAttempts.entries()]
         .filter(([id, rows]) => id !== currentUser.id && profiles.has(id) && rows.size >= 10)
         .map(([, rows]) => {
@@ -78,8 +86,9 @@ export function createClient() {
       const below = minePercentage === null ? 0 : peers.filter(value => value < minePercentage).length;
       const equal = minePercentage === null ? 0 : peers.filter(value => value === minePercentage).length;
       const percentile = mine.length >= 10 && peers.length >= 10 ? Math.round((below + equal * 0.5) / peers.length * 1000) / 10 : null;
-      return result([{ questions_made: mine.length, earned_points: earned, possible_points: possible,
-        score_percentage: minePercentage, percentile, comparison_count: peers.length }]);
+      return result([{ questions_made: questionsMade, scored_questions: mine.length,
+        earned_points: earned, possible_points: possible, score_percentage: minePercentage,
+        percentile, comparison_count: peers.length }]);
     },
     functions: {
       invoke: async (name, { body } = {}) => {
