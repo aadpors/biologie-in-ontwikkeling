@@ -4,7 +4,7 @@
  * bewaart alleen de tijdelijke selectie van het huidige scherm. Daardoor
  * verdwijnen metadata of voortgang niet wanneer de browser wordt vernieuwd.
  */
-const state = { examId: null, exam: null, workflow: [] };
+const state = { examId: null, exam: null, workflow: [], inspectStepKey: null, returnStepKey: null };
 // Een afgerond remote herstel wordt één keer per herstelsessie zichtbaar gemaakt in de bibliotheek.
 let githubLibraryRefreshAfterRestore = false;
 // Houd de gekozen PDF-bestanden los van de native file-input bij; zo kan de gebruiker
@@ -63,12 +63,32 @@ function bindStageAutoSave(panel, save, statusSelector) {
   let timer = null;
   let saveChain = Promise.resolve();
 
-  const saveNow = () => {
+  // Vergelijk alleen de actuele formulierwaarden. Een stap openen, opnieuw
+  // renderen of verlaten zonder invoerwijziging mag geen conceptopslag starten.
+  const snapshot = () => JSON.stringify([...panel.querySelectorAll('input, textarea, select')].map(control => ({
+    tag: control.tagName,
+    type: control.type || '',
+    name: control.name || '',
+    id: control.id || '',
+    value: control.value,
+    checked: 'checked' in control ? control.checked : null,
+    selectedIndex: 'selectedIndex' in control ? control.selectedIndex : null
+  })));
+  let savedSnapshot = snapshot();
+  const isDirty = () => snapshot() !== savedSnapshot;
+
+  const saveNow = (force = false) => {
     clearTimeout(timer);
-    saveChain = saveChain.catch(() => {}).then(() => save({draft:true})).then(result => {
-      const status = panel.querySelector(statusSelector);
-      if (status) status.textContent = 'Wijziging automatisch opgeslagen.';
-      return result;
+    if (!force && !isDirty()) return saveChain;
+    saveChain = saveChain.catch(() => {}).then(() => {
+      if (!force && !isDirty()) return null;
+      const submittedSnapshot = snapshot();
+      return save({draft:true}).then(result => {
+        savedSnapshot = submittedSnapshot;
+        const status = panel.querySelector(statusSelector);
+        if (status) status.textContent = 'Wijziging automatisch opgeslagen.';
+        return result;
+      });
     }).catch(error => {
       const status = panel.querySelector(statusSelector);
       if (status) status.textContent = 'Automatisch opslaan mislukt: ' + error.message;
@@ -81,30 +101,27 @@ function bindStageAutoSave(panel, save, statusSelector) {
     if (!event.target.matches('input, textarea, select')) return;
     if (event.target.type === 'file' || event.target.type === 'button') return;
     clearTimeout(timer);
-    timer = setTimeout(() => saveNow().catch(() => {}), 300);
+    if (!isDirty()) return;
+    timer = setTimeout(() => saveNow(false).catch(() => {}), 300);
   };
 
-  // change wordt afgevuurd bij checkbox/select-wijzigingen en wanneer een
-  // tekstveld focus verliest, dus ook bij wegklikken naar een ander tabblad.
-  // 'input' saves while a field is still focused; 'change' remains the fallback
-  // for controls whose final value is committed on blur. The completion hook
-  // below cancels either pending debounce and flushes the latest snapshot.
   panel.addEventListener('input', schedule);
   panel.addEventListener('change', schedule);
 
-  // Forceer een laatste opslag wanneer de gebruiker naar een ander tabblad
-  // gaat of de pagina sluit. Dit voorkomt dat de debounce-timer wordt afgebroken
-  // voordat de laatste wijziging de server bereikt.
-  const flushOnHide = () => saveNow().catch(() => {});
+  // Bij verbergen of afsluiten wordt uitsluitend een werkelijk gewijzigde
+  // momentopname verstuurd. De expliciete afrondactie kan nog steeds forceren.
+  const flushOnHide = () => saveNow(false).catch(() => {});
   const onVisibilityChange = () => {
     if (document.visibilityState === 'hidden') flushOnHide();
   };
   document.addEventListener('visibilitychange', onVisibilityChange);
   window.addEventListener('pagehide', flushOnHide);
 
-  panel._stageAutoSaveFlush = saveNow;
+  panel._stageAutoSaveIsDirty = isDirty;
+  panel._stageAutoSaveFlush = () => saveNow(true);
   panel._stageAutoSaveCleanup = () => {
     clearTimeout(timer);
+    panel._stageAutoSaveIsDirty = null;
     panel._stageAutoSaveFlush = null;
     panel.removeEventListener('input', schedule);
     panel.removeEventListener('change', schedule);
@@ -146,6 +163,8 @@ function showLibrary() {
   $('#backLibrary').hidden = true;
   state.examId = null;
   state.exam = null;
+  state.inspectStepKey = null;
+  state.returnStepKey = null;
   loadLibrary();
 }
 
@@ -426,6 +445,8 @@ $('#importForm').addEventListener('submit', async event => {
 $('#backLibrary').addEventListener('click', showLibrary);
 
 async function openWorkspace(examId) {
+  state.inspectStepKey = null;
+  state.returnStepKey = null;
   state.examId = examId;
   state.exam = await api(`/api/exams/${examId}`);
   state.workflow = await api('/api/workflow');
@@ -479,6 +500,21 @@ async function openWorkspace(examId) {
   renderWorkspace();
 }
 
+async function returnToCurrentWorkflowStep() {
+  const panel = $('#stagePanel');
+  try {
+    if (panel?._stageAutoSaveIsDirty?.()) await panel._stageAutoSaveFlush?.();
+    const examId = state.examId;
+    state.exam = await api(`/api/exams/${examId}`);
+    const next = state.workflow.find(step => state.exam.steps[step.key]?.status !== 'complete');
+    state.returnStepKey = next?.key || null;
+    state.inspectStepKey = null;
+    renderWorkspace();
+  } catch (error) {
+    window.alert('Teruggaan naar de huidige stap is niet gelukt: ' + error.message);
+  }
+}
+
 function renderWorkspace() {
   const stagePanel = $('#stagePanel');
   if (stagePanel?._stageAutoSaveCleanup) stagePanel._stageAutoSaveCleanup();
@@ -494,57 +530,84 @@ function renderWorkspace() {
     : `${exam.documents.length} documenten · metadata nog niet bevestigd`;
   const completed = Object.keys(exam.steps).filter(key => exam.steps[key].status === 'complete');
   const next = state.workflow.find(step => !completed.includes(step.key));
+  const activeStep = state.inspectStepKey
+    ? state.workflow.find(step => step.key === state.inspectStepKey)
+    : next;
+  let navigationNotice = $('#stageNavigationNotice');
+  if (!navigationNotice) {
+    navigationNotice = document.createElement('div');
+    navigationNotice.id = 'stageNavigationNotice';
+    navigationNotice.className = 'notice stage-navigation-notice';
+    const workspaceGrid = stagePanel?.closest('.workspace-grid');
+    if (workspaceGrid?.parentNode) workspaceGrid.parentNode.insertBefore(navigationNotice, workspaceGrid);
+  }
+  if (state.inspectStepKey && activeStep) {
+    const returnStep = state.workflow.find(step => step.key === state.returnStepKey);
+    const returnTitle = returnStep?.title || 'de examenwerkruimte';
+    navigationNotice.hidden = false;
+    navigationNotice.innerHTML = `
+      <div class="stage-inspection-bar">
+        <div><strong>Afgeronde stap bekijken: ${escapeHtml(activeStep.title)}</strong>
+          <p>Teruggaan zonder wijzigingen laat de goedkeuring intact. Aanpassingen worden automatisch opgeslagen en opnieuw gecontroleerd.</p>
+        </div>
+        <button type="button" class="quiet" id="returnToCurrentStep">Terug naar ${escapeHtml(returnTitle)}</button>
+      </div>`;
+    $('#returnToCurrentStep').addEventListener('click', returnToCurrentWorkflowStep);
+  } else {
+    navigationNotice.hidden = true;
+    navigationNotice.innerHTML = '';
+  }
   $('#overallStatus').textContent = completed.includes('eindcontrole') ? 'Controle afgerond' : 'In verwerking';
   $('#stepList').innerHTML = state.workflow.map((step, index) => {
     const done = completed.includes(step.key);
-    const current = next?.key === step.key;
-    const canReopen = done && step.key !== 'publicatie';
-    const tag = canReopen ? 'button' : 'div';
-    const action = canReopen
-      ? `type="button" data-reopen-step="${step.key}" title="Deze stap opnieuw openen"`
+    const current = activeStep?.key === step.key;
+    const canInspect = done && step.key !== 'publicatie';
+    const tag = canInspect ? 'button' : 'div';
+    const action = canInspect
+      ? `type="button" data-inspect-step="${step.key}" title="Deze afgeronde stap bekijken"`
       : '';
-    return `<${tag} class="step-item ${done ? 'complete step-item-button' : ''} ${current ? 'current' : ''}" ${action}><span class="step-number">${done ? '✓' : index + 1}</span><div><strong>${escapeHtml(step.title)}</strong><small>${canReopen ? 'Afgerond · klik om te herstellen' : done ? 'Gepubliceerd' : current ? 'Volgende stap' : 'Nog niet uitgevoerd'}</small></div></${tag}>`;
+    return `<${tag} class="step-item ${done ? 'complete step-item-button' : ''} ${current ? 'current' : ''}" ${action}><span class="step-number">${done ? '✓' : index + 1}</span><div><strong>${escapeHtml(step.title)}</strong><small>${canInspect ? 'Afgerond · klik om te bekijken' : done ? 'Gepubliceerd' : current ? 'Volgende stap' : 'Nog niet uitgevoerd'}</small></div></${tag}>`;
   }).join('');
 
-  // Afgeronde stappen kunnen vanuit iedere latere fase opnieuw worden geopend.
-  // De server bewaart de bestaande invoer als concept en verwijdert alleen
-  // afhankelijke goedkeuringen, zodat de docent niet opnieuw hoeft te beginnen.
-  $('#stepList').querySelectorAll('[data-reopen-step]').forEach(button => {
+  // Terugkijken opent de bestaande reviewinterface zonder de stap vooraf
+  // opnieuw op pending te zetten. Alleen een daadwerkelijke wijziging wordt
+  // later als concept opgeslagen.
+  $('#stepList').querySelectorAll('[data-inspect-step]').forEach(button => {
     button.addEventListener('click', async () => {
-      const key = button.dataset.reopenStep;
-      const step = state.workflow.find(item => item.key === key);
-      const confirmed = window.confirm(
-        `Wil je "${step?.title || key}" opnieuw openen?\n\n` +
-        'De opgeslagen correcties blijven behouden. Vervolgstappen worden alleen ' +
-        'opnieuw ter controle aangeboden als je de inhoud daadwerkelijk wijzigt.'
-      );
-      if (!confirmed) return;
+      const panel = $('#stagePanel');
       try {
-        await api(`/api/exams/${state.examId}/steps/${key}/reopen`, {method:'POST'});
-        await openWorkspace(state.examId);
+        if (panel?._stageAutoSaveIsDirty?.()) await panel._stageAutoSaveFlush?.();
+        if (!state.inspectStepKey) {
+          const returnStep = state.workflow.find(item =>
+            state.exam.steps[item.key]?.status !== 'complete'
+          );
+          state.returnStepKey = returnStep?.key || null;
+        }
+        state.inspectStepKey = button.dataset.inspectStep;
+        renderWorkspace();
       } catch (error) {
-        window.alert('De stap kon niet worden heropend: ' + error.message);
+        window.alert('De huidige stap kon niet worden opgeslagen voordat je terugkijkt: ' + error.message);
       }
     });
   });
-  if (!exam.confirmed) renderMetadataStage();
-  else if (next?.key === 'opgaven_starts') renderQuestionStartsStage('opgaven_starts', 'opgaven', 'FASE 2 · OPGAVENDOCUMENT', 'Vraagstarts opgaven');
-  else if (next?.key === 'opgaven_fragments') renderQuestionFragmentsStage('opgaven_fragments', 'opgaven', 'opgaven_starts', 'FASE 2 · OPGAVENDOCUMENT', 'Vraagfragmenten opgaven');
-  else if (next?.key === 'erratum') renderErratumStage();
-  else if (next?.key === 'opgaven_analyse') renderQuestionAnalysisStage();
-  else if (next?.key === 'uitwerk_starts' && !examHasDocumentType('uitwerkbijlage')) renderSkipWorkbookStage();
-  else if (next?.key === 'uitwerk_starts') renderQuestionStartsStage('uitwerk_starts', 'uitwerkbijlage', 'FASE 3 · UITWERKBIJLAGE', 'Vraagstarts uitwerkbijlage');
-  else if (next?.key === 'uitwerk_fragments') renderStitchedOpgavenStage('uitwerk_fragments', 'uitwerk_starts', 'FASE 3 · UITWERKBIJLAGE', 'Fragmenten uitwerkbijlage', 'uitwerkbijlage');
-  else if (next?.key === 'cv_starts') renderQuestionStartsStage('cv_starts', 'correctievoorschrift', 'FASE 4 · CORRECTIEVOORSCHRIFT', 'Vraagstarts correctievoorschrift');
-  else if (next?.key === 'cv_fragments') renderStitchedOpgavenStage('cv_fragments', 'cv_starts', 'FASE 4 · CORRECTIEVOORSCHRIFT', 'Fragmenten correctievoorschrift', 'correctievoorschrift');
-  else if (next?.key === 'supplement_starts') renderQuestionStartsStage('supplement_starts', 'aanvulling_correctievoorschrift', 'FASE 5 · AANVULLING CORRECTIEVOORSCHRIFT', 'Vraagstarts CV-aanvulling');
-  else if (next?.key === 'supplement_fragments') renderStitchedOpgavenStage('supplement_fragments', 'supplement_starts', 'FASE 5 · AANVULLING CORRECTIEVOORSCHRIFT', 'Fragmenten CV-aanvulling', 'aanvulling_correctievoorschrift');
-  else if (next?.key === 'cv_aanvulling') renderCvSupplementStage();
-  else if (next?.key === 'antwoorden') renderAnswersStage();
-  else if (next?.key === 'relaties') renderRelationsStage();
-  else if (next?.key === 'snippets') renderSnippetsStage();
-  else if (next?.key === 'eindcontrole') renderFinalReviewStage();
-  else if (next?.key === 'publicatie') renderPublicationStage();
+  if (activeStep?.key === 'metadata' || !exam.confirmed) renderMetadataStage();
+  else if (activeStep?.key === 'opgaven_starts') renderQuestionStartsStage('opgaven_starts', 'opgaven', 'FASE 2 · OPGAVENDOCUMENT', 'Vraagstarts opgaven');
+  else if (activeStep?.key === 'opgaven_fragments') renderQuestionFragmentsStage('opgaven_fragments', 'opgaven', 'opgaven_starts', 'FASE 2 · OPGAVENDOCUMENT', 'Vraagfragmenten opgaven');
+  else if (activeStep?.key === 'erratum') renderErratumStage();
+  else if (activeStep?.key === 'opgaven_analyse') renderQuestionAnalysisStage();
+  else if (activeStep?.key === 'uitwerk_starts' && !examHasDocumentType('uitwerkbijlage')) renderSkipWorkbookStage();
+  else if (activeStep?.key === 'uitwerk_starts') renderQuestionStartsStage('uitwerk_starts', 'uitwerkbijlage', 'FASE 3 · UITWERKBIJLAGE', 'Vraagstarts uitwerkbijlage');
+  else if (activeStep?.key === 'uitwerk_fragments') renderStitchedOpgavenStage('uitwerk_fragments', 'uitwerk_starts', 'FASE 3 · UITWERKBIJLAGE', 'Fragmenten uitwerkbijlage', 'uitwerkbijlage');
+  else if (activeStep?.key === 'cv_starts') renderQuestionStartsStage('cv_starts', 'correctievoorschrift', 'FASE 4 · CORRECTIEVOORSCHRIFT', 'Vraagstarts correctievoorschrift');
+  else if (activeStep?.key === 'cv_fragments') renderStitchedOpgavenStage('cv_fragments', 'cv_starts', 'FASE 4 · CORRECTIEVOORSCHRIFT', 'Fragmenten correctievoorschrift', 'correctievoorschrift');
+  else if (activeStep?.key === 'supplement_starts') renderQuestionStartsStage('supplement_starts', 'aanvulling_correctievoorschrift', 'FASE 5 · AANVULLING CORRECTIEVOORSCHRIFT', 'Vraagstarts CV-aanvulling');
+  else if (activeStep?.key === 'supplement_fragments') renderStitchedOpgavenStage('supplement_fragments', 'supplement_starts', 'FASE 5 · AANVULLING CORRECTIEVOORSCHRIFT', 'Fragmenten CV-aanvulling', 'aanvulling_correctievoorschrift');
+  else if (activeStep?.key === 'cv_aanvulling') renderCvSupplementStage();
+  else if (activeStep?.key === 'antwoorden') renderAnswersStage();
+  else if (activeStep?.key === 'relaties') renderRelationsStage();
+  else if (activeStep?.key === 'snippets') renderSnippetsStage();
+  else if (activeStep?.key === 'eindcontrole') renderFinalReviewStage();
+  else if (activeStep?.key === 'publicatie') renderPublicationStage();
   else renderStageOverview(next, completed);
 
   // Iedere nieuwe workflowstap begint bovenaan het scherm. Dit gebeurt
@@ -601,24 +664,30 @@ function renderMetadataStage() {
     }
   }));
 
-  // Sla metadata als concept op zodra een veld wordt verlaten of een
-  // documenttype wordt gewijzigd. Definitief bevestigen blijft een aparte stap.
+  // Sla metadata als concept op zodra een veld werkelijk verandert.
+  // Een inspectiebezoek zonder invoerwijziging maakt geen opslagverzoek.
   let metadataDraftTimer = null;
-  const saveMetadataDraft = async () => {
+  const collectMetadataDraft = () => ({
+    subject: $('#subject').value.trim(),
+    level: $('#level').value.trim(),
+    year: $('#year').value ? Number($('#year').value) : null,
+    period: $('#period').value ? Number($('#period').value) : null,
+    document_types: Object.fromEntries([...document.querySelectorAll('[data-type-for]')]
+      .map(select => [select.dataset.typeFor, select.value]))
+  });
+  let savedMetadataDraftSnapshot = JSON.stringify(collectMetadataDraft());
+  const hasMetadataDraftChanges = () =>
+    JSON.stringify(collectMetadataDraft()) !== savedMetadataDraftSnapshot;
+  const saveMetadataDraft = async (force = false) => {
     clearTimeout(metadataDraftTimer);
-    const payload = {
-      subject: $('#subject').value.trim(),
-      level: $('#level').value.trim(),
-      year: $('#year').value ? Number($('#year').value) : null,
-      period: $('#period').value ? Number($('#period').value) : null,
-      document_types: Object.fromEntries([...document.querySelectorAll('[data-type-for]')]
-        .map(select => [select.dataset.typeFor, select.value]))
-    };
+    if (!force && !hasMetadataDraftChanges()) return null;
+    const payload = collectMetadataDraft();
     try {
       await api(`/api/exams/${state.examId}/metadata/draft`, {
         method:'POST', headers:{'Content-Type':'application/json'},
         body:JSON.stringify(payload)
       });
+      savedMetadataDraftSnapshot = JSON.stringify(payload);
       $('#metadataDraftStatus').textContent = 'Metadatawijzigingen automatisch opgeslagen.';
     } catch (error) {
       $('#metadataDraftStatus').textContent = 'Automatisch opslaan mislukt: ' + error.message;
@@ -627,17 +696,24 @@ function renderMetadataStage() {
   };
   const scheduleMetadataDraft = () => {
     clearTimeout(metadataDraftTimer);
+    if (!hasMetadataDraftChanges()) return;
     metadataDraftTimer = setTimeout(() => saveMetadataDraft().catch(() => {}), 250);
   };
-  const flushMetadataDraft = () => saveMetadataDraft().catch(() => {});
+  const flushMetadataDraft = () => {
+    if (hasMetadataDraftChanges()) saveMetadataDraft().catch(() => {});
+  };
   const metadataVisibilityChange = () => {
     if (document.visibilityState === 'hidden') flushMetadataDraft();
   };
   $('#metadataForm').addEventListener('change', scheduleMetadataDraft);
   document.addEventListener('visibilitychange', metadataVisibilityChange);
   window.addEventListener('pagehide', flushMetadataDraft);
+  panel._stageAutoSaveIsDirty = hasMetadataDraftChanges;
+  panel._stageAutoSaveFlush = () => saveMetadataDraft(true);
   panel._stageAutoSaveCleanup = () => {
     clearTimeout(metadataDraftTimer);
+    panel._stageAutoSaveIsDirty = null;
+    panel._stageAutoSaveFlush = null;
     document.removeEventListener('visibilitychange', metadataVisibilityChange);
     window.removeEventListener('pagehide', flushMetadataDraft);
     panel._stageAutoSaveCleanup = null;
@@ -1529,16 +1605,27 @@ async function renderFinalReviewStage() {
       });
     };
 
-    const saveDraft = () => {
+    const finalReviewSnapshot = () => JSON.stringify(collect());
+    let lastSavedFinalReviewSnapshot = finalReviewSnapshot();
+    const hasFinalReviewChanges = () => finalReviewSnapshot() !== lastSavedFinalReviewSnapshot;
+    const saveDraft = (force = false) => {
       clearTimeout(saveTimer);
+      if (!force && !hasFinalReviewChanges()) return saveChain;
       // Serialiseer autosaves. Een oudere, tragere request mag een nieuwere
       // vraagnotitie of bekeken-status nooit terugschrijven.
-      saveChain = saveChain.catch(() => {}).then(() => save({draft: true}));
+      saveChain = saveChain.catch(() => {}).then(async () => {
+        if (!force && !hasFinalReviewChanges()) return null;
+        const submittedSnapshot = finalReviewSnapshot();
+        const saved = await save({draft: true});
+        lastSavedFinalReviewSnapshot = submittedSnapshot;
+        return saved;
+      });
       return saveChain;
     };
 
     const scheduleSave = () => {
       clearTimeout(saveTimer);
+      if (!hasFinalReviewChanges()) return;
       const status = $('#finalReviewSaveStatus');
       if (status) status.textContent = 'Wijziging wordt opgeslagen…';
       saveTimer = setTimeout(() => {
@@ -1704,17 +1791,21 @@ async function renderFinalReviewStage() {
     // Expose one flush hook so any workflow navigation waits for the final
     // pending autosave before replacing this panel.
     const saveWhenHidden = () => {
-      if (document.visibilityState === 'hidden') saveDraft().catch(() => {});
+      if (document.visibilityState === 'hidden' && hasFinalReviewChanges()) saveDraft().catch(() => {});
     };
-    const saveOnPageHide = () => saveDraft().catch(() => {});
+    const saveOnPageHide = () => {
+      if (hasFinalReviewChanges()) saveDraft().catch(() => {});
+    };
     document.addEventListener('visibilitychange', saveWhenHidden);
     window.addEventListener('pagehide', saveOnPageHide);
 
-    panel._stageAutoSaveFlush = saveDraft;
+    panel._stageAutoSaveIsDirty = hasFinalReviewChanges;
+    panel._stageAutoSaveFlush = () => saveDraft(true);
     panel._stageAutoSaveCleanup = () => {
       clearTimeout(saveTimer);
       document.removeEventListener('visibilitychange', saveWhenHidden);
       window.removeEventListener('pagehide', saveOnPageHide);
+      panel._stageAutoSaveIsDirty = null;
       panel._stageAutoSaveFlush = null;
       panel._stageAutoSaveCleanup = null;
     };
@@ -1854,12 +1945,20 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
           if (item && Number.isInteger(value) && value >= 1 && value <= 60) item.question_number = value;
         });
       };
+      let lastSavedStartSnapshot = JSON.stringify(result.candidates);
+      const startReviewSnapshot = () => {
+        syncControls();
+        return JSON.stringify(result.candidates);
+      };
+      const hasUnsavedStartChanges = () => startReviewSnapshot() !== lastSavedStartSnapshot;
       const saveReview = async () => {
         syncControls();
-        return api(`/api/exams/${state.examId}/document-question-starts/${documentType}/review`, {
+        const saved = await api(`/api/exams/${state.examId}/document-question-starts/${documentType}/review`, {
           method:'POST', headers:{'Content-Type':'application/json'},
           body:JSON.stringify({candidates:result.candidates})
         });
+        lastSavedStartSnapshot = JSON.stringify(result.candidates);
+        return saved;
       };
 
       // Ook de vraagstartreview wordt na iedere inhoudelijke wijziging
@@ -1868,13 +1967,19 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
       let autosaveTimer = null;
       let startSaveChain = Promise.resolve();
       const queueStartSave = () => {
+        if (!hasUnsavedStartChanges()) return startSaveChain;
         // Seriële opslag voorkomt dat twee snel opeenvolgende wijzigingen
-        // elkaar in SQLite in een andere volgorde overschrijven.
-        startSaveChain = startSaveChain.catch(() => {}).then(() => saveReview());
+        // elkaar in SQLite in een andere volgorde overschrijven. Controleer
+        // opnieuw na een eventueel lopend verzoek om dubbele no-op saves te
+        // voorkomen.
+        startSaveChain = startSaveChain.catch(() => {}).then(() =>
+          hasUnsavedStartChanges() ? saveReview() : null
+        );
         return startSaveChain;
       };
       const scheduleStartAutosave = () => {
         clearTimeout(autosaveTimer);
+        if (!hasUnsavedStartChanges()) return;
         autosaveTimer = setTimeout(() => {
           queueStartSave().then(saved => {
             const status = $('#startReviewMessage');
@@ -1897,6 +2002,7 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
       };
       const flushStartAutosave = () => {
         clearTimeout(autosaveTimer);
+        if (!hasUnsavedStartChanges()) return startSaveChain;
         return queueStartSave().catch(error => {
           const status = $('#startReviewMessage');
           if (status) status.textContent = 'Automatisch opslaan mislukt: ' + error.message;
@@ -1909,8 +2015,12 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
       const flushStartOnPageHide = () => flushStartAutosave().catch(() => {});
       document.addEventListener('visibilitychange', startVisibilityChange);
       window.addEventListener('pagehide', flushStartOnPageHide);
+      panel._stageAutoSaveIsDirty = hasUnsavedStartChanges;
+      panel._stageAutoSaveFlush = flushStartAutosave;
       panel._stageAutoSaveCleanup = () => {
         clearTimeout(autosaveTimer);
+        panel._stageAutoSaveIsDirty = null;
+        panel._stageAutoSaveFlush = null;
         panel.onchange = null;
         panel.onclick = null;
         document.removeEventListener('visibilitychange', startVisibilityChange);
@@ -2161,6 +2271,12 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
     });
     let selections = (result.selections?.length ? result.selections : (result.proposed_selections || []))
       .map(item => ({...item, question_numbers:[...(item.question_numbers || [])]}));
+    const selectionSnapshot = () => JSON.stringify(selections.map(item => {
+      const {context_title, ...storedFields} = item;
+      return storedFields;
+    }));
+    let lastSavedSelectionSnapshot = selectionSnapshot();
+    const hasSelectionChanges = () => selectionSnapshot() !== lastSavedSelectionSnapshot;
     let activeIndex = selections.length ? 0 : -1;
     let pendingTop = null;
     let pointerStart = null;
@@ -2450,6 +2566,7 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
         saveStatus.textContent = 'Controleer de behouden grenzen en klik daarna op Nu opslaan';
         return Promise.resolve(null);
       }
+      if (!explicitRecoverySave && !hasSelectionChanges()) return Promise.resolve(null);
       clearTimeout(saveTimer);
       const snapshot = JSON.parse(JSON.stringify(selections));
       saveStatus.textContent = 'Opslaan…';
@@ -2470,6 +2587,10 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
           // De titelwijziging hoeft de DOM/overlay niet opnieuw te bouwen.
           // Contexttitels worden in de volgende normale render meegenomen.
         }
+        lastSavedSelectionSnapshot = JSON.stringify(snapshot.map(item => {
+          const {context_title, ...storedFields} = item;
+          return storedFields;
+        }));
         saveStatus.textContent = 'Alle wijzigingen opgeslagen';
         if (explicitRecoverySave && recoveryNeedsExplicitSave) {
           recoveryNeedsExplicitSave = false;
@@ -2487,14 +2608,15 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
     // wordt zelfstandig bewaard zonder dat de gebruiker op een knop drukt.
     const scheduleSave = () => {
       clearTimeout(saveTimer);
+      if (!hasSelectionChanges()) return;
       saveStatus.textContent = 'Wijziging nog niet opgeslagen…';
       saveTimer = setTimeout(() => persistSelections().catch(() => {}), 90);
     };
     // pagehide/visibilitychange vangt ook het sluiten van het tabblad en het
-    // wisselen naar een andere applicatie op. keepalive laat de request lopen
-    // wanneer de browser de pagina direct daarna inactief maakt.
+    // wisselen naar een andere applicatie op. Sla uitsluitend gewijzigde
+    // selecties op; een bezoek aan een afgeronde stap blijft zo read-only.
     const saveOnHide = () => {
-      if (completingStep || recoveryNeedsExplicitSave) return;
+      if (completingStep || recoveryNeedsExplicitSave || !hasSelectionChanges()) return;
       clearTimeout(saveTimer);
       const body = JSON.stringify({selections, reviewed:false, ...boundaryBaselinePayload()});
       fetch(stitchedReviewUrl, {
@@ -2502,10 +2624,28 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
         headers:{'Content-Type':'application/json'}, body
       }).catch(() => {});
     };
-    document.addEventListener('visibilitychange', () => {
+    const onVisibilityChange = () => {
       if (document.visibilityState === 'hidden') saveOnHide();
-    });
-    window.addEventListener('pagehide', saveOnHide, {once:true});
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('pagehide', saveOnHide);
+    panel._stageAutoSaveIsDirty = hasSelectionChanges;
+    panel._stageAutoSaveFlush = () => {
+      clearTimeout(saveTimer);
+      if (!hasSelectionChanges()) return saveChain;
+      if (recoveryNeedsExplicitSave) {
+        return Promise.reject(new Error('Controleer de nieuwe afbeeldingsgrenzen en gebruik daarna de knop Nu opslaan.'));
+      }
+      return persistSelections();
+    };
+    panel._stageAutoSaveCleanup = () => {
+      clearTimeout(saveTimer);
+      panel._stageAutoSaveIsDirty = null;
+      panel._stageAutoSaveFlush = null;
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('pagehide', saveOnHide);
+      panel._stageAutoSaveCleanup = null;
+    };
 
     // De actieve selectie krijgt een hogere stapellaag dan alle andere
     // selecties. Bij samenvallende grenslijnen wordt daardoor altijd de

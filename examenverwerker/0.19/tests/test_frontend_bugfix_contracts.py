@@ -18,7 +18,8 @@ class FrontendBugfixContractTests(unittest.TestCase):
         js = APP_JS.read_text(encoding="utf-8")
         self.assertIn("panel.addEventListener('input', schedule);", js)
         self.assertIn("panel.addEventListener('change', schedule);", js)
-        self.assertIn("panel._stageAutoSaveFlush = saveNow;", js)
+        self.assertIn("panel._stageAutoSaveFlush = () => saveNow(true);", js)
+        self.assertIn("panel._stageAutoSaveIsDirty = isDirty;", js)
         self.assertIn("panel.removeEventListener('input', schedule);", js)
         self.assertIn("panel.removeEventListener('change', schedule);", js)
 
@@ -178,7 +179,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
         domain = (ROOT / "examenverwerker" / "domain.py").read_text(encoding="utf-8")
         self.assertIn("next?.key === 'erratum' && !examHasDocumentType('erratum')", js)
-        self.assertIn("else if (next?.key === 'erratum') renderErratumStage();", js)
+        self.assertIn("else if (activeStep?.key === 'erratum') renderErratumStage();", js)
         self.assertIn("/api/exams/${state.examId}/erratum-analysis", js)
         self.assertIn("excluded_question_numbers:excluded", js)
         self.assertIn('WorkflowStep("erratum"', domain)
@@ -743,6 +744,78 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("assign_context_group_question_numbers(", main)
         self.assertIn("_stitched_context_selection_starts_new_group(", main)
         self.assertIn("top/bottom blijven", main)
+
+
+    def test_completed_step_inspection_does_not_reopen_step_until_actual_edit(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("function renderWorkspace()")
+        end = js.index("\nfunction renderMetadataStage()", start)
+        workspace = js[start:end]
+        self.assertIn("state.inspectStepKey", workspace)
+        self.assertIn("data-inspect-step", workspace)
+        self.assertIn("returnToCurrentWorkflowStep", workspace)
+        self.assertIn("Afgeronde stap bekijken:", workspace)
+        self.assertNotIn("/steps/${key}/reopen", workspace)
+        self.assertIn("activeStep?.key === 'opgaven_starts'", workspace)
+        self.assertIn("panel?._stageAutoSaveIsDirty?.()", workspace)
+
+    def test_metadata_inspection_skips_unchanged_draft_saves(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("function renderMetadataStage")
+        end = js.index("async function showPreview", start)
+        stage = js[start:end]
+        self.assertIn("const hasMetadataDraftChanges = () =>", stage)
+        self.assertIn("if (!force && !hasMetadataDraftChanges()) return null;", stage)
+        self.assertIn("if (hasMetadataDraftChanges()) saveMetadataDraft().catch(() => {});", stage)
+        self.assertIn("panel._stageAutoSaveIsDirty = hasMetadataDraftChanges;", stage)
+        self.assertIn("panel._stageAutoSaveFlush = () => saveMetadataDraft(true);", stage)
+
+    def test_generic_stage_autosave_skips_unchanged_form_and_pagehide(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("function bindStageAutoSave(")
+        end = js.index("/* De afrondknop", start)
+        binder = js[start:end]
+        self.assertIn("const snapshot = () =>", binder)
+        self.assertIn("const isDirty = () => snapshot() !== savedSnapshot", binder)
+        self.assertIn("if (!force && !isDirty()) return saveChain;", binder)
+        self.assertIn("if (!force && !isDirty()) return null;", binder)
+        self.assertIn("panel._stageAutoSaveIsDirty = isDirty;", binder)
+        self.assertIn("panel._stageAutoSaveFlush = () => saveNow(true);", binder)
+        self.assertIn("const flushOnHide = () => saveNow(false)", binder)
+
+    def test_question_start_inspection_does_not_post_unchanged_candidates(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("async function renderQuestionStartsStage")
+        end = js.index("async function renderStitchedOpgavenStage", start)
+        stage = js[start:end]
+        self.assertIn("const hasUnsavedStartChanges = () => startReviewSnapshot() !== lastSavedStartSnapshot;", stage)
+        self.assertIn("if (!hasUnsavedStartChanges()) return startSaveChain;", stage)
+        self.assertIn("panel._stageAutoSaveIsDirty = hasUnsavedStartChanges;", stage)
+        self.assertIn("panel._stageAutoSaveCleanup = () =>", stage)
+
+    def test_final_review_inspection_skips_noop_autosaves(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("async function renderFinalReviewStage")
+        end = js.index("async function renderPublicationStage", start)
+        stage = js[start:end]
+        self.assertIn("const hasFinalReviewChanges = () => finalReviewSnapshot() !== lastSavedFinalReviewSnapshot;", stage)
+        self.assertIn("if (!force && !hasFinalReviewChanges()) return saveChain;", stage)
+        self.assertIn("if (hasFinalReviewChanges()) saveDraft().catch(() => {});", stage)
+        self.assertIn("panel._stageAutoSaveIsDirty = hasFinalReviewChanges;", stage)
+        self.assertIn("panel._stageAutoSaveFlush = () => saveDraft(true);", stage)
+
+    def test_stitched_fragment_inspection_skips_noop_hide_save_and_cleans_listeners(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("function renderStitchedOpgavenStage")
+        end = js.index("async function renderQuestionFragmentsStage", start)
+        stage = js[start:end]
+        self.assertIn("const hasSelectionChanges = () => selectionSnapshot() !== lastSavedSelectionSnapshot;", stage)
+        self.assertIn("if (!explicitRecoverySave && !hasSelectionChanges())", stage)
+        self.assertIn("if (completingStep || recoveryNeedsExplicitSave || !hasSelectionChanges()) return;", stage)
+        self.assertIn("panel._stageAutoSaveIsDirty = hasSelectionChanges;", stage)
+        self.assertIn("panel._stageAutoSaveCleanup = () =>", stage)
+        self.assertIn("document.removeEventListener('visibilitychange', onVisibilityChange);", stage)
+        self.assertIn("window.removeEventListener('pagehide', saveOnHide);", stage)
 
 
 if __name__ == "__main__":
