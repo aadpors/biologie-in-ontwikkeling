@@ -664,24 +664,30 @@ function renderMetadataStage() {
     }
   }));
 
-  // Sla metadata als concept op zodra een veld wordt verlaten of een
-  // documenttype wordt gewijzigd. Definitief bevestigen blijft een aparte stap.
+  // Sla metadata als concept op zodra een veld werkelijk verandert.
+  // Een inspectiebezoek zonder invoerwijziging maakt geen opslagverzoek.
   let metadataDraftTimer = null;
-  const saveMetadataDraft = async () => {
+  const collectMetadataDraft = () => ({
+    subject: $('#subject').value.trim(),
+    level: $('#level').value.trim(),
+    year: $('#year').value ? Number($('#year').value) : null,
+    period: $('#period').value ? Number($('#period').value) : null,
+    document_types: Object.fromEntries([...document.querySelectorAll('[data-type-for]')]
+      .map(select => [select.dataset.typeFor, select.value]))
+  });
+  let savedMetadataDraftSnapshot = JSON.stringify(collectMetadataDraft());
+  const hasMetadataDraftChanges = () =>
+    JSON.stringify(collectMetadataDraft()) !== savedMetadataDraftSnapshot;
+  const saveMetadataDraft = async (force = false) => {
     clearTimeout(metadataDraftTimer);
-    const payload = {
-      subject: $('#subject').value.trim(),
-      level: $('#level').value.trim(),
-      year: $('#year').value ? Number($('#year').value) : null,
-      period: $('#period').value ? Number($('#period').value) : null,
-      document_types: Object.fromEntries([...document.querySelectorAll('[data-type-for]')]
-        .map(select => [select.dataset.typeFor, select.value]))
-    };
+    if (!force && !hasMetadataDraftChanges()) return null;
+    const payload = collectMetadataDraft();
     try {
       await api(`/api/exams/${state.examId}/metadata/draft`, {
         method:'POST', headers:{'Content-Type':'application/json'},
         body:JSON.stringify(payload)
       });
+      savedMetadataDraftSnapshot = JSON.stringify(payload);
       $('#metadataDraftStatus').textContent = 'Metadatawijzigingen automatisch opgeslagen.';
     } catch (error) {
       $('#metadataDraftStatus').textContent = 'Automatisch opslaan mislukt: ' + error.message;
@@ -690,17 +696,24 @@ function renderMetadataStage() {
   };
   const scheduleMetadataDraft = () => {
     clearTimeout(metadataDraftTimer);
+    if (!hasMetadataDraftChanges()) return;
     metadataDraftTimer = setTimeout(() => saveMetadataDraft().catch(() => {}), 250);
   };
-  const flushMetadataDraft = () => saveMetadataDraft().catch(() => {});
+  const flushMetadataDraft = () => {
+    if (hasMetadataDraftChanges()) saveMetadataDraft().catch(() => {});
+  };
   const metadataVisibilityChange = () => {
     if (document.visibilityState === 'hidden') flushMetadataDraft();
   };
   $('#metadataForm').addEventListener('change', scheduleMetadataDraft);
   document.addEventListener('visibilitychange', metadataVisibilityChange);
   window.addEventListener('pagehide', flushMetadataDraft);
+  panel._stageAutoSaveIsDirty = hasMetadataDraftChanges;
+  panel._stageAutoSaveFlush = () => saveMetadataDraft(true);
   panel._stageAutoSaveCleanup = () => {
     clearTimeout(metadataDraftTimer);
+    panel._stageAutoSaveIsDirty = null;
+    panel._stageAutoSaveFlush = null;
     document.removeEventListener('visibilitychange', metadataVisibilityChange);
     window.removeEventListener('pagehide', flushMetadataDraft);
     panel._stageAutoSaveCleanup = null;
