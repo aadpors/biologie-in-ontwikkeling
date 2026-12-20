@@ -11,7 +11,7 @@ function gitBlobSha(content) {
   return createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
 }
 
-export function calculatePublishedExamFingerprint(manifest, learning, rubricText = "", contextTitlesText = "") {
+export function calculatePublishedExamFingerprint(manifest, learning, rubricText = "", contextTitlesText = "", programmeRubricText = "") {
   const sourceExams = [...(learning.exams || [])]
     .filter(exam =>
       exam.steps?.publicatie?.status === "complete" &&
@@ -38,7 +38,8 @@ export function calculatePublishedExamFingerprint(manifest, learning, rubricText
       exams: publishedExamContent,
       files: publishedFiles,
       rubricSha: gitBlobSha(rubricText),
-      contextTitlesSha: gitBlobSha(contextTitlesText)
+      contextTitlesSha: gitBlobSha(contextTitlesText),
+      programmeRubricSha: gitBlobSha(programmeRubricText)
     }))
     .digest("hex");
   return { sourceExams, publishedExamKeys, publishedFingerprint };
@@ -47,7 +48,7 @@ export function calculatePublishedExamFingerprint(manifest, learning, rubricText
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const sourceRoot = path.resolve(process.argv[2] || "");
   if (!process.argv[2]) {
-    console.error("Gebruik: node scripts/exam-publish-fingerprint.mjs <pad-naar-synced-data> [rubricbestand] [contexttitelbestand]");
+    console.error("Gebruik: node scripts/exam-publish-fingerprint.mjs <pad-naar-synced-data> [rubricbestand] [contexttitelbestand] [programmarubricbestand]");
     process.exit(2);
   }
   const manifest = JSON.parse(fs.readFileSync(path.join(sourceRoot, "sync-manifest.json"), "utf8"));
@@ -56,7 +57,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const contextTitlesPath = path.resolve(process.argv[4] || "scripts/exam-context-titles.json");
   const rubricText = fs.readFileSync(rubricPath, "utf8");
   const contextTitlesText = fs.readFileSync(contextTitlesPath, "utf8");
-  const result = calculatePublishedExamFingerprint(manifest, learning, rubricText, contextTitlesText);
+  const programmeRubricPath = path.resolve(process.argv[5] || "scripts/exam-programme-rubricering.json");
+  const programmeRubricText = fs.readFileSync(programmeRubricPath, "utf8");
+  const result = calculatePublishedExamFingerprint(manifest, learning, rubricText, contextTitlesText, programmeRubricText);
   process.stdout.write(JSON.stringify({
     publishedFingerprint: result.publishedFingerprint,
     publishedExamKeys: result.publishedExamKeys,
