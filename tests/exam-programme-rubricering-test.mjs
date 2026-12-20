@@ -74,6 +74,26 @@ for (const item of rubric.questions) {
   assert.equal(Number(evidence.question_analysis?.question_number), Number(item.question_number), key + ": vraaganalyse verwijst naar verkeerd vraagnummer");
 }
 
+
+for (const listedExam of rubric.exams) {
+  const exam = examsByKey.get(listedExam.exam_key);
+  assert.ok(exam, listedExam.exam_key + ": opgenomen bronexamen ontbreekt");
+  assert.equal(exam.steps?.publicatie?.status, "complete", listedExam.exam_key + ": bronexamen niet volledig gepubliceerd");
+  assert.equal(exam.steps?.publicatie?.evidence?.published, true, listedExam.exam_key + ": bronexamen niet gepubliceerd");
+  assert.equal(listedExam.level, exam.metadata.level, listedExam.exam_key + ": niveau wijkt af");
+  assert.equal(Number(listedExam.year), Number(exam.metadata.year), listedExam.exam_key + ": jaar wijkt af");
+  assert.equal(Number(listedExam.period), Number(exam.metadata.period), listedExam.exam_key + ": tijdvak wijkt af");
+  const sourceNumbers = (exam.steps?.antwoorden?.evidence?.questions || [])
+    .map(question => Number(question.question_number)).sort((a, b) => a - b);
+  const mappedNumbers = rubric.questions
+    .filter(question => question.exam_key === listedExam.exam_key)
+    .map(question => Number(question.question_number)).sort((a, b) => a - b);
+  assert.equal(mappedNumbers.length, Number(listedExam.question_count),
+    listedExam.exam_key + ": niet alle vragen zijn gerubriceerd");
+  assert.deepEqual(mappedNumbers, sourceNumbers,
+    listedExam.exam_key + ": de set gerubriceerde vragen komt niet overeen met het bronexamen");
+}
+
 const grouped = new Map();
 for (const item of rubric.questions) {
   const key = item.exam_key;
