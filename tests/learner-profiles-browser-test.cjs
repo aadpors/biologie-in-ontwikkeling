@@ -12,14 +12,17 @@ const readStored = (key, fallback) => {
 };
 const profiles = new Map(readStored("__bioscopeMockProfiles", []));
 const progress = new Map(readStored("__bioscopeMockProgress", []).map(([id, rows]) => [id, new Map(rows)]));
+const firstAttempts = new Map(readStored("__bioscopeMockFirstAttempts", []).map(([id, rows]) => [id, new Map(rows)]));
 globalThis.__bioscopeMockOffline = localStorage.getItem("__bioscopeMockOffline") === "true";
 globalThis.__bioscopeMockProgress = progress;
+globalThis.__bioscopeMockFirstAttempts = firstAttempts;
 globalThis.__bioscopeMockProfiles = profiles;
 let currentUser = profiles.get(localStorage.getItem("__bioscopeMockCurrentUserId")) || null;
 let authChangeCallback = null;
 const persistMockState = () => {
   localStorage.setItem("__bioscopeMockProfiles", JSON.stringify([...profiles.entries()]));
   localStorage.setItem("__bioscopeMockProgress", JSON.stringify([...progress.entries()].map(([id, rows]) => [id, [...rows.entries()]])));
+  localStorage.setItem("__bioscopeMockFirstAttempts", JSON.stringify([...firstAttempts.entries()].map(([id, rows]) => [id, [...rows.entries()]])));
   if (currentUser) localStorage.setItem("__bioscopeMockCurrentUserId", currentUser.id);
   else localStorage.removeItem("__bioscopeMockCurrentUserId");
 };
@@ -59,6 +62,34 @@ export function createClient() {
       },
       signOut: async () => { currentUser = null; persistMockState(); authChangeCallback?.("SIGNED_OUT", null); return result(null); }
     },
+    rpc: async (name) => {
+      if (name !== "get_bioscope_learner_stats" || !currentUser) return { data: null, error: { message: "Invalid RPC" } };
+      const mine = [...(firstAttempts.get(currentUser.id) || new Map()).values()];
+      const earned = mine.reduce((sum, row) => sum + Number(row.earned_points), 0);
+      const possible = mine.reduce((sum, row) => sum + Number(row.max_points), 0);
+      const myProgress = [...(progress.get(currentUser.id) || new Map()).values()];
+      const questionsMade = myProgress.filter(row => {
+        const answer = row.answer || {};
+        if (String(answer.choice || "").trim()) return true;
+        if (typeof answer.response === "string") return Boolean(answer.response.trim());
+        if (Array.isArray(answer.response)) return answer.response.length > 0 && answer.response.every(value => String(value ?? "").trim());
+        return false;
+      }).length;
+      const peers = [...firstAttempts.entries()]
+        .filter(([id, rows]) => id !== currentUser.id && profiles.has(id) && rows.size >= 10)
+        .map(([, rows]) => {
+          const values = [...rows.values()];
+          return values.reduce((sum, row) => sum + Number(row.earned_points), 0) /
+            values.reduce((sum, row) => sum + Number(row.max_points), 0) * 100;
+        });
+      const minePercentage = possible ? earned / possible * 100 : null;
+      const below = minePercentage === null ? 0 : peers.filter(value => value < minePercentage).length;
+      const equal = minePercentage === null ? 0 : peers.filter(value => value === minePercentage).length;
+      const percentile = mine.length >= 10 && peers.length >= 10 ? Math.round((below + equal * 0.5) / peers.length * 1000) / 10 : null;
+      return result([{ questions_made: questionsMade, scored_questions: mine.length,
+        earned_points: earned, possible_points: possible, score_percentage: minePercentage,
+        percentile, comparison_count: peers.length }]);
+    },
     functions: {
       invoke: async (name, { body } = {}) => {
         if (name === "bioscope-learner-accounts") {
@@ -82,6 +113,7 @@ export function createClient() {
           if (!currentUser) return { data: null, error: { message: "No session" } };
           profiles.delete(currentUser.id);
           progress.delete(currentUser.id);
+          firstAttempts.delete(currentUser.id);
           currentUser = null;
           persistMockState();
           return result({ deleted: true });
@@ -95,7 +127,16 @@ export function createClient() {
         select() { return query; },
         eq(column, value) { if (column === "user_id") userId = value; return query; },
         maybeSingle() { return Promise.resolve(result(profiles.has(userId) ? { user_id: userId } : null)); },
-        insert() { return Promise.resolve(result(null)); },
+        insert(row) {
+          if (table !== "bioscope_learner_first_attempts") return Promise.resolve(result(null));
+          if (globalThis.__bioscopeMockOffline) return Promise.resolve({ data: null, error: { message: "Network unavailable" } });
+          const rows = firstAttempts.get(row.user_id) || new Map();
+          if (rows.has(row.question_id)) return Promise.resolve({ data: null, error: { code: "23505", message: "Duplicate first attempt" } });
+          rows.set(row.question_id, row);
+          firstAttempts.set(row.user_id, rows);
+          persistMockState();
+          return Promise.resolve(result(null));
+        },
         upsert(row) {
           if (globalThis.__bioscopeMockOffline) {
             return Promise.resolve({ data: null, error: { message: "Network unavailable" } });
@@ -132,6 +173,20 @@ export function createClient() {
     }));
     await page.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "networkidle" });
 
+    await page.locator("#questionType").selectOption("open");
+    const answerInput = page.locator("#contextStage [data-response]").first();
+    await answerInput.waitFor({ state: "visible" });
+    const questionId = await answerInput.evaluate(el => el.closest("[data-question-id]")?.getAttribute("data-question-id"));
+    assert.ok(questionId, "The selected open question must expose its question identifier");
+    const guestAnswerText = "Eerste poging gemaakt voordat een leerlingprofiel bestond.";
+    await answerInput.fill(guestAnswerText);
+    await page.locator('#contextStage [data-question-id="' + questionId + '"] [data-show-model]').click();
+    const firstScoreButton = page.locator('#contextStage [data-question-id="' + questionId + '"] [data-score-value]').last();
+    const chosenFirstScore = await firstScoreButton.getAttribute("data-score-value");
+    await firstScoreButton.click();
+    assert.equal(await page.evaluate(() => [...globalThis.__bioscopeMockFirstAttempts.values()].reduce((sum, rows) => sum + rows.size, 0)), 0,
+      "Guest practice must stay local until the learner creates a profile");
+
     await page.locator("#showCreateLearner").click();
     await page.locator("#createLearnerPin").fill("49381726");
     await page.locator("#confirmLearnerPin").fill("49381726");
@@ -140,12 +195,18 @@ export function createClient() {
     await page.waitForFunction(() => /Voortgang is gesynchroniseerd/i.test(document.querySelector("#learnerAccountStatus")?.innerText || ""));
     assert.equal(await page.locator("#createdLearnerCode").innerText(), "ABCD234567");
     assert.equal(await page.locator("#learnerCodeNotice").isVisible(), true, "Creation must display the one-time learner code");
-    await page.locator("#questionType").selectOption("open");
+
+    await page.waitForFunction(({ questionId }) => [...globalThis.__bioscopeMockFirstAttempts.values()].some(rows => rows.has(questionId)), { questionId });
+    await page.waitForFunction(() => document.querySelector("#learnerStatQuestions")?.innerText === "1");
+    const firstAttemptSnapshot = await page.evaluate(({ questionId }) => {
+      const firstLearner = [...globalThis.__bioscopeMockProfiles.values()].find(user => user.email === "abcd234567@learners.bioscope.invalid");
+      return globalThis.__bioscopeMockFirstAttempts.get(firstLearner.id).get(questionId);
+    }, { questionId });
+    assert.equal(Number(firstAttemptSnapshot.earned_points), Number(chosenFirstScore), "A scored guest answer must become the learner's immutable first attempt when a profile is created");
+    assert.ok((await page.locator("#learnerStatPoints").innerText()).includes(" / "), "The learner dashboard must show awarded and possible points");
+    assert.equal(await page.locator("#learnerStatPercentile").innerText(), "—", "A percentile must remain hidden before the minimum comparison cohort exists");
+
     const answerText = "Antwoord opgeslagen in het leerlingprofiel.";
-    const answerInput = page.locator("#contextStage [data-response]").first();
-    await answerInput.waitFor({ state: "visible" });
-    const questionId = await answerInput.evaluate(el => el.closest("[data-question-id]")?.getAttribute("data-question-id"));
-    assert.ok(questionId, "The selected open question must expose its question identifier");
     await answerInput.fill(answerText);
     await page.waitForTimeout(900);
     const answerWasSynced = await page.evaluate(({ questionId, answerText }) =>
@@ -204,6 +265,12 @@ export function createClient() {
       return globalThis.__bioscopeMockProgress.get(firstLearner.id).get(questionId)?.answer?.response;
     }, { questionId });
     assert.equal(retriedAnswer, offlineAnswer, "The pending answer must upload automatically after the online event without requiring another reload");
+    const immutableFirstAttemptAfterRetry = await page.evaluate(({ questionId }) => {
+      const firstLearner = [...globalThis.__bioscopeMockProfiles.values()].find(user => user.email === "abcd234567@learners.bioscope.invalid");
+      return globalThis.__bioscopeMockFirstAttempts.get(firstLearner.id).get(questionId);
+    }, { questionId });
+    assert.equal(Number(immutableFirstAttemptAfterRetry.earned_points), Number(firstAttemptSnapshot.earned_points),
+      "Later edits and offline retries must never replace the first scored attempt");
 
     // Simulate Supabase invalidating a learner session outside the page's
     // explicit logout button (for example after refresh-token rejection).

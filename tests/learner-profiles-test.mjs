@@ -4,6 +4,10 @@ import assert from "node:assert/strict";
 const html=fs.readFileSync("examenoefenen.html","utf8");
 const migration=fs.readFileSync("supabase/migrations/20261219100220_bioscope_learner_profiles.sql","utf8");
 const rateLimitRlsMigration=fs.readFileSync("supabase/migrations/20261219140427_secure_learner_rate_limit_tables.sql","utf8");
+const firstAttemptMigration=fs.readFileSync("supabase/migrations/20261220192201_bioscope_learner_first_attempt_stats.sql","utf8");
+const privateStatsMigration=fs.readFileSync("supabase/migrations/20261220192959_private_learner_stats_rpc.sql","utf8");
+const benchmarkMigration=fs.readFileSync("supabase/migrations/20261220193515_learner_benchmark_eligibility.sql","utf8");
+const questionCountMigration=fs.readFileSync("supabase/migrations/20261220200309_learner_question_count_from_progress.sql","utf8");
 const rateLimitRlsCheck=fs.readFileSync("tests/learner-rate-limit-rls-check.sql","utf8");
 const edge=fs.readFileSync("supabase/functions/bioscope-learner-accounts/index.ts","utf8");
 const deleteEdge=fs.readFileSync("supabase/functions/bioscope-delete-learner-account/index.ts","utf8");
@@ -18,6 +22,13 @@ assert.match(html,/<input id="createLearnerPin" type="password" inputmode="numer
 assert.match(html,/<input id="confirmLearnerPin" type="password" inputmode="numeric" pattern="\[0-9\]\{8,12\}" minlength="8" maxlength="12" autocomplete="new-password" required>/,"Signup must confirm the PIN with matching client-side constraints");
 assert.match(html,/<input id="loginLearnerCode" type="text" minlength="10" maxlength="10" autocapitalize="characters" autocomplete="username" required>/,"Login code input must match the generated fixed-length identifier");
 assert.match(html,/<input id="loginLearnerPin" type="password" inputmode="numeric" minlength="8" maxlength="12" autocomplete="current-password" required>/,"Login PIN must use password masking and current-password autofill semantics");
+assert.match(html,/id="learnerStatQuestions"/,"Learner profile must show first-attempt question count");
+assert.match(html,/id="learnerStatPoints"/,"Learner profile must show first-attempt score over possible points");
+assert.match(html,/id="learnerStatPercentile"/,"Learner profile must show a percentile");
+assert.match(html,/get_bioscope_learner_stats/,"Stats must be loaded through the aggregate RPC");
+assert.match(html,/bioscope_learner_first_attempts/,"Immutable first attempts must be stored separately from mutable progress");
+assert.match(html,/function queueLearnerFirstAttempt/,"The frontend must capture a first scored attempt");
+assert.match(html,/syncPendingLearnerFirstAttempts/,"Queued first attempts must be retried after reconnect");
 assert.match(html,/id="learnerAccountStatus" class="learner-account-status" role="status" aria-live="polite"/,"Account feedback must be announced accessibly to assistive technology");
 assert.match(html,/id="learnerCodeNotice" class="learner-code-notice" hidden/,"New learner code must be concealed outside the one-time creation notice");
 
@@ -37,7 +48,7 @@ const deleteHandler=html.slice(html.indexOf('$("deleteLearnerAccount").addEventL
 assert.ok(deleteHandler.indexOf("learnerSyncTimers.values()")<deleteHandler.indexOf("bioscope-delete-learner-account"),"Profile deletion must cancel delayed sync timers before deleting the cloud account");
 assert.ok(deleteHandler.indexOf("await Promise.all([...learnerPersistChains.values()]")<deleteHandler.indexOf("bioscope-delete-learner-account"),"Profile deletion must wait for active writes to settle before deleting the account");
 assert.match(deleteHandler,/learnerUserId!==deletedId/,"Profile deletion must abort if the active account changes while waiting for writes");
-assert.match(deleteHandler,/try\{await supabase\.auth\.signOut\(\{scope:"local"\}\);\}catch\{\}if\(deletedId\)\{try\{localStorage\.removeItem\("bioscopeLearnerPending:"\+deletedId\);\}catch\{\}\}learnerSession=false/,"After server-side deletion succeeds, local cleanup failures must not leave the deleted account presented as active");
+assert.match(deleteHandler,/try\{await supabase\.auth\.signOut\(\{scope:"local"\}\);\}catch\{\}if\(deletedId\)\{try\{localStorage\.removeItem\("bioscopeLearnerPending:"\+deletedId\);localStorage\.removeItem\("bioscopeLearnerFirstAttemptsPending:"\+deletedId\);\}catch\{\}\}learnerSession=false/,"After server-side deletion succeeds, local cleanup failures must not leave the deleted account presented as active");
 assert.match(html,/bioscope-delete-learner-account/);
 assert.match(html,/window\.confirm\(/);
 assert.match(html,/bioscope_learner_progress/);
@@ -84,6 +95,10 @@ assert.match(html,/if\(error\)\{for\(const \[id,row\] of Object\.entries\(pendin
 assert.match(html,/Je lokaal bewaarde antwoorden zijn hersteld en worden opnieuw gesynchroniseerd zodra de verbinding terugkomt/,"Offline restore must explain that local answers are available and will retry on reconnect");
 assert.match(html,/const activationBefore=learnerActivationToken;if\(!await activateLearnerSession\(preserveGuest\)\)\{if\(learnerActivationToken===activationBefore\+1\)await supabase\.auth\.signOut\(\{scope:"local"\}\);throw new Error\("Dit account is geen leerlingprofiel of de aanmelding is ondertussen gewijzigd\."\);\}/,"Invalid account role must clean up only its own local session and avoid signing out a newer concurrent activation");
 assert.match(html,/async function mergeGuestPracticeIntoLearner\(\)/);
+const guestMergeSource=html.slice(html.indexOf("async function mergeGuestPracticeIntoLearner"),html.indexOf("async function signInLearner"));
+assert.match(guestMergeSource,/queueLearnerFirstAttempt\(question\)/,"Scored guest questions must be recorded as first attempts when the guest profile is merged into a learner account");
+assert.match(guestMergeSource,/removeItem\("bioscopeLearnerGuestBackupV1"\)/,"After the guest data is safely queued to the learner account, its shared guest backup must be consumed so a second learner cannot inherit it");
+
 assert.match(html,/await signInLearner\(code,pin\);/);
 assert.match(html,/signInLearner\(code,pin,preserveGuest=false\)/);
 assert.match(html,/async function startLearnerPractice\(\)/);
@@ -101,6 +116,39 @@ assert.doesNotThrow(()=>new Function(script),"Oefenmodule-script moet syntactisc
 
 assert.match(migration,/create table if not exists public\.bioscope_learner_profiles/);
 assert.match(migration,/create table if not exists public\.bioscope_learner_progress/);
+assert.match(firstAttemptMigration,/create table if not exists public\.bioscope_learner_first_attempts/);
+assert.match(firstAttemptMigration,/primary key \(user_id, question_id\)/);
+assert.match(firstAttemptMigration,/earned_points <= max_points/);
+assert.match(firstAttemptMigration,/enable row level security/i);
+assert.match(firstAttemptMigration,/for select to authenticated[\s\S]*?user_id = \(select auth\.uid\(\)\)/);
+assert.match(firstAttemptMigration,/for insert to authenticated[\s\S]*?user_id = \(select auth\.uid\(\)\)/);
+assert.match(firstAttemptMigration,/revoke all on public\.bioscope_learner_first_attempts from public, anon, authenticated/i);
+assert.match(firstAttemptMigration,/grant select, insert on public\.bioscope_learner_first_attempts to authenticated/i);
+assert.doesNotMatch(firstAttemptMigration,/for update to authenticated|for delete to authenticated/i);
+assert.match(privateStatsMigration,/create or replace function bioscope_private\.get_bioscope_learner_stats\(\)/);
+assert.match(privateStatsMigration,/security definer[\s\S]*?set search_path = ''/i);
+assert.match(privateStatsMigration,/v_user_id uuid := auth\.uid\(\)/);
+assert.match(privateStatsMigration,/questions_made >= 10 and peer_summary\.peer_count >= 10/);
+assert.match(privateStatsMigration,/drop function public\.get_bioscope_learner_stats\(\)/);
+assert.match(privateStatsMigration,/create function public\.get_bioscope_learner_stats\(\)/);
+assert.match(privateStatsMigration,/security invoker/i,"Public stats RPC must use invoker privileges and only delegate to the non-exposed private function");
+assert.match(privateStatsMigration,/select \* from bioscope_private\.get_bioscope_learner_stats\(\)/);
+assert.match(privateStatsMigration,/revoke all on function public\.get_bioscope_learner_stats\(\) from public, anon, authenticated/i);
+assert.match(privateStatsMigration,/grant execute on function public\.get_bioscope_learner_stats\(\) to authenticated/i);
+assert.match(benchmarkMigration,/add column if not exists benchmark_eligible boolean not null default true/i,
+  "New learner profiles must be eligible for the future peer benchmark by default");
+assert.match(benchmarkMigration,/update public\.bioscope_learner_profiles\s+set benchmark_eligible = false/i,
+  "Pre-existing test profiles must be excluded from the pupil benchmark");
+assert.match(benchmarkMigration,/p\.benchmark_eligible/,"The private statistics calculation must read benchmark eligibility");
+assert.match(benchmarkMigration,/p\.benchmark_eligible = true/,"Only eligible learner profiles may appear in the comparison cohort");
+assert.match(benchmarkMigration,/p\.questions_made >= 10/,"Each comparison learner must have at least ten first attempts");
+assert.match(questionCountMigration,/public\.bioscope_learner_progress/,"The made-question counter must use saved answers, not only scored attempts");
+assert.match(questionCountMigration,/scored_questions bigint/,"The aggregate must separately report first attempts with a score");
+assert.match(questionCountMigration,/jsonb_array_elements_text/,"Incomplete closed-response matrices must not count as made questions");
+assert.match(questionCountMigration,/mine\.scored_questions >= 10 and peer_summary\.peer_count >= 10/,"Percentiles must require a minimum number of scored first attempts and peers");
+
+
+
 assert.match(migration,/user_id uuid primary key references auth\.users\(id\) on delete cascade/);
 assert.match(migration,/user_id uuid not null references auth\.users\(id\) on delete cascade/);
 assert.match(migration,/self_score between 0 and 100/);
