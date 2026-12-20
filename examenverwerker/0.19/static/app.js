@@ -2710,26 +2710,32 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
     // pagehide/visibilitychange vangt ook het sluiten van het tabblad en het
     // wisselen naar een andere applicatie op. Sla uitsluitend gewijzigde
     // selecties op; een bezoek aan een afgeronde stap blijft zo read-only.
+    let saveOnHideChain = Promise.resolve();
     const saveOnHide = () => {
       if (completingStep || recoveryNeedsExplicitSave || !hasSelectionChanges()) return;
       clearTimeout(saveTimer);
-      const body = JSON.stringify({selections, reviewed:false, ...boundaryBaselinePayload()});
-      fetch(stitchedReviewUrl, {
+      const snapshot = JSON.parse(JSON.stringify(selections));
+      const body = JSON.stringify({selections:snapshot, reviewed:false, ...boundaryBaselinePayload()});
+      saveOnHideChain = fetch(stitchedReviewUrl, {
         method:'POST', keepalive:true,
         headers:{'Content-Type':'application/json'}, body
       }).then(async response => {
-        if (response.ok && document.visibilityState !== 'hidden') {
-          await refreshWorkflowStepStatuses();
-        }
+        if (!response.ok) return;
+        lastSavedSelectionSnapshot = JSON.stringify(snapshot.map(item => {
+          const {context_title, ...storedFields} = item;
+          return storedFields;
+        }));
       }).catch(() => {});
     };
     const onVisibilityChange = () => {
       if (document.visibilityState === 'hidden') {
         saveOnHide();
       } else {
-        // De pagehide-save kan tijdens het verborgen zijn zijn afgerond.
-        // Lees bij terugkeer altijd de serverstatus opnieuw in.
-        refreshWorkflowStepStatuses().catch(() => {});
+        // Wacht eerst op de eventuele keepalive-autosave. Zo haalt de GET
+        // geen oudere status op terwijl de POST nog onderweg is.
+        saveOnHideChain.finally(() => {
+          refreshWorkflowStepStatuses().catch(() => {});
+        });
       }
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
