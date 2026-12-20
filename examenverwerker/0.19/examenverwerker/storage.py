@@ -452,21 +452,44 @@ class Store:
 
 
     def save_step_draft(self, exam_id: str, step_key: str, evidence: dict[str, Any]):
-        """Bewaar tussentijdse reviewgegevens zonder de stap goed te keuren.
+        """Bewaar reviewgegevens en trek goedkeuring alleen bij echte wijzigingen in.
 
-        Een docent kan een grote PDF-review in meerdere sessies uitvoeren.
-        Daarom bewaren we de kandidaatbeslissingen direct, maar blijft de
-        workflowstatus ``pending`` totdat de expliciete afrondactie plaatsvindt.
-        Bestaande volledige goedkeuring wordt bij een nieuwe conceptreview
-        verwijderd: gewijzigde inhoud mag nooit op oude goedkeuring steunen.
+        Het openen of opnieuw opslaan van een ongewijzigde afgeronde stap mag
+        de workflow niet terugzetten naar pending. Zodra de opgeslagen inhoud
+        wel afwijkt, wordt de vorige goedgekeurde versie als vergelijkingsbasis
+        bewaard. Bij de latere afronding kan de API daardoor nog steeds exact
+        bepalen welke vervolgstappen opnieuw gecontroleerd moeten worden.
         """
+        serialised = json.dumps(evidence, ensure_ascii=False)
         with self.connection() as db:
+            # Serialiseer de vergelijking en de statuswijziging. Zo kan een
+            # autosave die na een afrondactie arriveert geen goedkeuring wissen
+            # wanneer de inhoud identiek is.
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute(
+                "SELECT status, evidence_json FROM steps WHERE exam_id=? AND step_key=?",
+                (exam_id, step_key),
+            ).fetchone()
+
+            if row and row["status"] == "complete":
+                approved_json = row["evidence_json"]
+                approved = json.loads(approved_json)
+                if approved == evidence:
+                    return
+                # Alleen de eerste goedgekeurde momentopname is de baseline.
+                # Een al expliciet heropende stap kan deze baseline al hebben.
+                db.execute(
+                    "INSERT OR IGNORE INTO step_reopen_baselines(exam_id,step_key,evidence_json) "
+                    "VALUES (?,?,?)",
+                    (exam_id, step_key, approved_json),
+                )
+
             db.execute(
                 "INSERT INTO steps(exam_id,step_key,status,evidence_json,updated_at) "
                 "VALUES (?,?,?,?,CURRENT_TIMESTAMP) "
                 "ON CONFLICT(exam_id,step_key) DO UPDATE SET "
                 "status='pending', evidence_json=excluded.evidence_json, updated_at=CURRENT_TIMESTAMP",
-                (exam_id, step_key, "pending", json.dumps(evidence, ensure_ascii=False)),
+                (exam_id, step_key, "pending", serialised),
             )
 
     def save_step_draft_preserving_identical_complete(
@@ -505,9 +528,18 @@ class Store:
             ).fetchone()
 
             if row and row["status"] == "complete":
-                approved = json.loads(row["evidence_json"])
+                approved_json = row["evidence_json"]
+                approved = json.loads(approved_json)
                 if all(approved.get(field) == evidence.get(field) for field in identity_fields):
                     return False
+                # Ook voor reviewroutes met een expliciete identiteitssubset
+                # bewaren we de vorige goedgekeurde momentopname. Zo kan een
+                # gewijzigde herbeoordeling vervolgstappen correct invalidëren.
+                db.execute(
+                    "INSERT OR IGNORE INTO step_reopen_baselines(exam_id,step_key,evidence_json) "
+                    "VALUES (?,?,?)",
+                    (exam_id, step_key, approved_json),
+                )
 
             db.execute(
                 "INSERT INTO steps(exam_id,step_key,status,evidence_json,updated_at) "
