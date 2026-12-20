@@ -380,6 +380,30 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await closedCard.locator(".answer-model").isVisible(), true);
     assert.ok((await closedCard.locator(".answer-model").innerText()).includes("Officieel antwoordmodel"));
 
+    // Partial credit follows the official four-part CV table: three correct items earn one point.
+    const partialClosedQuestion = await openQuestionById("havo-2025-t1-q21", "havo", 2025, 1);
+    const partialQuestionData = sourceDataset.questions.find(question => question.id === "havo-2025-t1-q21");
+    assert.ok(partialQuestionData && Array.isArray(partialQuestionData.closedAnswerCorrectOptions));
+    const partialOptions = partialQuestionData.closedAnswerForm.split(/\\s+\\/\\s+/);
+    const partialRows = await partialClosedQuestion.locator("[data-closed-response]").all();
+    assert.equal(partialRows.length, 4);
+    for (let index = 0; index < partialRows.length; index++) {
+      const correct = partialQuestionData.closedAnswerCorrectOptions[index];
+      const chosen = index === 0 ? partialOptions.find(option => option !== correct) : correct;
+      await partialRows[index].locator('[data-closed-choice][value="' + chosen + '"]').check();
+    }
+    assert.equal(await partialClosedQuestion.locator("[data-feedback]").isVisible(), false);
+    await partialClosedQuestion.locator("[data-check-answer]").click();
+    assert.match(await partialClosedQuestion.locator("[data-feedback]").innerText(), /3 van 4 onderdelen correct · 1 van 2 punten/);
+    assert.equal(await partialRows[0].locator("[data-row-feedback]").innerText(), "Niet correct");
+    const partialModelButton = partialClosedQuestion.locator("[data-show-model]");
+    assert.equal(await partialModelButton.isDisabled(), false);
+    await partialRows[0].locator('[data-closed-choice][value="' + partialQuestionData.closedAnswerCorrectOptions[0] + '"]').check();
+    assert.equal(await partialClosedQuestion.locator("[data-feedback]").isVisible(), false, "Een wijziging heft de vorige beoordeling op");
+    assert.equal(await partialModelButton.isDisabled(), true, "Het antwoordmodel wordt weer vergrendeld na een antwoordwijziging");
+    await partialClosedQuestion.locator("[data-check-answer]").click();
+    assert.match(await partialClosedQuestion.locator("[data-feedback]").innerText(), /4 van 4 onderdelen correct · 2 van 2 punten/);
+
     // The three VWO 2023 t1 closed-answer forms are preserved from the original question images.
     await page.locator("#resetFilters").click();
     await page.locator("#level").selectOption("vwo");
