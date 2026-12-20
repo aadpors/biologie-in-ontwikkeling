@@ -1211,6 +1211,7 @@ async def log_api_request_duration(request: Request, call_next):
                     status_code=response.status_code,
                     duration_seconds=elapsed,
                     app_version=__version__,
+                    store=STORE,
                 )
                 diagnostic_saved = True
             except Exception:
