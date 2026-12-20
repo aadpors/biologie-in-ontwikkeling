@@ -18,7 +18,8 @@ class FrontendBugfixContractTests(unittest.TestCase):
         js = APP_JS.read_text(encoding="utf-8")
         self.assertIn("panel.addEventListener('input', schedule);", js)
         self.assertIn("panel.addEventListener('change', schedule);", js)
-        self.assertIn("panel._stageAutoSaveFlush = saveNow;", js)
+        self.assertIn("panel._stageAutoSaveFlush = () => saveNow(true);", js)
+        self.assertIn("panel._stageAutoSaveIsDirty = isDirty;", js)
         self.assertIn("panel.removeEventListener('input', schedule);", js)
         self.assertIn("panel.removeEventListener('change', schedule);", js)
 
@@ -178,7 +179,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
         domain = (ROOT / "examenverwerker" / "domain.py").read_text(encoding="utf-8")
         self.assertIn("next?.key === 'erratum' && !examHasDocumentType('erratum')", js)
-        self.assertIn("else if (next?.key === 'erratum') renderErratumStage();", js)
+        self.assertIn("else if (activeStep?.key === 'erratum') renderErratumStage();", js)
         self.assertIn("/api/exams/${state.examId}/erratum-analysis", js)
         self.assertIn("excluded_question_numbers:excluded", js)
         self.assertIn('WorkflowStep("erratum"', domain)
