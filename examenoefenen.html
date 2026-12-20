@@ -644,6 +644,7 @@ function bindQuestionControls(group){
    }
   }
   updateCheckButton(q,card);
+  updateModelButton(q,card);
   const checkButton=card.querySelector("[data-check-answer]");
   if(checkButton)checkButton.addEventListener("click",()=>{
    if(!canCheckAnswer(q))return;
