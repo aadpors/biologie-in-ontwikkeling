@@ -540,7 +540,7 @@ for (const exam of sourceExams) {
           : metadata.year === 2023 ? "reviewed-rubric-2023" : "existing-rubric-2024-2026";
     let futureClassification = null;
     const rubricEvidence = exam.steps?.rubricering?.evidence || {};
-    const requiresDualProgramme = metadata.level === "havo" && [2021, 2022].includes(Number(metadata.year));
+    const requiresDualProgramme = true; // BioScope requires both current CvTE and future SLO mappings for every published exam question.
     if (requiresDualProgramme) {
       assert.equal(rubricEvidence.rubricering_mode, "dual_programme",
         examId + ": historisch havo-examen kan niet worden gepubliceerd zonder beide curriculumkoppelingen");
@@ -648,7 +648,7 @@ for (const exam of sourceExams) {
               endterm_code: currentTerm.code,
               endterm: rubricItem.end,
               concept: rubricItem.concept,
-              source: programmeTaxonomies.programmeFrameworks.havo.current.source
+              source: programmeTaxonomies.programmeFrameworks[metadata.level].current.source
             },
             from2029: futureClassification
           }
