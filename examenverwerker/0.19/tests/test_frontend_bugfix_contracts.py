@@ -837,6 +837,34 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("state.workflowNotice = error.message;", stage)
         self.assertIn("await openWorkspace(state.examId);", stage)
 
+    def test_question_start_save_immediately_updates_workflow_status_and_requires_reapproval(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        start = js.index("async function renderQuestionStartsStage")
+        end = js.index("async function renderStitchedOpgavenStage", start)
+        stage = js[start:end]
+        self.assertIn("const describeStartSave = saved =>", stage)
+        self.assertIn("state.exam = await api(`/api/exams/${state.examId}`);", stage)
+        self.assertIn("renderWorkflowStepList();", stage)
+        self.assertIn("staat nu op niet-afgerond en is daarom niet groen", stage)
+        self.assertIn("flushStartAutosave(true)", stage)
+        self.assertIn("Vraagstarts goedkeuren en doorgaan", stage)
+        start_backend = backend.split("def _save_document_question_start_review", 1)[1].split(
+            "@app.get(\"/api/exams/{exam_id}/question-starts\")", 1
+        )[0]
+        self.assertIn('"step_status": "complete" if same_approved_candidates else "pending"', start_backend)
+        self.assertIn("Review als concept opgeslagen.", start_backend)
+
+    def test_question_start_explicit_save_returns_response_even_without_field_changes(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("async function renderQuestionStartsStage")
+        end = js.index("async function renderStitchedOpgavenStage", start)
+        stage = js[start:end]
+        self.assertIn("let lastSavedStartResponse = null;", stage)
+        self.assertIn("saved || lastSavedStartResponse || saveReview()", stage)
+        self.assertIn("const flushStartAutosave = (requireResponse = false)", stage)
+        self.assertIn("await flushStartAutosave(true)", stage)
+
     def test_workspace_surfaces_a_prerequisite_diagnostic_after_refresh(self):
         js = APP_JS.read_text(encoding="utf-8")
         start = js.index("function renderWorkspace()")
