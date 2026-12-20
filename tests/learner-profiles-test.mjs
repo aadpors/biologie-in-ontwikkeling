@@ -6,6 +6,7 @@ const migration=fs.readFileSync("supabase/migrations/20261219100220_bioscope_lea
 const rateLimitRlsMigration=fs.readFileSync("supabase/migrations/20261219140427_secure_learner_rate_limit_tables.sql","utf8");
 const firstAttemptMigration=fs.readFileSync("supabase/migrations/20261220192201_bioscope_learner_first_attempt_stats.sql","utf8");
 const privateStatsMigration=fs.readFileSync("supabase/migrations/20261220192959_private_learner_stats_rpc.sql","utf8");
+const benchmarkMigration=fs.readFileSync("supabase/migrations/20261220193515_learner_benchmark_eligibility.sql","utf8");
 const rateLimitRlsCheck=fs.readFileSync("tests/learner-rate-limit-rls-check.sql","utf8");
 const edge=fs.readFileSync("supabase/functions/bioscope-learner-accounts/index.ts","utf8");
 const deleteEdge=fs.readFileSync("supabase/functions/bioscope-delete-learner-account/index.ts","utf8");
@@ -129,6 +130,14 @@ assert.match(privateStatsMigration,/security invoker/i,"Public stats RPC must us
 assert.match(privateStatsMigration,/select \* from bioscope_private\.get_bioscope_learner_stats\(\)/);
 assert.match(privateStatsMigration,/revoke all on function public\.get_bioscope_learner_stats\(\) from public, anon, authenticated/i);
 assert.match(privateStatsMigration,/grant execute on function public\.get_bioscope_learner_stats\(\) to authenticated/i);
+assert.match(benchmarkMigration,/add column if not exists benchmark_eligible boolean not null default true/i,
+  "New learner profiles must be eligible for the future peer benchmark by default");
+assert.match(benchmarkMigration,/update public\.bioscope_learner_profiles\s+set benchmark_eligible = false/i,
+  "Pre-existing test profiles must be excluded from the pupil benchmark");
+assert.match(benchmarkMigration,/p\.benchmark_eligible/,"The private statistics calculation must read benchmark eligibility");
+assert.match(benchmarkMigration,/p\.benchmark_eligible = true/,"Only eligible learner profiles may appear in the comparison cohort");
+assert.match(benchmarkMigration,/p\.questions_made >= 10/,"Each comparison learner must have at least ten first attempts");
+
 
 assert.match(migration,/user_id uuid primary key references auth\.users\(id\) on delete cascade/);
 assert.match(migration,/user_id uuid not null references auth\.users\(id\) on delete cascade/);
