@@ -25,9 +25,11 @@ test("every published closed question has a complete, unambiguous answer key and
       legacyKey: legacyKeyFor(question)
     });
     assert.equal(grading.correctOptions.length, question.closedAnswerItemCount, question.id);
-    assert.ok(grading.correctOptions.every(option => question.closedAnswerForm.split(/\s+\/\s+/).includes(option)), question.id);
+    assert.deepEqual(grading.correctOptions, question.closedAnswerCorrectOptions, question.id);
     assert.equal(grading.scoreMap.length, question.closedAnswerItemCount + 1, question.id);
-    assert.equal(grading.scoreMap.at(-1), question.maxPoints, question.id);
+    assert.deepEqual(grading.scoreMap, question.closedAnswerScoreMap, question.id);
+    assert.equal(grading.keySource, question.closedAnswerKeySource, question.id);
+    assert.equal(grading.scoreSource, question.closedAnswerScoreSource, question.id);
   }
 });
 
