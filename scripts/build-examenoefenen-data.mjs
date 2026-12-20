@@ -384,9 +384,24 @@ for (const exam of sourceExams) {
 
   const excludedQuestionNumbers = getExcludedQuestionNumbers(exam);
   const contextRecords = exam.steps?.snippets?.evidence?.contexts || [];
-  const contextSelections = (exam.steps?.opgaven_fragments?.evidence?.stitched_selections || [])
-    .filter(selection => selection.type === "context");
+  const stitchedSelections = exam.steps?.opgaven_fragments?.evidence?.stitched_selections || [];
+  const contextSelections = stitchedSelections.filter(selection => selection.type === "context");
+  const questionSelections = stitchedSelections.filter(selection => selection.type === "vraag");
   assert.equal(contextRecords.length, contextSelections.length, examId + ": contextrecords en contextselecties verschillen");
+  const orderedContextSelections = [...contextSelections].sort((a, b) =>
+    Number(a.top ?? 0) - Number(b.top ?? 0) || Number(a.bottom ?? 0) - Number(b.bottom ?? 0)
+  );
+  function deriveFragmentQuestionNumbers(selection) {
+    const index = orderedContextSelections.findIndex(item => item.id === selection.id);
+    const nextContextTop = index >= 0 && index + 1 < orderedContextSelections.length
+      ? Number(orderedContextSelections[index + 1].top ?? Number.POSITIVE_INFINITY)
+      : Number.POSITIVE_INFINITY;
+    return [...new Set(questionSelections
+      .filter(question => Number(question.top ?? 0) >= Number(selection.bottom ?? 0)
+        && Number(question.top ?? 0) < nextContextTop)
+      .flatMap(question => filterQuestionNumbers(question.question_numbers || [question.question_number], excludedQuestionNumbers))
+    )].sort((a, b) => a - b);
+  }
 
   const fragments = contextRecords.map((record, index) => {
     const selection = contextSelections[index];
@@ -396,8 +411,13 @@ for (const exam of sourceExams) {
     return {
       id: record.id,
       title: String(record.title || "").trim(),
-      questionNumbers: filterQuestionNumbers(selection.question_numbers, excludedQuestionNumbers)
-        .sort((a, b) => a - b),
+      questionNumbers: (
+        selection.context_group_id && Array.isArray(selection.context_group_question_numbers)
+          ? filterQuestionNumbers(selection.question_numbers, excludedQuestionNumbers)
+          : deriveFragmentQuestionNumbers(selection).length
+            ? deriveFragmentQuestionNumbers(selection)
+            : filterQuestionNumbers(selection.question_numbers, excludedQuestionNumbers)
+      ).sort((a, b) => a - b),
       contextGroupId: String(selection.context_group_id || "").trim() || null,
       contextGroupQuestionNumbers: filterQuestionNumbers(
         selection.context_group_question_numbers || selection.question_numbers,
