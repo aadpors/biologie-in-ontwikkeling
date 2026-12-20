@@ -50,7 +50,10 @@ export function calculatePublishedExamFingerprint(
       contextTitlesSha: gitBlobSha(contextTitlesText)
     }))
     .digest("hex");
-  return { sourceExams, publishedExamKeys, publishedFingerprint };
+  const programmeRubric = programmeRubricText ? JSON.parse(programmeRubricText) : {};
+  const programmeRubricQuestionCount = Array.isArray(programmeRubric.questions) ? programmeRubric.questions.length : 0;
+  const programmeRubricExamCount = Array.isArray(programmeRubric.exams) ? programmeRubric.exams.length : 0;
+  return { sourceExams, publishedExamKeys, publishedFingerprint, programmeRubricQuestionCount, programmeRubricExamCount };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
@@ -75,6 +78,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   process.stdout.write(JSON.stringify({
     publishedFingerprint: result.publishedFingerprint,
     publishedExamKeys: result.publishedExamKeys,
-    publishedExamCount: result.sourceExams.length
+    publishedExamCount: result.sourceExams.length,
+    programmeRubricQuestionCount: result.programmeRubricQuestionCount,
+    programmeRubricExamCount: result.programmeRubricExamCount
   }) + "\n");
 }

@@ -218,4 +218,21 @@ jobs:
             exit 0
           fi
           git commit -m "Publish reviewed biology exams from Examenverwerker"
-          git push origin HEAD:main
+          # Main can receive unrelated commits while the browser checks run.
+          # Rebase this generated-data commit onto the latest main before pushing.
+          # Never force-push: abort on a real content conflict.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "The publication commit conflicts with a newer main commit; no push was attempted." >&2
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo "Validated exam dataset and answer-model snippets published to main."
+              exit 0
+            fi
+            echo "main advanced during publication attempt $attempt; retrying with the latest main."
+          done
+          echo "Could not publish after three safe fast-forward attempts." >&2
+          exit 1
