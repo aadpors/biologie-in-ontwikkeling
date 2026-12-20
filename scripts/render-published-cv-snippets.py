@@ -160,7 +160,10 @@ def render_question(pdf_path, number, output):
                 alpha=False
             )
             trim_blank_bottom(pixmap).save(target)
-            if not target.is_file() or target.stat().st_size < 1000:
+            # Compact answer models can legitimately produce small JPEGs after
+            # blank space has been removed. The renderer has already confirmed
+            # that the source pixmap has non-zero dimensions.
+            if not target.is_file() or target.stat().st_size < 200:
                 raise RuntimeError(f"Generated CV snippet is empty: {target}")
             print(
                 f"Rendered {output} from {pdf_path.name}, "
