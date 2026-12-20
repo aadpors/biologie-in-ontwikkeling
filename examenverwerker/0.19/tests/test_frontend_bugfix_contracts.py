@@ -826,7 +826,9 @@ class FrontendBugfixContractTests(unittest.TestCase):
             "def get_document_question_fragments", 1
         )[0]
         self.assertIn("STORE.restore_step_if_unchanged(exam_id, starts_step_key)", fragment_loader)
+        self.assertIn("changed_question_start_details(", fragment_loader)
         self.assertIn("changed_question_start_numbers(", fragment_loader)
+        self.assertIn('"changed_question_starts": changed_details', fragment_loader)
         self.assertIn('"step_key": starts_step_key', fragment_loader)
         self.assertIn('"changed_question_numbers": changed_numbers', fragment_loader)
         self.assertIn('"Vraagstarts correctievoorschrift"', domain)
@@ -864,6 +866,34 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("saved || lastSavedStartResponse || saveReview()", stage)
         self.assertIn("const flushStartAutosave = (requireResponse = false)", stage)
         self.assertIn("await flushStartAutosave(true)", stage)
+
+    def test_all_generic_autosaves_refresh_server_workflow_status_after_real_changes(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn("async function refreshWorkflowStepStatuses()", js)
+        self.assertIn("state.exam = await api(`/api/exams/${state.examId}`);", js)
+        self.assertIn("renderWorkflowStepList();", js)
+        self.assertIn("function bindStageAutoSave(panel, save, statusSelector, stepKey = null)", js)
+        self.assertIn("if (stepKey) {", js)
+        self.assertIn("await refreshWorkflowStepStatuses();", js)
+        for key in ("cv_aanvulling", "antwoorden", "relaties", "snippets", "stepKey", "opgaven_analyse"):
+            self.assertRegex(
+                js,
+                r"bindStageAutoSave\([^;]*" + re.escape(key) + r"[^;]*\);",
+            )
+
+    def test_stitched_and_final_review_autosaves_refresh_the_workflow_sidebar(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        stitched_start = js.index("function renderStitchedOpgavenStage")
+        stitched_end = js.index("async function renderQuestionFragmentsStage", stitched_start)
+        stitched = js[stitched_start:stitched_end]
+        self.assertIn("await refreshWorkflowStepStatuses();", stitched)
+        self.assertIn("stap staat ter hercontrole open", stitched)
+
+        final_start = js.index("async function renderFinalReviewStage")
+        final_end = js.index("async function renderPublicationStage", final_start)
+        final_review = js[final_start:final_end]
+        self.assertIn("await refreshWorkflowStepStatuses();", final_review)
+        self.assertIn("eindcontrole", final_review.lower())
 
     def test_workspace_surfaces_a_prerequisite_diagnostic_after_refresh(self):
         js = APP_JS.read_text(encoding="utf-8")
