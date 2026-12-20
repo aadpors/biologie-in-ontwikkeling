@@ -11,6 +11,7 @@ import {
 import { publishedExamContentFor } from "./exam-publish-content.mjs";
 import { resolvePublishedInteractionType } from "./exam-interaction-type-utils.mjs";
 import { resolveCorrectAnswerLetters } from "./exam-correct-answer-utils.mjs";
+import { resolveClosedAnswerGrading } from "./exam-closed-answer-utils.mjs";
 
 const [sourceRootArg, sourceCommit, outputArg] = process.argv.slice(2);
 if (!sourceRootArg || !sourceCommit) {
@@ -38,6 +39,7 @@ const programmeTaxonomyPath = path.resolve("examenverwerker/0.19/rubricering-tax
 const programmeTaxonomyText = fs.readFileSync(programmeTaxonomyPath, "utf8");
 const programmeTaxonomies = JSON.parse(programmeTaxonomyText);
 const contextTitles = JSON.parse(contextTitlesText);
+const legacyBinaryKeys = JSON.parse(fs.readFileSync(path.resolve("scripts/legacy-binary-answer-keys.json"), "utf8")).keys;
 
 function gitBlobSha(content) {
   const bytes = Buffer.from(content, "utf8");
@@ -515,6 +517,22 @@ for (const exam of sourceExams) {
       closedAnswerForm,
       override: interactionTypeOverrides[metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number)]
     });
+    const closedAnswerItemCount = interactionType === "gesloten"
+      ? (closedAnswerItemCountOverrides[examKey]?.[number] ?? null)
+      : null;
+    const maxPoints = resolveQuestionMaxPoints(analysis, answer, scoreOverride);
+    const legacyBinaryKeyId = (metadata.level === "havo" ? "ha" : "vw") +
+      String(metadata.year).slice(-2) + "t" + metadata.period + "-open-" + Number(number);
+    const closedAnswerGrading = interactionType === "gesloten"
+      ? resolveClosedAnswerGrading({
+          questionId: metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number),
+          answerText,
+          answerForm: closedAnswerForm,
+          itemCount: closedAnswerItemCount,
+          maxPoints,
+          legacyKey: legacyBinaryKeys[legacyBinaryKeyId] || null
+        })
+      : null;
 
     const rubricKey = (metadata.level === "havo" ? "ha" : "vw") +
       String(metadata.year).slice(-2) + "t" + metadata.period + "-" + number;
@@ -620,8 +638,8 @@ for (const exam of sourceExams) {
       answerKind: answer.answer_kind || null,
       interactionType,
       closedAnswerForm,
-      closedAnswerItemCount: interactionType === "gesloten" ? (closedAnswerItemCountOverrides[examKey]?.[number] ?? null) : null,
-      maxPoints: resolveQuestionMaxPoints(analysis, answer, scoreOverride),
+      closedAnswerItemCount,
+      maxPoints,
       options,
       optionsReviewed: Boolean(analysis.options_reviewed),
       answerText,
@@ -634,6 +652,13 @@ for (const exam of sourceExams) {
       // Do not serialize empty accepted-answer lists: only MC items with an explicitly
       // parsed answer set get this property; open/closed items keep the old schema.
       ...(interactionType === "meerkeuze" && correctAnswerLetters.length ? { correctAnswerLetters } : {}),
+      ...(closedAnswerGrading ? {
+        closedAnswerCorrectOptions: closedAnswerGrading.correctOptions,
+        closedAnswerScoreMap: closedAnswerGrading.scoreMap,
+        ...(closedAnswerGrading.itemLabels.length ? { closedAnswerItemLabels: closedAnswerGrading.itemLabels } : {}),
+        closedAnswerKeySource: closedAnswerGrading.keySource,
+        closedAnswerScoreSource: closedAnswerGrading.scoreSource
+      } : {}),
       classification: rubricItem ? {
         status: "classified",
         theme: rubricItem.theme,
