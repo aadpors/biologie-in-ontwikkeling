@@ -6748,15 +6748,15 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/diagnostics/diagnostics.json",
-      "sha256": "0255642020b66856228e95e089ab50b97d75b98d1e095955746562884385ad48",
-      "source_sha256": "830d1be78a1d0bcf8e4a3ff162ff56995e5227de6f047f76e326775771b465d9",
+      "sha256": "777e0cb55e18ec38d07ca0d2607a7f1cc9f9823e8befa06035715f0cdc0535b6",
+      "source_sha256": "f66c4fcda175172f45d7abcf202300b4896a9ac7df000884f3f0223ce0a3e1b0",
       "size_bytes": 591
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/diagnostics/events.json",
-      "sha256": "88f989edebe2812823e96f4590a1a47d39c0e98a996551d5cc87811fde9746f0",
-      "source_sha256": "3e52bd3b80d57163b4e8250412c7ab39a5a71751a2135044159c006059ee73de",
-      "size_bytes": 2430
+      "sha256": "36fefbb8823584249fc320922b12fbc7f1e369756ab262054f02f80d65cdb93a",
+      "source_sha256": "6dfde65d949e7af85f2b9d92781d2f72baf9698efa221c83ef0301aeefad891b",
+      "size_bytes": 2651
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/436031b0d5fff7fee7e3/sources/VW-1018-a-22-1-c.pdf",
