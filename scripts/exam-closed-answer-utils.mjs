@@ -174,8 +174,14 @@ export function resolveClosedAnswerGrading({
     if (reviewedScoreOverride.reviewed !== true ||
         reviewedScoreOverride.source !== "official-cv-snippet-reviewed" ||
         reviewedScoreOverride.itemCount !== itemCount ||
-        reviewedScoreOverride.maxPoints !== maxPoints) {
-      throw new Error(questionId + ": CV-snippet-scoreoverride ontbreekt, is niet beoordeeld of past niet bij de vraag.");
+        reviewedScoreOverride.maxPoints !== maxPoints ||
+        typeof reviewedScoreOverride.source_pdf !== "string" ||
+        !/^https:\/\/www\.examenblad\.nl\/system\/files\//.test(reviewedScoreOverride.source_pdf) ||
+        !Number.isInteger(reviewedScoreOverride.source_page) ||
+        reviewedScoreOverride.source_page < 1 ||
+        typeof reviewedScoreOverride.evidence !== "string" ||
+        !reviewedScoreOverride.evidence.trim()) {
+      throw new Error(questionId + ": CV-snippet-scoreoverride mist controleerbare officiële PDF-paginabron of past niet bij de vraag.");
     }
     scoreMap = validateScoreMap(reviewedScoreOverride.scoreMap, itemCount, maxPoints, questionId);
     scoreSource = reviewedScoreOverride.source;
@@ -188,6 +194,12 @@ export function resolveClosedAnswerGrading({
     scoreMap,
     itemLabels: parsed.labels,
     keySource,
-    scoreSource
+    scoreSource,
+    ...(scoreSource === "official-cv-snippet-reviewed" ? {
+      scoreEvidence: {
+        sourcePdf: reviewedScoreOverride.source_pdf,
+        page: reviewedScoreOverride.source_page
+      }
+    } : {})
   };
 }
