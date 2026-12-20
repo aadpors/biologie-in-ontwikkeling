@@ -12,14 +12,17 @@ const readStored = (key, fallback) => {
 };
 const profiles = new Map(readStored("__bioscopeMockProfiles", []));
 const progress = new Map(readStored("__bioscopeMockProgress", []).map(([id, rows]) => [id, new Map(rows)]));
+const firstAttempts = new Map(readStored("__bioscopeMockFirstAttempts", []).map(([id, rows]) => [id, new Map(rows)]));
 globalThis.__bioscopeMockOffline = localStorage.getItem("__bioscopeMockOffline") === "true";
 globalThis.__bioscopeMockProgress = progress;
+globalThis.__bioscopeMockFirstAttempts = firstAttempts;
 globalThis.__bioscopeMockProfiles = profiles;
 let currentUser = profiles.get(localStorage.getItem("__bioscopeMockCurrentUserId")) || null;
 let authChangeCallback = null;
 const persistMockState = () => {
   localStorage.setItem("__bioscopeMockProfiles", JSON.stringify([...profiles.entries()]));
   localStorage.setItem("__bioscopeMockProgress", JSON.stringify([...progress.entries()].map(([id, rows]) => [id, [...rows.entries()]])));
+  localStorage.setItem("__bioscopeMockFirstAttempts", JSON.stringify([...firstAttempts.entries()].map(([id, rows]) => [id, [...rows.entries()]])));
   if (currentUser) localStorage.setItem("__bioscopeMockCurrentUserId", currentUser.id);
   else localStorage.removeItem("__bioscopeMockCurrentUserId");
 };
@@ -59,6 +62,25 @@ export function createClient() {
       },
       signOut: async () => { currentUser = null; persistMockState(); authChangeCallback?.("SIGNED_OUT", null); return result(null); }
     },
+    rpc: async (name) => {
+      if (name !== "get_bioscope_learner_stats" || !currentUser) return { data: null, error: { message: "Invalid RPC" } };
+      const mine = [...(firstAttempts.get(currentUser.id) || new Map()).values()];
+      const earned = mine.reduce((sum, row) => sum + Number(row.earned_points), 0);
+      const possible = mine.reduce((sum, row) => sum + Number(row.max_points), 0);
+      const peers = [...firstAttempts.entries()]
+        .filter(([id, rows]) => id !== currentUser.id && profiles.has(id) && rows.size >= 10)
+        .map(([, rows]) => {
+          const values = [...rows.values()];
+          return values.reduce((sum, row) => sum + Number(row.earned_points), 0) /
+            values.reduce((sum, row) => sum + Number(row.max_points), 0) * 100;
+        });
+      const minePercentage = possible ? earned / possible * 100 : null;
+      const below = minePercentage === null ? 0 : peers.filter(value => value < minePercentage).length;
+      const equal = minePercentage === null ? 0 : peers.filter(value => value === minePercentage).length;
+      const percentile = mine.length >= 10 && peers.length >= 10 ? Math.round((below + equal * 0.5) / peers.length * 1000) / 10 : null;
+      return result([{ questions_made: mine.length, earned_points: earned, possible_points: possible,
+        score_percentage: minePercentage, percentile, comparison_count: peers.length }]);
+    },
     functions: {
       invoke: async (name, { body } = {}) => {
         if (name === "bioscope-learner-accounts") {
@@ -82,6 +104,7 @@ export function createClient() {
           if (!currentUser) return { data: null, error: { message: "No session" } };
           profiles.delete(currentUser.id);
           progress.delete(currentUser.id);
+          firstAttempts.delete(currentUser.id);
           currentUser = null;
           persistMockState();
           return result({ deleted: true });
@@ -95,7 +118,16 @@ export function createClient() {
         select() { return query; },
         eq(column, value) { if (column === "user_id") userId = value; return query; },
         maybeSingle() { return Promise.resolve(result(profiles.has(userId) ? { user_id: userId } : null)); },
-        insert() { return Promise.resolve(result(null)); },
+        insert(row) {
+          if (table !== "bioscope_learner_first_attempts") return Promise.resolve(result(null));
+          if (globalThis.__bioscopeMockOffline) return Promise.resolve({ data: null, error: { message: "Network unavailable" } });
+          const rows = firstAttempts.get(row.user_id) || new Map();
+          if (rows.has(row.question_id)) return Promise.resolve({ data: null, error: { code: "23505", message: "Duplicate first attempt" } });
+          rows.set(row.question_id, row);
+          firstAttempts.set(row.user_id, rows);
+          persistMockState();
+          return Promise.resolve(result(null));
+        },
         upsert(row) {
           if (globalThis.__bioscopeMockOffline) {
             return Promise.resolve({ data: null, error: { message: "Network unavailable" } });
@@ -148,6 +180,19 @@ export function createClient() {
     assert.ok(questionId, "The selected open question must expose its question identifier");
     await answerInput.fill(answerText);
     await page.waitForTimeout(900);
+    await page.locator('#contextStage [data-question-id="' + questionId + '"] [data-show-model]').click();
+    const firstScoreButton = page.locator('#contextStage [data-question-id="' + questionId + '"] [data-score-value]').last();
+    const chosenFirstScore = await firstScoreButton.getAttribute("data-score-value");
+    await firstScoreButton.click();
+    await page.waitForFunction(({ questionId }) => [...globalThis.__bioscopeMockFirstAttempts.values()].some(rows => rows.has(questionId)), { questionId });
+    await page.waitForFunction(() => document.querySelector("#learnerStatQuestions")?.innerText === "1");
+    const firstAttemptSnapshot = await page.evaluate(({ questionId }) => {
+      const firstLearner = [...globalThis.__bioscopeMockProfiles.values()].find(user => user.email === "abcd234567@learners.bioscope.invalid");
+      return globalThis.__bioscopeMockFirstAttempts.get(firstLearner.id).get(questionId);
+    }, { questionId });
+    assert.equal(Number(firstAttemptSnapshot.earned_points), Number(chosenFirstScore), "The first self-assessed result must be stored as the immutable first attempt");
+    assert.ok((await page.locator("#learnerStatPoints").innerText()).includes(" / "), "The learner dashboard must show awarded and possible points");
+    assert.equal(await page.locator("#learnerStatPercentile").innerText(), "—", "A percentile must remain hidden before the minimum comparison cohort exists");
     const answerWasSynced = await page.evaluate(({ questionId, answerText }) =>
       [...globalThis.__bioscopeMockProgress.values()].some(rows => rows.get(questionId)?.answer?.response === answerText),
       { questionId, answerText }
