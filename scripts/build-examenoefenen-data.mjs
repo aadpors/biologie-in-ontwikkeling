@@ -40,6 +40,7 @@ const programmeTaxonomyText = fs.readFileSync(programmeTaxonomyPath, "utf8");
 const programmeTaxonomies = JSON.parse(programmeTaxonomyText);
 const contextTitles = JSON.parse(contextTitlesText);
 const legacyBinaryKeys = JSON.parse(fs.readFileSync(path.resolve("scripts/legacy-binary-answer-keys.json"), "utf8")).keys;
+const closedAnswerScoreOverrides = JSON.parse(fs.readFileSync(path.resolve("scripts/closed-answer-score-overrides.json"), "utf8")).questions;
 
 function gitBlobSha(content) {
   const bytes = Buffer.from(content, "utf8");
@@ -530,7 +531,8 @@ for (const exam of sourceExams) {
           answerForm: closedAnswerForm,
           itemCount: closedAnswerItemCount,
           maxPoints,
-          legacyKey: legacyBinaryKeys[legacyBinaryKeyId] || null
+          legacyKey: legacyBinaryKeys[legacyBinaryKeyId] || null,
+          reviewedScoreOverride: closedAnswerScoreOverrides[metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number)] || null
         })
       : null;
 
