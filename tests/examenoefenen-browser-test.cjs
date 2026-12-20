@@ -62,11 +62,13 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     await waitForDataset();
     const vwoQ30Card = await openQuestionById("vwo-2021-t2-q30", "vwo", 2021, 2);
     await vwoQ30Card.locator('[data-choice-radio][value="B"]').check();
-    assert.match(await vwoQ30Card.locator("[data-feedback]").textContent(), /Correct/,
-      "Aanvullend correct antwoord B moet in de leerlinginterface als juist worden gemeld");
+    assert.equal(await vwoQ30Card.locator("[data-feedback]").isVisible(), false, "Een nieuwe keuze wordt nog niet beoordeeld");
+    await vwoQ30Card.locator("[data-check-answer]").click();
+    assert.match(await vwoQ30Card.locator("[data-feedback]").textContent(), /Correct/, "Aanvullend correct antwoord B wordt na Kijk na als juist gemeld");
     await vwoQ30Card.locator('[data-choice-radio][value="D"]').check();
-    assert.match(await vwoQ30Card.locator("[data-feedback]").textContent(), /Correct/,
-      "Oorspronkelijk correct antwoord D moet eveneens als juist worden gemeld");
+    assert.equal(await vwoQ30Card.locator("[data-feedback]").isVisible(), false, "Na wijzigen vervalt de eerdere beoordeling");
+    await vwoQ30Card.locator("[data-check-answer]").click();
+    assert.match(await vwoQ30Card.locator("[data-feedback]").textContent(), /Correct/, "Oorspronkelijk antwoord D wordt na opnieuw nakijken eveneens als juist gemeld");
     await page.locator("#resetFilters").click();
     progress("Dataset geladen; begin context- en afbeeldingscontroles.");
     const datasetRequestUrl = await page.evaluate(() => performance.getEntriesByType("resource").map(entry => entry.name).find(url => url.includes("exam-data/bioscope-examenoefenen.json")));
@@ -362,9 +364,14 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.ok((await closedCard.locator("textarea[data-response]").count()) + (await closedCard.locator("[data-closed-response]").count()) > 0);
     const closedId = await closedCard.getAttribute("data-question-id");
     const closedReveal = closedCard.locator(".show-model");
+    const closedCheck = closedCard.locator("[data-check-answer]");
     assert.equal(await closedReveal.isDisabled(), true);
     if (await closedCard.locator("[data-closed-response]").count()) {
       for (const row of await closedCard.locator("[data-closed-response]").all()) await row.locator("[data-closed-choice]").first().check();
+      assert.equal(await closedCheck.isDisabled(), false, "Kijk na wordt actief zodra alle onderdelen ingevuld zijn");
+      assert.equal(await closedCard.locator("[data-feedback]").isVisible(), false, "Gesloten vragen geven geen directe feedback");
+      await closedCheck.click();
+      assert.equal(await closedCard.locator("[data-feedback]").isVisible(), true, "Gesloten vraag wordt na Kijk na beoordeeld");
     } else {
       await closedCard.locator("textarea[data-response]").fill("Mijn gesloten antwoord.");
     }
@@ -627,8 +634,8 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       };
       return [
         window.BioScopeExam.calculateQuestionPoints(question, undefined, undefined),
-        window.BioScopeExam.calculateQuestionPoints(question, {choice: "B"}, 0),
-        window.BioScopeExam.calculateQuestionPoints(question, {choice: "A"}, 1)
+        window.BioScopeExam.calculateQuestionPoints(question, {choice: "B", checked: true}, 0),
+        window.BioScopeExam.calculateQuestionPoints(question, {choice: "A", checked: true}, 1)
       ];
     });
     assert.deepEqual(unconditionalScores, [2, 2, 2],
@@ -714,7 +721,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
         maxPoints: 2
       };
       return ["B", "D", "A"].map(choice =>
-        window.BioScopeExam.calculateQuestionPoints(question, {choice}, 0));
+        window.BioScopeExam.calculateQuestionPoints(question, {choice, checked: true}, 0));
     });
     assert.deepEqual(multiAnswerPoints, [2, 2, 0],
       "Bij meerkeuzevragen met twee officiële antwoordletters leveren beide correct de volledige score op");
@@ -727,6 +734,8 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await imageMcq.locator(".answer-option-letter").allTextContents().then(values => values.join("")), "ABCD",
       "De beeld-meerkeuze toont uitsluitend de antwoordletters");
     await imageMcq.locator('input[data-choice-radio][value="B"]').check();
+    assert.equal(await imageMcq.locator("[data-feedback]").isVisible(), false);
+    await imageMcq.locator("[data-check-answer]").click();
     assert.equal(await imageMcq.locator("[data-feedback]").isVisible(), true);
     assert.ok((await imageMcq.locator("[data-feedback]").innerText()).length > 0);
 
@@ -749,6 +758,9 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.ok(visibleChoiceLabels.every(label => /^[A-F]$/.test(label.trim())),
       "De antwoordknoppen bevatten uitsluitend letters A–F");
     await mcqCard.locator('input[type="radio"][data-choice-radio]').first().check();
+    assert.equal(await mcqCard.locator("[data-feedback]").isVisible(), false);
+    assert.equal(await mcqCard.locator("[data-check-answer]").isDisabled(), false);
+    await mcqCard.locator("[data-check-answer]").click();
     assert.equal(await mcqCard.locator("[data-feedback]").isVisible(), true);
     assert.ok(await mcqCard.locator("[data-feedback]").innerText());
     await page.reload({ waitUntil: "domcontentloaded" });
