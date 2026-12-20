@@ -758,6 +758,17 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("activeStep?.key === 'opgaven_starts'", workspace)
         self.assertIn("panel?._stageAutoSaveIsDirty?.()", workspace)
 
+    def test_metadata_inspection_skips_unchanged_draft_saves(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("function renderMetadataStage")
+        end = js.index("async function showPreview", start)
+        stage = js[start:end]
+        self.assertIn("const hasMetadataDraftChanges = () =>", stage)
+        self.assertIn("if (!force && !hasMetadataDraftChanges()) return null;", stage)
+        self.assertIn("if (hasMetadataDraftChanges()) saveMetadataDraft().catch(() => {});", stage)
+        self.assertIn("panel._stageAutoSaveIsDirty = hasMetadataDraftChanges;", stage)
+        self.assertIn("panel._stageAutoSaveFlush = () => saveMetadataDraft(true);", stage)
+
     def test_generic_stage_autosave_skips_unchanged_form_and_pagehide(self):
         js = APP_JS.read_text(encoding="utf-8")
         start = js.index("function bindStageAutoSave(")
