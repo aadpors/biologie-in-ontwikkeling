@@ -1152,6 +1152,36 @@ async function renderRelationsStage() {
 
 /* De snippetfase bewaart automatisch de al gecontroleerde context- en
    vraagbereiken. De bronselecties uit stap 3 blijven leidend. */
+
+function renderAutomaticStageRecoveryError(panel, title, error) {
+  const recoveryMap = {
+    3: {key: 'opgaven_fragments', label: 'stap 3 · fragmenten opgaven'},
+    6: {key: 'uitwerk_fragments', label: 'stap 6 · fragmenten uitwerkbijlage'},
+    8: {key: 'cv_fragments', label: 'stap 8 · correctievoorschrift verwerken'},
+    10: {key: 'supplement_fragments', label: 'stap 10 · fragmenten CV-aanvulling'}
+  };
+  const recoveryMatch = error.message.match(/heropen stap\s*(\d+)/i);
+  const recoveryStep = recoveryMatch ? Number(recoveryMatch[1]) : null;
+  const target = recoveryStep == null ? null : recoveryMap[recoveryStep];
+  panel.innerHTML = `<h2>${escapeHtml(title)}</h2><p class="form-error">${escapeHtml(error.message)}</p>`;
+  if (!target) return;
+
+  panel.insertAdjacentHTML('beforeend', `
+    <p class="muted">Herstel eerst de bronselectie in ${escapeHtml(target.label)}. Daarna wordt deze automatische controle opnieuw uitgevoerd.</p>
+    <button class="quiet" type="button" id="reopenAutomaticSource">Bronselectie herstellen</button>`);
+  $('#reopenAutomaticSource').addEventListener('click', async () => {
+    const button = $('#reopenAutomaticSource');
+    button.disabled = true;
+    try {
+      await api(`/api/exams/${state.examId}/steps/${target.key}/reopen`, {method: 'POST'});
+      await openWorkspace(state.examId);
+    } catch (recoveryError) {
+      panel.querySelector('.form-error').textContent = recoveryError.message;
+      button.disabled = false;
+    }
+  });
+}
+
 async function renderSnippetsStage() {
   const panel = $('#stagePanel');
   if (state.inspectStepKey === 'snippets') {
@@ -1207,7 +1237,7 @@ async function renderSnippetsStage() {
       await openWorkspace(state.examId);
       return;
     }
-    panel.innerHTML = `<h2>Contexten en snippets automatisch verwerken</h2><p class="form-error">${escapeHtml(error.message)}</p>`;
+    renderAutomaticStageRecoveryError(panel, 'Contexten en snippets automatisch verwerken', error);
   }
 }
 
@@ -1283,11 +1313,42 @@ async function renderFinalReviewStage() {
   const panel = $('#stagePanel');
   if (state.inspectStepKey === 'eindcontrole') {
     const evidence = state.exam.steps.eindcontrole?.evidence || {};
-    panel.innerHTML = `
-      <p class="eyebrow">AUTOMATISCHE EINDCONTROLE</p>
-      <h2>Integrale eindcontrole afgerond</h2>
-      <p class="lead">De applicatie heeft per vraag gecontroleerd of de context, opgave, eventuele uitwerkbijlage, correctievoorschrift, aanvulling en scoregegevens compleet zijn gekoppeld. De toelichtingen op eventuele scoreverschillen zijn overgenomen uit stap 14.</p>
-      <div class="notice">${evidence.reviewed_count || evidence.questions?.length || 0} vragen automatisch gecontroleerd.</div>`;
+    try {
+      const result = await api(`/api/exams/${state.examId}/final-review`);
+      const images = (segments, label) => (segments || []).map(segment =>
+        `<img class="fragment-image" loading="lazy" src="${escapeHtml(segment.url)}" alt="${escapeHtml(label)}">`
+      ).join('');
+      panel.innerHTML = `
+        <p class="eyebrow">AUTOMATISCHE EINDCONTROLE</p>
+        <h2>Integrale eindcontrole afgerond</h2>
+        <p class="lead">De applicatie heeft de bronnen, koppelingen en maximumscores automatisch gecontroleerd. De toelichtingen op eventuele scoreverschillen zijn overgenomen uit stap 14. Hieronder kun je de gekoppelde bronnen alleen-lezen bekijken.</p>
+        <div class="notice">${evidence.reviewed_count || evidence.questions?.length || 0} vragen automatisch gecontroleerd.</div>
+        <div class="final-review-list">
+          ${result.questions.map(question => `
+            <details class="analysis-card">
+              <summary>Vraag ${question.question_number} · ${escapeHtml(question.question_type)} · ${question.max_points ?? 'onbekend'} punten</summary>
+              <div class="relation-grid">
+                <span>Vraagtype: ${escapeHtml(question.question_type)}</span>
+                <span>Maximumscore opgave: ${question.max_points ?? 'onbekend'}</span>
+                <span>Maximumscore CV: ${question.cv_max_points ?? 'onbekend'}</span>
+                <span>Antwoordvorm: ${escapeHtml(question.answer_kind || 'onbekend')}</span>
+                <span>Scorevergelijking: ${question.points_match === true ? 'gelijk' : question.points_match === false ? 'afwijkend' : 'onvolledig'}</span>
+              </div>
+              ${(question.context || []).map(context => `<h4>Context · ${escapeHtml(context.title || 'Context')}</h4>${context.url ? `<img class="fragment-image" loading="lazy" src="${escapeHtml(context.url)}" alt="Context bij vraag ${question.question_number}">` : ''}`).join('')}
+              <h4>Opgave</h4>${images(question.opgaven, `Opgave vraag ${question.question_number}`)}
+              ${question.uitwerkbijlage?.length ? `<h4>Uitwerkbijlage</h4>${images(question.uitwerkbijlage, `Uitwerkbijlage vraag ${question.question_number}`)}` : ''}
+              <h4>Correctievoorschrift</h4>${images(question.correctievoorschrift, `Correctievoorschrift vraag ${question.question_number}`)}
+              ${(question.cv_aanvulling || []).map(fragment => `<h4>CV-aanvulling · ${escapeHtml(fragment.action)}</h4>${(fragment.urls || []).map(url => `<img class="fragment-image" loading="lazy" src="${escapeHtml(url)}" alt="CV-aanvulling bij vraag ${question.question_number}">`).join('')}`).join('')}
+              ${question.options?.length ? `<h4>Vraagopties</h4><ul class="final-answer-options">${question.options.map(option => `
+                <li class="final-answer-option">
+                  <div><strong>${escapeHtml(option.letter)}.</strong> ${escapeHtml(option.text || '')}</div>
+                  ${option.image_data ? `<img class="final-answer-option-image" src="${option.image_data}" alt="Afbeelding bij antwoordoptie ${escapeHtml(option.letter)}">` : ''}
+                </li>`).join('')}</ul>` : ''}
+            </details>`).join('')}
+        </div>`;
+    } catch (error) {
+      panel.innerHTML = `<h2>Integrale eindcontrole afgerond</h2><p class="form-error">${escapeHtml(error.message)}</p>`;
+    }
     return;
   }
 
@@ -1306,7 +1367,7 @@ async function renderFinalReviewStage() {
       await openWorkspace(state.examId);
       return;
     }
-    panel.innerHTML = `<h2>Integrale automatische eindcontrole</h2><p class="form-error">${escapeHtml(error.message)}</p>`;
+    renderAutomaticStageRecoveryError(panel, 'Integrale automatische eindcontrole', error);
   }
 }
 
