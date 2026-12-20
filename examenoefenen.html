@@ -68,7 +68,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .question-tag.end{background:#f2eef5;color:#685574}
 .question-tag.kind{background:#fff3e4;color:#865b26}
 .question-fragment{margin:12px 0 0;border:1px solid var(--bs-line);border-radius:10px;overflow:hidden;background:#fff}
-.fragment-image-link{display:block;width:100%;max-width:100%;margin-inline:auto;cursor:zoom-in}.snippet-image-frame,.snippet-image-viewport{width:100%;background:#fff}.snippet-image-frame{display:block}.snippet-image-viewport{overflow:hidden;text-align:center}.snippet-zoom-image{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto;background:#fff}.snippet-zoom-control{display:flex;align-items:center;gap:10px;padding:8px 10px 9px;border-top:1px solid #eef0ec;background:#fff}.snippet-zoom-label{flex:0 0 auto;color:var(--bs-muted);font-size:10px;font-weight:750}.snippet-zoom-control input[type=range]{flex:1;min-width:80px;margin:0;accent-color:var(--bs-forest);cursor:ew-resize}.snippet-zoom-control output{flex:0 0 92px;color:var(--bs-muted);font:650 10px 'DM Mono',monospace;text-align:right}.question-fragment img{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto;background:#fff}
+.fragment-image-link{display:block;width:100%;max-width:100%;margin-inline:auto;cursor:zoom-in}.snippet-image-frame,.snippet-image-viewport{width:100%;background:#fff}.snippet-image-frame{display:block}.snippet-image-viewport{overflow:hidden;text-align:center}.snippet-zoom-image{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto;background:#fff}.snippet-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.snippet-caption-info{flex:1 1 260px;min-width:0}.snippet-zoom-control{display:flex;flex:0 1 auto;align-items:center;gap:6px;max-width:100%;padding:0;border:0;background:transparent;white-space:nowrap}.snippet-zoom-label{flex:0 0 auto;color:var(--bs-muted);font-size:10px;font-weight:650}.snippet-zoom-control input[type=range]{flex:0 1 82px;width:82px;min-width:58px;margin:0;accent-color:#879487;cursor:ew-resize}.snippet-zoom-control output{flex:0 0 60px;color:var(--bs-muted);font:600 10px 'DM Mono',monospace;text-align:right}.snippet-zoom-reset{padding:0;border:0;background:transparent;color:var(--bs-muted);font:600 10px 'DM Sans',Arial,sans-serif;text-decoration:underline;text-underline-offset:2px;cursor:pointer}.snippet-zoom-reset:hover,.snippet-zoom-reset:focus-visible{color:var(--bs-forest);text-decoration-thickness:2px}.snippet-zoom-standalone{padding:7px 10px;border-top:1px solid #eef0ec;background:#fff}@media(max-width:520px){.snippet-caption{align-items:flex-start}.snippet-caption-info{flex-basis:100%}.snippet-zoom-control{margin-left:auto}}.question-fragment img{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto;background:#fff}
 .question-fragment figcaption{padding:7px 10px;border-top:1px solid var(--bs-line);background:#fff;color:var(--bs-muted);font-size:10px}
 .context-fragments{display:grid;gap:11px;margin:16px 0 10px}
 .context-source-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px;padding:9px 11px;border:1px solid var(--bs-line);border-radius:8px;background:#f8faf6;color:var(--bs-muted);font-size:11px}
@@ -473,14 +473,14 @@ function snippetZoomLabel(value){
  return Math.round(50+value/2)+"%";
 }
 function snippetZoomControlMarkup(){
- return '<div class="snippet-zoom-control"><span class="snippet-zoom-label">Zoom</span><input type="range" min="0" max="200" step="1" value="'+snippetZoomValue+'" data-snippet-zoom aria-label="Zoomniveau voor alle examenfragmenten" title="Deze instelling geldt voor alle examenfragmenten in deze sessie"><output data-snippet-zoom-value>'+snippetZoomLabel(snippetZoomValue)+'</output></div>';
+ return '<div class="snippet-zoom-control"><span class="snippet-zoom-label">Zoom</span><input type="range" min="0" max="200" step="1" value="'+snippetZoomValue+'" data-snippet-zoom aria-label="Zoomniveau voor alle examenfragmenten" title="Deze instelling geldt voor alle examenfragmenten in deze sessie"><output data-snippet-zoom-value>'+snippetZoomLabel(snippetZoomValue)+'</output><button type="button" class="snippet-zoom-reset" data-snippet-zoom-reset title="Zet alle examenfragmenten terug op het oorspronkelijke formaat">Zoom resetten</button></div>';
 }
-function snippetImageMarkup(url,alt,ariaLabel,linked=true,imageClass=""){
+function snippetImageMarkup(url,alt,ariaLabel,linked=true,imageClass="",controlsInCaption=false){
  const image='<img class="snippet-zoom-image'+(imageClass?' '+imageClass:'')+'" data-snippet-image src="'+esc(url)+'" alt="'+esc(alt)+'" loading="lazy">';
  const content=linked
   ?'<a class="fragment-image-link" href="'+esc(url)+'" target="_blank" rel="noopener" aria-label="'+esc(ariaLabel||"Open fragment op ware grootte")+'">'+image+'</a>'
   :image;
- return '<div class="snippet-image-frame" data-snippet-frame><div class="snippet-image-viewport" data-snippet-viewport>'+content+'</div>'+snippetZoomControlMarkup()+'</div>';
+ return '<div class="snippet-image-frame" data-snippet-frame><div class="snippet-image-viewport" data-snippet-viewport>'+content+'</div></div>'+(controlsInCaption?"":'<div class="snippet-zoom-standalone">'+snippetZoomControlMarkup()+'</div>');
 }
 function applySnippetZoomToImage(image){
  if(!image||!image.naturalWidth)return;
@@ -518,6 +518,10 @@ function setSnippetZoom(value){
 $("contextStage").addEventListener("input",event=>{
  const slider=event.target.closest("[data-snippet-zoom]");
  if(slider)setSnippetZoom(slider.value);
+});
+$("contextStage").addEventListener("click",event=>{
+ const reset=event.target.closest("[data-snippet-zoom-reset]");
+ if(reset)setSnippetZoom(100);
 });
 $("contextStage").addEventListener("load",event=>{
  if(event.target instanceof HTMLImageElement&&event.target.matches("img[data-snippet-image]"))applySnippetZoomToImage(event.target);
@@ -586,12 +590,12 @@ function renderQuestion(q,index){
   const scoreRule=q.scoreOverride?.award==="always"
    ? '<p class="answer-hint">Officiële correctie: altijd '+Number(q.scoreOverride.scorePoints)+' scorepunten, ongeacht of en welk antwoord wordt gegeven.</p>'
    : "";
- const images=(q.questionImages||[]).map((item,i)=>snippetImageMarkup(item.url,"Origineel examenfragment bij "+q.level.toUpperCase()+" "+q.year+" tijdvak "+q.period+", vraag "+q.number+(q.questionImages.length>1?", deel "+(i+1):""),"Open vraagfragment op ware grootte",true)).join("");
+ const images=(q.questionImages||[]).map((item,i)=>snippetImageMarkup(item.url,"Origineel examenfragment bij "+q.level.toUpperCase()+" "+q.year+" tijdvak "+q.period+", vraag "+q.number+(q.questionImages.length>1?", deel "+(i+1):""),"Open vraagfragment op ware grootte",true,"",true)).join("");
  const imageLinks=(q.questionImages||[]).map(item=>'<a href="'+esc(item.url)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a>').join(" · ");
  const pageText=q.sourcePages?.length?"Bronpagina"+(q.sourcePages.length===1?" ":"'s ")+q.sourcePages.join(", "):"Oorspronkelijk vraagfragment";
  return '<article class="question-item" data-sequence-kind="question" data-question-id="'+esc(q.id)+'" data-type="'+esc(q.interactionType)+'" data-level="'+esc(q.level)+'" data-year="'+q.year+'" data-period="'+q.period+'" data-theme="'+esc(c.theme||"")+'" data-concept="'+esc(c.concept||"")+'">'+
   '<div class="question-heading"><h3>Vraag '+Number(q.number)+'</h3><span class="question-points">'+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+'</span></div>'+
-  tags+scoreRule+'<figure class="question-fragment">'+images+'<figcaption>Examenopgave · '+esc(q.level.toUpperCase())+' '+q.year+' · tijdvak '+q.period+' · '+esc(pageText)+(imageLinks?' · '+imageLinks:'')+'</figcaption></figure>'+
+  tags+scoreRule+'<figure class="question-fragment">'+images+'<figcaption class="snippet-caption"><span class="snippet-caption-info">Examenopgave · '+esc(q.level.toUpperCase())+' '+q.year+' · tijdvak '+q.period+' · '+esc(pageText)+(imageLinks?' · '+imageLinks:'')+'</span>'+snippetZoomControlMarkup()+'</figcaption></figure>'+
   '<div class="question-source">'+sourceLinks(q)+'</div>'+answerUI+'</article>';
 }
 function render(){
@@ -614,14 +618,14 @@ function render(){
     if(emittedFragments.has(fragmentIndex))continue;
     if((fragment.questionNumbers||[]).map(Number).includes(Number(question.number))){
      emittedFragments.add(fragmentIndex);
-     sequence.push('<figure class="context-fragment" data-sequence-kind="context" data-fragment-id="'+esc(fragment.id||fragmentIndex)+'" data-before-question="'+Number(question.number)+'">'+snippetImageMarkup(fragment.imageUrl,"Context bij "+group.context.title,"Open contextafbeelding op ware grootte",true)+'<figcaption>'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></figcaption></figure>');
+     sequence.push('<figure class="context-fragment" data-sequence-kind="context" data-fragment-id="'+esc(fragment.id||fragmentIndex)+'" data-before-question="'+Number(question.number)+'">'+snippetImageMarkup(fragment.imageUrl,"Context bij "+group.context.title,"Open contextafbeelding op ware grootte",true,"",true)+'<figcaption class="snippet-caption"><span class="snippet-caption-info">'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></span>'+snippetZoomControlMarkup()+'</figcaption></figure>');
     }
    }
    sequence.push(renderQuestion(question));
   }
   for(const [fragmentIndex,fragment] of contextFragments.entries()){
    if(emittedFragments.has(fragmentIndex))continue;
-   leadingFragments.push('<figure class="context-fragment" data-sequence-kind="context" data-fragment-id="'+esc(fragment.id||fragmentIndex)+'">'+snippetImageMarkup(fragment.imageUrl,"Context bij "+group.context.title,"Open contextafbeelding op ware grootte",true)+'<figcaption>'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></figcaption></figure>');
+   leadingFragments.push('<figure class="context-fragment" data-sequence-kind="context" data-fragment-id="'+esc(fragment.id||fragmentIndex)+'">'+snippetImageMarkup(fragment.imageUrl,"Context bij "+group.context.title,"Open contextafbeelding op ware grootte",true,"",true)+'<figcaption class="snippet-caption"><span class="snippet-caption-info">'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></span>'+snippetZoomControlMarkup()+'</figcaption></figure>');
   }
   sequence.unshift(...leadingFragments);
   const contentSequence=sequence.join("");
