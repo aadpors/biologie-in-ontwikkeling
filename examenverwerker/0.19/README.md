@@ -1,8 +1,16 @@
-# Examenverwerker 0.21.20 — examenverwerking, publicatie en contextkoppeling
+# Examenverwerker 0.21.21 — automatische controles en contextkoppeling
 
-De Examenverwerker is de lokale werkplek voor het zorgvuldig verwerken van biologische centrale examens. Je importeert examen-PDF's, controleert vraagstarts en fragmenten, koppelt contexten, beoordeelt vraagtypen en antwoorden, verwerkt correctievoorschriften en errata en voert een integrale eindcontrole uit.
+De Examenverwerker is de lokale werkplek voor het zorgvuldig verwerken van biologische centrale examens. Je importeert examen-PDF's, controleert vraagstarts en fragmenten, koppelt contexten, controleert vraagtypen, verwerkt correctievoorschriften en errata en voert automatische integriteits- en eindcontroles uit.
 
 **Curriculumrubricering is geen stap meer in de Examenverwerker.** De app installeert of start geen Ollama en downloadt geen lokaal AI-model. Na afronding publiceert de Examenverwerker het gecontroleerde examendossier uitsluitend naar de vaste GitHub-synchronisatiebranch. ChatGPT verzorgt daarna de inhoudelijke rubricering van alle vragen aan zowel de actuele CvTE-syllabus als het toekomstige SLO-programma en neemt de gevalideerde vragen vervolgens op in de live BioScope-oefenmodule.
+
+## Automatische antwoordkoppeling en vervolgcontroles (0.21.21)
+
+De antwoordvorm wordt rechtstreeks overgenomen uit het gecontroleerde vraagtype in stap 5. Er is geen aparte stap meer waarin OCR-antwoorden moeten worden gelezen of goedgekeurd. De CV-maximumscore blijft wel automatisch uit het goedgekeurde fragment uitleesbaar; lokale OCR wordt alleen op dat fragment ingezet als de PDF-tekstlaag geen score oplevert. De vergelijking met de maximumscore uit de opgave blijft zichtbaar in stap 14. Alleen een daadwerkelijke afwijking vraagt daar om een toelichting.
+
+De context-/snippetverwerking en integrale eindcontrole verlopen daarna automatisch. Een eventuele scoretoelichting uit stap 14 wordt hergebruikt; je hoeft die niet opnieuw in te vullen. De definitieve contextgroepen gebruiken de expliciete contextgroep-ID uit stap 3, zodat overlappende vraagnummers twee aparte contextgroepen niet meer onbedoeld samenvoegen.
+
+Contextkoppen worden ook herkend wanneer ze niet vet of groter zijn opgemaakt, maar als korte, afzonderlijke regel boven de contexttekst staan. Algemene paginakoppen worden niet als nieuwe contexttitel gebruikt. De knop **Eerste pagina bekijken** scrollt na het openen automatisch naar de preview.
 
 ## Nummerbereik bij gesloten vragen (0.21.20)
 
