@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "dataVersion": "2026-12-19-78e260d",
+  "dataVersion": "2026-12-20-78e260d-closed-grading-1",
   "source": {
     "repository": "aadpors/biologie-in-ontwikkeling",
     "branch": "bouw/examenverwerker-0.19-voorzichtig",
@@ -46907,5 +46907,6 @@
         }
       ]
     }
-  ]
+  ],
+  "gradingVersion": "closed-mcq-check-v1"
 }
