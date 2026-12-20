@@ -822,8 +822,11 @@ for (const exam of sourceExams) {
 
 assert.ok(questions.length > 0, "De gepubliceerde dataset bevat geen vragen");
 const classifiedQuestionCount = questions.filter(question => question.classification.status === "classified").length;
-const unclassifiedQuestionCount = questions.filter(question => question.classification.status !== "classified").length;
-assert.equal(unclassifiedQuestionCount, 0, "Een gepubliceerd examen bevat vragen zonder rubricering");
+const noDirectMatchQuestionCount = questions.filter(question => question.classification.status === "no_direct_match").length;
+const unclassifiedQuestionCount = questions.filter(question => question.classification.status === "not_classified").length;
+assert.equal(unclassifiedQuestionCount, 0, "Een gepubliceerd examen bevat vragen zonder rubriceringsbeslissing");
+assert.equal(classifiedQuestionCount + noDirectMatchQuestionCount + unclassifiedQuestionCount, questions.length,
+  "Niet iedere gepubliceerde vraag heeft een geldige rubriceringsstatus");
 const closedInteractions = questions.filter(question => question.interactionType === "gesloten");
 assert.equal(closedInteractions.filter(question => question.closedAnswerForm).length, closedInteractions.length,
   "Alle gesloten antwoordvormen moeten brongecontroleerd zijn");
@@ -867,6 +870,7 @@ const bundle = {
     contextGroupCount: contextGroups.length,
     questionImageCount: questions.reduce((sum, question) => sum + question.questionImages.length, 0),
     classifiedQuestionCount,
+    noDirectMatchQuestionCount,
     unclassifiedQuestionCount,
     questionTypeMismatchCount,
     programmeRubricQuestionCount: questions.filter(question => Boolean(question.classification?.programmes)).length
@@ -880,7 +884,7 @@ const bundle = {
     allQuestionNumbersBelongToExactlyOneContextGroup: true,
     themeRubricExactMatches: classifiedQuestionCount,
     unclassified2023Questions: questions.filter(question =>
-      question.year === 2023 && question.classification.status !== "classified"
+      question.year === 2023 && question.classification.status === "not_classified"
     ).length,
     answerTypeConflictsPreserved: true,
     automaticGradingForExplicitAcceptedAnswerLetters: true,
