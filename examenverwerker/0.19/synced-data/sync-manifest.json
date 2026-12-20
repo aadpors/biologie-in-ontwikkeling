@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "file_count": 6083,
+  "file_count": 6086,
   "files": [
     {
       "path": "examenverwerker/0.19/synced-data/BRONVERMELDINGEN.md",
@@ -31009,6 +31009,24 @@
       "sha256": "9c5fe1e1db406f953a5b3024fb03b296390cd8212dc62a92d24572057f6f21fb",
       "source_sha256": "9c5fe1e1db406f953a5b3024fb03b296390cd8212dc62a92d24572057f6f21fb",
       "size_bytes": 47455
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/correctievoorschrift_fragments/effective-cv-22-ff1601f1bd501998.png",
+      "sha256": "6229bcf17f43a34f136000cf7b1dd5b70e2b251e29b822d665e35bf9d6638fe2",
+      "source_sha256": "6229bcf17f43a34f136000cf7b1dd5b70e2b251e29b822d665e35bf9d6638fe2",
+      "size_bytes": 42110
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/correctievoorschrift_fragments/effective-cv-25-615795fce74faee4.png",
+      "sha256": "22fa777178ad067c2c49183a567009a58efd4da51ccafea30a265e59937e8408",
+      "source_sha256": "22fa777178ad067c2c49183a567009a58efd4da51ccafea30a265e59937e8408",
+      "size_bytes": 96097
+    },
+    {
+      "path": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/correctievoorschrift_fragments/effective-cv-29-0da4c672d1a518ba.png",
+      "sha256": "721cf9fe266160910748440a7b3cc7b6806e5e91e88d4e054e4353bd02657d09",
+      "source_sha256": "721cf9fe266160910748440a7b3cc7b6806e5e91e88d4e054e4353bd02657d09",
+      "size_bytes": 70335
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/correctievoorschrift_fragments/question-01-01-page-005.png",
