@@ -89,6 +89,17 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       new RegExp(sourceTotals.contextGroupCount + " contexten · " + sourceTotals.questionCount + " vragen"));
     assert.equal(await page.locator("#groupDots .context-dot").count(), sourceTotals.contextGroupCount,
       "Elk bolletje moet precies één examenopgave voorstellen");
+    for (const group of sourceDataset.contextGroups) {
+      for (const fragment of group.fragments || []) {
+        assert.ok(fragment.questionNumbers.every(number => group.questionNumbers.includes(number)),
+          "Een contextfragment mag alleen vragen uit de eigen contextgroep noemen: " + group.id + "/" + fragment.id);
+      }
+    }
+    const fragmentSpecificGroup = sourceDataset.contextGroups.find(group =>
+      (group.fragments || []).length > 1 &&
+      group.fragments.some(fragment => fragment.questionNumbers.length < group.questionNumbers.length));
+    assert.ok(fragmentSpecificGroup,
+      "De gepubliceerde dataset moet contextfragmenten met een eigen, smaller vraagbereik bevatten");
 
     async function assertFilteredQuestionIds(expectedIds, label) {
       const actualIds = await page.evaluate(() => window.BioScopeExam.getFilteredGroups().flatMap(group => group.questionIds));
