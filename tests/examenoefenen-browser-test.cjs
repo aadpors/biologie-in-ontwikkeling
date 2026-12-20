@@ -933,7 +933,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     const restoredChoice = await restoredChoiceInput.getAttribute("value");
     assert.ok(restoredChoice, "De gekozen meerkeuzeletter moet bewaard blijven na verversen");
     const restoredChoiceOption = restoredChoiceInput.locator("xpath=..");
-    assert.equal(await restoredChoiceOption.evaluate(option => option.classList.contains("is-correct")), mcqData.correctAnswerLetters.includes(restoredChoice),
+    assert.equal(await restoredChoiceOption.evaluate(option => option.classList.contains("is-correct")), mcqCorrectLetters.includes(restoredChoice),
       "De beoordeelde kleurfeedback blijft na verversen behouden");
     assert.equal(await restoredMcq.locator(".answer-option.is-correct").count(), mcqCorrectLetters.length);
 
