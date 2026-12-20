@@ -383,9 +383,9 @@ def detect_closed_answer_number_range(text: str) -> str | None:
     explicit_item_list_pattern = re.compile(
         r"\b(?:de\s+)?(?:nummers?|onderdelen?|stellingen?|uitspraken?|regels?|"
         r"zinnen?|items?|kenmerken?|vakken?|plaatsen?|invulvakken?)\b"
-        r"\s*(?:(?:zijn|:)\s*)?"
+        r"\s*(?:(?:zijn\s*:?\s*|:\s*))?"
         r"(?P<numbers>(?<!\d)\d{1,3}(?!\d)(?:(?:\s*[,;]\s*(?:(?:en|of)\s*)?|\s+(?:en|of)\s+)(?<!\d)\d{1,3}(?!\d))*)"
-        r"(?!\s*(?:t\s*/\s*m|tot(?:\s+en\s+met)?|[-–—]))",
+        r"(?!\s*(?:t\s*/\s*m|tot(?:\s+en\s+met)?|[-–—])|(?:\s*[,;]\s*(?:(?:en|of)\s*)?|\s+(?:en|of)\s+)\d)",
         re.IGNORECASE,
     )
     for match in explicit_item_list_pattern.finditer(raw):
