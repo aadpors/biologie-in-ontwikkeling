@@ -916,9 +916,6 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       expires_at: Math.floor(Date.now() / 1000) + 3600,
       user: sessionUser
     };
-    await sessionContext.addInitScript(({ key, value }) => {
-      localStorage.setItem(key, JSON.stringify(value));
-    }, { key: "bioscope-learner-auth", value: storedSession });
     const sessionCorsHeaders = {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
@@ -944,16 +941,24 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     const sessionPage = await sessionContext.newPage();
     sessionPage.on("pageerror", error => sessionPageErrors.push(error.message));
     await sessionPage.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
-    const waitForRestoredLearnerSession = async () => {
-      await sessionPage.waitForFunction(() => {
+    await sessionPage.waitForFunction(expected =>
+      window.BioScopeExam?.snapshot().totalQuestions === expected, sourceTotals.questionCount);
+    // Seed storage once after the page is loaded. Later reloads/new tabs must
+    // recover the same stored value without re-seeding it.
+    await sessionPage.evaluate(({ key, value }) => {
+      localStorage.setItem(key, JSON.stringify(value));
+    }, { key: "bioscope-learner-auth", value: storedSession });
+    await sessionPage.reload({ waitUntil: "domcontentloaded" });
+    const waitForRestoredLearnerSession = async targetPage => {
+      await targetPage.waitForFunction(() => {
         const signedIn=document.querySelector("#learnerSignedIn");
         const actions=document.querySelector("#learnerAccountActions");
         return signedIn && !signedIn.hidden && actions && actions.hidden;
       });
-      await sessionPage.waitForFunction(expected =>
+      await targetPage.waitForFunction(expected =>
         window.BioScopeExam?.snapshot().totalQuestions === expected, sourceTotals.questionCount);
     };
-    await waitForRestoredLearnerSession();
+    await waitForRestoredLearnerSession(sessionPage);
     assert.match(await sessionPage.locator("#learnerAccountStatus").innerText(), /voortgang is gesynchroniseerd/i);
     assert.ok(await sessionPage.evaluate(() => localStorage.getItem("bioscope-learner-auth")),
       "De Supabase-sessie blijft persistent opgeslagen in localStorage");
@@ -961,11 +966,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     const reopenedSessionPage = await sessionContext.newPage();
     reopenedSessionPage.on("pageerror", error => sessionPageErrors.push(error.message));
     await reopenedSessionPage.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
-    await reopenedSessionPage.waitForFunction(() => {
-      const signedIn=document.querySelector("#learnerSignedIn");
-      const actions=document.querySelector("#learnerAccountActions");
-      return signedIn && !signedIn.hidden && actions && actions.hidden;
-    });
+    await waitForRestoredLearnerSession(reopenedSessionPage);
     assert.equal(sessionPageErrors.length, 0,
       "Het herstellen van een bestaande leerlinglogin mag geen browserfouten opleveren: " +
       sessionPageErrors.join(" | "));
