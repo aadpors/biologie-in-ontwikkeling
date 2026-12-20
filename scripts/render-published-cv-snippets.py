@@ -60,15 +60,10 @@ def heading_at(lines, index, number=None):
     return False
 
 
-def trim_blank_bottom(pixmap, scale=2.0, padding_points=10.0):
-    """Remove unused white space below the rendered answer-model content.
-
-    Rendered snippets can otherwise inherit almost the entire remaining PDF page
-    when a question is the last item on that page. Inspecting the actual pixels
-    also preserves non-text content such as diagrams, rules and tables.
-    """
+def trimmed_bottom_y(pixmap, clip_top, scale=2.0, padding_points=10.0):
+    """Find the PDF y-coordinate just below the last visible snippet content."""
     if pixmap.n < 3 or pixmap.width <= 0 or pixmap.height <= 0:
-        return pixmap
+        return None
 
     samples = pixmap.samples
     row_size = pixmap.width * pixmap.n
@@ -76,29 +71,37 @@ def trim_blank_bottom(pixmap, scale=2.0, padding_points=10.0):
     for y in range(pixmap.height - 1, -1, -1):
         start = y * pixmap.stride
         row = samples[start:start + row_size]
-        # The PDF is rendered with a white background. A small tolerance
-        # catches pale printed lines without mistaking plain white for content.
+        # The PDF is rendered with a white background. This tolerance catches
+        # anti-aliased text and thin rules without treating plain white as ink.
         if min(row) < 250:
             last_content_row = y
             break
 
     if last_content_row is None:
-        return pixmap
+        return None
 
     padding_pixels = int(round(padding_points * scale))
     target_height = min(
         pixmap.height,
         last_content_row + 1 + padding_pixels
     )
-    if target_height >= pixmap.height:
-        return pixmap
+    return clip_top + target_height / scale
 
-    return fitz.Pixmap(
-        pixmap,
-        pixmap.width,
-        target_height,
-        fitz.IRect(0, 0, pixmap.width, target_height)
-    )
+
+def render_trimmed_region(page, rect, output, scale=2.0):
+    """Render a PDF region, then rerender it tightly below its last ink row.
+
+    Rerendering through Page.get_pixmap avoids derived Pixmap constructors,
+    which have shown instability across PyMuPDF versions.
+    """
+    matrix = fitz.Matrix(scale, scale)
+    pixmap = page.get_pixmap(matrix=matrix, clip=rect, alpha=False)
+    bottom = trimmed_bottom_y(pixmap, rect.y0, scale)
+    if bottom is not None and bottom < rect.y1 - 0.5:
+        tighter_rect = fitz.Rect(rect.x0, rect.y0, rect.x1, bottom)
+        pixmap = page.get_pixmap(matrix=matrix, clip=tighter_rect, alpha=False)
+    pixmap.save(output)
+    return pixmap
 
 
 def render_amendment(pdf_path, output):
@@ -108,12 +111,7 @@ def render_amendment(pdf_path, output):
         page = document[0]
         rect = fitz.Rect(0, 75, page.rect.width, page.rect.height - 72)
         target = OUT / output
-        pixmap = page.get_pixmap(
-            matrix=fitz.Matrix(2.0, 2.0),
-            clip=rect,
-            alpha=False
-        )
-        trim_blank_bottom(pixmap).save(target)
+        pixmap = render_trimmed_region(page, rect, target)
         if not target.is_file() or target.stat().st_size < 1000:
             raise RuntimeError(f"Generated correction-scheme amendment is empty: {target}")
         print(f"Rendered amendment {output} from {pdf_path.name}, page 1")
@@ -154,12 +152,9 @@ def render_question(pdf_path, number, output):
             bottom = max(top + 35, bottom)
 
             target = OUT / output
-            pixmap = page.get_pixmap(
-                matrix=fitz.Matrix(2.0, 2.0),
-                clip=fitz.Rect(0, top, page.rect.width, bottom),
-                alpha=False
+            pixmap = render_trimmed_region(
+                page, fitz.Rect(0, top, page.rect.width, bottom), target
             )
-            trim_blank_bottom(pixmap).save(target)
             # Compact answer models can legitimately produce small JPEGs after
             # blank space has been removed. The renderer has already confirmed
             # that the source pixmap has non-zero dimensions.
