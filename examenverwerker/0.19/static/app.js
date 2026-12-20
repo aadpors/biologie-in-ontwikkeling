@@ -2062,9 +2062,9 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
           scheduleStartAutosave();
         }
       };
-      const flushStartAutosave = () => {
+      const flushStartAutosave = (requireResponse = false) => {
         clearTimeout(autosaveTimer);
-        if (!hasUnsavedStartChanges()) return startSaveChain;
+        if (!hasUnsavedStartChanges() && !requireResponse) return startSaveChain;
         return queueStartSave().catch(error => {
           const status = $('#startReviewMessage');
           if (status) status.textContent = 'Automatisch opslaan mislukt: ' + error.message;
@@ -2251,14 +2251,14 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
 
       $('#saveStartReview').addEventListener('click', async () => {
         try {
-          const saved = await flushStartAutosave();
+          const saved = await flushStartAutosave(true);
           $('#startReviewMessage').textContent = describeStartSave(saved);
         } catch (error) { $('#startReviewMessage').textContent = error.message; }
       });
       $('#completeStartReview').addEventListener('click', async () => {
         try {
-          const saved = await flushStartAutosave();
-          if (!saved.review.accepted_count) throw new Error('Er is geen enkele vraagstart geaccepteerd. Controleer eerst de detectie.');
+          const saved = await flushStartAutosave(true);
+          if (!saved?.review?.accepted_count) throw new Error('Er is geen enkele vraagstart geaccepteerd. Controleer eerst de detectie.');
           await api(`/api/exams/${state.examId}/steps/${stepKey}/complete`, {
             method:'POST', headers:{'Content-Type':'application/json'},
             body:JSON.stringify({reviewed:true, reviewed_all_pages:true, accepted_count:saved.review.accepted_count})
