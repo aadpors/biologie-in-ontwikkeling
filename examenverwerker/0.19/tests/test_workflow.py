@@ -15,7 +15,8 @@ from fastapi.testclient import TestClient
 
 from examenverwerker import main
 from examenverwerker.storage import Store
-from examenverwerker.domain import invalidate_dependents, changed_question_start_numbers
+from examenverwerker.domain import (invalidate_dependents, changed_question_start_numbers,
+                                       changed_question_start_details)
 
 
 class WorkflowApplicationTests(unittest.TestCase):
@@ -1180,6 +1181,48 @@ class WorkflowApplicationTests(unittest.TestCase):
             ]
         }
         self.assertEqual(changed_question_start_numbers(review, review), [])
+
+
+    def test_changed_question_start_details_reports_question_page_and_change(self):
+        approved = {
+            "candidates": [
+                {"id":"p1-q1","question_number":1,"page_index":0,"pdf_bbox":[10,10,20,20],"accepted":True},
+                {"id":"p3-q2","question_number":2,"page_index":2,"pdf_bbox":[10,10,20,20],"accepted":True},
+            ]
+        }
+        changed = {
+            "candidates": [
+                {"id":"p1-q1","question_number":1,"page_index":0,"pdf_bbox":[10,10,20,20],"accepted":True},
+                {"id":"p3-q2","question_number":2,"page_index":3,"pdf_bbox":[10,40,20,50],"accepted":True},
+            ]
+        }
+        self.assertEqual(
+            changed_question_start_details(approved, changed),
+            [{
+                "question_number":2,
+                "page_numbers":[3,4],
+                "change":"positie gewijzigd",
+            }],
+        )
+
+    def test_changed_question_start_details_identifies_additions_and_removals(self):
+        approved = {
+            "candidates":[
+                {"id":"p1-q1","question_number":1,"page_index":0},
+                {"id":"p2-q2","question_number":2,"page_index":1},
+            ]
+        }
+        changed = {
+            "candidates":[
+                {"id":"p1-q1","question_number":1,"page_index":0},
+                {"id":"p3-q3","question_number":3,"page_index":2},
+            ]
+        }
+        details = changed_question_start_details(approved, changed)
+        self.assertEqual(
+            [(item["question_number"], item["change"], item["page_numbers"]) for item in details],
+            [(2,"verwijderd",[2]),(3,"toegevoegd",[3])],
+        )
 
 
 if __name__ == "__main__":
