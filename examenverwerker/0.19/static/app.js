@@ -2003,6 +2003,7 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
           body:JSON.stringify({candidates:result.candidates})
         });
         lastSavedStartSnapshot = JSON.stringify(result.candidates);
+        lastSavedStartResponse = saved;
         if (!saved.complete) {
           // De server heeft een echte wijziging als concept opgeslagen en de
           // eerdere goedkeuring ingetrokken. Werk de sidebar meteen bij zodat
@@ -2018,14 +2019,23 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
       // als handmatige bevestiging dat de docent de opslag heeft uitgevoerd.
       let autosaveTimer = null;
       let startSaveChain = Promise.resolve();
+      let lastSavedStartResponse = null;
       const queueStartSave = () => {
-        if (!hasUnsavedStartChanges()) return startSaveChain;
+        if (!hasUnsavedStartChanges()) {
+          // Bij een expliciete opslag- of afrondactie is ook het resultaat van
+          // een eerdere autosave nodig (onder meer accepted_count). Na een
+          // eerste schermweergave is er nog geen POST-resultaat; sla dan één
+          // keer de huidige selectie op in plaats van undefined terug te geven.
+          return startSaveChain.then(saved =>
+            saved || lastSavedStartResponse || saveReview()
+          );
+        }
         // Seriële opslag voorkomt dat twee snel opeenvolgende wijzigingen
         // elkaar in SQLite in een andere volgorde overschrijven. Controleer
         // opnieuw na een eventueel lopend verzoek om dubbele no-op saves te
         // voorkomen.
         startSaveChain = startSaveChain.catch(() => {}).then(() =>
-          hasUnsavedStartChanges() ? saveReview() : null
+          hasUnsavedStartChanges() ? saveReview() : lastSavedStartResponse
         );
         return startSaveChain;
       };
