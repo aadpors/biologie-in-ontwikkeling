@@ -134,7 +134,7 @@ jobs:
           fi
 
       - name: Build the normalized exam practice dataset
-        if: steps.detect.outputs.dataset_changed == 'true'
+        if: steps.detect.outputs.dataset_changed == 'true' || github.event_name == 'pull_request'
         working-directory: website
         env:
           EXAM_DATA_SOURCE_BRANCH: bouw/examenverwerker-0.19-voorzichtig
