@@ -4,7 +4,7 @@
  * bewaart alleen de tijdelijke selectie van het huidige scherm. Daardoor
  * verdwijnen metadata of voortgang niet wanneer de browser wordt vernieuwd.
  */
-const state = { examId: null, exam: null, workflow: [], inspectStepKey: null, returnStepKey: null };
+const state = { examId: null, exam: null, workflow: [], inspectStepKey: null, returnStepKey: null, workflowNotice: null };
 // Een afgerond remote herstel wordt één keer per herstelsessie zichtbaar gemaakt in de bibliotheek.
 let githubLibraryRefreshAfterRestore = false;
 // Houd de gekozen PDF-bestanden los van de native file-input bij; zo kan de gebruiker
@@ -553,6 +553,17 @@ function renderWorkspace() {
         <button type="button" class="quiet" id="returnToCurrentStep">Terug naar ${escapeHtml(returnTitle)}</button>
       </div>`;
     $('#returnToCurrentStep').addEventListener('click', returnToCurrentWorkflowStep);
+  } else if (state.workflowNotice) {
+    navigationNotice.hidden = false;
+    navigationNotice.innerHTML = `
+      <div class="stage-inspection-bar">
+        <div><strong>Workflowcontrole</strong><p>${escapeHtml(state.workflowNotice)}</p></div>
+        <button type="button" class="quiet" id="dismissWorkflowNotice">Melding verbergen</button>
+      </div>`;
+    $('#dismissWorkflowNotice').addEventListener('click', () => {
+      state.workflowNotice = null;
+      renderWorkspace();
+    });
   } else {
     navigationNotice.hidden = true;
     navigationNotice.innerHTML = '';
@@ -946,10 +957,22 @@ async function renderAnswersStage() {
         completingAnswers = false;
         button.disabled = false;
         button.textContent = 'Antwoorden goedkeuren en doorgaan';
+        if (error.detail?.step_key) {
+          state.workflowNotice = error.message;
+          await openWorkspace(state.examId);
+          return;
+        }
         $('#answersMessage').textContent=error.message;
       }
     });
-  } catch(error) { panel.innerHTML=`<h2>Antwoorden herkennen</h2><p class="form-error">${escapeHtml(error.message)}</p>`; }
+  } catch(error) {
+    if (error.detail?.step_key) {
+      state.workflowNotice = error.message;
+      await openWorkspace(state.examId);
+      return;
+    }
+    panel.innerHTML=`<h2>Antwoorden herkennen</h2><p class="form-error">${escapeHtml(error.message)}</p>`;
+  }
 }
 
 /* De relatiescherm controleert niet alleen aantallen, maar toont expliciet
