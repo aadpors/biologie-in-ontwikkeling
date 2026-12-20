@@ -89,7 +89,14 @@ function bindStageAutoSave(panel, save, statusSelector) {
         if (status) status.textContent = 'Wijziging automatisch opgeslagen.';
         return result;
       });
-    }).catch(error => {
+    }).catch(async error => {
+      // Een 409 met step_key wijst op een verouderde workflowstatus of een
+      // gewijzigde voorganger. Ververs dan direct de serverstatus en toon de
+      // exacte herstelstap, in plaats van alleen een generieke autosavefout.
+      if (error.detail?.step_key && state.examId) {
+        state.workflowNotice = error.message;
+        await openWorkspace(state.examId);
+      }
       const status = panel.querySelector(statusSelector);
       if (status) status.textContent = 'Automatisch opslaan mislukt: ' + error.message;
       throw error;
