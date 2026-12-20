@@ -726,6 +726,16 @@ assert.equal(unclassifiedQuestionCount, 0, "Een gepubliceerd examen bevat vragen
 const closedInteractions = questions.filter(question => question.interactionType === "gesloten");
 assert.equal(closedInteractions.filter(question => question.closedAnswerForm).length, closedInteractions.length,
   "Alle gesloten antwoordvormen moeten brongecontroleerd zijn");
+const closedQuestionIds = new Set(closedInteractions.map(question => question.id));
+const orphanedClosedScoreOverrides = Object.keys(closedAnswerScoreOverrides).filter(id => !closedQuestionIds.has(id));
+assert.deepEqual(orphanedClosedScoreOverrides, [],
+  "Een beoordeelde CV-snippet-scorekaart verwijst naar een ontbrekende of niet-gesloten vraag");
+assert.equal(closedInteractions.filter(question =>
+  !Array.isArray(question.closedAnswerCorrectOptions) ||
+  question.closedAnswerCorrectOptions.length !== question.closedAnswerItemCount ||
+  !Array.isArray(question.closedAnswerScoreMap) ||
+  question.closedAnswerScoreMap.length !== question.closedAnswerItemCount + 1
+).length, 0, "Iedere gesloten vraag moet volledig automatisch nagekeken kunnen worden");
 assert.equal(questions.filter(question => question.questionImages.length === 1).length, questions.length,
   "Iedere vraag moet precies één geselecteerde vraagafbeelding hebben");
 const groupedQuestionIds = contextGroups.flatMap(group => group.questionIds);
