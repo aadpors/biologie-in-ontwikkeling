@@ -306,7 +306,6 @@ const examOrder = { havo: 0, vwo: 1 };
 const sourceExams = [...learning.exams]
   .filter(exam =>
     exam.steps?.publicatie?.status === "complete" &&
-    exam.steps?.publicatie?.evidence?.published === true &&
     exam.steps?.publicatie?.evidence?.published === true
   )
   .sort((a, b) =>
