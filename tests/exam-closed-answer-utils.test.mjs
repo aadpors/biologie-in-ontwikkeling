@@ -15,7 +15,8 @@ function legacyKeyFor(question) {
 
 test("every published closed question has a complete, unambiguous answer key and score map", () => {
   const closed = dataset.questions.filter(question => question.interactionType === "gesloten");
-  assert.equal(closed.length, 100);
+  // Bijgewerkt voor de actuele publicatieset van 21 examens (122 gesloten vragen).
+  assert.equal(closed.length, 122);
   for (const question of closed) {
     const grading = resolveClosedAnswerGrading({
       questionId: question.id,
