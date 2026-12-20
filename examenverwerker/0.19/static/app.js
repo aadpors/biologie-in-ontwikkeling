@@ -1592,16 +1592,27 @@ async function renderFinalReviewStage() {
       });
     };
 
-    const saveDraft = () => {
+    const finalReviewSnapshot = () => JSON.stringify(collect());
+    let lastSavedFinalReviewSnapshot = finalReviewSnapshot();
+    const hasFinalReviewChanges = () => finalReviewSnapshot() !== lastSavedFinalReviewSnapshot;
+    const saveDraft = (force = false) => {
       clearTimeout(saveTimer);
+      if (!force && !hasFinalReviewChanges()) return saveChain;
       // Serialiseer autosaves. Een oudere, tragere request mag een nieuwere
       // vraagnotitie of bekeken-status nooit terugschrijven.
-      saveChain = saveChain.catch(() => {}).then(() => save({draft: true}));
+      saveChain = saveChain.catch(() => {}).then(async () => {
+        if (!force && !hasFinalReviewChanges()) return null;
+        const submittedSnapshot = finalReviewSnapshot();
+        const saved = await save({draft: true});
+        lastSavedFinalReviewSnapshot = submittedSnapshot;
+        return saved;
+      });
       return saveChain;
     };
 
     const scheduleSave = () => {
       clearTimeout(saveTimer);
+      if (!hasFinalReviewChanges()) return;
       const status = $('#finalReviewSaveStatus');
       if (status) status.textContent = 'Wijziging wordt opgeslagen…';
       saveTimer = setTimeout(() => {
@@ -1767,17 +1778,21 @@ async function renderFinalReviewStage() {
     // Expose one flush hook so any workflow navigation waits for the final
     // pending autosave before replacing this panel.
     const saveWhenHidden = () => {
-      if (document.visibilityState === 'hidden') saveDraft().catch(() => {});
+      if (document.visibilityState === 'hidden' && hasFinalReviewChanges()) saveDraft().catch(() => {});
     };
-    const saveOnPageHide = () => saveDraft().catch(() => {});
+    const saveOnPageHide = () => {
+      if (hasFinalReviewChanges()) saveDraft().catch(() => {});
+    };
     document.addEventListener('visibilitychange', saveWhenHidden);
     window.addEventListener('pagehide', saveOnPageHide);
 
-    panel._stageAutoSaveFlush = saveDraft;
+    panel._stageAutoSaveIsDirty = hasFinalReviewChanges;
+    panel._stageAutoSaveFlush = () => saveDraft(true);
     panel._stageAutoSaveCleanup = () => {
       clearTimeout(saveTimer);
       document.removeEventListener('visibilitychange', saveWhenHidden);
       window.removeEventListener('pagehide', saveOnPageHide);
+      panel._stageAutoSaveIsDirty = null;
       panel._stageAutoSaveFlush = null;
       panel._stageAutoSaveCleanup = null;
     };
