@@ -4,7 +4,7 @@
     "exam_count": 23,
     "reviewed_exam_count": 23,
     "holdout_candidate_count": 0,
-    "feedback_record_count": 329,
+    "feedback_record_count": 330,
     "completed_step_exam_counts": {
       "antwoorden": 22,
       "cv_aanvulling": 23,
@@ -28,7 +28,7 @@
   },
   "feedback_summary": {
     "schema_version": "1.1",
-    "records_analyzed": 329,
+    "records_analyzed": 330,
     "latest_reviews_analyzed": 215,
     "stages": {
       "answer_analysis:correctievoorschrift": {
@@ -294,7 +294,7 @@
       },
       "question_analysis:opgaven": {
         "records": 17,
-        "historical_records": 60,
+        "historical_records": 61,
         "records_with_changes": 13,
         "changed_paths": {
           "questions.*.options": 9,
@@ -406,8 +406,8 @@
         "independent_exams": 14
       },
       "question_analysis:opgaven": {
-        "feedback_records": 60,
-        "historical_observations": 2419,
+        "feedback_records": 61,
+        "historical_observations": 2462,
         "latest_review_records": 17,
         "observations": 717,
         "independent_exams": 17
@@ -441,7 +441,7 @@
         "independent_exams": 4
       }
     },
-    "historical_feedback_records": 329,
+    "historical_feedback_records": 330,
     "latest_review_records": 215,
     "records_without_exam_id": 0,
     "interpretation": "Observaties gebruiken de laatste review per examen, stap en bronbestand. Aantal examens is een indicatie van spreiding, geen bewijs voor generaliseerbaarheid.",
