@@ -659,7 +659,10 @@ for (const exam of sourceExams) {
         closedAnswerScoreMap: closedAnswerGrading.scoreMap,
         ...(closedAnswerGrading.itemLabels.length ? { closedAnswerItemLabels: closedAnswerGrading.itemLabels } : {}),
         closedAnswerKeySource: closedAnswerGrading.keySource,
-        closedAnswerScoreSource: closedAnswerGrading.scoreSource
+        closedAnswerScoreSource: closedAnswerGrading.scoreSource,
+        ...(closedAnswerGrading.scoreEvidence ? {
+          closedAnswerScoreEvidence: closedAnswerGrading.scoreEvidence
+        } : {})
       } : {}),
       classification: rubricItem ? {
         status: "classified",
