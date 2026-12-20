@@ -300,8 +300,7 @@ const closedAnswerItemCountOverrides = {
     "32": 3,
     "36": 3
   },
-  "d1d5775d212505481244": { "3": 4, "4": 3, "7": 3, "10": 3, "32": 3, "38": 3, "39": 3 }
-
+  "d1d5775d212505481244": { "3": 4, "4": 3, "7": 3, "10": 3, "32": 3, "38": 3, "39": 3 },
   // Visueel gecontroleerde aantallen deelantwoorden voor de resterende examens zonder complete vraagbereikmetadata.
   "04315bb45dd3ca224cf1": { "4": 3, "9": 3, "11": 3, "22": 3, "42": 3 },
   "45ac916f16f8fb8a7e46": { "2": 4, "5": 4, "24": 3, "27": 3 },
