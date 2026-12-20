@@ -1475,6 +1475,9 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
             detect_closed_answer_number_range("Bekijk figuur 1 en tabel 2 uit 2024.")
         )
         self.assertIsNone(
+            detect_closed_answer_number_range("Schrijf de nummers 1, 2 en 2024 onder elkaar.")
+        )
+        self.assertIsNone(
             detect_closed_answer_number_range("Schrijf de nummers 4 tot en met 1 onder elkaar.")
         )
 
