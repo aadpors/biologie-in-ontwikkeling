@@ -537,7 +537,9 @@ for (const exam of sourceExams) {
       ? null
       : programmeCurrentFramework?.endterms.find(term => term.code === programmeCurrentAssignment?.endterm_code);
     const legacyRubricItem = rubricAssignments.get(Number(number)) || rubricByKey.get(rubricKey);
-    const rubricItem = legacyRubricItem || (programmeRubricItem ? {
+    // A reviewed dual-programme classification takes precedence over an older
+    // historical/legacy theme assignment. The latter remains fallback-only.
+    const rubricItem = programmeRubricItem ? {
       theme: programmeCurrentTerm?.suggestedTheme || null,
       concept: programmeCurrentAssignment?.concept_code || null,
       end: programmeCurrentTerm?.label || null,
@@ -545,7 +547,7 @@ for (const exam of sourceExams) {
         ? "dual-programme-rubric-no-direct-match"
         : "dual-programme-rubric",
       reviewed: programmeRubricItem.reviewed === true
-    } : null);
+    } : legacyRubricItem;
     const isCurrentNoDirectMatch = programmeCurrentAssignment?.status === "no_direct_match";
     if (!rubricItem || (!isCurrentNoDirectMatch && (!rubricItem.theme || !rubricItem.concept || !rubricItem.end))) {
       throw new Error(examId + ": vraag " + number + " is gepubliceerd zonder volledige thema-/eindtermrubricering");
