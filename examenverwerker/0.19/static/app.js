@@ -1338,7 +1338,7 @@ async function renderFinalReviewStage() {
               <h4>Opgave</h4>${images(question.opgaven, `Opgave vraag ${question.question_number}`)}
               ${question.uitwerkbijlage?.length ? `<h4>Uitwerkbijlage</h4>${images(question.uitwerkbijlage, `Uitwerkbijlage vraag ${question.question_number}`)}` : ''}
               <h4>Correctievoorschrift</h4>${images(question.correctievoorschrift, `Correctievoorschrift vraag ${question.question_number}`)}
-              ${(question.cv_aanvulling || []).map(fragment => `<h4>CV-aanvulling · ${escapeHtml(fragment.action)}</h4>${(fragment.urls || []).map(url => `<img class="fragment-image" loading="lazy" src="${escapeHtml(url)}" alt="CV-aanvulling bij vraag ${question.question_number}">`).join('')}`).join('')}
+              ${question.cv_aanvulling?.length ? `<h4>Snippets uit de CV-aanvulling</h4>${question.cv_aanvulling.map(fragment => `<p class="muted">Actie: ${escapeHtml(fragment.action)}</p>${(fragment.urls || []).map(url => `<img class="fragment-image" loading="lazy" src="${escapeHtml(url)}" alt="CV-aanvulling bij vraag ${question.question_number}">`).join('')}`).join('')}` : ''}
               ${question.options?.length ? `<h4>Vraagopties</h4><ul class="final-answer-options">${question.options.map(option => `
                 <li class="final-answer-option">
                   <div><strong>${escapeHtml(option.letter)}.</strong> ${escapeHtml(option.text || '')}</div>
