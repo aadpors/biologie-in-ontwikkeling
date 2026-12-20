@@ -229,7 +229,6 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 <footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Examenoefenen · Vwo 2021-II en havo/vwo 2023–2026</span><span>Gebruiksstatistieken zonder cookies of bezoekersidentificatie.</span></div></footer>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
-import { filterExamGroups } from "./scripts/exam-filter-utils.mjs";
 "use strict";
 const supabase=createClient("https://xhlkjruauimxrjyvqiac.supabase.co","sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",{auth:{storageKey:"bioscope-learner-auth",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 let learnerSession=false,learnerUserId=null,learnerSyncTimers=new Map(),learnerActivationToken=0,learnerAuthFlowBusy=false;
@@ -240,6 +239,7 @@ const DATA_FILE = "exam-data/bioscope-examenoefenen.json";
 // Bump when scripts/render-published-cv-snippets.py changes snippet rendering.
 const SNIPPET_RENDER_VERSION = "2026-12-20-2";
 const $ = id => document.getElementById(id);
+let filterExamGroups;
 const state = {
  allQuestions:[], allGroups:[], filteredGroups:[], currentIndex:0, snippetVersion:"",
  answers:readStore("bioScopeExamAnswersV3"),
@@ -708,6 +708,7 @@ $("copyLearnerCode").addEventListener("click",async()=>{try{await navigator.clip
 function onFilterChange(){state.currentIndex=0;applyFilters();}
 async function loadDataset(){
  try{
+  ({filterExamGroups}=await import("./scripts/exam-filter-utils.mjs"));
   const response=await fetch(DATA_FILE+"?v="+Date.now(),{cache:"no-store"});
   if(!response.ok)throw new Error("De nieuwe examendatabase kon niet worden geladen (HTTP "+response.status+").");
   const dataset=await response.json(),totals=dataset.totals||{};
