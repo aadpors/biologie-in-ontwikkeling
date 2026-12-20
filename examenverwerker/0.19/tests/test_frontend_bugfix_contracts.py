@@ -756,7 +756,8 @@ class FrontendBugfixContractTests(unittest.TestCase):
         workspace = js[start:end]
         self.assertIn("state.inspectStepKey", workspace)
         self.assertIn("data-inspect-step", workflow_list)
-        self.assertIn("returnToCurrentWorkflowStep", workflow_list)
+        self.assertIn("async function returnToCurrentWorkflowStep()", js)
+        self.assertIn("returnToCurrentWorkflowStep", js)
         self.assertIn("Afgerond · klik om te bekijken", workflow_list)
         self.assertNotIn("/steps/${key}/reopen", workspace + workflow_list)
         self.assertIn("activeStep?.key === 'opgaven_starts'", workspace)
