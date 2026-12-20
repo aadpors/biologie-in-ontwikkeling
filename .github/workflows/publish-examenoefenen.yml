@@ -90,8 +90,10 @@ jobs:
           CODE_CHANGED=false
           DATASET_CHANGED=false
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            # Validate UI-only changes against the already-published and reviewed dataset.
+            # Rebuild from the current Examenverwerker snapshot on PRs. This
+            # exercises grading-key resolution as well as the checked-in UI.
             CODE_CHANGED=true
+            DATASET_CHANGED=true
           elif [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
             # The main checkout uses fetch-depth 2, so the parent of this pushed
             # commit is available. Classify code-only commits without relying on
