@@ -1917,12 +1917,20 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
           if (item && Number.isInteger(value) && value >= 1 && value <= 60) item.question_number = value;
         });
       };
+      let lastSavedStartSnapshot = JSON.stringify(result.candidates);
+      const startReviewSnapshot = () => {
+        syncControls();
+        return JSON.stringify(result.candidates);
+      };
+      const hasUnsavedStartChanges = () => startReviewSnapshot() !== lastSavedStartSnapshot;
       const saveReview = async () => {
         syncControls();
-        return api(`/api/exams/${state.examId}/document-question-starts/${documentType}/review`, {
+        const saved = await api(`/api/exams/${state.examId}/document-question-starts/${documentType}/review`, {
           method:'POST', headers:{'Content-Type':'application/json'},
           body:JSON.stringify({candidates:result.candidates})
         });
+        lastSavedStartSnapshot = JSON.stringify(result.candidates);
+        return saved;
       };
 
       // Ook de vraagstartreview wordt na iedere inhoudelijke wijziging
@@ -1931,6 +1939,7 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
       let autosaveTimer = null;
       let startSaveChain = Promise.resolve();
       const queueStartSave = () => {
+        if (!hasUnsavedStartChanges()) return startSaveChain;
         // Seriële opslag voorkomt dat twee snel opeenvolgende wijzigingen
         // elkaar in SQLite in een andere volgorde overschrijven.
         startSaveChain = startSaveChain.catch(() => {}).then(() => saveReview());
@@ -1938,6 +1947,7 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
       };
       const scheduleStartAutosave = () => {
         clearTimeout(autosaveTimer);
+        if (!hasUnsavedStartChanges()) return;
         autosaveTimer = setTimeout(() => {
           queueStartSave().then(saved => {
             const status = $('#startReviewMessage');
@@ -1960,6 +1970,7 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
       };
       const flushStartAutosave = () => {
         clearTimeout(autosaveTimer);
+        if (!hasUnsavedStartChanges()) return startSaveChain;
         return queueStartSave().catch(error => {
           const status = $('#startReviewMessage');
           if (status) status.textContent = 'Automatisch opslaan mislukt: ' + error.message;
@@ -1972,8 +1983,12 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
       const flushStartOnPageHide = () => flushStartAutosave().catch(() => {});
       document.addEventListener('visibilitychange', startVisibilityChange);
       window.addEventListener('pagehide', flushStartOnPageHide);
+      panel._stageAutoSaveIsDirty = hasUnsavedStartChanges;
+      panel._stageAutoSaveFlush = flushStartAutosave;
       panel._stageAutoSaveCleanup = () => {
         clearTimeout(autosaveTimer);
+        panel._stageAutoSaveIsDirty = null;
+        panel._stageAutoSaveFlush = null;
         panel.onchange = null;
         panel.onclick = null;
         document.removeEventListener('visibilitychange', startVisibilityChange);
@@ -2224,6 +2239,12 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
     });
     let selections = (result.selections?.length ? result.selections : (result.proposed_selections || []))
       .map(item => ({...item, question_numbers:[...(item.question_numbers || [])]}));
+    const selectionSnapshot = () => JSON.stringify(selections.map(item => {
+      const {context_title, ...storedFields} = item;
+      return storedFields;
+    }));
+    let lastSavedSelectionSnapshot = selectionSnapshot();
+    const hasSelectionChanges = () => selectionSnapshot() !== lastSavedSelectionSnapshot;
     let activeIndex = selections.length ? 0 : -1;
     let pendingTop = null;
     let pointerStart = null;
@@ -2513,6 +2534,7 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
         saveStatus.textContent = 'Controleer de behouden grenzen en klik daarna op Nu opslaan';
         return Promise.resolve(null);
       }
+      if (!explicitRecoverySave && !hasSelectionChanges()) return Promise.resolve(null);
       clearTimeout(saveTimer);
       const snapshot = JSON.parse(JSON.stringify(selections));
       saveStatus.textContent = 'Opslaan…';
@@ -2533,6 +2555,10 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
           // De titelwijziging hoeft de DOM/overlay niet opnieuw te bouwen.
           // Contexttitels worden in de volgende normale render meegenomen.
         }
+        lastSavedSelectionSnapshot = JSON.stringify(snapshot.map(item => {
+          const {context_title, ...storedFields} = item;
+          return storedFields;
+        }));
         saveStatus.textContent = 'Alle wijzigingen opgeslagen';
         if (explicitRecoverySave && recoveryNeedsExplicitSave) {
           recoveryNeedsExplicitSave = false;
@@ -2550,14 +2576,15 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
     // wordt zelfstandig bewaard zonder dat de gebruiker op een knop drukt.
     const scheduleSave = () => {
       clearTimeout(saveTimer);
+      if (!hasSelectionChanges()) return;
       saveStatus.textContent = 'Wijziging nog niet opgeslagen…';
       saveTimer = setTimeout(() => persistSelections().catch(() => {}), 90);
     };
     // pagehide/visibilitychange vangt ook het sluiten van het tabblad en het
-    // wisselen naar een andere applicatie op. keepalive laat de request lopen
-    // wanneer de browser de pagina direct daarna inactief maakt.
+    // wisselen naar een andere applicatie op. Sla uitsluitend gewijzigde
+    // selecties op; een bezoek aan een afgeronde stap blijft zo read-only.
     const saveOnHide = () => {
-      if (completingStep || recoveryNeedsExplicitSave) return;
+      if (completingStep || recoveryNeedsExplicitSave || !hasSelectionChanges()) return;
       clearTimeout(saveTimer);
       const body = JSON.stringify({selections, reviewed:false, ...boundaryBaselinePayload()});
       fetch(stitchedReviewUrl, {
@@ -2565,10 +2592,28 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
         headers:{'Content-Type':'application/json'}, body
       }).catch(() => {});
     };
-    document.addEventListener('visibilitychange', () => {
+    const onVisibilityChange = () => {
       if (document.visibilityState === 'hidden') saveOnHide();
-    });
-    window.addEventListener('pagehide', saveOnHide, {once:true});
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('pagehide', saveOnHide);
+    panel._stageAutoSaveIsDirty = hasSelectionChanges;
+    panel._stageAutoSaveFlush = () => {
+      clearTimeout(saveTimer);
+      if (!hasSelectionChanges()) return saveChain;
+      if (recoveryNeedsExplicitSave) {
+        return Promise.reject(new Error('Controleer de nieuwe afbeeldingsgrenzen en gebruik daarna de knop Nu opslaan.'));
+      }
+      return persistSelections();
+    };
+    panel._stageAutoSaveCleanup = () => {
+      clearTimeout(saveTimer);
+      panel._stageAutoSaveIsDirty = null;
+      panel._stageAutoSaveFlush = null;
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('pagehide', saveOnHide);
+      panel._stageAutoSaveCleanup = null;
+    };
 
     // De actieve selectie krijgt een hogere stapellaag dan alle andere
     // selecties. Bij samenvallende grenslijnen wordt daardoor altijd de
