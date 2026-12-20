@@ -783,7 +783,10 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await model.isVisible(), true, "Het antwoordmodel verschijnt pas na de klik");
     const answerSnippet = model.locator("img.answer-model-snippet");
     assert.equal(await answerSnippet.count(), 1, "Het antwoordmodel bestaat uitsluitend uit de gegenereerde snippet-afbeelding");
-    assert.match(await answerSnippet.getAttribute("src"), /cv-ha24t2-open-3\.jpg$/);
+    const answerSnippetUrl = new URL(await answerSnippet.getAttribute("src"), "http://127.0.0.1:8000");
+    assert.match(answerSnippetUrl.pathname, /cv-ha24t2-open-3\.jpg$/);
+    assert.equal(answerSnippetUrl.searchParams.get("v"), sourceDataset.dataVersion + "-2026-12-20-1",
+      "CV-snippets moeten bij een nieuwe dataset- of renderer-versie een nieuwe cache-URL krijgen.");
     await page.waitForFunction(() => {
       const image=document.querySelector('.question-item[data-question-id="havo-2024-t2-q03"] .answer-model-snippet');
       return Boolean(image && image.complete && image.naturalWidth>0);
@@ -799,7 +802,9 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await restoredOpen.locator("textarea[data-response]").inputValue(), "Mijn uitgewerkte antwoord.");
     assert.equal(await restoredOpen.locator(".answer-model").isVisible(), true,
       "Een eerder door de leerling geopend antwoordmodel blijft na verversen hersteld");
-    assert.match(await restoredOpen.locator(".answer-model-snippet").getAttribute("src"), /cv-ha24t2-open-3\.jpg$/);
+    const restoredSnippetUrl = new URL(await restoredOpen.locator(".answer-model-snippet").getAttribute("src"), "http://127.0.0.1:8000");
+    assert.match(restoredSnippetUrl.pathname, /cv-ha24t2-open-3\.jpg$/);
+    assert.equal(restoredSnippetUrl.searchParams.get("v"), sourceDataset.dataVersion + "-2026-12-20-1");
 
     // A one-line answer at the bottom of its source-page layout must not inherit
     // a large blank area from the remaining PDF page.
@@ -842,7 +847,10 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       const amendmentImages=amendedCard.locator(".answer-model-snippet");
       assert.equal(await amendmentImages.count(), 2,
         amendedQuestion.id+": hoofdantwoord en relevante CV-aanvulling moeten als afbeeldingen verschijnen");
-      assert.match(await amendmentImages.nth(1).getAttribute("src"), /-amendment\.jpg$/);
+      const amendmentSnippetUrl = new URL(await amendmentImages.nth(1).getAttribute("src"), "http://127.0.0.1:8000");
+      assert.match(amendmentSnippetUrl.pathname, /-amendment\.jpg$/);
+      assert.equal(amendmentSnippetUrl.searchParams.get("v"), sourceDataset.dataVersion + "-2026-12-20-1",
+        amendedQuestion.id + ": aanvullingssnippets moeten dezelfde cacheversie gebruiken.");
       await page.waitForFunction(questionId => {
         const card=document.querySelector('.question-item[data-question-id="'+questionId+'"]');
         const images=card?[...card.querySelectorAll(".answer-model-snippet")]:[];
