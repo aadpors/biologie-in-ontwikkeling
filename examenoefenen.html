@@ -229,9 +229,11 @@ let learnerPendingStorageFailed=false;
 function saveLearnerPending(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{learnerPendingStorageFailed=true;return false;}}
 
 const DATA_FILE = "exam-data/bioscope-examenoefenen.json";
+// Bump when scripts/render-published-cv-snippets.py changes snippet rendering.
+const SNIPPET_RENDER_VERSION = "2026-12-20-1";
 const $ = id => document.getElementById(id);
 const state = {
- allQuestions:[], allGroups:[], filteredGroups:[], currentIndex:0,
+ allQuestions:[], allGroups:[], filteredGroups:[], currentIndex:0, snippetVersion:"",
  answers:readStore("bioScopeExamAnswersV3"),
  scores:readStore("bioScopeExamScoresV3"),
  revealed:readStore("bioScopeExamRevealedV3")
@@ -396,13 +398,13 @@ function canRevealAnswerModel(q){
 function answerSnippetPath(q){
  const level=q.level==="havo"?"ha":"vw";
  const year=String(q.year).slice(-2);
- return "./exam-snippets/cv-"+level+year+"t"+q.period+"-open-"+Number(q.number)+".jpg";
+ return "./exam-snippets/cv-"+level+year+"t"+q.period+"-open-"+Number(q.number)+".jpg?v="+encodeURIComponent(state.snippetVersion||SNIPPET_RENDER_VERSION);
 }
 function hasAnswerAmendment(q){
  return /\baanvulling(?:\s*\([^)]*\))?\s*:/i.test(q.answerText||"")&&(q.sourceDocuments||[]).some(doc=>doc.type==="aanvulling_correctievoorschrift");
 }
 function answerAmendmentSnippetPath(q){
- return answerSnippetPath(q).replace(/\.jpg$/,"-amendment.jpg");
+ return answerSnippetPath(q).replace(/\.jpg(\?.*)?$/,"-amendment.jpg$1");
 }
 function answerModelMarkup(q){
  if(isOpenQuestion(q)){
@@ -631,6 +633,7 @@ async function loadDataset(){
   if(!response.ok)throw new Error("De nieuwe examendatabase kon niet worden geladen (HTTP "+response.status+").");
   const dataset=await response.json(),totals=dataset.totals||{};
   if(!dataset.dataVersion)throw new Error("De examendatabase mist een datasetversie.");
+  state.snippetVersion=String(dataset.dataVersion)+"-"+SNIPPET_RENDER_VERSION;
   if(!Array.isArray(dataset.exams)||!Array.isArray(dataset.questions)||!Array.isArray(dataset.contextGroups))throw new Error("De examendatabase heeft geen geldige gegevensstructuur.");
   if(totals.examCount!==dataset.exams.length||totals.questionCount!==dataset.questions.length||totals.contextGroupCount!==dataset.contextGroups.length)throw new Error("De totalen in de examendatabase komen niet overeen met de gegevens.");
   const fragmentTotal=dataset.contextGroups.reduce((sum,group)=>sum+(group.fragments||[]).length,0);
