@@ -229,6 +229,10 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     });
     assert.ok((await snippetZoomInputs.evaluateAll(inputs => inputs.map(input => input.value))).every(value => value === "200"),
       "Een wijziging van één zoomschuif moet direct alle schuiven in de context synchroniseren");
+    assert.ok(await firstGroup.locator(".snippet-caption [data-snippet-zoom]").count() > 0,
+      "De compacte zoombediening moet naast de link in het onderschrift staan");
+    assert.ok(await firstGroup.locator("[data-snippet-zoom-reset]").count() > 0,
+      "Bij iedere zoombediening moet een tekstuele resetactie beschikbaar zijn");
     const maxZoomLayouts = await firstGroup.locator("img[data-snippet-image]").evaluateAll(images =>
       images.map(image => ({
         frameWidth: image.closest("[data-snippet-viewport]")?.clientWidth || 0,
@@ -255,10 +259,13 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     const restoredZoomInputs = firstGroup.locator("[data-snippet-zoom]");
     assert.ok((await restoredZoomInputs.evaluateAll(inputs => inputs.map(input => input.value))).every(value => value === "200"),
       "Hetzelfde zoomniveau moet terugkomen bij terugkeer naar de eerdere context");
-    await restoredZoomInputs.first().evaluate(input => {
-      input.value = "100";
-      input.dispatchEvent(new Event("input", { bubbles: true }));
-    });
+    const resetZoomButton = firstGroup.locator(".snippet-caption [data-snippet-zoom-reset]").first();
+    assert.ok(await resetZoomButton.count() > 0, "De zoominstelling moet bij de afbeeldinglink een duidelijke resetactie tonen");
+    await resetZoomButton.click();
+    assert.ok((await firstGroup.locator("[data-snippet-zoom]").evaluateAll(inputs => inputs.map(input => input.value))).every(value => value === "100"),
+      "Zoom resetten moet alle schuiven terugzetten op Origineel");
+    assert.equal(await firstGroup.locator("[data-snippet-zoom]").first().evaluate(input => sessionStorage.getItem("bioscopeExamSnippetZoomV1")), "100",
+      "De reset moet ook de opgeslagen zoominstelling terugzetten");
 
     assert.equal(await firstQuestionImage.locator("xpath=..").getAttribute("href"), questionImageState.src);
     assert.equal(await firstGroup.locator(".question-fragment").first().locator("figcaption a").getAttribute("href"), questionImageState.src);
