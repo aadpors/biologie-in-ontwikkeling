@@ -96,6 +96,7 @@ assert.match(html,/const activationBefore=learnerActivationToken;if\(!await acti
 assert.match(html,/async function mergeGuestPracticeIntoLearner\(\)/);
 const guestMergeSource=html.slice(html.indexOf("async function mergeGuestPracticeIntoLearner"),html.indexOf("async function signInLearner"));
 assert.match(guestMergeSource,/queueLearnerFirstAttempt\(question\)/,"Scored guest questions must be recorded as first attempts when the guest profile is merged into a learner account");
+assert.match(guestMergeSource,/removeItem\("bioscopeLearnerGuestBackupV1"\)/,"After the guest data is safely queued to the learner account, its shared guest backup must be consumed so a second learner cannot inherit it");
 
 assert.match(html,/await signInLearner\(code,pin\);/);
 assert.match(html,/signInLearner\(code,pin,preserveGuest=false\)/);
