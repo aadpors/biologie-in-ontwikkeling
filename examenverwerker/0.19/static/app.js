@@ -2661,7 +2661,7 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
         stitchedReviewUrl,
         {method:'POST', headers:{'Content-Type':'application/json'},
           body:JSON.stringify({selections:snapshot, reviewed:false, ...boundaryBaselinePayload()})}
-      )).then(response => {
+      )).then(async response => {
         // De server leest de eerste tekstregel opnieuw uit de PDF op basis
         // van de actuele pixelgrenzen. Daardoor blijft de contextgroeptitel
         // ook correct wanneer de docent de boven- of ondergrens verplaatst.
