@@ -72,6 +72,8 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     await vwoQ4Card.locator('[data-choice-radio][value="C"]').check();
     assert.equal(await q4C.evaluate(option => option.classList.contains("is-correct") || option.classList.contains("is-incorrect")), false,
       "C blijft neutraal voordat de leerling op Kijk na klikt");
+    assert.equal(await q4C.evaluate(option => getComputedStyle(option).backgroundColor), "rgb(243, 245, 242)",
+      "Een geselecteerd maar nog niet nagekeken antwoord heeft een neutrale achtergrond");
     assert.equal(await q4E.evaluate(option => option.classList.contains("is-correct")), false,
       "Het juiste antwoord wordt niet voortijdig verklapt");
     await vwoQ4Card.locator("[data-check-answer]").click();
@@ -905,6 +907,9 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       "De antwoordknoppen bevatten uitsluitend letters A–F");
     assert.equal(await mcqCard.locator("[data-feedback]").count(), 0);
     const mcqData = sourceDataset.questions.find(question => question.id === mcqId);
+    const mcqCorrectLetters = Array.isArray(mcqData.correctAnswerLetters) && mcqCorrectLetters.length
+      ? mcqData.correctAnswerLetters : [mcqData.correctAnswerLetter].filter(Boolean);
+    assert.ok(mcqCorrectLetters.length, "De automatische MCQ-controle heeft een officiële antwoordsleutel");
     const mcqSelectedInput = mcqCard.locator('input[type="radio"][data-choice-radio]').first();
     const mcqSelectedLetter = await mcqSelectedInput.getAttribute("value");
     const mcqSelectedOption = mcqSelectedInput.locator("xpath=..");
@@ -913,11 +918,11 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       "De gekozen optie blijft neutraal tot controle");
     assert.equal(await mcqCard.locator("[data-check-answer]").isDisabled(), false);
     await mcqCard.locator("[data-check-answer]").click();
-    const selectedIsCorrect = mcqData.correctAnswerLetters.includes(mcqSelectedLetter);
+    const selectedIsCorrect = mcqCorrectLetters.includes(mcqSelectedLetter);
     assert.equal(await mcqSelectedOption.evaluate(option => option.classList.contains("is-correct")), selectedIsCorrect,
       "Na controle krijgt de gekozen optie de kleur die bij het nakijkresultaat hoort");
     assert.equal(await mcqSelectedOption.evaluate(option => option.classList.contains("is-incorrect")), !selectedIsCorrect);
-    assert.equal(await mcqCard.locator(".answer-option.is-correct").count(), mcqData.correctAnswerLetters.length,
+    assert.equal(await mcqCard.locator(".answer-option.is-correct").count(), mcqCorrectLetters.length,
       "Alle goede antwoorden worden groen gemarkeerd");
     await page.reload({ waitUntil: "domcontentloaded" });
     await waitForDataset();
@@ -930,7 +935,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     const restoredChoiceOption = restoredChoiceInput.locator("xpath=..");
     assert.equal(await restoredChoiceOption.evaluate(option => option.classList.contains("is-correct")), mcqData.correctAnswerLetters.includes(restoredChoice),
       "De beoordeelde kleurfeedback blijft na verversen behouden");
-    assert.equal(await restoredMcq.locator(".answer-option.is-correct").count(), mcqData.correctAnswerLetters.length);
+    assert.equal(await restoredMcq.locator(".answer-option.is-correct").count(), mcqCorrectLetters.length);
 
     const mcqWithoutExtractedOptions = await openQuestionById("havo-2026-t1-q41", "havo", 2026, 1);
     assert.equal(await mcqWithoutExtractedOptions.locator('input[data-choice-radio]').count(), 4,
