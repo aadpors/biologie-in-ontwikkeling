@@ -334,7 +334,7 @@ const publishedFiles = manifest.files
   .sort((a, b) => a.path.localeCompare(b.path));
 const publishedExamContent = sourceExams.map(publishedExamContentFor);
 const publishedFingerprint = createHash("sha256")
-  .update(JSON.stringify({ exams: publishedExamContent, files: publishedFiles, rubricSha: gitBlobSha(rubricText), programmeTaxonomySha: gitBlobSha(programmeTaxonomyText), contextTitlesSha: gitBlobSha(contextTitlesText) }))
+  .update(JSON.stringify({ exams: publishedExamContent, files: publishedFiles, rubricSha: gitBlobSha(rubricText), programmeTaxonomySha: gitBlobSha(programmeTaxonomyText), programmeRubricSha: gitBlobSha(programmeRubricText), contextTitlesSha: gitBlobSha(contextTitlesText) }))
   .digest("hex");
 
 const exams = [];
