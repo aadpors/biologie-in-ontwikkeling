@@ -97,6 +97,23 @@ for (const listedExam of rubric.exams) {
 // Published exam dossiers whose local rubric step is still pending or absent must
 // have a complete independent dual-programme rubric before the practice module is built.
 const listedExams = new Map(rubric.exams.map(exam => [exam.exam_key, exam]));
+const allPublishedExams = learning.exams.filter(exam =>
+  exam.steps?.publicatie?.status === "complete" &&
+  exam.steps?.publicatie?.evidence?.published === true
+);
+assert.equal(listedExams.size, allPublishedExams.length,
+  "Ieder volledig gepubliceerd examen moet één record in de programmarubricering hebben");
+for (const exam of allPublishedExams) {
+  const record = listedExams.get(exam.exam_key);
+  assert.ok(record, exam.exam_key + ": volledig gepubliceerd examen mist een rubriceringsrecord");
+  const sourceNumbers = (exam.steps?.antwoorden?.evidence?.questions || [])
+    .map(question => Number(question.question_number)).sort((a, b) => a - b);
+  const mappedNumbers = rubric.questions
+    .filter(question => question.exam_key === exam.exam_key)
+    .map(question => Number(question.question_number)).sort((a, b) => a - b);
+  assert.deepEqual(mappedNumbers, sourceNumbers,
+    exam.exam_key + ": niet alle bronvragen zijn gedekt door beide curricula");
+}
 const unresolvedRubricExams = learning.exams.filter(exam =>
   exam.steps?.publicatie?.status === "complete" &&
   exam.steps?.publicatie?.evidence?.published === true &&
