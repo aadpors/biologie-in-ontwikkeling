@@ -34,10 +34,15 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertLess(completion.index("await persistSelections(true);"),
                         completion.index("await api(`/api/exams/"))
 
-    def test_stale_fragment_recovery_parses_step_number_and_maps_step6(self):
+    def test_automatic_stage_recovery_parses_step_number_and_maps_source_steps(self):
         js = APP_JS.read_text(encoding="utf-8")
         self.assertIn(r"error.message.match(/heropen stap\s*(\d+)/i)", js)
+        self.assertIn("3: {key: 'opgaven_fragments'", js)
         self.assertIn("6: {key: 'uitwerk_fragments', label: 'stap 6 · fragmenten uitwerkbijlage'}", js)
+        self.assertIn("8: {key: 'cv_fragments'", js)
+        self.assertIn("10: {key: 'supplement_fragments'", js)
+        self.assertIn("if (!target) return;", js)
+        self.assertNotIn("recoveryMap[recoveryStep] || recoveryMap[3]", js)
 
     def test_open_workspace_auto_skips_missing_supplement_before_answers(self):
         js = APP_JS.read_text(encoding="utf-8")
@@ -95,27 +100,29 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("Herkenning niet gelukt:", block)
         self.assertIn("Voeg de alternatieven zo nodig handmatig toe.", block)
 
-    def test_answer_review_restore_tolerates_older_saved_records_without_supplement_field(self):
+    def test_answer_review_restore_preserves_legacy_text_but_not_stale_type_or_scores(self):
         backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
-        # Oude reviews kunnen het supplementveld missen; herstel moet .get() gebruiken.
-        # De backend voegt opgeslagen reviews per veld samen. Een ontbrekend
-        # veld in een oud record mag de actuele herkenning niet overschrijven.
+        # Historische antwoordtekst blijft intern beschikbaar, maar oude
+        # vraagtypen en maximumscores mogen de actuele bronherkenning niet overschrijven.
         self.assertIn('saved_question = saved[question["question_number"]]', backend)
+        self.assertIn('for key in ("answer_text", "reviewed"):', backend)
         self.assertIn('saved_value = saved_question.get(key)', backend)
-        self.assertIn('if saved_value is not None or current_value is None:', backend)
+        self.assertNotIn('for key in ("answer_kind", "answer_text", "cv_max_points"', backend)
 
-    def test_answer_review_sends_server_detected_scores_to_persistent_evidence(self):
-        # Stap 12 toont de herkende scores, maar de antwoordvelden zelf zijn
-        # niet bewerkbaar. De browser moet ze meesturen; de backend vult ze
-        # bovendien server-side aan zodat een oudere client ze niet verliest.
+    def test_automatic_answer_evidence_keeps_server_detected_scores(self):
+        # De browser stuurt geen antwoordtekst of verborgen scorevelden meer.
+        # De backend bewaart de actuele CV- en opgavenscore uit de serveranalyse.
         js = APP_JS.read_text(encoding="utf-8")
         backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
-        self.assertIn("cv_max_points:detected.cv_max_points", js)
-        self.assertIn("opgaven_max_points:detected.opgaven_max_points", js)
-        self.assertIn('detected_by_number = {', backend)
-        self.assertIn('"cv_max_points": (', backend)
-        self.assertIn('"opgaven_max_points": (', backend)
-        self.assertIn('else detected_by_number.get(item.get("question_number"), {}).get("cv_max_points")', backend)
+        start = backend.index('def complete_answers_automatically')
+        end = backend.index('@app.get("/api/rubricering/taxonomy")', start)
+        route = backend[start:end]
+        self.assertIn("/answers/automatic-complete", js)
+        self.assertNotIn("cv_max_points:detected.cv_max_points", js)
+        self.assertIn('"cv_max_points": item.get("cv_max_points")', route)
+        self.assertIn('"opgaven_max_points": item.get("opgaven_max_points")', route)
+        self.assertIn('STORE.save_step_draft_preserving_identical_complete(', route)
+        self.assertIn('complete_step(', route)
 
     def test_multi_exam_import_keeps_only_unprocessed_bundles_after_failure(self):
         # Elke afgeronde of bewust overgeslagen bundel verdwijnt meteen uit
@@ -909,11 +916,14 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("function bindStageAutoSave(panel, save, statusSelector, stepKey = null)", js)
         self.assertIn("if (stepKey) {", js)
         self.assertIn("await refreshWorkflowStepStatuses();", js)
-        for key in ("cv_aanvulling", "antwoorden", "relaties", "snippets", "stepKey", "opgaven_analyse"):
+        for key in ("cv_aanvulling", "relaties", "snippets", "stepKey", "opgaven_analyse"):
             self.assertRegex(
                 js,
                 r"bindStageAutoSave\([^;]*" + re.escape(key) + r"[^;]*\);",
             )
+        # Antwoordgegevens worden automatisch uit het goedgekeurde vraagtype
+        # en het actuele CV opgebouwd; hiervoor bestaat geen handmatige autosave.
+        self.assertIn("/answers/automatic-complete", js)
 
     def test_stitched_and_final_review_autosaves_refresh_the_workflow_sidebar(self):
         js = APP_JS.read_text(encoding="utf-8")
