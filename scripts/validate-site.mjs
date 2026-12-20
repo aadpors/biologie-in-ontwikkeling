@@ -37,6 +37,7 @@ for (const year of discoveredExamYears) {
 const sourceDataset = JSON.parse(fs.readFileSync('exam-data/bioscope-examenoefenen.json', 'utf8'));
 const sourceTotals = sourceDataset.totals || {};
 const officialContextTitles = JSON.parse(fs.readFileSync('scripts/exam-context-titles.json', 'utf8'));
+const programmeTaxonomy = JSON.parse(fs.readFileSync('examenverwerker/0.19/rubricering-taxonomy.json', 'utf8'));
 assert.equal(sourceDataset.schemaVersion, '1.0', 'Onbekende schema-versie van de oefendatabase');
 assert.equal(sourceDataset.source.branch, 'bouw/examenverwerker-0.19-voorzichtig', 'De oefendatabase moet uit de vaste Examenverwerker-synchronisatiebranch komen');
 assert.match(sourceDataset.source.commit || '', /^[0-9a-f]{40}$/i, 'De broncommit moet exact vastgelegd zijn');
@@ -68,15 +69,69 @@ for (const question of sourceDataset.questions) {
   assert.ok(question.questionImages[0].url.includes(sourceCommitPath),
     question.id + ': vraagafbeelding verwijst niet naar de vastgelegde broncommit');
   assert.ok(question.contextGroupId, question.id + ': contextgroep ontbreekt');
-  assert.ok(question.classification && question.classification.status === 'classified',
-    question.id + ': gepubliceerde vraag heeft geen volledige rubricering');
-  assert.ok(question.classification.theme && question.classification.concept && question.classification.end,
-    question.id + ': thema, concept of eindterm ontbreekt');
+  const classification = question.classification;
+  assert.ok(classification && ['classified', 'no_direct_match'].includes(classification.status),
+    question.id + ': gepubliceerde vraag heeft geen geldige rubriceringsbeslissing');
+  if (classification.status === 'classified') {
+    assert.ok(classification.theme && classification.concept && classification.end,
+      question.id + ': thema, concept of eindterm ontbreekt');
+  } else {
+    assert.equal(classification.source, 'dual-programme-ai-reviewed',
+      question.id + ': een expliciete niet-match moet uit de gecontroleerde dubbelrubricering komen');
+    assert.equal(classification.programmes?.current?.status, 'no_direct_match',
+      question.id + ': no_direct_match moet ook in het huidige examenprogramma zijn vastgelegd');
+    assert.ok(String(classification.programmes.current.reason || '').trim().length >= 20,
+      question.id + ': inhoudelijke CvTE-motivering voor no_direct_match ontbreekt');
+  }
   assert.ok([
     'teacher-reviewed', 'legacy-curated-rubric', 'historical-curated-rubric',
-    'reviewed-rubric-2023', 'existing-rubric-2024-2026'
-  ].includes(question.classification.source),
+    'reviewed-rubric-2023', 'existing-rubric-2024-2026', 'dual-programme-ai-reviewed'
+  ].includes(classification.source),
     question.id + ': rubricering heeft geen toegestane gecontroleerde herkomst');
+  if (classification.source === 'dual-programme-ai-reviewed') {
+    const frameworks = programmeTaxonomy.programmeFrameworks?.[question.level];
+    const programmes = classification.programmes || {};
+    assert.ok(frameworks?.current && frameworks?.from2029,
+      question.id + ': curriculumraamwerken ontbreken voor het examenniveau');
+    assert.equal(programmes.review_status === 'ai_reviewed' || programmes.review_status === 'teacher_reviewed', true,
+      question.id + ': dubbelrubricering heeft geen toegestane reviewstatus');
+    assert.equal(programmes.current?.framework_id, frameworks.current.id,
+      question.id + ': huidige rubricering verwijst naar de verkeerde CvTE-bron');
+    assert.equal(programmes.from2029?.framework_id, frameworks.from2029.id,
+      question.id + ': toekomstige rubricering verwijst naar de verkeerde SLO-bron');
+    assert.equal(programmes.current?.reviewed, true,
+      question.id + ': CvTE-koppeling is niet gecontroleerd');
+    assert.equal(programmes.from2029?.reviewed, true,
+      question.id + ': SLO-koppeling is niet gecontroleerd');
+    if (programmes.current.status === 'mapped') {
+      const term = frameworks.current.endterms.find(item => item.code === programmes.current.endterm_code);
+      assert.ok(term, question.id + ': onbekende CvTE-eindterm');
+      assert.equal(programmes.current.endterm, term.label,
+        question.id + ': CvTE-eindtermtekst wijkt af');
+      assert.ok(term.concepts?.includes(programmes.current.concept_code),
+        question.id + ': onbekend concept bij de CvTE-eindterm');
+    } else {
+      assert.equal(programmes.current.status, 'no_direct_match',
+        question.id + ': ongeldige status voor de CvTE-koppeling');
+      assert.ok(String(programmes.current.reason || '').trim().length >= 20,
+        question.id + ': CvTE-no-direct-match is onvoldoende gemotiveerd');
+    }
+    if (programmes.from2029.status === 'mapped') {
+      const term = frameworks.from2029.endterms.find(item => item.id === programmes.from2029.endterm_id);
+      assert.ok(term, question.id + ': onbekende SLO-eindterm');
+      assert.equal(programmes.from2029.endterm_label, term.label,
+        question.id + ': SLO-eindtermtekst wijkt af');
+      assert.equal(programmes.from2029.subdomain_code, term.subdomain_code,
+        question.id + ': SLO-subdomeincode wijkt af');
+      assert.equal(programmes.from2029.subdomain, term.subdomain,
+        question.id + ': SLO-subdomein wijkt af');
+    } else {
+      assert.equal(programmes.from2029.status, 'no_direct_match',
+        question.id + ': ongeldige status voor de SLO-koppeling');
+      assert.ok(String(programmes.from2029.reason || '').trim().length >= 20,
+        question.id + ': SLO-no-direct-match is onvoldoende gemotiveerd');
+    }
+  }
   if (question.correctAnswerLetter) {
     assert.ok(question.interactionType === 'meerkeuze' && /^[A-F]$/.test(question.correctAnswerLetter),
       question.id + ': automatische nakijking mag alleen een eenduidige antwoordletter gebruiken');
@@ -170,11 +225,27 @@ assert.equal(new Set(groupMembership).size, sourceDataset.questions.length, 'Een
 assert.deepEqual(new Set(groupMembership), new Set(sourceQuestionById.keys()), 'Niet alle vragen zijn in de contextgroepen opgenomen');
 
 const classifiedQuestions = sourceDataset.questions.filter(question => question.classification.status === 'classified');
-const unclassifiedQuestions = sourceDataset.questions.filter(question => question.classification.status !== 'classified');
-assert.equal(classifiedQuestions.length, sourceDataset.questions.length, 'Iedere gepubliceerde vraag moet gerubriceerd zijn');
+const noDirectMatchQuestions = sourceDataset.questions.filter(question => question.classification.status === 'no_direct_match');
+const unclassifiedQuestions = sourceDataset.questions.filter(question => !['classified', 'no_direct_match'].includes(question.classification.status));
+assert.equal(classifiedQuestions.length + noDirectMatchQuestions.length, sourceDataset.questions.length,
+  'Iedere gepubliceerde vraag moet een geldige rubriceringsbeslissing hebben');
 assert.equal(unclassifiedQuestions.length, 0, 'Een ongeclassificeerde vraag mag niet online worden gepubliceerd');
-assert.equal(sourceTotals.classifiedQuestionCount, classifiedQuestions.length, 'Het aantal rubriceringen in de totalen wijkt af');
+assert.equal(sourceTotals.classifiedQuestionCount, classifiedQuestions.length, 'Het aantal directe rubriceringen in de totalen wijkt af');
+assert.equal(sourceTotals.noDirectMatchQuestionCount ?? 0, noDirectMatchQuestions.length,
+  'Het aantal expliciete curriculum-niet-matches in de totalen wijkt af');
 assert.equal(sourceTotals.unclassifiedQuestionCount, unclassifiedQuestions.length, 'Het aantal ongeclassificeerde vragen in de totalen wijkt af');
+for (const question of noDirectMatchQuestions) {
+  const programmes = question.classification.programmes || {};
+  const decisions = [programmes.current, programmes.from2029].filter(Boolean);
+  assert.ok(decisions.some(decision => decision.status === 'no_direct_match'),
+    question.id + ': expliciete niet-match ontbreekt bij de curriculumkoppelingen');
+  for (const decision of decisions.filter(item => item.status === 'no_direct_match')) {
+    assert.ok(String(decision.reason || '').trim().length >= 20,
+      question.id + ': niet-match mist een inhoudelijke reden');
+    assert.ok(String(decision.rationale || '').trim().length >= 20,
+      question.id + ': niet-match mist een inhoudelijke vraagmotivering');
+  }
+}
 assert.equal(sourceTotals.questionImageCount, sourceDataset.questions.length, 'Niet iedere vraag heeft precies één afbeelding');
 assert.equal(sourceTotals.questionTypeMismatchCount,
   sourceDataset.questions.filter(question => question.classificationConflict).length,
