@@ -147,10 +147,26 @@ assert.equal(new Set(groupMembership).size, sourceDataset.questions.length, 'Een
 assert.deepEqual(new Set(groupMembership), new Set(sourceQuestionById.keys()), 'Niet alle vragen zijn in de contextgroepen opgenomen');
 
 const classifiedQuestions = sourceDataset.questions.filter(question => question.classification.status === 'classified');
-const unclassifiedQuestions = sourceDataset.questions.filter(question => question.classification.status !== 'classified');
-assert.equal(classifiedQuestions.length, sourceDataset.questions.length, 'Iedere gepubliceerde vraag moet gerubriceerd zijn');
+const noDirectMatchQuestions = sourceDataset.questions.filter(question => question.classification.status === 'no_direct_match');
+const unclassifiedQuestions = sourceDataset.questions.filter(question => question.classification.status === 'not_classified');
+assert.equal(classifiedQuestions.length + noDirectMatchQuestions.length, sourceDataset.questions.length,
+  'Iedere gepubliceerde vraag moet een geldige rubriceringsbeslissing hebben');
 assert.equal(unclassifiedQuestions.length, 0, 'Een ongeclassificeerde vraag mag niet online worden gepubliceerd');
-assert.equal(sourceTotals.classifiedQuestionCount, classifiedQuestions.length, 'Het aantal rubriceringen in de totalen wijkt af');
+for (const question of noDirectMatchQuestions) {
+  const programmes = question.classification.programmes || {};
+  const decisions = [programmes.current, programmes.from2029].filter(Boolean);
+  assert.ok(decisions.some(decision => decision.status === 'no_direct_match'),
+    'Een no_direct_match moet ten minste één expliciete curriculum-niet-match bevatten');
+  for (const decision of decisions.filter(item => item.status === 'no_direct_match')) {
+    assert.ok(String(decision.reason || '').trim().length >= 20,
+      'Een curriculum-niet-match moet inhoudelijk zijn gemotiveerd');
+    assert.ok(String(decision.rationale || '').trim().length >= 20,
+      'Een curriculum-niet-match moet een inhoudelijke vraaganalyse bevatten');
+  }
+}
+assert.equal(sourceTotals.classifiedQuestionCount, classifiedQuestions.length, 'Het aantal directe rubriceringen in de totalen wijkt af');
+assert.equal(sourceTotals.noDirectMatchQuestionCount ?? 0, noDirectMatchQuestions.length,
+  'Het aantal expliciete no_direct_match-beslissingen in de totalen wijkt af');
 assert.equal(sourceTotals.unclassifiedQuestionCount, unclassifiedQuestions.length, 'Het aantal ongeclassificeerde vragen in de totalen wijkt af');
 assert.equal(sourceTotals.questionImageCount, sourceDataset.questions.length, 'Niet iedere vraag heeft precies één afbeelding');
 assert.equal(sourceTotals.questionTypeMismatchCount,
