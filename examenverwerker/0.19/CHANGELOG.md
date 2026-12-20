@@ -7,6 +7,9 @@
 - Als de selectie wel is gewijzigd, blijft de stap open. De foutmelding noemt de stap, de status en waar mogelijk de toegevoegde, verwijderde, gewijzigde of vernummerde vraagstarts.
 - Bij een dergelijke 409 ververst de werkruimte de serverstatus en toont de diagnose boven de actuele workflowstap; een verouderd groen vinkje blijft zo niet misleidend staan.
 - Voeg regressietests toe voor veilige automatische herstelactie, het niet-herstellen van gewijzigde selecties, vraagnummers in de diagnose en de werkruimteverversing.
+- Vermeld bij gewijzigde vraagstarts ook het wijzigingstype en de oude/nieuwe paginanummers waar die betrouwbaar kunnen worden vastgesteld.
+- Geef bij het opslaan van vraagstarts expliciet terug of de stap nog concept/pending is of ongewijzigd goedgekeurd/complete bleef; een conceptopslag wordt niet als goedkeuring gepresenteerd.
+- Vernieuw de workflowstatus na echte autosave-wijzigingen in de vraagstarts, vraagfragmenten, vraaganalyse, antwoorden, CV-aanvulling, relaties, snippets en integrale eindcontrole. Een stap die door een wijziging opnieuw controle nodig heeft, verliest direct het groene vinkje.
 - Applicatieversie verhoogd naar 0.21.16.
 
 # Examenverwerker 0.21.15 — afgeronde stappen veilig bekijken en opslaan bij echte wijzigingen
