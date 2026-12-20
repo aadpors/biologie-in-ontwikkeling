@@ -47,7 +47,7 @@ export function filterExamGroups(groups, filters = {}) {
   return groups.map(group => {
     const context = group.context || {};
     const contextSearchText = normalizeSearchText([
-      context.title, context.description, group.level, group.year, group.period
+      context.title, context.description
     ].join(" "));
     const contextMatchesSearch = Boolean(search) && contextSearchText.includes(search);
     const questions = (group.questions || []).filter(question => {
