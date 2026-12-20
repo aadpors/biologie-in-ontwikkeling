@@ -740,6 +740,11 @@ async function loadDataset(){
   state.allQuestions=[...questionById.values()];
   state.allGroups=groups;
   const themes=unique(state.allQuestions.map(q=>q.classification.theme)).sort(sortNl);
+  const unclassifiedCount=state.allQuestions.filter(q=>{
+   const classification=q.classification||{};
+   return classification.status!=="classified"||!classification.theme;
+  }).length;
+  if(unclassifiedCount)themes.push("__unclassified__");
   fillSelect($("theme"),themes,"Alle thema's",undefined,{"__unclassified__":"Nog niet thematisch ingedeeld"});
   updateConceptOptions("");
   loadFilterState();
