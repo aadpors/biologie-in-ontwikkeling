@@ -1678,6 +1678,13 @@ async function renderFinalReviewStage() {
         const submittedSnapshot = finalReviewSnapshot();
         const saved = await save({draft: true});
         lastSavedFinalReviewSnapshot = submittedSnapshot;
+        try {
+          await refreshWorkflowStepStatuses();
+        } catch (refreshError) {
+          const status = $('#finalReviewSaveStatus');
+          if (status) status.textContent =
+            'Voortgang opgeslagen; status kon niet worden ververst: ' + refreshError.message;
+        }
         return saved;
       });
       return saveChain;
