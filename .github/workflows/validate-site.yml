@@ -14,6 +14,8 @@ on:
       - 'assets/site-analytics.js'
       - 'publicaties.json'
       - 'examenoefenen.html'
+      - 'scripts/exam-filter-utils.mjs'
+      - 'tests/exam-filter-utils.test.mjs'
       - 'scripts/render-published-cv-snippets.py'
       - 'tests/examenoefenen-browser-test.cjs'
       - 'toetsen.html'
@@ -101,6 +103,8 @@ jobs:
           filters: |
             exam:
               - 'examenoefenen.html'
+              - 'scripts/exam-filter-utils.mjs'
+              - 'tests/exam-filter-utils.test.mjs'
               - 'scripts/render-published-cv-snippets.py'
               - 'tests/examenoefenen-browser-test.cjs'
               - 'exam-mcq.json'
