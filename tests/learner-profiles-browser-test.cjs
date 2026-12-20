@@ -249,6 +249,12 @@ export function createClient() {
       return globalThis.__bioscopeMockProgress.get(firstLearner.id).get(questionId)?.answer?.response;
     }, { questionId });
     assert.equal(retriedAnswer, offlineAnswer, "The pending answer must upload automatically after the online event without requiring another reload");
+    const immutableFirstAttemptAfterRetry = await page.evaluate(({ questionId }) => {
+      const firstLearner = [...globalThis.__bioscopeMockProfiles.values()].find(user => user.email === "abcd234567@learners.bioscope.invalid");
+      return globalThis.__bioscopeMockFirstAttempts.get(firstLearner.id).get(questionId);
+    }, { questionId });
+    assert.equal(Number(immutableFirstAttemptAfterRetry.earned_points), Number(firstAttemptSnapshot.earned_points),
+      "Later edits and offline retries must never replace the first scored attempt");
 
     // Simulate Supabase invalidating a learner session outside the page's
     // explicit logout button (for example after refresh-token rejection).
