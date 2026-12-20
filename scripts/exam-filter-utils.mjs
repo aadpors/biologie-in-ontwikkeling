@@ -52,7 +52,11 @@ export function filterExamGroups(groups, filters = {}) {
     const contextMatchesSearch = Boolean(search) && contextSearchText.includes(search);
     const questions = (group.questions || []).filter(question => {
       if (!matchesQuestion(question, filters)) return false;
-      return !search || contextMatchesSearch || questionSearchText(question).includes(search);
+      if (!search || contextMatchesSearch) return true;
+      // A numeric search is a question number, not a substring of the exam ID
+      // (e.g. "2" must not match the year 2024 in every question ID).
+      if (/^\\d+$/.test(search)) return String(question.number) === search;
+      return questionSearchText(question).includes(search);
     });
     if (!questions.length) return null;
 
