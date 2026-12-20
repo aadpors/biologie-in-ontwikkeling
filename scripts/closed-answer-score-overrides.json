@@ -1,0 +1,306 @@
+{
+  "schemaVersion": "1.0",
+  "description": "Reviewed score maps for closed questions whose per-item CV answers are captured in the dataset but whose score table is not present in the extracted answer text. Maps are based on the official CvTE score pattern in the corresponding correction-scheme snippet/PDF; new questions must be reviewed and added explicitly.",
+  "questions": {
+    "havo-2023-t1-q36": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "havo-2023-t1-q43": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "havo-2023-t1-q44": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "havo-2023-t2-q21": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "havo-2023-t2-q40": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "vwo-2021-t2-q04": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "vwo-2021-t2-q07": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "vwo-2021-t2-q10": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "vwo-2021-t2-q32": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "vwo-2021-t2-q38": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "vwo-2021-t2-q39": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "vwo-2023-t1-q05": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "vwo-2023-t1-q09": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "vwo-2023-t1-q10": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "vwo-2023-t1-q16": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "vwo-2023-t1-q29": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "vwo-2023-t1-q33": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "vwo-2023-t2-q03": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "vwo-2023-t2-q06": {
+      "itemCount": 4,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "vwo-2023-t2-q07": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "vwo-2023-t2-q25": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "vwo-2023-t2-q29": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    },
+    "vwo-2023-t2-q35": {
+      "itemCount": 3,
+      "maxPoints": 2,
+      "scoreMap": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source": "official-cv-snippet-reviewed",
+      "reviewed": true,
+      "evidence": "Official correction-scheme snippet / CV score table"
+    }
+  }
+}
