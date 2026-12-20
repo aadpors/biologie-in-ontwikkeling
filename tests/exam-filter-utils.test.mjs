@@ -16,7 +16,13 @@ const groups = [{
     {id:"ctx-1",questionNumbers:[1],imageUrl:"context-1.png"},
     {id:"ctx-2",questionNumbers:[2],imageUrl:"context-2.png"}
   ]},
-  questions
+  questions:questions.slice(0,2)
+},{
+  id:"exam-context-2",examId:"vwo-2025-t2",level:"vwo",year:2025,period:2,
+  context:{title:"DNA en erfelijkheid",description:"Een VWO-context",fragments:[
+    {id:"ctx-3",questionNumbers:[3],imageUrl:"context-3.png"}
+  ]},
+  questions:questions.slice(2)
 }];
 
 test("level, year, period and interaction type filters combine at question level",()=>{
