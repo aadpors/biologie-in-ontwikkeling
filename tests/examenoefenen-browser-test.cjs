@@ -398,11 +398,16 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await partialRows[0].locator("[data-row-feedback]").innerText(), "Niet correct");
     const partialModelButton = partialClosedQuestion.locator("[data-show-model]");
     assert.equal(await partialModelButton.isDisabled(), false);
+    await partialModelButton.click();
+    assert.equal(await partialClosedQuestion.locator(".answer-model").isVisible(), true);
     await partialRows[0].locator('[data-closed-choice][value="' + partialQuestionData.closedAnswerCorrectOptions[0] + '"]').check();
     assert.equal(await partialClosedQuestion.locator("[data-feedback]").isVisible(), false, "Een wijziging heft de vorige beoordeling op");
     assert.equal(await partialModelButton.isDisabled(), true, "Het antwoordmodel wordt weer vergrendeld na een antwoordwijziging");
+    assert.equal(await partialClosedQuestion.locator(".answer-model").isVisible(), false, "Een eerder geopend antwoordmodel blijft verborgen tot de volgende controle");
+    assert.match(await partialModelButton.innerText(), /Toon antwoordmodel/);
     await partialClosedQuestion.locator("[data-check-answer]").click();
     assert.match(await partialClosedQuestion.locator("[data-feedback]").innerText(), /4 van 4 onderdelen correct · 2 van 2 punten/);
+    assert.equal(await partialClosedQuestion.locator(".answer-model").isVisible(), false, "Na opnieuw nakijken verschijnt het antwoordmodel niet vanzelf opnieuw");
 
     // The three VWO 2023 t1 closed-answer forms are preserved from the original question images.
     await page.locator("#resetFilters").click();
