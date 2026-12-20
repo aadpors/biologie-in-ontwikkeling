@@ -47,6 +47,64 @@ class StorageTests(unittest.TestCase):
             # Het maken van een back-up wijzigt of sluit de actieve Store niet.
             self.assertEqual(store.get_exam("backup-exam")["title"], "Biologie havo 2026")
 
+    def test_library_list_exposes_confirmed_and_import_metadata_for_filters(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Store(Path(tmp))
+            suggested_document = {
+                "filename": "vw-1018-a-26-2-o.pdf",
+                "relative_path": "exams/confirmed/sources/vw-1018-a-26-2-o.pdf",
+                "sha256": "a" * 64,
+                "metadata": {
+                    "subject": "biologie",
+                    "level": "vwo",
+                    "year": 2026,
+                    "period": 2,
+                    "document_type": "opgaven",
+                },
+                "page_count": 12,
+            }
+            store.create_exam("confirmed", "vw-1018-a-26-2", [suggested_document])
+            store.confirm_metadata("confirmed", {
+                "subject": "biologie",
+                "level": "vwo",
+                "year": 2026,
+                "period": 2,
+                "document_types": {"vw-1018-a-26-2-o.pdf": "opgaven"},
+            })
+
+            draft_document = {
+                **suggested_document,
+                "filename": "ha-1025-a-25-1-o.pdf",
+                "relative_path": "exams/draft/sources/ha-1025-a-25-1-o.pdf",
+                "sha256": "b" * 64,
+                "metadata": {
+                    "subject": "biologie",
+                    "level": "havo",
+                    "year": 2025,
+                    "period": 1,
+                    "document_type": "opgaven",
+                },
+            }
+            store.create_exam("draft", "ha-1025-a-25-1", [draft_document])
+            store.save_step_draft("draft", "metadata_draft", {
+                "subject": "biologie",
+                "level": "havo",
+                "year": 2025,
+                "period": 1,
+            })
+
+            listed = {item["id"]: item for item in store.list_exams()}
+            self.assertEqual(
+                (listed["confirmed"]["level"], listed["confirmed"]["year"], listed["confirmed"]["period"]),
+                ("vwo", 2026, 2),
+            )
+            self.assertEqual(
+                (listed["draft"]["level"], listed["draft"]["year"], listed["draft"]["period"]),
+                ("havo", 2025, 1),
+            )
+            self.assertEqual(listed["confirmed"]["metadata"]["subject"], "biologie")
+            self.assertEqual(listed["draft"]["metadata"]["level"], "havo")
+
     def test_existing_database_gets_publication_columns_without_data_loss(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

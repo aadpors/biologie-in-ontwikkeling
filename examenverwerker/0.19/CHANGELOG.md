@@ -1,3 +1,15 @@
+# Examenverwerker 0.21.22 — bibliotheekfilters hersteld
+
+## 0.21.22 — filters op opgeslagen examenmetadata
+
+- Geef de bibliotheek-API de gestructureerde vak-, niveau-, jaar- en tijdvakmetadata mee, in plaats van alleen de verkorte examenaam.
+- Gebruik bevestigde metadata als bron van waarheid, daarna een metadataconcept en anders alleen overeenstemmende documentmetadata-suggesties.
+- Laat de bibliotheekfilters ook werken met compacte officiële examencodes zoals `vw-1018-a-26-2` en `ha-1025-a-25-1`, als terugval voor oudere dossiers.
+- Laat zoeken ook matchen op examencode, niveau, jaar, tijdvak en publicatiestatus.
+- Koppel selectiefilters aan het `change`-event, zodat de selectie direct opnieuw wordt toegepast.
+- Voeg regressietests toe voor bevestigde metadata, niet-bevestigde imports en de browserfiltering.
+- Applicatieversie verhoogd naar 0.21.22.
+
 # Examenverwerker 0.21.21 — automatische controles en betrouwbaardere contextkoppen
 
 ## 0.21.21 — antwoordvorm en vervolgcontroles zonder dubbel handwerk

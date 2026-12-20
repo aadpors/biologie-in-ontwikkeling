@@ -1,8 +1,12 @@
-# Examenverwerker 0.21.21 — automatische controles en contextkoppeling
+# Examenverwerker 0.21.22 — bibliotheekfilters hersteld
 
 De Examenverwerker is de lokale werkplek voor het zorgvuldig verwerken van biologische centrale examens. Je importeert examen-PDF's, controleert vraagstarts en fragmenten, koppelt contexten, controleert vraagtypen, verwerkt correctievoorschriften en errata en voert automatische integriteits- en eindcontroles uit.
 
 **Curriculumrubricering is geen stap meer in de Examenverwerker.** De app installeert of start geen Ollama en downloadt geen lokaal AI-model. Na afronding publiceert de Examenverwerker het gecontroleerde examendossier uitsluitend naar de vaste GitHub-synchronisatiebranch. ChatGPT verzorgt daarna de inhoudelijke rubricering van alle vragen aan zowel de actuele CvTE-syllabus als het toekomstige SLO-programma en neemt de gevalideerde vragen vervolgens op in de live BioScope-oefenmodule.
+
+## Bibliotheekfilters (0.21.22)
+
+De examenbibliotheek filtert op de opgeslagen metadata voor niveau, jaar en tijdvak; de verkorte officiële examencode is daarvoor niet langer de primaire bron. Bevestigde metadata gaat voor, gevolgd door expliciet opgeslagen conceptmetadata. Bij een nog niet bevestigde import worden documentmetadata-suggesties gebruikt wanneer die voor de PDF's overeenstemmen. Compacte oudere titels zoals `vw-1018-a-26-2` en `ha-1025-a-25-1` worden daarnaast herkend als terugval. Zo blijven ook zoeken en de filters voor publicatiestatus bruikbaar voor oudere dossiers.
 
 ## Automatische antwoordkoppeling en vervolgcontroles (0.21.21)
 

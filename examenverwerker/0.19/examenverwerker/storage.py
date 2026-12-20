@@ -443,9 +443,89 @@ class Store:
         }
 
     def list_exams(self):
+        """Geef bibliotheekrecords inclusief gestructureerde filtermetadata terug.
+
+        De zichtbare titel is bij officiële examens vaak een verkorte code
+        (bijvoorbeeld 'vw-1018-a-26-2') en is daarom geen betrouwbare bron
+        voor niveau, jaar of tijdvak. Gebruik eerst bevestigde metadata,
+        daarna een eventueel opgeslagen metadataconcept en ten slotte de
+        consistente suggesties bij de bronbestanden. Zo werken filters ook
+        voor oudere titels en nog niet bevestigde imports.
+        """
         with self.connection() as db:
-            rows = db.execute("SELECT id,title,confirmed,published,published_at,created_at FROM exams ORDER BY created_at DESC").fetchall()
-        return [dict(row) for row in rows]
+            rows = db.execute(
+                """
+                SELECT
+                    e.id, e.title, e.metadata_json, e.confirmed, e.published,
+                    e.published_at, e.created_at,
+                    draft.evidence_json AS metadata_draft_json
+                FROM exams AS e
+                LEFT JOIN steps AS draft
+                    ON draft.exam_id = e.id AND draft.step_key = 'metadata_draft'
+                ORDER BY e.created_at DESC
+                """
+            ).fetchall()
+            document_rows = db.execute(
+                "SELECT exam_id, metadata_json FROM documents ORDER BY id"
+            ).fetchall()
+
+        documents_by_exam: dict[str, list[dict[str, Any]]] = {}
+        for document in document_rows:
+            try:
+                document_metadata = json.loads(document["metadata_json"] or "{}")
+            except (TypeError, ValueError):
+                document_metadata = {}
+            if isinstance(document_metadata, dict):
+                documents_by_exam.setdefault(document["exam_id"], []).append(document_metadata)
+
+        result = []
+        filter_fields = ("subject", "level", "year", "period")
+        for row in rows:
+            try:
+                confirmed_metadata = json.loads(row["metadata_json"] or "{}")
+            except (TypeError, ValueError):
+                confirmed_metadata = {}
+            try:
+                draft_metadata = json.loads(row["metadata_draft_json"] or "{}")
+            except (TypeError, ValueError):
+                draft_metadata = {}
+
+            if not isinstance(confirmed_metadata, dict):
+                confirmed_metadata = {}
+            if not isinstance(draft_metadata, dict):
+                draft_metadata = {}
+
+            document_metadata = documents_by_exam.get(row["id"], [])
+
+            def metadata_value(field: str):
+                # Bevestigde keuzes zijn leidend; daarna volgen expliciete
+                # conceptkeuzes. Suggesties uit meerdere PDF's worden alleen
+                # gebruikt als ze onderling overeenstemmen.
+                for source in (confirmed_metadata, draft_metadata):
+                    value = source.get(field)
+                    if value not in (None, ""):
+                        return value
+
+                suggestions = [
+                    source.get(field)
+                    for source in document_metadata
+                    if source.get(field) not in (None, "")
+                ]
+                if not suggestions:
+                    return None
+                unique = {str(value).strip().casefold() for value in suggestions}
+                return suggestions[0] if len(unique) == 1 else None
+
+            metadata = {field: metadata_value(field) for field in filter_fields}
+            item = {
+                key: row[key]
+                for key in ("id", "title", "confirmed", "published", "published_at", "created_at")
+            }
+            item.update(metadata)
+            item["metadata"] = metadata
+            result.append(item)
+
+        return result
 
     def confirm_metadata(self, exam_id: str, metadata: dict) -> bool:
         """Bevestig metadata en geef terug of de goedgekeurde inhoud veranderde."""
