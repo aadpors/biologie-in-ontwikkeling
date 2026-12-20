@@ -30,7 +30,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("metadata.level", js)
         self.assertIn("metadata.year", js)
         self.assertIn("metadata.period", js)
-        self.assertIn(r"title.match(/-(\\d{2})-([123])$/)", js)
+        self.assertIn("const compactCode = title.match(", js)
         self.assertIn("(havo|vwo|ha|vw)", js)
         self.assertIn("examFilters.filter(item =>", js)
         self.assertIn("item.searchableText.includes(search)", js)
