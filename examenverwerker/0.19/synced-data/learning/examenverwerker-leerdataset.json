@@ -4,7 +4,7 @@
   "exam_count": 22,
   "reviewed_exam_count": 22,
   "holdout_candidate_count": 0,
-  "feedback_record_count": 309,
+  "feedback_record_count": 310,
   "exams": [
     {
       "exam_key": "02bc2c7b77e88f1a4a02",
@@ -119211,14 +119211,62 @@
             "detector_version": "0.18",
             "reviewed_all_pages": true
           }
+        },
+        "uitwerk_fragments": {
+          "status": "pending"
+        },
+        "uitwerk_starts": {
+          "status": "complete",
+          "evidence": {
+            "candidates": [
+              {
+                "id": "p1-q5-1",
+                "question_number": 5,
+                "page_index": 0,
+                "text": "5",
+                "pdf_bbox": [
+                  70.86,
+                  181.56,
+                  91.3,
+                  194.95
+                ],
+                "preview_bbox": [
+                  95.71,
+                  245.17,
+                  123.32,
+                  263.25
+                ],
+                "font_size": 10.02,
+                "accepted": true,
+                "source": "automatic",
+                "sequence_warning": false,
+                "duplicate_number": false,
+                "learning_score_adjustment": 0,
+                "learning_evidence": [],
+                "learning_active": false,
+                "learning_suspect": false,
+                "learning_review_hint": null,
+                "learning_examples": 0,
+                "learning_exams": 0
+              }
+            ],
+            "accepted_count": 1,
+            "rejected_count": 0,
+            "duplicate_question_numbers": [],
+            "reviewed": true,
+            "document_sha256": "14b4adb8489b755e61f55e42e2a71775994eddd4a339f634a8653a7511ba4d1e",
+            "detector_version": "0.18",
+            "reviewed_all_pages": true
+          }
         }
       },
-      "reviewed_step_count": 4,
+      "reviewed_step_count": 5,
       "reviewed_steps": [
         "erratum",
         "opgaven_analyse",
         "opgaven_fragments",
-        "opgaven_starts"
+        "opgaven_starts",
+        "uitwerk_starts"
       ],
       "training_eligible": true,
       "holdout_candidate": false
@@ -543505,6 +543553,37 @@
       },
       "record_key": "1ecec97e9fa2742a5d25",
       "reviewed_at": "2026-12-20 16:02:05",
+      "revision": 1
+    },
+    {
+      "exam_key": "436031b0d5fff7fee7e3",
+      "stage": "question_starts:uitwerkbijlage",
+      "source_sha256": "14b4adb8489b755e61f55e42e2a71775994eddd4a339f634a8653a7511ba4d1e",
+      "automatic": {
+        "candidate_count": 1
+      },
+      "accepted": {
+        "examples": [
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.1",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 5,
+            "source": "automatic"
+          }
+        ]
+      },
+      "summary": {
+        "labelled_examples": 1,
+        "reviewed_by_user": true
+      },
+      "record_key": "64bfa9d38031a54ee450",
+      "reviewed_at": "2026-12-20 19:00:17",
       "revision": 1
     },
     {
