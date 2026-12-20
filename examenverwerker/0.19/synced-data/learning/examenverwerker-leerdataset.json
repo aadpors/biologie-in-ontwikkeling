@@ -4,7 +4,7 @@
   "exam_count": 21,
   "reviewed_exam_count": 21,
   "holdout_candidate_count": 0,
-  "feedback_record_count": 295,
+  "feedback_record_count": 296,
   "exams": [
     {
       "exam_key": "02bc2c7b77e88f1a4a02",
@@ -248951,7 +248951,213 @@
           "status": "pending"
         },
         "relaties": {
-          "status": "pending"
+          "status": "complete",
+          "evidence": {
+            "questions": [
+              {
+                "question_number": 1,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 2,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 3,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 4,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 5,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 6,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 7,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 8,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 9,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 10,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 11,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 12,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 13,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 14,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 15,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 16,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 17,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 18,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 19,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 20,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 21,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 22,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 23,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 24,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 25,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 26,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 27,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 28,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 29,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 30,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 31,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 32,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 33,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 34,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 35,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 36,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 37,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 38,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 39,
+                "reviewed": true,
+                "note": ""
+              }
+            ],
+            "reviewed_count": 39,
+            "reviewed_all_questions": true,
+            "missing_cv": [],
+            "extra_cv": [],
+            "score_mismatches": [],
+            "unverified_scores": [],
+            "reviewed": true
+          }
         },
         "rubricering": {
           "status": "complete",
@@ -249313,7 +249519,7 @@
           }
         }
       },
-      "reviewed_step_count": 12,
+      "reviewed_step_count": 13,
       "reviewed_steps": [
         "antwoorden",
         "cv_aanvulling",
@@ -249322,6 +249528,7 @@
         "opgaven_analyse",
         "opgaven_fragments",
         "opgaven_starts",
+        "relaties",
         "rubricering",
         "supplement_fragments",
         "supplement_starts",
@@ -697260,6 +697467,529 @@
       "record_key": "41a24b2513dc8232e17f",
       "reviewed_at": "2026-12-02 21:11:39",
       "revision": 1
+    },
+    {
+      "exam_key": "7f26bfa4f9c0d327c232",
+      "stage": "question_starts:correctievoorschrift",
+      "source_sha256": "135a3674e99d65227a123c4b1a85f71fc2da9d62a9084474c63bc4a5caeaa768",
+      "automatic": {
+        "candidate_count": 42
+      },
+      "accepted": {
+        "examples": [
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 1,
+            "source": "automatic"
+          },
+          {
+            "accepted": false,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.2",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 3,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 4,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 5,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "top",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 6,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 7,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 8,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 9,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 10,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 11,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "bottom",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 12,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "top",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 13,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 14,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 15,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 16,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 17,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "top",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 18,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 19,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 20,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 21,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 22,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 23,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "top",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 24,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 25,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 26,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 27,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 28,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 29,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "top",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 30,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 31,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 32,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 33,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 34,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 35,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 36,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "top",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 37,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 38,
+            "source": "automatic"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "standalone_number",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "no"
+            },
+            "question_number": 39,
+            "source": "automatic"
+          },
+          {
+            "accepted": false,
+            "features": {
+              "form": "manual",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "small",
+              "duplicate": "no"
+            },
+            "question_number": 3,
+            "source": "manual"
+          },
+          {
+            "accepted": false,
+            "features": {
+              "form": "manual",
+              "x_band": "0.15",
+              "y_zone": "bottom",
+              "font_band": "small",
+              "duplicate": "no"
+            },
+            "question_number": 4,
+            "source": "manual"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "manual",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "small",
+              "duplicate": "no"
+            },
+            "question_number": 2,
+            "source": "manual"
+          },
+          {
+            "accepted": true,
+            "features": {
+              "form": "manual",
+              "x_band": "0.15",
+              "y_zone": "body",
+              "font_band": "small",
+              "duplicate": "no"
+            },
+            "question_number": 3,
+            "source": "manual"
+          }
+        ]
+      },
+      "summary": {
+        "labelled_examples": 42,
+        "reviewed_by_user": true
+      },
+      "record_key": "b07f0a7a7f87e17d545a",
+      "reviewed_at": "2026-12-20 12:56:14",
+      "revision": 2
     },
     {
       "exam_key": "7f26bfa4f9c0d327c232",
