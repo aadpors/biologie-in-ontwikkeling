@@ -267,6 +267,64 @@ class IntegratedReviewTests(unittest.TestCase):
         self.assertEqual([item["question_number"] for item in result.json()["candidates"]], [1])
         self.assertEqual(result.json()["pages"][0]["candidate_count"], 0)
 
+    def test_question_start_review_response_reflects_pending_and_complete_database_state(self):
+        """Een conceptreview wordt nooit als goedgekeurd gerapporteerd."""
+        exam_id = self.create_exam()
+        starts = self.client.get(
+            f"/api/exams/{exam_id}/document-question-starts/correctievoorschrift"
+        )
+        self.assertEqual(starts.status_code, 200, starts.text)
+        original_candidates = starts.json()["candidates"]
+        self.assertTrue(original_candidates)
+
+        # Eerste opslag: concept. De UI mag dit nog niet groen weergeven.
+        draft = self.client.post(
+            f"/api/exams/{exam_id}/document-question-starts/correctievoorschrift/review",
+            json={"candidates": original_candidates},
+        )
+        self.assertEqual(draft.status_code, 200, draft.text)
+        self.assertFalse(draft.json()["complete"])
+        self.assertEqual(draft.json()["step_status"], "pending")
+        self.assertEqual(
+            self.client.get(f"/api/exams/{exam_id}").json()["steps"]["cv_starts"]["status"],
+            "pending",
+        )
+
+        # Pas na expliciete goedkeuring wordt exact dezelfde selectie groen.
+        approved_evidence = {
+            **draft.json()["review"],
+            "reviewed_all_pages": True,
+        }
+        main.STORE.complete_step(exam_id, "cv_starts", approved_evidence)
+        unchanged = self.client.post(
+            f"/api/exams/{exam_id}/document-question-starts/correctievoorschrift/review",
+            json={"candidates": original_candidates},
+        )
+        self.assertEqual(unchanged.status_code, 200, unchanged.text)
+        self.assertTrue(unchanged.json()["complete"])
+        self.assertEqual(unchanged.json()["step_status"], "complete")
+        self.assertEqual(
+            self.client.get(f"/api/exams/{exam_id}").json()["steps"]["cv_starts"]["status"],
+            "complete",
+        )
+
+        # Een echte correctie trekt de groene status direct weer in.
+        changed_candidates = [
+            {**item, "question_number": 2}
+            for item in original_candidates
+        ]
+        changed = self.client.post(
+            f"/api/exams/{exam_id}/document-question-starts/correctievoorschrift/review",
+            json={"candidates": changed_candidates},
+        )
+        self.assertEqual(changed.status_code, 200, changed.text)
+        self.assertFalse(changed.json()["complete"])
+        self.assertEqual(changed.json()["step_status"], "pending")
+        self.assertEqual(
+            self.client.get(f"/api/exams/{exam_id}").json()["steps"]["cv_starts"]["status"],
+            "pending",
+        )
+
     def test_answer_endpoint_reads_cv_fragment_and_relations_allow_partial_workbook(self):
         exam_id = self.create_exam()
         for doc_type, step in [("opgaven", "opgaven_starts"), ("uitwerkbijlage", "uitwerk_starts"), ("correctievoorschrift", "cv_starts")]:
