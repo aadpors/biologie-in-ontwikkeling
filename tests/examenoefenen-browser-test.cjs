@@ -907,7 +907,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       "De antwoordknoppen bevatten uitsluitend letters A–F");
     assert.equal(await mcqCard.locator("[data-feedback]").count(), 0);
     const mcqData = sourceDataset.questions.find(question => question.id === mcqId);
-    const mcqCorrectLetters = Array.isArray(mcqData.correctAnswerLetters) && mcqCorrectLetters.length
+    const mcqCorrectLetters = Array.isArray(mcqData.correctAnswerLetters) && mcqData.correctAnswerLetters.length
       ? mcqData.correctAnswerLetters : [mcqData.correctAnswerLetter].filter(Boolean);
     assert.ok(mcqCorrectLetters.length, "De automatische MCQ-controle heeft een officiële antwoordsleutel");
     const mcqSelectedInput = mcqCard.locator('input[type="radio"][data-choice-radio]').first();
