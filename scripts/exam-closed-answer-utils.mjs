@@ -170,10 +170,10 @@ export function resolveClosedAnswerGrading({
     scoreSource = "explicit-cv-score-criteria";
   } else if (maxPoints === 2 && itemCount === 3) {
     scoreMap = [0, 0, 1, 2];
-    scoreSource = "standard-pattern-verified-against-cvte-keys";
+    scoreSource = "standard-pattern-verified-against-legacy-keys";
   } else if (maxPoints === 2 && itemCount === 4) {
     scoreMap = [0, 0, 0, 1, 2];
-    scoreSource = "standard-pattern-verified-against-cvte-keys";
+    scoreSource = "standard-pattern-verified-against-legacy-keys";
   } else {
     throw new Error(questionId + ": geen gecontroleerde scoreverdeling beschikbaar.");
   }
