@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "app_version": "0.21.17",
-  "updated_at_utc": "2026-12-20T20:10:04.604+00:00",
-  "event_count_retained": 102,
+  "updated_at_utc": "2026-12-20T20:10:28.814+00:00",
+  "event_count_retained": 105,
   "latest_event": {
-    "timestamp_utc": "2026-12-20T20:10:04.604+00:00",
+    "timestamp_utc": "2026-12-20T20:10:28.814+00:00",
     "app_version": "0.21.17",
     "method": "POST",
-    "stage": "question-analysis",
+    "stage": "steps",
     "http_status": 200,
-    "duration_ms": 10018,
+    "duration_ms": 17,
     "outcome": "success"
   },
   "error_count_retained": 0,
@@ -21,7 +21,7 @@
   "workflow": {
     "erratum": "complete",
     "metadata": "complete",
-    "opgaven_analyse": "pending",
+    "opgaven_analyse": "complete",
     "opgaven_fragments": "complete",
     "opgaven_starts": "complete"
   }

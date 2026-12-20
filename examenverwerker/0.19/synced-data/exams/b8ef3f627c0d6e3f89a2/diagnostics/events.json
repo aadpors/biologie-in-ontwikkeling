@@ -916,5 +916,32 @@
     "http_status": 200,
     "duration_ms": 10018,
     "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-20T20:10:17.278+00:00",
+    "app_version": "0.21.17",
+    "method": "POST",
+    "stage": "question-analysis",
+    "http_status": 200,
+    "duration_ms": 12583,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-20T20:10:28.693+00:00",
+    "app_version": "0.21.17",
+    "method": "POST",
+    "stage": "question-analysis",
+    "http_status": 200,
+    "duration_ms": 11323,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-20T20:10:28.814+00:00",
+    "app_version": "0.21.17",
+    "method": "POST",
+    "stage": "steps",
+    "http_status": 200,
+    "duration_ms": 17,
+    "outcome": "success"
   }
 ]
