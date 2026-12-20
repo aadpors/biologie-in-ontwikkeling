@@ -409,6 +409,39 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.match(await partialClosedQuestion.locator("[data-feedback]").innerText(), /4 van 4 onderdelen correct · 2 van 2 punten/);
     assert.equal(await partialClosedQuestion.locator(".answer-model").isVisible(), false, "Na opnieuw nakijken verschijnt het antwoordmodel niet vanzelf opnieuw");
 
+    // A reveal flag saved by the previous version must not bypass the new explicit check.
+    const staleRevealId = "havo-2024-t1-q08";
+    await page.evaluate(questionId => {
+      const revealed = JSON.parse(localStorage.getItem("bioScopeExamRevealedV3") || "{}");
+      revealed[questionId] = true;
+      localStorage.setItem("bioScopeExamRevealedV3", JSON.stringify(revealed));
+      const answers = JSON.parse(localStorage.getItem("bioScopeExamAnswersV3") || "{}");
+      delete answers[questionId];
+      localStorage.setItem("bioScopeExamAnswersV3", JSON.stringify(answers));
+    }, staleRevealId);
+    await page.reload({waitUntil:"domcontentloaded"});
+    await waitForDataset();
+    const staleRevealCard = await openQuestionById(staleRevealId, "havo", 2024, 1);
+    const staleRevealButton = staleRevealCard.locator("[data-show-model]");
+    assert.equal(await staleRevealButton.isDisabled(), true, "Een oude antwoordmodelstatus mag zonder nieuwe beoordeling niet openstaan");
+    assert.match(await staleRevealButton.innerText(), /Toon antwoordmodel/);
+    assert.equal(await staleRevealCard.locator(".answer-model").isVisible(), false);
+    assert.equal(await page.evaluate(id => JSON.parse(localStorage.getItem("bioScopeExamRevealedV3") || "{}")[id] || false, staleRevealId), false,
+      "Een oude opgeslagen reveal-status wordt bij het openen van de vraag opgeschoond");
+    const staleRevealData = sourceDataset.questions.find(question => question.id === staleRevealId);
+    const staleRevealRows = await staleRevealCard.locator("[data-closed-response]").all();
+    assert.equal(staleRevealRows.length, staleRevealData.closedAnswerCorrectOptions.length);
+    for (let index = 0; index < staleRevealRows.length; index++) {
+      await staleRevealRows[index].locator('[data-closed-choice][value="' + staleRevealData.closedAnswerCorrectOptions[index] + '"]').check();
+    }
+    await staleRevealCard.locator("[data-check-answer]").click();
+    assert.equal(await staleRevealCard.locator("[data-feedback]").isVisible(), true);
+    assert.equal(await staleRevealCard.locator(".answer-model").isVisible(), false,
+      "Een oude opgeslagen status mag het antwoordmodel niet automatisch openen na de nieuwe beoordeling");
+    await staleRevealButton.click();
+    assert.equal(await staleRevealCard.locator(".answer-model").isVisible(), true,
+      "Het antwoordmodel blijft na de beoordeling afzonderlijk te openen");
+
     // The three VWO 2023 t1 closed-answer forms are preserved from the original question images.
     await page.locator("#resetFilters").click();
     await page.locator("#level").selectOption("vwo");
