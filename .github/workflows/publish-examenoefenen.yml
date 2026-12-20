@@ -7,6 +7,8 @@ on:
       - bouw/examenverwerker-0.19-voorzichtig
     paths:
       - 'exam-data/bioscope-examenoefenen.json'
+      - 'examenoefenen.html'
+      - 'scripts/render-published-cv-snippets.py'
       - 'examenverwerker/0.19/synced-data/**'
       - 'scripts/exam-context-titles.json'
       - 'scripts/build-examenoefenen-data.mjs'
@@ -17,13 +19,22 @@ on:
       - 'scripts/exam-correct-answer-utils.mjs'
       - 'scripts/exam-rubricering.json'
       - '.github/workflows/publish-examenoefenen.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'examenoefenen.html'
+      - 'scripts/render-published-cv-snippets.py'
+      - 'scripts/build-examenoefenen-data.mjs'
+      - 'tests/examenoefenen-browser-test.cjs'
+      - '.github/workflows/publish-examenoefenen.yml'
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
 
 concurrency:
-  group: publish-examenoefenen-main
-  cancel-in-progress: false
+  group: publish-examenoefenen-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: write
@@ -37,8 +48,9 @@ jobs:
       - name: Check out the current BioScope main branch
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event.pull_request.head.sha || 'main' }}
           path: website
+          fetch-depth: 2
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Check out the Examenverwerker synchronization snapshot
@@ -68,17 +80,37 @@ jobs:
           if [ -f exam-data/bioscope-examenoefenen.json ]; then
             STORED="$(node -e "const d=require('./exam-data/bioscope-examenoefenen.json'); process.stdout.write(d.source?.publishedFingerprint || '')")"
           fi
+          CODE_CHANGED=false
+          DATASET_CHANGED=false
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            # This PR validates the answer-model UI and snippet renderer against the
+            # currently published dataset; it must not try to publish unrelated
+            # newly synced but not yet fully rubricated examinations.
+            CODE_CHANGED=true
+          elif [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ] && [ -n "\${GITHUB_EVENT_BEFORE:-}" ]; then
+            CHANGED_PATHS="$(git diff --name-only "$GITHUB_EVENT_BEFORE" "$GITHUB_SHA")"
+            if [ -n "$CHANGED_PATHS" ] && ! printf '%s\n' "$CHANGED_PATHS" | grep -Ev '^(examenoefenen\.html|scripts/render-published-cv-snippets\.py|tests/examenoefenen-browser-test\.cjs|\.github/workflows/publish-examenoefenen\.yml)$' | grep -q .; then
+              CODE_CHANGED=true
+              # For a code-only deployment, use the already-published, reviewed
+              # dataset. Source data changes are picked up by the regular publisher.
+            elif [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
+              DATASET_CHANGED=true
+            fi
+          elif [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
+            DATASET_CHANGED=true
+          fi
           echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
-          if [ "$CURRENT" = "$STORED" ] && [ -n "$STORED" ]; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "Geen nieuw of gewijzigd gepubliceerd examen; publicatie overgeslagen."
-          else
+          echo "dataset_changed=$DATASET_CHANGED" >> "$GITHUB_OUTPUT"
+          if [ "$DATASET_CHANGED" = "true" ] || [ "$CODE_CHANGED" = "true" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "Nieuwe of gewijzigde gepubliceerde examendata gevonden."
+            echo "Nieuwe examendata of gewijzigde antwoordmodelweergave gevonden."
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Geen nieuw examen of relevante codewijziging; publicatie overgeslagen."
           fi
 
       - name: Build the normalized exam practice dataset
-        if: steps.detect.outputs.changed == 'true'
+        if: steps.detect.outputs.dataset_changed == 'true'
         working-directory: website
         env:
           EXAM_DATA_SOURCE_BRANCH: bouw/examenverwerker-0.19-voorzichtig
@@ -86,6 +118,24 @@ jobs:
           node scripts/build-examenoefenen-data.mjs \
             ../examenverwerker-source/examenverwerker/0.19/synced-data \
             "${{ steps.detect.outputs.source_sha }}" \
+            exam-data/bioscope-examenoefenen.json
+
+      - name: Set up Python for official answer-model snippets
+        if: steps.detect.outputs.changed == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the official PDF snippet renderer
+        if: steps.detect.outputs.changed == 'true'
+        run: pip install PyMuPDF
+
+      - name: Render answer-model snippets for eligible open questions
+        if: steps.detect.outputs.changed == 'true'
+        working-directory: website
+        run: |
+          python scripts/render-published-cv-snippets.py \
+            ../examenverwerker-source/examenverwerker/0.19/synced-data \
             exam-data/bioscope-examenoefenen.json
 
       - name: Validate the complete website and exam dataset
@@ -132,7 +182,7 @@ jobs:
           retention-days: 7
 
       - name: Commit and publish the validated exam dataset to main
-        if: steps.detect.outputs.changed == 'true'
+        if: steps.detect.outputs.changed == 'true' && github.event_name != 'pull_request'
         working-directory: website
         env:
           SOURCE_SHA: ${{ steps.detect.outputs.source_sha }}
@@ -140,7 +190,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add exam-data/bioscope-examenoefenen.json
+          git add exam-data/bioscope-examenoefenen.json exam-snippets/
           if git diff --cached --quiet; then
             echo "Dataset is al actueel; geen commit nodig."
             exit 0

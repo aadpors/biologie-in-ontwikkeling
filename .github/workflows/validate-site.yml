@@ -14,6 +14,8 @@ on:
       - 'assets/site-analytics.js'
       - 'publicaties.json'
       - 'examenoefenen.html'
+      - 'scripts/render-published-cv-snippets.py'
+      - 'tests/examenoefenen-browser-test.cjs'
       - 'toetsen.html'
       - 'exam-mcq.json'
       - 'exam-open.json'
@@ -92,6 +94,8 @@ jobs:
           filters: |
             exam:
               - 'examenoefenen.html'
+              - 'scripts/render-published-cv-snippets.py'
+              - 'tests/examenoefenen-browser-test.cjs'
               - 'exam-mcq.json'
               - 'exam-open.json'
               - 'exam-contexts.json'
@@ -136,6 +140,14 @@ jobs:
               - 'tests/learner-profiles-supabase-e2e.mjs'
               - 'tests/learner-profiles-edge-functions-e2e.mjs'
             exam_processing:
+              - 'exam-data/bioscope-examenoefenen.json'
+              - 'scripts/build-examenoefenen-data.mjs'
+              - 'scripts/exam-correct-answer-utils.mjs'
+              - 'scripts/exam-interaction-type-utils.mjs'
+              - 'scripts/exam-publish-content.mjs'
+              - 'scripts/exam-rubricering.json'
+              - 'scripts/exam-context-titles.json'
+              - 'tests/exam-correct-answer-utils.test.mjs'
               - 'examens/**'
               # Examenverwerker-bronbestanden voeden de genormaliseerde v13-dataset;
               # de legacy snippet-herbouw hieronder leest uitsluitend uit examens/**.
@@ -298,6 +310,7 @@ jobs:
           ref: bouw/examenverwerker-0.19-voorzichtig
           path: examenverwerker-source
       - name: Build exam practice data from currently published local exams
+        if: github.event_name != 'pull_request' || needs.changes.outputs.exam_processing == 'true'
         run: |
           SOURCE_SHA=$(git -C examenverwerker-source rev-parse HEAD)
           EXAM_DATA_VERSION="$(date -u +%Y%m%d)-${SOURCE_SHA:0:7}" \
@@ -328,6 +341,17 @@ jobs:
       - name: Audit official marking criteria for binary questions
         if: needs.changes.outputs.exam_processing == 'true'
         run: python scripts/extract-binary-cv-text.py
+      - name: Set up Python for published answer-model snippets
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PDF renderer for published answer-model snippets
+        run: python -m pip install --disable-pip-version-check PyMuPDF
+      - name: Render snippets for every eligible published open question
+        run: |
+          python scripts/render-published-cv-snippets.py \
+            examenverwerker-source/examenverwerker/0.19/synced-data \
+            exam-data/bioscope-examenoefenen.json
       - name: Serve the exact PR website
         run: |
           python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/exam-site.log 2>&1 &
