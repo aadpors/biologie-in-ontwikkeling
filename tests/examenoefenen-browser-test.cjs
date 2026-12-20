@@ -383,7 +383,10 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     await page.locator("#resetFilters").click();
     const unclassifiedOption = await page.locator("#theme option").evaluateAll(options =>
       options.some(option => option.value === "__unclassified__"));
-    assert.equal(unclassifiedOption, false, "Er zijn geen ongeclassificeerde vragen meer; de filteroptie mag daarom ontbreken");
+    const hasUnclassifiedOrNoDirectMatch = sourceDataset.questions.some(question =>
+      question.classification.status !== "classified" || !question.classification.theme);
+    assert.equal(unclassifiedOption, hasUnclassifiedOrNoDirectMatch,
+      "De filteroptie moet beschikbaar zijn wanneer expliciete niet-matches of ongeclassificeerde vragen bestaan");
     const classificationTotals = await page.evaluate(async () => {
       const response = await fetch("exam-data/bioscope-examenoefenen.json");
       return (await response.json()).totals;
