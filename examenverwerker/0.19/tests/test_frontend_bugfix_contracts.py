@@ -916,14 +916,15 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("function bindStageAutoSave(panel, save, statusSelector, stepKey = null)", js)
         self.assertIn("if (stepKey) {", js)
         self.assertIn("await refreshWorkflowStepStatuses();", js)
-        for key in ("cv_aanvulling", "relaties", "snippets", "stepKey", "opgaven_analyse"):
+        for key in ("cv_aanvulling", "relaties", "stepKey", "opgaven_analyse"):
             self.assertRegex(
                 js,
                 r"bindStageAutoSave\([^;]*" + re.escape(key) + r"[^;]*\);",
             )
-        # Antwoordgegevens worden automatisch uit het goedgekeurde vraagtype
-        # en het actuele CV opgebouwd; hiervoor bestaat geen handmatige autosave.
+        # Antwoorden en snippets worden zonder handmatige conceptreview afgerond.
         self.assertIn("/answers/automatic-complete", js)
+        self.assertIn("/snippets/review", js)
+        self.assertIn("/steps/snippets/complete", js)
 
     def test_stitched_and_final_review_autosaves_refresh_the_workflow_sidebar(self):
         js = APP_JS.read_text(encoding="utf-8")
