@@ -484,7 +484,7 @@ function renderQuestion(q,index){
     let answerActions="";
     if(isClosed&&structuredClosed&&Array.isArray(q.closedAnswerCorrectOptions)&&Array.isArray(q.closedAnswerScoreMap)){
      const revealLabel=state.revealed[q.id]&&canRevealAnswerModel(q)?"Verberg antwoordmodel":"Toon antwoordmodel";
-     answerActions='<div class="answer-actions"><button type="button" class="primary" data-check-answer '+(canCheckAnswer(q)?"":"disabled")+'>'Kijk na</button><button type="button" class="show-model" data-show-model '+(canRevealAnswerModel(q)?"":"disabled")+'>'+revealLabel+'</button><span class="answer-hint">Vul alle onderdelen in. Je antwoorden worden pas beoordeeld nadat je op Kijk na klikt.</span></div><div class="answer-feedback" data-feedback hidden></div>';
+     answerActions='<div class="answer-actions"><button type="button" class="primary" data-check-answer '+(canCheckAnswer(q)?"":"disabled")+' >Kijk na</button><button type="button" class="show-model" data-show-model '+(canRevealAnswerModel(q)?"":"disabled")+'>'+revealLabel+'</button><span class="answer-hint">Vul alle onderdelen in. Je antwoorden worden pas beoordeeld nadat je op Kijk na klikt.</span></div><div class="answer-feedback" data-feedback hidden></div>';
     }else{
      answerActions='<div class="answer-actions"><button type="button" class="show-model" data-show-model '+(canRevealAnswerModel(q)?"":"disabled")+'>'+(state.revealed[q.id]?"Verberg antwoordmodel":"Toon antwoordmodel")+'</button><span class="answer-hint">'+(isClosed?"Vul je antwoord in voordat je het antwoordmodel opent.":"Vul je antwoord in en klik daarna op Toon antwoordmodel.")+'</span></div>';
     }
