@@ -748,16 +748,19 @@ class FrontendBugfixContractTests(unittest.TestCase):
 
     def test_completed_step_inspection_does_not_reopen_step_until_actual_edit(self):
         js = APP_JS.read_text(encoding="utf-8")
-        start = js.index("function renderWorkspace()")
+        list_start = js.index("function renderWorkflowStepList()")
+        list_end = js.index("function renderWorkspace()", list_start)
+        workflow_list = js[list_start:list_end]
+        start = list_end
         end = js.index("\nfunction renderMetadataStage()", start)
         workspace = js[start:end]
         self.assertIn("state.inspectStepKey", workspace)
-        self.assertIn("data-inspect-step", workspace)
-        self.assertIn("returnToCurrentWorkflowStep", workspace)
-        self.assertIn("Afgeronde stap bekijken:", workspace)
-        self.assertNotIn("/steps/${key}/reopen", workspace)
+        self.assertIn("data-inspect-step", workflow_list)
+        self.assertIn("returnToCurrentWorkflowStep", workflow_list)
+        self.assertIn("Afgerond · klik om te bekijken", workflow_list)
+        self.assertNotIn("/steps/${key}/reopen", workspace + workflow_list)
         self.assertIn("activeStep?.key === 'opgaven_starts'", workspace)
-        self.assertIn("panel?._stageAutoSaveIsDirty?.()", workspace)
+        self.assertIn("panel?._stageAutoSaveIsDirty?.()", workflow_list)
 
     def test_metadata_inspection_skips_unchanged_draft_saves(self):
         js = APP_JS.read_text(encoding="utf-8")
@@ -789,7 +792,8 @@ class FrontendBugfixContractTests(unittest.TestCase):
         end = js.index("async function renderStitchedOpgavenStage", start)
         stage = js[start:end]
         self.assertIn("const hasUnsavedStartChanges = () => startReviewSnapshot() !== lastSavedStartSnapshot;", stage)
-        self.assertIn("if (!hasUnsavedStartChanges()) return startSaveChain;", stage)
+        self.assertIn("if (!hasUnsavedStartChanges()) {", stage)
+        self.assertIn("saved || lastSavedStartResponse || saveReview()", stage)
         self.assertIn("panel._stageAutoSaveIsDirty = hasUnsavedStartChanges;", stage)
         self.assertIn("panel._stageAutoSaveCleanup = () =>", stage)
 
