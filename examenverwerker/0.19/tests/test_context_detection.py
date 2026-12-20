@@ -267,6 +267,34 @@ class ContextDetectionTests(unittest.TestCase):
             by_id["context-after-q5-continuation"]["context_group_id"],
         )
 
+    def test_context_group_metadata_is_preserved_separately_from_fragment_range(self):
+        from examenverwerker.context_detection import preserve_context_group_metadata
+
+        selection = {
+            "id": "context-fragment-2",
+            "type": "context",
+            "question_numbers": [4, 5],
+            "context_group_id": "context-fragment-1",
+            "context_group_question_numbers": [3, 4, 5, 6],
+        }
+        metadata = preserve_context_group_metadata(selection)
+        self.assertEqual(metadata["context_group_id"], "context-fragment-1")
+        self.assertEqual(metadata["context_group_question_numbers"], [3, 4, 5, 6])
+        self.assertEqual(selection["question_numbers"], [4, 5],
+                         "De lokale fragmentkoppeling mag niet worden overschreven door het groepsbereik")
+
+    def test_invalid_context_group_metadata_is_not_saved(self):
+        from examenverwerker.context_detection import preserve_context_group_metadata
+
+        self.assertEqual(preserve_context_group_metadata({
+            "context_group_id": "context-a",
+            "context_group_question_numbers": [1, "2", 3],
+        }), {})
+        self.assertEqual(preserve_context_group_metadata({
+            "context_group_id": "",
+            "context_group_question_numbers": [1, 2],
+        }), {})
+
     def test_context_review_requires_all_contexts_and_valid_question_range(self):
         payload = {"contexts":[{"id":"context-p1","from_question":1,"to_question":3,"reviewed":True}]}
         result = validate_context_review(payload, {"context-p1"}, {1,2,3,4})
