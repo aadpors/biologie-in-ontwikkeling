@@ -1,0 +1,188 @@
+const NUMBER_WORDS = new Map([
+  ["een", 1], ["twee", 2], ["drie", 3], ["vier", 4], ["vijf", 5],
+  ["zes", 6], ["zeven", 7], ["acht", 8], ["negen", 9], ["tien", 10]
+]);
+
+function normalizeText(value) {
+  return String(value ?? "")
+    .toLocaleLowerCase("nl")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+function answerMatchesOption(answerText, optionText) {
+  const answer = normalizeText(String(answerText).split("/")[0]).split(" ").filter(Boolean);
+  const option = normalizeText(optionText).split(" ").filter(Boolean);
+  if (!answer.length || answer.length > option.length) return false;
+  return answer.every((word, index) => {
+    const candidate = option[index];
+    return word === candidate || word === candidate.replace(/e$/, "") ||
+      word.replace(/e$/, "") === candidate;
+  });
+}
+
+function parseAnswerRows(answerText, itemCount) {
+  const lines = String(answerText ?? "").split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  const numbered = [];
+  for (const line of lines) {
+    const match = line.match(/^(\d{1,2})\s*(?:[.):]\s*|\s+)(.+?)\s*$/);
+    if (!match) continue;
+    const index = Number(match[1]);
+    if (index >= 1 && index <= itemCount) numbered.push({index, label: "", answer: match[2].trim()});
+  }
+  if (numbered.length) {
+    const byIndex = new Map(numbered.map(row => [row.index, row]));
+    if (numbered.length !== itemCount || byIndex.size !== itemCount) {
+      throw new Error("Antwoordsleutel bevat niet precies één antwoordregel per gesloten onderdeel.");
+    }
+    return {
+      rows: Array.from({length: itemCount}, (_, index) => byIndex.get(index + 1)),
+      labels: []
+    };
+  }
+
+  const labelled = [];
+  for (const line of lines) {
+    const match = line.match(/^([^:]{1,50}):\s*(.+?)\s*$/);
+    if (!match || /^(aanvulling|toelichting|opmerking|let op)$/i.test(match[1].trim())) continue;
+    labelled.push({index: labelled.length + 1, label: match[1].trim(), answer: match[2].trim()});
+  }
+  if (labelled.length !== itemCount) {
+    throw new Error("Antwoordsleutel bevat geen herkenbare nummering of labelreeks voor alle gesloten onderdelen.");
+  }
+  return {rows: labelled, labels: labelled.map(row => row.label)};
+}
+
+function resolveCorrectOptions(answerRows, options, questionId) {
+  return answerRows.map((row, index) => {
+    const matches = options.filter(option => answerMatchesOption(row.answer, option));
+    if (matches.length !== 1) {
+      throw new Error(questionId + ": antwoord onderdeel " + (index + 1) +
+        " kan niet eenduidig worden gekoppeld aan de antwoordvorm (" + row.answer + ").");
+    }
+    return matches[0];
+  });
+}
+
+function numberFromDutch(value) {
+  const token = normalizeText(value).replace(/\s+(?:nummers?|onderdelen?)$/i, "").trim();
+  if (/^\d+$/.test(token)) return Number(token);
+  return NUMBER_WORDS.get(token) ?? null;
+}
+
+function parseExplicitScoreMap(answerText, itemCount, maxPoints, questionId) {
+  const map = Array(itemCount + 1).fill(null);
+  let ruleCount = 0;
+  for (const line of String(answerText ?? "").split(/\r?\n/)) {
+    const match = line.trim().match(/^indien\s+(.+?)\s+correct\s+(\d+)\s*$/i);
+    if (!match) continue;
+    ruleCount++;
+    const condition = match[1].trim();
+    const points = Number(match[2]);
+    if (!Number.isInteger(points) || points < 0 || points > maxPoints) {
+      throw new Error(questionId + ": ongeldige score in de CV-scoreverdeling.");
+    }
+    const lessThan = condition.match(/^minder\s+dan\s+(.+?)(?:\s+nummers?)?$/i);
+    if (lessThan) {
+      const threshold = numberFromDutch(lessThan[1]);
+      if (!Number.isInteger(threshold)) throw new Error(questionId + ": onbekende grens in CV-scoreverdeling.");
+      for (let count = 0; count < threshold && count <= itemCount; count++) map[count] = points;
+      continue;
+    }
+    const values = condition.replace(/\s+nummers?$/i, "").split(/\s+of\s+/i);
+    for (const value of values) {
+      const count = numberFromDutch(value);
+      if (!Number.isInteger(count) || count < 0 || count > itemCount) {
+        throw new Error(questionId + ": onbekend aantal in CV-scoreverdeling (" + value + ").");
+      }
+      map[count] = points;
+    }
+  }
+  if (!ruleCount) return null;
+  if (map.some(value => !Number.isInteger(value))) {
+    throw new Error(questionId + ": CV-scoreverdeling dekt niet ieder mogelijk aantal correcte onderdelen.");
+  }
+  if (map[itemCount] !== maxPoints) {
+    throw new Error(questionId + ": volledig correct antwoord levert niet de maximumscore op.");
+  }
+  return map;
+}
+
+function validateScoreMap(map, itemCount, maxPoints, questionId) {
+  if (!Array.isArray(map) || map.length !== itemCount + 1 ||
+      map.some(value => !Number.isInteger(value) || value < 0 || value > maxPoints) ||
+      map[itemCount] !== maxPoints) {
+    throw new Error(questionId + ": ongeldige officiële scoreverdeling voor de gesloten vraag.");
+  }
+  return [...map];
+}
+
+/**
+ * Resolve a closed-question key from its official CV answer text, checking
+ * historical binary keys against the current answer text where one exists.
+ * The 3-/4-part fallback is the score pattern confirmed by the historical
+ * CvTE-key set; explicit CV rules always take precedence.
+ */
+export function resolveClosedAnswerGrading({
+  questionId, answerText, answerForm, itemCount, maxPoints, legacyKey = null
+}) {
+  if (!questionId || !Number.isInteger(itemCount) || itemCount < 1 ||
+      !Number.isInteger(maxPoints) || maxPoints < 1) {
+    throw new Error("Gesloten vraag mist een geldig ID, onderdeelnummer of maximumscore.");
+  }
+  const options = String(answerForm ?? "").split(/\s+\/\s+/).map(value => value.trim()).filter(Boolean);
+  if (options.length < 2) throw new Error(questionId + ": gesloten antwoordvorm bevat onvoldoende opties.");
+
+  const parsed = parseAnswerRows(answerText, itemCount);
+  const parsedCorrect = resolveCorrectOptions(parsed.rows, options, questionId);
+  let correctOptions = parsedCorrect;
+  let keySource = "official-cv-answer-text";
+
+  if (legacyKey) {
+    if (options.length !== 2 || !Array.isArray(legacyKey.correct) ||
+        legacyKey.correct.length !== itemCount ||
+        !legacyKey.correct.every(value => value === "left" || value === "right")) {
+      throw new Error(questionId + ": historische antwoordsleutel past niet bij de huidige gesloten antwoordvorm.");
+    }
+    const legacyCorrect = legacyKey.correct.map(value => options[value === "left" ? 0 : 1]);
+    if (JSON.stringify(legacyCorrect) !== JSON.stringify(parsedCorrect)) {
+      throw new Error(questionId + ": historische CV-antwoordsleutel wijkt af van de actuele antwoordtekst.");
+    }
+    correctOptions = legacyCorrect;
+    keySource = "cvte-historical-binary-key";
+  }
+
+  const explicitScoreMap = parseExplicitScoreMap(answerText, itemCount, maxPoints, questionId);
+  let scoreMap;
+  let scoreSource;
+  if (legacyKey) {
+    scoreMap = validateScoreMap(legacyKey.scoreMap, itemCount, maxPoints, questionId);
+    if (explicitScoreMap && JSON.stringify(explicitScoreMap) !== JSON.stringify(scoreMap)) {
+      throw new Error(questionId + ": historische scoreverdeling wijkt af van expliciete CV-scorecriteria.");
+    }
+    scoreSource = "cvte-historical-binary-key";
+  } else if (explicitScoreMap) {
+    scoreMap = explicitScoreMap;
+    scoreSource = "explicit-cv-score-criteria";
+  } else if (maxPoints === 2 && itemCount === 3) {
+    scoreMap = [0, 0, 1, 2];
+    scoreSource = "standard-pattern-verified-against-cvte-keys";
+  } else if (maxPoints === 2 && itemCount === 4) {
+    scoreMap = [0, 0, 0, 1, 2];
+    scoreSource = "standard-pattern-verified-against-cvte-keys";
+  } else {
+    throw new Error(questionId + ": geen gecontroleerde scoreverdeling beschikbaar.");
+  }
+
+  return {
+    correctOptions,
+    scoreMap,
+    itemLabels: parsed.labels,
+    keySource,
+    scoreSource
+  };
+}
