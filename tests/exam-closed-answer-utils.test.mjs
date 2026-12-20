@@ -86,14 +86,14 @@ test("retains named item labels for closed questions whose CV uses names", () =>
 test("requires an explicit or reviewed CV score map when the CV text contains no score rules", () => {
   assert.throws(() => resolveClosedAnswerGrading({
     questionId: "new-question-without-score-review",
-    answerText: "1. juist\\n2. onjuist\\n3. juist",
+    answerText: "1. juist\n2. onjuist\n3. juist",
     answerForm: "juist / onjuist",
     itemCount: 3,
     maxPoints: 2
   }), /geen gecontroleerde scoreverdeling/);
   const reviewed = resolveClosedAnswerGrading({
     questionId: "reviewed-question",
-    answerText: "1. juist\\n2. onjuist\\n3. juist",
+    answerText: "1. juist\n2. onjuist\n3. juist",
     answerForm: "juist / onjuist",
     itemCount: 3,
     maxPoints: 2,
