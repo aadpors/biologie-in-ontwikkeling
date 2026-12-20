@@ -2733,6 +2733,10 @@ def _load_document_fragments(exam_id: str, document_type: str):
             sorted({item["question_number"] for item in changed_details})
             if baseline is not None else []
         )
+        if baseline is not None and not changed_numbers:
+            changed_numbers = changed_question_start_numbers(
+                baseline, starts_step.get("evidence", {})
+            )
         document_label = {
             "opgaven": "opgavenboekje",
             "uitwerkbijlage": "uitwerkbijlage",
