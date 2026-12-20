@@ -752,6 +752,16 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("top/bottom blijven", main)
 
 
+    def test_context_group_titles_prefer_explicit_group_metadata(self):
+        main = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        start = main.index("def _context_group_titles_for_selections")
+        end = main.index("def _nearest_white_row", start)
+        logic = main[start:end]
+        self.assertIn("explicit_groups", logic)
+        self.assertIn("context_group_id", logic)
+        self.assertIn("legacy_items", logic)
+        self.assertIn("overlapkoppeling", logic)
+
     def test_completed_step_inspection_does_not_reopen_step_until_actual_edit(self):
         js = APP_JS.read_text(encoding="utf-8")
         list_start = js.index("function renderWorkflowStepList()")
