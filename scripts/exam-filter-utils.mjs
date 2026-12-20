@@ -59,7 +59,7 @@ export function filterExamGroups(groups, filters = {}) {
     const matchingNumbers = new Set(questions.map(question => Number(question.number)));
     const fragments = (context.fragments || []).filter(fragment => {
       const numbers = (fragment.questionNumbers || []).map(Number);
-      return !numbers.length || numbers.some(number => matchingNumbers.has(number));
+      return numbers.some(number => matchingNumbers.has(number));
     });
     return {
       ...group,
