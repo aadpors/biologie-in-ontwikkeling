@@ -420,7 +420,7 @@ for (const exam of sourceExams) {
       questionNumbers: (
         selection.context_group_id && Array.isArray(selection.context_group_question_numbers)
           ? filterQuestionNumbers(selection.question_numbers, excludedQuestionNumbers)
-          : deriveFragmentQuestionNumbers(selection).length
+          : Number.isFinite(Number(selection.top)) && Number.isFinite(Number(selection.bottom))
             ? deriveFragmentQuestionNumbers(selection)
             : filterQuestionNumbers(selection.question_numbers, excludedQuestionNumbers)
       ).sort((a, b) => a - b),
