@@ -27,7 +27,7 @@ from fastapi.staticfiles import StaticFiles
 from PIL import Image
 
 from .domain import (WORKFLOW, STEP_BY_KEY, unmet_requirements, invalidate_dependents,
-                     changed_question_start_numbers)
+                     changed_question_start_numbers, changed_question_start_details)
 from .metadata import suggest_metadata
 from .errata import analyse_erratum_pdf
 from .question_detection import detect_question_starts, validate_review
@@ -2724,17 +2724,35 @@ def _load_document_fragments(exam_id: str, document_type: str):
         step_title = STEP_BY_KEY.get(starts_step_key)
         display_title = step_title.title if step_title else starts_step_key
         baseline = STORE.get_step_reopen_baseline(exam_id, starts_step_key)
-        changed_numbers = changed_question_start_numbers(
+        changed_details = changed_question_start_details(
             baseline,
             starts_step.get("evidence", {}),
         )
+        changed_numbers = sorted({
+            item["question_number"] for item in changed_details
+        }) or changed_question_start_numbers(baseline, starts_step.get("evidence", {}))
+        document_label = {
+            "opgaven": "opgavenboekje",
+            "uitwerkbijlage": "uitwerkbijlage",
+            "correctievoorschrift": "correctievoorschrift",
+            "aanvulling_correctievoorschrift": "CV-aanvulling",
+        }.get(document_type, document_type)
         message = (
-            f"De vereiste stap '{display_title}' staat niet als afgerond opgeslagen "
-            f"(sleutel: {starts_step_key}; status: {status})."
+            f"De stap '{display_title}' voor het {document_label} is niet afgerond "
+            f"(interne status: {status}; stapcode: {starts_step_key}). "
+            "Daarom kan de bijbehorende fragmentcontrole en de antwoordencontrole niet doorgaan."
         )
-        if changed_numbers:
-            numbers = ", ".join(str(number) for number in changed_numbers)
-            message += f" De gewijzigde of verplaatste vraagstarts betreffen vraag {numbers}."
+        if changed_details:
+            descriptions = []
+            for item in changed_details:
+                page_text = (
+                    "pagina " + "/".join(str(page) for page in item["page_numbers"])
+                    if item["page_numbers"] else "paginapositie onbekend"
+                )
+                descriptions.append(
+                    f"vraag {item['question_number']} ({page_text}; {item['change']})"
+                )
+            message += " Controleer opnieuw: " + "; ".join(descriptions) + "."
         elif baseline is None:
             message += (
                 " Er is geen goedgekeurde vergelijkingsmomentopname beschikbaar; "
@@ -2753,6 +2771,7 @@ def _load_document_fragments(exam_id: str, document_type: str):
             "document_type": document_type,
             "status": status,
             "changed_question_numbers": changed_numbers,
+            "changed_question_starts": changed_details,
         })
     document = _document_for_type(exam, document_type)
     source_path = DATA / document["relative_path"]
