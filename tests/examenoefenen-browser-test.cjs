@@ -645,16 +645,23 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     const structuredFields = structuredPersistenceCard.locator("[data-closed-response]");
     assert.equal(await structuredFields.count(), 4);
     const structuredReveal = structuredPersistenceCard.locator(".show-model");
-    assert.equal(await structuredReveal.isDisabled(), true, "Het antwoordmodel blijft vergrendeld zolang niet alle onderdelen zijn ingevuld");
+    const structuredCheck = structuredPersistenceCard.locator("[data-check-answer]");
+    assert.equal(await structuredReveal.isDisabled(), true, "Het antwoordmodel blijft vergrendeld voordat de leerling nakijkt");
     for (let i = 0; i < await structuredFields.count(); i++) {
       await structuredFields.nth(i).locator('[data-closed-choice][value="'+(i % 2 === 0 ? "wel" : "geen")+'"]').check();
     }
-    assert.equal(await structuredReveal.isDisabled(), false, "Alle ingevulde onderdelen moeten het antwoordmodel ontgrendelen");
+    assert.equal(await structuredReveal.isDisabled(), true, "Alleen invullen ontgrendelt het antwoordmodel nog niet");
+    assert.equal(await structuredCheck.isDisabled(), false, "Kijk na wordt actief zodra alle onderdelen zijn ingevuld");
+    await structuredCheck.click();
+    assert.equal(await structuredReveal.isDisabled(), false, "Na nakijken wordt het antwoordmodel afzonderlijk beschikbaar");
+    assert.equal(await structuredPersistenceCard.locator("[data-feedback]").isVisible(), true);
     await page.reload({ waitUntil: "domcontentloaded" });
     await waitForDataset();
     const restoredStructured = await openQuestionById("vwo-2026-t1-q27", "vwo", 2026, 1);
     assert.deepEqual(await restoredStructured.locator("[data-closed-response]").evaluateAll(rows => rows.map(row => row.querySelector("[data-closed-choice]:checked")?.value || "")),
       ["wel", "geen", "wel", "geen"], "De afzonderlijke antwoorden moeten na verversen behouden blijven");
+    assert.equal(await restoredStructured.locator("[data-check-answer]").isDisabled(), false, "De nakijkstatus blijft na verversen bewaard");
+    assert.equal(await restoredStructured.locator("[data-feedback]").isVisible(), true, "De beoordeling blijft na verversen zichtbaar");
 
     await page.setViewportSize({ width: 390, height: 844 });
     const havoThreePart = await openQuestionById("havo-2023-t2-q07", "havo", 2023, 2);
