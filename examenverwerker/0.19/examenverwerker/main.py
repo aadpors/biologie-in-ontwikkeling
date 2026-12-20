@@ -2628,10 +2628,10 @@ def _context_title_for_selection(
         float(selection.get("bottom", 0)),
     )
     generic_header = re.compile(
-        r"(?:(?:biologie\\s+)?(?:havo|vwo)\\s+\\d{4}(?:\\s+.*)?|"
-        r"(?:havo|vwo)\\s+biologie\\s+\\d{4}(?:\\s+.*)?|"
-        r"tijdvak\\s+[123](?:\\s+.*)?|vraag\\s+\\d{1,2}(?:\\s+.*)?|"
-        r"opgave\\s+\\d{1,2}(?:\\s+.*)?|lees\\s+verder(?:\\s+.*)?)",
+        r"(?:(?:biologie\s+)?(?:havo|vwo)\s+\d{4}(?:\s+.*)?|"
+        r"(?:havo|vwo)\s+biologie\s+\d{4}(?:\s+.*)?|"
+        r"tijdvak\s+[123](?:\s+.*)?|vraag\s+\d{1,2}(?:\s+.*)?|"
+        r"opgave\s+\d{1,2}(?:\s+.*)?|lees\s+verder(?:\s+.*)?)",
         re.IGNORECASE,
     )
     for line in str(extracted or "").splitlines():
