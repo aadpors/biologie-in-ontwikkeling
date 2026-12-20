@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "dataVersion": "2026-12-20-78e260d-closed-grading-2",
+  "dataVersion": "2026-12-20-78e260d-closed-grading-3",
   "source": {
     "repository": "aadpors/biologie-in-ontwikkeling",
     "branch": "bouw/examenverwerker-0.19-voorzichtig",
@@ -11327,7 +11327,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2023/ex2023/HA-1018-a-23-1-c.pdf",
+        "page": 11
+      }
     },
     {
       "id": "havo-2023-t1-q37",
@@ -11680,7 +11684,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2023/ex2023/HA-1018-a-23-1-c.pdf",
+        "page": 12
+      }
     },
     {
       "id": "havo-2023-t1-q44",
@@ -11736,7 +11744,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2023/ex2023/HA-1018-a-23-1-c.pdf",
+        "page": 12
+      }
     },
     {
       "id": "havo-2023-t1-q45",
@@ -13029,7 +13041,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2023/ex2023/HA-1018-a-23-2-c.pdf",
+        "page": 9
+      }
     },
     {
       "id": "havo-2023-t2-q22",
@@ -14012,7 +14028,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2023/ex2023/HA-1018-a-23-2-c.pdf",
+        "page": 12
+      }
     },
     {
       "id": "havo-2023-t2-q41",
@@ -28787,7 +28807,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2021/ex2021/VW-1018-a-21-2-c.pdf",
+        "page": 5
+      }
     },
     {
       "id": "vwo-2021-t2-q05",
@@ -28929,7 +28953,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2021/ex2021/VW-1018-a-21-2-c.pdf",
+        "page": 6
+      }
     },
     {
       "id": "vwo-2021-t2-q08",
@@ -29069,7 +29097,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2021/ex2021/VW-1018-a-21-2-c.pdf",
+        "page": 6
+      }
     },
     {
       "id": "vwo-2021-t2-q11",
@@ -30101,7 +30133,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2021/ex2021/VW-1018-a-21-2-c.pdf",
+        "page": 11
+      }
     },
     {
       "id": "vwo-2021-t2-q33",
@@ -30400,7 +30436,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2021/ex2021/VW-1018-a-21-2-c.pdf",
+        "page": 12
+      }
     },
     {
       "id": "vwo-2021-t2-q39",
@@ -30455,7 +30495,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2021/ex2021/VW-1018-a-21-2-c.pdf",
+        "page": 12
+      }
     },
     {
       "id": "vwo-2023-t1-q01",
@@ -30708,7 +30752,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2023/ex2023/VW-1018-a-23-1-c.pdf",
+        "page": 6
+      }
     },
     {
       "id": "vwo-2023-t1-q06",
@@ -30917,7 +30965,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2023/ex2023/VW-1018-a-23-1-c.pdf",
+        "page": 7
+      }
     },
     {
       "id": "vwo-2023-t1-q10",
@@ -30973,7 +31025,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2023/ex2023/VW-1018-a-23-1-c.pdf",
+        "page": 7
+      }
     },
     {
       "id": "vwo-2023-t1-q11",
@@ -31290,7 +31346,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2023/ex2023/VW-1018-a-23-1-c.pdf",
+        "page": 8
+      }
     },
     {
       "id": "vwo-2023-t1-q17",
@@ -31940,7 +32000,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2023/ex2023/VW-1018-a-23-1-c.pdf",
+        "page": 10
+      }
     },
     {
       "id": "vwo-2023-t1-q30",
@@ -32143,7 +32207,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2023/ex2023/VW-1018-a-23-1-c.pdf",
+        "page": 10
+      }
     },
     {
       "id": "vwo-2023-t1-q34",
@@ -32610,7 +32678,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2023/ex2023/VW-1018-a-23-2-c.pdf",
+        "page": 5
+      }
     },
     {
       "id": "vwo-2023-t2-q04",
@@ -32787,7 +32859,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2023/ex2023/VW-1018-a-23-2-c.pdf",
+        "page": 6
+      }
     },
     {
       "id": "vwo-2023-t2-q07",
@@ -32843,7 +32919,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2023/ex2023/VW-1018-a-23-2-c.pdf",
+        "page": 6
+      }
     },
     {
       "id": "vwo-2023-t2-q08",
@@ -33726,7 +33806,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2023/ex2023/VW-1018-a-23-2-c.pdf",
+        "page": 9
+      }
     },
     {
       "id": "vwo-2023-t2-q26",
@@ -33956,7 +34040,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2023/ex2023/VW-1018-a-23-2-c.pdf",
+        "page": 9
+      }
     },
     {
       "id": "vwo-2023-t2-q30",
@@ -34297,7 +34385,11 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed",
+      "closedAnswerScoreEvidence": {
+        "sourcePdf": "https://www.examenblad.nl/system/files/2023/ex2023/VW-1018-a-23-2-c.pdf",
+        "page": 10
+      }
     },
     {
       "id": "vwo-2023-t2-q36",
@@ -46908,5 +47000,5 @@
       ]
     }
   ],
-  "gradingVersion": "closed-mcq-check-v2"
+  "gradingVersion": "closed-mcq-check-v3"
 }
