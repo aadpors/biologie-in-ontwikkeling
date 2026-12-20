@@ -629,14 +629,41 @@ for (const exam of sourceExams) {
       const currentAssignment = programmeRubricItem.current;
       assert.equal(currentAssignment?.framework_id, currentFramework.id,
         examId + ": vraag " + number + " verwijst naar een onbekend huidig examenprogramma");
-      const currentTerm = currentFramework.endterms.find(term => term.code === currentAssignment.endterm_code);
-      assert.ok(currentTerm, examId + ": vraag " + number + " bevat een onbekende CvTE-eindtermcode");
-      assert.equal(currentAssignment.endterm_label, currentTerm.label,
-        examId + ": vraag " + number + " heeft een afwijkend label bij de CvTE-eindterm");
-      assert.ok(currentTerm.concepts?.includes(currentAssignment.concept_code),
-        examId + ": vraag " + number + " bevat een onbekend sub-concept bij de CvTE-eindterm");
       assert.ok(String(currentAssignment.rationale || "").trim().length >= 20,
         examId + ": vraag " + number + " mist een inhoudelijke motivering voor het huidige programma");
+      let currentResult;
+      if (currentAssignment.status === "no_direct_match") {
+        const reason = String(currentAssignment.reason || "").trim();
+        assert.ok(reason.length >= 20 && reason.length <= 1000,
+          examId + ": vraag " + number + " heeft geen onderbouwde reden voor een ontbrekende CvTE-koppeling");
+        currentResult = {
+          status: "no_direct_match",
+          reason,
+          framework_id: currentFramework.id,
+          framework_label: currentFramework.label,
+          source: currentFramework.source,
+          rationale: currentAssignment.rationale,
+          reviewed: true
+        };
+      } else {
+        const currentTerm = currentFramework.endterms.find(term => term.code === currentAssignment.endterm_code);
+        assert.ok(currentTerm, examId + ": vraag " + number + " bevat een onbekende CvTE-eindtermcode");
+        assert.equal(currentAssignment.endterm_label, currentTerm.label,
+          examId + ": vraag " + number + " heeft een afwijkend label bij de CvTE-eindterm");
+        assert.ok(currentTerm.concepts?.includes(currentAssignment.concept_code),
+          examId + ": vraag " + number + " bevat een onbekend sub-concept bij de CvTE-eindterm");
+        currentResult = {
+          status: "mapped",
+          framework_id: currentFramework.id,
+          framework_label: currentFramework.label,
+          source: currentFramework.source,
+          endterm_code: currentTerm.code,
+          endterm: currentTerm.label,
+          concept_code: currentAssignment.concept_code,
+          rationale: currentAssignment.rationale,
+          reviewed: true
+        };
+      }
       const futureAssignment = programmeRubricItem.from2029;
       assert.equal(futureAssignment?.framework_id, futureFramework.id,
         examId + ": vraag " + number + " verwijst naar een onbekend SLO-programma");
@@ -687,15 +714,7 @@ for (const exam of sourceExams) {
       assert.equal(evidence.answer_model?.path, "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
         examId + ": vraag " + number + " mist de verwijzing naar het correctiemodel");
       programmeClassification = {
-        current: {
-          framework_id: currentFramework.id,
-          framework_label: currentFramework.label,
-          source: currentFramework.source,
-          endterm_code: currentTerm.code,
-          endterm: currentTerm.label,
-          concept_code: currentAssignment.concept_code,
-          rationale: currentAssignment.rationale
-        },
+        current: currentResult,
         from2029: futureResult,
         review_status: programmeRubricItem.review_status
       };
