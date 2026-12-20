@@ -26,7 +26,8 @@ from fastapi.responses import HTMLResponse, FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from PIL import Image
 
-from .domain import WORKFLOW, STEP_BY_KEY, unmet_requirements, invalidate_dependents
+from .domain import (WORKFLOW, STEP_BY_KEY, unmet_requirements, invalidate_dependents,
+                     changed_question_start_numbers)
 from .metadata import suggest_metadata
 from .errata import analyse_erratum_pdf
 from .question_detection import detect_question_starts, validate_review
@@ -2711,7 +2712,48 @@ def _load_document_fragments(exam_id: str, document_type: str):
     starts_step_key, fragments_step_key = _fragment_step_keys(document_type)
     starts_step = exam["steps"].get(starts_step_key, {})
     if starts_step.get("status") != "complete":
-        raise HTTPException(409, "Rond eerst de controle van de vraagstarts af.")
+        # Oude browserversies konden een afgeronde stap door een bezoek zonder
+        # inhoudelijke wijziging terugzetten naar pending. Herstel uitsluitend
+        # wanneer de oorspronkelijke goedgekeurde evidence nog exact gelijk is.
+        if STORE.restore_step_if_unchanged(exam_id, starts_step_key):
+            exam = STORE.get_exam(exam_id)
+            starts_step = exam["steps"].get(starts_step_key, {})
+
+    if starts_step.get("status") != "complete":
+        status = starts_step.get("status", "ontbreekt")
+        step_title = STEP_BY_KEY.get(starts_step_key)
+        display_title = step_title.title if step_title else starts_step_key
+        baseline = STORE.get_step_reopen_baseline(exam_id, starts_step_key)
+        changed_numbers = changed_question_start_numbers(
+            baseline,
+            starts_step.get("evidence", {}),
+        )
+        message = (
+            f"De vereiste stap '{display_title}' staat niet als afgerond opgeslagen "
+            f"(sleutel: {starts_step_key}; status: {status})."
+        )
+        if changed_numbers:
+            numbers = ", ".join(str(number) for number in changed_numbers)
+            message += f" De gewijzigde of verplaatste vraagstarts betreffen vraag {numbers}."
+        elif baseline is None:
+            message += (
+                " Er is geen goedgekeurde vergelijkingsmomentopname beschikbaar; "
+                "de app kan daardoor niet betrouwbaar vaststellen welke vraagstarts zijn gewijzigd."
+            )
+        else:
+            message += " De opgeslagen selectie wijkt af van de laatst goedgekeurde selectie."
+        message += (
+            f" Open '{display_title}' en controleer de bestaande selectie. "
+            "De werkruimte wordt opnieuw ingelezen zodat de actuele status zichtbaar wordt."
+        )
+        raise HTTPException(409, detail={
+            "message": message,
+            "step_key": starts_step_key,
+            "step_title": display_title,
+            "document_type": document_type,
+            "status": status,
+            "changed_question_numbers": changed_numbers,
+        })
     document = _document_for_type(exam, document_type)
     source_path = DATA / document["relative_path"]
     if STORE.sha256(source_path) != document["sha256"]:
