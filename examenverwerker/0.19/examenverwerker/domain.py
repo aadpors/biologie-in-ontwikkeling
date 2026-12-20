@@ -42,12 +42,12 @@ WORKFLOW: tuple[WorkflowStep, ...] = (
     WorkflowStep("supplement_starts", "Vraagstarts CV-aanvulling", "Vraagstarts in de aanvulling detecteren en visueel controleren.", ("metadata", "cv_fragments")),
     WorkflowStep("supplement_fragments", "Fragmenten CV-aanvulling", "De aanvulling uitsnijden tot vraagfragmenten en de grenzen controleren.", ("supplement_starts",)),
     WorkflowStep("cv_aanvulling", "Aanvulling samenvoegen", "Per gecontroleerd fragment aanvullen, vervangen of negeren.", ("supplement_fragments",)),
-    WorkflowStep("antwoorden", "Antwoorden herkennen", "Gesloten antwoordvormen en juiste antwoorden koppelen.", ("opgaven_analyse", "cv_fragments", "cv_aanvulling")),
+    WorkflowStep("antwoorden", "Antwoordvorm automatisch koppelen", "Neem de antwoordvorm over uit het gecontroleerde vraagtype en lees CV-scores op de achtergrond uit.", ("opgaven_analyse", "cv_fragments", "cv_aanvulling")),
     WorkflowStep("relaties", "Aanvullende controles", "Nummering, documentkoppelingen, maximumscores en volledigheid automatisch controleren; alleen afwijkingen vragen aandacht.", ("uitwerk_fragments", "cv_aanvulling", "antwoorden")),
     # Curriculumrubricering is verplaatst naar de externe BioScope-verwerkingsstap
     # ná publicatie. De legacy-evidence blijft leesbaar in bestaande dossiers.
-    WorkflowStep("snippets", "Definitieve snippets genereren", "Pas na de controles alle definitieve afbeeldingen uitsnijden.", ("relaties",)),
-    WorkflowStep("eindcontrole", "Integrale eindcontrole", "Per vraag alle bronnen en antwoorden in samenhang controleren.", ("snippets", "erratum")),
+    WorkflowStep("snippets", "Contexten en snippets automatisch verwerken", "Genereer de definitieve context- en vraagfragmenten op basis van de gecontroleerde koppelingen.", ("relaties",)),
+    WorkflowStep("eindcontrole", "Integrale automatische eindcontrole", "Controleer automatisch of alle bronnen, koppelingen en scores volledig zijn; scoreverschillen worden in de aanvullende controles afgehandeld.", ("snippets", "erratum")),
     WorkflowStep("publicatie", "Publiceren in examenbibliotheek", "Publiceer het volledig verwerkte examen; curriculumrubricering volgt buiten de lokale workflow.", ("eindcontrole",)),
 )
 
