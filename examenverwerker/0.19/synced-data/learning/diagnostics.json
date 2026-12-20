@@ -4,7 +4,7 @@
     "exam_count": 22,
     "reviewed_exam_count": 22,
     "holdout_candidate_count": 0,
-    "feedback_record_count": 307,
+    "feedback_record_count": 308,
     "completed_step_exam_counts": {
       "antwoorden": 21,
       "cv_aanvulling": 21,
@@ -28,7 +28,7 @@
   },
   "feedback_summary": {
     "schema_version": "1.1",
-    "records_analyzed": 307,
+    "records_analyzed": 308,
     "latest_reviews_analyzed": 194,
     "stages": {
       "answer_analysis:correctievoorschrift": {
@@ -270,7 +270,7 @@
       },
       "fragment_boundaries:opgaven_stitched_pixels": {
         "records": 30,
-        "historical_records": 44,
+        "historical_records": 45,
         "records_with_changes": 30,
         "changed_paths": {
           "examples": 30,
@@ -385,8 +385,8 @@
         "independent_exams": 22
       },
       "fragment_boundaries:opgaven_stitched_pixels": {
-        "feedback_records": 44,
-        "historical_observations": 1831,
+        "feedback_records": 45,
+        "historical_observations": 1870,
         "latest_review_records": 30,
         "observations": 1257,
         "independent_exams": 22
@@ -441,7 +441,7 @@
         "independent_exams": 2
       }
     },
-    "historical_feedback_records": 307,
+    "historical_feedback_records": 308,
     "latest_review_records": 194,
     "records_without_exam_id": 0,
     "interpretation": "Observaties gebruiken de laatste review per examen, stap en bronbestand. Aantal examens is een indicatie van spreiding, geen bewijs voor generaliseerbaarheid.",
@@ -44051,51 +44051,6 @@
         "independent_exam_count": 1
       },
       {
-        "case_id": "case-56624737fb41a037",
-        "stage": "fragment_boundaries:opgaven_stitched_pixels",
-        "features": {
-          "layout": {
-            "vertical_zone": "middle",
-            "fragment_height_band": "long",
-            "page_shape": "portrait",
-            "top_whitespace_band": "broad",
-            "bottom_whitespace_band": "thin"
-          },
-          "automatic_visual": {
-            "page_shape": "portrait",
-            "page_zone": "lower",
-            "page_furniture_region": "none",
-            "white_band": "broad",
-            "horizontal_rule": "none",
-            "frame_edge": "no",
-            "heading_style": "none",
-            "heading_side": "none",
-            "repeated_furniture": "none",
-            "inner_ink_density": "medium",
-            "outer_ink_density": "low"
-          },
-          "accepted_visual": {
-            "page_shape": "portrait",
-            "page_zone": "lower",
-            "page_furniture_region": "none",
-            "white_band": "broad",
-            "horizontal_rule": "none",
-            "frame_edge": "no",
-            "heading_style": "none",
-            "heading_side": "none",
-            "repeated_furniture": "none",
-            "inner_ink_density": "medium",
-            "outer_ink_density": "low"
-          }
-        },
-        "offsets": {},
-        "edge": "bottom",
-        "offset_pixels": 0.0,
-        "changed": false,
-        "observation_count": 1,
-        "independent_exam_count": 1
-      },
-      {
         "case_id": "case-5666430abb6197db",
         "stage": "fragment_boundaries:opgaven_stitched_pixels",
         "features": {
@@ -51902,8 +51857,8 @@
         "edge": "top",
         "offset_pixels": 0.0,
         "changed": false,
-        "observation_count": 2,
-        "independent_exam_count": 2
+        "observation_count": 1,
+        "independent_exam_count": 1
       },
       {
         "case_id": "case-7ae72d1ddae4a05a",
@@ -60765,6 +60720,51 @@
         "offsets": {},
         "edge": "top",
         "offset_pixels": -134.0,
+        "changed": true,
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
+        "case_id": "case-a46618661c7f8d7f",
+        "stage": "fragment_boundaries:opgaven_stitched_pixels",
+        "features": {
+          "layout": {
+            "vertical_zone": "middle",
+            "fragment_height_band": "long",
+            "page_shape": "portrait",
+            "top_whitespace_band": "broad",
+            "bottom_whitespace_band": "thin"
+          },
+          "automatic_visual": {
+            "page_shape": "portrait",
+            "page_zone": "lower",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "none",
+            "heading_side": "none",
+            "repeated_furniture": "none",
+            "inner_ink_density": "medium",
+            "outer_ink_density": "low"
+          },
+          "accepted_visual": {
+            "page_shape": "portrait",
+            "page_zone": "middle",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "bold",
+            "heading_side": "above",
+            "repeated_furniture": "none",
+            "inner_ink_density": "high",
+            "outer_ink_density": "low"
+          }
+        },
+        "offsets": {},
+        "edge": "bottom",
+        "offset_pixels": -223.0,
         "changed": true,
         "observation_count": 1,
         "independent_exam_count": 1
@@ -77726,6 +77726,51 @@
         "independent_exam_count": 1
       },
       {
+        "case_id": "case-f6dceb25b8f2bf8e",
+        "stage": "fragment_boundaries:opgaven_stitched_pixels",
+        "features": {
+          "layout": {
+            "vertical_zone": "lower",
+            "fragment_height_band": "short",
+            "page_shape": "portrait",
+            "top_whitespace_band": "thin",
+            "bottom_whitespace_band": "broad"
+          },
+          "automatic_visual": {
+            "page_shape": "portrait",
+            "page_zone": "lower",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "none",
+            "heading_side": "none",
+            "repeated_furniture": "none",
+            "inner_ink_density": "high",
+            "outer_ink_density": "low"
+          },
+          "accepted_visual": {
+            "page_shape": "portrait",
+            "page_zone": "middle",
+            "page_furniture_region": "none",
+            "white_band": "broad",
+            "horizontal_rule": "none",
+            "frame_edge": "no",
+            "heading_style": "none",
+            "heading_side": "none",
+            "repeated_furniture": "none",
+            "inner_ink_density": "medium",
+            "outer_ink_density": "low"
+          }
+        },
+        "offsets": {},
+        "edge": "top",
+        "offset_pixels": -223.0,
+        "changed": true,
+        "observation_count": 1,
+        "independent_exam_count": 1
+      },
+      {
         "case_id": "case-f6f435c44c39c091",
         "stage": "fragment_boundaries:opgaven_stitched_pixels",
         "features": {
@@ -82233,7 +82278,7 @@
         "independent_exam_count": 1
       }
     ],
-    "case_count": 2382,
+    "case_count": 2383,
     "skipped_examples": 0,
     "records_without_exam_id": 0,
     "policy": {
