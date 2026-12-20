@@ -23,6 +23,22 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("panel.removeEventListener('input', schedule);", js)
         self.assertIn("panel.removeEventListener('change', schedule);", js)
 
+    def test_library_filters_use_structured_metadata_and_support_compact_exam_codes(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        storage = (ROOT / "examenverwerker" / "storage.py").read_text(encoding="utf-8")
+        self.assertIn("function getLibraryExamFilterFields(exam)", js)
+        self.assertIn("metadata.level", js)
+        self.assertIn("metadata.year", js)
+        self.assertIn("metadata.period", js)
+        self.assertIn(r"title.match(/-(\\d{2})-([123])$/)", js)
+        self.assertIn("(havo|vwo|ha|vw)", js)
+        self.assertIn("examFilters.filter(item =>", js)
+        self.assertIn("item.searchableText.includes(search)", js)
+        self.assertIn("control.onchange = render;", js)
+        self.assertIn("draft.evidence_json AS metadata_draft_json", storage)
+        self.assertIn("documents_by_exam", storage)
+        self.assertIn('item["metadata"] = metadata', storage)
+
     def test_step3_continue_flushes_pending_selection_before_completion(self):
         js = APP_JS.read_text(encoding="utf-8")
         start = js.index("$('#completeStitched').addEventListener('click'")
