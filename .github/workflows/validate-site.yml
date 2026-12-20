@@ -23,8 +23,11 @@ on:
       - 'exam-data/bioscope-examenoefenen.json'
       - 'scripts/build-examenoefenen-data.mjs'
       - 'scripts/exam-correct-answer-utils.mjs'
+      - 'scripts/exam-closed-answer-utils.mjs'
+      - 'scripts/legacy-binary-answer-keys.json'
       - 'scripts/exam-rubricering.json'
       - 'tests/exam-correct-answer-utils.test.mjs'
+      - 'tests/exam-closed-answer-utils.test.mjs'
       - 'tests/historical-vwo21t2-rubric.test.mjs'
       - 'scripts/exam-interaction-type-utils.mjs'
       - 'scripts/exam-publish-content.mjs'
@@ -102,7 +105,10 @@ jobs:
               - 'exam-data/bioscope-examenoefenen.json'
               - 'scripts/build-examenoefenen-data.mjs'
               - 'scripts/exam-correct-answer-utils.mjs'
+              - 'scripts/exam-closed-answer-utils.mjs'
+              - 'scripts/legacy-binary-answer-keys.json'
               - 'tests/exam-correct-answer-utils.test.mjs'
+              - 'tests/exam-closed-answer-utils.test.mjs'
               - 'tests/historical-vwo21t2-rubric.test.mjs'
               - 'scripts/exam-interaction-type-utils.mjs'
               - 'scripts/exam-publish-content.mjs'
@@ -143,11 +149,14 @@ jobs:
               - 'exam-data/bioscope-examenoefenen.json'
               - 'scripts/build-examenoefenen-data.mjs'
               - 'scripts/exam-correct-answer-utils.mjs'
+              - 'scripts/exam-closed-answer-utils.mjs'
+              - 'scripts/legacy-binary-answer-keys.json'
               - 'scripts/exam-interaction-type-utils.mjs'
               - 'scripts/exam-publish-content.mjs'
               - 'scripts/exam-rubricering.json'
               - 'scripts/exam-context-titles.json'
               - 'tests/exam-correct-answer-utils.test.mjs'
+              - 'tests/exam-closed-answer-utils.test.mjs'
               - 'examens/**'
               # Examenverwerker-bronbestanden voeden de genormaliseerde v13-dataset;
               # de legacy snippet-herbouw hieronder leest uitsluitend uit examens/**.
@@ -189,8 +198,9 @@ jobs:
           node --check scripts/exam-interaction-type-utils.mjs
           node --check scripts/exam-publish-content.mjs
           node --check scripts/exam-correct-answer-utils.mjs
+          node --check scripts/exam-closed-answer-utils.mjs
       - name: Test multi-answer parsing and historical rubric coverage
-        run: node --test tests/exam-correct-answer-utils.test.mjs tests/historical-vwo21t2-rubric.test.mjs
+        run: node --test tests/exam-correct-answer-utils.test.mjs tests/exam-closed-answer-utils.test.mjs tests/historical-vwo21t2-rubric.test.mjs
       - name: Test canonical publication content projection
         run: node tests/exam-publish-content-test.mjs
       - name: Test closed and multiple-choice publication types
