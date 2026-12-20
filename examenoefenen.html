@@ -129,8 +129,15 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
 .answer-model ul{margin:6px 0;padding-left:19px;color:#46564a;font-size:12px}
 .answer-model li{margin:4px 0}
 .answer-model-snippet{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto;background:#fff}
-.self-score{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid #dbe5d6;color:var(--bs-muted);font-size:11px}
-.self-score input{width:68px;min-height:32px;padding:5px 7px;border:1px solid #d5dfd4;border-radius:7px;background:#fff}
+.self-score{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid #dbe5d6;color:var(--bs-muted);font-size:11px}
+.self-score-options{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.self-score-options button{min-width:36px;min-height:34px;padding:5px 10px;border:1px solid #d5dfd4;border-radius:7px;background:#fff;color:#425348;font-size:12px;font-weight:750;cursor:pointer}
+.self-score-options button.is-selected{border-color:#718579;background:#edf1ed;color:#2f4237;box-shadow:inset 0 0 0 1px #718579}
+.self-score-options button:focus-visible,.self-score-clear:focus-visible{outline:2px solid var(--bs-moss);outline-offset:2px}
+.self-score-max{white-space:nowrap}
+.self-score-clear{padding:4px 2px;border:0;background:transparent;color:var(--bs-muted);font-size:10px;text-decoration:underline;cursor:pointer}
+.self-score-clear[hidden]{display:none}
+@media(max-width:440px){.self-score-options button{min-height:44px}}
 .context-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:1px}
 .context-nav button:disabled{opacity:.35;cursor:default}
 .context-nav .nav-label{color:var(--bs-muted);font-size:11px;text-align:center}
@@ -457,7 +464,12 @@ function answerModelMarkup(q){
   : "";
  const points='<p>Maximumscore: '+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+(q.cvMaxPoints!==null&&q.cvMaxPoints!==undefined?" · correctievoorschrift: "+Number(q.cvMaxPoints):"")+'</p>';
  const automaticallyScored=(q.interactionType==="meerkeuze"&&getCorrectChoices(q).length>0)||(q.interactionType==="gesloten"&&Array.isArray(q.closedAnswerCorrectOptions));
- const selfScore=q.scoreOverride?.award==="always"||automaticallyScored?"":'<div class="self-score"><label for="score-'+esc(q.id)+'">Mijn score</label><input id="score-'+esc(q.id)+'" type="number" min="0" max="'+Number(q.maxPoints||0)+'" step="1" value="'+(state.scores[q.id]??"")+'" data-score><span>van '+Number(q.maxPoints||0)+' punten</span></div>';
+ const selfScoreOptions=Array.from({length:Number(q.maxPoints||0)+1},(_,score)=>{
+  const selected=Number.isInteger(state.scores[q.id])&&state.scores[q.id]===score;
+  return '<button type="button" class="self-score-option'+(selected?' is-selected':'')+'" data-score-value="'+score+'" aria-pressed="'+(selected?'true':'false')+'">'+score+'</button>';
+ }).join("");
+ const hasSelfScore=Number.isInteger(state.scores[q.id]);
+ const selfScore=q.scoreOverride?.award==="always"||automaticallyScored?"":'<div class="self-score"><span class="self-score-label">Mijn score</span><div class="self-score-options" role="group" aria-label="Kies je behaalde score bij vraag '+Number(q.number)+'">'+selfScoreOptions+'</div><span class="self-score-max">van '+Number(q.maxPoints||0)+' punten</span><button type="button" class="self-score-clear" data-score-clear '+(hasSelfScore?'':'hidden')+'>Wissen</button></div>';
  return '<div class="answer-model" id="model-'+esc(q.id)+'" '+(shown?"":"hidden")+'><img class="answer-model-snippet" src="'+esc(answerSnippetPath(q))+'" alt="'+esc(alt)+'" loading="lazy">'+amendment+scoreOverrideNote+points+selfScore+'</div>';
 }
 function renderQuestion(q,index){
@@ -606,6 +618,17 @@ function updateModelButton(q,card){
  if(button){button.disabled=!canReveal;button.textContent=state.revealed[q.id]&&canReveal?"Verberg antwoordmodel":"Toon antwoordmodel";}
  if(model)model.hidden=!Boolean(state.revealed[q.id]&&canReveal);
 }
+function updateSelfScoreButtons(q,card){
+ const score=state.scores[q.id];
+ const hasScore=Number.isInteger(score);
+ card.querySelectorAll("[data-score-value]").forEach(button=>{
+  const selected=hasScore&&Number(button.dataset.scoreValue)===score;
+  button.classList.toggle("is-selected",selected);
+  button.setAttribute("aria-pressed",selected?"true":"false");
+ });
+ const clearButton=card.querySelector("[data-score-clear]");
+ if(clearButton)clearButton.hidden=!hasScore;
+}
 function bindQuestionControls(group){
  for(const q of group.questions){
   const card=$("contextStage").querySelector('[data-question-id="'+q.id+'"]');if(!card)continue;
@@ -656,16 +679,20 @@ function bindQuestionControls(group){
    if(!canRevealAnswerModel(q))return;
    state.revealed[q.id]=!state.revealed[q.id];writeStore("bioScopeExamRevealedV3",state.revealed);queueLearnerProgressSync(q.id);updateModelButton(q,card);
   });
-  const score=card.querySelector("[data-score]");
-  if(score)score.addEventListener("change",()=>{
-   if(score.value==="")delete state.scores[q.id];
-   else{
-    const number=Number(score.value);
-    if(!Number.isInteger(number)||number<0||number>Number(q.maxPoints||0)){score.value=state.scores[q.id]??"";return;}
-    state.scores[q.id]=number;
-   }
-   writeStore("bioScopeExamScoresV3",state.scores);queueLearnerProgressSync(q.id);updateProgress();
+  card.querySelectorAll("[data-score-value]").forEach(button=>button.addEventListener("click",()=>{
+   const number=Number(button.dataset.scoreValue);
+   if(!Number.isInteger(number)||number<0||number>Number(q.maxPoints||0))return;
+   state.scores[q.id]=number;
+   writeStore("bioScopeExamScoresV3",state.scores);queueLearnerProgressSync(q.id);
+   updateSelfScoreButtons(q,card);updateProgress();
+  }));
+  const clearScoreButton=card.querySelector("[data-score-clear]");
+  if(clearScoreButton)clearScoreButton.addEventListener("click",()=>{
+   delete state.scores[q.id];
+   writeStore("bioScopeExamScoresV3",state.scores);queueLearnerProgressSync(q.id);
+   updateSelfScoreButtons(q,card);updateProgress();
   });
+  updateSelfScoreButtons(q,card);
  }
 }
 function learnerStatus(message,isError=false){const el=$("learnerAccountStatus");el.textContent=message;el.classList.toggle("error",isError);}
