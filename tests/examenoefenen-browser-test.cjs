@@ -210,6 +210,51 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     }));
     assert.ok(questionImageLayout.renderedWidth <= questionImageLayout.naturalWidth + 1,
       "Vraagfragmenten mogen op desktop niet groter dan hun bronresolutie worden uitgerekt: " + JSON.stringify(questionImageLayout));
+
+    // Every snippet frame is white, including the space beside narrower source images.
+    const snippetFrameBackgrounds = await firstGroup.locator(".context-fragment, .question-fragment, .snippet-image-viewport").evaluateAll(items =>
+      items.map(item => getComputedStyle(item).backgroundColor)
+    );
+    assert.ok(snippetFrameBackgrounds.length > 0 && snippetFrameBackgrounds.every(color => color === "rgb(255, 255, 255)"),
+      "De volledige snippetvlakken en afbeeldingskaders moeten wit zijn: " + JSON.stringify(snippetFrameBackgrounds));
+
+    // The zoom control is shared by all snippets, including fragments in later contexts.
+    const snippetZoomInputs = firstGroup.locator("[data-snippet-zoom]");
+    assert.ok(await snippetZoomInputs.count() >= 3, "Context- en vraagfragmenten moeten elk een zoomschuif hebben");
+    assert.ok((await snippetZoomInputs.evaluateAll(inputs => inputs.map(input => input.value))).every(value => value === "100"),
+      "De standaardzoom moet het oorspronkelijke formaat behouden");
+    await snippetZoomInputs.first().evaluate(input => {
+      input.value = "200";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    assert.ok((await snippetZoomInputs.evaluateAll(inputs => inputs.map(input => input.value))).every(value => value === "200"),
+      "Een wijziging van één zoomschuif moet direct alle schuiven in de context synchroniseren");
+    const maxZoomLayouts = await firstGroup.locator("img[data-snippet-image]").evaluateAll(images =>
+      images.map(image => ({
+        frameWidth: image.closest("[data-snippet-viewport]")?.clientWidth || 0,
+        imageWidth: image.getBoundingClientRect().width,
+        loaded: image.complete && image.naturalWidth > 0
+      })).filter(item => item.loaded && item.frameWidth > 0)
+    );
+    assert.ok(maxZoomLayouts.length > 0 && maxZoomLayouts.every(item => Math.abs(item.imageWidth - item.frameWidth) <= 1),
+      "De maximale zoom moet elk geladen snippet precies tot de breedte van zijn eigen kader vergroten: " + JSON.stringify(maxZoomLayouts));
+
+    await page.locator("#groupDots .context-dot").nth(groupWithoutPageNumber).click();
+    const laterContext = page.locator(".context-group");
+    assert.notEqual(await laterContext.getAttribute("data-context-id"), exampleGroupId);
+    const laterZoomInputs = laterContext.locator("[data-snippet-zoom]");
+    assert.ok(await laterZoomInputs.count() > 0, "Ook een andere context moet zoomschuiven tonen");
+    assert.ok((await laterZoomInputs.evaluateAll(inputs => inputs.map(input => input.value))).every(value => value === "200"),
+      "Het zoomniveau moet behouden blijven wanneer de leerling naar een andere context gaat");
+    await page.locator("#groupDots .context-dot").nth(exampleGroupIndex).click();
+    const restoredZoomInputs = firstGroup.locator("[data-snippet-zoom]");
+    assert.ok((await restoredZoomInputs.evaluateAll(inputs => inputs.map(input => input.value))).every(value => value === "200"),
+      "Hetzelfde zoomniveau moet terugkomen bij terugkeer naar de eerdere context");
+    await restoredZoomInputs.first().evaluate(input => {
+      input.value = "100";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
     assert.equal(await firstQuestionImage.locator("xpath=..").getAttribute("href"), questionImageState.src);
     assert.equal(await firstGroup.locator(".question-fragment").first().locator("figcaption a").getAttribute("href"), questionImageState.src);
     await firstGroup.locator(".context-fragment img, .question-fragment img").evaluateAll(images => Promise.all(images.map(img => { img.loading = "eager"; return img.decode(); })));
