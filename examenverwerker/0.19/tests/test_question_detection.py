@@ -12,7 +12,7 @@ from examenverwerker import main
 from examenverwerker.storage import Store
 from examenverwerker.question_detection import detect_question_starts, validate_review
 from examenverwerker.question_fragments import generate_question_fragments, build_stitched_exam, normalise_stitched_selections
-from examenverwerker.question_analysis import analyse_questions, detect_options, detect_question_type, detect_max_points, detect_closed_answer_form, validate_question_analysis
+from examenverwerker.question_analysis import analyse_questions, detect_options, detect_question_type, detect_max_points, detect_closed_answer_form, detect_closed_answer_number_range, validate_question_analysis
 from examenverwerker.answer_detection import analyse_answers, detect_cv_max_points
 
 
@@ -1449,6 +1449,55 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
         main._merge_saved_question_analysis(question, saved)
         self.assertEqual([item["letter"] for item in question["options"]], ["A", "B"])
         self.assertEqual(question["options"][0]["image_data"], self.IMAGE)
+
+    def test_closed_answer_number_range_detects_explicit_inline_lists(self):
+        # Veel gesloten vragen noemen de te beantwoorden onderdelen als een
+        # opsomming in de vraagzin, niet als afzonderlijke genummerde regels.
+        cases = {
+            "Schrijf de nummers 1, 2 en 3 onder elkaar.": "1-3",
+            "Noteer de onderdelen: 2, 3, 4.": "2-4",
+            "Geef bij de stellingen 3 en 4 het oordeel aan.": "3-4",
+            "Noteer de nummers zijn 1; 2; 3.": "1-3",
+            "Schrijf de nummers 7 onder elkaar.": "7-7",
+        }
+        for text, expected in cases.items():
+            with self.subTest(text=text):
+                self.assertEqual(detect_closed_answer_number_range(text), expected)
+
+    def test_closed_answer_number_range_does_not_guess_from_unrelated_or_gapped_numbers(self):
+        # Een interval mag alleen worden afgeleid als de expliciet genoemde
+        # antwoordnummers aaneengesloten zijn. Getallen bij figuren, tabellen
+        # of jaartallen zijn geen bewijs voor een antwoordbereik.
+        self.assertIsNone(
+            detect_closed_answer_number_range("Schrijf de nummers 1, 3 en 5 onder elkaar.")
+        )
+        self.assertIsNone(
+            detect_closed_answer_number_range("Bekijk figuur 1 en tabel 2 uit 2024.")
+        )
+        self.assertIsNone(
+            detect_closed_answer_number_range("Schrijf de nummers 4 tot en met 1 onder elkaar.")
+        )
+
+    def test_question_analysis_uses_explicit_inline_number_list_for_closed_question(self):
+        # Integrale controle: de herkenning moet in de vraaganalyse terechtkomen
+        # en niet alleen als losse hulpfunctie werken.
+        text = (
+            "Schrijf de nummers 1, 2 en 3 onder elkaar. Noteer erachter of de "
+            "bijbehorende uitspraak wel een conclusie of geen conclusie kan "
+            "zijn uit de resultaten in tabel 1."
+        )
+        result = analyse_questions({
+            "questions": [{
+                "question_number": 15,
+                "extracted_text": text,
+                "segments": [],
+            }]
+        })
+        question = result["questions"][0]
+        self.assertEqual(question["question_type"], "gesloten")
+        self.assertEqual(question["closed_answer_number_range"], "1-3")
+        self.assertTrue(question["closed_answer_number_range_detected"])
+        self.assertEqual(question["closed_answer_number_range_source"], "PDF-tekst")
 
     def test_closed_question_number_range_is_normalized_and_required(self):
         payload = {"questions": [{
