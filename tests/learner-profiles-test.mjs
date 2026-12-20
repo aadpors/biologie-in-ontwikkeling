@@ -94,6 +94,9 @@ assert.match(html,/if\(error\)\{for\(const \[id,row\] of Object\.entries\(pendin
 assert.match(html,/Je lokaal bewaarde antwoorden zijn hersteld en worden opnieuw gesynchroniseerd zodra de verbinding terugkomt/,"Offline restore must explain that local answers are available and will retry on reconnect");
 assert.match(html,/const activationBefore=learnerActivationToken;if\(!await activateLearnerSession\(preserveGuest\)\)\{if\(learnerActivationToken===activationBefore\+1\)await supabase\.auth\.signOut\(\{scope:"local"\}\);throw new Error\("Dit account is geen leerlingprofiel of de aanmelding is ondertussen gewijzigd\."\);\}/,"Invalid account role must clean up only its own local session and avoid signing out a newer concurrent activation");
 assert.match(html,/async function mergeGuestPracticeIntoLearner\(\)/);
+const guestMergeSource=html.slice(html.indexOf("async function mergeGuestPracticeIntoLearner"),html.indexOf("async function signInLearner"));
+assert.match(guestMergeSource,/queueLearnerFirstAttempt\(question\)/,"Scored guest questions must be recorded as first attempts when the guest profile is merged into a learner account");
+
 assert.match(html,/await signInLearner\(code,pin\);/);
 assert.match(html,/signInLearner\(code,pin,preserveGuest=false\)/);
 assert.match(html,/async function startLearnerPractice\(\)/);
