@@ -18,27 +18,31 @@ import fitz
 from .question_fragments import _trim_whitespace
 
 def _page_starts_new_context(page: fitz.Page, clip: fitz.Rect, extracted: str) -> bool:
-    """Bepaal of de eerste regel van een contextfragment een nieuwe contextkop is.
+    """Herken een nieuwe contextkop, ook wanneer die niet vet of groter is gezet.
 
-    Een kop valt niet altijd op door een groter lettertype. In verschillende
-    CE-PDF's staat de kop vetgedrukt in exact dezelfde puntgrootte als de
-    lopende tekst. Daarom beoordelen we naast de grootte ook de typografie van
-    de eerste regel ten opzichte van de overige tekst in het fragment.
+    Naast lettergrootte en vetdruk kijken we naar een korte, zelfstandig
+    geplaatste eerste regel vóór een langer tekstblok. Dat vangt CE-contextkoppen
+    op die typografisch nauwelijks verschillen van de lopende tekst. Een
+    gewone doorlopende alinea wordt niet als nieuwe groep aangemerkt.
     """
     lines = [line.strip() for line in extracted.splitlines() if line.strip()]
-    if not lines or len(lines[0]) > 100:
+    if not lines or len(lines[0]) > 180:
         return False
 
     text_lines: list[dict[str, Any]] = []
     data = page.get_text("dict", clip=clip)
-    for block in data.get("blocks", []):
-        for line in block.get("lines", []):
+    for block_index, block in enumerate(data.get("blocks", [])):
+        raw_lines = block.get("lines", [])
+        block_text_line_count = 0
+        prepared_lines = []
+        for line in raw_lines:
             spans = [
                 span for span in line.get("spans", [])
                 if str(span.get("text", "")).strip()
             ]
             line_text = "".join(str(span.get("text", "")) for span in spans).strip()
-            if not line_text:
+            bbox = line.get("bbox") or [0, 0, 0, 0]
+            if not line_text or len(bbox) != 4:
                 continue
             sizes = [
                 float(span.get("size", 0))
@@ -58,33 +62,53 @@ def _page_starts_new_context(page: fitz.Page, clip: fitz.Rect, extracted: str) -
                     flags = 0
                 if flags & 16 or "bold" in font_name or "demi" in font_name:
                     bold_chars += len(span_text)
-            bbox = line.get("bbox") or [0, 0, 0, 0]
-            text_lines.append({
+            prepared_lines.append({
                 "text": line_text,
                 "top": float(bbox[1]),
+                "bottom": float(bbox[3]),
                 "left": float(bbox[0]),
                 "sizes": sizes,
                 "bold_chars": bold_chars,
                 "total_chars": total_chars,
             })
+        block_text_line_count = len(prepared_lines)
+        for item in prepared_lines:
+            text_lines.append({
+                **item,
+                "block_index": block_index,
+                "block_line_count": block_text_line_count,
+            })
 
     text_lines.sort(key=lambda item: (item["top"], item["left"]))
-    if not text_lines:
+    if len(text_lines) < 2:
         return False
 
     first = text_lines[0]
     body_lines = text_lines[1:]
+    first_text = str(first["text"]).strip()
+    first_words = first_text.split()
+    body_text = " ".join(str(item["text"]) for item in body_lines)
+    body_words = len(body_text.split())
+
+    # Vaste examenkoppen en vraaglabels zijn geen contextgroeptitels.
+    if re.fullmatch(
+        r"(?:(?:biologie\s+)?(?:havo|vwo)\s+\d{4}(?:\s+.*)?|"
+        r"(?:havo|vwo)\s+biologie\s+\d{4}(?:\s+.*)?|"
+        r"tijdvak\s+[123](?:\s+.*)?|vraag\s+\d{1,2}(?:\s+.*)?|"
+        r"opgave\s+\d{1,2}(?:\s+.*)?|lees\s+verder(?:\s+.*)?)",
+        first_text,
+        re.IGNORECASE,
+    ):
+        return False
+
+    first_size = statistics.median(first["sizes"])
     body_sizes = [
         size
         for line in body_lines
         for size in line["sizes"]
     ]
-    first_size = statistics.median(first["sizes"])
-    if body_sizes:
-        body_size = statistics.median(body_sizes)
-        size_signal = first_size >= body_size * 1.25
-    else:
-        size_signal = False
+    body_size = statistics.median(body_sizes) if body_sizes else first_size
+    size_signal = first_size >= body_size * 1.20
 
     first_bold_ratio = (
         first["bold_chars"] / first["total_chars"]
@@ -96,13 +120,48 @@ def _page_starts_new_context(page: fitz.Page, clip: fitz.Rect, extracted: str) -
         body_bold_chars / body_total_chars
         if body_total_chars else 0.0
     )
-    # Een losse, volledig vetgedrukte eerste regel is ook een kop wanneer
-    # de puntgrootte gelijk is aan die van de gewone tekst. De eis dat de
-    # overige contexttekst overwegend niet vet is voorkomt dat een fragment
-    # met uitsluitend vetgedrukte antwoordlabels als nieuwe context geldt.
-    bold_signal = first_bold_ratio >= 0.8 and body_bold_ratio < 0.5
-    return size_signal or bold_signal
+    # Een kop kan vet zijn terwijl ook enkele woorden in de lopende tekst
+    # nadruk hebben. Vergelijk daarom de verhoudingen in plaats van alleen
+    # te eisen dat de rest van de context vrijwel geen vet bevat.
+    bold_signal = (
+        first_bold_ratio >= 0.8
+        and first_bold_ratio >= body_bold_ratio + 0.20
+    )
 
+    first_height = max(1.0, first["bottom"] - first["top"])
+    body_heights = [
+        max(1.0, item["bottom"] - item["top"])
+        for item in body_lines
+    ]
+    median_body_height = statistics.median(body_heights) if body_heights else first_height
+    line_gap = body_lines[0]["top"] - first["bottom"]
+    separate_block = (
+        first["block_line_count"] == 1
+        and first["block_index"] != body_lines[0]["block_index"]
+    )
+    separated_first_line = (
+        separate_block
+        or line_gap >= max(2.0, median_body_height * 0.35)
+    )
+
+    # Een zelfstandige korte regel vóór een inhoudelijke alinea is een sterke
+    # kopaanwijzing, ook bij identieke lettergrootte en normale letterdikte.
+    # Een gewone zin die op de volgende pagina doorloopt blijft buiten deze
+    # regel: die staat doorgaans in hetzelfde tekstblok en loopt zonder extra
+    # tussenruimte door.
+    short_standalone_heading = (
+        len(first_text) <= 120
+        and len(first_words) <= 14
+        and body_words >= 15
+        and separated_first_line
+        and not re.search(r"[.!?]$", first_text)
+    )
+    colon_heading = (
+        first_text.endswith(":")
+        and len(first_words) <= 16
+        and body_words >= 8
+    )
+    return size_signal or bold_signal or short_standalone_heading or colon_heading
 
 
 def _trim_context_leading_noise(page: fitz.Page, clip: fitz.Rect, extracted: str) -> tuple[fitz.Rect, str]:
