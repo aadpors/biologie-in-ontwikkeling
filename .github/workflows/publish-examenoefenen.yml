@@ -86,9 +86,13 @@ jobs:
             # Validate UI-only changes against the already-published and reviewed dataset.
             CODE_CHANGED=true
           elif [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
-            # This workflow only runs for relevant, path-filtered changes on main.
-            CODE_CHANGED=true
-            if [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
+            # The main checkout uses fetch-depth 2, so the parent of this pushed
+            # commit is available. Classify code-only commits without relying on
+            # optional GitHub event environment variables.
+            CHANGED_PATHS="$(git diff --name-only HEAD^ HEAD)"
+            if [ -n "$CHANGED_PATHS" ] && ! printf '%s\n' "$CHANGED_PATHS" | grep -Ev '^(examenoefenen\.html|scripts/render-published-cv-snippets\.py|tests/examenoefenen-browser-test\.cjs|\.github/workflows/publish-examenoefenen\.yml)$' | grep -q .; then
+              CODE_CHANGED=true
+            elif [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
               DATASET_CHANGED=true
             fi
           elif [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
