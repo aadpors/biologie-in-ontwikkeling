@@ -1,5 +1,6 @@
 """Opslagmigraties en publicatiestatus."""
 import sqlite3
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -142,6 +143,88 @@ class StorageTests(unittest.TestCase):
             exam = store.get_exam("012345abcdef")
             self.assertEqual(exam["steps"]["opgaven_fragments"]["status"], "pending")
             self.assertEqual(exam["steps"]["opgaven_fragments"]["evidence"], downstream)
+
+    def test_unchanged_review_draft_preserves_completed_status(self):
+        """Een ongewijzigde autosave tijdens het terugkijken laat de stap afgerond."""
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Store(Path(tmp))
+            store.create_exam("012345abcdef", "Biologie vwo 2026 tv2", [])
+            approved = {"questions":[{"question_number":1,"question_type":"open","reviewed":True}]}
+            store.complete_step("012345abcdef", "opgaven_analyse", approved)
+
+            store.save_step_draft("012345abcdef", "opgaven_analyse", approved)
+
+            exam = store.get_exam("012345abcdef")
+            self.assertEqual(exam["steps"]["opgaven_analyse"]["status"], "complete")
+            self.assertEqual(exam["steps"]["opgaven_analyse"]["evidence"], approved)
+            with store.connection() as db:
+                baseline = db.execute(
+                    "SELECT evidence_json FROM step_reopen_baselines "
+                    "WHERE exam_id=? AND step_key=?",
+                    ("012345abcdef", "opgaven_analyse"),
+                ).fetchone()
+            self.assertIsNone(baseline)
+
+    def test_changed_review_draft_preserves_approved_baseline_for_downstream_validation(self):
+        """Een echte edit wordt pending; na afronding kunnen afhankelijke stappen opnieuw worden gecontroleerd."""
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Store(Path(tmp))
+            store.create_exam("012345abcdef", "Biologie vwo 2026 tv2", [])
+            approved = {"candidates":[{"question_number":1,"accepted":True}]}
+            downstream = {"selections":[{"question_number":1,"top":100,"bottom":300}]}
+            store.complete_step("012345abcdef", "opgaven_starts", approved)
+            store.complete_step("012345abcdef", "opgaven_fragments", downstream)
+            revised = {"candidates":[
+                {"question_number":1,"accepted":True},
+                {"question_number":2,"accepted":True},
+            ]}
+
+            store.save_step_draft("012345abcdef", "opgaven_starts", revised)
+
+            exam = store.get_exam("012345abcdef")
+            self.assertEqual(exam["steps"]["opgaven_starts"]["status"], "pending")
+            self.assertEqual(exam["steps"]["opgaven_starts"]["evidence"], revised)
+            self.assertEqual(exam["steps"]["opgaven_fragments"]["status"], "complete")
+            with store.connection() as db:
+                baseline = db.execute(
+                    "SELECT evidence_json FROM step_reopen_baselines "
+                    "WHERE exam_id=? AND step_key=?",
+                    ("012345abcdef", "opgaven_starts"),
+                ).fetchone()
+            self.assertIsNotNone(baseline)
+            self.assertEqual(json.loads(baseline["evidence_json"]), approved)
+
+            changed = store.complete_step("012345abcdef", "opgaven_starts", revised)
+            self.assertTrue(changed)
+            store.invalidate_steps("012345abcdef", ["opgaven_fragments"])
+            exam = store.get_exam("012345abcdef")
+            self.assertEqual(exam["steps"]["opgaven_fragments"]["status"], "pending")
+            self.assertEqual(exam["steps"]["opgaven_fragments"]["evidence"], downstream)
+
+    def test_changed_identity_review_draft_captures_approved_baseline(self):
+        """Ook de opslagroute met identiteitssubset bewaart de eerste goedkeuring."""
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Store(Path(tmp))
+            store.create_exam("012345abcdef", "Biologie vwo 2026 tv2", [])
+            approved = {"questions":[{"question_number":1,"answer_text":"oud","reviewed":True}]}
+            revised = {"questions":[{"question_number":1,"answer_text":"nieuw","reviewed":True}]}
+            store.complete_step("012345abcdef", "antwoorden", approved)
+
+            changed = store.save_step_draft_preserving_identical_complete(
+                "012345abcdef", "antwoorden", revised, identity_fields=("questions",)
+            )
+
+            self.assertTrue(changed)
+            exam = store.get_exam("012345abcdef")
+            self.assertEqual(exam["steps"]["antwoorden"]["status"], "pending")
+            with store.connection() as db:
+                baseline = db.execute(
+                    "SELECT evidence_json FROM step_reopen_baselines "
+                    "WHERE exam_id=? AND step_key=?",
+                    ("012345abcdef", "antwoorden"),
+                ).fetchone()
+            self.assertIsNotNone(baseline)
+            self.assertEqual(json.loads(baseline["evidence_json"]), approved)
 
     def test_reopened_metadata_compares_against_approved_values(self):
         """Metadata wordt alleen als gewijzigd gezien als de bevestigde waarden afwijken."""
