@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "app_version": "0.21.17",
+  "updated_at_utc": "2026-12-20T19:20:40.968+00:00",
+  "event_count_retained": 1,
+  "latest_event": {
+    "timestamp_utc": "2026-12-20T19:20:40.968+00:00",
+    "app_version": "0.21.17",
+    "method": "POST",
+    "stage": "metadata",
+    "http_status": 200,
+    "duration_ms": 123,
+    "outcome": "success"
+  },
+  "error_count_retained": 0,
+  "exam": {
+    "level": "vwo",
+    "year": 2022,
+    "period": 2
+  },
+  "workflow": {
+    "metadata": "complete"
+  }
+}
