@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "app_version": "0.21.17",
-  "updated_at_utc": "2026-12-20T20:15:56.750+00:00",
-  "event_count_retained": 132,
+  "updated_at_utc": "2026-12-20T20:16:54.766+00:00",
+  "event_count_retained": 141,
   "latest_event": {
-    "timestamp_utc": "2026-12-20T20:15:56.750+00:00",
+    "timestamp_utc": "2026-12-20T20:16:54.766+00:00",
     "app_version": "0.21.17",
     "method": "POST",
-    "stage": "stitched-document",
+    "stage": "document-question-starts",
     "http_status": 200,
-    "duration_ms": 197,
+    "duration_ms": 952,
     "outcome": "success"
   },
   "error_count_retained": 0,
@@ -19,6 +19,7 @@
     "period": 2
   },
   "workflow": {
+    "cv_aanvulling": "complete",
     "cv_fragments": "complete",
     "cv_starts": "complete",
     "erratum": "complete",
@@ -26,7 +27,7 @@
     "opgaven_analyse": "complete",
     "opgaven_fragments": "complete",
     "opgaven_starts": "complete",
-    "supplement_fragments": "pending",
+    "supplement_fragments": "complete",
     "supplement_starts": "complete",
     "uitwerk_fragments": "complete",
     "uitwerk_starts": "complete"
