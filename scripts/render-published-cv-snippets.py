@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render official correction-scheme snippets for eligible published open questions.
+"""Render official correction-scheme snippets for every published question.
 
 Usage:
   python scripts/render-published-cv-snippets.py <synced-data-root> <dataset.json>
@@ -184,16 +184,27 @@ def main():
     dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
     exams = {exam["examId"]: exam for exam in dataset["exams"]}
 
+    suffix_by_type = {
+        "open": "open",
+        "meerkeuze": "mcq",
+        "gesloten": "closed",
+    }
     eligible = []
     for question in dataset["questions"]:
-        if question.get("interactionType") != "open":
-            continue
+        interaction_type = question.get("interactionType")
+        suffix = suffix_by_type.get(interaction_type)
+        if suffix is None:
+            raise RuntimeError(
+                f"{question.get('id', 'unknown question')}: unsupported interaction type "
+                f"for official answer-model snippet: {interaction_type!r}"
+            )
 
-        exam = exams[question["examId"]]
+        exam = exams.get(question["examId"])
+        if not exam:
+            raise RuntimeError(
+                f"{question['id']}: published question has no exam metadata."
+            )
         documents = exam.get("sourceDocuments", [])
-        if any(document.get("type") == "uitwerkbijlage" for document in documents):
-            continue
-
         correction = next(
             (
                 document for document in documents
@@ -203,13 +214,13 @@ def main():
         )
         if not correction or not correction.get("filename") or not exam.get("examKey"):
             raise RuntimeError(
-                f"{question['id']}: published open question has no source correction scheme."
+                f"{question['id']}: published question has no source correction scheme."
             )
 
         prefix = "ha" if question["level"] == "havo" else "vw"
         year = str(question["year"])[-2:]
         output = (
-            f"cv-{prefix}{year}t{question['period']}-open-"
+            f"cv-{prefix}{year}t{question['period']}-{suffix}-"
             f"{int(question['number'])}.jpg"
         )
         pdf_path = (
@@ -223,6 +234,7 @@ def main():
             raise FileNotFoundError(
                 f"{question['id']}: official correction scheme not found: {pdf_path}"
             )
+
         amendment_pdf = None
         if re.search(r"\baanvulling(?:\s*\([^)]*\))?\s*:", question.get("answerText", ""), re.I):
             amendment = next(
@@ -257,7 +269,7 @@ def main():
         if amendment_pdf:
             outputs.append(output.removesuffix(".jpg") + "-amendment.jpg")
     if len(outputs) != len(set(outputs)):
-        raise RuntimeError("Two eligible questions resolve to the same CV snippet filename.")
+        raise RuntimeError("Two published questions resolve to the same CV snippet filename.")
 
     for question, pdf_path, output, amendment_pdf in eligible:
         render_question(pdf_path, int(question["number"]), output)
@@ -271,9 +283,14 @@ def main():
             f"CV snippet generation incomplete; missing: {missing[:20]}"
         )
 
+    counts = {
+        kind: sum(1 for question, _, _, _ in eligible if question.get("interactionType") == kind)
+        for kind in suffix_by_type
+    }
+    count_text = ", ".join(f"{kind}: {count}" for kind, count in counts.items())
     print(
-        f"Published answer-model snippets complete: "
-        f"{len(eligible)} eligible open questions; {len(missing)} missing."
+        f"Published answer-model snippets complete: {len(eligible)} questions "
+        f"({count_text}); {len(missing)} missing."
     )
 
 

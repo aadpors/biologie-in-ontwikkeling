@@ -399,7 +399,10 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await closedReveal.isDisabled(), false);
     await closedReveal.click();
     assert.equal(await closedCard.locator(".answer-model").isVisible(), true);
-    assert.ok((await closedCard.locator(".answer-model").innerText()).includes("Officieel antwoordmodel"));
+    assert.equal(await closedCard.locator(".answer-model-snippet").count(), 1,
+      "Ook een gesloten vraag toont het oorspronkelijke CV-fragment als afbeelding.");
+    assert.equal(await closedCard.locator(".answer-model").locator("pre, h5, ul, li").count(), 0,
+      "Bij gesloten vragen wordt geen OCR-antwoordtekst getoond.");
 
     // Partial credit follows the official four-part CV table: three correct items earn one point.
     const partialClosedQuestion = await openQuestionById("havo-2025-t1-q21", "havo", 2025, 1);
@@ -421,6 +424,10 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await partialModelButton.isDisabled(), false);
     await partialModelButton.click();
     assert.equal(await partialClosedQuestion.locator(".answer-model").isVisible(), true);
+    assert.equal(await partialClosedQuestion.locator(".answer-model-snippet").count(), 1,
+      "Het antwoordmodel van een meeronderdelenvraag is de officiële CV-snippet.");
+    assert.equal(await partialClosedQuestion.locator(".answer-model").locator("pre, h5, ul, li").count(), 0,
+      "De OCR-tekst mag niet naast of in plaats van de snippet verschijnen.");
     await partialRows[0].locator('[data-closed-choice][value="' + partialQuestionData.closedAnswerCorrectOptions[0] + '"]').check();
     assert.equal(await partialClosedQuestion.locator("[data-feedback]").isVisible(), false, "Een wijziging heft de vorige beoordeling op");
     assert.equal(await partialModelButton.isDisabled(), true, "Het antwoordmodel wordt weer vergrendeld na een antwoordwijziging");
@@ -866,6 +873,34 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await mcqWithoutExtractedOptions.locator('input[data-choice-radio]').count(), 4,
       "Een meerkeuzevraag zonder uitgelezen opties toont vier letterknoppen en geen tekstveld");
 
+    // A multiple-choice correction key is also shown as the original CV image, never as OCR text.
+    const keyedMcqQuestion = sourceDataset.questions.find(question =>
+      question.interactionType === "meerkeuze" &&
+      Array.isArray(question.correctAnswerLetters) && question.correctAnswerLetters.length > 0 &&
+      Array.isArray(question.options) && question.options.length > 0);
+    assert.ok(keyedMcqQuestion, "Er is een meerkeuzevraag met een gecontroleerde antwoordsleutel beschikbaar.");
+    const keyedMcqCard = await openQuestionById(
+      keyedMcqQuestion.id, keyedMcqQuestion.level, keyedMcqQuestion.year, keyedMcqQuestion.period);
+    const keyedMcqAnswer = keyedMcqQuestion.correctAnswerLetters[0];
+    await keyedMcqCard.locator('input[data-choice-radio][value="' + keyedMcqAnswer + '"]').check();
+    await keyedMcqCard.locator("[data-check-answer]").click();
+    const keyedMcqReveal = keyedMcqCard.locator("[data-show-model]");
+    assert.equal(await keyedMcqReveal.isDisabled(), false, "Na nakijken is het MCQ-antwoordmodel beschikbaar.");
+    await keyedMcqReveal.click();
+    const keyedMcqSnippet = keyedMcqCard.locator(".answer-model-snippet");
+    assert.equal(await keyedMcqSnippet.count(), 1, "Een MCQ toont de officiële correctievoorschrift-snippet als afbeelding.");
+    const keyedMcqSnippetUrl = new URL(await keyedMcqSnippet.getAttribute("src"), "http://127.0.0.1:8000");
+    const keyedMcqLevel = keyedMcqQuestion.level === "havo" ? "ha" : "vw";
+    const keyedMcqYear = String(keyedMcqQuestion.year).slice(-2);
+    assert.match(keyedMcqSnippetUrl.pathname,
+      new RegExp("cv-" + keyedMcqLevel + keyedMcqYear + "t" + keyedMcqQuestion.period + "-mcq-" + keyedMcqQuestion.number + "\\.jpg$"));
+    await page.waitForFunction(questionId => {
+      const image=document.querySelector('.question-item[data-question-id="' + questionId + '"] .answer-model-snippet');
+      return Boolean(image && image.complete && image.naturalWidth > 0);
+    }, keyedMcqQuestion.id);
+    assert.equal(await keyedMcqCard.locator(".answer-model").locator("pre, h5, ul, li").count(), 0,
+      "Bij MCQ mag de OCR-antwoordletter niet worden getoond.");
+
     // Open questions show only the generated CV image, and only after an explicit click.
     await page.locator("#resetFilters").click();
     activeExamFilter = null;
@@ -888,7 +923,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await answerSnippet.count(), 1, "Het antwoordmodel bestaat uitsluitend uit de gegenereerde snippet-afbeelding");
     const answerSnippetUrl = new URL(await answerSnippet.getAttribute("src"), "http://127.0.0.1:8000");
     assert.match(answerSnippetUrl.pathname, /cv-ha24t2-open-3\.jpg$/);
-    assert.equal(answerSnippetUrl.searchParams.get("v"), sourceDataset.dataVersion + "-2026-12-20-1",
+    assert.equal(answerSnippetUrl.searchParams.get("v"), sourceDataset.dataVersion + "-2026-12-20-2",
       "CV-snippets moeten bij een nieuwe dataset- of renderer-versie een nieuwe cache-URL krijgen.");
     await page.waitForFunction(() => {
       const image=document.querySelector('.question-item[data-question-id="havo-2024-t2-q03"] .answer-model-snippet');
@@ -907,7 +942,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       "Een eerder door de leerling geopend antwoordmodel blijft na verversen hersteld");
     const restoredSnippetUrl = new URL(await restoredOpen.locator(".answer-model-snippet").getAttribute("src"), "http://127.0.0.1:8000");
     assert.match(restoredSnippetUrl.pathname, /cv-ha24t2-open-3\.jpg$/);
-    assert.equal(restoredSnippetUrl.searchParams.get("v"), sourceDataset.dataVersion + "-2026-12-20-1");
+    assert.equal(restoredSnippetUrl.searchParams.get("v"), sourceDataset.dataVersion + "-2026-12-20-2");
 
     // A one-line answer at the bottom of its source-page layout must not inherit
     // a large blank area from the remaining PDF page.
@@ -952,7 +987,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
         amendedQuestion.id+": hoofdantwoord en relevante CV-aanvulling moeten als afbeeldingen verschijnen");
       const amendmentSnippetUrl = new URL(await amendmentImages.nth(1).getAttribute("src"), "http://127.0.0.1:8000");
       assert.match(amendmentSnippetUrl.pathname, /-amendment\.jpg$/);
-      assert.equal(amendmentSnippetUrl.searchParams.get("v"), sourceDataset.dataVersion + "-2026-12-20-1",
+      assert.equal(amendmentSnippetUrl.searchParams.get("v"), sourceDataset.dataVersion + "-2026-12-20-2",
         amendedQuestion.id + ": aanvullingssnippets moeten dezelfde cacheversie gebruiken.");
       await page.waitForFunction(questionId => {
         const card=document.querySelector('.question-item[data-question-id="'+questionId+'"]');
@@ -965,18 +1000,30 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
         amendedQuestion.id+": de zelfscore blijft beschikbaar naast de snippet-afbeeldingen");
     }
 
-    // Open questions from an exam with a full answer worksheet never expose this snippet button.
+    // Een open vraag met een volledige uitwerkbijlage krijgt ook de eigen CV-snippet.
     const worksheetQuestion=sourceDataset.questions.find(question =>
       question.examId==="havo-2025-t1" && question.interactionType==="open");
     assert.ok(worksheetQuestion, "HAVO 2025-I bevat een open vraag voor de uitwerkbijlage-regressietest");
     const worksheetCard=await openQuestionById(worksheetQuestion.id, "havo", 2025, 1);
-    assert.equal(await worksheetCard.locator(".show-model").count(), 0,
-      "Een open vraag met uitwerkbijlage biedt geen antwoordmodelknop aan");
+    const worksheetReveal=worksheetCard.locator(".show-model");
+    assert.equal(await worksheetReveal.count(), 1,
+      "Ook bij een examen met uitwerkbijlage moet iedere vraag een antwoordmodelknop krijgen.");
+    assert.equal(await worksheetReveal.isDisabled(), true,
+      "De antwoordmodelknop voor een open vraag blijft uitgeschakeld zolang het antwoord leeg is.");
     await worksheetCard.locator("textarea[data-response]").fill("Mijn antwoord staat in de uitwerkbijlage.");
-    assert.equal(await worksheetCard.locator(".show-model").count(), 0,
-      "Een ingevuld antwoord omzeilt het verbod bij een examen met uitwerkbijlage");
-    assert.equal(await worksheetCard.locator(".answer-model").count(), 0,
-      "Bij een open vraag met uitwerkbijlage wordt geen OCR-tekst of snippet getoond");
+    assert.equal(await worksheetReveal.isDisabled(), false,
+      "Een ingevuld antwoord activeert de CV-snippet, ook wanneer er een uitwerkbijlage is.");
+    await worksheetReveal.click();
+    assert.equal(await worksheetCard.locator(".answer-model").isVisible(), true);
+    const worksheetSnippet=worksheetCard.locator(".answer-model-snippet");
+    assert.equal(await worksheetSnippet.count(), 1,
+      "Ook de open vraag met uitwerkbijlage toont het oorspronkelijke CV-fragment.");
+    await page.waitForFunction(questionId => {
+      const image=document.querySelector('.question-item[data-question-id="' + questionId + '"] .answer-model-snippet');
+      return Boolean(image && image.complete && image.naturalWidth > 0);
+    }, worksheetQuestion.id);
+    assert.equal(await worksheetCard.locator(".answer-model").locator("pre, h5, ul, li").count(), 0,
+      "Ook bij een uitwerkbijlage wordt geen OCR-antwoordtekst getoond.");
     await openQuestionById("havo-2024-t2-q03", "havo", 2024, 2);
 
     progress("Opslag en feedback voor meerkeuze/open vragen gecontroleerd.");
