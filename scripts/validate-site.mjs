@@ -52,6 +52,12 @@ for (const year of new Set(sourceDataset.exams.map(exam => String(exam.year)))) 
   assert.ok(yearFilterOptions.includes(year), "Examenjaar " + year + " ontbreekt in het oefenfilter");
 }
 
+const periodFilterMarkup = examPage.match(/<select id="period">([\\s\\S]*?)<\\/select>/)?.[1] ?? "";
+const periodFilterOptions = [...periodFilterMarkup.matchAll(/<option value="(\\d+)">/g)].map(match => match[1]);
+for (const period of new Set(sourceDataset.exams.map(exam => String(exam.period)))) {
+  assert.ok(periodFilterOptions.includes(period), "Tijdvak " + period + " ontbreekt in het oefenfilter");
+}
+
 const sourceCommitPath = '/' + sourceDataset.source.commit + '/';
 const sourceQuestionById = new Map();
 for (const question of sourceDataset.questions) {
