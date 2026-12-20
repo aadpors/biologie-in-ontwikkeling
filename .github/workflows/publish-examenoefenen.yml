@@ -7,6 +7,8 @@ on:
       - bouw/examenverwerker-0.19-voorzichtig
     paths:
       - 'exam-data/bioscope-examenoefenen.json'
+      - 'examenoefenen.html'
+      - 'scripts/render-published-cv-snippets.py'
       - 'examenverwerker/0.19/synced-data/**'
       - 'scripts/exam-context-titles.json'
       - 'scripts/build-examenoefenen-data.mjs'
@@ -16,14 +18,27 @@ on:
       - 'scripts/exam-score-override-utils.mjs'
       - 'scripts/exam-correct-answer-utils.mjs'
       - 'scripts/exam-rubricering.json'
+      - 'scripts/exam-programme-rubricering.json'
+      - '.github/workflows/publish-examenoefenen.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'examenoefenen.html'
+      - 'scripts/render-published-cv-snippets.py'
+      - 'scripts/build-examenoefenen-data.mjs'
+      - 'scripts/exam-publish-fingerprint.mjs'
+      - 'scripts/exam-programme-rubricering.json'
+      - 'tests/exam-programme-rubricering-test.mjs'
+      - 'tests/examenoefenen-browser-test.cjs'
       - '.github/workflows/publish-examenoefenen.yml'
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
 
 concurrency:
-  group: publish-examenoefenen-main
-  cancel-in-progress: false
+  group: publish-examenoefenen-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: write
@@ -37,8 +52,9 @@ jobs:
       - name: Check out the current BioScope main branch
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event.pull_request.head.sha || 'main' }}
           path: website
+          fetch-depth: 2
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Check out the Examenverwerker synchronization snapshot
@@ -62,23 +78,43 @@ jobs:
           node scripts/exam-publish-fingerprint.mjs \
             ../examenverwerker-source/examenverwerker/0.19/synced-data \
             scripts/exam-rubricering.json \
-            scripts/exam-context-titles.json > "$RUNNER_TEMP/current-published-fingerprint.json"
+            scripts/exam-context-titles.json \
+            scripts/exam-programme-rubricering.json > "$RUNNER_TEMP/current-published-fingerprint.json"
           CURRENT="$(node -p "require('$RUNNER_TEMP/current-published-fingerprint.json').publishedFingerprint")"
           STORED=""
           if [ -f exam-data/bioscope-examenoefenen.json ]; then
             STORED="$(node -e "const d=require('./exam-data/bioscope-examenoefenen.json'); process.stdout.write(d.source?.publishedFingerprint || '')")"
           fi
+          CODE_CHANGED=false
+          DATASET_CHANGED=false
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            # Validate UI-only changes against the already-published and reviewed dataset.
+            CODE_CHANGED=true
+          elif [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            # The main checkout uses fetch-depth 2, so the parent of this pushed
+            # commit is available. Classify code-only commits without relying on
+            # optional GitHub event environment variables.
+            CHANGED_PATHS="$(git diff --name-only HEAD^ HEAD)"
+            if [ -n "$CHANGED_PATHS" ] && ! printf '%s\n' "$CHANGED_PATHS" | grep -Ev '^(examenoefenen\.html|scripts/render-published-cv-snippets\.py|tests/examenoefenen-browser-test\.cjs|\.github/workflows/publish-examenoefenen\.yml)$' | grep -q .; then
+              CODE_CHANGED=true
+            elif [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
+              DATASET_CHANGED=true
+            fi
+          elif [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
+            DATASET_CHANGED=true
+          fi
           echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
-          if [ "$CURRENT" = "$STORED" ] && [ -n "$STORED" ]; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "Geen nieuw of gewijzigd gepubliceerd examen; publicatie overgeslagen."
-          else
+          echo "dataset_changed=$DATASET_CHANGED" >> "$GITHUB_OUTPUT"
+          if [ "$DATASET_CHANGED" = "true" ] || [ "$CODE_CHANGED" = "true" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "Nieuwe of gewijzigde gepubliceerde examendata gevonden."
+            echo "Nieuwe examendata of gewijzigde antwoordmodelweergave gevonden."
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Geen nieuw examen of relevante codewijziging; publicatie overgeslagen."
           fi
 
       - name: Build the normalized exam practice dataset
-        if: steps.detect.outputs.changed == 'true'
+        if: steps.detect.outputs.dataset_changed == 'true'
         working-directory: website
         env:
           EXAM_DATA_SOURCE_BRANCH: bouw/examenverwerker-0.19-voorzichtig
@@ -88,12 +124,31 @@ jobs:
             "${{ steps.detect.outputs.source_sha }}" \
             exam-data/bioscope-examenoefenen.json
 
+      - name: Set up Python for official answer-model snippets
+        if: steps.detect.outputs.changed == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the official PDF snippet renderer
+        if: steps.detect.outputs.changed == 'true'
+        run: pip install PyMuPDF
+
+      - name: Render answer-model snippets for eligible open questions
+        if: steps.detect.outputs.changed == 'true'
+        working-directory: website
+        run: |
+          python scripts/render-published-cv-snippets.py \
+            ../examenverwerker-source/examenverwerker/0.19/synced-data \
+            exam-data/bioscope-examenoefenen.json
+
       - name: Validate the complete website and exam dataset
         if: steps.detect.outputs.changed == 'true'
         working-directory: website
         run: |
           node --check scripts/build-examenoefenen-data.mjs
           node --check scripts/exam-publish-fingerprint.mjs
+          node tests/exam-programme-rubricering-test.mjs ../examenverwerker-source/examenverwerker/0.19/synced-data
           node scripts/validate-site.mjs
 
       - name: Install Chromium browser test dependencies
@@ -132,7 +187,7 @@ jobs:
           retention-days: 7
 
       - name: Commit and publish the validated exam dataset to main
-        if: steps.detect.outputs.changed == 'true'
+        if: steps.detect.outputs.changed == 'true' && github.event_name != 'pull_request'
         working-directory: website
         env:
           SOURCE_SHA: ${{ steps.detect.outputs.source_sha }}
@@ -140,7 +195,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add exam-data/bioscope-examenoefenen.json
+          git add exam-data/bioscope-examenoefenen.json exam-snippets/
           if git diff --cached --quiet; then
             echo "Dataset is al actueel; geen commit nodig."
             exit 0
