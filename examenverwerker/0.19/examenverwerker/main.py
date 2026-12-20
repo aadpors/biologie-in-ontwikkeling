@@ -2627,7 +2627,19 @@ def _context_title_for_selection(
         float(selection.get("top", 0)),
         float(selection.get("bottom", 0)),
     )
-    return _first_nonempty_text_line(extracted)
+    generic_header = re.compile(
+        r"(?:(?:biologie\\s+)?(?:havo|vwo)\\s+\\d{4}(?:\\s+.*)?|"
+        r"(?:havo|vwo)\\s+biologie\\s+\\d{4}(?:\\s+.*)?|"
+        r"tijdvak\\s+[123](?:\\s+.*)?|vraag\\s+\\d{1,2}(?:\\s+.*)?|"
+        r"opgave\\s+\\d{1,2}(?:\\s+.*)?|lees\\s+verder(?:\\s+.*)?)",
+        re.IGNORECASE,
+    )
+    for line in str(extracted or "").splitlines():
+        title = line.strip()
+        if not title or generic_header.fullmatch(title):
+            continue
+        return title
+    return ""
 
 
 def _context_group_titles_for_selections(contexts: list[dict[str, Any]]) -> dict[str, str]:
@@ -2656,7 +2668,14 @@ def _context_group_titles_for_selections(contexts: list[dict[str, Any]]) -> dict
 
     def assign_title(parts: list[dict[str, Any]]) -> None:
         parts.sort(key=lambda item: (float(item.get("top", 0)), float(item.get("bottom", 0))))
-        title = str(parts[0].get("context_title") or "").strip() or fallback
+        title = next(
+            (
+                str(item.get("context_title") or "").strip()
+                for item in parts
+                if str(item.get("context_title") or "").strip()
+            ),
+            fallback,
+        )
         for item in parts:
             identifier = str(item.get("id") or "")
             if identifier:
