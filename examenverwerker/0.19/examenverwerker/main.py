@@ -40,7 +40,8 @@ from .question_analysis import (analyse_questions, detect_closed_answer_form,
                                 detect_closed_answer_number_range, detect_closed_answer_options,
                                 _ocr_image_text, validate_question_analysis,
                                 build_question_analysis_feedback)
-from .answer_detection import (analyse_answers, detect_cv_max_points, validate_answer_review,
+from .answer_detection import (analyse_answers, answer_kind_for_question_type,
+                               detect_cv_max_points, validate_answer_review,
                                build_answer_review_feedback)
 from .cv_supplement import (
     analyse_supplement, validate_supplement_review,
@@ -2626,62 +2627,102 @@ def _context_title_for_selection(
         float(selection.get("top", 0)),
         float(selection.get("bottom", 0)),
     )
-    return _first_nonempty_text_line(extracted)
+    generic_header = re.compile(
+        r"(?:(?:biologie\s+)?(?:havo|vwo)\s+\d{4}(?:\s+.*)?|"
+        r"(?:havo|vwo)\s+biologie\s+\d{4}(?:\s+.*)?|"
+        r"tijdvak\s+[123](?:\s+.*)?|vraag\s+\d{1,2}(?:\s+.*)?|"
+        r"opgave\s+\d{1,2}(?:\s+.*)?|lees\s+verder(?:\s+.*)?)",
+        re.IGNORECASE,
+    )
+    for line in str(extracted or "").splitlines():
+        title = line.strip()
+        if not title or generic_header.fullmatch(title):
+            continue
+        return title
+    return ""
 
 
 def _context_group_titles_for_selections(contexts: list[dict[str, Any]]) -> dict[str, str]:
-    """Gebruik dezelfde contextgroepen en titelkeuze als stap 3.
+    """Bepaal titels op basis van expliciete groepen; gebruik overlap alleen als legacy-terugval.
 
-    Contextdelen met overlappende vraagnummers vormen één groep. De bovenste
-    context in documentvolgorde bepaalt de titel voor alle delen in die groep.
+    Nieuwe dossiers bewaren context_group_id al in stap 3. Twee verschillende
+    groepen mogen daarom niet meer samenvallen alleen omdat hun vraagnummers
+    overlappen. Oudere dossiers zonder die metadata blijven compatibel via de
+    vroegere overlapmethode.
     """
     ordered = sorted(
         (item for item in contexts if item.get("type") == "context"),
         key=lambda item: (float(item.get("top", 0)), float(item.get("bottom", 0))),
     )
-    parents = list(range(len(ordered)))
-
-    def find_root(index: int) -> int:
-        while parents[index] != index:
-            parents[index] = parents[parents[index]]
-            index = parents[index]
-        return index
-
-    def numbers(selection: dict[str, Any]) -> set[int]:
-        result: set[int] = set()
-        for value in selection.get("question_numbers", []):
-            try:
-                number = int(value)
-            except (TypeError, ValueError):
-                continue
-            if 1 <= number <= 60:
-                result.add(number)
-        return result
-
-    number_sets = [numbers(item) for item in ordered]
-    for left in range(len(ordered)):
-        for right in range(left + 1, len(ordered)):
-            if not number_sets[left].intersection(number_sets[right]):
-                continue
-            root_left, root_right = find_root(left), find_root(right)
-            if root_left != root_right:
-                parents[root_right] = root_left
-
-    groups: dict[int, list[dict[str, Any]]] = {}
-    for index, item in enumerate(ordered):
-        groups.setdefault(find_root(index), []).append(item)
-
     fallback = "Titel niet beschikbaar in de PDF-tekstlaag"
     titles: dict[str, str] = {}
-    for parts in groups.values():
+
+    explicit_groups: dict[str, list[dict[str, Any]]] = {}
+    legacy_items: list[dict[str, Any]] = []
+    for item in ordered:
+        group_id = str(item.get("context_group_id") or "").strip()
+        if group_id:
+            explicit_groups.setdefault(group_id, []).append(item)
+        else:
+            legacy_items.append(item)
+
+    def assign_title(parts: list[dict[str, Any]]) -> None:
         parts.sort(key=lambda item: (float(item.get("top", 0)), float(item.get("bottom", 0))))
-        title = str(parts[0].get("context_title") or "").strip() or fallback
+        title = next(
+            (
+                str(item.get("context_title") or "").strip()
+                for item in parts
+                if str(item.get("context_title") or "").strip()
+            ),
+            fallback,
+        )
         for item in parts:
             identifier = str(item.get("id") or "")
             if identifier:
                 titles[identifier] = title
-    return titles
 
+    # Expliciete IDs zijn de bron van waarheid voor alle nieuwe fragmenten.
+    for parts in explicit_groups.values():
+        assign_title(parts)
+
+    # Legacy-dossiers hebben nog geen groeps-ID; behoud daarvoor de oude
+    # overlapkoppeling, maar vergelijk ze uitsluitend onderling.
+    if legacy_items:
+        parents = list(range(len(legacy_items)))
+
+        def find_root(index: int) -> int:
+            while parents[index] != index:
+                parents[index] = parents[parents[index]]
+                index = parents[index]
+            return index
+
+        def numbers(selection: dict[str, Any]) -> set[int]:
+            result: set[int] = set()
+            for value in selection.get("question_numbers", []):
+                try:
+                    number = int(value)
+                except (TypeError, ValueError):
+                    continue
+                if 1 <= number <= 60:
+                    result.add(number)
+            return result
+
+        number_sets = [numbers(item) for item in legacy_items]
+        for left in range(len(legacy_items)):
+            for right in range(left + 1, len(legacy_items)):
+                if not number_sets[left].intersection(number_sets[right]):
+                    continue
+                root_left, root_right = find_root(left), find_root(right)
+                if root_left != root_right:
+                    parents[root_right] = root_left
+
+        groups: dict[int, list[dict[str, Any]]] = {}
+        for index, item in enumerate(legacy_items):
+            groups.setdefault(find_root(index), []).append(item)
+        for parts in groups.values():
+            assign_title(parts)
+
+    return titles
 
 def _nearest_white_row(y: float, ranges: list[list[int]]) -> int:
     """Rond een voorgestelde grens af op de dichtstbijzijnde volledig witte rij."""
@@ -4935,28 +4976,18 @@ def get_answers(exam_id: str):
                     for item in question.get("supplement_fragments", [])
                 )
             )
-            # Zodra een maximumscore eerder is opgeslagen, is die waarde
-            # mogelijk door de docent aangepast. Toon dan niet ten onrechte
-            # de herkomst van de actuele automatische herkenning.
-            if saved_question.get("cv_max_points") is not None:
-                question["points_reason"] = "Score uit eerder opgeslagen controle."
-            # Een eerder opgeslagen review kan een None bevatten omdat de
-            # scoreherkenning in een vorige versie nog niet werkte. Laat zo'n
-            # lege oude waarde een nieuw automatisch herkend maximum niet
-            # overschrijven. Niet-lege docentcorrecties blijven wel leidend.
-            for key in ("answer_kind", "answer_text", "cv_max_points",
-                        "opgaven_max_points", "points_match",
-                        "reviewed"):
+            # De antwoordvorm en maximumscores komen vanaf deze versie altijd
+            # opnieuw uit stap 5 en de actuele CV-bron. Oude reviewvelden mogen
+            # deze gecontroleerde brongegevens niet langer overschrijven.
+            # Behoud alleen eventuele oudere antwoordtekst, totdat alle oude
+            # dossiers zijn gemigreerd; die tekst wordt niet aan de gebruiker
+            # getoond als OCR-uitvoer.
+            for key in ("answer_text", "reviewed"):
                 if key == "answer_text" and stale_full_replacement:
                     continue
                 saved_value = saved_question.get(key)
-                current_value = question.get(key)
-                if saved_value is not None or current_value is None:
+                if saved_value is not None:
                     question[key] = saved_value
-            # Herbereken de vergelijking wanneer een oude review de score
-            # niet bevatte, maar de actuele CV-analyse inmiddels wel.
-            if question.get("cv_max_points") is not None and question.get("opgaven_max_points") is not None:
-                question["points_match"] = question["cv_max_points"] == question["opgaven_max_points"]
 
     # Een opgeslagen antwoordreview mag de inhoud van de huidige, expliciet
     # goedgekeurde CV-aanvulling niet ongedaan maken. Pas de aanvulling daarom
@@ -5091,6 +5122,60 @@ def save_answers_review(exam_id: str, payload: dict):
                 feedback["summary"],
             )
     return {"ok": True, **review, "complete": review["reviewed_all_questions"]}
+
+
+@app.post("/api/exams/{exam_id}/answers/automatic-complete")
+def complete_answers_automatically(exam_id: str):
+    """Bewaar CV-antwoordgegevens zonder een afzonderlijke handmatige OCR-review."""
+    result = get_answers(exam_id)
+    expected = {item["question_number"] for item in result.get("questions", [])}
+    if not expected:
+        raise HTTPException(422, "Er zijn geen gekoppelde CV-vraagfragmenten beschikbaar.")
+
+    questions = []
+    for item in result["questions"]:
+        questions.append({
+            "question_number": item["question_number"],
+            "answer_kind": answer_kind_for_question_type(item.get("expected_question_type")),
+            # Deze brongegevens blijven intern beschikbaar voor de latere
+            # rubricering. De OCR-tekst wordt niet in de interface getoond.
+            "answer_text": str(item.get("answer_text", "") or ""),
+            "cv_max_points": item.get("cv_max_points"),
+            "opgaven_max_points": item.get("opgaven_max_points"),
+            "supplement_pages": item.get("supplement_pages", []),
+            "reviewed": True,
+        })
+
+    try:
+        review = validate_answer_review({"questions": questions}, expected)
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+    confirmed_score_overrides = _confirmed_score_overrides(STORE.get_exam(exam_id))
+    for item in review["questions"]:
+        override = confirmed_score_overrides.get(item["question_number"])
+        if override:
+            item["cv_max_points"] = override["score_points"]
+            item["points_match"] = True
+            item["score_override"] = override
+
+    review["cv_sha256"] = result.get("document", {}).get("sha256")
+    STORE.save_step_draft_preserving_identical_complete(
+        exam_id, "antwoorden", review, identity_fields=tuple(review.keys())
+    )
+    completed = complete_step(
+        exam_id, "antwoorden",
+        {"reviewed": True, "reviewed_all_questions": True},
+    )
+    return {
+        "ok": True,
+        "complete": True,
+        "question_count": len(review["questions"]),
+        "score_count_available": sum(
+            1 for item in review["questions"] if item.get("cv_max_points") is not None
+        ),
+        "workflow_changed": bool(completed.get("changed")),
+    }
 
 
 @app.get("/api/rubricering/taxonomy")
@@ -5622,10 +5707,10 @@ def get_relations(exam_id: str):
         item["question_number"] for item in analysis
         if item.get("question_type") == "onbekend" or item.get("max_points") is None
     )
-    uncertain_answers = sorted(
-        item["question_number"] for item in answer_evidence
-        if item.get("answer_kind") == "handmatig" or not str(item.get("answer_text", "")).strip()
-    )
+    # De antwoordvorm komt voortaan rechtstreeks uit stap 5. Ontbrekende
+    # CV-antwoordtekst is geen aparte reviewtaak; de scorecontrole hieronder
+    # blijft wel verplicht wanneer de maximumscore niet kon worden gelezen.
+    uncertain_answers = []
     return {"question_count": len(questions), "questions": questions,
             "score_override_count": sum(1 for item in questions if item.get("score_override")),
             "missing_cv": sorted(opgaven - cv), "extra_cv": sorted(cv - opgaven),
@@ -6555,8 +6640,9 @@ def get_final_review(exam_id: str):
                 f"Officiële scorecorrectie: altijd {score_override['score_points']} scorepunten toekennen."
                 if score_override else answer.get("points_reason", "")
             ),
-            "answer_kind": answer.get("answer_kind", "handmatig"),
-            "answer_text": answer.get("answer_text", ""),
+            "answer_kind": answer_kind_for_question_type(
+                analysis_by.get(number, {}).get("question_type")
+            ),
             # De definitieve afbeeldingen komen uit de beoordeelde snippetset.
             # Zo sluiten eindcontrole en publicatie exact aan op stap 12.
             "cv_aanvulling": _supplement_snippets_for_question(
@@ -6683,6 +6769,54 @@ def save_final_review(exam_id: str, payload: dict):
     return {"ok": True, **evidence,
             "unverified_scores": unverified_scores,
             "complete": evidence["reviewed_all_questions"] and not unresolved and not unverified_scores}
+
+
+@app.post("/api/exams/{exam_id}/final-review/automatic-complete")
+def complete_final_review_automatically(exam_id: str):
+    """Rond de integrale broncontrole automatisch af met uitzonderingen uit stap 14."""
+    exam = STORE.get_exam(exam_id)
+    if not exam:
+        raise HTTPException(404, "Examen niet gevonden.")
+
+    result = get_final_review(exam_id)
+    relations = exam.get("steps", {}).get("relaties", {}).get("evidence", {}).get("questions", [])
+    relations_by_number = {
+        item.get("question_number"): item
+        for item in relations if isinstance(item, dict)
+    }
+    questions = []
+    for item in result.get("questions", []):
+        number = item["question_number"]
+        relation_note = str(relations_by_number.get(number, {}).get("note", "") or "").strip()
+        prior_note = str(item.get("resolution_note", "") or "").strip()
+        questions.append({
+            "question_number": number,
+            "reviewed": True,
+            "resolution_note": relation_note or prior_note,
+        })
+
+    saved = save_final_review(exam_id, {"questions": questions})
+    if not saved.get("complete"):
+        missing = saved.get("unverified_scores", [])
+        if missing:
+            raise HTTPException(
+                422,
+                "De maximumscorevergelijking ontbreekt nog bij vraag/vraagvragen: "
+                + ", ".join(map(str, missing))
+                + ". Herstel de CV-fragmenten en voer de automatische scoreherkenning opnieuw uit."
+            )
+        raise HTTPException(422, "De automatische eindcontrole kon niet volledig worden afgerond.")
+
+    completed = complete_step(
+        exam_id, "eindcontrole",
+        {"reviewed": True, "reviewed_all_questions": True},
+    )
+    return {
+        "ok": True,
+        "complete": True,
+        "question_count": saved["question_count"],
+        "workflow_changed": bool(completed.get("changed")),
+    }
 
 
 def _rebuild_selected_context_image(exam_id: str, filename: str) -> Path | None:
@@ -7028,7 +7162,7 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
                 422,
                 "De maximumscorevergelijking ontbreekt nog bij vraag/vraagvragen: "
                 + ", ".join(numbers)
-                + ". Heropen stap 12 (Antwoorden) en controleer de puntenscores opnieuw."
+                + ". Controleer de CV-fragmenten en laat de automatische CV-scoreherkenning opnieuw uitvoeren."
             )
         # Een scoreverschil is geen automatische fout: het kan bijvoorbeeld
         # ontstaan door een gewijzigde beoordelingsregel. Wel moet stap 11
@@ -7191,7 +7325,7 @@ def complete_step(exam_id: str, step_key: str, payload: dict):
                 422,
                 "De maximumscorevergelijking ontbreekt nog bij vraag/vraagvragen: "
                 + ", ".join(map(str, unverified))
-                + ". Heropen stap 12 (Antwoorden) en controleer de puntenscores opnieuw."
+                + ". Herstel zo nodig de CV-fragmenten en voer de automatische CV-scoreherkenning opnieuw uit."
             )
         unresolved = [item["question_number"] for item in questions
                       if item["question_number"] in mismatched and not item.get("resolution_note", "").strip()]

@@ -75,6 +75,12 @@ def detect_cv_max_points(text: str, question_number: int | None = None) -> int |
     return None
 
 
+
+def answer_kind_for_question_type(question_type: Any) -> str:
+    """Gebruik het gecontroleerde vraagtype als enige bron voor de antwoordvorm."""
+    value = str(question_type or "").strip().casefold()
+    return value if value in {"meerkeuze", "gesloten", "open"} else "handmatig"
+
 def detect_cv_answer(text: str, question_number: int | None = None) -> dict[str, Any]:
     """Herken alleen expliciete antwoordnotaties uit één CV-vraagfragment."""
     lines = _lines(text)
@@ -133,12 +139,17 @@ def analyse_answers(cv_fragments: dict[str, Any], question_analysis: dict[str, A
         number = int(fragment["question_number"])
         detected = detect_cv_answer(fragment.get("extracted_text", ""), number)
         expected = expected_types.get(number)
-        # Wanneer de opgave als meerkeuze is geclassificeerd, maar het CV geen
-        # enkele letter oplevert, verlagen we de zekerheid niet kunstmatig:
-        # we markeren expliciet dat een visuele controle nodig is.
-        if expected == "meerkeuze" and detected["answer_kind"] != "meerkeuze":
-            detected = {**detected, "confidence": "laag",
-                        "reason": detected["reason"] + " De opgave is als meerkeuze herkend; controleer het CV."}
+        # De antwoordvorm wordt niet opnieuw uit het CV afgeleid. Stap 5 heeft
+        # het vraagtype al gecontroleerd; dat bepaalt hier de antwoordvorm.
+        detected = {
+            **detected,
+            "answer_kind": answer_kind_for_question_type(expected),
+            "reason": (
+                "Antwoordvorm overgenomen uit het in stap 5 gecontroleerde vraagtype."
+                if answer_kind_for_question_type(expected) != "handmatig"
+                else "Vraagtype ontbreekt nog in de gecontroleerde vraaganalyse."
+            ),
+        }
         cv_text = fragment.get("extracted_text", "")
         cv_max_points = detect_cv_max_points(cv_text, number)
         score_reason = (

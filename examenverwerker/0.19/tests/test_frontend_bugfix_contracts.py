@@ -34,10 +34,15 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertLess(completion.index("await persistSelections(true);"),
                         completion.index("await api(`/api/exams/"))
 
-    def test_stale_fragment_recovery_parses_step_number_and_maps_step6(self):
+    def test_automatic_stage_recovery_parses_step_number_and_maps_source_steps(self):
         js = APP_JS.read_text(encoding="utf-8")
         self.assertIn(r"error.message.match(/heropen stap\s*(\d+)/i)", js)
+        self.assertIn("3: {key: 'opgaven_fragments'", js)
         self.assertIn("6: {key: 'uitwerk_fragments', label: 'stap 6 · fragmenten uitwerkbijlage'}", js)
+        self.assertIn("8: {key: 'cv_fragments'", js)
+        self.assertIn("10: {key: 'supplement_fragments'", js)
+        self.assertIn("if (!target) return;", js)
+        self.assertNotIn("recoveryMap[recoveryStep] || recoveryMap[3]", js)
 
     def test_open_workspace_auto_skips_missing_supplement_before_answers(self):
         js = APP_JS.read_text(encoding="utf-8")
@@ -95,27 +100,29 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("Herkenning niet gelukt:", block)
         self.assertIn("Voeg de alternatieven zo nodig handmatig toe.", block)
 
-    def test_answer_review_restore_tolerates_older_saved_records_without_supplement_field(self):
+    def test_answer_review_restore_preserves_legacy_text_but_not_stale_type_or_scores(self):
         backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
-        # Oude reviews kunnen het supplementveld missen; herstel moet .get() gebruiken.
-        # De backend voegt opgeslagen reviews per veld samen. Een ontbrekend
-        # veld in een oud record mag de actuele herkenning niet overschrijven.
+        # Historische antwoordtekst blijft intern beschikbaar, maar oude
+        # vraagtypen en maximumscores mogen de actuele bronherkenning niet overschrijven.
         self.assertIn('saved_question = saved[question["question_number"]]', backend)
+        self.assertIn('for key in ("answer_text", "reviewed"):', backend)
         self.assertIn('saved_value = saved_question.get(key)', backend)
-        self.assertIn('if saved_value is not None or current_value is None:', backend)
+        self.assertNotIn('for key in ("answer_kind", "answer_text", "cv_max_points"', backend)
 
-    def test_answer_review_sends_server_detected_scores_to_persistent_evidence(self):
-        # Stap 12 toont de herkende scores, maar de antwoordvelden zelf zijn
-        # niet bewerkbaar. De browser moet ze meesturen; de backend vult ze
-        # bovendien server-side aan zodat een oudere client ze niet verliest.
+    def test_automatic_answer_evidence_keeps_server_detected_scores(self):
+        # De browser stuurt geen antwoordtekst of verborgen scorevelden meer.
+        # De backend bewaart de actuele CV- en opgavenscore uit de serveranalyse.
         js = APP_JS.read_text(encoding="utf-8")
         backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
-        self.assertIn("cv_max_points:detected.cv_max_points", js)
-        self.assertIn("opgaven_max_points:detected.opgaven_max_points", js)
-        self.assertIn('detected_by_number = {', backend)
-        self.assertIn('"cv_max_points": (', backend)
-        self.assertIn('"opgaven_max_points": (', backend)
-        self.assertIn('else detected_by_number.get(item.get("question_number"), {}).get("cv_max_points")', backend)
+        start = backend.index('def complete_answers_automatically')
+        end = backend.index('@app.get("/api/rubricering/taxonomy")', start)
+        route = backend[start:end]
+        self.assertIn("/answers/automatic-complete", js)
+        self.assertNotIn("cv_max_points:detected.cv_max_points", js)
+        self.assertIn('"cv_max_points": item.get("cv_max_points")', route)
+        self.assertIn('"opgaven_max_points": item.get("opgaven_max_points")', route)
+        self.assertIn('STORE.save_step_draft_preserving_identical_complete(', route)
+        self.assertIn('complete_step(', route)
 
     def test_multi_exam_import_keeps_only_unprocessed_bundles_after_failure(self):
         # Elke afgeronde of bewust overgeslagen bundel verdwijnt meteen uit
@@ -696,20 +703,26 @@ class FrontendBugfixContractTests(unittest.TestCase):
         answers_start = js.index("async function renderAnswersStage")
         answers_end = js.index("async function renderRelationsStage", answers_start)
         answers = js[answers_start:answers_end]
-        self.assertIn("fragment.visually_replaced", answers)
-        self.assertIn("fragment.merge_failed", answers)
+        self.assertIn("/answers/automatic-complete", answers)
+        self.assertNotIn("data-answer-text", answers)
+        self.assertNotIn("answer_text", answers)
 
         snippets_start = js.index("async function renderSnippetsStage")
         snippets_end = js.index("/* De integrale eindcontrole", snippets_start)
         snippets = js[snippets_start:snippets_end]
-        self.assertIn("fragment.merge_failed", snippets)
+        self.assertIn("/snippets/review", snippets)
+        self.assertIn("/steps/snippets/complete", snippets)
+        self.assertNotIn("data-context-from", snippets)
+        self.assertNotIn("data-context-to", snippets)
 
-    def test_snippets_show_cv_and_supplement_as_separate_source_documents(self):
-        js = APP_JS.read_text(encoding="utf-8")
-        self.assertIn('data-source-document="correctievoorschrift"', js)
-        self.assertIn('data-source-document="aanvulling_correctievoorschrift"', js)
-        self.assertIn("result.correctievoorschrift.document?.filename", js)
-        self.assertIn("result.cv_aanvulling_document?.filename", js)
+    def test_automatic_snippet_data_keeps_cv_and_supplement_sources_separate(self):
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        start = backend.index("def get_snippets")
+        end = backend.index("def _record_snippet_learning_feedback", start)
+        snippets = backend[start:end]
+        self.assertIn('"correctievoorschrift": cv', snippets)
+        self.assertIn('"cv_aanvulling_document": supplement_document', snippets)
+        self.assertIn('"snippets": supplement_snippets', snippets)
 
     def test_snippet_stage_reuses_step_three_context_titles_without_prompting(self):
         js = APP_JS.read_text(encoding="utf-8")
@@ -722,8 +735,10 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertNotIn("context.label", stage)
         self.assertNotIn("Automatisch contextvoorstel", stage)
         self.assertNotIn("herkenbare inhoudelijke titel", stage)
-        self.assertIn("data-context-from", stage)
-        self.assertIn("data-context-to", stage)
+        self.assertIn("/snippets/review", stage)
+        self.assertIn("/steps/snippets/complete", stage)
+        self.assertNotIn("data-context-from", stage)
+        self.assertNotIn("data-context-to", stage)
 
     def test_cross_page_context_group_association_is_separate_from_fragment_geometry(self):
         fragments = (
@@ -745,6 +760,16 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("_stitched_context_selection_starts_new_group(", main)
         self.assertIn("top/bottom blijven", main)
 
+
+    def test_context_group_titles_prefer_explicit_group_metadata(self):
+        main = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        start = main.index("def _context_group_titles_for_selections")
+        end = main.index("def _nearest_white_row", start)
+        logic = main[start:end]
+        self.assertIn("explicit_groups", logic)
+        self.assertIn("context_group_id", logic)
+        self.assertIn("legacy_items", logic)
+        self.assertIn("overlapkoppeling", logic)
 
     def test_completed_step_inspection_does_not_reopen_step_until_actual_edit(self):
         js = APP_JS.read_text(encoding="utf-8")
@@ -798,16 +823,27 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("panel._stageAutoSaveIsDirty = hasUnsavedStartChanges;", stage)
         self.assertIn("panel._stageAutoSaveCleanup = () =>", stage)
 
-    def test_final_review_inspection_skips_noop_autosaves(self):
+    def test_final_review_runs_automatically_and_reuses_step_fourteen_notes(self):
         js = APP_JS.read_text(encoding="utf-8")
+        main = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
         start = js.index("async function renderFinalReviewStage")
         end = js.index("async function renderPublicationStage", start)
         stage = js[start:end]
-        self.assertIn("const hasFinalReviewChanges = () => finalReviewSnapshot() !== lastSavedFinalReviewSnapshot;", stage)
-        self.assertIn("if (!force && !hasFinalReviewChanges()) return saveChain;", stage)
-        self.assertIn("if (hasFinalReviewChanges()) saveDraft().catch(() => {});", stage)
-        self.assertIn("panel._stageAutoSaveIsDirty = hasFinalReviewChanges;", stage)
-        self.assertIn("panel._stageAutoSaveFlush = () => saveDraft(true);", stage)
+        self.assertIn("/final-review/automatic-complete", stage)
+        self.assertNotIn("data-final-note", stage)
+        self.assertNotIn("answer_text", stage)
+        self.assertIn("def complete_final_review_automatically", main)
+        self.assertIn('get("note", "")', main)
+        self.assertIn("step_key == \"eindcontrole\"", main)
+
+    def test_first_page_preview_scrolls_into_view(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("async function showPreview")
+        end = js.index("async function confirmMetadata", start)
+        preview = js[start:end]
+        self.assertIn("scrollIntoView", preview)
+        self.assertIn("requestAnimationFrame", preview)
+        self.assertIn("addEventListener('load'", preview)
 
     def test_stitched_fragment_inspection_skips_noop_hide_save_and_cleans_listeners(self):
         js = APP_JS.read_text(encoding="utf-8")
@@ -880,11 +916,15 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("function bindStageAutoSave(panel, save, statusSelector, stepKey = null)", js)
         self.assertIn("if (stepKey) {", js)
         self.assertIn("await refreshWorkflowStepStatuses();", js)
-        for key in ("cv_aanvulling", "antwoorden", "relaties", "snippets", "stepKey", "opgaven_analyse"):
+        for key in ("cv_aanvulling", "relaties", "stepKey", "opgaven_analyse"):
             self.assertRegex(
                 js,
                 r"bindStageAutoSave\([^;]*" + re.escape(key) + r"[^;]*\);",
             )
+        # Antwoorden en snippets worden zonder handmatige conceptreview afgerond.
+        self.assertIn("/answers/automatic-complete", js)
+        self.assertIn("/snippets/review", js)
+        self.assertIn("/steps/snippets/complete", js)
 
     def test_stitched_and_final_review_autosaves_refresh_the_workflow_sidebar(self):
         js = APP_JS.read_text(encoding="utf-8")
@@ -897,7 +937,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         final_start = js.index("async function renderFinalReviewStage")
         final_end = js.index("async function renderPublicationStage", final_start)
         final_review = js[final_start:final_end]
-        self.assertIn("await refreshWorkflowStepStatuses();", final_review)
+        self.assertIn("/final-review/automatic-complete", final_review)
         self.assertIn("eindcontrole", final_review.lower())
 
     def test_workspace_surfaces_a_prerequisite_diagnostic_after_refresh(self):

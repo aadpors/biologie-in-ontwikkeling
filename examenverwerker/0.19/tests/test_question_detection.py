@@ -1649,8 +1649,11 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
         self.assertIn('"snippets": supplement_snippets', main_py)
         self.assertIn('"visually_merged_question_numbers": sorted(merged_numbers)', main_py)
         self.assertIn('"merge_failed_question_numbers": sorted(merge_failed_numbers)', main_py)
+        # De aanvulling wordt in de automatische eindcontrole alleen-lezen
+        # per vraag getoond; de oude handmatige snippet-editor is vervallen.
         self.assertIn("Snippets uit de CV-aanvulling", app_js)
-        self.assertIn("result.cv_aanvulling?.snippets", app_js)
+        self.assertIn("question.cv_aanvulling?.length", app_js)
+        self.assertIn("question.cv_aanvulling.map", app_js)
 
 
     def test_image_option_data_round_trips_through_exam_storage(self):
