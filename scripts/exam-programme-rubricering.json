@@ -674,6 +674,7 @@
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/opgaven_fragments/selected-question-15.png",
         "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-08.png",
           "examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-09.png"
         ],
         "answer_model": {
@@ -716,6 +717,7 @@
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/opgaven_fragments/selected-question-16.png",
         "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-08.png",
           "examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-09.png"
         ],
         "answer_model": {
@@ -758,6 +760,7 @@
       "evidence": {
         "question_image": "examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/opgaven_fragments/selected-question-17.png",
         "context_images": [
+          "examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-08.png",
           "examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-09.png"
         ],
         "answer_model": {
@@ -1440,13 +1443,8 @@
         "rationale": "De vraag toetst de relatie tussen DNA-verandering en het doorgeven van erfelijke eigenschappen."
       },
       "evidence": {
-        "question_image": "examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/opgaven_fragments/selected-question-32.png",
+        "question_image": "examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/opgaven_fragments/selected-question-32-f9ffffbe536a.png",
         "context_images": [
-          "examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-12.png",
-          "examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-13.png",
-          "examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-14.png",
-          "examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-15.png",
-          "examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-16.png",
           "examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-17.png",
           "examenverwerker/0.19/synced-data/exams/dec33635fcfd2ac1562f/derived/contexts/selected-context-18.png"
         ],
