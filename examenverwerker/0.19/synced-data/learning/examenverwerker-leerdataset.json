@@ -4,7 +4,7 @@
   "exam_count": 23,
   "reviewed_exam_count": 23,
   "holdout_candidate_count": 0,
-  "feedback_record_count": 327,
+  "feedback_record_count": 329,
   "exams": [
     {
       "exam_key": "02bc2c7b77e88f1a4a02",
@@ -336136,6 +336136,27 @@
         }
       ],
       "steps": {
+        "cv_aanvulling": {
+          "status": "complete",
+          "evidence": {
+            "document_sha256": "ec6c86f7eb0edf67a6f126e598713f737309eed8035c285f7324ca4efd283c9f",
+            "fragments": [
+              {
+                "selection_id": "auto-vraag-22-1",
+                "question_numbers": [
+                  22
+                ],
+                "action": "toevoegen",
+                "score_overrides": [],
+                "reviewed": true
+              }
+            ],
+            "reviewed_count": 1,
+            "fragment_count": 1,
+            "reviewed_all_fragments": true,
+            "reviewed": true
+          }
+        },
         "cv_fragments": {
           "status": "complete",
           "evidence": {
@@ -360890,7 +360911,183 @@
           }
         },
         "supplement_fragments": {
-          "status": "pending"
+          "status": "complete",
+          "evidence": {
+            "stitched_selections": [
+              {
+                "id": "auto-vraag-22-1",
+                "type": "vraag",
+                "top": 378,
+                "bottom": 501,
+                "question_numbers": [
+                  22
+                ],
+                "label": "Automatisch voorstel — begrensd door witregel/kader"
+              }
+            ],
+            "stitched_reviewed": true,
+            "automatic_stitched_selections": [
+              {
+                "id": "auto-vraag-22-1",
+                "type": "vraag",
+                "top": 67,
+                "bottom": 990,
+                "question_numbers": [
+                  22
+                ],
+                "page_number": 1,
+                "layout_features": {
+                  "vertical_zone": "upper",
+                  "fragment_height_band": "long",
+                  "page_shape": "portrait",
+                  "top_whitespace_band": "broad",
+                  "bottom_whitespace_band": "normal"
+                },
+                "start_layout_features": {
+                  "page_shape": "portrait",
+                  "page_zone": "upper",
+                  "page_furniture_region": "header",
+                  "white_band": "broad",
+                  "horizontal_rule": "none",
+                  "frame_edge": "yes",
+                  "heading_style": "large_bold",
+                  "heading_side": "below",
+                  "repeated_furniture": "none",
+                  "inner_ink_density": "high",
+                  "outer_ink_density": "low",
+                  "inner_ink_density_wide": "high",
+                  "outer_ink_density_wide": "low",
+                  "frame_position": "inset",
+                  "frame_span": "wide",
+                  "rule_distance": "far",
+                  "heading_distance": "near",
+                  "inner_text_distance": "near",
+                  "outer_text_distance": "none",
+                  "structural_text_side": "inner",
+                  "page_frame_pattern": "upper",
+                  "page_rule_pattern": "multiple",
+                  "page_heading_pattern": "multiple",
+                  "page_text_density": "dense",
+                  "page_whitespace_rhythm": "regular"
+                },
+                "end_layout_features": {
+                  "page_shape": "portrait",
+                  "page_zone": "lower",
+                  "page_furniture_region": "footer",
+                  "white_band": "normal",
+                  "horizontal_rule": "none",
+                  "frame_edge": "no",
+                  "heading_style": "none",
+                  "heading_side": "none",
+                  "repeated_furniture": "none",
+                  "inner_ink_density": "medium",
+                  "outer_ink_density": "low",
+                  "inner_ink_density_wide": "low",
+                  "outer_ink_density_wide": "low",
+                  "frame_position": "none",
+                  "frame_span": "none",
+                  "rule_distance": "far",
+                  "heading_distance": "none",
+                  "inner_text_distance": "touching",
+                  "outer_text_distance": "none",
+                  "structural_text_side": "inner",
+                  "page_frame_pattern": "upper",
+                  "page_rule_pattern": "multiple",
+                  "page_heading_pattern": "multiple",
+                  "page_text_density": "dense",
+                  "page_whitespace_rhythm": "regular"
+                }
+              }
+            ],
+            "detector_stitched_selections": [
+              {
+                "id": "auto-vraag-22-1",
+                "type": "vraag",
+                "top": 67,
+                "bottom": 990,
+                "question_numbers": [
+                  22
+                ],
+                "page_number": 1,
+                "layout_features": {
+                  "vertical_zone": "upper",
+                  "fragment_height_band": "long",
+                  "page_shape": "portrait",
+                  "top_whitespace_band": "broad",
+                  "bottom_whitespace_band": "normal"
+                },
+                "start_layout_features": {
+                  "page_shape": "portrait",
+                  "page_zone": "upper",
+                  "page_furniture_region": "header",
+                  "white_band": "broad",
+                  "horizontal_rule": "none",
+                  "frame_edge": "yes",
+                  "heading_style": "large_bold",
+                  "heading_side": "below",
+                  "repeated_furniture": "none",
+                  "inner_ink_density": "high",
+                  "outer_ink_density": "low",
+                  "inner_ink_density_wide": "high",
+                  "outer_ink_density_wide": "low",
+                  "frame_position": "inset",
+                  "frame_span": "wide",
+                  "rule_distance": "far",
+                  "heading_distance": "near",
+                  "inner_text_distance": "near",
+                  "outer_text_distance": "none",
+                  "structural_text_side": "inner",
+                  "page_frame_pattern": "upper",
+                  "page_rule_pattern": "multiple",
+                  "page_heading_pattern": "multiple",
+                  "page_text_density": "dense",
+                  "page_whitespace_rhythm": "regular"
+                },
+                "end_layout_features": {
+                  "page_shape": "portrait",
+                  "page_zone": "lower",
+                  "page_furniture_region": "footer",
+                  "white_band": "normal",
+                  "horizontal_rule": "none",
+                  "frame_edge": "no",
+                  "heading_style": "none",
+                  "heading_side": "none",
+                  "repeated_furniture": "none",
+                  "inner_ink_density": "medium",
+                  "outer_ink_density": "low",
+                  "inner_ink_density_wide": "low",
+                  "outer_ink_density_wide": "low",
+                  "frame_position": "none",
+                  "frame_span": "none",
+                  "rule_distance": "far",
+                  "heading_distance": "none",
+                  "inner_text_distance": "touching",
+                  "outer_text_distance": "none",
+                  "structural_text_side": "inner",
+                  "page_frame_pattern": "upper",
+                  "page_rule_pattern": "multiple",
+                  "page_heading_pattern": "multiple",
+                  "page_text_density": "dense",
+                  "page_whitespace_rhythm": "regular"
+                }
+              }
+            ],
+            "boundary_baseline_source": "captured_displayed_proposal",
+            "automatic_stitched_image_sha256": "bee1bf0ca8b1c3511f23dc380559b8eec6f9247e1b654eca0f0f06710603ea06",
+            "boundary_baseline_image_sha256": "bee1bf0ca8b1c3511f23dc380559b8eec6f9247e1b654eca0f0f06710603ea06",
+            "boundary_overrides": [],
+            "document_sha256": "ec6c86f7eb0edf67a6f126e598713f737309eed8035c285f7324ca4efd283c9f",
+            "stitched_image_sha256": "bee1bf0ca8b1c3511f23dc380559b8eec6f9247e1b654eca0f0f06710603ea06",
+            "stitched_learning_feedback_key": "0d7b6f534345756765cfdd907ab95ec945a7d36f1c26218f8d433bfc447a2cd9",
+            "reviewed_question_numbers": [
+              22
+            ],
+            "expected_question_numbers": [
+              22
+            ],
+            "reviewed_all_questions": true,
+            "reviewed": true
+          }
         },
         "supplement_starts": {
           "status": "complete",
@@ -361415,14 +361612,16 @@
           }
         }
       },
-      "reviewed_step_count": 9,
+      "reviewed_step_count": 11,
       "reviewed_steps": [
+        "cv_aanvulling",
         "cv_fragments",
         "cv_starts",
         "erratum",
         "opgaven_analyse",
         "opgaven_fragments",
         "opgaven_starts",
+        "supplement_fragments",
         "supplement_starts",
         "uitwerk_fragments",
         "uitwerk_starts"
@@ -845035,6 +845234,251 @@
       },
       "record_key": "b0bdc887d54c7ffc37d0",
       "reviewed_at": "2026-11-26 19:51:49",
+      "revision": 1
+    },
+    {
+      "exam_key": "b8ef3f627c0d6e3f89a2",
+      "stage": "cv_supplement",
+      "source_sha256": "ec6c86f7eb0edf67a6f126e598713f737309eed8035c285f7324ca4efd283c9f",
+      "automatic": {
+        "fragments": [
+          {
+            "question_count": 1
+          }
+        ]
+      },
+      "accepted": {
+        "fragments": [
+          {
+            "question_count": 1,
+            "action": "toevoegen",
+            "reviewed": true
+          }
+        ]
+      },
+      "summary": {
+        "reviewed_fragment_count": 1,
+        "fragment_count": 1,
+        "action_counts": {
+          "handmatig": 0,
+          "negeren": 0,
+          "score_override": 0,
+          "toevoegen": 1,
+          "vervangen": 0
+        },
+        "reviewed_by_user": true
+      },
+      "record_key": "2027315d5d672109fef9",
+      "reviewed_at": "2026-12-20 20:16:12",
+      "revision": 1
+    },
+    {
+      "exam_key": "b8ef3f627c0d6e3f89a2",
+      "stage": "fragment_boundaries:aanvulling_correctievoorschrift_stitched_pixels",
+      "source_sha256": "bee1bf0ca8b1c3511f23dc380559b8eec6f9247e1b654eca0f0f06710603ea06",
+      "automatic": {
+        "examples": [
+          {
+            "question_number": 22,
+            "top": 67.0,
+            "bottom": 990.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "long",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "normal"
+            },
+            "start_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "upper",
+              "page_furniture_region": "header",
+              "white_band": "broad",
+              "horizontal_rule": "none",
+              "frame_edge": "yes",
+              "heading_style": "large_bold",
+              "heading_side": "below",
+              "repeated_furniture": "none",
+              "inner_ink_density": "high",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "high",
+              "outer_ink_density_wide": "low",
+              "frame_position": "inset",
+              "frame_span": "wide",
+              "rule_distance": "far",
+              "heading_distance": "near",
+              "inner_text_distance": "near",
+              "outer_text_distance": "none",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "upper",
+              "page_rule_pattern": "multiple",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            },
+            "end_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "lower",
+              "page_furniture_region": "footer",
+              "white_band": "normal",
+              "horizontal_rule": "none",
+              "frame_edge": "no",
+              "heading_style": "none",
+              "heading_side": "none",
+              "repeated_furniture": "none",
+              "inner_ink_density": "medium",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "low",
+              "outer_ink_density_wide": "low",
+              "frame_position": "none",
+              "frame_span": "none",
+              "rule_distance": "far",
+              "heading_distance": "none",
+              "inner_text_distance": "touching",
+              "outer_text_distance": "none",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "upper",
+              "page_rule_pattern": "multiple",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            }
+          }
+        ]
+      },
+      "accepted": {
+        "examples": [
+          {
+            "question_number": 22,
+            "start_offset": 311.0,
+            "end_offset": -489.0,
+            "layout_features": {
+              "vertical_zone": "upper",
+              "fragment_height_band": "long",
+              "page_shape": "portrait",
+              "top_whitespace_band": "broad",
+              "bottom_whitespace_band": "normal"
+            },
+            "start_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "upper",
+              "page_furniture_region": "header",
+              "white_band": "broad",
+              "horizontal_rule": "none",
+              "frame_edge": "yes",
+              "heading_style": "large_bold",
+              "heading_side": "below",
+              "repeated_furniture": "none",
+              "inner_ink_density": "high",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "high",
+              "outer_ink_density_wide": "low",
+              "frame_position": "inset",
+              "frame_span": "wide",
+              "rule_distance": "far",
+              "heading_distance": "near",
+              "inner_text_distance": "near",
+              "outer_text_distance": "none",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "upper",
+              "page_rule_pattern": "multiple",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            },
+            "end_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "lower",
+              "page_furniture_region": "footer",
+              "white_band": "normal",
+              "horizontal_rule": "none",
+              "frame_edge": "no",
+              "heading_style": "none",
+              "heading_side": "none",
+              "repeated_furniture": "none",
+              "inner_ink_density": "medium",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "low",
+              "outer_ink_density_wide": "low",
+              "frame_position": "none",
+              "frame_span": "none",
+              "rule_distance": "far",
+              "heading_distance": "none",
+              "inner_text_distance": "touching",
+              "outer_text_distance": "none",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "upper",
+              "page_rule_pattern": "multiple",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            },
+            "accepted_start_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "middle",
+              "page_furniture_region": "none",
+              "white_band": "broad",
+              "horizontal_rule": "none",
+              "frame_edge": "no",
+              "heading_style": "bold",
+              "heading_side": "below",
+              "repeated_furniture": "none",
+              "inner_ink_density": "high",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "medium",
+              "outer_ink_density_wide": "medium",
+              "frame_position": "none",
+              "frame_span": "none",
+              "rule_distance": "far",
+              "heading_distance": "touching",
+              "inner_text_distance": "touching",
+              "outer_text_distance": "mid",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "upper",
+              "page_rule_pattern": "multiple",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            },
+            "accepted_end_layout_features": {
+              "page_shape": "portrait",
+              "page_zone": "middle",
+              "page_furniture_region": "none",
+              "white_band": "broad",
+              "horizontal_rule": "none",
+              "frame_edge": "no",
+              "heading_style": "none",
+              "heading_side": "none",
+              "repeated_furniture": "none",
+              "inner_ink_density": "high",
+              "outer_ink_density": "low",
+              "inner_ink_density_wide": "high",
+              "outer_ink_density_wide": "medium",
+              "frame_position": "none",
+              "frame_span": "none",
+              "rule_distance": "far",
+              "heading_distance": "mid",
+              "inner_text_distance": "touching",
+              "outer_text_distance": "mid",
+              "structural_text_side": "inner",
+              "page_frame_pattern": "upper",
+              "page_rule_pattern": "multiple",
+              "page_heading_pattern": "multiple",
+              "page_text_density": "dense",
+              "page_whitespace_rhythm": "regular"
+            }
+          }
+        ]
+      },
+      "summary": {
+        "reviewed_by_user": true,
+        "reviewed_boundary_count": 1,
+        "coordinate_system": "stitched_image_pixels",
+        "visual_features_included": true,
+        "baseline_source": "captured_displayed_proposal"
+      },
+      "record_key": "0445d5f6195b13f7831b",
+      "reviewed_at": "2026-12-20 20:15:58",
       "revision": 1
     },
     {
