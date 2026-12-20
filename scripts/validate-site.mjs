@@ -100,6 +100,29 @@ const unspecifiedClosedForms = closedQuestions.filter(question =>
   !Number.isInteger(question.closedAnswerItemCount) || question.closedAnswerItemCount < 1
 );
 assert.equal(unspecifiedClosedForms.length, 0, 'Alle gesloten antwoordvormen en aantallen onderdelen moeten zijn gecontroleerd');
+const incompleteClosedGrading = closedQuestions.filter(question =>
+  !Array.isArray(question.closedAnswerCorrectOptions) ||
+  question.closedAnswerCorrectOptions.length !== question.closedAnswerItemCount ||
+  !Array.isArray(question.closedAnswerScoreMap) ||
+  question.closedAnswerScoreMap.length !== question.closedAnswerItemCount + 1 ||
+  question.closedAnswerCorrectOptions.some(option => !question.closedAnswerForm.split(/\s+\/\s+/).includes(option)) ||
+  question.closedAnswerScoreMap.some(points => !Number.isInteger(points) || points < 0 || points > question.maxPoints) ||
+  question.closedAnswerScoreMap.at(-1) !== question.maxPoints ||
+  !['official-cv-answer-text', 'cvte-historical-binary-key'].includes(question.closedAnswerKeySource) ||
+  !['explicit-cv-score-criteria', 'cvte-historical-binary-key', 'official-cv-snippet-reviewed'].includes(question.closedAnswerScoreSource) ||
+  (question.closedAnswerScoreSource === 'official-cv-snippet-reviewed' &&
+    (!question.closedAnswerScoreEvidence ||
+     typeof question.closedAnswerScoreEvidence.sourcePdf !== 'string' ||
+     !/^https:\/\/www\.examenblad\.nl\/system\/files\//.test(question.closedAnswerScoreEvidence.sourcePdf) ||
+     !Number.isInteger(question.closedAnswerScoreEvidence.page) ||
+     question.closedAnswerScoreEvidence.page < 1))
+);
+assert.equal(incompleteClosedGrading.length, 0,
+  'Iedere gesloten vraag moet een gecontroleerde antwoordsleutel en officiële scoreverdeling bevatten');
+for (const question of sourceDataset.questions.filter(item => item.interactionType === 'meerkeuze')) {
+  assert.ok(Array.isArray(question.correctAnswerLetters) && question.correctAnswerLetters.length > 0,
+    question.id + ': meerkeuzevraag mist een gecontroleerd automatisch nakijkantwoord');
+}
 
 const sourceGroupById = new Map();
 const groupMembership = [];

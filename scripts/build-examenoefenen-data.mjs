@@ -11,6 +11,7 @@ import {
 import { publishedExamContentFor } from "./exam-publish-content.mjs";
 import { resolvePublishedInteractionType } from "./exam-interaction-type-utils.mjs";
 import { resolveCorrectAnswerLetters } from "./exam-correct-answer-utils.mjs";
+import { resolveClosedAnswerGrading } from "./exam-closed-answer-utils.mjs";
 
 const [sourceRootArg, sourceCommit, outputArg] = process.argv.slice(2);
 if (!sourceRootArg || !sourceCommit) {
@@ -38,6 +39,8 @@ const programmeTaxonomyPath = path.resolve("examenverwerker/0.19/rubricering-tax
 const programmeTaxonomyText = fs.readFileSync(programmeTaxonomyPath, "utf8");
 const programmeTaxonomies = JSON.parse(programmeTaxonomyText);
 const contextTitles = JSON.parse(contextTitlesText);
+const legacyBinaryKeys = JSON.parse(fs.readFileSync(path.resolve("scripts/legacy-binary-answer-keys.json"), "utf8")).keys;
+const closedAnswerScoreOverrides = JSON.parse(fs.readFileSync(path.resolve("scripts/closed-answer-score-overrides.json"), "utf8")).questions;
 
 function gitBlobSha(content) {
   const bytes = Buffer.from(content, "utf8");
@@ -515,6 +518,23 @@ for (const exam of sourceExams) {
       closedAnswerForm,
       override: interactionTypeOverrides[metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number)]
     });
+    const closedAnswerItemCount = interactionType === "gesloten"
+      ? (closedAnswerItemCountOverrides[examKey]?.[number] ?? null)
+      : null;
+    const maxPoints = resolveQuestionMaxPoints(analysis, answer, scoreOverride);
+    const legacyBinaryKeyId = (metadata.level === "havo" ? "ha" : "vw") +
+      String(metadata.year).slice(-2) + "t" + metadata.period + "-open-" + Number(number);
+    const closedAnswerGrading = interactionType === "gesloten"
+      ? resolveClosedAnswerGrading({
+          questionId: metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number),
+          answerText,
+          answerForm: closedAnswerForm,
+          itemCount: closedAnswerItemCount,
+          maxPoints,
+          legacyKey: legacyBinaryKeys[legacyBinaryKeyId] || null,
+          reviewedScoreOverride: closedAnswerScoreOverrides[metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number)] || null
+        })
+      : null;
 
     const rubricKey = (metadata.level === "havo" ? "ha" : "vw") +
       String(metadata.year).slice(-2) + "t" + metadata.period + "-" + number;
@@ -620,8 +640,8 @@ for (const exam of sourceExams) {
       answerKind: answer.answer_kind || null,
       interactionType,
       closedAnswerForm,
-      closedAnswerItemCount: interactionType === "gesloten" ? (closedAnswerItemCountOverrides[examKey]?.[number] ?? null) : null,
-      maxPoints: resolveQuestionMaxPoints(analysis, answer, scoreOverride),
+      closedAnswerItemCount,
+      maxPoints,
       options,
       optionsReviewed: Boolean(analysis.options_reviewed),
       answerText,
@@ -634,6 +654,16 @@ for (const exam of sourceExams) {
       // Do not serialize empty accepted-answer lists: only MC items with an explicitly
       // parsed answer set get this property; open/closed items keep the old schema.
       ...(interactionType === "meerkeuze" && correctAnswerLetters.length ? { correctAnswerLetters } : {}),
+      ...(closedAnswerGrading ? {
+        closedAnswerCorrectOptions: closedAnswerGrading.correctOptions,
+        closedAnswerScoreMap: closedAnswerGrading.scoreMap,
+        ...(closedAnswerGrading.itemLabels.length ? { closedAnswerItemLabels: closedAnswerGrading.itemLabels } : {}),
+        closedAnswerKeySource: closedAnswerGrading.keySource,
+        closedAnswerScoreSource: closedAnswerGrading.scoreSource,
+        ...(closedAnswerGrading.scoreEvidence ? {
+          closedAnswerScoreEvidence: closedAnswerGrading.scoreEvidence
+        } : {})
+      } : {}),
       classification: rubricItem ? {
         status: "classified",
         theme: rubricItem.theme,
@@ -699,6 +729,16 @@ assert.equal(unclassifiedQuestionCount, 0, "Een gepubliceerd examen bevat vragen
 const closedInteractions = questions.filter(question => question.interactionType === "gesloten");
 assert.equal(closedInteractions.filter(question => question.closedAnswerForm).length, closedInteractions.length,
   "Alle gesloten antwoordvormen moeten brongecontroleerd zijn");
+const closedQuestionIds = new Set(closedInteractions.map(question => question.id));
+const orphanedClosedScoreOverrides = Object.keys(closedAnswerScoreOverrides).filter(id => !closedQuestionIds.has(id));
+assert.deepEqual(orphanedClosedScoreOverrides, [],
+  "Een beoordeelde CV-snippet-scorekaart verwijst naar een ontbrekende of niet-gesloten vraag");
+assert.equal(closedInteractions.filter(question =>
+  !Array.isArray(question.closedAnswerCorrectOptions) ||
+  question.closedAnswerCorrectOptions.length !== question.closedAnswerItemCount ||
+  !Array.isArray(question.closedAnswerScoreMap) ||
+  question.closedAnswerScoreMap.length !== question.closedAnswerItemCount + 1
+).length, 0, "Iedere gesloten vraag moet volledig automatisch nagekeken kunnen worden");
 assert.equal(questions.filter(question => question.questionImages.length === 1).length, questions.length,
   "Iedere vraag moet precies één geselecteerde vraagafbeelding hebben");
 const groupedQuestionIds = contextGroups.flatMap(group => group.questionIds);

@@ -62,11 +62,13 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     await waitForDataset();
     const vwoQ30Card = await openQuestionById("vwo-2021-t2-q30", "vwo", 2021, 2);
     await vwoQ30Card.locator('[data-choice-radio][value="B"]').check();
-    assert.match(await vwoQ30Card.locator("[data-feedback]").textContent(), /Correct/,
-      "Aanvullend correct antwoord B moet in de leerlinginterface als juist worden gemeld");
+    assert.equal(await vwoQ30Card.locator("[data-feedback]").isVisible(), false, "Een nieuwe keuze wordt nog niet beoordeeld");
+    await vwoQ30Card.locator("[data-check-answer]").click();
+    assert.match(await vwoQ30Card.locator("[data-feedback]").textContent(), /Correct/, "Aanvullend correct antwoord B wordt na Kijk na als juist gemeld");
     await vwoQ30Card.locator('[data-choice-radio][value="D"]').check();
-    assert.match(await vwoQ30Card.locator("[data-feedback]").textContent(), /Correct/,
-      "Oorspronkelijk correct antwoord D moet eveneens als juist worden gemeld");
+    assert.equal(await vwoQ30Card.locator("[data-feedback]").isVisible(), false, "Na wijzigen vervalt de eerdere beoordeling");
+    await vwoQ30Card.locator("[data-check-answer]").click();
+    assert.match(await vwoQ30Card.locator("[data-feedback]").textContent(), /Correct/, "Oorspronkelijk antwoord D wordt na opnieuw nakijken eveneens als juist gemeld");
     await page.locator("#resetFilters").click();
     progress("Dataset geladen; begin context- en afbeeldingscontroles.");
     const datasetRequestUrl = await page.evaluate(() => performance.getEntriesByType("resource").map(entry => entry.name).find(url => url.includes("exam-data/bioscope-examenoefenen.json")));
@@ -362,9 +364,14 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.ok((await closedCard.locator("textarea[data-response]").count()) + (await closedCard.locator("[data-closed-response]").count()) > 0);
     const closedId = await closedCard.getAttribute("data-question-id");
     const closedReveal = closedCard.locator(".show-model");
+    const closedCheck = closedCard.locator("[data-check-answer]");
     assert.equal(await closedReveal.isDisabled(), true);
     if (await closedCard.locator("[data-closed-response]").count()) {
       for (const row of await closedCard.locator("[data-closed-response]").all()) await row.locator("[data-closed-choice]").first().check();
+      assert.equal(await closedCheck.isDisabled(), false, "Kijk na wordt actief zodra alle onderdelen ingevuld zijn");
+      assert.equal(await closedCard.locator("[data-feedback]").isVisible(), false, "Gesloten vragen geven geen directe feedback");
+      await closedCheck.click();
+      assert.equal(await closedCard.locator("[data-feedback]").isVisible(), true, "Gesloten vraag wordt na Kijk na beoordeeld");
     } else {
       await closedCard.locator("textarea[data-response]").fill("Mijn gesloten antwoord.");
     }
@@ -373,11 +380,74 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await closedCard.locator(".answer-model").isVisible(), true);
     assert.ok((await closedCard.locator(".answer-model").innerText()).includes("Officieel antwoordmodel"));
 
+    // Partial credit follows the official four-part CV table: three correct items earn one point.
+    const partialClosedQuestion = await openQuestionById("havo-2025-t1-q21", "havo", 2025, 1);
+    const partialQuestionData = sourceDataset.questions.find(question => question.id === "havo-2025-t1-q21");
+    assert.ok(partialQuestionData && Array.isArray(partialQuestionData.closedAnswerCorrectOptions));
+    const partialOptions = partialQuestionData.closedAnswerForm.split(/\s+\/\s+/);
+    const partialRows = await partialClosedQuestion.locator("[data-closed-response]").all();
+    assert.equal(partialRows.length, 4);
+    for (let index = 0; index < partialRows.length; index++) {
+      const correct = partialQuestionData.closedAnswerCorrectOptions[index];
+      const chosen = index === 0 ? partialOptions.find(option => option !== correct) : correct;
+      await partialRows[index].locator('[data-closed-choice][value="' + chosen + '"]').check();
+    }
+    assert.equal(await partialClosedQuestion.locator("[data-feedback]").isVisible(), false);
+    await partialClosedQuestion.locator("[data-check-answer]").click();
+    assert.match(await partialClosedQuestion.locator("[data-feedback]").innerText(), /3 van 4 onderdelen correct · 1 van 2 punten/);
+    assert.equal(await partialRows[0].locator("[data-row-feedback]").innerText(), "Niet correct");
+    const partialModelButton = partialClosedQuestion.locator("[data-show-model]");
+    assert.equal(await partialModelButton.isDisabled(), false);
+    await partialModelButton.click();
+    assert.equal(await partialClosedQuestion.locator(".answer-model").isVisible(), true);
+    await partialRows[0].locator('[data-closed-choice][value="' + partialQuestionData.closedAnswerCorrectOptions[0] + '"]').check();
+    assert.equal(await partialClosedQuestion.locator("[data-feedback]").isVisible(), false, "Een wijziging heft de vorige beoordeling op");
+    assert.equal(await partialModelButton.isDisabled(), true, "Het antwoordmodel wordt weer vergrendeld na een antwoordwijziging");
+    assert.equal(await partialClosedQuestion.locator(".answer-model").isVisible(), false, "Een eerder geopend antwoordmodel blijft verborgen tot de volgende controle");
+    assert.match(await partialModelButton.innerText(), /Toon antwoordmodel/);
+    await partialClosedQuestion.locator("[data-check-answer]").click();
+    assert.match(await partialClosedQuestion.locator("[data-feedback]").innerText(), /4 van 4 onderdelen correct · 2 van 2 punten/);
+    assert.equal(await partialClosedQuestion.locator(".answer-model").isVisible(), false, "Na opnieuw nakijken verschijnt het antwoordmodel niet vanzelf opnieuw");
+
+    // A reveal flag saved by the previous version must not bypass the new explicit check.
+    const staleRevealId = "havo-2024-t1-q08";
+    await page.evaluate(questionId => {
+      const revealed = JSON.parse(localStorage.getItem("bioScopeExamRevealedV3") || "{}");
+      revealed[questionId] = true;
+      localStorage.setItem("bioScopeExamRevealedV3", JSON.stringify(revealed));
+      const answers = JSON.parse(localStorage.getItem("bioScopeExamAnswersV3") || "{}");
+      delete answers[questionId];
+      localStorage.setItem("bioScopeExamAnswersV3", JSON.stringify(answers));
+    }, staleRevealId);
+    await page.reload({waitUntil:"domcontentloaded"});
+    await waitForDataset();
+    const staleRevealCard = await openQuestionById(staleRevealId, "havo", 2024, 1);
+    const staleRevealButton = staleRevealCard.locator("[data-show-model]");
+    assert.equal(await staleRevealButton.isDisabled(), true, "Een oude antwoordmodelstatus mag zonder nieuwe beoordeling niet openstaan");
+    assert.match(await staleRevealButton.innerText(), /Toon antwoordmodel/);
+    assert.equal(await staleRevealCard.locator(".answer-model").isVisible(), false);
+    assert.equal(await page.evaluate(id => JSON.parse(localStorage.getItem("bioScopeExamRevealedV3") || "{}")[id] || false, staleRevealId), false,
+      "Een oude opgeslagen reveal-status wordt bij het openen van de vraag opgeschoond");
+    const staleRevealData = sourceDataset.questions.find(question => question.id === staleRevealId);
+    const staleRevealRows = await staleRevealCard.locator("[data-closed-response]").all();
+    assert.equal(staleRevealRows.length, staleRevealData.closedAnswerCorrectOptions.length);
+    for (let index = 0; index < staleRevealRows.length; index++) {
+      await staleRevealRows[index].locator('[data-closed-choice][value="' + staleRevealData.closedAnswerCorrectOptions[index] + '"]').check();
+    }
+    await staleRevealCard.locator("[data-check-answer]").click();
+    assert.equal(await staleRevealCard.locator("[data-feedback]").isVisible(), true);
+    assert.equal(await staleRevealCard.locator(".answer-model").isVisible(), false,
+      "Een oude opgeslagen status mag het antwoordmodel niet automatisch openen na de nieuwe beoordeling");
+    await staleRevealButton.click();
+    assert.equal(await staleRevealCard.locator(".answer-model").isVisible(), true,
+      "Het antwoordmodel blijft na de beoordeling afzonderlijk te openen");
+
     // The three VWO 2023 t1 closed-answer forms are preserved from the original question images.
     await page.locator("#resetFilters").click();
     await page.locator("#level").selectOption("vwo");
     await page.locator("#year").selectOption("2023");
     await page.locator("#period").selectOption("1");
+    activeExamFilter = "vwo-2023-1";
     const vwo23Groups = await page.evaluate(() => window.BioScopeExam.getFilteredGroups());
     const closedFormGroupIndex = vwo23Groups.findIndex(group =>
       group.questionIds.includes("vwo-2023-t1-q17") &&
@@ -576,16 +646,23 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     const structuredFields = structuredPersistenceCard.locator("[data-closed-response]");
     assert.equal(await structuredFields.count(), 4);
     const structuredReveal = structuredPersistenceCard.locator(".show-model");
-    assert.equal(await structuredReveal.isDisabled(), true, "Het antwoordmodel blijft vergrendeld zolang niet alle onderdelen zijn ingevuld");
+    const structuredCheck = structuredPersistenceCard.locator("[data-check-answer]");
+    assert.equal(await structuredReveal.isDisabled(), true, "Het antwoordmodel blijft vergrendeld voordat de leerling nakijkt");
     for (let i = 0; i < await structuredFields.count(); i++) {
       await structuredFields.nth(i).locator('[data-closed-choice][value="'+(i % 2 === 0 ? "wel" : "geen")+'"]').check();
     }
-    assert.equal(await structuredReveal.isDisabled(), false, "Alle ingevulde onderdelen moeten het antwoordmodel ontgrendelen");
+    assert.equal(await structuredReveal.isDisabled(), true, "Alleen invullen ontgrendelt het antwoordmodel nog niet");
+    assert.equal(await structuredCheck.isDisabled(), false, "Kijk na wordt actief zodra alle onderdelen zijn ingevuld");
+    await structuredCheck.click();
+    assert.equal(await structuredReveal.isDisabled(), false, "Na nakijken wordt het antwoordmodel afzonderlijk beschikbaar");
+    assert.equal(await structuredPersistenceCard.locator("[data-feedback]").isVisible(), true);
     await page.reload({ waitUntil: "domcontentloaded" });
     await waitForDataset();
     const restoredStructured = await openQuestionById("vwo-2026-t1-q27", "vwo", 2026, 1);
     assert.deepEqual(await restoredStructured.locator("[data-closed-response]").evaluateAll(rows => rows.map(row => row.querySelector("[data-closed-choice]:checked")?.value || "")),
       ["wel", "geen", "wel", "geen"], "De afzonderlijke antwoorden moeten na verversen behouden blijven");
+    assert.equal(await restoredStructured.locator("[data-check-answer]").isDisabled(), false, "De nakijkstatus blijft na verversen bewaard");
+    assert.equal(await restoredStructured.locator("[data-feedback]").isVisible(), true, "De beoordeling blijft na verversen zichtbaar");
 
     await page.setViewportSize({ width: 390, height: 844 });
     const havoThreePart = await openQuestionById("havo-2023-t2-q07", "havo", 2023, 2);
@@ -627,8 +704,8 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       };
       return [
         window.BioScopeExam.calculateQuestionPoints(question, undefined, undefined),
-        window.BioScopeExam.calculateQuestionPoints(question, {choice: "B"}, 0),
-        window.BioScopeExam.calculateQuestionPoints(question, {choice: "A"}, 1)
+        window.BioScopeExam.calculateQuestionPoints(question, {choice: "B", checked: true}, 0),
+        window.BioScopeExam.calculateQuestionPoints(question, {choice: "A", checked: true}, 1)
       ];
     });
     assert.deepEqual(unconditionalScores, [2, 2, 2],
@@ -714,7 +791,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
         maxPoints: 2
       };
       return ["B", "D", "A"].map(choice =>
-        window.BioScopeExam.calculateQuestionPoints(question, {choice}, 0));
+        window.BioScopeExam.calculateQuestionPoints(question, {choice, checked: true}, 0));
     });
     assert.deepEqual(multiAnswerPoints, [2, 2, 0],
       "Bij meerkeuzevragen met twee officiële antwoordletters leveren beide correct de volledige score op");
@@ -727,6 +804,8 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await imageMcq.locator(".answer-option-letter").allTextContents().then(values => values.join("")), "ABCD",
       "De beeld-meerkeuze toont uitsluitend de antwoordletters");
     await imageMcq.locator('input[data-choice-radio][value="B"]').check();
+    assert.equal(await imageMcq.locator("[data-feedback]").isVisible(), false);
+    await imageMcq.locator("[data-check-answer]").click();
     assert.equal(await imageMcq.locator("[data-feedback]").isVisible(), true);
     assert.ok((await imageMcq.locator("[data-feedback]").innerText()).length > 0);
 
@@ -749,6 +828,9 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.ok(visibleChoiceLabels.every(label => /^[A-F]$/.test(label.trim())),
       "De antwoordknoppen bevatten uitsluitend letters A–F");
     await mcqCard.locator('input[type="radio"][data-choice-radio]').first().check();
+    assert.equal(await mcqCard.locator("[data-feedback]").isVisible(), false);
+    assert.equal(await mcqCard.locator("[data-check-answer]").isDisabled(), false);
+    await mcqCard.locator("[data-check-answer]").click();
     assert.equal(await mcqCard.locator("[data-feedback]").isVisible(), true);
     assert.ok(await mcqCard.locator("[data-feedback]").innerText());
     await page.reload({ waitUntil: "domcontentloaded" });

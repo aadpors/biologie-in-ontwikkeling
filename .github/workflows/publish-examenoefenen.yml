@@ -17,6 +17,9 @@ on:
       - 'scripts/exam-erratum-utils.mjs'
       - 'scripts/exam-score-override-utils.mjs'
       - 'scripts/exam-correct-answer-utils.mjs'
+      - 'scripts/exam-closed-answer-utils.mjs'
+      - 'scripts/legacy-binary-answer-keys.json'
+      - 'scripts/closed-answer-score-overrides.json'
       - 'scripts/exam-rubricering.json'
       - '.github/workflows/publish-examenoefenen.yml'
   pull_request:
@@ -26,6 +29,10 @@ on:
       - 'examenoefenen.html'
       - 'scripts/render-published-cv-snippets.py'
       - 'scripts/build-examenoefenen-data.mjs'
+      - 'scripts/exam-closed-answer-utils.mjs'
+      - 'scripts/legacy-binary-answer-keys.json'
+      - 'scripts/closed-answer-score-overrides.json'
+      - 'tests/exam-closed-answer-utils.test.mjs'
       - 'tests/examenoefenen-browser-test.cjs'
       - '.github/workflows/publish-examenoefenen.yml'
   schedule:
@@ -83,7 +90,9 @@ jobs:
           CODE_CHANGED=false
           DATASET_CHANGED=false
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            # Validate UI-only changes against the already-published and reviewed dataset.
+            # Validate UI and grading changes against the checked-in reviewed dataset.
+            # The full sync snapshot also contains historical exams without complete
+            # rubricering; those are intentionally excluded from the published dataset.
             CODE_CHANGED=true
           elif [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
             # The main checkout uses fetch-depth 2, so the parent of this pushed
@@ -142,6 +151,7 @@ jobs:
         working-directory: website
         run: |
           node --check scripts/build-examenoefenen-data.mjs
+          node --check scripts/exam-closed-answer-utils.mjs
           node --check scripts/exam-publish-fingerprint.mjs
           node scripts/validate-site.mjs
 
