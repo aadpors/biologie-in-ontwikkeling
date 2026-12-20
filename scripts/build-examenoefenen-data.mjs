@@ -446,8 +446,15 @@ for (const exam of sourceExams) {
     const parent = fragments.map((_, index) => index);
     for (let left = 0; left < fragments.length; left++) {
       for (let right = left + 1; right < fragments.length; right++) {
-        const questionSet = new Set(fragments[left].questionNumbers);
-        if (fragments[right].questionNumbers.some(number => questionSet.has(number))) {
+        const groupQuestionSet = new Set(
+          fragments[left].contextGroupQuestionNumbers?.length
+            ? fragments[left].contextGroupQuestionNumbers
+            : fragments[left].questionNumbers
+        );
+        const rightGroupNumbers = fragments[right].contextGroupQuestionNumbers?.length
+          ? fragments[right].contextGroupQuestionNumbers
+          : fragments[right].questionNumbers;
+        if (rightGroupNumbers.some(number => groupQuestionSet.has(number))) {
           join(parent, left, right);
         }
       }
