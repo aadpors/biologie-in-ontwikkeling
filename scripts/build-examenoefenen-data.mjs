@@ -398,6 +398,11 @@ for (const exam of sourceExams) {
       title: String(record.title || "").trim(),
       questionNumbers: filterQuestionNumbers(selection.question_numbers, excludedQuestionNumbers)
         .sort((a, b) => a - b),
+      contextGroupId: String(selection.context_group_id || "").trim() || null,
+      contextGroupQuestionNumbers: filterQuestionNumbers(
+        selection.context_group_question_numbers || selection.question_numbers,
+        excludedQuestionNumbers
+      ).sort((a, b) => a - b),
       pageNumber: selection.page_number ?? null,
       top: selection.top ?? null,
       bottom: selection.bottom ?? null,
@@ -407,25 +412,40 @@ for (const exam of sourceExams) {
   });
   contextFragmentCount += fragments.filter(fragment => fragment.questionNumbers.length > 0).length;
 
-  const parent = fragments.map((_, index) => index);
-  for (let left = 0; left < fragments.length; left++) {
-    for (let right = left + 1; right < fragments.length; right++) {
-      const questionSet = new Set(fragments[left].questionNumbers);
-      if (fragments[right].questionNumbers.some(number => questionSet.has(number))) {
-        join(parent, left, right);
+  const components = new Map();
+  const hasExplicitContextGroups = fragments.some(fragment => fragment.contextGroupId);
+  if (hasExplicitContextGroups) {
+    fragments.forEach((fragment, index) => {
+      const key = fragment.contextGroupId || "legacy-context-" + index;
+      if (!components.has(key)) components.set(key, []);
+      components.get(key).push(fragment);
+    });
+  } else {
+    // Older synchronized exams lack explicit context group IDs. Preserve their
+    // prior overlap-based grouping until they are republished by 0.21.18+.
+    const parent = fragments.map((_, index) => index);
+    for (let left = 0; left < fragments.length; left++) {
+      for (let right = left + 1; right < fragments.length; right++) {
+        const questionSet = new Set(fragments[left].questionNumbers);
+        if (fragments[right].questionNumbers.some(number => questionSet.has(number))) {
+          join(parent, left, right);
+        }
       }
     }
+    fragments.forEach((fragment, index) => {
+      const key = "legacy-context-" + root(parent, index);
+      if (!components.has(key)) components.set(key, []);
+      components.get(key).push(fragment);
+    });
   }
-  const components = new Map();
-  fragments.forEach((fragment, index) => {
-    const component = root(parent, index);
-    if (!components.has(component)) components.set(component, []);
-    components.get(component).push(fragment);
-  });
   const groupedFragments = [...components.values()].map((items, originalIndex) => ({
     originalIndex,
     fragments: items.sort((a, b) => a.order - b.order),
-    questionNumbers: [...new Set(items.flatMap(item => item.questionNumbers))].sort((a, b) => a - b)
+    questionNumbers: [...new Set(items.flatMap(item =>
+      item.contextGroupQuestionNumbers?.length
+        ? item.contextGroupQuestionNumbers
+        : item.questionNumbers
+    ))].sort((a, b) => a - b)
   })).filter(group => group.questionNumbers.length > 0)
     .sort((a, b) => a.questionNumbers[0] - b.questionNumbers[0]);
 
