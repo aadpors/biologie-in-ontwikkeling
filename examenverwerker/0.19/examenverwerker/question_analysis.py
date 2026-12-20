@@ -384,7 +384,7 @@ def detect_closed_answer_number_range(text: str) -> str | None:
         r"\b(?:de\s+)?(?:nummers?|onderdelen?|stellingen?|uitspraken?|regels?|"
         r"zinnen?|items?|kenmerken?|vakken?|plaatsen?|invulvakken?)\b"
         r"\s*(?:(?:zijn|:)\s*)?"
-        r"(?P<numbers>\d{1,3}(?:(?:\s*[,;]\s*(?:(?:en|of)\s*)?|\s+(?:en|of)\s+)\d{1,3})*)"
+        r"(?P<numbers>(?<!\d)\d{1,3}(?!\d)(?:(?:\s*[,;]\s*(?:(?:en|of)\s*)?|\s+(?:en|of)\s+)(?<!\d)\d{1,3}(?!\d))*)"
         r"(?!\s*(?:t\s*/\s*m|tot(?:\s+en\s+met)?|[-–—]))",
         re.IGNORECASE,
     )
