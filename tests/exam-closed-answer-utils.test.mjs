@@ -5,6 +5,7 @@ import {resolveClosedAnswerGrading} from "../scripts/exam-closed-answer-utils.mj
 
 const dataset = JSON.parse(fs.readFileSync("exam-data/bioscope-examenoefenen.json", "utf8"));
 const legacyKeys = JSON.parse(fs.readFileSync("scripts/legacy-binary-answer-keys.json", "utf8")).keys;
+const reviewedScoreOverrides = JSON.parse(fs.readFileSync("scripts/closed-answer-score-overrides.json", "utf8")).questions;
 
 function legacyKeyFor(question) {
   const level = question.level === "havo" ? "ha" : "vw";
@@ -22,7 +23,8 @@ test("every published closed question has a complete, unambiguous answer key and
       answerForm: question.closedAnswerForm,
       itemCount: question.closedAnswerItemCount,
       maxPoints: question.maxPoints,
-      legacyKey: legacyKeyFor(question)
+      legacyKey: legacyKeyFor(question),
+      reviewedScoreOverride: reviewedScoreOverrides[question.id] || null
     });
     assert.equal(grading.correctOptions.length, question.closedAnswerItemCount, question.id);
     assert.deepEqual(grading.correctOptions, question.closedAnswerCorrectOptions, question.id);
@@ -81,23 +83,30 @@ test("retains named item labels for closed questions whose CV uses names", () =>
   assert.deepEqual(grading.correctOptions, ["juist", "onjuist", "juist"]);
 });
 
-test("uses the verified three- and four-part score patterns only when no explicit CV rule exists", () => {
-  const three = resolveClosedAnswerGrading({
-    questionId: "example-3",
-    answerText: "1. juist\n2. onjuist\n3. juist",
+test("requires an explicit or reviewed CV score map when the CV text contains no score rules", () => {
+  assert.throws(() => resolveClosedAnswerGrading({
+    questionId: "new-question-without-score-review",
+    answerText: "1. juist\\n2. onjuist\\n3. juist",
     answerForm: "juist / onjuist",
     itemCount: 3,
     maxPoints: 2
-  });
-  const four = resolveClosedAnswerGrading({
-    questionId: "example-4",
-    answerText: "1. juist\n2. onjuist\n3. juist\n4. onjuist",
+  }), /geen gecontroleerde scoreverdeling/);
+  const reviewed = resolveClosedAnswerGrading({
+    questionId: "reviewed-question",
+    answerText: "1. juist\\n2. onjuist\\n3. juist",
     answerForm: "juist / onjuist",
-    itemCount: 4,
-    maxPoints: 2
+    itemCount: 3,
+    maxPoints: 2,
+    reviewedScoreOverride: {
+      itemCount: 3,
+      maxPoints: 2,
+      scoreMap: [0, 0, 1, 2],
+      source: "official-cv-snippet-reviewed",
+      reviewed: true
+    }
   });
-  assert.deepEqual(three.scoreMap, [0, 0, 1, 2]);
-  assert.deepEqual(four.scoreMap, [0, 0, 0, 1, 2]);
+  assert.deepEqual(reviewed.scoreMap, [0, 0, 1, 2]);
+  assert.equal(reviewed.scoreSource, "official-cv-snippet-reviewed");
 });
 
 test("fails closed when the key, option mapping, or score rules are ambiguous", () => {
