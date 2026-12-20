@@ -2436,9 +2436,10 @@ def _save_document_question_start_review(exam_id: str, document_type: str, paylo
 
     return {"ok": True, "review": review,
             "complete": bool(same_approved_candidates),
+            "step_status": "complete" if same_approved_candidates else "pending",
             "message": ("Bestaande goedkeuring behouden; er zijn geen inhoudelijke wijzigingen."
                         if same_approved_candidates else
-                        "Review opgeslagen. Rond de stap pas af nadat alle pagina's visueel zijn gecontroleerd.")}
+                        "Review als concept opgeslagen. De stap is nog niet afgerond; controleer alle pagina's opnieuw en keur de vraagstarts expliciet goed.")}
 
 
 @app.get("/api/exams/{exam_id}/question-starts")
@@ -2724,13 +2725,14 @@ def _load_document_fragments(exam_id: str, document_type: str):
         step_title = STEP_BY_KEY.get(starts_step_key)
         display_title = step_title.title if step_title else starts_step_key
         baseline = STORE.get_step_reopen_baseline(exam_id, starts_step_key)
-        changed_details = changed_question_start_details(
-            baseline,
-            starts_step.get("evidence", {}),
+        changed_details = (
+            changed_question_start_details(baseline, starts_step.get("evidence", {}))
+            if baseline is not None else []
         )
-        changed_numbers = sorted({
-            item["question_number"] for item in changed_details
-        }) or changed_question_start_numbers(baseline, starts_step.get("evidence", {}))
+        changed_numbers = (
+            sorted({item["question_number"] for item in changed_details})
+            if baseline is not None else []
+        )
         document_label = {
             "opgaven": "opgavenboekje",
             "uitwerkbijlage": "uitwerkbijlage",
