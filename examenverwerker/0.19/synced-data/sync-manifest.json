@@ -22,9 +22,9 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-      "sha256": "d2ec3db4ed523fe48a7e20876c9c48af10ff281536bec827f579333d51cc3335",
-      "source_sha256": "d2ec3db4ed523fe48a7e20876c9c48af10ff281536bec827f579333d51cc3335",
-      "size_bytes": 2657644
+      "sha256": "c8c8983e5f2135a023054fb51bf75bc84e1fcfd4d0c2bb329f0b65824f272d1b",
+      "source_sha256": "c8c8983e5f2135a023054fb51bf75bc84e1fcfd4d0c2bb329f0b65824f272d1b",
+      "size_bytes": 2666889
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/02bc2c7b77e88f1a4a02/BRONVERMELDING.md",
@@ -29254,15 +29254,15 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/diagnostics/diagnostics.json",
-      "sha256": "383c7419be51f9d0b378556e7ef490f4f8c304a1ae74167d7add0b65fab449f5",
-      "source_sha256": "deee0e76a91c6c5aeff93f9d28b47d0c652cd8dd89f23d46785e2f14466b98f2",
-      "size_bytes": 725
+      "sha256": "9317544571fbc7f70193c81484934f0f09380ceb900ccbafadc880cebe89de40",
+      "source_sha256": "a089c5798afe4167c8e056f22a2c085585c97b70810d5143a9957c86867d741d",
+      "size_bytes": 761
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/diagnostics/events.json",
-      "sha256": "a54f3abcc5970002b350ce8dadaa8834178db70b68eca3d110fe5bf2a5139cca",
-      "source_sha256": "fe848700f6aaf8583d7f381fbcd03fdc15fdc33920415d20bee2918137099980",
-      "size_bytes": 24171
+      "sha256": "7fd851cd724d8cb8e62d44d5e68d2bc9542681d4c681ee6a1885b72d31c351d0",
+      "source_sha256": "12b2e4aa0b7b98481686bdfe0914a315f11e109df84d574ee1cecbf1ab92a042",
+      "size_bytes": 25739
     },
     {
       "path": "examenverwerker/0.19/synced-data/exams/b8ef3f627c0d6e3f89a2/sources/VW-1018-a-22-2-c-A.pdf",
@@ -38782,15 +38782,15 @@
     },
     {
       "path": "examenverwerker/0.19/synced-data/learning/diagnostics.json",
-      "sha256": "5dc9ece5629d420ed0348b9c152db2b4133d44a18beca6169556c84ffb0023e4",
-      "source_sha256": "5dc9ece5629d420ed0348b9c152db2b4133d44a18beca6169556c84ffb0023e4",
-      "size_bytes": 2852636
+      "sha256": "44e5d8c147197a0ad8fc2494ffd7af94fe5fa5aac48246481afd7d63c2d67ce8",
+      "source_sha256": "44e5d8c147197a0ad8fc2494ffd7af94fe5fa5aac48246481afd7d63c2d67ce8",
+      "size_bytes": 2858696
     },
     {
       "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
-      "sha256": "6c0887813dbd31ec42251386851e927cff00e93802a7bb99c278e7536404b7cc",
-      "source_sha256": "6c0887813dbd31ec42251386851e927cff00e93802a7bb99c278e7536404b7cc",
-      "size_bytes": 35381661
+      "sha256": "9c312d9762e261deba4e74f60dbf8c7dd2b3e5ef44d7d4365f771080434886a8",
+      "source_sha256": "9c312d9762e261deba4e74f60dbf8c7dd2b3e5ef44d7d4365f771080434886a8",
+      "size_bytes": 35411546
     }
   ],
   "learning_dataset_schema": "2.1",
@@ -38799,9 +38799,9 @@
     "format": "sqlite3+gzip",
     "schema_version": 1,
     "path": "examenverwerker/0.19/synced-data/database-snapshot.sqlite3.gz",
-    "sha256": "d8a0cf0a4199e8c4ecb4accb64504cc66791dbf4648dbed82995dec074536e26",
-    "compressed_sha256": "d2ec3db4ed523fe48a7e20876c9c48af10ff281536bec827f579333d51cc3335",
-    "size_bytes": 42332160,
-    "compressed_size_bytes": 2657644
+    "sha256": "4f8210a3b9c2ca07605a50c5cb52b5ebf832ab0666882ad299395b06846ca8a8",
+    "compressed_sha256": "c8c8983e5f2135a023054fb51bf75bc84e1fcfd4d0c2bb329f0b65824f272d1b",
+    "size_bytes": 42377216,
+    "compressed_size_bytes": 2666889
   }
 }
