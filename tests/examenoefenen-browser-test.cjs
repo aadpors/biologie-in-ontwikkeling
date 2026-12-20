@@ -801,6 +801,25 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       "Een eerder door de leerling geopend antwoordmodel blijft na verversen hersteld");
     assert.match(await restoredOpen.locator(".answer-model-snippet").getAttribute("src"), /cv-ha24t2-open-3\.jpg$/);
 
+    // A one-line answer at the bottom of its source-page layout must not inherit
+    // a large blank area from the remaining PDF page.
+    await page.locator("#resetFilters").click();
+    activeExamFilter = null;
+    const compactSnippetCard = await openQuestionById("vwo-2023-t2-q05", "vwo", 2023, 2);
+    await compactSnippetCard.locator("textarea[data-response]").fill("crossing-over");
+    await compactSnippetCard.locator(".show-model").click();
+    const compactSnippet = compactSnippetCard.locator(".answer-model-snippet");
+    await page.waitForFunction(() => {
+      const image=document.querySelector('.question-item[data-question-id="vwo-2023-t2-q05"] .answer-model-snippet');
+      return Boolean(image && image.complete && image.naturalWidth>0);
+    });
+    const compactSnippetDimensions = await compactSnippet.evaluate(image => ({
+      width:image.naturalWidth, height:image.naturalHeight
+    }));
+    assert.ok(compactSnippetDimensions.width / compactSnippetDimensions.height > 8,
+      "Een kort antwoordmodel moet strak worden uitgesneden zonder grote witte onderruimte: " +
+      JSON.stringify(compactSnippetDimensions));
+
     // Relevant official correction-scheme amendments are rendered as a second image snippet.
     const amendedOpenQuestions=sourceDataset.questions.filter(question =>
       question.interactionType==="open" &&
@@ -872,6 +891,86 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     await page.locator("#period").selectOption("1");
     assert.ok(await page.locator('a:has-text("Aanvulling correctievoorschrift (PDF)")').count() > 0,
       "De aanvulling op het correctievoorschrift van havo 2026-I moet beschikbaar blijven");
+
+    // A learner session stored by Supabase must be restored after the module is
+    // reopened. This uses a separate isolated browser context and mocked Auth /
+    // REST endpoints so the test cannot change any real learner account.
+    const sessionContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    const sessionPageErrors = [];
+    const sessionUserId = "d9f4e3b2-7a61-4c80-9b21-4fdcbe9a0182";
+    const sessionUser = {
+      id: sessionUserId,
+      aud: "authenticated",
+      role: "authenticated",
+      email: "test-learner@learners.bioscope.invalid",
+      app_metadata: { provider: "email", providers: ["email"], bioscope_account_type: "learner" },
+      user_metadata: {},
+      created_at: "2026-01-01T00:00:00.000Z",
+      updated_at: "2026-01-01T00:00:00.000Z"
+    };
+    const storedSession = {
+      access_token: "bioscope-browser-test-access-token",
+      refresh_token: "bioscope-browser-test-refresh-token",
+      token_type: "bearer",
+      expires_in: 3600,
+      expires_at: Math.floor(Date.now() / 1000) + 3600,
+      user: sessionUser
+    };
+    const sessionCorsHeaders = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
+      "Access-Control-Allow-Headers": "apikey,authorization,content-type,x-client-info,prefer"
+    };
+    const mockSessionEndpoint = async (route, body, contentType = "application/json") => {
+      if (route.request().method() === "OPTIONS") {
+        await route.fulfill({ status: 204, headers: sessionCorsHeaders });
+        return;
+      }
+      await route.fulfill({
+        status: 200,
+        headers: { ...sessionCorsHeaders, "Content-Type": contentType },
+        body: JSON.stringify(body)
+      });
+    };
+    await sessionContext.route("https://xhlkjruauimxrjyvqiac.supabase.co/auth/v1/user**",
+      route => mockSessionEndpoint(route, sessionUser));
+    await sessionContext.route("https://xhlkjruauimxrjyvqiac.supabase.co/rest/v1/bioscope_learner_profiles**",
+      route => mockSessionEndpoint(route, { user_id: sessionUserId }, "application/vnd.pgrst.object+json"));
+    await sessionContext.route("https://xhlkjruauimxrjyvqiac.supabase.co/rest/v1/bioscope_learner_progress**",
+      route => mockSessionEndpoint(route, []));
+    const sessionPage = await sessionContext.newPage();
+    sessionPage.on("pageerror", error => sessionPageErrors.push(error.message));
+    await sessionPage.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
+    await sessionPage.waitForFunction(expected =>
+      window.BioScopeExam?.snapshot().totalQuestions === expected, sourceTotals.questionCount);
+    // Seed storage once after the page is loaded. Later reloads/new tabs must
+    // recover the same stored value without re-seeding it.
+    await sessionPage.evaluate(({ key, value }) => {
+      localStorage.setItem(key, JSON.stringify(value));
+    }, { key: "bioscope-learner-auth", value: storedSession });
+    await sessionPage.reload({ waitUntil: "domcontentloaded" });
+    const waitForRestoredLearnerSession = async targetPage => {
+      await targetPage.waitForFunction(() => {
+        const signedIn=document.querySelector("#learnerSignedIn");
+        const actions=document.querySelector("#learnerAccountActions");
+        return signedIn && !signedIn.hidden && actions && actions.hidden;
+      });
+      await targetPage.waitForFunction(expected =>
+        window.BioScopeExam?.snapshot().totalQuestions === expected, sourceTotals.questionCount);
+    };
+    await waitForRestoredLearnerSession(sessionPage);
+    assert.match(await sessionPage.locator("#learnerAccountStatus").innerText(), /voortgang is gesynchroniseerd/i);
+    assert.ok(await sessionPage.evaluate(() => localStorage.getItem("bioscope-learner-auth")),
+      "De Supabase-sessie blijft persistent opgeslagen in localStorage");
+    await sessionPage.close();
+    const reopenedSessionPage = await sessionContext.newPage();
+    reopenedSessionPage.on("pageerror", error => sessionPageErrors.push(error.message));
+    await reopenedSessionPage.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "domcontentloaded" });
+    await waitForRestoredLearnerSession(reopenedSessionPage);
+    assert.equal(sessionPageErrors.length, 0,
+      "Het herstellen van een bestaande leerlinglogin mag geen browserfouten opleveren: " +
+      sessionPageErrors.join(" | "));
+    await sessionContext.close();
 
     // Responsive layout must not introduce horizontal page overflow.
     await page.locator("#resetFilters").click();
