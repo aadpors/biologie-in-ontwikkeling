@@ -164,6 +164,20 @@ export function createClient() {
     }));
     await page.goto("http://127.0.0.1:8000/examenoefenen.html", { waitUntil: "networkidle" });
 
+    await page.locator("#questionType").selectOption("open");
+    const answerInput = page.locator("#contextStage [data-response]").first();
+    await answerInput.waitFor({ state: "visible" });
+    const questionId = await answerInput.evaluate(el => el.closest("[data-question-id]")?.getAttribute("data-question-id"));
+    assert.ok(questionId, "The selected open question must expose its question identifier");
+    const guestAnswerText = "Eerste poging gemaakt voordat een leerlingprofiel bestond.";
+    await answerInput.fill(guestAnswerText);
+    await page.locator('#contextStage [data-question-id="' + questionId + '"] [data-show-model]').click();
+    const firstScoreButton = page.locator('#contextStage [data-question-id="' + questionId + '"] [data-score-value]').last();
+    const chosenFirstScore = await firstScoreButton.getAttribute("data-score-value");
+    await firstScoreButton.click();
+    assert.equal(await page.evaluate(() => [...globalThis.__bioscopeMockFirstAttempts.values()].reduce((sum, rows) => sum + rows.size, 0)), 0,
+      "Guest practice must stay local until the learner creates a profile");
+
     await page.locator("#showCreateLearner").click();
     await page.locator("#createLearnerPin").fill("49381726");
     await page.locator("#confirmLearnerPin").fill("49381726");
@@ -172,27 +186,20 @@ export function createClient() {
     await page.waitForFunction(() => /Voortgang is gesynchroniseerd/i.test(document.querySelector("#learnerAccountStatus")?.innerText || ""));
     assert.equal(await page.locator("#createdLearnerCode").innerText(), "ABCD234567");
     assert.equal(await page.locator("#learnerCodeNotice").isVisible(), true, "Creation must display the one-time learner code");
-    await page.locator("#questionType").selectOption("open");
-    const answerText = "Antwoord opgeslagen in het leerlingprofiel.";
-    const answerInput = page.locator("#contextStage [data-response]").first();
-    await answerInput.waitFor({ state: "visible" });
-    const questionId = await answerInput.evaluate(el => el.closest("[data-question-id]")?.getAttribute("data-question-id"));
-    assert.ok(questionId, "The selected open question must expose its question identifier");
-    await answerInput.fill(answerText);
-    await page.waitForTimeout(900);
-    await page.locator('#contextStage [data-question-id="' + questionId + '"] [data-show-model]').click();
-    const firstScoreButton = page.locator('#contextStage [data-question-id="' + questionId + '"] [data-score-value]').last();
-    const chosenFirstScore = await firstScoreButton.getAttribute("data-score-value");
-    await firstScoreButton.click();
+
     await page.waitForFunction(({ questionId }) => [...globalThis.__bioscopeMockFirstAttempts.values()].some(rows => rows.has(questionId)), { questionId });
     await page.waitForFunction(() => document.querySelector("#learnerStatQuestions")?.innerText === "1");
     const firstAttemptSnapshot = await page.evaluate(({ questionId }) => {
       const firstLearner = [...globalThis.__bioscopeMockProfiles.values()].find(user => user.email === "abcd234567@learners.bioscope.invalid");
       return globalThis.__bioscopeMockFirstAttempts.get(firstLearner.id).get(questionId);
     }, { questionId });
-    assert.equal(Number(firstAttemptSnapshot.earned_points), Number(chosenFirstScore), "The first self-assessed result must be stored as the immutable first attempt");
+    assert.equal(Number(firstAttemptSnapshot.earned_points), Number(chosenFirstScore), "A scored guest answer must become the learner's immutable first attempt when a profile is created");
     assert.ok((await page.locator("#learnerStatPoints").innerText()).includes(" / "), "The learner dashboard must show awarded and possible points");
     assert.equal(await page.locator("#learnerStatPercentile").innerText(), "—", "A percentile must remain hidden before the minimum comparison cohort exists");
+
+    const answerText = "Antwoord opgeslagen in het leerlingprofiel.";
+    await answerInput.fill(answerText);
+    await page.waitForTimeout(900);
     const answerWasSynced = await page.evaluate(({ questionId, answerText }) =>
       [...globalThis.__bioscopeMockProgress.values()].some(rows => rows.get(questionId)?.answer?.response === answerText),
       { questionId, answerText }
