@@ -60,6 +60,47 @@ def heading_at(lines, index, number=None):
     return False
 
 
+def trim_blank_bottom(pixmap, scale=2.0, padding_points=10.0):
+    """Remove unused white space below the rendered answer-model content.
+
+    Rendered snippets can otherwise inherit almost the entire remaining PDF page
+    when a question is the last item on that page. Inspecting the actual pixels
+    also preserves non-text content such as diagrams, rules and tables.
+    """
+    if pixmap.n < 3 or pixmap.width <= 0 or pixmap.height <= 0:
+        return pixmap
+
+    samples = pixmap.samples
+    row_size = pixmap.width * pixmap.n
+    last_content_row = None
+    for y in range(pixmap.height - 1, -1, -1):
+        start = y * pixmap.stride
+        row = samples[start:start + row_size]
+        # The PDF is rendered with a white background. A small tolerance
+        # catches pale printed lines without mistaking plain white for content.
+        if min(row) < 250:
+            last_content_row = y
+            break
+
+    if last_content_row is None:
+        return pixmap
+
+    padding_pixels = int(round(padding_points * scale))
+    target_height = min(
+        pixmap.height,
+        last_content_row + 1 + padding_pixels
+    )
+    if target_height >= pixmap.height:
+        return pixmap
+
+    return fitz.Pixmap(
+        pixmap,
+        pixmap.width,
+        target_height,
+        fitz.IRect(0, 0, pixmap.width, target_height)
+    )
+
+
 def render_amendment(pdf_path, output):
     with fitz.open(pdf_path) as document:
         if not len(document):
@@ -67,11 +108,12 @@ def render_amendment(pdf_path, output):
         page = document[0]
         rect = fitz.Rect(0, 75, page.rect.width, page.rect.height - 72)
         target = OUT / output
-        page.get_pixmap(
+        pixmap = page.get_pixmap(
             matrix=fitz.Matrix(2.0, 2.0),
             clip=rect,
             alpha=False
-        ).save(target)
+        )
+        trim_blank_bottom(pixmap).save(target)
         if not target.is_file() or target.stat().st_size < 1000:
             raise RuntimeError(f"Generated correction-scheme amendment is empty: {target}")
         print(f"Rendered amendment {output} from {pdf_path.name}, page 1")
@@ -112,11 +154,12 @@ def render_question(pdf_path, number, output):
             bottom = max(top + 35, bottom)
 
             target = OUT / output
-            page.get_pixmap(
+            pixmap = page.get_pixmap(
                 matrix=fitz.Matrix(2.0, 2.0),
                 clip=fitz.Rect(0, top, page.rect.width, bottom),
                 alpha=False
-            ).save(target)
+            )
+            trim_blank_bottom(pixmap).save(target)
             if not target.is_file() or target.stat().st_size < 1000:
                 raise RuntimeError(f"Generated CV snippet is empty: {target}")
             print(
