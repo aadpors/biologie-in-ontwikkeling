@@ -63,6 +63,7 @@ from .stitched_visual_features import (
     stitched_selection_visual_features, close_visual_index,
 )
 from . import __version__
+from .diagnostics import record_exam_diagnostic_event
 from .browser_sessions import browser_sessions
 from .learning import (question_start_features, build_learning_profile, learned_adjustment,
                        latest_feedback_snapshots,
@@ -1190,24 +1191,42 @@ async def log_api_request_duration(request: Request, call_next):
             request.method, request.url.path, elapsed, response.status_code,
         )
 
-    # Iedere geslaagde wijziging aan een examenwerkruimte moet uiteindelijk
-    # naar de remote back-up, niet alleen de formele afronding. Dit omvat ook
-    # imports, metadata-concepten, review-autosaves, heropeningen en verwijderingen.
-    # De browser debounce't autosaves; de synchronisatiethread voegt aanvragen
-    # tijdens een lopende upload samen tot één vervolgronde.
+    # Leg mutaties én mislukte reviewopslag per examen vast. Alleen route,
+    # stapstatus, HTTP-resultaat en timing worden bewaard; geen PDF-tekst,
+    # antwoorden, tokens of absolute paden. Het JSON-log wordt meegenomen
+    # in de bestaande examensynchronisatie.
     path = request.url.path
     persisted_exam_change = (
         request.method in {"POST", "PUT", "PATCH", "DELETE"}
         and path.startswith("/api/exams/")
     )
-    if persisted_exam_change and response.status_code < 400:
+    diagnostic_saved = False
+    if persisted_exam_change and request.method != "DELETE":
+        match = re.match(r"^/api/exams/([a-fA-F0-9]{12,32})(?:/([^/]+))?", path)
+        if match:
+            try:
+                record_exam_diagnostic_event(
+                    DATA, match.group(1), method=request.method,
+                    route_stage=match.group(2) or "exam",
+                    status_code=response.status_code,
+                    duration_seconds=elapsed,
+                    app_version=__version__,
+                    store=STORE,
+                )
+                diagnostic_saved = True
+            except Exception:
+                _performance_logger.exception(
+                    "Diagnostische examenlog kon niet worden opgeslagen."
+                )
+
+    # Ook een mislukte opslag wordt als diagnose gesynchroniseerd; de lokale
+    # examenhandeling zelf wordt nooit teruggedraaid door een syncfout.
+    if persisted_exam_change and (response.status_code < 400 or diagnostic_saved):
         try:
             start_background_sync(DATA, STORE)
         except Exception:
-            # Een synchronisatieprobleem mag een lokale examenhandeling
-            # nooit terugdraaien of de lokale applicatie onbruikbaar maken.
             _performance_logger.exception(
-                "Automatische GitHub-synchronisatie kon niet starten."
+                "Automatische GitHub-synchronisatie van examenbewijs/log kon niet starten."
             )
     return response
 

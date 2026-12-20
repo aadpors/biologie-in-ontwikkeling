@@ -1,3 +1,16 @@
+# Examenverwerker 0.21.17 — diagnostiek per examen
+
+## 0.21.17 — automatische logging van review- en API-uitkomsten
+
+- Leg bij muterende API-verzoeken per examen een privacybewust diagnostisch event vast, inclusief UTC-tijd, applicatieversie, workflowroute, HTTP-status en duur.
+- Registreer ook mislukte reviewopslag (zoals 409-conflicten), zodat het log precies laat zien welke stap en API-route fout liep.
+- Bewaar maximaal de 500 meest recente events per examen en schrijf logbestanden atomisch.
+- Maak daarnaast een compacte `diagnostics.json` met de laatste gebeurtenis, aantallen geslaagde/mislukte verzoeken en workflowstappen/statussen op dat moment.
+- Geen PDF-tekst, antwoorden, request-body's, tokens, privé-notities of absolute lokale paden worden in de diagnostiek opgenomen.
+- Logbestanden staan in de examenmap en worden meegenomen in de bestaande incrementele GitHub-synchronisatie. Een logfout blokkeert of draait de lokale examenbewerking niet terug.
+- Voeg tests toe voor statusregistratie, privacyfiltering, begrenzing van het log en ongeldige examen-ID's.
+- Applicatieversie verhoogd naar 0.21.17.
+
 # Examenverwerker 0.21.16 — herstel en diagnose van vraagstart-voorgangers
 
 ## 0.21.16 — CV-vraagstarts expliciet controleren en ongewijzigde goedkeuring herstellen
