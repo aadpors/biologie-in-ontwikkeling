@@ -1,3 +1,17 @@
+# Examenverwerker 0.21.21 — automatische controles en betrouwbaardere contextkoppen
+
+## 0.21.21 — antwoordvorm en vervolgcontroles zonder dubbel handwerk
+
+- Neem de antwoordvorm rechtstreeks over uit het vraagtype dat in stap 5 is gecontroleerd. De CV-herkenning kan dit antwoordtype niet meer overschrijven.
+- Lees CV-maximumscores op de achtergrond uit de PDF-tekstlaag en gebruik alleen voor ontbrekende scores lokale OCR op het exacte, goedgekeurde CV-fragment. De OCR-antwoordtekst wordt niet langer als handmatige review getoond.
+- Maak stap 13 (antwoordkoppeling) automatisch. De inhoudelijke controle op ontbrekende of afwijkende maximumscores blijft in stap 14; alleen daar is bij een verschil nog een toelichting nodig.
+- Voer stap 15 (contexten en snippets) en de integrale eindcontrole automatisch uit. De eindcontrole hergebruikt de toelichting uit stap 14 en vraagt die niet opnieuw.
+- Herken contextgroeptitels ook wanneer de kop niet vet of groter is, maar als korte, zelfstandige regel vóór de contexttekst staat. Standaard paginakoppen zoals “Biologie vwo 2026” worden uitgefilterd.
+- Gebruik opgeslagen context_group_id's als bron van waarheid voor contexttitels; alleen oudere dossiers zonder groeps-ID gebruiken de overlapmethode.
+- Laat de knop “Eerste pagina bekijken” automatisch naar de getoonde PDF-preview scrollen.
+- Voeg regressietests toe voor de normale contextkop, paginakoppen, antwoordvormovername en de automatische vervolgschermen.
+- Applicatieversie verhoogd naar 0.21.21.
+
 # Examenverwerker 0.21.20 — betere nummerbereikherkenning bij gesloten vragen
 
 ## 0.21.20 — expliciete opsommingen van antwoordonderdelen herkennen
