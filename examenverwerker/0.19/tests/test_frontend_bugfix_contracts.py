@@ -708,12 +708,14 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertNotIn("data-context-from", snippets)
         self.assertNotIn("data-context-to", snippets)
 
-    def test_snippets_show_cv_and_supplement_as_separate_source_documents(self):
-        js = APP_JS.read_text(encoding="utf-8")
-        self.assertIn('data-source-document="correctievoorschrift"', js)
-        self.assertIn('data-source-document="aanvulling_correctievoorschrift"', js)
-        self.assertIn("result.correctievoorschrift.document?.filename", js)
-        self.assertIn("result.cv_aanvulling_document?.filename", js)
+    def test_automatic_snippet_data_keeps_cv_and_supplement_sources_separate(self):
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        start = backend.index("def get_snippets")
+        end = backend.index("def _record_snippet_learning_feedback", start)
+        snippets = backend[start:end]
+        self.assertIn('"correctievoorschrift": cv', snippets)
+        self.assertIn('"cv_aanvulling_document": supplement_document', snippets)
+        self.assertIn('"snippets": supplement_snippets', snippets)
 
     def test_snippet_stage_reuses_step_three_context_titles_without_prompting(self):
         js = APP_JS.read_text(encoding="utf-8")
