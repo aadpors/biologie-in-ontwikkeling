@@ -1969,8 +1969,12 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
       const queueStartSave = () => {
         if (!hasUnsavedStartChanges()) return startSaveChain;
         // Seriële opslag voorkomt dat twee snel opeenvolgende wijzigingen
-        // elkaar in SQLite in een andere volgorde overschrijven.
-        startSaveChain = startSaveChain.catch(() => {}).then(() => saveReview());
+        // elkaar in SQLite in een andere volgorde overschrijven. Controleer
+        // opnieuw na een eventueel lopend verzoek om dubbele no-op saves te
+        // voorkomen.
+        startSaveChain = startSaveChain.catch(() => {}).then(() =>
+          hasUnsavedStartChanges() ? saveReview() : null
+        );
         return startSaveChain;
       };
       const scheduleStartAutosave = () => {
