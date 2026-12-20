@@ -1,0 +1,117 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {resolveClosedAnswerGrading} from "../scripts/exam-closed-answer-utils.mjs";
+
+const dataset = JSON.parse(fs.readFileSync("exam-data/bioscope-examenoefenen.json", "utf8"));
+const legacyKeys = JSON.parse(fs.readFileSync("scripts/legacy-binary-answer-keys.json", "utf8")).keys;
+
+function legacyKeyFor(question) {
+  const level = question.level === "havo" ? "ha" : "vw";
+  const year = String(question.year).slice(-2);
+  return legacyKeys[level + year + "t" + question.period + "-open-" + Number(question.number)] || null;
+}
+
+test("every published closed question has a complete, unambiguous answer key and score map", () => {
+  const closed = dataset.questions.filter(question => question.interactionType === "gesloten");
+  assert.equal(closed.length, 100);
+  for (const question of closed) {
+    const grading = resolveClosedAnswerGrading({
+      questionId: question.id,
+      answerText: question.answerText,
+      answerForm: question.closedAnswerForm,
+      itemCount: question.closedAnswerItemCount,
+      maxPoints: question.maxPoints,
+      legacyKey: legacyKeyFor(question)
+    });
+    assert.equal(grading.correctOptions.length, question.closedAnswerItemCount, question.id);
+    assert.ok(grading.correctOptions.every(option => question.closedAnswerForm.split(/\\s+\\/\\s+/).includes(option)), question.id);
+    assert.equal(grading.scoreMap.length, question.closedAnswerItemCount + 1, question.id);
+    assert.equal(grading.scoreMap.at(-1), question.maxPoints, question.id);
+  }
+});
+
+test("uses the historical CvTE key and validates it against current answer text", () => {
+  const grading = resolveClosedAnswerGrading({
+    questionId: "havo-2024-t1-q08",
+    answerText: "1. onjuist\\n2. juist\\n3. juist",
+    answerForm: "juist / onjuist",
+    itemCount: 3,
+    maxPoints: 2,
+    legacyKey: {correct: ["right", "left", "left"], scoreMap: [0, 0, 1, 2]}
+  });
+  assert.deepEqual(grading.correctOptions, ["onjuist", "juist", "juist"]);
+  assert.deepEqual(grading.scoreMap, [0, 0, 1, 2]);
+  assert.equal(grading.keySource, "cvte-historical-binary-key");
+});
+
+test("parses three-option and four-option answer forms and explicit partial-credit rules", () => {
+  const threeOption = resolveClosedAnswerGrading({
+    questionId: "havo-2023-t2-q07",
+    answerText: "1   kleiner\\n2   kleiner\\n3   gelijk\\nindien drie nummers correct 2\\nindien twee nummers correct 1\\nindien minder dan twee nummers correct 0",
+    answerForm: "groter / kleiner / gelijk gebleven",
+    itemCount: 3,
+    maxPoints: 2
+  });
+  assert.deepEqual(threeOption.correctOptions, ["kleiner", "kleiner", "gelijk gebleven"]);
+  assert.deepEqual(threeOption.scoreMap, [0, 0, 1, 2]);
+
+  const fourOption = resolveClosedAnswerGrading({
+    questionId: "havo-2023-t2-q35",
+    answerText: "1   orgaan(-niveau)\\n2   molecuul(-niveau)\\n3  organisme(-niveau)\\n4   cel(-niveau)\\nindien vier nummers correct 2\\nindien drie of twee nummers correct 1\\nindien minder dan twee nummers correct 0",
+    answerForm: "molecuul-niveau / cel-niveau / orgaan-niveau / organisme-niveau",
+    itemCount: 4,
+    maxPoints: 2
+  });
+  assert.deepEqual(fourOption.correctOptions, ["orgaan-niveau", "molecuul-niveau", "organisme-niveau", "cel-niveau"]);
+  assert.deepEqual(fourOption.scoreMap, [0, 0, 1, 1, 2]);
+});
+
+test("retains named item labels for closed questions whose CV uses names", () => {
+  const grading = resolveClosedAnswerGrading({
+    questionId: "havo-2026-t2-q30",
+    answerText: "Isa: juist\\nKate: onjuist\\nMounir: juist\\nindien drie correct 2\\nindien twee correct 1\\nindien minder dan twee correct 0",
+    answerForm: "juist / onjuist",
+    itemCount: 3,
+    maxPoints: 2
+  });
+  assert.deepEqual(grading.itemLabels, ["Isa", "Kate", "Mounir"]);
+  assert.deepEqual(grading.correctOptions, ["juist", "onjuist", "juist"]);
+});
+
+test("uses the verified three- and four-part score patterns only when no explicit CV rule exists", () => {
+  const three = resolveClosedAnswerGrading({
+    questionId: "example-3",
+    answerText: "1. juist\\n2. onjuist\\n3. juist",
+    answerForm: "juist / onjuist",
+    itemCount: 3,
+    maxPoints: 2
+  });
+  const four = resolveClosedAnswerGrading({
+    questionId: "example-4",
+    answerText: "1. juist\\n2. onjuist\\n3. juist\\n4. onjuist",
+    answerForm: "juist / onjuist",
+    itemCount: 4,
+    maxPoints: 2
+  });
+  assert.deepEqual(three.scoreMap, [0, 0, 1, 2]);
+  assert.deepEqual(four.scoreMap, [0, 0, 0, 1, 2]);
+});
+
+test("fails closed when the key, option mapping, or score rules are ambiguous", () => {
+  assert.throws(() => resolveClosedAnswerGrading({
+    questionId: "bad-key",
+    answerText: "1. onbekend\\n2. juist\\n3. onjuist",
+    answerForm: "juist / onjuist",
+    itemCount: 3,
+    maxPoints: 2
+  }), /kan niet eenduidig worden gekoppeld/);
+
+  assert.throws(() => resolveClosedAnswerGrading({
+    questionId: "bad-score",
+    answerText: "1. juist\\n2. onjuist\\n3. juist\\nindien drie nummers correct 2",
+    answerForm: "juist / onjuist",
+    itemCount: 3,
+    maxPoints: 2
+  }), /dekt niet ieder mogelijk aantal/);
+});
