@@ -305,7 +305,7 @@ function fillSelect(select,values,firstLabel,selectedValue,labels){
 }
 function updateConceptOptions(preferred){
  const theme=$("theme").value;
- const subset=state.allQuestions.filter(q=>!theme||(theme==="__unclassified__"?q.classification.status!=="classified":q.classification.theme===theme));
+ const subset=state.allQuestions.filter(q=>!theme||(theme==="__unclassified__"?q.classification.status==="not_classified":theme==="__no_direct_match__"?q.classification.status==="no_direct_match":q.classification.theme===theme));
  const concepts=unique(subset.map(q=>q.classification.concept)).sort(sortNl);
  const select=$("concept");
  if(!concepts.length){
@@ -330,7 +330,7 @@ function loadFilterState(){
 }
 function matchesQuestion(q,filters){
  const classification=q.classification||{};
- const themeMatch=!filters.theme||(filters.theme==="__unclassified__"?classification.status!=="classified":classification.theme===filters.theme);
+ const themeMatch=!filters.theme||(filters.theme==="__unclassified__"?classification.status==="not_classified":filters.theme==="__no_direct_match__"?classification.status==="no_direct_match":classification.theme===filters.theme);
  return (!filters.level||q.level===filters.level)&&
   (!filters.year||String(q.year)===filters.year)&&
   (!filters.period||String(q.period)===filters.period)&&
@@ -416,9 +416,13 @@ function renderQuestion(q,index){
  }
  const typeLabel=isMcq?"Meerkeuzevraag":isClosed?"Gesloten vraag":"Open vraag";
  const c=q.classification||{};
+ const futureProgramme=c.programmes?.from2029;
+ const noDirectTags=c.status==="no_direct_match"
+  ?'<span class="question-tag unclassified" title="'+esc(c.programmes?.current?.reason||"Geen directe CvTE-eindterm gevonden")+'">Geen directe CvTE-eindterm</span>'+(futureProgramme?.status==="mapped"?'<span class="question-tag end">SLO: '+esc(futureProgramme.endterm_label)+'</span>':"")
+  :"";
  const classificationTags=c.status==="classified"
   ?'<span class="question-tag">'+esc(c.theme)+'</span><span class="question-tag concept">'+esc(c.concept)+'</span>'+(c.end?'<span class="question-tag end">'+esc(c.end)+'</span>':"")
-  :"";
+  :noDirectTags;
  const tags='<div class="question-tags">'+classificationTags+'<span class="question-tag kind">'+typeLabel+'</span></div>';
   const scoreRule=q.scoreOverride?.award==="always"
    ? '<p class="answer-hint">Officiële correctie: altijd '+Number(q.scoreOverride.scorePoints)+' scorepunten, ongeacht of en welk antwoord wordt gegeven.</p>'
@@ -599,8 +603,9 @@ async function loadDataset(){
   if(totals.examCount!==dataset.exams.length||totals.questionCount!==dataset.questions.length||totals.contextGroupCount!==dataset.contextGroups.length)throw new Error("De totalen in de examendatabase komen niet overeen met de gegevens.");
   const fragmentTotal=dataset.contextGroups.reduce((sum,group)=>sum+(group.fragments||[]).length,0);
   if(totals.contextFragmentCount!==fragmentTotal)throw new Error("Het aantal contextfragmenten komt niet overeen met de contexten.");
-  if(totals.unclassifiedQuestionCount!==dataset.questions.filter(question=>question.classification?.status!=="classified").length)throw new Error("Het aantal niet-gerubriceerde vragen komt niet overeen met de gegevens.");
+  if(totals.unclassifiedQuestionCount!==dataset.questions.filter(question=>question.classification?.status==="not_classified").length)throw new Error("Het aantal niet-gerubriceerde vragen komt niet overeen met de gegevens.");
   if(totals.classifiedQuestionCount!==dataset.questions.filter(question=>question.classification?.status==="classified").length)throw new Error("Het aantal gerubriceerde vragen komt niet overeen met de gegevens.");
+  if((totals.noDirectMatchQuestionCount||0)!==dataset.questions.filter(question=>question.classification?.status==="no_direct_match").length)throw new Error("Het aantal no_direct_match-vragen komt niet overeen met de gegevens.");
   const examsById=new Map(dataset.exams.map(exam=>[exam.examId,exam]));
   const questionById=new Map();
   dataset.questions.forEach(question=>{
@@ -617,8 +622,8 @@ async function loadDataset(){
   if(assigned.length!==dataset.questions.length||new Set(assigned).size!==dataset.questions.length)throw new Error("Niet iedere vraag is precies één keer aan een contextgroep gekoppeld.");
   state.allQuestions=[...questionById.values()];
   state.allGroups=groups;
-  const themes=unique(state.allQuestions.map(q=>q.classification.theme)).sort(sortNl);
-  fillSelect($("theme"),themes,"Alle thema's",undefined,{"__unclassified__":"Nog niet thematisch ingedeeld"});
+  const themes=unique(state.allQuestions.map(q=>q.classification.theme).filter(Boolean)).sort(sortNl);
+  fillSelect($("theme"),themes,"Alle thema's",undefined,{"__unclassified__":"Nog niet thematisch ingedeeld","__no_direct_match__":"Geen directe CvTE-eindterm (wel SLO-koppeling)"});
   updateConceptOptions("");
   loadFilterState();
   applyFilters();
