@@ -528,14 +528,30 @@ for (const exam of sourceExams) {
 
     const rubricKey = (metadata.level === "havo" ? "ha" : "vw") +
       String(metadata.year).slice(-2) + "t" + metadata.period + "-" + number;
-    const rubricItem = rubricAssignments.get(Number(number)) || rubricByKey.get(rubricKey);
-    if (!rubricItem || !rubricItem.theme || !rubricItem.concept || !rubricItem.end) {
+    const programmeRubricItem = programmeRubricByKey.get(examKey + "-" + Number(number));
+    const programmeCurrentFramework = programmeTaxonomies.programmeFrameworks?.[metadata.level]?.current;
+    const programmeCurrentAssignment = programmeRubricItem?.current;
+    const programmeCurrentTerm = programmeCurrentAssignment?.status === "no_direct_match"
+      ? null
+      : programmeCurrentFramework?.endterms.find(term => term.code === programmeCurrentAssignment?.endterm_code);
+    const legacyRubricItem = rubricAssignments.get(Number(number)) || rubricByKey.get(rubricKey);
+    const rubricItem = legacyRubricItem || (programmeRubricItem ? {
+      theme: programmeCurrentTerm?.suggestedTheme || null,
+      concept: programmeCurrentAssignment?.concept_code || null,
+      end: programmeCurrentTerm?.label || null,
+      source: programmeCurrentAssignment?.status === "no_direct_match"
+        ? "dual-programme-rubric-no-direct-match"
+        : "dual-programme-rubric",
+      reviewed: programmeRubricItem.reviewed === true
+    } : null);
+    const isCurrentNoDirectMatch = programmeCurrentAssignment?.status === "no_direct_match";
+    if (!rubricItem || (!isCurrentNoDirectMatch && (!rubricItem.theme || !rubricItem.concept || !rubricItem.end))) {
       throw new Error(examId + ": vraag " + number + " is gepubliceerd zonder volledige thema-/eindtermrubricering");
     }
     if (["docent-review", "legacy-curated-rubric"].includes(rubricItem.source) && rubricItem.reviewed !== true) {
       throw new Error(examId + ": vraag " + number + " heeft een rubricering die nog niet is bevestigd");
     }
-    if (rubricItem.source && !["docent-review", "legacy-curated-rubric", "historical-curated-rubric"].includes(rubricItem.source)) {
+    if (rubricItem.source && !["docent-review", "legacy-curated-rubric", "historical-curated-rubric", "dual-programme-rubric", "dual-programme-rubric-no-direct-match"].includes(rubricItem.source)) {
       throw new Error(examId + ": vraag " + number + " heeft een onbekende rubriceringsherkomst");
     }
     if (rubricItem.source === "automatic-keyword-suggestion") {
@@ -547,7 +563,9 @@ for (const exam of sourceExams) {
         ? "legacy-curated-rubric"
         : rubricItem.source === "historical-curated-rubric"
           ? "historical-curated-rubric"
-          : metadata.year === 2023 ? "reviewed-rubric-2023" : "existing-rubric-2024-2026";
+          : rubricItem.source === "dual-programme-rubric" || rubricItem.source === "dual-programme-rubric-no-direct-match"
+            ? "dual-programme-ai-reviewed"
+            : metadata.year === 2023 ? "reviewed-rubric-2023" : "existing-rubric-2024-2026";
     let futureClassification = null;
     const rubricEvidence = exam.steps?.rubricering?.evidence || {};
     const requiresDualProgramme = metadata.level === "havo" && [2021, 2022].includes(Number(metadata.year));
@@ -612,7 +630,6 @@ for (const exam of sourceExams) {
       }
     }
 
-    const programmeRubricItem = programmeRubricByKey.get(examKey + "-" + Number(number));
     let programmeClassification = null;
     if (programmeRubricItem) {
       assert.equal(programmeRubricItem.exam_key, examKey, examId + ": programmarubricering verwijst naar een verkeerd examendossier");
@@ -750,9 +767,9 @@ for (const exam of sourceExams) {
       // parsed answer set get this property; open/closed items keep the old schema.
       ...(interactionType === "meerkeuze" && correctAnswerLetters.length ? { correctAnswerLetters } : {}),
       classification: rubricItem ? {
-        status: "classified",
-        theme: rubricItem.theme,
-        concept: rubricItem.concept,
+        status: isCurrentNoDirectMatch ? "no_direct_match" : "classified",
+        theme: rubricItem.theme || null,
+        concept: rubricItem.concept || null,
         end: rubricItem.end || null,
         source: classificationSource,
         ...(programmeClassification ? { programmes: programmeClassification } : futureClassification ? {
