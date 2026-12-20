@@ -447,6 +447,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     await page.locator("#level").selectOption("vwo");
     await page.locator("#year").selectOption("2023");
     await page.locator("#period").selectOption("1");
+    activeExamFilter = "vwo-2023-1";
     const vwo23Groups = await page.evaluate(() => window.BioScopeExam.getFilteredGroups());
     const closedFormGroupIndex = vwo23Groups.findIndex(group =>
       group.questionIds.includes("vwo-2023-t1-q17") &&
