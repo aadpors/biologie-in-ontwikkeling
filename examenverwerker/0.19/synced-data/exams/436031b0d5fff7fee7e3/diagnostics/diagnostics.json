@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "app_version": "0.21.17",
-  "updated_at_utc": "2026-12-20T19:03:33.025+00:00",
-  "event_count_retained": 132,
+  "updated_at_utc": "2026-12-20T19:12:39.714+00:00",
+  "event_count_retained": 134,
   "latest_event": {
-    "timestamp_utc": "2026-12-20T19:03:33.025+00:00",
+    "timestamp_utc": "2026-12-20T19:12:39.714+00:00",
     "app_version": "0.21.17",
     "method": "POST",
-    "stage": "skip-optional-supplement",
+    "stage": "steps",
     "http_status": 200,
-    "duration_ms": 110,
+    "duration_ms": 52,
     "outcome": "success"
   },
   "error_count_retained": 1,
@@ -19,6 +19,7 @@
     "period": 1
   },
   "workflow": {
+    "antwoorden": "complete",
     "cv_aanvulling": "complete",
     "cv_fragments": "complete",
     "cv_starts": "complete",
