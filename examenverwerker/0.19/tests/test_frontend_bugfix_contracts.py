@@ -696,13 +696,17 @@ class FrontendBugfixContractTests(unittest.TestCase):
         answers_start = js.index("async function renderAnswersStage")
         answers_end = js.index("async function renderRelationsStage", answers_start)
         answers = js[answers_start:answers_end]
-        self.assertIn("fragment.visually_replaced", answers)
-        self.assertIn("fragment.merge_failed", answers)
+        self.assertIn("/answers/automatic-complete", answers)
+        self.assertNotIn("data-answer-text", answers)
+        self.assertNotIn("answer_text", answers)
 
         snippets_start = js.index("async function renderSnippetsStage")
         snippets_end = js.index("/* De integrale eindcontrole", snippets_start)
         snippets = js[snippets_start:snippets_end]
-        self.assertIn("fragment.merge_failed", snippets)
+        self.assertIn("/snippets/review", snippets)
+        self.assertIn("/steps/snippets/complete", snippets)
+        self.assertNotIn("data-context-from", snippets)
+        self.assertNotIn("data-context-to", snippets)
 
     def test_snippets_show_cv_and_supplement_as_separate_source_documents(self):
         js = APP_JS.read_text(encoding="utf-8")
@@ -722,8 +726,10 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertNotIn("context.label", stage)
         self.assertNotIn("Automatisch contextvoorstel", stage)
         self.assertNotIn("herkenbare inhoudelijke titel", stage)
-        self.assertIn("data-context-from", stage)
-        self.assertIn("data-context-to", stage)
+        self.assertIn("/snippets/review", stage)
+        self.assertIn("/steps/snippets/complete", stage)
+        self.assertNotIn("data-context-from", stage)
+        self.assertNotIn("data-context-to", stage)
 
     def test_cross_page_context_group_association_is_separate_from_fragment_geometry(self):
         fragments = (
@@ -798,16 +804,27 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("panel._stageAutoSaveIsDirty = hasUnsavedStartChanges;", stage)
         self.assertIn("panel._stageAutoSaveCleanup = () =>", stage)
 
-    def test_final_review_inspection_skips_noop_autosaves(self):
+    def test_final_review_runs_automatically_and_reuses_step_fourteen_notes(self):
         js = APP_JS.read_text(encoding="utf-8")
+        main = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
         start = js.index("async function renderFinalReviewStage")
         end = js.index("async function renderPublicationStage", start)
         stage = js[start:end]
-        self.assertIn("const hasFinalReviewChanges = () => finalReviewSnapshot() !== lastSavedFinalReviewSnapshot;", stage)
-        self.assertIn("if (!force && !hasFinalReviewChanges()) return saveChain;", stage)
-        self.assertIn("if (hasFinalReviewChanges()) saveDraft().catch(() => {});", stage)
-        self.assertIn("panel._stageAutoSaveIsDirty = hasFinalReviewChanges;", stage)
-        self.assertIn("panel._stageAutoSaveFlush = () => saveDraft(true);", stage)
+        self.assertIn("/final-review/automatic-complete", stage)
+        self.assertNotIn("data-final-note", stage)
+        self.assertNotIn("answer_text", stage)
+        self.assertIn("def complete_final_review_automatically", main)
+        self.assertIn('get("note", "")', main)
+        self.assertIn("step_key == \"eindcontrole\"", main)
+
+    def test_first_page_preview_scrolls_into_view(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("async function showPreview")
+        end = js.index("async function confirmMetadata", start)
+        preview = js[start:end]
+        self.assertIn("scrollIntoView", preview)
+        self.assertIn("requestAnimationFrame", preview)
+        self.assertIn("addEventListener('load'", preview)
 
     def test_stitched_fragment_inspection_skips_noop_hide_save_and_cleans_listeners(self):
         js = APP_JS.read_text(encoding="utf-8")
@@ -897,7 +914,7 @@ class FrontendBugfixContractTests(unittest.TestCase):
         final_start = js.index("async function renderFinalReviewStage")
         final_end = js.index("async function renderPublicationStage", final_start)
         final_review = js[final_start:final_end]
-        self.assertIn("await refreshWorkflowStepStatuses();", final_review)
+        self.assertIn("/final-review/automatic-complete", final_review)
         self.assertIn("eindcontrole", final_review.lower())
 
     def test_workspace_surfaces_a_prerequisite_diagnostic_after_refresh(self):
