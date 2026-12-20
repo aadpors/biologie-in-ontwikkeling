@@ -1,0 +1,20 @@
+[
+  {
+    "timestamp_utc": "2026-12-20T16:02:05.390+00:00",
+    "app_version": "0.21.17",
+    "method": "POST",
+    "stage": "document-question-starts",
+    "http_status": 200,
+    "duration_ms": 31,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-20T16:02:05.473+00:00",
+    "app_version": "0.21.17",
+    "method": "POST",
+    "stage": "steps",
+    "http_status": 200,
+    "duration_ms": 30,
+    "outcome": "success"
+  }
+]
