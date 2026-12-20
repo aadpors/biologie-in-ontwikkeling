@@ -339,7 +339,7 @@ function fillSelect(select,values,firstLabel,selectedValue,labels){
 }
 function updateConceptOptions(preferred){
  const theme=$("theme").value;
- const subset=state.allQuestions.filter(q=>!theme||(theme==="__unclassified__"?q.classification.status!=="classified":q.classification.theme===theme));
+ const subset=state.allQuestions.filter(q=>!theme||(theme==="__unclassified__"? !["classified","no_direct_match"].includes(q.classification.status):q.classification.theme===theme));
  const concepts=unique(subset.map(q=>q.classification.concept)).sort(sortNl);
  const select=$("concept");
  if(!concepts.length){
@@ -364,7 +364,7 @@ function loadFilterState(){
 }
 function matchesQuestion(q,filters){
  const classification=q.classification||{};
- const themeMatch=!filters.theme||(filters.theme==="__unclassified__"?classification.status!=="classified":classification.theme===filters.theme);
+ const themeMatch=!filters.theme||(filters.theme==="__unclassified__"? !["classified","no_direct_match"].includes(classification.status):classification.theme===filters.theme);
  return (!filters.level||q.level===filters.level)&&
   (!filters.year||String(q.year)===filters.year)&&
   (!filters.period||String(q.period)===filters.period)&&
@@ -499,8 +499,8 @@ function renderQuestion(q,index){
  }
  const typeLabel=isMcq?"Meerkeuzevraag":isClosed?"Gesloten vraag":"Open vraag";
  const c=q.classification||{};
- const classificationTags=c.status==="classified"
-  ?'<span class="question-tag">'+esc(c.theme)+'</span><span class="question-tag concept">'+esc(c.concept)+'</span>'+(c.end?'<span class="question-tag end">'+esc(c.end)+'</span>':"")
+ const classificationTags=["classified","no_direct_match"].includes(c.status)
+  ?(c.theme?'<span class="question-tag">'+esc(c.theme)+'</span>':"")+(c.concept?'<span class="question-tag concept">'+esc(c.concept)+'</span>':"")+(c.end?'<span class="question-tag end">'+esc(c.end)+'</span>':"")+(c.status==="no_direct_match"?'<span class="question-tag">Geen directe CvTE-koppeling</span>':"")
   :"";
  const tags='<div class="question-tags">'+classificationTags+'<span class="question-tag kind">'+typeLabel+'</span></div>';
   const scoreRule=q.scoreOverride?.award==="always"
