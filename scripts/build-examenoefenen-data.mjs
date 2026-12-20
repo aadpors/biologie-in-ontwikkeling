@@ -557,10 +557,15 @@ for (const exam of sourceExams) {
     const futureFramework = frameworks?.from2029;
     const currentAssignment = programmeRubricItem?.current;
     const futureAssignment = programmeRubricItem?.from2029;
-    const currentTerm = currentAssignment?.status === "mapped"
+    // Earlier reviewed rubric records omit an explicit status for successful
+    // CvTE mappings; the presence of an endterm_code is the canonical mapped
+    // state. Explicit no_direct_match remains a separate, reasoned decision.
+    const currentStatus = currentAssignment?.status ||
+      (currentAssignment?.endterm_code ? "mapped" : null);
+    const currentTerm = currentStatus === "mapped"
       ? currentFramework?.endterms.find(term => term.code === currentAssignment.endterm_code)
       : null;
-    const isCurrentNoDirectMatch = currentAssignment?.status === "no_direct_match";
+    const isCurrentNoDirectMatch = currentStatus === "no_direct_match";
 
     // A reviewed dual-programme decision is authoritative; legacy topic labels
     // are fallback-only for questions with an explicit current-curriculum non-match.
@@ -608,7 +613,7 @@ for (const exam of sourceExams) {
       assert.equal(currentAssignment?.framework_id, currentFramework.id, examId + ": onbekende CvTE-bron");
       assert.ok(String(currentAssignment.rationale || "").trim().length >= 20, examId + ": CvTE-motivering ontbreekt");
       let currentResult;
-      if (currentAssignment.status === "mapped") {
+      if (currentStatus === "mapped") {
         assert.ok(currentTerm, examId + ": vraag " + number + " heeft een onbekende CvTE-eindterm");
         assert.equal(currentAssignment.endterm_label, currentTerm.label);
         assert.ok(currentTerm.concepts?.includes(currentAssignment.concept_code), examId + ": ongeldig CvTE-subconcept");
@@ -623,7 +628,7 @@ for (const exam of sourceExams) {
           source: currentFramework.source,
           reviewed: true
         };
-      } else if (currentAssignment.status === "no_direct_match") {
+      } else if (currentStatus === "no_direct_match") {
         const reason = String(currentAssignment.reason || "").trim();
         assert.ok(reason.length >= 20 && reason.length <= 1000, examId + ": CvTE no_direct_match mist een motivering");
         currentResult = {
