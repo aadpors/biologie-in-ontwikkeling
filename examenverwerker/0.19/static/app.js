@@ -1993,6 +1993,9 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
         return JSON.stringify(result.candidates);
       };
       const hasUnsavedStartChanges = () => startReviewSnapshot() !== lastSavedStartSnapshot;
+      const describeStartSave = saved => saved?.complete
+        ? 'Geen inhoudelijke wijzigingen. De bestaande goedkeuring blijft behouden.'
+        : `Wijzigingen als concept opgeslagen. '${stageTitle}' staat nu op niet-afgerond en is daarom niet groen. Vink na controle van alle pagina's onderaan aan dat je alles hebt bekeken en klik op 'Vraagstarts goedkeuren en doorgaan'.`;
       const saveReview = async () => {
         syncControls();
         const saved = await api(`/api/exams/${state.examId}/document-question-starts/${documentType}/review`, {
@@ -2000,6 +2003,13 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
           body:JSON.stringify({candidates:result.candidates})
         });
         lastSavedStartSnapshot = JSON.stringify(result.candidates);
+        if (!saved.complete) {
+          // De server heeft een echte wijziging als concept opgeslagen en de
+          // eerdere goedkeuring ingetrokken. Werk de sidebar meteen bij zodat
+          // er geen groen vinkje blijft staan op basis van verouderde state.
+          state.exam = await api(`/api/exams/${state.examId}`);
+          renderWorkflowStepList();
+        }
         return saved;
       };
 
@@ -2025,7 +2035,7 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
         autosaveTimer = setTimeout(() => {
           queueStartSave().then(saved => {
             const status = $('#startReviewMessage');
-            if (status) status.textContent = 'Wijziging automatisch opgeslagen.';
+            if (status && saved) status.textContent = describeStartSave(saved);
           }).catch(error => {
             const status = $('#startReviewMessage');
             if (status) status.textContent = 'Automatisch opslaan mislukt: ' + error.message;
@@ -2232,7 +2242,7 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
       $('#saveStartReview').addEventListener('click', async () => {
         try {
           const saved = await flushStartAutosave();
-          $('#startReviewMessage').textContent = `${saved.review.accepted_count} vraagstarts geaccepteerd; ${saved.review.rejected_count} afgewezen. Conceptreview opgeslagen.`;
+          $('#startReviewMessage').textContent = describeStartSave(saved);
         } catch (error) { $('#startReviewMessage').textContent = error.message; }
       });
       $('#completeStartReview').addEventListener('click', async () => {
