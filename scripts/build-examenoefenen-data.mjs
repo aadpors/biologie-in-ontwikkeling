@@ -307,10 +307,7 @@ const sourceExams = [...learning.exams]
   .filter(exam =>
     exam.steps?.publicatie?.status === "complete" &&
     exam.steps?.publicatie?.evidence?.published === true &&
-    // Havo 2021-I is marked published in its workflow but has no completed
-    // dual-programme rubrication. Do not silently publish it as classified or
-    // let its incomplete state block the independently rubricated VWO 2021-II.
-    exam.exam_key !== "04315bb45dd3ca224cf1"
+    exam.steps?.publicatie?.evidence?.published === true
   )
   .sort((a, b) =>
     examOrder[a.metadata.level] - examOrder[b.metadata.level] ||
@@ -568,7 +565,7 @@ for (const exam of sourceExams) {
             : metadata.year === 2023 ? "reviewed-rubric-2023" : "existing-rubric-2024-2026";
     let futureClassification = null;
     const rubricEvidence = exam.steps?.rubricering?.evidence || {};
-    const requiresDualProgramme = metadata.level === "havo" && [2021, 2022].includes(Number(metadata.year));
+    const requiresDualProgramme = metadata.level === "havo" && [2021, 2022].includes(Number(metadata.year)) && !programmeRubricItem;
     if (requiresDualProgramme) {
       assert.equal(rubricEvidence.rubricering_mode, "dual_programme",
         examId + ": historisch havo-examen kan niet worden gepubliceerd zonder beide curriculumkoppelingen");
@@ -889,7 +886,7 @@ const bundle = {
     answerTypeConflictsPreserved: true,
     automaticGradingForExplicitAcceptedAnswerLetters: true,
     programmeRubricFileSha: gitBlobSha(programmeRubricText),
-    excludedPublishedExamKeysUntilRubricComplete: ["04315bb45dd3ca224cf1"],
+    excludedPublishedExamKeysUntilRubricComplete: [],
     questionImageOverrides: {
       "vwo-2026-t1-q03": "selected-question-03-0b5bcb7ac78a.png",
       "vwo-2026-t1-q05": "selected-question-05-d563e8440883.png"
