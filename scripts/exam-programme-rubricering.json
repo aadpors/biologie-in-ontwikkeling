@@ -60,6 +60,15 @@
       "review_status": "ai_reviewed"
     },
     {
+      "exam_key": "17d02f9047462a871354",
+      "exam_id": "vwo-2023-t1",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_count": 39,
+      "review_status": "ai_reviewed"
+    },
+    {
       "exam_key": "a48e776ab50b1fb414a3",
       "exam_id": "havo-2025-t1",
       "level": "havo",
@@ -18859,6 +18868,1703 @@
         "question_analysis": {
           "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
           "question_number": 48,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q01",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 1,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.1 Orgaan",
+        "rationale": "De kandidaat benoemt veranderingen op orgaanniveau door duurtraining, zoals aanpassingen van hart en longen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET26",
+        "endterm_label": "ET26 · De leerling redeneert met stabiliteit en verandering. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag toetst veranderingen in de werking en capaciteit van organen als fysiologische aanpassing."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-01-d8d660a84351.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-02.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 1,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 1,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q02",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 2,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.6 Transport",
+        "rationale": "Met de wet van Fick verklaart de kandidaat hoe diffusieafstand en diffusieoppervlak de zuurstofopname in spieren beïnvloeden."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+        "subdomain_code": "B4",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst de relatie tussen diffusie, transport van zuurstof en het functioneren van spierweefsel."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-02-b80bea5ce5a0.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-02.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 2,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 2,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q03",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 3,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "De kandidaat selecteert eigenschappen van type-I-spiervezels die aerobe energievoorziening, zuurstofbeschikbaarheid en laag energieverbruik ondersteunen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst de samenhang tussen cellulaire energievoorziening en het functioneren van spiercellen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-03-8ccbe5b35215.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-02.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-03.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 3,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 3,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q04",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 4,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "De vraag onderscheidt aerobe en anaerobe dissimilatie bij melkzuurvorming tijdens inspanning."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst de verschillende routes van cellulaire dissimilatie."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-04-f6cdef0a7405.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-02.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 4,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 4,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q05",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 5,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.4 Vertering",
+        "rationale": "De kandidaat vergelijkt de vertering en opname van triglyceriden en zetmeel, inclusief de enzymen en transportproducten."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET10",
+        "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+        "subdomain_code": "B4",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst de afbraak en opname van voedingsstoffen en hun bijdrage aan het functioneren van een organisme."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-05-55eed7e5ff4c.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-01.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 5,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 5,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q06",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 6,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.3 Neurale regulatie",
+        "rationale": "De kandidaat noemt een direct door het animale zenuwstelsel aangestuurd proces tijdens het zwemmen, zoals zwemspierbewegingen of rillingen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET18",
+        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B9 · Reageren op veranderingen)",
+        "subdomain_code": "B9",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De vraag toetst neurale aansturing van beweging en respons."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-06-cb36ca731d4b.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-01.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 6,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 6,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q07",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 7,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.6 Transport",
+        "rationale": "De kandidaat leidt uit de richting van de bloedstroom en veranderde weefselvloeistofvorming af waar de filtratie in haarvaten toe- of afneemt."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+        "subdomain_code": "B4",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst de uitwisseling en het transport van stoffen tussen bloed en weefsels."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-07-4d074f353759.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-04.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 7,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 7,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q08",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 8,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M7",
+        "endterm_label": "M7 · Reproductie van het organisme",
+        "concept_code": "M7.1 Erfelijke eigenschap",
+        "rationale": "De kandidaat verklaart dat embryonale kiemlijncellen nodig zijn om een genetische modificatie via geslachtscellen aan nakomelingen door te geven."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag toetst de overdracht van erfelijke eigenschappen naar nakomelingen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-08-aca0bbc5f3f3.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-06.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-07.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 8,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 8,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q09",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 9,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M4",
+        "endterm_label": "M4 · Moleculaire en cellulaire interactie",
+        "concept_code": "M4.1 Genregulatie",
+        "rationale": "De vraag toetst de binding van transcriptiefactoren aan promoter-DNA en de regulatie van transcriptie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET9",
+        "endterm_label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag verbindt genregulatie met transcriptie en eiwitsynthese."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-09-17ebbf70cd6f.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-06.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-07.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 9,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 9,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q10",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 10,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M4",
+        "endterm_label": "M4 · Moleculaire en cellulaire interactie",
+        "concept_code": "M4.1 Genregulatie",
+        "rationale": "De kandidaat beoordeelt de uitspraken over exonverlies, splicing en transcriptie van het gemodificeerde DDX4-gen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET9",
+        "endterm_label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst RNA-verwerking en regulatie van genexpressie."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-10-8a38be677836.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-06.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-07.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 10,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 10,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q11",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 11,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M4",
+        "endterm_label": "M4 · Moleculaire en cellulaire interactie",
+        "concept_code": "M4.1 Genregulatie",
+        "rationale": "De vraag bepaalt of GFP en puromycine nodig zijn om PGC's met het gewenste genconstruct te selecteren op basis van genexpressie en resistentie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET9",
+        "endterm_label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst de expressie van een ingebouwd genconstruct en de selectie van cellen op basis daarvan."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-11-0ee6263bafeb.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-06.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-07.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-08.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-09.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 11,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 11,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q12",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 12,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "A5",
+        "endterm_label": "A5 · Onderzoeken",
+        "concept_code": "Onderzoeken",
+        "rationale": "De kandidaat trekt uit het bandenpatroon van gelelektroforese de conclusie dat het genconstruct op de juiste plaats is ingebouwd."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET38",
+        "endterm_label": "ET38 · De leerling verwerkt en analyseert data. (E2 · Werkwijzen)",
+        "subdomain_code": "E2",
+        "subdomain": "Werkwijzen",
+        "rationale": "De vraag toetst het interpreteren van experimentele gegevens."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-12-9f21f55fb6f4.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-06.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-07.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-08.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-09.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 12,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 12,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q13",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 13,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M7",
+        "endterm_label": "M7 · Reproductie van het organisme",
+        "concept_code": "M7.1 Erfelijke eigenschap",
+        "rationale": "De kandidaat maakt een kruisingstabel voor geslachtsgebonden overerving van het gemodificeerde DDX4-gen en bepaalt het genotype van onvruchtbare hennen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag toetst overerving van erfelijke eigenschappen via geslachtschromosomen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-13-ab7f3f47efb1.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-06.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-07.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-08.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-09.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 13,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 13,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q14",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 14,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M7",
+        "endterm_label": "M7 · Reproductie van het organisme",
+        "concept_code": "M7.1 Erfelijke eigenschap",
+        "rationale": "De kandidaat bepaalt of PGC's en een vrouwelijk embryo transgeen zijn en redeneert over de overdracht van het gemodificeerde gen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag toetst de aanwezigheid en overdracht van een genetische modificatie."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-14-fee293902459.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-06.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-07.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-08.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-09.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 14,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 14,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q15",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 15,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M8",
+        "endterm_label": "M8 · Selectie",
+        "concept_code": "M8.4 Genetische variatie",
+        "rationale": "De kandidaat verklaart dat een cryobank de genetische variatie van zeldzame kippenrassen in stand houdt."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET15",
+        "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag toetst het behoud van genetische variatie binnen populaties."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-15-a6454ac1914c.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-05.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 15,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 15,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q16",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 16,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M4",
+        "endterm_label": "M4 · Moleculaire en cellulaire interactie",
+        "concept_code": "M4.2 Celcommunicatie",
+        "rationale": "De vraag toetst signaaloverdracht in cellen via IRAK, MyD88, arachidonzuur, cyclo-oxygenase en PGE2 tijdens de ontstekingsreactie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET16",
+        "endterm_label": "ET16 · De leerling toont inzicht in de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B7 · Reageren op veranderingen)",
+        "subdomain_code": "B7",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De vraag verbindt cellulaire signaalroutes met de werking van de afweerreactie."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-16-00462b6ee677.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-10.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 16,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 16,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q17",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 17,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.1 Homeostase",
+        "rationale": "De kandidaat koppelt zweetproductie, schildklierhormoon en vaatdiameter aan de verandering van de kerntemperatuur."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET26",
+        "endterm_label": "ET26 · De leerling redeneert met stabiliteit en verandering. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag toetst de mechanismen die de lichaamstemperatuur reguleren."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-17-aae7df2e351d.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-10.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-11.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 17,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 17,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q18",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 18,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O3",
+        "endterm_label": "O3 · Afweer van het organisme",
+        "concept_code": "O3.1 Afweer",
+        "rationale": "De vraag onderscheidt aangeboren en verworven afweer aan de hand van cellulaire en humorale reacties bij koorts."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET16",
+        "endterm_label": "ET16 · De leerling toont inzicht in de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B7 · Reageren op veranderingen)",
+        "subdomain_code": "B7",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De vraag toetst componenten en werking van het menselijke afweersysteem."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-18-b5c2f61252a1.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-10.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-11.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-12.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 18,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 18,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q19",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 19,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.1 Homeostase",
+        "rationale": "De kandidaat verklaart dat langdurig hoge temperatuur eiwitten en enzymen denatureert en cellen beschadigt."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET26",
+        "endterm_label": "ET26 · De leerling redeneert met stabiliteit en verandering. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag toetst de gevolgen van een verstoring van de temperatuurregulatie voor de stabiliteit van cellen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-19-ae67554304f8.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-10.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 19,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 19,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q20",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 20,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.1 Homeostase",
+        "rationale": "De kandidaat analyseert een terugkoppelingssysteem waarin pyrogenen, koorts, thermo-miRNA en de temperatuurregeling elkaar beïnvloeden."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET26",
+        "endterm_label": "ET26 · De leerling redeneert met stabiliteit en verandering. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag toetst stabiliteit, verandering en terugkoppeling bij de temperatuurregeling."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-20-c5061010992b.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-10.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-11.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-12.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-13.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 20,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 20,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q21",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 21,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M4",
+        "endterm_label": "M4 · Moleculaire en cellulaire interactie",
+        "concept_code": "M4.1 Genregulatie",
+        "rationale": "De kandidaat bepaalt dat thermo-miRNA de productie van pyrogenen remt door RNA-interferentie na transcriptie en vóór of tijdens translatie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET9",
+        "endterm_label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst post-transcriptionele regulatie van genexpressie en eiwitproductie."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-21-f5f67f499402.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-10.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-11.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-12.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-13.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 21,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 21,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q22",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 22,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "A12",
+        "endterm_label": "A12 · Ecologisch denken",
+        "concept_code": "Ecologisch denken",
+        "rationale": "De kandidaat verklaart dat de maïsstengelboorder niet als exoot geldt omdat de soort op eigen kracht of door natuurlijke verspreiding in Nederland is gekomen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag toetst de ecologische betekenis van verspreiding en vestiging van soorten."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-22-131cc07ef80d.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-14.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 22,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 22,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q23",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 23,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O3",
+        "endterm_label": "O3 · Afweer van het organisme",
+        "concept_code": "O3.1 Afweer",
+        "rationale": "De vraag benoemt de fysieke of mechanische afweer van de maïsplant die door vraat en gangen van de stengelboorder wordt verzwakt."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag plaatst de afweer van een plant tegen een planteneter binnen ecologische interacties."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-23-953ed4e19e4d.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-14.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 23,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 23,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q24",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 24,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "P3",
+        "endterm_label": "P3 · Interactie in ecosystemen",
+        "concept_code": "P3.1 Voedselrelatie",
+        "rationale": "De kandidaat benoemt mutualisme als de symbiose tussen de maïsstengelboorder en de schimmel Fusarium graminearum."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag toetst een vorm van biologische interactie tussen soorten."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-24-d1eb83c0c671.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-14.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 24,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 24,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q25",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 25,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "A5",
+        "endterm_label": "A5 · Onderzoeken",
+        "concept_code": "Onderzoeken",
+        "rationale": "De kandidaat berekent de droge-stofopbrengst per hectare uit de opbrengstgegevens en droge-stofpercentages van mais en sorghum."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET40",
+        "endterm_label": "ET40 · De leerling past wiskunde toe. (E2 · Werkwijzen)",
+        "subdomain_code": "E2",
+        "subdomain": "Werkwijzen",
+        "rationale": "De vraag toetst het toepassen van wiskunde op onderzoeksgegevens."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-25-cb379cf75df7.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-14.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-15.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-16.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 25,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 25,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q26",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 26,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.1 Energiestroom",
+        "rationale": "De kandidaat kiest het juiste energiestroomschema voor opname, productie, feces en respiratie bij runderen die sorghum eten."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag toetst energiestromen en energieverlies in een ecosysteem en voedselketen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-26-9227e4616fb2.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-14.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-16.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 26,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 26,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q27",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 27,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "De kandidaat verklaart dat methaan als broeikasgas warmte in de atmosfeer vasthoudt en zo klimaatverandering versterkt."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag toetst een verstoring van het evenwicht in het klimaatsysteem."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-27-b9802c81bbe0.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-14.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-15.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 27,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 27,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q28",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 28,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.4 Vertering",
+        "rationale": "De kandidaat verklaart dat meer eiwit en minder fermenteerbare koolhydraten in sorghum leiden tot minder methaanvorming in de pens."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst de relatie tussen vertering, stofwisseling en methaanproductie."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-28-a906ac05bb4a.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-14.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-15.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-16.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 28,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 28,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q29",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 29,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M4",
+        "endterm_label": "M4 · Moleculaire en cellulaire interactie",
+        "concept_code": "M4.2 Celcommunicatie",
+        "rationale": "De kandidaat beoordeelt de effecten van epibatidine op acetylcholinereceptoren en ionkanalen in het postsynaptische membraan."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET18",
+        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B9 · Reageren op veranderingen)",
+        "subdomain_code": "B9",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De vraag toetst signaaloverdracht via receptoren in het zenuwstelsel."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-29-49e37167d990.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-20.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-21.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-22.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-23.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 29,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 29,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q30",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 30,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M4",
+        "endterm_label": "M4 · Moleculaire en cellulaire interactie",
+        "concept_code": "M4.2 Celcommunicatie",
+        "rationale": "De kandidaat verklaart waarom epibatidine de natriumkanalen langdurig openhoudt door sterke of langdurige receptorbinding en beperkte afbraak of afvoer."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET18",
+        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B9 · Reageren op veranderingen)",
+        "subdomain_code": "B9",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De vraag toetst receptorwerking en signaaloverdracht in neuronen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-30-28f296db0206.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-20.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-21.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 30,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 30,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q31",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 31,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "P4",
+        "endterm_label": "P4 · Soortvorming",
+        "concept_code": "P4.4 Soortvorming",
+        "rationale": "De kandidaat herkent dezelfde aminozuurverandering in verschillende kikkerlijnen als voorbeeld van convergente evolutie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET15",
+        "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag toetst onafhankelijke evolutionaire veranderingen in verschillende soorten."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-31-a94845564f31.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-20.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-22.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 31,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 31,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q32",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 32,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M8",
+        "endterm_label": "M8 · Selectie",
+        "concept_code": "M8.2 Mutatie",
+        "rationale": "De kandidaat bepaalt welke nucleotideveranderingen nodig zijn voor de gevraagde aminozuurvervanging in het receptor-gen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag toetst de relatie tussen mutaties in erfelijk materiaal en veranderingen in eiwitten."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-32-e5284158480a.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-20.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-22.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-23.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 32,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 32,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q33",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 33,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "A5",
+        "endterm_label": "A5 · Onderzoeken",
+        "concept_code": "Onderzoeken",
+        "rationale": "De kandidaat interpreteert grafieken met concentratie-responsrelaties om verschillen in gevoeligheid van receptorvarianten te beoordelen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET38",
+        "endterm_label": "ET38 · De leerling verwerkt en analyseert data. (E2 · Werkwijzen)",
+        "subdomain_code": "E2",
+        "subdomain": "Werkwijzen",
+        "rationale": "De vraag toetst de analyse van experimentele gegevens."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-33-ca3eb76b47ac.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-20.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-22.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-24.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 33,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 33,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q34",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 34,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.6 Transport",
+        "rationale": "De kandidaat herkent houtvaten als route voor fosfaattransport naar plantencellen en voortgezette assimilatie als inbouw in organische stoffen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+        "subdomain_code": "B4",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst transport en verwerking van stoffen in planten."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-34-d546c7d59fdb.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-25.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 34,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 34,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q35",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 35,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.2 Fotosynthese",
+        "rationale": "De kandidaat benoemt ATP en NADPH als producten van de lichtreactie die worden gebruikt in de donkerreactie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag toetst de samenhang tussen onderdelen van de fotosynthese en cellulaire stofwisseling."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-35-b2205307b788.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-25.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 35,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 35,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q36",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 36,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.2 Kringloop",
+        "rationale": "De kandidaat verklaart hoe de aanvoer van fosfaat via veevoer en uitspoeling van mest leidt tot meer fosfaat in oppervlaktewater."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag toetst de fosforkringloop en de gevolgen van menselijke stofstromen in ecosystemen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-36-420fd2002027.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-25.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-26.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 36,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 36,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q37",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 37,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "P3",
+        "endterm_label": "P3 · Interactie in ecosystemen",
+        "concept_code": "P3.2 Duurzame ontwikkeling",
+        "rationale": "De kandidaat noemt een landbouwkundige oorzaak van dalende fosfaatbemesting, zoals efficiëntere opname, bemesting of vermindering van uitspoeling."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET29",
+        "endterm_label": "ET29 · De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met voedselproductie. (D1 · Vraagstukken)",
+        "subdomain_code": "D1",
+        "subdomain": "Vraagstukken",
+        "rationale": "De vraag toetst verduurzaming van voedselproductie door efficiënter gebruik van voedingsstoffen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-37-095226bdcef9.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-25.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-26.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-27.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 37,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 37,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q38",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 38,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "De kandidaat beoordeelt hoe de fosfaatconcentratie als beperkende factor algengroei en algenbloei beïnvloedt."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag toetst de dynamiek van ecosystemen en de invloed van beperkende factoren."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-38-264c56d93e41.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-25.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-26.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 38,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 38,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vw23t1-q39",
+      "exam_key": "17d02f9047462a871354",
+      "level": "vwo",
+      "year": 2023,
+      "period": 1,
+      "question_number": 39,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "A5",
+        "endterm_label": "A5 · Onderzoeken",
+        "concept_code": "Onderzoeken",
+        "rationale": "De kandidaat ontwerpt een proef met gelijke fosfaattoevoer, verschillende hoeveelheden waterplanten en metingen van de fosfaatconcentratie in vijvers."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET33",
+        "endterm_label": "ET33 · De leerling stelt een plan van aanpak op. (E1 · Werkwijzen)",
+        "subdomain_code": "E1",
+        "subdomain": "Werkwijzen",
+        "rationale": "De vraag toetst het opstellen van een plan van aanpak voor onderzoek."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/opgaven_fragments/selected-question-39-7eb9dfd89781.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-25.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-26.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-27.png",
+          "examenverwerker/0.19/synced-data/exams/17d02f9047462a871354/derived/contexts/selected-context-28.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 39,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 39,
           "field": "steps.opgaven_analyse.evidence.questions[]"
         }
       },
