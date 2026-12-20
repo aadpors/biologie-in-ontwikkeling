@@ -942,10 +942,9 @@ async function renderCvSupplementStage() {
   }
 }
 
-/* Antwoordvoorstellen komen uit de bijbehorende CV-fragmenten. De gebruiker
-   ziet altijd de bronafbeelding en kan de tekst corrigeren. De expliciete
-   afrondactie bevestigt de complete set; losse vinkjes per antwoord zijn niet
-   nodig. De tekstherkenning is dus nooit een eindbeslissing. */
+/* De antwoordvorm komt uit de gecontroleerde vraaganalyse. Alleen de CV-score
+   wordt indien nodig op de achtergrond uitgelezen; OCR-antwoordtekst wordt niet
+   als aparte reviewstap getoond. */
 async function renderAnswersStage() {
   const panel = $('#stagePanel');
   if (state.inspectStepKey === 'antwoorden') {
@@ -999,7 +998,7 @@ async function renderRelationsStage() {
         <span>${result.missing_answers.length ? 'Antwoorden ontbreken: '+result.missing_answers.join(', ') : 'Antwoordrecords volledig gekoppeld'}</span>
         <span>${result.extra_answers.length ? 'Antwoorden zonder opgave: '+result.extra_answers.join(', ') : 'Geen extra antwoordrecords'}</span>
         <span>${result.uncertain_analysis.length ? 'Onzekere vraaganalyse: '+result.uncertain_analysis.join(', ') : 'Vraagtypen en scores zijn bepaald'}</span>
-        <span>${result.uncertain_answers.length ? 'Handmatige/onzekere antwoorden: '+result.uncertain_answers.join(', ') : 'Antwoorden zijn ingevuld'}</span>
+        <span>${result.uncertain_answers.length ? 'Handmatige/onzekere antwoorden: '+result.uncertain_answers.join(', ') : 'Antwoordvormen overgenomen uit stap 5'}</span>
         <span>${mismatches.length ? mismatches.length+' afwijkende maximumscores' : 'Geen onopgeloste afwijkende maximumscores'}</span>
         <span>${unverifiedScores.length ? unverifiedScores.length+' puntenscores nog niet vergelijkbaar' : 'Alle maximumscores zijn vergelijkbaar'}</span>
         ${result.score_override_count ? `<span>${result.score_override_count} officiële scorecorrectie(s) uit erratum/CV-aanvulling toegepast</span>` : ''}
@@ -1019,7 +1018,7 @@ async function renderRelationsStage() {
       ${result.missing_answers.length ? `
         <section class="analysis-card">
           <h3>Antwoorden ontbreken</h3>
-          <p class="form-error">Er is geen antwoordrecord gekoppeld aan vraag ${result.missing_answers.join(', ')}. Controleer de antwoordherkenning in stap 10.</p>
+          <p class="form-error">Er is geen antwoordrecord gekoppeld aan vraag ${result.missing_answers.join(', ')}. De automatische antwoordkoppeling wordt opnieuw uitgevoerd na herstel van het CV-fragment.</p>
           <button class="quiet" type="button" id="repairMissingAnswers">Antwoorden herstellen</button>
         </section>` : ''}
       ${result.extra_answers.length ? `
@@ -1053,7 +1052,7 @@ async function renderRelationsStage() {
           <h3>Maximumscorevergelijking ontbreekt</h3>
           <p class="form-error">Bij vraag ${unverifiedScores.map(item=>item.question_number).join(', ')} ontbreekt een maximumscore in de opgave of het correctievoorschrift. Deze vragen mogen niet als gecontroleerd worden aangemerkt zolang de scores niet zijn vergeleken.</p>
           <p>Heropen stap 12. De applicatie berekent de puntenscores dan opnieuw op basis van de actuele vraaganalyse en CV-fragmenten. Controleer de uitkomst en sla de antwoordcontrole opnieuw op.</p>
-          <button class="quiet" type="button" id="repairUnverifiedScores">Antwoorden en puntenscores opnieuw controleren</button>
+          <button class="quiet" type="button" id="repairUnverifiedScores">CV-scores automatisch opnieuw uitlezen</button>
         </section>` : ''}
       <details class="analysis-text">
         <summary>Alle ${result.question_count} automatische vraagkoppelingen bekijken</summary>
@@ -1151,9 +1150,8 @@ async function renderRelationsStage() {
   }
 }
 
-/* De snippetfase maakt contextkandidaten los van de vraagfragmenten. Een
-   contextbereik wordt alleen als voorstel ingevuld; de docent controleert en
-   corrigeert de reeks vragen waarop de context van toepassing is. */
+/* De snippetfase bewaart automatisch de al gecontroleerde context- en
+   vraagbereiken. De bronselecties uit stap 3 blijven leidend. */
 async function renderSnippetsStage() {
   const panel = $('#stagePanel');
   if (state.inspectStepKey === 'snippets') {
@@ -1213,10 +1211,9 @@ async function renderSnippetsStage() {
   }
 }
 
-/* De integrale eindcontrole toont alle bronnen in één vraagkaart. Problemen
-   worden niet verborgen: ontbrekende koppelingen en afwijkende scores blijven
-   zichtbaar en vragen een toelichting voordat het examen kan worden afgerond.
-   De afrondknop is de bevestiging; per vraag afvinken is overbodig. */
+/* De integrale eindcontrole controleert automatisch de volledigheid van alle
+   bronnen en koppelingen. Toelichtingen op scoreverschillen worden uitsluitend
+   in de aanvullende controles vastgelegd en hier hergebruikt. */
 
 
 async function renderErratumStage() {
