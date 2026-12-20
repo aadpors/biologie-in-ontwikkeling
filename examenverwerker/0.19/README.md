@@ -1,8 +1,12 @@
-# Examenverwerker 0.21.19 — examenverwerking, publicatie en contextkoppeling
+# Examenverwerker 0.21.20 — examenverwerking, publicatie en contextkoppeling
 
 De Examenverwerker is de lokale werkplek voor het zorgvuldig verwerken van biologische centrale examens. Je importeert examen-PDF's, controleert vraagstarts en fragmenten, koppelt contexten, beoordeelt vraagtypen en antwoorden, verwerkt correctievoorschriften en errata en voert een integrale eindcontrole uit.
 
 **Curriculumrubricering is geen stap meer in de Examenverwerker.** De app installeert of start geen Ollama en downloadt geen lokaal AI-model. Na afronding publiceert de Examenverwerker het gecontroleerde examendossier uitsluitend naar de vaste GitHub-synchronisatiebranch. ChatGPT verzorgt daarna de inhoudelijke rubricering van alle vragen aan zowel de actuele CvTE-syllabus als het toekomstige SLO-programma en neemt de gevalideerde vragen vervolgens op in de live BioScope-oefenmodule.
+
+## Nummerbereik bij gesloten vragen (0.21.20)
+
+Expliciete opsommingen van antwoordonderdelen worden nu ook herkend wanneer ze op één regel staan, bijvoorbeeld “Schrijf de nummers 1, 2 en 3 onder elkaar”. Alleen expliciet benoemde, aaneengesloten nummerreeksen worden automatisch als bereik ingevuld. Andere getallen in de vraagtekst worden niet als antwoordnummers geïnterpreteerd. De bestaande automatische en handmatige controle blijft beschikbaar.
 
 ## Contextgroepmetadata opslaan (0.21.19)
 

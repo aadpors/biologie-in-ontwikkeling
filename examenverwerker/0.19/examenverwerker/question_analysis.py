@@ -373,6 +373,47 @@ def detect_closed_answer_number_range(text: str) -> str | None:
         if 1 <= first <= last <= 999:
             return f"{first}-{last}"
 
+    # In veel examenopgaven worden de antwoordonderdelen expliciet als losse
+    # nummers opgesomd, bijvoorbeeld: "Schrijf de nummers 1, 2 en 3 onder
+    # elkaar." Deze lijst staat vaak op één PDF-tekstregel en wordt daardoor
+    # niet gevonden door de bestaande herkenning van afzonderlijk genummerde
+    # regels. Lees alleen een lijst die direct volgt op een expliciet woord
+    # voor de antwoordonderdelen; willekeurige getallen, jaartallen en
+    # figuurnummers tellen zo niet mee.
+    explicit_item_list_pattern = re.compile(
+        r"\b(?:de\s+)?(?:nummers?|onderdelen?|stellingen?|uitspraken?|regels?|"
+        r"zinnen?|items?|kenmerken?|vakken?|plaatsen?|invulvakken?)\b"
+        r"\s*(?:(?:zijn\s*:?\s*|:\s*))?"
+        r"(?P<numbers>(?<!\d)\d{1,3}(?!\d)(?:(?:\s*[,;]\s*(?:(?:en|of)\s*)?|\s+(?:en|of)\s+)(?<!\d)\d{1,3}(?!\d))*)"
+        r"(?!\s*(?:t\s*/\s*m|tot(?:\s+en\s+met)?|[-–—])|(?:\s*[,;]\s*(?:(?:en|of)\s*)?|\s+(?:en|of)\s+)\d)",
+        re.IGNORECASE,
+    )
+    for match in explicit_item_list_pattern.finditer(raw):
+        numbers = [
+            int(value)
+            for value in re.findall(r"\d{1,3}", match.group("numbers"))
+        ]
+        if not numbers or any(number < 1 or number > 999 for number in numbers):
+            continue
+
+        # PDF-extractie kan hetzelfde nummer tweemaal achter elkaar leveren
+        # wanneer het uit losse tekstblokken komt. Verwijder uitsluitend
+        # direct opeenvolgende duplicaten; een herhaalde nummering elders
+        # maakt de reeks juist onzeker.
+        unique_numbers: list[int] = []
+        for number in numbers:
+            if not unique_numbers or unique_numbers[-1] != number:
+                unique_numbers.append(number)
+        ordered_numbers = sorted(set(unique_numbers))
+        if (
+            len(ordered_numbers) == len(unique_numbers)
+            and all(
+                current == previous + 1
+                for previous, current in zip(ordered_numbers, ordered_numbers[1:])
+            )
+        ):
+            return f"{ordered_numbers[0]}-{ordered_numbers[-1]}"
+
     single_item_pattern = re.compile(
         r"\b(?:(?:bij|voor|achter)\s+(?:het\s+)?"
         r"(?:nummer|onderdeel|stelling|uitspraak|regel|zin|item|kenmerk|vak)\s+"

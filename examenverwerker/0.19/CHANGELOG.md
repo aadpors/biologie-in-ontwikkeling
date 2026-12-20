@@ -1,3 +1,13 @@
+# Examenverwerker 0.21.20 — betere nummerbereikherkenning bij gesloten vragen
+
+## 0.21.20 — expliciete opsommingen van antwoordonderdelen herkennen
+
+- Herken expliciete nummerlijsten zoals “Schrijf de nummers 1, 2 en 3 onder elkaar” als nummerbereik 1-3, ook wanneer de nummers op één PDF-tekstregel staan.
+- Accepteer alleen aaneengesloten reeksen die direct volgen op een expliciete aanduiding van antwoordonderdelen. Losse figuur-, tabel- en jaartalvermeldingen worden niet als antwoordbereik gebruikt.
+- Behoud de bestaande herkenning van expliciete bereiken en afzonderlijk genummerde regels. Bij onvoldoende bewijs blijft de bestaande standaardwaarde 1-1 staan.
+- Voeg regressietests toe voor de hulpfunctie, de volledige automatische vraaganalyse en de route die wordt gebruikt na handmatige keuze voor het vraagtype “gesloten”.
+- Applicatieversie verhoogd naar 0.21.20.
+
 # Examenverwerker 0.21.19 — contextgroepmetadata bewaren
 
 ## 0.21.19 — contextfragment- en contextgroepbereik blijven gescheiden bij opslaan
