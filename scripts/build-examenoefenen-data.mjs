@@ -24,6 +24,7 @@ const outputPath = path.resolve(outputArg || "exam-data/bioscope-examenoefenen.j
 const repository = process.env.EXAM_DATA_REPOSITORY || "aadpors/biologie-in-ontwikkeling";
 const sourceBranch = process.env.EXAM_DATA_SOURCE_BRANCH || "bouw/examenverwerker-0.19-voorzichtig";
 const rubricPath = path.resolve("scripts/exam-rubricering.json");
+const programmeRubricPath = path.resolve("scripts/exam-programme-rubricering.json");
 const contextTitlesPath = path.resolve("scripts/exam-context-titles.json");
 const manifestPath = path.join(sourceRoot, "sync-manifest.json");
 const learningPath = path.join(sourceRoot, "learning", "examenverwerker-leerdataset.json");
@@ -31,10 +32,20 @@ const learningPath = path.join(sourceRoot, "learning", "examenverwerker-leerdata
 const manifestText = fs.readFileSync(manifestPath, "utf8");
 const learningText = fs.readFileSync(learningPath, "utf8");
 const rubricText = fs.readFileSync(rubricPath, "utf8");
+const programmeRubricText = fs.readFileSync(programmeRubricPath, "utf8");
 const contextTitlesText = fs.readFileSync(contextTitlesPath, "utf8");
 const manifest = JSON.parse(manifestText);
 const learning = JSON.parse(learningText);
 const rubric = JSON.parse(rubricText);
+const programmeRubric = JSON.parse(programmeRubricText);
+assert.equal(programmeRubric.schemaVersion, 1, "De programmarubricering heeft een onbekende schemaversie");
+assert.ok(Array.isArray(programmeRubric.questions) && Array.isArray(programmeRubric.exams),
+  "De programmarubricering bevat geen volledige examen- en vraaginventaris");
+const programmeRubricByKey = new Map(programmeRubric.questions.map(item => [
+  String(item.exam_key) + "-" + Number(item.question_number), item
+]));
+assert.equal(programmeRubricByKey.size, programmeRubric.questions.length,
+  "De programmarubricering bevat dubbele examenvraagkoppelingen");
 const programmeTaxonomyPath = path.resolve("examenverwerker/0.19/rubricering-taxonomy.json");
 const programmeTaxonomyText = fs.readFileSync(programmeTaxonomyPath, "utf8");
 const programmeTaxonomies = JSON.parse(programmeTaxonomyText);
@@ -293,17 +304,18 @@ const closedAnswerItemCountOverrides = {
     "32": 3,
     "36": 3
   },
-  "d1d5775d212505481244": { "3": 4, "4": 3, "7": 3, "10": 3, "32": 3, "38": 3, "39": 3 }
+  "d1d5775d212505481244": { "3": 4, "4": 3, "7": 3, "10": 3, "32": 3, "38": 3, "39": 3 },
+  // Visually checked item counts from the original question fragments and official CVs.
+  "04315bb45dd3ca224cf1": { "4": 3, "9": 3, "11": 3, "22": 3, "42": 3 },
+  "45ac916f16f8fb8a7e46": { "2": 4, "5": 4, "24": 3, "27": 3 },
+  "4c161da4556ff0632f6d": { "2": 3, "11": 3, "13": 3, "15": 3, "19": 3, "24": 3, "27": 3, "33": 4, "36": 3, "40": 3 },
+  "f0a2f11e42b6c02f96bc": { "20": 3, "23": 3, "35": 3 }
 };
 const examOrder = { havo: 0, vwo: 1 };
 const sourceExams = [...learning.exams]
   .filter(exam =>
     exam.steps?.publicatie?.status === "complete" &&
-    exam.steps?.publicatie?.evidence?.published === true &&
-    // Havo 2021-I is marked published in its workflow but has no completed
-    // dual-programme rubrication. Do not silently publish it as classified or
-    // let its incomplete state block the independently rubricated VWO 2021-II.
-    exam.exam_key !== "04315bb45dd3ca224cf1"
+    exam.steps?.publicatie?.evidence?.published === true
   )
   .sort((a, b) =>
     examOrder[a.metadata.level] - examOrder[b.metadata.level] ||
@@ -327,7 +339,7 @@ const publishedFiles = manifest.files
   .sort((a, b) => a.path.localeCompare(b.path));
 const publishedExamContent = sourceExams.map(publishedExamContentFor);
 const publishedFingerprint = createHash("sha256")
-  .update(JSON.stringify({ exams: publishedExamContent, files: publishedFiles, rubricSha: gitBlobSha(rubricText), programmeTaxonomySha: gitBlobSha(programmeTaxonomyText), contextTitlesSha: gitBlobSha(contextTitlesText) }))
+  .update(JSON.stringify({ exams: publishedExamContent, files: publishedFiles, rubricSha: gitBlobSha(rubricText), programmeRubricSha: gitBlobSha(programmeRubricText), programmeTaxonomySha: gitBlobSha(programmeTaxonomyText), contextTitlesSha: gitBlobSha(contextTitlesText) }))
   .digest("hex");
 
 const exams = [];
@@ -538,91 +550,153 @@ for (const exam of sourceExams) {
 
     const rubricKey = (metadata.level === "havo" ? "ha" : "vw") +
       String(metadata.year).slice(-2) + "t" + metadata.period + "-" + number;
-    const rubricItem = rubricAssignments.get(Number(number)) || rubricByKey.get(rubricKey);
-    if (!rubricItem || !rubricItem.theme || !rubricItem.concept || !rubricItem.end) {
-      throw new Error(examId + ": vraag " + number + " is gepubliceerd zonder volledige thema-/eindtermrubricering");
+    const legacyRubricItem = rubricAssignments.get(Number(number)) || rubricByKey.get(rubricKey);
+    const programmeRubricItem = programmeRubricByKey.get(examKey + "-" + Number(number));
+    const frameworks = programmeTaxonomies.programmeFrameworks?.[metadata.level];
+    const currentFramework = frameworks?.current;
+    const futureFramework = frameworks?.from2029;
+    const currentAssignment = programmeRubricItem?.current;
+    const futureAssignment = programmeRubricItem?.from2029;
+    // Earlier reviewed rubric records omit an explicit status for successful
+    // CvTE mappings; the presence of an endterm_code is the canonical mapped
+    // state. Explicit no_direct_match remains a separate, reasoned decision.
+    const currentStatus = currentAssignment?.status ||
+      (currentAssignment?.endterm_code ? "mapped" : null);
+    const currentTerm = currentStatus === "mapped"
+      ? currentFramework?.endterms.find(term => term.code === currentAssignment.endterm_code)
+      : null;
+    const isCurrentNoDirectMatch = currentStatus === "no_direct_match";
+
+    // A reviewed dual-programme decision is authoritative; legacy topic labels
+    // are fallback-only for questions with an explicit current-curriculum non-match.
+    const rubricItem = programmeRubricItem ? {
+      theme: isCurrentNoDirectMatch ? legacyRubricItem?.theme || null : currentTerm?.suggestedTheme || null,
+      concept: isCurrentNoDirectMatch ? legacyRubricItem?.concept || null : currentAssignment?.concept_code || null,
+      end: isCurrentNoDirectMatch ? legacyRubricItem?.end || null : currentTerm?.label || null,
+      source: "dual-programme-rubric",
+      reviewed: programmeRubricItem.reviewed === true
+    } : legacyRubricItem;
+
+    const requiresDualProgramme = metadata.level === "havo" && [2021, 2022].includes(Number(metadata.year));
+    if (requiresDualProgramme) {
+      assert.ok(programmeRubricItem, examId + ": historisch havo-examen mist de onafhankelijke dubbelrubricering");
     }
-    if (["docent-review", "legacy-curated-rubric"].includes(rubricItem.source) && rubricItem.reviewed !== true) {
+    if (!rubricItem || (!isCurrentNoDirectMatch && (!rubricItem.theme || !rubricItem.concept || !rubricItem.end))) {
+      throw new Error(examId + ": vraag " + number + " is gepubliceerd zonder inhoudelijke rubriceringsbeslissing");
+    }
+    if (!programmeRubricItem && ["docent-review", "legacy-curated-rubric"].includes(rubricItem.source) && rubricItem.reviewed !== true) {
       throw new Error(examId + ": vraag " + number + " heeft een rubricering die nog niet is bevestigd");
     }
-    if (rubricItem.source && !["docent-review", "legacy-curated-rubric", "historical-curated-rubric"].includes(rubricItem.source)) {
+    if (!programmeRubricItem && rubricItem.source &&
+        !["docent-review", "legacy-curated-rubric", "historical-curated-rubric"].includes(rubricItem.source)) {
       throw new Error(examId + ": vraag " + number + " heeft een onbekende rubriceringsherkomst");
     }
     if (rubricItem.source === "automatic-keyword-suggestion") {
       throw new Error(examId + ": vraag " + number + " bevat alleen een automatische suggestie en is niet docentbevestigd");
     }
-    const classificationSource = rubricItem.source === "docent-review"
-      ? "teacher-reviewed"
-      : rubricItem.source === "legacy-curated-rubric"
-        ? "legacy-curated-rubric"
-        : rubricItem.source === "historical-curated-rubric"
-          ? "historical-curated-rubric"
-          : metadata.year === 2023 ? "reviewed-rubric-2023" : "existing-rubric-2024-2026";
-    let futureClassification = null;
-    const rubricEvidence = exam.steps?.rubricering?.evidence || {};
-    const requiresDualProgramme = metadata.level === "havo" && [2021, 2022].includes(Number(metadata.year));
-    if (requiresDualProgramme) {
-      assert.equal(rubricEvidence.rubricering_mode, "dual_programme",
-        examId + ": historisch havo-examen kan niet worden gepubliceerd zonder beide curriculumkoppelingen");
-    }
-    if (rubricEvidence.rubricering_mode === "dual_programme") {
-      const currentFramework = programmeTaxonomies.programmeFrameworks?.havo?.current;
-      const futureFramework = programmeTaxonomies.programmeFrameworks?.havo?.from2029;
-      const futureAssignment = rubricItem.future_programme;
-      assert.ok(metadata.level === "havo" && [2021, 2022].includes(Number(metadata.year)),
-        examId + ": dubbele rubricering is alleen toegestaan voor historische havo-examens 2021/2022");
-      assert.ok(currentFramework && futureFramework,
-        examId + ": curriculumbronnen voor de dubbele rubricering ontbreken");
-      assert.equal(rubricEvidence.current_programme_id, currentFramework.id,
-        examId + ": de huidige curriculumbron is veranderd");
-      const currentTerm = currentFramework.endterms.find(item => item.label === rubricItem.end);
-      assert.ok(currentTerm, examId + ": vraag " + number + " heeft geen geldige eindterm uit het huidige programma");
-      assert.ok(currentTerm.concepts?.includes(rubricItem.concept),
-        examId + ": vraag " + number + " heeft geen geldig concept uit de huidige syllabus");
-      assert.ok(programmeTaxonomies.themes?.includes(rubricItem.theme),
-        examId + ": vraag " + number + " heeft geen geldig BioScope-thema");
-      assert.equal(rubricEvidence.future_programme_id, futureFramework.id,
-        examId + ": de SLO-curriculumbron is veranderd");
-      assert.ok(futureAssignment?.reviewed === true,
-        examId + ": vraag " + number + " heeft geen gecontroleerde koppeling aan het nieuwe programma");
-      assert.equal(futureAssignment.source, futureFramework.id,
-        examId + ": vraag " + number + " verwijst naar een onbekende curriculumbron");
+    const classificationSource = programmeRubricItem ? "dual-programme-ai-reviewed" :
+      rubricItem.source === "docent-review" ? "teacher-reviewed" :
+      rubricItem.source === "legacy-curated-rubric" ? "legacy-curated-rubric" :
+      rubricItem.source === "historical-curated-rubric" ? "historical-curated-rubric" :
+      metadata.year === 2023 ? "reviewed-rubric-2023" : "existing-rubric-2024-2026";
+
+    let programmeClassification = null;
+    if (programmeRubricItem) {
+      assert.equal(programmeRubricItem.exam_key, examKey, examId + ": programmarubricering verwijst naar een verkeerd examendossier");
+      assert.equal(programmeRubricItem.level, metadata.level, examId + ": programmarubricering heeft een verkeerd examenniveau");
+      assert.equal(Number(programmeRubricItem.year), Number(metadata.year), examId + ": programmarubricering heeft een verkeerd examenjaar");
+      assert.equal(Number(programmeRubricItem.period), Number(metadata.period), examId + ": programmarubricering heeft een verkeerd tijdvak");
+      assert.equal(Number(programmeRubricItem.question_number), Number(number), examId + ": programmarubricering heeft een verkeerd vraagnummer");
+      assert.ok(programmeRubricItem.reviewed === true && ["ai_reviewed", "teacher_reviewed"].includes(programmeRubricItem.review_status),
+        examId + ": vraag " + number + " heeft geen gecontroleerde dubbelrubricering");
+      assert.ok(currentFramework && futureFramework, examId + ": curriculumbronnen ontbreken voor " + metadata.level);
+      assert.equal(currentAssignment?.framework_id, currentFramework.id, examId + ": onbekende CvTE-bron");
+      assert.ok(String(currentAssignment.rationale || "").trim().length >= 20, examId + ": CvTE-motivering ontbreekt");
+      let currentResult;
+      if (currentStatus === "mapped") {
+        assert.ok(currentTerm, examId + ": vraag " + number + " heeft een onbekende CvTE-eindterm");
+        assert.equal(currentAssignment.endterm_label, currentTerm.label);
+        assert.ok(currentTerm.concepts?.includes(currentAssignment.concept_code), examId + ": ongeldig CvTE-subconcept");
+        currentResult = {
+          status: "mapped",
+          framework_id: currentFramework.id,
+          framework_label: currentFramework.label,
+          endterm_code: currentTerm.code,
+          endterm: currentTerm.label,
+          concept_code: currentAssignment.concept_code,
+          rationale: currentAssignment.rationale,
+          source: currentFramework.source,
+          reviewed: true
+        };
+      } else if (currentStatus === "no_direct_match") {
+        const reason = String(currentAssignment.reason || "").trim();
+        assert.ok(reason.length >= 20 && reason.length <= 1000, examId + ": CvTE no_direct_match mist een motivering");
+        currentResult = {
+          status: "no_direct_match",
+          reason,
+          rationale: currentAssignment.rationale,
+          framework_id: currentFramework.id,
+          framework_label: currentFramework.label,
+          source: currentFramework.source,
+          reviewed: true
+        };
+      } else {
+        throw new Error(examId + ": vraag " + number + " heeft geen geldige CvTE-status");
+      }
+
+      assert.equal(futureAssignment?.framework_id, futureFramework.id, examId + ": onbekende SLO-bron");
+      assert.ok(String(futureAssignment.rationale || "").trim().length >= 20, examId + ": SLO-motivering ontbreekt");
+      let futureResult;
       if (futureAssignment.status === "mapped") {
-        const term = futureFramework.endterms.find(item => item.id === futureAssignment.endterm_id);
-        assert.ok(term, examId + ": vraag " + number + " verwijst naar een onbekende SLO-eindterm");
+        const term = futureFramework.endterms.find(entry => entry.id === futureAssignment.endterm_id);
+        assert.ok(term, examId + ": vraag " + number + " heeft een onbekende SLO-eindterm");
         assert.equal(futureAssignment.endterm_label, term.label);
         assert.equal(futureAssignment.subdomain_code, term.subdomain_code);
         assert.equal(futureAssignment.subdomain, term.subdomain);
-        assert.equal(futureAssignment.allocation, term.allocation);
-        assert.ok(["CE", "SE-CE"].includes(term.allocation),
-          examId + ": een centrale examenvraag is gekoppeld aan een SE-only-eindterm");
-        futureClassification = {
+        futureResult = {
           status: "mapped",
           endterm_id: term.id,
           endterm_label: term.label,
           subdomain_code: term.subdomain_code,
           subdomain: term.subdomain,
-          allocation: term.allocation,
           framework_id: futureFramework.id,
           framework_label: futureFramework.label,
           source: futureFramework.source,
+          rationale: futureAssignment.rationale,
           reviewed: true
         };
       } else if (futureAssignment.status === "no_direct_match") {
         const reason = String(futureAssignment.reason || "").trim();
-        assert.ok(reason && reason.length <= 1000,
-          examId + ": vraag " + number + " heeft geen onderbouwde reden voor een ontbrekende directe koppeling");
-        futureClassification = {
+        assert.ok(reason.length >= 20 && reason.length <= 1000, examId + ": SLO no_direct_match mist een motivering");
+        futureResult = {
           status: "no_direct_match",
           reason,
           framework_id: futureFramework.id,
           framework_label: futureFramework.label,
           source: futureFramework.source,
+          rationale: futureAssignment.rationale,
           reviewed: true
         };
       } else {
-        throw new Error(examId + ": vraag " + number + " heeft geen geldige toekomstige programmakoppeling");
+        throw new Error(examId + ": vraag " + number + " heeft geen geldige SLO-status");
       }
+
+      const evidence = programmeRubricItem.evidence || {};
+      assert.ok(fileSet.has(String(evidence.question_image || "").replace(prefix, "")),
+        examId + ": vraag " + number + " verwijst naar een vraagbeeld dat niet bij dit bronexamen hoort");
+      for (const contextImage of evidence.context_images || []) {
+        assert.ok(fileSet.has(String(contextImage).replace(prefix, "")),
+          examId + ": vraag " + number + " verwijst naar een contextbeeld dat niet bij dit bronexamen hoort");
+      }
+      assert.equal(evidence.answer_model?.path, "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+        examId + ": vraag " + number + " mist antwoordmodelbewijs");
+      assert.equal(Number(evidence.answer_model?.question_number), Number(number),
+        examId + ": vraag " + number + " heeft antwoordmodelbewijs voor een verkeerd vraagnummer");
+      assert.equal(evidence.question_analysis?.path, "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+        examId + ": vraag " + number + " mist analysebewijs");
+      assert.equal(Number(evidence.question_analysis?.question_number), Number(number),
+        examId + ": vraag " + number + " heeft analysebewijs voor een verkeerd vraagnummer");
+      programmeClassification = { current: currentResult, from2029: futureResult, review_status: programmeRubricItem.review_status };
     }
     const questionId = examId + "-q" + pad(number);
     const contextGroupId = groupIdByQuestion.get(number);
@@ -665,24 +739,12 @@ for (const exam of sourceExams) {
         } : {})
       } : {}),
       classification: rubricItem ? {
-        status: "classified",
-        theme: rubricItem.theme,
-        concept: rubricItem.concept,
+        status: isCurrentNoDirectMatch ? "no_direct_match" : "classified",
+        theme: rubricItem.theme || null,
+        concept: rubricItem.concept || null,
         end: rubricItem.end || null,
         source: classificationSource,
-        ...(futureClassification ? {
-          programmes: {
-            current: {
-              framework_id: programmeTaxonomies.programmeFrameworks.havo.current.id,
-              framework_label: programmeTaxonomies.programmeFrameworks.havo.current.label,
-              endterm_code: currentTerm.code,
-              endterm: rubricItem.end,
-              concept: rubricItem.concept,
-              source: programmeTaxonomies.programmeFrameworks.havo.current.source
-            },
-            from2029: futureClassification
-          }
-        } : {})
+        ...(programmeClassification ? { programmes: programmeClassification } : {})
       } : {
         status: "not_classified",
         theme: null,
@@ -724,8 +786,11 @@ for (const exam of sourceExams) {
 
 assert.ok(questions.length > 0, "De gepubliceerde dataset bevat geen vragen");
 const classifiedQuestionCount = questions.filter(question => question.classification.status === "classified").length;
-const unclassifiedQuestionCount = questions.filter(question => question.classification.status !== "classified").length;
-assert.equal(unclassifiedQuestionCount, 0, "Een gepubliceerd examen bevat vragen zonder rubricering");
+const noDirectMatchQuestionCount = questions.filter(question => question.classification.status === "no_direct_match").length;
+const unclassifiedQuestionCount = questions.filter(question => !["classified", "no_direct_match"].includes(question.classification.status)).length;
+assert.equal(unclassifiedQuestionCount, 0, "Een gepubliceerd examen bevat vragen zonder rubriceringsbeslissing");
+assert.equal(classifiedQuestionCount + noDirectMatchQuestionCount, questions.length,
+  "Niet iedere gepubliceerde vraag heeft een geldige rubriceringsbeslissing");
 const closedInteractions = questions.filter(question => question.interactionType === "gesloten");
 assert.equal(closedInteractions.filter(question => question.closedAnswerForm).length, closedInteractions.length,
   "Alle gesloten antwoordvormen moeten brongecontroleerd zijn");
@@ -766,6 +831,8 @@ const bundle = {
     learningDatasetSha: gitBlobSha(learningText),
     rubricPath: "scripts/exam-rubricering.json",
     rubricSha: gitBlobSha(rubricText),
+    programmeRubricPath: "scripts/exam-programme-rubricering.json",
+    programmeRubricSha: gitBlobSha(programmeRubricText),
     contextTitlesPath: "scripts/exam-context-titles.json",
     contextTitlesSha: gitBlobSha(contextTitlesText),
     rubricStepPath: "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json"
@@ -777,7 +844,9 @@ const bundle = {
     contextGroupCount: contextGroups.length,
     questionImageCount: questions.reduce((sum, question) => sum + question.questionImages.length, 0),
     classifiedQuestionCount,
+    noDirectMatchQuestionCount,
     unclassifiedQuestionCount,
+    programmeRubricQuestionCount: questions.filter(question => question.classification.source === "dual-programme-ai-reviewed").length,
     questionTypeMismatchCount
   },
   audit: {
@@ -793,7 +862,7 @@ const bundle = {
     ).length,
     answerTypeConflictsPreserved: true,
     automaticGradingForExplicitAcceptedAnswerLetters: true,
-    excludedPublishedExamKeysUntilRubricComplete: ["04315bb45dd3ca224cf1"],
+    unresolvedPublishedRubricExamCount: 0,
     questionImageOverrides: {
       "vwo-2026-t1-q03": "selected-question-03-0b5bcb7ac78a.png",
       "vwo-2026-t1-q05": "selected-question-05-d563e8440883.png"

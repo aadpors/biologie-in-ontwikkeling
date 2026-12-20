@@ -190,7 +190,7 @@ body.exam-page{font-family:'DM Sans',Arial,sans-serif}
   <p class="filter-intro">Combineer filters. De contextnavigatie en de vragen binnen iedere context worden direct aangepast.</p>
   <div class="exam-filter-grid">
    <div class="exam-field"><label for="level">Niveau</label><select id="level"><option value="">Havo en vwo</option><option value="havo">Havo</option><option value="vwo">Vwo</option></select></div>
-   <div class="exam-field"><label for="year">Examenjaar</label><select id="year"><option value="">Alle jaren</option><option value="2021">2021</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select></div>
+   <div class="exam-field"><label for="year">Examenjaar</label><select id="year"><option value="">Alle jaren</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select></div>
    <div class="exam-field"><label for="period">Tijdvak</label><select id="period"><option value="">Alle tijdvakken</option><option value="1">Tijdvak 1</option><option value="2">Tijdvak 2</option></select></div>
    <div class="exam-field"><label for="questionType">Vraagtype</label><select id="questionType"><option value="">Alle vraagtypen</option><option value="open">Open vraag</option><option value="gesloten">Gesloten vraag</option><option value="meerkeuze">Meerkeuzevraag</option></select></div>
    <div class="exam-field"><label for="theme">Thema</label><select id="theme"><option value="">Alle thema's</option></select></div>
@@ -339,7 +339,7 @@ function fillSelect(select,values,firstLabel,selectedValue,labels){
 }
 function updateConceptOptions(preferred){
  const theme=$("theme").value;
- const subset=state.allQuestions.filter(q=>!theme||(theme==="__unclassified__"?q.classification.status!=="classified":q.classification.theme===theme));
+ const subset=state.allQuestions.filter(q=>!theme||(theme==="__unclassified__"? !["classified","no_direct_match"].includes(q.classification.status):q.classification.theme===theme));
  const concepts=unique(subset.map(q=>q.classification.concept)).sort(sortNl);
  const select=$("concept");
  if(!concepts.length){
@@ -364,7 +364,7 @@ function loadFilterState(){
 }
 function matchesQuestion(q,filters){
  const classification=q.classification||{};
- const themeMatch=!filters.theme||(filters.theme==="__unclassified__"?classification.status!=="classified":classification.theme===filters.theme);
+ const themeMatch=!filters.theme||(filters.theme==="__unclassified__"? !["classified","no_direct_match"].includes(classification.status):classification.theme===filters.theme);
  return (!filters.level||q.level===filters.level)&&
   (!filters.year||String(q.year)===filters.year)&&
   (!filters.period||String(q.period)===filters.period)&&
@@ -499,8 +499,8 @@ function renderQuestion(q,index){
  }
  const typeLabel=isMcq?"Meerkeuzevraag":isClosed?"Gesloten vraag":"Open vraag";
  const c=q.classification||{};
- const classificationTags=c.status==="classified"
-  ?'<span class="question-tag">'+esc(c.theme)+'</span><span class="question-tag concept">'+esc(c.concept)+'</span>'+(c.end?'<span class="question-tag end">'+esc(c.end)+'</span>':"")
+ const classificationTags=["classified","no_direct_match"].includes(c.status)
+  ?(c.theme?'<span class="question-tag">'+esc(c.theme)+'</span>':"")+(c.concept?'<span class="question-tag concept">'+esc(c.concept)+'</span>':"")+(c.end?'<span class="question-tag end">'+esc(c.end)+'</span>':"")+(c.status==="no_direct_match"?'<span class="question-tag">Geen directe CvTE-koppeling</span>':"")
   :"";
  const tags='<div class="question-tags">'+classificationTags+'<span class="question-tag kind">'+typeLabel+'</span></div>';
   const scoreRule=q.scoreOverride?.award==="always"
@@ -727,7 +727,10 @@ async function loadDataset(){
   if(totals.examCount!==dataset.exams.length||totals.questionCount!==dataset.questions.length||totals.contextGroupCount!==dataset.contextGroups.length)throw new Error("De totalen in de examendatabase komen niet overeen met de gegevens.");
   const fragmentTotal=dataset.contextGroups.reduce((sum,group)=>sum+(group.fragments||[]).length,0);
   if(totals.contextFragmentCount!==fragmentTotal)throw new Error("Het aantal contextfragmenten komt niet overeen met de contexten.");
-  if(totals.unclassifiedQuestionCount!==dataset.questions.filter(question=>question.classification?.status!=="classified").length)throw new Error("Het aantal niet-gerubriceerde vragen komt niet overeen met de gegevens.");
+  const noDirectMatchCount=dataset.questions.filter(question=>question.classification?.status==="no_direct_match").length;
+  const unclassifiedCount=dataset.questions.filter(question=>!["classified","no_direct_match"].includes(question.classification?.status)).length;
+  if((totals.noDirectMatchQuestionCount||0)!==noDirectMatchCount)throw new Error("Het aantal expliciete curriculum-niet-matches komt niet overeen met de gegevens.");
+  if(totals.unclassifiedQuestionCount!==unclassifiedCount)throw new Error("Het aantal niet-gerubriceerde vragen komt niet overeen met de gegevens.");
   if(totals.classifiedQuestionCount!==dataset.questions.filter(question=>question.classification?.status==="classified").length)throw new Error("Het aantal gerubriceerde vragen komt niet overeen met de gegevens.");
   const examsById=new Map(dataset.exams.map(exam=>[exam.examId,exam]));
   const questionById=new Map();

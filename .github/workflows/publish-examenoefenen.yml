@@ -21,6 +21,9 @@ on:
       - 'scripts/legacy-binary-answer-keys.json'
       - 'scripts/closed-answer-score-overrides.json'
       - 'scripts/exam-rubricering.json'
+      - 'scripts/exam-programme-rubricering.json'
+      - 'scripts/exam-publish-fingerprint.mjs'
+      - 'tests/exam-programme-rubricering-test.mjs'
       - '.github/workflows/publish-examenoefenen.yml'
   pull_request:
     branches:
@@ -29,6 +32,9 @@ on:
       - 'examenoefenen.html'
       - 'scripts/render-published-cv-snippets.py'
       - 'scripts/build-examenoefenen-data.mjs'
+      - 'scripts/exam-programme-rubricering.json'
+      - 'scripts/exam-publish-fingerprint.mjs'
+      - 'tests/exam-programme-rubricering-test.mjs'
       - 'scripts/exam-closed-answer-utils.mjs'
       - 'scripts/legacy-binary-answer-keys.json'
       - 'scripts/closed-answer-score-overrides.json'
@@ -71,6 +77,10 @@ jobs:
         with:
           node-version: 22
 
+      - name: Validate dual-programme rubric coverage before publication
+        working-directory: website
+        run: node tests/exam-programme-rubricering-test.mjs ../examenverwerker-source/examenverwerker/0.19/synced-data
+
       - name: Detect whether published exam content has changed
         id: detect
         working-directory: website
@@ -81,7 +91,9 @@ jobs:
           node scripts/exam-publish-fingerprint.mjs \
             ../examenverwerker-source/examenverwerker/0.19/synced-data \
             scripts/exam-rubricering.json \
-            scripts/exam-context-titles.json > "$RUNNER_TEMP/current-published-fingerprint.json"
+            scripts/exam-context-titles.json \
+            scripts/exam-programme-rubricering.json \
+            examenverwerker/0.19/rubricering-taxonomy.json > "$RUNNER_TEMP/current-published-fingerprint.json"
           CURRENT="$(node -p "require('$RUNNER_TEMP/current-published-fingerprint.json').publishedFingerprint")"
           STORED=""
           if [ -f exam-data/bioscope-examenoefenen.json ]; then
@@ -153,6 +165,7 @@ jobs:
           node --check scripts/build-examenoefenen-data.mjs
           node --check scripts/exam-closed-answer-utils.mjs
           node --check scripts/exam-publish-fingerprint.mjs
+          node --check tests/exam-programme-rubricering-test.mjs
           node scripts/validate-site.mjs
 
       - name: Install Chromium browser test dependencies

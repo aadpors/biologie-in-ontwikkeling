@@ -11,7 +11,14 @@ function gitBlobSha(content) {
   return createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
 }
 
-export function calculatePublishedExamFingerprint(manifest, learning, rubricText = "", contextTitlesText = "") {
+export function calculatePublishedExamFingerprint(
+  manifest,
+  learning,
+  rubricText = "",
+  contextTitlesText = "",
+  programmeRubricText = "",
+  programmeTaxonomyText = ""
+) {
   const sourceExams = [...(learning.exams || [])]
     .filter(exam =>
       exam.steps?.publicatie?.status === "complete" &&
@@ -38,6 +45,8 @@ export function calculatePublishedExamFingerprint(manifest, learning, rubricText
       exams: publishedExamContent,
       files: publishedFiles,
       rubricSha: gitBlobSha(rubricText),
+      programmeRubricSha: gitBlobSha(programmeRubricText),
+      programmeTaxonomySha: gitBlobSha(programmeTaxonomyText),
       contextTitlesSha: gitBlobSha(contextTitlesText)
     }))
     .digest("hex");
@@ -47,16 +56,22 @@ export function calculatePublishedExamFingerprint(manifest, learning, rubricText
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const sourceRoot = path.resolve(process.argv[2] || "");
   if (!process.argv[2]) {
-    console.error("Gebruik: node scripts/exam-publish-fingerprint.mjs <pad-naar-synced-data> [rubricbestand] [contexttitelbestand]");
+    console.error("Gebruik: node scripts/exam-publish-fingerprint.mjs <pad-naar-synced-data> [rubricbestand] [contexttitelbestand] [programmarubric] [curriculumtaxonomie]");
     process.exit(2);
   }
   const manifest = JSON.parse(fs.readFileSync(path.join(sourceRoot, "sync-manifest.json"), "utf8"));
   const learning = JSON.parse(fs.readFileSync(path.join(sourceRoot, "learning", "examenverwerker-leerdataset.json"), "utf8"));
   const rubricPath = path.resolve(process.argv[3] || "scripts/exam-rubricering.json");
   const contextTitlesPath = path.resolve(process.argv[4] || "scripts/exam-context-titles.json");
+  const programmeRubricPath = path.resolve(process.argv[5] || "scripts/exam-programme-rubricering.json");
+  const programmeTaxonomyPath = path.resolve(process.argv[6] || "examenverwerker/0.19/rubricering-taxonomy.json");
   const rubricText = fs.readFileSync(rubricPath, "utf8");
   const contextTitlesText = fs.readFileSync(contextTitlesPath, "utf8");
-  const result = calculatePublishedExamFingerprint(manifest, learning, rubricText, contextTitlesText);
+  const programmeRubricText = fs.readFileSync(programmeRubricPath, "utf8");
+  const programmeTaxonomyText = fs.readFileSync(programmeTaxonomyPath, "utf8");
+  const result = calculatePublishedExamFingerprint(
+    manifest, learning, rubricText, contextTitlesText, programmeRubricText, programmeTaxonomyText
+  );
   process.stdout.write(JSON.stringify({
     publishedFingerprint: result.publishedFingerprint,
     publishedExamKeys: result.publishedExamKeys,

@@ -90,8 +90,14 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await page.locator("#groupDots .context-dot").count(), sourceTotals.contextGroupCount,
       "Elk bolletje moet precies één examenopgave voorstellen");
 
+    // The full published inventory now includes Havo 2021-I, so do not assume
+    // the Havo 2023-I visual sample is the first context in year-sorted data.
+    const exampleGroupId = "02bc2c7b77e88f1a4a02-context-01";
+    const exampleGroupIndex = sourceDataset.contextGroups.findIndex(group => group.id === exampleGroupId);
+    assert.ok(exampleGroupIndex >= 0, "De bekende HAVO 2023-I-contextgroep moet beschikbaar zijn");
+    await page.locator("#groupDots .context-dot").nth(exampleGroupIndex).click();
     const firstGroup = page.locator(".context-group");
-    assert.match(await firstGroup.getAttribute("data-context-id"), /^02bc2c7b77e88f1a4a02-context-01$/);
+    assert.equal(await firstGroup.getAttribute("data-context-id"), exampleGroupId);
     assert.equal(await firstGroup.locator("h2").innerText(), "Rivierdonderpad in de Leidse grachten",
       "De context moet de inhoudelijke opgavetitel tonen");
     const visibleStudentText = await page.locator("body").innerText();
@@ -113,7 +119,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     await page.locator("#groupDots .context-dot").nth(groupWithoutPageNumber).click();
     assert.equal(await page.locator(".context-source-links a").count(), 1);
     assert.match(await page.locator(".context-source-links").innerText(), /Volledig opgavenboekje \(PDF\)/);
-    await page.locator("#groupDots .context-dot").first().click();
+    await page.locator("#groupDots .context-dot").nth(exampleGroupIndex).click();
 
     const contextImage = firstGroup.locator(".context-fragment img").first();
     await contextImage.scrollIntoViewIfNeeded();
@@ -221,7 +227,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       "Compacte contextgroep veroorzaakt geen horizontale overflow op mobiel: " + JSON.stringify(compactMobileWidth));
     await page.screenshot({ path: "artifacts/examenoefenen-twee-fragmenten-mobiel.png", fullPage: true });
     await page.setViewportSize({ width: 1440, height: 1000 });
-    await page.locator("#groupDots .context-dot").first().click();
+    await page.locator("#groupDots .context-dot").nth(exampleGroupIndex).click();
     progress("Compacte contextgroep en mobiele overflow gecontroleerd.");
 
     // Check every original PDF reference in all currently published exam records.
@@ -324,8 +330,23 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       return (await response.json()).totals;
     });
     assert.equal(classificationTotals.unclassifiedQuestionCount, 0);
-    assert.equal(classificationTotals.classifiedQuestionCount, sourceTotals.questionCount);
+    assert.equal(classificationTotals.classifiedQuestionCount + (classificationTotals.noDirectMatchQuestionCount || 0),
+      sourceTotals.questionCount, "Iedere vraag moet een directe rubricering of expliciete gemotiveerde niet-match hebben");
     assert.equal(await page.locator(".question-tag.unclassified").count(), 0);
+    const noDirectMatchIds = sourceDataset.questions
+      .filter(question => question.classification.status === "no_direct_match")
+      .map(question => question.id);
+    assert.equal(noDirectMatchIds.length, classificationTotals.noDirectMatchQuestionCount || 0);
+    for (const questionId of noDirectMatchIds) {
+      const groupIndex = sourceDataset.contextGroups.findIndex(group => group.questionIds.includes(questionId));
+      assert.ok(groupIndex >= 0, "Een expliciete niet-match moet aan een contextgroep zijn gekoppeld: " + questionId);
+      await page.locator("#groupDots .context-dot").nth(groupIndex).click();
+      const card = page.locator('.question-item[data-question-id="' + questionId + '"]');
+      assert.equal(await card.count(), 1, "De vraag met een expliciete niet-match moet vindbaar zijn: " + questionId);
+      assert.equal(await card.locator(".question-tag").filter({hasText:"Geen directe CvTE-koppeling"}).count(), 1,
+        "Een expliciete niet-match moet als zodanig herkenbaar blijven voor de leerling: " + questionId);
+    }
+    await page.locator("#resetFilters").click();
 
     // Context navigation moves between groups and returns the new context heading to the viewport top.
     await page.locator("#resetFilters").click();
