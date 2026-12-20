@@ -17,6 +17,8 @@ on:
       - 'scripts/exam-erratum-utils.mjs'
       - 'scripts/exam-score-override-utils.mjs'
       - 'scripts/exam-correct-answer-utils.mjs'
+      - 'scripts/exam-closed-answer-utils.mjs'
+      - 'scripts/legacy-binary-answer-keys.json'
       - 'scripts/exam-rubricering.json'
       - '.github/workflows/publish-examenoefenen.yml'
   pull_request:
@@ -26,6 +28,9 @@ on:
       - 'examenoefenen.html'
       - 'scripts/render-published-cv-snippets.py'
       - 'scripts/build-examenoefenen-data.mjs'
+      - 'scripts/exam-closed-answer-utils.mjs'
+      - 'scripts/legacy-binary-answer-keys.json'
+      - 'tests/exam-closed-answer-utils.test.mjs'
       - 'tests/examenoefenen-browser-test.cjs'
       - '.github/workflows/publish-examenoefenen.yml'
   schedule:
@@ -142,6 +147,7 @@ jobs:
         working-directory: website
         run: |
           node --check scripts/build-examenoefenen-data.mjs
+          node --check scripts/exam-closed-answer-utils.mjs
           node --check scripts/exam-publish-fingerprint.mjs
           node scripts/validate-site.mjs
 
