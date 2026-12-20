@@ -109,7 +109,13 @@ const incompleteClosedGrading = closedQuestions.filter(question =>
   question.closedAnswerScoreMap.some(points => !Number.isInteger(points) || points < 0 || points > question.maxPoints) ||
   question.closedAnswerScoreMap.at(-1) !== question.maxPoints ||
   !['official-cv-answer-text', 'cvte-historical-binary-key'].includes(question.closedAnswerKeySource) ||
-  !['explicit-cv-score-criteria', 'cvte-historical-binary-key', 'official-cv-snippet-reviewed'].includes(question.closedAnswerScoreSource)
+  !['explicit-cv-score-criteria', 'cvte-historical-binary-key', 'official-cv-snippet-reviewed'].includes(question.closedAnswerScoreSource) ||
+  (question.closedAnswerScoreSource === 'official-cv-snippet-reviewed' &&
+    (!question.closedAnswerScoreEvidence ||
+     typeof question.closedAnswerScoreEvidence.sourcePdf !== 'string' ||
+     !/^https:\/\/www\.examenblad\.nl\/system\/files\//.test(question.closedAnswerScoreEvidence.sourcePdf) ||
+     !Number.isInteger(question.closedAnswerScoreEvidence.page) ||
+     question.closedAnswerScoreEvidence.page < 1))
 );
 assert.equal(incompleteClosedGrading.length, 0,
   'Iedere gesloten vraag moet een gecontroleerde antwoordsleutel en officiële scoreverdeling bevatten');
