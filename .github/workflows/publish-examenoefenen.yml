@@ -19,6 +19,7 @@ on:
       - 'scripts/exam-correct-answer-utils.mjs'
       - 'scripts/exam-closed-answer-utils.mjs'
       - 'scripts/legacy-binary-answer-keys.json'
+      - 'scripts/closed-answer-score-overrides.json'
       - 'scripts/exam-rubricering.json'
       - '.github/workflows/publish-examenoefenen.yml'
   pull_request:
@@ -30,6 +31,7 @@ on:
       - 'scripts/build-examenoefenen-data.mjs'
       - 'scripts/exam-closed-answer-utils.mjs'
       - 'scripts/legacy-binary-answer-keys.json'
+      - 'scripts/closed-answer-score-overrides.json'
       - 'tests/exam-closed-answer-utils.test.mjs'
       - 'tests/examenoefenen-browser-test.cjs'
       - '.github/workflows/publish-examenoefenen.yml'
