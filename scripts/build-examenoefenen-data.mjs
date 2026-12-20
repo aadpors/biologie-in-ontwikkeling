@@ -396,11 +396,17 @@ for (const exam of sourceExams) {
     const nextContextTop = index >= 0 && index + 1 < orderedContextSelections.length
       ? Number(orderedContextSelections[index + 1].top ?? Number.POSITIVE_INFINITY)
       : Number.POSITIVE_INFINITY;
-    return [...new Set(questionSelections
-      .filter(question => Number(question.top ?? 0) >= Number(selection.bottom ?? 0)
-        && Number(question.top ?? 0) < nextContextTop)
-      .flatMap(question => filterQuestionNumbers(question.question_numbers || [question.question_number], excludedQuestionNumbers))
-    )].sort((a, b) => a - b);
+    const followingQuestions = questionSelections.filter(question =>
+      Number(question.top ?? 0) >= Number(selection.bottom ?? 0)
+      && Number(question.top ?? 0) < nextContextTop
+    );
+    const linkedQuestions = followingQuestions.length
+      ? followingQuestions
+      : questionSelections.filter(question => Number(question.top ?? 0) >= Number(selection.bottom ?? 0))
+        .sort((a, b) => Number(a.top ?? 0) - Number(b.top ?? 0)).slice(0, 1);
+    return [...new Set(linkedQuestions.flatMap(question =>
+      filterQuestionNumbers(question.question_numbers || [question.question_number], excludedQuestionNumbers)
+    ))].sort((a, b) => a - b);
   }
 
   const fragments = contextRecords.map((record, index) => {
