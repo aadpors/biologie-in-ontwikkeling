@@ -58,7 +58,13 @@ async function api(url, options = {}) {
    momentopname van die stap; er is geen aparte opslagknop meer nodig om
    voortgang te behouden. Oude listeners worden verwijderd wanneer een
    andere stap in hetzelfde paneel wordt geopend. */
-function bindStageAutoSave(panel, save, statusSelector) {
+async function refreshWorkflowStepStatuses() {
+  if (!state.examId) return;
+  state.exam = await api(`/api/exams/${state.examId}`);
+  renderWorkflowStepList();
+}
+
+function bindStageAutoSave(panel, save, statusSelector, stepKey = null) {
   if (panel._stageAutoSaveCleanup) panel._stageAutoSaveCleanup();
   let timer = null;
   let saveChain = Promise.resolve();
@@ -83,8 +89,20 @@ function bindStageAutoSave(panel, save, statusSelector) {
     saveChain = saveChain.catch(() => {}).then(() => {
       if (!force && !isDirty()) return null;
       const submittedSnapshot = snapshot();
-      return save({draft:true}).then(result => {
+      return save({draft:true}).then(async result => {
         savedSnapshot = submittedSnapshot;
+        if (stepKey) {
+          try {
+            // De serverstatus is leidend. Werk de groene/afgeronde markeringen
+            // meteen bij nadat een echte wijziging als concept is opgeslagen.
+            await refreshWorkflowStepStatuses();
+          } catch (refreshError) {
+            const status = panel.querySelector(statusSelector);
+            if (status) status.textContent =
+              'Wijziging opgeslagen; voortgang kon niet worden ververst: ' + refreshError.message;
+            return result;
+          }
+        }
         const status = panel.querySelector(statusSelector);
         if (status) status.textContent = 'Wijziging automatisch opgeslagen.';
         return result;
@@ -887,7 +905,7 @@ async function renderCvSupplementStage() {
       method:'POST', headers:{'Content-Type':'application/json'},
       body:JSON.stringify({fragments:collect()})
     });
-    bindStageAutoSave(panel, save, '#supplementMessage');
+    bindStageAutoSave(panel, save, '#supplementMessage', 'cv_aanvulling');
     $('#saveSupplement').addEventListener('click', async () => {
       try { const savedResult = await save(); $('#supplementMessage').textContent = `${savedResult.reviewed_count} van ${savedResult.fragment_count} fragmenten gecontroleerd. Concept opgeslagen.`; }
       catch(error) { $('#supplementMessage').textContent = error.message; }
@@ -951,7 +969,7 @@ async function renderAnswersStage() {
     checks().forEach(input=>input.addEventListener('change',refresh)); refresh();
     const collect=()=>cards.map(card=>{const n=Number(card.dataset.answerCard);const detected=result.questions.find(question=>question.question_number===n)||{};return {question_number:n,answer_kind:card.querySelector(`[data-answer-kind="${n}"]`).value,answer_text:card.querySelector(`[data-answer-text="${n}"]`).value,cv_max_points:detected.cv_max_points,opgaven_max_points:detected.opgaven_max_points,reviewed:card.querySelector(`[data-answer-reviewed="${n}"]`).checked};});
     const save=()=>api(`/api/exams/${state.examId}/answers/review`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({questions:collect()})});
-    bindStageAutoSave(panel, save, '#answersMessage');
+    bindStageAutoSave(panel, save, '#answersMessage', 'antwoorden');
     $('#saveAnswers').addEventListener('click',async()=>{try{const r=await save();$('#answersMessage').textContent=`${r.reviewed_count} van ${result.question_count} antwoorden gecontroleerd. Concept opgeslagen.`;}catch(error){$('#answersMessage').textContent=error.message;}});
     let completingAnswers = false;
     $('#completeAnswers').addEventListener('click',async()=>{
@@ -1093,7 +1111,7 @@ async function renderRelationsStage() {
       method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({questions:collect()})
     });
-    bindStageAutoSave(panel,save,'#relationsMessage');
+    bindStageAutoSave(panel,save,'#relationsMessage','relaties');
     const refresh=()=>{
       const unresolved=cards.some(card=>!card.querySelector('textarea').value.trim());
       $('#completeRelations').disabled=result.missing_cv.length>0||result.extra_cv.length>0||result.missing_answers.length>0||result.extra_answers.length>0||unverifiedScores.length>0||unresolved;
@@ -1351,7 +1369,7 @@ async function renderSnippetsStage() {
       });
     };
 
-    bindStageAutoSave(panel, save, '#snippetsMessage');
+    bindStageAutoSave(panel, save, '#snippetsMessage', 'snippets');
 
     $('#saveSnippets').addEventListener('click', async event => {
       const button = event.currentTarget;
@@ -3507,7 +3525,7 @@ async function renderQuestionFragmentsStage(stepKey, documentType, startsStepKey
           boundary_overrides:boundaries.map(({question_number,start_y,end_y})=>({question_number,start_y,end_y}))})
       }), changedNumbers};
     };
-    bindStageAutoSave(panel, save, '#fragmentReviewMessage');
+    bindStageAutoSave(panel, save, '#fragmentReviewMessage', stepKey);
     $('#saveFragmentReview').addEventListener('click', async () => {
       try {
         const {saved,changedNumbers} = await save();
@@ -4008,7 +4026,7 @@ async function renderQuestionAnalysisStage() {
       method:'POST', headers:{'Content-Type':'application/json'},
       body:JSON.stringify({questions:collect()})
     });
-    bindStageAutoSave(panel, save, '#questionAnalysisMessage');
+    bindStageAutoSave(panel, save, '#questionAnalysisMessage', 'opgaven_analyse');
     $('#saveQuestionAnalysis').addEventListener('click', async () => {
       try {
         const saved = await save();
