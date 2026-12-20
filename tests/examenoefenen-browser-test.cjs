@@ -384,7 +384,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     const partialClosedQuestion = await openQuestionById("havo-2025-t1-q21", "havo", 2025, 1);
     const partialQuestionData = sourceDataset.questions.find(question => question.id === "havo-2025-t1-q21");
     assert.ok(partialQuestionData && Array.isArray(partialQuestionData.closedAnswerCorrectOptions));
-    const partialOptions = partialQuestionData.closedAnswerForm.split(/\\s+\\/\\s+/);
+    const partialOptions = partialQuestionData.closedAnswerForm.split(/\s+\/\s+/);
     const partialRows = await partialClosedQuestion.locator("[data-closed-response]").all();
     assert.equal(partialRows.length, 4);
     for (let index = 0; index < partialRows.length; index++) {
