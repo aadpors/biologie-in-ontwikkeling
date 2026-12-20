@@ -2717,10 +2717,20 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
       fetch(stitchedReviewUrl, {
         method:'POST', keepalive:true,
         headers:{'Content-Type':'application/json'}, body
+      }).then(async response => {
+        if (response.ok && document.visibilityState !== 'hidden') {
+          await refreshWorkflowStepStatuses();
+        }
       }).catch(() => {});
     };
     const onVisibilityChange = () => {
-      if (document.visibilityState === 'hidden') saveOnHide();
+      if (document.visibilityState === 'hidden') {
+        saveOnHide();
+      } else {
+        // De pagehide-save kan tijdens het verborgen zijn zijn afgerond.
+        // Lees bij terugkeer altijd de serverstatus opnieuw in.
+        refreshWorkflowStepStatuses().catch(() => {});
+      }
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
     window.addEventListener('pagehide', saveOnHide);
