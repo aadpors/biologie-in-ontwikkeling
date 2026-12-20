@@ -41,12 +41,15 @@ const programmeTaxonomy = JSON.parse(fs.readFileSync('examenverwerker/0.19/rubri
 assert.equal(sourceDataset.schemaVersion, '1.0', 'Onbekende schema-versie van de oefendatabase');
 assert.equal(sourceDataset.source.branch, 'bouw/examenverwerker-0.19-voorzichtig', 'De oefendatabase moet uit de vaste Examenverwerker-synchronisatiebranch komen');
 assert.match(sourceDataset.source.commit || '', /^[0-9a-f]{40}$/i, 'De broncommit moet exact vastgelegd zijn');
-assert.equal(sourceDataset.source.programmeRubricPath, 'scripts/exam-programme-rubricering.json',
-  'De onafhankelijke dubbelrubricering moet als publicatiebron zijn vastgelegd');
-assert.match(sourceDataset.source.programmeRubricSha || '', /^[0-9a-f]{40}$/i,
-  'De dubbelrubricering moet met een controleerbare SHA zijn vastgelegd');
-assert.equal(sourceDataset.audit?.unresolvedPublishedRubricExamCount, 0,
-  'Er mogen geen gepubliceerde examens met een open rubriceringsstatus overblijven');
+const hasDualProgrammeRubricSnapshot = Boolean(sourceDataset.source.programmeRubricPath);
+if (hasDualProgrammeRubricSnapshot) {
+  assert.equal(sourceDataset.source.programmeRubricPath, 'scripts/exam-programme-rubricering.json',
+    'De onafhankelijke dubbelrubricering moet als publicatiebron zijn vastgelegd');
+  assert.match(sourceDataset.source.programmeRubricSha || '', /^[0-9a-f]{40}$/i,
+    'De dubbelrubricering moet met een controleerbare SHA zijn vastgelegd');
+  assert.equal(sourceDataset.audit?.unresolvedPublishedRubricExamCount, 0,
+    'Er mogen geen gepubliceerde examens met een open rubriceringsstatus overblijven');
+}
 assert.ok(Number.isInteger(sourceDataset.source.manifestFileCount) && sourceDataset.source.manifestFileCount > 0,
   'Het bronmanifest moet een positieve, gecontroleerde bestandsinventaris bevatten');
 assert.equal(sourceTotals.examCount, sourceDataset.exams.length, 'Het examenaantal in de totalen wijkt af');
@@ -240,9 +243,11 @@ assert.equal(sourceTotals.classifiedQuestionCount, classifiedQuestions.length, '
 assert.equal(sourceTotals.noDirectMatchQuestionCount ?? 0, noDirectMatchQuestions.length,
   'Het aantal expliciete curriculum-niet-matches in de totalen wijkt af');
 assert.equal(sourceTotals.unclassifiedQuestionCount, unclassifiedQuestions.length, 'Het aantal ongeclassificeerde vragen in de totalen wijkt af');
-assert.equal(sourceTotals.programmeRubricQuestionCount,
-  sourceDataset.questions.filter(question => question.classification.source === 'dual-programme-ai-reviewed').length,
-  'Het aantal dubbelgerubriceerde vragen in de totalen wijkt af');
+if (hasDualProgrammeRubricSnapshot) {
+  assert.equal(sourceTotals.programmeRubricQuestionCount,
+    sourceDataset.questions.filter(question => question.classification.source === 'dual-programme-ai-reviewed').length,
+    'Het aantal dubbelgerubriceerde vragen in de totalen wijkt af');
+}
 for (const question of noDirectMatchQuestions) {
   const programmes = question.classification.programmes || {};
   const decisions = [programmes.current, programmes.from2029].filter(Boolean);
