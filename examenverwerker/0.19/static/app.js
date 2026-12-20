@@ -522,6 +522,49 @@ async function returnToCurrentWorkflowStep() {
   }
 }
 
+function renderWorkflowStepList() {
+  const completed = Object.keys(state.exam.steps || {}).filter(
+    key => state.exam.steps[key]?.status === 'complete'
+  );
+  const next = state.workflow.find(step => !completed.includes(step.key));
+  const activeStep = state.inspectStepKey
+    ? state.workflow.find(step => step.key === state.inspectStepKey)
+    : next;
+    $('#stepList').innerHTML = state.workflow.map((step, index) => {
+      const done = completed.includes(step.key);
+      const current = activeStep?.key === step.key;
+      const canInspect = done && step.key !== 'publicatie';
+      const tag = canInspect ? 'button' : 'div';
+      const action = canInspect
+        ? `type="button" data-inspect-step="${step.key}" title="Deze afgeronde stap bekijken"`
+        : '';
+      return `<${tag} class="step-item ${done ? 'complete step-item-button' : ''} ${current ? 'current' : ''}" ${action}><span class="step-number">${done ? '✓' : index + 1}</span><div><strong>${escapeHtml(step.title)}</strong><small>${canInspect ? 'Afgerond · klik om te bekijken' : done ? 'Gepubliceerd' : current ? 'Volgende stap' : 'Nog niet uitgevoerd'}</small></div></${tag}>`;
+    }).join('');
+  
+    // Terugkijken opent de bestaande reviewinterface zonder de stap vooraf
+    // opnieuw op pending te zetten. Alleen een daadwerkelijke wijziging wordt
+    // later als concept opgeslagen.
+    $('#stepList').querySelectorAll('[data-inspect-step]').forEach(button => {
+      button.addEventListener('click', async () => {
+        const panel = $('#stagePanel');
+        try {
+          if (panel?._stageAutoSaveIsDirty?.()) await panel._stageAutoSaveFlush?.();
+          if (!state.inspectStepKey) {
+            const returnStep = state.workflow.find(item =>
+              state.exam.steps[item.key]?.status !== 'complete'
+            );
+            state.returnStepKey = returnStep?.key || null;
+          }
+          state.inspectStepKey = button.dataset.inspectStep;
+          renderWorkspace();
+        } catch (error) {
+          window.alert('De huidige stap kon niet worden opgeslagen voordat je terugkijkt: ' + error.message);
+        }
+      });
+    });
+  
+}
+
 function renderWorkspace() {
   const stagePanel = $('#stagePanel');
   if (stagePanel?._stageAutoSaveCleanup) stagePanel._stageAutoSaveCleanup();
@@ -576,38 +619,7 @@ function renderWorkspace() {
     navigationNotice.innerHTML = '';
   }
   $('#overallStatus').textContent = completed.includes('eindcontrole') ? 'Controle afgerond' : 'In verwerking';
-  $('#stepList').innerHTML = state.workflow.map((step, index) => {
-    const done = completed.includes(step.key);
-    const current = activeStep?.key === step.key;
-    const canInspect = done && step.key !== 'publicatie';
-    const tag = canInspect ? 'button' : 'div';
-    const action = canInspect
-      ? `type="button" data-inspect-step="${step.key}" title="Deze afgeronde stap bekijken"`
-      : '';
-    return `<${tag} class="step-item ${done ? 'complete step-item-button' : ''} ${current ? 'current' : ''}" ${action}><span class="step-number">${done ? '✓' : index + 1}</span><div><strong>${escapeHtml(step.title)}</strong><small>${canInspect ? 'Afgerond · klik om te bekijken' : done ? 'Gepubliceerd' : current ? 'Volgende stap' : 'Nog niet uitgevoerd'}</small></div></${tag}>`;
-  }).join('');
-
-  // Terugkijken opent de bestaande reviewinterface zonder de stap vooraf
-  // opnieuw op pending te zetten. Alleen een daadwerkelijke wijziging wordt
-  // later als concept opgeslagen.
-  $('#stepList').querySelectorAll('[data-inspect-step]').forEach(button => {
-    button.addEventListener('click', async () => {
-      const panel = $('#stagePanel');
-      try {
-        if (panel?._stageAutoSaveIsDirty?.()) await panel._stageAutoSaveFlush?.();
-        if (!state.inspectStepKey) {
-          const returnStep = state.workflow.find(item =>
-            state.exam.steps[item.key]?.status !== 'complete'
-          );
-          state.returnStepKey = returnStep?.key || null;
-        }
-        state.inspectStepKey = button.dataset.inspectStep;
-        renderWorkspace();
-      } catch (error) {
-        window.alert('De huidige stap kon niet worden opgeslagen voordat je terugkijkt: ' + error.message);
-      }
-    });
-  });
+  renderWorkflowStepList();
   if (activeStep?.key === 'metadata' || !exam.confirmed) renderMetadataStage();
   else if (activeStep?.key === 'opgaven_starts') renderQuestionStartsStage('opgaven_starts', 'opgaven', 'FASE 2 · OPGAVENDOCUMENT', 'Vraagstarts opgaven');
   else if (activeStep?.key === 'opgaven_fragments') renderQuestionFragmentsStage('opgaven_fragments', 'opgaven', 'opgaven_starts', 'FASE 2 · OPGAVENDOCUMENT', 'Vraagfragmenten opgaven');
