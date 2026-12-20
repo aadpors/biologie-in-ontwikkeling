@@ -4,7 +4,7 @@
  * bewaart alleen de tijdelijke selectie van het huidige scherm. Daardoor
  * verdwijnen metadata of voortgang niet wanneer de browser wordt vernieuwd.
  */
-const state = { examId: null, exam: null, workflow: [], inspectStepKey: null, returnStepKey: null };
+const state = { examId: null, exam: null, workflow: [], inspectStepKey: null, returnStepKey: null, workflowNotice: null };
 // Een afgerond remote herstel wordt één keer per herstelsessie zichtbaar gemaakt in de bibliotheek.
 let githubLibraryRefreshAfterRestore = false;
 // Houd de gekozen PDF-bestanden los van de native file-input bij; zo kan de gebruiker
@@ -58,7 +58,13 @@ async function api(url, options = {}) {
    momentopname van die stap; er is geen aparte opslagknop meer nodig om
    voortgang te behouden. Oude listeners worden verwijderd wanneer een
    andere stap in hetzelfde paneel wordt geopend. */
-function bindStageAutoSave(panel, save, statusSelector) {
+async function refreshWorkflowStepStatuses() {
+  if (!state.examId) return;
+  state.exam = await api(`/api/exams/${state.examId}`);
+  renderWorkflowStepList();
+}
+
+function bindStageAutoSave(panel, save, statusSelector, stepKey = null) {
   if (panel._stageAutoSaveCleanup) panel._stageAutoSaveCleanup();
   let timer = null;
   let saveChain = Promise.resolve();
@@ -83,13 +89,32 @@ function bindStageAutoSave(panel, save, statusSelector) {
     saveChain = saveChain.catch(() => {}).then(() => {
       if (!force && !isDirty()) return null;
       const submittedSnapshot = snapshot();
-      return save({draft:true}).then(result => {
+      return save({draft:true}).then(async result => {
         savedSnapshot = submittedSnapshot;
+        if (stepKey) {
+          try {
+            // De serverstatus is leidend. Werk de groene/afgeronde markeringen
+            // meteen bij nadat een echte wijziging als concept is opgeslagen.
+            await refreshWorkflowStepStatuses();
+          } catch (refreshError) {
+            const status = panel.querySelector(statusSelector);
+            if (status) status.textContent =
+              'Wijziging opgeslagen; voortgang kon niet worden ververst: ' + refreshError.message;
+            return result;
+          }
+        }
         const status = panel.querySelector(statusSelector);
         if (status) status.textContent = 'Wijziging automatisch opgeslagen.';
         return result;
       });
-    }).catch(error => {
+    }).catch(async error => {
+      // Een 409 met step_key wijst op een verouderde workflowstatus of een
+      // gewijzigde voorganger. Ververs dan direct de serverstatus en toon de
+      // exacte herstelstap, in plaats van alleen een generieke autosavefout.
+      if (error.detail?.step_key && state.examId) {
+        state.workflowNotice = error.message;
+        await openWorkspace(state.examId);
+      }
       const status = panel.querySelector(statusSelector);
       if (status) status.textContent = 'Automatisch opslaan mislukt: ' + error.message;
       throw error;
@@ -515,6 +540,49 @@ async function returnToCurrentWorkflowStep() {
   }
 }
 
+function renderWorkflowStepList() {
+  const completed = Object.keys(state.exam.steps || {}).filter(
+    key => state.exam.steps[key]?.status === 'complete'
+  );
+  const next = state.workflow.find(step => !completed.includes(step.key));
+  const activeStep = state.inspectStepKey
+    ? state.workflow.find(step => step.key === state.inspectStepKey)
+    : next;
+    $('#stepList').innerHTML = state.workflow.map((step, index) => {
+      const done = completed.includes(step.key);
+      const current = activeStep?.key === step.key;
+      const canInspect = done && step.key !== 'publicatie';
+      const tag = canInspect ? 'button' : 'div';
+      const action = canInspect
+        ? `type="button" data-inspect-step="${step.key}" title="Deze afgeronde stap bekijken"`
+        : '';
+      return `<${tag} class="step-item ${done ? 'complete step-item-button' : ''} ${current ? 'current' : ''}" ${action}><span class="step-number">${done ? '✓' : index + 1}</span><div><strong>${escapeHtml(step.title)}</strong><small>${canInspect ? 'Afgerond · klik om te bekijken' : done ? 'Gepubliceerd' : current ? 'Volgende stap' : 'Nog niet uitgevoerd'}</small></div></${tag}>`;
+    }).join('');
+  
+    // Terugkijken opent de bestaande reviewinterface zonder de stap vooraf
+    // opnieuw op pending te zetten. Alleen een daadwerkelijke wijziging wordt
+    // later als concept opgeslagen.
+    $('#stepList').querySelectorAll('[data-inspect-step]').forEach(button => {
+      button.addEventListener('click', async () => {
+        const panel = $('#stagePanel');
+        try {
+          if (panel?._stageAutoSaveIsDirty?.()) await panel._stageAutoSaveFlush?.();
+          if (!state.inspectStepKey) {
+            const returnStep = state.workflow.find(item =>
+              state.exam.steps[item.key]?.status !== 'complete'
+            );
+            state.returnStepKey = returnStep?.key || null;
+          }
+          state.inspectStepKey = button.dataset.inspectStep;
+          renderWorkspace();
+        } catch (error) {
+          window.alert('De huidige stap kon niet worden opgeslagen voordat je terugkijkt: ' + error.message);
+        }
+      });
+    });
+  
+}
+
 function renderWorkspace() {
   const stagePanel = $('#stagePanel');
   if (stagePanel?._stageAutoSaveCleanup) stagePanel._stageAutoSaveCleanup();
@@ -553,43 +621,23 @@ function renderWorkspace() {
         <button type="button" class="quiet" id="returnToCurrentStep">Terug naar ${escapeHtml(returnTitle)}</button>
       </div>`;
     $('#returnToCurrentStep').addEventListener('click', returnToCurrentWorkflowStep);
+  } else if (state.workflowNotice) {
+    navigationNotice.hidden = false;
+    navigationNotice.innerHTML = `
+      <div class="stage-inspection-bar">
+        <div><strong>Workflowcontrole</strong><p>${escapeHtml(state.workflowNotice)}</p></div>
+        <button type="button" class="quiet" id="dismissWorkflowNotice">Melding verbergen</button>
+      </div>`;
+    $('#dismissWorkflowNotice').addEventListener('click', () => {
+      state.workflowNotice = null;
+      renderWorkspace();
+    });
   } else {
     navigationNotice.hidden = true;
     navigationNotice.innerHTML = '';
   }
   $('#overallStatus').textContent = completed.includes('eindcontrole') ? 'Controle afgerond' : 'In verwerking';
-  $('#stepList').innerHTML = state.workflow.map((step, index) => {
-    const done = completed.includes(step.key);
-    const current = activeStep?.key === step.key;
-    const canInspect = done && step.key !== 'publicatie';
-    const tag = canInspect ? 'button' : 'div';
-    const action = canInspect
-      ? `type="button" data-inspect-step="${step.key}" title="Deze afgeronde stap bekijken"`
-      : '';
-    return `<${tag} class="step-item ${done ? 'complete step-item-button' : ''} ${current ? 'current' : ''}" ${action}><span class="step-number">${done ? '✓' : index + 1}</span><div><strong>${escapeHtml(step.title)}</strong><small>${canInspect ? 'Afgerond · klik om te bekijken' : done ? 'Gepubliceerd' : current ? 'Volgende stap' : 'Nog niet uitgevoerd'}</small></div></${tag}>`;
-  }).join('');
-
-  // Terugkijken opent de bestaande reviewinterface zonder de stap vooraf
-  // opnieuw op pending te zetten. Alleen een daadwerkelijke wijziging wordt
-  // later als concept opgeslagen.
-  $('#stepList').querySelectorAll('[data-inspect-step]').forEach(button => {
-    button.addEventListener('click', async () => {
-      const panel = $('#stagePanel');
-      try {
-        if (panel?._stageAutoSaveIsDirty?.()) await panel._stageAutoSaveFlush?.();
-        if (!state.inspectStepKey) {
-          const returnStep = state.workflow.find(item =>
-            state.exam.steps[item.key]?.status !== 'complete'
-          );
-          state.returnStepKey = returnStep?.key || null;
-        }
-        state.inspectStepKey = button.dataset.inspectStep;
-        renderWorkspace();
-      } catch (error) {
-        window.alert('De huidige stap kon niet worden opgeslagen voordat je terugkijkt: ' + error.message);
-      }
-    });
-  });
+  renderWorkflowStepList();
   if (activeStep?.key === 'metadata' || !exam.confirmed) renderMetadataStage();
   else if (activeStep?.key === 'opgaven_starts') renderQuestionStartsStage('opgaven_starts', 'opgaven', 'FASE 2 · OPGAVENDOCUMENT', 'Vraagstarts opgaven');
   else if (activeStep?.key === 'opgaven_fragments') renderQuestionFragmentsStage('opgaven_fragments', 'opgaven', 'opgaven_starts', 'FASE 2 · OPGAVENDOCUMENT', 'Vraagfragmenten opgaven');
@@ -857,7 +905,7 @@ async function renderCvSupplementStage() {
       method:'POST', headers:{'Content-Type':'application/json'},
       body:JSON.stringify({fragments:collect()})
     });
-    bindStageAutoSave(panel, save, '#supplementMessage');
+    bindStageAutoSave(panel, save, '#supplementMessage', 'cv_aanvulling');
     $('#saveSupplement').addEventListener('click', async () => {
       try { const savedResult = await save(); $('#supplementMessage').textContent = `${savedResult.reviewed_count} van ${savedResult.fragment_count} fragmenten gecontroleerd. Concept opgeslagen.`; }
       catch(error) { $('#supplementMessage').textContent = error.message; }
@@ -921,7 +969,7 @@ async function renderAnswersStage() {
     checks().forEach(input=>input.addEventListener('change',refresh)); refresh();
     const collect=()=>cards.map(card=>{const n=Number(card.dataset.answerCard);const detected=result.questions.find(question=>question.question_number===n)||{};return {question_number:n,answer_kind:card.querySelector(`[data-answer-kind="${n}"]`).value,answer_text:card.querySelector(`[data-answer-text="${n}"]`).value,cv_max_points:detected.cv_max_points,opgaven_max_points:detected.opgaven_max_points,reviewed:card.querySelector(`[data-answer-reviewed="${n}"]`).checked};});
     const save=()=>api(`/api/exams/${state.examId}/answers/review`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({questions:collect()})});
-    bindStageAutoSave(panel, save, '#answersMessage');
+    bindStageAutoSave(panel, save, '#answersMessage', 'antwoorden');
     $('#saveAnswers').addEventListener('click',async()=>{try{const r=await save();$('#answersMessage').textContent=`${r.reviewed_count} van ${result.question_count} antwoorden gecontroleerd. Concept opgeslagen.`;}catch(error){$('#answersMessage').textContent=error.message;}});
     let completingAnswers = false;
     $('#completeAnswers').addEventListener('click',async()=>{
@@ -946,10 +994,22 @@ async function renderAnswersStage() {
         completingAnswers = false;
         button.disabled = false;
         button.textContent = 'Antwoorden goedkeuren en doorgaan';
+        if (error.detail?.step_key) {
+          state.workflowNotice = error.message;
+          await openWorkspace(state.examId);
+          return;
+        }
         $('#answersMessage').textContent=error.message;
       }
     });
-  } catch(error) { panel.innerHTML=`<h2>Antwoorden herkennen</h2><p class="form-error">${escapeHtml(error.message)}</p>`; }
+  } catch(error) {
+    if (error.detail?.step_key) {
+      state.workflowNotice = error.message;
+      await openWorkspace(state.examId);
+      return;
+    }
+    panel.innerHTML=`<h2>Antwoorden herkennen</h2><p class="form-error">${escapeHtml(error.message)}</p>`;
+  }
 }
 
 /* De relatiescherm controleert niet alleen aantallen, maar toont expliciet
@@ -1051,7 +1111,7 @@ async function renderRelationsStage() {
       method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({questions:collect()})
     });
-    bindStageAutoSave(panel,save,'#relationsMessage');
+    bindStageAutoSave(panel,save,'#relationsMessage','relaties');
     const refresh=()=>{
       const unresolved=cards.some(card=>!card.querySelector('textarea').value.trim());
       $('#completeRelations').disabled=result.missing_cv.length>0||result.extra_cv.length>0||result.missing_answers.length>0||result.extra_answers.length>0||unverifiedScores.length>0||unresolved;
@@ -1309,7 +1369,7 @@ async function renderSnippetsStage() {
       });
     };
 
-    bindStageAutoSave(panel, save, '#snippetsMessage');
+    bindStageAutoSave(panel, save, '#snippetsMessage', 'snippets');
 
     $('#saveSnippets').addEventListener('click', async event => {
       const button = event.currentTarget;
@@ -1618,6 +1678,13 @@ async function renderFinalReviewStage() {
         const submittedSnapshot = finalReviewSnapshot();
         const saved = await save({draft: true});
         lastSavedFinalReviewSnapshot = submittedSnapshot;
+        try {
+          await refreshWorkflowStepStatuses();
+        } catch (refreshError) {
+          const status = $('#finalReviewSaveStatus');
+          if (status) status.textContent =
+            'Voortgang opgeslagen; status kon niet worden ververst: ' + refreshError.message;
+        }
         return saved;
       });
       return saveChain;
@@ -1951,6 +2018,9 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
         return JSON.stringify(result.candidates);
       };
       const hasUnsavedStartChanges = () => startReviewSnapshot() !== lastSavedStartSnapshot;
+      const describeStartSave = saved => saved?.complete
+        ? 'Geen inhoudelijke wijzigingen. De bestaande goedkeuring blijft behouden.'
+        : `Wijzigingen als concept opgeslagen. '${stageTitle}' staat nu op niet-afgerond en is daarom niet groen. Vink na controle van alle pagina's onderaan aan dat je alles hebt bekeken en klik op 'Vraagstarts goedkeuren en doorgaan'.`;
       const saveReview = async () => {
         syncControls();
         const saved = await api(`/api/exams/${state.examId}/document-question-starts/${documentType}/review`, {
@@ -1958,6 +2028,14 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
           body:JSON.stringify({candidates:result.candidates})
         });
         lastSavedStartSnapshot = JSON.stringify(result.candidates);
+        lastSavedStartResponse = saved;
+        if (!saved.complete) {
+          // De server heeft een echte wijziging als concept opgeslagen en de
+          // eerdere goedkeuring ingetrokken. Werk de sidebar meteen bij zodat
+          // er geen groen vinkje blijft staan op basis van verouderde state.
+          state.exam = await api(`/api/exams/${state.examId}`);
+          renderWorkflowStepList();
+        }
         return saved;
       };
 
@@ -1966,14 +2044,23 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
       // als handmatige bevestiging dat de docent de opslag heeft uitgevoerd.
       let autosaveTimer = null;
       let startSaveChain = Promise.resolve();
+      let lastSavedStartResponse = null;
       const queueStartSave = () => {
-        if (!hasUnsavedStartChanges()) return startSaveChain;
+        if (!hasUnsavedStartChanges()) {
+          // Bij een expliciete opslag- of afrondactie is ook het resultaat van
+          // een eerdere autosave nodig (onder meer accepted_count). Na een
+          // eerste schermweergave is er nog geen POST-resultaat; sla dan één
+          // keer de huidige selectie op in plaats van undefined terug te geven.
+          return startSaveChain.then(saved =>
+            saved || lastSavedStartResponse || saveReview()
+          );
+        }
         // Seriële opslag voorkomt dat twee snel opeenvolgende wijzigingen
         // elkaar in SQLite in een andere volgorde overschrijven. Controleer
         // opnieuw na een eventueel lopend verzoek om dubbele no-op saves te
         // voorkomen.
         startSaveChain = startSaveChain.catch(() => {}).then(() =>
-          hasUnsavedStartChanges() ? saveReview() : null
+          hasUnsavedStartChanges() ? saveReview() : lastSavedStartResponse
         );
         return startSaveChain;
       };
@@ -1983,7 +2070,7 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
         autosaveTimer = setTimeout(() => {
           queueStartSave().then(saved => {
             const status = $('#startReviewMessage');
-            if (status) status.textContent = 'Wijziging automatisch opgeslagen.';
+            if (status && saved) status.textContent = describeStartSave(saved);
           }).catch(error => {
             const status = $('#startReviewMessage');
             if (status) status.textContent = 'Automatisch opslaan mislukt: ' + error.message;
@@ -2000,9 +2087,9 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
           scheduleStartAutosave();
         }
       };
-      const flushStartAutosave = () => {
+      const flushStartAutosave = (requireResponse = false) => {
         clearTimeout(autosaveTimer);
-        if (!hasUnsavedStartChanges()) return startSaveChain;
+        if (!hasUnsavedStartChanges() && !requireResponse) return startSaveChain;
         return queueStartSave().catch(error => {
           const status = $('#startReviewMessage');
           if (status) status.textContent = 'Automatisch opslaan mislukt: ' + error.message;
@@ -2189,14 +2276,14 @@ async function renderQuestionStartsStage(stepKey, documentType, stageLabel, stag
 
       $('#saveStartReview').addEventListener('click', async () => {
         try {
-          const saved = await flushStartAutosave();
-          $('#startReviewMessage').textContent = `${saved.review.accepted_count} vraagstarts geaccepteerd; ${saved.review.rejected_count} afgewezen. Conceptreview opgeslagen.`;
+          const saved = await flushStartAutosave(true);
+          $('#startReviewMessage').textContent = describeStartSave(saved);
         } catch (error) { $('#startReviewMessage').textContent = error.message; }
       });
       $('#completeStartReview').addEventListener('click', async () => {
         try {
-          const saved = await flushStartAutosave();
-          if (!saved.review.accepted_count) throw new Error('Er is geen enkele vraagstart geaccepteerd. Controleer eerst de detectie.');
+          const saved = await flushStartAutosave(true);
+          if (!saved?.review?.accepted_count) throw new Error('Er is geen enkele vraagstart geaccepteerd. Controleer eerst de detectie.');
           await api(`/api/exams/${state.examId}/steps/${stepKey}/complete`, {
             method:'POST', headers:{'Content-Type':'application/json'},
             body:JSON.stringify({reviewed:true, reviewed_all_pages:true, accepted_count:saved.review.accepted_count})
@@ -2574,7 +2661,7 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
         stitchedReviewUrl,
         {method:'POST', headers:{'Content-Type':'application/json'},
           body:JSON.stringify({selections:snapshot, reviewed:false, ...boundaryBaselinePayload()})}
-      )).then(response => {
+      )).then(async response => {
         // De server leest de eerste tekstregel opnieuw uit de PDF op basis
         // van de actuele pixelgrenzen. Daardoor blijft de contextgroeptitel
         // ook correct wanneer de docent de boven- of ondergrens verplaatst.
@@ -2591,7 +2678,15 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
           const {context_title, ...storedFields} = item;
           return storedFields;
         }));
-        saveStatus.textContent = 'Alle wijzigingen opgeslagen';
+        // Deze opslag is server-side een conceptreview. Vernieuw de
+        // navigatiestatus direct, zodat een eerder groen vinkje verdwijnt.
+        try {
+          await refreshWorkflowStepStatuses();
+        } catch (refreshError) {
+          saveStatus.textContent = 'Opgeslagen; voortgang kon niet worden ververst: ' + refreshError.message;
+          return response;
+        }
+        saveStatus.textContent = 'Alle wijzigingen opgeslagen; stap staat ter hercontrole open.';
         if (explicitRecoverySave && recoveryNeedsExplicitSave) {
           recoveryNeedsExplicitSave = false;
           $('#selectionRecoveryWarning')?.remove();
@@ -2615,17 +2710,33 @@ async function renderStitchedOpgavenStage(stepKey, startsStepKey, stageLabel, st
     // pagehide/visibilitychange vangt ook het sluiten van het tabblad en het
     // wisselen naar een andere applicatie op. Sla uitsluitend gewijzigde
     // selecties op; een bezoek aan een afgeronde stap blijft zo read-only.
+    let saveOnHideChain = Promise.resolve();
     const saveOnHide = () => {
       if (completingStep || recoveryNeedsExplicitSave || !hasSelectionChanges()) return;
       clearTimeout(saveTimer);
-      const body = JSON.stringify({selections, reviewed:false, ...boundaryBaselinePayload()});
-      fetch(stitchedReviewUrl, {
+      const snapshot = JSON.parse(JSON.stringify(selections));
+      const body = JSON.stringify({selections:snapshot, reviewed:false, ...boundaryBaselinePayload()});
+      saveOnHideChain = fetch(stitchedReviewUrl, {
         method:'POST', keepalive:true,
         headers:{'Content-Type':'application/json'}, body
+      }).then(async response => {
+        if (!response.ok) return;
+        lastSavedSelectionSnapshot = JSON.stringify(snapshot.map(item => {
+          const {context_title, ...storedFields} = item;
+          return storedFields;
+        }));
       }).catch(() => {});
     };
     const onVisibilityChange = () => {
-      if (document.visibilityState === 'hidden') saveOnHide();
+      if (document.visibilityState === 'hidden') {
+        saveOnHide();
+      } else {
+        // Wacht eerst op de eventuele keepalive-autosave. Zo haalt de GET
+        // geen oudere status op terwijl de POST nog onderweg is.
+        saveOnHideChain.finally(() => {
+          refreshWorkflowStepStatuses().catch(() => {});
+        });
+      }
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
     window.addEventListener('pagehide', saveOnHide);
@@ -3445,7 +3556,7 @@ async function renderQuestionFragmentsStage(stepKey, documentType, startsStepKey
           boundary_overrides:boundaries.map(({question_number,start_y,end_y})=>({question_number,start_y,end_y}))})
       }), changedNumbers};
     };
-    bindStageAutoSave(panel, save, '#fragmentReviewMessage');
+    bindStageAutoSave(panel, save, '#fragmentReviewMessage', stepKey);
     $('#saveFragmentReview').addEventListener('click', async () => {
       try {
         const {saved,changedNumbers} = await save();
@@ -3946,7 +4057,7 @@ async function renderQuestionAnalysisStage() {
       method:'POST', headers:{'Content-Type':'application/json'},
       body:JSON.stringify({questions:collect()})
     });
-    bindStageAutoSave(panel, save, '#questionAnalysisMessage');
+    bindStageAutoSave(panel, save, '#questionAnalysisMessage', 'opgaven_analyse');
     $('#saveQuestionAnalysis').addEventListener('click', async () => {
       try {
         const saved = await save();

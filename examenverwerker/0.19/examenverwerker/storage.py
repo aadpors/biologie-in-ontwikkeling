@@ -379,6 +379,55 @@ class Store:
                 (exam_id, step_key, "pending", serialised),
             )
 
+    def get_step_reopen_baseline(self, exam_id: str, step_key: str) -> dict[str, Any] | None:
+        """Lees de laatst goedgekeurde momentopname van een heropende stap."""
+        with self.connection() as db:
+            row = db.execute(
+                "SELECT evidence_json FROM step_reopen_baselines "
+                "WHERE exam_id=? AND step_key=?",
+                (exam_id, step_key),
+            ).fetchone()
+        return json.loads(row["evidence_json"]) if row else None
+
+    def restore_step_if_unchanged(self, exam_id: str, step_key: str) -> bool:
+        """Herstel een per ongeluk heropende stap alleen bij exact gelijke evidence.
+
+        Een oude browser kan een afgeronde stap op 'pending' hebben gezet bij
+        het alleen bekijken of verlaten ervan. Als zowel de oorspronkelijke
+        goedgekeurde momentopname als de huidige opgeslagen evidence aanwezig
+        zijn en exact gelijk zijn, is opnieuw goedkeuren niet nodig. Iedere
+        inhoudelijke afwijking blijft pending en vereist een nieuwe review.
+        """
+        with self.connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            step = db.execute(
+                "SELECT status, evidence_json FROM steps "
+                "WHERE exam_id=? AND step_key=?",
+                (exam_id, step_key),
+            ).fetchone()
+            if not step or step["status"] == "complete":
+                return False
+            baseline = db.execute(
+                "SELECT evidence_json FROM step_reopen_baselines "
+                "WHERE exam_id=? AND step_key=?",
+                (exam_id, step_key),
+            ).fetchone()
+            if not baseline:
+                return False
+            if json.loads(step["evidence_json"]) != json.loads(baseline["evidence_json"]):
+                return False
+
+            db.execute(
+                "UPDATE steps SET status='complete', updated_at=CURRENT_TIMESTAMP "
+                "WHERE exam_id=? AND step_key=?",
+                (exam_id, step_key),
+            )
+            db.execute(
+                "DELETE FROM step_reopen_baselines WHERE exam_id=? AND step_key=?",
+                (exam_id, step_key),
+            )
+            return True
+
     def get_exam(self, exam_id: str):
         with self.connection() as db:
             exam = db.execute("SELECT * FROM exams WHERE id=?", (exam_id,)).fetchone()

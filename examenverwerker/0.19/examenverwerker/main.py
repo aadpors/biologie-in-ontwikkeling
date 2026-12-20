@@ -26,7 +26,8 @@ from fastapi.responses import HTMLResponse, FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from PIL import Image
 
-from .domain import WORKFLOW, STEP_BY_KEY, unmet_requirements, invalidate_dependents
+from .domain import (WORKFLOW, STEP_BY_KEY, unmet_requirements, invalidate_dependents,
+                     changed_question_start_numbers, changed_question_start_details)
 from .metadata import suggest_metadata
 from .errata import analyse_erratum_pdf
 from .question_detection import detect_question_starts, validate_review
@@ -2435,9 +2436,10 @@ def _save_document_question_start_review(exam_id: str, document_type: str, paylo
 
     return {"ok": True, "review": review,
             "complete": bool(same_approved_candidates),
+            "step_status": "complete" if same_approved_candidates else "pending",
             "message": ("Bestaande goedkeuring behouden; er zijn geen inhoudelijke wijzigingen."
                         if same_approved_candidates else
-                        "Review opgeslagen. Rond de stap pas af nadat alle pagina's visueel zijn gecontroleerd.")}
+                        "Review als concept opgeslagen. De stap is nog niet afgerond; controleer alle pagina's opnieuw en keur de vraagstarts expliciet goed.")}
 
 
 @app.get("/api/exams/{exam_id}/question-starts")
@@ -2711,7 +2713,72 @@ def _load_document_fragments(exam_id: str, document_type: str):
     starts_step_key, fragments_step_key = _fragment_step_keys(document_type)
     starts_step = exam["steps"].get(starts_step_key, {})
     if starts_step.get("status") != "complete":
-        raise HTTPException(409, "Rond eerst de controle van de vraagstarts af.")
+        # Oude browserversies konden een afgeronde stap door een bezoek zonder
+        # inhoudelijke wijziging terugzetten naar pending. Herstel uitsluitend
+        # wanneer de oorspronkelijke goedgekeurde evidence nog exact gelijk is.
+        if STORE.restore_step_if_unchanged(exam_id, starts_step_key):
+            exam = STORE.get_exam(exam_id)
+            starts_step = exam["steps"].get(starts_step_key, {})
+
+    if starts_step.get("status") != "complete":
+        status = starts_step.get("status", "ontbreekt")
+        step_title = STEP_BY_KEY.get(starts_step_key)
+        display_title = step_title.title if step_title else starts_step_key
+        baseline = STORE.get_step_reopen_baseline(exam_id, starts_step_key)
+        changed_details = (
+            changed_question_start_details(baseline, starts_step.get("evidence", {}))
+            if baseline is not None else []
+        )
+        changed_numbers = (
+            sorted({item["question_number"] for item in changed_details})
+            if baseline is not None else []
+        )
+        if baseline is not None and not changed_numbers:
+            changed_numbers = changed_question_start_numbers(
+                baseline, starts_step.get("evidence", {})
+            )
+        document_label = {
+            "opgaven": "opgavenboekje",
+            "uitwerkbijlage": "uitwerkbijlage",
+            "correctievoorschrift": "correctievoorschrift",
+            "aanvulling_correctievoorschrift": "CV-aanvulling",
+        }.get(document_type, document_type)
+        message = (
+            f"De stap '{display_title}' voor het {document_label} is niet afgerond "
+            f"(interne status: {status}; stapcode: {starts_step_key}). "
+            "Daarom kan de bijbehorende fragmentcontrole en de antwoordencontrole niet doorgaan."
+        )
+        if changed_details:
+            descriptions = []
+            for item in changed_details:
+                page_text = (
+                    "pagina " + "/".join(str(page) for page in item["page_numbers"])
+                    if item["page_numbers"] else "paginapositie onbekend"
+                )
+                descriptions.append(
+                    f"vraag {item['question_number']} ({page_text}; {item['change']})"
+                )
+            message += " Controleer opnieuw: " + "; ".join(descriptions) + "."
+        elif baseline is None:
+            message += (
+                " Er is geen goedgekeurde vergelijkingsmomentopname beschikbaar; "
+                "de app kan daardoor niet betrouwbaar vaststellen welke vraagstarts zijn gewijzigd."
+            )
+        else:
+            message += " De opgeslagen selectie wijkt af van de laatst goedgekeurde selectie."
+        message += (
+            f" Open '{display_title}' en controleer de bestaande selectie. "
+            "De werkruimte wordt opnieuw ingelezen zodat de actuele status zichtbaar wordt."
+        )
+        raise HTTPException(409, detail={
+            "message": message,
+            "step_key": starts_step_key,
+            "step_title": display_title,
+            "document_type": document_type,
+            "status": status,
+            "changed_question_numbers": changed_numbers,
+            "changed_question_starts": changed_details,
+        })
     document = _document_for_type(exam, document_type)
     source_path = DATA / document["relative_path"]
     if STORE.sha256(source_path) != document["sha256"]:

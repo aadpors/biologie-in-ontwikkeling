@@ -1,3 +1,17 @@
+# Examenverwerker 0.21.16 — herstel en diagnose van vraagstart-voorgangers
+
+## 0.21.16 — CV-vraagstarts expliciet controleren en ongewijzigde goedkeuring herstellen
+
+- Maak bij het laden van vraagfragmenten de vereiste vraagstartstap expliciet. De antwoordenreview vermeldt nu bijvoorbeeld 'Vraagstarts correctievoorschrift' in plaats van alleen 'Rond eerst de controle van de vraagstarts af'.
+- Herstel een per ongeluk heropende vraagstartstap automatisch wanneer de huidige opgeslagen evidence exact gelijk is aan de laatst goedgekeurde momentopname. Alleen deze aantoonbaar ongewijzigde situatie wordt automatisch hersteld; downstream-goedkeuringen blijven intact.
+- Als de selectie wel is gewijzigd, blijft de stap open. De foutmelding noemt de stap, de status en waar mogelijk de toegevoegde, verwijderde, gewijzigde of vernummerde vraagstarts.
+- Bij een dergelijke 409 ververst de werkruimte de serverstatus en toont de diagnose boven de actuele workflowstap; een verouderd groen vinkje blijft zo niet misleidend staan.
+- Voeg regressietests toe voor veilige automatische herstelactie, het niet-herstellen van gewijzigde selecties, vraagnummers in de diagnose en de werkruimteverversing.
+- Vermeld bij gewijzigde vraagstarts ook het wijzigingstype en de oude/nieuwe paginanummers waar die betrouwbaar kunnen worden vastgesteld.
+- Geef bij het opslaan van vraagstarts expliciet terug of de stap nog concept/pending is of ongewijzigd goedgekeurd/complete bleef; een conceptopslag wordt niet als goedkeuring gepresenteerd.
+- Vernieuw de workflowstatus na echte autosave-wijzigingen in de vraagstarts, vraagfragmenten, vraaganalyse, antwoorden, CV-aanvulling, relaties, snippets en integrale eindcontrole. Een stap die door een wijziging opnieuw controle nodig heeft, verliest direct het groene vinkje.
+- Applicatieversie verhoogd naar 0.21.16.
+
 # Examenverwerker 0.21.15 — afgeronde stappen veilig bekijken en opslaan bij echte wijzigingen
 
 ## 0.21.15 — inspecteren zonder heropenen of onnodig opslaan

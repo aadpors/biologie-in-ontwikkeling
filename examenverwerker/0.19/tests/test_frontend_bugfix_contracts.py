@@ -748,16 +748,20 @@ class FrontendBugfixContractTests(unittest.TestCase):
 
     def test_completed_step_inspection_does_not_reopen_step_until_actual_edit(self):
         js = APP_JS.read_text(encoding="utf-8")
-        start = js.index("function renderWorkspace()")
+        list_start = js.index("function renderWorkflowStepList()")
+        list_end = js.index("function renderWorkspace()", list_start)
+        workflow_list = js[list_start:list_end]
+        start = list_end
         end = js.index("\nfunction renderMetadataStage()", start)
         workspace = js[start:end]
         self.assertIn("state.inspectStepKey", workspace)
-        self.assertIn("data-inspect-step", workspace)
-        self.assertIn("returnToCurrentWorkflowStep", workspace)
-        self.assertIn("Afgeronde stap bekijken:", workspace)
-        self.assertNotIn("/steps/${key}/reopen", workspace)
+        self.assertIn("data-inspect-step", workflow_list)
+        self.assertIn("async function returnToCurrentWorkflowStep()", js)
+        self.assertIn("returnToCurrentWorkflowStep", js)
+        self.assertIn("Afgerond · klik om te bekijken", workflow_list)
+        self.assertNotIn("/steps/${key}/reopen", workspace + workflow_list)
         self.assertIn("activeStep?.key === 'opgaven_starts'", workspace)
-        self.assertIn("panel?._stageAutoSaveIsDirty?.()", workspace)
+        self.assertIn("panel?._stageAutoSaveIsDirty?.()", workflow_list)
 
     def test_metadata_inspection_skips_unchanged_draft_saves(self):
         js = APP_JS.read_text(encoding="utf-8")
@@ -789,7 +793,8 @@ class FrontendBugfixContractTests(unittest.TestCase):
         end = js.index("async function renderStitchedOpgavenStage", start)
         stage = js[start:end]
         self.assertIn("const hasUnsavedStartChanges = () => startReviewSnapshot() !== lastSavedStartSnapshot;", stage)
-        self.assertIn("if (!hasUnsavedStartChanges()) return startSaveChain;", stage)
+        self.assertIn("if (!hasUnsavedStartChanges()) {", stage)
+        self.assertIn("saved || lastSavedStartResponse || saveReview()", stage)
         self.assertIn("panel._stageAutoSaveIsDirty = hasUnsavedStartChanges;", stage)
         self.assertIn("panel._stageAutoSaveCleanup = () =>", stage)
 
@@ -816,6 +821,94 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("panel._stageAutoSaveCleanup = () =>", stage)
         self.assertIn("document.removeEventListener('visibilitychange', onVisibilityChange);", stage)
         self.assertIn("window.removeEventListener('pagehide', saveOnHide);", stage)
+
+
+    def test_answers_stage_names_and_refreshes_exact_missing_question_start_step(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        domain = (ROOT / "examenverwerker" / "domain.py").read_text(encoding="utf-8")
+        fragment_loader = backend.split("def _load_document_fragments", 1)[1].split(
+            "def get_document_question_fragments", 1
+        )[0]
+        self.assertIn("STORE.restore_step_if_unchanged(exam_id, starts_step_key)", fragment_loader)
+        self.assertIn("changed_question_start_details(", fragment_loader)
+        self.assertIn("changed_question_start_numbers(", fragment_loader)
+        self.assertIn('"changed_question_starts": changed_details', fragment_loader)
+        self.assertIn('"step_key": starts_step_key', fragment_loader)
+        self.assertIn('"changed_question_numbers": changed_numbers', fragment_loader)
+        self.assertIn('"Vraagstarts correctievoorschrift"', domain)
+        stage_start = js.index("async function renderAnswersStage")
+        stage_end = js.index("async function renderRelationsStage", stage_start)
+        stage = js[stage_start:stage_end]
+        self.assertIn("if (error.detail?.step_key)", stage)
+        self.assertIn("state.workflowNotice = error.message;", stage)
+        self.assertIn("await openWorkspace(state.examId);", stage)
+
+    def test_question_start_save_immediately_updates_workflow_status_and_requires_reapproval(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        start = js.index("async function renderQuestionStartsStage")
+        end = js.index("async function renderStitchedOpgavenStage", start)
+        stage = js[start:end]
+        self.assertIn("const describeStartSave = saved =>", stage)
+        self.assertIn("state.exam = await api(`/api/exams/${state.examId}`);", stage)
+        self.assertIn("renderWorkflowStepList();", stage)
+        self.assertIn("staat nu op niet-afgerond en is daarom niet groen", stage)
+        self.assertIn("flushStartAutosave(true)", stage)
+        self.assertIn("Vraagstarts goedkeuren en doorgaan", stage)
+        start_backend = backend.split("def _save_document_question_start_review", 1)[1].split(
+            "@app.get(\"/api/exams/{exam_id}/question-starts\")", 1
+        )[0]
+        self.assertIn('"step_status": "complete" if same_approved_candidates else "pending"', start_backend)
+        self.assertIn("Review als concept opgeslagen.", start_backend)
+
+    def test_question_start_explicit_save_returns_response_even_without_field_changes(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("async function renderQuestionStartsStage")
+        end = js.index("async function renderStitchedOpgavenStage", start)
+        stage = js[start:end]
+        self.assertIn("let lastSavedStartResponse = null;", stage)
+        self.assertIn("saved || lastSavedStartResponse || saveReview()", stage)
+        self.assertIn("const flushStartAutosave = (requireResponse = false)", stage)
+        self.assertIn("await flushStartAutosave(true)", stage)
+
+    def test_all_generic_autosaves_refresh_server_workflow_status_after_real_changes(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        self.assertIn("async function refreshWorkflowStepStatuses()", js)
+        self.assertIn("state.exam = await api(`/api/exams/${state.examId}`);", js)
+        self.assertIn("renderWorkflowStepList();", js)
+        self.assertIn("function bindStageAutoSave(panel, save, statusSelector, stepKey = null)", js)
+        self.assertIn("if (stepKey) {", js)
+        self.assertIn("await refreshWorkflowStepStatuses();", js)
+        for key in ("cv_aanvulling", "antwoorden", "relaties", "snippets", "stepKey", "opgaven_analyse"):
+            self.assertRegex(
+                js,
+                r"bindStageAutoSave\([^;]*" + re.escape(key) + r"[^;]*\);",
+            )
+
+    def test_stitched_and_final_review_autosaves_refresh_the_workflow_sidebar(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        stitched_start = js.index("function renderStitchedOpgavenStage")
+        stitched_end = js.index("async function renderQuestionFragmentsStage", stitched_start)
+        stitched = js[stitched_start:stitched_end]
+        self.assertIn("await refreshWorkflowStepStatuses();", stitched)
+        self.assertIn("stap staat ter hercontrole open", stitched)
+
+        final_start = js.index("async function renderFinalReviewStage")
+        final_end = js.index("async function renderPublicationStage", final_start)
+        final_review = js[final_start:final_end]
+        self.assertIn("await refreshWorkflowStepStatuses();", final_review)
+        self.assertIn("eindcontrole", final_review.lower())
+
+    def test_workspace_surfaces_a_prerequisite_diagnostic_after_refresh(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("function renderWorkspace()")
+        end = js.index("\nfunction renderMetadataStage()", start)
+        workspace = js[start:end]
+        self.assertIn("else if (state.workflowNotice)", workspace)
+        self.assertIn("escapeHtml(state.workflowNotice)", workspace)
+        self.assertIn("dismissWorkflowNotice", workspace)
+
 
 
 if __name__ == "__main__":
