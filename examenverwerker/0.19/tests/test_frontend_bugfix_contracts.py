@@ -745,5 +745,55 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("top/bottom blijven", main)
 
 
+    def test_completed_step_inspection_does_not_reopen_step_until_actual_edit(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("function renderWorkspace()")
+        end = js.index("\\nfunction renderMetadataStage()", start)
+        workspace = js[start:end]
+        self.assertIn("state.inspectStepKey", workspace)
+        self.assertIn("data-inspect-step", workspace)
+        self.assertIn("returnToCurrentWorkflowStep", workspace)
+        self.assertIn("Afgeronde stap bekijken:", workspace)
+        self.assertNotIn("/steps/${key}/reopen", workspace)
+        self.assertIn("activeStep?.key === 'opgaven_starts'", workspace)
+        self.assertIn("panel?._stageAutoSaveIsDirty?.()", workspace)
+
+    def test_generic_stage_autosave_skips_unchanged_form_and_pagehide(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("function bindStageAutoSave(")
+        end = js.index("/* De afrondknop", start)
+        binder = js[start:end]
+        self.assertIn("const snapshot = () =>", binder)
+        self.assertIn("const isDirty = () => snapshot() !== savedSnapshot", binder)
+        self.assertIn("if (!force && !isDirty()) return saveChain;", binder)
+        self.assertIn("if (!force && !isDirty()) return null;", binder)
+        self.assertIn("panel._stageAutoSaveIsDirty = isDirty;", binder)
+        self.assertIn("panel._stageAutoSaveFlush = () => saveNow(true);", binder)
+        self.assertIn("const flushOnHide = () => saveNow(false)", binder)
+
+    def test_question_start_inspection_does_not_post_unchanged_candidates(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("async function renderQuestionStartsStage")
+        end = js.index("async function renderStitchedOpgavenStage", start)
+        stage = js[start:end]
+        self.assertIn("const hasUnsavedStartChanges = () => startReviewSnapshot() !== lastSavedStartSnapshot;", stage)
+        self.assertIn("if (!hasUnsavedStartChanges()) return startSaveChain;", stage)
+        self.assertIn("panel._stageAutoSaveIsDirty = hasUnsavedStartChanges;", stage)
+        self.assertIn("panel._stageAutoSaveCleanup = () =>", stage)
+
+    def test_stitched_fragment_inspection_skips_noop_hide_save_and_cleans_listeners(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("function renderStitchedOpgavenStage")
+        end = js.index("async function renderQuestionFragmentsStage", start)
+        stage = js[start:end]
+        self.assertIn("const hasSelectionChanges = () => selectionSnapshot() !== lastSavedSelectionSnapshot;", stage)
+        self.assertIn("if (!explicitRecoverySave && !hasSelectionChanges())", stage)
+        self.assertIn("if (completingStep || recoveryNeedsExplicitSave || !hasSelectionChanges()) return;", stage)
+        self.assertIn("panel._stageAutoSaveIsDirty = hasSelectionChanges;", stage)
+        self.assertIn("panel._stageAutoSaveCleanup = () =>", stage)
+        self.assertIn("document.removeEventListener('visibilitychange', onVisibilityChange);", stage)
+        self.assertIn("window.removeEventListener('pagehide', saveOnHide);", stage)
+
+
 if __name__ == "__main__":
     unittest.main()
