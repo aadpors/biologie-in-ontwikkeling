@@ -40,11 +40,15 @@ for (const item of rubric.questions) {
   const frameworks = taxonomy.programmeFrameworks?.[item.level];
   assert.ok(frameworks?.current && frameworks?.from2029, key + ": curriculumraamwerken ontbreken");
   assert.equal(item.current?.framework_id, frameworks.current.id, key + ": verkeerde CvTE-bron");
-  const currentTerm = frameworks.current.endterms.find(term => term.code === item.current.endterm_code);
-  assert.ok(currentTerm, key + ": onbekende CvTE-eindterm");
-  assert.equal(item.current.endterm_label, currentTerm.label, key + ": afwijkend CvTE-label");
-  assert.ok(currentTerm.concepts?.includes(item.current.concept_code), key + ": ongeldig CvTE-subconcept");
   assert.ok(String(item.current.rationale || "").trim().length >= 20, key + ": CvTE-motivering ontbreekt");
+  if (item.current.status === "no_direct_match") {
+    assert.ok(String(item.current.reason || "").trim().length >= 20, key + ": CvTE no_direct_match zonder motivering");
+  } else {
+    const currentTerm = frameworks.current.endterms.find(term => term.code === item.current.endterm_code);
+    assert.ok(currentTerm, key + ": onbekende CvTE-eindterm");
+    assert.equal(item.current.endterm_label, currentTerm.label, key + ": afwijkend CvTE-label");
+    assert.ok(currentTerm.concepts?.includes(item.current.concept_code), key + ": ongeldig CvTE-subconcept");
+  }
 
   assert.equal(item.from2029?.framework_id, frameworks.from2029.id, key + ": verkeerde SLO-bron");
   assert.ok(String(item.from2029.rationale || "").trim().length >= 20, key + ": SLO-motivering ontbreekt");
