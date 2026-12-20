@@ -818,5 +818,34 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertIn("window.removeEventListener('pagehide', saveOnHide);", stage)
 
 
+    def test_answers_stage_names_and_refreshes_exact_missing_question_start_step(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        backend = (ROOT / "examenverwerker" / "main.py").read_text(encoding="utf-8")
+        fragment_loader = backend.split("def _load_document_fragments", 1)[1].split(
+            "def get_document_question_fragments", 1
+        )[0]
+        self.assertIn("STORE.restore_step_if_unchanged(exam_id, starts_step_key)", fragment_loader)
+        self.assertIn("changed_question_start_numbers(", fragment_loader)
+        self.assertIn('"step_key": starts_step_key', fragment_loader)
+        self.assertIn('"changed_question_numbers": changed_numbers', fragment_loader)
+        self.assertIn("Vraagstarts correctievoorschrift", backend)
+        stage_start = js.index("async function renderAnswersStage")
+        stage_end = js.index("async function renderRelationsStage", stage_start)
+        stage = js[stage_start:stage_end]
+        self.assertIn("if (error.detail?.step_key)", stage)
+        self.assertIn("state.workflowNotice = error.message;", stage)
+        self.assertIn("await openWorkspace(state.examId);", stage)
+
+    def test_workspace_surfaces_a_prerequisite_diagnostic_after_refresh(self):
+        js = APP_JS.read_text(encoding="utf-8")
+        start = js.index("function renderWorkspace()")
+        end = js.index("\nfunction renderMetadataStage()", start)
+        workspace = js[start:end]
+        self.assertIn("else if (state.workflowNotice)", workspace)
+        self.assertIn("escapeHtml(state.workflowNotice)", workspace)
+        self.assertIn("dismissWorkflowNotice", workspace)
+
+
+
 if __name__ == "__main__":
     unittest.main()
