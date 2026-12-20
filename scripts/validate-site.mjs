@@ -105,7 +105,7 @@ const incompleteClosedGrading = closedQuestions.filter(question =>
   question.closedAnswerCorrectOptions.length !== question.closedAnswerItemCount ||
   !Array.isArray(question.closedAnswerScoreMap) ||
   question.closedAnswerScoreMap.length !== question.closedAnswerItemCount + 1 ||
-  question.closedAnswerCorrectOptions.some(option => !question.closedAnswerForm.split(/\\s+\\/\\s+/).includes(option)) ||
+  question.closedAnswerCorrectOptions.some(option => !question.closedAnswerForm.split(/\s+\/\s+/).includes(option)) ||
   question.closedAnswerScoreMap.some(points => !Number.isInteger(points) || points < 0 || points > question.maxPoints) ||
   question.closedAnswerScoreMap.at(-1) !== question.maxPoints ||
   !['official-cv-answer-text', 'cvte-historical-binary-key'].includes(question.closedAnswerKeySource) ||
