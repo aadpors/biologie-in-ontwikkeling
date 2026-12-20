@@ -715,9 +715,11 @@ function renderLearnerStats(row){
 async function loadLearnerStats(){
  if(!learnerSession||!learnerUserId)return;
  const requestedUserId=learnerUserId,request=++learnerStatsRequest;
- const {data,error}=await supabase.rpc("get_bioscope_learner_stats");
+ let result;
+ try{result=await supabase.rpc("get_bioscope_learner_stats");}
+ catch{$("learnerStatsNote").textContent="Je statistieken zijn tijdelijk niet beschikbaar. Je voortgang blijft wel opgeslagen.";return;}
  if(!learnerSession||learnerUserId!==requestedUserId||request!==learnerStatsRequest)return;
- const row=Array.isArray(data)?data[0]:data;
+ const {data,error}=result,row=Array.isArray(data)?data[0]:data;
  if(error||!row){$("learnerStatsNote").textContent="Je statistieken zijn tijdelijk niet beschikbaar. Je voortgang blijft wel opgeslagen.";return;}
  renderLearnerStats(row);
 }
@@ -736,7 +738,9 @@ function persistLearnerFirstAttempt(questionId,requestedUserId){
   const pending=readLearnerFirstAttemptPending(requestedUserId);
   if(!pending)return false;
   const row=pending[questionId];if(!row)return true;
-  const {error}=await supabase.from("bioscope_learner_first_attempts").insert(row);
+  let error;
+  try{({error}=await supabase.from("bioscope_learner_first_attempts").insert(row));}
+  catch{learnerStatus("Je eerste poging is lokaal bewaard, maar kon nog niet online worden vastgelegd. De synchronisatie probeert het later opnieuw.",true);return false;}
   if(!learnerSession||learnerUserId!==requestedUserId)return false;
   if(error&&error.code!=="23505"){learnerStatus("Je eerste poging is lokaal bewaard, maar kon nog niet online worden vastgelegd. De synchronisatie probeert het later opnieuw.",true);return false;}
   const latest=readLearnerFirstAttemptPending(requestedUserId);
