@@ -336137,7 +336137,445 @@
       ],
       "steps": {
         "antwoorden": {
-          "status": "pending"
+          "status": "complete",
+          "evidence": {
+            "questions": [
+              {
+                "question_number": 1,
+                "answer_kind": "gesloten",
+                "answer_text": "1  moeder\n2  moeder\n3   foetus\nindien drie nummers correct                                           2\nindien twee nummers correct                                          1\nindien minder dan twee nummers correct                                0",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 2,
+                "answer_kind": "open",
+                "answer_text": "PCR / polymerase-kettingreactie(-techniek)",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 3,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 4,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n   Als er DNA van het Y-chromosoom gevonden is, is het een jongetje.\n   Als er alleen maar fragmenten van het X-chromosoom aanwezig zijn, is\nhet een meisje.\n  De hoeveelheid DNA van de geslachtschromosomen wijst op een\nmannelijk of op een vrouwelijk embryo.\n   Bij de NIPT wordt ook gekeken of fragmenten afkomstig zijn van de\ngeslachtschromosomen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 5,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 6,
+                "answer_kind": "gesloten",
+                "answer_text": "1. wel\n2. niet\n3. wel",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 7,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat (bij een lege blaas) de baarmoeder\n(gedeeltelijk) achter het schaambeen komt te liggen (waardoor deze\nminder goed zichtbaar is op de echo).",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 8,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  De kip krijgt een bleke huid doordat de vogelmijten bloed van de kip\ngebruiken.\nDe kip vermagert doordat de kip voedingsstoffen uit haar vetweefsel\ngebruikt om te zorgen dat er weer meer bloedcellen gemaakt worden.\n   Vogelmijten drinken bloed, waardoor de kip een tekort aan rode\nbloedcellen heeft zodat de huid minder doorbloed wordt en er bleker\nuitziet.\nDe kippen verliezen met het bloed veel energie en vallen dus af.\n•   voor een juiste verklaring van het bleek worden                        1\n•   voor een juiste verklaring van het vermageren                         1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 9,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 10,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juiste berekening:\n  1 ei (van 75 gram met 1,2 mg/kg fipronil) bevat 0,075 x 1,2 = 0,09 mg\nfipronil en dat is (voor een kind van 10 kg) precies de norm van 0,009\nmg/kg\n  0,075 x 1,2 = 0,09 en 0,009 x 10 = 0,09\nvoorbeelden van een juist argument:\n   Niet elk ei bevat 1,2 mg/kg fipronil.\n  Misschien eet het kind ook andere ei-houdende producten.\n  Een ei kan zwaarder zijn dan 75 gram.\n   Niet alle fipronil wordt in het lichaam opgenomen.\n   Bij dit soort grenzen wordt altijd een veilige marge genomen.\n•   voor een juiste berekening                                         1\n•   voor een juist argument                                            1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 11,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n   Bij een langdurige dagelijkse opname vindt ophoping van fipronil\nplaats.\n   Fipronil wordt langzaam afgebroken, er kan dus bij langdurige\nblootstelling te veel fipronil in het lichaam komen.\n   Fipronil wordt niet uitgescheiden, waardoor accumulatie plaatsvindt.\n   Blootstelling aan een bepaalde concentratie kan kleine schade\nopleveren die bij langdurige blootstelling niet hersteld kan worden.\n  Er komt bij langdurige blootstelling in totaal veel meer gif binnen,\nwaardoor effecten op de gezondheid zich opstapelen.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 12,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   er vogelmijten zijn die bepaalde genetische eigenschappen hebben\nwaardoor ze beter bestand zijn tegen fipronil / er genetische variatie\nbestaat in de mate waarin vogelmijten fipronil verdragen                1\n•   (waardoor) vogelmijten die beter bestand zijn tegen fipronil zich meer\nvoortplanten (waardoor op termijn de populatie vogelmijten resistent\nkan worden)                                                     1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 13,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 14,
+                "answer_kind": "open",
+                "answer_text": "de juist ingevulde tabel:\nindien drie fragmenten correct                                         2\nindien twee fragmenten correct                                         1\nindien minder dan twee fragmenten correct                               0",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 15,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  Fouten kunnen worden gemaakt door het combineren van\nverschillende fragmenten met dezelfde repeterende sequenties.\n  Er zullen ook fragmenten bestaan uit alleen repeterende delen. Het\naantal herhalingen is dan lastig vast te stellen.\n  Repeterende nucleotidensequenties komen op verschillende plaatsen\nin het DNA voor.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 16,
+                "answer_kind": "gesloten",
+                "answer_text": "1. onjuist\n2. juist\n3. juist",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 17,
+                "answer_kind": "open",
+                "answer_text": "het juist ingevuld schema:\n•   voor hypofyse en verzamelbuisjes                                   1\n•   voor daalt, minder, kleiner, af                                       1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 18,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 19,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   er (bij bruinvissen die bij de monding van de Yangtze leefden,\ntoevallige) mutaties optraden / genetische variatie aanwezig was\n(waardoor sommige individuen beter aangepast waren aan het\nzoetwatermilieu)                                                  1\n•   de individuen (met gunstige mutaties) in zoet water (meer)\nnakomelingen kregen / een grotere fitness hadden                     1\n•   (reproductieve) isolatie optrad / er geen voortplanting meer optrad met\nindividuen uit zee (waardoor aparte soorten konden ontstaan)            1",
+                "cv_max_points": 3,
+                "opgaven_max_points": 3,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 20,
+                "answer_kind": "open",
+                "answer_text": "1 en 3\nindien alleen de twee juiste nummers                                   2\nindien alleen één juist nummer                                         1\nindien alleen de twee juiste nummers en één onjuist nummer                1\nin alle andere gevallen                                                0",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 21,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 22,
+                "answer_kind": "meerkeuze",
+                "answer_text": "A\n\nAanvulling: Op pagina 9 van het correctievoorschrift, bij vraag 22 moet naast antwoord A\nook voor antwoord B een scorepunt worden toegekend.\n\nToelichting:\nDe target-genen in de gastheer zouden mogelijk genen kunnen zijn die betrokken zijn bij\nde productie van mi-RNA (of si-RNA) van de gastheerplant, dat een rol speelt bij de\ninteractie met de parasiet. Hiermee is alternatief B een mogelijk goed antwoord.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 23,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat er (door de remming van de expressie\nvan het SEOR1-gen) meer suikers beschikbaar zijn voor warkruid.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 24,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  Het tweede controle-experiment is een proef waarbij er geen\nwarkruidverbinding is tussen de tabaksplant en de zandraket met de\nrups. Daarmee kan worden uitgesloten dat signaalstoffen via een\nandere route bij de tabaksplant komen.\n  De tabaksplant wordt in een luchtdicht afgesloten ruimte geplaatst en\nstaat alleen via het warkruid in verbinding met plant 1. Zo kan worden\nuitgesloten dat signaalstoffen door de lucht de tabaksplant bereiken.\n•   voor een juiste beschrijving van het tweede controle-experiment          1\n•   voor een juiste omschrijving van wat hierbij wordt uitgesloten            1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 25,
+                "answer_kind": "open",
+                "answer_text": "•  P = 2                                                           1\n•  Q = 6                                                           1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 26,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   gastheerplanten zich hierdoor beter kunnen beschermen (tegen vraat)    1\n•   waardoor warkruid meer voedingsstoffen tot zijn beschikking heeft        1\nof\n•   warkruid jasmijnzuur niet zelf hoeft te maken                          1\n•   (waardoor) warkruid is beschermd tegen insectenvraat                  1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 27,
+                "answer_kind": "open",
+                "answer_text": "co-evolutie",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 28,
+                "answer_kind": "open",
+                "answer_text": "•   commensalisme                                                  1\n•   parasitisme                                                      1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 29,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n   via een bloedtransfusie\n   via orgaantransplantatie\n   via besmette injectienaalden\n   tijdens de zwangerschap",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 30,
+                "answer_kind": "meerkeuze",
+                "answer_text": "C",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 31,
+                "answer_kind": "meerkeuze",
+                "answer_text": "D",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 32,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat (door middel van MHC-I) antigenen /\nfragmenten van de ziekteverwekker gepresenteerd worden (waardoor\nbepaalde cytotoxische T-cellen kunnen binden).",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 33,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 34,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   bilirubine / (afbraakproducten van) hemoglobine terechtkomt in de\nhuid/weefsels                                                    1\n•    (bij patiënten met malaria) de lever is aangetast (waardoor de\nuitscheiding van bilirubine is verminderd)                             1\nOpmerking\nAls de kandidaat antwoordt dat bij malariapatiënten de gele kleur eerder\nzichtbaar is doordat de huid bleek is als gevolg van de afbraak van de rode\nbloedcellen, het scorepunt niet toekennen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 35,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 36,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat hierdoor zichtbaar is of de muggen\nsuccesvol gemodificeerd zijn / dat hierdoor de muggen geselecteerd\nkunnen worden die succesvol gemodificeerd zijn.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 37,
+                "answer_kind": "open",
+                "answer_text": "(nummer) 1",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 38,
+                "answer_kind": "meerkeuze",
+                "answer_text": "B",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 39,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat diagram 2 bij deze situatie (waarbij\nmuggen met dit gene-drive-construct in het milieu zijn losgelaten) van\ntoepassing is omdat (door de gene drive) er steeds meer onvruchtbare\nmuggen ontstaan waardoor de populatiegrootte sterk afneemt / waardoor\nhet aantal nakomelingen steeds minder wordt.",
+                "cv_max_points": 1,
+                "opgaven_max_points": 1,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 40,
+                "answer_kind": "open",
+                "answer_text": "voorbeelden van een juist antwoord:\n  Een groot gedeelte van de primaire productie wordt opgenomen door\nconsumenten die de biomassa weer omzetten in energie.\n  Reducenten breken de biomassa van het fytoplankton af waardoor de\nCO2 weer vrijkomt.\nUit het antwoord moet blijken dat\n•   een (groot) gedeelte (van de fytoplankton-biomassa) wordt afgebroken\ndoor reducenten / wordt opgenomen door consumenten                 1\n•   waarbij CO2 vrijkomt / waarbij organische stoffen worden\nafgebroken/gedissimileerd                                         1\nOpmerking\nAls de kandidaat antwoordt dat om CO2 vast te leggen, biomassa moet\nworden opgeslagen in bijvoorbeeld hout, het eerste scorepunt toekennen.",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 41,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   chlorofyl-A een fotopigment is / chlorofyl-A bij fotosynthese betrokken\nis / chlorofyl-A niet voorkomt bij ander/dierlijk plankton                  1\n•   dat bij biomassabepaling ook niet-fytoplankton / alle organismen\nworden meegenomen                                             1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 42,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   (onder invloed van de wind) door vermenging meer mineralen\nbeschikbaar komen (voor de voortgezette assimilatie) / meer CO2\nbeschikbaar komt (voor de fotosynthese)                             1\n•   er aan de oppervlakte meer licht is / meer fotosynthese kan optreden\n(waardoor de groeisnelheid hoger is)                                 1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              },
+              {
+                "question_number": 43,
+                "answer_kind": "open",
+                "answer_text": "Uit het antwoord moet blijken dat\n•   (door het afsterven van fytoplankton) de activiteit van / het aantal\nreducenten toeneemt, waardoor het zuurstofgehalte afneemt (wat leidt\ntot vissterfte)                                                     1\n•   de mosselpopulatie (een deel van het) detritus/fytoplankton eet / de\nmosselpopulatie een overmaat aan fytoplankton voorkomt (waardoor\nhet zuurstofverbruik door reducenten minder toeneemt)                 1",
+                "cv_max_points": 2,
+                "opgaven_max_points": 2,
+                "supplement_pages": [],
+                "points_match": true,
+                "reviewed": true
+              }
+            ],
+            "reviewed_count": 43,
+            "reviewed_all_questions": true,
+            "cv_sha256": "789ef2d3425df655436f6842d6cdb73420fea9bee5d44cbdc9f65256631221d8",
+            "reviewed": true
+          }
         },
         "cv_aanvulling": {
           "status": "complete",
@@ -360913,6 +361351,235 @@
             "reviewed_all_pages": true
           }
         },
+        "relaties": {
+          "status": "complete",
+          "evidence": {
+            "questions": [
+              {
+                "question_number": 1,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 2,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 3,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 4,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 5,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 6,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 7,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 8,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 9,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 10,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 11,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 12,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 13,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 14,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 15,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 16,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 17,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 18,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 19,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 20,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 21,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 22,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 23,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 24,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 25,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 26,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 27,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 28,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 29,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 30,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 31,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 32,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 33,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 34,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 35,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 36,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 37,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 38,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 39,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 40,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 41,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 42,
+                "reviewed": true,
+                "note": ""
+              },
+              {
+                "question_number": 43,
+                "reviewed": true,
+                "note": ""
+              }
+            ],
+            "reviewed_count": 43,
+            "reviewed_all_questions": true,
+            "missing_cv": [],
+            "extra_cv": [],
+            "score_mismatches": [],
+            "unverified_scores": [],
+            "reviewed": true
+          }
+        },
         "supplement_fragments": {
           "status": "complete",
           "evidence": {
@@ -361615,8 +362282,9 @@
           }
         }
       },
-      "reviewed_step_count": 11,
+      "reviewed_step_count": 13,
       "reviewed_steps": [
+        "antwoorden",
         "cv_aanvulling",
         "cv_fragments",
         "cv_starts",
@@ -361624,6 +362292,7 @@
         "opgaven_analyse",
         "opgaven_fragments",
         "opgaven_starts",
+        "relaties",
         "supplement_fragments",
         "supplement_starts",
         "uitwerk_fragments",
