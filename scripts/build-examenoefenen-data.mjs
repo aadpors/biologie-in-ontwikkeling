@@ -767,7 +767,7 @@ for (const exam of sourceExams) {
         theme: rubricItem.theme || null,
         concept: rubricItem.concept || null,
         end: rubricItem.end || null,
-        source: classificationSource,
+        source: isCurrentNoDirectMatch ? "dual-programme-ai-reviewed" : classificationSource,
         ...(programmeClassification ? { programmes: programmeClassification } : futureClassification ? {
           programmes: {
             current: {
