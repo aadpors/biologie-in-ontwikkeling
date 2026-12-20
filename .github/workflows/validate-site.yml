@@ -87,6 +87,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       exam: ${{ steps.filter.outputs.exam }}
+      exam_source: ${{ steps.filter.outputs.exam_source }}
       exam_processing: ${{ steps.filter.outputs.exam_processing }}
       learner: ${{ steps.filter.outputs.learner }}
     steps:
@@ -134,6 +135,8 @@ jobs:
               - 'scripts/exam-snippets.json'
               - 'scripts/cv-snippets.json'
               - 'tests/examenoefenen-browser-test.cjs'
+            exam_source:
+              - 'examenverwerker/0.19/synced-data/**'
             learner:
               - 'examenoefenen.html'
               - 'docs/learner-profiles-handover.md'
@@ -148,22 +151,10 @@ jobs:
               - 'tests/learner-profiles-supabase-e2e.mjs'
               - 'tests/learner-profiles-edge-functions-e2e.mjs'
             exam_processing:
-              - 'exam-data/bioscope-examenoefenen.json'
-              - 'scripts/build-examenoefenen-data.mjs'
-              - 'scripts/exam-correct-answer-utils.mjs'
-              - 'scripts/exam-closed-answer-utils.mjs'
-              - 'scripts/legacy-binary-answer-keys.json'
-              - 'scripts/closed-answer-score-overrides.json'
-              - 'scripts/exam-interaction-type-utils.mjs'
-              - 'scripts/exam-publish-content.mjs'
-              - 'scripts/exam-rubricering.json'
-              - 'scripts/exam-context-titles.json'
-              - 'tests/exam-correct-answer-utils.test.mjs'
-              - 'tests/exam-closed-answer-utils.test.mjs'
               - 'examens/**'
-              # Examenverwerker-bronbestanden voeden de genormaliseerde v13-dataset;
-              # de legacy snippet-herbouw hieronder leest uitsluitend uit examens/**.
-              # Houd ze daarom buiten deze legacy reprocess-trigger.
+              # This filter only triggers legacy snippet regeneration.
+              # Current normalized BioScope exam data and grading logic are
+              # validated against the checked-in reviewed dataset instead.
               - 'scripts/extract-binary-cv-text.py'
               - 'scripts/extract-mcq-questions.py'
               - 'scripts/fix-ha25t1-q34.py'
@@ -323,7 +314,7 @@ jobs:
           ref: bouw/examenverwerker-0.19-voorzichtig
           path: examenverwerker-source
       - name: Build exam practice data from currently published local exams
-        if: github.event_name != 'pull_request' || needs.changes.outputs.exam_processing == 'true'
+        if: github.event_name != 'pull_request' || needs.changes.outputs.exam_source == 'true'
         run: |
           SOURCE_SHA=$(git -C examenverwerker-source rev-parse HEAD)
           EXAM_DATA_VERSION="$(date -u +%Y%m%d)-${SOURCE_SHA:0:7}" \
