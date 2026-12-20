@@ -607,12 +607,14 @@ function bindQuestionControls(group){
   const card=$("contextStage").querySelector('[data-question-id="'+q.id+'"]');if(!card)continue;
   if(q.interactionType==="meerkeuze"){
    card.querySelectorAll("[data-choice-radio]").forEach(input=>input.addEventListener("change",()=>{
+    state.revealed[q.id]=false;writeStore("bioScopeExamRevealedV3",state.revealed);
     saveAnswer(q.id,{type:"meerkeuze",choice:input.value,checked:false});
     setFeedback(q,card);updateCheckButton(q,card);updateModelButton(q,card);updateProgress();updateDotStates();
    }));
    const textChoice=card.querySelector("[data-choice-text]");
    if(textChoice)textChoice.addEventListener("input",()=>{
     const choice=textChoice.value.trim().slice(0,1).toUpperCase();textChoice.value=choice;
+    state.revealed[q.id]=false;writeStore("bioScopeExamRevealedV3",state.revealed);
     saveAnswer(q.id,{type:"meerkeuze",choice,checked:false});
     setFeedback(q,card);updateCheckButton(q,card);updateModelButton(q,card);updateProgress();updateDotStates();
    });
@@ -622,6 +624,7 @@ function bindQuestionControls(group){
    if(closedRows.length){
     const collect=()=>closedRows.map(row=>row.querySelector("[data-closed-choice]:checked")?.value||"");
     closedRows.forEach(row=>row.querySelectorAll("[data-closed-choice]").forEach(input=>input.addEventListener("change",()=>{
+     state.revealed[q.id]=false;writeStore("bioScopeExamRevealedV3",state.revealed);
      saveAnswer(q.id,{type:"gesloten",response:collect(),checked:false});
      setClosedFeedback(q,card);updateCheckButton(q,card);updateModelButton(q,card);updateProgress();updateDotStates();
     })));
