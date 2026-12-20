@@ -1458,6 +1458,7 @@ class ImageBasedAnswerOptionTests(unittest.TestCase):
             "Noteer de onderdelen: 2, 3, 4.": "2-4",
             "Geef bij de stellingen 3 en 4 het oordeel aan.": "3-4",
             "De nummers zijn: 1, 2, en 3.": "1-3",
+            "De nummers zijn: 1, 2 en 3.": "1-3",
             "Schrijf de nummers 7 onder elkaar.": "7-7",
         }
         for text, expected in cases.items():
