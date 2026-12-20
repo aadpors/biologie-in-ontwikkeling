@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "app_version": "0.21.17",
-  "updated_at_utc": "2026-12-20T20:27:50.746+00:00",
-  "event_count_retained": 148,
+  "updated_at_utc": "2026-12-20T20:32:01.781+00:00",
+  "event_count_retained": 149,
   "latest_event": {
-    "timestamp_utc": "2026-12-20T20:27:50.746+00:00",
+    "timestamp_utc": "2026-12-20T20:32:01.781+00:00",
     "app_version": "0.21.17",
     "method": "POST",
-    "stage": "steps",
+    "stage": "snippets",
     "http_status": 200,
-    "duration_ms": 34,
+    "duration_ms": 21484,
     "outcome": "success"
   },
   "error_count_retained": 0,
@@ -29,6 +29,7 @@
     "opgaven_fragments": "complete",
     "opgaven_starts": "complete",
     "relaties": "complete",
+    "snippets": "pending",
     "supplement_fragments": "complete",
     "supplement_starts": "complete",
     "uitwerk_fragments": "complete",
