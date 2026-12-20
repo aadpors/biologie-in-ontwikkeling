@@ -72,8 +72,10 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     await vwoQ4Card.locator('[data-choice-radio][value="C"]').check();
     assert.equal(await q4C.evaluate(option => option.classList.contains("is-correct") || option.classList.contains("is-incorrect")), false,
       "C blijft neutraal voordat de leerling op Kijk na klikt");
-    assert.equal(await q4C.evaluate(option => getComputedStyle(option).backgroundColor), "rgb(243, 245, 242)",
-      "Een geselecteerd maar nog niet nagekeken antwoord heeft een neutrale achtergrond");
+    assert.equal(await q4C.evaluate(option => getComputedStyle(option).backgroundColor), "rgb(232, 234, 236)",
+      "Een geselecteerd maar nog niet nagekeken antwoord heeft een duidelijk neutrale grijze achtergrond");
+    assert.equal(await q4C.locator("input").evaluate(input => getComputedStyle(input).accentColor), "rgb(92, 98, 104)",
+      "Ook het geselecteerde radioknopje blijft grijs in plaats van groen");
     assert.equal(await q4E.evaluate(option => option.classList.contains("is-correct")), false,
       "Het juiste antwoord wordt niet voortijdig verklapt");
     await vwoQ4Card.locator("[data-check-answer]").click();
