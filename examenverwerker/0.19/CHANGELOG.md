@@ -1,3 +1,14 @@
+# Examenverwerker 0.21.18 — afzonderlijke context-vraagkoppeling
+
+## 0.21.18 — contextfragmenten krijgen hun eigen vraagbereik
+
+- Contextfragmenten binnen één contextgroep krijgen niet langer allemaal automatisch hetzelfde volledige vraagbereik.
+- Elk fragment wordt gekoppeld aan de vragen die geometrisch direct na dat fragment beginnen en vóór het volgende contextfragment liggen.
+- Contextfragmenten bewaren daarnaast een expliciete context_group_id en het volledige context_group_question_numbers-bereik. De publicatie kan zo de contextgroep als geheel behouden, maar elk afzonderlijk contextfragment alleen tonen bij de bijbehorende vragen.
+- De datasetbuilder gebruikt deze expliciete contextgroepmetadata voor het groeperen en behoudt de fragment-specifieke vraagkoppeling; oudere dossiers zonder metadata blijven via de bestaande overlapmethode compatibel totdat ze opnieuw zijn gepubliceerd.
+- Voeg regressietests toe voor meerdere contextfragmenten in één contextgroep, afzonderlijke vraagbereiken en behoud van het volledige groepsbereik.
+- Applicatieversie verhoogd naar 0.21.18.
+
 # Examenverwerker 0.21.17 — diagnostiek per examen
 
 ## 0.21.17 — automatische logging van review- en API-uitkomsten
