@@ -772,7 +772,7 @@ window.BioScopeExam={
  renderQuestion:(question,index)=>renderQuestion(question,index),
  bindQuestionControls:(group)=>bindQuestionControls(group),
  isQuestionAnswered:(question)=>questionAnswered(question),
- getFilteredGroups:()=>state.filteredGroups.map(group=>({id:group.id,examId:group.examId,title:group.context.title,contextFragmentCount:(group.context.fragments||[]).length,questionIds:group.questions.map(q=>q.id),questionNumbers:group.questions.map(q=>q.number),questionImageCounts:group.questions.map(q=>(q.questionImages||[]).length),types:group.questions.map(q=>q.interactionType),themes:group.questions.map(q=>q.classification.theme),concepts:group.questions.map(q=>q.classification.concept),sourcePages:group.context.source_pages||[]}))
+ getFilteredGroups:()=>state.filteredGroups.map(group=>({id:group.id,examId:group.examId,title:group.context.title,contextFragmentCount:(group.context.fragments||[]).length,contextFragments:(group.context.fragments||[]).map(fragment=>({id:fragment.id,questionNumbers:fragment.questionNumbers||[]})),questionIds:group.questions.map(q=>q.id),questionNumbers:group.questions.map(q=>q.number),questionImageCounts:group.questions.map(q=>(q.questionImages||[]).length),types:group.questions.map(q=>q.interactionType),themes:group.questions.map(q=>q.classification.theme),concepts:group.questions.map(q=>q.classification.concept),sourcePages:group.context.source_pages||[]}))
 };
 supabase.auth.onAuthStateChange((event)=>{
  if(event!=="SIGNED_OUT"||!learnerSession)return;
