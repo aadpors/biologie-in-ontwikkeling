@@ -226,6 +226,72 @@ class StorageTests(unittest.TestCase):
             self.assertIsNotNone(baseline)
             self.assertEqual(json.loads(baseline["evidence_json"]), approved)
 
+    def test_recover_reopened_step_when_evidence_is_identical_to_approval(self):
+        """Een ongewijzigde heropende vraagstartstap wordt veilig hersteld."""
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Store(Path(tmp))
+            store.create_exam("012345abcdef", "Biologie vwo 2026 tv2", [])
+            approved = {
+                "candidates": [
+                    {"id":"p1-q1", "question_number":1, "accepted":True},
+                    {"id":"p2-q2", "question_number":2, "accepted":True},
+                ],
+                "document_sha256":"a" * 64,
+            }
+            downstream = {"stitched_selections":[{"question_number":1,"top":100,"bottom":300}]}
+            store.complete_step("012345abcdef", "cv_starts", approved)
+            store.complete_step("012345abcdef", "cv_fragments", downstream)
+
+            store.reopen_step("012345abcdef", "cv_starts", approved)
+
+            self.assertTrue(store.restore_step_if_unchanged("012345abcdef", "cv_starts"))
+            exam = store.get_exam("012345abcdef")
+            self.assertEqual(exam["steps"]["cv_starts"]["status"], "complete")
+            self.assertEqual(exam["steps"]["cv_starts"]["evidence"], approved)
+            self.assertEqual(exam["steps"]["cv_fragments"]["status"], "complete")
+            self.assertIsNone(store.get_step_reopen_baseline("012345abcdef", "cv_starts"))
+            self.assertFalse(store.restore_step_if_unchanged("012345abcdef", "cv_starts"))
+
+    def test_do_not_recover_reopened_step_when_question_starts_changed(self):
+        """Een gewijzigde kandidaat houdt de stap open voor nieuwe goedkeuring."""
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Store(Path(tmp))
+            store.create_exam("012345abcdef", "Biologie vwo 2026 tv2", [])
+            approved = {
+                "candidates":[{"id":"p1-q1","question_number":1,"accepted":True}],
+                "document_sha256":"b" * 64,
+            }
+            changed = {
+                "candidates":[{"id":"p1-q1","question_number":2,"accepted":True}],
+                "document_sha256":"b" * 64,
+            }
+            store.complete_step("012345abcdef", "cv_starts", approved)
+            store.reopen_step("012345abcdef", "cv_starts", approved)
+            store.save_step_draft("012345abcdef", "cv_starts", changed)
+
+            self.assertFalse(store.restore_step_if_unchanged("012345abcdef", "cv_starts"))
+            exam = store.get_exam("012345abcdef")
+            self.assertEqual(exam["steps"]["cv_starts"]["status"], "pending")
+            self.assertEqual(exam["steps"]["cv_starts"]["evidence"], changed)
+            self.assertEqual(
+                store.get_step_reopen_baseline("012345abcdef", "cv_starts"),
+                approved,
+            )
+
+    def test_do_not_recover_pending_step_without_approved_baseline(self):
+        """Een concept zonder bekende goedgekeurde nulmeting blijft pending."""
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Store(Path(tmp))
+            store.create_exam("012345abcdef", "Biologie vwo 2026 tv2", [])
+            draft = {"candidates":[{"id":"p1-q1","question_number":1,"accepted":True}]}
+            store.save_step_draft("012345abcdef", "cv_starts", draft)
+
+            self.assertFalse(store.restore_step_if_unchanged("012345abcdef", "cv_starts"))
+            self.assertEqual(
+                store.get_exam("012345abcdef")["steps"]["cv_starts"]["status"],
+                "pending",
+            )
+
     def test_reopened_metadata_compares_against_approved_values(self):
         """Metadata wordt alleen als gewijzigd gezien als de bevestigde waarden afwijken."""
         with tempfile.TemporaryDirectory() as tmp:
