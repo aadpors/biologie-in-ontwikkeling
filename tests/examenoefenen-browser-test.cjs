@@ -233,6 +233,11 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       images.map(image => ({
         frameWidth: image.closest("[data-snippet-viewport]")?.clientWidth || 0,
         imageWidth: image.getBoundingClientRect().width,
+        styleWidth: image.style.width,
+        styleMaxWidth: image.style.maxWidth,
+        linkWidth: image.closest(".fragment-image-link")?.getBoundingClientRect().width || null,
+        linkStyleWidth: image.closest(".fragment-image-link")?.style.width || "",
+        sessionZoom: sessionStorage.getItem("bioscopeExamSnippetZoomV1"),
         loaded: image.complete && image.naturalWidth > 0
       })).filter(item => item.loaded && item.frameWidth > 0)
     );
