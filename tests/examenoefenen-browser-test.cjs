@@ -109,7 +109,7 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
       .filter(question => Object.entries(filters).every(([key, value]) => {
         if (key === "level" || key === "questionType") return question[key === "questionType" ? "interactionType" : key] === value;
         if (key === "year" || key === "period") return String(question[key]) === String(value);
-        if (key === "theme") return question.classification?.theme === value;
+        if (key === "theme") return value === "__unclassified__" ? question.classification?.status !== "classified" || !question.classification?.theme : question.classification?.theme === value;
         if (key === "concept") return question.classification?.concept === value;
         return true;
       }))
@@ -134,6 +134,12 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     await page.locator("#concept").selectOption(themedQuestion.classification.concept);
     await assertFilteredQuestionIds(expectedFor({theme:themedQuestion.classification.theme,concept:themedQuestion.classification.concept}),
       "Conceptfilter moet in combinatie met thema verder beperken");
+    if (sourceDataset.questions.some(question => question.classification?.status !== "classified" || !question.classification?.theme)) {
+      await page.locator("#resetFilters").click();
+      await page.locator("#theme").selectOption("__unclassified__");
+      await assertFilteredQuestionIds(expectedFor({theme:"__unclassified__"}),
+        "Filter voor niet-ingedeelde vragen moet ook expliciete no-direct-match-vragen bevatten");
+    }
     await page.locator("#resetFilters").click();
     const searchTarget="vwo-2023-t1-q17";
     await page.locator("#search").fill(searchTarget);
