@@ -1201,7 +1201,7 @@ async def log_api_request_duration(request: Request, call_next):
         and path.startswith("/api/exams/")
     )
     diagnostic_saved = False
-    if persisted_exam_change:
+    if persisted_exam_change and request.method != "DELETE":
         match = re.match(r"^/api/exams/([a-fA-F0-9]{12,32})(?:/([^/]+))?", path)
         if match:
             try:
