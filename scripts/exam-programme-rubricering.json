@@ -130,6 +130,15 @@
       "period": 2,
       "question_count": 39,
       "review_status": "ai_reviewed"
+    },
+    {
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "exam_id": "vwo-2021-t1",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_count": 39,
+      "review_status": "ai_reviewed"
     }
   ],
   "questions": [
@@ -22280,6 +22289,1694 @@
       },
       "reviewed": true,
       "review_status": "ai_reviewed"
+    },
+    {
+      "id": "vwo-2021-t1-q01",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 1,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.6 Transport",
+        "rationale": "De vraag koppelt een stolsel in de linkerboezem aan een herseninfarct en richt zich op transport van bloed en de gevolgen van een verstopping."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+        "subdomain_code": "B4",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag koppelt een stolsel in de linkerboezem aan een herseninfarct en richt zich op transport van bloed en de gevolgen van een verstopping."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-01-231b2883500f.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-01.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 1,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 1,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q02",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 2,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.1 Orgaan",
+        "rationale": "De vraag onderzoekt de werking van de hartkleppen tijdens opeenvolgende fasen van de hartcyclus."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag onderzoekt de werking van de hartkleppen tijdens opeenvolgende fasen van de hartcyclus."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-02-60cfdb0410aa.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-02.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 2,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 2,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q03",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 3,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.1 Orgaan",
+        "rationale": "De vraag verklaart de werking van het geleidingssysteem van het hart en de rol van de AV-knoop bij het behouden van de pompfunctie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag verklaart de werking van het geleidingssysteem van het hart en de rol van de AV-knoop bij het behouden van de pompfunctie."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-03-fb82b0c22d7a.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-02.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 3,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 3,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q04",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 4,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M4",
+        "endterm_label": "M4 · Moleculaire en cellulaire interactie",
+        "concept_code": "M4.1 Genregulatie",
+        "rationale": "De vraag onderzoekt hoe willekeurige inbouw van een transgen de expressie van andere genen of de eiwitproductie in een hartspiercel kan verstoren."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET9",
+        "endterm_label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag onderzoekt hoe willekeurige inbouw van een transgen de expressie van andere genen of de eiwitproductie in een hartspiercel kan verstoren."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-04-40241ddcbdb2.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-03.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 4,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 4,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q05",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 5,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.1 Homeostase",
+        "rationale": "De vraag selecteert sensoren die een pacemaker kunnen aansturen en gaat over de bewaking en regeling van de hartfunctie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag selecteert sensoren die een pacemaker kunnen aansturen en gaat over de bewaking en regeling van de hartfunctie."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-05-f9479d2862f1.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-03.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-04.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 5,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 5,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q06",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 6,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.1 Homeostase",
+        "rationale": "De vraag vergelijkt instellingen van een defibrillator en pacemaker om een hartritme te herstellen of te ondersteunen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag vergelijkt instellingen van een defibrillator en pacemaker om een hartritme te herstellen of te ondersteunen."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-06-bae4842a189f.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-03.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-04.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 6,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 6,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q07",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 7,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "De vraag verbindt snelle groei van vislarven met een grotere overlevingskans binnen een populatie en haar leefomgeving."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET6",
+        "endterm_label": "ET6 · De leerling toont inzicht in hoe ecosystemen kunnen veranderen in de tijd. (B2 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B2",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag verbindt snelle groei van vislarven met een grotere overlevingskans binnen een populatie en haar leefomgeving."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-07-8b1840c5cf76.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-05.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 7,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 7,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q08",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 8,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "A7",
+        "endterm_label": "A7 · Modelvorming",
+        "concept_code": "Modelvorming",
+        "rationale": "De vraag vraagt een voorspelling uit een computermodel over de wachttijd van een vis bij een migratierivier."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET37",
+        "endterm_label": "ET37 · De leerling gebruikt natuurwetenschappelijke modellen en past ze aan. (E2 · Werkwijzen)",
+        "subdomain_code": "E2",
+        "subdomain": "Werkwijzen",
+        "rationale": "De vraag vraagt een voorspelling uit een computermodel over de wachttijd van een vis bij een migratierivier."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-08-7821b65cd4cd.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-06.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-07.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 8,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 8,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q09",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 9,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.5 Uitscheiding",
+        "rationale": "De vraag gaat over nierfunctie bij trekvissen en het handhaven van de samenstelling en pH van het inwendig milieu."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET10",
+        "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+        "subdomain_code": "B4",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag gaat over nierfunctie bij trekvissen en het handhaven van de samenstelling en pH van het inwendig milieu."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-09-4fa0ef7e8e01.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-08.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 9,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 9,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q10",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 10,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.1 Homeostase",
+        "rationale": "De vraag vergelijkt glomeruli en de permeabiliteit van verzamelbuisjes bij zoetwatervissen en behandelt osmoregulatie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET10",
+        "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+        "subdomain_code": "B4",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag vergelijkt glomeruli en de permeabiliteit van verzamelbuisjes bij zoetwatervissen en behandelt osmoregulatie."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-10-d0449a559c49.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-08.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 10,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 10,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q11",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 11,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.2 Transport",
+        "rationale": "De vraag verklaart het transport van chloride-ionen door MR-alfa-cellen en onderscheidt direct van indirect energiegebruik."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET10",
+        "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+        "subdomain_code": "B4",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag verklaart het transport van chloride-ionen door MR-alfa-cellen en onderscheidt direct van indirect energiegebruik."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-11-074f6024a5e2.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-09.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 11,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 11,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q12",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 12,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "De vraag relateert de grote hoeveelheid mitochondriën in MR-cellen aan hun energiebehoefte voor actief ionentransport."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag relateert de grote hoeveelheid mitochondriën in MR-cellen aan hun energiebehoefte voor actief ionentransport."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-12-907d5a3efe4e.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-09.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 12,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 12,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q13",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 13,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.2 Transport",
+        "rationale": "De vraag verklaart hoe microvilli het membraanoppervlak vergroten en daarmee het ionentransport door MR-bètacellen ondersteunen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET10",
+        "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+        "subdomain_code": "B4",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag verklaart hoe microvilli het membraanoppervlak vergroten en daarmee het ionentransport door MR-bètacellen ondersteunen."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-13-f40615a2d355.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-09.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 13,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 13,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q14",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 14,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.1 Homeostase",
+        "rationale": "De vraag behandelt korte- en langetermijnreacties van het zouttransport op veranderingen in de zoutconcentratie van het water."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag behandelt korte- en langetermijnreacties van het zouttransport op veranderingen in de zoutconcentratie van het water."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-14-155a4aeac35c.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-06.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-08.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-09.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 14,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 14,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q15",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 15,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "P3",
+        "endterm_label": "P3 · Interactie in ecosystemen",
+        "concept_code": "P3.2 Duurzame ontwikkeling",
+        "rationale": "De vraag vergelijkt een vismigratierivier met sluizen als menselijke ingreep in de leefomgeving en migratiemogelijkheden van vissen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET30",
+        "endterm_label": "ET30 · De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met natuur. (D1 · Vraagstukken)",
+        "subdomain_code": "D1",
+        "subdomain": "Vraagstukken",
+        "rationale": "De vraag vergelijkt een vismigratierivier met sluizen als menselijke ingreep in de leefomgeving en migratiemogelijkheden van vissen."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-15-5fe2259402f3.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-05.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-06.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 15,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 15,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q16",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 16,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "De vraag verklaart de hogere enzymactiviteit van yoghurtbacteriën door de samenwerking tussen bacteriesoorten bij de afbraak van melkeiwitten."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag verklaart de hogere enzymactiviteit van yoghurtbacteriën door de samenwerking tussen bacteriesoorten bij de afbraak van melkeiwitten."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-16-fb28b562bf61.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-10.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-11.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 16,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 16,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q17",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 17,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.4 Vertering",
+        "rationale": "De vraag verklaart waarom voedingsstoffen uit yoghurt sneller kunnen worden opgenomen doordat melkeiwitten al gedeeltelijk zijn afgebroken."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET10",
+        "endterm_label": "ET10 · De leerling toont inzicht in de relatie tussen de uitwisseling van stoffen en het functioneren van een organisme. (B4 · Cellen en meercellige organismen)",
+        "subdomain_code": "B4",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag verklaart waarom voedingsstoffen uit yoghurt sneller kunnen worden opgenomen doordat melkeiwitten al gedeeltelijk zijn afgebroken."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-17-070007369e48.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-10.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-11.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 17,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 17,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q18",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 18,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M1",
+        "endterm_label": "M1 · Eiwitsynthese",
+        "concept_code": "M1.1 DNA",
+        "rationale": "De vraag gaat over de vermenigvuldiging van bacteriofagen en het gebruik van DNA- of RNA-polymerase van de gastheerbacterie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET12",
+        "endterm_label": "ET12 · De leerling toont inzicht in reproductie van virussen en organismen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag gaat over de vermenigvuldiging van bacteriofagen en het gebruik van DNA- of RNA-polymerase van de gastheerbacterie."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-18-45b585c10689.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-10.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-12.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 18,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 18,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q19",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 19,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O3",
+        "endterm_label": "O3 · Afweer van het organisme",
+        "concept_code": "O3.1 Afweer",
+        "rationale": "De vraag vergelijkt moleculaire herkenning door bacteriële restrictie-enzymen met herkenning tijdens de immunologische afweer bij mensen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET16",
+        "endterm_label": "ET16 · De leerling toont inzicht in de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B7 · Reageren op veranderingen)",
+        "subdomain_code": "B7",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De vraag vergelijkt moleculaire herkenning door bacteriële restrictie-enzymen met herkenning tijdens de immunologische afweer bij mensen."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-19-318fe9c21a13.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-10.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-12.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 19,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 19,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q20",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 20,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M1",
+        "endterm_label": "M1 · Eiwitsynthese",
+        "concept_code": "M1.2 Eiwitsynthese",
+        "rationale": "De vraag onderscheidt transcriptie en translatie die nodig zijn voor de vorming van onderdelen van het CRISPR-Cas-afweersysteem."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET9",
+        "endterm_label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag onderscheidt transcriptie en translatie die nodig zijn voor de vorming van onderdelen van het CRISPR-Cas-afweersysteem."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-20-1f3a10f0b270.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-10.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-12.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-13.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-14.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 20,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 20,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q21",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 21,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "P4",
+        "endterm_label": "P4 · Soortvorming",
+        "concept_code": "P4.3 Selectie",
+        "rationale": "De vraag verklaart co-evolutie van bacteriën en fagen vanuit selectiedruk en het overblijven van resistente varianten."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET15",
+        "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag verklaart co-evolutie van bacteriën en fagen vanuit selectiedruk en het overblijven van resistente varianten."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-21-0633b9e74f75.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-10.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-12.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-13.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-14.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 21,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 21,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q22",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 22,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M1",
+        "endterm_label": "M1 · Eiwitsynthese",
+        "concept_code": "M1.1 DNA",
+        "rationale": "De vraag identificeert onderdelen van CRISPR-DNA, spacers, bacterieel chromosoom en plasmide."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag identificeert onderdelen van CRISPR-DNA, spacers, bacterieel chromosoom en plasmide."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-22-c50b510e52dc.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-10.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-12.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-13.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-14.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-15.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 22,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 22,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q23",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 23,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M8",
+        "endterm_label": "M8 · Selectie",
+        "concept_code": "M8.3 Recombinatie",
+        "rationale": "De vraag vergelijkt verwerving van spacers, horizontale genoverdracht en recombinant-DNA als routes naar bescherming tegen meerdere fagen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET15",
+        "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag vergelijkt verwerving van spacers, horizontale genoverdracht en recombinant-DNA als routes naar bescherming tegen meerdere fagen."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-23-c0431550c161.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-10.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-12.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-13.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-14.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-15.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 23,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 23,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q24",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 24,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M7",
+        "endterm_label": "M7 · Reproductie van het organisme",
+        "concept_code": "M7.1 Erfelijke eigenschap",
+        "rationale": "De vraag verklaart de genetische gelijkheid van aardappelen uit pootaardappels en benoemt milieu-invloeden of mutaties als oorzaak van verschillen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag verklaart de genetische gelijkheid van aardappelen uit pootaardappels en benoemt milieu-invloeden of mutaties als oorzaak van verschillen."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-24-bfbdeb45dc9a.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-16.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 24,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 24,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q25",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 25,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.4 Vertering",
+        "rationale": "De vraag berekent de inname van solanine via aardappels en beoordeelt het risico op vergiftiging voor de menselijke gezondheid."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET28",
+        "endterm_label": "ET28 · De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met gezondheid. (D1 · Vraagstukken)",
+        "subdomain_code": "D1",
+        "subdomain": "Vraagstukken",
+        "rationale": "De vraag berekent de inname van solanine via aardappels en beoordeelt het risico op vergiftiging voor de menselijke gezondheid."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-25-dff60707f686.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-16.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 25,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 25,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q26",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 26,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M7",
+        "endterm_label": "M7 · Reproductie van het organisme",
+        "concept_code": "M7.1 Erfelijke eigenschap",
+        "rationale": "De vraag bepaalt het aantal mogelijke genotypen bij een eigenschap met twee allelen in tetraploïde aardappelplanten."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag bepaalt het aantal mogelijke genotypen bij een eigenschap met twee allelen in tetraploïde aardappelplanten."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-26-477b8d983a52.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-16.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-17.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 26,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 26,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q27",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 27,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M7",
+        "endterm_label": "M7 · Reproductie van het organisme",
+        "concept_code": "M7.1 Erfelijke eigenschap",
+        "rationale": "De vraag berekent gameteverhoudingen en de kans op een erfelijke resistentie-eigenschap bij tetraploïde aardappelplanten."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag berekent gameteverhoudingen en de kans op een erfelijke resistentie-eigenschap bij tetraploïde aardappelplanten."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-27-e8287998d3f1.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-16.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-17.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 27,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 27,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q28",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 28,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "P4",
+        "endterm_label": "P4 · Soortvorming",
+        "concept_code": "P4.3 Selectie",
+        "rationale": "De vraag verklaart het evolutionaire voordeel van kruisbestuiving ten opzichte van zelfbestuiving vanuit genetische variatie en selectie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET15",
+        "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag verklaart het evolutionaire voordeel van kruisbestuiving ten opzichte van zelfbestuiving vanuit genetische variatie en selectie."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-28-7ba38cf136a9.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-16.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-17.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-18.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-19.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 28,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 28,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q29",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 29,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "M7",
+        "endterm_label": "M7 · Reproductie van het organisme",
+        "concept_code": "M7.1 Erfelijke eigenschap",
+        "rationale": "De vraag gebruikt kruisingstabellen om overerving en zelfbestuiving in F1- en F2-generaties te verklaren."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag gebruikt kruisingstabellen om overerving en zelfbestuiving in F1- en F2-generaties te verklaren."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-29-7383d2eda6f4.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-16.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-17.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-18.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-19.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 29,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 29,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q30",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 30,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O9",
+        "endterm_label": "O9 · Reproductie van het organisme",
+        "concept_code": "O9.1 Voortplanting",
+        "rationale": "De vraag vergelijkt vermeerdering met zaad en pootaardappels en richt zich op voortplantingswijzen van planten."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag vergelijkt vermeerdering met zaad en pootaardappels en richt zich op voortplantingswijzen van planten."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-30-af856fa94128.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-16.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 30,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 30,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q31",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 31,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.1 Energiestroom",
+        "rationale": "De vraag maakt onderscheid tussen opbrengst in kilogrammen en productiviteit als vastgelegde energie in een ecosysteem of gewas."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag maakt onderscheid tussen opbrengst in kilogrammen en productiviteit als vastgelegde energie in een ecosysteem of gewas."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-31-eb0e178f7f0c.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-16.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-20.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 31,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 31,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q32",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 32,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "P3",
+        "endterm_label": "P3 · Interactie in ecosystemen",
+        "concept_code": "P3.2 Duurzame ontwikkeling",
+        "rationale": "De vraag verklaart de lagere grondstoffenbehoefte van plantaardige eiwitten aan de hand van energieverlies tussen trofische niveaus en voedselproductie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET29",
+        "endterm_label": "ET29 · De leerling werkt aan vraagstukken over hoe je kunt en wilt omgaan met voedselproductie. (D1 · Vraagstukken)",
+        "subdomain_code": "D1",
+        "subdomain": "Vraagstukken",
+        "rationale": "De vraag verklaart de lagere grondstoffenbehoefte van plantaardige eiwitten aan de hand van energieverlies tussen trofische niveaus en voedselproductie."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-32-f67ea2ef51d4.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-16.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 32,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 32,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q33",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 33,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "P3",
+        "endterm_label": "P3 · Interactie in ecosystemen",
+        "concept_code": "P3.1 Voedselrelatie",
+        "rationale": "De vraag verklaart verschillen in overdracht van de Lymebacterie via larven, nimfen en volwassen teken en de relatie tussen parasiet en gastheer."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag verklaart verschillen in overdracht van de Lymebacterie via larven, nimfen en volwassen teken en de relatie tussen parasiet en gastheer."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-33-94944ea044c4.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-21.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-22.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 33,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 33,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q34",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 34,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O9",
+        "endterm_label": "O9 · Reproductie van het organisme",
+        "concept_code": "O9.1 Voortplanting",
+        "rationale": "De vraag verklaart het verschil in bloedzuiggedrag tussen volwassen vrouwtjes- en mannetjesteken vanuit de eiproductie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B6 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B6",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De vraag verklaart het verschil in bloedzuiggedrag tussen volwassen vrouwtjes- en mannetjesteken vanuit de eiproductie."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-34-4a0cbcc6ef57.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-21.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 34,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 34,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q35",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 35,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O3",
+        "endterm_label": "O3 · Afweer van het organisme",
+        "concept_code": "O3.1 Afweer",
+        "rationale": "De vraag beoordeelt welke onderdelen van de afweer direct na het binnendringen van een teek worden geactiveerd."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET16",
+        "endterm_label": "ET16 · De leerling toont inzicht in de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B7 · Reageren op veranderingen)",
+        "subdomain_code": "B7",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De vraag beoordeelt welke onderdelen van de afweer direct na het binnendringen van een teek worden geactiveerd."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-35-05e43d10b571.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-21.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-22.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 35,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 35,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q36",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 36,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O3",
+        "endterm_label": "O3 · Afweer van het organisme",
+        "concept_code": "O3.1 Afweer",
+        "rationale": "De vraag herkent afweercellen die een rol spelen bij het opwekken van een immuunrespons en door speekseleiwitten van teken worden beïnvloed."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET16",
+        "endterm_label": "ET16 · De leerling toont inzicht in de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B7 · Reageren op veranderingen)",
+        "subdomain_code": "B7",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De vraag herkent afweercellen die een rol spelen bij het opwekken van een immuunrespons en door speekseleiwitten van teken worden beïnvloed."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-36-6a291c69d4ea.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-21.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-22.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 36,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 36,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q37",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 37,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "O3",
+        "endterm_label": "O3 · Afweer van het organisme",
+        "concept_code": "O3.1 Afweer",
+        "rationale": "De vraag vergelijkt directe detectie van ziekteverwekkers met indirecte detectie via antistoffen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET16",
+        "endterm_label": "ET16 · De leerling toont inzicht in de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B7 · Reageren op veranderingen)",
+        "subdomain_code": "B7",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De vraag vergelijkt directe detectie van ziekteverwekkers met indirecte detectie via antistoffen."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-37-b7f43deea9a1.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-21.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-22.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 37,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 37,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q38",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 38,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "P3",
+        "endterm_label": "P3 · Interactie in ecosystemen",
+        "concept_code": "P3.1 Voedselrelatie",
+        "rationale": "De vraag behandelt mutualisme en een tweede ecologische relatie tussen nematoden en bacteriën."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag behandelt mutualisme en een tweede ecologische relatie tussen nematoden en bacteriën."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-38-93d6c597ce58.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-21.png",
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-22.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 38,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 38,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
+    },
+    {
+      "id": "vwo-2021-t1-q39",
+      "exam_key": "f0a2f11e42b6c02f96bc",
+      "level": "vwo",
+      "year": 2021,
+      "period": 1,
+      "question_number": 39,
+      "current": {
+        "framework_id": "vwo-current-ce-2027",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "De vraag bespreekt biologische bestrijding met lokschapen als maatregel om de tekenpopulatie in een gebied te verkleinen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-vwo-concept-v2",
+        "endterm_id": "ET6",
+        "endterm_label": "ET6 · De leerling toont inzicht in hoe ecosystemen kunnen veranderen in de tijd. (B2 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B2",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "De vraag bespreekt biologische bestrijding met lokschapen als maatregel om de tekenpopulatie in een gebied te verkleinen."
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed",
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/opgaven_fragments/selected-question-39-0d79d38d803f.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/f0a2f11e42b6c02f96bc/derived/contexts/selected-context-21.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 39,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 39,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      }
     }
   ]
 }
