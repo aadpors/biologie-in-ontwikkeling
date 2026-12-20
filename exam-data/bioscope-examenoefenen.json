@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "dataVersion": "2026-12-20-78e260d-closed-grading-1",
+  "dataVersion": "2026-12-20-78e260d-closed-grading-2",
   "source": {
     "repository": "aadpors/biologie-in-ontwikkeling",
     "branch": "bouw/examenverwerker-0.19-voorzichtig",
@@ -11327,7 +11327,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "havo-2023-t1-q37",
@@ -11680,7 +11680,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "havo-2023-t1-q44",
@@ -11736,7 +11736,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "havo-2023-t1-q45",
@@ -13029,7 +13029,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "havo-2023-t2-q22",
@@ -14012,7 +14012,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "havo-2023-t2-q41",
@@ -28787,7 +28787,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "vwo-2021-t2-q05",
@@ -28929,7 +28929,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "vwo-2021-t2-q08",
@@ -29069,7 +29069,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "vwo-2021-t2-q11",
@@ -30101,7 +30101,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "vwo-2021-t2-q33",
@@ -30400,7 +30400,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "vwo-2021-t2-q39",
@@ -30455,7 +30455,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "vwo-2023-t1-q01",
@@ -30708,7 +30708,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "vwo-2023-t1-q06",
@@ -30917,7 +30917,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "vwo-2023-t1-q10",
@@ -30973,7 +30973,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "vwo-2023-t1-q11",
@@ -31290,7 +31290,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "vwo-2023-t1-q17",
@@ -31940,7 +31940,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "vwo-2023-t1-q30",
@@ -32143,7 +32143,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "vwo-2023-t1-q34",
@@ -32610,7 +32610,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "vwo-2023-t2-q04",
@@ -32787,7 +32787,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "vwo-2023-t2-q07",
@@ -32843,7 +32843,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "vwo-2023-t2-q08",
@@ -33726,7 +33726,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "vwo-2023-t2-q26",
@@ -33956,7 +33956,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "vwo-2023-t2-q30",
@@ -34297,7 +34297,7 @@
         2
       ],
       "closedAnswerKeySource": "official-cv-answer-text",
-      "closedAnswerScoreSource": "standard-pattern-verified-against-legacy-keys"
+      "closedAnswerScoreSource": "official-cv-snippet-reviewed"
     },
     {
       "id": "vwo-2023-t2-q36",
@@ -46908,5 +46908,5 @@
       ]
     }
   ],
-  "gradingVersion": "closed-mcq-check-v1"
+  "gradingVersion": "closed-mcq-check-v2"
 }
