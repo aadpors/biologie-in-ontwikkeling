@@ -128410,6 +128410,345 @@
             "reviewed": true
           }
         },
+        "snippets": {
+          "status": "complete",
+          "evidence": {
+            "contexts": [
+              {
+                "id": "auto-context-before-p2-q1",
+                "title": "Gevaarlijk afslankmiddel",
+                "from_question": 1,
+                "to_question": 9,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p3-q5",
+                "title": "Gevaarlijk afslankmiddel",
+                "from_question": 5,
+                "to_question": 9,
+                "reviewed": true
+              },
+              {
+                "id": "fragment-1797782622031-59",
+                "title": "Gevaarlijk afslankmiddel",
+                "from_question": 6,
+                "to_question": 9,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p4-q7",
+                "title": "Gevaarlijk afslankmiddel",
+                "from_question": 7,
+                "to_question": 9,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p5-q10",
+                "title": "Zeegrasherstel in de Waddenzee",
+                "from_question": 10,
+                "to_question": 14,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p6-q11",
+                "title": "Zeegrasherstel in de Waddenzee",
+                "from_question": 11,
+                "to_question": 14,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-between-p6-12-13",
+                "title": "Zeegrasherstel in de Waddenzee",
+                "from_question": 13,
+                "to_question": 13,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p7-q14",
+                "title": "Zeegrasherstel in de Waddenzee",
+                "from_question": 14,
+                "to_question": 14,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p8-q15",
+                "title": "Tijgermuggen",
+                "from_question": 15,
+                "to_question": 20,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-between-p9-16-17",
+                "title": "Tijgermuggen",
+                "from_question": 17,
+                "to_question": 18,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p10-q19",
+                "title": "Tijgermuggen",
+                "from_question": 19,
+                "to_question": 19,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-between-p10-19-20",
+                "title": "Tijgermuggen",
+                "from_question": 20,
+                "to_question": 20,
+                "reviewed": true
+              },
+              {
+                "id": "fragment-1797789780559-60",
+                "title": "Evolutie van de menstruatie",
+                "from_question": 21,
+                "to_question": 28,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p12-q21",
+                "title": "Evolutie van de menstruatie",
+                "from_question": 21,
+                "to_question": 23,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p13-q22",
+                "title": "Evolutie van de menstruatie",
+                "from_question": 22,
+                "to_question": 23,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-between-p13-23-24",
+                "title": "Evolutie van de menstruatie",
+                "from_question": 24,
+                "to_question": 25,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p14-q26",
+                "title": "Evolutie van de menstruatie",
+                "from_question": 26,
+                "to_question": 27,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p15-q29",
+                "title": "Lachgas, geen onschuldige partydrug",
+                "from_question": 29,
+                "to_question": 39,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p17-q33",
+                "title": "Lachgas, geen onschuldige partydrug",
+                "from_question": 33,
+                "to_question": 39,
+                "reviewed": true
+              },
+              {
+                "id": "fragment-1797789889552-59",
+                "title": "Lachgas, geen onschuldige partydrug",
+                "from_question": 35,
+                "to_question": 36,
+                "reviewed": true
+              },
+              {
+                "id": "auto-context-before-p19-q37",
+                "title": "Lachgas, geen onschuldige partydrug",
+                "from_question": 37,
+                "to_question": 39,
+                "reviewed": true
+              },
+              {
+                "id": "fragment-1797791954461-60",
+                "title": "Lachgas, geen onschuldige partydrug",
+                "from_question": 37,
+                "to_question": 39,
+                "reviewed": true
+              }
+            ],
+            "reviewed_count": 22,
+            "reviewed_all_contexts": true,
+            "confirmed_no_contexts": false,
+            "reviewed_question_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39
+            ],
+            "expected_question_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39
+            ],
+            "reviewed_all_questions": true,
+            "reviewed_uitwerk_numbers": [
+              5
+            ],
+            "expected_uitwerk_numbers": [
+              5
+            ],
+            "reviewed_all_uitwerk": true,
+            "reviewed_cv_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39
+            ],
+            "expected_cv_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39
+            ],
+            "reviewed_all_cv": true,
+            "document_sha256": "c865af2de4d2decbeba511b0fbc057d5677a5857b30a15a36e77f598a6b60e1b",
+            "reviewed": true
+          }
+        },
         "supplement_fragments": {
           "status": "complete",
           "evidence": {
@@ -128650,7 +128989,7 @@
           }
         }
       },
-      "reviewed_step_count": 13,
+      "reviewed_step_count": 14,
       "reviewed_steps": [
         "antwoorden",
         "cv_aanvulling",
@@ -128661,6 +129000,7 @@
         "opgaven_fragments",
         "opgaven_starts",
         "relaties",
+        "snippets",
         "supplement_fragments",
         "supplement_starts",
         "uitwerk_fragments",
