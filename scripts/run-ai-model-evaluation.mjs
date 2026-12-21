@@ -8,7 +8,7 @@ const REQUIRED_CONFIRMATION = "RUN_WITH_DISPOSABLE_TEST_LEARNER";
 const EVALUATION_ORIGIN = "https://bioscope-ai-evaluation.invalid";
 const MINIMUM_SAFE_SPACING_MS = 10_000;
 
-function readConfiguration() {
+export function readConfiguration() {
   const endpoint = String(process.env.BIOSCOPE_AI_EVAL_ENDPOINT || "").trim().replace(/\/+$/, "");
   const accessToken = String(process.env.BIOSCOPE_AI_EVAL_ACCESS_TOKEN || "").trim();
   const runnerSecret = String(process.env.BIOSCOPE_AI_EVAL_RUNNER_SECRET || "").trim();
