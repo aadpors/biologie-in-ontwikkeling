@@ -35,8 +35,8 @@ function createFixture({ modelAnswer = { status: "ok", answer: "Kijk eerst naar 
     [questionUrl, Buffer.from("validated question PNG bytes")]
   ]);
   const images = [
-    { kind: "context", alt: "Context bij de examenvraag", url: contextUrl, sha256: sha256(imageBytes.get(contextUrl)), contentType: "image/png" },
-    { kind: "question", alt: "De examenvraag", url: questionUrl, sha256: sha256(imageBytes.get(questionUrl)), contentType: "image/png" }
+    { kind: "context", alt: "Context bij de examenvraag", url: contextUrl, sha256: sha256(imageBytes.get(contextUrl)), contentType: "image/png", sizeBytes: imageBytes.get(contextUrl).length },
+    { kind: "question", alt: "De examenvraag", url: questionUrl, sha256: sha256(imageBytes.get(questionUrl)), contentType: "image/png", sizeBytes: imageBytes.get(questionUrl).length }
   ];
   const bundle = {
     schemaVersion: 1,
