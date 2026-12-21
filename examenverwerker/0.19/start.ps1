@@ -32,7 +32,7 @@ if ($LASTEXITCODE -ne 0) {
     throw 'Python 3.12 is na installatie niet beschikbaar via de launcher. Voer "py install 3.12" handmatig uit en start opnieuw.'
 }
 
-# Haal vóór iedere updatecontrole de actuele updater op van de 0.21-releasebranch.
+# Haal vóór iedere updatecontrole de actuele updater op van main. De CI-smoketest gebruikt alleen een tijdelijke branchoverride.
 # Ook bestaande installaties moeten eerst de nieuwe bootstrap krijgen; een oude
 # auto_update.py kan nog naar main wijzen en de programmaversie terugzetten.
 # Download naar een tijdelijk bestand en vervang pas na een geslaagde download.
