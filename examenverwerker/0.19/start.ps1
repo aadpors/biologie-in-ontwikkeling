@@ -34,7 +34,7 @@ if ($LASTEXITCODE -ne 0) {
 
 # Haal vóór iedere updatecontrole de actuele updater op van de main-branch.
 # Ook bestaande installaties moeten eerst de nieuwe bootstrap krijgen; een oude
-# auto_update.py kan nog naar main wijzen en de programmaversie terugzetten.
+# auto_update.py kan nog naar een verouderde ontwikkelbranch verwijzen.
 # Download naar een tijdelijk bestand en vervang pas na een geslaagde download.
 $Updater = Join-Path $PSScriptRoot 'examenverwerker\auto_update.py'
 $UpdaterTemporary = Join-Path $PSScriptRoot 'examenverwerker\auto_update.bootstrap.tmp'
