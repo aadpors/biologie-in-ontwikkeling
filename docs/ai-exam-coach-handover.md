@@ -264,6 +264,7 @@ De tweede learner-browserrun op `8761f2449bb24cb5712df73711bb95f538164d31` faald
 - PR: [#115 — Voeg gecontroleerde AI-examencoach toe aan BioScope](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115).
 - Branch: `feature/ai-exam-coach-20261221`.
 - Laatst volledig gevalideerde product-/testcode-head: `27772c1904f5da37491440c9b0a5c5fb794039d6`.
+- Huidige PR-branch-head: `a90ac14f8a2e0fd5889640d5a9bdf0ff36e5ad97`; dit is een documentatie-/handoverupdate zonder wijzigingen aan productcode of tests. De CI-resultaten hieronder blijven dus van toepassing op de geteste code-head `27772c1`.
 - PR staat open als **draft**. Niet mergen zolang de bronreview en vrijgavegates niet zijn afgerond.
 - `main`, examendata en bestaande leerlinggegevens zijn niet aangepast. De volgende handoverupdate verandert alleen documentatie.
 
@@ -380,33 +381,6 @@ Technische CI-controles zijn niet voldoende voor vrijgave aan leerlingen. Vóór
 - Of de privacywaarschuwing en eventuele toestemmingstekst aansluiten op de uitkomst van deze beoordeling.
 
 Dit is een vrijgavevoorwaarde; deze technische branchwijzigingen vormen geen juridische beoordeling en vervangen die controle niet.
-
-### CI-status op actuele branch-head — 21 december 2026
-
-PR #115 staat nog open als draft op `feature/ai-exam-coach-20261221`, head `27772c1904f5da37491440c9b0a5c5fb794039d6`.
-
-**Validate website — run 4977, ID `50898336782`:**
-- Hoofdjob `validate`: geslaagd. Dit omvat AI-bronbundeltests, benchmarkrunner- en reviewscorertests, Cloudflare Worker-/limiettests en Wrangler dry-runs. De request-body-streamtest en bijgewerkte privacy-/browserassertions zitten in deze head.
-- `learner-account-browser`: geslaagd.
-- `practice-browser`: geslaagd.
-- `homepage-browser`: geslaagd.
-- `admin-browser`: geslaagd.
-- `learner-supabase-local`: geslaagd, inclusief lokale Auth/RLS/Edge Function-controles.
-- De aparte `browser-practical`-job had de Chromium-proef op de reeds gepubliceerde dataset geslaagd; daarna was de checkout van de Examenverwerker-synchronisatiesnapshot nog bezig bij de laatste controle. De daaropvolgende rubriceringscontrole moet nog afronden. De eerder vastgestelde 21/25-dekking blijft een zelfstandige brondata-blokkade indien die opnieuw optreedt.
-
-**Publish reviewed exams — run 287, ID `50898336633`:** volledig geslaagd als pull-request-validatie.
-- De kandidaatbundels zijn opgebouwd en gevalideerd.
-- De website-/datasetcontroles en de Chromium-proef op gepubliceerde vragen en contextgroepen zijn geslaagd.
-- Het uploaden van het kandidaat-reviewartifact is geslaagd.
-- De stap `Commit and publish the validated exam dataset to main` is expliciet overgeslagen wegens het pull-request-event. Er is niets naar `main` gepubliceerd.
-
-Nieuw kandidaatartifact:
-- Naam: `bioscope-ai-exam-bundle-review-candidates`.
-- Artifact ID: `17480930978` (ongeveer 2,0 MB).
-- Beschikbaar tot 4 januari 2027, 21:04:50 UTC.
-- [Open de succesvolle publicatie-/reviewrun](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50898336633).
-
-Het artifact bevat kandidaten voor inhoudelijke review, geen definitief goedgekeurde vragen. Alle acht kandidaten blijven `pending`; alleen de BioScope-docent kan ze na eigen inhoudelijke controle goedkeuren. De modelbenchmark is nog niet gestart.
 
 ### Gratis modelbudget en haalbare leerlingcapaciteit — 21 december 2026
 
