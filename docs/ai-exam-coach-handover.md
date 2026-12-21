@@ -253,6 +253,10 @@ De eerste browserproef op branch-head `d64401ffd019336c54351717c9511b1450825fc8`
 
 Hersteld in de volgende commit: de test controleert q06 nadat het filter naar `open` is geschakeld, en controleert daar dat de incomplete bundel ondanks foutieve manifestmarkeringen geen AI-knop toont. De pending q05-controle blijft onder het meerkeuzefilter staan. De Worker-side regressietests blijven daarnaast directe API-aanroepen voor incomplete/pending bundels weigeren.
 
+### Browserregressietest — open-vraag AI-paneel openen vóór hulpvorm
+
+De tweede learner-browserrun op `8761f2449bb24cb5712df73711bb95f538164d31` faalde op een ontbrekende testactie: de test klikte op de knop `Formuleren` terwijl het vraaggebonden AI-paneel van q01 nog gesloten was. De knop was terecht nog niet bedienbaar. De test opent nu eerst `Vraag AI om hulp`, controleert dat de AI-werkruimte zichtbaar is en test daarna pas de lege invoer en formulering op basis van het eigen leerlingantwoord. Dit is een testcorrectie, geen wijziging aan de leerlinginterface.
+
 ## CI-status
 
 Bij de eerste volledige validatie op de implementatiecommit `4d1cf7d25970b9f154716a1fda5e4a4544e3040b`:

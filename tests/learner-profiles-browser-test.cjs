@@ -340,6 +340,9 @@ export function createClient() {
     await incompleteOpenSourceCard.waitFor({ state: "visible" });
     assert.equal(await incompleteOpenSourceCard.locator("[data-ai-open]").count(), 0,
       "An incomplete open-question bundle must not show the AI helper even if the manifest incorrectly marks it approved.");
+    await openQuestionCard.locator("[data-ai-open]").click();
+    assert.equal(await openQuestionCard.locator("[data-ai-workspace]").isVisible(), true,
+      "Opening the AI helper for an approved open question must reveal its controls.");
     assert.equal(await openQuestionCard.locator('[data-ai-help-type="formulate"]').count(), 1);
     assert.equal(await openQuestionCard.locator('[data-ai-help-type="review"]').count(), 1);
     const requestsBeforeEmptyFormulation = aiRequests.length;
