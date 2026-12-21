@@ -232,7 +232,7 @@ function buildSourceDescription(bundle) {
     "Gesloten antwoordvorm: " + (official.closedAnswerForm || "Niet van toepassing"),
     "Correcte gesloten antwoorden: " + (Array.isArray(official.closedAnswerCorrectOptions) ? official.closedAnswerCorrectOptions.join(" / ") : "Niet van toepassing"),
     "Scoreverdeling gesloten antwoord: " + (Array.isArray(official.closedAnswerScoreMap) ? official.closedAnswerScoreMap.join(", ") : "Niet van toepassing"),
-    "De meegeleverde afbeeldingen bevatten eerst alle contextfragmenten die bij deze vraag horen, in de juiste volgorde, en als laatste het vraagfragment.",
+    "Beeldvolgorde: eerst alle relevante contextfragmenten in de oorspronkelijke volgorde; daarna het vraagfragment; daarna, indien aanwezig, de afbeelding van het officiële correctievoorschrift; als laatste, indien aanwezig, de officiële aanvulling op het correctievoorschrift.",
     "Bronbestanden: " + (Array.isArray(bundle.sources) ? bundle.sources.map(source => source.label + ": " + source.url).join("; ") : "Niet beschikbaar")
   ].join("\n");
 }
