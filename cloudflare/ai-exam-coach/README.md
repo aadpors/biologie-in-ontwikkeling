@@ -29,7 +29,7 @@ The nine cases in `ai-exam-bundles/model-evaluation-cases.json` are source-revie
 - It uses a separate Worker name and the exact hostname `bioscope-ai-exam-coach-eval.<account>.workers.dev`.
 - Its only authentication is the private `BIOSCOPE_EVAL_RUNNER_SECRET` header.
 - It accepts no learner JWT and does not call Supabase Auth, read learner profiles, record AI-use markers, or write progress.
-- It uses one fixed synthetic identity only for the Worker's rate-limit key. This is not a real account or student.
+- It derives a synthetic rate-limit identity from the random session ID for each benchmark run. This is not a real account or student.
 - The allowed origin is the non-real `https://bioscope-ai-evaluation.invalid`; the Worker refuses evaluation mode if this origin is changed.
 - The runner refuses production, arbitrary hosts, custom paths and ports. It also checks the Worker's `evaluationOnly: true` health response and every model response before saving results.
 
