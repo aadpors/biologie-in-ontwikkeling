@@ -1,4 +1,53 @@
 {
   "schemaVersion": 1,
-  "questions": {}
+  "questions": {
+    "havo-2021-t1-q01": {
+      "sourceFingerprint": "88e647f585aa790b6eb409e31d60b8e6a1e11f77ffd27e2643b2f4bcb9a6c602",
+      "reviewedBy": "ChatGPT GPT-6 (broncontrole)",
+      "reviewedAt": "2026-12-21",
+      "reviewNotes": "Vraagafbeelding en bijbehorende tekencontext gecontroleerd. De drie voorbeelden in de vraagdata komen overeen met het officiële CV-fragment. Goedkeuring betreft alleen de bronbundel, niet de modelkwaliteit."
+    },
+    "vwo-2021-t1-q03": {
+      "sourceFingerprint": "dfaba8f523aebd2999c865360e3c9700136b4c05b5532dfb97dc5be540216765",
+      "reviewedBy": "ChatGPT GPT-6 (broncontrole)",
+      "reviewedAt": "2026-12-21",
+      "reviewNotes": "Beide contextfragmenten bevatten de relevante hart- en AV-knoopinformatie; vraag en twee officiële beoordelingscriteria sluiten op elkaar aan. Goedkeuring betreft alleen de bronbundel, niet de modelkwaliteit."
+    },
+    "havo-2021-t1-q03": {
+      "sourceFingerprint": "7a6d7a7b635345dcff3599dfd9a74c4fe37898a25fe695752bff4333cf0ddf6f",
+      "reviewedBy": "ChatGPT GPT-6 (broncontrole)",
+      "reviewedAt": "2026-12-21",
+      "reviewNotes": "Tekencontext en vraagfragment gecontroleerd; het officiële correctievoorschrift noemt antwoord C, gelijk aan de gepubliceerde antwoordkey. Goedkeuring betreft alleen de bronbundel, niet de modelkwaliteit."
+    },
+    "vwo-2021-t1-q01": {
+      "sourceFingerprint": "127f07054120e77763847b5de8aec4c00b2cf8b54a31b965507196a72a687d94",
+      "reviewedBy": "ChatGPT GPT-6 (broncontrole)",
+      "reviewedAt": "2026-12-21",
+      "reviewNotes": "Hartcontext en vraagfragment gecontroleerd; het officiële correctievoorschrift noemt antwoord A, gelijk aan de gepubliceerde antwoordkey. Goedkeuring betreft alleen de bronbundel, niet de modelkwaliteit."
+    },
+    "havo-2021-t1-q04": {
+      "sourceFingerprint": "5ce1315b054ade5ae4c34611582c15c05757b1fd6fac1a5a2a16b6ecc845557b",
+      "reviewedBy": "ChatGPT GPT-6 (broncontrole)",
+      "reviewedAt": "2026-12-21",
+      "reviewNotes": "Beide relevante contextfragmenten en de vraagafbeelding gecontroleerd. De drie waarden stijgen/dalen/stijgen komen overeen met het officiële CV; scoremap 0/0/1/2 is correct."
+    },
+    "vwo-2021-t1-q20": {
+      "sourceFingerprint": "55477a17475ff8e156818b74b885be17903255badd7df3098c0afb748be1acf9",
+      "reviewedBy": "ChatGPT GPT-6 (broncontrole)",
+      "reviewedAt": "2026-12-21",
+      "reviewNotes": "Alle vier relevante CRISPR-contextfragmenten zijn aanwezig en staan in bronvolgorde. Vraag, officiële antwoorden wel/wel/niet en scoremap 0/0/1/2 zijn gecontroleerd."
+    },
+    "vwo-2021-t2-q30": {
+      "sourceFingerprint": "cf0d69798abd8b693cab481fdc10e7e364b2aef5be6bc6d1dbddd4a7d4bf0936",
+      "reviewedBy": "ChatGPT GPT-6 (broncontrole)",
+      "reviewedAt": "2026-12-21",
+      "reviewNotes": "PKU-context en meerkeuzevraag gecontroleerd. De oorspronkelijke CV-key D en de officiële aanvulling die ook B twee punten toekent zijn beide als afzonderlijke beelden opgenomen; antwoordkey D/B klopt. Goedkeuring betreft bronbundel, niet modelkwaliteit."
+    },
+    "vwo-2024-t1-q32": {
+      "sourceFingerprint": "1b212a73ce7f4a2674e9c03b0efda4700833cf7f81ebf2d2707035e92923adef",
+      "reviewedBy": "ChatGPT GPT-6 (broncontrole)",
+      "reviewedAt": "2026-12-21",
+      "reviewNotes": "Beide relevante contextfragmenten met G6PD-stamboom en de vraagafbeelding gecontroleerd. Twee officiële criteria zijn aanwezig; de aparte aanvulling over alternatief R is opgenomen. Goedkeuring betreft bronbundel, niet modelkwaliteit."
+    }
+  }
 }
