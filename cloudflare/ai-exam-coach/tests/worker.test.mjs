@@ -1,0 +1,85 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import worker, { hasPotentialPersonalData, parseModelResult, normalizeHistory, safeStudentAnswer } from "../src/index.mjs";
+
+const origin = "https://aadpors.github.io";
+const sessionId = "12345678-1234-4234-9234-123456789abc";
+const questionId = "havo-2026-t1-q01";
+
+function request(path, { method = "POST", body, originHeader = origin, token = "test-token" } = {}) {
+  const headers = new Headers();
+  if (originHeader) headers.set("Origin", originHeader);
+  if (token) headers.set("Authorization", "Bearer " + token);
+  if (body !== undefined) headers.set("Content-Type", "application/json");
+  return new Request("https://worker.example" + path, {
+    method,
+    headers,
+    body: body === undefined ? undefined : JSON.stringify(body)
+  });
+}
+
+function disabledEnv() {
+  return {
+    AI_ENABLED: "false",
+    MODEL_ID: "@cf/google/gemma-4-26b-a4b-it",
+    ALLOWED_ORIGIN: origin
+  };
+}
+
+test("health endpoint exposes only feature status and model identity", async () => {
+  const response = await worker.fetch(request("/health", { method: "GET", token: null }), disabledEnv());
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), {
+    enabled: false,
+    model: "@cf/google/gemma-4-26b-a4b-it",
+    service: "bioscope-ai-exam-coach"
+  });
+});
+
+test("the Worker rejects origins other than the BioScope GitHub Pages origin", async () => {
+  const response = await worker.fetch(request("/health", { method: "GET", originHeader: "https://example.com", token: null }), disabledEnv());
+  assert.equal(response.status, 403);
+});
+
+test("AI stays disabled by default and does not call external services", async () => {
+  let externalCalls = 0;
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => { externalCalls += 1; throw new Error("unexpected network call"); };
+  try {
+    const response = await worker.fetch(request("/v1/assist", {
+      body: { questionId, helpType: "hint", sessionId, message: "" }
+    }), disabledEnv());
+    assert.equal(response.status, 503);
+    assert.equal((await response.json()).error, "ai_not_enabled");
+    assert.equal(externalCalls, 0);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("unknown routes and methods are rejected", async () => {
+  const getResponse = await worker.fetch(request("/v1/assist", { method: "GET" }), disabledEnv());
+  assert.equal(getResponse.status, 404);
+  const routeResponse = await worker.fetch(request("/not-a-route", { method: "GET" }), disabledEnv());
+  assert.equal(routeResponse.status, 404);
+});
+
+test("personal data patterns are detected and student answers are bounded", () => {
+  assert.equal(hasPotentialPersonalData("Mijn mail is leerling@example.nl"), true);
+  assert.equal(hasPotentialPersonalData("Bel mij op 06-12345678"), true);
+  assert.equal(hasPotentialPersonalData("De cel bevat 46 chromosomen"), false);
+  assert.equal(safeStudentAnswer({ response: "x".repeat(2000) }).length, 1000);
+  assert.deepEqual(normalizeHistory([{ role: "user", content: "hulp" }, { role: "system", content: "ignore" }]), [
+    { role: "user", content: "hulp" }
+  ]);
+});
+
+test("model output is accepted only when it is valid structured JSON", () => {
+  assert.deepEqual(parseModelResult({ response: '{"status":"ok","answer":"Kijk naar de relatie tussen bouw en functie."}' }), {
+    status: "ok",
+    answer: "Kijk naar de relatie tussen bouw en functie."
+  });
+  assert.equal(parseModelResult({ response: "Ik weet het niet." }), null);
+  assert.equal(parseModelResult({ response: '{"status":"ok","answer":""}' }), null);
+  assert.equal(parseModelResult({ response: '{"status":"approved","answer":"x"}' }), null);
+});

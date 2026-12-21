@@ -1,0 +1,111 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { DEFAULT_LIMITS, estimateNeuronReservation, reserveAiUsage } from "../src/limits.mjs";
+
+const user = "a".repeat(64);
+const session = "12345678-1234-4234-9234-123456789abc";
+const question = "havo-2026-t1-q01";
+const now = Date.UTC(2026, 11, 21, 10, 0, 0);
+
+function reserve(globalState, userState, offsetMs = 0, extra = {}) {
+  return reserveAiUsage(globalState, userState, {
+    userHash: user,
+    sessionId: session,
+    questionId: question,
+    estimatedNeurons: 50,
+    ...extra
+  }, now + offsetMs);
+}
+
+test("a request reserves global and learner usage counters", () => {
+  const result = reserve(null, null);
+  assert.equal(result.allowed, true);
+  assert.equal(result.globalState.minuteRequests, 1);
+  assert.equal(result.globalState.estimatedNeurons, 50);
+  assert.equal(result.userState.sessionRequests, 1);
+  assert.equal(result.userState.questionCounts[question], 1);
+});
+
+test("a learner must wait at least ten seconds between successful AI reservations", () => {
+  const first = reserve(null, null);
+  const tooSoon = reserve(first.globalState, first.userState, 9_999);
+  assert.equal(tooSoon.allowed, false);
+  assert.equal(tooSoon.reason, "minimum_interval");
+  assert.equal(tooSoon.retryAfterSeconds, 1);
+  const ready = reserve(first.globalState, first.userState, 10_000);
+  assert.equal(ready.allowed, true);
+});
+
+test("a question is capped at five successful AI reservations per UTC day", () => {
+  let globalState = null;
+  let userState = null;
+  for (let i = 0; i < 5; i++) {
+    const result = reserve(globalState, userState, i * 10_000);
+    assert.equal(result.allowed, true);
+    globalState = result.globalState;
+    userState = result.userState;
+  }
+  const denied = reserve(globalState, userState, 50_000);
+  assert.equal(denied.allowed, false);
+  assert.equal(denied.reason, "question_limit");
+});
+
+test("a session is capped at twenty AI requests", () => {
+  let globalState = null;
+  let userState = null;
+  for (let i = 0; i < DEFAULT_LIMITS.maximumPerSession; i++) {
+    const result = reserve(globalState, userState, i * 10_000, {
+      questionId: `havo-2026-t1-q${String(i + 1).padStart(2, "0")}`
+    });
+    assert.equal(result.allowed, true);
+    globalState = result.globalState;
+    userState = result.userState;
+  }
+  const denied = reserve(globalState, userState, 210_000, {
+    questionId: "havo-2026-t1-q21"
+  });
+  assert.equal(denied.allowed, false);
+  assert.equal(denied.reason, "session_limit");
+});
+
+test("the global per-minute rate and daily neuron budget are enforced", () => {
+  const minuteLimited = reserveAiUsage(
+    { dayKey: "2026-12-21", estimatedNeurons: 0, minuteKey: Math.floor(now / 60_000), minuteRequests: 240 },
+    null,
+    { userHash: user, sessionId: session, questionId: question, estimatedNeurons: 50 },
+    now
+  );
+  assert.equal(minuteLimited.allowed, false);
+  assert.equal(minuteLimited.reason, "global_minute_limit");
+
+  const budgetLimited = reserveAiUsage(
+    { dayKey: "2026-12-21", estimatedNeurons: 8_980, minuteKey: Math.floor(now / 60_000), minuteRequests: 1 },
+    null,
+    { userHash: user, sessionId: session, questionId: question, estimatedNeurons: 50 },
+    now
+  );
+  assert.equal(budgetLimited.allowed, false);
+  assert.equal(budgetLimited.reason, "daily_budget");
+});
+
+test("daily and session counters reset at the appropriate boundary", () => {
+  const previous = reserve(null, null);
+  const nextDayTime = Date.UTC(2026, 11, 22, 0, 0, 1);
+  const nextDay = reserveAiUsage(
+    previous.globalState,
+    previous.userState,
+    { userHash: user, sessionId: "22345678-1234-4234-9234-123456789abc", questionId: question, estimatedNeurons: 50 },
+    nextDayTime
+  );
+  assert.equal(nextDay.allowed, true);
+  assert.equal(nextDay.globalState.estimatedNeurons, 50);
+  assert.equal(nextDay.userState.questionCounts[question], 1);
+  assert.equal(nextDay.userState.sessionRequests, 1);
+});
+
+test("neuron reservation conservatively includes image and response allowance", () => {
+  const textOnly = estimateNeuronReservation({ promptCharacters: 1000, bundleCharacters: 500, studentCharacters: 200, hasImage: false });
+  const withImage = estimateNeuronReservation({ promptCharacters: 1000, bundleCharacters: 500, studentCharacters: 200, hasImage: true });
+  assert.ok(withImage > textOnly);
+  assert.ok(withImage > 0);
+});
