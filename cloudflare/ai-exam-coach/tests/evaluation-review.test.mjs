@@ -131,6 +131,11 @@ test("the review gate requires consistent distinct reviewer names and an untouch
   const wrongStatus = structuredClone(valid);
   wrongStatus.status = "passed";
   assert.throws(() => scoreModelEvaluation(results, wrongStatus, dimensions, 8), /review bevat niet voor iedere modeluitvoer/i);
+
+  assert.throws(() => scoreModelEvaluation(results, valid, dimensions, 7), /minimale beoordelingsscore mag niet worden verlaagd/i);
+  const weakenedDimensions = structuredClone(dimensions);
+  weakenedDimensions[0].weight = 0;
+  assert.throws(() => createReviewTemplate(results, weakenedDimensions), /exact overeenkomen met de vastgelegde benchmarkdimensies/i);
 });
 
 test("missing reviews, duplicate responses and invalid scores are rejected rather than silently passed", () => {
