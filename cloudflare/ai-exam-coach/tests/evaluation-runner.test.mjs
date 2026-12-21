@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { readConfiguration } from "../../../scripts/run-ai-model-evaluation.mjs";
+import { readConfiguration, validateEvaluationHealth } from "../../../scripts/run-ai-model-evaluation.mjs";
 import { DEFAULT_LIMITS } from "../src/limits.mjs";
 
 const names = [
@@ -31,6 +31,29 @@ const valid = {
   BIOSCOPE_AI_EVAL_RUNNER_SECRET: "private-runner-secret",
   BIOSCOPE_AI_EVAL_CONFIRM: "RUN_ISOLATED_MODEL_EVALUATION"
 };
+
+test("the evaluation runner requires a healthy evaluation-only Worker running the exact benchmark model", () => {
+  const expectedModel = "@cf/google/gemma-4-26b-a4b-it";
+  assert.deepEqual(validateEvaluationHealth({
+    enabled: true,
+    evaluationOnly: true,
+    model: expectedModel
+  }, expectedModel), {
+    enabled: true,
+    evaluationOnly: true,
+    model: expectedModel
+  });
+  assert.throws(() => validateEvaluationHealth({
+    enabled: true,
+    evaluationOnly: false,
+    model: expectedModel
+  }, expectedModel), /niet aantoonbaar geïsoleerd/i);
+  assert.throws(() => validateEvaluationHealth({
+    enabled: true,
+    evaluationOnly: true,
+    model: "@cf/another/model"
+  }, expectedModel), /niet het vooraf goedgekeurde model/i);
+});
 
 test("the model benchmark refuses to start without an endpoint and private runner secret", () => {
   withEnvironment({}, () => {
