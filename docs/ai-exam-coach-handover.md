@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 21 december 2026, na 23:41 CET
+Laatst bijgewerkt: 21 december 2026, na 23:47 CET
 
 ## Doel en uitgangspunten
 
@@ -676,3 +676,43 @@ De nieuwe regexcorrectie moet nog door de volledige CI worden bevestigd. De best
 Validatierun `50916778559` op commit `9f36c21d5427861b14b1c12fa8bd69aeff736451` bevestigde de regexcorrectie: **57 van de 58 Cloudflare-Worker-tests slaagden**. De enige resterende fout zat niet in de hostcontrole, maar in de verwachte tekst van de test voor een ontbrekende accountpin. De code meldt correct `het vaste Cloudflare workers.dev-accountsubdomein`; de test zocht naar `vast` zonder de verbuigings-e. De testassertie is aangepast om de exacte formulering te controleren.
 
 De runnertests en Worker-tests moeten na deze uitsluitend testgerichte correctie opnieuw volledig slagen. Geen modelbenchmark is gestart, de geheime runnersleutel is niet verzonden en er was geen modelverbruik. De eerdere browser- en integratiejobs van deze run waren nog niet allemaal afgerond bij het vastleggen van deze update; resultaten worden alleen als geslaagd vermeld wanneer GitHub Actions dat bevestigt.
+
+
+### Definitieve CI-stand en bronrubricering — 21 december 2026
+
+#### AI- en sitevalidatie op commit `797303918438aa4d3a56bec172fce4ece3599962`
+
+GitHub Actions:
+- Validate website-run `50917104073`: de hoofdjob `validate` is volledig geslaagd. Daarin slaagden de 9 benchmarkrunner-tests, alle 58 Cloudflare-Worker-tests, beide Wrangler dry-runs, bronbundelcontroles, privacy-/leerlingintegratie, sitevalidatie, examendata- en afbeeldingvalidatie en bibliotheekaudit.
+- `homepage-browser`, `practice-browser`, `admin-browser`, `learner-account-browser` en `learner-supabase-local`: geslaagd.
+- De workflow-run als geheel heeft de conclusie `failure` door uitsluitend de afzonderlijke `browser-practical`-job. De browserproef van de huidige oefenmodule is geslaagd; de volgende, onafhankelijke bronrubriceringsgate faalt op 21 tegenover 25 vereiste examendossiers.
+- Publicatieworkflow-run `50917104123`: volledig geslaagd. Antwoordmodel-fragmenten zijn gerenderd, acht AI-kandidaatbronbundels zijn gebouwd, de complete site/datasetvalidatie slaagde en alle gepubliceerde vragen/contextgroepen zijn in Chromium doorlopen. De rubricerings-/datasetbouwstappen zijn bij deze PR-run overgeslagen en de stap `Commit and publish the validated exam dataset to main` is overgeslagen. Er is niets naar `main` gepubliceerd.
+
+#### De vier ontbrekende bronrubriceringen
+
+De actuele Examenverwerker-bronbranch was tijdens de praktijkproef commit `44ee5f856416dada4bf56917519617634023150d`. De leerdata bevat 25 volledig gepubliceerde examendossiers, terwijl `scripts/exam-programme-rubricering.json` 21 examenrecords bevat. De vier ontbrekende dossiers zijn:
+
+| Examen | Vragen | Examensleutel |
+|---|---:|---|
+| vwo 2022 tijdvak 1 | 39 | `436031b0d5fff7fee7e3` |
+| havo 2022 tijdvak 1 | 44 | `b2c5efb9a46e7634c5a5` |
+| havo 2022 tijdvak 3 | 46 | `b39d2ee16167688dc068` |
+| vwo 2022 tijdvak 2 | 43 | `b8ef3f627c0d6e3f89a2` |
+
+De bestaande norm van 25 blijft intact. Er is geen rubricering, examendossier, testgate of Examenverwerker-code aangepast. De vier curriculumkoppelingen moeten afzonderlijk inhoudelijk worden beoordeeld en geregistreerd voordat deze bestaande gate kan slagen.
+
+#### Reviewartefacten
+
+- [AI-bronbundels voor docentreview — acht kandidaten](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50917104123/artifacts/17486484926) — circa 2,0 MB; beschikbaar tot 4 januari 2027, 22:44 UTC. Dit zijn kandidaatbundels, geen goedgekeurde bronnen.
+- [Browserreview van alle gepubliceerde examenvragen/contextgroepen](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50917104123/artifacts/17489120378) — beschikbaar tot 28 december 2026, 22:45 UTC.
+- [Browserreview van de oefenmodule/praktijkproef](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50917104073/artifacts/17487602534) — beschikbaar tot 28 december 2026, 22:47 UTC.
+
+#### Vrijgave blijft geblokkeerd
+
+- PR #115 staat open als draft; niet samengevoegd.
+- Browserfeatureflag blijft `enabled: false`; productie-Worker blijft `AI_ENABLED: false`.
+- Acht kandidaatbundels, nul definitieve menselijke bron-goedkeuringen.
+- Geen echte modelaanroepen, geen modelkwaliteitsscore, geen Cloudflare-deployment en geen Supabase-productiemigratie.
+- `main`, de gepubliceerde examendataset en leerlinggegevens zijn niet gewijzigd.
+
+De functionele codecorrecties zijn getest op commit `7973039`. Deze handoverupdate is documentatie-only; er kan daardoor nog een nieuwe PR-validatierun worden aangemaakt, zonder functionele codewijziging.
