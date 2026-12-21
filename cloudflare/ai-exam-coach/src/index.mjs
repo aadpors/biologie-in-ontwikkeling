@@ -311,6 +311,13 @@ async function handleAssist(request, env, cors) {
   if (String(env.AI_ENABLED).toLowerCase() !== "true") {
     return jsonResponse({ error: "ai_not_enabled", message: "AI-hulp is nog niet geactiveerd." }, 503, cors);
   }
+  if (String(env.AI_EVALUATION_MODE).toLowerCase() === "true") {
+    const expectedEvaluationKey = String(env.BIOSCOPE_EVAL_RUNNER_SECRET || "");
+    const suppliedEvaluationKey = String(request.headers.get("X-BioScope-Evaluation-Key") || "");
+    if (!expectedEvaluationKey || !suppliedEvaluationKey || suppliedEvaluationKey !== expectedEvaluationKey) {
+      return jsonResponse({ error: "evaluation_key_required" }, 403, cors);
+    }
+  }
   if (!env.SUPABASE_SERVICE_ROLE_KEY) {
     return jsonResponse({ error: "ai_backend_not_configured", message: "De AI-dienst is nog niet volledig geconfigureerd." }, 503, cors);
   }
