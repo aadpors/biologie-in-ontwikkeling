@@ -270,7 +270,7 @@ export function createClient() {
     const mcqCard = page.locator('#contextStage .question-item[data-type="meerkeuze"]').first();
     await mcqCard.waitFor({ state: "visible" });
     const aiQuestionId = await mcqCard.getAttribute("data-question-id");
-    assert.ok(aiQuestionId && /^havo-2021-t1-q\\d+$/.test(aiQuestionId),
+    assert.ok(aiQuestionId && /^havo-2021-t1-q[0-9]+$/.test(aiQuestionId),
       "The AI browser test must select a known havo multiple-choice exam question");
     const aiTrigger = mcqCard.locator("[data-ai-open]");
     await aiTrigger.waitFor({ state: "visible" });
