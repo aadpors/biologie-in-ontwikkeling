@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 21 december 2026, na 22:33 CET
+Laatst bijgewerkt: 21 december 2026, na 23:36 CET
 
 ## Doel en uitgangspunten
 
@@ -654,3 +654,18 @@ De nieuwe volledige CI wordt op de resulterende branch-head uitgevoerd. Totdat d
 
 
 Aanvullende testcorrectie: een subdomein met een punt wordt al door de eerdere exacte Worker-hostvormcontrole afgewezen; de test verwacht daarvoor nu expliciet die hostvormfout. Labels met een voor-/achteraan-koppelteken of meer dan 63 tekens worden afgewezen door de afzonderlijke DNS-labelcontrole. De controle blijft fail-closed en de runnersleutel wordt bij geen van beide fouten verstuurd.
+
+### CI-onderzoek en correctie benchmarkhost — 21 december 2026
+
+De validatierun op commit `f4107c974e0978e0ffc362517b5bf4134ceb198d` vond één concrete regressie in de benchmarkrunner. De hostvormcontrole in `scripts/run-ai-model-evaluation.mjs` bevatte dubbel ge-escape-te punten. Daardoor werd de geldige hostname `bioscope-ai-exam-coach-eval.<account>.workers.dev` ten onrechte afgewezen. Dit veroorzaakte vijf falende runner-tests; de overige 53 van de 58 Cloudflare-Worker-tests slaagden. De runner stuurde geen benchmarksleutel en voerde geen modelaanroepen uit.
+
+De regex is gecorrigeerd zodat de punten als letterlijke DNS-scheidingstekens worden gecontroleerd. De bestaande tests controleren zowel een geldige configuratie als afwijkende hosts, ontbrekende accountpins en ongeldige DNS-labels. De test voor de geldige configuratie fungeert hiermee ook als regressietest voor deze fout.
+
+Overige resultaten van run `50915802763`:
+- Homepage-, oefenmodule-, beheeromgeving- en leerlingaccount-browserjobs: geslaagd.
+- Lokale Supabase-leerlingintegratietest: geslaagd.
+- De hoofdvalidatie stopte bij de vijf benchmarkrunner-tests; de daaropvolgende stappen zijn daardoor overgeslagen.
+- De afzonderlijke `browser-practical`-job was bij deze handoverupdate nog bezig met het synchronisatiesnapshot; de voorafgaande browserproef van de huidige oefenmodule was geslaagd.
+- Publicatierun `50915802786` heeft de dataset/sitevalidatie, bouw van kandidaat-bronbundels en Chromium-controle van gepubliceerde vragen/contextgroepen voltooid. De rubricerings-/datasetbouwstappen en publicatie naar `main` zijn bij dit PR-event overgeslagen; er is niets naar `main` gepubliceerd.
+
+De nieuwe regexcorrectie moet nog door de volledige CI worden bevestigd. De bestaande 21/25-rubriceringsblokkade blijft een afzonderlijke gate en wordt niet versoepeld. Er zijn nog steeds nul definitieve menselijke bron-goedkeuringen, geen echte modelaanroepen, geen deployment en geen productiemigratie.
