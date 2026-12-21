@@ -18,6 +18,13 @@ function readJson(filename, label) {
   }
 }
 
+function assertBenchmarkRubric(dimensions) {
+  const expected = BENCHMARK_DEFINITION.evaluationProtocol.dimensions;
+  if (!Array.isArray(dimensions) || JSON.stringify(dimensions) !== JSON.stringify(expected)) {
+    throw new Error("De beoordelingsrubric moet exact overeenkomen met de vastgelegde benchmarkdimensies.");
+  }
+}
+
 function assertResults(results) {
   const expectedOutputCount = BENCHMARK_CASES.length * REQUIRED_REPETITIONS;
   if (
@@ -85,9 +92,7 @@ function assertResults(results) {
 
 export function createReviewTemplate(results, dimensions) {
   assertResults(results);
-  if (!Array.isArray(dimensions) || dimensions.length !== 5) {
-    throw new Error("De evaluatierubric moet vijf beoordelingsdimensies bevatten.");
-  }
+  assertBenchmarkRubric(dimensions);
   const scoreKeys = dimensions.map(item => item.id);
   if (new Set(scoreKeys).size !== scoreKeys.length) {
     throw new Error("De beoordelingsdimensies moeten unieke IDs hebben.");
@@ -122,8 +127,17 @@ export function createReviewTemplate(results, dimensions) {
   };
 }
 
-export function scoreModelEvaluation(results, reviews, dimensions, minimumScore = 8) {
+export function scoreModelEvaluation(
+  results,
+  reviews,
+  dimensions,
+  minimumScore = BENCHMARK_DEFINITION.evaluationProtocol.minimumScorePerCase
+) {
   const expectedKeys = assertResults(results);
+  assertBenchmarkRubric(dimensions);
+  if (minimumScore !== BENCHMARK_DEFINITION.evaluationProtocol.minimumScorePerCase) {
+    throw new Error("De minimale beoordelingsscore mag niet worden verlaagd of gewijzigd.");
+  }
   if (
     !reviews ||
     reviews.schemaVersion !== 1 ||
