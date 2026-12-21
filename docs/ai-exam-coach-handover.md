@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 21 december 2026, na 23:07 CET
+Laatst bijgewerkt: 21 december 2026, na 23:08 CET
 
 ## Doel en uitgangspunten
 
@@ -565,3 +565,20 @@ Commits:
 - Acht kandidaatbundels wachten nog op menselijke bronreview; er zijn nul definitieve goedkeuringen.
 - Geen evaluatie-Worker of leerling-Worker gedeployed; geen Supabase-productiemigratie uitgevoerd; AI blijft uitgeschakeld.
 - De aparte `browser-practical`-controle van de bestaande examendataset is niet aangepast en de norm van 25 examens blijft staan.
+
+
+### Bevestigde CI voor het vaste benchmarkaantal — 21 december 2026
+
+De volledige `validate`-job van GitHub Actions-run `50910842374` op PR-head `df9a959` is **geslaagd**. Daarmee is ook de laatste wijziging — het verplicht exact tweemaal uitvoeren van elk benchmarkgeval — technisch gevalideerd.
+
+Expliciet bevestigd in die run:
+- `Test controlled AI exam-source bundles and model evaluation runner`: geslaagd.
+- `Test isolated Cloudflare AI helper and usage limits`: geslaagd, inclusief bounded-streamtest en de nieuwe runner-regressietest die 1, 3, 0 en 2,5 herhalingen afwijst.
+- Alle overige stappen in de `validate`-job (21 stappen) zijn geslaagd, waaronder frontend/publicatiedata, leerlingintegratie, bronafbeeldingen, examenvraagtypes, errata, CV-aanvullingen, library-audit en beheerinterface.
+
+Bij het vastleggen van deze aanvullende status liepen de parallelle browser-/praktijkjobs nog; zij zijn niet meegenomen in de conclusie dat `validate` is geslaagd. De aparte `browser-practical`-job in de vorige volledig afgeronde uitvoering gaf opnieuw de bekende bronrubriceringsfout `21 !== 25`. Die norm en controle blijven ongewijzigd.
+
+- PR #115 blijft open als draft; de codebranch is niet samengevoegd.
+- De runneraanpassing doet geen modelaanroepen; benchmarkstatus blijft `not_run_real_model_output`.
+- De acht bundels hebben nog steeds nul definitieve menselijke goedkeuringen.
+- Geen deployment, productiemigratie of kostenveroorzakende wijziging.
