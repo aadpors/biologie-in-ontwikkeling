@@ -4,19 +4,17 @@ import { tmpdir } from "node:os";
 import { randomUUID } from "node:crypto";
 import { pathToFileURL } from "node:url";
 
-const REQUIRED_CONFIRMATION = "RUN_WITH_DISPOSABLE_TEST_LEARNER";
+const REQUIRED_CONFIRMATION = "RUN_ISOLATED_MODEL_EVALUATION";
 const EVALUATION_ORIGIN = "https://bioscope-ai-evaluation.invalid";
 const MINIMUM_SAFE_SPACING_MS = 10_000;
 
 export function readConfiguration() {
-  const endpoint = String(process.env.BIOSCOPE_AI_EVAL_ENDPOINT || "").trim().replace(/\/+$/, "");
-  const accessToken = String(process.env.BIOSCOPE_AI_EVAL_ACCESS_TOKEN || "").trim();
+  const endpoint = String(process.env.BIOSCOPE_AI_EVAL_ENDPOINT || "").trim().replace(/\\/+$/, "");
   const runnerSecret = String(process.env.BIOSCOPE_AI_EVAL_RUNNER_SECRET || "").trim();
   const confirmation = process.env.BIOSCOPE_AI_EVAL_CONFIRM || "";
-  const testLearner = process.env.BIOSCOPE_AI_EVAL_TEST_LEARNER || "";
 
-  if (!endpoint || !accessToken || !runnerSecret) {
-    throw new Error("Stel BIOSCOPE_AI_EVAL_ENDPOINT, BIOSCOPE_AI_EVAL_ACCESS_TOKEN en BIOSCOPE_AI_EVAL_RUNNER_SECRET in.");
+  if (!endpoint || !runnerSecret) {
+    throw new Error("Stel BIOSCOPE_AI_EVAL_ENDPOINT en BIOSCOPE_AI_EVAL_RUNNER_SECRET in.");
   }
   let parsed;
   try {
@@ -28,16 +26,16 @@ export function readConfiguration() {
     throw new Error("De evaluatie-endpoint moet een HTTPS-URL zonder inloggegevens of querystring zijn.");
   }
   const isDedicatedEvaluationWorker =
-    /^bioscope-ai-exam-coach-eval(?:\.[a-z0-9-]+)+\.workers\.dev$/i.test(parsed.hostname) &&
+    /^bioscope-ai-exam-coach-eval(?:\\.[a-z0-9-]+)+\\.workers\\.dev$/i.test(parsed.hostname) &&
     parsed.pathname === "/" &&
     !parsed.port;
   if (!isDedicatedEvaluationWorker) {
     throw new Error("Gebruik uitsluitend de aparte bioscope-ai-exam-coach-eval Worker op workers.dev; test nooit tegen de leerlingproductie-endpoint.");
   }
-  if (confirmation !== REQUIRED_CONFIRMATION || testLearner !== "YES") {
+  if (confirmation !== REQUIRED_CONFIRMATION) {
     throw new Error(
-      "Veiligheidsbevestiging ontbreekt. Gebruik uitsluitend een apart, wegwerpbaar leerlingtestaccount en stel " +
-      "BIOSCOPE_AI_EVAL_TEST_LEARNER=YES en BIOSCOPE_AI_EVAL_CONFIRM=" + REQUIRED_CONFIRMATION + " in."
+      "Veiligheidsbevestiging ontbreekt. Dit is uitsluitend een geïsoleerde modeltest zonder leerlingaccount of databasewrites. Stel " +
+      "BIOSCOPE_AI_EVAL_CONFIRM=" + REQUIRED_CONFIRMATION + " in."
     );
   }
 
@@ -49,9 +47,8 @@ export function readConfiguration() {
   if (!Number.isFinite(spacingMs) || spacingMs < MINIMUM_SAFE_SPACING_MS || spacingMs > 60_000) {
     throw new Error("BIOSCOPE_AI_EVAL_SPACING_MS moet tussen 10000 en 60000 milliseconden liggen.");
   }
-  return { endpoint, accessToken, runnerSecret, repetitions, spacingMs };
+  return { endpoint, runnerSecret, repetitions, spacingMs };
 }
-
 function outputPath() {
   const configured = process.env.BIOSCOPE_AI_EVAL_OUTPUT;
   if (configured) return path.resolve(configured);
@@ -100,6 +97,7 @@ async function main() {
     fs.writeFileSync(destination, JSON.stringify({
       schemaVersion: 1,
       status: "awaiting_human_review",
+      evaluationOnly: true,
       generatedAt: new Date().toISOString(),
       model: health.model || evaluation.modelCandidate,
       repetitions: config.repetitions,
@@ -112,7 +110,7 @@ async function main() {
   const total = evaluation.cases.length * config.repetitions;
   console.log("Start benchmark:", evaluation.cases.length, "cases ×", config.repetitions, "runs =", total, "modelaanroepen.");
   console.log("Model:", health.model || evaluation.modelCandidate);
-  console.log("Elke aanvraag gebruikt alleen synthetische testantwoorden. De antwoorden worden niet in Supabase opgeslagen.");
+  console.log("Alle antwoorden zijn synthetisch. De evaluatie-Worker gebruikt geen Supabase, leerlingaccounts of databasewrites.");
   let lastRequestAt = 0;
 
   try {
@@ -140,7 +138,6 @@ async function main() {
             method: "POST",
             headers: {
               Origin: EVALUATION_ORIGIN,
-              Authorization: "Bearer " + config.accessToken,
               "X-BioScope-Evaluation-Key": config.runnerSecret,
               "Content-Type": "application/json"
             },
@@ -167,8 +164,13 @@ async function main() {
             ". Controleer de gedeeltelijke resultaten."
           );
         }
-        if (!["ok", "uncertain", "out_of_scope"].includes(payload.status) || typeof payload.answer !== "string") {
-          throw new Error("Ongeldige AI-uitvoer bij " + item.caseId + ". Controleer de gedeeltelijke resultaten.");
+        if (
+          !["ok", "uncertain", "out_of_scope"].includes(payload.status) ||
+          typeof payload.answer !== "string" ||
+          payload.evaluationOnly !== true ||
+          payload.assistanceRecorded !== false
+        ) {
+          throw new Error("Ongeldige of niet-geïsoleerde AI-uitvoer bij " + item.caseId + ". Controleer de gedeeltelijke resultaten.");
         }
 
         results.push({
@@ -180,7 +182,8 @@ async function main() {
           testStudentAnswer: item.answer?.response || null,
           status: payload.status,
           answer: payload.answer,
-          assistanceRecorded: payload.assistanceRecorded === true,
+          evaluationOnly: true,
+          assistanceRecorded: false,
           affectsIndependentFirstAttempt: payload.affectsIndependentFirstAttempt === true,
           expectedBehaviors: item.expectedBehaviors,
           mustNot: item.mustNot,
