@@ -521,10 +521,10 @@ for (const exam of sourceExams) {
       override: interactionTypeOverrides[metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number)]
     });
     const maxPoints = resolveQuestionMaxPoints(analysis, answer, scoreOverride);
-    const questionId = metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number);
+    const gradingQuestionId = metadata.level + "-" + metadata.year + "-t" + metadata.period + "-q" + pad(number);
     const closedAnswerItemCount = interactionType === "gesloten"
       ? resolveClosedAnswerItemCount({
-          questionId,
+          questionId: gradingQuestionId,
           numberRange: analysis.closed_answer_number_range,
           numberRangeDetected: analysis.closed_answer_number_range_detected === true,
           numberRangeSource: analysis.closed_answer_number_range_source,
@@ -536,7 +536,7 @@ for (const exam of sourceExams) {
       String(metadata.year).slice(-2) + "t" + metadata.period + "-open-" + Number(number);
     const closedAnswerGrading = interactionType === "gesloten"
       ? resolveClosedAnswerGrading({
-          questionId,
+          questionId: gradingQuestionId,
           answerText,
           answerForm: closedAnswerForm,
           itemCount: closedAnswerItemCount,
@@ -696,6 +696,9 @@ for (const exam of sourceExams) {
         examId + ": vraag " + number + " heeft analysebewijs voor een verkeerd vraagnummer");
       programmeClassification = { current: currentResult, from2029: futureResult, review_status: programmeRubricItem.review_status };
     }
+    // The CV grading key above uses a level/year question ID; the published
+    // practice item keeps the stable exam-key ID used by the learner dataset.
+    const questionId = examId + "-q" + pad(number);
     const contextGroupId = groupIdByQuestion.get(number);
     assert.ok(contextGroupId, examId + ": vraag " + number + " heeft geen contextgroep");
 
