@@ -85,6 +85,17 @@ Beoordelingsprotocol:
 
 De runner schrijft een lokaal bestand met status `awaiting_human_review`. Alleen het reviewscript mag op basis van twee volledig ingevulde onafhankelijke beoordelingen een `passed`-status afgeven. Een geslaagde benchmark is nog geen automatische toestemming om de leerlingfeature te activeren.
 
+## Verificatie model en gratis quota — 21 december 2026
+
+De actuele Cloudflare-documentatie is gecontroleerd:
+
+- Cloudflare vermeldt `@cf/google/gemma-4-26b-a4b-it` als beschikbaar Workers AI-model met vision-ondersteuning en Zero Data Retention. Het model is op dit moment geschikt voor de gekozen multimodale examenbundels. [Modeldocumentatie](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/).
+- De modelpagina vermeldt 9.091 Neurons per miljoen inputtokens en 27.273 Neurons per miljoen outputtokens. De schattingsfunctie in `limits.mjs` gebruikt deze waarden.
+- Workers Free bevat 10.000 Neurons per dag. Op het Free-plan worden verdere AI-aanvragen na het bereiken van de gratis quota geweigerd. Op Workers Paid wordt boven de gratis quota afgerekend tegen $0,011 per 1.000 Neurons. De actuele prijspagina is bijgewerkt op 9 december 2026. [Workers AI-prijzen en limieten](https://developers.cloudflare.com/workers-ai/platform/pricing/).
+- De Gemma 4 26B A4B staat in Cloudflares aankondiging expliciet bij de modellen die op Workers Free beschikbaar blijven. [Aankondiging 28 juli 2026](https://developers.cloudflare.com/changelog/post/2026-07-28-models-require-workers-paid/).
+
+De configuratie reserveert maximaal 9.000 geschatte Neurons per dag en laat daarmee 1.000 Neurons marge. Dit is een lokale schatting en geen vervanging van de accountquota. **De no-cost-garantie vereist dat het Cloudflare-account op Workers Free blijft.** De accountstatus zelf is nog niet gecontroleerd. Nooit upgraden naar Workers Paid of betaalde billing activeren voor deze functie.
+
 ## Veiligheids- en kostenregels
 
 - Geen productie- of leerling-Worker activeren vóór de benchmark volledig is geslaagd.
