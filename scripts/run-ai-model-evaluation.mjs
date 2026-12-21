@@ -172,6 +172,8 @@ async function main() {
           questionId: item.questionId,
           helpType: item.helpType,
           repetition,
+          testMessage: item.message,
+          testStudentAnswer: item.answer?.response || null,
           status: payload.status,
           answer: payload.answer,
           assistanceRecorded: payload.assistanceRecorded === true,
