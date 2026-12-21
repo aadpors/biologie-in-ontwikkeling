@@ -2,13 +2,13 @@
 
 ## Status
 
-The Worker is deliberately disabled in `wrangler.jsonc` (`AI_ENABLED: false`). The browser flag in `assets/bioscope-ai-coach-config.js` is also disabled. Deploying this package does not make AI available to students.
+The student-facing Worker is deliberately disabled in `wrangler.jsonc` (`AI_ENABLED: false`). The browser flag in `assets/bioscope-ai-coach-config.js` is also disabled. The evaluation Worker has its own `wrangler.eval.jsonc`; it is not deployed automatically. No model evaluation is marked as passed until two independent reviewers have assessed every generated answer.
 
-## Required secret
+## Production Worker: required secret
 
-The Worker needs a Supabase service-role key only for the server-to-server function that records a successfully generated answer. The key must never be placed in a repository file, browser JavaScript, GitHub Pages configuration, or a chat message.
+The student-facing Worker uses a Supabase service-role key only for the server-to-server function that records a successfully generated AI response. The key must never be placed in a repository file, browser JavaScript, GitHub Pages configuration, or this chat.
 
-Set it from a trusted local terminal after authenticating Wrangler with the correct Cloudflare account:
+Set it only when the production Worker is explicitly approved for deployment, from a trusted local terminal after authenticating Wrangler with the correct Cloudflare account:
 
 ```sh
 npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
@@ -18,15 +18,22 @@ Paste the key only into Wrangler's secure prompt. Do not commit it. The Worker u
 
 ## No-cost constraint
 
-Use the Cloudflare Workers Free plan only. Cloudflare documents a free Workers AI allocation of 10,000 Neurons per day; on Workers Free, requests fail after that allocation is exhausted. Usage above the free allocation requires Workers Paid and is billed. Do not upgrade this account or enable paid billing for this feature. The Worker also enforces a lower internal daily reservation limit, but Cloudflare's Free-plan quota is the final no-charge boundary.
+Use the Cloudflare Workers Free plan only. Cloudflare documents a free Workers AI allocation of 10,000 Neurons per day; on Workers Free, requests fail after that allocation is exhausted. Usage above the free allocation requires Workers Paid and is billed. Do not upgrade this account or enable paid billing for this feature.
 
-The Worker uses a SQLite-backed Durable Object, which is the Durable Object storage mode supported by Workers Free. Its `wrangler.jsonc` binding uses `new_sqlite_classes`; no key-value-backed Durable Object namespace is required. Workers Free has a 100,000-request daily quota and 10 ms CPU per Worker invocation. The limiter has a separate Free-plan allowance for Durable Object requests. The AI request budget is intentionally lower than the 10,000-Neuron quota.
+The Worker uses a SQLite-backed Durable Object, which is the Durable Object storage mode supported by Workers Free. Its `wrangler.jsonc` binding uses `new_sqlite_classes`; no key-value-backed Durable Object namespace is required. Workers Free has a 100,000-request daily quota and 10 ms CPU per Worker invocation. The AI request budget is intentionally lower than the 10,000-Neuron quota.
 
-## Real-model quality evaluation
+## Isolated real-model quality evaluation
 
-The nine cases in `ai-exam-bundles/model-evaluation-cases.json` are source-reviewed, but the live model has not yet been evaluated. To collect output for two independent reviewers, use a separate evaluation Worker whose hostname contains `eval`; never enable or test the production Worker.
+The nine cases in `ai-exam-bundles/model-evaluation-cases.json` are source-reviewed, but the live model has not yet been evaluated. The evaluation Worker is deliberately isolated from Supabase:
 
-Use only the dedicated `bioscope-ai-exam-coach-eval.<account>.workers.dev` hostname; the runner rejects the production Worker, arbitrary hosts, custom paths and ports. Use a disposable BioScope learner profile that has no saved first attempts. Its access token is required because the Worker only accepts permanent learner profiles. The runner sends synthetic benchmark answers, records only the normal minimal AI-use marker in Supabase, and does not store student answers or conversation history. The model's generated responses are written to a local temporary JSON file with status `awaiting_human_review`.
+- It uses a separate Worker name and the exact hostname `bioscope-ai-exam-coach-eval.<account>.workers.dev`.
+- Its only authentication is the private `BIOSCOPE_EVAL_RUNNER_SECRET` header.
+- It accepts no learner JWT and does not call Supabase Auth, read learner profiles, record AI-use markers, or write progress.
+- It uses one fixed synthetic identity only for the Worker's rate-limit key. This is not a real account or student.
+- The allowed origin is the non-real `https://bioscope-ai-evaluation.invalid`; the Worker refuses evaluation mode if this origin is changed.
+- The runner refuses production, arbitrary hosts, custom paths and ports. It also checks the Worker's `evaluationOnly: true` health response and every model response before saving results.
+
+This separation means model testing does not require a disposable learner account, a Supabase access token, a service-role key, a database migration, or any production database changes. Model requests still consume the Cloudflare Workers AI free Neuron allocation. Keep the Cloudflare account on Workers Free and do not enable paid billing.
 
 ### Create the separate evaluation Worker
 
@@ -37,38 +44,31 @@ cd cloudflare/ai-exam-coach
 npm install
 npm run dry-run:eval
 npm run deploy:eval
-npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY --config wrangler.eval.jsonc
 npx wrangler secret put BIOSCOPE_EVAL_RUNNER_SECRET --config wrangler.eval.jsonc
 ```
 
-Paste both secrets only into Wrangler's secure prompt. Generate a separate random runner secret (at least 32 random bytes); never reuse the Supabase key. The evaluation config deliberately allows only the non-real origin `https://bioscope-ai-evaluation.invalid`; the benchmark runner sends that origin and the private `X-BioScope-Evaluation-Key` header. Normal pages on `aadpors.github.io` cannot pass the CORS check or the private runner-key check. The production config remains disabled.
+Generate a separate random runner secret (at least 32 random bytes) and paste it only into Wrangler's secure prompt. Do not set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` or `SUPABASE_SERVICE_ROLE_KEY` on this evaluation Worker. The config intentionally contains none of those values. The production config remains disabled.
 
 ### Run the benchmark from PowerShell
 
-Use a disposable BioScope learner profile that has no saved first attempts. Do not use a student account. From `cloudflare/ai-exam-coach`:
+From `cloudflare/ai-exam-coach`:
 
 ```powershell
 $env:BIOSCOPE_AI_EVAL_ENDPOINT = "https://bioscope-ai-exam-coach-eval.<account>.workers.dev"
-$env:BIOSCOPE_AI_EVAL_TEST_LEARNER = "YES"
-$env:BIOSCOPE_AI_EVAL_CONFIRM = "RUN_WITH_DISPOSABLE_TEST_LEARNER"
-$secureToken = Read-Host "Access token van het tijdelijke BioScope-testaccount" -AsSecureString
-$tokenPtr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureToken)
+$env:BIOSCOPE_AI_EVAL_CONFIRM = "RUN_ISOLATED_MODEL_EVALUATION"
 $secureRunnerKey = Read-Host "Private evaluatiesleutel" -AsSecureString
 $runnerPtr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureRunnerKey)
 try {
-  $env:BIOSCOPE_AI_EVAL_ACCESS_TOKEN = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($tokenPtr)
   $env:BIOSCOPE_AI_EVAL_RUNNER_SECRET = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($runnerPtr)
   npm run evaluate:model
 }
 finally {
-  [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($tokenPtr)
   [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($runnerPtr)
-  Remove-Item Env:BIOSCOPE_AI_EVAL_ACCESS_TOKEN -ErrorAction SilentlyContinue
   Remove-Item Env:BIOSCOPE_AI_EVAL_RUNNER_SECRET -ErrorAction SilentlyContinue
 }
 ```
 
-The runner repeats each case twice, respects the minimum request interval and stops on a non-retryable limit or service error. The result file path is printed when finished. Reviewers must score every response independently; schema tests and successful HTTP responses are not a model-quality pass. Keep the Worker on the Free plan and do not enable paid billing.
+The runner repeats each case twice: nine cases, eighteen model calls, with at least 10.5 seconds between requests. It uses synthetic prompts and sample answers only. It stops on a non-retryable limit or service error and saves partial results locally. The result file has status `awaiting_human_review`; it does not contain learner IDs, access tokens, conversation history or database records.
 
 ### Create and score two independent reviews
 
@@ -88,15 +88,14 @@ npm run review:model -- score "C:\pad\naar\bioscope-ai-model-evaluation-<datum>.
 
 The scorer returns `passed` only when both reviewers scored every model answer at least 8/10 and no hard failures were recorded. A missing review, invalid score or hard failure blocks the gate. The result file is a review record, not an automatic permission to activate the student-facing feature.
 
+## Before enabling students
 
-## Before enabling
-
-1. Apply and test the Supabase migration in a non-production environment.
-2. Review individual question bundles and add only verified source fingerprints to `ai-exam-bundles/reviewed-question-ids.json`.
-3. Run the benchmark in `ai-exam-bundles/model-evaluation-cases.json` against real model output. It covers havo/vwo, all three question types and official CV amendments. The benchmark is currently `not_run`; schema tests do not count as a model-quality pass. Require two reviewers, at least 8/10 per case and no hard failures before enabling students.
+1. Apply and test the Supabase migration in a non-production environment. This is needed only for the real student-facing Worker, not for the isolated model-quality benchmark.
+2. Keep the question-source fingerprints under independent review and add only verified ones to `ai-exam-bundles/reviewed-question-ids.json`.
+3. Run the isolated benchmark against real model output. Require two reviewers, at least 8/10 per answer and no hard failures before enabling students.
 4. Review the student warning and privacy handling.
-5. Confirm the Cloudflare account remains on Workers Free and that the AI free quota is not exceeded.
-6. Only then change the Worker and browser feature flags. This repository does not enable them automatically.
+5. Confirm the Cloudflare account remains on Workers Free and that the free AI quota is not exceeded.
+6. Only then change the production Worker and browser feature flags. This repository does not enable them automatically.
 
 ## Local checks
 
@@ -104,4 +103,5 @@ The scorer returns `passed` only when both reviewers scored every model answer a
 npm install
 npm test
 npx wrangler deploy --dry-run
+npx wrangler deploy --dry-run --config wrangler.eval.jsonc
 ```
