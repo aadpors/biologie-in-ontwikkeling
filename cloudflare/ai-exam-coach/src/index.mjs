@@ -346,7 +346,7 @@ async function handleAssist(request, env, cors) {
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(sessionId)) {
     return jsonResponse({ error: "session_required" }, 400, cors);
   }
-  if (message.length > MAX_STUDENT_TEXT || (typeof body.message === "string" && body.message.length > MAX_STUDENT_TEXT)) {
+  if (message.length > MAX_STUDENT_TEXT || rawAnswerText.length > MAX_STUDENT_TEXT || (typeof body.message === "string" && body.message.length > MAX_STUDENT_TEXT)) {
     return jsonResponse({ error: "student_text_too_long", maximumCharacters: MAX_STUDENT_TEXT }, 400, cors);
   }
   if (hasPotentialPersonalData(message) || hasPotentialPersonalData(submittedAnswer)) {
