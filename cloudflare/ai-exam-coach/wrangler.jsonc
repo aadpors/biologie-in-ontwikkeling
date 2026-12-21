@@ -27,7 +27,6 @@
     "ALLOWED_ORIGIN": "https://aadpors.github.io",
     "SUPABASE_URL": "https://xhlkjruauimxrjyvqiac.supabase.co",
     "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",
-    "BUNDLE_REF": "main",
     "DAILY_ESTIMATED_NEURON_BUDGET": "9000"
   },
   "observability": {

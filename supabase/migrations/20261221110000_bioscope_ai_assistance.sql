@@ -209,9 +209,9 @@ begin
         pg_catalog.sum(case when attempts.independent then attempts.earned_points else 0 end),
         0
       )::numeric as earned_points,
-      pg_catalog.coalesce(pg_catalog.sum(attempts.max_points), 0)::numeric as possible_points,
+      pg_catalog.coalesce(pg_catalog.sum(attempts.max_points) filter (where attempts.independent), 0)::numeric as possible_points,
       pg_catalog.sum(case when attempts.independent then attempts.earned_points else 0 end)
-        / nullif(pg_catalog.sum(attempts.max_points), 0) * 100.0 as score_percentage
+        / nullif(pg_catalog.sum(attempts.max_points) filter (where attempts.independent), 0) * 100.0 as score_percentage
     from public.bioscope_learner_first_attempts attempts
     group by attempts.user_id
   ),

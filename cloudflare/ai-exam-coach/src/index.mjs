@@ -9,7 +9,9 @@ const MAX_STUDENT_TEXT = 1_000;
 const MAX_HISTORY_ITEMS = 4;
 const MAX_HISTORY_TEXT = 500;
 const MAX_BUNDLE_BYTES = 80_000;
-const MAX_IMAGE_BYTES = 4_000_000;
+const MAX_IMAGE_BYTES = 3_000_000;
+const MAX_TOTAL_IMAGE_BYTES = 8_000_000;
+const MAX_IMAGES_PER_QUESTION = 8;
 const MAX_TOTAL_IMAGE_BYTES = 8_000_000;
 const MAX_BUNDLE_IMAGES = 8;
 
@@ -202,6 +204,8 @@ function buildSourceDescription(bundle) {
     "Contexttitel: " + (context.title || "Niet beschikbaar"),
     "Contextbeschrijving: " + (context.description || "Geen aanvullende beschrijving"),
     "Vraagtype: " + (question.interactionType || "onbekend"),
+    "Bronbeeldvolgorde: " + (Array.isArray(bundle.imageSources) ? bundle.imageSources.map((source, index) => (index + 1) + ". " + source.label).join("; ") : "Niet beschikbaar"),
+    "Gebruik de contextbeelden eerst en het vraagfragment daarna. Lees de vraag en eventuele tabellen, grafieken, schema's en bijschriften rechtstreeks uit de afbeeldingen.",
     "Maximumscore: " + (question.maxPoints ?? "onbekend"),
     "Thema: " + (classification.theme || "Niet ingedeeld"),
     "Concept: " + (classification.concept || "Niet ingedeeld"),
