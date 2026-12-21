@@ -2,9 +2,9 @@
   "schema_version": "2.1",
   "export_type": "exam_learning_dataset",
   "exam_count": 28,
-  "reviewed_exam_count": 27,
-  "holdout_candidate_count": 1,
-  "feedback_record_count": 378,
+  "reviewed_exam_count": 28,
+  "holdout_candidate_count": 0,
+  "feedback_record_count": 379,
   "exams": [
     {
       "exam_key": "02bc2c7b77e88f1a4a02",
