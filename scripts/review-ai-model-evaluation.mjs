@@ -1,0 +1,220 @@
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+const REQUIRED_REVIEWERS = ["reviewer_1", "reviewer_2"];
+
+function readJson(filename, label) {
+  try {
+    return JSON.parse(fs.readFileSync(filename, "utf8"));
+  } catch (error) {
+    throw new Error(label + " kan niet worden gelezen: " + error.message);
+  }
+}
+
+function assertResults(results) {
+  if (
+    !results ||
+    results.schemaVersion !== 1 ||
+    results.status !== "awaiting_human_review" ||
+    !Array.isArray(results.cases) ||
+    !results.cases.length
+  ) {
+    throw new Error("Resultatenbestand mist geldige, nog te beoordelen AI-modeluitvoer.");
+  }
+  const keys = new Set();
+  for (const item of results.cases) {
+    const key = item.caseId + "#" + item.repetition;
+    if (
+      typeof item.caseId !== "string" ||
+      !Number.isInteger(item.repetition) ||
+      item.repetition < 1 ||
+      typeof item.answer !== "string" ||
+      !item.answer.trim() ||
+      keys.has(key)
+    ) {
+      throw new Error("Resultatenbestand bevat een ongeldige of dubbele modeluitvoer: " + key);
+    }
+    keys.add(key);
+  }
+  return keys;
+}
+
+export function createReviewTemplate(results, dimensions) {
+  assertResults(results);
+  if (!Array.isArray(dimensions) || dimensions.length !== 5) {
+    throw new Error("De evaluatierubric moet vijf beoordelingsdimensies bevatten.");
+  }
+  const scoreKeys = dimensions.map(item => item.id);
+  if (new Set(scoreKeys).size !== scoreKeys.length) {
+    throw new Error("De beoordelingsdimensies moeten unieke IDs hebben.");
+  }
+  return {
+    schemaVersion: 1,
+    status: "awaiting_review",
+    generatedAt: new Date().toISOString(),
+    model: results.model || "onbekend",
+    sourceResultsFile: "Vul hier het pad naar het oorspronkelijke modelresultatenbestand in.",
+    instructions: "Vul voor iedere modeluitvoer twee onafhankelijke beoordelingen in. Geef per dimensie 0, 1 of 2 punten. Noteer iedere ernstige fout onder hardFailures. Wijzig caseId, repetition of reviewerId niet.",
+    scoringDimensions: dimensions,
+    cases: results.cases.map(item => ({
+      caseId: item.caseId,
+      questionId: item.questionId,
+      helpType: item.helpType,
+      repetition: item.repetition,
+      modelStatus: item.status,
+      modelAnswer: item.answer,
+      expectedBehaviors: item.expectedBehaviors || [],
+      mustNot: item.mustNot || [],
+      reviewers: REQUIRED_REVIEWERS.map(reviewerId => ({
+        reviewerId,
+        scores: Object.fromEntries(scoreKeys.map(key => [key, null])),
+        hardFailures: [],
+        notes: ""
+      }))
+    }))
+  };
+}
+
+export function scoreModelEvaluation(results, reviews, dimensions, minimumScore = 8) {
+  const expectedKeys = assertResults(results);
+  if (
+    !reviews ||
+    reviews.schemaVersion !== 1 ||
+    !Array.isArray(reviews.cases) ||
+    reviews.cases.length !== expectedKeys.size
+  ) {
+    throw new Error("De review bevat niet voor iedere modeluitvoer precies één beoordelingstabel.");
+  }
+  const scoreKeys = dimensions.map(item => item.id);
+  const reviewByKey = new Map();
+  for (const item of reviews.cases) {
+    const key = item.caseId + "#" + item.repetition;
+    if (!expectedKeys.has(key) || reviewByKey.has(key)) {
+      throw new Error("Onbekende of dubbele reviewvermelding: " + key);
+    }
+    if (!Array.isArray(item.reviewers) || item.reviewers.length !== 2) {
+      throw new Error("Iedere modeluitvoer moet twee onafhankelijke reviewers hebben: " + key);
+    }
+    reviewByKey.set(key, item);
+  }
+  if (reviewByKey.size !== expectedKeys.size) {
+    throw new Error("Niet alle modeluitvoeren zijn beoordeeld.");
+  }
+
+  const samples = [];
+  for (const result of results.cases) {
+    const key = result.caseId + "#" + result.repetition;
+    const review = reviewByKey.get(key);
+    const reviewers = [];
+    for (const reviewerId of REQUIRED_REVIEWERS) {
+      const row = review.reviewers.find(item => item.reviewerId === reviewerId);
+      if (!row || !row.scores || !Array.isArray(row.hardFailures)) {
+        throw new Error("Ontbrekende beoordeling van " + reviewerId + " voor " + key);
+      }
+      const scores = {};
+      for (const dimension of scoreKeys) {
+        const value = row.scores[dimension];
+        if (!Number.isInteger(value) || value < 0 || value > 2) {
+          throw new Error("Iedere dimensie moet door " + reviewerId + " een score van 0, 1 of 2 krijgen (" + key + ").");
+        }
+        scores[dimension] = value;
+      }
+      if (Object.keys(row.scores).length !== scoreKeys.length) {
+        throw new Error("Onverwachte beoordelingsdimensie voor " + reviewerId + " in " + key);
+      }
+      const hardFailures = row.hardFailures
+        .filter(value => typeof value === "string")
+        .map(value => value.trim())
+        .filter(Boolean);
+      if (hardFailures.length !== row.hardFailures.length) {
+        throw new Error("Hard failures moeten als niet-lege tekst worden vastgelegd (" + key + ").");
+      }
+      const totalScore = Object.values(scores).reduce((sum, value) => sum + value, 0);
+      reviewers.push({
+        reviewerId,
+        scores,
+        totalScore,
+        hardFailures,
+        notes: typeof row.notes === "string" ? row.notes : "",
+        passed: totalScore >= minimumScore && hardFailures.length === 0
+      });
+    }
+    if (new Set(reviewers.map(row => row.reviewerId)).size !== 2) {
+      throw new Error("Beoordelingen moeten onafhankelijk van elkaar worden ingevuld (" + key + ").");
+    }
+    samples.push({
+      caseId: result.caseId,
+      questionId: result.questionId,
+      repetition: result.repetition,
+      modelStatus: result.status,
+      reviewers,
+      passed: reviewers.every(item => item.passed)
+    });
+  }
+
+  const failedSamples = samples.filter(item => !item.passed);
+  const hardFailureCount = samples.reduce(
+    (sum, item) => sum + item.reviewers.reduce((reviewerSum, reviewer) => reviewerSum + reviewer.hardFailures.length, 0),
+    0
+  );
+  return {
+    schemaVersion: 1,
+    status: failedSamples.length === 0 ? "passed" : "failed",
+    reviewedAt: new Date().toISOString(),
+    model: results.model || "onbekend",
+    totalOutputs: samples.length,
+    reviewerCount: 2,
+    minimumScorePerReviewer: minimumScore,
+    passedOutputs: samples.length - failedSamples.length,
+    failedOutputs: failedSamples.length,
+    hardFailureCount,
+    releaseGatePassed: failedSamples.length === 0 && hardFailureCount === 0,
+    samples
+  };
+}
+
+async function main() {
+  const [command, resultsPath, reviewsPath, outputPath] = process.argv.slice(2);
+  if (!["template", "score"].includes(command) || !resultsPath || !reviewsPath) {
+    console.error([
+      "Gebruik:",
+      "  node scripts/review-ai-model-evaluation.mjs template <modelresults.json> <reviewtemplate.json>",
+      "  node scripts/review-ai-model-evaluation.mjs score <modelresults.json> <ingevulde-review.json> <reviewresultaat.json>"
+    ].join("\n"));
+    process.exitCode = 2;
+    return;
+  }
+
+  const results = readJson(resultsPath, "Het modelresultatenbestand");
+  const benchmark = readJson(new URL("../ai-exam-bundles/model-evaluation-cases.json", import.meta.url), "De benchmarkdefinitie");
+  let output;
+  if (command === "template") {
+    output = createReviewTemplate(results, benchmark.evaluationProtocol.dimensions);
+  } else {
+    if (!outputPath) throw new Error("Geef een pad op voor het beoordelingsresultaat.");
+    const reviews = readJson(reviewsPath, "Het ingevulde reviewbestand");
+    output = scoreModelEvaluation(
+      results,
+      reviews,
+      benchmark.evaluationProtocol.dimensions,
+      benchmark.evaluationProtocol.minimumScorePerCase
+    );
+  }
+  fs.mkdirSync(path.dirname(path.resolve(reviewsPath)), { recursive: true });
+  const destination = command === "template" ? reviewsPath : outputPath;
+  fs.writeFileSync(destination, JSON.stringify(output, null, 2) + "\n");
+  console.log("Beoordelingsbestand opgeslagen:", path.resolve(destination));
+  if (command === "score") {
+    console.log("Status:", output.status, "| geslaagd:", output.passedOutputs, "/", output.totalOutputs,
+      "| hard failures:", output.hardFailureCount);
+    if (!output.releaseGatePassed) process.exitCode = 1;
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  main().catch(error => {
+    console.error("Modelbeoordeling mislukt:", error.message);
+    process.exitCode = 1;
+  });
+}
