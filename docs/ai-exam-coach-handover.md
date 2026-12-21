@@ -259,26 +259,48 @@ De tweede learner-browserrun op `8761f2449bb24cb5712df73711bb95f538164d31` faald
 
 ## CI-status
 
-Bij de eerste volledige validatie op de implementatiecommit `4d1cf7d25970b9f154716a1fda5e4a4544e3040b`:
+### Actuele branch en pull request
 
-- De hoofdjob `validate` slaagde, inclusief de AI-bronbundeltests, modelrunner-tests, geïsoleerde Worker-/limiettests en de learner-integratiecontrole.
-- De learner-Supabase-localcontrole slaagde.
-- De oefenset-, homepage-, leerlingaccount- en admin-browserjobs slaagden.
-- De afzonderlijke job `browser-practical` stopte bij de dual-programme rubricering vóór de herbouwde oefenmodulebrowserproef. De fout was: 21 rubriceringsrecords aangetroffen voor 25 volledig gepubliceerde examens. De foutmelding komt uit `tests/exam-programme-rubricering-test.mjs` en niet uit de AI-code.
-- Deze rubriceringseis wordt niet afgezwakt en de controle wordt niet overgeslagen om de AI-PR groen te krijgen. Dit vraagt een afzonderlijke brondata-/rubriceringsreparatie.
+- PR: [#115 — Voeg gecontroleerde AI-examencoach toe aan BioScope](https://github.com/aadpors/biologie-in-ontwikkeling/pull/115).
+- Branch: `feature/ai-exam-coach-20261221`.
+- Actuele head bij deze handoverupdate: `e14d6f9b0ed8d8e934412339a78b6ce85952b7bc`.
+- PR staat open als **draft**. Niet mergen zolang de hieronder genoemde validatie- en inhoudelijke gates niet zijn afgerond.
+- `main`, examendata en bestaande leerlinggegevens zijn niet aangepast.
 
-De run op de oorspronkelijke implementatiecommit `4d1cf7d25970b9f154716a1fda5e4a4544e3040b` had de onafhankelijke 21/25-rubriceringsfout. De daaropvolgende runs zijn door latere commits geannuleerd. Laatste volledig afgeronde CI op branch-head `bc0db7d5f9815a06e8ba7acd0de0dfa82e8d4ede`: hoofdjob `validate` geslaagd; `practice-browser`, `admin-browser`, `homepage-browser`, `learner-account-browser` en `learner-supabase-local` geslaagd. De tweeleerlingproef met een vertraagde AI-response bevestigde dat geschiedenis niet tussen leerlingprofielen wordt gedeeld. Publicatieworkflow geslaagd, inclusief kandidaatbundelbouw en browsercontrole van de gepubliceerde vragen. `browser-practical` faalde uitsluitend op de afzonderlijke rubriceringsdekking: 21 records voor 25 gepubliceerde examens; de herbouw werd vóór datasetbuild afgebroken. De kandidaatbundelartifact van run `50891631091` is `bioscope-ai-exam-bundle-review-candidates` (artifact ID `17477597242`), beschikbaar tot 4 januari 2027 20:28 UTC. De publicatiestap naar `main` is bij het pull-request-event overgeslagen. Op branch-head `36698588f6e187c2a4134531383fcb804207c3b1` faalde de hoofdjob uitsluitend op een statische learner-assertie die de nieuwe expliciete sessiereset bij accountverwijdering nog niet in haar patroon toeliet. De assertion is aangepast om ook deze opruimstap te controleren. De validatierun op `d64401ffd019336c54351717c9511b1450825fc8` heeft de hoofdjob, practice-browser, admin-browser en homepage-browser geslaagd; de lokale Supabase-tests zijn eveneens geslaagd. De learner-account-browser faalde alleen omdat de test q06 (open vraag) zocht terwijl de meerkeuzefilter actief was. De test is naar het open-vraagfilter verplaatst; de nieuwe run moet deze correctie bevestigen. De publicatierun heeft de kandidaatbundels en snippets succesvol opgebouwd en de volledige oefenmodulebrowserproef geslaagd; de stap naar `main` is overgeslagen wegens het pull-request-event. De afzonderlijke `browser-practical`-job moet nog afronden; de bekende 21/25-rubriceringsachterstand kan die onafhankelijke controle opnieuw blokkeren.
+### Laatste relevante CI-runs
+
+- Run `50894920838` (head `d64401f`): hoofdjob `validate` slaagde; homepage-, admin- en oefensetbrowserproef slaagden; lokale Supabase-validatie slaagde. De learner-browserproef faalde omdat de test q06 (open vraag) zocht terwijl de meerkeuzefilter actief was. De publicatierun `50894920758` slaagde, inclusief kandidaatbundelbouw en volledige bestaande oefenmodulebrowserproef. De stap die naar `main` publiceert is in de pull-request-run overgeslagen.
+- Run `50895882372` (head `8761f24`): de hoofdjob `validate` slaagde, maar de learner-browserproef faalde vervolgens omdat de test het AI-paneel van q01 nog niet had geopend. De test is daarna aangevuld met die UI-stap.
+- Run `50896375046` (head `40a4449`): hoofdvalidatie slaagde; browserproef voor Formuleren liep vervolgens vast op de statusmelding bij lege invoer. De testfixture had al een leeg veld, maar de foutmelding werd niet zichtbaar. Dit leidde tot de extra directe validatie in de interface.
+- Run `50897495340` (head `76f5546`): de hoofdjob werd door een volgende branchupdate geannuleerd. De geïsoleerde lokale Supabase-validatie slaagde. De aparte `browser-practical`-job was op dat moment nog bezig met checkout van de Examenverwerker-bron.
+- Run `50897786665` (head `e14d6f9`): nieuwe volledige validatie aangemaakt; stond bij laatste controle nog pending.
+- Run `50897786625` (head `e14d6f9`): nieuwe publicatieworkflow actief; bezig met het renderen van antwoordmodel-snippets. De workflow is gestart door een pull request; de stap die naar `main` publiceert moet dus worden overgeslagen.
+
+### Onafhankelijke bestaande blokkade
+
+De aparte job `browser-practical` kan stoppen op de bestaande dual-programme rubriceringsdekking: 21 rubriceringsrecords tegenover 25 volledig gepubliceerde examens. Dit komt uit `tests/exam-programme-rubricering-test.mjs`, niet uit de AI-implementatie. De eis wordt niet verlaagd en de controle wordt niet overgeslagen. De vier ontbrekende records moeten in een afzonderlijk brondata-/rubriceringstraject worden hersteld.
+
+### Laatste kandidaatbundelartifact
+
+De laatst volledig geslaagde publicatierun die de kandidaatbundels opleverde is `50894920758`:
+- Artifact: `bioscope-ai-exam-bundle-review-candidates`.
+- Artifact ID: `17477597242`.
+- Vervaldatum: 4 januari 2027, 20:28 UTC.
+- [Open de GitHub Actions-run](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50894920758).
+
+De kandidaatbundels blijven in afwachting van jouw inhoudelijke review. Er staat geen formele goedkeuring geregistreerd.
 
 ## Directe vervolgstappen
 
-1. Controleer de volledige GitHub Actions-run op de actuele PR-head. Controleer in het bijzonder de browserproef voor vertraagde AI-responses/accountwisseling, de exacte afbeeldingskostentests en de volledige benchmarkvrijgave-tests.
-2. Als die browserproef faalt, herstel uitsluitend de concrete regressie op `feature/ai-exam-coach-20261221`; wijzig geen productiecode of examenbrondata buiten de scope.
+1. Controleer de volledige GitHub Actions-run op de actuele PR-head `e14d6f9` (of de nieuwere head na deze handovercommit). In het bijzonder: learner-account-browser, Supabase-local, practice-browser en de aparte `browser-practical`-job.
+2. Bevestig dat de directe invoercontrole bij `Formuleren` en `Nakijken` de lege-invoerbrowserproef oplost. De Worker-side guard moet behouden blijven; geen AI-verzoek mag bij een leeg eigen antwoord worden verstuurd.
 3. Behandel de 21/25 rubriceringsblokkade afzonderlijk. Breng de vier ontbrekende records in kaart en herstel de bronrubricering; verlaag de testnorm niet.
-4. Voer een volledige review van PR #115 uit. Houd de PR draft totdat code, tests, bronpublicatie en onafhankelijke inhoudscontrole toereikend zijn.
-5. De BioScope-docent voert eerst zelf de definitieve controle op alle acht kandidaat-bronbundels uit en vult per goedgekeurde vraag `reviewedBy` en `reviewedAt` in. Daarna kan de publicatieworkflow het manifest en de goedgekeurde bundels op `main` publiceren. De leerlingfeature blijft uitgeschakeld.
-6. Pas nadat de acht goedgekeurde bundels op `main` aantoonbaar beschikbaar zijn, kan met de gebruiker in de juiste Cloudflare-account en op het Free-plan de aparte evaluatie-Worker worden gedeployed. Dit vereist een lokaal geauthenticeerde Wrangler-sessie en een afzonderlijke geheime runner-sleutel; die credentials zijn niet beschikbaar via de GitHub-verbinding.
-7. Voer de twintig synthetische modelaanroepen uit, beoordeel alle uitvoer onafhankelijk met twee reviewers en archiveer de reviewbestanden.
-8. Schakel/verwijder de evaluatie-Worker. Pas na een volledig geslaagde benchmark, geteste Supabase-migratie en aparte vrijgavebeslissing kan een beperkte leerlingpilot worden voorbereid.
+4. Houd PR #115 draft tot volledige codevalidatie, browserproeven en afzonderlijke bronreview voldoende zijn afgerond.
+5. De BioScope-docent voert eerst zelf de definitieve controle op alle acht kandidaat-bronbundels uit en vult per goedgekeurde vraag `reviewedBy` en `reviewedAt` in. Daarna kan de publicatieworkflow uitsluitend de menselijke goedgekeurde bundels op `main` publiceren. De leerlingfeature blijft uitgeschakeld.
+6. Verhelp vóór deployment de nog openstaande request-body-streambeperking (zie hieronder) en valideer de Worker-/limiettests opnieuw.
+7. Pas nadat de acht goedgekeurde bundels op `main` aantoonbaar beschikbaar zijn, kan met de gebruiker in de juiste Cloudflare-account en op het Free-plan de aparte evaluatie-Worker worden gedeployed. Dit vereist een lokaal geauthenticeerde Wrangler-sessie en een afzonderlijke geheime runner-sleutel; die credentials zijn niet beschikbaar via de GitHub-verbinding.
+8. Voer de twintig synthetische modelaanroepen uit, beoordeel alle uitvoer onafhankelijk met twee reviewers en archiveer de reviewbestanden.
+9. Schakel/verwijder de evaluatie-Worker. Pas na een volledig geslaagde benchmark, geteste Supabase-migratie en aparte vrijgavebeslissing kan een beperkte leerlingpilot worden voorbereid.
 
 ## Dingen die nadrukkelijk niet zijn gedaan
 
@@ -328,15 +350,13 @@ GitHub Actions-run `50897160955` (Validate website, run 4968) op `9235271d00571d
 
 De nieuwe privacytekst en assertions moeten opnieuw door de CI-run op de nieuwe branch-head worden gevalideerd.
 
-### Begrenzing van inkomende request-body tijdens uitlezen — 21 december 2026
+### Openstaande beveiligingsverbetering — begrenzing request-body vóór volledige uitlezing
 
-Bij de beveiligingsreview bleek dat de Worker weliswaar na het inlezen op 16 kB controleerde, maar bij een verzoek zonder `Content-Length` eerst de volledige body met `request.text()` in geheugen nam. De limiet was dus inhoudelijk aanwezig, maar beschermde niet tegen onnodig grote body-inleesacties.
+De Worker controleert nu:
+- Een opgegeven `Content-Length` vóór het uitlezen; waarden boven 16 kB worden met HTTP 413 geweigerd.
+- De werkelijke UTF-8-bytegrootte nadat de volledige body met `request.text()` is ingelezen; ook zonder of met een onjuiste `Content-Length` wordt een body groter dan 16 kB alsnog geweigerd.
 
-Aangepast op de featurebranch:
-- De Worker leest request-body nu incrementeel via een stream-reader.
-- Zodra de cumulatieve body groter wordt dan 16 kB wordt de stream geannuleerd en direct HTTP 413 teruggegeven.
-- De bestaande snelle controle op een opgegeven `Content-Length` blijft behouden.
-- UTF-8 wordt na het volledig lezen strikt gedecodeerd; ongeldige JSON/UTF-8 blijft een afwijzing.
-- Een integratietest gebruikt bewust geen `Content-Length` en controleert dat een oversized request vóór authenticatie, limiter, modelaanroep en AI-marker wordt geweigerd.
+**Belangrijke beperking:** de huidige implementatie leest de body eerst volledig in geheugen en controleert pas daarna de werkelijke grootte. Dit is dus nog géén incrementele streamlimiet en beschermt niet tegen een zeer grote body zonder `Content-Length` vóórdat die is ingelezen. De eerdere handovertekst die stelde dat de Worker de stream al incrementeel leest, was onjuist en is hiermee gecorrigeerd.
 
-Deze wijziging raakt uitsluitend requestafhandeling in de Worker en de bijbehorende test; geen productieconfiguratie, database of examenbrondata.
+Vóór deployment moet de Worker een begrensde streamreader krijgen die bij het overschrijden van 16 kB de stream annuleert en HTTP 413 teruggeeft. Voeg een integratietest toe met een oversized streaming body zonder `Content-Length`, en controleer dat vóór limiter, modelaanroep en AI-marker wordt gestopt. Tot die fix is getest, blijft deployment geblokkeerd.
+
