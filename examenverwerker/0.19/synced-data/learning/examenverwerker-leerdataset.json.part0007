@@ -1,4 +1,6 @@
-    "duplicate": "yes"
+     "y_zone": "body",
+              "font_band": "normal",
+              "duplicate": "yes"
             },
             "question_number": 2,
             "source": "automatic"
@@ -164830,5 +164832,4 @@
             },
             "accepted_start_layout_features": {
               "page_shape": "portrait",
-              "page_zone": "middle",
-              "page_furniture_region": "none
+           
