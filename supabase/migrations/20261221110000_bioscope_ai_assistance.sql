@@ -57,20 +57,24 @@ create trigger bioscope_first_attempt_ai_independence
   before insert on public.bioscope_learner_first_attempts
   for each row execute function bioscope_private.set_first_attempt_independence();
 
-create or replace function bioscope_private.record_bioscope_ai_assistance(p_question_id text)
+create or replace function bioscope_private.record_bioscope_ai_assistance(p_user_id uuid, p_question_id text)
 returns boolean
 language plpgsql
 security definer
 set search_path = ''
 as $bioscope_record_ai_assistance$
 declare
-  v_user_id uuid := auth.uid();
+  v_user_id uuid := p_user_id;
   v_has_first_attempt boolean;
 begin
-  if v_user_id is null
-     or coalesce(((auth.jwt())->>'is_anonymous')::boolean, true)
-     or coalesce((auth.jwt())->'app_metadata'->>'role', '') in ('admin', 'teacher') then
-    raise exception 'A permanent learner session is required';
+  -- Only the trusted Cloudflare Worker may record completed model responses.
+  -- Learner JWTs cannot call this operation directly to alter their index.
+  if auth.role() is distinct from 'service_role' then
+    raise exception 'Trusted AI backend required';
+  end if;
+
+  if v_user_id is null then
+    raise exception 'A valid learner ID is required';
   end if;
 
   if p_question_id is null
@@ -83,6 +87,14 @@ begin
     where profile.user_id = v_user_id
   ) then
     raise exception 'A learner profile is required';
+  end if;
+
+  if exists (
+    select 1 from auth.users account
+    where account.id = v_user_id
+      and coalesce(account.raw_app_meta_data->>'role', '') in ('admin', 'teacher')
+  ) then
+    raise exception 'A learner account is required';
   end if;
 
   perform pg_catalog.pg_advisory_xact_lock(
@@ -110,24 +122,24 @@ begin
 end;
 $bioscope_record_ai_assistance$;
 
-revoke all on function bioscope_private.record_bioscope_ai_assistance(text) from public, anon, authenticated;
-grant usage on schema bioscope_private to authenticated;
-grant execute on function bioscope_private.record_bioscope_ai_assistance(text) to authenticated;
+revoke all on function bioscope_private.record_bioscope_ai_assistance(uuid, text) from public, anon, authenticated, service_role;
+grant usage on schema bioscope_private to service_role;
+grant execute on function bioscope_private.record_bioscope_ai_assistance(uuid, text) to service_role;
 
--- Public PostgREST entry point is SECURITY INVOKER. The private routine validates
--- auth.uid(), excludes anonymous/teacher/admin accounts, and can affect only that user.
-create or replace function public.record_bioscope_ai_assistance(p_question_id text)
+-- Public PostgREST entry point is SECURITY INVOKER and service-role only.
+-- The service-role key is stored as a Cloudflare Worker secret and never sent to browsers.
+create or replace function public.record_bioscope_ai_assistance(p_user_id uuid, p_question_id text)
 returns boolean
 language sql
 volatile
 security invoker
 set search_path = ''
 as $bioscope_public_record_ai_assistance$
-  select bioscope_private.record_bioscope_ai_assistance(p_question_id);
+  select bioscope_private.record_bioscope_ai_assistance(p_user_id, p_question_id);
 $bioscope_public_record_ai_assistance$;
 
-revoke all on function public.record_bioscope_ai_assistance(text) from public, anon, authenticated;
-grant execute on function public.record_bioscope_ai_assistance(text) to authenticated;
+revoke all on function public.record_bioscope_ai_assistance(uuid, text) from public, anon, authenticated, service_role;
+grant execute on function public.record_bioscope_ai_assistance(uuid, text) to service_role;
 
 -- Rebuild aggregate statistics. AI-assisted scored attempts are excluded from both
 -- sides of the independent points ratio. Percentile eligibility
