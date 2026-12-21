@@ -159,6 +159,7 @@ jobs:
         shell: pwsh
         env:
           EXAMENVERWERKER_REPAIR_BRANCH: ${{ github.head_ref || github.ref_name }}
+          EXAMENVERWERKER_UPDATE_BRANCH: ${{ github.ref_name }}
         run: ./tools/windows_smoke_test.ps1
 
       # Verwijder uitsluitend tijdelijke CI-bestanden voordat de normale update
