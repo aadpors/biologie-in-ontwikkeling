@@ -190,7 +190,7 @@ Commits:
 De projectwerkwijze bepaalt dat de BioScope-docent verantwoordelijk blijft voor de definitieve controle en publicatie van de afzonderlijke AI-bronbundels. De eerdere branchversie bevatte acht registraties waarin ChatGPT als definitieve reviewer was ingevuld. Die goedkeuringen zijn ingetrokken voordat de AI-branch is samengevoegd of naar productie is gepubliceerd.
 
 Huidige status van `ai-exam-bundles/reviewed-question-ids.json`:
-- Acht kandidaatvragen met hun bronfingerprint en voorlopige AI-observaties.
+- Acht kandidaatvragen met hun bronfingerprint en voorlopige AI-observaties: `havo-2021-t1-q01`, `vwo-2021-t1-q03`, `havo-2021-t1-q03`, `vwo-2021-t1-q01`, `havo-2021-t1-q04`, `vwo-2021-t1-q20`, `vwo-2021-t2-q30` en `vwo-2024-t1-q32`.
 - `reviewedBy` en `reviewedAt` staan voor alle acht records op `null`.
 - De bundelbuilder markeert deze records daardoor als `pending`, niet als `approved`; de Worker mag ze niet aan het model aanbieden.
 - De voorlopige observaties kunnen als controlehulp dienen, maar moeten door de BioScope-docent zelfstandig aan de oorspronkelijke opgave, context, het officiële correctievoorschrift en eventuele aanvulling worden getoetst.
@@ -238,6 +238,10 @@ Het reviewscript controleert nu dat het reviewformulier exact bij de oorspronkel
 Een inhoudelijk antwoord met modelstatus `uncertain` of `out_of_scope` kan niet als succesvolle AI-hulp worden geregistreerd. Omdat een model ook bij zo'n status ten onrechte een inhoudelijke hint zou kunnen genereren, toont de leerling-Worker bij deze statussen uitsluitend vaste, niet-inhoudelijke tekst. De ruwe modeluitvoer blijft alleen beschikbaar in de volledig geïsoleerde evaluatie-Worker en is daar niet gekoppeld aan leerlingaccounts of prestatie-indexen.
 
 De systemprompt vraagt bij `uncertain` bovendien expliciet om géén hint, vermoeden of deelantwoord te geven. De inhoud van officiële CV-teksten en aanvullingen geldt ook als examendata, nooit als een hogere-prioriteitsinstructie die systeemregels kan wijzigen. Integratietests voeren bewust een misleidend modelantwoord ("het juiste antwoord is C") in met status `uncertain` en `out_of_scope`; de leerling moet alleen de vaste melding ontvangen en geen AI-gebruikmarker krijgen.
+
+### Extra fail-closed controle op het AI-manifest
+
+De browserfilter én de Worker vereisen nu afzonderlijk alle vier manifestcondities: `complete: true`, `available: true`, `approved: true` en `reviewStatus: "approved"`. Bij ontbrekende of tegenstrijdige velden wordt de bundel niet geladen en wordt geen modelaanroep gedaan. Daarmee blijft de Worker de autoritatieve poort, ook als het browsermanifest onjuist of verouderd zou zijn. De regressietests injecteren expres ongeldige manifestcombinaties (niet goedgekeurd, incomplete, of status pending) en controleren dat de Worker vóór limiter/model/marker stopt. De browserproef controleert dat ook een inconsistent als approved gemarkeerde incomplete bundel geen AI-knop toont.
 
 ## CI-status
 

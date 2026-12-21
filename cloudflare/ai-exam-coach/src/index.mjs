@@ -165,7 +165,13 @@ async function loadQuestionBundle(questionId) {
     throw new Error("bundle_manifest_invalid");
   }
   const entry = manifest.questions[questionId];
-  if (!entry || entry.available !== true) return null;
+  if (
+    !entry ||
+    entry.available !== true ||
+    entry.approved !== true ||
+    entry.complete !== true ||
+    entry.reviewStatus !== "approved"
+  ) return null;
   if (!safePath(entry.bundlePath, "questions/")) {
     throw new Error("bundle_path_invalid");
   }

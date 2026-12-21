@@ -192,8 +192,9 @@ export function createClient() {
       body: JSON.stringify({
         schemaVersion: 1,
         questions: {
-          "havo-2021-t1-q03": { available: true, approved: true, reviewStatus: "approved" },
-          "havo-2021-t1-q05": { available: false, approved: false, reviewStatus: "pending" }
+          "havo-2021-t1-q03": { complete: true, available: true, approved: true, reviewStatus: "approved" },
+          "havo-2021-t1-q05": { complete: true, available: false, approved: false, reviewStatus: "pending" },
+          "havo-2021-t1-q06": { complete: false, available: true, approved: true, reviewStatus: "approved" }
         }
       })
     }));
@@ -305,6 +306,10 @@ export function createClient() {
     await pendingSourceCard.waitFor({ state: "visible" });
     assert.equal(await pendingSourceCard.locator("[data-ai-open]").count(), 0,
       "A question with a pending or unpublished source bundle must not show the AI helper.");
+    const incompleteSourceCard = page.locator('#contextStage .question-item[data-question-id="havo-2021-t1-q06"]');
+    await incompleteSourceCard.waitFor({ state: "visible" });
+    assert.equal(await incompleteSourceCard.locator("[data-ai-open]").count(), 0,
+      "An incomplete bundle must not show the AI helper even if the manifest incorrectly marks it approved.");
     await aiTrigger.click();
     assert.equal(await mcqCard.locator("[data-ai-disclaimer]").isVisible(), true,
       "The privacy warning must be shown before first AI use");

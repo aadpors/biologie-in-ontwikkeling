@@ -27,7 +27,7 @@ function makeRequest(body, { originHeader = origin, contentType = "application/j
   });
 }
 
-function createFixture({ modelAnswer = { status: "ok", answer: "Kijk eerst naar het verband tussen de gegevens en het biologische proces." }, bundleAvailable = true } = {}) {
+function createFixture({ modelAnswer = { status: "ok", answer: "Kijk eerst naar het verband tussen de gegevens en het biologische proces." }, bundleAvailable = true, bundleEntryOverrides = {} } = {}) {
   const imageBytes = new Map([
     [contextUrl, Buffer.from("validated context PNG bytes")],
     [questionUrl, Buffer.from("validated question PNG bytes")]
@@ -63,13 +63,19 @@ function createFixture({ modelAnswer = { status: "ok", answer: "Kijk eerst naar 
     bundleVersion: "fixture-v1",
     questions: {
       [questionId]: bundleAvailable ? {
+        complete: true,
+        approved: true,
         available: true,
         reviewStatus: "approved",
         sourceFingerprint: "reviewed-fingerprint",
         bundlePath,
-        bundleSha256: sha256(bundleBytes)
+        bundleSha256: sha256(bundleBytes),
+        ...bundleEntryOverrides
       } : {
+        complete: true,
+        approved: false,
         available: false,
+        reviewStatus: "pending",
         reason: "awaiting_content_review"
       }
     }
@@ -350,6 +356,26 @@ test("an out-of-scope model answer cannot leak exam help into the learner interf
 
   assert.equal(fixture.calls.modelCalls, 1);
   assert.equal(fixture.calls.markerCalls, 0);
+});
+
+test("the Worker requires explicit available, approved, complete and approved-status flags in the manifest", async () => {
+  for (const overrides of [
+    { approved: false },
+    { complete: false },
+    { reviewStatus: "pending" }
+  ]) {
+    const fixture = createFixture({ bundleEntryOverrides: overrides });
+    await withMockedFetch(fixture.mockedFetch, async () => {
+      const response = await worker.fetch(makeRequest({
+        questionId, helpType: "hint", sessionId, message: "Hoe begin ik aan deze vraag?"
+      }), fixture.env);
+      assert.equal(response.status, 409);
+      assert.equal((await response.json()).error, "exam_source_not_ready");
+    });
+    assert.equal(fixture.calls.modelCalls, 0);
+    assert.equal(fixture.calls.markerCalls, 0);
+    assert.equal(fixture.calls.limiterCalls, 0);
+  }
 });
 
 test("a question without an approved source bundle is rejected before inference or marking", async () => {
