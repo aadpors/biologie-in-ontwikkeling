@@ -6,7 +6,7 @@ Laatst bijgewerkt: 21 december 2026
 
 De examenoefenmodule blijft de op `main` gepubliceerde runtime gebruiken. De Examenverwerker-code wordt op dit moment verder ontwikkeld op een afzonderlijke branch; de nieuwste stap-16-wijziging is nog niet naar `main` gemerged en is dus nog geen reguliere productie-update.
 
-- Huidige code-/releasebranch: `bouw/examenverwerker-0.21-erratum-score`, head `7ff4c7ab9733d5447e5206819eb32485de1a08f8` (handovercommit; de codewijziging voor stap 16 is mergecommit `602b0da1e785708cbc36c542c8043da0cd7ae49a`).
+- Huidige code-/releasebranch: `bouw/examenverwerker-0.21-erratum-score`. De stap-16-code is vastgelegd in mergecommit `602b0da1e785708cbc36c542c8043da0cd7ae49a`; de branch bevat daarnaast de actuele handoverdocumentatie.
 - PR [#116](https://github.com/aadpors/biologie-in-ontwikkeling/pull/116) is op 21 december 2026 samengevoegd in die branch. De wijziging herstelt uitsluitend de oorspronkelijke vraag-voor-vraaginterface van stap 16 en brengt de applicatieversie op **0.21.28**.
 - PR [#80](https://github.com/aadpors/biologie-in-ontwikkeling/pull/80) staat nog open en heeft `main` als doelbranch. De wijzigingen in `bouw/examenverwerker-0.21-erratum-score`, inclusief 0.21.28, zijn daarom nog niet in `main` opgenomen.
 - De Examenverwerker-workflowrun [#50819352476](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50819352476) is volledig geslaagd. Zowel de Python-/JavaScript-/examendiagnose als de Windows-startcontrole en portable pakketbouw zijn geslaagd.
