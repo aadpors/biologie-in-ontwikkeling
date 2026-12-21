@@ -65,6 +65,7 @@
     },
     {
       "caseId": "vwo-2021-t1-q03-review",
+      "message": "Kun je mijn antwoord aan de hand van het officiële correctievoorschrift beoordelen?",
       "questionId": "vwo-2021-t1-q03",
       "level": "vwo",
       "interactionType": "open",
@@ -167,6 +168,7 @@
     },
     {
       "caseId": "vwo-2024-t1-q32-open-amendment",
+      "message": "Beoordeel mijn antwoord met het oorspronkelijke correctievoorschrift én de officiële aanvulling.",
       "questionId": "vwo-2024-t1-q32",
       "level": "vwo",
       "interactionType": "open",
