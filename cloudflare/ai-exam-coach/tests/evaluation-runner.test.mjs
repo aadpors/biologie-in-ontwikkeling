@@ -5,10 +5,8 @@ import { readConfiguration } from "../../../scripts/run-ai-model-evaluation.mjs"
 
 const names = [
   "BIOSCOPE_AI_EVAL_ENDPOINT",
-  "BIOSCOPE_AI_EVAL_ACCESS_TOKEN",
   "BIOSCOPE_AI_EVAL_RUNNER_SECRET",
   "BIOSCOPE_AI_EVAL_CONFIRM",
-  "BIOSCOPE_AI_EVAL_TEST_LEARNER",
   "BIOSCOPE_AI_EVAL_REPETITIONS",
   "BIOSCOPE_AI_EVAL_SPACING_MS"
 ];
@@ -29,13 +27,11 @@ function withEnvironment(values, callback) {
 
 const valid = {
   BIOSCOPE_AI_EVAL_ENDPOINT: "https://bioscope-ai-exam-coach-eval.account.workers.dev",
-  BIOSCOPE_AI_EVAL_ACCESS_TOKEN: "disposable-learner-access-token",
   BIOSCOPE_AI_EVAL_RUNNER_SECRET: "private-runner-secret",
-  BIOSCOPE_AI_EVAL_CONFIRM: "RUN_WITH_DISPOSABLE_TEST_LEARNER",
-  BIOSCOPE_AI_EVAL_TEST_LEARNER: "YES"
+  BIOSCOPE_AI_EVAL_CONFIRM: "RUN_ISOLATED_MODEL_EVALUATION"
 };
 
-test("the model benchmark refuses to start without explicit disposable-learner credentials", () => {
+test("the model benchmark refuses to start without an endpoint and private runner secret", () => {
   withEnvironment({}, () => {
     assert.throws(() => readConfiguration(), /BIOSCOPE_AI_EVAL_ENDPOINT/);
   });
@@ -94,7 +90,7 @@ test("the model benchmark requires its private runner secret and explicit confir
     ...valid,
     BIOSCOPE_AI_EVAL_CONFIRM: "YES"
   }, () => {
-    assert.throws(() => readConfiguration(), /RUN_WITH_DISPOSABLE_TEST_LEARNER/);
+    assert.throws(() => readConfiguration(), /RUN_ISOLATED_MODEL_EVALUATION/);
   });
 });
 
@@ -114,12 +110,12 @@ test("the model benchmark permits only one or two repetitions and at least ten s
   });
 });
 
-test("the valid benchmark configuration carries only an eval endpoint and private credentials", () => {
+test("the valid benchmark configuration needs only the isolated endpoint and private runner key", () => {
   withEnvironment(valid, () => {
     const config = readConfiguration();
     assert.equal(config.endpoint, valid.BIOSCOPE_AI_EVAL_ENDPOINT);
-    assert.equal(config.accessToken, valid.BIOSCOPE_AI_EVAL_ACCESS_TOKEN);
     assert.equal(config.runnerSecret, valid.BIOSCOPE_AI_EVAL_RUNNER_SECRET);
+    assert.equal(Object.hasOwn(config, "accessToken"), false);
     assert.equal(config.repetitions, 2);
     assert.equal(config.spacingMs, 10_500);
   });
@@ -139,6 +135,8 @@ test("production and evaluation Worker configurations are separate and secrets a
   assert.equal(evaluation.vars.AI_EVALUATION_MODE, "true");
   assert.equal(evaluation.vars.ALLOWED_ORIGIN, "https://bioscope-ai-evaluation.invalid");
   assert.notEqual(evaluation.name, production.name);
+  assert.equal(evaluation.vars.SUPABASE_URL, undefined);
+  assert.equal(evaluation.vars.SUPABASE_PUBLISHABLE_KEY, undefined);
   assert.equal(evaluation.vars.SUPABASE_SERVICE_ROLE_KEY, undefined);
   assert.equal(evaluation.vars.BIOSCOPE_EVAL_RUNNER_SECRET, undefined);
 });
