@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 21 december 2026, na 23:53 CET
+Laatst bijgewerkt: 21 december 2026, na 23:58 CET
 
 ## Doel en uitgangspunten
 
@@ -728,3 +728,49 @@ De documentatie eiste al minimaal 32 willekeurige bytes voor de afzonderlijke ev
 - De productiefeatureflag en productie-Workerconfiguratie zijn ongewijzigd uitgeschakeld. Deze wijziging configureert of verstuurt geen echte sleutel en start geen benchmark.
 
 De volledige CI op deze wijziging moet nog slagen. Geen deployment en geen modelaanroepen.
+
+
+### CI-validatie na aanscherping runner-secret — 21 december 2026
+
+Functionele commit: `97748fe6ff26a8bd81ed8ddbd24ab87935a52384`.
+
+#### Hoofdvalidatie
+
+Validate website-run [50919137708](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50919137708):
+- Hoofdjob `validate`: **geslaagd**.
+- 9 tests voor AI-bronbundels en benchmarkcases: 9 geslaagd, 0 mislukt.
+- 60 Cloudflare AI Worker-, runner- en limiettests: 60 geslaagd, 0 mislukt. Hieronder vallen de nieuwe controles voor de minimale runner-secretlengte.
+- Beide Wrangler deployment-dry-runs: geslaagd; er is niet gedeployed.
+- Examendata-, antwoordverwerkings-, afbeelding- en bibliotheekcontroles: geslaagd. De afbeeldingcontrole vond 1.038 vragen en bevestigde dat alle primaire, context- en vraagafbeeldingen aanwezig en leesbaar zijn.
+- Browserjobs `practice-browser`, `homepage-browser`, `admin-browser` en `learner-account-browser`: geslaagd.
+- `learner-supabase-local`: geslaagd; de lokale teststack is daarna opgeruimd.
+- De workflow-run heeft als geheel `failure` door alleen de afzonderlijke `browser-practical`-job. De browserinteractie van de oefenmodule is geslaagd; de daarna uitgevoerde bronrubriceringgate stopt op `21 !== 25`.
+
+#### Hercontrole rubriceringsgate op de actuele bronsnapshot
+
+De praktijkrun heeft de Examenverwerker-bronbranch uitgecheckt op commit `e763486983cf6fa0c33d09f50e3d214b8e8c19f9`. Vergelijking van die leerdataset met `scripts/exam-programme-rubricering.json` bevestigt:
+- 25 volledig gepubliceerde examendossiers.
+- 21 examenrecords in de dubbele curriculumrubricering.
+- De vier ontbrekende examens zijn ongewijzigd: vwo 2022 tijdvak 1 (39 vragen), havo 2022 tijdvak 1 (44), havo 2022 tijdvak 3 (46) en vwo 2022 tijdvak 2 (43).
+- De grens blijft 25; de gate is niet aangepast en er zijn geen rubriceringsrecords gegenereerd of gewijzigd.
+
+#### Publicatievalidatie
+
+Publish reviewed exams-run [50919137868](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50919137868): **volledig geslaagd**. De officiële antwoordmodel-fragmenten zijn gerenderd, acht kandidaatbronbundels zijn gebouwd, de complete site/datasetvalidatie slaagde en alle gepubliceerde examenvragen/contextgroepen zijn in Chromium doorlopen. De workflow heeft de rubriceringscontrole, datasetbouw en `Commit and publish the validated exam dataset to main` overgeslagen wegens de PR-context. Er is niets naar `main` gepubliceerd.
+
+Reviewartefacten van deze runs:
+- [Acht AI-bronbundelkandidaten](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50919137868/artifacts/17488487991) — circa 2 MB; beschikbaar tot 4 januari 2027, 22:55 UTC.
+- [Browserreview van alle gepubliceerde examenvragen/contextgroepen](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50919137868/artifacts/17490160085) — beschikbaar tot 28 december 2026, 22:56 UTC.
+- [Browserreview van de oefenmodule/praktijkproef](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50919137708/artifacts/17489781551) — beschikbaar tot 28 december 2026, 22:57 UTC.
+- [Homepagefilterreview](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50919137708/artifacts/17488162786).
+
+#### Runner-secret-hardening bevestigd
+
+De tests bevestigen dat:
+- De benchmarkrunner sleutels korter dan 32 UTF-8-bytes vóór netwerkverkeer weigert; 32 bytes wordt geaccepteerd, inclusief het expliciete UTF-8-grensgeval.
+- De evaluatie-Worker een ontbrekende of te korte sleutel zowel op `/health` als op `/v1/assist` met HTTP 503 afwijst (`evaluation_key_misconfigured`).
+- Er is geen echte benchmarksleutel geconfigureerd of verstuurd en er zijn geen modelaanroepen gedaan.
+
+De PR blijft open en draft. Browserfeatureflag `enabled: false`, productie-Worker `AI_ENABLED: false`, geen deployment, geen Supabase-productiemigratie, geen wijziging aan `main` of leerlinggegevens en nul definitieve menselijke goedkeuringen van bronbundels.
+
+Deze handoverupdate is documentatie-only; er is geen functionele codewijziging na commit `97748fe`.
