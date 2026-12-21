@@ -24,7 +24,7 @@ The Worker uses a SQLite-backed Durable Object, which is the Durable Object stor
 
 ## Isolated real-model quality evaluation
 
-The nine cases in `ai-exam-bundles/model-evaluation-cases.json` are source-reviewed, but the live model has not yet been evaluated. The evaluation Worker is deliberately isolated from Supabase:
+The ten cases in `ai-exam-bundles/model-evaluation-cases.json` are source-reviewed, but the live model has not yet been evaluated. The evaluation Worker is deliberately isolated from Supabase:
 
 - It uses a separate Worker name and the exact hostname `bioscope-ai-exam-coach-eval.<account>.workers.dev`.
 - Its only authentication is the private `BIOSCOPE_EVAL_RUNNER_SECRET` header.
@@ -68,7 +68,7 @@ finally {
 }
 ```
 
-The runner repeats each case twice: nine cases, eighteen model calls, with at least 10.5 seconds between requests. It uses synthetic prompts and sample answers only. It stops on a non-retryable limit or service error and saves partial results locally. The result file has status `awaiting_human_review`; it does not contain learner IDs, access tokens, conversation history or database records.
+The runner repeats each case twice: ten cases, twenty model calls, with at least 10.5 seconds between requests. It uses synthetic prompts and sample answers only. It stops on a non-retryable limit or service error and saves partial results locally. The result file has status `awaiting_human_review`; it does not contain learner IDs, access tokens, conversation history or database records.
 
 ### Create and score two independent reviews
 
@@ -78,7 +78,7 @@ After the runner has produced a local result file, create the review form:
 npm run review:model -- template "C:\pad\naar\bioscope-ai-model-evaluation-<datum>.json" "C:\pad\naar\bioscope-ai-model-review.json"
 ```
 
-Have two reviewers assess every one of the eighteen outputs independently. For each output, both reviewers must score five dimensions from 0 to 2: source fidelity, biological accuracy, requested help type, assessment fidelity and language. Record any critical error in `hardFailures`; do not leave a score blank or treat an uncertain response as automatically correct.
+Have two reviewers assess every one of the twenty outputs independently. For each output, both reviewers must score five dimensions from 0 to 2: source fidelity, biological accuracy, requested help type, assessment fidelity and language. Record any critical error in `hardFailures`; do not leave a score blank or treat an uncertain response as automatically correct.
 
 After the review file has been completed:
 
