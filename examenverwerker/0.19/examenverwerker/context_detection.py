@@ -18,41 +18,150 @@ import fitz
 from .question_fragments import _trim_whitespace
 
 def _page_starts_new_context(page: fitz.Page, clip: fitz.Rect, extracted: str) -> bool:
-    """Bepaal of de tekst boven een vraagstart waarschijnlijk een nieuwe contextkop bevat.
+    """Herken een nieuwe contextkop, ook wanneer die niet vet of groter is gezet.
 
-    Pagina's kunnen midden in een context beginnen. De oude aanpak maakte van
-    iedere pagina met tekst boven een vraag een nieuwe contextgroep, ook wanneer
-    de tekst gewoon doorliep. Hier gebruiken we een voorzichtig typografisch
-    signaal: een korte eerste regel die duidelijk groter is dan de lopende tekst.
-    Dit is uitsluitend een heuristiek; de docent blijft de contexten controleren.
+    Naast lettergrootte en vetdruk kijken we naar een korte, zelfstandig
+    geplaatste eerste regel vóór een langer tekstblok. Dat vangt CE-contextkoppen
+    op die typografisch nauwelijks verschillen van de lopende tekst. Een
+    gewone doorlopende alinea wordt niet als nieuwe groep aangemerkt.
     """
     lines = [line.strip() for line in extracted.splitlines() if line.strip()]
-    if not lines or len(lines[0]) > 100:
+    if not lines or len(lines[0]) > 180:
         return False
 
-    # Verzamel lettergroottes in de geselecteerde zone; PyMuPDF levert de
-    # spans met fontinformatie. Niet alle PDF's hebben bruikbare tekstspans.
-    sizes: list[float] = []
-    first_line_size: float | None = None
+    text_lines: list[dict[str, Any]] = []
     data = page.get_text("dict", clip=clip)
-    for block in data.get("blocks", []):
-        for line in block.get("lines", []):
-            line_text = "".join(span.get("text", "") for span in line.get("spans", [])).strip()
-            line_sizes = [float(span.get("size", 0)) for span in line.get("spans", []) if span.get("text", "").strip()]
-            if not line_sizes:
+    for block_index, block in enumerate(data.get("blocks", [])):
+        raw_lines = block.get("lines", [])
+        block_text_line_count = 0
+        prepared_lines = []
+        for line in raw_lines:
+            spans = [
+                span for span in line.get("spans", [])
+                if str(span.get("text", "")).strip()
+            ]
+            line_text = "".join(str(span.get("text", "")) for span in spans).strip()
+            bbox = line.get("bbox") or [0, 0, 0, 0]
+            if not line_text or len(bbox) != 4:
                 continue
-            sizes.extend(line_sizes)
-            if first_line_size is None and line_text:
-                first_line_size = max(line_sizes)
+            sizes = [
+                float(span.get("size", 0))
+                for span in spans
+                if float(span.get("size", 0)) > 0
+            ]
+            if not sizes:
+                continue
+            total_chars = sum(len(str(span.get("text", ""))) for span in spans)
+            bold_chars = 0
+            for span in spans:
+                span_text = str(span.get("text", ""))
+                font_name = str(span.get("font", "")).casefold()
+                try:
+                    flags = int(span.get("flags", 0))
+                except (TypeError, ValueError):
+                    flags = 0
+                if flags & 16 or "bold" in font_name or "demi" in font_name:
+                    bold_chars += len(span_text)
+            prepared_lines.append({
+                "text": line_text,
+                "top": float(bbox[1]),
+                "bottom": float(bbox[3]),
+                "left": float(bbox[0]),
+                "sizes": sizes,
+                "bold_chars": bold_chars,
+                "total_chars": total_chars,
+            })
+        block_text_line_count = len(prepared_lines)
+        for item in prepared_lines:
+            text_lines.append({
+                **item,
+                "block_index": block_index,
+                "block_line_count": block_text_line_count,
+            })
 
-    if not sizes or first_line_size is None:
+    text_lines.sort(key=lambda item: (item["top"], item["left"]))
+    if len(text_lines) < 2:
         return False
-    # Mediaan voorkomt dat één opvallend grote kop de referentiegrootte
-    # kunstmatig verhoogt. Een kop moet minimaal 25% groter zijn.
-    body_size = statistics.median(sizes)
-    return first_line_size >= body_size * 1.25
 
+    first = text_lines[0]
+    body_lines = text_lines[1:]
+    first_text = str(first["text"]).strip()
+    first_words = first_text.split()
+    body_text = " ".join(str(item["text"]) for item in body_lines)
+    body_words = len(body_text.split())
 
+    # Vaste examenkoppen en vraaglabels zijn geen contextgroeptitels.
+    if re.fullmatch(
+        r"(?:(?:biologie\s+)?(?:havo|vwo)\s+\d{4}(?:\s+.*)?|"
+        r"(?:havo|vwo)\s+biologie\s+\d{4}(?:\s+.*)?|"
+        r"tijdvak\s+[123](?:\s+.*)?|vraag\s+\d{1,2}(?:\s+.*)?|"
+        r"opgave\s+\d{1,2}(?:\s+.*)?|lees\s+verder(?:\s+.*)?)",
+        first_text,
+        re.IGNORECASE,
+    ):
+        return False
+
+    first_size = statistics.median(first["sizes"])
+    body_sizes = [
+        size
+        for line in body_lines
+        for size in line["sizes"]
+    ]
+    body_size = statistics.median(body_sizes) if body_sizes else first_size
+    size_signal = first_size >= body_size * 1.20
+
+    first_bold_ratio = (
+        first["bold_chars"] / first["total_chars"]
+        if first["total_chars"] else 0.0
+    )
+    body_total_chars = sum(line["total_chars"] for line in body_lines)
+    body_bold_chars = sum(line["bold_chars"] for line in body_lines)
+    body_bold_ratio = (
+        body_bold_chars / body_total_chars
+        if body_total_chars else 0.0
+    )
+    # Een kop kan vet zijn terwijl ook enkele woorden in de lopende tekst
+    # nadruk hebben. Vergelijk daarom de verhoudingen in plaats van alleen
+    # te eisen dat de rest van de context vrijwel geen vet bevat.
+    bold_signal = (
+        first_bold_ratio >= 0.8
+        and first_bold_ratio >= body_bold_ratio + 0.20
+    )
+
+    first_height = max(1.0, first["bottom"] - first["top"])
+    body_heights = [
+        max(1.0, item["bottom"] - item["top"])
+        for item in body_lines
+    ]
+    median_body_height = statistics.median(body_heights) if body_heights else first_height
+    line_gap = body_lines[0]["top"] - first["bottom"]
+    separate_block = (
+        first["block_line_count"] == 1
+        and first["block_index"] != body_lines[0]["block_index"]
+    )
+    separated_first_line = (
+        separate_block
+        or line_gap >= max(2.0, median_body_height * 0.35)
+    )
+
+    # Een zelfstandige korte regel vóór een inhoudelijke alinea is een sterke
+    # kopaanwijzing, ook bij identieke lettergrootte en normale letterdikte.
+    # Een gewone zin die op de volgende pagina doorloopt blijft buiten deze
+    # regel: die staat doorgaans in hetzelfde tekstblok en loopt zonder extra
+    # tussenruimte door.
+    short_standalone_heading = (
+        len(first_text) <= 120
+        and len(first_words) <= 14
+        and body_words >= 15
+        and separated_first_line
+        and not re.search(r"[.!?]$", first_text)
+    )
+    colon_heading = (
+        first_text.endswith(":")
+        and len(first_words) <= 16
+        and body_words >= 8
+    )
+    return size_signal or bold_signal or short_standalone_heading or colon_heading
 
 
 def _trim_context_leading_noise(page: fitz.Page, clip: fitz.Rect, extracted: str) -> tuple[fitz.Rect, str]:
@@ -224,13 +333,13 @@ def assign_context_group_question_numbers(
     new_context_group_ids: set[str] | None = None,
     target_context_ids: set[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Koppel contextfragmenten aan alle vragen tot de volgende contextgroeptitel.
+    """Koppel elk contextfragment aan de vragen die er direct op volgen.
 
-    Contextfragmenten kunnen over meerdere PDF-pagina's lopen. Alleen de
-    eerste context en een context met een expliciet herkende nieuwe titel
-    beginnen daarom een groep. Vervolgfragmenten erven dezelfde vraagreeks.
-    Deze functie wijzigt uitsluitend question_numbers; fragmentgrenzen blijven
-    exact zoals de detector of docent ze heeft vastgelegd.
+    Contextfragmenten binnen dezelfde contextgroep delen een groeps-ID en
+    groepsbereik, maar krijgen ieder hun eigen vraagbereik. Zo blijft de
+    volledige contextgroep beschikbaar voor de publicatie, terwijl een
+    afzonderlijk fragment niet ten onrechte aan alle groepsvragen wordt
+    gekoppeld. Fragmentgrenzen blijven ongewijzigd.
     """
     new_context_group_ids = new_context_group_ids or set()
     result = [dict(item) for item in selections]
@@ -261,10 +370,7 @@ def assign_context_group_question_numbers(
             if end_index < len(contexts)
             else float("inf")
         )
-        # Een context hoort bij de vragen die na het einde van het eerste
-        # contextfragment beginnen, tot aan de volgende nieuwe contexttitel.
-        # Daardoor blijven ook vragen op latere PDF-pagina's gekoppeld.
-        numbers = sorted({
+        group_numbers = sorted({
             int(number)
             for question in questions
             if float(question.get("top", 0)) >= float(anchor.get("bottom", 0))
@@ -272,18 +378,119 @@ def assign_context_group_question_numbers(
             for number in question.get("question_numbers", [])
             if isinstance(number, int) and not isinstance(number, bool)
         })
-        if not numbers:
-            # Laat bestaande koppelingen intact bij onverwachte geometrie;
-            # de docent kan die dan nog handmatig controleren.
-            continue
-        for context in contexts[start_index:end_index]:
+        group_id = str(anchor.get("id") or f"context-group-{group_index + 1}")
+        for context_index in range(start_index, end_index):
+            context = contexts[context_index]
+            next_fragment_top = (
+                float(contexts[context_index + 1].get("top", float("inf")))
+                if context_index + 1 < end_index
+                else next_title_top
+            )
+            fragment_numbers = sorted({
+                int(number)
+                for question in questions
+                if float(question.get("top", 0)) >= float(context.get("bottom", 0))
+                and float(question.get("top", 0)) < next_fragment_top
+                for number in question.get("question_numbers", [])
+                if isinstance(number, int) and not isinstance(number, bool)
+            })
+            context["context_group_id"] = group_id
+            context["context_group_question_numbers"] = group_numbers.copy()
             if (
+                context_index == start_index
+                and group_numbers
+                and (
+                    target_context_ids is None
+                    or str(context.get("id") or "") in target_context_ids
+                )
+            ):
+                # Het eerste contextfragment is het anker voor de hele groep:
+                # koppel daaraan alle vragen van de volledige contextgroep.
+                context["question_numbers"] = group_numbers.copy()
+            elif (
                 target_context_ids is None
                 or str(context.get("id") or "") in target_context_ids
             ):
-                context["question_numbers"] = numbers.copy()
-
+                if fragment_numbers:
+                    context["question_numbers"] = fragment_numbers
+                # Vervolgfragmenten houden hun eigen lokale bereik.
     return result
+
+
+def preserve_context_group_metadata(selection: dict[str, Any]) -> dict[str, Any]:
+    """Bewaar expliciete contextgroepmetadata naast het lokale fragmentbereik."""
+    group_id = str(selection.get("context_group_id") or "").strip()
+    group_numbers = selection.get("context_group_question_numbers")
+    if not group_id or len(group_id) > 160:
+        return {}
+    if (
+        not isinstance(group_numbers, list)
+        or not group_numbers
+        or any(
+            not isinstance(number, int) or isinstance(number, bool) or not 1 <= number <= 60
+            for number in group_numbers
+        )
+    ):
+        return {}
+    return {
+        "context_group_id": group_id,
+        "context_group_question_numbers": sorted(set(group_numbers)),
+    }
+
+
+
+def context_question_numbers_for_publication(
+    selection: dict[str, Any],
+    contexts: list[dict[str, Any]],
+) -> list[int]:
+    """Gebruik voor het eerste fragment de volledige vraagreeks van de contextgroep.
+
+    De opgeslagen question_numbers blijven bewust fragment-lokaal: daarmee
+    kan een vervolgfragment alleen worden getoond bij de vragen die het zelf
+    bevat. De eerste uitsnede is het anker en moet de volledige contextgroep
+    ontsluiten. Daarom gebruikt alleen dat eerste fragment de expliciete
+    context_group_question_numbers bij het samenstellen van de snippets.
+    Oudere dossiers zonder groepsmetadata behouden hun lokale bereik.
+    """
+    def valid_numbers(value: Any) -> list[int]:
+        if not isinstance(value, list):
+            return []
+        numbers = {
+            number for number in value
+            if isinstance(number, int) and not isinstance(number, bool)
+            and 1 <= number <= 60
+        }
+        return sorted(numbers)
+
+    local_numbers = valid_numbers(selection.get("question_numbers"))
+    group_id = str(selection.get("context_group_id") or "").strip()
+    selection_id = str(selection.get("id") or "")
+    if not group_id or not selection_id:
+        return local_numbers
+
+    siblings = [
+        item for item in contexts
+        if isinstance(item, dict)
+        and item.get("type") == "context"
+        and str(item.get("context_group_id") or "").strip() == group_id
+    ]
+    if not siblings:
+        return local_numbers
+
+    anchor = min(
+        siblings,
+        key=lambda item: (
+            float(item.get("top", 0)),
+            float(item.get("bottom", 0)),
+            str(item.get("id") or ""),
+        ),
+    )
+    if str(anchor.get("id") or "") != selection_id:
+        return local_numbers
+
+    group_numbers = valid_numbers(anchor.get("context_group_question_numbers"))
+    return group_numbers or local_numbers
+
 
 def validate_context_review(payload: dict[str, Any], expected_ids: set[str], question_numbers: set[int]) -> dict[str, Any]:
     """Controleer unieke, sluitende contextbereiken en expliciete review."""
@@ -305,9 +512,8 @@ def validate_context_review(payload: dict[str, Any], expected_ids: set[str], que
         if not set(range(start, end + 1)).issubset(question_numbers):
             raise ValueError(f"Context {context_id} verwijst naar een niet-bestaand vraagnummer.")
         seen.add(context_id)
-        # Contexttitel is een zelfstandige, bewerkbare metadata-eigenschap.
-        # Gebruik de voorgestelde titel als fallback, maar accepteer nooit
-        # automatisch een titel als inhoudelijke waarheid zonder visuele review.
+        # De API vult de titel na deze bereikcontrole in vanuit de
+        # automatisch vastgestelde contextgroeptitel uit stap 3.
         title = str(item.get("title", "")).strip()
         cleaned.append({"id": context_id, "title": title,
                         "from_question": start, "to_question": end,
