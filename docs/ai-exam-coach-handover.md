@@ -162,11 +162,17 @@ Dit is hersteld:
 - De reviewtests gebruiken nu twintig resultaten en bevatten regressietests voor een afgebroken run, één herhaling en afwijkende broninvoer.
 
 Dit sluit niet uit dat beoordelaars zelf onzorgvuldig kunnen beoordelen; het voorkomt wel dat een onvolledige of verkeerde testset technisch als volledig geslaagd wordt gemarkeerd.
+- De eval-runner controleert vóór de eerste modelaanroep dat de Worker in evaluatiemodus staat en exact het goedgekeurde model meldt. De reviewscorer accepteert alleen resultaten met diezelfde model-ID.
+- De scoringsfunctie vergelijkt de rubric exact met de benchmarkdefinitie en staat uitsluitend de vastgelegde minimumscore 8/10 toe; een aangepaste lagere score of verzwakte dimensies wordt geweigerd.
+- Beide reviewer-slots moeten per uitvoer een ingevulde naam of initialen hebben. Die naam moet per reviewer-slot consistent blijven en de twee labels moeten verschillend zijn. Dit is een administratieve controle: de software kan niet zelfstandig bewijzen dat de twee ingevulde labels werkelijk twee verschillende mensen vertegenwoordigen. De organisatie moet daarom twee feitelijk onafhankelijke beoordelaars aanwijzen.
 
 Commits:
 - `d00cbfb5dcb66fe8556329894203b8ad16bae99d` — volledige benchmarkset verplicht gesteld in de scorer.
 - `a9deb5ddaafc3f96beb65eae1151db98545354b1` — regressietests voor twintig uitvoeringen en weigering van gedeeltelijke runs.
 - `330441bc7b1e1ca762c07df938e85a406e9aeab0` — tests afgestemd op exacte benchmarkprompts en invoer.
+- `33bd84e3f55dda9ff7db63d294151d036b945be8` en `99d5e3ca60237293aeca101b3ae0ceb8908147e5` — healthcontrole op evaluatiemodus en het exacte Gemma-model vóór uitvoering.
+- `07e31ebcc6324ed4d05a2e6fd929738b31700f2b`, `f2fd3fbf1f5c382f7dbe953a2efb5b36c7820476` en `70d50734ada5b8ae291f7a1126f0b42848217687` — output aan juiste model-ID koppelen en regressietests.
+- `40de1acb27f8094390174407fa3610122777dfaf` en `46f1c8bbad3c2bf85b2e2d0a562321c68495aa7a` — benchmarkrubric en minimumscore 8/10 vergrendeld.
 
 ### Extra afbakening evaluatie-endpoint en bundelaantal
 
