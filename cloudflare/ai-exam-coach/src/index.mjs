@@ -290,14 +290,15 @@ async function verifyLearner(request, env, token) {
 
 async function recordSuccessfulAssistance(env, learner, questionId) {
   const supabaseUrl = String(env.SUPABASE_URL).replace(/\/$/, "");
+  if (!env.SUPABASE_SERVICE_ROLE_KEY) throw new Error("ai_marker_secret_not_configured");
   const response = await fetch(supabaseUrl + "/rest/v1/rpc/record_bioscope_ai_assistance", {
     method: "POST",
     headers: {
       apikey: env.SUPABASE_PUBLISHABLE_KEY,
-      Authorization: "Bearer " + learner.accessToken,
+      Authorization: "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY,
       "Content-Type": "application/json"
     },
-    body: JSON.stringify({ p_question_id: questionId })
+    body: JSON.stringify({ p_user_id: learner.id, p_question_id: questionId })
   });
   if (!response.ok) throw new Error("ai_assistance_marker_failed");
   const result = await response.json();
