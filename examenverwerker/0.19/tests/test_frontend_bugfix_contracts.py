@@ -360,11 +360,13 @@ class FrontendBugfixContractTests(unittest.TestCase):
         self.assertFalse(_is_managed_program_file("data/examenverwerker.sqlite3"))
 
 
-    def test_manual_analysis_repair_script_is_guarded_and_defaults_to_021_release(self):
+    def test_manual_analysis_repair_script_is_guarded_and_defaults_to_main_release(self):
         repair = (ROOT / "tools" / "repair-analysis-ui.ps1").read_text(encoding="utf-8")
         self.assertIn("EXAMENVERWERKER_REPAIR_BRANCH", repair)
-        self.assertIn("else { 'bouw/examenverwerker-0.21-erratum-score' }", repair)
-        self.assertIn("$expectedBranchLine = 'BRANCH = \"bouw/examenverwerker-0.21-erratum-score\"'", repair)
+        self.assertIn("else { 'main' }", repair)
+        self.assertIn("$expectedDefaultBranchLine = 'DEFAULT_BRANCH = \"main\"'", repair)
+        updater = (ROOT / "examenverwerker" / "auto_update.py").read_text(encoding="utf-8")
+        self.assertIn("EXAMENVERWERKER_UPDATE_BRANCH", updater)
         self.assertIn(r"templates\index.html", repair)
         self.assertIn(r"examenverwerker\auto_update.py", repair)
         self.assertIn(r"examenverwerker/question_fragments.py", repair)
