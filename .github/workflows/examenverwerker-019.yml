@@ -110,7 +110,7 @@ jobs:
           node --check ../../scripts/lib/context-groups.mjs
           node tests/test_import_bundle_key.js
           node tests/test_context_groups.mjs
-          node ../../scripts/tests/test_closed_answer_item_count.mjs
+          node tests/test_closed_answer_item_count.mjs
 
       # Test vraagstartdetectie en fragmentgrenzen op een echt vwo-examen uit
       # de repository. De bron-PDF's blijven onaangeraakt; de uitvoer gaat naar
