@@ -24,7 +24,7 @@ Use the Cloudflare Workers Free plan only. Cloudflare documents a free Workers A
 
 1. Apply and test the Supabase migration in a non-production environment.
 2. Review individual question bundles and add only verified source fingerprints to `ai-exam-bundles/reviewed-question-ids.json`.
-3. Test the chosen model against real havo/vwo answers, including valid alternative formulations, graphs, closed questions and supplements.
+3. Run the benchmark in `ai-exam-bundles/model-evaluation-cases.json` against real model output. It covers havo/vwo, all three question types and official CV amendments. The benchmark is currently `not_run`; schema tests do not count as a model-quality pass. Require two reviewers, at least 8/10 per case and no hard failures before enabling students.
 4. Review the student warning and privacy handling.
 5. Confirm the Cloudflare account remains on Workers Free and that the AI free quota is not exceeded.
 6. Only then change the Worker and browser feature flags. This repository does not enable them automatically.
