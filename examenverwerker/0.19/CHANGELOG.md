@@ -1,3 +1,14 @@
+# Examenverwerker 0.21.26 — context- en vraagfragmentgrenzen
+
+## 0.21.26 — vier verbeteringen in automatische fragmentherkenning
+
+- Het eerste contextfragment krijgt voortaan rechtstreeks het volledige vraagbereik van de contextgroep; vervolgfragmenten behouden hun lokale koppeling.
+- Een vraagfragment stopt bij de exacte bronpaginagrens. Inhoud op een volgende PDF-pagina wordt nooit in dezelfde uitsnede opgenomen.
+- Volledig omkaderde inhoudsblokken worden op basis van PDF-vectorranden als context geclassificeerd, onafhankelijk van OCR-trefwoorden.
+- Voorkom dat de normalisatiestap vraagfragmenten na een paginaovergang alsnog verlengt.
+- Voeg regressietests toe voor het contextanker, omkaderde contexten en paginagrensbewaking.
+- Applicatieversie verhoogd naar 0.21.26.
+
 # Examenverwerker 0.21.25 — herstel automatische eindcontrole
 
 ## 0.21.25 — stap 16 geeft na opslag een geldige respons terug
