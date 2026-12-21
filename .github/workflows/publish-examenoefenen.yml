@@ -24,6 +24,9 @@ on:
       - 'scripts/exam-programme-rubricering.json'
       - 'scripts/exam-publish-fingerprint.mjs'
       - 'tests/exam-programme-rubricering-test.mjs'
+      - 'scripts/build-ai-exam-bundles.mjs'
+      - 'ai-exam-bundles/reviewed-question-ids.json'
+      - 'tests/ai-exam-bundles.test.mjs'
       - '.github/workflows/publish-examenoefenen.yml'
   pull_request:
     branches:
@@ -111,7 +114,7 @@ jobs:
             # commit is available. Classify code-only commits without relying on
             # optional GitHub event environment variables.
             CHANGED_PATHS="$(git diff --name-only HEAD^ HEAD)"
-            if [ -n "$CHANGED_PATHS" ] && ! printf '%s\n' "$CHANGED_PATHS" | grep -Ev '^(examenoefenen\.html|scripts/render-published-cv-snippets\.py|tests/examenoefenen-browser-test\.cjs|\.github/workflows/publish-examenoefenen\.yml)$' | grep -q .; then
+            if [ -n "$CHANGED_PATHS" ] && ! printf '%s\\n' "$CHANGED_PATHS" | grep -Ev '^(examenoefenen\\.html|scripts/render-published-cv-snippets\\.py|tests/examenoefenen-browser-test\\.cjs|scripts/build-ai-exam-bundles\\.mjs|ai-exam-bundles/reviewed-question-ids\\.json|tests/ai-exam-bundles\\.test\\.mjs|\\.github/workflows/publish-examenoefenen\\.yml)$' | grep -q .; then
               CODE_CHANGED=true
             elif [ "$CURRENT" != "$STORED" ] || [ -z "$STORED" ]; then
               DATASET_CHANGED=true
@@ -158,6 +161,11 @@ jobs:
             ../examenverwerker-source/examenverwerker/0.19/synced-data \
             exam-data/bioscope-examenoefenen.json
 
+      - name: Build independently reviewed AI exam-source bundles
+        if: steps.detect.outputs.changed == 'true'
+        working-directory: website
+        run: node scripts/build-ai-exam-bundles.mjs exam-data/bioscope-examenoefenen.json ../examenverwerker-source/examenverwerker/0.19/synced-data ai-exam-bundles
+
       - name: Validate the complete website and exam dataset
         if: steps.detect.outputs.changed == 'true'
         working-directory: website
@@ -165,6 +173,8 @@ jobs:
           node --check scripts/build-examenoefenen-data.mjs
           node --check scripts/exam-closed-answer-utils.mjs
           node --check scripts/exam-publish-fingerprint.mjs
+          node --check scripts/build-ai-exam-bundles.mjs
+          node --test tests/ai-exam-bundles.test.mjs
           node --check tests/exam-programme-rubricering-test.mjs
           node scripts/validate-site.mjs
 
@@ -212,7 +222,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add exam-data/bioscope-examenoefenen.json exam-snippets/
+          git add exam-data/bioscope-examenoefenen.json exam-snippets/ ai-exam-bundles/
           if git diff --cached --quiet; then
             echo "Dataset is al actueel; geen commit nodig."
             exit 0
