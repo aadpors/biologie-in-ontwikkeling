@@ -3,6 +3,7 @@
 ## 0.21.23 — publiceer contextgroepen met het volledige vragenbereik
 
 - Gebruik bij de eerste contextuitsnede van een contextgroep het volledige opgeslagen groepsbereik bij het maken van de definitieve snippets.
+- Groepeer contextdelen in de stap-3-inspector op de expliciete context_group_id en toon het volledige context_group_question_numbers-bereik. De oude overlapmethode blijft alleen beschikbaar voor dossiers zonder groeps-ID.
 - Houd de vraagkoppeling van latere contextuitsneden fragment-lokaal, zodat een vervolgfragment alleen wordt getoond bij de vragen die het zelf bevat.
 - Laat de opgeslagen contextfragmentselecties en hun pixelgrenzen ongewijzigd; alleen de presentatie-/publicatiekoppeling wordt gecorrigeerd.
 - Voeg regressietests toe voor het groepsanker, vervolgfragmenten en oudere dossiers zonder expliciete groepsmetadata.
