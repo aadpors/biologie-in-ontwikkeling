@@ -220,6 +220,15 @@
       "period": 1,
       "question_count": 44,
       "review_status": "ai_reviewed"
+    },
+    {
+      "exam_key": "b39d2ee16167688dc068",
+      "exam_id": "havo-2022-t3",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_count": 46,
+      "review_status": "ai_reviewed"
     }
   ],
   "questions": [
@@ -40705,6 +40714,1967 @@
         "question_analysis": {
           "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
           "question_number": 44,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q01",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 1,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.4 Vertering",
+        "rationale": "De vraag volgt de route van een ingeslikte meetpil door het verteringsstelsel en toetst de anatomische volgorde van de verteringsorganen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De vraag volgt de route van een ingeslikte meetpil door het verteringsstelsel en toetst de anatomische volgorde van de verteringsorganen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-01-32037222eb07.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-01.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 1,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 1,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q02",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 2,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A8",
+        "endterm_label": "A8 · Natuurwetenschappelijk instrumentarium",
+        "concept_code": "Natuurwetenschappelijk instrumentarium",
+        "rationale": "De kandidaat moet de gemeten grootheid en eenheid bij de hartslagcurve correct aflezen en benoemen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET38",
+        "endterm_label": "ET38 · De leerling verwerkt en analyseert data. (E2 · Werkwijzen)",
+        "subdomain_code": "E2",
+        "subdomain": "Werkwijzen",
+        "rationale": "De kandidaat moet de gemeten grootheid en eenheid bij de hartslagcurve correct aflezen en benoemen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-02-3732853d2dc6.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-01.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 2,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 2,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q03",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 3,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "De meeste warmte tijdens hardlopen ontstaat bij de aerobe dissimilatie in de spiercellen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De meeste warmte tijdens hardlopen ontstaat bij de aerobe dissimilatie in de spiercellen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-03-40ae325017a3.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-01.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 3,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 3,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q04",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 4,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.1 Homeostase",
+        "rationale": "De vraag volgt het oorzaak-gevolgmechanisme waarbij een stijgende lichaamstemperatuur de hartslagfrequentie beïnvloedt."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET21",
+        "endterm_label": "ET21 · De leerling redeneert met oorzaak-gevolgrelaties. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag volgt het oorzaak-gevolgmechanisme waarbij een stijgende lichaamstemperatuur de hartslagfrequentie beïnvloedt."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-04-c485a4037d95.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-01.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 4,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 4,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q05",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 5,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.3 Neurale regulatie",
+        "rationale": "De sinusknoop bevat pacemakercellen die de elektrische impulsen voor de hartcyclus opwekken."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET18",
+        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
+        "subdomain_code": "B8",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "De sinusknoop bevat pacemakercellen die de elektrische impulsen voor de hartcyclus opwekken."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-05-cba190519a40.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-02.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 5,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 5,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q06",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 6,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.6 Transport",
+        "rationale": "Door minder effectieve boezemcontracties worden de kamers minder gevuld en wordt per hartslag minder bloed in de slagaders gepompt."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "Door minder effectieve boezemcontracties worden de kamers minder gevuld en wordt per hartslag minder bloed in de slagaders gepompt."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-06-69c4de9978ec.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-02.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 6,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 6,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q07",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 7,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.3 Neurale regulatie",
+        "rationale": "Het ECG moet de ongecoördineerde elektrische activiteit van de boezems bij boezemfibrilleren herkennen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET18",
+        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
+        "subdomain_code": "B8",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "Het ECG moet de ongecoördineerde elektrische activiteit van de boezems bij boezemfibrilleren herkennen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-07-58b23586865d.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-02.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 7,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 7,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q08",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 8,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.1 Orgaan",
+        "rationale": "De beweringen gaan over de fasen van de hartcyclus, de werking van kleppen en de doorbloeding van de hartspier."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De beweringen gaan over de fasen van de hartcyclus, de werking van kleppen en de doorbloeding van de hartspier."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-08-776f388fcc79.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-01.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 8,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 8,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q09",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 9,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.6 Transport",
+        "rationale": "Selectief ionentransport door wortelcellen berust op passage door membranen; de zoutoplossing is hypertoon ten opzichte van de wortelcellen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "Selectief ionentransport door wortelcellen berust op passage door membranen; de zoutoplossing is hypertoon ten opzichte van de wortelcellen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-09-e18185cf6a76.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-01.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-03.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 9,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 9,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q10",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 10,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.3 Ademhaling",
+        "rationale": "Ademwortels nemen zuurstof op voor de aerobe dissimilatie in de ondergrondse plantendelen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "Ademwortels nemen zuurstof op voor de aerobe dissimilatie in de ondergrondse plantendelen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-10-9a569c8f2caf.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-03.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 10,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 10,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q11",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 11,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "De symbiotische algen hebben licht nodig voor fotosynthese en leveren de gevormde organische stoffen aan de mangrovekwal."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "De symbiotische algen hebben licht nodig voor fotosynthese en leveren de gevormde organische stoffen aan de mangrovekwal."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-11-039e54341a90.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-03.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 11,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 11,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q12",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 12,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A8",
+        "endterm_label": "A8 · Natuurwetenschappelijk instrumentarium",
+        "concept_code": "Natuurwetenschappelijk instrumentarium",
+        "rationale": "De kandidaat extrapoleert gemeten nitraat- en fosfaatconcentraties in een grafiek en bepaalt wanneer een grenswaarde wordt overschreden."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET38",
+        "endterm_label": "ET38 · De leerling verwerkt en analyseert data. (E2 · Werkwijzen)",
+        "subdomain_code": "E2",
+        "subdomain": "Werkwijzen",
+        "rationale": "De kandidaat extrapoleert gemeten nitraat- en fosfaatconcentraties in een grafiek en bepaalt wanneer een grenswaarde wordt overschreden."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-12-df5fbe345f29.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-03.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-04.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 12,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 12,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q13",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 13,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.3 Dynamiek en evenwicht",
+        "rationale": "Een sterke toename van beschikbare mineralen leidt tot eutrofiëring en kan algenbloei veroorzaken."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "Een sterke toename van beschikbare mineralen leidt tot eutrofiëring en kan algenbloei veroorzaken."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-13-a5c0ff2b3277.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-03.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-04.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 13,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 13,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q14",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 14,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.2 Kringloop",
+        "rationale": "Denitrificerende bacteriën zetten nitraat om en kunnen daardoor de nitraatconcentratie in het water verlagen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET24",
+        "endterm_label": "ET24 · De leerling redeneert met behoud, kringlopen en transport. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "Denitrificerende bacteriën zetten nitraat om en kunnen daardoor de nitraatconcentratie in het water verlagen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-14-af34e0d05693.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-03.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-04.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 14,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 14,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q15",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 15,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P4",
+        "endterm_label": "P4 · Soortvorming",
+        "concept_code": "P4.3 Selectie",
+        "rationale": "Verschillende predatoren en netten selecteren op verschillende erfelijke en fenotypische eigenschappen binnen de vispopulatie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET15",
+        "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "Verschillende predatoren en netten selecteren op verschillende erfelijke en fenotypische eigenschappen binnen de vispopulatie."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-15-8302fdca6316.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-03.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-05.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 15,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 15,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q16",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 16,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P3",
+        "endterm_label": "P3 · Interactie in ecosystemen",
+        "concept_code": "P3.1 Voedselrelatie",
+        "rationale": "Een ingevoerde predator kan bestaande voedselrelaties verstoren, andere soorten wegvangen of het evenwicht van het bassin veranderen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "Een ingevoerde predator kan bestaande voedselrelaties verstoren, andere soorten wegvangen of het evenwicht van het bassin veranderen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-16-4a0d9b86ab95.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-03.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-05.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 16,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 16,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q17",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 17,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.3 Neurale regulatie",
+        "rationale": "Accommodatie is het aanpassen van de lenskromming om het beeld scherp op het netvlies te projecteren."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET18",
+        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
+        "subdomain_code": "B8",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "Accommodatie is het aanpassen van de lenskromming om het beeld scherp op het netvlies te projecteren."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-17-ec5e194a7f60.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-06.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 17,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 17,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q18",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 18,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A11",
+        "endterm_label": "A11 · Vorm-functie denken",
+        "concept_code": "Vorm-functie denken",
+        "rationale": "De vraag koppelt de verlengde oogas aan het benodigde lensvermogen en de inspanning om dichtbij scherp te stellen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET25",
+        "endterm_label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De vraag koppelt de verlengde oogas aan het benodigde lensvermogen en de inspanning om dichtbij scherp te stellen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-18-b52eb6cef9d8.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-06.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 18,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 18,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q19",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 19,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.3 Neurale regulatie",
+        "rationale": "Atropine ontspant de kringspier van de iris en de accommodatiespier; daardoor veranderen pupilgrootte en lensvorm."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET18",
+        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
+        "subdomain_code": "B8",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "Atropine ontspant de kringspier van de iris en de accommodatiespier; daardoor veranderen pupilgrootte en lensvorm."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-19-46317faf2023.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-06.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 19,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 19,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q20",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 20,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A5",
+        "endterm_label": "A5 · Onderzoeken",
+        "concept_code": "Onderzoeken",
+        "rationale": "De grafiek vergelijkt de verandering in brilsterkte tussen behandelde en onbehandelde ogen om een placebo-effect te toetsen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET38",
+        "endterm_label": "ET38 · De leerling verwerkt en analyseert data. (E2 · Werkwijzen)",
+        "subdomain_code": "E2",
+        "subdomain": "Werkwijzen",
+        "rationale": "De grafiek vergelijkt de verandering in brilsterkte tussen behandelde en onbehandelde ogen om een placebo-effect te toetsen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-20-9c4d44882a7e.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-06.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-07.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 20,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 20,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q21",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 21,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A5",
+        "endterm_label": "A5 · Onderzoeken",
+        "concept_code": "Onderzoeken",
+        "rationale": "De onbehandelde ogen van de placebogroep vormen de referentiegroep waarmee het effect van atropine wordt vergeleken."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET33",
+        "endterm_label": "ET33 · De leerling stelt een plan van aanpak op. (E1 · Werkwijzen)",
+        "subdomain_code": "E1",
+        "subdomain": "Werkwijzen",
+        "rationale": "De onbehandelde ogen van de placebogroep vormen de referentiegroep waarmee het effect van atropine wordt vergeleken."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-21-8a692da8894a.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-06.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-07.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 21,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 21,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q22",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 22,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O3",
+        "endterm_label": "O3 · Afweer van het organisme",
+        "concept_code": "O3.1 Afweer",
+        "rationale": "Door het doden van beenmergcellen valt de productie van witte bloedcellen weg en functioneert de afweer onvoldoende."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET16",
+        "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
+        "subdomain_code": "B6",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "Door het doden van beenmergcellen valt de productie van witte bloedcellen weg en functioneert de afweer onvoldoende."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-22-93ae432b791c.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-08.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 22,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 22,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q23",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 23,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M3",
+        "endterm_label": "M3 · Zelforganisatie van cellen",
+        "concept_code": "M3.2 Celdifferentiatie",
+        "rationale": "Stamcellen kunnen zich delen en differentiëren en beschikken over de celorganellen en eiwitsynthese die een levende lichaamscel nodig heeft."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "Stamcellen kunnen zich delen en differentiëren en beschikken over de celorganellen en eiwitsynthese die een levende lichaamscel nodig heeft."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-23-41ac5abd118a.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-08.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 23,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 23,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q24",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 24,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M3",
+        "endterm_label": "M3 · Zelforganisatie van cellen",
+        "concept_code": "M3.1 Genexpressie",
+        "rationale": "Wangslijmvliescellen en beenmergcellen bevatten hetzelfde DNA, ook al verschillen de celtypen in genexpressie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET9",
+        "endterm_label": "ET9 · De leerling toont inzicht in de relatie tussen genexpressie en eiwitsynthese en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "Wangslijmvliescellen en beenmergcellen bevatten hetzelfde DNA, ook al verschillen de celtypen in genexpressie."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-24-0ea93d5979e4.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-08.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-09.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 24,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 24,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q25",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 25,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M7",
+        "endterm_label": "M7 · Erfelijke eigenschap",
+        "concept_code": "M7.1 Erfelijke eigenschap",
+        "rationale": "HLA-genen hebben meerdere allelen, komen codominant tot expressie en liggen gekoppeld op chromosoom 6."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "HLA-genen hebben meerdere allelen, komen codominant tot expressie en liggen gekoppeld op chromosoom 6."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-25-54c21daa5b99.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-08.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-09.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-10.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 25,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 25,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q26",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 26,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M7",
+        "endterm_label": "M7 · Erfelijke eigenschap",
+        "concept_code": "M7.1 Erfelijke eigenschap",
+        "rationale": "Een ideale HLA-match vereist overeenkomst van beide allelen van elk van de zes HLA-genen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET13",
+        "endterm_label": "ET13 · De leerling toont inzicht in hoe erfelijke eigenschappen tot uiting komen in organismen en hun nakomelingen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "Een ideale HLA-match vereist overeenkomst van beide allelen van elk van de zes HLA-genen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-26-ee4310d14584.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-08.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-09.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-10.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 26,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 26,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q27",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 27,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A14",
+        "endterm_label": "A14 · Systeemdenken",
+        "concept_code": "Systeemdenken",
+        "rationale": "De schemaopgave verbindt zuurstoftransport, aerobe ATP-productie, zenuwimpulsen en duizeligheid tussen organisatieniveaus."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET23",
+        "endterm_label": "ET23 · De leerling redeneert met systemen. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De schemaopgave verbindt zuurstoftransport, aerobe ATP-productie, zenuwimpulsen en duizeligheid tussen organisatieniveaus."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-27-c19769935dfa.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-08.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-09.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-11.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 27,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 27,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q28",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 28,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.2 Hormonale regulatie",
+        "rationale": "G-CSF is een groeifactor die via receptoren de deling en mobilisatie van stamcellen stimuleert, vergelijkbaar met een hormoon."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET19",
+        "endterm_label": "ET19 · De leerling toont inzicht in de werking van het hormoonstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
+        "subdomain_code": "B8",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "G-CSF is een groeifactor die via receptoren de deling en mobilisatie van stamcellen stimuleert, vergelijkbaar met een hormoon."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-28-cd606d42dd37.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-08.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-09.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-11.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 28,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 28,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q29",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 29,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.1 Energiestroom",
+        "rationale": "Detrivoren benutten grof plantaardig materiaal uit stalmest; de grafiek toont daarom hun aandeel in de wormengroepen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET5",
+        "endterm_label": "ET5 · De leerling toont inzicht in interacties, energiestromen en kringlopen in ecosystemen. (B1 · Biodiversiteit en verbondenheid van leven)",
+        "subdomain_code": "B1",
+        "subdomain": "Biodiversiteit en verbondenheid van leven",
+        "rationale": "Detrivoren benutten grof plantaardig materiaal uit stalmest; de grafiek toont daarom hun aandeel in de wormengroepen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-29-8d1bc0503af3.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-12.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 29,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 29,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q30",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 30,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A5",
+        "endterm_label": "A5 · Onderzoeken",
+        "concept_code": "Onderzoeken",
+        "rationale": "De kar voorkomt verstoring van wormgedrag en verhoogt de validiteit; meerdere stroken verminderen toevalsvariatie en verhogen de betrouwbaarheid."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET3",
+        "endterm_label": "ET3 · De leerling toont inzicht in de totstandkoming en betrouwbaarheid van wetenschappelijke kennis. (A · Aard van de natuurwetenschappen en technologie)",
+        "subdomain_code": "A",
+        "subdomain": "Aard van de natuurwetenschappen en technologie",
+        "rationale": "De kar voorkomt verstoring van wormgedrag en verhoogt de validiteit; meerdere stroken verminderen toevalsvariatie en verhogen de betrouwbaarheid."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-30-90215c03b263.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-12.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-13.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 30,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 30,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q31",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 31,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A8",
+        "endterm_label": "A8 · Natuurwetenschappelijk instrumentarium",
+        "concept_code": "Natuurwetenschappelijk instrumentarium",
+        "rationale": "De tabel wordt gebruikt om zichtbaarheid van regenwormen te vergelijken en om de waarde van de metingen als indicator te beoordelen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET38",
+        "endterm_label": "ET38 · De leerling verwerkt en analyseert data. (E2 · Werkwijzen)",
+        "subdomain_code": "E2",
+        "subdomain": "Werkwijzen",
+        "rationale": "De tabel wordt gebruikt om zichtbaarheid van regenwormen te vergelijken en om de waarde van de metingen als indicator te beoordelen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-31-aaac5dde753b.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-12.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-13.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-14.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 31,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 31,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q32",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 32,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "A8",
+        "endterm_label": "A8 · Natuurwetenschappelijk instrumentarium",
+        "concept_code": "Natuurwetenschappelijk instrumentarium",
+        "rationale": "De kandidaat berekent uit wormdichtheid, oppervlakte en voedselbehoefte hoeveel kieviten een grasland kan onderhouden."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET40",
+        "endterm_label": "ET40 · De leerling past wiskunde toe. (E2 · Werkwijzen)",
+        "subdomain_code": "E2",
+        "subdomain": "Werkwijzen",
+        "rationale": "De kandidaat berekent uit wormdichtheid, oppervlakte en voedselbehoefte hoeveel kieviten een grasland kan onderhouden."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-32-1f65bc7442d4.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-12.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-13.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-14.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 32,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 32,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q33",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 33,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "ATP, DNA, eiwitten en fosfolipiden worden vergeleken op de aanwezigheid van fosfor als bouwsteen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "ATP, DNA, eiwitten en fosfolipiden worden vergeleken op de aanwezigheid van fosfor als bouwsteen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-33-d0ad17bc93bb.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-12.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 33,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 33,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q34",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 34,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "P1",
+        "endterm_label": "P1 · Regulatie van ecosystemen",
+        "concept_code": "P1.2 Kringloop",
+        "rationale": "Een betere bodemstructuur en hogere fosfaatbeschikbaarheid stimuleren plantengroei en daarmee CO2-vastlegging."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET24",
+        "endterm_label": "ET24 · De leerling redeneert met behoud, kringlopen en transport. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "Een betere bodemstructuur en hogere fosfaatbeschikbaarheid stimuleren plantengroei en daarmee CO2-vastlegging."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-34-b364e2365859.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-12.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 34,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 34,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q35",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 35,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.1 Orgaan",
+        "rationale": "De lever is naast de milt betrokken bij de afbraak van oude rode bloedcellen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET25",
+        "endterm_label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De lever is naast de milt betrokken bij de afbraak van oude rode bloedcellen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-35-1033f45ab9e2.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-15.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 35,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 35,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q36",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 36,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.6 Transport",
+        "rationale": "Bloedplaatjes zijn de bloeddeeltjes die een rol spelen bij het starten van de bloedstolling."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "Bloedplaatjes zijn de bloeddeeltjes die een rol spelen bij het starten van de bloedstolling."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-36-4f683095c63f.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-15.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 36,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 36,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q37",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 37,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.1 Orgaan",
+        "rationale": "De stugger geworden oude rode bloedcellen passeren de nauwe spleten van de miltsinussen niet en blijven in de rode pulpa achter."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET25",
+        "endterm_label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De stugger geworden oude rode bloedcellen passeren de nauwe spleten van de miltsinussen niet en blijven in de rode pulpa achter."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-37-83865deda651.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-15.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-16.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 37,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 37,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q38",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 38,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.3 Neurale regulatie",
+        "rationale": "Het orthosympathische zenuwstelsel stuurt tijdens inspanning de contractie van de stressvezels en de afgifte van bloed uit de milt aan."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET18",
+        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
+        "subdomain_code": "B8",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "Het orthosympathische zenuwstelsel stuurt tijdens inspanning de contractie van de stressvezels en de afgifte van bloed uit de milt aan."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-38-0d11d3912288.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-15.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-16.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 38,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 38,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q39",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 39,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O3",
+        "endterm_label": "O3 · Afweer van het organisme",
+        "concept_code": "O3.1 Afweer",
+        "rationale": "Vaccinatie stimuleert de aanmaak van antistoffen; fagocyten herkennen en fagocyteren bacteriën waaraan antistoffen zijn gebonden."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET16",
+        "endterm_label": "ET16 · De leerling beschrijft de relatie tussen de werking en de functie van het afweersysteem bij de mens. (B6 · Reageren op veranderingen)",
+        "subdomain_code": "B6",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "Vaccinatie stimuleert de aanmaak van antistoffen; fagocyten herkennen en fagocyteren bacteriën waaraan antistoffen zijn gebonden."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-39-c8cf60c304b4.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-15.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-17.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 39,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 39,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q40",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 40,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O2",
+        "endterm_label": "O2 · Zelfregulatie van het organisme",
+        "concept_code": "O2.1 Homeostase",
+        "rationale": "Bij een verhoogde hypothalamische normwaarde ontstaan rillen en een koud gevoel, terwijl zweten pas optreedt bij afkoeling."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET18",
+        "endterm_label": "ET18 · De leerling toont inzicht in de werking van het zenuwstelsel en het in stand houden van een organisme. (B8 · Reageren op veranderingen)",
+        "subdomain_code": "B8",
+        "subdomain": "Reageren op veranderingen",
+        "rationale": "Bij een verhoogde hypothalamische normwaarde ontstaan rillen en een koud gevoel, terwijl zweten pas optreedt bij afkoeling."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-40-a8ecd28ee271.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-15.png",
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-17.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 40,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 40,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q41",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 41,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.3 Ademhaling",
+        "rationale": "Verlies van turgor in bladcellen veroorzaakt het slap hangen van bladeren bij een verstoorde watervoorziening."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "Verlies van turgor in bladcellen veroorzaakt het slap hangen van bladeren bij een verstoorde watervoorziening."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-41-b2ec7ef468a8.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-18.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 41,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 41,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q42",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 42,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "O1",
+        "endterm_label": "O1 · Stofwisseling van het organisme",
+        "concept_code": "O1.6 Transport",
+        "rationale": "Bastvaten vervoeren assimilaten en houtvaten vervoeren water en mineralen door de plant."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET11",
+        "endterm_label": "ET11 · De leerling toont inzicht in de relatie tussen transport en opslag van stoffen en het functioneren van een organisme. (B3 · Cellen en meercellige organismen)",
+        "subdomain_code": "B3",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "Bastvaten vervoeren assimilaten en houtvaten vervoeren water en mineralen door de plant."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-42-97448e764b21.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-18.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 42,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 42,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q43",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 43,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M3",
+        "endterm_label": "M3 · Zelforganisatie van cellen",
+        "concept_code": "M3.2 Celdifferentiatie",
+        "rationale": "De combinatie van een celkern en celwand maar geen bladgroenkorrels past bij zowel schimmelcellen als bepaalde plantencellen, niet bij dierlijke cellen."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET25",
+        "endterm_label": "ET25 · De leerling redeneert met de relaties tussen structuur, eigenschap en functie. (C · Denkwijzen)",
+        "subdomain_code": "C",
+        "subdomain": "Denkwijzen",
+        "rationale": "De combinatie van een celkern en celwand maar geen bladgroenkorrels past bij zowel schimmelcellen als bepaalde plantencellen, niet bij dierlijke cellen."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-43-42d7778b4499.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-18.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 43,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 43,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q44",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 44,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M2",
+        "endterm_label": "M2 · Stofwisseling van de cel",
+        "concept_code": "M2.3 Assimilatie en dissimilatie",
+        "rationale": "Een schimmel is heterotroof en gebruikt opgenomen organische stoffen zowel voor dissimilatie als voor voortgezette assimilatie."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET8",
+        "endterm_label": "ET8 · De leerling toont inzicht in de relatie tussen stofwisseling in cellen en het functioneren van een organisme. (B2 · Cellen en meercellige organismen)",
+        "subdomain_code": "B2",
+        "subdomain": "Cellen en meercellige organismen",
+        "rationale": "Een schimmel is heterotroof en gebruikt opgenomen organische stoffen zowel voor dissimilatie als voor voortgezette assimilatie."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-44-18b43409e1f2.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-18.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 44,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 44,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q45",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 45,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M8",
+        "endterm_label": "M8 · Selectie",
+        "concept_code": "M8.4 Variatie",
+        "rationale": "De schimmel veroorzaakt selectiedruk; individuen met erfelijke resistentie hebben een grotere overlevings- en voortplantingskans."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET15",
+        "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "De schimmel veroorzaakt selectiedruk; individuen met erfelijke resistentie hebben een grotere overlevings- en voortplantingskans."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-45-36e8361f8483.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-18.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 45,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 45,
+          "field": "steps.opgaven_analyse.evidence.questions[]"
+        }
+      },
+      "reviewed": true,
+      "review_status": "ai_reviewed"
+    },
+    {
+      "id": "ha22t3-q46",
+      "exam_key": "b39d2ee16167688dc068",
+      "level": "havo",
+      "year": 2022,
+      "period": 3,
+      "question_number": 46,
+      "current": {
+        "framework_id": "havo-current-ce-2024",
+        "endterm_code": "M8",
+        "endterm_label": "M8 · Selectie",
+        "concept_code": "M8.3 Recombinatie",
+        "rationale": "Geslachtelijke voortplanting met zaden levert door recombinatie meer genetische variatie dan ongeslachtelijke vermeerdering van één overlevende es."
+      },
+      "from2029": {
+        "status": "mapped",
+        "framework_id": "slo-havo-concept-v2-2029",
+        "endterm_id": "ET15",
+        "endterm_label": "ET15 · De leerling toont inzicht in evolutionaire processen. (B5 · Erfelijkheid en voortbestaan van leven)",
+        "subdomain_code": "B5",
+        "subdomain": "Erfelijkheid en voortbestaan van leven",
+        "rationale": "Geslachtelijke voortplanting met zaden levert door recombinatie meer genetische variatie dan ongeslachtelijke vermeerdering van één overlevende es."
+      },
+      "evidence": {
+        "question_image": "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/opgaven_fragments/selected-question-46-c074c76c2047.png",
+        "context_images": [
+          "examenverwerker/0.19/synced-data/exams/b39d2ee16167688dc068/derived/contexts/selected-context-18.png"
+        ],
+        "answer_model": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 46,
+          "field": "steps.antwoorden.evidence.questions[].answer_text"
+        },
+        "question_analysis": {
+          "path": "examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json",
+          "question_number": 46,
           "field": "steps.opgaven_analyse.evidence.questions[]"
         }
       },
