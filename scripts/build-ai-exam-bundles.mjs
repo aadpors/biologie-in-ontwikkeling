@@ -103,11 +103,27 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
   const questionHasQuestionImage = (question.questionImages || []).length > 0 && images.some(image => image.kind === "question");
   const questionHasAnswerModel = Boolean(answerModel);
   const imageTypesComplete = images.every(image => ["image/png", "image/jpeg"].includes(image.contentType));
+  const maxPoints = Number(question.maxPoints);
+  const multipleChoiceKeyComplete = question.interactionType !== "meerkeuze" || (
+    Array.isArray(question.correctAnswerLetters) && question.correctAnswerLetters.length > 0
+  ) || Boolean(question.correctAnswerLetter);
+  const closedAnswerKeyComplete = question.interactionType !== "gesloten" || (
+    Array.isArray(question.closedAnswerCorrectOptions) &&
+    question.closedAnswerCorrectOptions.length > 0 &&
+    Array.isArray(question.closedAnswerScoreMap) &&
+    question.closedAnswerScoreMap.length === question.closedAnswerCorrectOptions.length + 1 &&
+    question.closedAnswerScoreMap.every(value => Number.isInteger(Number(value)) && Number(value) >= 0)
+  );
+  const answerSourceComplete = question.interactionType === "open" ? questionHasAnswerModel : true;
   const complete = Boolean(
     question.answerText?.trim() &&
+    Number.isInteger(maxPoints) && maxPoints > 0 &&
     questionHasContext &&
     questionHasQuestionImage &&
-    questionHasAnswerModel &&
+    answerSourceComplete &&
+    multipleChoiceKeyComplete &&
+    closedAnswerKeyComplete &&
+    ["open", "meerkeuze", "gesloten"].includes(question.interactionType) &&
     imageTypesComplete &&
     images.length <= 8
   );

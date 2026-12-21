@@ -204,8 +204,8 @@ function buildSourceDescription(bundle) {
     "Contexttitel: " + (context.title || "Niet beschikbaar"),
     "Contextbeschrijving: " + (context.description || "Geen aanvullende beschrijving"),
     "Vraagtype: " + (question.interactionType || "onbekend"),
-    "Bronbeeldvolgorde: " + (Array.isArray(bundle.imageSources) ? bundle.imageSources.map((source, index) => (index + 1) + ". " + source.label).join("; ") : "Niet beschikbaar"),
-    "Gebruik de contextbeelden eerst en het vraagfragment daarna. Lees de vraag en eventuele tabellen, grafieken, schema's en bijschriften rechtstreeks uit de afbeeldingen.",
+    "Bronbeeldvolgorde: " + (Array.isArray(bundle.images) ? bundle.images.map((image, index) => (index + 1) + ". " + (image.alt || image.kind)).join("; ") : "Niet beschikbaar"),
+    "De beelden bevatten achtereenvolgens context, de examenvraag en waar beschikbaar het officiële correctievoorschrift en een eventuele aanvulling. Lees vraag, tabellen, grafieken, schema's, bijschriften en beoordelingsmodel zorgvuldig.",
     "Maximumscore: " + (question.maxPoints ?? "onbekend"),
     "Thema: " + (classification.theme || "Niet ingedeeld"),
     "Concept: " + (classification.concept || "Niet ingedeeld"),
@@ -425,7 +425,9 @@ async function handleAssist(request, env, cors) {
       messages: modelMessages,
       max_completion_tokens: 300,
       temperature: 0.15,
-      chat_template_kwargs: { enable_thinking: false }
+      response_format: { type: "json_object" },
+      chat_template_kwargs: { enable_thinking: false },
+      store: false
     });
   } catch {
     return jsonResponse({

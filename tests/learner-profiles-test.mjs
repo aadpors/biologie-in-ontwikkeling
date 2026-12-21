@@ -8,6 +8,7 @@ const firstAttemptMigration=fs.readFileSync("supabase/migrations/20261220192201_
 const privateStatsMigration=fs.readFileSync("supabase/migrations/20261220192959_private_learner_stats_rpc.sql","utf8");
 const benchmarkMigration=fs.readFileSync("supabase/migrations/20261220193515_learner_benchmark_eligibility.sql","utf8");
 const questionCountMigration=fs.readFileSync("supabase/migrations/20261220200309_learner_question_count_from_progress.sql","utf8");
+const aiAssistanceMigration=fs.readFileSync("supabase/migrations/20261221110000_bioscope_ai_assistance.sql","utf8");
 const rateLimitRlsCheck=fs.readFileSync("tests/learner-rate-limit-rls-check.sql","utf8");
 const edge=fs.readFileSync("supabase/functions/bioscope-learner-accounts/index.ts","utf8");
 const deleteEdge=fs.readFileSync("supabase/functions/bioscope-delete-learner-account/index.ts","utf8");
@@ -358,3 +359,11 @@ for (const required of ["relrowsecurity","pg_catalog.pg_policies","has_table_pri
   assert.ok(rateLimitRlsCheck.includes(required), "The local RLS verification SQL must check " + required);
 }
 console.log("Learner private rate-limit tables: restrictive RLS and trusted backend access assertions are present.");
+
+assert.match(aiAssistanceMigration,/add column if not exists independent boolean not null default true/i,"AI assistance must preserve an immutable independence marker on first attempts");
+assert.match(aiAssistanceMigration,/pg_advisory_xact_lock[\s\S]*?hashtextextended/i,"AI use and the first attempt must be serialized for one learner/question");
+assert.match(aiAssistanceMigration,/create table if not exists bioscope_private\.learner_ai_question_usage/i,"AI use metadata must be stored in a private table");
+assert.match(aiAssistanceMigration,/revoke all on bioscope_private\.learner_ai_question_usage from public, anon, authenticated, service_role/i,"AI usage metadata must not be directly readable through client roles");
+assert.match(aiAssistanceMigration,/create or replace function public\.record_bioscope_ai_assistance[\s\S]*?security invoker/i,"The public AI marker RPC must invoke a private security-definer routine");
+assert.match(aiAssistanceMigration,/filter \(where attempts\.independent\)/i,"Only independently answered questions may contribute points to the performance index");
+assert.doesNotMatch(aiAssistanceMigration,/pg_catalog\.coalesce/i,"COALESCE must not be schema-qualified in PostgreSQL");
