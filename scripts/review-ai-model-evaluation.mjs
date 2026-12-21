@@ -147,8 +147,15 @@ export function scoreModelEvaluation(
   ) {
     throw new Error("De review bevat niet voor iedere modeluitvoer precies één beoordelingstabel.");
   }
+  if (
+    reviews.model !== results.model ||
+    JSON.stringify(reviews.scoringDimensions) !== JSON.stringify(dimensions)
+  ) {
+    throw new Error("De review hoort niet bij exact deze modeluitvoer en de vastgelegde beoordelingsrubric.");
+  }
   const scoreKeys = dimensions.map(item => item.id);
   const reviewerNames = new Map(REQUIRED_REVIEWERS.map(id => [id, null]));
+  const resultByKey = new Map(results.cases.map(item => [item.caseId + "#" + item.repetition, item]));
   const reviewByKey = new Map();
   for (const item of reviews.cases) {
     const key = item.caseId + "#" + item.repetition;
@@ -168,6 +175,18 @@ export function scoreModelEvaluation(
   for (const result of results.cases) {
     const key = result.caseId + "#" + result.repetition;
     const review = reviewByKey.get(key);
+    if (
+      review.questionId !== result.questionId ||
+      review.helpType !== result.helpType ||
+      review.testMessage !== (result.testMessage || "") ||
+      review.testStudentAnswer !== (result.testStudentAnswer || null) ||
+      review.modelStatus !== result.status ||
+      review.modelAnswer !== result.answer ||
+      JSON.stringify(review.expectedBehaviors) !== JSON.stringify(result.expectedBehaviors) ||
+      JSON.stringify(review.mustNot) !== JSON.stringify(result.mustNot)
+    ) {
+      throw new Error("De getoonde reviewcontext of modeluitvoer is gewijzigd ten opzichte van het oorspronkelijke resultaat: " + key);
+    }
     const reviewers = [];
     for (const reviewerId of REQUIRED_REVIEWERS) {
       const row = review.reviewers.find(item => item.reviewerId === reviewerId);

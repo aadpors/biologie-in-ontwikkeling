@@ -186,6 +186,17 @@ export function createClient() {
       contentType: "application/javascript",
       body: 'window.BIOSCOPE_AI_COACH_CONFIG = Object.freeze({ enabled: true, endpoint: "https://ai-test.example" });'
     }));
+    await page.route("http://127.0.0.1:8000/ai-exam-bundles/manifest.json", route => route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        schemaVersion: 1,
+        questions: {
+          "havo-2021-t1-q03": { available: true, approved: true, reviewStatus: "approved" },
+          "havo-2021-t1-q05": { available: false, approved: false, reviewStatus: "pending" }
+        }
+      })
+    }));
     const aiRequests = [];
     let nextAiResponseHold = null;
     function holdNextAiResponse() {
@@ -290,6 +301,10 @@ export function createClient() {
       "The AI browser test must select a known havo multiple-choice exam question");
     const aiTrigger = mcqCard.locator("[data-ai-open]");
     await aiTrigger.waitFor({ state: "visible" });
+    const pendingSourceCard = page.locator('#contextStage .question-item[data-question-id="havo-2021-t1-q05"]');
+    await pendingSourceCard.waitFor({ state: "visible" });
+    assert.equal(await pendingSourceCard.locator("[data-ai-open]").count(), 0,
+      "A question with a pending or unpublished source bundle must not show the AI helper.");
     await aiTrigger.click();
     assert.equal(await mcqCard.locator("[data-ai-disclaimer]").isVisible(), true,
       "The privacy warning must be shown before first AI use");

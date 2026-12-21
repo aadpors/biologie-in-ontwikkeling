@@ -209,6 +209,16 @@ De eerste volledige CI-run na het intrekken van de AI-brongoedkeuringen vond é�
 
 Hersteld in commit `ab5b707bafb0f470216505177ea3ee69e79525d0`: de assertion zoekt nu op zowel `caseId` als `repetition` en meldt expliciet welk sample moet falen. In de betreffende job waren de andere 48 Worker-/benchmarktests geslaagd. De nieuwe volledige CI-run op de herstelcommit moet dit opnieuw bevestigen.
 
+### Alleen gepubliceerde, goedgekeurde vragen tonen AI-bediening
+
+De leerlinginterface leest vóór de eerste examendatabase-render het AI-manifest van de publicatie. De knop **Vraag AI om hulp** verschijnt alleen als de concrete vraag-ID in dat manifest staat met `available: true`, `approved: true` en `reviewStatus: "approved"`. Bij een ontbrekend, onleesbaar of ongeldig manifest blijft de beschikbare vragenlijst leeg en verschijnt geen AI-knop. De Worker blijft de autoritatieve controle uitvoeren op manifest, bundelhash, status, bronfingerprint en afbeeldingen; deze browsercheck is uitsluitend de passende interfacefilter. Zo krijgen leerlingen tijdens een beperkte pilot geen AI-knop op de overige examenopgaven.
+
+De browserregressietest bevat een goedgekeurde vraag en een pending vraag en controleert dat alleen de goedgekeurde vraag een AI-knop toont. Uitloggen en het verwijderen van een leerlingprofiel wissen de tijdelijke AI-gespreksmap bovendien expliciet, ook wanneer de Auth-eventlistener niet tijdig wordt uitgevoerd.
+
+### Reviewformulier is gebonden aan de echte modeluitvoer
+
+De scorer controleert nu naast de volledigheid van de benchmark ook of het menselijke reviewformulier ongewijzigd bij de bronresultaten hoort: model-ID, exacte scoringsrubric, vraag-ID, hulpvorm, prompt, leerlinginvoer, modelstatus, modelantwoord, verwachte gedragingen en verboden gedragingen moeten overeenkomen met het oorspronkelijke resultatenbestand. Een handmatig aangepast antwoord of beoordelingscontext kan daardoor niet als onafhankelijke beoordeling van de oorspronkelijke modeluitvoer worden gebruikt. Regressietests controleren gewijzigde modelantwoorden, prompts, verwachtingen en rubric.
+
 ## CI-status
 
 Bij de eerste volledige validatie op de implementatiecommit `4d1cf7d25970b9f154716a1fda5e4a4544e3040b`:
@@ -219,7 +229,7 @@ Bij de eerste volledige validatie op de implementatiecommit `4d1cf7d25970b9f1547
 - De afzonderlijke job `browser-practical` stopte bij de dual-programme rubricering vóór de herbouwde oefenmodulebrowserproef. De fout was: 21 rubriceringsrecords aangetroffen voor 25 volledig gepubliceerde examens. De foutmelding komt uit `tests/exam-programme-rubricering-test.mjs` en niet uit de AI-code.
 - Deze rubriceringseis wordt niet afgezwakt en de controle wordt niet overgeslagen om de AI-PR groen te krijgen. Dit vraagt een afzonderlijke brondata-/rubriceringsreparatie.
 
-De run op de oorspronkelijke implementatiecommit `4d1cf7d25970b9f154716a1fda5e4a4544e3040b` had de onafhankelijke 21/25-rubriceringsfout. De daaropvolgende runs zijn door latere commits geannuleerd. De laatste volledige CI-runs moeten daarom worden beoordeeld op de uiteindelijke branch-head na de kosten- en privacycorrecties. Controleer de actuele runstatus via de PR/Actions-pagina; een oude groene AI-job geldt niet als volledige goedkeuring van de nieuwste code.
+De run op de oorspronkelijke implementatiecommit `4d1cf7d25970b9f154716a1fda5e4a4544e3040b` had de onafhankelijke 21/25-rubriceringsfout. De daaropvolgende runs zijn door latere commits geannuleerd. Laatste volledig afgeronde CI op branch-head `bc0db7d5f9815a06e8ba7acd0de0dfa82e8d4ede`: hoofdjob `validate` geslaagd; `practice-browser`, `admin-browser`, `homepage-browser` en `learner-supabase-local` geslaagd; publicatieworkflow geslaagd, inclusief kandidaatbundelbouw en browsercontrole van de gepubliceerde vragen. `browser-practical` faalde uitsluitend op de afzonderlijke rubriceringsdekking: 21 records voor 25 gepubliceerde examens; de herbouw werd vóór datasetbuild afgebroken. `learner-account-browser` stond nog in de Playwright/Chromium-installatiestap en had de nieuwe accountwisselproef nog niet uitgevoerd. De kandidaatbundelartifact van run `50891631091` is `bioscope-ai-exam-bundle-review-candidates` (artifact ID `17477597242`), beschikbaar tot 4 januari 2027 20:28 UTC. De publicatiestap naar `main` is bij het pull-request-event overgeslagen. Controleer deze jobs opnieuw vóór PR #115 als klaar te markeren.
 
 ## Directe vervolgstappen
 

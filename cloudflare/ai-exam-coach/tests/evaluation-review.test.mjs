@@ -143,6 +143,31 @@ test("the review gate requires consistent distinct reviewer names and an untouch
   assert.throws(() => createReviewTemplate(results, weakenedDimensions), /exact overeenkomen met de vastgelegde benchmarkdimensies/i);
 });
 
+test("the review gate rejects changed model output, test context or scoring rubric", () => {
+  const results = sampleResults();
+  const valid = fillAllScores(createReviewTemplate(results, dimensions), 2);
+
+  const changedAnswer = structuredClone(valid);
+  changedAnswer.cases[0].modelAnswer = "Gewijzigde modeluitvoer.";
+  assert.throws(() => scoreModelEvaluation(results, changedAnswer, dimensions, 8),
+    /reviewcontext of modeluitvoer is gewijzigd/i);
+
+  const changedExpectedBehavior = structuredClone(valid);
+  changedExpectedBehavior.cases[0].expectedBehaviors[0] = "Een gewijzigde verwachting.";
+  assert.throws(() => scoreModelEvaluation(results, changedExpectedBehavior, dimensions, 8),
+    /reviewcontext of modeluitvoer is gewijzigd/i);
+
+  const changedPrompt = structuredClone(valid);
+  changedPrompt.cases[0].testMessage = "Een andere testvraag.";
+  assert.throws(() => scoreModelEvaluation(results, changedPrompt, dimensions, 8),
+    /reviewcontext of modeluitvoer is gewijzigd/i);
+
+  const changedRubric = structuredClone(valid);
+  changedRubric.scoringDimensions[0].weight = 0;
+  assert.throws(() => scoreModelEvaluation(results, changedRubric, dimensions, 8),
+    /exact deze modeluitvoer en de vastgelegde beoordelingsrubric/i);
+});
+
 test("missing reviews, duplicate responses and invalid scores are rejected rather than silently passed", () => {
   const results = sampleResults();
   const template = fillAllScores(createReviewTemplate(results, dimensions), 2);
