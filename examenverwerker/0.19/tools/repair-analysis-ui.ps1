@@ -150,10 +150,10 @@ try {
         $stagedBackend -notmatch '@app\.post\("/api/learning/analyse"\)') {
         throw 'De frontend en backend bevatten niet beide de analysefunctie. Er zijn geen programmabestanden gewijzigd.'
     }
-    $expectedBranchLine = 'BRANCH = "bouw/examenverwerker-0.21-erratum-score"'
-    if ($stagedUpdater.IndexOf($expectedBranchLine, [System.StringComparison]::Ordinal) -lt 0 -or
+    $expectedUpdaterLine = 'BRANCH = os.environ.get("EXAMENVERWERKER_UPDATE_BRANCH", "main")'
+    if ($stagedUpdater.IndexOf($expectedUpdaterLine, [System.StringComparison]::Ordinal) -lt 0 -or
         $stagedUpdater -notmatch '"static", "templates", "tools"') {
-        throw 'De opgehaalde updater heeft niet de verwachte branch- en template-ondersteuning. Er zijn geen programmabestanden gewijzigd.'
+        throw 'De opgehaalde updater mist de veilige main-default of template-ondersteuning. Er zijn geen programmabestanden gewijzigd.'
     }
 
     # Bewaar alle bestaande doelbestanden buiten de installatie. De map met
