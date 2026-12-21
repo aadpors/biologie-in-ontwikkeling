@@ -1,17 +1,19 @@
 # Handover — BioScope examenoefenen en Examenverwerker
 
-Laatst bijgewerkt: 14 december 2026
+Laatst bijgewerkt: 21 december 2026
 
 ## Hoofdstatus
 
-De nieuwe examenoefenmodule en Examenverwerker 0.19.39 zijn naar `main` gemerged. De actuele onderhoudsbranch is PR #55; deze bevat vervolgreparaties en is nog niet gemerged. De GitHub Pages-deployment van de hoofdmerge is geslaagd. De publicatieworkflow heeft daarna de actuele examendatabase opnieuw opgebouwd en naar `main` geschreven.
+De examenoefenmodule blijft de op `main` gepubliceerde runtime gebruiken. De Examenverwerker-code wordt op dit moment verder ontwikkeld op een afzonderlijke branch; de nieuwste stap-16-wijziging is nog niet naar `main` gemerged en is dus nog geen reguliere productie-update.
 
-- BioScope-integratie: PR [#51](https://github.com/aadpors/biologie-in-ontwikkeling/pull/51), mergecommit `d2f141cf87c96f54c92418f6a38cc07624adb750`.
-- Examenverwerker 0.19.39: PR [#53](https://github.com/aadpors/biologie-in-ontwikkeling/pull/53), mergecommit `f51c8968e010c0b334a4b966bfb0f6dff2106b10`.
-- Actuele gepubliceerde dataset: commit `fd2ae188234e3fef6b437ce6591b1223630525de`.
-- Actuele Examenverwerker-synchronisatiebron: branch `bouw/examenverwerker-0.19-voorzichtig`, commit `832321a9e12184b28573b6a39058f01a03f0e460`.
-- Runtimebestand: `exam-data/bioscope-examenoefenen.json`.
-- Oude exports `exam-open.json` en `exam-mcq.json` zijn uit de actieve root gehaald en ongewijzigd bewaard in `archive/legacy-exam-exports/`. Ze zijn geen runtimebron.
+- Huidige code-/releasebranch: `bouw/examenverwerker-0.21-erratum-score`. De stap-16-code is vastgelegd in mergecommit `602b0da1e785708cbc36c542c8043da0cd7ae49a`; de branch bevat daarnaast de actuele handoverdocumentatie.
+- PR [#116](https://github.com/aadpors/biologie-in-ontwikkeling/pull/116) is op 21 december 2026 samengevoegd in die branch. De wijziging herstelt uitsluitend de oorspronkelijke vraag-voor-vraaginterface van stap 16 en bracht de applicatieversie op **0.21.28**. De daaropvolgende synchronisatiereparatie verhoogt de branchversie naar **0.21.29**.
+- PR [#80](https://github.com/aadpors/biologie-in-ontwikkeling/pull/80) staat nog open en heeft `main` als doelbranch. De wijzigingen in `bouw/examenverwerker-0.21-erratum-score`, inclusief 0.21.29, zijn daarom nog niet in `main` opgenomen.
+- De Examenverwerker-workflowrun [#50836822870](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50836822870) op codecommit `9b1040b7cc4f1a56217fbbb3d42455f54788bf17` is volledig geslaagd: **626 Python-tests**, stitched-boundary-audit, JavaScript-syntaxcontrole, VWO-examendiagnose, echte Windows-start-/autoupdate-smoketest en portable pakketbouw.
+- Portable artifact: `examenverwerker-0.21.29-portable`, artifact-ID `17453288478`, 450.650 bytes. SHA-256: `7a584f3e90a9e9a2cfe05711ce0e8ecbda8f60a0721dfe3526d4b9dc05f20cfc`. Het artifact verloopt op 20 januari 2027. De ZIP is na download gecontroleerd: 41 entries, geen ZIP-fout, versie `0.21.29` aanwezig en geen databasebestanden. Dit is een Actions-artifact, geen afzonderlijke GitHub Release.
+- De bijgewerkte stap 16 verandert geen examenbronbestanden of publicatiedataset. De bestaande gegevenssynchronisatie blijft een afzonderlijke route; verwar de codebranch `bouw/examenverwerker-0.21-erratum-score` niet met de synchronisatiebranch.
+
+De eerder gemergde BioScope-integratie en de actuele gepubliceerde examendataset blijven de basis van de live oefenmodule. De datasetcijfers hieronder zijn de laatst vastgelegde datasetcontrole; deze wijziging aan stap 16 heeft die cijfers niet aangepast.
 
 ## Dataset die nu online staat
 
@@ -422,3 +424,70 @@ Werkbranch `bouw/examenverwerker-0.20-clean-main` bevat nu selectief aangepaste 
 - Stap 5 in de Examenverwerker kreeg daarnaast een runtimefout: `optionReviewState is not defined`. De set wordt voortaan hersteld uit `options_reviewed` voordat de editor zijn opslag- en typewisselhandlers registreert.
 - Regressietests toegevoegd voor de herkenningsprioriteit, de specifieke stijgen/dalen-categoriecombinatie en het herstellen van docentcorrecties in stap 5.
 - Vrijgaveversie is opgehoogd naar 0.21.1. Nog geen claim op live-publicatie of bijgewerkte download zolang de volledige Windows-packagebuild en PR-vrijgave niet aantoonbaar zijn afgerond.
+
+### 21 december 2026 — Examenverwerker 0.21.28: oorspronkelijke UI van stap 16 hersteld
+
+- De oorspronkelijke interface uit de meegeleverde Examenverwerker 0.21.2 is teruggebracht voor **alleen stap 16: de integrale eindcontrole**. De controle toont weer één vraag tegelijk.
+- Het vraagnummerraster toont de status per vraag. De docent kan navigeren met Vorige/Volgende of rechtstreeks via het vraagnummerraster. De voortgangsteller en de afzonderlijke acties **Voortgang opslaan** en **Eindcontrole afronden** zijn hersteld.
+- Per vraag staan context, opgave, uitwerkbijlage, volledig correctievoorschrift, CV-aanvulling, antwoordopties en antwoord/beoordelingscriteria bij elkaar. De eindcontrole-API levert daarvoor opnieuw het opgeslagen veld `answer_text`.
+- Scoreverschillen vragen om een toelichting. Een ontbrekende scorevergelijking of niet-geverifieerde score blokkeert afronden. De bestaande herstelacties zijn per vraag beschikbaar.
+- De voortgang wordt tussentijds opgeslagen; ook bij het verlaten of verbergen van de pagina wordt een openstaande opslagpoging uitgevoerd. Een al afgeronde eindcontrole blijft alleen-lezen.
+- De eindcontrole kan pas worden afgerond nadat alle vragen zijn bezocht en de scorecontrolepunten zijn opgelost.
+- **Stap 15 is niet aangepast en blijft automatisch.** Er zijn geen wijzigingen aangebracht aan andere workflowstappen, rubricering, bronexamens, examendata of de bestaande gegevenssynchronisatie.
+- De codewijziging is via PR [#116](https://github.com/aadpors/biologie-in-ontwikkeling/pull/116) op 21 december 2026 samengevoegd in `bouw/examenverwerker-0.21-erratum-score` (mergecommit `602b0da1e785708cbc36c542c8043da0cd7ae49a`). PR [#80](https://github.com/aadpors/biologie-in-ontwikkeling/pull/80) naar `main` staat nog open.
+- CI-run [#50819352476](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50819352476) is volledig geslaagd: **623 Python-tests**, JavaScript-syntaxcontrole, analyse van een echt vwo-examen, stitched-boundary-learning-audit, Windows-startcontrole en schone portable pakketbouw.
+- Het portable pakket is gecontroleerd: ZIP-inhoud is geldig, versie `0.21.28` staat in het pakket en er is geen lokale database opgenomen. Artifact-ID `17446232332`, 450.032 bytes, SHA-256 `6dfcd2a9baf42ce4dcf9d26ce12f786f4820aea8118681a4d4bca31eca4528f8`. Vervaldatum artifact: 20 januari 2027.
+- Het pakket is een CI-artifact en geen GitHub Release. Totdat PR #80 is samengevoegd, is 0.21.28 niet de reguliere programmaversie die de updater vanaf `main` aanbiedt.
+
+### 21 december 2026 — Examenverwerker 0.21.29: grote GitHub-blobuploads verkleind
+
+- Gebruikersfout: automatische synchronisatie faalde bij `POST /git/blobs` met HTTP 422 en de GitHub-melding `Sorry, your input was too large to process`.
+- Oorzaak in de huidige code: bestanden werden pas boven 45 MiB opgesplitst; delen konden 40 MiB groot zijn. De synchronisatie verstuurt blobinhoud als Base64 in een JSON-verzoek, waardoor de werkelijke API-payload ongeveer een derde groter is dan het bronbestand.
+- Oplossing: de maximale onbewerkte blob- en chunkgrootte is teruggebracht naar 6 MiB. Grotere PDF's, afbeeldingen en database-snapshots worden nu in kleinere delen opgeslagen. De delen worden via het bestaande manifest en de bestaande SHA-256-controles byte-identiek gereconstrueerd.
+- Bestaande remote snapshots blijven compatibel: de herstelroute gebruikt de chunkmetadata in het manifest wanneer die aanwezig is en kan oudere, rechtstreeks opgeslagen blobs blijven lezen. Lokale bronbestanden en de lokale SQLite-database worden niet gewijzigd door de chunking.
+- Foutdiagnostiek verbeterd: bij een mislukte blobupload wordt het concrete remote bestandspad en de onbewerkte grootte in de foutmelding opgenomen; inhoud en token worden niet gelogd.
+- Versie verhoogd naar **0.21.29**. Regressietests toegevoegd voor de 6 MiB-grens, verliesvrije chunking en foutmelding met bestandsnaam/grootte.
+- Deze wijziging betreft alleen de synchronisatielaag en tests/documentatie. Geen wijziging aan rubricering, exameninhoud, stap 15 of stap 16.
+- CI-run [#50836822870](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50836822870) is op codecommit `9b1040b7cc4f1a56217fbbb3d42455f54788bf17` volledig geslaagd. De Python-suite rapporteerde `Ran 626 tests ... OK`; de Windows-starttest bevestigde de automatische update van een gesimuleerde 0.20.0-installatie naar 0.21.29 en automatische server-/consoleafsluiting na het laatste tabblad. Het schone portable pakket is vervolgens gebouwd en gecontroleerd.
+- Portable artifact `examenverwerker-0.21.29-portable`: ID `17453288478`, SHA-256 `7a584f3e90a9e9a2cfe05711ce0e8ecbda8f60a0721dfe3526d4b9dc05f20cfc`, 450.650 bytes. PR #80 naar `main` blijft open; er is nog geen productie-uitrol van 0.21.29.
+
+
+
+
+### 21 december 2026 — Examenverwerker 0.21.30: grote leerdataset correct chunken
+
+- De nieuwe foutmelding wees op `examenverwerker/0.19/synced-data/learning/examenverwerker-leerdataset.json` met 44.303.900 bytes. Dit was geen probleem in de limiet van de 6 MiB-chunks zelf: dit specifieke bestand omzeilde de chunkhelper volledig.
+- Oorzaak: examenbestanden, analysebestanden en de SQLite-snapshot liepen via `_store_snapshot_file`, maar de leerdataset werd rechtstreeks in de uploaddictionary geplaatst. Daardoor probeerde `_commit_batch` de volledige dataset als één Base64-blob te versturen.
+- Correctie 0.21.30: de dataset wordt nu met `_store_snapshot_file` in delen van maximaal 6 MiB opgeslagen. Het manifest registreert alle delen, bestandsgrootte en SHA-256. De bestaande herstelroute reconstrueert het originele JSON-bestand en controleert de hash.
+- Extra vangnet: `_commit_batch` weigert elke te grote, ongesplitste blob vóór het ophalen van de branch-head of een uploadverzoek. De fout benoemt alleen pad en grootte, niet de bestandsinhoud.
+- Regressietests controleren de grote dataset, het aantal en de maximale grootte van de chunks, byte-identieke reconstructie en de preflightweigering van een ongesplitste blob.
+- Dit verandert geen lokale examens, fragmentgrenzen, reviews, metadata of SQLite-database. Ook wordt geen bestaande synchronisatiebranch of remote data herschreven.
+- Versie opgehoogd naar **0.21.30**. CI, Windows-startcontrole en portable pakket moeten nog op de actuele branch-head slagen voordat de nieuwe build als download wordt gebruikt.
+
+
+### 21 december 2026 — aanvulling: Examenverwerker 0.21.30 volledig vrijgegeven als portable build
+
+- Push-run [#50841285679](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50841285679) op mergecommit `565520b0fd7ea6c0d10e6c15c1f4dc1b08a80fbc` is volledig geslaagd.
+- De Python-suite rapporteerde **628 tests, OK**. De stitched-boundary-learning-audit, JavaScript-syntaxcontrole en diagnose op een echt vwo-examen zijn geslaagd.
+- De echte Windows-start-/updatetest is geslaagd. De schone portable packagebuild en pakketinhoudscontrole zijn ook geslaagd.
+- Portable artifact: `examenverwerker-0.21.30-portable`, artifact-ID `17455034367`, 451.728 bytes, SHA-256 `0da2fa80e3b9ca5e743ccbd8ecb955acd0ad7eb2e1bc48aaf7fb5a8e0d09462b`.
+- Het artifact is gedownload en lokaal gecontroleerd: ZIP-integriteit OK, 41 entries, applicatieversie `0.21.30`, geen lokale databasebestanden. Het artifact vervalt volgens GitHub op 20 januari 2027.
+- Dit is de actuele geteste portable build voor de lokale Examenverwerker. Het verandert nog niet de reguliere updaterbron op `main`; PR #80 naar `main` staat nog open en blijft gescheiden van deze data-/synchronisatiebranch.
+
+
+### 21 december 2026 — branchconsolidatie afgerond
+
+- De parallelle Examenverwerker-ontwikkelstructuur is opgeschoond via opruimworkflow [#50842370520](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/50842370520), die volledig is geslaagd.
+- **32 oude branches** zijn elk eerst gearchiveerd op hun exacte commit en daarna verwijderd. De 32 bijbehorende tags staan onder `archive/examenverwerker/2026-12-21/`. Het controleerbare auditrapport bevestigt 32 archiveringen en 32 verwijderingen; artifact-ID `17454708721`.
+- De Examenverwerker-gerelateerde branchstructuur bevat nu alleen:
+  - `bouw/examenverwerker-0.19-voorzichtig` — gegevenssynchronisatie; gescheiden houden van code en `main`.
+  - `bouw/examenverwerker-0.21-erratum-score` — actieve codebranch, momenteel versie 0.21.30.
+  - `refactor/examenverwerker-0.19.49-option-labels` — behouden voor de nog open gemengde PR #61.
+  - `release/examenverwerker-1.0-audit` — audit en releasevoorbereiding.
+  - `release/examenverwerker-1.0.0-integration` — schone integratiebasis vanaf `main`.
+- `main`, `examen-data`, de bestaande 37 `backup/*` herstelbranches en BioScope-featurebranches zijn niet gewijzigd.
+- PR #60, #70 en #71 zijn gesloten als achterhaald door de actuele 0.21-code. PR #80 blijft open naar `main`; door de divergerende geschiedenis is deze niet blind gemerged. PR #61 en de afzonderlijke BioScope-PR's blijven apart te beoordelen.
+- De eenmalige cleanup-workflow is na een geslaagde uitvoering van de auditbranch verwijderd. Tags, auditrapport en Actions-run bewaren het herstel- en uitvoeringsbewijs.
+- De branchopruiming heeft geen lokale examendatabase, examendata, bron-PDF's, fragmentgrenzen, docentcorrecties of online publicaties gewijzigd.
+
+**1.0-status:** nog niet vrijgegeven. De huidige 0.21.30-build is getest en beschikbaar; de resterende hoofdtaak is de gecontroleerde integratie van de actuele code met de huidige `main`, gevolgd door volledige integratie-, Windows-, synchronisatie-/herstel- en browsercontroles. Pas daarna volgt de 1.0.0-release.
