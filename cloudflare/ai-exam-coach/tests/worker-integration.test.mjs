@@ -194,6 +194,9 @@ test("a successful question-specific AI response uses approved source images and
   assert.equal(userMessage.content.filter(item => item.type === "image_url").length, 2);
   assert.ok(userMessage.content[0].text.includes("Officieel correctievoorschrift"));
   assert.equal(fixture.calls.modelInput.input.response_format.type, "json_object");
+  assert.equal(fixture.calls.modelInput.input.max_tokens, 300,
+    "The Worker must use the documented Workers AI max_tokens parameter");
+  assert.equal(Object.hasOwn(fixture.calls.modelInput.input, "max_completion_tokens"), false);
   assert.equal(fixture.calls.modelInput.input.store, false);
 });
 
