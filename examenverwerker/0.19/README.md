@@ -1,4 +1,8 @@
-# Examenverwerker 0.21.27 — paginagrensherstel en handmatige eindcontrole
+# Examenverwerker 0.21.28 — herstelde vraag-voor-vraag eindcontrole
+
+## Stap 16: oorspronkelijke eindcontrole-interface teruggebracht (0.21.28)
+
+De eindcontrole toont weer één vraag tegelijk, zoals in de oudere interface. Boven de vraag staat het overzicht met alle vraagnummers en hun status. Met Vorige, Volgende of het vraagnummeroverzicht navigeert de docent door het examen. De voortgang kan tussentijds worden opgeslagen. Per vraag blijven context, opgave, uitwerkbijlage, correctievoorschrift, antwoordopties, antwoord/beoordelingscriteria en eventuele herstelmogelijkheden bij elkaar staan. Een scoreverschil vraagt om een toelichting. Afronden kan pas nadat alle vragen zijn bezocht en de scorecontrolepunten zijn opgelost.
 
 De Examenverwerker is de lokale werkplek voor het zorgvuldig verwerken van biologische centrale examens. Je importeert examen-PDF's, controleert vraagstarts en fragmenten, koppelt contexten, controleert vraagtypen, verwerkt correctievoorschriften en errata en voert automatische integriteits- en eindcontroles uit.
 

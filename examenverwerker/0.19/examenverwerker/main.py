@@ -6675,6 +6675,7 @@ def get_final_review(exam_id: str):
             "answer_kind": answer_kind_for_question_type(
                 analysis_by.get(number, {}).get("question_type")
             ),
+            "answer_text": answer.get("answer_text", ""),
             # De definitieve afbeeldingen komen uit de beoordeelde snippetset.
             # Zo sluiten eindcontrole en publicatie exact aan op stap 12.
             "cv_aanvulling": _supplement_snippets_for_question(
