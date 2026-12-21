@@ -20,6 +20,32 @@ Paste the key only into Wrangler's secure prompt. Do not commit it. The Worker u
 
 Use the Cloudflare Workers Free plan only. Cloudflare documents a free Workers AI allocation of 10,000 Neurons per day; on Workers Free, requests fail after that allocation is exhausted. Usage above the free allocation requires Workers Paid and is billed. Do not upgrade this account or enable paid billing for this feature. The Worker also enforces a lower internal daily reservation limit, but Cloudflare's Free-plan quota is the final no-charge boundary.
 
+## Real-model quality evaluation
+
+The eight cases in `ai-exam-bundles/model-evaluation-cases.json` are source-reviewed, but the live model has not yet been evaluated. To collect output for two independent reviewers, use a separate evaluation Worker whose hostname contains `eval`; never enable or test the production Worker.
+
+Use a disposable BioScope learner profile that has no saved first attempts. Its access token is required because the Worker only accepts permanent learner profiles. The runner sends synthetic benchmark answers, records only the normal minimal AI-use marker in Supabase, and does not store student answers or conversation history. The model's generated responses are written to a local temporary JSON file with status `awaiting_human_review`.
+
+From PowerShell, after deploying a separate evaluation Worker with `AI_ENABLED=true` and configuring its `SUPABASE_SERVICE_ROLE_KEY` secret:
+
+```powershell
+$env:BIOSCOPE_AI_EVAL_ENDPOINT = "https://bioscope-ai-exam-coach-eval.<account>.workers.dev"
+$env:BIOSCOPE_AI_EVAL_TEST_LEARNER = "YES"
+$env:BIOSCOPE_AI_EVAL_CONFIRM = "RUN_WITH_DISPOSABLE_TEST_LEARNER"
+$secureToken = Read-Host "Access token van het tijdelijke BioScope-testaccount" -AsSecureString
+$tokenPtr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureToken)
+try {
+  $env:BIOSCOPE_AI_EVAL_ACCESS_TOKEN = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($tokenPtr)
+  npm run evaluate:model
+}
+finally {
+  [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($tokenPtr)
+  Remove-Item Env:BIOSCOPE_AI_EVAL_ACCESS_TOKEN -ErrorAction SilentlyContinue
+}
+```
+
+The runner repeats each case twice, respects the minimum request interval and stops on a non-retryable limit or service error. The result file path is printed when finished. Reviewers must score every response independently; schema tests and successful HTTP responses are not a model-quality pass. Keep the Worker on the Free plan and do not enable paid billing.
+
 ## Before enabling
 
 1. Apply and test the Supabase migration in a non-production environment.
