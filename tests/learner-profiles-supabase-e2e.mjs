@@ -157,11 +157,18 @@ try {
 
   // AI used before the first score excludes that question from the independent index.
   const aiQuestionId = "havo-2026-t1-q01";
-  const aiMarkerBefore = checkOk(await api("/rest/v1/rpc/record_bioscope_ai_assistance", {
+  await assertDenied(await api("/rest/v1/rpc/record_bioscope_ai_assistance", {
     method: "POST",
     token: learnerA.accessToken,
-    body: { p_question_id: aiQuestionId }
-  }), "Record successful AI help before the first scored attempt");
+    body: { p_user_id: learnerA.id, p_question_id: aiQuestionId }
+  }), "A learner must not be able to forge an AI-assistance marker directly");
+
+  const aiMarkerBefore = checkOk(await api("/rest/v1/rpc/record_bioscope_ai_assistance", {
+    method: "POST",
+    key: serviceRoleKey,
+    token: serviceRoleKey,
+    body: { p_user_id: learnerA.id, p_question_id: aiQuestionId }
+  }), "Trusted backend records successful AI help before the first scored attempt");
   assert.equal(aiMarkerBefore, true, "AI help before a first score must be marked as assisted");
   checkOk(await api("/rest/v1/bioscope_learner_first_attempts", {
     method: "POST",
@@ -194,9 +201,10 @@ try {
   }), "Save an independent first scored attempt before AI help");
   const aiMarkerAfter = checkOk(await api("/rest/v1/rpc/record_bioscope_ai_assistance", {
     method: "POST",
-    token: learnerB.accessToken,
-    body: { p_question_id: independentQuestionId }
-  }), "Record AI help after a first scored attempt");
+    key: serviceRoleKey,
+    token: serviceRoleKey,
+    body: { p_user_id: learnerB.id, p_question_id: independentQuestionId }
+  }), "Trusted backend records AI help after a first scored attempt");
   assert.equal(aiMarkerAfter, false, "Later AI help must not alter an already stored first attempt");
   const independentAttempts = checkOk(await api("/rest/v1/bioscope_learner_first_attempts?select=question_id,independent&user_id=eq." + learnerB.id, {
     token: learnerB.accessToken
