@@ -162,6 +162,19 @@ async function installMock(page) {
     }));
     assert.equal(widths.columns, 3, "Desktop moet vraagbank, smaller selectiedeel en leesvenster naast elkaar tonen");
     assert.ok(widths.reader > widths.selection, "Het leesvenster moet breder zijn dan het selectiedeel");
+    await teacher.setViewportSize({ width: 1024, height: 1000 });
+    const tablet = await teacher.evaluate(() => ({
+      reader: document.querySelector("#context-reader").getBoundingClientRect().width,
+      selection: document.querySelector(".layout > aside").getBoundingClientRect().width,
+      viewport: innerWidth,
+      document: document.documentElement.scrollWidth
+    }));
+    assert.ok(tablet.reader > tablet.selection, "Op middelgrote schermen moet het leesvenster de volledige rij benutten");
+    assert.ok(tablet.document <= tablet.viewport, "Middelgrote docentlayout mag geen horizontale overflow hebben");
+    await teacher.setViewportSize({ width: 390, height: 844 });
+    const mobileTeacher = await teacher.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
+    assert.ok(mobileTeacher.document <= mobileTeacher.viewport, "Mobiele docentlayout mag geen horizontale overflow hebben");
+    await teacher.setViewportSize({ width: 1440, height: 1000 });
     await teacher.locator("#filter-type").selectOption("meerkeuze");
     await teacher.locator("#question-groups .qrow input").first().check();
     await teacher.locator("#set-title").fill("Oefenen: testconcept");
