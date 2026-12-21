@@ -1285,5 +1285,14 @@
     "http_status": 200,
     "duration_ms": 15626,
     "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T11:30:42.102+00:00",
+    "app_version": "0.21.25",
+    "method": "POST",
+    "stage": "publish",
+    "http_status": 200,
+    "duration_ms": 318,
+    "outcome": "success"
   }
 ]
