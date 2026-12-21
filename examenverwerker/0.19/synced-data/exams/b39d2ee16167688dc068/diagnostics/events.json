@@ -835,5 +835,23 @@
     "http_status": 200,
     "duration_ms": 588,
     "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T08:26:14.034+00:00",
+    "app_version": "0.21.22",
+    "method": "POST",
+    "stage": "stitched-opgaven",
+    "http_status": 200,
+    "duration_ms": 578,
+    "outcome": "success"
+  },
+  {
+    "timestamp_utc": "2026-12-21T08:26:18.734+00:00",
+    "app_version": "0.21.22",
+    "method": "POST",
+    "stage": "stitched-opgaven",
+    "http_status": 200,
+    "duration_ms": 531,
+    "outcome": "success"
   }
 ]
