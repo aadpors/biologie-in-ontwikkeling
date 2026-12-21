@@ -44,7 +44,8 @@ test("review template contains two independent reviewer slots for every model re
     assert.ok(dimensions.every(dimension => item.reviewers.every(reviewer => reviewer.scores[dimension.id] === null)));
     assert.ok(item.expectedBehaviors.length >= 2);
     assert.equal(item.testMessage, "Hoe pak ik deze vraag aan?");
-    assert.equal(item.testStudentAnswer, "Mijn synthetische antwoord.");
+    const sourceCase = benchmark.cases.find(source => source.caseId === item.caseId);
+    assert.equal(item.testStudentAnswer, sourceCase.answer?.response || "Mijn synthetische antwoord.");
     assert.ok(item.mustNot.length >= 1);
   }
 });
