@@ -27,7 +27,7 @@ Remove-Item -Force $stdoutLog, $stderrLog -ErrorAction SilentlyContinue
 
 # Parse ook de handmatige rollback-/hervatscripts zonder ze uit te voeren.
 # Zo wordt syntaxfoutencontrole onderdeel van de Windows-CI.
-foreach ($scriptName in @('rollback-latest.ps1', 'resume-auto-updates.ps1', 'start.ps1')) {
+foreach ($scriptName in @('enable-auto-updates.ps1', 'rollback-latest.ps1', 'resume-auto-updates.ps1', 'start.ps1')) {
     $scriptPath = Join-Path $appRoot $scriptName
     if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) {
         throw "Beheerscript ontbreekt: $scriptPath"

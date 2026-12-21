@@ -1,10 +1,16 @@
 # Hervat automatische programmupdates na een beoordeelde rollback.
-# Haal eerst de gecontroleerde 0.21-updater op; voer nooit een oudere,
-# teruggezette updater uit die nog naar main kan verwijzen.
+# Haal eerst de actuele main-updater op; een gecontroleerde CI-branchoverride
+# is alleen toegestaan wanneer die expliciet is ingesteld.
 $ErrorActionPreference = "Stop"
 Set-Location -LiteralPath $PSScriptRoot
 
-$Branch = "bouw/examenverwerker-0.21-erratum-score"
+$Branch = if ($env:EXAMENVERWERKER_UPDATE_BRANCH) { $env:EXAMENVERWERKER_UPDATE_BRANCH } else { "main" }
+if ([string]::IsNullOrWhiteSpace($Branch) -or $Branch.Length -gt 120 -or
+    $Branch.StartsWith('/') -or
+    (($Branch -split '/') -contains '..') -or
+    [regex]::IsMatch($Branch, '[^A-Za-z0-9._/-]')) {
+    throw "Ongeldige updaterbranch; automatische updates zijn niet gewijzigd."
+}
 $UpdaterDirectory = Join-Path $PSScriptRoot "examenverwerker"
 New-Item -ItemType Directory -Force -Path $UpdaterDirectory | Out-Null
 $Updater = Join-Path $UpdaterDirectory "auto_update.py"
@@ -14,19 +20,20 @@ $BootstrapUrl = "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkel
 try {
     Invoke-WebRequest -Uri $BootstrapUrl -OutFile $TemporaryUpdater -TimeoutSec 35 -UseBasicParsing
     $UpdaterContent = Get-Content -LiteralPath $TemporaryUpdater -Raw -Encoding UTF8
-    $ExpectedBranch = 'BRANCH = "' + $Branch + '"'
+    $ExpectedDefaultBranch = 'DEFAULT_BRANCH = "main"'
     if (
-        $UpdaterContent.IndexOf($ExpectedBranch, [System.StringComparison]::Ordinal) -lt 0 -or
+        $UpdaterContent.IndexOf($ExpectedDefaultBranch, [System.StringComparison]::Ordinal) -lt 0 -or
+        $UpdaterContent -notmatch 'EXAMENVERWERKER_UPDATE_BRANCH' -or
         $UpdaterContent -notmatch '_VERSION_PATTERN\s*=\s*re\.compile' -or
         $UpdaterContent -notmatch '"static", "templates", "tools"'
     ) {
-        throw "De gedownloade updater is niet de gecontroleerde 0.21-updater."
+        throw "De gedownloade updater mist de veilige main-default, branchoverride of template-/versiecontroles."
     }
     Move-Item -LiteralPath $TemporaryUpdater -Destination $Updater -Force
 }
 catch {
     Remove-Item -LiteralPath $TemporaryUpdater -Force -ErrorAction SilentlyContinue
-    Write-Error "Automatische updates zijn niet hervat: de veilige 0.21-updater kon niet worden opgehaald. $($_.Exception.Message)"
+    Write-Error "Automatische updates zijn niet hervat: de veilige main-updater kon niet worden opgehaald. $($_.Exception.Message)"
     exit 1
 }
 
