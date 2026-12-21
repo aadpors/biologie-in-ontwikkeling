@@ -1,3 +1,12 @@
+# Examenverwerker 0.21.25 — herstel automatische eindcontrole
+
+## 0.21.25 — stap 16 geeft na opslag een geldige respons terug
+
+- Herstel de API-respons van de integrale automatische eindcontrole: leid het aantal gecontroleerde vragen af uit de opgeslagen vragenlijst in plaats van een niet-bestaande `question_count`-sleutel te lezen.
+- Voorkom zo een HTTP 500-fout nadat de eindcontrole en workflowstatus al zijn opgeslagen.
+- Voeg een API-regressietest toe met exact de responsstructuur van `save_final_review()`, zonder kunstmatig `question_count`-veld.
+- Applicatieversie verhoogd naar 0.21.25.
+
 # Examenverwerker 0.21.24 — legacy-contextgroepen bij publicatie
 
 ## 0.21.24 — reconstrueer oude contextgroepsmetadata zonder heropslag

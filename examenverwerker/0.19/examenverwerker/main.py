@@ -6839,6 +6839,17 @@ def complete_final_review_automatically(exam_id: str):
             )
         raise HTTPException(422, "De automatische eindcontrole kon niet volledig worden afgerond.")
 
+    # save_final_review() returns the persisted question list and
+    # reviewed_count; it does not expose a separate question_count field.
+    # Derive the response count from the saved evidence, falling back to the
+    # validated payload for compatibility with older/custom storage adapters.
+    saved_questions = saved.get("questions")
+    question_count = (
+        len(saved_questions)
+        if isinstance(saved_questions, list)
+        else len(questions)
+    )
+
     completed = complete_step(
         exam_id, "eindcontrole",
         {"reviewed": True, "reviewed_all_questions": True},
@@ -6846,7 +6857,7 @@ def complete_final_review_automatically(exam_id: str):
     return {
         "ok": True,
         "complete": True,
-        "question_count": saved["question_count"],
+        "question_count": question_count,
         "workflow_changed": bool(completed.get("changed")),
     }
 
